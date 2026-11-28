@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-11-28 (**LANGUAGE REGISTRY BUILT; ITALIAN DECISIONS RECORDED; OPUS CHECK APPLIED** — owner: "build out a language registry so it easy to add new languages": `services/language_registry.py` is the one declaration of the languages (Italian registered as planned), 106 files migrated off their own copies, browser copy generated, readiness check `scripts/check_language.py`, guard tests; owner accepted the Italian profile, chose Opus as language checker and keeps the pack in the repo; Opus findings applied; TASK-1269 / 1270 done, TASK-1275 new)
+Last updated: 2026-11-28 (**MERGE: OFFLINE TEST BUNDLES + LANGUAGE REGISTRY** — branch `claude/great-brown-nbxlqe` merged with main: offline bundles (ja 506 / 503 / N2–N1 251, zh 500 / HSK 7–9 250 + 250, Italian 250) and their tooling now use the language registry (reading aids by `codes_with`, the difficulty scorer includes planned languages) and main's `LLM_CALLS_DB_LOGGING` switch; the Claude-only ADR is renumbered [[decisions/ADR-071-claude-only-offline-test-generation]] (main took 064–070); see [[features/offline-test-bundles]]) | Pages: 307 (index entries)
+
+Prior: 2026-11-28 (**LANGUAGE REGISTRY BUILT; ITALIAN DECISIONS RECORDED; OPUS CHECK APPLIED** — owner: "build out a language registry so it easy to add new languages": `services/language_registry.py` is the one declaration of the languages (Italian registered as planned), 106 files migrated off their own copies, browser copy generated, readiness check `scripts/check_language.py`, guard tests; owner accepted the Italian profile, chose Opus as language checker and keeps the pack in the repo; Opus findings applied; TASK-1269 / 1270 done, TASK-1275 new)
 
 Prior: 2026-11-28 (**NEW-LANGUAGE SWARM SKILL BUILT, ITALIAN PILOT RUN** — owner: "create a skill to run an agent swarm team to build all of the unique exercises and content for a new language, and test it with Italian": skill `.claude/skills/new-language-swarm`, tool `scripts/language_pack.py`, Italian pack at pilot size in `data/language_packs/it/` (317 lemmas, 50 senses, 5 dictionaries, 37-topic grammar plan, 151 reviewed drill items, 6 exercise documents, wiring plan); nothing uploaded, no native-speaker check; TASK-1269–1274)
 
@@ -11,6 +13,7 @@ Prior: 2026-11-28 (**MORE DRILLS FOR JAPANESE AND CHINESE** — Japanese: every 
 
 Prior: 2026-11-28 (**ONE TRACKING STRUCTURE FOR EVERY LANGUAGE'S GRAMMAR DRILLS; A PAGE PER LANGUAGE** — `/grammar-drill/zh` and `/grammar-drill/ja`; the Japanese drills (particles, grammar, conjugation, reading) record into the Chinese drills' `grammar_drill_daily` / `grammar_drill_state` through a per-language profile; stage limit 4 → 7; `user_drill_progress` withdrawn; migration still pending (TASK-1259); ADR-070.)
 
+Prior: 2026-11-27 (**JAPANESE TESTS ON HEADLESS CLAUDE + OFFLINE BUNDLE** — 101 ja listening tests generated and live; `LLM_FORCE_PROVIDER=claude_cli` keeps a run off OpenRouter, `LLM_CALLS_DB_LOGGING=false` keeps it out of the database; offline bundles built under `data/offline_tests/` (ja 506 / 503 / N2–N1 251, zh 500 / HSK 7–9 250 + 250, Italian 250 for a language not yet in the app), not uploaded; see [[decisions/ADR-071-claude-only-offline-test-generation]], [[features/offline-test-bundles]])
 
 Prior: 2026-11-27 (**GRAMMAR-DRILL PROGRESS TRACKING BUILT, MIGRATION PENDING** — owner: "Do daily with the current space limit raised to 480mb": daily summary rows per learner and topic plus one state row, `record_grammar_drill_round`, `POST /api/grammar-drill/round`, `GET /api/grammar-drill/progress`, browser queue and merge, progress views on the topic screen and hub; **database stop line now 480 MB (was 475 MB)**; nothing applied live; see [[decisions/ADR-066-grammar-drill-daily-tracking]], [[tasklist/grammar-drill-tracking-runbook]], [[features/grammar-drills.tech]] (TASK-1259 awaiting live apply); pytest 6,534 passed, vitest 1,120, 119 URL rules) | Pages: 297
 
@@ -280,6 +283,8 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[features/practice-package.tech]] — Technical specification of `services/practice` (`record_exercise_attempt` path, FSRS dating limitation)
 - [[features/study-session-package]] — **NEW 2026-11-23**: the study-session package (daily session, plan load) in plain English
 - [[features/study-session-package.tech]] — Technical specification of the study-session package
+- [[features/offline-test-bundles]] — **NEW 2026-11-27**: generate tests now, store them compressed in the repo, upload later (audio and vocabulary at upload)
+- [[features/offline-test-bundles.tech]] — Export/upload scripts, record format, the Claude-only and DB-silent run settings
 
 ## Algorithms
 - [[algorithms/practice-unified-score]] — Four-signal scoring for the merged Practice Engine — **NEW 2026-05-21**
@@ -398,6 +403,8 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-066-grammar-drill-daily-tracking]] — **ACCEPTED 2026-11-27**: grammar-drill progress on the server as one summary row per learner, topic and day plus one state row per topic, written by one idempotent function; no per-answer rows; **the database stop line is 480 MB (was 475 MB)**; supersedes point 3 of ADR-065
 - [[decisions/ADR-070-one-tracking-structure-for-every-language]] — **ACCEPTED 2026-11-28**: the grammar drills of every language record into one structure (`grammar_drill_daily`, `grammar_drill_state`, `record_grammar_drill_round`); rules per language in a Python profile; one page per language
 - [[decisions/ADR-069-particle-drill-static-content-client-engine]] — **ACCEPTED 2026-11-27**: particle drill content is committed files (the database is at its size line), served by cacheable routes and drilled in the browser; progress is a client document with an optional one-row server copy; must not carry ELO without a server-judged path
+
+- [[decisions/ADR-071-claude-only-offline-test-generation]] — **ACCEPTED 2026-11-27**: `LLM_FORCE_PROVIDER=claude_cli` (judges, tiering, phrase detection on headless Claude; Claude-rated tiers uncalibrated) and offline test bundles
 
 ## Task Lists
 - [[tasklist/zh-ja-content-seeding.tasks]] — **NEW 2026-11-22** (TASK-1034–1043, draft for owner review): apply the staged zh/ja fat-seed exercise assets and the 573 staged topics; database-space decision first (TASK-1034)

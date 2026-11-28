@@ -123,6 +123,9 @@ class GeneratedTest:
     # TASK-740 Phase 5: dedup fields, see services/test_generation/dedup.py.
     passage_hash: Optional[str] = None
     passage_embedding: Optional[List[float]] = None
+    # The model that wrote the prose. Without it the column default
+    # ('gpt-4.1-nano') is stored for every generated test.
+    generation_model: Optional[str] = None
 
 
 @dataclass
@@ -170,6 +173,10 @@ class TestDatabaseClient:
         self._question_type_cache: Optional[Dict[str, QuestionType]] = None
         self._tier_distribution_cache: Optional[Dict[int, List[str]]] = None
         self._status_cache: Optional[Dict[str, int]] = None
+        # task_name -> template text, consulted before prompt_templates.
+        # Offline runs for a language with no rows yet set it (see
+        # scripts/export_offline_tests.py --template-dir).
+        self.template_overrides: Dict[str, str] = {}
 
     # ============================================================
     # QUEUE OPERATIONS
@@ -737,6 +744,8 @@ class TestDatabaseClient:
             RuntimeError: required=True and no active template for the task in the
                 requested language or the English fallback.
         """
+        if task_name in self.template_overrides:
+            return self.template_overrides[task_name]
         return load_template_text(
             self.client, task_name, language_id, required=required
         )
@@ -789,6 +798,9 @@ class TestDatabaseClient:
 
         if test.passage_embedding is not None:
             data['passage_embedding'] = test.passage_embedding
+
+        if test.generation_model:
+            data['generation_model'] = test.generation_model
 
         self.client.table('tests') \
             .insert(data) \
