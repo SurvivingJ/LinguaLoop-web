@@ -89,6 +89,10 @@ batch_errors_*
 
 # Agent worktrees (local only)
 .claude/worktrees/
+data/particle_drill/_run/
+data/particle_drill/_run-grammar/
+data/grammar_drills/zh/_run/
+data/idioms/_run/
 
 # Offline test bundles: per-shard working files (the assembled tests.jsonl.xz + manifest.json are committed)
 data/offline_tests/*/shards/
