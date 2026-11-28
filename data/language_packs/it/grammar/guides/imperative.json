@@ -30,7 +30,7 @@
   {
    "key": "attached-pronouns",
    "label": "pronoun attached: prendilo, alzati, sedetevi, andiamoci",
-   "focus": "With the affirmative tu, noi and voi imperative, unstressed pronouns (mi, ti, ci, vi, lo, la, li, le, gli, ne, and reflexive ti, ci, vi) follow the verb and are written as one word with it: prendilo, guardala, aspettami, parlagli, scrivile, comprane due, alzati, siediti, sedetevi, alziamoci, andiamoci, prendetelo. Typical errors: the pronoun before the verb as in a statement (lo prendi, ti alza, ci andiamo meant as a command), the pronoun written as a separate word (prendi lo, sedete vi), the wrong reflexive pronoun (alzasi, sedetesi, alziamosi). Lo prendi and ti alzi are correct statements, so a wrong judge sentence must use an impossible string such as ti alza or prendi lo. The stressed pronouns stay separate (ascolta me, non lui) and loro is not attached: do not build items on these. Combinations of two pronouns belong to double-pronouns."
+   "focus": "With the affirmative tu, noi and voi imperative, unstressed pronouns (mi, ti, ci, vi, lo, la, li, le, gli, ne, and reflexive ti, ci, vi) follow the verb and are written as one word with it: prendilo, guardala, aspettami, parlagli, scrivile, comprane due, alzati, siediti, sedetevi, alziamoci, andiamoci, prendetelo. Typical errors: the pronoun before the verb as in a statement (lo prendi, ti alza, ci andiamo meant as a command), the pronoun written as a separate word (prendi lo, sedete vi), the wrong reflexive pronoun (alzasi, sedetesi, alziamosi). Lo prendi and ti alzi are correct statements, so a wrong judge sentence must use an impossible string such as prendi lo or alza ti. Ti alza is not impossible either: it is a statement (he lifts you). The stressed pronouns stay separate (ascolta me, non lui) and loro is not attached: do not build items on these. Combinations of two pronouns belong to double-pronouns."
   },
   {
    "key": "doubling",
@@ -40,7 +40,7 @@
   {
    "key": "negative-pronouns",
    "label": "non lo fare or non farlo",
-   "focus": "In the negative the pronoun may stand before the verb or be attached to it; both orders are correct and common. With tu the infinitive loses its final -e when the pronoun is attached: non lo fare or non farlo, non ti preoccupare or non preoccuparti, non gli dire or non dirgli, non ci andare or non andarci. With noi and voi: non lo fate or non fatelo, non ci andiamo or non andiamoci. Typical errors: the -e kept (non farelo, non preoccupareti), the pronoun between non and an imperative form (non lo fa', non ti preoccupa), doubled consonants carried over from fallo and dimmi (non fallo, non dimmi, non farllo). Never set the two correct orders against each other: a cloze must have only one of them among its options, and an order item must have tiles that allow only one (for example farlo as a single tile)."
+   "focus": "In the negative the pronoun may stand before the verb or be attached to it; both orders are correct and common. With tu the infinitive loses its final -e when the pronoun is attached: non lo fare or non farlo, non ti preoccupare or non preoccuparti, non gli dire or non dirgli, non ci andare or non andarci. With noi and voi: non lo fate or non fatelo, non ci andiamo or non andiamoci. Typical errors: the -e kept (non farelo, non preoccupareti), the pronoun between non and a short imperative form (non lo fa', non lo di'), doubled consonants carried over from fallo and dimmi (non fallo, non dimmi, non farllo). Non ti preoccupa and non lo fa without an apostrophe are correct statements, so never use them as wrong judge sentences. Never set the two correct orders against each other: a cloze must have only one of them among its options, and an order item must have tiles that allow only one (for example farlo as a single tile)."
   },
   {
    "key": "double-pronouns",
@@ -51,7 +51,7 @@
  "rules": [
   {
    "sub": "tu-forms",
-   "rule": "To tell one person you call tu to do something, give an -are verb the ending -a: parlare gives parla, aspettare gives aspetta. This is the one tu ending that differs from the presente (tu parli, but parla!).",
+   "rule": "To tell one person you call tu to do something, give an -are verb the ending -a: parlare gives parla, aspettare gives aspetta. For regular verbs this is the one tu ending that differs from the presente (tu parli, but parla!).",
    "pattern": "-are → -a: parla, guarda, aspetta, mangia, paga, cerca",
    "examples": [
     {
@@ -146,7 +146,7 @@
   },
   {
    "sub": "irregular-tu",
-   "rule": "Essere, avere and sapere have special tu forms: sii, abbi, sappi. Other verbs with an irregular presente just use its tu form: vieni, esci, tieni, bevi, sali, rimani.",
+   "rule": "Essere, avere and sapere have special tu forms: sii, abbi, sappi. Most other verbs with an irregular presente just use its tu form: vieni, esci, tieni, bevi, sali, rimani.",
    "pattern": "essere → sii | avere → abbi | sapere → sappi | venire → vieni | uscire → esci | tenere → tieni",
    "examples": [
     {
@@ -217,7 +217,7 @@
   },
   {
    "sub": "attached-pronouns",
-   "rule": "In an affirmative command to tu, noi or voi, object pronouns (mi, ci, lo, la, li, le, gli, ne) go after the verb and are written as one word with it.",
+   "rule": "In an affirmative command to tu, noi or voi, unstressed pronouns such as mi, ci, vi, lo, la, li, le, gli, ne go after the verb and are written as one word with it.",
    "pattern": "imperative + pronoun, one word: prendilo, guardala, aspettami, parlagli, scrivile, prendetelo, compriamolo",
    "examples": [
     {
@@ -369,12 +369,12 @@
    "why": "After non the tu command switches to the infinitive: di' la verità, but non dire niente."
   },
   {
-   "wrong": "Ti alza subito, sono già le otto!",
+   "wrong": "Alza ti subito, sono già le otto!",
    "right": {
     "tl": "Alzati subito, sono già le otto!",
     "en": "Get up at once, it is already eight o'clock!"
    },
-   "why": "In an affirmative command the pronoun, reflexive ti included, is attached to the end of the verb as one word: alzati, siediti, svegliati."
+   "why": "In an affirmative command the pronoun, reflexive ti included, is attached to the end of the verb and written as one word with it: alzati, siediti, svegliati."
   },
   {
    "wrong": "Dami il sale, per favore.",

@@ -10,7 +10,7 @@
   {
    "key": "country-with-article",
    "label": "negli Stati Uniti, nel Lazio, nell'Italia del sud",
-   "focus": "A plural country or region, a country name built with an adjective, and a country or region with something added to it need in fused with the article: negli Stati Uniti, nei Paesi Bassi, nelle Filippine, nel Regno Unito, nelle Marche, nel Lazio, nell'Italia del sud. Typical errors: in Stati Uniti, a Stati Uniti, agli Stati Uniti, in gli Stati Uniti, in Lazio, and the wrong fused form (nei Stati Uniti)."
+   "focus": "A plural country or region, a country name built with an adjective, and a country or region with something added to it need in fused with the article: negli Stati Uniti, nei Paesi Bassi, nelle Filippine, nel Regno Unito, nelle Marche, nell'Italia del sud; masculine regions such as il Lazio are usually said with it too (nel Lazio). Typical errors: in Stati Uniti, a Stati Uniti, agli Stati Uniti, in gli Stati Uniti, in Marche, and the wrong fused form (nei Stati Uniti). Do not use in Lazio, in Piemonte or in Veneto as wrong options: bare in with masculine regions is widely used today."
   },
   {
    "key": "in-set-places",
@@ -20,7 +20,7 @@
   {
    "key": "a-set-places",
    "label": "a casa, a scuola, al cinema, al mare",
-   "focus": "a with no article in a few very common chunks (a casa, a scuola, a letto, a teatro, a lezione, a pranzo, a cena, a tavola) and a fused with the article before most other everyday places (al cinema, al mare, al ristorante, al bar, al lavoro, al mercato, al supermercato, al lago, al museo, allo stadio, all'università, alla stazione, all'aeroporto, alla fermata, alla festa). Typical errors: alla casa, nella casa, alla scuola and al letto for the bare chunks, in cinema, nel cinema, in mare for at the seaside, in ristorante, a cinema, a mare, a ristorante, a stazione. Do not use nel letto, in casa, in teatro, al teatro, nel parco, in università or nel bar as wrong options: all are possible Italian."
+   "focus": "a with no article in a few very common chunks (a casa, a scuola, a letto, a teatro, a lezione, a pranzo, a cena, a tavola) and a fused with the article before most other everyday places (al cinema, al mare, al ristorante, al bar, al lavoro, al mercato, al supermercato, al lago, al museo, allo stadio, all'università, alla stazione, all'aeroporto, alla fermata, alla festa). Typical errors: alla casa, alla scuola and alla tavola for the bare chunks, in cinema, in mare for at the seaside, a cinema, a ristorante, a stazione. Do not use al letto, a mare (both regional), in ristorante (heard in the north) or nel cinema and nella casa (correct for inside the building or with something added) as wrong options. Do not use nel letto, in casa, in teatro, al teatro, nel parco, in università or nel bar as wrong options: all are possible Italian."
   },
   {
    "key": "da-person",
@@ -35,7 +35,7 @@
   {
    "key": "origin",
    "label": "vengo da Milano, sono di Milano",
-   "focus": "da for the starting point with verbs of movement such as venire, arrivare, tornare and partire: da + city (da Milano), da fused with the article + country or region (dalla Francia, dal Giappone, dagli Stati Uniti, dalla Toscana), da dove; di only after essere for the home town (sono di Milano, di dove sei), and a nationality adjective for the country (sono italiano). Typical errors: sono da Milano, vengo di Milano, vengo da Francia, vengo di Francia, sono di Italia, sono d'Italia, torno di Roma. Only cities, countries and regions, plus da casa, da scuola and dal lavoro, are tested as starting points."
+   "focus": "da for the starting point with verbs of movement such as venire, arrivare, tornare and partire: da + city (da Milano), da fused with the article + most countries and regions (dalla Francia, dal Giappone, dagli Stati Uniti, dalla Toscana), da dove; di only after essere for the home town (sono di Milano, di dove sei), and a nationality adjective for the country (sono italiano). Typical errors: sono da Milano, vengo di Milano, vengo da Francia, vengo di Francia, sono di Italia, sono d'Italia, torno di Roma. Only cities, countries and regions, plus da casa, da scuola and dal lavoro, are tested as starting points."
   },
   {
    "key": "fused-forms",
@@ -94,7 +94,7 @@
   },
   {
    "sub": "country-with-article",
-   "rule": "When the country or region is plural, has an adjective in its name or has something added to it, in fuses with the article. Some masculine regions, such as il Lazio, also want it.",
+   "rule": "When the country or region is plural, has an adjective in its name or has something added to it, in fuses with the article. Masculine regions such as il Lazio usually take it too (nel Lazio), though bare in is also heard.",
    "pattern": "negli Stati Uniti | nei Paesi Bassi | nelle Filippine | nel Regno Unito | nelle Marche | nel Lazio | nell'Italia del sud",
    "examples": [
     {
@@ -162,7 +162,7 @@
      "en": "I live in via Garibaldi, near the market."
     }
    ],
-   "note": "The sea is the odd one out: in montagna, in campagna, but al mare. In mare means in the water."
+   "note": "The sea is the odd one out: in montagna, in campagna, but al mare. In mare means in the sea or out at sea."
   },
   {
    "sub": "a-set-places",
@@ -282,7 +282,7 @@
      "en": "We got back from the United States last night."
     }
    ],
-   "note": "The questions keep the same split: Di dove sei? asks for the home town, Da dove vieni? or Da dove arrivi? asks where the journey started. Unlike in, da needs the article before a country: in Francia, but dalla Francia."
+   "note": "The questions keep the same split: Di dove sei? asks for the home town, Da dove vieni? or Da dove arrivi? asks where the journey started. Unlike in, da needs the article before most countries: in Francia, but dalla Francia. Small island countries and a few others go without it (da Malta, da Cuba, da Israele) and are not tested."
   },
   {
    "sub": "fused-forms",
@@ -396,7 +396,7 @@
     "tl": "Vado a scuola a piedi ogni mattina.",
     "en": "I walk to school every morning."
    },
-   "why": "On foot is the fixed expression a piedi. Vehicles take in (in macchina, in treno); con needs an article and a particular vehicle."
+   "why": "On foot is the fixed expression a piedi. Vehicles take in (in macchina, in treno); con needs an article (con il treno delle otto)."
   },
   {
    "wrong": "Sono da Napoli, ma abito a Torino.",

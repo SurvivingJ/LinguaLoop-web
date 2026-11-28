@@ -10,12 +10,12 @@
   {
    "key": "reflexive-not-english",
    "label": "alzarsi, divertirsi, sentirsi: reflexive in Italian, plain in English",
-   "focus": "Verbs that need the pronoun in Italian although English has no myself: alzarsi, svegliarsi, addormentarsi, divertirsi, annoiarsi, arrabbiarsi, sentirsi (bene, male, stanco), sposarsi, laurearsi, accorgersi, vergognarsi, lamentarsi, trovarsi, fermarsi, sbrigarsi, innamorarsi, preoccuparsi. Typical error: dropping the pronoun (alzo alle sette, diverto molto, oggi sento male, mi sono laureato becoming ho laureato). Wrong options are the bare verb and a wrong pronoun. Do not use as a wrong answer the bare form of a verb that also works without the pronoun: ricordare and dimenticare (ricordo and mi ricordo are both right), riposare, sedere, and fermare with a bus or train as subject (il treno ferma a Bologna). These verbs may appear only where the pronoun is given and something else is tested."
+   "focus": "Verbs that need the pronoun in Italian although English has no myself: alzarsi, svegliarsi, addormentarsi, divertirsi, annoiarsi, arrabbiarsi, sentirsi (bene, male, stanco), sposarsi, laurearsi, accorgersi, vergognarsi, lamentarsi, trovarsi, fermarsi, sbrigarsi, innamorarsi, preoccuparsi. Typical error: dropping the pronoun (alzo alle sette, diverto molto, dopo il lavoro sento stanco, mi sono laureato becoming ho laureato). Wrong options are the bare verb and a wrong pronoun. Do not use as a wrong answer the bare form of a verb that also works without the pronoun: ricordare and dimenticare (ricordo and mi ricordo are both right), riposare, sedere, and fermare with a bus or train as subject (il treno ferma a Bologna). These verbs may appear only where the pronoun is given and something else is tested."
   },
   {
    "key": "transitive-or-reflexive",
    "label": "sveglio i bambini / mi sveglio, chiamo Marco / mi chiamo Marco",
-   "focus": "The same verb without the pronoun acts on someone or something else and with it acts on the subject: svegliare / svegliarsi, alzare / alzarsi, lavare / lavarsi, vestire / vestirsi, chiamare / chiamarsi, fermare / fermarsi, sentire / sentirsi, trovare / trovarsi, mettere / mettersi, preparare / prepararsi, annoiare / annoiarsi, divertire / divertirsi. Typical errors: a pronoun added although another object is there (mi sveglio i bambini, si lava la macchina meaning he washes the car), and the pronoun missing when the subject is the one affected (chiamo Marco meant as my name is Marco, sento stanco). Every item must show the other object or make it clearly absent, and the English cue must fix the meaning. Contrast pairs are welcome."
+   "focus": "The same verb without the pronoun acts on someone or something else and with it acts on the subject: svegliare / svegliarsi, alzare / alzarsi, lavare / lavarsi, vestire / vestirsi, chiamare / chiamarsi, fermare / fermarsi, sentire / sentirsi, trovare / trovarsi, mettere / mettersi, preparare / prepararsi, annoiare / annoiarsi, divertire / divertirsi. Typical error: the pronoun missing when the subject is the one affected (chiamo Marco meant as my name is Marco, sveglio alle sette meant as I wake up at seven, sento stanco). The opposite slip, a pronoun added although another object is there, is not a safe wrong answer: spoken Italian freely adds a pronoun of personal involvement to a transitive verb (mi lavo la macchina, mi mangio una pizza, si guarda un film), so never offer pronoun + transitive verb + object as a wrong option or a wrong judge sentence; test the plain transitive verb through the meaning fixed by the English cue, with distractors that are wrong on every reading. Every item must show the other object or make it clearly absent, and the English cue must fix the meaning. Contrast pairs are welcome."
   },
   {
    "key": "reciprocal",
@@ -25,7 +25,7 @@
   {
    "key": "body-and-clothes",
    "label": "mi lavo le mani, si mette la giacca",
-   "focus": "For one's own body and clothes Italian uses the reflexive pronoun plus the definite article where English uses my, your, his: mi lavo le mani, ti lavi i denti, si mette la giacca, ci togliamo le scarpe, si pettina i capelli, mi taglio i capelli, mi faccio la doccia, si è rotto una gamba. Typical errors: the English possessive (lavo le mie mani, mi lavo le mie mani, si mette la sua giacca) and a pronoun that does not match the subject. Wrong options are the possessive, article + possessive, and a wrong reflexive pronoun. Do not use the bare verb with only the article (metto la giacca, lavo le mani) as a wrong answer: it is heard and not an error. In the passato prossimo give the participle agreed with the subject (si è lavata le mani) and never test its ending against the object."
+   "focus": "For one's own body and clothes Italian uses the reflexive pronoun plus the definite article where English uses my, your, his: mi lavo le mani, ti lavi i denti, si mette la giacca, ci togliamo le scarpe, si pettina i capelli, mi taglio i capelli, mi faccio la doccia, si è rotto una gamba. Typical errors: the English possessive (lavo le mie mani, mi lavo le mie mani, si mette la sua giacca) and a pronoun that does not match the subject. A possessive is right when the thing belongs to someone else (Anna si mette la giacca di Marco; si mette la sua giacca can mean his or her jacket, someone else's), so a wrong option with a possessive needs a sentence where the owner is clearly the subject. Wrong options are the possessive, article + possessive, and a wrong reflexive pronoun. Do not use the bare verb with only the article (metto la giacca, lavo le mani) as a wrong answer: it is heard and not an error. In the passato prossimo give the participle agreed with the subject (si è lavata le mani) and never test its ending against the object."
   },
   {
    "key": "infinitive-pronoun",
@@ -315,20 +315,20 @@
    "why": "Alzare without a pronoun means to lift something and needs an object. To get up is alzarsi, so mi cannot be dropped."
   },
   {
-   "wrong": "Oggi sento male.",
+   "wrong": "Dopo il lavoro sento molto stanco.",
    "right": {
-    "tl": "Oggi mi sento male.",
-    "en": "I feel ill today."
+    "tl": "Dopo il lavoro mi sento molto stanco.",
+    "en": "After work I feel very tired."
    },
-   "why": "To feel well or ill is sentirsi. Sentire alone means to hear or to feel something else."
+   "why": "To feel well, ill or tired is sentirsi. Sentire alone takes an object: sento la musica, I hear the music."
   },
   {
-   "wrong": "Ogni mattina mi sveglio i bambini alle sette.",
+   "wrong": "Piacere, chiamo Marco. E tu?",
    "right": {
-    "tl": "Ogni mattina sveglio i bambini alle sette.",
-    "en": "Every morning I wake the children at seven."
+    "tl": "Piacere, mi chiamo Marco. E tu?",
+    "en": "Nice to meet you, my name is Marco. And you?"
    },
-   "why": "The children receive the action, not the subject, so the verb is plain svegliare. Mi sveglio means I wake up myself."
+   "why": "To give your name Italian uses chiamarsi: mi chiamo Marco. Chiamo Marco means I am calling Marco."
   },
   {
    "wrong": "Vediamo domani alla stazione!",
@@ -336,7 +336,7 @@
     "tl": "Ci vediamo domani alla stazione!",
     "en": "See you tomorrow at the station!"
    },
-   "why": "We see each other needs the reciprocal pronoun ci. Without it vediamo has no object and the sentence is unfinished."
+   "why": "See you, literally we see each other, needs the reciprocal ci. Without it vediamo means we see or let's see, not see you."
   },
   {
    "wrong": "Marco e Anna conoscono da molti anni.",

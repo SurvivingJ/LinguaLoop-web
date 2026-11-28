@@ -10,7 +10,7 @@
   {
    "key": "irregular-forms",
    "label": "irregulars: sia, abbia, vada, faccia, possa",
-   "focus": "The common irregular verbs. Most can be built from the io form of the presente by changing -o to -a: vado vada, faccio faccia, dico dica, vengo venga, posso possa, voglio voglia, esco esca, tengo tenga, piaccio piaccia, and also bevo beva, rimango rimanga, scelgo scelga. Five must be learned apart: essere sia, avere abbia, sapere sappia, stare stia, dare dia; dovere gives debba. Noi and voi go back to the infinitive stem for andare, venire, uscire, tenere (andiamo, andiate; veniamo, veniate; usciamo, usciate; teniamo, teniate) while loro follows the singular: vadano, vengano, escano, tengano, facciano, dicano, possano, vogliano, sappiano, siano, abbiano, stiano, diano. Typical errors: the indicativo used (penso che è, che ha, che va, che fa), invented regular forms (che lui andi, che io sapa, che lei venia, che tu poti), stia and dia confused with sia, sappia confused with sia, siano written sono. Warning for authors: deva exists beside debba, so never use deva as a wrong option; keep to debba as the answer."
+   "focus": "The common irregular verbs. Most can be built from the io form of the presente by changing -o to -a: vado vada, faccio faccia, dico dica, vengo venga, posso possa, voglio voglia, esco esca, tengo tenga, piaccio piaccia, and also bevo beva, rimango rimanga, scelgo scelga. Five must be learned apart: essere sia, avere abbia, sapere sappia, stare stia, dare dia; dovere gives debba. Noi and voi go back to the infinitive stem for andare, venire, uscire, tenere (andiamo, andiate; veniamo, veniate; usciamo, usciate; teniamo, teniate) while loro follows the singular: vadano, vengano, escano, tengano, facciano, dicano, possano, vogliano, sappiano, siano, abbiano, stiano, diano. Typical errors: the indicativo used (penso che è, che ha, che va, che fa), invented regular forms (che lui andi, che io sapa, che io dova, che tu poti), stia and dia confused with sia, sappia confused with sia, siano written sono. Warning for authors: deva exists beside debba, so never use deva as a wrong option; keep to debba as the answer."
   },
   {
    "key": "past-subjunctive",
@@ -30,7 +30,7 @@
   {
    "key": "emotion-doubt",
    "label": "feeling, fear, doubt, denial: mi dispiace, temo, dubito che",
-   "focus": "Expressions of feeling take the congiuntivo: sono contento che, sono felice che, mi dispiace che, mi fa piacere che, ho paura che, temo che, mi sorprende che. So do expressions of doubt and denial: dubito che, non sono sicuro che, non sono certo che, non è vero che, non è detto che, non dico che. The key contrast is with the positive, certain version, which takes the indicativo: sono sicuro che viene, but non sono sicuro che venga; è vero che costa molto, but non è vero che costi molto. Typical errors: the indicativo after a feeling, because the fact is real (sono contenta che sei qui, mi dispiace che non puoi venire), and the indicativo after dubito or non è vero. Warning for authors: after non so se the careful written language prefers the congiuntivo (non so se sia aperto) but the indicativo (non so se è aperto) is also correct and common; never build an item where that choice is the one being marked. With non so se, test only the form of the congiuntivo against wrong forms, or leave it out."
+   "focus": "Expressions of feeling take the congiuntivo: sono contento che, sono felice che, mi dispiace che, mi fa piacere che, ho paura che, temo che, mi sorprende che. So do expressions of doubt and denial: dubito che, non sono sicuro che, non sono certo che, non è vero che, non è detto che, non dico che. The key contrast is with the positive, certain version, which takes the indicativo: sono sicuro che viene, but non sono sicuro che venga; è vero che costa molto, but non è vero che costi molto. Typical errors: the indicativo after a feeling, because the fact is real (sono contenta che sei qui, mi dispiace che non puoi venire), and the indicativo after dubito or non è vero. Warning for authors: with future reference after ho paura che, temo che and dubito che the futuro is also heard and widely accepted (temo che pioverà, dubito che verrà), so never use a futuro as a wrong option there; the wrong option is the indicativo presente. After non so se the careful written language prefers the congiuntivo (non so se sia aperto) but the indicativo (non so se è aperto) is also correct and common; never build an item where that choice is the one being marked. With non so se, test only the form of the congiuntivo against wrong forms, or leave it out."
   },
   {
    "key": "impersonal",
@@ -260,7 +260,7 @@
      "en": "It is clear that they have not understood."
     }
    ],
-   "note": "Negated, most of these go over to the congiuntivo: non sono sicuro che sia aperto, non è vero che abiti a Roma."
+   "note": "Negated, several of these usually take the congiuntivo: non sono sicuro che sia aperto, non è vero che abiti a Roma."
   },
   {
    "sub": "indicative-stays",
@@ -293,7 +293,7 @@
    "examples": [
     {
      "tl": "Penso di venire domani.",
-     "en": "I think I will come tomorrow."
+     "en": "I am thinking of coming tomorrow."
     },
     {
      "tl": "Spero di passare l'esame.",
@@ -378,7 +378,7 @@
     "tl": "Sono contenta che tu sia venuto ieri.",
     "en": "I am glad you came yesterday."
    },
-   "why": "A feeling about the che clause takes the congiuntivo even though the fact is real; the action is finished, so it is the congiuntivo passato sia venuto, with tu to make the person clear."
+   "why": "In standard Italian a feeling about the che clause takes the congiuntivo even though the fact is real (the indicativo is only casual speech); the action is finished, so it is the congiuntivo passato sia venuto, with tu to make the person clear."
   },
   {
    "wrong": "È importante che tu bevi molta acqua.",
@@ -419,7 +419,7 @@
   "Vowel swap: -are takes -i (parli), -ere and -ire take -a (prenda, dorma, finisca). Voi always -iate; loro is the singular plus -no.",
   "Irregulars from the io form: vado vada, faccio faccia, dico dica, vengo venga, posso possa, esco esca. Apart: sia, abbia, sappia, stia, dia, debba.",
   "Already finished: abbia or sia plus participle. Penso che sia partito, credo che abbia capito.",
-  "Same subject: no che. Penso di venire, spero di passare, voglio venire.",
-  "No che and main verb, no congiuntivo: secondo me è, forse viene, probabilmente sono. Negation of certainty brings it back: non sono sicuro che sia."
+  "Same subject after an opinion, wish or feeling verb: no che. Penso di venire, spero di passare, voglio venire.",
+  "Secondo me, forse, probabilmente are not verbs that govern che: the indicativo stays (secondo me è, forse viene, probabilmente sono). Negation of certainty brings the congiuntivo back: non sono sicuro che sia."
  ]
 }

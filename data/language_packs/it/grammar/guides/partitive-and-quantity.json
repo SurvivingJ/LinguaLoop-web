@@ -104,7 +104,7 @@
   },
   {
    "sub": "no-partitive-negative",
-   "rule": "After non, when you say that something is not there or that you do not have it, use the noun alone: no del, no dei, no qualche, no alcuni.",
+   "rule": "After non, when you say that something is not there or that you do not have it, use the noun alone (or nessun + singular noun): no del, no dei, no qualche, no alcuni.",
    "pattern": "ho dei fratelli, but non ho fratelli | c'è del latte, but non c'è latte",
    "examples": [
     {
@@ -373,12 +373,12 @@
    "why": "The meaning is plural but the noun after qualche is singular: qualche amico. With a plural noun the word is alcuni: alcuni amici."
   },
   {
-   "wrong": "Non ho dei fratelli.",
+   "wrong": "Non ho qualche fratello.",
    "right": {
     "tl": "Non ho fratelli.",
     "en": "I have no brothers or sisters."
    },
-   "why": "Ho dei fratelli is fine, but in a plain negative standard Italian drops the partitive and leaves the noun alone: non ho fratelli."
+   "why": "Qualche belongs to positive sentences (ho qualche fratello). In a plain negative the noun stands alone: non ho fratelli, or emphatic non ho nessun fratello."
   },
   {
    "wrong": "Metto un po' zucchero nel caffè.",

@@ -1,6 +1,6 @@
 {
  "topic": "participle-agreement",
- "summary": "In compound tenses the participle has to be the right word (preso, not prenduto) with the right ending. The idea that makes it click: with essere the participle behaves like an adjective of the subject (Maria è andata); with avere it stays in -o and looks only backwards, changing just for lo, la, li, le or ne placed before the verb (l'ho vista, ne ho prese due).",
+ "summary": "In compound tenses the participle has to be the right word (preso, not prenduto) with the right ending. The idea that makes it click: with essere the participle behaves like an adjective of the subject (Maria è andata); with avere it stays in -o and looks only backwards, changing obligatorily only for lo, la, li, le or ne placed before the verb (l'ho vista, ne ho prese due).",
  "subs": [
   {
    "key": "essere-subject",
@@ -40,7 +40,7 @@
   {
    "key": "irregular-avere",
    "label": "preso, scritto, fatto: irregular participles with avere",
-   "focus": "The right irregular form after avere, with no agreement in play: preso, messo, chiuso, perso, speso, deciso, acceso, corso; scritto, letto, fatto, detto, rotto; visto, chiesto, risposto; aperto, offerto; vinto, spento; scelto; bevuto, vissuto. Typical error: a regular form built from the infinitive (prenduto, mettuto, chiuduto, spenduto, deciduto, accenduto, scrivuto, leggiuto, faciuto, diciuto, romputo, chieduto, risponduto, aprito, offrito, vinciuto, spegnuto, scegliuto, beviuto, vivuto) or a cross between two irregulars (scrito, leto, risposo, apreso). Wrong options are such invented forms, all ending in -o. Two verbs have a second correct participle: perso and perduto, visto and veduto. Never use perduto or veduto as a wrong option or in a wrong judge sentence, and never set the two against each other. Vissuto and corso are heard with both auxiliaries; give avere with a duration or an object (ha vissuto a Roma per dieci anni, ho corso per un'ora). Mostly level one and two."
+   "focus": "The right irregular form after avere, with no agreement in play: preso, messo, chiuso, perso, speso, deciso, acceso, corso; scritto, letto, fatto, detto, rotto; visto, chiesto, risposto; aperto, offerto; vinto, spento; scelto; bevuto, vissuto. Typical error: a regular form built from the infinitive (prenduto, mettuto, chiuduto, spenduto, deciduto, accenduto, scrivuto, leggiuto, faciuto, diciuto, romputo, chieduto, risponduto, aprito, offrito, vinciuto, spegnuto, scegliuto, beviuto, vivuto) or a cross between two irregulars (scrito, leto, risposo, apreso). Wrong options are such invented forms, all ending in -o. Two verbs in this list have a second correct participle: perso and perduto, visto and veduto. Never use perduto or veduto as a wrong option or in a wrong judge sentence, and never set the two against each other. Vissuto and corso are heard with both auxiliaries; give avere with a duration or an object (ha vissuto a Roma per dieci anni, ho corso per un'ora). Mostly level one and two."
   },
   {
    "key": "irregular-essere",
@@ -193,7 +193,7 @@
   },
   {
    "sub": "optional-agreement",
-   "rule": "After mi, ti, ci, vi as direct objects and after the relative che, you may leave the participle in -o. This is the usual modern choice and it is always safe.",
+   "rule": "After mi, ti, ci, vi as direct objects and after the relative che, you may leave the participle in -o. This is always correct and the safe choice; the agreeing form is common too, especially after mi and ti.",
    "pattern": "ti ho visto | ci ha invitato | la torta che hai fatto",
    "examples": [
     {
@@ -380,10 +380,10 @@
    "why": "Ne stands for arance and a number follows, so the participle agrees with arance: mangiate."
   },
   {
-   "wrong": "Ho chiamato Paola e le ho telefonata di nuovo stasera.",
+   "wrong": "Paola era triste e le ho telefonata.",
    "right": {
-    "tl": "Ho chiamato Paola e le ho telefonato di nuovo stasera.",
-    "en": "I called Paola and phoned her again this evening."
+    "tl": "Paola era triste e le ho telefonato.",
+    "en": "Paola was sad, so I phoned her."
    },
    "why": "Telefonare takes a, so le is indirect (to her). Indirect pronouns never change the participle: telefonato."
   },

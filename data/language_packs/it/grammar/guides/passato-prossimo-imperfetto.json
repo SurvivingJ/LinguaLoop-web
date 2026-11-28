@@ -15,7 +15,7 @@
   {
    "key": "habit",
    "label": "habit or repeated action: da bambino andavo",
-   "focus": "An action repeated an unstated number of times as a habit of a past period takes the imperfetto, with frames such as da bambino, da piccola, quando abitavo a ..., a quel tempo, and markers such as di solito, ogni estate, ogni giorno, tutti i sabati, il sabato, spesso, sempre, a volte, mai. English used to and would are good cues. Typical error: the passato prossimo for a habit (Da bambino sono andato al mare ogni estate). Items must give a frame of an open past period; spesso, sempre and mai alone do not force the imperfetto (ci sono andato spesso, ho sempre lavorato qui, non ci sono mai stato are correct)."
+   "focus": "An action repeated an unstated number of times as a habit of a past period takes the imperfetto, with frames such as da bambino, da piccola, quando abitavo a ..., a quel tempo, and markers such as di solito, ogni estate, ogni giorno, tutti i sabati, il sabato, spesso, sempre, a volte, mai. English used to and would are good cues. Typical error: the passato prossimo for a habit (Di solito da bambino sono andato al mare). With ogni + time or sempre and a closed period, a summing-up passato prossimo is also heard (da bambino sono andato al mare ogni estate, I went every summer as a child), so mark the passato prossimo wrong only when di solito, used to, or a described routine rules out the summing-up reading. Items must give a frame of an open past period; spesso, sempre and mai alone do not force the imperfetto (ci sono andato spesso, ho sempre lavorato qui, non ci sono mai stato are correct)."
   },
   {
    "key": "background-and-event",
@@ -30,7 +30,7 @@
   {
    "key": "parallel-actions",
    "label": "two actions going on together: mentre io leggevo, lui dormiva",
-   "focus": "Two actions in progress at the same time, with neither one shown as finished, are both imperfetto, usually joined by mentre or e intanto: mentre io leggevo, lui dormiva. Typical errors: both in the passato prossimo with mentre (Mentre io ho letto, lui ha dormito) or one of each when neither interrupts the other. Items must make clear that both actions are ongoing, not one event cutting into another; that is background-and-event."
+   "focus": "Two actions in progress at the same time, with neither one shown as finished, are both imperfetto, usually joined by mentre or e intanto: mentre io leggevo, lui dormiva. Typical error: both in the passato prossimo with mentre meaning while (Mentre io ho letto, lui ha dormito). Mentre can also mean whereas, and then two summed-up passati prossimi are correct (io ho lavorato tutto il giorno, mentre tu hai dormito): wrong items must put the mentre clause first and leave no whereas reading. Do not mark one imperfetto plus one passato prossimo wrong here: mentre leggevo, lui ha dormito (he slept through my reading) is acceptable. Items must make clear that both actions are ongoing, not one event cutting into another; that is background-and-event."
   },
   {
    "key": "sequence",
@@ -40,7 +40,7 @@
   {
    "key": "cue-words",
    "label": "signal words and where they mislead",
-   "focus": "Read the time expression as a pointer, then check the meaning. Usually with the imperfetto: di solito, ogni + time, tutti i giorni, il lunedì, da bambino, a quel tempo, mentre. Usually with the passato prossimo: ieri, stamattina, scorso, fa, all'improvviso, a un certo punto, per + duration, number + volte, una volta meaning once. Words that go with both and are decided by the rest of the sentence: quando, sempre, spesso, mai, una volta (once against in the old days), tutto il giorno, ieri as the setting of a scene. Typical error: choosing by the cue word against the meaning (Ieri, quando sono uscito, ha piovuto for it was raining; Ho sempre giocato a calcio da bambino). Items here contrast two sentences or two blanks where the same cue word takes different tenses."
+   "focus": "Read the time expression as a pointer, then check the meaning. Usually with the imperfetto: di solito, ogni + time, tutti i giorni, il lunedì, da bambino, a quel tempo, mentre. Usually with the passato prossimo: ieri, stamattina, scorso, fa, all'improvviso, a un certo punto, per + duration, number + volte, una volta meaning once. Words that go with both and are decided by the rest of the sentence: quando, sempre, spesso, mai, una volta (once against in the old days), tutto il giorno, ieri as the setting of a scene. Typical error: choosing by the cue word against the meaning (Ieri, quando sono uscito, ha piovuto for it was raining; Di solito ho preso l'autobus for I used to take the bus). Items here contrast two sentences or two blanks where the same cue word takes different tenses."
   }
  ],
  "rules": [
@@ -225,7 +225,7 @@
   },
   {
    "sub": "cue-words",
-   "rule": "Quando, sempre, spesso, mai and una volta go with both tenses. With sempre, spesso and mai, a past period that is over and a habit inside it take the imperfetto; a total up to now takes the passato prossimo. Una volta is passato prossimo when it means once, one time, and imperfetto when it means in the old days.",
+   "rule": "Quando, sempre, spesso, mai and una volta go with both tenses. With sempre and spesso inside a past period that is over (da bambino, a quel tempo), a habit is usually imperfetto; a total up to now (ho sempre abitato qui, non sono mai stato a Londra) takes the passato prossimo. Una volta is passato prossimo when it means once, one time, and imperfetto when it means in the old days.",
    "pattern": "da bambino + imperfetto + sempre / spesso | passato prossimo + sempre / spesso / mai (up to now) | una volta = once: passato prossimo | una volta = in the past: imperfetto",
    "examples": [
     {

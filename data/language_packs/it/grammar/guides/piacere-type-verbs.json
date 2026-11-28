@@ -5,7 +5,7 @@
   {
    "key": "verb-number",
    "label": "the verb follows the thing: mi piace, mi piacciono",
-   "focus": "The thing liked is the grammatical subject, so the verb is singular with one thing and plural with several: mi piace il caffè, mi piacciono i libri, and the same in other simple tenses (mi piaceva, mi piacevano). With an infinitive the verb is singular, also with two infinitives and also when the infinitive has a plural object: mi piace leggere e scrivere, mi piace guardare i film. The number of the people plays no part: ci piace il mare, ai bambini piace il gelato. Typical errors of English speakers: one form for everything (mi piace i libri, mi piace gli spaghetti), plural attracted by the object of an infinitive (mi piacciono guardare i film), plural because the people are several (ai bambini piacciono il gelato), and conjugating for the person (io piaccio il caffè, mi piaccio il caffè). Good traps are nouns whose number differs from English: gli spaghetti, i capelli, i soldi are plural, la gente, la frutta, la pasta are singular. Avoid two singular nouns joined by e after the verb (mi piacciono il mare e la montagna is the standard form, but the singular is also heard, so do not mark it wrong). The verb can also be in another person when the subject is a person (mi piaci, ti piaccio, le piacciamo): use these sparingly, at levels two and three, and as correct answers. The definite article before the thing (mi piace il caffè) must be there in every sentence, but choosing it is tested in articles-use."
+   "focus": "The thing liked is the grammatical subject, so the verb is singular with one thing and plural with several: mi piace il caffè, mi piacciono i libri, and the same in other simple tenses (mi piaceva, mi piacevano). With an infinitive the verb is singular, also with two infinitives and also when the infinitive has a plural object: mi piace leggere e scrivere, mi piace guardare i film. The number of the people plays no part: ci piace il mare, ai bambini piace il gelato. Typical errors of English speakers: one form for everything (mi piace i libri, mi piace gli spaghetti), plural attracted by the object of an infinitive (mi piacciono guardare i film), plural because the people are several (ai bambini piacciono il gelato), and conjugating for the person (io piaccio il caffè, mi piaccio il caffè). Good traps are nouns whose number differs from English: gli spaghetti, i capelli, i soldi are plural, la gente, la frutta, la pasta are singular. Avoid two singular nouns joined by e after the verb (mi piacciono il mare e la montagna is the standard form, but the singular is also heard, so do not mark it wrong). The verb can also be in another person when the subject is a person (mi piaci, ti piaccio, le piacciamo): use these sparingly, at levels two and three, and as correct answers. The definite article before the thing (mi piace il caffè) must be there wherever Italian needs it (but mi piace Roma, with no article before a city), but choosing it is tested in articles-use."
   },
   {
    "key": "a-plus-person",
@@ -20,7 +20,7 @@
   {
    "key": "stressed-or-unstressed",
    "label": "mi or a me, never both; anche a me, neanche a me",
-   "focus": "The person is said once: either the short pronoun (mi piace) or a + stressed pronoun or noun (a me piace, a Maria piace). The short form is the neutral one; a me, a te, a lui are used for contrast or emphasis (a me piace il tè, a lui il caffè), in short answers with no verb (a me sì, a me no, a chi piace? a me), and after anche, neanche, solo, which cannot stand before mi, ti, gli. Agreeing with someone is therefore anche a me after a positive sentence and neanche a me after a negative one. Typical errors: doubling (a me mi piace, a lui gli piace, a Maria le piace il caffè), which is heard in speech but rejected in standard writing and is marked wrong here; the literal me too and me neither with a subject pronoun (anch'io, neanch'io, io no as a reply to mi piace); anche before the short pronoun (anche mi piace, meaning I like it too). Do not make an item turn on anche a me against neanche a me in full sentences where both can be argued (anche a me non piace exists); test that pair in short replies with a clear English cue, or test the pronoun form."
+   "focus": "The person is said once: either the short pronoun (mi piace) or a + stressed pronoun or noun (a me piace, a Maria piace). The short form is the neutral one; a me, a te, a lui are used for contrast or emphasis (a me piace il tè, a lui il caffè), in short answers with no verb (a me sì, a me no, a chi piace? a me), and after anche, neanche, solo, which cannot stand before mi, ti, gli. Agreeing with someone is therefore anche a me after a positive sentence and neanche a me after a negative one. Typical errors: doubling (a me mi piace, a lui gli piace, a Maria le piace il caffè), which is heard in speech but rejected in standard writing and is marked wrong here; the literal me too and me neither with a subject pronoun (anch'io, neanch'io, io no as a reply to mi piace), which is very common in casual speech, so use it as a wrong cloze option against anche a me but not as a wrong judge sentence; anche before the short pronoun (anche mi piace, meaning I like it too). Do not make an item turn on anche a me against neanche a me in full sentences where both can be argued (anche a me non piace exists); test that pair in short replies with a clear English cue, or test the pronoun form."
   },
   {
    "key": "word-order",
@@ -56,7 +56,7 @@
  "rules": [
   {
    "sub": "verb-number",
-   "rule": "The thing you like is the subject, so the verb follows it: piace with one thing, piacciono with several. The person who likes is only mi, ti, gli, le, ci, vi and never changes the verb.",
+   "rule": "The thing you like is the subject, so the verb follows it: piace with one thing, piacciono with several. The person who likes is mi, ti, gli, le, ci, vi (or a + noun) and never changes the verb.",
    "pattern": "mi piace + singular noun | mi piacciono + plural noun",
    "examples": [
     {
@@ -96,7 +96,7 @@
      "en": "We like watching films in Italian."
     },
     {
-     "tl": "Ti piace cucinare i dolci?",
+     "tl": "Ti piace fare i dolci?",
      "en": "Do you like baking cakes?"
     }
    ]
@@ -127,7 +127,7 @@
   },
   {
    "sub": "gli-le",
-   "rule": "For a third person put gli (to him, to them) or le (to her) before the verb. Lo, la, li, lui and lei are not possible with piacere.",
+   "rule": "For a third person put gli (to him, to them) or le (to her) before the verb. Lo, la, li, lui and lei are not possible for the person who likes.",
    "pattern": "gli piace, gli piacciono | le piace, le piacciono",
    "examples": [
     {
@@ -264,7 +264,7 @@
     },
     {
      "tl": "Mi succede spesso di dimenticare i nomi.",
-     "en": "I often happen to forget names."
+     "en": "It often happens that I forget names."
     }
    ],
    "note": "Mi sembra di + infinitive when it is the same person (mi sembra di sognare); mi sembra che takes the congiuntivo (mi sembra che sia tardi)."
@@ -402,8 +402,8 @@
  ],
  "cheat": [
   "Look at the thing: one thing or an infinitive, piace; several things, piacciono.",
-  "The person is never the subject: mi, ti, gli, le, ci, vi, or a + name. A Maria piace, ai bambini piace.",
-  "To him and to them gli, to her le. With piacere never lo, la, lui, lei.",
+  "The person who likes is never the subject: mi, ti, gli, le, ci, vi, or a + name. A Maria piace, ai bambini piace.",
+  "To him and to them gli, to her le. For the one who likes never lo, la, lui, lei.",
   "Mi or a me, not both. Me too is anche a me; me neither is neanche a me.",
   "Non before the pronoun: non mi piace. Il vino non mi piace is fine too.",
   "Mi manchi is I miss you. Mi serve, mi servono is I need. Mi fa male, mi fanno male.",
