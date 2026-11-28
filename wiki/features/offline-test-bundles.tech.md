@@ -122,7 +122,7 @@ uncompressed_bytes, compressed_bytes, not_included`.
   the live near-dup threshold. Exit 1 if any record failed.
 
 ## Key Architectural Decisions
-1. **Decision:** bundle text only; audio and vocabulary at upload. See [[decisions/ADR-069-claude-only-offline-test-generation]].
+1. **Decision:** bundle text only; audio and vocabulary at upload. See [[decisions/ADR-071-claude-only-offline-test-generation]].
 2. **Decision:** one shared `_persist_test` for live and upload.
    - **Rationale:** a second save path would drift (payloads, review queue, ratings).
    - **Alternatives rejected:** an upload script with its own inserts.
