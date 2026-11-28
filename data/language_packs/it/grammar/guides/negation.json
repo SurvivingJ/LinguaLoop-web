@@ -15,12 +15,12 @@
   {
    "key": "compound-position",
    "label": "non ho mai visto but non ho visto nessuno",
-   "focus": "In compound tenses mai, più, ancora and mica normally stand between the auxiliary and the participle (non ho mai visto, non è ancora arrivato, non l'ho più sentito), while niente, nulla and nessuno stand after the participle (non ho visto nessuno, non ho mangiato niente). With a modal + infinitive, niente and nessuno follow the infinitive: non voglio vedere nessuno. Typical errors: non ho nessuno visto, non ho niente mangiato, non mai ho visto, non ho mai niente. Do not use mai or più after the participle (non l'ho visto mai, non l'ho visto più) as a wrong answer: both are said, with more emphasis. Order items must have one acceptable order only."
+   "focus": "In compound tenses mai, più, ancora and mica normally stand between the auxiliary and the participle (non ho mai visto, non è ancora arrivato, non l'ho più sentito), while niente, nulla and nessuno stand after the participle (non ho visto nessuno, non ho mangiato niente). With a modal + infinitive, niente and nessuno follow the infinitive: non voglio vedere nessuno. Typical errors: non ho nessuno visto, non ho niente mangiato, non mai ho visto. Do not use mai or più after the participle (non l'ho visto mai, non l'ho visto più) as a wrong answer: both are said, with more emphasis. Order items must have one acceptable order only."
   },
   {
    "key": "negative-first",
    "label": "nessuno è venuto: no non",
-   "focus": "When nessuno, niente, nulla, mai, neanche or né … né comes before the verb, non is left out: nessuno è venuto, niente è cambiato, neanche Luca lo sa. The same content with the negative word after the verb takes non: non è venuto nessuno, non è cambiato niente. Typical errors: nessuno non è venuto, niente non funziona, neanche io non lo so. Nessuno and niente as subjects take a singular verb. Rewrite items can move the negative word across the verb and make the learner add or drop non."
+   "focus": "When nessuno, niente, nulla, mai, neanche or né … né comes before the verb, non is left out: nessuno è venuto, niente è cambiato, neanche Luca lo sa. The same content with the negative word after the verb takes non: non è venuto nessuno, non è cambiato niente. Typical errors: nessuno non è venuto, niente non funziona, neanche io non lo so. Nessuno and niente as subjects take a singular verb. Mai before the verb (mai ho visto) is emphatic or literary in a full sentence: never use it as the answer or the model, and never as a wrong sentence either. Rewrite items can move the negative word across the verb and make the learner add or drop non."
   },
   {
    "key": "piu-ancora-gia",
@@ -30,7 +30,7 @@
   {
    "key": "neanche",
    "label": "neanche, nemmeno, neppure: not even, not … either",
-   "focus": "Neanche (also nemmeno, neppure, with the same meaning) is the negative partner of anche: after the verb with non (non ho neanche un euro, non viene neanche Paola), before the verb without non (neanche Paola viene). Typical errors: anche kept in a negative sentence about a person or thing (anche Paola non viene, non ho anche un euro) and non kept after a neanche that comes first (neanche io non lo so). Do not test neanche against nemmeno or neppure, which are interchangeable, and do not use anche + a time word + non (anche oggi non piove) as a wrong sentence: it is correct Italian."
+   "focus": "Neanche (also nemmeno, neppure, with the same meaning) is the negative partner of anche: after the verb with non (non ho neanche un euro, non viene neanche Paola), before the verb without non (neanche Paola viene). Typical errors: anche after non where not even or either is meant (non ho anche un euro, Marco non viene e non viene anche Paola) and non kept after a neanche that comes first (neanche io non lo so). Anche before the verb followed by non (anche Paola non viene, anch'io non lo so) is common and accepted in standard Italian, so never mark it wrong; neanche is simply the more usual choice. Do not test neanche against nemmeno or neppure, which are interchangeable, and do not use anche + a time word + non (anche oggi non piove) as a wrong sentence: it is correct Italian."
   },
   {
    "key": "short-answers",
@@ -99,7 +99,7 @@
   },
   {
    "sub": "double-negation",
-   "rule": "Several negative words can follow one non: mai, più, niente and nessuno combine freely, and the sentence is still a single negation.",
+   "rule": "Several negative words can follow one non: mai, più, niente and nessuno can be combined, and the sentence is still a single negation.",
    "pattern": "non + verb + mai / più + niente / nessuno",
    "examples": [
     {
@@ -229,7 +229,7 @@
   },
   {
    "sub": "neanche",
-   "rule": "In a negative sentence, also, too, either and even are neanche, not anche. After the verb it needs non; before the verb it stands without non. Nemmeno and neppure mean the same.",
+   "rule": "In a negative sentence, either and not even are neanche; after non, anche cannot take that meaning. After the verb it needs non; before the verb it stands without non. Nemmeno and neppure mean the same.",
    "pattern": "non + verb + neanche … | neanche … + verb",
    "examples": [
     {
@@ -273,7 +273,7 @@
      "en": "\"Who phoned?\" \"Nobody.\""
     }
    ],
-   "note": "Non ancora (not yet) and non più (not any more) are the two short answers that do keep non, because there non belongs to ancora and più themselves: È arrivato il pacco? Non ancora."
+   "note": "Non ancora (not yet) and non più (not any more) keep non, because there non belongs to ancora and più themselves: È arrivato il pacco? Non ancora."
   },
   {
    "sub": "ne-ne",
@@ -408,7 +408,7 @@
   "Negative word before the verb: no non. Nessuno è venuto, niente è cambiato, neanche io lo so.",
   "Compound tenses: non ho mai / più / ancora + participle, but non ho + participle + niente / nessuno.",
   "Still → no longer: ancora → non … più. Already → not yet: già → non … ancora.",
-  "Negative sentence: neanche, not anche. Neanch'io after a negative, anch'io after a positive, neanche a me with piacere.",
+  "After non: neanche, not anche. Neanch'io after a negative, anch'io after a positive, neanche a me with piacere.",
   "Neither … nor: non … né … né. Only: non … che = solo."
  ]
 }

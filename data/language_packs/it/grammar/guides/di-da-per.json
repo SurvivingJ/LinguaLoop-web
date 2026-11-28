@@ -20,12 +20,12 @@
   {
    "key": "da-cause-description",
    "label": "tremare dal freddo, la ragazza dai capelli rossi",
-   "focus": "da fused with the article for a bodily state that makes you do something (tremare dal freddo, morire dalla fame, dal sonno, dalla sete, dal caldo, piangere dalla gioia, morire dal ridere), and da fused with the article for the feature that identifies a person or thing (la ragazza dai capelli rossi, l'uomo dagli occhi azzurri, la signora dal cappello verde, la casa dalle finestre verdi). Typical errors: the unfused form (da la fame, da i capelli), bare da (da fame, da capelli rossi), a or dei for the feature (la ragazza ai capelli rossi, la ragazza dei capelli rossi), and a wrong fused form (dai occhi). Never use di or per as a wrong option for the cause (morire di fame, tremare di freddo, tremare per il freddo are all correct), and never use con as a wrong option for the feature (la ragazza con i capelli rossi is equally correct)."
+   "focus": "da fused with the article for a physical or emotional state that makes you do something (tremare dal freddo, morire dalla fame, dal sonno, dalla sete, dal caldo, piangere dalla gioia, morire dal ridere), and da fused with the article for the feature that identifies a person or thing (la ragazza dai capelli rossi, l'uomo dagli occhi azzurri, la signora dal cappello verde, la casa dalle finestre verdi). Typical errors: the unfused form (da la fame, da i capelli), bare da (da fame, da capelli rossi), a or dei for the feature (la ragazza ai capelli rossi, la ragazza dei capelli rossi), and a wrong fused form (dai occhi). Never use di or per as a wrong option for the cause (morire di fame, tremare di freddo, tremare per il freddo are all correct), and never use con as a wrong option for the feature (la ragazza con i capelli rossi is equally correct)."
   },
   {
    "key": "da-infinitive",
    "label": "qualcosa da mangiare, molto da fare",
-   "focus": "da + infinitive after a noun or an indefinite word for something that is there to be done: qualcosa da mangiare, niente da dire, molto da fare, poco da vedere, un libro da leggere, una casa da affittare, i compiti da finire; and avere da + infinitive, c'è da + infinitive for what has to be done (ho da lavorare, c'è molto da fare, non c'è niente da ridere). Typical errors: a, di or nothing for English to (qualcosa a bere, qualcosa di mangiare, niente dire, molto a fare), and da + conjugated verb. Use per as a wrong option only after molto, poco, tanto, troppo (ho molto per fare is wrong); after qualcosa, niente or a noun, per + infinitive can be correct with another meaning (non ho niente per scrivere, nothing to write with), so do not offer it there."
+   "focus": "da + infinitive after a noun or an indefinite word for something that is there to be done: qualcosa da mangiare, niente da dire, molto da fare, poco da vedere, un libro da leggere, una casa da affittare, i compiti da finire; and avere da + infinitive, c'è da + infinitive for what has to be done (ho da fare, c'è molto da fare, non c'è niente da ridere). Typical errors: a, di or nothing for English to (qualcosa a bere, qualcosa di mangiare, niente dire, molto a fare), and da + conjugated verb. Use per as a wrong option only after molto, poco, tanto, troppo (ho molto per fare is wrong); after qualcosa, niente or a noun, per + infinitive can be correct with another meaning (non ho niente per scrivere, nothing to write with), so do not offer it there."
   },
   {
    "key": "qualcosa-di-adjective",
@@ -147,7 +147,7 @@
   },
   {
    "sub": "da-cause-description",
-   "rule": "da fused with the article gives the bodily state that makes you react (dal freddo, dalla fame, dal sonno) and the feature by which you pick someone or something out (dai capelli rossi, dagli occhi azzurri).",
+   "rule": "da fused with the article gives the physical or emotional state that makes you react (dal freddo, dalla fame, dal sonno) and the feature by which you pick someone or something out (dai capelli rossi, dagli occhi azzurri).",
    "pattern": "verb + dal / dalla + state | person or thing + dal / dalla / dai / dagli / dalle + feature",
    "examples": [
     {
@@ -364,12 +364,12 @@
    "why": "Sole is what the glasses are used for, not what they are made of or contain, so the link is da: occhiali da sole, like costume da bagno."
   },
   {
-   "wrong": "Questo romanzo è scritto per una giovane autrice.",
+   "wrong": "Mio figlio è stato morso per un cane.",
    "right": {
-    "tl": "Questo romanzo è scritto da una giovane autrice.",
-    "en": "This novel is written by a young author."
+    "tl": "Mio figlio è stato morso da un cane.",
+    "en": "My son was bitten by a dog."
    },
-   "why": "The person who does the action after a participle takes da. Scritto per would mean written for her."
+   "why": "The one who does the action after a participle or a passive verb takes da. per never gives the doer: English by is da here."
   },
   {
    "wrong": "Sto leggendo un libro da Calvino.",
@@ -421,7 +421,7 @@
   }
  ],
  "cheat": [
-  "Two nouns: main noun first, then the link. Whose, by whom, what is in it, what it is made of, what kind: di.",
+  "Two nouns: main noun first, then the link. Whose, whose work (un film di Fellini), what is in it, what it is made of, what kind: di.",
   "What it is used for: da with no article (occhiali da sole). Una tazza di tè is tea, una tazza da tè is a cup.",
   "By after a participle: da (scritto da). Straight after the noun: di (un libro di Calvino).",
   "Something to do: da + infinitive (qualcosa da bere). Something + adjective: di (qualcosa di bello).",

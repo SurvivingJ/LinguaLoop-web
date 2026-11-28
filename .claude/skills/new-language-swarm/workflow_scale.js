@@ -24,6 +24,9 @@ export const meta = {
 //   drills:    [{slug, first, last, items}]               batch numbers first..last
 //   testPlans: [{tier, tests, perBatch, firstBatch}]      planner per tier -> tests/plan/t<tier>.json
 //   tests:     [{tier, first, last}]                      batches t<tier>-NN of the tier's plan
+//   testReviews: [batch id, ...]                          reviewer + cold solver + fixer on a written batch
+//   senseReviews: [name, ...]                             reviewer on a written write_NNN.out.json
+//   dictReviews: [file, ...]                              reviewer on a written <key>_NN.jsonl
 //   testFixes: [batch id, ...]                            cold solver + fixer on an already reviewed batch
 //   fatseed:   {groups: [[doc, ...], ...]}                docs from fat_seed/worklist.json
 const A = args || {}
@@ -159,6 +162,29 @@ for (const t of W.tests || []) {
       .then(r => (r && r.validator_ok) ? run('tests-fix', 'Tests', 'fix ' + f, 'test-fixer',
         `Repair the questions of ${PACK}/tests/reviewed/${f}.jsonl that the cold solver answered without the passage.`, M.reviewer) : null))
   }
+}
+
+const testTail = (f, first) => first
+  .then(r => (r && r.validator_ok) ? run('tests-cold', 'Tests', 'cold ' + f, 'test-cold-solver',
+    `Cold-solve the reviewed batch ${f}.`, M.reviewer) : null)
+  .then(r => (r && r.validator_ok) ? run('tests-fix', 'Tests', 'fix ' + f, 'test-fixer',
+    `Repair the questions of ${PACK}/tests/reviewed/${f}.jsonl that the cold solver answered without the passage.`, M.reviewer) : null)
+
+for (const f of W.testReviews || []) {
+  jobs.push(() => testTail(f, run('tests-review', 'Tests', 'review ' + f, 'test-reviewer',
+    `Review ${PACK}/tests/batches/${f}.jsonl (blind solve first); write ${PACK}/tests/reviewed/${f}.jsonl and the verdict file.`, M.reviewer)))
+}
+
+for (const name of W.senseReviews || []) {
+  jobs.push(() => run('senses-review', 'Senses', 'review ' + name, 'sense-reviewer',
+    `Review ${PACK}/senses/${name}.out.json; write ${name}.reviewed.json and ${name}.verdict.json beside it.`, M.reviewer))
+}
+
+for (const f of W.dictReviews || []) {
+  const key = f.replace(/_\d+$/, '')
+  jobs.push(() => run('dictionary-review', 'Dictionaries', 'review ' + f, 'dictionary-reviewer',
+    `Review ${PACK}/dictionaries/${f}.jsonl; write ${PACK}/dictionaries/reviewed/${f}.jsonl and its verdict file. ` +
+    `Other reviewed files of this table are being written now: fix what "validate-dict ${lang} ${key} --reviewed" reports for your file only.`, M.reviewer))
 }
 
 for (const f of W.testFixes || []) {

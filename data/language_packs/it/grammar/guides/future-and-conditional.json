@@ -5,7 +5,7 @@
   {
    "key": "regular-stems",
    "label": "stem and spelling: parlerò, prenderò, pagherò, comincerò",
-   "focus": "Both tenses add their endings to the infinitive without its final -e, and -are verbs change the a to e: parlare gives parler- (parlerò, parlerei), like prendere prender- and dormire dormir-, finire finir- (no -isc-). Spelling keeps the sound of the infinitive: verbs in -care and -gare add h (cercherò, giocherei, pagherò, spiegheremo); verbs in -ciare, -giare and -sciare lose the i (comincerò, mangerei, viaggeremo, lascerò). Typical errors: the a kept (parlarò, parlarei, aspettarà, comprarebbe), h missing (pagerò, cercerò, giocerei), i kept (comincierò, mangierei, lascierò), -isc- carried in (finiscerò). Warning for authors: other verbs in -iare keep their i (studierò, cambierò, invierò, scierò), so do not present the i-drop as a rule for every verb in -iare. Dare, stare and fare keep a (darò, starò, farò): they belong to irregular-stems."
+   "focus": "Both tenses add their endings to the infinitive without its final -e, and -are verbs change the a to e: parlare gives parler- (parlerò, parlerei), like prendere prender- and dormire dormir-, finire finir- (no -isc-). Spelling keeps the sound of the infinitive: verbs in -care and -gare add h (cercherò, giocherei, pagherò, spiegheremo); verbs in -ciare, -giare and -sciare lose the i (comincerò, mangerei, viaggeremo, lascerò), except sciare, whose i is stressed (scio): scierò. Typical errors: the a kept (parlarò, parlarei, aspettarà, comprarebbe), h missing (pagerò, cercerò, giocerei), i kept (comincierò, mangierei, lascierò), -isc- carried in (finiscerò). Warning for authors: other verbs in -iare keep their i (studierò, cambierò, invierò, and sciare: scierò), so do not present the i-drop as a rule for every verb in -iare. Dare, stare and fare keep a (darò, starò, farò): they belong to irregular-stems."
   },
   {
    "key": "irregular-stems",
@@ -20,7 +20,7 @@
   {
    "key": "plans",
    "label": "plans: domani vado or domani andrò",
-   "focus": "For a plan or an arrangement with a future time word, Italian uses the presente or the futuro, and both are correct: Domani vado dal dentista or Domani andrò dal dentista. The futuro is the normal choice for predictions, promises and things far off or uncertain (Un giorno sarò ricco, Vedrai che andrà tutto bene). English going to has no word-for-word match. Typical errors: andare a + infinitive or stare + gerund used as a future (Domani vado a piovere, L'anno prossimo sto andando a studiare a Roma), and the conditional used for a plain future (Domani andrei al mare, meant as I will go). Warning for authors: never set presente against futuro as right and wrong, and keep the presente out of the options of a cloze whose answer is the futuro. Vado a comprare il pane with real movement is correct Italian, and sto per + infinitive (about to) is correct too: a wrong judge sentence needs a verb that cannot be a movement, such as piovere, essere or avere."
+   "focus": "For a plan or an arrangement with a future time word, Italian uses the presente or the futuro, and both are correct: Domani vado dal dentista or Domani andrò dal dentista. The futuro is the normal choice for predictions, promises and things far off or uncertain (Un giorno sarò ricco, Vedrai che andrà tutto bene). English going to has no word-for-word match. Typical errors: andare a + infinitive or stare + gerund used as a future (Domani va a piovere, L'anno prossimo sto andando a studiare a Roma), and the conditional used for a plain future (Domani andrei al mare, meant as I will go). Warning for authors: never set presente against futuro as right and wrong, and keep the presente out of the options of a cloze whose answer is the futuro. Vado a comprare il pane with real movement is correct Italian, and sto per + infinitive (about to) is correct too: a wrong judge sentence needs a verb that cannot be a movement, such as piovere, essere or avere."
   },
   {
    "key": "after-quando-se",
@@ -80,7 +80,7 @@
   },
   {
    "sub": "regular-stems",
-   "rule": "Keep the sound of the infinitive in writing. Verbs in -care and -gare add h before the e: cercherò, pagherò. Verbs in -ciare, -giare and -sciare drop their i: comincerò, mangerei, lascerò.",
+   "rule": "Keep the sound of the infinitive in writing. Verbs in -care and -gare add h before the e: cercherò, pagherò. Verbs in -ciare, -giare and -sciare drop their i: comincerò, mangerei, lascerò (but sciare: scierò).",
    "pattern": "-care → -cher-: cercherò, giocherò | -gare → -gher-: pagherò, spiegherò | -ciare → -cer-: comincerò, bacerò | -giare → -ger-: mangerò, viaggerò | -sciare → -scer-: lascerò",
    "examples": [
     {
@@ -220,7 +220,7 @@
      "en": "When I grow up, I will be a doctor."
     }
    ],
-   "note": "In everyday speech the presente is also heard in these clauses (Quando arrivo, ti chiamo). What Italian does not use here is the conditional: quando arriverei is wrong."
+   "note": "The presente is also correct and very common in these clauses (Quando arrivo, ti chiamo). What Italian does not use here is the conditional: quando arriverei is wrong."
   },
   {
    "sub": "conjecture",
@@ -426,7 +426,7 @@
   "Spelling: pagherò, cercherò with h; comincerò, mangerei without i.",
   "Short stems: andr-, avr-, potr-, dovr-, sapr-, vedr-, vivr-, sar-; double r in verr-, vorr-, rimarr-, berr-, terr-; darò, starò, farò.",
   "Futuro -ò, -ai, -à, -emo, -ete, -anno; condizionale -ei, -esti, -ebbe, -emmo, -este, -ebbero. One m: we will; double m: we would.",
-  "Quando, appena, se + futuro when the main verb is futuro: quando arriverò, ti chiamerò.",
+  "Quando, appena, se + futuro when the main verb is futuro (presente also fine): quando arriverò, ti chiamerò.",
   "Futuro for a guess about now: sarà a casa, avrà trent'anni.",
   "Would, could, should: vorrei, potresti, dovresti. He said he would come: ha detto che sarebbe venuto."
  ]

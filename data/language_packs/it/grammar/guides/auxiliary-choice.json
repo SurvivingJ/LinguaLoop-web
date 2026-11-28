@@ -1,6 +1,6 @@
 {
  "topic": "auxiliary-choice",
- "summary": "Every compound tense needs avere or essere before the participle. Avere is the default: any verb with a direct object, and most activity verbs. Essere goes with verbs where the subject itself goes somewhere, stays or changes, with every reflexive, and with the piacere family. The idea that makes it click: ask whether the subject does something to an object (avere) or is itself what moves or changes (essere).",
+ "summary": "Every compound tense needs avere or essere before the participle. Avere is the default: any verb with a direct object, and most activity verbs. Essere goes mainly with verbs where the subject itself goes somewhere, stays or changes, with every reflexive, and with the piacere family. The idea that makes it click: ask whether the subject does something to an object (avere) or is itself what moves or changes (essere).",
  "subs": [
   {
    "key": "avere-with-object",
@@ -20,7 +20,7 @@
   {
    "key": "essere-state-change",
    "label": "è nato, è diventata, sono rimasto, sono stato",
-   "focus": "Verbs of staying and of changing state take essere: nascere, morire, diventare, rimanere, restare, stare, and essere itself (sono stato, sei stata: the participle stato serves both essere and stare). Typical errors: ho stato a Roma, ha nato, ha diventato, abbiamo rimasto, ha morto. Do not use crescere, which also has a transitive use with avere."
+   "focus": "These verbs of staying and of changing state take essere: nascere, morire, diventare, rimanere, restare, stare, and essere itself (sono stato, sei stata: the participle stato serves both essere and stare). Typical errors: ho stato a Roma, ha nato, ha diventato, abbiamo rimasto, ha morto. Do not use crescere, invecchiare or guarire, which also take avere, and do not present abitare or vivere as staying verbs: ho abitato a Roma takes avere."
   },
   {
    "key": "reflexive",
@@ -30,7 +30,7 @@
   {
    "key": "piacere-type",
    "label": "mi è piaciuto, è successo, è costato",
-   "focus": "Verbs where the thing is the subject and the person, if any, is an indirect object take essere: piacere, dispiacere, succedere, capitare, costare, bastare, sembrare. The participle agrees with the thing: mi è piaciuta la cena, quanto sono costati i biglietti. Typical errors: mi ha piaciuto, ho piaciuto il film, che cosa ha successo, ha costato troppo, mi ha sembrato. Do not use mancare or servire here, which also have transitive uses with avere."
+   "focus": "Verbs where the thing is the subject and the person, if any, is an indirect object take essere: piacere, dispiacere, succedere, capitare, costare, bastare, sembrare. The participle agrees with the thing: mi è piaciuta la cena, quanto sono costati i biglietti. Typical errors: mi ha piaciuto, ho piaciuto il film, ha costato troppo, mi ha sembrato. Never use ha successo as a wrong form: avere successo (to be successful) is correct Italian. Do not use mancare or servire here, which also have transitive uses with avere."
   },
   {
    "key": "both-auxiliaries",
@@ -123,7 +123,7 @@
   },
   {
    "sub": "essere-state-change",
-   "rule": "Verbs of staying and of becoming take essere: nascere, morire, diventare, rimanere, restare, stare. Essere itself takes essere too, and borrows the participle stato from stare.",
+   "rule": "Nascere, morire, diventare and the staying verbs rimanere, restare and stare take essere. Essere itself takes essere too, and borrows the participle stato from stare.",
    "pattern": "essere + nato / morto / diventato / rimasto / restato / stato",
    "examples": [
     {
@@ -284,7 +284,7 @@
      "en": "Marco could not come to the party."
     }
    ],
-   "note": "With an essere verb, avere is also common and accepted (ho dovuto andare, non ho potuto venire), so it is not an error. The real mistake is the other direction: sono dovuto lavorare."
+   "note": "With an essere verb, avere is also common and accepted (ho dovuto andare, non ho potuto venire), so it is not an error. The real mistake is the other direction: sono dovuto lavorare. When the infinitive is essere itself, avere is used: ho dovuto essere paziente."
   },
   {
    "sub": "modals",
@@ -323,8 +323,8 @@
      "en": "I had already eaten when you called me."
     },
     {
-     "tl": "Ti chiamo quando sarò arrivata a casa.",
-     "en": "I will call you when I have got home."
+     "tl": "Ti chiamerò appena sarò arrivata a casa.",
+     "en": "I will call you as soon as I have got home."
     },
     {
      "tl": "Appena avrò finito il lavoro, usciremo insieme.",
@@ -367,12 +367,12 @@
    "why": "Piacere takes essere: the concert is the subject and mi is an indirect object, so there is no direct object for avere."
   },
   {
-   "wrong": "Che cosa ha successo ieri sera?",
+   "wrong": "Il biglietto del treno mi ha costato quaranta euro.",
    "right": {
-    "tl": "Che cosa è successo ieri sera?",
-    "en": "What happened last night?"
+    "tl": "Il biglietto del treno mi è costato quaranta euro.",
+    "en": "The train ticket cost me forty euros."
    },
-   "why": "Succedere takes essere, like piacere, costare and sembrare."
+   "why": "Costare takes essere, like piacere, succedere and sembrare: the ticket is the subject and mi is an indirect object."
   },
   {
    "wrong": "Il film ha finito alle undici.",
@@ -418,7 +418,7 @@
  "cheat": [
   "Direct object, said or understood: avere. Ho mangiato, ho visto, ho capito.",
   "Activity, even with no object: avere. Ho camminato, ho dormito, ho viaggiato, ho nuotato, ho ballato.",
-  "Going, coming, staying, becoming: essere. Sono andato, è arrivata, siamo rimasti, è nato, sono stato.",
+  "Going and coming, rimanere, restare, stare, nascere, morire, diventare: essere. Sono andato, è arrivata, siamo rimasti, è nato, sono stato.",
   "mi, ti, si, ci, vi before the auxiliary: essere. Mi sono alzato, ci siamo visti.",
   "piacere, succedere, costare, bastare, sembrare: essere. Mi è piaciuto, è successo.",
   "Someone finishes, starts, changes or spends something: avere. The thing itself ends, starts, changes or goes by: essere.",

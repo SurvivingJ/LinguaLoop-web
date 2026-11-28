@@ -15,7 +15,7 @@
   {
    "key": "ti-la-le",
    "label": "object pronouns: ti against La and Le",
-   "focus": "Tu has one object pronoun, ti, for direct and indirect objects (ti ringrazio, ti telefono). Lei has two: La for a direct object, used for a man as well as for a woman (La ringrazio, signor Rossi; La chiamo domani; La aspetto qui; La aiuto io; La accompagno), and Le for an indirect object (Le telefono domani, Le scrivo, Le mando una mail, Le dico la verità, Le piace?, Le dispiace aspettare?, Le serve aiuto?). After a preposition the forms are te and Lei (per te / per Lei, con te / con Lei, e tu? / e Lei?). Attached to an infinitive they are written as one word: posso aiutarti / posso aiutarLa, arrivederLa. Typical errors: ti in a Lei sentence, lo for a man addressed politely (lo ringrazio, signor Rossi, meaning you), gli for a man where Le is needed, and La and Le exchanged. Use only verbs whose construction is beyond doubt: ringraziare, chiamare, aiutare, aspettare, accompagnare, salutare, disturbare for La; telefonare, scrivere, dire, mandare, piacere, dispiacere, servire for Le. Avoid verbs that take either pronoun with a different meaning, such as pagare. Never offer arrivederci as wrong in a Lei sentence: it is correct in both registers, and arrivederLa is only the more formal choice. Do not put La before a compound tense (L'ho vista ieri, dottore): usage of the participle ending varies there, so it must not be what an item decides. Write La in full before a vowel (La aspetto). Pairs such as te lo / Glielo belong to combined-pronouns."
+   "focus": "Tu has one object pronoun, ti, for direct and indirect objects (ti ringrazio, ti telefono). Lei has two: La for a direct object, used for a man as well as for a woman (La ringrazio, signor Rossi; La chiamo domani; La aspetto qui; La aiuto io; La accompagno), and Le for an indirect object (Le telefono domani, Le scrivo, Le mando una mail, Le dico la verità, Le piace?, Le dispiace aspettare?, Le serve aiuto?). After a preposition the forms are te and Lei (per te / per Lei, con te / con Lei, a te / a Lei). Attached to an infinitive they are written as one word: posso aiutarti / posso aiutarLa, arrivederLa. Typical errors: ti in a Lei sentence, lo for a man addressed politely (lo ringrazio, signor Rossi, meaning you; an old bureaucratic usage, so offer it as a distractor only, never as the single error of a judge item), gli for a man where Le is needed, and La and Le exchanged. Use only verbs whose construction is beyond doubt: ringraziare, chiamare, aiutare, aspettare, accompagnare, salutare, disturbare for La; telefonare, scrivere, dire, mandare, piacere, dispiacere, servire for Le. Avoid verbs that take either pronoun with a different meaning, such as pagare. Never offer arrivederci as wrong in a Lei sentence: it is correct in both registers, and arrivederLa is only the more formal choice. Do not put La before a compound tense (L'ho vista ieri, dottore): usage of the participle ending varies there, so it must not be what an item decides. Write La in full before a vowel (La aspetto); the elided L'aspetto is also correct and must never be what an item decides. Pairs such as te lo / Glielo belong to combined-pronouns."
   },
   {
    "key": "tuo-suo",
@@ -30,7 +30,7 @@
   {
    "key": "greetings-titles",
    "label": "greetings and titles that go with each",
-   "focus": "Ciao belongs to tu, both for hello and for goodbye; with Lei the greetings are buongiorno, buonasera, arrivederci and the more formal arrivederLa. The clash runs one way only: ciao with a Lei form or a polite title is wrong (Ciao, signora, come sta?), but buongiorno, buonasera and arrivederci are also normal with tu (Buongiorno, Marco, come stai?), and salve is neutral, so never mark those as wrong in a tu sentence. Thanks and apologies follow the imperative: scusa / scusi, senti / senta. Titles go with Lei as a rule: signora, signore, signor + surname, dottore, dottoressa, professore, professoressa, avvocato, ingegnere. Before a surname signore, dottore, professore and ingegnere lose the final e (signor Rossi, dottor Bianchi, professor Conti), and a title used to address someone has no article (Buongiorno, signora Ferri, not la signora Ferri). Typical errors: ciao to a stranger or with a title, a polite greeting followed by a tu verb, signore Rossi, and the article before the title in address. Signore alone as a vocative is correct (Scusi, signore). Mostly use the title as the cue that fixes the register for another form; a few items may test ciao against buongiorno or signor against signore directly."
+   "focus": "Ciao belongs to tu, both for hello and for goodbye; with Lei the greetings are buongiorno, buonasera, arrivederci and the more formal arrivederLa. The clash runs one way only: ciao with a Lei form or a polite title is wrong (Ciao, signora, come sta?), but buongiorno, buonasera and arrivederci are also normal with tu (Buongiorno, Marco, come stai?), and salve is neutral, so never mark those as wrong in a tu sentence. Apologies and attention-getters follow the imperative (scusa / scusi, senti / senta); grazie and prego are the same in both registers. Titles go with Lei as a rule: signora, signore, signor + surname, dottore, dottoressa, professore, professoressa, avvocato, ingegnere. Before a surname signore, dottore, professore and ingegnere lose the final e (signor Rossi, dottor Bianchi, professor Conti), and a title used to address someone has no article (Buongiorno, signora Ferri, not la signora Ferri). Typical errors: ciao to a stranger or with a title, a polite greeting followed by a tu verb, signore Rossi, and the article before the title in address. Signore alone as a vocative is correct (Scusi, signore). Mostly use the title as the cue that fixes the register for another form; a few items may test ciao against buongiorno or signor against signore directly."
   },
   {
    "key": "agreement",
@@ -147,8 +147,8 @@
   },
   {
    "sub": "imperative",
-   "rule": "For the Lei imperative swap the vowel of the tu form: verbs in -are take -i (scusi, guardi, aspetti), verbs in -ere and -ire take -a (prenda, senta, apra).",
-   "pattern": "scusa → scusi | aspetta → aspetti | prendi → prenda | senti → senta | vieni → venga",
+   "rule": "For the Lei imperative of regular verbs swap the final vowel of the tu form: verbs in -are take -i (scusi, guardi, aspetti), verbs in -ere and -ire take -a (prenda, senta, apra).",
+   "pattern": "scusa → scusi | aspetta → aspetti | prendi → prenda | senti → senta | irregular: vieni → venga",
    "examples": [
     {
      "tl": "Scusa, Giulia, sai che ore sono?",
@@ -393,7 +393,7 @@
   "Lei = she form of the verb: può, ha, è, sta. Never Lei + puoi.",
   "You as object: ti → La (direct: La ringrazio) or Le (a + person: Le telefono).",
   "Your: tuo → Suo, agreeing with the thing: la Sua chiave, il Suo nome.",
-  "Imperative: swap the vowel, pronoun in front. Scusa → scusi, dimmi → mi dica.",
+  "Imperative: swap the final vowel (regular verbs), pronoun in front. Scusa → scusi, dimmi → mi dica.",
   "Ciao only with tu. Two or more people: always voi.",
   "One slip spoils it: after scusi, every verb, pronoun and your stays Lei."
  ]

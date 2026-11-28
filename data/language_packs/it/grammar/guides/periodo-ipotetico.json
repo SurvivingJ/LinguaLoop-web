@@ -1,16 +1,16 @@
 {
  "topic": "periodo-ipotetico",
- "summary": "An if sentence has two halves, the se half and the result half, and each of the three patterns fixes a form for each half: real (se piove, resto), imagined now (se avessi tempo, verrei), imagined past (se avessi studiato, avrei superato). The idea that makes it click: English would never goes in the se half. In a condition, se takes the congiuntivo and the other half takes the condizionale.",
+ "summary": "An if sentence has two halves, the se half and the result half, and each of the three patterns fixes a form for each half: real (se piove, resto), imagined now (se avessi tempo, verrei), imagined past (se avessi studiato, avrei superato). The idea that makes it click: English would never goes in the se half. Imagined: se + congiuntivo, result in the condizionale.",
  "subs": [
   {
    "key": "real-condition",
    "label": "real: se piove, resto a casa",
-   "focus": "A condition the speaker treats as a real possibility takes the indicativo after se: mainly the presente (Se piove, resto a casa) or, for the future, the futuro in both halves (Se verrai, ti divertirai). The result half can be presente, futuro or an imperative (Se hai fame, mangia qualcosa). Typical errors: the congiuntivo presente after se (Se piova, Se tu abbia tempo, Se sia possibile), the condizionale after se (Se pioverebbe, resto a casa), and the congiuntivo imperfetto used for a plain real condition whose result half is a presente, futuro or imperative (Se avessi fame, mangia qualcosa). Warning for authors: se + presente with a futuro result (Se piove, resterò a casa) is also correct, and so is se + passato prossimo (Se hai finito, puoi uscire), so never set presente against futuro as right and wrong; the wrong options are a congiuntivo or a condizionale. The result half must show clearly that the condition is real, because Se piove and Se piovesse are both possible on their own."
+   "focus": "A condition the speaker treats as a real possibility takes the indicativo after se: mainly the presente (Se piove, resto a casa) or, for the future, the futuro in both halves (Se verrai, ti divertirai). The result half can be presente, futuro or an imperative (Se hai fame, mangia qualcosa). Typical errors: the congiuntivo presente after se (Se piova, Se tu abbia tempo, Se sia possibile), the condizionale after se (Se pioverebbe, resto a casa), and the congiuntivo imperfetto with a presente or futuro result (Se piovesse, resto a casa; Se avessi tempo, verrò). Warning for authors: se + presente with a futuro result (Se piove, resterò a casa) is also correct, and so is se + passato prossimo (Se hai finito, puoi uscire), so never set presente against futuro as right and wrong; the wrong options are a congiuntivo presente or a condizionale. Se + congiuntivo imperfetto with an imperative result is also correct for an unlikely case (Se avessi bisogno, chiamami), so never mark it wrong. The result half must show clearly that the condition is real, because Se piove and Se piovesse are both possible on their own."
   },
   {
    "key": "unreal-present",
    "label": "imagined now: se avessi tempo, verrei",
-   "focus": "A condition that is not true now, or that the speaker sees as unlikely, takes se + congiuntivo imperfetto, with the condizionale presente in the result half: Se avessi tempo, verrei; Se fossi in te, non lo farei; Se vincessi la lotteria, comprerei una casa. Typical errors: the indicativo presente or imperfetto after se with a condizionale result (Se ho tempo, verrei; Se sono in te), the futuro in the result half where would is meant (Se avessi tempo, verrò), and the two forms swapped between the halves (Se verrei, avessi tempo). Warning for authors: the result half must contain a condizionale presente so that the congiuntivo imperfetto is the only standard answer; the order of the halves is free (Verrei, se avessi tempo). Se fossi in te and al posto tuo are fixed frames for advice and good level two items."
+   "focus": "A condition that is not true now, or that the speaker sees as unlikely, takes se + congiuntivo imperfetto, with the condizionale presente in the result half: Se avessi tempo, verrei; Se fossi in te, non lo farei; Se vincessi la lotteria, comprerei una casa. Typical errors: the indicativo presente or imperfetto after se with a condizionale result (Se ho tempo, verrei; Se sono in te), the futuro in the result half where would is meant (Se avessi tempo, verrò), and the two forms swapped between the halves (Se verrei, avessi tempo). Warning for authors: the result half must contain a condizionale presente and the se half must be clearly about now (ora, oggi, adesso, a present state), because a congiuntivo trapassato is also right before a condizionale presente in the mixed type (Se avessi studiato, saprei la risposta); the order of the halves is free (Verrei, se avessi tempo). Se fossi in te and al posto tuo are fixed frames for advice and good level two items."
   },
   {
    "key": "unreal-past",
@@ -35,7 +35,7 @@
   {
    "key": "magari-come-se",
    "label": "magari fosse vero, come se fosse",
-   "focus": "Two frames that take the congiuntivo imperfetto without a result half. Magari + congiuntivo imperfetto is a wish that is not true now (Magari fosse vero! Magari avessi più tempo!). Come se + congiuntivo imperfetto means as if, whatever the tense of the main verb (Parla come se sapesse tutto; Mi guardava come se fossi matto). Typical errors: the indicativo or the congiuntivo presente after come se (come se sa tutto, come se sia il capo), the condizionale after magari or come se (Magari sarebbe vero, come se saprebbe tutto). Warning for authors: magari alone also means maybe and then takes the indicativo (Magari viene domani), so a magari item must be an exclamation of wish with an English cue such as if only. For something earlier, both frames take the trapassato (Magari l'avessi saputo; come se avesse visto un fantasma): use this at level three only."
+   "focus": "Two frames that take the congiuntivo imperfetto without a result half. Magari + congiuntivo imperfetto is a wish that is not true now (Magari fosse vero! Magari avessi più tempo!). Come se + congiuntivo imperfetto means as if, whatever the tense of the main verb (Parla come se sapesse tutto; Mi guardava come se fossi matto). Typical errors: the indicativo or the congiuntivo presente after come se (come se sa tutto, come se sia il capo), the condizionale after come se (come se saprebbe tutto) and after magari meaning if only. Warning for authors: magari alone also means maybe and then takes the indicativo or the condizionale (Magari viene domani; Magari sarebbe meglio aspettare), so a magari item must be an exclamation of wish with an English cue such as if only, and never a judge item whose wrong sentence is magari + condizionale, which natives read as a correct maybe sentence. For something earlier, both frames take the trapassato (Magari l'avessi saputo; come se avesse visto un fantasma): use this at level three only."
   },
   {
    "key": "se-whether",
@@ -66,7 +66,7 @@
   },
   {
    "sub": "real-condition",
-   "rule": "The result of a real condition can be an order or a piece of advice in the imperative; the se half stays in the indicativo.",
+   "rule": "The result of a real condition can be an order or a piece of advice in the imperative; the se half is then normally in the indicativo.",
    "pattern": "se + presente, imperativo",
    "examples": [
     {
@@ -81,7 +81,8 @@
      "tl": "Se non stai bene, resta a letto.",
      "en": "If you do not feel well, stay in bed."
     }
-   ]
+   ],
+   "note": "For a case the speaker thinks unlikely, se + congiuntivo imperfetto with an imperative is also correct: Se avessi bisogno, chiamami."
   },
   {
    "sub": "unreal-present",
@@ -319,12 +320,12 @@
    "why": "Come se takes the congiuntivo imperfetto even when the main verb is in the presente: come se sapesse, come se fosse."
   },
   {
-   "wrong": "Magari sarebbe vero!",
+   "wrong": "Mi guarda come se sarei matto.",
    "right": {
-    "tl": "Magari fosse vero!",
-    "en": "If only it were true!"
+    "tl": "Mi guarda come se fossi matto.",
+    "en": "He looks at me as if I were crazy."
    },
-   "why": "Magari as if only works like the se half of an imagined condition: it takes the congiuntivo imperfetto, not the condizionale."
+   "why": "Come se works like the se half of an imagined condition: it takes the congiuntivo imperfetto fossi, never the condizionale."
   },
   {
    "wrong": "Se fossi partita prima, avresti arrivato in tempo.",
