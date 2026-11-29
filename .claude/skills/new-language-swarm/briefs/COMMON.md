@@ -22,3 +22,7 @@ root. Your brief names the files you own.
 - **Report honestly.** Your final message is data for the orchestrator: what
   you wrote (paths, counts), the validator's last line, and every doubt you
   could not resolve. Do not describe work you did not do.
+- **Helper scripts go in a folder of your own.** If you write a script to edit
+  or inspect files, put it in a directory named after your batch (for example
+  `<scratchpad>/t2-04-review/`), never directly in a shared scratchpad or
+  `/tmp`: other agents run at the same time and use the same file names.
