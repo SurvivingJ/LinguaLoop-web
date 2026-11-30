@@ -62,7 +62,7 @@ def test_failed_sittings_2_4_retire():
 def test_disputed_and_skipped():
     assert _after("disputed")["queue_status"] == "disputed"
     skipped = _after("skipped")
-    assert skipped["queue_status"] == "due" and skipped["due_on"] == "2026-11-15"
+    assert skipped["queue_status"] == "retired" and "due_on" not in skipped   # never served again
     assert skipped["failed_sittings"] == 0
 
 
