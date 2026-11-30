@@ -310,7 +310,18 @@ class TestStart:
         assert resp["repair"]["clean"] is True and resp["repair"]["status"] == "finished"
         assert resp["repair"]["steps"] == [] and "redacted" not in resp
 
+    def test_band_one_opens_the_pass_by_default(self, scenario):
+        rows = error_rows()
+        c = contract_for(rows)
+        c["scores"]["accuracy"] = 1
+        scenario.store.errors[9001] = rows
+        sub = scenario.store.submissions[9001]
+        resp = hooks.after_grade(None, user_id=USER, submission_row=sub, passage=scenario.store.passages[9],
+                                 contract=c, reproduction=REPRO)
+        assert resp["repair"]["status"] == "open" and resp["repair"]["steps"]
+
     def test_bypass_band_one(self, scenario, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
         rows = error_rows()
         c = contract_for(rows)
         c["scores"]["accuracy"] = 1
@@ -749,8 +760,10 @@ class TestDailyPractice:
         service.open_item(None, USER, iid, daily)
         service.skip(None, USER, iid, daily)
         item = scenario.store.items[iid]
-        assert item["queue_status"] == "due" and item["due_on"] == "2026-11-16"
+        # 2026-11-30: a sentence skipped in daily practice is not served again
+        assert item["queue_status"] == "retired" and item.get("due_on") in (None, "2026-11-15")
         assert item["failed_sittings"] == 0
+        assert iid not in [s["item_id"] for s in service.practice_due(None, USER, 2)["items"]]
         with pytest.raises(service.RepairError) as e:
             service.skip(None, USER, iid, body())
         assert e.value.status == 400

@@ -16,7 +16,12 @@ ANSWER_OUTCOMES = ("answer_shown", "shown_directly")
 
 
 def queued_on_close(step_kind: str, outcome: Optional[str], max_hint_level: Optional[int]) -> bool:
-    """Tech 7.1: does a repair-pass item go to daily practice?"""
+    """Tech 7.1: does a repair-pass item go to daily practice?
+
+    ``skipped`` here is a sentence the pass closed without the learner reaching
+    it (closed early or stale session): still an unresolved sentence, so it is
+    queued. A sentence the learner skips in daily practice is a different case
+    (``after_sitting``): it is not served again."""
     if step_kind == "unsure" or outcome is None:
         return False
     if outcome in ("answer_shown", "shown_directly", "skipped"):
@@ -72,7 +77,10 @@ def after_sitting(*, outcome: str, sitting_max_hint: int, sitting: int, failed_s
         out["queue_status"] = "disputed"
         return out
     else:
-        out.update(queue_status="due", due_on=(local_today + timedelta(days=1)).isoformat())
+        # skipped: not served again (2026-11-30, owner decision; it used to come
+        # back tomorrow without counting as failed).
+        out["queue_status"] = "retired"
+        return out
     if sitting >= settings.DT_REPAIR_MAX_SITTINGS:
         out["queue_status"] = "retired"
         out.pop("due_on", None)

@@ -3,7 +3,7 @@ title: Dual Translation — Technical Specification (Feature 1: Grading)
 type: feature-tech
 status: in-progress
 prose_page: ./dual-translation.md
-last_updated: 2026-11-23
+last_updated: 2026-11-30
 open_questions:
   - "OPEN: a losing duplicate submit still overwrites dt_submission.reproduction (and idempotency_key) before its grade insert fails; proposed fix [[decisions/ADR-061-one-transactional-write-per-dt-submission]]. Owner decision."
   - "OPEN (owner): production grades with two free models that failed the gold-set check ([[evaluations/dt-free-grader-goldset-2026-11-23]]). Revert the defaults to the validated pair? See the status note in [[decisions/ADR-044-dt-single-call-generative-grader]]."
@@ -298,17 +298,25 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
   never a sentence of a window already served; stale sentence rows and missing indices break
   windows (see `choose_produce_window`).
 - **Selection order (`_choose_next`; sentence windows only since 2026-11-17 — a `dt_passage` row
-  with no sentence range is never served, resumed or re-served, see `_first_servable`):**
+  with no sentence range is never served, resumed or re-served, see `_first_servable`; retries added and
+  skipped passages dropped 2026-11-30, [[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]]):**
   0. the passage the learner was last shown and neither translated nor skipped (`resumed`) — not
      with `reserve=1`;
+  0b. a **retry** (`retry: true` and `repeat_of` in the answer; not with `reserve=1`): a passage graded
+     with a latest band at or below `DT_RETRY_BAND_MAX` (3), at least `DT_RETRY_AFTER_HOURS` (20) after that
+     grade, with fewer than `DT_RETRY_MAX_GRADES` (3) graded tries (counted by two small reads, only when a
+     retry is due; a failed read serves something new), no skipped open submission, oldest grade first
+     (`_retry_hit`). `DT_RETRY_WRONG=false` turns it off. A retry is a repeat at submit (errors stay out of
+     the profile, repair queue and word evidence);
   1. a new sentence window (2–4 sentences, `select_window_for_primed` with no primed words) from an
      attempted test;
   2. a new window from a test **not attempted yet**, nearest the learner's level first, the
      `get_recommended_tests` rule: minimum over test types of |test ELO − learner ELO|, 1200 when
      the learner is unrated;
-  3. a passage served before but never graded (skipped), least recently served first (only while
-     every sentence of the window still has a usable reference);
-  4. only with `reserve=1`: a graded passage, least recently graded first.
+  3. only with `reserve=1`: a graded passage, least recently graded first.
+
+  A passage the learner **skipped is never served again** (the old step "served before but never graded"
+  was removed 2026-11-30; its window also stays out of new windows).
 
   Within a group the order is a stable hash of (user, item, number of passages served so far).
 - **Returns:** `{type:'passage', source:'sentence_refs', passage_id, submission_id, l1_text,

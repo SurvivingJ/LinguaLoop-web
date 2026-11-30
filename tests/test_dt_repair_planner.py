@@ -103,19 +103,52 @@ class TestEligibility:
         assert not planner.plan(SC, [], model, 4)["eligible"]
 
 
+FIVE_GOLD = "A b. C d. E f. G h. I j."
+FIVE_REPRO = "A x. C y. E z. G w. I v."
+
+
+def _five_errors():
+    return [err(i + 1, i, ch, text=FIVE_REPRO) for i, ch in enumerate("xyzwv")]
+
+
+class TestNoBypassByDefault:
+    """2026-11-30: the repair pass is never skipped unless bypass is switched on."""
+
+    def test_band_of_one_still_opens_the_pass(self, model):
+        grade = {**SC, "scores": {"accuracy": 1, "fidelity": 3}}
+        r = planner.plan(grade, [err(1, 0, "sick")], model, 4)
+        assert r["status"] == "open"
+        assert [s["step_kind"] for s in r["steps"]] == ["repair"]
+        assert r["direct_items"] == []
+
+    def test_five_flagged_sentences_still_open_the_pass_with_at_most_max_targets_repairs(self):
+        m = sentences.sentence_model(FIVE_GOLD, FIVE_REPRO)
+        r = planner.plan(SC, _five_errors(), m, 4)
+        assert r["status"] == "open" and r["n_flagged"] == 5
+        kinds = [s["step_kind"] for s in r["steps"]]
+        assert kinds.count("repair") == settings.DT_REPAIR_MAX_TARGETS
+        assert kinds.count("direct") == 5 - settings.DT_REPAIR_MAX_TARGETS
+
+    def test_defaults(self):
+        assert settings.DT_REPAIR_BYPASS_FLAGGED == 0
+        assert settings.DT_REPAIR_BYPASS_ON_BAND_ONE is False
+
+
 class TestBypass:
-    def test_band_of_one(self, model):
+    """The old rules, still available by configuration."""
+
+    def test_band_of_one(self, model, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
         grade = {**SC, "scores": {"accuracy": 1, "fidelity": 3}}
         r = planner.plan(grade, [err(1, 0, "sick")], model, 4)
         assert r["status"] == "bypassed" and r["steps"] == []
         assert [d["step_kind"] for d in r["direct_items"]] == ["direct"]
         assert r["direct_items"][0]["step_order"] is None
 
-    def test_five_flagged(self):
-        gold = "A b. C d. E f. G h. I j."
-        repro = "A x. C y. E z. G w. I v."
-        m = sentences.sentence_model(gold, repro)
-        errs = [err(i + 1, i, ch, text=repro) for i, ch in enumerate("xyzwv")]
+    def test_five_flagged(self, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_FLAGGED", 5)
+        m = sentences.sentence_model(FIVE_GOLD, FIVE_REPRO)
+        errs = _five_errors()
         assert planner.plan(SC, errs, m, 4)["status"] == "bypassed"
         assert planner.plan(SC, errs[:4], m, 4)["status"] == "open"
 

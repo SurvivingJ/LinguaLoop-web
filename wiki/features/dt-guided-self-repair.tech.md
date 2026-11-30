@@ -3,7 +3,7 @@ title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-11-23
+last_updated: 2026-11-30
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -91,7 +91,8 @@ monkeypatch the module attributes.
 |---|---|---|
 | `DT_GUIDED_REPAIR` | `true` | Feature flag. Off → no session is created, submit returns the full contract exactly as today, all `/repair/*` endpoints return 503 `REPAIR_DISABLED`, and the daily block is never added. Default ON because the grader contract it needs (ADR-044 prompt v2, `DT_SINGLE_CALL_GRADER` default true since 2026-11-14) is available; per-submission eligibility (§3.2) still falls back to today's result view whenever a grade is not a single-call grade. |
 | `DT_REPAIR_MAX_TARGETS` | `3` | Max sentences per pass that get the hint ladder (SPEC §1.1 cap). |
-| `DT_REPAIR_BYPASS_FLAGGED` | `5` | Flagged sentences at or above which the pass is bypassed (SPEC §1.5). |
+| `DT_REPAIR_BYPASS_FLAGGED` | `0` (was `5` until 2026-11-30) | Flagged sentences at or above which the pass is bypassed (SPEC §1.5); `0` never bypasses. |
+| `DT_REPAIR_BYPASS_ON_BAND_ONE` | `false` (the rule was always on until 2026-11-30) | Bypass a grade with any dimension scored 1. [[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]] |
 | `DT_REPAIR_UNSURE_CONFIDENCE_MAX` | `0.45` | **Provisional.** A sentence whose every error has `confidence` below this is an `unsure` step. With the grader's mapping (high 0.9 / medium 0.6 / low 0.3) only `low` qualifies; such errors only exist when `DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE` is on (default off), so the unsure step is dormant by default. Not tuned. |
 | `DT_REPAIR_CHECK_CAP_PASS` | `4` | Failed checks (`still_flagged`) before the answer is shown automatically, repair pass. |
 | `DT_REPAIR_CHECK_CAP_DAILY` | `3` | Same, daily practice. |
@@ -188,7 +189,8 @@ the grader does not set it on single-call grades).
 **Clean**: no flagged sentences → session `status='finished'`, `n_steps=0`; response carries the
 full contract and `repair.clean = true` (the sheet shows "No issues found").
 
-**Bypass** (SPEC §1.5): flagged sentences ≥ `DT_REPAIR_BYPASS_FLAGGED`, or any value in `scores`
+**Bypass** (SPEC §1.5; **off by default since 2026-11-30**, [[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]]):
+flagged sentences ≥ `DT_REPAIR_BYPASS_FLAGGED` (when > 0), or, with `DT_REPAIR_BYPASS_ON_BAND_ONE` on, any value in `scores`
 equals 1 → session `status='bypassed'`; one item per flagged sentence with `step_kind='direct'`,
 `step_order=NULL`, `outcome='shown_directly'`, closed at once and queued (§7.1); response = full
 contract + `repair.status='bypassed'`; the client shows today's result view (no sheet).
@@ -580,10 +582,10 @@ whole L1 passage in `prompt_l1_passage`; the sheet shows `prompt_l1 ?? prompt_l1
 
 `POST /repair/items/<item_id>/skip` — body `{"surface": "daily_practice", "since_prev_ms"?,
 "active_ms"?, "client_event_id"?}`. Closes the sitting with event `skipped` (episode outcome
-`skipped`); `due_on` = tomorrow (learner local), not counted as failed. repair_pass items are
+`skipped`); the item is retired (since 2026-11-30; before, `due_on` was tomorrow, not counted as failed). repair_pass items are
 skipped only via finish (400 if surface is repair_pass). Response `{"status":"success","item_id",
-"closed": true, "outcome": "skipped", "answer": null, "back_later": true}` (also when no sitting
-was open: then nothing changes).
+"closed": true, "outcome": "skipped", "answer": null, "back_later": false}` (`true` when no sitting
+was open: then nothing changes and the item is still due).
 
 **No daily finish endpoint.** Daily sittings are closed one item at a time by the calls above, so
 there is no set-level row to finish. The daily summary is counted by the client from what the
@@ -864,7 +866,7 @@ without a rating mapping. Fixed rules live in `scheduling.py` (pure).
 | fixed / no_issue_found with level 2–3 | stays `due`, `due_on = today + DT_REPAIR_HINTED_RETURN_DAYS`; if this item already had a hinted fix sitting before, still `due` (the next unaided fix resolves it) |
 | answer shown (asked, auto after 3 checks, grader failure, budget) | `failed_sittings += 1`; 1 → `due_on = today + 2`; 2 → `today + 4`; 3 (`DT_REPAIR_RETIRE_AFTER_FAILED`) → `retired` |
 | disputed | `disputed` (removed; logged for grader QA) |
-| skipped | stays `due`, `due_on = today + 1`, not counted |
+| skipped | `retired` (since 2026-11-30: a sentence skipped in daily practice is not served again; it used to stay `due` with `due_on = today + 1`, not counted) |
 | any, if `sitting ≥ DT_REPAIR_MAX_SITTINGS` and not resolved | `retired` |
 
 SPEC §8.4 lists "2 days, then 4, then 7" and "retired after 3 such sittings"; both cannot hold, so
