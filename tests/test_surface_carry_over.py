@@ -15,6 +15,7 @@ from services import study_plan_service as sps
 from services.study_plan_service import (
     PLANNABLE_SURFACE_SKILLS,
     _carry_over_tests,
+    count_ceiling,
     derive_weekly_plan,
 )
 
@@ -91,7 +92,7 @@ def _run_weeks(n, carry_surfaces):
     original = sps._carry_over_tests
     if carry_surfaces:
         # the pre-fix behaviour, for the before/after comparison
-        def old(target_counts, prior_week):
+        def old(target_counts, prior_week, ceilings=None):
             if not prior_week:
                 return
             for s in list(target_counts):
@@ -142,7 +143,61 @@ def test_surface_slot_minutes_fall_by_a_third_or_more_over_eight_idle_weeks():
     assert after < before * 0.7
 
 
-def test_tests_still_carry_over_so_the_change_is_scoped_to_surfaces():
-    """Not a goal, a pin: tests keep their existing carry-over (a separate decision)."""
-    history = _run_weeks(8, carry_surfaces=False)
-    assert max(w['reading'] for w in history) > TEMPLATE['weekly_test_counts']['reading']
+# ---------------------------------------------------------------------------
+# tests are capped at the allocator's ceiling too (TASK-1304, owner: yes)
+# ---------------------------------------------------------------------------
+
+def test_before_the_cap_tests_climbed_far_past_the_ceiling():
+    """Documents the bug on the failing account's template: reading 6 reached 16 with nothing completed."""
+    original = sps._carry_over_tests
+    sps._carry_over_tests = lambda counts, prior, ceilings=None: original(counts, prior)   # the uncapped rule
+    try:
+        history = _run_weeks(8, carry_surfaces=False)
+    finally:
+        sps._carry_over_tests = original
+    assert max(w['reading'] for w in history) > count_ceiling(TEMPLATE['weekly_test_counts']['reading'])
+    assert max(w['listening'] for w in history) > count_ceiling(TEMPLATE['weekly_test_counts']['listening'])
+
+
+def test_no_skill_ever_exceeds_the_ceiling_over_eight_idle_weeks():
+    """Against the template AFTER module exclusions rescale it, exactly as derive_weekly_plan sees it."""
+    rescaled, _ = sps.apply_module_exclusions(
+        TEMPLATE['weekly_test_counts'], TEMPLATE['practice_total_minutes'],
+        set(PLAN['excluded_modules']), lambda skill: float(MINUTES[skill]))
+    for week in _run_weeks(8, carry_surfaces=False):
+        for skill, count in week.items():
+            assert count <= count_ceiling(rescaled[skill]), (skill, count, rescaled[skill])
+
+
+def test_a_test_still_carries_over_up_to_its_ceiling():
+    counts = {'reading': 6}
+    prior = {'target_counts': {'reading': 6}, 'completed_counts': {}}
+    _carry_over_tests(counts, prior, {'reading': count_ceiling(6)})
+    assert counts['reading'] == 9          # 6 + round(0.5 * 6) = 9, exactly the ceiling
+
+
+def test_the_cap_stops_a_carry_over_at_the_ceiling():
+    counts = {'reading': 8}
+    prior = {'target_counts': {'reading': 12}, 'completed_counts': {}}
+    _carry_over_tests(counts, prior, {'reading': 9})
+    assert counts['reading'] == 9          # 8 + 6 would be 14
+
+
+def test_the_cap_never_lowers_what_the_allocator_chose():
+    counts = {'reading': 10}
+    prior = {'target_counts': {'reading': 12}, 'completed_counts': {}}
+    _carry_over_tests(counts, prior, {'reading': 9})
+    assert counts['reading'] == 10         # already above a (hypothetical) lower ceiling: left alone
+
+
+def test_no_ceiling_means_the_old_behaviour_for_callers_that_pass_none():
+    counts = {'reading': 6}
+    prior = {'target_counts': {'reading': 12}, 'completed_counts': {}}
+    _carry_over_tests(counts, prior)
+    assert counts['reading'] == 12         # 6 + 6, uncapped
+
+
+def test_the_ceiling_helper_is_the_one_the_allocator_uses():
+    allocated = sps.allocate_test_counts({'reading': 6, 'listening': 5}, {'reading': 9.0, 'listening': 0.1})
+    assert allocated['reading'] <= count_ceiling(6) and allocated['listening'] <= count_ceiling(5)
+    assert count_ceiling(6) == 9 and count_ceiling(7) == 11 and count_ceiling(1) == 2

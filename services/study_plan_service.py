@@ -200,6 +200,15 @@ def make_seed(user_id: str, week_start: date, skill: str) -> int:
     return int(h[:8], 16)   # 32 bits
 
 
+def count_ceiling(template_count: int) -> int:
+    """The most a skill may be asked for in a week: 1.5 x its template count, rounded up.
+
+    The allocator clamps to it, and the carry-over (``_carry_over_tests``) may not lift a count past it, so
+    a skill that is never finished cannot climb to twice its template.
+    """
+    return math.ceil(template_count * 1.5)
+
+
 def allocate_test_counts(
     weekly_counts_template: Dict[str, int],
     scores: Dict[str, float],
@@ -222,7 +231,7 @@ def allocate_test_counts(
         for s in skills
     }
     floors   = {s: math.ceil(weekly_counts_template[s] * 0.5) for s in skills}
-    ceilings = {s: math.ceil(weekly_counts_template[s] * 1.5) for s in skills}
+    ceilings = {s: count_ceiling(weekly_counts_template[s]) for s in skills}
     counts = {
         s: max(floors[s], min(ceilings[s], round(raw[s])))
         for s in skills
@@ -716,10 +725,18 @@ def _week_practice_and_review(
     return practice_pool, min(review, review_cap)
 
 
-def _carry_over_tests(target_counts: Dict[str, int], prior_week: Optional[Dict[str, Any]]) -> None:
+def _carry_over_tests(
+    target_counts: Dict[str, int], prior_week: Optional[Dict[str, Any]],
+    ceilings: Optional[Dict[str, int]] = None,
+) -> None:
     """Add half of last week's unfinished tests per skill, in place. Iterates
     target_counts, so excluded skills get none. No scale-up: tests are not
     rescaled to absorb freed minutes.
+
+    ``ceilings`` (skill -> ``count_ceiling(template)``) caps what a carry-over may lift a count to. Without it
+    tests snowballed like the surfaces did: with nothing completed for eight weeks reading went 4 -> 16 and
+    listening 3 -> 13 against templates of 6, because the carry-over is added AFTER the allocator's own ceiling.
+    The cap never lowers a count the allocator already chose, and a skill with no ceiling entry is uncapped.
 
     The plannable surfaces (``PLANNABLE_SURFACE_SKILLS``: flashcards and dual
     translation) are NEVER carried over. A carried count compounds: with
@@ -741,7 +758,10 @@ def _carry_over_tests(target_counts: Dict[str, int], prior_week: Optional[Dict[s
             int(prev_targets.get(s, 0)) - int(prev_completed.get(s, 0)),
         )
         if remaining > 0:
-            target_counts[s] += round(CARRY_OVER_DECAY * remaining)
+            carried = target_counts[s] + round(CARRY_OVER_DECAY * remaining)
+            if ceilings and s in ceilings:
+                carried = min(carried, max(target_counts[s], ceilings[s]))
+            target_counts[s] = carried
 
 
 def derive_weekly_plan(
@@ -802,7 +822,10 @@ def derive_weekly_plan(
         practice_target = 0
         acq_target_minutes = 0
 
-    _carry_over_tests(target_counts, signals.get('prior_week'))
+    _carry_over_tests(
+        target_counts, signals.get('prior_week'),
+        {s: count_ceiling(c) for s, c in weekly_template.items()},
+    )
 
     # Total weekly minutes (the in-budget total).
     test_minutes = sum(
