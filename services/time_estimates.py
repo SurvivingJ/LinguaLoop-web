@@ -16,8 +16,8 @@ Three rules, each a decision in the ADR:
   * The dedicated test account is NEVER a sample. Its sessions are scripted or developer clicking, not
     learner behaviour (a scripted run reviewed cards at 1 second each). Excluded by user id and by email
     domain, so a second test account is excluded too.
-  * A measurement does not replace the seed outright. With few samples it is blended in:
-    ``(n * observed + prior_weight * seed) / (n + prior_weight)``; below ``min_samples`` the seed stands.
+  * The measurement IS the estimate (owner, 2026-12-01: use the measured values, do not blend them with the
+    guess). Below ``min_samples`` there is nothing to trust and the seed stands.
   * Estimates are a high-ish quantile (p75), not the median: a plan that is a little long is better than
     one the learner cannot finish. Skipped items never produce a sample (they have no ledger row).
 """
@@ -40,10 +40,8 @@ SURFACE_SOURCES: Dict[str, Dict[str, Any]] = {
 }
 
 DEFAULT_QUANTILE = 0.75
-# Owner, 2026-12-01: a minimum of 8 samples. Prior weight 3 (my default, pending the owner): the seed is a
-# known-bad guess for these two surfaces, so a measurement should outweigh it quickly.
+# Owner, 2026-12-01: a minimum of 8 samples, and the measured value is used as it is (no blending with the seed).
 DEFAULT_MIN_SAMPLES = 8
-DEFAULT_PRIOR_WEIGHT = 3.0
 DEFAULT_FLOOR_MINUTES = 0.25
 DEFAULT_MAX_MULTIPLE_OF_SEED = 3.0
 
@@ -132,12 +130,7 @@ class Estimate:
     seed_minutes: float
     n: int
     observed_minutes: Optional[float]
-    source: str            # 'seed' (too few samples) or 'blended'
-
-
-def blend(seed: float, observed: float, n: int, prior_weight: float = DEFAULT_PRIOR_WEIGHT) -> float:
-    """Shrink a measurement toward the seed by sample size (n=0 -> seed, n >> prior_weight -> observed)."""
-    return (n * observed + prior_weight * seed) / (n + prior_weight)
+    source: str            # 'seed' (too few samples) or 'measured'
 
 
 def estimate_minutes(
@@ -147,21 +140,19 @@ def estimate_minutes(
     units_per_slot: float = 1.0,
     q: float = DEFAULT_QUANTILE,
     min_samples: int = DEFAULT_MIN_SAMPLES,
-    prior_weight: float = DEFAULT_PRIOR_WEIGHT,
     floor_minutes: float = DEFAULT_FLOOR_MINUTES,
     max_multiple_of_seed: float = DEFAULT_MAX_MULTIPLE_OF_SEED,
 ) -> Estimate:
     """Minutes per budgeted slot, from per-event ``seconds`` samples.
 
     ``units_per_slot`` is how many events make one slot (15 cards per flashcards block). Fewer than
-    ``min_samples`` samples -> the seed, unchanged. Otherwise the ``q`` quantile is blended with the seed and
-    clamped to ``[floor_minutes, seed * max_multiple_of_seed]`` so one odd week cannot zero or explode a plan.
+    ``min_samples`` samples -> the seed, unchanged. Otherwise the ``q`` quantile itself (no blending with the
+    seed), clamped to ``[floor_minutes, seed * max_multiple_of_seed]`` so one odd week cannot zero or explode a plan.
     """
     n = len(seconds)
     q_s = quantile(seconds, q)
     observed = None if q_s is None else q_s * units_per_slot / 60.0
     if n < min_samples or observed is None:
         return Estimate(float(seed_minutes), float(seed_minutes), n, observed, 'seed')
-    blended = blend(float(seed_minutes), observed, n, prior_weight)
-    clamped = max(floor_minutes, min(float(seed_minutes) * max_multiple_of_seed, blended))
-    return Estimate(round(clamped, 2), float(seed_minutes), n, round(observed, 3), 'blended')
+    clamped = max(floor_minutes, min(float(seed_minutes) * max_multiple_of_seed, observed))
+    return Estimate(round(clamped, 2), float(seed_minutes), n, round(observed, 3), 'measured')

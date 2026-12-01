@@ -1,6 +1,6 @@
 -- ============================================================================
 -- flashcard_block_size_10_build_daily_session.sql - a flashcards block is 10 cards, not 15
--- Date: 2026-12-01   NOT APPLIED. Apply together with measured_time_estimates.sql and the matching Python.
+-- Date: 2026-12-01   APPLIED 2026-12-01 with the owner's go-ahead (after measured_time_estimates.sql); the matching Python is deployed separately.
 --
 -- WHAT
 --   public.build_daily_session: c_cards_per_block 15 -> 10 (and the two comments that name it). That is the
@@ -24,10 +24,11 @@
 --   applied 2026-12-01). The guard below refuses to run if the live function has drifted.
 --   New body md5 (LF, as in this file): add7bdbee714be91f5d699e92ee00ce3.
 --
--- HOW IT IS APPLIED
---   Either run this file, or (to avoid re-sending the whole function) apply the equivalent guarded in-place edit:
---   take pg_get_functiondef of the live function, replace the two strings above, EXECUTE it, then VERIFY AFTER.
---   Both end in the same body; the hash below proves it.
+-- HOW IT WAS APPLIED
+--   As the equivalent guarded in-place edit (to avoid re-sending the whole function): a DO block checked the live
+--   LF md5 = a6996f44..., took pg_get_functiondef, replaced the two strings above (each had to match exactly once),
+--   ran it, and raised (rolling back) unless the new LF md5 was the one below. It passed; VERIFY AFTER returned
+--   true, true, SECURITY DEFINER, search_path=public, pg_temp, and EXECUTE for service_role only.
 --
 -- VERIFY BEFORE (read-only; expect ok = true):
 --   SELECT md5(replace(prosrc, E'\r\n', E'\n')) = 'a6996f445144e14c04e9392c80a818c3' AS ok
@@ -39,11 +40,11 @@
 --
 -- ROLLBACK: migrations/flashcard_block_size_10_build_daily_session_rollback.sql (the previous live body).
 --
--- After applying (migrations/CLAUDE.md): this file is canonical for build_daily_session. Older files that
+-- Applied (migrations/CLAUDE.md): this file is canonical for build_daily_session. Older files that
 -- define other objects too (fsrs_review_day_aest.sql, phase13_build_daily_session.sql, ...) stay.
--- surface_pool_cap_build_daily_session.sql defines only this function and becomes fully superseded:
--- `git mv` it to migrations/archive/ with a row in migrations/archive/README.md (its rollback file
--- stays beside this one until this change has settled).
+-- surface_pool_cap_build_daily_session.sql defined only this function, so it was archived
+-- (migrations/archive/, with a row in migrations/archive/README.md); its rollback file
+-- stays beside this one until this change has settled.
 -- ============================================================================
 
 BEGIN;

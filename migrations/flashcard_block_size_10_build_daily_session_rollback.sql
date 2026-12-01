@@ -1,7 +1,7 @@
 -- ============================================================================
 -- flashcard_block_size_10_build_daily_session_rollback.sql - back to 15-card flashcards blocks
 -- Date: 2026-12-01   Use only to undo flashcard_block_size_10_build_daily_session.sql.
--- The body below is the previous live body (LF md5 a6996f445144e14c04e9392c80a818c3), i.e. surface_pool_cap_build_daily_session.sql.
+-- The body below is the previous live body (LF md5 a6996f445144e14c04e9392c80a818c3), i.e. migrations/archive/surface_pool_cap_build_daily_session.sql.
 -- Roll the Python back with it (_FLASHCARD_CARDS_PER_BLOCK = 15; flashcards seed 7.0).
 -- ============================================================================
 

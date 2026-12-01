@@ -275,3 +275,9 @@ migrations-only package). It also holds the only `ALTER TYPE exercise_source_typ
 |---|---|---|---|
 | `build_daily_session_dt_agreed.sql` | `build_daily_session(uuid,smallint,date)` (the only object it defined) | `surface_pool_cap_build_daily_session.sql` (applied 2026-12-01) | `surface_pool` present in `prosrc`; `md5(replace(prosrc, E'\r\n', E'\n'))` = `a6996f445144e14c04e9392c80a818c3`, the new file's body. Kept, not archived: `fsrs_review_day_aest.sql` (seven other functions), `phase13_build_daily_session.sql` (`week_start_for`, `test_time_estimate`), `session_module_exclusions_build_daily_session.sql` (`set_new_words_shortfall`), `word_upload_slot_scheduling.sql` (watchlist index and column), and the rollback files. |
 
+## 2026-12-01 — measured time estimates and 10-card flashcard blocks
+
+| Archived file | Object | New canonical file | Live marker checked |
+|---|---|---|---|
+| `surface_pool_cap_build_daily_session.sql` | `build_daily_session(uuid,smallint,date)` (the only object it defined) | `flashcard_block_size_10_build_daily_session.sql` (applied 2026-12-01) | `c_cards_per_block constant int := 10;` present in `prosrc`; `md5(replace(prosrc, E'\r\n', E'\n'))` = `add7bdbee714be91f5d699e92ee00ce3`, the new file's body. Its rollback file stays in `migrations/` beside the new one's. |
+| `phase13_refresh_practice_time_estimates.sql` | `refresh_practice_time_estimates()` (the only object it defined) | `measured_time_estimates.sql` (applied 2026-12-01) | `is_time_estimate_excluded` present in `prosrc`; `md5(replace(prosrc, E'\r\n', E'\n'))` = `26a92cc474d7550d0f67e41911c522ad`, the new file's body (the file archived here is the previous body, LF md5 `13b587c8b54c6352bb52872ca65d39ba`). Also removed from `HISTORICAL_DEFINER_FILES` in `tests/test_migration_security_lint.py`, which fails on a stale entry. |

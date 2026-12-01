@@ -1,6 +1,6 @@
 -- ============================================================================
 -- measured_time_estimates.sql - measured minutes for flashcards / dual translation, test account excluded
--- Date: 2026-12-01   ADR-072.   NOT APPLIED (owner approved the design 2026-12-01; applying needs a separate go-ahead).
+-- Date: 2026-12-01   ADR-072.   APPLIED 2026-12-01 with the owner's go-ahead (the measured value is used as it is: no blend).
 --
 -- WHAT (new objects, the patched nightly refresh, and test_time_estimate(text) reading the measured minutes)
 --   1. public.time_estimate_excluded_users: accounts whose usage is never a timing sample. Seeded with the
@@ -16,7 +16,7 @@
 --      predicate per aggregation: AND NOT public.is_time_estimate_excluded(user_id). Today it has no exclusion, so
 --      once a type reaches 30 samples in 30 days the test account's scripted clicks would be in the stored median
 --      the planner reads first. Verified 2026-12-01: the live body equals
---      migrations/phase13_refresh_practice_time_estimates.sql once CRLF is normalised to LF
+--      migrations/archive/phase13_refresh_practice_time_estimates.sql once CRLF is normalised to LF
 --      (md5 13b587c8b54c6352bb52872ca65d39ba); the guard before section 5 refuses to run if it has drifted.
 --
 -- NOT IN THIS FILE
@@ -30,8 +30,8 @@
 -- HOW THE ESTIMATE IS FORMED (mirrors services/time_estimates.py; tests pin the two together)
 --   slot minutes = quantile(p) of per-event seconds x units_per_slot / 60, over the last p_days, rows capped at the
 --   ledger's own per-kind clamp (flashcard 120 s, dual_translation 900 s), non-positive rows dropped.
---   Fewer than p_min_samples samples -> the seed. Otherwise blended with the seed by sample size,
---   (n * observed + p_prior_weight * seed) / (n + p_prior_weight), then clamped to [0.25, 3 x seed].
+--   Fewer than p_min_samples samples -> the seed. Otherwise the measured quantile ITSELF, clamped to
+--   [0.25, 3 x seed] (owner, 2026-12-01: use the measured values, do not blend them with the guess).
 --   A flashcards slot is one 10-card block (owner, 2026-12-01: smaller blocks, spread through the session);
 --   a dual_translation slot is one passage. Skipped items have no ledger
 --   row, so they never count as a (zero-second) sample.
@@ -42,15 +42,15 @@
 --   SELECT public.refresh_measured_time_estimates();   -- writes surface_time_estimates only
 --   SELECT * FROM public.surface_time_estimates;
 --
--- ROLLBACK: DROP FUNCTION public.refresh_measured_time_estimates(int,int,numeric,numeric);
+-- ROLLBACK: DROP FUNCTION public.refresh_measured_time_estimates(int,int,numeric);
 --           DROP TABLE public.surface_time_estimates;
 --           DROP FUNCTION public.is_time_estimate_excluded(uuid);
 --           DROP TABLE public.time_estimate_excluded_users;
---           then re-run migrations/phase13_refresh_practice_time_estimates.sql (the previous nightly body).
+--           then re-run migrations/archive/phase13_refresh_practice_time_estimates.sql (the previous nightly body).
 --
--- After applying (migrations/CLAUDE.md): this file is canonical for refresh_practice_time_estimates. Its older
--- file, phase13_refresh_practice_time_estimates.sql, defines only that function, so it becomes fully superseded:
--- `git mv` it to migrations/archive/ and add a row to migrations/archive/README.md.
+-- Applied (migrations/CLAUDE.md): this file is canonical for refresh_practice_time_estimates. Its older
+-- file, phase13_refresh_practice_time_estimates.sql, defined only that function, so it was archived
+-- (migrations/archive/, with a row in migrations/archive/README.md).
 -- ============================================================================
 
 BEGIN;
@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS public.surface_time_estimates (
     p90_minutes       numeric,
     seed_minutes      numeric     NOT NULL,
     estimate_minutes  numeric     NOT NULL,
-    source            text        NOT NULL CHECK (source IN ('seed', 'blended')),
+    source            text        NOT NULL CHECK (source IN ('seed', 'measured')),
     excluded_rows     int         NOT NULL,
     window_days       int         NOT NULL,
     computed_at       timestamptz NOT NULL DEFAULT now()
@@ -167,11 +167,13 @@ GRANT EXECUTE ON FUNCTION public.test_time_estimate(text) TO service_role;
 
 -- ---------------------------------------------------------------------------
 -- 4. the refresh (scheduled nightly at 04:07 UTC by web/scheduler.py)
+--    percentile_cont returns double precision (study_time_ledger.seconds is integer) and round(double precision, int)
+--    does not exist, so each percentile is cast ::numeric. The first apply on 2026-12-01 lacked the casts and failed
+--    on its first run (nothing was written); this function was re-applied with them the same day.
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.refresh_measured_time_estimates(
     p_days         int     DEFAULT 60,
     p_min_samples  int     DEFAULT 8,
-    p_prior_weight numeric DEFAULT 3,
     p_quantile     numeric DEFAULT 0.75
 )
 RETURNS jsonb
@@ -205,9 +207,9 @@ BEGIN
     ), agg AS (
         SELECT c.skill, c.seed_min, c.units_per_slot,
                (SELECT count(*) FROM kept k WHERE k.skill = c.skill)::int AS n,
-               (SELECT percentile_cont(0.5)        WITHIN GROUP (ORDER BY k.seconds) FROM kept k WHERE k.skill = c.skill) AS p50_s,
-               (SELECT percentile_cont(p_quantile) WITHIN GROUP (ORDER BY k.seconds) FROM kept k WHERE k.skill = c.skill) AS q_s,
-               (SELECT percentile_cont(0.9)        WITHIN GROUP (ORDER BY k.seconds) FROM kept k WHERE k.skill = c.skill) AS p90_s,
+               (SELECT percentile_cont(0.5)        WITHIN GROUP (ORDER BY k.seconds) FROM kept k WHERE k.skill = c.skill)::numeric AS p50_s,
+               (SELECT percentile_cont(p_quantile) WITHIN GROUP (ORDER BY k.seconds) FROM kept k WHERE k.skill = c.skill)::numeric AS q_s,
+               (SELECT percentile_cont(0.9)        WITHIN GROUP (ORDER BY k.seconds) FROM kept k WHERE k.skill = c.skill)::numeric AS p90_s,
                (SELECT count(*) FROM raw r
                  WHERE r.skill = c.skill AND public.is_time_estimate_excluded(r.user_id))::int AS excluded_rows
           FROM cfg c
@@ -223,10 +225,9 @@ BEGIN
            a.seed_min,
            CASE WHEN a.n < p_min_samples OR a.q_s IS NULL THEN a.seed_min
                 ELSE round(greatest(v_floor, least(a.seed_min * v_max_multiple,
-                       (a.n * (a.q_s * a.units_per_slot / 60.0) + p_prior_weight * a.seed_min)
-                       / (a.n + p_prior_weight))), 2)
+                       a.q_s * a.units_per_slot / 60.0)), 2)
            END,
-           CASE WHEN a.n < p_min_samples OR a.q_s IS NULL THEN 'seed' ELSE 'blended' END,
+           CASE WHEN a.n < p_min_samples OR a.q_s IS NULL THEN 'seed' ELSE 'measured' END,
            a.excluded_rows, p_days, now()
       FROM agg a
     ON CONFLICT (skill) DO UPDATE
@@ -244,12 +245,12 @@ BEGIN
     RETURN COALESCE(v_summary, '{}'::jsonb);
 END $$;
 
-REVOKE ALL ON FUNCTION public.refresh_measured_time_estimates(int, int, numeric, numeric) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.refresh_measured_time_estimates(int, int, numeric, numeric) TO service_role;
+REVOKE ALL ON FUNCTION public.refresh_measured_time_estimates(int, int, numeric) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.refresh_measured_time_estimates(int, int, numeric) TO service_role;
 
 -- ---------------------------------------------------------------------------
 -- 5. the existing nightly refresh, now without the test account
---    (body = phase13_refresh_practice_time_estimates.sql + one predicate per aggregation)
+--    (body = archive/phase13_refresh_practice_time_estimates.sql + one predicate per aggregation)
 -- ---------------------------------------------------------------------------
 DO $guard3$
 BEGIN

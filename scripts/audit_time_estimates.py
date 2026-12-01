@@ -1,7 +1,7 @@
 """Audit: how long things really take, against what the daily planner budgets (ADR-072, prep only).
 
 READ-ONLY. Nothing is written and nothing here is wired into the planner; this prints, per skill, the
-hand-set seed minutes, the measured p50 / p75 / p90, and the estimate the proposed blend would use.
+hand-set seed minutes, the measured p50 / p75 / p90, and the estimate the planner would use (the measured p75; the seed below 8 samples).
 
 The dedicated test account is never a sample: it is excluded by user id (``TEST_USER_ID``, the
 ``time_estimate_excluded_users`` table once it exists) and by email domain (``@testing-linguadojo.com``),

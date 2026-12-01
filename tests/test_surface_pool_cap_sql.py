@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 MIGRATIONS = Path(__file__).resolve().parents[1] / 'migrations'
-NEW_SQL = (MIGRATIONS / 'surface_pool_cap_build_daily_session.sql').read_text(encoding='utf-8')
+NEW_SQL = (MIGRATIONS / 'archive' / 'surface_pool_cap_build_daily_session.sql').read_text(encoding='utf-8')
 ROLLBACK_SQL = (MIGRATIONS / 'surface_pool_cap_build_daily_session_rollback.sql').read_text(encoding='utf-8')
 BASE_SQL = (MIGRATIONS / 'fsrs_review_day_aest.sql').read_text(encoding='utf-8')
 

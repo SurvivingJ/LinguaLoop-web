@@ -270,36 +270,36 @@ def _interleave_practice(
 def _interleave_flashcards(
     flashcards: List[Dict[str, Any]], rest: List[Dict[str, Any]]
 ) -> List[Dict[str, Any]]:
-    """Spread flashcard blocks through the session instead of stacking them first.
+    """Spread flashcard blocks evenly through every gap of the session.
 
-    The first block still leads (reviews work best as a warm-up, and putting one first means the
-    most under-counted surface is the one most likely to get done). Each further block goes right
-    after a test, spaced evenly: with m blocks and T tests, block j (1 <= j < m) follows test
-    ceil(j * T / m). So 4 blocks and 3 tests put one after each test; 2 blocks and 6 tests put the
-    second after the 3rd test. With no tests the anchors are the other items instead.
+    The gaps are the places a block can go: the start, and right after each test. With T tests there are
+    T + 1 of them (start, after the 1st test, ..., after the last test). Block k of m goes to gap
+    ``k * (T + 1) // m``, so the blocks divide evenly across the gaps: 4 blocks and 3 tests put one in each of the
+    4 gaps; 2 blocks and 6 tests put one at the start and one after the 3rd test; 8 blocks and 3 tests put two in
+    each gap. The first block therefore always leads, and a gap holding several keeps them in order.
 
-    Pure and deterministic: the same blocks and queue always give the same order, so resuming a
-    session never reshuffles it. Blocks are never dropped or reordered among themselves."""
+    A block sits immediately after its test (or at the very start), never between a pre-study block and its test:
+    pre-study is inserted later, directly before its test, so the order is ``[... flashcards, prestudy, test]``.
+    With no tests the anchors are the other items instead.
+
+    Pure and deterministic: the same blocks and queue always give the same order, so resuming a session never
+    reshuffles it. Blocks are never dropped or reordered among themselves."""
     if not flashcards:
         return list(rest)
-    lead, extra = flashcards[0], flashcards[1:]
-    if not extra:
-        return [lead] + list(rest)
-    if not rest:
-        return [lead] + list(extra)
 
-    tests = [i for i, item in enumerate(rest) if item.get('kind') == 'test']
-    anchors = tests if tests else list(range(len(rest)))
-    m, n = len(flashcards), len(anchors)
-    after: Dict[int, List[Dict[str, Any]]] = {}
-    for j, block in enumerate(extra, start=1):
-        position = anchors[max(0, min(n, -(-j * n // m)) - 1)]    # ceil(j * n / m), 1-based
-        after.setdefault(position, []).append(block)
+    anchors = [i for i, item in enumerate(rest) if item.get('kind') == 'test'] or list(range(len(rest)))
+    gaps = len(anchors) + 1                      # gap 0 = the start; gap g (g >= 1) = right after anchor g - 1
+    m = len(flashcards)
+    by_gap: Dict[int, List[Dict[str, Any]]] = {}
+    for k, block in enumerate(flashcards):
+        by_gap.setdefault((k * gaps) // m, []).append(block)
 
-    out: List[Dict[str, Any]] = [lead]
+    after_item = {item_index: gap for gap, item_index in enumerate(anchors, start=1)}
+    out: List[Dict[str, Any]] = list(by_gap.get(0, []))
     for i, item in enumerate(rest):
         out.append(item)
-        out.extend(after.get(i, []))
+        if i in after_item:
+            out.extend(by_gap.get(after_item[i], []))
     return out
 
 

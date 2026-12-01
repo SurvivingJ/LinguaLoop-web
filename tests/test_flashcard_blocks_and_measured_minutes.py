@@ -27,7 +27,7 @@ from services.study_session.queue import (
 REPO = Path(__file__).resolve().parents[1]
 BLOCK_SQL = (REPO / 'migrations' / 'flashcard_block_size_10_build_daily_session.sql').read_text(encoding='utf-8')
 BLOCK_ROLLBACK = (REPO / 'migrations' / 'flashcard_block_size_10_build_daily_session_rollback.sql').read_text(encoding='utf-8')
-POOL_SQL = (REPO / 'migrations' / 'surface_pool_cap_build_daily_session.sql').read_text(encoding='utf-8')
+POOL_SQL = (REPO / 'migrations' / 'archive' / 'surface_pool_cap_build_daily_session.sql').read_text(encoding='utf-8')
 
 
 def _tests(n, kind='reading'):
@@ -49,21 +49,32 @@ def test_a_block_is_ten_cards():
     assert [i['id'] for i in items] == ['flashcards_1', 'flashcards_2', 'flashcards_3']
 
 
-def test_the_first_block_leads_and_the_others_follow_tests():
+def _placement(m, t):
+    blocks = [{'kind': 'flashcards', 'id': f'F{k}'} for k in range(1, m + 1)]
+    rest = [{'kind': 'test', 'id': f'T{j}'} for j in range(1, t + 1)]
+    return ' '.join(i['id'] for i in _interleave_flashcards(blocks, rest))
+
+
+def test_blocks_divide_evenly_across_every_gap():
+    """Owner: with 4 gaps (start, after the 1st test, after the 2nd, the end) divide by 4."""
+    assert _placement(4, 3) == 'F1 T1 F2 T2 F3 T3 F4'
+    assert _placement(2, 3) == 'F1 T1 T2 F2 T3'                 # the 2 blocks sit 2 gaps apart
+    assert _placement(8, 3) == 'F1 F2 T1 F3 F4 T2 F5 F6 T3 F7 F8'    # two in each of the 4 gaps
+    assert _placement(5, 3) == 'F1 F2 T1 F3 T2 F4 T3 F5'
+    assert _placement(2, 6) == 'F1 T1 T2 T3 F2 T4 T5 T6'
+
+
+def test_the_first_block_always_leads_and_the_last_gap_can_be_used():
+    for m in range(1, 8):
+        for t in range(0, 7):
+            assert _placement(m, t).split()[0] == 'F1'
+    assert _placement(4, 3).endswith('F4')                      # the "end" gap, after the last test
+
+
+def test_through_the_real_queue_blocks_follow_the_even_rule():
     queue = build_session_queue(_tests(3), {'surface_counts': {'flashcards': 4}}, [], 'u', '2026-12-01')
-    kinds = _kinds(queue)
-    assert kinds[0] == 'flashcards'
-    # 4 blocks and 3 tests: one block after each test
-    assert [k for k in kinds] == ['flashcards', 'test', 'flashcards', 'test', 'flashcards', 'test', 'flashcards']
+    assert _kinds(queue) == ['flashcards', 'test', 'flashcards', 'test', 'flashcards', 'test', 'flashcards']
     assert [i['id'] for i in queue if i['kind'] == 'flashcards'] == [f'flashcards_{n}' for n in (1, 2, 3, 4)]
-
-
-def test_two_blocks_and_six_tests_put_the_second_in_the_middle():
-    queue = build_session_queue(_tests(6), {'surface_counts': {'flashcards': 2}}, [], 'u', '2026-12-01')
-    kinds = _kinds(queue)
-    assert kinds[0] == 'flashcards'
-    second = [i for i, k in enumerate(kinds) if k == 'flashcards'][1]
-    assert kinds[:second].count('test') == 3 and kinds[second - 1] == 'test'    # right after the 3rd test
 
 
 def test_a_single_block_is_unchanged_it_still_leads():
@@ -113,6 +124,28 @@ def test_prestudy_is_still_inserted_before_each_test_and_blocks_stay_after_it():
         if k == 'test':
             assert kinds[i - 1] == 'prestudy'
     assert kinds[0] == 'flashcards' and kinds.count('flashcards') == 3
+
+
+def test_nothing_ever_sits_between_a_prestudy_block_and_its_test():
+    """Owner: flashcards must not go between prestudy and a test. Checked through the whole pipeline the session
+    route runs (queue, prestudy, intro reviews, translation repair), over many sizes."""
+    from services.study_session.queue import (
+        apply_prestudy, insert_dt_repair, insert_intro_reviews,
+    )
+    for m in range(0, 7):
+        for t in range(1, 7):
+            targets = {'surface_counts': {'flashcards': m, 'dual_translation': 2},
+                       'practice_maintenance_min': 10, 'practice_acquisition_min': 10}
+            queue = build_session_queue(_tests(t), targets, [], 'user-1', '2026-12-01')
+            plans = {x['id']: {'plan_mode': 'full', 'unknown_share': 0.5, 'minutes_est': 3}
+                     for x in queue if x['kind'] == 'test'}
+            queue = apply_prestudy(queue, plans, [], 'auto', 100.0)
+            queue = insert_intro_reviews(queue, 3, False)
+            queue = insert_dt_repair(queue, 2, False)
+            for i, item in enumerate(queue):
+                if item['kind'] == 'prestudy':
+                    nxt = queue[i + 1]
+                    assert nxt['kind'] == 'test' and nxt['id'] == item['test_id'], (m, t, [x['id'] for x in queue])
 
 
 # ---------------------------------------------------------------------------
@@ -229,7 +262,8 @@ def test_the_header_hash_is_the_real_one_and_the_guard_names_both_hashes():
     new = hashlib.md5(_body(BLOCK_SQL).encode()).hexdigest()
     assert new in BLOCK_SQL
     assert "md5(replace(prosrc, E'\\r\\n', E'\\n')) IN ('a6996f445144e14c04e9392c80a818c3'" in BLOCK_SQL
-    assert 'NOT APPLIED' in BLOCK_SQL.splitlines()[2]
+    assert 'NOT APPLIED' not in BLOCK_SQL.splitlines()[2]            # applied 2026-12-01
+    assert 'APPLIED 2026-12-01' in BLOCK_SQL.splitlines()[2]
 
 
 def test_the_sql_block_size_mirrors_python_and_the_seed_and_measured_units():
