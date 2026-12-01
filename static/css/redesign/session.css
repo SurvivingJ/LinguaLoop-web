@@ -168,9 +168,24 @@
 .session-sheet__mid b {
   font-size: 0.875rem;
   font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
+}
+
+/* Very narrow phones: give the label column back some room. */
+@media (width <= 359px) {
+  .session-sheet__row {
+    grid-template-columns: 30px minmax(0, 1fr) minmax(52px, auto);
+    gap: 8px;
+  }
+
+  .session-sheet__ic {
+    width: 30px;
+    height: 30px;
+  }
+
+  .session-sheet__mid b {
+    font-size: 0.8125rem;
+  }
 }
 
 .session-sheet__mid small {
