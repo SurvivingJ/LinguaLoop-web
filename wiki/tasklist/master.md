@@ -20,14 +20,14 @@ below.
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
 | Not Started | 90 | 106 |
-| In Progress (`[~]`) | 19 | 26 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 82 | 81 |
+| In Progress (`[~]`) | 18 | 25 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 80 | 79 |
 | Won't Do (obsolete) | 3 | 3 |
 | Superseded | 3 | 3 |
-| Done | 244 | 390 |
-| **Total distinct task ids** | **441** | **609** |
+| Done | 244 | 393 |
+| **Total distinct task ids** | **438** | **609** |
 
-*2026-12-01 (planner: flashcards and translation reach the queue):* seven new ids, TASK-1298–1304 ([[tasklist/planner-surface-fixes.tasks]]): two Done (1298, 1301; Done +2 in the union), one In Progress (1300), four `[?]` (1299 awaiting live apply, 1302 / 1303 / 1304 awaiting the owner or a dependency). Rows in this file +5 (441), union +7 (609).
+*2026-12-01 (planner: flashcards and translation reach the queue):* seven new ids, TASK-1298–1304 ([[tasklist/planner-surface-fixes.tasks]]). Later the same day the owner said yes to the real-data run, the live apply and the tests' cap: TASK-1299 (applied, verified by body hash), 1300 and 1304 are Done. Open: 1302 and 1303 (`[?]`, the ADR-072 decision and its wiring). Rows in this file +3 (438), union +7 (609); Done +5 in the union.
 
 *2026-11-29 (second merge of main, PR #49):* both sides' rows kept. Not Started is main's 88/104 plus this branch's +2 (90/106); the other rows are this branch's (main did not change them); the total adds main's five new ids to this branch's 431/597. This branch's ids were renumbered again, TASK-1276–1290 → TASK-1283–1297 and ADR-069/068 → ADR-069/070, because main took TASK-1276–1275, ADR-069 and ADR-070.
 
@@ -1688,15 +1688,12 @@ Full spec: [[tasklist/japanese-grammar-drill.tasks]]. Feature: [[features/japane
 
 ### Planner: flashcards and translation reach the daily queue
 
-Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-072-measured-time-estimates]] (proposed). TASK-1298 (surfaces no longer snowball through the weekly carry-over) and TASK-1301 (measured-minutes prep, test account excluded, nothing wired) are Done and not listed.
+Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-072-measured-time-estimates]] (proposed). TASK-1298 (surfaces no longer snowball), TASK-1299 (pool cap, applied), TASK-1300 (real-data run), TASK-1301 (measured-minutes prep, test account excluded, nothing wired) and TASK-1304 (tests' carry-over capped) are Done and not listed.
 
 | ID | Feature | Title | Status | Complexity | Depends On |
 |----|---------|-------|--------|------------|------------|
-| TASK-1299 | planner-surface-fixes | Never request a surface beyond what it can deliver (`build_daily_session`; migration written, not applied) | [?] | M | — |
-| TASK-1300 | planner-surface-fixes | Run the pool cap against real data (read-only harness) | [~] | S | TASK-1299 |
-| TASK-1302 | planner-surface-fixes | Decide ADR-072 (measured minutes) | [?] | XS | TASK-1299 |
+| TASK-1302 | planner-surface-fixes | Decide ADR-072 (measured minutes) | [?] | XS | — |
 | TASK-1303 | planner-surface-fixes | Wire measured minutes into the planner and re-size the weekly counts | [?] | L | TASK-1302 |
-| TASK-1304 | planner-surface-fixes | Decide whether tests' weekly carry-over should be capped | [?] | S | TASK-1298 |
 
 ### Language Packs (existing — unchanged)
 

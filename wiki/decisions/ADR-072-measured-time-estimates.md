@@ -37,8 +37,9 @@ never be a sample. The existing nightly job has no exclusion either, so it would
 stored medians once it had enough samples.
 
 ## Decision
-1. **Order.** Ship after [[tasklist/planner-surface-fixes.tasks]] TASK-1298 (surfaces no longer carried over)
-   and TASK-1299 (a surface is never requested beyond its pool). Then wire measured minutes.
+1. **Order.** After [[tasklist/planner-surface-fixes.tasks]] TASK-1298 (surfaces no longer carried over), TASK-1299
+   (a surface is never requested beyond its pool; applied 2026-12-01) and TASK-1304 (tests' carry-over capped),
+   all done. Then wire measured minutes.
 2. **Measure surfaces.** `refresh_measured_time_estimates()` computes flashcards (15 x the per-card p75) and
    dual translation (the per-passage p75) from `study_time_ledger` over 60 days into
    `surface_time_estimates`. Skipped items have no ledger row, so they are never zero-second samples.
