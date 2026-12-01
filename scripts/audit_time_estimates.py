@@ -1,4 +1,4 @@
-"""Audit: how long things really take, against what the daily planner budgets (ADR-072, prep only).
+"""Audit: how long things really take, against what the daily planner budgets (ADR-075, prep only).
 
 READ-ONLY. Nothing is written and nothing here is wired into the planner; this prints, per skill, the
 hand-set seed minutes, the measured p50 / p75 / p90, and the estimate the planner would use (the measured p75; the seed below 8 samples).
@@ -104,7 +104,7 @@ def _resolve_exclusions(db) -> Dict[str, Any]:
         for r in db.table('time_estimate_excluded_users').select('user_id').execute().data or []:
             ids.add(str(r['user_id']).lower())
     except Exception:
-        pass   # the table does not exist until the ADR-072 migration is applied
+        pass   # the table does not exist until the ADR-075 migration is applied
     emails: Dict[str, str] = {}
     for domain in TEST_ACCOUNT_EMAIL_DOMAINS:
         try:

@@ -1,12 +1,13 @@
 ---
-title: "ADR-072: Budget flashcards and dual translation with measured minutes, not hand-set seeds"
+title: "ADR-075: Budget flashcards and dual translation with measured minutes, not hand-set seeds"
 status: accepted
 date: 2026-12-01
 ---
 
-# ADR-072: Budget flashcards and dual translation with measured minutes, not hand-set seeds
+# ADR-075: Budget flashcards and dual translation with measured minutes, not hand-set seeds
 
 **Status: ACCEPTED 2026-12-01 and APPLIED to the live database the same day (Python still to be deployed by the owner).**
+*Numbering: written and applied as ADR-072. Main took ADR-072 to ADR-074 for the dual-translation decisions, so this was renumbered ADR-075 at the merge. The live database still says "(ADR-072)" in the `test_time_estimate(text)` body comment and function comment; those are left as applied.*
 Owner decisions (2026-12-01): minimum of **8** samples; **use the measured value as it is, no blend with the seed**;
 tests left alone for now; weekly counts left alone ("as more comes due the session will naturally fill up");
 flashcards split into **10-card blocks, spread evenly over every gap** (start, after each test, end), and never

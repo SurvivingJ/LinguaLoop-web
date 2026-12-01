@@ -442,7 +442,7 @@ class Config:
     # One 'flashcards' slot == one review block of 10 cards (see
     # services/study_session/queue.py::_FLASHCARD_CARDS_PER_BLOCK), seeded at the old
     # ~28 s-a-card guess (10 x 28 s = 4.7 min); a measured card takes about 2 s, so this is
-    # only the prior that measured minutes are blended into (ADR-072,
+    # only the prior that measured minutes are blended into (ADR-075,
     # surface_time_estimates). One 'dual_translation' slot == one passage.
     TEST_TYPE_MINUTES = {
         'reading':       6,

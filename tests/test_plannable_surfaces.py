@@ -30,7 +30,7 @@ from services.study_plan_service import (
 )
 
 REPO = Path(__file__).resolve().parents[1]
-# The newest definition of test_time_estimate(text): it adds the measured-minutes lookup (ADR-072) and the
+# The newest definition of test_time_estimate(text): it adds the measured-minutes lookup (ADR-075) and the
 # 10-card flashcards seed. (The task715 file it supersedes still holds the 2-arg overload and the tier model.)
 TIME_ESTIMATE_SQL = (
     REPO / 'migrations' / 'measured_time_estimates.sql'

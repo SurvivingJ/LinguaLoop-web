@@ -149,6 +149,13 @@ def _fresh_bundle_state(monkeypatch):
     monkeypatch.setitem(dt_routes._next_inputs_state, 'logged', False)
 
 
+@pytest.fixture(autouse=True)
+def _retries_off(monkeypatch):
+    """The fake DB stamps grades 2026-11-16, long past the retry wait; the
+    tests here are about new windows and re-serve. The retry tests switch it on."""
+    monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', False)
+
+
 def _choose_via(db, l2, **kw):
     inputs = dt_routes._next_inputs(db, USER, l2)
     return dt_routes._choose_next(db, USER, inputs.l1, inputs.l2, None, inputs=inputs, **kw), inputs
@@ -261,7 +268,7 @@ class TestRoundTrips:
         assert first['source'] == 'sentence_refs' and _window_of(rpc_app, first)[0] == ZH_TEST
         assert rpc_app.round_trips() == 3 + 1 + 1  # a resume needs only the bundle read
 
-    def test_skip_moves_on_and_the_skipped_passage_comes_back_last(self, client, auth_headers, rpc_app):
+    def test_skip_moves_on_and_a_skipped_passage_never_comes_back(self, client, auth_headers, rpc_app):
         _, first = _next(client, auth_headers, 'language_id=1')
         resp = client.post(f"/api/dual-translation/{first['submission_id']}/skip", headers=auth_headers)
         assert resp.status_code == 200
@@ -269,14 +276,26 @@ class TestRoundTrips:
         assert second['submission_id'] != first['submission_id'] and 'resumed' not in second
         # the second one is now the current passage
         assert _next(client, auth_headers, 'language_id=1')[1]['submission_id'] == second['submission_id']
-        # skip it too: nothing unseen is left, so the first skipped passage returns,
-        # on its original row, and is the current passage again (skip cleared)
+        # skip it too: nothing unseen is left and a skipped passage is not served
+        # again (2026-11-30), so there is nothing to serve
         client.post(f"/api/dual-translation/{second['submission_id']}/skip", headers=auth_headers)
-        _, back = _next(client, auth_headers, 'language_id=1')
-        assert back['submission_id'] == first['submission_id']
-        row = next(s for s in rpc_app.tables['dt_submission'] if s['id'] == first['submission_id'])
-        assert row.get('skipped_at') is None
+        status, data = _next(client, auth_headers, 'language_id=1')
+        assert status == 404 and data['error_code'] == dt_routes.NO_PASSAGES
+        for sub in rpc_app.tables['dt_submission']:
+            assert sub.get('skipped_at')                      # still skipped, none reopened
         assert len(rpc_app.tables['dt_submission']) == 2
+
+    def test_a_passage_got_wrong_is_retried_through_the_route(self, client, auth_headers, rpc_app, monkeypatch):
+        monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', True)
+        _, first = _next(client, auth_headers, 'language_id=1')
+        sub = next(s for s in rpc_app.tables['dt_submission'] if s['id'] == first['submission_id'])
+        rpc_app.tables['dt_grade'].append({'id': 9001, 'submission_id': sub['id'], 'overall_band': 2,
+                                           'created_at': '2026-11-01T00:00:00+00:00'})
+        status, again = _next(client, auth_headers, 'language_id=1')
+        assert status == 200 and again['retry'] is True
+        assert again['passage_id'] == first['passage_id']
+        assert again['repeat_of'] == {'graded_at': '2026-11-01T00:00:00+00:00', 'band': 2}
+        assert again['submission_id'] != first['submission_id']      # a fresh submission to answer
 
     def test_skip_refuses_other_users_and_translated_submissions(self, client, auth_headers, rpc_app):
         _, first = _next(client, auth_headers, 'language_id=1')

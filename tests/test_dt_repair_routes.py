@@ -55,6 +55,12 @@ def test_happy_path(client, auth_headers, open_session):
     assert j(r)["session_status"] == "finished" and j(r)["status"] == "success"
     r = client.get(f"{BASE}/practice/due?language_id=2", headers=auth_headers)
     assert r.status_code == 200 and "items" in j(r) and "total_due" in j(r)
+    r = client.get(f"{BASE}/practice/due?language_id=2&ahead=1", headers=auth_headers)
+    assert r.status_code == 200 and "items" in j(r)
+    r = client.get(f"{BASE}/practice/summary?language_id=2", headers=auth_headers)
+    assert r.status_code == 200 and set(j(r)) == {"status", "due", "more"}
+    r = client.get(f"{BASE}/practice/summary?language_id=x", headers=auth_headers)
+    assert r.status_code == 400
 
 
 def test_pre_reveal_bodies_have_no_answer(client, auth_headers, open_session):

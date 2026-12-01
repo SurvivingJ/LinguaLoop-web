@@ -28,7 +28,7 @@ The schema lives in Supabase PostgreSQL with Row-Level Security (RLS) policies o
 **Total relations (live, 2026-11-23):** 108 in schema `public`: 100 tables and 8 views (the 2026-05-12 count of 64 is superseded; 28 tables were dropped on 2026-09-22 and about 60 were added since, all listed below). `language_model_config` was dropped by the 2026-05-05 model-routing refactor ([migrations/drop_dim_languages_model_columns.sql](../../migrations/drop_dim_languages_model_columns.sql)).
 **Enum types:** 1 (`exercise_source_type`, values `grammar, vocabulary, collocation, conversation, style`; only `vocabulary` and `collocation` rows remain meaningful after the archive)
 **Views:** 8, all `security_invoker = true` (see Views)
-*Added after this count (2026-12-01, ADR-072): `time_estimate_excluded_users` and `surface_time_estimates`, both RLS on with no policy.*
+*Added after this count (2026-12-01, ADR-075): `time_estimate_excluded_users` and `surface_time_estimates`, both RLS on with no policy.*
 **Triggers:** 23 across 17 tables (see Triggers)
 **RLS coverage:** all 100 tables have RLS enabled; 42 carry at least one policy, the rest are RLS-on with no policy (service role only). No table grants INSERT, UPDATE or DELETE to `anon` or `authenticated`.
 **Application functions:** 214 (85 SECURITY DEFINER), plus extension functions; see [[database/rpcs.tech]]. Extensions installed: `plpgsql`, `pg_stat_statements`, `uuid-ossp`, `pgcrypto`, `intarray`, `supabase_vault`, `vector` 0.8.0, `pg_trgm`, `fuzzystrmatch`.
@@ -2509,10 +2509,10 @@ Idempotent ledger of study seconds credited per week, per learner and language, 
 UNIQUE `(kind, source_table, source_id)` (the idempotency key); FKs `language_id` -> `dim_languages(id)`, `user_id` -> `auth.users(id)` ON DELETE CASCADE (note: `auth.users`, not `public.users`). Index `study_time_ledger_week_idx (user_id, language_id, week_start_date)`.
 
 #### `time_estimate_excluded_users`
-Accounts whose usage is never a timing sample (ADR-072). Columns: `user_id` uuid PK, `reason` text NN, `created_at` timestamptz NN `now()`. Seeded with the dedicated test account (`110fb390-0c84-4852-bb52-f7cca62a91cc`). Read by `is_time_estimate_excluded(uuid)`, which also excludes any `@testing-linguadojo.com` email. Migration `measured_time_estimates.sql` (applied 2026-12-01). RLS on, no policy, no client grants: service role only.
+Accounts whose usage is never a timing sample (ADR-075). Columns: `user_id` uuid PK, `reason` text NN, `created_at` timestamptz NN `now()`. Seeded with the dedicated test account (`110fb390-0c84-4852-bb52-f7cca62a91cc`). Read by `is_time_estimate_excluded(uuid)`, which also excludes any `@testing-linguadojo.com` email. Migration `measured_time_estimates.sql` (applied 2026-12-01). RLS on, no policy, no client grants: service role only.
 
 #### `surface_time_estimates`
-Measured minutes per budgeted slot for the two plannable surfaces (ADR-072); a slot is one 10-card flashcards block or one dual-translation passage. Written by `refresh_measured_time_estimates()` (nightly 04:07 UTC); read by `test_time_estimate(text)` and by `_measured_surface_minutes` in `services/study_plan_service.py`. One row per skill.
+Measured minutes per budgeted slot for the two plannable surfaces (ADR-075); a slot is one 10-card flashcards block or one dual-translation passage. Written by `refresh_measured_time_estimates()` (nightly 04:07 UTC); read by `test_time_estimate(text)` and by `_measured_surface_minutes` in `services/study_plan_service.py`. One row per skill.
 
 | Column | Type | Null | Default |
 |---|---|---|---|

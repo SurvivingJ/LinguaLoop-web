@@ -16,7 +16,7 @@ kept growing through the weekly carry-over (flashcards 7 -> 21 blocks a week aga
 daily pass could request more blocks than the learner had cards for and the dropped blocks' minutes were lost;
 and the planner budgets with seeds that are 10–14 times too high for these two surfaces. The owner chose
 "do fixes 1–2, prep 3 but do not implement yet, and make sure it excludes the test account".
-Decision for the third: [[decisions/ADR-072-measured-time-estimates]] (proposed).
+Decision for the third: [[decisions/ADR-075-measured-time-estimates]] (proposed).
 
 ---
 
@@ -75,7 +75,7 @@ were lost. The pool is now computed before budgeting into `pg_temp.surface_pool`
 
 **Technical Notes:** `test_service._log_hydration_shortfalls` no longer logs a shortfall for an empty surface pool
 (it is not requested); read `surface_pool` instead. The dual-translation pool query now runs on every build for a
-learner whose week plans it. Does not make a surface more likely to be chosen (ADR-072).
+learner whose week plans it. Does not make a surface more likely to be chosen (ADR-075).
 
 **Files to Create / Modify:**
 - `migrations/surface_pool_cap_build_daily_session.sql` — applied 2026-12-01.
@@ -134,7 +134,7 @@ existing nightly `refresh_practice_time_estimates`, which has no exclusion today
 - [x] SQL seeds, units, caps, defaults and clamps equal the Python constants.
 - [x] No live module imports the estimator (a test pins it).
 
-**Technical Notes:** see [[decisions/ADR-072-measured-time-estimates]].
+**Technical Notes:** see [[decisions/ADR-075-measured-time-estimates]].
 
 **Files to Create / Modify:**
 - `services/time_estimates.py`, `scripts/audit_time_estimates.py`, `migrations/measured_time_estimates.sql`, `tests/test_time_estimates.py`
@@ -143,7 +143,7 @@ existing nightly `refresh_practice_time_estimates`, which has no exclusion today
 
 ---
 
-## TASK-1302: Decide ADR-072 (measured minutes)
+## TASK-1302: Decide ADR-075 (measured minutes)
 
 **Status:** [x] Done (2026-12-01)
 **Feature:** planner-surface-fixes
@@ -157,12 +157,12 @@ spread between the tests. Then, on the wiring: use the measured value as it is (
 blocks evenly over every gap, and never put one between a pre-study block and its test.
 
 **Acceptance Criteria:**
-- [x] ADR-072 is `accepted`, with the four decisions and the open points recorded.
+- [x] ADR-075 is `accepted`, with the four decisions and the open points recorded.
 
-**Technical Notes:** see [[decisions/ADR-072-measured-time-estimates]].
+**Technical Notes:** see [[decisions/ADR-075-measured-time-estimates]].
 
 **Files to Create / Modify:**
-- `wiki/decisions/ADR-072-measured-time-estimates.md` — status and decisions.
+- `wiki/decisions/ADR-075-measured-time-estimates.md` — status and decisions.
 
 **Verification:** the ADR's status line.
 
@@ -257,9 +257,9 @@ expression on purpose (so nothing changes without a decision). The fix is one ca
 **Acceptance Criteria:**
 - [ ] Owner decides whether stored test medians (30 samples per type in 30 days, test account excluded) should drive test minutes.
 - [ ] If yes: add the cast, re-apply behind the existing drift guard, run once, list which types gained a value and what the planner now budgets.
-- [ ] If no: leave it, and say in ADR-072 that the job is deliberately inert.
+- [ ] If no: leave it, and say in ADR-075 that the job is deliberately inert.
 
-**Technical Notes:** not run against the live database to prove the failure, because a working run would write to `dim_exercise_types` and `dim_test_types`. Related: [[decisions/ADR-072-measured-time-estimates]] (open points).
+**Technical Notes:** not run against the live database to prove the failure, because a working run would write to `dim_exercise_types` and `dim_test_types`. Related: [[decisions/ADR-075-measured-time-estimates]] (open points).
 
 **Files to Create / Modify:**
 - `migrations/measured_time_estimates.sql` — the cast, if approved.

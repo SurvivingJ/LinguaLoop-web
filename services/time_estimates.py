@@ -1,4 +1,4 @@
-"""Measured time estimates for planned slots (ADR-072).
+"""Measured time estimates for planned slots (ADR-075).
 
 The arithmetic here is MIRRORED in SQL: ``refresh_measured_time_estimates()`` (migrations/
 measured_time_estimates.sql) computes it nightly into ``surface_time_estimates``, which the SQL

@@ -27,7 +27,7 @@ below.
 | Done | 244 | 395 |
 | **Total distinct task ids** | **437** | **610** |
 
-*2026-12-01 (planner: flashcards and translation reach the queue):* eight new ids, TASK-1298–1305 ([[tasklist/planner-surface-fixes.tasks]]). The owner said yes to the real-data run, the live apply and the tests' cap (TASK-1299 applied and verified by body hash; 1300 and 1304 Done), decided ADR-072 (TASK-1302 Done), then approved the wiring: TASK-1303 is **Done** (both migrations applied and verified; the owner still has to deploy the Python). TASK-1305 is new and `[?]`: the nightly `refresh_practice_time_estimates()` cannot run (a `round(double precision, int)` type error) and fixing it changes test minutes, so it waits for a decision. Counts: in this file In Progress −1 and `[?]` +1 (row 1303 left the list, row 1305 joined it: 437 rows, checked by counting the ids listed); in the union In Progress −1, `[?]` +1, Done +1 and one new id (610).
+*2026-12-01 (planner: flashcards and translation reach the queue):* eight new ids, TASK-1298–1305 ([[tasklist/planner-surface-fixes.tasks]]). The owner said yes to the real-data run, the live apply and the tests' cap (TASK-1299 applied and verified by body hash; 1300 and 1304 Done), decided ADR-075 (TASK-1302 Done), then approved the wiring: TASK-1303 is **Done** (both migrations applied and verified; the owner still has to deploy the Python). TASK-1305 is new and `[?]`: the nightly `refresh_practice_time_estimates()` cannot run (a `round(double precision, int)` type error) and fixing it changes test minutes, so it waits for a decision. Counts: in this file In Progress −1 and `[?]` +1 (row 1303 left the list, row 1305 joined it: 437 rows, checked by counting the ids listed); in the union In Progress −1, `[?]` +1, Done +1 and one new id (610).
 
 *2026-11-29 (second merge of main, PR #49):* both sides' rows kept. Not Started is main's 88/104 plus this branch's +2 (90/106); the other rows are this branch's (main did not change them); the total adds main's five new ids to this branch's 431/597. This branch's ids were renumbered again, TASK-1276–1290 → TASK-1283–1297 and ADR-069/068 → ADR-069/070, because main took TASK-1276–1275, ADR-069 and ADR-070.
 
@@ -1688,7 +1688,7 @@ Full spec: [[tasklist/japanese-grammar-drill.tasks]]. Feature: [[features/japane
 
 ### Planner: flashcards and translation reach the daily queue
 
-Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-072-measured-time-estimates]] (accepted and applied). TASK-1298 (surfaces no longer snowball), TASK-1299 (pool cap, applied), TASK-1300 (real-data run), TASK-1301 (measured-minutes prep, test account excluded), TASK-1302 (ADR decided), TASK-1303 (measured minutes and 10-card blocks wired and applied) and TASK-1304 (tests' carry-over capped) are Done and not listed.
+Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-075-measured-time-estimates]] (accepted and applied). TASK-1298 (surfaces no longer snowball), TASK-1299 (pool cap, applied), TASK-1300 (real-data run), TASK-1301 (measured-minutes prep, test account excluded), TASK-1302 (ADR decided), TASK-1303 (measured minutes and 10-card blocks wired and applied) and TASK-1304 (tests' carry-over capped) are Done and not listed.
 
 | ID | Feature | Title | Status | Complexity | Depends On |
 |----|---------|-------|--------|------------|------------|
