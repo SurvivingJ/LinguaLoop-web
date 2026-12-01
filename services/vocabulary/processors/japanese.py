@@ -57,6 +57,16 @@ _SKIP_POS = {"助詞", "助動詞", "記号", "補助記号", "空白"}
 _KANJI_RANGE = re.compile(r'[一-鿿㐀-䶿]')
 
 
+# Bare numbers (1, 2026, ８) and single Latin letters (B, T) are not vocabulary:
+# 27 of them reached dim_vocabulary with full generated senses and exercises, and
+# one ("T", a fragment of Tシャツ) was put in front of a learner.
+_NON_WORD_LEMMA = re.compile(r'[0-9０-９]+|[A-Za-zＡ-Ｚａ-ｚ]')
+
+
+def _is_content_lemma(pos: str, lemma: str) -> bool:
+    return pos in _CONTENT_POS and not _NON_WORD_LEMMA.fullmatch(lemma or '')
+
+
 def _has_kanji(text: str) -> bool:
     return bool(text) and bool(_KANJI_RANGE.search(text))
 
@@ -143,7 +153,7 @@ class JapaneseProcessor(BaseLanguageProcessor):
                 lemma=lemma,
                 pos=pos,
                 is_stop=pos in _SKIP_POS,
-                is_content=pos in _CONTENT_POS,
+                is_content=_is_content_lemma(pos, lemma),
                 reading=_to_hiragana(kana) if kana else '',
             ))
 
@@ -158,7 +168,7 @@ class JapaneseProcessor(BaseLanguageProcessor):
                 continue
             pos = word.feature.pos1
             lemma = self._orth_lemma(word)
-            is_content = pos in _CONTENT_POS
+            is_content = _is_content_lemma(pos, lemma)
             # Captured from THIS token's own analysis, in its actual
             # sentence context — not re-derived from `lemma` afterward (see
             # base.py docstring for why that would be unsafe for a lemma
