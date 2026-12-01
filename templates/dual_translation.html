@@ -35,6 +35,20 @@
             <p class="dt-empty__msg" id="dtEmptyMsg"></p>
         </div>
 
+        <!-- ===== PHASE 0a: Entry choice (2026-12-01) =====
+             Shown on a plain visit: translate a passage, or review the sentences
+             queued from earlier mistakes (the daily-practice items). After a
+             review batch it offers more reviewing or new translations. Skipped
+             when the page is opened for one test, or from a handoff. -->
+        <div id="dtHub" class="ld-card dt-hub" role="group" aria-labelledby="dtHubTitle" style="display:none;">
+            <h2 class="ld-h2 dt-hub__title" id="dtHubTitle"></h2>
+            <p class="dt-hub__text" id="dtHubText"></p>
+            <div class="dt-hub__actions">
+                <button type="button" class="ld-btn" id="dtHubTranslate"></button>
+                <button type="button" class="ld-btn dt-secondary" id="dtHubReview"></button>
+            </div>
+        </div>
+
         <!-- ===== PHASE 0b: Error-remediation card (TASK-731) =====
              GET /next interleaves due dt_card rows into the passage stream; the
              shared window.DTErrorCard renderer fills this container (its action

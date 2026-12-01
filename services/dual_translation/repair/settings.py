@@ -61,7 +61,14 @@ DT_REPAIR_MAX_CALLS_PER_SITTING = _int("DT_REPAIR_MAX_CALLS_PER_SITTING", 6, 1)
 DT_REPAIR_LOCATION_MAX_SHARE = _float("DT_REPAIR_LOCATION_MAX_SHARE", 0.4)
 DT_REPAIR_RECHECK_TIMEOUT_S = _float("DT_REPAIR_RECHECK_TIMEOUT_S", 5.0)
 DT_REPAIR_TEXT_MAX_CHARS = _int("DT_REPAIR_TEXT_MAX_CHARS", 400, 1)
-DT_REPAIR_DAILY_ITEMS = _int("DT_REPAIR_DAILY_ITEMS", 3, 1)
+# Items per daily-practice batch (the daily-session block and each batch of the
+# Dual Translation page's review). Raised from 3 on 2026-12-01: the owner's queue grew
+# by about 4 a day against 3 served.
+DT_REPAIR_DAILY_ITEMS = _int("DT_REPAIR_DAILY_ITEMS", 6, 1)
+# "Keep reviewing past mistakes" pulls queued items forward before they are due,
+# but never one practised in the last this-many hours (it would be the same
+# sentence the learner has just seen).
+DT_REPAIR_AHEAD_COOLDOWN_HOURS = _int("DT_REPAIR_AHEAD_COOLDOWN_HOURS", 12, 0)
 DT_REPAIR_FIRST_DUE_MIN_HOURS = _int("DT_REPAIR_FIRST_DUE_MIN_HOURS", 20, 0)
 DT_REPAIR_EXPIRY_DAYS = _int("DT_REPAIR_EXPIRY_DAYS", 30, 1)
 DT_REPAIR_HINTED_RETURN_DAYS = _int("DT_REPAIR_HINTED_RETURN_DAYS", 3, 1)

@@ -110,6 +110,9 @@
   const state = {
     // TASK-989: true after "Translate an earlier passage again" (GET /next?reserve=1).
     reserve: false,
+    // 2026-12-01: whether the entry choice's review button pulls queued items
+    // forward (nothing is due, or a batch was just finished).
+    reviewAhead: false,
     submissionId: null,
     ageTier: null,
     selfRating: null,
@@ -219,13 +222,196 @@
       renderDims(state.lastContract.scores || {});
       el.naturalnessToggleWrap.style.display = 'none';
     });
+    if (el.hubTranslate) el.hubTranslate.addEventListener('click', loadNext);
+    if (el.hubReview) {
+      el.hubReview.addEventListener('click', function () {
+        startReview(state.reviewAhead);
+      });
+    }
 
-    await loadNext();
+    await showEntry();
+  }
+
+  // ------------------------------------------------------- entry choice (2026-12-01)
+  // A plain visit opens on two choices: go to translation, or review the
+  // sentences queued from earlier mistakes (the daily-practice items, in the
+  // same sheet the daily session uses). After a batch the learner can keep
+  // reviewing past mistakes or move on to new translations. A visit for one
+  // test, or one that carries a handoff (prestudy Produce, "See full feedback",
+  // an open repair pass), goes straight to the passage as before.
+  async function showEntry() {
+    if (pageTestId() || hasPendingHandoff()) return loadNext();
+    showPhase('loading');
+    const counts = await fetchPracticeSummary();
+    // Guided repair off, no study language yet, or the call failed: no choice to offer.
+    if (!counts) return loadNext();
+    renderHub(counts, false, false);
+  }
+
+  function selectedLanguageId() {
+    try {
+      const id = parseInt(window.localStorage.getItem('selectedLanguageId'), 10);
+      return id > 0 ? id : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  // True when another page left something for this one to show: consuming it is
+  // loadNext's job, so only look.
+  function hasPendingHandoff() {
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(PRODUCE_STORAGE_KEY)) return true;
+      if (window.localStorage && window.localStorage.getItem(FEEDBACK_STORAGE_KEY)) return true;
+      const raw = window.localStorage && window.localStorage.getItem(OPEN_REPAIR_KEY);
+      if (raw) {
+        const open = JSON.parse(raw);
+        if (open && open.submission_id != null && Date.now() - open.at < OPEN_REPAIR_MAX_AGE_MS) {
+          return true;
+        }
+      }
+    } catch {
+      /* storage blocked or unreadable: no handoff */
+    }
+    return false;
+  }
+
+  // {due, more} or null. `due`: queued sentences due now; `more`: queued ones
+  // that could be reviewed early.
+  async function fetchPracticeSummary() {
+    const id = selectedLanguageId();
+    if (!id) return null;
+    try {
+      const res = await window.authFetch(
+        '/api/dual-translation/repair/practice/summary?language_id=' + encodeURIComponent(id)
+      );
+      if (!res.ok) return null;
+      const body = await res.json();
+      const d = (body && body.data) || body || {};
+      return { due: Math.max(0, d.due | 0), more: Math.max(0, d.more | 0) };
+    } catch {
+      return null;
+    }
+  }
+
+  function labelN(key, n, fallback) {
+    const v = window.LinguaI18n && window.LinguaI18n.t ? window.LinguaI18n.t(key, { n: n }) : key;
+    return v == null || v === key ? fallback.replace('{n}', String(n)) : v;
+  }
+
+  // afterReview: a batch was just finished (the choice is "keep reviewing" or
+  // "new translations"); failed: the review items could not be loaded.
+  function renderHub(counts, afterReview, failed) {
+    const queued = counts.due + counts.more;
+    el.hubTitle.textContent = afterReview
+      ? label('dual_translation.hub_done_title', 'Practice done')
+      : label('dual_translation.hub_title', 'What would you like to do?');
+    let text;
+    if (failed) {
+      text = label(
+        'dual_translation.hub_error',
+        "Couldn't load your review items. You can still translate."
+      );
+    } else if (afterReview) {
+      text =
+        queued > 0
+          ? label(
+              'dual_translation.hub_done_text',
+              'Keep going with more of your past mistakes, or move on to new translations.'
+            )
+          : label(
+              'dual_translation.hub_done_text_none',
+              'Nothing else is waiting. Move on to new translations.'
+            );
+    } else {
+      text =
+        queued > 0
+          ? label(
+              'dual_translation.hub_text',
+              'Translate a new passage, or practise the sentences you got wrong before.'
+            )
+          : label(
+              'dual_translation.hub_none_queued',
+              'No mistakes are queued for review yet. Sentences you get wrong will appear here.'
+            );
+    }
+    el.hubText.textContent = text;
+    el.hubTranslate.textContent = afterReview
+      ? label('dual_translation.hub_new_translations', 'Do new translations')
+      : label('dual_translation.hub_translate', 'Go to translation');
+    if (afterReview) {
+      el.hubReview.textContent = label(
+        'dual_translation.hub_keep_reviewing',
+        'Keep reviewing past mistakes'
+      );
+    } else if (counts.due > 0) {
+      el.hubReview.textContent = labelN(
+        'dual_translation.hub_review_due',
+        counts.due,
+        'Review past mistakes ({n} due)'
+      );
+    } else if (counts.more > 0) {
+      el.hubReview.textContent = labelN(
+        'dual_translation.hub_review_queued',
+        counts.more,
+        'Review past mistakes ({n} queued)'
+      );
+    } else {
+      el.hubReview.textContent = label('dual_translation.hub_review', 'Review past mistakes');
+    }
+    el.hubReview.hidden = !!failed || (afterReview && queued === 0);
+    el.hubReview.disabled = queued === 0;
+    state.reviewAhead = afterReview || counts.due === 0;
+    showPhase('hub');
+    if (el.hubTranslate && !afterReview && queued === 0) el.hubTranslate.focus();
+  }
+
+  // One batch of review items in the same sheet the daily session uses. `ahead`
+  // continues past what is due (queued items not due yet are pulled forward).
+  async function startReview(ahead) {
+    showPhase('loading');
+    const id = selectedLanguageId();
+    let items = [];
+    try {
+      const res = await window.authFetch(
+        '/api/dual-translation/repair/practice/due?language_id=' +
+          encodeURIComponent(id) +
+          (ahead ? '&ahead=1' : '')
+      );
+      if (!res.ok) throw new Error('practice/due ' + res.status);
+      const body = await res.json();
+      items = ((body && body.data) || body || {}).items || [];
+    } catch (e) {
+      return renderHub({ due: 0, more: 0 }, false, true);
+    }
+    if (!items.length) {
+      return renderHub((await fetchPracticeSummary()) || { due: 0, more: 0 }, true, false);
+    }
+    if (!window.DTRepairSheet) return renderHub({ due: 0, more: 0 }, false, true);
+    window.DTRepairSheet.open({
+      mode: 'daily',
+      items: items,
+      l1: items[0].l1 || '',
+      l2: items[0].l2 || '',
+      fetch: window.authFetch,
+      returnFocus: el.hub,
+      onDone: async function (r) {
+        const counts = (await fetchPracticeSummary()) || { due: 0, more: 0 };
+        // Closed part-way (or the sheet failed): back to the choice as it was.
+        const early = !!(r && (r.closedEarly || r.error));
+        renderHub(counts, !early, false);
+      },
+    });
   }
 
   function cacheEls() {
     [
       'dtLoading',
+      'dtHub',
+      'dtHubTitle',
+      'dtHubText',
+      'dtHubTranslate',
+      'dtHubReview',
       'dtError',
       'dtErrorCard',
       'dtReproduce',
@@ -269,6 +455,7 @@
 
   function showPhase(phase) {
     el.loading.style.display = phase === 'loading' ? 'block' : 'none';
+    if (el.hub) el.hub.style.display = phase === 'hub' ? 'flex' : 'none';
     el.error.style.display = phase === 'error' ? 'block' : 'none';
     el.errorCard.style.display = phase === 'errorCard' ? 'block' : 'none';
     el.reproduce.style.display = phase === 'reproduce' ? 'flex' : 'none';

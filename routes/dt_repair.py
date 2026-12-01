@@ -14,7 +14,8 @@ ownership and every rule), shape the response.
   POST /items/<id>/dispute         "Mine is fine"
   POST /items/<id>/skip            skip a daily-practice item
   POST /sessions/<id>/finish       end the repair pass
-  GET  /practice/due               today's daily-practice items
+  GET  /practice/due               today's daily-practice items (?ahead=1: then queued items not due yet)
+  GET  /practice/summary           counts: due now, more queued (read-only)
 """
 
 import logging
@@ -113,4 +114,18 @@ def practice_due() -> ApiResponse:
         if not settings.DT_GUIDED_REPAIR:
             return api_error("Guided repair is turned off", 503, error_code="REPAIR_DISABLED")
         return api_error("language_id must be an integer", 400, error_code="BAD_REQUEST")
-    return _run(service.practice_due, language_id)
+    ahead = request.args.get('ahead') in ('1', 'true')
+    return _run(service.practice_due, language_id, ahead)
+
+
+@dt_repair_bp.route('/practice/summary', methods=['GET'])
+@supabase_jwt_required
+def practice_summary() -> ApiResponse:
+    raw = request.args.get('language_id')
+    try:
+        language_id = int(raw)
+    except (TypeError, ValueError):
+        if not settings.DT_GUIDED_REPAIR:
+            return api_error("Guided repair is turned off", 503, error_code="REPAIR_DISABLED")
+        return api_error("language_id must be an integer", 400, error_code="BAD_REQUEST")
+    return _run(service.practice_summary, language_id)
