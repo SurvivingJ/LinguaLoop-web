@@ -1156,7 +1156,9 @@
         } else {
           completed = S.steps.filter((x) => x.closedNow).length;
           if (early && s && !s.closedNow && !s.direct && s.item_id != null) {
-            await itemCall(s, 'skip', itemBody(s), 4000);
+            // Closing the sheet on a sentence is not choosing to skip it: closed_early
+            // keeps the item queued (an explicit "Skip this sentence" retires it).
+            await itemCall(s, 'skip', itemBody(s, { closed_early: true }), 4000);
           }
         }
       } catch (e) {

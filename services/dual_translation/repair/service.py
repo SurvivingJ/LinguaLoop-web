@@ -544,7 +544,8 @@ def _close(db, item: dict, ctx: dict, surface: str, outcome: str, *, answer_reas
             outcome=outcome, sitting_max_hint=level, sitting=int(item.get("sitting") or 0),
             failed_sittings=int(item.get("failed_sittings") or 0),
             hinted_sittings=int(item.get("hinted_sittings") or 0),
-            local_today=_local_today(db, item["user_id"], item["l2_language_id"])))
+            local_today=_local_today(db, item["user_id"], item["l2_language_id"]),
+            dismissed=bool(body.get("closed_early"))))
         fields["last_practiced_at"] = _iso(now)
         max_level = level
     item.update(fields)
@@ -1003,10 +1004,13 @@ def full_result(db, user_id: str, submission_id: int) -> dict:
 
 
 def _due_items(db, user_id: str, language_id: int, *, write: bool,
-               today: Optional[str] = None) -> list:
+               today: Optional[str] = None, ahead: bool = False) -> list:
     """``today``: the learner's ISO date when the caller already has it (a
     pool thread cannot reach the per-request plan cache, so reading it again
-    here cost the daily session one more round trip)."""
+    here cost the daily session one more round trip).
+
+    ``ahead``: after the due items, the queued items that are not due yet
+    (``_upcoming_items``), soonest first."""
     now = _now()
     local_today = date.fromisoformat(today) if today else _local_today(db, user_id, language_id)
     if write:
@@ -1015,18 +1019,56 @@ def _due_items(db, user_id: str, language_id: int, *, write: bool,
         except Exception as exc:  # noqa: BLE001
             logger.warning("dt_repair: expiring items failed: %s", exc)
     open_subs = {s["submission_id"] for s in store.open_sessions(db, user_id)}
-    rows = [r for r in store.due_candidates(db, user_id, language_id)
-            if r.get("submission_id") not in open_subs
-            and (scheduling.is_due(r, local_today, now) or r.get("sitting_open"))]
+    candidates = [r for r in store.due_candidates(db, user_id, language_id)
+                  if r.get("submission_id") not in open_subs]
+    rows = [r for r in candidates if scheduling.is_due(r, local_today, now) or r.get("sitting_open")]
     rows.sort(key=scheduling.due_order_key)
+    if ahead:
+        taken = {r["id"] for r in rows}
+        rows += _upcoming_items([r for r in candidates if r["id"] not in taken], now)
     return rows
 
 
-def practice_due(db, user_id: str, language_id: int) -> dict:
+def _upcoming_items(candidates: list, now: datetime) -> list:
+    """Queued items that are not due yet and may be reviewed early: not expired,
+    and not practised within ``DT_REPAIR_AHEAD_COOLDOWN_HOURS``. Soonest first."""
+    cooldown = timedelta(hours=settings.DT_REPAIR_AHEAD_COOLDOWN_HOURS)
+    out = []
+    for r in candidates:
+        if r.get("queue_status") != "due":
+            continue
+        try:
+            expires = scheduling._ts(r.get("expires_at"))
+            practised = scheduling._ts(r.get("last_practiced_at"))
+        except (TypeError, ValueError):
+            continue
+        if expires is not None and expires <= now:
+            continue
+        if practised is not None and now - practised < cooldown:
+            continue
+        out.append(r)
+    out.sort(key=lambda r: (str(r.get("due_on") or ""), scheduling.due_order_key(r)))
+    return out
+
+
+def practice_due(db, user_id: str, language_id: int, ahead: bool = False) -> dict:
+    """One batch (``DT_REPAIR_DAILY_ITEMS``) of practice items. With ``ahead`` the
+    batch continues past what is due: queued items that are not due yet are
+    pulled forward to now (due date and embargo) so they open like any due item."""
     finish_stale(db, user_id)
-    rows = _due_items(db, user_id, language_id, write=True)
+    rows = _due_items(db, user_id, language_id, write=True, ahead=ahead)
+    batch = rows[:settings.DT_REPAIR_DAILY_ITEMS]
+    if ahead:
+        now = _now()
+        local_today = _local_today(db, user_id, language_id)
+        for item in batch:
+            if item.get("sitting_open") or scheduling.is_due(item, local_today, now):
+                continue
+            fields = {"due_on": local_today.isoformat(), "not_before": _iso(now)}
+            store.update_item(db, item["id"], fields)
+            item.update(fields)
     items = []
-    for position, item in enumerate(rows[:settings.DT_REPAIR_DAILY_ITEMS]):
+    for position, item in enumerate(batch):
         ctx = _ctx(db, item)
         view = dict(item)
         if not item.get("sitting_open"):
@@ -1039,6 +1081,16 @@ def practice_due(db, user_id: str, language_id: int) -> dict:
                            from_date=_local_date_of(db, user_id, language_id,
                                                     ctx["submission"].get("created_at"))))
     return {"total_due": len(rows), "items": items}
+
+
+def practice_summary(db, user_id: str, language_id: int) -> dict:
+    """Read-only counts for the Dual Translation page's entry choice: ``due`` now,
+    and ``more`` queued items that could be reviewed early. Writes nothing."""
+    rows = _due_items(db, user_id, language_id, write=False, ahead=True)
+    now = _now()
+    local_today = _local_today(db, user_id, language_id)
+    due = sum(1 for r in rows if r.get("sitting_open") or scheduling.is_due(r, local_today, now))
+    return {"due": due, "more": len(rows) - due}
 
 
 def count_due(db, user_id: str, language_id: int, today: Optional[str] = None) -> int:

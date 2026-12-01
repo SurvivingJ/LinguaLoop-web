@@ -40,7 +40,7 @@ import time
 import os
 import random
 import threading
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 from flask import Blueprint, request, g, current_app
@@ -78,6 +78,20 @@ dual_translation_bp = Blueprint("dual_translation", __name__)
 # straight from the environment (not Config) to match the other DT_* nightly
 # tunables' convention (services/dual_translation/synthesis.py knobs).
 DT_ERROR_CARD_INTERLEAVE_EVERY = max(1, int(os.environ.get('DT_ERROR_CARD_INTERLEAVE_EVERY', '4')))
+
+# GET /next retries (2026-11-30): a passage the learner translated and got
+# wrong comes back, ahead of anything new, once the wait is over. "Wrong" is a
+# latest overall band at or below DT_RETRY_BAND_MAX; the wait is
+# DT_RETRY_AFTER_HOURS since that grade; a passage stops coming back after
+# DT_RETRY_MAX_GRADES graded tries in all (the first one plus the retries) or
+# as soon as a try reaches a band above the cutoff. A skipped passage is never
+# re-served. DT_RETRY_WRONG=false turns retries off.
+DT_RETRY_WRONG = os.environ.get('DT_RETRY_WRONG', 'true').strip().lower() in ('1', 'true', 'yes', 'on')
+DT_RETRY_BAND_MAX = max(1, int(os.environ.get('DT_RETRY_BAND_MAX', '3')))
+DT_RETRY_AFTER_HOURS = max(0, int(os.environ.get('DT_RETRY_AFTER_HOURS', '20')))
+DT_RETRY_MAX_GRADES = max(2, int(os.environ.get('DT_RETRY_MAX_GRADES', '3')))
+# Retry candidates whose grade count is read per call (oldest first).
+_RETRY_CANDIDATE_READ = 8
 
 # Fallback L1 while users.native_language_id is still unset for most rows
 # (no onboarding UI captures it yet) — id 2 = English (config.py LANGUAGES).
@@ -133,18 +147,24 @@ def get_next() -> ApiResponse:
       ``test_id`` — only passages of this test (the test preview page's
         "Translate a passage from this test").
 
-    Selection (``_choose_next``, 2026-11-17): only sentence windows (ADR-037)
-    whose sentences all have a reviewed reference in the learner's L1 (no live
-    generation), never one the learner has had graded (except with ``reserve``):
+    Selection (``_choose_next``, 2026-11-17; retries added and skipped passages
+    dropped 2026-11-30): only sentence windows (ADR-037) whose sentences all
+    have a reviewed reference in the learner's L1 (no live generation), never
+    one the learner has had graded (except a retry or with ``reserve``):
 
       0. the passage the learner was last shown and neither translated nor
          skipped (``resumed`` in the answer) — not with ``reserve``;
+      0b. a retry (``retry`` and ``repeat_of`` in the answer): a passage graded
+         at or below ``DT_RETRY_BAND_MAX`` at least ``DT_RETRY_AFTER_HOURS`` ago
+         and graded fewer than ``DT_RETRY_MAX_GRADES`` times, oldest grade
+         first — not with ``reserve``;
       1. a new sentence window of a test the learner attempted;
       2. a new sentence window of a test the learner has NOT attempted, nearest
          the learner's level first (``from_untaken_test`` in the answer — the
          client says so, because the passage shows part of that test);
-      3. a passage served before and skipped, least recently served first;
-      4. with ``reserve``: a graded passage, least recently graded first.
+      3. with ``reserve``: a graded passage, least recently graded first.
+
+    A passage the learner skipped is never served again.
 
     404 ``ALL_DONE`` when nothing is left and the learner has had a passage
     graded in this language (the client then offers ``reserve``);
@@ -1130,6 +1150,18 @@ def _choose_next(db, user_id: str, l1_language_id: int, l2_language_id: int,
                                        'band': history[pid].get('band')}
             return choice
 
+    # 0b. Retry: a passage the learner translated and got wrong (latest band at
+    # or below DT_RETRY_BAND_MAX) comes back once its wait is over, ahead of new
+    # windows. A skipped passage is never part of this or of anything below.
+    if not reserve:
+        hit = _retry_hit(db, user_id, inputs, l2, in_scope)
+        if hit:
+            choice, pid = hit
+            choice['retry'] = True
+            choice['repeat_of'] = {'graded_at': history[pid].get('last_graded_at'),
+                                   'band': history[pid].get('band')}
+            return choice
+
     # 1. A new window of an attempted test (ADR-037 sentence references).
     taken_tests = inputs.taken_tests(only)
     window = _first_window(inputs, taken_tests, l2, blocked)
@@ -1142,12 +1174,9 @@ def _choose_next(db, user_id: str, l1_language_id: int, l2_language_id: int,
     if window:
         return {'kind': 'range', **window, 'untaken': True}
 
-    # 3. Served before, never graded (skipped): least recently served first.
-    ungraded = [pid for pid, h in history.items() if not h['graded']]
-    ungraded.sort(key=lambda pid: history[pid]['last_served'])
-    hit = _first_servable(inputs, ungraded, l2, in_scope)
-    if hit:
-        return hit[0]
+    # A passage served and skipped is not served again (2026-11-30, owner
+    # decision; it used to come back here, least recently served first). Its
+    # window stays out of every new window through ``blocked`` above.
 
     graded = [pid for pid, h in history.items() if h['graded']
               and int((inputs.passages.get(pid) or {}).get('l2_language_id') or 0) == l2
@@ -1167,6 +1196,78 @@ def _choose_next(db, user_id: str, l1_language_id: int, l2_language_id: int,
     # graded; graded work in another language says nothing about this one,
     # which then simply has nothing eligible (NO_PASSAGES).
     return {'kind': 'none', 'all_done': bool(graded)}
+
+
+def _parse_iso(value) -> Optional[datetime]:
+    """An ISO timestamp from PostgREST/the RPC as an aware datetime, or None."""
+    if not value:
+        return None
+    try:
+        ts = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return ts if ts.tzinfo else ts.replace(tzinfo=timezone.utc)
+
+
+def _graded_try_counts(db, user_id: str, passage_ids: list) -> dict:
+    """``{passage_id: number of this learner's graded submissions}``, read in
+    chunks. Only called when a retry is due."""
+    counts: dict = {}
+    for i in range(0, len(passage_ids), 200):
+        part = passage_ids[i:i + 200]
+        subs = _read_all_pages(lambda: (
+            db.table('dt_submission').select('id, passage_id')
+            .eq('user_id', user_id).in_('passage_id', part).order('id')
+        ))
+        by_sub = {s['id']: s['passage_id'] for s in subs}
+        sub_ids = list(by_sub)
+        for j in range(0, len(sub_ids), 200):
+            rows = (
+                db.table('dt_grade').select('submission_id')
+                .in_('submission_id', sub_ids[j:j + 200]).execute()
+            ).data or []
+            for r in rows:
+                pid = by_sub.get(r['submission_id'])
+                if pid is not None:
+                    counts[pid] = counts.get(pid, 0) + 1
+    return counts
+
+
+def _retry_hit(db, user_id: str, inputs: '_NextInputs', l2: int, in_scope,
+               now: Optional[datetime] = None) -> Optional[tuple]:
+    """The passage to retry, as ``(choice, passage_id)``, or None.
+
+    Due: graded, latest band at or below ``DT_RETRY_BAND_MAX``, graded at least
+    ``DT_RETRY_AFTER_HOURS`` ago (a grade without a usable timestamp is not
+    due), no skipped open submission (the learner skipped the retry), and fewer
+    than ``DT_RETRY_MAX_GRADES`` graded tries. Oldest grade first. Any failure
+    reading the try counts means no retry this call, never a failed /next."""
+    if not DT_RETRY_WRONG:
+        return None
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(hours=DT_RETRY_AFTER_HOURS)
+    due = []
+    for pid, h in inputs.history.items():
+        if not h.get('graded') or h.get('open_skipped'):
+            continue
+        try:
+            band = int(h.get('band'))
+        except (TypeError, ValueError):
+            continue
+        when = _parse_iso(h.get('last_graded_at'))
+        if band > DT_RETRY_BAND_MAX or when is None or when > cutoff:
+            continue
+        due.append((when, pid))
+    if not due:
+        return None
+    due.sort(key=lambda x: (x[0], x[1]))
+    ordered = [pid for _, pid in due]
+    try:
+        counts = _graded_try_counts(db, user_id, ordered)
+    except Exception as e:  # noqa: BLE001 - serve something new instead
+        logger.warning("DT /next could not count graded tries for retries: %s", e)
+        return None
+    ordered = [pid for pid in ordered if counts.get(pid, 0) < DT_RETRY_MAX_GRADES]
+    return _first_servable(inputs, ordered, l2, in_scope)
 
 
 def _first_window(inputs: '_NextInputs', tests: list, l2: int, blocked: dict) -> Optional[dict]:
@@ -1590,6 +1691,8 @@ def _serve_choice(db, user_id: str, inputs: _NextInputs, choice: dict) -> ApiRes
         extra['from_untaken_test'] = True
     if choice.get('repeat_of'):
         extra['repeat_of'] = choice['repeat_of']
+    if choice.get('retry'):
+        extra['retry'] = True
 
     test = inputs.test_meta(choice['test_id'])
     start, end = int(choice['start']), int(choice['end'])
