@@ -719,12 +719,23 @@ def _week_practice_and_review(
 def _carry_over_tests(target_counts: Dict[str, int], prior_week: Optional[Dict[str, Any]]) -> None:
     """Add half of last week's unfinished tests per skill, in place. Iterates
     target_counts, so excluded skills get none. No scale-up: tests are not
-    rescaled to absorb freed minutes."""
+    rescaled to absorb freed minutes.
+
+    The plannable surfaces (``PLANNABLE_SURFACE_SKILLS``: flashcards and dual
+    translation) are NEVER carried over. A carried count compounds: with
+    nothing completed, ``next = base + 0.5 * last`` climbs toward twice the
+    base, so a surface the daily planner never reached kept growing (flashcards
+    7 -> 21 blocks a week against a 105-minute week) and its slots then crowded
+    out everything else. Flashcards do not need a second count anyway: an
+    unfinished review is still due tomorrow, so the FSRS backlog carries
+    itself. Dual translation is simply re-asked at the template number."""
     if not prior_week:
         return
     prev_targets   = prior_week.get('target_counts', {}) or {}
     prev_completed = prior_week.get('completed_counts', {}) or {}
     for s in list(target_counts.keys()):
+        if s in PLANNABLE_SURFACE_SKILLS:
+            continue
         remaining = max(
             0,
             int(prev_targets.get(s, 0)) - int(prev_completed.get(s, 0)),
