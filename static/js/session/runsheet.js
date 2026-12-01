@@ -143,6 +143,9 @@ export function buildRunSheet({
         id: 'tests',
         count: left.length,
         byType: Object.keys(byType).map((type) => ({ type, n: byType[type] })),
+        // Tests the server deferred to make room for pre-study: still on offer
+        // after the session, so say they exist rather than hide them.
+        optionalTests: allTests.filter((q) => q.is_bonus && !q.is_completed).length,
         minutes: perTest > 0 ? Math.round(perTest * left.length) : left.length ? null : 0,
         progress: pct(tests.length - left.length, tests.length),
         done: left.length === 0,
@@ -181,12 +184,17 @@ export function buildRunSheet({
 
   const planned = rows.filter((r) => !r.optional);
   const pending = planned.filter((r) => !r.done);
+  // The header counts session items (what the in-run progress strip counts), not
+  // rows: a row with three tests is not "done" until the third.
+  const items = queue
+    .concat(practiceOnly ? newWordItems : [])
+    .filter((q) => isRequired(q) && !q.is_bonus);
   const known = pending.length > 0 && pending.every((r) => r.minutes != null);
   return {
     sections,
     rows,
-    done: planned.length - pending.length,
-    total: planned.length,
+    done: items.filter((q) => q.is_completed).length,
+    total: items.length,
     minutesLeft: known ? Math.round(pending.reduce((s, r) => s + r.minutes, 0)) : null,
   };
 }
@@ -232,6 +240,17 @@ export function renderRunSheet(sheet, { t, esc }) {
       case 'tests':
         return row.byType
           .map((b) => `${t('test_list.' + b.type, null, b.type)} ${b.n}`)
+          .concat(
+            row.optionalTests
+              ? [
+                  t(
+                    'session.sheet.tests_optional',
+                    { n: row.optionalTests },
+                    `+${row.optionalTests} optional`
+                  ),
+                ]
+              : []
+          )
           .join(' · ');
       default:
         return t(`session.sheet.${row.id}_sub`, null, SUB_FALLBACK[row.id] || '');
