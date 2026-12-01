@@ -72,6 +72,17 @@ def _is_loanword_lemma(lemma: str) -> bool:
     return bool(lemma) and bool(_LOANWORD_LEMMA.search(lemma))
 
 
+# UniDic also disambiguates homographs with a Japanese annotation: 引く-他動詞,
+# そう-様態, オウシュウ-外国. Like the loanword gloss it is dictionary metadata,
+# not part of the headword, and its kanji (他動詞) is what let these through the
+# kana-only -> kanji-lemma preference below. Keep only the headword.
+def _strip_lemma_annotation(lemma):
+    if not lemma or lemma == '*' or '-' not in lemma:
+        return lemma
+    head = lemma.split('-', 1)[0]
+    return head or None
+
+
 # UniDic tags classical conjugations as 文語形容詞-ク, 文語助動詞-ケリ, and so on.
 # Their orthBase is the classical dictionary form (長し for 長き), which no modern
 # dictionary entry matches; the lemma carries the modern headword instead.
@@ -186,6 +197,7 @@ class JapaneseProcessor(BaseLanguageProcessor):
         lemma = feature.lemma
         if _is_loanword_lemma(lemma):
             lemma = None
+        lemma = _strip_lemma_annotation(lemma)
 
         if _is_classical(getattr(feature, "cType", None)) and lemma and lemma != '*':
             return lemma
