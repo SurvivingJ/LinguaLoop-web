@@ -141,7 +141,7 @@ def render(report: Dict[str, Any]) -> str:
     lines.append('')
     lines.append(f"test accounts excluded: {len(report['test_accounts_excluded'])} "
                  f"({', '.join(report['test_accounts_excluded']) or 'none found'})")
-    lines.append('minutes per budgeted slot: a flashcards slot is one 15-card block, a dual_translation slot one passage.')
+    lines.append('minutes per budgeted slot: a flashcards slot is one 10-card block, a dual_translation slot one passage.')
     return '\n'.join(lines)
 
 
