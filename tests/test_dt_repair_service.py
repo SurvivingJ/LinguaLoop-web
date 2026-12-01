@@ -768,6 +768,65 @@ class TestDailyPractice:
             service.skip(None, USER, iid, body())
         assert e.value.status == 400
 
+    def test_the_daily_batch_is_six(self):
+        assert settings.DT_REPAIR_DAILY_ITEMS == 6
+
+    def test_closing_the_sheet_on_a_sentence_keeps_it_queued(self, scenario):
+        """closed_early: the learner closed the practice sheet, not "Skip this
+        sentence": the item stays, back tomorrow, not counted as failed."""
+        iid = self._queue_one(scenario)
+        daily = {"surface": "daily_practice"}
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        service.open_item(None, USER, iid, daily)
+        service.skip(None, USER, iid, {**daily, "closed_early": True})
+        item = scenario.store.items[iid]
+        assert item["queue_status"] == "due" and item["due_on"] == "2026-11-16"
+        assert item["failed_sittings"] == 0
+
+    def test_summary_counts_due_and_more_and_writes_nothing(self, scenario):
+        self._queue_one(scenario)
+        before = copy.deepcopy(scenario.store.items)
+        assert service.practice_summary(None, USER, 2) == {"due": 0, "more": 2}
+        assert scenario.store.items == before
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        assert service.practice_summary(None, USER, 2) == {"due": 2, "more": 0}
+
+    def test_ahead_continues_past_what_is_due_and_pulls_items_forward(self, scenario):
+        iid = self._queue_one(scenario)
+        assert service.practice_due(None, USER, 2)["items"] == []          # nothing due yet
+        due = service.practice_due(None, USER, 2, ahead=True)
+        assert due["total_due"] == 2 and iid in [s["item_id"] for s in due["items"]]
+        item = scenario.store.items[iid]
+        assert item["due_on"] == "2026-11-14" and item["not_before"].startswith("2026-11-14T12:00:00")
+        # pulled forward, so it opens like any due item (no NOT_DUE)
+        step = service.open_item(None, USER, iid, {"surface": "daily_practice"})["step"]
+        assert step["item_id"] == iid
+
+    def test_ahead_puts_due_items_first_and_leaves_later_ones_alone(self, scenario):
+        iid = self._queue_one(scenario)
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        later = scenario.store.items[iid]
+        later_id = next(i for i in scenario.store.items if i != iid)
+        scenario.store.items[later_id].update(due_on="2026-12-25", not_before="2026-12-25T00:00:00+00:00")
+        out = service.practice_due(None, USER, 2, ahead=True)
+        assert [s["item_id"] for s in out["items"]] == [iid, later_id]
+        assert later["queue_status"] == "due"
+
+    def test_ahead_never_serves_what_was_practised_in_the_last_twelve_hours(self, scenario):
+        iid = self._queue_one(scenario)
+        other = next(i for i in scenario.store.items if i != iid)
+        scenario.store.items[iid]["last_practiced_at"] = (NOW - timedelta(hours=1)).isoformat()
+        scenario.store.items[other]["last_practiced_at"] = (NOW - timedelta(hours=13)).isoformat()
+        assert service.practice_summary(None, USER, 2) == {"due": 0, "more": 1}
+        out = service.practice_due(None, USER, 2, ahead=True)
+        assert [s["item_id"] for s in out["items"]] == [other]
+
+    def test_ahead_skips_expired_items(self, scenario):
+        self._queue_one(scenario)
+        for i in scenario.store.items.values():
+            i["expires_at"] = (NOW - timedelta(hours=1)).isoformat()
+        assert service.practice_due(None, USER, 2, ahead=True)["items"] == []
+
     def test_daily_reveal_counts_failure(self, scenario):
         iid = self._queue_one(scenario)
         scenario.clock.now = NOW + timedelta(days=1, hours=1)

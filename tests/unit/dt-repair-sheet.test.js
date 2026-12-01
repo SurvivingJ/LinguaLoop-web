@@ -574,11 +574,12 @@ describe('daily mode', () => {
     expect(mock.callsTo(/finish/).length).toBe(0);
   });
 
-  it('closing mid-item skips it', async () => {
+  it('closing mid-item skips it, flagged as the sheet being closed (not a chosen skip)', async () => {
     openDaily('daily_zh');
     await flush();
     await click('#dtr-close');
     expect(mock.callsTo(/\/skip$/).length).toBe(1);
+    expect(mock.callsTo(/\/skip$/)[0].body.closed_early).toBe(true);
     expect(onDone).toHaveBeenCalledWith({ completed: 0, closedEarly: true });
   });
 });

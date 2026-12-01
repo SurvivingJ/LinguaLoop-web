@@ -54,8 +54,11 @@ def sitting_result(outcome: str) -> str:
 
 
 def after_sitting(*, outcome: str, sitting_max_hint: int, sitting: int, failed_sittings: int,
-                  hinted_sittings: int, local_today: date) -> dict:
-    """Next queue state after a daily sitting closes (tech 7.3 table)."""
+                  hinted_sittings: int, local_today: date, dismissed: bool = False) -> dict:
+    """Next queue state after a daily sitting closes (tech 7.3 table).
+
+    ``dismissed``: the sitting was closed because the learner closed the practice
+    sheet, not because they skipped the sentence."""
     kind = sitting_result(outcome)
     out: dict = {"failed_sittings": failed_sittings, "hinted_sittings": hinted_sittings}
     if kind == "fixed":
@@ -76,9 +79,13 @@ def after_sitting(*, outcome: str, sitting_max_hint: int, sitting: int, failed_s
     elif kind == "disputed":
         out["queue_status"] = "disputed"
         return out
+    elif dismissed:
+        # The sheet was closed on this sentence: it stays, back tomorrow, not counted.
+        out.update(queue_status="due", due_on=(local_today + timedelta(days=1)).isoformat())
     else:
-        # skipped: not served again (2026-11-30, owner decision; it used to come
-        # back tomorrow without counting as failed).
+        # skipped (the learner chose "Skip this sentence"): not served again
+        # (2026-11-30, owner decision; it used to come back tomorrow without
+        # counting as failed).
         out["queue_status"] = "retired"
         return out
     if sitting >= settings.DT_REPAIR_MAX_SITTINGS:

@@ -23,7 +23,7 @@ was never offered again unless the learner pressed "Translate an earlier passage
    `DT_RETRY_WRONG=false` turns it off.
 2. **Skipped passages are never served again.** Step 3 of the selection (a passage served and never graded)
    is removed. A passage the learner skips while doing a retry is not retried again. In the repair queue, a
-   sentence skipped in **daily practice** is retired (`queue_status='retired'`) instead of returning
+   sentence skipped in **daily practice** (the explicit "Skip this sentence"; closing the sheet is not a skip, amended by [[decisions/ADR-073-dt-entry-choice-and-review-ahead]]) is retired (`queue_status='retired'`) instead of returning
    tomorrow. A sentence the repair pass closed without the learner reaching it (closed early, stale session)
    is still queued: it is unresolved, not a decision to skip.
 3. **The repair pass is never bypassed by default.** `DT_REPAIR_BYPASS_FLAGGED` defaults to 0 (never) and the

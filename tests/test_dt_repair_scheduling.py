@@ -66,6 +66,12 @@ def test_disputed_and_skipped():
     assert skipped["failed_sittings"] == 0
 
 
+def test_dismissed_sheet_close_keeps_the_item_for_tomorrow():
+    kept = scheduling.after_sitting(outcome="skipped", sitting_max_hint=1, sitting=1, failed_sittings=0,
+                                    hinted_sittings=0, local_today=TODAY, dismissed=True)
+    assert kept["queue_status"] == "due" and kept["due_on"] == "2026-11-15" and kept["failed_sittings"] == 0
+
+
 def test_max_sittings_retires():
     assert _after("skipped", sitting=5)["queue_status"] == "retired"
     assert _after("self_repaired", hint=1, sitting=5)["queue_status"] == "resolved"

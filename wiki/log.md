@@ -7455,3 +7455,10 @@ Owner: "look into my profile … error profile wrong, not served retries, only E
 - **Not done:** why the nightly synthesis stopped (needs host logs); DT page still has no entry to the daily-practice block (it appears only in the daily session, capped at `DT_REPAIR_DAILY_ITEMS` 3 per sitting); reverse direction (ja → en) not built.
 - Pages created: 1 (ADR-072). Pages updated: 4 (dual-translation.tech, dt-guided-self-repair.tech, index, log).
 
+## [2026-12-01] feature | Dual Translation entry choice, review-ahead, daily batch 6
+Owner: "Yes raise the daily cap" and "when you click dual translation you should have two buttons: go to translation, and review the daily practice / queued items; after finishing those, continue reviewing past mistakes or do new translations".
+- **Code:** [[decisions/ADR-073-dt-entry-choice-and-review-ahead]]. `GET /repair/practice/summary` (new, read-only) and `practice/due?ahead=1` (pulls not-due queued items forward; 12 h practice cooldown); `DT_REPAIR_DAILY_ITEMS` 3 → 6; page hub in `templates/dual_translation.html`, `static/js/dual_translation.js`, `translation.css`, 13 strings in the four locale files. **Fix to ADR-072:** closing the practice sheet sent a skip that retired the item in progress; the sheet now sends `closed_early` and only an explicit "Skip this sentence" retires.
+- **Tests:** pytest 6,981 passed (whole suite less one unrelated file that does not collect), vitest 1,645 passed; new tests for ahead, summary, closed_early and eleven for the hub. Not deployed; no migration.
+- **Not done:** ja → en direction; why the nightly synthesis stopped.
+- Pages created: 1 (ADR-073). Pages updated: 4.
+

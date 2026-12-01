@@ -3,7 +3,7 @@ title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -100,7 +100,8 @@ monkeypatch the module attributes.
 | `DT_REPAIR_LOCATION_MAX_SHARE` | `0.4` | A span covering more than this share of the learner sentence is "not locatable" (SPEC §5.2). |
 | `DT_REPAIR_RECHECK_TIMEOUT_S` | `5` | Server-side timeout for the re-check call. |
 | `DT_REPAIR_TEXT_MAX_CHARS` | `400` | Max revision length (chars, after normalisation). Also rejected if longer than `2 × len(original sentence) + 40`. |
-| `DT_REPAIR_DAILY_ITEMS` | `3` | Max items per daily block (SPEC §8.2). |
+| `DT_REPAIR_DAILY_ITEMS` | `6` (was `3` until 2026-12-01) | Max items per batch: the daily block and each batch of the Dual Translation page's review (SPEC §8.2). |
+| `DT_REPAIR_AHEAD_COOLDOWN_HOURS` | `12` | "Keep reviewing" never pulls forward an item practised within this many hours. |
 | `DT_REPAIR_FIRST_DUE_MIN_HOURS` | `20` | First daily due not sooner than this after the episode closed. |
 | `DT_REPAIR_EXPIRY_DAYS` | `30` | Unresolved items expire this long after they were queued. |
 | `DT_REPAIR_HINTED_RETURN_DAYS` | `3` | Return interval after a daily fix that needed "what kind" or "clue". |
@@ -571,7 +572,7 @@ persisted grade. Ownership checked on `dt_submission.user_id`.
 
 ### 4.11 Daily practice
 
-`GET /repair/practice/due?language_id=<int>` → up to `DT_REPAIR_DAILY_ITEMS` due items for that L2
+`GET /repair/practice/due?language_id=<int>[&ahead=1]` → up to `DT_REPAIR_DAILY_ITEMS` due items for that L2
 (§7.2 selection), each a Step (§4.2) with `surface: "daily_practice"`, `check_cap:
 DT_REPAIR_CHECK_CAP_DAILY`, `from_date` set, `hint_level` as it would be after open (1 if rung 1
 exists, else 0) and `where` filled accordingly, `state: "open"`, plus `"total_due": int` (all due
@@ -866,7 +867,7 @@ without a rating mapping. Fixed rules live in `scheduling.py` (pure).
 | fixed / no_issue_found with level 2–3 | stays `due`, `due_on = today + DT_REPAIR_HINTED_RETURN_DAYS`; if this item already had a hinted fix sitting before, still `due` (the next unaided fix resolves it) |
 | answer shown (asked, auto after 3 checks, grader failure, budget) | `failed_sittings += 1`; 1 → `due_on = today + 2`; 2 → `today + 4`; 3 (`DT_REPAIR_RETIRE_AFTER_FAILED`) → `retired` |
 | disputed | `disputed` (removed; logged for grader QA) |
-| skipped | `retired` (since 2026-11-30: a sentence skipped in daily practice is not served again; it used to stay `due` with `due_on = today + 1`, not counted) |
+| skipped | `retired` (since 2026-11-30: a sentence the learner explicitly skips in daily practice is not served again; it used to stay `due` with `due_on = today + 1`, not counted). A sitting closed because the sheet was closed (`closed_early`) stays `due`, `due_on = today + 1` (2026-12-01) |
 | any, if `sitting ≥ DT_REPAIR_MAX_SITTINGS` and not resolved | `retired` |
 
 SPEC §8.4 lists "2 days, then 4, then 7" and "retired after 3 such sittings"; both cannot hold, so
@@ -1640,3 +1641,26 @@ These concern grading logic that is validated and was deliberately not changed. 
 - [[database/schema.tech]] · [[api/rpcs.tech]]
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — proposed: atomic write of grade, errors, session and items
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: retire `dt_card`
+
+
+## 16. Dual Translation page entry choice and review-ahead (2026-12-01)
+
+[[decisions/ADR-073-dt-entry-choice-and-review-ahead]]. A plain visit to `/dual-translation` opens on two
+buttons, "Go to translation" and "Review past mistakes (N due)" (`static/js/dual_translation.js`
+`showEntry`, markup `#dtHub`). The review runs the same `DTRepairSheet` in `mode: 'daily'` as the daily
+session's `dt_repair` block. When a batch ends the page shows "Practice done" with "Keep reviewing past
+mistakes" and "Do new translations". Skipped straight to the passage: `?test_id=`, a prestudy Produce
+handoff, a "See full feedback" handoff, or a remembered open repair pass; also when the summary call fails
+(guided repair off, 503) or no study language is stored.
+
+- `GET /repair/practice/summary?language_id=` → `{status, due, more}`: `due` = queued items due now
+  (including a sitting left open); `more` = queued items not due yet that review-ahead may serve. Read-only.
+- `GET /repair/practice/due?language_id=&ahead=1`: the batch is the due items first, then `more` items
+  soonest first. Each not-due item in the batch is **pulled forward** (`due_on` = learner-local today,
+  `not_before` = now) so it opens like a due item; `open` still enforces the due check. Excluded from `more`:
+  expired items, items practised in the last `DT_REPAIR_AHEAD_COOLDOWN_HOURS`, items of a submission whose
+  repair pass is still open. `total_due` counts the whole pool in this mode.
+- The hub's first review click uses `ahead` only when nothing is due; "Keep reviewing" always does.
+- `POST /items/<id>/skip` with `closed_early: true` (the sheet closed on a sentence) keeps the item queued,
+  back tomorrow; without it (an explicit "Skip this sentence") the item is retired
+  ([[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]]).
