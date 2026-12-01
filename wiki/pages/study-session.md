@@ -43,7 +43,7 @@ row, and remember where I got to if I close the tab halfway through.
    today"), **Flashcards**, **Pre-study**, **Comprehension tests** (with the type breakdown) and
    the Dual Translation / repair blocks. A finished row shows a tick. Words that are due or still
    to learn but have no block in today's plan are marked "Optional · after your session" and
-   do not count toward the header's "x / y done" or its time estimate; the time estimate is
+   do not count toward the header's "x / y done" (which counts session items, like the progress strip once a run starts) or its time estimate; tests the server deferred to make room for pre-study show as "+N optional" on the tests row; the time estimate is
    shown only when every unfinished row has one. If some items are already done the button
    reads "Resume session" instead of "Start session", the runner jumps straight to the first
    unfinished item, and returning to this card re-reads the live word counts. The Practice tab

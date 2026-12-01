@@ -75,6 +75,8 @@ describe('buildRunSheet', () => {
     expect(row(s, 'review')).toMatchObject({ count: 4, progress: 100, done: true, minutes: 0 });
     expect(row(s, 'learn')).toMatchObject({ count: 6, progress: 40, done: false });
     expect(row(s, 'tests')).toMatchObject({ count: 1, progress: 50, minutes: 6 });
+    // the header counts session items (like the in-run progress strip), not rows
+    expect([s.done, s.total]).toEqual([2, 7]);
   });
 
   it('marks learn done only when the quota is met and its chunks are finished', () => {
@@ -101,6 +103,10 @@ describe('buildRunSheet', () => {
     const s = buildRunSheet({ queue: q, wordStats: null });
     expect(row(s, 'tests').count).toBe(1);
     expect(row(s, 'review')).toBeUndefined();
+    // ...but the deferred test is still mentioned, not silently dropped
+    expect(row(s, 'tests').optionalTests).toBe(1);
+    const html = renderRunSheet(s, { t: (k, p, f) => f, esc: (x) => x });
+    expect(html).toContain('+1 optional');
   });
 
   it('treats words with no planned block as optional and leaves them out of the totals', () => {
@@ -189,7 +195,7 @@ describe('renderRunSheet', () => {
     expect(html).toContain('<span>34</span><small>words</small>');
     expect(html).toContain('<span>15</span><small>cards</small>');
     expect(html).toContain('session-sheet__bar');
-    expect(html).toContain('0 / 6 done');
+    expect(html).toContain('0 / 7 done');
   });
 
   it('uses the singular unit for one and a tick for finished rows', () => {
