@@ -349,7 +349,7 @@ def compute_governor_and_tail(
     and new word appears here.
     """
     if state is None:
-        return {'governor': None, 'tail': None, 'tail_queue': []}
+        return {'governor': None, 'word_stats': None, 'tail': None, 'tail_queue': []}
 
     gov = state['governor'] or {}
     practice_off = 'practice' in (state.get('excluded') or [])
@@ -361,9 +361,6 @@ def compute_governor_and_tail(
         'new_words_quota':     int(state['quota']),
         'new_words_effective': int(state['effective']),
     }
-    result: Dict[str, Any] = {'governor': governor, 'tail': None, 'tail_queue': []}
-    if not _is_main_complete(queue):
-        return result
 
     reviews_items = 0 if practice_off else int(gov.get('due_items') or 0)
     item_seconds = float(gov.get('item_seconds') or getattr(
@@ -372,6 +369,24 @@ def compute_governor_and_tail(
     words_left = max(0, min(state['effective'] - state['started_today'],
                             state['unstarted']))
     words_minutes = (max(1, int(round(words_left * mpnw))) if words_left else 0)
+
+    # The start card's "Review N / Learn N" figures. Unlike ``tail`` they are
+    # present from the first load of the day, not only once the required queue is
+    # complete. Same arithmetic as the tail, so the two never disagree.
+    word_stats = {
+        'reviews_due':       reviews_items,
+        'review_minutes':    round(reviews_minutes, 1),
+        'new_words_target':  int(state['effective']),
+        'new_words_started': int(state['started_today']),
+        'new_words_left':    words_left,
+        'new_words_minutes': words_minutes,
+    }
+    result: Dict[str, Any] = {
+        'governor': governor, 'word_stats': word_stats, 'tail': None, 'tail_queue': [],
+    }
+    if not _is_main_complete(queue):
+        return result
+
     if reviews_items <= 0 and words_left <= 0:
         return result
 
