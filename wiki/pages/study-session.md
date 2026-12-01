@@ -3,7 +3,7 @@ title: Daily Session Runner (`/session`)
 type: page
 status: complete
 tech_page: study-session.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-01
 open_questions:
   - "ANSWERED — flashcards and dual_translation are planned surfaces; listening_lab and mystery are outside the planner and are no longer test types at all ([[decisions/ADR-021-plannable-surface-boundary]]; TASK-711)."
   - "ANSWERED — the day boundary is the learner's local date from user_study_plans.timezone, UTC when unset ([[decisions/ADR-022-local-day-boundary]]; TASK-716). Known limitation: flashcard (FSRS) due dates are still read in UTC by several readers, see [[features/practice-engine.tech]]."
@@ -36,10 +36,18 @@ row, and remember where I got to if I close the tab halfway through.
    ordered queue containing today's test slots and today's practice time, split into
    chunks. Each item carries a flag saying whether it is already finished.
 
-3. **Start or resume.** Before starting, the learner sees a one-line summary — how many
-   tests, how much practice, how many items are left. If some items are already done the
-   button reads "Resume session" instead of "Start session", and the runner jumps
-   straight to the first unfinished item.
+3. **Start or resume.** Before starting, the learner sees a one-line summary and, under it,
+   a **run-sheet**: one row per kind of work in today's session, grouped as Words, Tests and
+   Writing. Each row shows how much is left, the time it should take and a progress bar —
+   **Review** (words due now), **Learn new** (today's new-word quota, e.g. "4 of 10 started
+   today"), **Flashcards**, **Pre-study**, **Comprehension tests** (with the type breakdown) and
+   the Dual Translation / repair blocks. A finished row shows a tick. Words that are due or still
+   to learn but have no block in today's plan are marked "Optional · after your session" and
+   do not count toward the header's "x / y done" or its time estimate; the time estimate is
+   shown only when every unfinished row has one. If some items are already done the button
+   reads "Resume session" instead of "Start session", the runner jumps straight to the first
+   unfinished item, and returning to this card re-reads the live word counts. The Practice tab
+   shows only the Review and Learn new rows.
 
 4. **Ordering.** The queue is deliberately mixed rather than grouped:
    - No two tests of the same type sit next to each other while a different type is

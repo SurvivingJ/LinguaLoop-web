@@ -77,14 +77,143 @@
   letter-spacing: 0;
 }
 
-.session-hero__seals {
+/* Run-sheet: one row per kind of work, in the hero card (runsheet.js). */
+.session-sheet {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px 6px;
 }
 
-.session-hero__seals:empty {
+.session-sheet.d-none {
   display: none;
+}
+
+.session-sheet__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.session-sheet__label {
+  margin: 10px 0 0;
+  font: 700 0.6875rem/1.2 var(--f-body);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.session-sheet__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.session-sheet__row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(72px, auto);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.session-sheet__row:first-child {
+  border-top: 0;
+}
+
+.session-sheet__ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 0.9375rem;
+  background: var(--brand-wash);
+  color: var(--brand);
+}
+
+.session-sheet__ic--info {
+  background: var(--info-wash);
+  color: var(--info);
+}
+
+.session-sheet__ic--glow {
+  background: var(--glow-wash);
+  color: var(--glow-text);
+}
+
+.session-sheet__ic--good {
+  background: var(--good-wash);
+  color: var(--good);
+}
+
+.session-sheet__ic--bad {
+  background: var(--bad-wash);
+  color: var(--bad);
+}
+
+.session-sheet__mid {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.session-sheet__mid b {
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-sheet__mid small {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.session-sheet__bar {
+  height: 4px;
+  margin-top: 5px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.session-sheet__bar i {
+  display: block;
+  height: 100%;
+  background: var(--good);
+}
+
+.session-sheet__val {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.session-sheet__val small {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.session-sheet__row.is-done .session-sheet__mid b,
+.session-sheet__row.is-done .session-sheet__mid small {
+  color: var(--ink-3);
+}
+
+.session-sheet__row.is-done .session-sheet__val {
+  color: var(--good);
 }
 
 .session-hero__count {
