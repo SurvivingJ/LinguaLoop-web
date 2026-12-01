@@ -268,3 +268,10 @@ migrations-only package). It also holds the only `ALTER TYPE exercise_source_typ
 | Archived file | Object | New canonical file | Live marker checked |
 |---|---|---|---|
 | `word_quiz_retake_fallback.sql` | `get_word_quiz_candidates(uuid,integer[],smallint,integer)` (tiered retake fallback) | `word_quiz_retake_fallback_hardened.sql` (same query logic, body md5 `d2d821195ae59177987bc518cf1d5c6c`, plus STABLE / SECURITY DEFINER / pinned search_path / service_role-only grant) — **pending a developer decision, not applied** | never applied: live body md5 `7670f2d5b030e5944aa3b182d8a98d90` = `phase6_security_hardening.sql`, no `Tier 2` in prosrc (2026-11-23). Archived because applying it as written would strip SECURITY DEFINER and the pinned search_path |
+
+## 2026-12-01 — build_daily_session_dt_agreed.sql (superseded by the surface-pool cap)
+
+| Archived file | Object | New canonical file | Live marker checked |
+|---|---|---|---|
+| `build_daily_session_dt_agreed.sql` | `build_daily_session(uuid,smallint,date)` (the only object it defined) | `surface_pool_cap_build_daily_session.sql` (applied 2026-12-01) | `surface_pool` present in `prosrc`; `md5(replace(prosrc, E'\r\n', E'\n'))` = `a6996f445144e14c04e9392c80a818c3`, the new file's body. Kept, not archived: `fsrs_review_day_aest.sql` (seven other functions), `phase13_build_daily_session.sql` (`week_start_for`, `test_time_estimate`), `session_module_exclusions_build_daily_session.sql` (`set_new_words_shortfall`), `word_upload_slot_scheduling.sql` (watchlist index and column), and the rollback files. |
+

@@ -1,6 +1,7 @@
 -- ============================================================================
 -- surface_pool_cap_build_daily_session.sql - never request a surface beyond what it can deliver
--- Date: 2026-12-01   NOT APPLIED. Do not apply without the owner's go-ahead.
+-- Date: 2026-12-01   APPLIED 2026-12-01 with the owner's go-ahead, after a read-only run on real data
+--                     (a what-if on the owner's week: the old logic lost 11.2 of 11.9 reserved minutes).
 --
 -- WHAT
 --   public.build_daily_session now computes each plannable surface's POOL (the blocks it
@@ -54,8 +55,10 @@
 -- After applying (migrations/CLAUDE.md): this file becomes canonical for build_daily_session.
 -- Re-run `grep -rln "FUNCTION public.build_daily_session" migrations --exclude-dir=archive` and
 -- decide, file by file, whether each older definition is fully superseded; archive those that
--- are with `git mv` plus a row in migrations/archive/README.md. fsrs_review_day_aest.sql and
--- build_daily_session_dt_agreed.sql define other live objects too and must stay.
+-- are with `git mv` plus a row in migrations/archive/README.md. Done 2026-12-01: only
+-- build_daily_session_dt_agreed.sql defined nothing else and was archived. fsrs_review_day_aest.sql,
+-- phase13_build_daily_session.sql, session_module_exclusions_build_daily_session.sql and
+-- word_upload_slot_scheduling.sql define other live objects too and stay.
 -- ============================================================================
 
 BEGIN;
