@@ -439,9 +439,11 @@ class Config:
     #
     # flashcards / dual_translation are NOT dim_test_types rows (ADR-021); they
     # are seeded here explicitly because the SQL fallback is a silent ELSE 5.0.
-    # One 'flashcards' slot == one review block of 15 cards (see
-    # routes/study_session.py::_FLASHCARD_CARDS_PER_BLOCK); one
-    # 'dual_translation' slot == one passage.
+    # One 'flashcards' slot == one review block of 10 cards (see
+    # services/study_session/queue.py::_FLASHCARD_CARDS_PER_BLOCK), seeded at the old
+    # ~28 s-a-card guess (10 x 28 s = 4.7 min); a measured card takes about 2 s, so this is
+    # only the prior that measured minutes are blended into (ADR-075,
+    # surface_time_estimates). One 'dual_translation' slot == one passage.
     TEST_TYPE_MINUTES = {
         'reading':       6,
         'listening':     5,
@@ -449,7 +451,7 @@ class Config:
         'pinyin':        4,
         'classifier_drill': 4,
         'pitch_accent':  4,
-        'flashcards':    7,
+        'flashcards':    4.7,
         'dual_translation': 12,
     }
 

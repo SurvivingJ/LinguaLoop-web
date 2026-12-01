@@ -67,10 +67,15 @@ SURFACE_BLOCKS = {
     },
 }
 
-# Cards per flashcards block. Mirrors the minutes-per-slot seed for
-# 'flashcards' in test_time_estimate (see migrations/task714_*.sql) — change
-# one and you must change the other or the budget lies.
-_FLASHCARD_CARDS_PER_BLOCK = 15
+# Cards per flashcards block. Mirrors the SQL c_cards_per_block in build_daily_session (the
+# pool is CEIL(due cards / this)) and the cards-per-slot in services/time_estimates.py;
+# the minutes-per-slot seed for 'flashcards' is this many cards at ~28 s a card. Change one
+# and you must change the others or the budget lies.
+#
+# 10, not 15 (owner, 2026-12-01): a review block is short, so it is split into several and
+# spread through the session instead of one 15-card lump at the start (see
+# _interleave_flashcards). A measured card takes about 2 s, so a block is well under a minute.
+_FLASHCARD_CARDS_PER_BLOCK = 10
 
 # TASK-533 — the timed speed round. Deliberately NOT a member of
 # SURFACE_BLOCKS: it is a bonus, not a planned surface.
@@ -262,6 +267,42 @@ def _interleave_practice(
     return result
 
 
+def _interleave_flashcards(
+    flashcards: List[Dict[str, Any]], rest: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
+    """Spread flashcard blocks evenly through every gap of the session.
+
+    The gaps are the places a block can go: the start, and right after each test. With T tests there are
+    T + 1 of them (start, after the 1st test, ..., after the last test). Block k of m goes to gap
+    ``k * (T + 1) // m``, so the blocks divide evenly across the gaps: 4 blocks and 3 tests put one in each of the
+    4 gaps; 2 blocks and 6 tests put one at the start and one after the 3rd test; 8 blocks and 3 tests put two in
+    each gap. The first block therefore always leads, and a gap holding several keeps them in order.
+
+    A block sits immediately after its test (or at the very start), never between a pre-study block and its test:
+    pre-study is inserted later, directly before its test, so the order is ``[... flashcards, prestudy, test]``.
+    With no tests the anchors are the other items instead.
+
+    Pure and deterministic: the same blocks and queue always give the same order, so resuming a session never
+    reshuffles it. Blocks are never dropped or reordered among themselves."""
+    if not flashcards:
+        return list(rest)
+
+    anchors = [i for i, item in enumerate(rest) if item.get('kind') == 'test'] or list(range(len(rest)))
+    gaps = len(anchors) + 1                      # gap 0 = the start; gap g (g >= 1) = right after anchor g - 1
+    m = len(flashcards)
+    by_gap: Dict[int, List[Dict[str, Any]]] = {}
+    for k, block in enumerate(flashcards):
+        by_gap.setdefault((k * gaps) // m, []).append(block)
+
+    after_item = {item_index: gap for gap, item_index in enumerate(anchors, start=1)}
+    out: List[Dict[str, Any]] = list(by_gap.get(0, []))
+    for i, item in enumerate(rest):
+        out.append(item)
+        if i in after_item:
+            out.extend(by_gap.get(after_item[i], []))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Optional tail (session-budget-settings, TASK-872) -- pure helpers, unit-tested
 # in tests/test_study_session_tail.py.
@@ -349,7 +390,7 @@ def compute_governor_and_tail(
     and new word appears here.
     """
     if state is None:
-        return {'governor': None, 'tail': None, 'tail_queue': []}
+        return {'governor': None, 'word_stats': None, 'tail': None, 'tail_queue': []}
 
     gov = state['governor'] or {}
     practice_off = 'practice' in (state.get('excluded') or [])
@@ -361,9 +402,6 @@ def compute_governor_and_tail(
         'new_words_quota':     int(state['quota']),
         'new_words_effective': int(state['effective']),
     }
-    result: Dict[str, Any] = {'governor': governor, 'tail': None, 'tail_queue': []}
-    if not _is_main_complete(queue):
-        return result
 
     reviews_items = 0 if practice_off else int(gov.get('due_items') or 0)
     item_seconds = float(gov.get('item_seconds') or getattr(
@@ -372,6 +410,24 @@ def compute_governor_and_tail(
     words_left = max(0, min(state['effective'] - state['started_today'],
                             state['unstarted']))
     words_minutes = (max(1, int(round(words_left * mpnw))) if words_left else 0)
+
+    # The start card's "Review N / Learn N" figures. Unlike ``tail`` they are
+    # present from the first load of the day, not only once the required queue is
+    # complete. Same arithmetic as the tail, so the two never disagree.
+    word_stats = {
+        'reviews_due':       reviews_items,
+        'review_minutes':    round(reviews_minutes, 1),
+        'new_words_target':  int(state['effective']),
+        'new_words_started': int(state['started_today']),
+        'new_words_left':    words_left,
+        'new_words_minutes': words_minutes,
+    }
+    result: Dict[str, Any] = {
+        'governor': governor, 'word_stats': word_stats, 'tail': None, 'tail_queue': [],
+    }
+    if not _is_main_complete(queue):
+        return result
+
     if reviews_items <= 0 and words_left <= 0:
         return result
 
@@ -429,8 +485,9 @@ def build_session_queue(
     other_surfaces = [i for i in surface_items if i['kind'] != 'flashcards']
 
     practice_chunks = build_practice_chunks(targets, completed_blocks)
-    queue = flashcards + _interleave_practice(
-        test_seq, practice_chunks + other_surfaces
+    queue = _interleave_flashcards(
+        flashcards,
+        _interleave_practice(test_seq, practice_chunks + other_surfaces),
     )
 
     # TASK-533 — fluency battery, appended rather than interleaved. Placing it

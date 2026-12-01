@@ -200,6 +200,15 @@ def make_seed(user_id: str, week_start: date, skill: str) -> int:
     return int(h[:8], 16)   # 32 bits
 
 
+def count_ceiling(template_count: int) -> int:
+    """The most a skill may be asked for in a week: 1.5 x its template count, rounded up.
+
+    The allocator clamps to it, and the carry-over (``_carry_over_tests``) may not lift a count past it, so
+    a skill that is never finished cannot climb to twice its template.
+    """
+    return math.ceil(template_count * 1.5)
+
+
 def allocate_test_counts(
     weekly_counts_template: Dict[str, int],
     scores: Dict[str, float],
@@ -222,7 +231,7 @@ def allocate_test_counts(
         for s in skills
     }
     floors   = {s: math.ceil(weekly_counts_template[s] * 0.5) for s in skills}
-    ceilings = {s: math.ceil(weekly_counts_template[s] * 1.5) for s in skills}
+    ceilings = {s: count_ceiling(weekly_counts_template[s]) for s in skills}
     counts = {
         s: max(floors[s], min(ceilings[s], round(raw[s])))
         for s in skills
@@ -601,8 +610,49 @@ def _observed_p50_minutes(db) -> Dict[str, Any]:
     return mapping
 
 
+# skill -> estimate_minutes for the two plannable surfaces (ADR-075), from
+# surface_time_estimates, which refresh_measured_time_estimates fills nightly. Unlike the P50 map
+# above, a FAILED read is cached too, briefly: the table does not exist until the migration is
+# applied, and a missing table must not cost a failing query on every call.
+_SURFACE_TTL_SECONDS = 600
+_SURFACE_FAILURE_TTL_SECONDS = 60
+_surface_cache: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
+
+
+def _measured_surface_minutes(db) -> Dict[str, float]:
+    """{skill: measured minutes per slot} for flashcards / dual_translation; {} when there is none."""
+    try:
+        hit = _surface_cache.get(db)
+    except TypeError:
+        hit = None
+    if hit and hit[0] > _time.monotonic():
+        return hit[1]
+    mapping: Dict[str, float] = {}
+    ttl = _SURFACE_FAILURE_TTL_SECONDS
+    try:
+        resp = db.table('surface_time_estimates').select('skill, estimate_minutes').execute()
+        for r in resp.data or []:
+            if not isinstance(r, dict) or r.get('skill') not in PLANNABLE_SURFACE_SKILLS:
+                continue
+            value = r.get('estimate_minutes')
+            if value is None:
+                continue
+            value = float(value)
+            if math.isfinite(value) and value > 0:
+                mapping[r['skill']] = value
+        ttl = _SURFACE_TTL_SECONDS
+    except Exception:
+        pass
+    try:
+        _surface_cache[db] = (_time.monotonic() + ttl, mapping)
+    except TypeError:
+        pass
+    return mapping
+
+
 def _test_time_estimate(skill: str, db) -> float:
-    """Minutes per budgeted slot of ``skill``, preferring the observed P50.
+    """Minutes per budgeted slot of ``skill``: the observed P50, else (for the two
+    plannable surfaces) the measured estimate, else the seed.
 
     Python mirror of the SQL ``public.test_time_estimate``. The two MUST agree:
     this one sizes ``total_weekly_minutes`` at Tier B, the SQL one sizes the
@@ -617,6 +667,13 @@ def _test_time_estimate(skill: str, db) -> float:
     p50 = _observed_p50_minutes(db).get(skill)
     if p50 is not None:
         return float(p50)
+
+    # ADR-075: flashcards and dual translation are not dim_test_types rows, so their measured
+    # minutes live in surface_time_estimates (same order as the SQL test_time_estimate).
+    if skill in PLANNABLE_SURFACE_SKILLS:
+        measured = _measured_surface_minutes(db).get(skill)
+        if measured is not None:
+            return measured
 
     seeded = Config.TEST_TYPE_MINUTES.get(skill)
     if seeded is None:
@@ -716,21 +773,43 @@ def _week_practice_and_review(
     return practice_pool, min(review, review_cap)
 
 
-def _carry_over_tests(target_counts: Dict[str, int], prior_week: Optional[Dict[str, Any]]) -> None:
+def _carry_over_tests(
+    target_counts: Dict[str, int], prior_week: Optional[Dict[str, Any]],
+    ceilings: Optional[Dict[str, int]] = None,
+) -> None:
     """Add half of last week's unfinished tests per skill, in place. Iterates
     target_counts, so excluded skills get none. No scale-up: tests are not
-    rescaled to absorb freed minutes."""
+    rescaled to absorb freed minutes.
+
+    ``ceilings`` (skill -> ``count_ceiling(template)``) caps what a carry-over may lift a count to. Without it
+    tests snowballed like the surfaces did: with nothing completed for eight weeks reading went 4 -> 16 and
+    listening 3 -> 13 against templates of 6, because the carry-over is added AFTER the allocator's own ceiling.
+    The cap never lowers a count the allocator already chose, and a skill with no ceiling entry is uncapped.
+
+    The plannable surfaces (``PLANNABLE_SURFACE_SKILLS``: flashcards and dual
+    translation) are NEVER carried over. A carried count compounds: with
+    nothing completed, ``next = base + 0.5 * last`` climbs toward twice the
+    base, so a surface the daily planner never reached kept growing (flashcards
+    7 -> 21 blocks a week against a 105-minute week) and its slots then crowded
+    out everything else. Flashcards do not need a second count anyway: an
+    unfinished review is still due tomorrow, so the FSRS backlog carries
+    itself. Dual translation is simply re-asked at the template number."""
     if not prior_week:
         return
     prev_targets   = prior_week.get('target_counts', {}) or {}
     prev_completed = prior_week.get('completed_counts', {}) or {}
     for s in list(target_counts.keys()):
+        if s in PLANNABLE_SURFACE_SKILLS:
+            continue
         remaining = max(
             0,
             int(prev_targets.get(s, 0)) - int(prev_completed.get(s, 0)),
         )
         if remaining > 0:
-            target_counts[s] += round(CARRY_OVER_DECAY * remaining)
+            carried = target_counts[s] + round(CARRY_OVER_DECAY * remaining)
+            if ceilings and s in ceilings:
+                carried = min(carried, max(target_counts[s], ceilings[s]))
+            target_counts[s] = carried
 
 
 def derive_weekly_plan(
@@ -791,7 +870,10 @@ def derive_weekly_plan(
         practice_target = 0
         acq_target_minutes = 0
 
-    _carry_over_tests(target_counts, signals.get('prior_week'))
+    _carry_over_tests(
+        target_counts, signals.get('prior_week'),
+        {s: count_ceiling(c) for s, c in weekly_template.items()},
+    )
 
     # Total weekly minutes (the in-budget total).
     test_minutes = sum(
@@ -1189,7 +1271,7 @@ def _refresh_exercise_time_estimates() -> Dict[str, Any]:
     """APScheduler entry point — fired daily at 04:05 UTC.
 
     Delegates to refresh_practice_time_estimates RPC
-    (migrations/phase13_refresh_practice_time_estimates.sql) which atomically
+    (migrations/measured_time_estimates.sql, which also keeps the test account out of the samples) which atomically
     updates both:
       - dim_exercise_types.expected_seconds_p50 (from exercise_attempts.time_taken_ms)
       - dim_test_types.expected_minutes_p50    (from test_attempts.duration_ms)
@@ -1231,6 +1313,27 @@ def _refresh_exercise_time_estimates() -> Dict[str, Any]:
         summary['languages_updated'] = 0
         summary['new_word_minutes_error'] = str(e)
     return summary
+
+
+def _refresh_measured_time_estimates() -> Dict[str, Any]:
+    """APScheduler entry point -- fired daily at 04:07 UTC (ADR-075).
+
+    Calls the refresh_measured_time_estimates RPC, which recomputes the measured minutes of the two
+    plannable surfaces (flashcards, dual translation) from study_time_ledger into
+    surface_time_estimates: a high quantile of per-event seconds, used as measured (not blended with the seed), once there are enough samples
+    size, the test account never a sample. Idempotent (an upsert), so both workers may run it.
+
+    Returns the RPC's jsonb summary, or an error dict (logged) so one failure never stops the scheduler.
+    """
+    db = get_supabase_admin()
+    try:
+        resp = db.rpc('refresh_measured_time_estimates', {}).execute()
+        summary = resp.data if isinstance(resp.data, dict) else {}
+        logger.info('_refresh_measured_time_estimates: %s', summary)
+        return summary
+    except Exception as e:
+        logger.error('refresh_measured_time_estimates RPC failed: %s', e)
+        return {'error': str(e)}
 
 
 # ============================================================================
