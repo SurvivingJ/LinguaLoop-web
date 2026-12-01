@@ -1,32 +1,39 @@
 -- ============================================================================
 -- measured_time_estimates.sql - measured minutes for flashcards / dual translation, test account excluded
--- Date: 2026-12-01   ADR-072 (PROPOSED).   NOT APPLIED.   PREP ONLY - NOTHING CALLS THESE FUNCTIONS.
+-- Date: 2026-12-01   ADR-072.   NOT APPLIED (owner approved the design 2026-12-01; applying needs a separate go-ahead).
 --
--- WHAT (all new objects, plus one patched nightly function; no planner behaviour changes)
+-- WHAT (new objects, the patched nightly refresh, and test_time_estimate(text) reading the measured minutes)
 --   1. public.time_estimate_excluded_users: accounts whose usage is never a timing sample. Seeded with the
 --      dedicated test account (110fb390-..., claude-test@testing-linguadojo.com).
 --   2. public.is_time_estimate_excluded(uuid): true for a row in (1) OR any user whose email is on the
 --      @testing-linguadojo.com domain, so a second test account is excluded without a migration.
 --   3. public.surface_time_estimates: the measured minutes per slot for the two plannable surfaces. They are not
 --      dim_test_types rows, so the existing expected_minutes_p50 column can never hold them.
---   4. public.refresh_measured_time_estimates(): fills (3) from study_time_ledger. NOT scheduled.
+--   4. public.refresh_measured_time_estimates(): fills (3) from study_time_ledger; web/scheduler.py runs it
+--      nightly at 04:07 UTC. Run it once by hand after applying so the planner has values at once.
+--   4b. public.test_time_estimate(text): reads (3) for flashcards and dual_translation (section 3b).
 --   5. public.refresh_practice_time_estimates(): the existing nightly refresh, with the SAME body and one added
 --      predicate per aggregation: AND NOT public.is_time_estimate_excluded(user_id). Today it has no exclusion, so
 --      once a type reaches 30 samples in 30 days the test account's scripted clicks would be in the stored median
---      the planner reads first. VERIFY BEFORE APPLY that the live body still equals
---      migrations/phase13_refresh_practice_time_estimates.sql (compare md5(prosrc)); rebase this copy if not.
+--      the planner reads first. Verified 2026-12-01: the live body equals
+--      migrations/phase13_refresh_practice_time_estimates.sql once CRLF is normalised to LF
+--      (md5 13b587c8b54c6352bb52872ca65d39ba); the guard before section 5 refuses to run if it has drifted.
 --
--- NOT IN THIS FILE (the "implement" step of ADR-072, decided separately)
---   * test_time_estimate() reading surface_time_estimates, and Config.TEST_TYPE_MINUTES / services mirrors.
---   * scheduling (4) in web/scheduler.py.
---   * re-sizing weekly counts so a day of honest, shorter slots still fills the learner's minutes.
+-- NOT IN THIS FILE
+--   * The 10-card block size inside build_daily_session: migrations/flashcard_block_size_10_build_daily_session.sql.
+--     Apply that together with this file (and deploy the Python that splits the cards the same way).
+--   * Re-sizing weekly counts: left alone on purpose (owner, 2026-12-01: "as more comes due the session will
+--     naturally fill up").
+--   * Measured minutes for TESTS: left alone on purpose (owner, 2026-12-01); the patched nightly refresh only
+--     adds the test-account exclusion to them.
 --
 -- HOW THE ESTIMATE IS FORMED (mirrors services/time_estimates.py; tests pin the two together)
 --   slot minutes = quantile(p) of per-event seconds x units_per_slot / 60, over the last p_days, rows capped at the
 --   ledger's own per-kind clamp (flashcard 120 s, dual_translation 900 s), non-positive rows dropped.
 --   Fewer than p_min_samples samples -> the seed. Otherwise blended with the seed by sample size,
 --   (n * observed + p_prior_weight * seed) / (n + p_prior_weight), then clamped to [0.25, 3 x seed].
---   A flashcards slot is one 15-card block; a dual_translation slot is one passage. Skipped items have no ledger
+--   A flashcards slot is one 10-card block (owner, 2026-12-01: smaller blocks, spread through the session);
+--   a dual_translation slot is one passage. Skipped items have no ledger
 --   row, so they never count as a (zero-second) sample.
 --
 -- VERIFY AFTER (expect the two exclusion rows true, the seeded id present):
@@ -106,12 +113,65 @@ ALTER TABLE public.surface_time_estimates ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.surface_time_estimates FROM PUBLIC, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
--- 4. the refresh (not scheduled)
+-- 3b. test_time_estimate(skill): read the measured surface minutes
+--     Live body before this change: md5(prosrc) = 0662ba87686261988ba4b63e3d8fb581 (the task715 body without its comments).
+--     New body md5 (as in this file, LF): b6871321c9e7b7ebfdc352d732e8a45f. Only the 1-arg form changes; the 2-arg
+--     (dictation, tier-aware) overload calls it for every other skill and is untouched. Callable by
+--     service_role only (checked 2026-12-01: anon and authenticated cannot execute either form), so the
+--     new table's locked-down grants cannot break a client call. The flashcards seed is 4.7 min for a
+--     10-card block (was 7.0 for 15 cards); Config.TEST_TYPE_MINUTES mirrors it.
+-- ---------------------------------------------------------------------------
+DO $guard2$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_proc
+         WHERE oid = 'public.test_time_estimate(text)'::regprocedure
+           AND md5(prosrc) IN ('0662ba87686261988ba4b63e3d8fb581', 'b6871321c9e7b7ebfdc352d732e8a45f')
+    ) THEN
+        RAISE EXCEPTION 'test_time_estimate(text) has drifted from the body this migration was built on; aborting';
+    END IF;
+END
+$guard2$;
+
+CREATE OR REPLACE FUNCTION public.test_time_estimate(p_skill text)
+RETURNS numeric LANGUAGE sql STABLE AS $$
+    SELECT COALESCE(
+        (SELECT expected_minutes_p50 FROM public.dim_test_types
+         WHERE type_code = p_skill AND expected_minutes_p50 IS NOT NULL),
+        -- ADR-072: measured minutes for the two plannable surfaces (flashcards, dual_translation);
+        -- no row (or no table content yet) falls through to the seed below.
+        (SELECT estimate_minutes FROM public.surface_time_estimates
+         WHERE skill = p_skill),
+        CASE p_skill
+            WHEN 'reading'          THEN 6.0
+            WHEN 'listening'        THEN 5.0
+            WHEN 'dictation'        THEN 6.0
+            WHEN 'pinyin'           THEN 4.0
+            WHEN 'classifier_drill' THEN 4.0
+            WHEN 'pitch_accent'     THEN 4.0
+            WHEN 'flashcards'       THEN 4.7
+            WHEN 'dual_translation' THEN 12.0
+            ELSE 5.0
+        END
+    )::numeric
+$$;
+
+COMMENT ON FUNCTION public.test_time_estimate(text) IS
+    'Expected minutes per budgeted slot of the given skill: the observed dim_test_types P50 when set, '
+    'else (flashcards, dual_translation) the measured estimate in surface_time_estimates (ADR-072), '
+    'else a per-skill seed matching Config.TEST_TYPE_MINUTES. The ELSE 5.0 catch-all is a SILENT default: '
+    'any new plannable surface must be added to the CASE (ADR-021). For dictation prefer the 2-arg overload.';
+
+REVOKE ALL ON FUNCTION public.test_time_estimate(text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.test_time_estimate(text) TO service_role;
+
+-- ---------------------------------------------------------------------------
+-- 4. the refresh (scheduled nightly at 04:07 UTC by web/scheduler.py)
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.refresh_measured_time_estimates(
     p_days         int     DEFAULT 60,
-    p_min_samples  int     DEFAULT 10,
-    p_prior_weight numeric DEFAULT 10,
+    p_min_samples  int     DEFAULT 8,
+    p_prior_weight numeric DEFAULT 3,
     p_quantile     numeric DEFAULT 0.75
 )
 RETURNS jsonb
@@ -127,7 +187,7 @@ DECLARE
 BEGIN
     WITH cfg(skill, seed_min, units_per_slot, kind, source_table, cap_s) AS (
         -- seeds mirror Config.TEST_TYPE_MINUTES / test_time_estimate; tests/test_time_estimates.py pins them
-        VALUES ('flashcards',       7.0::numeric,  15, 'flashcard',        'flashcard_review', 120),
+        VALUES ('flashcards',       4.7::numeric,  10, 'flashcard',        'flashcard_review', 120),
                ('dual_translation', 12.0::numeric,  1, 'dual_translation', 'dt_submission',    900)
     ), raw AS (
         SELECT c.skill, l.user_id, l.seconds
@@ -191,6 +251,18 @@ GRANT EXECUTE ON FUNCTION public.refresh_measured_time_estimates(int, int, numer
 -- 5. the existing nightly refresh, now without the test account
 --    (body = phase13_refresh_practice_time_estimates.sql + one predicate per aggregation)
 -- ---------------------------------------------------------------------------
+DO $guard3$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_proc
+         WHERE oid = 'public.refresh_practice_time_estimates()'::regprocedure
+           AND md5(replace(prosrc, E'\r\n', E'\n')) IN ('13b587c8b54c6352bb52872ca65d39ba', '26a92cc474d7550d0f67e41911c522ad')
+    ) THEN
+        RAISE EXCEPTION 'refresh_practice_time_estimates() has drifted from the body this migration was built on; aborting';
+    END IF;
+END
+$guard3$;
+
 CREATE OR REPLACE FUNCTION public.refresh_practice_time_estimates()
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER
    SET search_path = public, pg_temp AS $$
