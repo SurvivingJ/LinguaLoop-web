@@ -48,8 +48,9 @@ def test_the_new_body_md5_in_the_header_is_the_real_one():
     assert md5 in NEW_SQL, 'header md5 is stale: regenerate the migration'
 
 
-def test_marked_not_applied_and_guarded_against_drift():
-    assert 'NOT APPLIED' in NEW_SQL.splitlines()[1] + NEW_SQL.splitlines()[2]
+def test_marked_applied_and_guarded_against_drift():
+    assert 'APPLIED 2026-12-01' in '\n'.join(NEW_SQL.splitlines()[:5])
+    assert 'NOT APPLIED' not in NEW_SQL.splitlines()[2]
     assert 'has drifted from the body this migration was built on' in NEW_SQL
     assert LIVE_BODY_MD5_CRLF in NEW_SQL and LIVE_BODY_MD5_LF in NEW_SQL
     assert NEW_SQL.count('BEGIN;') == 1 and NEW_SQL.rstrip().endswith('COMMIT;')

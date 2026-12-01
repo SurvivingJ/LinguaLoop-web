@@ -1,6 +1,6 @@
 -- ============================================================================
 -- surface_pool_cap_build_daily_session_rollback.sql - restore the previous build_daily_session
--- Date: 2026-12-01   NOT APPLIED.
+-- Date: 2026-12-01   Use only to undo surface_pool_cap_build_daily_session.sql.
 -- The body below is the previous live body (md5 5043bd197bd3249b3a07f9f122de0563 with CRLF; 528cc8d4c0fb5cf3eed3ce29c5834959 as LF),
 -- i.e. the version in fsrs_review_day_aest.sql. Safe to re-run.
 -- ============================================================================
