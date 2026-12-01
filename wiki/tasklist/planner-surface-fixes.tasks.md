@@ -4,7 +4,7 @@ feature: planner-surface-fixes
 prose_page: ../pages/study-session.md
 tech_page: ../features/study-plans.tech.md
 total_tasks: 7
-done: 5
+done: 6
 last_updated: 2026-12-01
 ---
 
@@ -145,53 +145,60 @@ existing nightly `refresh_practice_time_estimates`, which has no exclusion today
 
 ## TASK-1302: Decide ADR-072 (measured minutes)
 
-**Status:** [?] Blocked — awaiting the owner
+**Status:** [x] Done (2026-12-01)
 **Feature:** planner-surface-fixes
 **Type:** docs
 **Complexity:** XS (<1h)
 **Depends On:** none (TASK-1298 and TASK-1299 are done)
 
 **Description:**
-Accept, change or reject [[decisions/ADR-072-measured-time-estimates]]. Questions: blend weight and p75; whether to
-measure tests the same way; how to treat a learner who has never reviewed a card.
+Owner decisions: minimum 8 samples; tests left alone; weekly counts left alone; flashcards split into 10-card blocks
+spread between the tests. The blend's prior weight was not answered; 3 is in the code as a default.
 
 **Acceptance Criteria:**
-- [ ] ADR-072 is `accepted` (or amended) and TASK-1303 unblocked.
+- [x] ADR-072 is `accepted`, with the four decisions and the open points recorded.
 
-**Technical Notes:** the owner reviewed 52 cards on 2026-12-01 (median 2 s); more sittings would firm the figure.
+**Technical Notes:** see [[decisions/ADR-072-measured-time-estimates]].
 
 **Files to Create / Modify:**
-- `wiki/decisions/ADR-072-measured-time-estimates.md` — status.
+- `wiki/decisions/ADR-072-measured-time-estimates.md` — status and decisions.
 
 **Verification:** the ADR's status line.
 
 ---
 
-## TASK-1303: Wire measured minutes into the planner
+## TASK-1303: Wire measured minutes and 10-card flashcard blocks into the planner
 
-**Status:** [?] Blocked — needs TASK-1302 (TASK-1299 is applied)
+**Status:** [~] In Progress — code and migrations written and tested; awaiting the owner's go-ahead to apply
 **Feature:** planner-surface-fixes
 **Type:** feature
 **Complexity:** L (1-2d)
 **Depends On:** TASK-1302
 
 **Description:**
-Apply `measured_time_estimates.sql`; make `test_time_estimate` read `surface_time_estimates` for the two surfaces;
-schedule `refresh_measured_time_estimates` after the existing 04:05 UTC refresh; mirror in `Config` / the Python
-estimate; delete the "no live code imports the estimator" test; then re-size the weekly counts so a day of honest,
-shorter slots still fills the learner's minutes (the owner studies about 36 minutes a week against a 105-minute plan).
+Done in the repo: the Python mirror reads `surface_time_estimates` for the two surfaces (`_measured_surface_minutes`,
+cached, a missing table falls back to the seed); the nightly job `measured_time_estimates_refresh` (04:07 UTC); the
+queue emits 10-card blocks and `_interleave_flashcards` spreads them (first leads, the rest after tests); the
+flashcards seed is 4.7 min (10 cards); defaults are minimum 8 and prior weight 3. Written, not applied:
+`migrations/measured_time_estimates.sql` (tables, exclusion, refresh, the patched nightly refresh and
+`test_time_estimate(text)`, each behind a drift guard) and `migrations/flashcard_block_size_10_build_daily_session.sql`.
 
 **Acceptance Criteria:**
-- [ ] A replay of the owner's real week with measured minutes no longer over-requests flashcards or crowds out tests.
-- [ ] The Python and SQL estimates agree (the existing parity tests, extended).
-- [ ] The test account's usage changes no stored estimate.
+- [x] The Python mirror and the SQL read measured minutes in the same order (P50, measured, seed); tests pin it.
+- [x] The test account changes no estimate (id and email domain), including in the patched nightly refresh.
+- [x] Interleave: nothing dropped or reordered, deterministic, prestudy still precedes each test.
+- [x] Real-data preview on the owner's account (read-only): 1 flashcard block (6 cards due) and 3 translations, no tests.
+- [ ] Apply `measured_time_estimates.sql`, run `refresh_measured_time_estimates()` once, apply the block-size migration, verify by hash, deploy the Python (owner go-ahead).
+- [ ] Decide the translation seed (12 min crowds tests out of today's plan; 3 min does not).
 
-**Technical Notes:** `_test_time_estimate` is the Python mirror of the SQL function; they must agree.
+**Technical Notes:** the migrations must be applied together with the Python deploy; a mismatch (pool counted in 15s while the queue serves 10s) only under-serves a few cards. Rollback: the block-size rollback file, then `DROP` the new objects and re-run `phase13_refresh_practice_time_estimates.sql` and the task715 `test_time_estimate` as listed in the file headers.
 
 **Files to Create / Modify:**
-- `migrations/measured_time_estimates.sql` (apply), `migrations/task715_test_time_estimate_tiered.sql` successor, `web/scheduler.py`, `services/study_plan_service.py`, `config.py`
+- `services/study_session/queue.py`, `services/study_plan_service.py`, `services/time_estimates.py`, `web/scheduler.py`, `config.py`, `static/js/session/players/flashcards.js` (comment)
+- `migrations/measured_time_estimates.sql`, `migrations/flashcard_block_size_10_build_daily_session.sql` (+ rollback)
+- `tests/test_flashcard_blocks_and_measured_minutes.py`, `tests/test_time_estimates.py`, `tests/test_plannable_surfaces.py`, `tests/test_platform_scheduler.py`, `tests/test_session_budget_settings.py`
 
-**Verification:** run `scripts/audit_time_estimates.py`, then open the daily session as the owner and confirm a Flashcards row.
+**Verification:** `pytest tests/test_flashcard_blocks_and_measured_minutes.py` (26); after applying, the VERIFY AFTER queries in both migration headers and a live session showing a Flashcards row in blocks of 10.
 
 ---
 

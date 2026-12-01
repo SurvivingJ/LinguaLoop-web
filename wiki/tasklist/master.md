@@ -20,14 +20,14 @@ below.
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
 | Not Started | 90 | 106 |
-| In Progress (`[~]`) | 18 | 25 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 80 | 79 |
+| In Progress (`[~]`) | 19 | 26 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 78 | 77 |
 | Won't Do (obsolete) | 3 | 3 |
 | Superseded | 3 | 3 |
-| Done | 244 | 393 |
-| **Total distinct task ids** | **438** | **609** |
+| Done | 244 | 394 |
+| **Total distinct task ids** | **437** | **609** |
 
-*2026-12-01 (planner: flashcards and translation reach the queue):* seven new ids, TASK-1298–1304 ([[tasklist/planner-surface-fixes.tasks]]). Later the same day the owner said yes to the real-data run, the live apply and the tests' cap: TASK-1299 (applied, verified by body hash), 1300 and 1304 are Done. Open: 1302 and 1303 (`[?]`, the ADR-072 decision and its wiring). Rows in this file +3 (438), union +7 (609); Done +5 in the union.
+*2026-12-01 (planner: flashcards and translation reach the queue):* seven new ids, TASK-1298–1304 ([[tasklist/planner-surface-fixes.tasks]]). Later the same day the owner said yes to the real-data run, the live apply and the tests' cap: TASK-1299 (applied, verified by body hash), 1300 and 1304 are Done. Then the owner decided ADR-072 (TASK-1302 Done): the wiring (TASK-1303) is written and tested, not applied, so it is `[~]`. Rows in this file +3 (438), union +7 (609); Done +5 in the union.
 
 *2026-11-29 (second merge of main, PR #49):* both sides' rows kept. Not Started is main's 88/104 plus this branch's +2 (90/106); the other rows are this branch's (main did not change them); the total adds main's five new ids to this branch's 431/597. This branch's ids were renumbered again, TASK-1276–1290 → TASK-1283–1297 and ADR-069/068 → ADR-069/070, because main took TASK-1276–1275, ADR-069 and ADR-070.
 
@@ -1692,8 +1692,7 @@ Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-0
 
 | ID | Feature | Title | Status | Complexity | Depends On |
 |----|---------|-------|--------|------------|------------|
-| TASK-1302 | planner-surface-fixes | Decide ADR-072 (measured minutes) | [?] | XS | — |
-| TASK-1303 | planner-surface-fixes | Wire measured minutes into the planner and re-size the weekly counts | [?] | L | TASK-1302 |
+| TASK-1303 | planner-surface-fixes | Wire measured minutes and 10-card flashcard blocks into the planner (code and migrations written; awaiting the owner's go-ahead to apply) | [~] | L | TASK-1302 |
 
 ### Language Packs (existing — unchanged)
 

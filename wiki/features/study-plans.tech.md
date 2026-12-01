@@ -78,9 +78,13 @@ ELO-rated `tests` row, so they ride a plannable *kind* rather than a new type co
    `migrations/surface_pool_cap_build_daily_session.sql`, **applied 2026-12-01** after a real-data run: on the
    owner's week with measured minutes the old logic reserved 17 flashcard blocks against a pool of 1 and lost 11.2
    of 11.9 minutes; the new logic planned 1 block, all 5 translations and 1 test with nothing lost). The pool is
-   stored as `daily_session_targets.surface_pool`. The seeds that rank surfaces (7 and 12 minutes) are 10–14 times
-   too high; replacing them with measured minutes is proposed in
-   [[decisions/ADR-072-measured-time-estimates]], not built.
+   stored as `daily_session_targets.surface_pool`. The seeds that rank surfaces (7 and 12 minutes) were 10–14 times
+   too high; [[decisions/ADR-072-measured-time-estimates]] (accepted 2026-12-01) replaces them with measured minutes
+   blended with the seed (minimum 8 samples, prior weight 3, p75; the test account excluded), read by the SQL and
+   Python `test_time_estimate` from `surface_time_estimates`, refreshed nightly at 04:07 UTC. Flashcards are now
+   **10-card blocks** (SQL `c_cards_per_block`, `_FLASHCARD_CARDS_PER_BLOCK`; seed 4.7 min) spread through the
+   session by `_interleave_flashcards` (first block leads, the rest follow tests). Written and tested, **not yet
+   applied to the live database** (TASK-1303).
 2. **Hydrate.** Surfaces skip `get_recommended_tests` and clamp to their own pool — due
    `user_flashcards` (÷15, rounded up) and `dt_passage` rows `/api/dual-translation/next` can
    actually serve. They never enter `chosen_tests`, so `test_ids`, `daily_test_load_items`, the

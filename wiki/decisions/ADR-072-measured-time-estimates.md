@@ -1,13 +1,16 @@
 ---
 title: "ADR-072: Budget flashcards and dual translation with measured minutes, not hand-set seeds"
-status: proposed
+status: accepted
 date: 2026-12-01
 ---
 
 # ADR-072: Budget flashcards and dual translation with measured minutes, not hand-set seeds
 
-**Status: PROPOSED.** Prepared, not implemented. The owner said (2026-12-01): "prep 3 but we won't
-implement yet (make sure it excludes the test account)". Nothing in the running app uses it.
+**Status: ACCEPTED 2026-12-01 (design); wired in code, migrations written, NOT yet applied to the live database.**
+Owner decisions (2026-12-01): minimum of **8** samples; tests left alone for now; weekly counts left alone ("as more
+comes due the session will naturally fill up"); flashcards split into **10-card blocks spread between the tests**
+("10 to start, then 10 after a test"). The blend's prior weight was not answered ("what are you talking about");
+**3** is in the code as a default and is one constant to change (`services/time_estimates.py` and the SQL default).
 
 ## Context
 The daily planner ranks every planned slot by `skill_value / minutes` and fills the day's test budget from
@@ -38,20 +41,26 @@ stored medians once it had enough samples.
 
 ## Decision
 1. **Order.** After [[tasklist/planner-surface-fixes.tasks]] TASK-1298 (surfaces no longer carried over), TASK-1299
-   (a surface is never requested beyond its pool; applied 2026-12-01) and TASK-1304 (tests' carry-over capped),
-   all done. Then wire measured minutes.
-2. **Measure surfaces.** `refresh_measured_time_estimates()` computes flashcards (15 x the per-card p75) and
-   dual translation (the per-passage p75) from `study_time_ledger` over 60 days into
-   `surface_time_estimates`. Skipped items have no ledger row, so they are never zero-second samples.
-3. **Blend, do not replace.** `estimate = (n x observed + 10 x seed) / (n + 10)`; fewer than 10 samples keeps
-   the seed; clamped to `[0.25, 3 x seed]`. The planner reads the stored estimate where it reads the seed today.
+   (a surface is never requested beyond its pool; applied 2026-12-01) and TASK-1304 (tests' carry-over capped), all
+   done.
+2. **Measure surfaces.** `refresh_measured_time_estimates()` computes flashcards (per-card p75 x 10 cards) and dual
+   translation (the per-passage p75) from `study_time_ledger` over 60 days into `surface_time_estimates`; run nightly
+   at 04:07 UTC. Skipped items have no ledger row, so they are never zero-second samples.
+3. **Blend, do not replace.** `estimate = (n x observed + w x seed) / (n + w)` with **w = 3**; fewer than **8** samples
+   keeps the seed; clamped to `[0.25, 3 x seed]`. The SQL `test_time_estimate(text)` and the Python
+   `_test_time_estimate` read the stored estimate for flashcards and dual translation, after the test-type P50 and
+   before the seed.
 4. **A high-ish quantile (p75).** A plan that is a little long beats one the learner cannot finish.
-5. **The test account is never a sample.** `time_estimate_excluded_users` (seeded with the dedicated test
-   account) plus any `@testing-linguadojo.com` email, through one predicate `is_time_estimate_excluded(uuid)`.
-   The existing nightly refresh gets the same predicate.
-6. **Plan to real capacity afterwards.** Shorter honest slots leave a 15- or 30-minute day under-filled
-   (the owner studies about 36 minutes a week against a 105-minute plan); weekly counts must be re-sized, a
-   separate decision.
+5. **The test account is never a sample.** `time_estimate_excluded_users` (seeded with the dedicated test account) plus
+   any `@testing-linguadojo.com` email, through one predicate `is_time_estimate_excluded(uuid)`. The existing nightly
+   refresh gets the same predicate (its live body was verified equal to its repo file on 2026-12-01).
+6. **Tests are left alone.** Their minutes stay on the seeds until the nightly P50 job has 30 samples per type (now
+   excluding the test account).
+7. **Weekly counts are left alone.** Honest, shorter slots leave a day under-filled; the owner accepts that.
+8. **Flashcards are 10-card blocks, spread through the session.** `_FLASHCARD_CARDS_PER_BLOCK` and the SQL
+   `c_cards_per_block` go 15 -> 10; the seed is 10 cards at the old ~28 s a card (4.7 min). The first block leads;
+   with m blocks and T tests, block j follows test ceil(j x T / m) (`_interleave_flashcards`); with no tests the
+   other items are the anchors.
 
 ## Consequences
 - Easier: flashcards and translation can be planned at all; the plan stops over-stating how long they take;
@@ -72,9 +81,11 @@ stored medians once it had enough samples.
   below 30, which is where every type is today.
 - **Exclude the test account by email only:** a bot logged in on another address would slip through; by id only
   would need a migration for each new test account. Both are used.
-- **Wire it now:** declined by the owner; the counts and capacity decisions come first.
+- **Wire it before the counts are decided:** accepted by the owner on 2026-12-01 with the counts left alone.
 
-## Prepared (nothing live uses it)
-`services/time_estimates.py` (the arithmetic), `scripts/audit_time_estimates.py` (read-only seed-versus-measured
-report, test account excluded), `migrations/measured_time_estimates.sql` (NOT APPLIED),
-`tests/test_time_estimates.py`.
+## Built (not applied to the live database)
+`services/time_estimates.py` (the reference arithmetic) and `scripts/audit_time_estimates.py` (read-only report, test
+account excluded); `migrations/measured_time_estimates.sql` and `migrations/flashcard_block_size_10_build_daily_session.sql`
+(both NOT APPLIED); `services/study_plan_service.py` (the Python mirror and the nightly job), `web/scheduler.py`
+(04:07 UTC), `services/study_session/queue.py` (blocks and interleave); `tests/test_time_estimates.py`,
+`tests/test_flashcard_blocks_and_measured_minutes.py`.
