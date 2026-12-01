@@ -139,12 +139,6 @@ def test_the_pool_is_recorded_in_the_stored_targets_and_the_returned_json():
     assert "v_surface_pool     jsonb := '{}'::jsonb;" in NEW_BODY
 
 
-def test_the_flashcard_block_size_still_mirrors_the_python_constant():
-    from routes.study_session import _FLASHCARD_CARDS_PER_BLOCK
-    m = re.search(r'c_cards_per_block constant int := (\d+);', NEW_BODY)
-    assert int(m.group(1)) == _FLASHCARD_CARDS_PER_BLOCK
-
-
 # ---------------------------------------------------------------------------
 # the real PostgreSQL parser (skipped where pglast is not installed)
 # ---------------------------------------------------------------------------

@@ -610,8 +610,49 @@ def _observed_p50_minutes(db) -> Dict[str, Any]:
     return mapping
 
 
+# skill -> estimate_minutes for the two plannable surfaces (ADR-072), from
+# surface_time_estimates, which refresh_measured_time_estimates fills nightly. Unlike the P50 map
+# above, a FAILED read is cached too, briefly: the table does not exist until the migration is
+# applied, and a missing table must not cost a failing query on every call.
+_SURFACE_TTL_SECONDS = 600
+_SURFACE_FAILURE_TTL_SECONDS = 60
+_surface_cache: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
+
+
+def _measured_surface_minutes(db) -> Dict[str, float]:
+    """{skill: measured minutes per slot} for flashcards / dual_translation; {} when there is none."""
+    try:
+        hit = _surface_cache.get(db)
+    except TypeError:
+        hit = None
+    if hit and hit[0] > _time.monotonic():
+        return hit[1]
+    mapping: Dict[str, float] = {}
+    ttl = _SURFACE_FAILURE_TTL_SECONDS
+    try:
+        resp = db.table('surface_time_estimates').select('skill, estimate_minutes').execute()
+        for r in resp.data or []:
+            if not isinstance(r, dict) or r.get('skill') not in PLANNABLE_SURFACE_SKILLS:
+                continue
+            value = r.get('estimate_minutes')
+            if value is None:
+                continue
+            value = float(value)
+            if math.isfinite(value) and value > 0:
+                mapping[r['skill']] = value
+        ttl = _SURFACE_TTL_SECONDS
+    except Exception:
+        pass
+    try:
+        _surface_cache[db] = (_time.monotonic() + ttl, mapping)
+    except TypeError:
+        pass
+    return mapping
+
+
 def _test_time_estimate(skill: str, db) -> float:
-    """Minutes per budgeted slot of ``skill``, preferring the observed P50.
+    """Minutes per budgeted slot of ``skill``: the observed P50, else (for the two
+    plannable surfaces) the measured estimate, else the seed.
 
     Python mirror of the SQL ``public.test_time_estimate``. The two MUST agree:
     this one sizes ``total_weekly_minutes`` at Tier B, the SQL one sizes the
@@ -626,6 +667,13 @@ def _test_time_estimate(skill: str, db) -> float:
     p50 = _observed_p50_minutes(db).get(skill)
     if p50 is not None:
         return float(p50)
+
+    # ADR-072: flashcards and dual translation are not dim_test_types rows, so their measured
+    # minutes live in surface_time_estimates (same order as the SQL test_time_estimate).
+    if skill in PLANNABLE_SURFACE_SKILLS:
+        measured = _measured_surface_minutes(db).get(skill)
+        if measured is not None:
+            return measured
 
     seeded = Config.TEST_TYPE_MINUTES.get(skill)
     if seeded is None:
@@ -1265,6 +1313,27 @@ def _refresh_exercise_time_estimates() -> Dict[str, Any]:
         summary['languages_updated'] = 0
         summary['new_word_minutes_error'] = str(e)
     return summary
+
+
+def _refresh_measured_time_estimates() -> Dict[str, Any]:
+    """APScheduler entry point -- fired daily at 04:07 UTC (ADR-072).
+
+    Calls the refresh_measured_time_estimates RPC, which recomputes the measured minutes of the two
+    plannable surfaces (flashcards, dual translation) from study_time_ledger into
+    surface_time_estimates: a high quantile of per-event seconds, blended with the seed by sample
+    size, the test account never a sample. Idempotent (an upsert), so both workers may run it.
+
+    Returns the RPC's jsonb summary, or an error dict (logged) so one failure never stops the scheduler.
+    """
+    db = get_supabase_admin()
+    try:
+        resp = db.rpc('refresh_measured_time_estimates', {}).execute()
+        summary = resp.data if isinstance(resp.data, dict) else {}
+        logger.info('_refresh_measured_time_estimates: %s', summary)
+        return summary
+    except Exception as e:
+        logger.error('refresh_measured_time_estimates RPC failed: %s', e)
+        return {'error': str(e)}
 
 
 # ============================================================================

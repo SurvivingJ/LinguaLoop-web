@@ -13,6 +13,7 @@ EXPECTED = {
     'dt_error_synthesis_nightly': ('*', 3, 50),
     'irt_calibration_nightly': ('*', 4, 0),
     'exercise_time_estimate_refresh': ('*', 4, 5),
+    'measured_time_estimates_refresh': ('*', 4, 7),
     'slug_health_nightly': ('*', 4, 10),
     'generation_queue_drain_nightly': ('*', 4, 15),
     'word_upload_watchlist_sweep_nightly': ('*', 4, 20),

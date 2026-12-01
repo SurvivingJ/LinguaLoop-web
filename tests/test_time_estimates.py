@@ -48,24 +48,26 @@ def test_quantile_edge_cases():
 
 def test_blend_shrinks_toward_the_seed_by_sample_size():
     assert te.blend(seed=7, observed=1, n=0) == 7
-    assert te.blend(seed=7, observed=1, n=10) == pytest.approx(4.0)       # halfway at n = prior weight
-    assert te.blend(seed=7, observed=1, n=1000) == pytest.approx(1.0, abs=0.07)
+    assert te.blend(seed=7, observed=1, n=3) == pytest.approx(4.0)        # halfway at n = the default prior weight (3)
+    assert te.blend(seed=7, observed=1, n=10, prior_weight=10) == pytest.approx(4.0)
+    assert te.blend(seed=7, observed=1, n=1000) == pytest.approx(1.0, abs=0.03)
 
 
 def test_too_few_samples_keep_the_seed_unchanged():
-    est = te.estimate_minutes(7.0, [2] * 9, units_per_slot=15)
-    assert (est.minutes, est.source, est.n) == (7.0, 'seed', 9)
+    est = te.estimate_minutes(4.7, [2] * 7, units_per_slot=10)
+    assert (est.minutes, est.source, est.n) == (4.7, 'seed', 7)          # the minimum is 8 samples
+    assert te.estimate_minutes(4.7, [2] * 8, units_per_slot=10).source == 'blended'
 
 
 def test_a_real_flashcard_sitting_cuts_the_block_far_below_the_seed():
-    est = te.estimate_minutes(7.0, OWNER_CARD_SECONDS, units_per_slot=15)
+    est = te.estimate_minutes(4.7, OWNER_CARD_SECONDS, units_per_slot=10)
     assert est.source == 'blended' and est.n == 52
-    assert 0.25 <= est.minutes < 2.5          # was 7; the p75 card is ~3 s, so 0.75 min observed, blended up a little
-    assert est.observed_minutes == pytest.approx(te.quantile(OWNER_CARD_SECONDS, 0.75) * 15 / 60, abs=1e-3)
+    assert 0.25 <= est.minutes < 1.5          # was 4.7; the p75 card is 3 s, so 0.5 min observed, blended up a little
+    assert est.observed_minutes == pytest.approx(te.quantile(OWNER_CARD_SECONDS, 0.75) * 10 / 60, abs=1e-3)
 
 
 def test_the_estimate_is_clamped_to_a_floor_and_a_multiple_of_the_seed():
-    assert te.estimate_minutes(7.0, [0.01] * 500, units_per_slot=15).minutes == te.DEFAULT_FLOOR_MINUTES
+    assert te.estimate_minutes(4.7, [0.01] * 500, units_per_slot=10).minutes == te.DEFAULT_FLOOR_MINUTES
     assert te.estimate_minutes(2.0, [3600] * 500).minutes <= 2.0 * te.DEFAULT_MAX_MULTIPLE_OF_SEED
 
 
@@ -99,12 +101,12 @@ def test_test_account_rows_never_change_an_estimate():
     mixed = te.usable_seconds(owner + scripted, excluded_ids=[TEST_ACCOUNT_ID])
     assert mixed['seconds'] == alone['seconds']
     assert mixed['excluded_test_account'] == 500
-    assert (te.estimate_minutes(7.0, mixed['seconds'], units_per_slot=15)
-            == te.estimate_minutes(7.0, alone['seconds'], units_per_slot=15))
+    assert (te.estimate_minutes(4.7, mixed['seconds'], units_per_slot=10)
+            == te.estimate_minutes(4.7, alone['seconds'], units_per_slot=10))
     # ...and without the exclusion the bot would have dragged the estimate down
     polluted = te.usable_seconds(owner + scripted)['seconds']
-    assert te.estimate_minutes(7.0, polluted, units_per_slot=15).minutes < \
-        te.estimate_minutes(7.0, alone['seconds'], units_per_slot=15).minutes
+    assert te.estimate_minutes(4.7, polluted, units_per_slot=10).minutes < \
+        te.estimate_minutes(4.7, alone['seconds'], units_per_slot=10).minutes
 
 
 def test_a_test_account_is_found_by_email_even_when_its_id_is_unknown():
@@ -140,7 +142,7 @@ def test_the_audit_report_excludes_the_test_account_everywhere():
     assert rows['dual_translation']['n'] == 11 and rows['dual_translation']['excluded_test_account'] == 30
     assert rows['listening']['n'] == 12 and rows['listening']['excluded_test_account'] == 40
     assert rows['listening']['p50_min'] == pytest.approx(1.5, abs=0.2)        # the owner's, not the bot's 10 s
-    assert rows['flashcards']['seed_min'] == 7 and rows['flashcards']['proposed_min'] < 7
+    assert rows['flashcards']['seed_min'] == 4.7 and rows['flashcards']['proposed_min'] < 4.7
 
 
 # ---------------------------------------------------------------------------
@@ -211,19 +213,30 @@ def test_defaults_and_clamps_match_the_python_side():
 # 4. prep only: nothing live uses any of it
 # ---------------------------------------------------------------------------
 
-def test_it_is_marked_not_applied_and_does_not_touch_the_planner_estimate():
+def test_the_migration_redefines_only_the_one_arg_test_time_estimate_behind_a_drift_guard():
     assert 'NOT APPLIED' in '\n'.join(DRAFT.splitlines()[:5])
-    assert 'FUNCTION public.test_time_estimate' not in DRAFT
+    assert 'FUNCTION public.test_time_estimate(p_skill text)' in DRAFT
+    assert 'FUNCTION public.test_time_estimate(p_skill text, p_difficulty integer)' not in DRAFT
+    assert '0662ba87686261988ba4b63e3d8fb581' in DRAFT                      # the live body it was built on
     assert 'GRANT' in DRAFT and 'ENABLE ROW LEVEL SECURITY' in DRAFT
 
 
-@pytest.mark.parametrize('path', ['services/study_plan_service.py', 'services/test_service.py',
-                                  'services/practice_session_service.py', 'web/scheduler.py',
-                                  'routes/study_session.py', 'services/study_session/queue.py',
-                                  'services/study_session/session.py', 'app.py'])
-def test_no_live_code_imports_the_estimator_yet(path):
-    """When ADR-072 is accepted and wired, delete this test with the wiring PR."""
-    text = (REPO / path).read_text(encoding='utf-8')
-    assert 'time_estimates' not in text.replace('refresh_practice_time_estimates', '') \
-                                       .replace('_refresh_exercise_time_estimates', '') \
-                                       .replace('exercise_time_estimate', ''), path
+def test_the_new_test_time_estimate_body_md5_in_the_header_is_the_real_one():
+    import hashlib
+    m = re.search(r'FUNCTION public\.test_time_estimate\(p_skill text\)\s*RETURNS numeric LANGUAGE sql STABLE AS \$\$(.*?)\$\$;',
+                  DRAFT, re.S)
+    assert hashlib.md5(m.group(1).encode()).hexdigest() in DRAFT, 'header md5 is stale: regenerate'
+
+
+def test_the_sql_estimate_reads_the_measured_table_between_the_p50_and_the_seed():
+    m = re.search(r'FUNCTION public\.test_time_estimate\(p_skill text\)\s*RETURNS numeric LANGUAGE sql STABLE AS \$\$(.*?)\$\$;',
+                  DRAFT, re.S).group(1)
+    assert m.index('dim_test_types') < m.index('surface_time_estimates') < m.index('CASE p_skill')
+
+
+def test_the_estimator_module_itself_is_not_imported_by_live_code():
+    """The planner reads the SQL-computed table; this module is the audit script's reference."""
+    for path in ('services/study_plan_service.py', 'services/test_service.py', 'web/scheduler.py',
+                 'routes/study_session.py', 'services/study_session/queue.py', 'app.py'):
+        text = (REPO / path).read_text(encoding='utf-8')
+        assert 'services.time_estimates' not in text and 'import time_estimates' not in text, path

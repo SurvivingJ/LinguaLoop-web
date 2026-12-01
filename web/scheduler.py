@@ -81,6 +81,11 @@ JOBS = (
     Job('exercise_time_estimate_refresh',
         'services.study_plan_service:_refresh_exercise_time_estimates',
         {'hour': 4, 'minute': 5}, 'Time-estimate refresh'),
+    # 04:07 measured minutes for flashcards / dual translation (ADR-072), right after the 04:05
+    # refresh of the test-type and exercise P50s it complements.
+    Job('measured_time_estimates_refresh',
+        'services.study_plan_service:_refresh_measured_time_estimates',
+        {'hour': 4, 'minute': 7}, 'Measured time estimates'),
     Job('slug_health_nightly',
         'services.model_health:run_slug_health_check',
         {'hour': 4, 'minute': 10}, 'Nightly slug health check', _log_slug_health),
