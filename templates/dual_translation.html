@@ -40,12 +40,31 @@
              queued from earlier mistakes (the daily-practice items). After a
              review batch it offers more reviewing or new translations. Skipped
              when the page is opened for one test, or from a handoff. -->
-        <div id="dtHub" class="ld-card dt-hub" role="group" aria-labelledby="dtHubTitle" style="display:none;">
-            <h2 class="ld-h2 dt-hub__title" id="dtHubTitle"></h2>
-            <p class="dt-hub__text" id="dtHubText"></p>
-            <div class="dt-hub__actions">
-                <button type="button" class="ld-btn" id="dtHubTranslate"></button>
-                <button type="button" class="ld-btn dt-secondary" id="dtHubReview"></button>
+        <div id="dtHub" class="dt-hub" role="group" aria-labelledby="dtHubTitle" style="display:none;">
+            <div class="dt-hub__head">
+                <h2 class="dt-hub__title" id="dtHubTitle"></h2>
+                <p class="dt-hub__text" id="dtHubText"></p>
+            </div>
+            <div class="dt-hub__choices">
+                <button type="button" class="dt-choice dt-choice--primary" id="dtHubTranslate">
+                    <span class="dt-choice__icon" aria-hidden="true"><i class="bi bi-translate"></i></span>
+                    <span class="dt-choice__body">
+                        <span class="dt-choice__head"><span class="dt-choice__title" id="dtHubTranslateTitle"></span></span>
+                        <span class="dt-choice__sub" id="dtHubTranslateSub"></span>
+                    </span>
+                    <span class="dt-choice__chev" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+                </button>
+                <button type="button" class="dt-choice" id="dtHubReview">
+                    <span class="dt-choice__icon" aria-hidden="true"><i class="bi bi-arrow-repeat"></i></span>
+                    <span class="dt-choice__body">
+                        <span class="dt-choice__head">
+                            <span class="dt-choice__title" id="dtHubReviewTitle"></span>
+                            <span class="dt-choice__badge" id="dtHubReviewBadge" hidden></span>
+                        </span>
+                        <span class="dt-choice__sub" id="dtHubReviewSub"></span>
+                    </span>
+                    <span class="dt-choice__chev" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+                </button>
             </div>
         </div>
 

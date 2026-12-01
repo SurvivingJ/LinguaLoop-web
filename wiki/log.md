@@ -7462,3 +7462,6 @@ Owner: "Yes raise the daily cap" and "when you click dual translation you should
 - **Not done:** ja → en direction; why the nightly synthesis stopped.
 - Pages created: 1 (ADR-073). Pages updated: 4.
 
+## [2026-12-01] fix | Entry choice restyled as cards; "Go to translation" renamed
+Owner: "Ensure the buttons are beautiful" and "Change 'go to translation' to something else". The two buttons are now choice cards (icon tile, title, one-line description, chevron; the primary one on the hero gradient, the review one with a count pill that wraps under the title on narrow screens); "Go to translation" is now "Translate something new". Checked in a browser against the dev server (`tests/e2e/dt-repair/devserver.py`, which caches templates: restart it after a template edit) at 360, 390 and 1280 px, light and dark, in the due, queued-only, nothing-queued and after-review states. Removed the first-button auto-focus (it drew a heavy focus ring on load). Locale keys changed in all four files (`hub_translate`, the `hub_*_sub` and `hub_badge_*` keys; `hub_new_translations`, `hub_review_due`, `hub_review_queued` removed). Pages updated: 3.
+
