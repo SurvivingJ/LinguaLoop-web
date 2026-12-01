@@ -1,9 +1,10 @@
-"""Measured time estimates for planned slots (ADR-072, PROPOSED - prep only).
+"""Measured time estimates for planned slots (ADR-072).
 
-NOTHING IMPORTS THIS MODULE YET. The planner still budgets with the hand-set seeds in
-``Config.TEST_TYPE_MINUTES`` and the SQL ``test_time_estimate``; ``tests/test_time_estimates.py``
-pins that. This file is the tested arithmetic that the nightly refresh and the audit script will
-share when the owner decides to wire it in.
+The arithmetic here is MIRRORED in SQL: ``refresh_measured_time_estimates()`` (migrations/
+measured_time_estimates.sql) computes it nightly into ``surface_time_estimates``, which the SQL
+``test_time_estimate`` and the Python ``_test_time_estimate`` (services/study_plan_service.py) read. The
+planner does not import this module; it is the tested reference that the audit script uses and that
+``tests/test_time_estimates.py`` pins the SQL constants against.
 
 Why it exists: the seeds are far off (a flashcard block is budgeted at 7 minutes and takes about 40
 seconds; a translation passage at 12 minutes and takes about a minute), and the nightly job that
@@ -34,13 +35,15 @@ TEST_ACCOUNT_EMAIL_DOMAINS = ('testing-linguadojo.com',)
 #: The plannable surfaces. ``units_per_slot`` turns a per-event sample into minutes per budgeted slot:
 #: a flashcards slot is one 15-card block, a dual-translation slot is one passage.
 SURFACE_SOURCES: Dict[str, Dict[str, Any]] = {
-    'flashcards': {'kind': 'flashcard', 'source_table': 'flashcard_review', 'units_per_slot': 15},
+    'flashcards': {'kind': 'flashcard', 'source_table': 'flashcard_review', 'units_per_slot': 10},
     'dual_translation': {'kind': 'dual_translation', 'source_table': 'dt_submission', 'units_per_slot': 1},
 }
 
 DEFAULT_QUANTILE = 0.75
-DEFAULT_MIN_SAMPLES = 10
-DEFAULT_PRIOR_WEIGHT = 10.0
+# Owner, 2026-12-01: a minimum of 8 samples. Prior weight 3 (my default, pending the owner): the seed is a
+# known-bad guess for these two surfaces, so a measurement should outweigh it quickly.
+DEFAULT_MIN_SAMPLES = 8
+DEFAULT_PRIOR_WEIGHT = 3.0
 DEFAULT_FLOOR_MINUTES = 0.25
 DEFAULT_MAX_MULTIPLE_OF_SEED = 3.0
 

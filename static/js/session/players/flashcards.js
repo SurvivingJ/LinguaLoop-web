@@ -3,9 +3,9 @@
 //
 // FSRS reviews are due-driven and inherently daily, which made them the single
 // largest source of study time the weekly plan could not see. One queue item is
-// one review BLOCK of ctx.item.cards cards (15 by default, mirroring
-// routes/study_session.py::_FLASHCARD_CARDS_PER_BLOCK and the 7.0-minute seed
-// in test_time_estimate).
+// one review BLOCK of ctx.item.cards cards (10 by default, mirroring
+// services/study_session/queue.py::_FLASHCARD_CARDS_PER_BLOCK and the SQL
+// c_cards_per_block). A session holds several blocks, spread between the tests.
 //
 // Reuses the existing standalone endpoints unchanged:
 //   GET  /api/flashcards/due?language_id=L   -> { cards: [...], total }
