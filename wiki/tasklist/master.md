@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-11-28
+last_updated: 2026-12-01
 ---
 
 # Master Task List
@@ -20,12 +20,14 @@ below.
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
 | Not Started | 90 | 106 |
-| In Progress (`[~]`) | 18 | 25 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 78 | 77 |
+| In Progress (`[~]`) | 19 | 26 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 82 | 81 |
 | Won't Do (obsolete) | 3 | 3 |
 | Superseded | 3 | 3 |
-| Done | 244 | 388 |
-| **Total distinct task ids** | **436** | **602** |
+| Done | 244 | 390 |
+| **Total distinct task ids** | **441** | **609** |
+
+*2026-12-01 (planner: flashcards and translation reach the queue):* seven new ids, TASK-1298–1304 ([[tasklist/planner-surface-fixes.tasks]]): two Done (1298, 1301; Done +2 in the union), one In Progress (1300), four `[?]` (1299 awaiting live apply, 1302 / 1303 / 1304 awaiting the owner or a dependency). Rows in this file +5 (441), union +7 (609).
 
 *2026-11-29 (second merge of main, PR #49):* both sides' rows kept. Not Started is main's 88/104 plus this branch's +2 (90/106); the other rows are this branch's (main did not change them); the total adds main's five new ids to this branch's 431/597. This branch's ids were renumbered again, TASK-1276–1290 → TASK-1283–1297 and ADR-069/068 → ADR-069/070, because main took TASK-1276–1275, ADR-069 and ADR-070.
 
@@ -1683,6 +1685,18 @@ Full spec: [[tasklist/japanese-grammar-drill.tasks]]. Feature: [[features/japane
 | TASK-1286 | japanese-grammar-drill | Author and review the grammar content | [x] | XL | TASK-1285 |
 | TASK-1287 | japanese-grammar-drill | Reading drill (numbers, prices, times, dates, durations, ages, katakana) | [x] | M | TASK-1284 |
 | TASK-1288 | japanese-grammar-drill | Native-speaker spot check of the grammar answer keys | [?] | M | TASK-1286 |
+
+### Planner: flashcards and translation reach the daily queue
+
+Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-072-measured-time-estimates]] (proposed). TASK-1298 (surfaces no longer snowball through the weekly carry-over) and TASK-1301 (measured-minutes prep, test account excluded, nothing wired) are Done and not listed.
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1299 | planner-surface-fixes | Never request a surface beyond what it can deliver (`build_daily_session`; migration written, not applied) | [?] | M | — |
+| TASK-1300 | planner-surface-fixes | Run the pool cap against real data (read-only harness) | [~] | S | TASK-1299 |
+| TASK-1302 | planner-surface-fixes | Decide ADR-072 (measured minutes) | [?] | XS | TASK-1299 |
+| TASK-1303 | planner-surface-fixes | Wire measured minutes into the planner and re-size the weekly counts | [?] | L | TASK-1302 |
+| TASK-1304 | planner-surface-fixes | Decide whether tests' weekly carry-over should be capped | [?] | S | TASK-1298 |
 
 ### Language Packs (existing — unchanged)
 

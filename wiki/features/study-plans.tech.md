@@ -3,7 +3,7 @@ title: Study Plans — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./study-plans.md
-last_updated: 2026-11-23
+last_updated: 2026-12-01
 dependencies:
   - "migrations/phase13_dim_study_plan_templates.sql — templates seed"
   - "migrations/phase13_dim_study_goals.sql — empty in V1"
@@ -68,6 +68,15 @@ ELO-rated `tests` row, so they ride a plannable *kind* rather than a new type co
    what a key means. In `build_daily_session` the candidate rows are tagged
    `kind='surface'` instead of `kind='test'`; the greedy value-per-minute loop treats both
    identically, so surfaces **compete for the same minutes** as tests rather than adding to them.
+   *(2026-12-01, [[tasklist/planner-surface-fixes.tasks]])* Two guards, because a surface that is never
+   reached otherwise inflates and then wastes budget: (a) the weekly **carry-over skips surfaces**
+   (`_carry_over_tests`: `next = base + 0.5 x last` doubled an unserved flashcards target, 7 -> 21 blocks a week,
+   TASK-1298, live in code); (b) the daily pass **caps each surface at its pool** (due flashcards / 15, servable
+   passages) *before* budgeting, so blocks that do not exist are never reserved and the freed minutes go to
+   tests (TASK-1299, `migrations/surface_pool_cap_build_daily_session.sql`, written, **not applied**). The pool is
+   stored as `daily_session_targets.surface_pool`. The seeds that rank surfaces (7 and 12 minutes) are 10–14 times
+   too high; replacing them with measured minutes is proposed in
+   [[decisions/ADR-072-measured-time-estimates]], not built.
 2. **Hydrate.** Surfaces skip `get_recommended_tests` and clamp to their own pool — due
    `user_flashcards` (÷15, rounded up) and `dt_passage` rows `/api/dual-translation/next` can
    actually serve. They never enter `chosen_tests`, so `test_ids`, `daily_test_load_items`, the
