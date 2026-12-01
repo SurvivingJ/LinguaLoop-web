@@ -3,7 +3,7 @@ title: Database Schema — Technical Specification
 type: schema-tech
 status: complete
 prose_page: ../database/schema.md
-last_updated: 2026-11-27
+last_updated: 2026-12-01
 dependencies:
   - "Supabase PostgreSQL"
   - "pgvector extension"
@@ -28,6 +28,7 @@ The schema lives in Supabase PostgreSQL with Row-Level Security (RLS) policies o
 **Total relations (live, 2026-11-23):** 108 in schema `public`: 100 tables and 8 views (the 2026-05-12 count of 64 is superseded; 28 tables were dropped on 2026-09-22 and about 60 were added since, all listed below). `language_model_config` was dropped by the 2026-05-05 model-routing refactor ([migrations/drop_dim_languages_model_columns.sql](../../migrations/drop_dim_languages_model_columns.sql)).
 **Enum types:** 1 (`exercise_source_type`, values `grammar, vocabulary, collocation, conversation, style`; only `vocabulary` and `collocation` rows remain meaningful after the archive)
 **Views:** 8, all `security_invoker = true` (see Views)
+*Added after this count (2026-12-01, ADR-072): `time_estimate_excluded_users` and `surface_time_estimates`, both RLS on with no policy.*
 **Triggers:** 23 across 17 tables (see Triggers)
 **RLS coverage:** all 100 tables have RLS enabled; 42 carry at least one policy, the rest are RLS-on with no policy (service role only). No table grants INSERT, UPDATE or DELETE to `anon` or `authenticated`.
 **Application functions:** 214 (85 SECURITY DEFINER), plus extension functions; see [[database/rpcs.tech]]. Extensions installed: `plpgsql`, `pg_stat_statements`, `uuid-ossp`, `pgcrypto`, `intarray`, `supabase_vault`, `vector` 0.8.0, `pg_trgm`, `fuzzystrmatch`.
@@ -2506,6 +2507,27 @@ Idempotent ledger of study seconds credited per week, per learner and language, 
 | `credited_at` | timestamptz | NN | `now()` |
 
 UNIQUE `(kind, source_table, source_id)` (the idempotency key); FKs `language_id` -> `dim_languages(id)`, `user_id` -> `auth.users(id)` ON DELETE CASCADE (note: `auth.users`, not `public.users`). Index `study_time_ledger_week_idx (user_id, language_id, week_start_date)`.
+
+#### `time_estimate_excluded_users`
+Accounts whose usage is never a timing sample (ADR-072). Columns: `user_id` uuid PK, `reason` text NN, `created_at` timestamptz NN `now()`. Seeded with the dedicated test account (`110fb390-0c84-4852-bb52-f7cca62a91cc`). Read by `is_time_estimate_excluded(uuid)`, which also excludes any `@testing-linguadojo.com` email. Migration `measured_time_estimates.sql` (applied 2026-12-01). RLS on, no policy, no client grants: service role only.
+
+#### `surface_time_estimates`
+Measured minutes per budgeted slot for the two plannable surfaces (ADR-072); a slot is one 10-card flashcards block or one dual-translation passage. Written by `refresh_measured_time_estimates()` (nightly 04:07 UTC); read by `test_time_estimate(text)` and by `_measured_surface_minutes` in `services/study_plan_service.py`. One row per skill.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `skill` | text | NN | PK, CHECK `flashcards`,`dual_translation` |
+| `n` | int | NN | usable samples (test account, non-positive and over-cap rows dropped) |
+| `p50_minutes`, `quantile_minutes`, `p90_minutes` | numeric | | per slot |
+| `quantile` | numeric | NN | 0.75 |
+| `seed_minutes` | numeric | NN | 4.7 / 12.0 |
+| `estimate_minutes` | numeric | NN | what the planner reads: the measured quantile clamped to [0.25, 3 x seed], or the seed below the minimum |
+| `source` | text | NN | CHECK `seed`,`measured` |
+| `excluded_rows` | int | NN | test-account ledger rows left out |
+| `window_days` | int | NN | 60 |
+| `computed_at` | timestamptz | NN | `now()` |
+
+Migration `measured_time_estimates.sql` (applied 2026-12-01). Live on first run: flashcards `n 52, measured, 0.33`; dual_translation `n 8, measured, 1.54`. RLS on, no policy, no client grants: service role only.
 
 #### `user_classifier_mastery`
 Per-learner mastery of each Chinese classifier in Classifier Drill. Written by function `update_classifier_mastery`; read by `get_classifier_drill_session_v2` and `max_unlocked_tier`. Migration `task998_classifier_drill_levels.sql`. Service-role only.

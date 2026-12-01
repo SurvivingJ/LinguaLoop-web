@@ -3,14 +3,14 @@ title: "Planner: flashcards and translation reach the daily queue — Task Break
 feature: planner-surface-fixes
 prose_page: ../pages/study-session.md
 tech_page: ../features/study-plans.tech.md
-total_tasks: 7
-done: 6
+total_tasks: 8
+done: 7
 last_updated: 2026-12-01
 ---
 
 # Planner: flashcards and translation reach the daily queue — Task Breakdown
 
-TASK-1298 to TASK-1304. Background: on 2026-12-01 the owner asked why flashcards never reached the daily
+TASK-1298 to TASK-1305. Background: on 2026-12-01 the owner asked why flashcards never reached the daily
 queue (log entry "Do flashcards make it into the daily queue?"). Findings: a surface the planner never reached
 kept growing through the weekly carry-over (flashcards 7 -> 21 blocks a week against a 105-minute week); the
 daily pass could request more blocks than the learner had cards for and the dropped blocks' minutes were lost;
@@ -116,15 +116,15 @@ read-only harness built from the migration's own SQL (temp tables, aborts with a
 
 ## TASK-1301: Prepare measured time estimates (test account excluded)
 
-**Status:** [x] Done (2026-12-01, repo; nothing wired)
+**Status:** [x] Done (2026-12-01; prepared in the repo, then applied under TASK-1303)
 **Feature:** planner-surface-fixes
 **Type:** infra
 **Complexity:** L (1-2d)
 **Depends On:** none
 
 **Description:**
-`services/time_estimates.py` (blend, quantile, clamps, exclusion), `scripts/audit_time_estimates.py` (read-only
-report), `migrations/measured_time_estimates.sql` (NOT APPLIED) and `tests/test_time_estimates.py`. The test
+`services/time_estimates.py` (quantile, clamps, exclusion; no blend), `scripts/audit_time_estimates.py` (read-only
+report), `migrations/measured_time_estimates.sql` (applied 2026-12-01 under TASK-1303) and `tests/test_time_estimates.py`. The test
 account is excluded by id and by the `@testing-linguadojo.com` domain everywhere, including a patched copy of the
 existing nightly `refresh_practice_time_estimates`, which has no exclusion today.
 
@@ -153,7 +153,8 @@ existing nightly `refresh_practice_time_estimates`, which has no exclusion today
 
 **Description:**
 Owner decisions: minimum 8 samples; tests left alone; weekly counts left alone; flashcards split into 10-card blocks
-spread between the tests. The blend's prior weight was not answered; 3 is in the code as a default.
+spread between the tests. Then, on the wiring: use the measured value as it is (no blend with the seed), spread the
+blocks evenly over every gap, and never put one between a pre-study block and its test.
 
 **Acceptance Criteria:**
 - [x] ADR-072 is `accepted`, with the four decisions and the open points recorded.
@@ -169,36 +170,40 @@ spread between the tests. The blend's prior weight was not answered; 3 is in the
 
 ## TASK-1303: Wire measured minutes and 10-card flashcard blocks into the planner
 
-**Status:** [~] In Progress — code and migrations written and tested; awaiting the owner's go-ahead to apply
+**Status:** [x] Done (2026-12-01; owner: "apply the wiring"). The Python still has to be deployed by the owner.
 **Feature:** planner-surface-fixes
 **Type:** feature
 **Complexity:** L (1-2d)
 **Depends On:** TASK-1302
 
 **Description:**
-Done in the repo: the Python mirror reads `surface_time_estimates` for the two surfaces (`_measured_surface_minutes`,
-cached, a missing table falls back to the seed); the nightly job `measured_time_estimates_refresh` (04:07 UTC); the
-queue emits 10-card blocks and `_interleave_flashcards` spreads them (first leads, the rest after tests); the
-flashcards seed is 4.7 min (10 cards); defaults are minimum 8 and prior weight 3. Written, not applied:
-`migrations/measured_time_estimates.sql` (tables, exclusion, refresh, the patched nightly refresh and
-`test_time_estimate(text)`, each behind a drift guard) and `migrations/flashcard_block_size_10_build_daily_session.sql`.
+The Python mirror reads `surface_time_estimates` for the two surfaces (`_measured_surface_minutes`, cached, a missing
+table falls back to the seed); the nightly job `measured_time_estimates_refresh` (04:07 UTC); the queue emits 10-card
+blocks and `_interleave_flashcards` divides them evenly over every gap (start, after each test, end), with pre-study
+inserted directly before its test afterwards; the flashcards seed is 4.7 min (10 cards); the estimate is the measured
+p75 itself (no blend), minimum 8 samples. Applied to the live database: `migrations/measured_time_estimates.sql`
+(tables, exclusion, refresh, the patched nightly refresh and `test_time_estimate(text)`, each behind a drift guard)
+and `migrations/flashcard_block_size_10_build_daily_session.sql` (as a guarded in-place edit).
 
 **Acceptance Criteria:**
 - [x] The Python mirror and the SQL read measured minutes in the same order (P50, measured, seed); tests pin it.
 - [x] The test account changes no estimate (id and email domain), including in the patched nightly refresh.
-- [x] Interleave: nothing dropped or reordered, deterministic, prestudy still precedes each test.
+- [x] Interleave: nothing dropped or reordered, deterministic; blocks divided evenly over all T + 1 gaps; nothing ever sits between a pre-study block and its test (pinned across the whole queue builder).
 - [x] Real-data preview on the owner's account (read-only): 1 flashcard block (6 cards due) and 3 translations, no tests.
-- [ ] Apply `measured_time_estimates.sql`, run `refresh_measured_time_estimates()` once, apply the block-size migration, verify by hash, deploy the Python (owner go-ahead).
-- [ ] Decide the translation seed (12 min crowds tests out of today's plan; 3 min does not).
+- [x] Applied and verified by hash: `test_time_estimate(text)` `b6871321…`, nightly refresh `26a92cc4…`, `build_daily_session` `add7bdbe…` (LF-normalised); RLS on both new tables; every function `service_role` only; the test account excluded and the owner counted.
+- [x] `refresh_measured_time_estimates()` run once: flashcards 0.33 min per block (52 reviews, 50 test-account rows excluded), translation 1.54 min per passage (8 samples, 12 excluded). The first run failed on a missing `::numeric` cast before writing anything; fixed, re-applied, pinned by a test.
+- [x] A live `build_daily_session` call for the TEST ACCOUNT: `surface_pool {flashcards 4, dual_translation 174}`, `surface_counts {flashcards 4, dual_translation 3}`.
+- [ ] Owner deploys the Python (until then the old queue builder splits in 15s and the planner mirror reads the seed; this only under-serves a few cards).
+- [ ] Decide the translation estimate: 1.54 min rests on exactly 8 samples from one account.
 
-**Technical Notes:** the migrations must be applied together with the Python deploy; a mismatch (pool counted in 15s while the queue serves 10s) only under-serves a few cards. Rollback: the block-size rollback file, then `DROP` the new objects and re-run `phase13_refresh_practice_time_estimates.sql` and the task715 `test_time_estimate` as listed in the file headers.
+**Technical Notes:** rollback is the block-size rollback file, then `DROP` the new objects and re-run `migrations/archive/phase13_refresh_practice_time_estimates.sql` and the task715 `test_time_estimate`, as listed in the file headers. `surface_pool_cap_build_daily_session.sql` and `phase13_refresh_practice_time_estimates.sql` were archived (single-object files now superseded; the security lint's stale allowlist entry was removed with the second).
 
 **Files to Create / Modify:**
 - `services/study_session/queue.py`, `services/study_plan_service.py`, `services/time_estimates.py`, `web/scheduler.py`, `config.py`, `static/js/session/players/flashcards.js` (comment)
 - `migrations/measured_time_estimates.sql`, `migrations/flashcard_block_size_10_build_daily_session.sql` (+ rollback)
 - `tests/test_flashcard_blocks_and_measured_minutes.py`, `tests/test_time_estimates.py`, `tests/test_plannable_surfaces.py`, `tests/test_platform_scheduler.py`, `tests/test_session_budget_settings.py`
 
-**Verification:** `pytest tests/test_flashcard_blocks_and_measured_minutes.py` (26); after applying, the VERIFY AFTER queries in both migration headers and a live session showing a Flashcards row in blocks of 10.
+**Verification:** `pytest tests/test_flashcard_blocks_and_measured_minutes.py tests/test_time_estimates.py`; `select * from surface_time_estimates`; the VERIFY AFTER queries in both migration headers.
 
 ---
 
@@ -230,3 +235,33 @@ The cap never lowers a count the allocator already chose.
 **Verification:** `pytest tests/test_surface_carry_over.py` (14 passed).
 
 ---
+
+---
+
+## TASK-1305: Decide what to do about the nightly `refresh_practice_time_estimates()` that cannot run
+
+**Status:** [?] Awaiting the owner's decision (it would change the planner's test minutes, which the owner asked to leave alone)
+**Feature:** planner-surface-fixes
+**Type:** bug
+**Complexity:** XS (<1h) once decided
+**Depends On:** an owner decision on measured minutes for tests
+
+**Description:**
+Found 2026-12-01 while applying TASK-1303. The statement that builds the test-type median computes
+`percentile_cont(0.5) WITHIN GROUP (ORDER BY ta.duration_ms) / 60000.0` (double precision) and passes it to
+`ROUND(..., 1)`; `round(double precision, integer)` does not exist, so the function fails on its second statement and
+rolls back, and nothing it computes is stored. Reproduced with a read-only SELECT; none of the 11 `dim_test_types` or
+26 `dim_exercise_types` rows has a stored median. The patched copy in `measured_time_estimates.sql` keeps the same
+expression on purpose (so nothing changes without a decision). The fix is one cast: `ROUND(src.p50_minutes::numeric, 1)`.
+
+**Acceptance Criteria:**
+- [ ] Owner decides whether stored test medians (30 samples per type in 30 days, test account excluded) should drive test minutes.
+- [ ] If yes: add the cast, re-apply behind the existing drift guard, run once, list which types gained a value and what the planner now budgets.
+- [ ] If no: leave it, and say in ADR-072 that the job is deliberately inert.
+
+**Technical Notes:** not run against the live database to prove the failure, because a working run would write to `dim_exercise_types` and `dim_test_types`. Related: [[decisions/ADR-072-measured-time-estimates]] (open points).
+
+**Files to Create / Modify:**
+- `migrations/measured_time_estimates.sql` — the cast, if approved.
+
+**Verification:** `select public.refresh_practice_time_estimates()` returns counts instead of an error; `select count(*) from dim_test_types where expected_minutes_p50 is not null`.
