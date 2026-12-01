@@ -33,6 +33,25 @@ def test_loanword_lemma_never_returned(surface, orth, lemma, expected):
     assert JapaneseProcessor._orth_lemma(_word(surface, orth, lemma)) == expected
 
 
+@pytest.mark.parametrize('surface, orth, lemma, expected', [
+    # kana-only surface: the annotation's kanji used to win the kanji-lemma rule
+    ('ひく', 'ひく', '引く-他動詞', '引く'),
+    ('そう', 'そう', 'そう-様態', 'そう'),
+    ('オウシュウ', 'オウシュウ', 'オウシュウ-外国', 'オウシュウ'),
+    # kanji orthBase is unaffected
+    ('引い', '引く', '引く-他動詞', '引く'),
+    # no orthBase: fall back to the stripped headword
+    ('ひく', '*', '引く-他動詞', '引く'),
+])
+def test_japanese_annotation_is_stripped(surface, orth, lemma, expected):
+    assert JapaneseProcessor._orth_lemma(_word(surface, orth, lemma)) == expected
+
+
+def test_classical_lemma_annotation_is_stripped():
+    word = _word('長き', '長し', '長い-形容詞', c_type='文語形容詞-ク')
+    assert JapaneseProcessor._orth_lemma(word) == '長い'
+
+
 def test_kana_surface_still_prefers_kanji_lemma():
     assert JapaneseProcessor._orth_lemma(_word('しろ', 'しろ', '城')) == '城'
 
