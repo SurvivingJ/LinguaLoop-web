@@ -6,11 +6,11 @@ date: 2026-12-01
 
 # ADR-072: Budget flashcards and dual translation with measured minutes, not hand-set seeds
 
-**Status: ACCEPTED 2026-12-01 (design); wired in code, migrations written, NOT yet applied to the live database.**
-Owner decisions (2026-12-01): minimum of **8** samples; tests left alone for now; weekly counts left alone ("as more
-comes due the session will naturally fill up"); flashcards split into **10-card blocks spread between the tests**
-("10 to start, then 10 after a test"). The blend's prior weight was not answered ("what are you talking about");
-**3** is in the code as a default and is one constant to change (`services/time_estimates.py` and the SQL default).
+**Status: ACCEPTED 2026-12-01 and APPLIED to the live database the same day (Python still to be deployed by the owner).**
+Owner decisions (2026-12-01): minimum of **8** samples; **use the measured value as it is, no blend with the seed**;
+tests left alone for now; weekly counts left alone ("as more comes due the session will naturally fill up");
+flashcards split into **10-card blocks, spread evenly over every gap** (start, after each test, end), and never
+between a pre-study block and its test.
 
 ## Context
 The daily planner ranks every planned slot by `skill_value / minutes` and fills the day's test budget from
@@ -46,10 +46,11 @@ stored medians once it had enough samples.
 2. **Measure surfaces.** `refresh_measured_time_estimates()` computes flashcards (per-card p75 x 10 cards) and dual
    translation (the per-passage p75) from `study_time_ledger` over 60 days into `surface_time_estimates`; run nightly
    at 04:07 UTC. Skipped items have no ledger row, so they are never zero-second samples.
-3. **Blend, do not replace.** `estimate = (n x observed + w x seed) / (n + w)` with **w = 3**; fewer than **8** samples
-   keeps the seed; clamped to `[0.25, 3 x seed]`. The SQL `test_time_estimate(text)` and the Python
-   `_test_time_estimate` read the stored estimate for flashcards and dual translation, after the test-type P50 and
-   before the seed.
+3. **The measurement is the estimate (no blend).** Fewer than **8** samples keeps the seed; otherwise the p75 itself,
+   clamped to `[0.25, 3 x seed]` so one odd week cannot zero or explode a plan. (An earlier draft blended it with the
+   seed at weight 3; the owner chose "use approved measured weights, don't blend with guess".) The SQL
+   `test_time_estimate(text)` and the Python `_test_time_estimate` read the stored estimate for flashcards and dual
+   translation, after the test-type P50 and before the seed.
 4. **A high-ish quantile (p75).** A plan that is a little long beats one the learner cannot finish.
 5. **The test account is never a sample.** `time_estimate_excluded_users` (seeded with the dedicated test account) plus
    any `@testing-linguadojo.com` email, through one predicate `is_time_estimate_excluded(uuid)`. The existing nightly
@@ -57,10 +58,14 @@ stored medians once it had enough samples.
 6. **Tests are left alone.** Their minutes stay on the seeds until the nightly P50 job has 30 samples per type (now
    excluding the test account).
 7. **Weekly counts are left alone.** Honest, shorter slots leave a day under-filled; the owner accepts that.
-8. **Flashcards are 10-card blocks, spread through the session.** `_FLASHCARD_CARDS_PER_BLOCK` and the SQL
-   `c_cards_per_block` go 15 -> 10; the seed is 10 cards at the old ~28 s a card (4.7 min). The first block leads;
-   with m blocks and T tests, block j follows test ceil(j x T / m) (`_interleave_flashcards`); with no tests the
-   other items are the anchors.
+8. **Flashcards are 10-card blocks, spread evenly over every gap.** `_FLASHCARD_CARDS_PER_BLOCK` and the SQL
+   `c_cards_per_block` go 15 -> 10; the seed is 10 cards at the old ~28 s a card (4.7 min). With T tests there are
+   T + 1 gaps (start, after the first test, ..., after the last); m blocks are divided across them, block k going to
+   gap floor(k x (T + 1) / m) (`_interleave_flashcards`). 4 blocks and 3 tests give `F T F T F T F`; 8 blocks give two
+   per gap; 2 blocks and 6 tests give one at the start and one after the third test. With no tests the other items
+   are the anchors. Pre-study is inserted directly before its test after this step, so a block never sits between a
+   pre-study block and the test it prepares (`tests/test_flashcard_blocks_and_measured_minutes.py` pins it across the
+   whole queue builder).
 
 ## Consequences
 - Easier: flashcards and translation can be planned at all; the plan stops over-stating how long they take;
@@ -69,23 +74,49 @@ stored medians once it had enough samples.
   functions; the dual-translation pool query already runs once per build and is not made heavier here.
 - Constrained: `Config.TEST_TYPE_MINUTES`, the SQL seed and `routes/study_session.py::_FLASHCARD_CARDS_PER_BLOCK`
   stay a mirrored set (`tests/test_time_estimates.py` pins the draft's constants to them).
-- Open: whether per-learner estimates are worth it; whether tests should be blended the same way (the patched
+- Open: whether per-learner estimates are worth it; whether tests should use measured minutes too (the patched
   nightly function only excludes the test account for them); how to treat a learner who has never reviewed a
   card (the owner had none until 2026-12-01, so the card figure comes from one sitting).
+- Open, found 2026-12-01 while applying: **the existing nightly `refresh_practice_time_estimates()` cannot have
+  succeeded.** It rounds `percentile_cont(...) / 60000.0` (double precision), and `round(double precision, integer)`
+  does not exist (reproduced with a read-only SELECT); all 11 `dim_test_types` and all 26 `dim_exercise_types` rows
+  have no stored median. The patched copy in `measured_time_estimates.sql` carries the same expression, so it still
+  fails and changes nothing. It was left unfixed on purpose: a working job would start feeding stored medians into
+  the planner's test minutes, which the owner asked to leave alone (TASK-1305 asks for the decision).
+- At the first run the planner's measured values are 0.33 min per 10-card block (52 reviews, 2 s a card) and 1.54
+  min per translation passage (**8 samples, exactly the minimum**). Both come from the owner's account, so one
+  learner's pace decides them until more accounts have history.
 
 ## Alternatives Considered
 - **Just lower the seeds by hand** (flashcards 0.7, translation 1): cheapest, but the same guess with new numbers
   and no way to follow real use.
 - **Use the median instead of p75:** under-budgets slow days.
+- **Blend the measurement with the seed** (weight 3): steadier on a thin sample, but with a seed 10 times too high
+  it would still budget a block at about 1.3 minutes instead of 0.33; the owner chose the measurement.
 - **Replace the seed once n >= 30 (the existing rule):** a jump from a guess to a thin sample; nothing at all
   below 30, which is where every type is today.
 - **Exclude the test account by email only:** a bot logged in on another address would slip through; by id only
   would need a migration for each new test account. Both are used.
 - **Wire it before the counts are decided:** accepted by the owner on 2026-12-01 with the counts left alone.
 
-## Built (not applied to the live database)
+## Built and applied
 `services/time_estimates.py` (the reference arithmetic) and `scripts/audit_time_estimates.py` (read-only report, test
 account excluded); `migrations/measured_time_estimates.sql` and `migrations/flashcard_block_size_10_build_daily_session.sql`
-(both NOT APPLIED); `services/study_plan_service.py` (the Python mirror and the nightly job), `web/scheduler.py`
+(**both applied 2026-12-01**); `services/study_plan_service.py` (the Python mirror and the nightly job), `web/scheduler.py`
 (04:07 UTC), `services/study_session/queue.py` (blocks and interleave); `tests/test_time_estimates.py`,
 `tests/test_flashcard_blocks_and_measured_minutes.py`.
+
+Applied in this order, each behind a drift guard, then verified:
+1. `measured_time_estimates.sql`: `test_time_estimate(text)` now md5 `b6871321…`, nightly refresh md5 `26a92cc4…`
+   (both LF-normalised and equal to the file); the test account excluded and the owner counted; both new tables have
+   RLS on and no client grants; the four functions are executable by `service_role` only.
+2. **First run failed**: `percentile_cont` returns double precision and `round(double precision, integer)` does not
+   exist. The error came before any write; the function was re-applied with `::numeric` casts (the file now has them
+   and a test pins them) and then ran: flashcards `n 52, measured, 0.33`, translation `n 8, measured, 1.54`, 50 and 12
+   test-account rows excluded.
+3. `build_daily_session` block size 15 -> 10 by a guarded in-place edit; new LF md5 `add7bdbe…`, `SECURITY DEFINER`,
+   `search_path = public, pg_temp`, `service_role` only. A live call for the test account returned
+   `surface_pool {flashcards: 4, dual_translation: 174}` and `surface_counts {flashcards: 4, dual_translation: 3}`.
+
+**Deploy window:** until the Python is deployed, the old queue builder still splits cards in 15s while the SQL counts
+blocks of 10 and the Python planner mirror still reads the seed. That only under-serves a few cards.

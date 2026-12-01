@@ -128,7 +128,7 @@ key and degrades to no surface items.
 ## Ordering Algorithm
 
 `services/study_session/queue.py::build_session_queue(tests, targets, completed_blocks, user_id, load_date, speed_round_available=False)`
-composes the pure helpers below (the first flashcards block, then tests interleaved with practice chunks and Dual Translation items with the remaining 10-card flashcards blocks placed after tests, then the optional speed round). Determinism is the contract: two GETs must yield identical order.
+composes the pure helpers below (tests interleaved with practice chunks and Dual Translation items; the 10-card flashcards blocks divided evenly over every gap, i.e. the start, after each test and the end, by `_interleave_flashcards`; then pre-study inserted directly before its test, so a flashcards block never sits between them; then the optional speed round). Determinism is the contract: two GETs must yield identical order.
 
 1. **`_stable_seed(user_id, load_date)`** — `int(sha256(f"{user_id}:{load_date}")[:8], 16)`.
    Seeds a `random.Random` so ordering is fixed per learner per day.
