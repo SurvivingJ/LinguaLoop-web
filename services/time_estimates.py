@@ -6,8 +6,8 @@ measured_time_estimates.sql) computes it nightly into ``surface_time_estimates``
 planner does not import this module; it is the tested reference that the audit script uses and that
 ``tests/test_time_estimates.py`` pins the SQL constants against.
 
-Why it exists: the seeds are far off (a flashcard block is budgeted at 7 minutes and takes about 40
-seconds; a translation passage at 12 minutes and takes about a minute), and the nightly job that
+Why it exists: the seeds were far off (a flashcard block was budgeted at 7 minutes for 15 cards and a 10-card
+block takes about 20 seconds; a translation passage at 12 minutes takes about a minute and a half), and the nightly job that
 should replace them has never stored a value. It never covered flashcards or translation at all, and
 it needs 30 samples per type in 30 days.
 
@@ -33,7 +33,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set
 TEST_ACCOUNT_EMAIL_DOMAINS = ('testing-linguadojo.com',)
 
 #: The plannable surfaces. ``units_per_slot`` turns a per-event sample into minutes per budgeted slot:
-#: a flashcards slot is one 15-card block, a dual-translation slot is one passage.
+#: a flashcards slot is one 10-card block, a dual-translation slot is one passage.
 SURFACE_SOURCES: Dict[str, Dict[str, Any]] = {
     'flashcards': {'kind': 'flashcard', 'source_table': 'flashcard_review', 'units_per_slot': 10},
     'dual_translation': {'kind': 'dual_translation', 'source_table': 'dt_submission', 'units_per_slot': 1},
@@ -145,7 +145,7 @@ def estimate_minutes(
 ) -> Estimate:
     """Minutes per budgeted slot, from per-event ``seconds`` samples.
 
-    ``units_per_slot`` is how many events make one slot (15 cards per flashcards block). Fewer than
+    ``units_per_slot`` is how many events make one slot (10 cards per flashcards block). Fewer than
     ``min_samples`` samples -> the seed, unchanged. Otherwise the ``q`` quantile itself (no blending with the
     seed), clamped to ``[floor_minutes, seed * max_multiple_of_seed]`` so one odd week cannot zero or explode a plan.
     """
