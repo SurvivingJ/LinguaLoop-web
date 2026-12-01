@@ -401,3 +401,43 @@ def test_unconfigured_language_is_rejected():
     db_client = FakeDBClient(FakeDB(), language_code='en')
     with pytest.raises(ValueError):
         wr.resolve_or_create_sense('run', 'zh', db_client, openai_client=None)
+
+
+# ---------------------------------------------------------------------------
+# Multi-token input: unspaced languages keep what was typed
+# ---------------------------------------------------------------------------
+
+
+class _MultiTokenProcessor:
+    """Returns several tokens, as a real processor does for a typed phrase."""
+
+    def __init__(self, lemmas):
+        self._lemmas = lemmas
+
+    def extract_lemma_tokens(self, word):
+        return [LemmaToken(index=i, surface=lem, lemma=lem, pos='NOUN',
+                           is_stop=False, is_content=True, reading='')
+                for i, lem in enumerate(self._lemmas)]
+
+
+class _MultiTokenPipeline:
+    def __init__(self, lemmas):
+        self._lemmas = lemmas
+
+    def get_processor(self, _language_code):
+        return _MultiTokenProcessor(self._lemmas)
+
+
+def test_japanese_multi_token_input_keeps_the_typed_text_without_spaces():
+    # Dictionary-form lemmas of "ゲームをした" would join to "ゲーム を 為る た".
+    item = wr._tokenize_single_word(
+        'ゲーム を した', 'ja', _MultiTokenPipeline(['ゲーム', 'を', '為る', 'た']))
+    assert item['lemma'] == 'ゲームをした'
+    assert item['is_phrase'] is True
+    assert item['components'] == ['ゲーム', 'を', '為る', 'た']
+
+
+def test_english_multi_token_input_still_space_joins_lemmas():
+    item = wr._tokenize_single_word(
+        'threw up', 'en', _MultiTokenPipeline(['throw', 'up']))
+    assert item['lemma'] == 'throw up'
