@@ -79,7 +79,7 @@ ELO-rated `tests` row, so they ride a plannable *kind* rather than a new type co
    owner's week with measured minutes the old logic reserved 17 flashcard blocks against a pool of 1 and lost 11.2
    of 11.9 minutes; the new logic planned 1 block, all 5 translations and 1 test with nothing lost). The pool is
    stored as `daily_session_targets.surface_pool`. The seeds that rank surfaces (7 and 12 minutes) were 10–14 times
-   too high; [[decisions/ADR-072-measured-time-estimates]] (accepted and **applied 2026-12-01**) replaces them with
+   too high; [[decisions/ADR-075-measured-time-estimates]] (accepted and **applied 2026-12-01**) replaces them with
    the measured p75 itself (no blend with the seed; minimum 8 samples, else the seed; the test account is never a
    sample), stored in `surface_time_estimates`, read by the SQL and Python `test_time_estimate` after the test-type P50
    and before the seed, refreshed nightly at 04:07 UTC. Live values on first run: flashcards **0.33 min per block** (52

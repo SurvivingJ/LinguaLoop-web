@@ -37,6 +37,7 @@ from typing import Optional
 
 from postgrest.exceptions import APIError
 
+from services.vocabulary.config import get_nlp_metadata
 from services.vocabulary.frequency_service import compute_zipf_for_vocab_item
 from services.vocabulary.pipeline import VocabularyExtractionPipeline
 from services.vocabulary.processors.base import LemmaToken
@@ -204,7 +205,12 @@ def _tokenize_single_word(
     # More than one token came back for a single submitted word/phrase
     # (e.g. a user typed a short multi-word phrase). Treat it as one
     # compound lemma rather than silently keeping only the first token.
-    lemma = ' '.join(t.lemma for t in tokens)
+    if get_nlp_metadata(language_code).needs_segmentation:
+        # Japanese/Chinese are written without spaces: keep what was typed, not
+        # a space-joined list of dictionary-form lemmas ("為る ます た").
+        lemma = ''.join(word.split())
+    else:
+        lemma = ' '.join(t.lemma for t in tokens)
     anchor = next((t for t in tokens if t.is_content), tokens[0])
     return {
         'lemma': lemma,

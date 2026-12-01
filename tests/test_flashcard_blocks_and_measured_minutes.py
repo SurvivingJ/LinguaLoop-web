@@ -1,4 +1,4 @@
-"""Flashcards in 10-card blocks spread between tests, and measured minutes in the planner (ADR-072).
+"""Flashcards in 10-card blocks spread between tests, and measured minutes in the planner (ADR-075).
 
 Owner, 2026-12-01: "split flashcards ... so you might do 10 to start, then 10 after a test, etc."; minimum of
 8 samples; tests left alone; weekly counts left alone.

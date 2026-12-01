@@ -124,7 +124,9 @@ def plan(grade: dict, errors: list, model: list[PairModel], age_tier: Optional[i
             e, (local_span(e.get("span_reproduction"), pm.repro_start, pm.repro_end) or (None,))[0]))
 
     scores = grade.get("scores") or {}
-    if len(flagged) >= settings.DT_REPAIR_BYPASS_FLAGGED or any(v == 1 for v in scores.values()):
+    bypass_at = settings.DT_REPAIR_BYPASS_FLAGGED
+    if ((bypass_at > 0 and len(flagged) >= bypass_at)
+            or (settings.DT_REPAIR_BYPASS_ON_BAND_ONE and any(v == 1 for v in scores.values()))):
         items = []
         for idx in flagged:
             err = primary(idx)

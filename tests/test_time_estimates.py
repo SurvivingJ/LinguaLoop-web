@@ -1,4 +1,4 @@
-"""ADR-072 (PROPOSED) - measured time estimates. Prep only: nothing here is wired into the planner.
+"""ADR-075 (PROPOSED) - measured time estimates. Prep only: nothing here is wired into the planner.
 
 Pins four things:
   1. the arithmetic (quantile, the measured value used as it is, clamps) in services/time_estimates.py;

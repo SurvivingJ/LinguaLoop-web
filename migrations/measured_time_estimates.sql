@@ -1,6 +1,10 @@
 -- ============================================================================
 -- measured_time_estimates.sql - measured minutes for flashcards / dual translation, test account excluded
--- Date: 2026-12-01   ADR-072.   APPLIED 2026-12-01 with the owner's go-ahead (the measured value is used as it is: no blend).
+-- Date: 2026-12-01   ADR-075 (numbered ADR-072 when applied).   APPLIED 2026-12-01 with the owner's go-ahead (the measured value is used as it is: no blend).
+--
+-- NUMBERING: renumbered at the merge with main, which had taken ADR-072 for the dual-translation retry decision
+-- (wiki/decisions/ADR-075-measured-time-estimates.md). The text "ADR-072" inside test_time_estimate(text) (a body comment
+-- and the function comment) is what is live in the database, so it is left exactly as applied; the body hash pins it.
 --
 -- WHAT (new objects, the patched nightly refresh, and test_time_estimate(text) reading the measured minutes)
 --   1. public.time_estimate_excluded_users: accounts whose usage is never a timing sample. Seeded with the

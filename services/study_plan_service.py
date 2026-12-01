@@ -610,7 +610,7 @@ def _observed_p50_minutes(db) -> Dict[str, Any]:
     return mapping
 
 
-# skill -> estimate_minutes for the two plannable surfaces (ADR-072), from
+# skill -> estimate_minutes for the two plannable surfaces (ADR-075), from
 # surface_time_estimates, which refresh_measured_time_estimates fills nightly. Unlike the P50 map
 # above, a FAILED read is cached too, briefly: the table does not exist until the migration is
 # applied, and a missing table must not cost a failing query on every call.
@@ -668,7 +668,7 @@ def _test_time_estimate(skill: str, db) -> float:
     if p50 is not None:
         return float(p50)
 
-    # ADR-072: flashcards and dual translation are not dim_test_types rows, so their measured
+    # ADR-075: flashcards and dual translation are not dim_test_types rows, so their measured
     # minutes live in surface_time_estimates (same order as the SQL test_time_estimate).
     if skill in PLANNABLE_SURFACE_SKILLS:
         measured = _measured_surface_minutes(db).get(skill)
@@ -1316,7 +1316,7 @@ def _refresh_exercise_time_estimates() -> Dict[str, Any]:
 
 
 def _refresh_measured_time_estimates() -> Dict[str, Any]:
-    """APScheduler entry point -- fired daily at 04:07 UTC (ADR-072).
+    """APScheduler entry point -- fired daily at 04:07 UTC (ADR-075).
 
     Calls the refresh_measured_time_estimates RPC, which recomputes the measured minutes of the two
     plannable surfaces (flashcards, dual translation) from study_time_ledger into
