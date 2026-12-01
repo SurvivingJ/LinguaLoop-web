@@ -162,6 +162,8 @@ class TestSessionModuleGraph:
             'js/session/save_queue.js',
             'js/session/dom.js',
             'js/session/tail.js',
+            # The Today card's run-sheet: pure, no imports of its own, painted on first load.
+            'js/session/runsheet.js',
         }
 
     def test_every_relative_import_resolves_to_a_mapped_module(self, repo_app):

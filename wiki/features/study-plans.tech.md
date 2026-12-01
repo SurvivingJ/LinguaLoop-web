@@ -3,7 +3,7 @@ title: Study Plans — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./study-plans.md
-last_updated: 2026-11-23
+last_updated: 2026-12-01
 dependencies:
   - "migrations/phase13_dim_study_plan_templates.sql — templates seed"
   - "migrations/phase13_dim_study_goals.sql — empty in V1"
@@ -68,8 +68,28 @@ ELO-rated `tests` row, so they ride a plannable *kind* rather than a new type co
    what a key means. In `build_daily_session` the candidate rows are tagged
    `kind='surface'` instead of `kind='test'`; the greedy value-per-minute loop treats both
    identically, so surfaces **compete for the same minutes** as tests rather than adding to them.
+   *(2026-12-01, [[tasklist/planner-surface-fixes.tasks]])* Two guards, because a surface that is never
+   reached otherwise inflates and then wastes budget: (a) the weekly **carry-over skips surfaces**
+   (`_carry_over_tests`: `next = base + 0.5 x last` doubled an unserved flashcards target, 7 -> 21 blocks a week,
+   TASK-1298, live in code) and a **test's carry-over is capped at the allocator's ceiling** (`count_ceiling` =
+   1.5 x template; reading 4 -> 16 over eight idle weeks became at most 9, TASK-1304, live in code); (b) the daily
+   pass **caps each surface at its pool** (due flashcards / 10, servable passages) *before* budgeting, so blocks
+   that do not exist are never reserved and the freed minutes go to tests (TASK-1299,
+   `migrations/archive/surface_pool_cap_build_daily_session.sql` (now archived), **applied 2026-12-01** after a real-data run: on the
+   owner's week with measured minutes the old logic reserved 17 flashcard blocks against a pool of 1 and lost 11.2
+   of 11.9 minutes; the new logic planned 1 block, all 5 translations and 1 test with nothing lost). The pool is
+   stored as `daily_session_targets.surface_pool`. The seeds that rank surfaces (7 and 12 minutes) were 10–14 times
+   too high; [[decisions/ADR-075-measured-time-estimates]] (accepted and **applied 2026-12-01**) replaces them with
+   the measured p75 itself (no blend with the seed; minimum 8 samples, else the seed; the test account is never a
+   sample), stored in `surface_time_estimates`, read by the SQL and Python `test_time_estimate` after the test-type P50
+   and before the seed, refreshed nightly at 04:07 UTC. Live values on first run: flashcards **0.33 min per block** (52
+   reviews), translation **1.54 min per passage** (8 samples). Flashcards are **10-card blocks** (SQL
+   `c_cards_per_block`, `_FLASHCARD_CARDS_PER_BLOCK`; seed 4.7 min), divided **evenly over every gap** of the session
+   by `_interleave_flashcards` (T tests give T + 1 gaps: start, after each test, end; block k goes to gap
+   floor(k x (T + 1) / m)), and never between a pre-study block and its test. The SQL is live (TASK-1303); the Python
+   has to be deployed.
 2. **Hydrate.** Surfaces skip `get_recommended_tests` and clamp to their own pool — due
-   `user_flashcards` (÷15, rounded up) and `dt_passage` rows `/api/dual-translation/next` can
+   `user_flashcards` (÷10, rounded up) and `dt_passage` rows `/api/dual-translation/next` can
    actually serve. They never enter `chosen_tests`, so `test_ids`, `daily_test_load_items`, the
    ELO path and the retry/replay machinery are untouched.
 3. **Report.** Hydrated counts land in `daily_session_targets.surface_counts`, and both
@@ -386,7 +406,7 @@ Behavior:
 7. UPSERT `daily_test_load_items` for each test_id.
 8. Return upserted row + targets.
 
-Migration lineage of `build_daily_session` (archived files in `migrations/archive/`: `phase13_build_daily_session_classifier_drill.sql`, `task702_build_daily_session.sql`, `task714_build_daily_session_surfaces.sql`, `task732_build_daily_session_split_budget.sql`; current files in `migrations/`: `phase13_build_daily_session.sql`, `build_daily_session_dt_agreed.sql`, `session_module_exclusions_build_daily_session.sql`). The live body is authoritative (live md5 `43a63508…`, checked 2026-11-23). It takes `p_date` and reads the learner's local date.
+Migration lineage of `build_daily_session` (archived files in `migrations/archive/`: `phase13_build_daily_session_classifier_drill.sql`, `task702_build_daily_session.sql`, `task714_build_daily_session_surfaces.sql`, `task732_build_daily_session_split_budget.sql`, `build_daily_session_dt_agreed.sql` and `surface_pool_cap_build_daily_session.sql` (both archived 2026-12-01); current files in `migrations/`: `flashcard_block_size_10_build_daily_session.sql` (**canonical, applied 2026-12-01** as a guarded in-place edit of the pool-cap body; body md5 `add7bdbe…` with LF line endings, verified against the live function; 10-card blocks), `fsrs_review_day_aest.sql` (the previous body; still the owner of seven other functions), `phase13_build_daily_session.sql`, `session_module_exclusions_build_daily_session.sql`, `word_upload_slot_scheduling.sql`). The live body is authoritative (md5 `43a63508…` checked 2026-11-23; `5043bd19…` with CRLF endings checked 2026-12-01 before the change). It takes `p_date` and reads the learner's local date.
 
 If `weekly_plan_states` row exists but Tier B failed somehow, fall back to template defaults (no carry-over) and log a warning. Logged for monitoring.
 

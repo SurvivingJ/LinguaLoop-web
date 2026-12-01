@@ -313,7 +313,7 @@ def _governor_and_tail(
         return _queue.compute_governor_and_tail(state, gate_queue, completed_blocks, mpnw)
     except Exception as exc:
         logger.warning("governor/tail computation failed (non-fatal): %s", exc)
-        return {'governor': None, 'tail': None, 'tail_queue': []}
+        return {'governor': None, 'word_stats': None, 'tail': None, 'tail_queue': []}
 
 
 def build_study_session(
@@ -374,6 +374,8 @@ def build_study_session(
             'total':     len(queue),
         },
         'next_index':         _queue.next_incomplete_index(queue),
+        # Minutes the plan budgets for tests, so the start card can estimate time.
+        'test_minutes':       float(targets.get('test_budget_minutes') or 0),
         **_governor_and_tail(state_outcome, reads.get('mpnw'), queue, completed_blocks),
     }
 

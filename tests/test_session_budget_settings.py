@@ -348,7 +348,9 @@ class TestTypicalDayInputs:
     def test_worked_example(self):
         out = typical_day_inputs(FakeDb({'dim_test_types': []}), 1, {}, self.WEEK_ROW)
         assert out['review_min_per_day'] == pytest.approx(27 / 7)
-        assert out['practice_room_min_per_day'] == pytest.approx(7.21, abs=0.01)
+        # test_min = 36 + 25 + 12 + 4 + 4 + 7 x 4.7 (a 10-card flashcards block, was 7 x 7) + 24 = 137.9
+        # practice_day = 30 x 90 / (90 + 137.9) = 11.85; less 27 / 7 = 3.857 -> 7.99 (7.21 at the old 7-minute seed)
+        assert out['practice_room_min_per_day'] == pytest.approx(7.99, abs=0.01)
 
     def test_no_practice_pool_gives_zero_room(self):
         row = dict(self.WEEK_ROW, practice_target_minutes=0)

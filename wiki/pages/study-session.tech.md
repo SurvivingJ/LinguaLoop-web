@@ -3,7 +3,7 @@ title: Daily Session Runner (`/session`) — Technical Specification
 type: page-tech
 status: complete
 prose_page: study-session.md
-last_updated: 2026-11-23
+last_updated: 2026-12-01
 dependencies:
   - "route: `/session` is registered by `web/pages.py::register_pages` (table entry `('/session', 'study_session_page', 'study_session.html')`) → templates/study_session.html"
   - "blueprint: routes/study_session.py (study_session_bp, url_prefix /api/study-session, registered in app.py::_register_blueprints)"
@@ -64,6 +64,11 @@ The ordering layer is **pure Python** (`services/study_session/queue.py`; it rea
     "progress": { "completed": 0, "total": 7 }, "next_index": 0,
     "governor": { "level": "normal", "overdue_items": 0, "overdue_minutes": 0, "threshold_minutes": 0,
                   "new_words_quota": 10, "new_words_effective": 10 } /* null without a plan */,
+    "word_stats": null /* or { reviews_due, review_minutes, new_words_target, new_words_started,
+                  new_words_left, new_words_minutes } — present from the first load of the day,
+                  same arithmetic as `tail` (reviews_due = governor.due_items, 0 if 'practice' is
+                  excluded; new_words_left = max(0, min(E - ST, U))) */,
+    "test_minutes": 12.0 /* daily_session_targets.test_budget_minutes (0 when unknown) */,
     "tail": null /* or { reviews_left_items, reviews_left_minutes, new_words_left, new_words_left_minutes } */,
     "tail_queue": [] /* optional practice chunks, is_bonus + is_tail, never part of queue/progress */,
     "queue": [
@@ -123,7 +128,7 @@ key and degrades to no surface items.
 ## Ordering Algorithm
 
 `services/study_session/queue.py::build_session_queue(tests, targets, completed_blocks, user_id, load_date, speed_round_available=False)`
-composes the pure helpers below (flashcards first, then tests interleaved with practice chunks and Dual Translation items, then the optional speed round). Determinism is the contract: two GETs must yield identical order.
+composes the pure helpers below (tests interleaved with practice chunks and Dual Translation items; the 10-card flashcards blocks divided evenly over every gap, i.e. the start, after each test and the end, by `_interleave_flashcards`; then pre-study inserted directly before its test, so a flashcards block never sits between them; then the optional speed round). Determinism is the contract: two GETs must yield identical order.
 
 1. **`_stable_seed(user_id, load_date)`** — `int(sha256(f"{user_id}:{load_date}")[:8], 16)`.
    Seeds a `random.Random` so ordering is fixed per learner per day.
@@ -149,6 +154,11 @@ appears mid-session; identical order across GETs; `next_index` still points at t
 incomplete item (`_next_incomplete_index`).
 
 ## Component Specification
+
+### `runsheet.js` (ES module, `static/js/session/runsheet.js`) — Today-card run-sheet
+- **`buildRunSheet({ queue, newWordItems, wordStats, testMinutes, practiceOnly })`** → `{ sections, rows, done, total, minutesLeft }`. Rows: `review`, `learn` (words section), `flashcards`, `prestudy`, `tests`, `dt`, `dt_repair`. Tail, extra and deferred (`is_bonus`) items are never counted. A review/learn row with no planned practice chunk is `optional` and excluded from `done`/`total`/`minutesLeft`; `minutesLeft` is null unless every unfinished planned row has an estimate (tests use `test_minutes / tests`, practice uses chunk `minutes`, prestudy `minutes_est`).
+- **`renderRunSheet(sheet, { t, esc })`** → HTML string for `#sessionRunSheet` (classes `.session-sheet*` in `static/css/redesign/session.css`). i18n keys `session.sheet.*` in all four locales.
+- **Controller wiring:** `loadSession` stores `word_stats` / `test_minutes`; `renderStart` calls `paintRunSheet()`, and when items are already done also `refreshWordStats()` (re-GET, repaint only; skipped when the page has no `#sessionRunSheet`). The old per-item seal strip (`#sessionStartItems`) was removed. Tests: `tests/unit/session-runsheet.test.js`, `tests/test_study_session_tail.py` (word_stats cases).
 
 ### `controller.js` (ES module, `static/js/session/controller.js`)
 - **Module state (`session`):** `languageId`, `queue[]`, `index`, `player`,

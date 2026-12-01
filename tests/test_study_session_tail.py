@@ -135,7 +135,36 @@ def test_governor_fields_match_the_spec():
 
 def test_no_plan_state_means_no_governor_and_no_tail():
     assert compute_governor_and_tail(None, DONE, [], 3.0) == {
-        'governor': None, 'tail': None, 'tail_queue': []}
+        'governor': None, 'word_stats': None, 'tail': None, 'tail_queue': []}
+
+
+def test_word_stats_are_present_before_the_session_is_done():
+    out = compute_governor_and_tail(_state(), OPEN, [], 3.0)
+    assert out['tail'] is None                      # the tail still waits
+    assert out['word_stats'] == {
+        'reviews_due': 6, 'review_minutes': 2.0,
+        'new_words_target': 5, 'new_words_started': 2,
+        'new_words_left': 3, 'new_words_minutes': 9,
+    }
+
+
+def test_word_stats_agree_with_the_tail_once_it_opens():
+    out = compute_governor_and_tail(_state(), DONE, [], 3.0)
+    ws, tail = out['word_stats'], out['tail']
+    assert ws['reviews_due'] == tail['reviews_left_items']
+    assert ws['new_words_left'] == tail['new_words_left']
+
+
+def test_word_stats_zero_reviews_when_vocabulary_practice_is_excluded():
+    out = compute_governor_and_tail(_state(excluded=['practice']), OPEN, [], 3.0)
+    assert out['word_stats']['reviews_due'] == 0
+
+
+def test_word_stats_survive_an_empty_day():
+    state = _state(unstarted=0, governor=dict(_state()['governor'], due_items=0))
+    out = compute_governor_and_tail(state, DONE, [], 3.0)
+    assert out['tail'] is None
+    assert out['word_stats']['reviews_due'] == 0 and out['word_stats']['new_words_left'] == 0
 
 
 def test_tests_only_puts_all_vocabulary_in_the_tail():
