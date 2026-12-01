@@ -1271,7 +1271,7 @@ def _refresh_exercise_time_estimates() -> Dict[str, Any]:
     """APScheduler entry point — fired daily at 04:05 UTC.
 
     Delegates to refresh_practice_time_estimates RPC
-    (migrations/phase13_refresh_practice_time_estimates.sql) which atomically
+    (migrations/measured_time_estimates.sql, which also keeps the test account out of the samples) which atomically
     updates both:
       - dim_exercise_types.expected_seconds_p50 (from exercise_attempts.time_taken_ms)
       - dim_test_types.expected_minutes_p50    (from test_attempts.duration_ms)
@@ -1320,7 +1320,7 @@ def _refresh_measured_time_estimates() -> Dict[str, Any]:
 
     Calls the refresh_measured_time_estimates RPC, which recomputes the measured minutes of the two
     plannable surfaces (flashcards, dual translation) from study_time_ledger into
-    surface_time_estimates: a high quantile of per-event seconds, blended with the seed by sample
+    surface_time_estimates: a high quantile of per-event seconds, used as measured (not blended with the seed), once there are enough samples
     size, the test account never a sample. Idempotent (an upsert), so both workers may run it.
 
     Returns the RPC's jsonb summary, or an error dict (logged) so one failure never stops the scheduler.

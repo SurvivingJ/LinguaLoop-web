@@ -1,7 +1,7 @@
 """ADR-072 (PROPOSED) - measured time estimates. Prep only: nothing here is wired into the planner.
 
 Pins four things:
-  1. the arithmetic (blend, quantile, clamps) in services/time_estimates.py;
+  1. the arithmetic (quantile, the measured value used as it is, clamps) in services/time_estimates.py;
   2. the dedicated test account can never influence an estimate - not in Python, not in the SQL draft,
      and not in the existing nightly refresh, which has no exclusion today;
   3. the SQL draft and the Python module agree on every constant;
@@ -22,7 +22,7 @@ from services.study_time import KIND_CAPS_SECONDS
 
 REPO = Path(__file__).resolve().parents[1]
 DRAFT = (REPO / 'migrations' / 'measured_time_estimates.sql').read_text(encoding='utf-8')
-PHASE13 = (REPO / 'migrations' / 'phase13_refresh_practice_time_estimates.sql').read_text(encoding='utf-8')
+PHASE13 = (REPO / 'migrations' / 'archive' / 'phase13_refresh_practice_time_estimates.sql').read_text(encoding='utf-8')
 
 TEST_ACCOUNT_ID = '110fb390-0c84-4852-bb52-f7cca62a91cc'
 OWNER_ID = 'de6fd05b-0871-45d4-a2d8-0195fdf5355e'
@@ -46,23 +46,26 @@ def test_quantile_edge_cases():
     assert te.quantile([7], 0.9) == 7
 
 
-def test_blend_shrinks_toward_the_seed_by_sample_size():
-    assert te.blend(seed=7, observed=1, n=0) == 7
-    assert te.blend(seed=7, observed=1, n=3) == pytest.approx(4.0)        # halfway at n = the default prior weight (3)
-    assert te.blend(seed=7, observed=1, n=10, prior_weight=10) == pytest.approx(4.0)
-    assert te.blend(seed=7, observed=1, n=1000) == pytest.approx(1.0, abs=0.03)
+def test_the_measured_value_is_used_as_it_is_not_blended_with_the_seed():
+    """Owner, 2026-12-01: use the measured values, do not blend them with the guess."""
+    assert not hasattr(te, 'blend') and not hasattr(te, 'DEFAULT_PRIOR_WEIGHT')
+    seconds = [2.0] * 8                                    # every card took 2 s
+    for seed in (0.5, 4.7, 40.0):                          # whatever the guess was...
+        est = te.estimate_minutes(seed, seconds, units_per_slot=10)
+        assert est.minutes == pytest.approx(10 * 2 / 60, abs=0.01) or est.minutes == te.DEFAULT_FLOOR_MINUTES
+    assert te.estimate_minutes(4.7, seconds, units_per_slot=10).minutes == pytest.approx(0.33, abs=0.01)
 
 
 def test_too_few_samples_keep_the_seed_unchanged():
     est = te.estimate_minutes(4.7, [2] * 7, units_per_slot=10)
     assert (est.minutes, est.source, est.n) == (4.7, 'seed', 7)          # the minimum is 8 samples
-    assert te.estimate_minutes(4.7, [2] * 8, units_per_slot=10).source == 'blended'
+    assert te.estimate_minutes(4.7, [2] * 8, units_per_slot=10).source == 'measured'
 
 
 def test_a_real_flashcard_sitting_cuts_the_block_far_below_the_seed():
     est = te.estimate_minutes(4.7, OWNER_CARD_SECONDS, units_per_slot=10)
-    assert est.source == 'blended' and est.n == 52
-    assert 0.25 <= est.minutes < 1.5          # was 4.7; the p75 card is 3 s, so 0.5 min observed, blended up a little
+    assert est.source == 'measured' and est.n == 52
+    assert est.minutes == pytest.approx(0.5, abs=0.01)     # the p75 card is 3 s: 10 cards = 0.5 min (the seed was 4.7)
     assert est.observed_minutes == pytest.approx(te.quantile(OWNER_CARD_SECONDS, 0.75) * 10 / 60, abs=1e-3)
 
 
@@ -203,7 +206,7 @@ def test_seeds_units_and_caps_match_the_python_side():
 
 def test_defaults_and_clamps_match_the_python_side():
     assert f"p_min_samples  int     DEFAULT {te.DEFAULT_MIN_SAMPLES}" in DRAFT
-    assert f"p_prior_weight numeric DEFAULT {int(te.DEFAULT_PRIOR_WEIGHT)}" in DRAFT
+    assert 'p_prior_weight' not in DRAFT                   # no blending with the seed
     assert f"p_quantile     numeric DEFAULT {te.DEFAULT_QUANTILE}" in DRAFT
     assert f"v_floor        constant numeric := {te.DEFAULT_FLOOR_MINUTES}" in DRAFT
     assert f"v_max_multiple constant numeric := {te.DEFAULT_MAX_MULTIPLE_OF_SEED}" in DRAFT
@@ -214,11 +217,22 @@ def test_defaults_and_clamps_match_the_python_side():
 # ---------------------------------------------------------------------------
 
 def test_the_migration_redefines_only_the_one_arg_test_time_estimate_behind_a_drift_guard():
-    assert 'NOT APPLIED' in '\n'.join(DRAFT.splitlines()[:5])
+    assert 'NOT APPLIED' not in DRAFT.splitlines()[2]           # applied 2026-12-01 (header line 3 says so)
+    assert 'APPLIED 2026-12-01' in DRAFT.splitlines()[2]
     assert 'FUNCTION public.test_time_estimate(p_skill text)' in DRAFT
     assert 'FUNCTION public.test_time_estimate(p_skill text, p_difficulty integer)' not in DRAFT
     assert '0662ba87686261988ba4b63e3d8fb581' in DRAFT                      # the live body it was built on
     assert 'GRANT' in DRAFT and 'ENABLE ROW LEVEL SECURITY' in DRAFT
+
+
+def test_every_percentile_in_the_measured_refresh_is_cast_to_numeric():
+    """percentile_cont returns double precision and round(double precision, int) does not exist: the first live
+    run (2026-12-01) failed with exactly that, so each percentile that feeds a round() is cast ::numeric."""
+    body = DRAFT.split('CREATE OR REPLACE FUNCTION public.refresh_measured_time_estimates(')[1] \
+                .split('REVOKE ALL ON FUNCTION public.refresh_measured_time_estimates')[0]
+    calls = re.findall(r'percentile_cont\([^)]*\)\s+WITHIN GROUP \(ORDER BY k\.seconds\) FROM kept k '
+                       r'WHERE k\.skill = c\.skill\)(::numeric)? AS', body)
+    assert len(calls) == 3 and all(calls)
 
 
 def test_the_new_test_time_estimate_body_md5_in_the_header_is_the_real_one():
@@ -240,3 +254,11 @@ def test_the_estimator_module_itself_is_not_imported_by_live_code():
                  'routes/study_session.py', 'services/study_session/queue.py', 'app.py'):
         text = (REPO / path).read_text(encoding='utf-8')
         assert 'services.time_estimates' not in text and 'import time_estimates' not in text, path
+
+
+def test_the_sql_estimate_is_the_measured_quantile_clamped_not_a_blend():
+    fn = re.search(r'FUNCTION public\.refresh_measured_time_estimates\((.*?)END \$\$;', DRAFT, re.S).group(1)
+    assert 'a.q_s * a.units_per_slot / 60.0' in fn
+    assert 'a.n *' not in fn and 'prior' not in fn
+    assert "'measured'" in fn and "'blended'" not in DRAFT
+    assert "CHECK (source IN ('seed', 'measured'))" in DRAFT
