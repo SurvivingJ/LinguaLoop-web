@@ -35,6 +35,7 @@ const PASSAGE = {
 
 let calls;
 let responses;
+let summaryCalls;
 
 function flush() {
   return new Promise((r) => setTimeout(r, 0));
@@ -67,12 +68,25 @@ beforeEach(() => {
   window.localStorage.clear();
   window.sessionStorage.clear();
   calls = [];
+  summaryCalls = [];
   responses = {};
   window.showToast = vi.fn();
   window.LinguaMetadata = {
     load: async () => ({ languages: [{ id: 3, language_code: 'ja' }] }),
   };
   window.authFetch = vi.fn(async (url, opts) => {
+    // The entry choice's counts: guided repair "off" (503) unless a test says otherwise, so the
+    // page goes straight to GET /next as these tests expect.
+    if (String(url).startsWith('/api/dual-translation/repair/practice/summary')) {
+      summaryCalls.push(String(url));
+      const q = responses.summary || [];
+      return q.length ? q.shift() : respond(503, { status: 'error', error_code: 'REPAIR_DISABLED' });
+    }
+    if (String(url).startsWith('/api/dual-translation/repair/practice/due')) {
+      calls.push({ url, opts });
+      const q = responses.due || [];
+      return q.length ? q.shift() : respond(200, { status: 'success', data: { total_due: 0, items: [] } });
+    }
     calls.push({ url, opts });
     const key = String(url).startsWith('/api/dual-translation/next') ? 'next' : 'submit';
     const queue = responses[key] || [];
@@ -81,6 +95,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  delete window.DTRepairSheet;
   delete window.authFetch;
   delete window.showToast;
   delete window.LinguaMetadata;
@@ -227,5 +242,179 @@ describe('standalone DT page: grading unavailable', () => {
     await submit('今日は晴れです。');
     expect(window.showToast).toHaveBeenCalled();
     expect(document.getElementById('dtUnavailableNotice').hidden).toBe(true);
+  });
+});
+
+
+describe('standalone DT page: entry choice (translate or review past mistakes)', () => {
+  const summary = (due, more) => respond(200, { status: 'success', data: { due, more } });
+  const item = (id) => ({ item_id: id, l1: 'en', l2: 'ja' });
+  const dueBody = (...ids) => respond(200, { status: 'success', data: { total_due: ids.length, items: ids.map(item) } });
+  let sheet;
+
+  beforeEach(() => {
+    window.localStorage.setItem('selectedLanguageId', '3');
+    sheet = [];
+    window.DTRepairSheet = { open: vi.fn((opts) => { sheet.push(opts); return { close() {} }; }) };
+  });
+
+  const hub = () => document.getElementById('dtHub');
+  const $t = (id) => document.getElementById(id).textContent;
+  const nextCalls = () => calls.filter((c) => String(c.url).startsWith('/api/dual-translation/next'));
+  const dueCalls = () => calls.filter((c) => String(c.url).includes('/practice/due'));
+  const settle = async () => { for (let i = 0; i < 4; i++) await flush(); };
+
+  it('shows two buttons and does not open a passage until one is chosen', async () => {
+    responses.summary = [summary(4, 2)];
+    await boot();
+    expect(summaryCalls).toEqual(['/api/dual-translation/repair/practice/summary?language_id=3']);
+    expect(hub().style.display).toBe('flex');
+    expect(nextCalls()).toHaveLength(0);
+    expect($t('dtHubTranslateTitle')).toBe('Translate something new');
+    expect($t('dtHubTranslateSub')).toBe('A fresh passage, graded with feedback');
+    expect($t('dtHubReviewTitle')).toBe('Review past mistakes');
+    expect($t('dtHubReviewSub')).toBe('The sentences you got wrong, ready to practise');
+    expect($t('dtHubReviewBadge')).toBe('4 due');
+    expect(document.getElementById('dtHubReviewBadge').hidden).toBe(false);
+    expect(document.getElementById('dtHubReview').disabled).toBe(false);
+  });
+
+  it('"Go to translation" loads the next passage', async () => {
+    responses.summary = [summary(1, 0)];
+    await boot();
+    document.getElementById('dtHubTranslate').click();
+    await settle();
+    expect(nextCalls()).toHaveLength(1);
+    expect(hub().style.display).toBe('none');
+    expect(document.getElementById('dtReference').textContent).toBe(PASSAGE.l1_text);
+  });
+
+  it('review opens the daily sheet on the due items', async () => {
+    responses.summary = [summary(2, 0)];
+    responses.due = [dueBody(11, 12)];
+    await boot();
+    document.getElementById('dtHubReview').click();
+    await settle();
+    expect(dueCalls().map((c) => c.url)).toEqual([
+      '/api/dual-translation/repair/practice/due?language_id=3',
+    ]);
+    expect(sheet).toHaveLength(1);
+    expect(sheet[0].mode).toBe('daily');
+    expect(sheet[0].items.map((i) => i.item_id)).toEqual([11, 12]);
+    expect(nextCalls()).toHaveLength(0);
+  });
+
+  it('after a finished batch: keep reviewing (ahead) or new translations', async () => {
+    responses.summary = [summary(2, 0), summary(0, 3)];
+    responses.due = [dueBody(11, 12), dueBody(21)];
+    await boot();
+    document.getElementById('dtHubReview').click();
+    await settle();
+    sheet[0].onDone({ completed: 2, closedEarly: false });
+    await settle();
+    expect(hub().style.display).toBe('flex');
+    expect(document.getElementById('dtHubTitle').textContent).toBe('Practice done');
+    expect($t('dtHubTranslateTitle')).toBe('Translate something new');
+    expect($t('dtHubTranslateSub')).toBe('Move on to a fresh passage');
+    const keep = document.getElementById('dtHubReview');
+    expect(keep.hidden).toBe(false);
+    expect($t('dtHubReviewTitle')).toBe('Keep reviewing past mistakes');
+    expect($t('dtHubReviewBadge')).toBe('3 left');
+
+    keep.click();
+    await settle();
+    expect(dueCalls().map((c) => c.url)[1]).toBe(
+      '/api/dual-translation/repair/practice/due?language_id=3&ahead=1'
+    );
+    expect(sheet).toHaveLength(2);
+  });
+
+  it('after the last batch with nothing queued only new translations remain', async () => {
+    responses.summary = [summary(1, 0), summary(0, 0)];
+    responses.due = [dueBody(11)];
+    await boot();
+    document.getElementById('dtHubReview').click();
+    await settle();
+    sheet[0].onDone({ completed: 1, closedEarly: false });
+    await settle();
+    expect(document.getElementById('dtHubReview').hidden).toBe(true);
+    expect(document.getElementById('dtHubText').textContent).toContain('Nothing else is waiting');
+    document.getElementById('dtHubTranslate').click();
+    await settle();
+    expect(nextCalls()).toHaveLength(1);
+  });
+
+  it('closing the sheet part-way returns to the first choice', async () => {
+    responses.summary = [summary(3, 0), summary(2, 0)];
+    responses.due = [dueBody(11, 12, 13)];
+    await boot();
+    document.getElementById('dtHubReview').click();
+    await settle();
+    sheet[0].onDone({ completed: 1, closedEarly: true });
+    await settle();
+    expect(document.getElementById('dtHubTitle').textContent).toBe('What would you like to do?');
+    expect($t('dtHubReviewBadge')).toBe('2 due');
+  });
+
+  it('with nothing due but items queued, the first review pulls them forward', async () => {
+    responses.summary = [summary(0, 5)];
+    responses.due = [dueBody(31)];
+    await boot();
+    expect($t('dtHubReviewBadge')).toBe('5 queued');
+    expect(document.getElementById('dtHubReviewBadge').classList.contains('dt-choice__badge--quiet')).toBe(true);
+    expect($t('dtHubReviewSub')).toBe('Nothing due yet. You can review ahead.');
+    document.getElementById('dtHubReview').click();
+    await settle();
+    expect(dueCalls()[0].url).toBe('/api/dual-translation/repair/practice/due?language_id=3&ahead=1');
+  });
+
+  it('with nothing queued the review button is disabled and says why', async () => {
+    responses.summary = [summary(0, 0)];
+    await boot();
+    expect(hub().style.display).toBe('flex');
+    expect(document.getElementById('dtHubReview').disabled).toBe(true);
+    expect(document.getElementById('dtHubReviewBadge').hidden).toBe(true);
+    expect($t('dtHubReviewSub')).toBe('Nothing queued yet');
+    expect(document.getElementById('dtHubText').textContent).toContain('No mistakes are queued');
+  });
+
+  it('a failed review load keeps translation available', async () => {
+    responses.summary = [summary(1, 0)];
+    responses.due = [respond(500, { status: 'error' })];
+    await boot();
+    document.getElementById('dtHubReview').click();
+    await settle();
+    expect(document.getElementById('dtHubText').textContent).toContain("Couldn't load your review items");
+    expect(document.getElementById('dtHubReview').hidden).toBe(true);
+    expect(document.getElementById('dtHubTranslate').hidden).toBe(false);
+  });
+
+  it('goes straight to the passage for a one-test visit', async () => {
+    responses.summary = [summary(4, 0)];
+    window.history.replaceState(null, '', '/dual-translation?test_id=bbbbbbbb-0000-0000-0000-000000000002');
+    try {
+      await boot();
+      expect(summaryCalls).toHaveLength(0);
+      expect(nextCalls()).toHaveLength(1);
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
+  });
+
+  it('goes straight to the feedback when the daily session handed one over', async () => {
+    responses.summary = [summary(4, 0)];
+    window.localStorage.setItem(
+      'dt_feedback_view',
+      JSON.stringify({ at: Date.now(), submission_id: 5, l1_text: 'x', reproduction: 'y', contract: { scores: {}, errors: [] } })
+    );
+    await boot();
+    expect(summaryCalls).toHaveLength(0);
+    expect(hub().style.display).toBe('none');
+  });
+
+  it('goes straight to the passage when the summary is unavailable', async () => {
+    await boot();
+    expect(hub().style.display).toBe('none');
+    expect(nextCalls()).toHaveLength(1);
   });
 });

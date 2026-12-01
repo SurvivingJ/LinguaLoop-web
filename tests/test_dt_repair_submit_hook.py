@@ -68,7 +68,15 @@ def test_clean_and_bypass(client, auth_headers, route):
     assert body["repair"]["clean"] is True and "redacted" not in body
 
 
-def test_bypass(client, auth_headers, route):
+def test_band_one_is_not_bypassed_by_default(client, auth_headers, route):
+    route["contract"]["scores"]["accuracy"] = 1
+    body = j(post(client, auth_headers))
+    assert body["repair"]["status"] == "open"
+
+
+def test_bypass(client, auth_headers, route, monkeypatch):
+    from services.dual_translation.repair import settings as repair_settings
+    monkeypatch.setattr(repair_settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
     route["contract"]["scores"]["accuracy"] = 1
     body = j(post(client, auth_headers))
     assert body["repair"]["status"] == "bypassed" and body["errors"] == route["contract"]["errors"]

@@ -214,7 +214,10 @@ def test_submit_variants(client, auth_headers, wired, rec, monkeypatch):
     sc.state["persisted"] = None
     bypass = contract_for(error_rows())
     bypass["scores"]["accuracy"] = 1
+    # Bypass is opt-in since 2026-11-30; the bypassed response shape stays part of the contract.
+    monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
     rec("submit_bypassed", _submit(client, auth_headers, sc, contract=bypass))
+    monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", False)
     sc.store.sessions.clear()
     sc.store.items.clear()
     sc.state["persisted"] = None
@@ -269,7 +272,7 @@ def test_daily_practice(client, auth_headers, wired, rec):
     client.post(f"{BASE}/items/{first}/open", headers=auth_headers, json=_daily())
     rec("daily_skip", client.post(f"{BASE}/items/{first}/skip", headers=auth_headers, json=_daily()))
     assert sc.store.items[second]["queue_status"] == "resolved"
-    assert sc.store.items[first]["queue_status"] == "due"
+    assert sc.store.items[first]["queue_status"] == "retired"   # skipped in practice: not served again
 
 
 def test_errors(client, auth_headers, wired, rec):

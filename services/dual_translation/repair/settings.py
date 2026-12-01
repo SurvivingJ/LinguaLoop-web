@@ -43,7 +43,15 @@ def _int_list(name: str, default: str) -> tuple:
 DT_GUIDED_REPAIR = _bool("DT_GUIDED_REPAIR", "true")
 
 DT_REPAIR_MAX_TARGETS = _int("DT_REPAIR_MAX_TARGETS", 3, 0)
-DT_REPAIR_BYPASS_FLAGGED = _int("DT_REPAIR_BYPASS_FLAGGED", 5, 1)
+# Bypass (the learner is shown every answer at once instead of the repair pass) is
+# OFF by default since 2026-11-30 (owner decision: the pass must not be skipped).
+# DT_REPAIR_BYPASS_FLAGGED = N > 0 bypasses a grade with N or more flagged
+# sentences (it was 5); 0 never does. DT_REPAIR_BYPASS_ON_BAND_ONE bypasses a grade
+# with any dimension scored 1 (it used to, always). With bypass off, a grade with
+# many flagged sentences still gets at most DT_REPAIR_MAX_TARGETS repair steps;
+# the other flagged sentences are shown directly and queued for daily practice.
+DT_REPAIR_BYPASS_FLAGGED = _int("DT_REPAIR_BYPASS_FLAGGED", 0, 0)
+DT_REPAIR_BYPASS_ON_BAND_ONE = _bool("DT_REPAIR_BYPASS_ON_BAND_ONE", "false")
 # Provisional, untuned: with the grader's 0.9/0.6/0.3 mapping only `low`
 # qualifies, and low entries exist only with DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE.
 DT_REPAIR_UNSURE_CONFIDENCE_MAX = _float("DT_REPAIR_UNSURE_CONFIDENCE_MAX", 0.45)
@@ -53,7 +61,14 @@ DT_REPAIR_MAX_CALLS_PER_SITTING = _int("DT_REPAIR_MAX_CALLS_PER_SITTING", 6, 1)
 DT_REPAIR_LOCATION_MAX_SHARE = _float("DT_REPAIR_LOCATION_MAX_SHARE", 0.4)
 DT_REPAIR_RECHECK_TIMEOUT_S = _float("DT_REPAIR_RECHECK_TIMEOUT_S", 5.0)
 DT_REPAIR_TEXT_MAX_CHARS = _int("DT_REPAIR_TEXT_MAX_CHARS", 400, 1)
-DT_REPAIR_DAILY_ITEMS = _int("DT_REPAIR_DAILY_ITEMS", 3, 1)
+# Items per daily-practice batch (the daily-session block and each batch of the
+# Dual Translation page's review). Raised from 3 on 2026-12-01: the owner's queue grew
+# by about 4 a day against 3 served.
+DT_REPAIR_DAILY_ITEMS = _int("DT_REPAIR_DAILY_ITEMS", 6, 1)
+# "Keep reviewing past mistakes" pulls queued items forward before they are due,
+# but never one practised in the last this-many hours (it would be the same
+# sentence the learner has just seen).
+DT_REPAIR_AHEAD_COOLDOWN_HOURS = _int("DT_REPAIR_AHEAD_COOLDOWN_HOURS", 12, 0)
 DT_REPAIR_FIRST_DUE_MIN_HOURS = _int("DT_REPAIR_FIRST_DUE_MIN_HOURS", 20, 0)
 DT_REPAIR_EXPIRY_DAYS = _int("DT_REPAIR_EXPIRY_DAYS", 30, 1)
 DT_REPAIR_HINTED_RETURN_DAYS = _int("DT_REPAIR_HINTED_RETURN_DAYS", 3, 1)
@@ -78,6 +93,7 @@ def snapshot() -> dict:
     return {
         "max_targets": DT_REPAIR_MAX_TARGETS,
         "bypass": DT_REPAIR_BYPASS_FLAGGED,
+        "bypass_band_one": DT_REPAIR_BYPASS_ON_BAND_ONE,
         "unsure_max": DT_REPAIR_UNSURE_CONFIDENCE_MAX,
         "cap_pass": DT_REPAIR_CHECK_CAP_PASS,
         "loc_share": DT_REPAIR_LOCATION_MAX_SHARE,

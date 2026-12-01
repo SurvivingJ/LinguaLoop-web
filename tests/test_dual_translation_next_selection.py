@@ -262,6 +262,14 @@ def _choose(db, l2, l1=EN):
     return dt_routes._choose_next(db, USER, l1, l2, dt_routes._attempted_tests(db, USER))
 
 
+@pytest.fixture(autouse=True)
+def _retries_off_unless_asked(monkeypatch):
+    """The fake DB stamps every grade 2026-11-16, i.e. long ago, so with retries
+    on each graded test passage would be due again. These tests are about which
+    passages are new; ``TestRetries`` switches retries on itself."""
+    monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', False)
+
+
 # ---------------------------------------------------------------------------
 # _choose_next
 # ---------------------------------------------------------------------------
@@ -400,31 +408,33 @@ class TestNoRepeats:
             _grade(db, _serve(db, choice))
         assert _choose(db, ZH) == {'kind': 'none', 'all_done': True}
 
-    def test_served_but_ungraded_passage_comes_back_least_recent_first(self):
+    def test_skipped_passages_are_never_served_again(self):
+        """2026-11-30: a passage the learner skipped does not come back, not
+        even when nothing fresh is left."""
         db = _TableDB(_tables())
-        first = _skip(db, _serve(db, _choose(db, ZH)))      # served first, skipped
-        second = _skip(db, _serve(db, _choose(db, ZH)))     # served second, skipped
-        assert first['passage_id'] != second['passage_id']
-        again = _choose(db, ZH)
-        assert again['kind'] == 'range'
-        assert _window_passage_id(db, again) == first['passage_id']
+        skipped_ids = set()
+        while True:
+            choice = _choose(db, ZH)
+            if choice['kind'] == 'none':
+                break
+            assert _window_passage_id(db, choice) not in skipped_ids
+            sub = _serve(db, choice)
+            skipped_ids.add(sub['passage_id'])
+            _skip(db, sub)
+        assert skipped_ids                                  # something was served and skipped
+        assert _choose(db, ZH) == {'kind': 'none', 'all_done': False}
 
-    def test_served_but_ungraded_window_comes_back_when_nothing_fresh_is_left(self):
+    def test_a_skipped_window_stays_out_of_new_windows_but_the_rest_is_served(self):
         db = _TableDB(_tables())
         submissions = []
-        while True:
+        for _ in range(3):
             choice = _choose(db, JA)
-            if choice['kind'] == 'none' or len(submissions) > 5:
-                break
             submissions.append((choice, _skip(db, _serve(db, choice))))
-            if len(submissions) == 3:
-                break
-        # three windows served and skipped, the first never graded
         for _, sub in submissions[1:]:
             _grade(db, sub)
         again = _choose(db, JA)
-        assert again['kind'] == 'range'
-        assert (again['start'], again['end']) == (submissions[0][0]['start'], submissions[0][0]['end'])
+        skipped = (submissions[0][0]['test_id'], submissions[0][0]['start'], submissions[0][0]['end'])
+        assert again['kind'] == 'none' or _span(again) != skipped
 
     def test_history_past_the_row_cap_still_counts_as_graded(self, monkeypatch):
         """dt_submission gains a row on every serve, so a long-time learner's
@@ -508,6 +518,152 @@ class TestNoRepeats:
         keys = {dt_routes._rotation_key(USER, 7, salt) for salt in range(5)}
         assert len(keys) == 5
         assert dt_routes._rotation_key(USER, 7, 1) == dt_routes._rotation_key(USER, 7, 1)
+
+
+OLD = '2026-11-01T00:00:00+00:00'      # well past the retry wait
+OLDER = '2026-10-20T00:00:00+00:00'
+
+
+def _graded(db, choice, band, at):
+    """Serve ``choice`` and record a grade with this band and timestamp."""
+    sub = _serve(db, choice)
+    db.table('dt_grade').insert({'submission_id': sub['id'], 'overall_band': band, 'created_at': at}).execute()
+    return sub
+
+
+class TestRetries:
+    """2026-11-30: a passage graded at or below DT_RETRY_BAND_MAX comes back once
+    DT_RETRY_AFTER_HOURS have passed, ahead of new windows; skipped passages
+    never come back."""
+
+    @pytest.fixture(autouse=True)
+    def _retries_on(self, monkeypatch):
+        monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', True)
+        monkeypatch.setattr(dt_routes, 'DT_RETRY_BAND_MAX', 3)
+        monkeypatch.setattr(dt_routes, 'DT_RETRY_AFTER_HOURS', 20)
+        monkeypatch.setattr(dt_routes, 'DT_RETRY_MAX_GRADES', 3)
+
+    def test_a_passage_got_wrong_comes_back_before_anything_new(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 2, OLD)
+        again = _choose(db, ZH)
+        assert again['kind'] == 'range' and again['retry'] is True
+        assert _span(again) == _span(first)
+        assert again['repeat_of'] == {'graded_at': OLD, 'band': 2}
+        assert 'resumed' not in again
+
+    def test_a_good_grade_is_not_retried(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 4, OLD)
+        nxt = _choose(db, ZH)
+        assert 'retry' not in nxt and _span(nxt) != _span(first)
+
+    def test_a_recent_grade_waits(self):
+        from datetime import datetime, timezone
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 1, datetime.now(timezone.utc).isoformat())
+        nxt = _choose(db, ZH)
+        assert 'retry' not in nxt and _span(nxt) != _span(first)
+
+    def test_oldest_grade_first(self):
+        db = _TableDB(_tables())
+        a = _choose(db, ZH)
+        _graded(db, a, 2, OLD)
+        b = _choose(db, ZH)
+        assert 'retry' in b                    # a is due; take it, then grade a better...
+        # ...serve it as a retry and grade it OK so only the next two matter
+        _graded(db, b, 4, OLD)
+        c = _choose(db, ZH)                    # the second window, fresh
+        assert 'retry' not in c
+        _graded(db, c, 3, OLDER)
+        d = _choose(db, ZH)
+        assert d['retry'] is True and _span(d) == _span(c)
+
+    def test_a_skipped_passage_is_never_retried(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _skip(db, _serve(db, first))
+        nxt = _choose(db, ZH)
+        assert 'retry' not in nxt and _span(nxt) != _span(first)
+
+    def test_a_skipped_retry_is_not_retried_again(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 2, OLD)
+        retry = _choose(db, ZH)
+        assert retry['retry'] is True
+        _skip(db, _serve(db, retry))           # the learner skips the retry
+        nxt = _choose(db, ZH)
+        assert 'retry' not in nxt and 'resumed' not in nxt
+
+    def test_stops_after_the_graded_try_cap(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        for at in (OLDER, '2026-10-25T00:00:00+00:00', OLD):
+            _graded(db, first, 2, at)
+        nxt = _choose(db, ZH)
+        assert 'retry' not in nxt and _span(nxt) != _span(first)
+
+    def test_two_graded_tries_still_leave_one_retry(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        for at in (OLDER, OLD):
+            _graded(db, first, 2, at)
+        again = _choose(db, ZH)
+        assert again['retry'] is True and _span(again) == _span(first)
+
+    def test_an_open_retry_is_resumed_not_restarted(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 2, OLD)
+        retry = _choose(db, ZH)
+        _serve(db, retry)                      # shown, neither translated nor skipped
+        again = _choose(db, ZH)
+        assert again['resumed'] is True and _span(again) == _span(first)
+        assert again['repeat_of']['band'] == 2
+
+    def test_reserve_is_not_a_retry(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 2, OLD)
+        out = dt_routes._choose_next(db, USER, EN, ZH, dt_routes._attempted_tests(db, USER), reserve=True)
+        assert 'retry' not in out
+
+    def test_switch_off(self, monkeypatch):
+        monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', False)
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 1, OLD)
+        nxt = _choose(db, ZH)
+        assert 'retry' not in nxt and _span(nxt) != _span(first)
+
+    def test_unusable_timestamp_is_not_due(self):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 1, 'not a time')
+        nxt = _choose(db, ZH)
+        assert 'retry' not in nxt
+
+    def test_a_failed_count_read_serves_something_new(self, monkeypatch):
+        db = _TableDB(_tables())
+        first = _choose(db, ZH)
+        _graded(db, first, 2, OLD)
+
+        def boom(*a, **k):
+            raise RuntimeError('db down')
+        monkeypatch.setattr(dt_routes, '_graded_try_counts', boom)
+        nxt = _choose(db, ZH)
+        assert nxt['kind'] == 'range' and 'retry' not in nxt and _span(nxt) != _span(first)
+
+    def test_nothing_new_left_still_retries_then_all_done(self):
+        db = _TableDB(_tables())
+        for _ in range(2):
+            choice = _choose(db, ZH)
+            _graded(db, choice, 4, OLD)
+        assert _choose(db, ZH) == {'kind': 'none', 'all_done': True}
 
 
 class TestSentenceWindowQuality:
