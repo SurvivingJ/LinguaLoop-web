@@ -336,34 +336,53 @@
             );
     }
     el.hubText.textContent = text;
-    el.hubTranslate.textContent = afterReview
-      ? label('dual_translation.hub_new_translations', 'Do new translations')
-      : label('dual_translation.hub_translate', 'Go to translation');
+
+    el.hubTranslateTitle.textContent = label(
+      'dual_translation.hub_translate',
+      'Translate something new'
+    );
+    el.hubTranslateSub.textContent = afterReview
+      ? label('dual_translation.hub_translate_sub_after', 'Move on to a fresh passage')
+      : label('dual_translation.hub_translate_sub', 'A fresh passage, graded with feedback');
+
+    el.hubReviewTitle.textContent = afterReview
+      ? label('dual_translation.hub_keep_reviewing', 'Keep reviewing past mistakes')
+      : label('dual_translation.hub_review', 'Review past mistakes');
+    let sub;
     if (afterReview) {
-      el.hubReview.textContent = label(
-        'dual_translation.hub_keep_reviewing',
-        'Keep reviewing past mistakes'
-      );
+      sub = label('dual_translation.hub_keep_sub', 'More of your past mistakes are waiting');
     } else if (counts.due > 0) {
-      el.hubReview.textContent = labelN(
-        'dual_translation.hub_review_due',
-        counts.due,
-        'Review past mistakes ({n} due)'
+      sub = label(
+        'dual_translation.hub_review_sub',
+        'The sentences you got wrong, ready to practise'
       );
     } else if (counts.more > 0) {
-      el.hubReview.textContent = labelN(
-        'dual_translation.hub_review_queued',
-        counts.more,
-        'Review past mistakes ({n} queued)'
+      sub = label(
+        'dual_translation.hub_review_sub_early',
+        'Nothing due yet. You can review ahead.'
       );
     } else {
-      el.hubReview.textContent = label('dual_translation.hub_review', 'Review past mistakes');
+      sub = label('dual_translation.hub_review_sub_none', 'Nothing queued yet');
     }
+    el.hubReviewSub.textContent = sub;
+    // The count pill: what is due, what is left after a batch, or what is queued.
+    let badge = '';
+    let quiet = false;
+    if (afterReview) {
+      if (queued > 0) badge = labelN('dual_translation.hub_badge_left', queued, '{n} left');
+    } else if (counts.due > 0) {
+      badge = labelN('dual_translation.hub_badge_due', counts.due, '{n} due');
+    } else if (counts.more > 0) {
+      badge = labelN('dual_translation.hub_badge_queued', counts.more, '{n} queued');
+      quiet = true;
+    }
+    el.hubReviewBadge.textContent = badge;
+    el.hubReviewBadge.hidden = !badge;
+    el.hubReviewBadge.classList.toggle('dt-choice__badge--quiet', quiet);
     el.hubReview.hidden = !!failed || (afterReview && queued === 0);
     el.hubReview.disabled = queued === 0;
     state.reviewAhead = afterReview || counts.due === 0;
     showPhase('hub');
-    if (el.hubTranslate && !afterReview && queued === 0) el.hubTranslate.focus();
   }
 
   // One batch of review items in the same sheet the daily session uses. `ahead`
@@ -411,7 +430,12 @@
       'dtHubTitle',
       'dtHubText',
       'dtHubTranslate',
+      'dtHubTranslateTitle',
+      'dtHubTranslateSub',
       'dtHubReview',
+      'dtHubReviewTitle',
+      'dtHubReviewSub',
+      'dtHubReviewBadge',
       'dtError',
       'dtErrorCard',
       'dtReproduce',

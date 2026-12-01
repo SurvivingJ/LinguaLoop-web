@@ -1646,10 +1646,11 @@ These concern grading logic that is validated and was deliberately not changed. 
 ## 16. Dual Translation page entry choice and review-ahead (2026-12-01)
 
 [[decisions/ADR-073-dt-entry-choice-and-review-ahead]]. A plain visit to `/dual-translation` opens on two
-buttons, "Go to translation" and "Review past mistakes (N due)" (`static/js/dual_translation.js`
-`showEntry`, markup `#dtHub`). The review runs the same `DTRepairSheet` in `mode: 'daily'` as the daily
+choice cards, "Translate something new" (primary, on the hero gradient) and "Review past mistakes" with a
+count pill ("N due", or "N queued" when nothing is due) (`static/js/dual_translation.js` `showEntry`,
+`renderHub`; markup `#dtHub`, styles in `static/css/redesign/translation.css`). The review runs the same `DTRepairSheet` in `mode: 'daily'` as the daily
 session's `dt_repair` block. When a batch ends the page shows "Practice done" with "Keep reviewing past
-mistakes" and "Do new translations". Skipped straight to the passage: `?test_id=`, a prestudy Produce
+mistakes" (pill "N left") and "Translate something new". Skipped straight to the passage: `?test_id=`, a prestudy Produce
 handoff, a "See full feedback" handoff, or a remembered open repair pass; also when the summary call fails
 (guided repair off, 503) or no study language is stored.
 

@@ -13,7 +13,7 @@ The Dual Translation page itself went straight to a new passage.
 
 ## Decision
 1. The daily batch rises from 3 to 6 (`DT_REPAIR_DAILY_ITEMS`).
-2. `/dual-translation` opens on two buttons: translate, or review past mistakes. After a review batch: keep
+2. `/dual-translation` opens on two choice cards: "Translate something new", or "Review past mistakes" (count pill). After a review batch: keep
    reviewing past mistakes, or do new translations. Details in [[features/dt-guided-self-repair.tech]] §16.
 3. "Keep reviewing" continues past what is due: queued items not due yet are pulled forward, never one
    practised in the last 12 hours. The first review click uses the due items only (ahead when none is due).
