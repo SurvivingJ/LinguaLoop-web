@@ -1,10 +1,18 @@
 ---
 title: "ADR-077: The dual-translation grader is not sent sentences that exactly match the reference"
-status: accepted
+status: deprecated
 date: 2026-12-02
 ---
 
 # ADR-077: The dual-translation grader is not sent sentences that exactly match the reference
+
+> **WITHDRAWN 2026-12-02, before it shipped.** It was built, tested and put in the pull request, then taken out again on the
+> owner's instruction ("Just leave the perfect sentences in there then") after the preview showed the saving is about nothing:
+> -0.1 % to 2.2 % of a request (estimated tokens), and none for short Chinese or Japanese sentences, because the note that
+> names the omitted sentences costs as much as they do. The grader is exactly as it was: every sentence is sent, an identical
+> one as `S<n> SAME: …`. Nothing below is in the code. It stays as the record of what was tried and why it was not kept.
+> If this is revisited, the two options left open were: skip only when the omitted sentences are longer than the note, or a
+> terser note (neither measured).
 
 ## Context
 The single-call grader ([[decisions/ADR-044-dt-single-call-generative-grader]]) is sent every sentence pair of a

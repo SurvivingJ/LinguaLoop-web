@@ -1,51 +1,39 @@
 ---
-title: "DT: past-mistake review as a re-translation, and a grader that skips exact matches — Task Breakdown"
+title: "DT: past-mistake review as a re-translation — Task Breakdown"
 feature: dt-guided-self-repair
 prose_page: ../features/dt-guided-self-repair.md
 tech_page: ../features/dt-guided-self-repair.tech.md
 total_tasks: 2
-done: 2
+done: 1
 last_updated: 2026-12-02
 ---
 
-# DT: past-mistake review as a re-translation, and a grader that skips exact matches — Task Breakdown
+# DT: past-mistake review as a re-translation — Task Breakdown
 
-TASK-1306 and TASK-1307. Owner request, 2026-12-02: reviewing past mistakes must show the mistake, then (on Next) the
-sentence in the learner's language with an empty box, then check and grade; and the grader must not be sent a
-sentence that exactly matches the reference. Decisions: [[decisions/ADR-076-dt-review-is-a-retranslation]],
-[[decisions/ADR-077-dt-grader-skips-exact-match-sentences]].
+TASK-1306 (withdrawn) and TASK-1307 (done). Owner request, 2026-12-02: reviewing past mistakes must show the mistake, then (on Next)
+the sentence in the learner's language with an empty box, then check and grade; and the grader must not be sent a sentence that
+exactly matches the reference. The second was built, then withdrawn the same day. Decisions:
+[[decisions/ADR-076-dt-review-is-a-retranslation]], [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]] (withdrawn).
 
 ---
 
 ## TASK-1306: The single-call grader is not sent sentences identical to the reference
 
-**Status:** [x] Done (2026-12-02, repo)
+**Status:** [-] Won't Do (built and withdrawn, 2026-12-02; not in the code)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** S (1-3h)
 **Depends On:** none
 
 **Description:**
-Leave learner sentences that equal their reference sentence out of the single-call grader's user message, keep the
-other sentences' numbers, say which were left out, drop any error the model puts in one anyway, and record the
-count in the trace and the prompt variant. No switch (removed on request the same day).
+Leave learner sentences that equal their reference sentence out of the single-call grader's request. It was built (the other sentences
+kept their numbers, one note line named what was left out, an error the model put in an omitted sentence was dropped) and tested, then
+**taken out again** after the preview showed the saving is about nothing: -0.1 % to 2.2 % of a request in estimated tokens, none for short
+Chinese or Japanese sentences, because the note costs as much as they do. Owner: "Just leave the perfect sentences in there then."
+The seven files it touched were restored to their earlier state in a later commit of the same pull request; the history keeps it.
 
 **Acceptance Criteria:**
-- [x] Sentences equal to the reference are absent from the request; the others keep their numbers and decode to the same `sentence_index`.
-- [x] An entry inside an omitted sentence is dropped and counted (`omitted_sentence_errors_dropped`), not an unusable-answer signal.
-- [x] The repair re-check builds its message the same way and records the variant (`v2_skipsame` when a sentence was left out).
-- [x] Variant suffix `_skipsame` (before `_guard`), `sentence_pairs.sent` / `skipped_same` in the trace.
-- [x] If every pair is identical nothing is left out.
-
-**Technical Notes:** `single_call_prompts.omitted_indices` / `build_user_prompt`; `single_call_grader._grade` and `_decode(omitted=...)`;
-`repair/recheck.py` (variant). Two nasty-output fixtures that put their invented errors in sentence 1 (an exact-match
-sentence) were moved to sentence 2 so they still exercise the sanitizer.
-
-**Files to Create / Modify:**
-- `services/dual_translation/single_call_prompts.py`, `single_call_grader.py`, `repair/recheck.py`
-- `tests/test_dual_translation_single_call_grader.py` (`TestSkipSameSentences`, 9 tests), `tests/test_dt_output_sanitizer.py`, `tests/fixtures/dt_nasty_model_outputs.json`
-
-**Verification:** `pytest tests/test_dual_translation_single_call_grader.py tests/test_dt_output_sanitizer.py` (all DT test files after both tasks: 1,668 passed). Not run on the gold set (see ADR-077).
+- [-] Withdrawn. See [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]] for what was tried and the two options left open (skip only when the omitted sentences are longer than the note; a terser note).
 
 ---
 
