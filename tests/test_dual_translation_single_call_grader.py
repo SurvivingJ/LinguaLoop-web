@@ -1183,7 +1183,7 @@ class TestTraceAndAssets:
         assert sc['used'] is True and sc['path'] == 'primary'
         assert sc['model'] == PRIMARY and sc['provider'] == 'TestProvider'
         assert sc['prompt_version'] == sc_prompts.PROMPT_VERSION
-        assert sc['prompt_variant'] == 'v2_skipsame'  # two of the three sentences equal the reference
+        assert sc['prompt_variant'] == 'v2'
         assert sc['parse_status'] == 'ok'
         assert sc['usage'] == {'in': 1700, 'out': 60, 'cached': 1024, 'reasoning': 0}
         assert sc['cost_usd'] == pytest.approx(0.00006)
@@ -1191,8 +1191,7 @@ class TestTraceAndAssets:
         assert sc['errors_raw'] == 1 and sc['errors_kept'] == 1 and sc['dropped_total'] == 0
         assert sc['defaulted'] == {'confidence': 0, 'source': 0}
         assert sc['confidence_scale'] == {'high': 0.9, 'medium': 0.6, 'low': 0.3}
-        assert sc['sentence_pairs'] == {'n': 3, 'aligned_ok': True, 'sent': 1, 'skipped_same': 2}
-        assert sc['omitted_sentence_errors_dropped'] == 0
+        assert sc['sentence_pairs'] == {'n': 3, 'aligned_ok': True}
         assert sc['span_resolution'] == {'exact': 1, 'normalised': 0, 'fuzzy': 0, 'diff_hunk': 0, 'sentence': 0}
         assert sc['correction_resolution'] == {'model_quote': 1, 'aligned_diff': 0, 'reference_sentence': 0}
         assert sc['explanation_sources'] == {'model': 1, 'template': 0}
@@ -1307,12 +1306,12 @@ class TestPrompt:
         assert 'CLEARLY WRONG to a native reader' in call['system']
         assert '"Major" does NOT require a change of meaning' in call['system']
         assert 'free translations' not in call['system']
-        # S1 and S3 equal the reference: not sent. S2 keeps its number.
         assert call['user'] == (
             "Learner's L1: Chinese (Mandarin, simplified).\n"
+            'S1 SAME: First, you need an Arduino board.\n'
             'S2 REF: This is a small computer.\n'
             'S2 LRN: This was a small computer.\n'
-            'Not shown (identical to REF, so correct and natural): S1, S3.\n'
+            'S3 SAME: You can make many things with it.\n'
             "Write every explanation in Chinese (Mandarin, simplified) (the learner's L1), not in the "
             'language of the passage; quote the English words exactly as written.'
         )
@@ -1357,8 +1356,8 @@ class TestPrompt:
         system = model.calls[0]['system']
         assert 'IMPORTANT - free translations.' in system and 'natural English?' in system
         assert system.index('IMPORTANT - free translations.') < system.index('After the error list, judge')
-        assert contract['grader_trace']['single_call']['prompt_variant'] == 'v2_mit_skipsame'
-        assert contract['grading_assets'][0]['prompt_variant'] == 'v2_mit_skipsame'
+        assert contract['grader_trace']['single_call']['prompt_variant'] == 'v2_mit'
+        assert contract['grading_assets'][0]['prompt_variant'] == 'v2_mit'
 
 
 # ---------------------------------------------------------------------------
@@ -1423,116 +1422,6 @@ class _DB:
 
     def selects(self, table):
         return [p for n, m, p in self.calls if n == table and m == 'select']
-
-
-# ---------------------------------------------------------------------------
-# Per-sentence skip: a sentence identical to its reference is not sent (2026-12-01)
-# ---------------------------------------------------------------------------
-
-class TestSkipSameSentences:
-
-    def test_only_sentences_that_differ_are_sent_and_the_numbers_are_kept(self, monkeypatch, logged):
-        _no_other_flow(monkeypatch)
-        model = _use_model(monkeypatch, {PRIMARY: {'errors': [
-            _entry(2, 'was', 'verb_form_tense', 'major', '现在时用 is。', ref='is'),
-        ]}})
-
-        contract = _grade(EN_GOLD, EN_TENSE, 'en')
-
-        (call,) = model.calls
-        user = call['user']
-        for left_out in ('Arduino', 'many things with it', 'SAME'):
-            assert left_out not in user
-        assert 'S2 REF: This is a small computer.\nS2 LRN: This was a small computer.' in user
-        assert 'Not shown (identical to REF, so correct and natural): S1, S3.' in user
-        # S2 is still sentence 2 (index 1) in the stored error.
-        (err,) = contract['errors']
-        assert err['sentence_index'] == 1 and err['learner_form'] == 'was'
-        sc = contract['grader_trace']['single_call']
-        assert sc['prompt_variant'] == 'v2_skipsame'
-        assert sc['sentence_pairs'] == {'n': 3, 'aligned_ok': True, 'sent': 1, 'skipped_same': 2}
-
-    def test_every_sentence_that_differs_is_still_sent(self, monkeypatch, logged):
-        model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
-        edited = EN_GOLD.replace('First, you need', 'At first, you need').replace('This is', 'This was')
-
-        _grade(EN_GOLD, edited, 'en')
-
-        user = model.calls[0]['user']
-        assert 'S1 REF:' in user and 'S1 LRN: At first, you need an Arduino board.' in user
-        assert 'S2 LRN: This was a small computer.' in user
-        assert 'S3' in user and 'S3 SAME' not in user and 'Not shown (identical to REF, so correct and natural): S3.' in user
-
-    def test_a_chinese_passage_skips_by_sentence_too(self, monkeypatch, logged):
-        _no_other_flow(monkeypatch)
-        model = _use_model(monkeypatch, {PRIMARY: {'errors': [
-            _entry(1, '一个', 'measure_word', 'major', '衣服要用量词 件。', ref='一件'),
-        ]}})
-
-        contract = _grade(ZH_GOLD, ZH_MEASURE, 'zh')
-
-        user = model.calls[0]['user']
-        assert 'S1 LRN: 我买了一个衣服。' in user
-        assert '这件衣服很漂亮' not in user and '我非常开心' not in user
-        assert 'Not shown (identical to REF, so correct and natural): S2, S3.' in user
-        (err,) = contract['errors']
-        assert err['sentence_index'] == 0
-
-    def test_a_model_error_inside_a_sentence_it_was_not_shown_is_dropped_and_counted(self, monkeypatch, logged):
-        _no_other_flow(monkeypatch)
-        _use_model(monkeypatch, {PRIMARY: {'errors': [
-            _entry(2, 'was', 'verb_form_tense', 'major', '现在时用 is。', ref='is'),
-            # S1 was never shown: whatever it says about it is invented.
-            _entry(1, 'Arduino', 'word_choice', 'minor', '用词不当。', ref='Arduino'),
-            # ... and the same when it names the wrong number but quotes text that only S3 has.
-            _entry(2, 'many things', 'collocation', 'minor', '搭配不当。', ref='many things'),
-        ]}})
-
-        contract = _grade(EN_GOLD, EN_TENSE, 'en')
-
-        assert [e['subtype'] for e in contract['errors']] == ['verb_form_tense']
-        sc = contract['grader_trace']['single_call']
-        assert sc['omitted_sentence_errors_dropped'] == 2
-        assert sc['errors_raw'] == 3 and sc['errors_kept'] == 1
-        # Not an "unusable answer": the good entry still grades.
-        assert sc['dropped_total'] == 0 and sc['path'] == 'primary'
-
-    def test_nothing_is_left_out_when_no_sentence_matches(self, monkeypatch, logged):
-        model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
-        rewritten = 'At first, you need a board. This was a computer. You can make lots with it.'
-
-        contract = _grade(EN_GOLD, rewritten, 'en')
-
-        user = model.calls[0]['user']
-        assert 'Not shown' not in user and 'SAME' not in user
-        sc = contract['grader_trace']['single_call']
-        assert sc['prompt_variant'] == 'v2' and sc['sentence_pairs']['skipped_same'] == 0
-
-    def test_the_variant_suffix_goes_before_the_guard_suffix(self):
-        assert sc_prompts.prompt_variant(False, skip_same=True) == 'v2_skipsame'
-        assert sc_prompts.prompt_variant(True, skip_same=True) == 'v2_mit_skipsame'
-        assert sc_prompts.prompt_variant(False, guard=True, skip_same=True) == 'v2_skipsame_guard'
-        assert sc_prompts.prompt_variant(False) == 'v2' and sc_prompts.prompt_variant(True, guard=True) == 'v2_mit_guard'
-
-    def test_prompt_builder_unit_cases(self):
-        from services.dual_translation.sentence_pairs import build_sentence_pairs
-        pairs = build_sentence_pairs(EN_GOLD, EN_TENSE).pairs
-        assert sc_prompts.omitted_indices(pairs) == frozenset({0, 2})
-        # There is no switch: every caller of the message builder (grading and the re-check) leaves them out.
-        text = sc_prompts.build_user_prompt(pairs, 'zh', 'en')
-        assert 'SAME' not in text and 'S2 LRN: This was a small computer.' in text
-        assert 'Not shown (identical to REF, so correct and natural): S1, S3.' in text
-        # Every sentence equal (only the blanks between them differ): nothing would be left to grade, so
-        # everything is sent (Tier 0 resolves such a passage first, so this is only a guard).
-        padded = build_sentence_pairs(EN_GOLD, EN_GOLD.replace('computer. ', 'computer.  ').replace('board. ', 'board.\n'))
-        assert sc_prompts.omitted_indices(padded.pairs) == frozenset()
-        text = sc_prompts.build_user_prompt(padded.pairs, 'zh', 'en')
-        assert text.count('SAME:') == 3 and 'Not shown' not in text
-
-    def test_a_single_character_difference_is_still_sent(self):
-        from services.dual_translation.sentence_pairs import build_sentence_pairs
-        pairs = build_sentence_pairs(EN_GOLD, EN_GOLD.replace('Arduino board.', 'Arduino board!')).pairs
-        assert sc_prompts.omitted_indices(pairs) == frozenset({1, 2})
 
 
 _ASSET_ERROR_COLUMNS = (

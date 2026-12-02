@@ -1653,7 +1653,7 @@ These concern grading logic that is validated and was deliberately not changed. 
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: retire `dt_card`
 - [[decisions/ADR-073-dt-entry-choice-and-review-ahead]] — §16, the page's entry choice
 - [[decisions/ADR-076-dt-review-is-a-retranslation]] — §17, daily review is a re-translation
-- [[tasklist/dt-review-retranslate.tasks]] — TASK-1306, TASK-1307
+- [[tasklist/dt-review-retranslate.tasks]] — TASK-1307 (TASK-1306, a grader change, was withdrawn)
 
 
 ## 16. Dual Translation page entry choice and review-ahead (2026-12-01)

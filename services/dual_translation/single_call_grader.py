@@ -90,20 +90,6 @@ the accepted text in ``model_note``; the reject reason is in the per-error trace
 ``Config.DT_SINGLE_CALL_EXPLAINER`` (default off) runs the v2 Explainer as a
 second call; its Application layer then takes precedence.
 
-Sentences identical to the reference are not sent
--------------------------------------------------
-A learner sentence that exactly equals its reference sentence (``strip()``-equal,
-the ``S<n> SAME`` case) holds no error, so it is left out of the request
-(``single_call_prompts.omitted_indices``; no switch - it is how the request is built
-since 2026-12-02). The other sentences keep their numbers, so ``sentence`` values
-and every index downstream (``pairs``, ``sentence_index``) are unchanged, and one
-line in the user message names the numbers left out. An entry the model places in
-such a sentence anyway is dropped and counted (``omitted_sentence_errors_dropped``).
-The grade's prompt variant gets the suffix ``_skipsame`` and
-``sentence_pairs`` in the trace records ``sent`` / ``skipped_same``. If every pair is
-identical nothing is left out (Tier 0 resolves such a passage before any model
-call). The system prompt is untouched, so ``PROMPT_VERSION`` stays.
-
 Unknown error types
 -------------------
 The strict schema restricts ``type`` to the hardcoded exhaustive list. If a model
@@ -443,10 +429,6 @@ def _grade(
     free_translation = bool(Config.DT_SINGLE_CALL_FREE_TRANSLATION)
     alignment = build_sentence_pairs(gold_l2, reproduction)
     pairs = alignment.pairs
-    # A learner sentence that exactly equals its reference cannot hold an error:
-    # it is not sent (2026-12-01). The others keep their numbers, so the model's
-    # `sentence` values and everything downstream still index `pairs`.
-    omitted = sc_prompts.omitted_indices(pairs)
     descriptors = _band_descriptors(rubric_cfg, age_tier, l2_code)
     schema = sc_prompts.response_schema(l2_code, l1_code)
     subtype_meta = (taxonomy_cfg or {}).get("subtype_meta", {}) or {}
@@ -462,10 +444,10 @@ def _grade(
     payload: Optional[dict] = None
     used: Optional[dict] = None
     decoded: Optional[tuple] = None
-    variant = sc_prompts.prompt_variant(free_translation, skip_same=bool(omitted))
+    variant = sc_prompts.prompt_variant(free_translation)
     for role, slug in slugs:
         guard = slug not in VALIDATED_MODELS
-        variant = sc_prompts.prompt_variant(free_translation, guard=guard, skip_same=bool(omitted))
+        variant = sc_prompts.prompt_variant(free_translation, guard=guard)
         system_prompt = sc_prompts.build_system_prompt(
             l2_code, free_translation=free_translation, band_descriptors=descriptors, guard=guard,
         )
@@ -482,7 +464,6 @@ def _grade(
                 gc, parsed["errors"], pairs=pairs, type_ids=type_ids, subtypes=subtypes,
                 taxonomy_cfg=taxonomy_cfg, subtype_meta=subtype_meta, severity_rule=severity_rule,
                 l1_code=l1_code, l2_code=l2_code, gold_l2=gold_l2, reproduction=reproduction,
-                omitted=omitted,
             )
             unusable = _unusable_answer(parsed["errors"], result[2])
             if unusable:
@@ -614,9 +595,7 @@ def _grade(
         "correction_resolution": dict(counts["correction"]),
         "explanation_sources": explanation_sources,
         "explanation_rejections": dict(counts["explanation_rejections"]),
-        "sentence_pairs": {"n": len(pairs), "aligned_ok": bool(alignment.ok),
-                           "sent": len(pairs) - len(omitted), "skipped_same": len(omitted)},
-        "omitted_sentence_errors_dropped": counts["omitted_hits"],
+        "sentence_pairs": {"n": len(pairs), "aligned_ok": bool(alignment.ok)},
         "judgments": judgment_trace,
         "injection_segments": [list(seg) for seg in injected],
         "injection_errors_added": added,
@@ -818,15 +797,8 @@ def _sum_cost(attempts: list) -> Optional[float]:
 def _decode(
     gc, raw_errors: list, *, pairs: list[SentencePair], type_ids, subtypes, taxonomy_cfg,
     subtype_meta, severity_rule, l1_code, l2_code, gold_l2, reproduction,
-    omitted: frozenset = frozenset(),
 ) -> tuple[list[dict], list[dict], dict]:
     """Model entries -> (decoded errors, per-error trace rows, counts).
-
-    ``omitted`` = the 0-based pair indexes the request left out because the learner
-    wrote them exactly as in the reference. A sentence like that holds no error, so
-    an entry that lands in one (the model named a number it was never shown, or
-    quoted text that only occurs there) is dropped and counted in
-    ``counts["omitted_hits"]`` - it is not an unusable-answer signal.
 
     ``counts`` = {dropped, type_aliased, defaulted, span, span_other_sentence,
     correction, explanation_rejections}. An entry is dropped - always counted and
@@ -844,7 +816,6 @@ def _decode(
                     "span_unlocatable": 0, "decode_rejected": 0},
         "duplicates": 0,
         "over_cap": 0,
-        "omitted_hits": 0,
         "withheld": [],
         "type_aliased": 0,
         "defaulted": {"confidence": 0, "source": 0},
@@ -919,12 +890,6 @@ def _decode(
             sentence_index = number - 1  # also covers a zero-width point at a sentence edge
         else:
             sentence_index = _pair_index(pairs, span[0])
-        if sentence_index is not None and sentence_index in omitted:
-            counts["omitted_hits"] += 1
-            logger.warning(
-                "dual_translation.single_call_grader: dropping entry inside a sentence that was not sent "
-                "(identical to the reference): %.200r", entry)
-            continue
         pair = pairs[sentence_index] if sentence_index is not None else named
         if named is not None and pair is not named:
             counts["span_other_sentence"] += 1

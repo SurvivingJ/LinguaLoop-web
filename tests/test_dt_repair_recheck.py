@@ -77,26 +77,6 @@ def test_one_call_one_pair_grading_prompt(monkeypatch, logged):
     assert res["cost_usd"] == 0.00008 and logged == []
 
 
-def test_a_revision_that_is_one_sentence_keeps_the_plain_variant(monkeypatch, logged):
-    res = _run(monkeypatch, FakeModel(_payload(_entry())))
-    assert res["prompt_variant"] == "v2"
-
-
-def test_a_sentence_equal_to_its_reference_is_left_out_and_the_variant_says_so(monkeypatch, logged):
-    """The re-check builds its message like grading does: a revision of several sentences, one of which
-    already equals its reference sentence, is not sent that sentence."""
-    ref = REF + " Arduino is a powerful tool."
-    rev = REV + " Arduino is a powerful tool."
-    model = FakeModel(_payload(_entry()))
-    res = _run(monkeypatch, model, ref=ref, rev=rev)
-    user = model.calls[0]["user"]
-    assert "S1 LRN: " + REV in user and "Arduino is a powerful tool" not in user
-    assert "Not shown (identical to REF, so correct and natural): S2." in user
-    assert res["status"] == "ok" and res["prompt_variant"] == "v2_skipsame"
-    (err,) = res["errors"]
-    assert err["learner_form"] == "cool"
-
-
 def test_timeout(monkeypatch, logged):
     class APITimeoutError(Exception):
         pass
