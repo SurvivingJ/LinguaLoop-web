@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 ---
 
 # Master Task List
@@ -22,10 +22,12 @@ below.
 | Not Started | 90 | 106 |
 | In Progress (`[~]`) | 18 | 25 |
 | Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 79 | 78 |
-| Won't Do (obsolete) | 3 | 3 |
+| Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 244 | 395 |
-| **Total distinct task ids** | **437** | **610** |
+| Done | 244 | 396 |
+| **Total distinct task ids** | **437** | **612** |
+
+*2026-12-02 (DT: past-mistake review is a re-translation):* two new ids in [[tasklist/dt-review-retranslate.tasks]]: TASK-1307 (the review re-translation, [[decisions/ADR-076-dt-review-is-a-retranslation]]) is **Done** in the repo; TASK-1306 (leave sentences identical to the reference out of the grader request, [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]]) was built and then **withdrawn** the same day, so it is Won't Do and not in the code. Nothing is incomplete, so no row joins this file; in the union Done +1, Won't Do +1 and two new ids (612). Not deployed.
 
 *2026-12-01 (planner: flashcards and translation reach the queue):* eight new ids, TASK-1298–1305 ([[tasklist/planner-surface-fixes.tasks]]). The owner said yes to the real-data run, the live apply and the tests' cap (TASK-1299 applied and verified by body hash; 1300 and 1304 Done), decided ADR-075 (TASK-1302 Done), then approved the wiring: TASK-1303 is **Done** (both migrations applied and verified; the owner still has to deploy the Python). TASK-1305 is new and `[?]`: the nightly `refresh_practice_time_estimates()` cannot run (a `round(double precision, int)` type error) and fixing it changes test minutes, so it waits for a decision. Counts: in this file In Progress −1 and `[?]` +1 (row 1303 left the list, row 1305 joined it: 437 rows, checked by counting the ids listed); in the union In Progress −1, `[?]` +1, Done +1 and one new id (610).
 

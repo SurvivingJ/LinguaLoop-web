@@ -13,6 +13,12 @@
  *   DTRepairSheet.open({ mode: 'pass'|'daily', session, items, fetch, returnFocus, onDone,
  *                        l1, l2, animate, autoAdvance, resume }) -> { close() }
  *
+ * Daily practice ("Review past mistakes") works a step as a re-translation when the server says
+ * `flow: 'retranslate'`: first a "your mistake" screen (the learner's own sentence with the flagged
+ * parts marked), then, on Next, the sentence in their own language and an EMPTY box to translate it
+ * again, then Check. A step with `flow: 'edit'` (the repair pass, or an item without a sentence-level
+ * prompt) is the pre-filled "fix your sentence" box.
+ *
  * Every request and response shape is the contract in tech §4. Nothing here invents a field.
  * Every failure degrades to a usable path (retry, the answer screen, or the host's own result view).
  */
@@ -143,6 +149,32 @@
     return html + esc(chars.slice(pos).join(''));
   }
 
+  // The "your mistake" marks: a wrong part is struck through (as on the answer screen), a
+  // zero-width mark (a word left out) is a caret where it belongs. Nothing but the learner's own text.
+  function markMistake(text, ranges) {
+    const chars = Array.from(String(text || ''));
+    const marks = (ranges || [])
+      .filter((r) => Array.isArray(r) && r.length === 2 && r[1] >= r[0])
+      .map((r) => [Math.max(0, r[0] | 0), Math.min(chars.length, r[1] | 0)])
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    let html = '';
+    let pos = 0;
+    marks.forEach((r) => {
+      if (r[1] <= pos && r[0] < pos) return; // wholly inside what is already marked
+      const from = Math.max(pos, r[0]);
+      const to = Math.max(from, r[1]);
+      html += esc(chars.slice(pos, from).join(''));
+      if (to > from) {
+        html += `<del>${esc(chars.slice(from, to).join(''))}</del>`;
+      } else {
+        const alt = esc(tr('dt_repair.gap_here', null, 'Something is missing here'));
+        html += `<span class="dtr-gap" role="img" aria-label="${alt}"></span>`;
+      }
+      pos = to;
+    });
+    return html + esc(chars.slice(pos).join(''));
+  }
+
   function uiLang() {
     const i18n = window.LinguaI18n;
     if (i18n && typeof i18n.currentLanguage === 'function') return i18n.currentLanguage() || 'en';
@@ -226,14 +258,26 @@
 
     function makeStep(st) {
       const level = st.hint_level | 0;
-      const start = st.last_text != null ? st.last_text : st.learner_sentence || '';
+      // Re-translation (daily practice only): the box starts empty and the step opens on the
+      // "your mistake" screen, unless a check was already made this sitting (a resume).
+      const retranslate =
+        mode === 'daily' && st.flow === 'retranslate' && st.step_kind !== 'unsure';
+      const checked = st.last_text != null;
+      const start = checked ? st.last_text : retranslate ? '' : st.learner_sentence || '';
       return Object.assign({}, st, {
         unsure: st.step_kind === 'unsure',
         direct: st.step_kind === 'direct',
+        retranslate,
+        stage: retranslate && !checked ? 'mistake' : 'fix',
+        marks: Array.isArray(st.learner_marks) ? st.learner_marks : [],
+        // true once the server holds a checked text for this sitting: only then do the offsets of
+        // a `where` describe what is in the box (before that they describe the original sentence)
+        serverText: checked,
+        sameBefore: false,
         rungs: Array.isArray(st.hint_rungs) ? st.hint_rungs : [],
         value: start,
-        checkedText: start,
-        where: st.where || null,
+        checkedText: retranslate && !checked ? st.learner_sentence || '' : start,
+        where: retranslate && !checked ? null : st.where || null,
         hintLevel: level,
         maxLevel: level,
         baseHints:
@@ -377,10 +421,15 @@
           s.maxLevel = Math.max(s.maxLevel, s.hintLevel);
           if (mode === 'daily') s.baseHints = s.rungs.filter((x) => x <= s.hintLevel).length;
         }
-        if (st.where) s.where = st.where;
-        if (st.last_text != null && s.value === s.learner_sentence) {
+        // a re-translation's first `where` points into the original sentence, not into the box
+        if (st.where && (!s.retranslate || st.last_text != null)) s.where = st.where;
+        if (
+          st.last_text != null &&
+          (s.value === s.learner_sentence || (s.retranslate && !s.value))
+        ) {
           s.value = st.last_text;
           s.checkedText = st.last_text;
+          s.serverText = true;
         }
         if (S.view === 'fix') refreshField();
       }
@@ -394,7 +443,7 @@
     // ---------------------------------------------------------------- views
     function dots() {
       const showDots =
-        ['fix', 'ok', 'kept', 'reveal', 'alt', 'answer_loading'].includes(S.view) &&
+        ['mistake', 'fix', 'ok', 'kept', 'reveal', 'alt', 'answer_loading'].includes(S.view) &&
         S.steps.length > 1;
       dotsEl.innerHTML = showDots
         ? S.steps
@@ -443,6 +492,7 @@
           act: primaryBtn('dtr-done', tr('dt_repair.done', null, 'Done'), 'done'),
         };
       }
+      if (view === 'mistake') return mistakeHtml(s);
       if (view === 'fix') return fixHtml(s);
       if (view === 'ok') {
         // hints_used already excludes the free "where" level a daily sitting opens with
@@ -525,29 +575,62 @@
       return s.rungs.find((r) => r > s.hintLevel);
     }
 
+    function eyebrowHtml(s) {
+      return s.from_date != null && s.from_date !== ''
+        ? `<p class="dtr-eyebrow">${esc(tr('dt_repair.from_date', { day: dayLabel(s.from_date) }, 'From your translation on {day}'))}</p>`
+        : '';
+    }
+
+    // Daily practice, first screen of a re-translation: the learner's own sentence as it was
+    // flagged. No correction, no explanation, no kind of mistake - those would hand over the
+    // answer to the next screen; they come with the answer if it is asked for.
+    function mistakeHtml(s) {
+      const L = l2Of(s);
+      const lang = L ? ` lang="${esc(L)}"` : '';
+      const fine = tr('dt_repair.mine_fine', null, 'Mine is fine');
+      return {
+        stage:
+          eyebrowHtml(s) +
+          `<div class="dtr-orig" id="dtr-orig"><h2 id="dtr-h" tabindex="-1">${esc(tr('dt_repair.mistake_title', null, 'Your mistake'))}</h2>` +
+          `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(tr('dt_repair.you_wrote', null, 'You wrote'))}</span><span class="dtr-sent"${lang}>${markMistake(s.learner_sentence, s.marks)}</span></div></div>`,
+        act:
+          `<div class="dtr-quiet"><button class="dtr-txt" id="dtr-fine" type="button" data-act="fine">${esc(fine)}</button></div>` +
+          primaryBtn('dtr-translate', tr('dt_repair.next', null, 'Next'), 'translate'),
+      };
+    }
+
     function fixHtml(s) {
+      const retr = s.retranslate;
       const label = s.unsure
         ? tr('dt_repair.label_unsure', null, 'This part may need another look')
-        : tr('dt_repair.label_fix', null, 'Fix your sentence');
-      const eyebrow =
-        s.from_date != null && s.from_date !== ''
-          ? `<p class="dtr-eyebrow">${esc(tr('dt_repair.from_date', { day: dayLabel(s.from_date) }, 'From your translation on {day}'))}</p>`
-          : '';
+        : retr
+          ? tr('dt_repair.label_translate', null, 'Your translation')
+          : tr('dt_repair.label_fix', null, 'Fix your sentence');
+      // a re-translation had its "from your translation on ..." line on the mistake screen
+      const eyebrow = retr ? '' : eyebrowHtml(s);
       const pText = promptText(s);
       const prompt = pText
-        ? `<button class="dtr-prompt" id="dtr-prompt" type="button" data-act="prompt" ${l1Of(s) ? `lang="${esc(l1Of(s))}"` : ''} tabindex="-1"><span>${promptHtml(s)}</span></button>`
+        ? `<button class="dtr-prompt${retr ? ' dtr-source' : ''}" id="dtr-prompt" type="button" data-act="prompt" ${l1Of(s) ? `lang="${esc(l1Of(s))}"` : ''} tabindex="-1"><span>${promptHtml(s)}</span></button>`
         : '';
       const fine = tr('dt_repair.mine_fine', null, 'Mine is fine');
       const check = tr('dt_repair.check', null, 'Check');
+      // "Mine is fine" defends a sentence the learner has in front of them: a re-translation
+      // offers it on the mistake screen, where the flag is shown, not over an empty box.
+      const fineBtn = retr
+        ? ''
+        : `<button class="dtr-txt" id="dtr-fine" type="button" data-act="fine">${esc(fine)}</button>`;
       const act = s.unsure
         ? `<div class="dtr-pair"><button class="dtr-btn dtr-plain" id="dtr-fine" type="button" data-act="fine">${esc(fine)}</button><button class="dtr-btn dtr-plain" id="dtr-check" type="button" data-act="check">${esc(check)}</button></div>`
-        : `<div class="dtr-quiet"><button class="dtr-txt" id="dtr-hint" type="button" data-act="hint">${esc(hintLabel(s))}</button><button class="dtr-txt" id="dtr-fine" type="button" data-act="fine">${esc(fine)}</button></div>${primaryBtn('dtr-check', s.errStreak >= 2 ? tr('dt_repair.show_answer', null, 'Show answer') : check, 'check')}`;
+        : `<div class="dtr-quiet"><button class="dtr-txt" id="dtr-hint" type="button" data-act="hint">${esc(hintLabel(s))}</button>${fineBtn}</div>${primaryBtn('dtr-check', s.errStreak >= 2 ? tr('dt_repair.show_answer', null, 'Show answer') : check, 'check')}`;
+      const placeholder = retr
+        ? ` placeholder="${esc(tr('dt_repair.placeholder_translate', null, 'Type your translation'))}"`
+        : '';
       return {
         stage:
           eyebrow +
           prompt +
           `<label class="dtr-lab" id="dtr-lab" for="dtr-ta" tabindex="-1">${ICON.pen}<span>${esc(label)}</span></label>` +
-          `<div class="dtr-field" id="dtr-field" ${l2Of(s) ? `lang="${esc(l2Of(s))}"` : ''}><div class="dtr-mirror" id="dtr-mirror" aria-hidden="true"></div><textarea id="dtr-ta" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-describedby="dtr-slot">${esc(s.value)}</textarea></div>` +
+          `<div class="dtr-field" id="dtr-field" ${l2Of(s) ? `lang="${esc(l2Of(s))}"` : ''}><div class="dtr-mirror" id="dtr-mirror" aria-hidden="true"></div><textarea id="dtr-ta" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="done"${placeholder} aria-describedby="dtr-slot">${esc(s.value)}</textarea></div>` +
           `<div class="dtr-slot" id="dtr-slot"></div>`,
         act,
       };
@@ -562,11 +645,21 @@
             ? tr('dt_repair.compare_disputed', null, 'Noted. Compare:')
             : tr('dt_repair.compare', null, 'Compare');
       const L = a.l2 || l2Of(s);
-      const mine = markup(
-        a.learner_sentence != null ? a.learner_sentence : s.learner_sentence,
-        a.learner_marks,
-        'del'
-      );
+      // A re-translation that was accepted as another good wording shows that wording; one that
+      // ended with the answer shows the mistake it was practising (the sentence in the box was
+      // never the one the marks belong to).
+      const accepted = s.retranslate && a.heading === 'no_issue' && s.checkedText;
+      const mine = accepted
+        ? esc(s.checkedText)
+        : markup(
+            a.learner_sentence != null ? a.learner_sentence : s.learner_sentence,
+            a.learner_marks,
+            'del'
+          );
+      const mineTag =
+        s.retranslate && !accepted
+          ? tr('dt_repair.mistake_tag', null, 'Your mistake')
+          : tr('dt_repair.you_wrote', null, 'You wrote');
       const ans = markup(a.answer_sentence, a.answer_marks, 'b');
       const lang = L ? ` lang="${esc(L)}"` : '';
       const why = a.explanation
@@ -575,7 +668,7 @@
       return {
         stage:
           `<div class="dtr-orig" id="dtr-orig"><h2 id="dtr-h" tabindex="-1">${esc(heading)}</h2>` +
-          `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(tr('dt_repair.you_wrote', null, 'You wrote'))}</span><span class="dtr-sent"${lang}>${mine}</span></div>` +
+          `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(mineTag)}</span><span class="dtr-sent"${lang}>${mine}</span></div>` +
           `<div class="dtr-cmp dtr-ans" id="dtr-cmp-ans"><span class="dtr-tag">${esc(tr('dt_repair.answer', null, 'Answer'))}</span><span class="dtr-sent"${lang}>${ans}</span></div>` +
           `${why}</div>`,
         act: primaryBtn('dtr-next', nextLabel(), 'next'),
@@ -611,7 +704,7 @@
       } else {
         const h = stageEl.querySelector('h2');
         if (h) h.focus({ preventScroll: true });
-        if (view === 'reveal' || view === 'alt') fitAnswer();
+        if (view === 'reveal' || view === 'alt' || view === 'mistake') fitAnswer();
       }
       if ((view === 'ok' || view === 'kept') && autoMs > 0) {
         S.timer = setTimeout(() => next(), autoMs);
@@ -706,7 +799,12 @@
             ? msg('dt_repair.still', 'Still not quite. Try again, or take a hint.')
             : msg('dt_repair.still_last', 'Still not quite. Try again.');
       } else if (s.msg === 'same')
-        h = msg('dt_repair.same', 'That’s the same sentence. Change something first.');
+        h = s.sameBefore
+          ? msg(
+              'dt_repair.same_before',
+              'That’s what you wrote before. Try a different translation.'
+            )
+          : msg('dt_repair.same', 'That’s the same sentence. Change something first.');
       else if (s.msg === 'error')
         h = msg('dt_repair.check_failed', 'Couldn’t check just now — try again.');
       else if (s.msg === 'hint_failed')
@@ -803,13 +901,24 @@
       S.i = i;
       const s = cur();
       S.busy = false;
-      if (s.direct) {
+      // A "direct" step (a word the learner does not know) is shown as an answer in the repair
+      // pass; in a re-translation it is practised like any other, with the answer one tap away.
+      if (s.direct && !s.retranslate) {
         s.touched = true;
         return reveal('direct');
       }
       startItemTimer(s);
       s.tPrev = Date.now();
       s.openP = openItem(s);
+      render(s.retranslate && s.stage === 'mistake' ? 'mistake' : 'fix');
+    }
+
+    // Next on the mistake screen: the sentence in the learner's language and an empty box.
+    function toTranslate() {
+      const s = cur();
+      if (!s || S.view !== 'mistake') return;
+      s.stage = 'fix';
+      s.tShown = 0;
       render('fix');
     }
 
@@ -933,7 +1042,7 @@
           n: d.hint_number,
           total: d.hint_total,
         };
-        if (d.where) s.where = d.where;
+        if (d.where && (!s.retranslate || s.serverText)) s.where = d.where;
         if (d.next === 'answer') s.noMore = true;
         s.pointStale = false;
         refreshField();
@@ -990,9 +1099,18 @@
       }
       if (text === norm(s.checkedText)) {
         s.msg = 'same';
+        s.sameBefore = s.retranslate && text === norm(s.learner_sentence);
         slot(true);
         shake();
-        live(tr('dt_repair.same', null, 'That’s the same sentence. Change something first.'));
+        live(
+          s.sameBefore
+            ? tr(
+                'dt_repair.same_before',
+                null,
+                'That’s what you wrote before. Try a different translation.'
+              )
+            : tr('dt_repair.same', null, 'That’s the same sentence. Change something first.')
+        );
         return;
       }
       S.busy = true;
@@ -1061,11 +1179,14 @@
       if (d.hints_used != null) s.hintsUsedNow = d.hints_used;
       if (d.result === 'unchanged') {
         s.msg = 'same';
+        s.sameBefore = s.retranslate && text === norm(s.learner_sentence);
         setChecking(false);
         slot(true);
         shake();
         return;
       }
+      s.serverText = true; // from here on the server's `where` describes the text in the box
+      s.sameBefore = false;
       if (d.result === 'fixed') {
         s.closedNow = true;
         s.outcome = d.outcome || 'self_repaired';
@@ -1097,7 +1218,7 @@
     }
 
     function dispute() {
-      if (S.busy || S.view !== 'fix') return undefined;
+      if (S.busy || (S.view !== 'fix' && S.view !== 'mistake')) return undefined;
       cur().touched = true;
       return runDispute();
     }
@@ -1155,7 +1276,7 @@
           summary = r && r.summary ? r.summary : S.summary;
         } else {
           completed = S.steps.filter((x) => x.closedNow).length;
-          if (early && s && !s.closedNow && !s.direct && s.item_id != null) {
+          if (early && s && !s.closedNow && (!s.direct || s.retranslate) && s.item_id != null) {
             // Closing the sheet on a sentence is not choosing to skip it: closed_early
             // keeps the item queued (an explicit "Skip this sentence" retires it).
             await itemCall(s, 'skip', itemBody(s, { closed_early: true }), 4000);
@@ -1290,7 +1411,7 @@
       sheet.classList.toggle('dtr-kb', window.innerWidth < 600 && h < 560);
       sheet.classList.toggle('dtr-tight', h < 400);
       if (S.view === 'fix') paint();
-      else if (S.view === 'reveal' || S.view === 'alt') {
+      else if (S.view === 'reveal' || S.view === 'alt' || S.view === 'mistake') {
         const o = $('#dtr-orig');
         if (o) {
           o.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3', 'dtr-clamp', 'dtr-tt');
@@ -1372,6 +1493,7 @@
         if (act === 'done') return requestClose();
         if (act === 'next') return next();
         if (act === 'check') return check();
+        if (act === 'translate') return toTranslate();
         if (act === 'hint') return hint();
         if (act === 'fine') return dispute();
         if (act === 'retry') {

@@ -3,11 +3,12 @@ title: DT Guided Self-Repair
 type: feature
 status: in-progress
 tech_page: ./dt-guided-self-repair.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-02
 open_questions:
   - "OPEN (owner): known issues of the re-check (unguarded prompt variant, no injection protection, stricter JSON parsing) are recorded in [[features/dt-guided-self-repair.tech]] section 15; fixing them needs a gold-set re-validation."
   - "OPEN (owner): Everyone or an A/B test? Default in this spec: every learner whose grade comes from the single-call grader gets the guided flow (DT_GUIDED_REPAIR=on). The A/B test in the design spec (§7) is not built; the existing correction-style arm is still stamped on each submission and applies to the full result screen shown after the flow."
   - "OPEN (owner): Should 'maybe' flags (the grader's own low-confidence errors) be shown as the 'This part may need another look' step? Default: no. The grader withholds them today (DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE=off) because on the gold set every one was a false alarm. The step is fully specified and built, so turning it on is a config change, but it would also count those errors in the score."
+  - "OPEN (owner): Daily review (re-translation) has no numeric grade: 'check and grade' is the existing verdict (fixed / still not quite / no issue found). Should a review also show a score for the re-translation? Default: no; repairs never change the score ([[decisions/ADR-076-dt-review-is-a-retranslation]])."
   - "OPEN (owner): Hint templates (the 'what kind' name and the 'clue') are AI-drafted and unreviewed; Chinese and Japanese clue texts exist only for the English-L2 error types. Is it acceptable to ship with them before native review (TASK-938)? Default: ship; a missing template falls back to a general clue, never to model-written text."
   - "OPEN (data, not a decision): every threshold here (3 sentences per pass, 4 checks, 3 practice items a day, the 2/4-day return intervals, the confidence cut-off) is a design default, not a tuned value."
 ---
@@ -39,8 +40,10 @@ its `mockup.html`.
 > After a second it says 'Fixed — with 1 hint' and moves on by itself. On the second sentence I
 > give up and tap 'Show answer': I see what I wrote with the wrong part struck through, the
 > correct sentence with the right part marked, and one line explaining why. At the end it says
-> what I fixed myself and what was saved to practice. Two days later my daily session asks me to
-> fix that second sentence again."
+> what I fixed myself and what was saved to practice. Two days later, when I choose "Review past
+> mistakes", I see that second sentence as I wrote it with the wrong part struck through. I press Next
+> and see the Chinese sentence with an empty box; I type the English translation myself and press
+> Check."
 
 ## How It Works
 
@@ -96,10 +99,25 @@ its `mockup.html`.
 
 ### Later (daily practice)
 11. Each saved sentence comes back in the learner's daily session as a short "Fix your
-    sentences" block of at most 3 items. Each item uses the same screen, with one extra line
-    above the prompt: "From your translation on Tuesday". The edit box again holds the learner's
-    original sentence and the suspect part is already underlined, so the first hint asked for is
-    "what kind". The answer is shown after 3 failed checks.
+    sentences" block (at most 6 items) and on the Dual Translation page's "Review past mistakes".
+    Since 2026-12-02 each item is a **re-translation**, in three screens
+    ([[decisions/ADR-076-dt-review-is-a-retranslation]]):
+    1. **Your mistake.** "From your translation on Tuesday", then the learner's own sentence exactly
+       as they wrote it, the wrong part struck through (a missing word is a small caret where it
+       belongs). Only a **Next** button and a quiet "Mine is fine". Nothing that gives the answer
+       away: no correct sentence, no explanation, no name for the kind of mistake.
+    2. **Translate it again.** After Next: the sentence in the learner's own language and an
+       **empty** box labelled "Your translation". The first hint available is "what kind" (the
+       location was the first screen), then the clue, then Show answer; the answer is shown after
+       3 failed checks.
+    3. **Check** grades what was typed with the same check as the repair pass: *Fixed*, *Still not
+       quite* (the part that is still wrong is underlined in the new text), or *No issue found*
+       (another good wording: the learner's text is shown beside the answer). Typing the old mistake
+       again gets "That's what you wrote before", with no check used.
+
+    A sentence without its own line in the learner's language (only the whole passage is known)
+    keeps the earlier screen: the box already holds the learner's sentence and the suspect part is
+    underlined.
 12. If the learner fixes it with no more help than the underline, it is **resolved** and leaves
     the list. If they needed "what kind" or the clue, it comes back once more after 3 days. If
     they needed the answer, it comes back after 2 days, then 4; after 3 such sittings it is
@@ -152,6 +170,8 @@ See frontmatter. All other choices in this page are design defaults recorded in 
 ## Related Pages
 - [[features/dt-guided-self-repair.tech]] — technical specification
 - [[tasklist/dt-guided-self-repair.tasks]] — task breakdown
+- [[tasklist/dt-review-retranslate.tasks]] — the 2026-12-02 re-translation review (TASK-1307)
+- [[decisions/ADR-076-dt-review-is-a-retranslation]] — daily review is a re-translation
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]] — the chosen design
 - [[features/dual-translation]] · [[features/dual-translation.tech]]
 - [[features/dual-translation-remediation.tech]] — the existing error cards (kept alongside)

@@ -180,17 +180,36 @@ def _pass_closed(item: dict) -> bool:
     return item.get("outcome") is not None
 
 
+FLOW_EDIT = "edit"
+FLOW_RETRANSLATE = "retranslate"
+
+
+def _flow(surface: str, prompt_l1: Optional[str]) -> str:
+    """How a step is worked (tech 4.2 ``flow``). ``retranslate`` (daily practice only): the
+    learner is shown their mistake, then the sentence in their own language and an empty
+    box to translate it again. It needs the sentence-level L1 prompt - the whole-passage
+    fallback does not say which sentence to translate - and falls back to ``edit`` (the
+    pre-filled "fix your sentence" box, which is also what the repair pass uses) without
+    one."""
+    if surface == DAILY and (prompt_l1 or "").strip():
+        return FLOW_RETRANSLATE
+    return FLOW_EDIT
+
+
 def _step(item: dict, ctx: dict, *, surface: str, prompt_l1: Optional[str], position: int,
           state: Optional[str] = None, outcome: Optional[str] = None,
-          from_date: Optional[str] = None, prompt_l1_passage: Optional[str] = None) -> dict:
+          from_date: Optional[str] = None, prompt_l1_passage: Optional[str] = None,
+          learner_marks: Optional[list] = None) -> dict:
     """The tech 4.2 Step. ``l1``/``l2`` are the item's own languages (a daily set can mix
     passages); ``prompt_l1_passage`` is the whole L1 passage, sent on daily items only and
     only when the sentence-level ``prompt_l1`` could not be resolved (the repair pass sends
-    it once on the session instead)."""
+    it once on the session instead). ``learner_marks`` (retranslate steps only): where the
+    flagged parts of ``learner_sentence`` are, for the "your mistake" screen."""
     if surface == PASS:
         state = state or ("closed" if _pass_closed(item) else "open")
         outcome = item.get("outcome") if outcome is None else outcome
     closed = (state or "open") == "closed"
+    flow = _flow(surface, prompt_l1)
     return {
         "item_id": item["id"],
         "position": position,
@@ -212,6 +231,8 @@ def _step(item: dict, ctx: dict, *, surface: str, prompt_l1: Optional[str], posi
         "l1": ctx.get("l1"),
         "l2": ctx.get("l2"),
         "prompt_l1_passage": (prompt_l1_passage if surface == DAILY and not prompt_l1 else None),
+        "flow": flow,
+        "learner_marks": learner_marks if flow == FLOW_RETRANSLATE else None,
     }
 
 
@@ -265,13 +286,40 @@ def _first_sentence(text: str, limit: int = 160) -> str:
     return (m.group(1) if m else text[:limit]).strip()
 
 
-def _answer(db, item: dict, ctx: dict, heading: str) -> dict:
-    rows = []
+def _sentence_rows(db, item: dict, cache: Optional[dict] = None, *, what: str = "the answer") -> list:
+    """The submission's error rows that belong to the item's sentence. ``cache`` (a dict
+    owned by the caller) keeps one read per submission across the items of a batch."""
     try:
-        rows = [r for r in store.get_error_rows(db, item["submission_id"])
-                if r.get("sentence_index") == item["sentence_index"]]
+        sid = item["submission_id"]
+        if cache is not None and sid in cache:
+            rows = cache[sid]
+        else:
+            rows = store.get_error_rows(db, sid)
+            if cache is not None:
+                cache[sid] = rows
+        return [r for r in rows if r.get("sentence_index") == item["sentence_index"]]
     except Exception as exc:  # noqa: BLE001
-        logger.warning("dt_repair: error rows unavailable for the answer: %s", exc)
+        logger.warning("dt_repair: error rows unavailable for %s: %s", what, exc)
+        return []
+
+
+def _mistake_marks(db, item: dict, cache: Optional[dict] = None) -> list:
+    """Where the flagged parts sit in the learner's original sentence, as local
+    ``[start, end]`` spans (an omission is a zero-width ``[p, p]``): what the "your
+    mistake" screen marks. Never the correction. Errors that only mark the whole
+    sentence carry no location and are left out, like on the answer screen."""
+    marks = []
+    for r in _sentence_rows(db, item, cache, what="the mistake screen"):
+        if r.get("correction_source") == "reference_sentence" or r.get("span_source") == "sentence":
+            continue
+        ls = sentences.local_span(r.get("span_reproduction"), item["repro_start"], item["repro_end"])
+        if ls:
+            marks.append(list(ls))
+    return _merge(marks)
+
+
+def _answer(db, item: dict, ctx: dict, heading: str) -> dict:
+    rows = _sentence_rows(db, item)
     learner_marks, answer_marks = [], []
     for r in rows:
         if r.get("correction_source") == "reference_sentence" or r.get("span_source") == "sentence":
@@ -635,14 +683,24 @@ def open_item(db, user_id: str, item_id: int, body: dict) -> dict:
         store.update_item(db, item["id"], fields)
         _event(db, item, DAILY, "step_opened", body)
     prompts, whole = _prompts_for(db, ctx)
-    return {"step": _step(item, ctx, surface=DAILY, prompt_l1=_at(prompts, item["sentence_index"]),
+    prompt = _at(prompts, item["sentence_index"])
+    return {"step": _step(item, ctx, surface=DAILY, prompt_l1=prompt,
                           position=0, prompt_l1_passage=whole,
                           from_date=_local_date_of(db, user_id, item["l2_language_id"],
-                                                   ctx["submission"].get("created_at")))}
+                                                   ctx["submission"].get("created_at")),
+                          learner_marks=_marks_if_retranslate(db, item, prompt))}
 
 
 def _at(seq, idx):
     return seq[idx] if seq and 0 <= idx < len(seq) else None
+
+
+def _marks_if_retranslate(db, item: dict, prompt_l1: Optional[str], cache: Optional[dict] = None):
+    """The "your mistake" marks for a daily step, read only when the step is worked as a
+    re-translation (otherwise nothing shows them)."""
+    if _flow(DAILY, prompt_l1) != FLOW_RETRANSLATE:
+        return None
+    return _mistake_marks(db, item, cache)
 
 
 def _original_active(db, item: dict) -> dict:
@@ -1068,6 +1126,7 @@ def practice_due(db, user_id: str, language_id: int, ahead: bool = False) -> dic
             store.update_item(db, item["id"], fields)
             item.update(fields)
     items = []
+    error_rows: dict = {}  # one read of a submission's errors for all its items in the batch
     for position, item in enumerate(batch):
         ctx = _ctx(db, item)
         view = dict(item)
@@ -1076,10 +1135,12 @@ def practice_due(db, user_id: str, language_id: int, ahead: bool = False) -> dic
             view.update(hint_level=1 if 1 in rungs else 0, checks_used=0, last_text=None,
                         active=_original_active(db, item))
         prompts, whole = _prompts_for(db, ctx)
-        items.append(_step(view, ctx, surface=DAILY, prompt_l1=_at(prompts, item["sentence_index"]),
+        prompt = _at(prompts, item["sentence_index"])
+        items.append(_step(view, ctx, surface=DAILY, prompt_l1=prompt,
                            position=position, state="open", prompt_l1_passage=whole,
                            from_date=_local_date_of(db, user_id, language_id,
-                                                    ctx["submission"].get("created_at"))))
+                                                    ctx["submission"].get("created_at")),
+                           learner_marks=_marks_if_retranslate(db, item, prompt, error_rows)))
     return {"total_due": len(rows), "items": items}
 
 
