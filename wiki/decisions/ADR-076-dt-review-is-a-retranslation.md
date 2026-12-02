@@ -29,8 +29,9 @@ click next it shows me the English and a box for me to type my translation; then
       underlined in the new text), or no issue found with the answer beside the learner's own wording. A sentence
       equal to the reference after Tier 0 normalisation is fixed with no model call.
 2. A step with no sentence-level L1 prompt (only the whole-passage fallback, which does not say which sentence to
-   translate), or with `DT_REPAIR_DAILY_RETRANSLATE` off, keeps the old pre-filled "fix your sentence" screen
-   (`flow: "edit"`). The repair pass right after a submit is unchanged.
+   translate) keeps the pre-filled "fix your sentence" screen (`flow: "edit"`), which is also what the repair pass
+   right after a submit uses. **There is no switch** (the owner asked for none, 2026-12-02); the fallback is a
+   property of the data, not a setting.
 3. A "direct" step (a word the learner did not know, no hints) is practised like the others, with "Show answer" as
    its only help; it used to be shown as an answer at once.
 4. Queue rules, check caps, the daily check allowance and the sitting schedule are unchanged ([[features/dt-guided-self-repair.tech]] §7).
