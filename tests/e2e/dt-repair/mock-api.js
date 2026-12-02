@@ -277,7 +277,12 @@
         l1: isDaily ? daily.l1 : sc.l1,
         l2: isDaily ? daily.l2 : sc.l2,
         prompt_l1_passage: null, // daily items only, and only when prompt_l1 is null
+        // daily practice re-translates (mistake screen, then an empty box); options.flow = 'edit'
+        // gives the old pre-filled "fix your sentence" box
+        flow: surface === 'daily_practice' && opt.flow !== 'edit' ? 'retranslate' : 'edit',
+        learner_marks: null,
       };
+      if (step.flow === 'retranslate') step.learner_marks = marksFor(x);
       mock.state[id] = {
         key,
         x,
@@ -297,6 +302,15 @@
       }
       if (k === 'unsure') step.where = whereFor(x, x.text);
       return step;
+    }
+
+    // Where the flagged part sits in the learner's original sentence (a point for an omission).
+    function marksFor(x) {
+      if (x.point != null) return [[x.point, x.point]];
+      const k = x.bad ? x.text.indexOf(x.bad) : -1;
+      if (k < 0) return [];
+      const start = cp(x.text.slice(0, k));
+      return [[start, start + cp(x.bad)]];
     }
 
     function whereFor(x, text) {

@@ -308,6 +308,21 @@ describe('every field the frontend reads is in the real responses', () => {
       expect(s.prompt_l1 || s.prompt_l1_passage).toBeTruthy();
     });
   });
+
+  it('daily items are re-translations with the mistake marked; pass steps are edits', () => {
+    real('practice_due').body.items.forEach((s) => {
+      expect(s.flow).toBe('retranslate');
+      expect(s.prompt_l1).toBeTruthy();
+      expect(s.learner_marks.length).toBeGreaterThan(0);
+      s.learner_marks.forEach((m) => expect(m).toHaveLength(2));
+    });
+    for (const n of ['submit_open', 'submit_open_mixed']) {
+      real(n).body.repair.steps.forEach((s) => {
+        expect(s.flow).toBe('edit');
+        expect(s.learner_marks).toBeNull();
+      });
+    }
+  });
 });
 
 // ---------------------------------------------------------------------------- 3 + 4. replay
@@ -441,11 +456,23 @@ describe('the real sheet against the real responses', () => {
       autoAdvance: false,
     });
     await flush();
-    expect(view()).toBe('fix');
+    // 1. the mistake: the learner's own sentence with the flagged part struck, nothing else
+    expect(view()).toBe('mistake');
     expect($('.dtr-eyebrow')).not.toBeNull();
+    expect($('#dtr-cmp-mine del').textContent).toBe('without it');
+    expect($('#dtr-cmp-mine .dtr-sent').getAttribute('lang')).toBe('en');
+    expect($('#dtr-ta')).toBeNull();
+    for (const sec of S2_SECRETS()) expect(browserState(handle)).not.toContain(sec);
+    // 2. Next: the sentence in the learner's language and an empty box
+    await click('#dtr-translate');
+    expect(view()).toBe('fix');
     expect($('#dtr-field').getAttribute('lang')).toBe('en');
     expect($('#dtr-prompt').getAttribute('lang')).toBe('zh');
-    expect($('#dtr-mirror mark').textContent).toBe('without it');
+    expect($('#dtr-prompt').textContent).toBe(items[0].prompt_l1);
+    expect($('#dtr-ta').value).toBe('');
+    expect($('#dtr-mirror mark')).toBeNull();
+    for (const sec of S2_SECRETS()) expect(browserState(handle)).not.toContain(sec);
+    // 3. Check grades what was typed
     type('You can make lots of things without it.');
     await click('#dtr-check');
     expect($('#dtr-sheet').textContent).toContain('Still not quite');
@@ -454,6 +481,8 @@ describe('the real sheet against the real responses', () => {
     expect(view()).toBe('ok');
     expect($('.dtr-moment p').textContent).toBe('Without any more help');
     await click('#dtr-next');
+    expect(view()).toBe('mistake');
+    await click('#dtr-translate');
     await click('#dtr-hint');
     await click('#dtr-hint');
     expect($('#dtr-hint').textContent).toBe('Show answer');

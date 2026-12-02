@@ -65,6 +65,12 @@ DT_REPAIR_TEXT_MAX_CHARS = _int("DT_REPAIR_TEXT_MAX_CHARS", 400, 1)
 # Dual Translation page's review). Raised from 3 on 2026-12-01: the owner's queue grew
 # by about 4 a day against 3 served.
 DT_REPAIR_DAILY_ITEMS = _int("DT_REPAIR_DAILY_ITEMS", 6, 1)
+# Daily practice / "Review past mistakes" shows the learner their mistake, then the
+# sentence in their own language with an EMPTY box to translate it again (2026-12-01),
+# instead of an edit box pre-filled with the mistaken sentence. Off -> the old
+# "fix your sentence" screen. An item with no sentence-level L1 prompt always falls
+# back to the old screen (there is nothing to translate from).
+DT_REPAIR_DAILY_RETRANSLATE = _bool("DT_REPAIR_DAILY_RETRANSLATE", "true")
 # "Keep reviewing past mistakes" pulls queued items forward before they are due,
 # but never one practised in the last this-many hours (it would be the same
 # sentence the learner has just seen).
