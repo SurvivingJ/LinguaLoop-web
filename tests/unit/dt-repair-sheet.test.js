@@ -53,8 +53,9 @@ function openPass(name, opts = {}) {
   return mock;
 }
 
-function openDaily(name = 'daily_en') {
-  mock = DTRepairMock.create(name);
+function openDaily(name = 'daily_en', options, edit) {
+  mock = DTRepairMock.create(name, options);
+  if (edit) edit(mock.items);
   onDone = vi.fn();
   handle = DTRepairSheet.open({
     mode: 'daily',
@@ -551,20 +552,61 @@ describe('auto-advance and motion', () => {
   });
 });
 
-describe('daily mode', () => {
-  it('opens the first item with the surface, shows the from-date eyebrow and walks to the summary', async () => {
+describe('daily mode: re-translation (mistake, then the sentence and an empty box)', () => {
+  const MISTAKE = 'You can learn on robotics and electronics.';
+
+  it('opens on the mistake: the learner’s own sentence, the flagged part struck, no answer', async () => {
     openDaily('daily_en');
-    expect(view()).toBe('fix');
-    expect($('.dtr-eyebrow').textContent).toMatch(/^From your translation on /);
-    expect($('#dtr-field').lang).toBe('en');
+    expect(view()).toBe('mistake');
     await flush();
     expect(mock.callsTo(/\/open$/)[0].body.surface).toBe('daily_practice');
-    expect($('#dtr-mirror mark')).not.toBeNull(); // the span is underlined from the start
+    expect($('.dtr-eyebrow').textContent).toMatch(/^From your translation on /);
+    expect($('#dtr-h').textContent).toBe('Your mistake');
+    expect($('#dtr-cmp-mine .dtr-tag').textContent).toBe('You wrote');
+    expect($('#dtr-cmp-mine .dtr-sent').textContent).toBe(MISTAKE);
+    expect($('#dtr-cmp-mine .dtr-sent').lang).toBe('en');
+    expect($('#dtr-cmp-mine del').textContent).toBe('learn on');
+    expect($('#dtr-translate').textContent).toBe('Next');
+    expect($('#dtr-ta')).toBeNull();
+    expect($('#dtr-prompt')).toBeNull();
+    const text = $('#dtr-sheet').textContent;
+    for (const secret of ['learn about', 'Preposition', 'about”'])
+      expect(text).not.toContain(secret);
+    expect(document.documentElement.outerHTML).not.toContain('learn about');
+  });
+
+  it('Next shows the sentence to translate and an EMPTY box: no underline, no "Mine is fine"', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-translate');
+    expect(view()).toBe('fix');
+    expect($('#dtr-prompt').textContent).toBe('你可以学到机器人和电子方面的知识。');
+    expect($('#dtr-prompt').classList.contains('dtr-source')).toBe(true);
+    expect($('#dtr-prompt').lang).toBe('zh');
+    expect($('label[for="dtr-ta"]').textContent.trim()).toBe('Your translation');
+    expect($('#dtr-ta').value).toBe('');
+    expect($('#dtr-ta').placeholder).toBe('Type your translation');
+    expect($('#dtr-field').lang).toBe('en');
+    expect($('#dtr-mirror mark')).toBeNull();
+    expect($('#dtr-fine')).toBeNull();
+    expect($('.dtr-eyebrow')).toBeNull();
+    expect($('#dtr-hint').textContent).toBe('Need a hint?');
+    expect($('#dtr-check').textContent).toBe('Check');
+    expect(checks().length).toBe(0);
+  });
+
+  it('Check grades what was typed: a good translation is fixed and the sitting walks to the summary', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-translate');
     type('You can learn about robotics and electronics.');
     await click('#dtr-check');
+    expect(view()).toBe('ok');
     expect($('.dtr-moment p').textContent).toBe('Without any more help');
+    expect(checks()[0].body.text).toBe('You can learn about robotics and electronics.');
     expect(checks()[0].body.client_event_id).toMatch(/^[0-9a-f-]{36}$/);
     await click('#dtr-next');
+    expect(view()).toBe('mistake'); // the second item opens on its own mistake
     await click('#dtr-fine');
     await click('#dtr-next');
     expect($('#dtr-h').textContent).toBe('Practice done');
@@ -574,8 +616,163 @@ describe('daily mode', () => {
     expect(mock.callsTo(/finish/).length).toBe(0);
   });
 
-  it('closing mid-item skips it, flagged as the sheet being closed (not a chosen skip)', async () => {
+  it('typing the mistake again is "what you wrote before": no request, a different message', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-translate');
+    type(MISTAKE);
+    await click('#dtr-check');
+    expect($('#dtr-slot').textContent).toContain('what you wrote before');
+    expect($('#dtr-slot').textContent).not.toContain('same sentence');
+    expect(checks().length).toBe(0);
+    type('You can learn on robotics.');
+    expect($('#dtr-slot').textContent).toBe('');
+  });
+
+  it('a translation that still has the problem is "still not quite" and underlines it where it is in the new text', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-translate');
+    type('Electronics: you can learn on that.');
+    await click('#dtr-check');
+    expect(view()).toBe('fix');
+    expect($('#dtr-slot').textContent).toContain('Still not quite');
+    expect($('#dtr-mirror mark').textContent).toBe('learn on');
+  });
+
+  it('hints start at "what kind" (the location was the mistake screen) and end in "Show answer"', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-translate');
+    await click('#dtr-hint');
+    expect($('#dtr-slot').textContent).toContain('Preposition');
+    expect($('#dtr-mirror mark')).toBeNull(); // the where of the OLD sentence is not painted on an empty box
+    await click('#dtr-hint');
+    expect($('#dtr-slot').textContent).toContain('Which small word follows');
+    expect($('#dtr-hint').textContent).toBe('Show answer');
+    await click('#dtr-hint');
+    expect(view()).toBe('reveal');
+    // the answer screen calls the original sentence what it is
+    expect($('#dtr-cmp-mine .dtr-tag').textContent).toBe('Your mistake');
+    expect($('#dtr-cmp-mine del').textContent).toBe('learn on');
+    expect($('#dtr-cmp-ans b').textContent).toBe('learn about');
+  });
+
+  it('a different good wording is "no issue found" and shows the learner’s own text next to the answer', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-translate');
+    type('You can study robotics and electronics.');
+    await click('#dtr-check');
+    expect(view()).toBe('alt');
+    expect($('#dtr-cmp-mine .dtr-tag').textContent).toBe('You wrote');
+    expect($('#dtr-cmp-mine .dtr-sent').textContent).toBe(
+      'You can study robotics and electronics.'
+    );
+    expect($('#dtr-cmp-mine del')).toBeNull();
+  });
+
+  it('"Mine is fine" on the mistake screen disputes the flag', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-fine');
+    expect(mock.callsTo(/\/dispute$/).length).toBe(1);
+    expect(view()).toBe('reveal');
+    expect($('#dtr-h').textContent).toBe('Noted. Compare:');
+  });
+
+  it('a word left out is a caret at its place, announced to a screen reader', async () => {
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-fine');
+    await click('#dtr-next'); // the second item: "First, you need Arduino board."
+    expect(view()).toBe('mistake');
+    const gap = $('#dtr-cmp-mine .dtr-gap');
+    expect(gap).not.toBeNull();
+    expect(gap.getAttribute('aria-label')).toBe('Something is missing here');
+    expect($('#dtr-cmp-mine .dtr-sent').textContent).toBe('First, you need Arduino board.');
+    expect($('#dtr-cmp-mine del')).toBeNull();
+  });
+
+  it('overlapping or nested marks make one struck part, never a stray caret', async () => {
+    openDaily('daily_en', undefined, (items) => {
+      items[0].learner_marks = [
+        [8, 16],
+        [10, 12],
+        [9, 9],
+        [14, 20],
+      ];
+    });
+    await flush();
+    expect($('#dtr-cmp-mine .dtr-gap')).toBeNull();
+    const struck = [...document.querySelectorAll('#dtr-cmp-mine del')].map((d) => d.textContent);
+    expect(struck.join('|')).toBe('learn on| rob'); // [8,16], then the part of [14,20] not yet struck
+    expect($('#dtr-cmp-mine .dtr-sent').textContent).toBe(
+      'You can learn on robotics and electronics.'
+    );
+  });
+
+  it('a sitting that already has a checked text resumes in the box with that text', async () => {
+    openDaily('daily_en', undefined, (items) => {
+      items[0].last_text = 'You can learn on robots.';
+    });
+    await flush();
+    expect(view()).toBe('fix');
+    expect($('#dtr-ta').value).toBe('You can learn on robots.');
+  });
+
+  it('a "direct" step is practised like the others instead of being shown as an answer', async () => {
+    openDaily('daily_en', undefined, (items) => {
+      items[0].step_kind = 'direct';
+      items[0].hint_rungs = [];
+    });
+    await flush();
+    expect(view()).toBe('mistake');
+    expect(mock.callsTo(/\/reveal$/).length).toBe(0);
+    await click('#dtr-translate');
+    expect($('#dtr-hint').textContent).toBe('Show answer');
+  });
+
+  it('closing on the mistake screen is not a skip: it posts closed_early', async () => {
     openDaily('daily_zh');
+    await flush();
+    expect(view()).toBe('mistake');
+    await click('#dtr-close');
+    expect(mock.callsTo(/\/skip$/).length).toBe(1);
+    expect(mock.callsTo(/\/skip$/)[0].body.closed_early).toBe(true);
+    expect(onDone).toHaveBeenCalledWith({ completed: 0, closedEarly: true });
+  });
+});
+
+describe('daily mode: the pre-filled "fix your sentence" box', () => {
+  it('is used when the server sends flow "edit" (an item with no sentence of its own to translate from)', async () => {
+    openDaily('daily_en', { flow: 'edit' });
+    expect(view()).toBe('fix');
+    expect($('.dtr-eyebrow').textContent).toMatch(/^From your translation on /);
+    expect($('#dtr-field').lang).toBe('en');
+    await flush();
+    expect(mock.callsTo(/\/open$/)[0].body.surface).toBe('daily_practice');
+    expect($('#dtr-ta').value).toBe('You can learn on robotics and electronics.');
+    expect($('#dtr-mirror mark')).not.toBeNull(); // the span is underlined from the start
+    expect($('#dtr-fine')).not.toBeNull();
+    type('You can learn about robotics and electronics.');
+    await click('#dtr-check');
+    expect($('.dtr-moment p').textContent).toBe('Without any more help');
+  });
+
+  it('is used by a server that sends no flow field at all', async () => {
+    openDaily('daily_en', undefined, (items) =>
+      items.forEach((it) => {
+        delete it.flow;
+        delete it.learner_marks;
+      })
+    );
+    expect(view()).toBe('fix');
+    expect($('#dtr-ta').value).toBe('You can learn on robotics and electronics.');
+  });
+
+  it('closing mid-item skips it, flagged as the sheet being closed (not a chosen skip)', async () => {
+    openDaily('daily_zh', { flow: 'edit' });
     await flush();
     await click('#dtr-close');
     expect(mock.callsTo(/\/skip$/).length).toBe(1);

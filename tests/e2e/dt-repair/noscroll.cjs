@@ -36,12 +36,15 @@ const KEYBOARD = [
 const FIX = {
   en_errors: [['sick', 'great'], ['without it', 'with it']],
   zh_errors: [['一个', '一件'], ['洗很多次', '洗了很多次']],
-  daily_en: [['learn on', 'learn about'], [null, null]],
-  daily_zh: [['洗很多次', '洗了很多次'], ['收藏下来', '收藏起来']],
   en_unsure: [['an enjoyable', 'a fun']],
   zh_unsure: [['轻松', '放松']],
 };
-const TAGS = { en: ['You wrote', 'Answer'], zh: ['你写的', '答案'], ja: ['あなたの文', '答え'] };
+// [you wrote, answer, your mistake]: a re-translation (daily practice) calls the original "Your mistake"
+const TAGS = {
+  en: ['You wrote', 'Answer', 'Your mistake'],
+  zh: ['你写的', '答案', '你的错误'],
+  ja: ['あなたの文', '答え', 'あなたの間違い'],
+};
 let checks = 0;
 const failures = [];
 
@@ -83,7 +86,7 @@ async function assertStep(page, tag, expectFocus, ui) {
           const mine = sheet.querySelector('#dtr-cmp-mine');
           const ans = sheet.querySelector('#dtr-cmp-ans');
           const lbl = (b, t) => b && vis(b) && b.querySelector('.dtr-tag')?.textContent.trim() === t && b.querySelector('.dtr-sent')?.textContent.trim().length > 5;
-          if (!lbl(mine, tags[0])) out.push('answer step: visible "You wrote" block missing');
+          if (!lbl(mine, tags[0]) && !lbl(mine, tags[2])) out.push('answer step: visible "You wrote" / "Your mistake" block missing');
           if (!lbl(ans, tags[1])) out.push('answer step: visible "Answer" block missing');
           if (mine && ans) {
             const point = st && st.x.point != null;
@@ -101,6 +104,24 @@ async function assertStep(page, tag, expectFocus, ui) {
             const why = sheet.querySelector('.dtr-why');
             if (!why || !vis(why)) out.push('answer step: explanation line missing');
           }
+        }
+        if (view === 'mistake') {
+          // daily practice, first screen of a re-translation: the learner's own sentence with the
+          // flagged part marked, one primary button, and nothing that gives the answer away
+          const mine = sheet.querySelector('#dtr-cmp-mine');
+          const tx = (e) => e.textContent.trim();
+          if (!mine || !vis(mine)) out.push('mistake step: "You wrote" block missing');
+          else {
+            const point = st && st.x.point != null;
+            const del = mine.querySelector('del');
+            const gap = mine.querySelector('.dtr-gap');
+            if (!point && (!del || !vis(del))) out.push('mistake step: problem part not marked');
+            if (!point && del && !getComputedStyle(del).textDecorationLine.includes('line-through')) out.push('mistake step: marking relies on colour alone (del)');
+            if (point && (!gap || !vis(gap))) out.push('mistake step: the missing-word caret is not shown');
+            if (stepData && tx(mine.querySelector('.dtr-sent')) !== stepData.learner_sentence) out.push('mistake step: not the original submission');
+          }
+          if (sheet.querySelector('#dtr-cmp-ans, .dtr-why, #dtr-ta')) out.push('mistake step: the answer, the explanation or the box is on screen');
+          if (!sheet.querySelector('#dtr-translate')) out.push('mistake step: no Next button');
         }
         const stage = sheet.querySelector('#dtr-stage');
         const act = sheet.querySelector('#dtr-act').getBoundingClientRect();
@@ -187,6 +208,16 @@ async function run(browser, vp, scheme, fn, { ui = 'en', shots = null, reduced =
         ta.dispatchEvent(new Event('input', { bubbles: true }));
       }, [from, to]),
     append: (s) => T.edit(null, s),
+    // a re-translation starts with an EMPTY box: type the sentence the stand-in API accepts
+    translate: () =>
+      page.evaluate(() => {
+        const sheet = document.querySelector('#dtr-sheet');
+        const mock = window.H.mock;
+        const st = mock.state[mock.items[Number(sheet.dataset.i)].item_id];
+        const ta = document.querySelector('#dtr-ta');
+        ta.value = st.x.ref;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+      }),
     settle: () => page.waitForFunction(() => { const s = document.querySelector('#dtr-sheet'); return !s || s.dataset.fieldState !== 'checking'; }),
     check: async () => { await page.click('#dtr-check'); await T.settle(); },
     click: (sel) => page.click(sel),
@@ -302,9 +333,12 @@ const mixed = () => async (T) => {
 const daily = (lang) => async (T) => {
   const sc = 'daily_' + lang;
   await T.page.goto(`${URL}?fast&daily=${lang}&ui=${T.ui}${T.scheme === 'dark' ? '&theme=midnight' : ''}`);
-  await T.click('#daily'); await T.page.waitForSelector('#dtr-sheet.dtr-on'); await T.view('fix'); await T.step('daily fix1', 'field');
-  await T.edit(...FIX[sc][0]); await T.check(); await T.view('ok'); await T.step('daily fixed', 'h2');
-  await T.click('#dtr-next'); await T.view('fix'); await T.step('daily fix2', 'field');
+  await T.click('#daily'); await T.page.waitForSelector('#dtr-sheet.dtr-on'); await T.view('mistake'); await T.step('daily mistake1', 'h2');
+  await T.click('#dtr-translate'); await T.view('fix'); await T.step('daily translate1', 'field');
+  if (await T.page.inputValue('#dtr-ta') !== '') failures.push(`${T.vp.name} ${sc}: the box is not empty`); else checks++;
+  await T.translate(); await T.check(); await T.view('ok'); await T.step('daily fixed', 'h2');
+  await T.click('#dtr-next'); await T.view('mistake'); await T.step('daily mistake2', 'h2');
+  await T.click('#dtr-translate'); await T.view('fix'); await T.step('daily translate2', 'field');
   await T.click('#dtr-hint'); await T.slotHas(/./); await T.step('daily hint2');
   await T.click('#dtr-hint'); await T.slotHas(/./); await T.step('daily hint3');
   await T.click('#dtr-hint'); await T.view('reveal'); await T.step('daily answer', 'h2');

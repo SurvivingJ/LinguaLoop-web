@@ -3,7 +3,7 @@ title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -344,7 +344,9 @@ Idempotency: unchanged (`dt_grade.submission_id` UNIQUE). A re-submit returns th
   "from_date": null,                // daily items only: learner-local ISO date of the original submission
   "l1": "zh",                       // the item's own learner L1 (prompt, hint and explanation language)
   "l2": "en",                       // the item's own L2 (the field and both answer sentences)
-  "prompt_l1_passage": null         // daily items only, and only when prompt_l1 is null: the whole L1 passage
+  "prompt_l1_passage": null,        // daily items only, and only when prompt_l1 is null: the whole L1 passage
+  "flow": "edit",                   // "edit" | "retranslate" (2026-12-02, §17): "retranslate" on daily steps that have prompt_l1
+  "learner_marks": null             // retranslate steps only: [[start, end], ...] in learner_sentence (code points); [p, p] = a word left out
 }
 ```
 
@@ -353,8 +355,14 @@ player has no session object to take them from (it used to guess `l2` from the p
 is the UI language). A **closed** step has `where: null` (its target offsets no longer describe its
 `last_text`).
 
+`flow` and `learner_marks` were added on 2026-12-02 ([[decisions/ADR-076-dt-review-is-a-retranslation]]).
+A client that gets no `flow` treats the step as `edit`. `learner_marks` covers every error of the
+sentence with a usable location (not a whole-sentence span), merged, and is `null` unless the step is a
+`retranslate` one.
+
 **Never in a Step**: reference sentence, `corrected_form`, `span_reference`, subtype, kind label,
-clue, explanation, other errors.
+clue, explanation. (`learner_marks` only says *where* in the learner's own sentence; it never says what
+should be there.)
 
 **Where object**: `{"start": 7, "end": 11, "text": "sick", "point": false}` — offsets into the
 text the learner currently has in the field (the original sentence before any check, the
@@ -1005,7 +1013,7 @@ One sheet at a time; `open` while open closes the previous one first.
 
 ### 8.5 State machine (matches mockup views 1:1)
 
-Views (`data-view` on the sheet): `result`, `clean`, `fix`, `ok`, `kept`, `reveal` (heading
+Views (`data-view` on the sheet): `result`, `clean`, `mistake` (daily re-translation only, §17), `fix`, `ok`, `kept`, `reveal` (heading
 compare/disputed), `alt` (reveal with heading no_issue), `summary`; plus transient
 `answer_loading` (spinner in the stage while reveal is fetched). `fix` has sub-states in `fieldState`:
 `idle`, `checking`, `still`, `same`, `error`, and `hintLoading`.
@@ -1014,7 +1022,9 @@ compare/disputed), `alt` (reveal with heading no_issue), `summary`; plus transie
 |---|---|---|---|
 | (open, pass) | `session.clean` | — | `clean` |
 | (open, pass) | steps present | — | `result` (count = steps.length; label "to fix", or "to look at" if every step is `unsure`/`direct`; "The other {n_clean} look fine." hidden when n_clean = 0) |
-| (open, daily) | — | — | `fix` for item 0 |
+| (open, daily) | — | — | `fix` for item 0 (`flow: "edit"`), or `mistake` (`flow: "retranslate"`, no `last_text` yet; with a `last_text` it is a resume and goes to `fix`) |
+| mistake | Next | — | `fix` with an EMPTY box (§17) |
+| mistake | "Mine is fine" | dispute | `reveal` heading "Noted. Compare:" |
 | result | Start | — | first open step |
 | (enter step) | step_kind `direct` | reveal{reason:direct} | `answer_loading` → `reveal` |
 | (enter step) | repair / unsure | open | `fix` (idle) |
@@ -1641,6 +1651,9 @@ These concern grading logic that is validated and was deliberately not changed. 
 - [[database/schema.tech]] · [[api/rpcs.tech]]
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — proposed: atomic write of grade, errors, session and items
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: retire `dt_card`
+- [[decisions/ADR-073-dt-entry-choice-and-review-ahead]] — §16, the page's entry choice
+- [[decisions/ADR-076-dt-review-is-a-retranslation]] — §17, daily review is a re-translation
+- [[tasklist/dt-review-retranslate.tasks]] — TASK-1307 (TASK-1306, a grader change, was withdrawn)
 
 
 ## 16. Dual Translation page entry choice and review-ahead (2026-12-01)
@@ -1665,3 +1678,69 @@ handoff, a "See full feedback" handoff, or a remembered open repair pass; also w
 - `POST /items/<id>/skip` with `closed_early: true` (the sheet closed on a sentence) keeps the item queued,
   back tomorrow; without it (an explicit "Skip this sentence") the item is retired
   ([[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]]).
+
+## 17. Daily practice is a re-translation (2026-12-02)
+
+[[decisions/ADR-076-dt-review-is-a-retranslation]], [[tasklist/dt-review-retranslate.tasks]] (TASK-1307). Owner, 2026-12-02:
+"show me my mistake; then when I click next it shows me the English and a box for me to type my translation; then check and
+grade". Applies to both daily surfaces (the Dual Translation page's "Review past mistakes" and the daily session's
+`dt_repair` block), which share the sheet (`mode: 'daily'`). The repair pass (`mode: 'pass'`) is unchanged.
+
+**Server** (`services/dual_translation/repair/service.py`, `settings.py`)
+- `_flow(surface, prompt_l1)` → `"retranslate"` when the surface is daily and the sentence-level `prompt_l1` is
+  non-blank; else `"edit"`. There is no setting for it (removed on request, 2026-12-02). The whole-passage fallback (`prompt_l1_passage`) does not count:
+  it cannot say which sentence to translate.
+- `_mistake_marks(db, item, cache)` → `learner_marks`: the item's sentence's error rows (all of them, not only the item's
+  target), minus those with `span_source == "sentence"` or `correction_source == "reference_sentence"`, as local
+  `[start, end]` spans in code points (a zero-width `[p, p]` for an omission), merged. `practice_due` reads a submission's
+  rows once per batch (`cache`); `open_item` (daily) returns the same two fields. They are computed only for
+  `retranslate` steps.
+- `check`, `hint`, `reveal`, `dispute`, `skip` and every queue rule (§7) are **unchanged**. What the existing code does with
+  a fresh, empty-box translation:
+
+  | Typed text | Result |
+  |---|---|
+  | equal to the learner's original sentence (the last checked text if any) | `unchanged`: no model call, no check used |
+  | equal to the reference after Tier 0 normalisation | `fixed`, no model call (`detail.t0`) |
+  | anything else | re-check (§6); `classify`: `still_flagged` (`target_present` if the flagged error type is reported again, `new_error` for a different serious error), `no_issue_found` (a valid alternative: no error and the corrected form absent), `fixed` (no error and the corrected form present) |
+
+- A daily sitting still opens at `hint_level` 1 when a "where" rung exists, i.e. the location is treated as already given
+  (it is the mistake screen). The first hint a learner can ask for is therefore rung 2 ("what kind"), then 3 ("clue"), then
+  "Show answer". `max_hint_level ≤ 1` at the end of the sitting still resolves the item (§7.3).
+- The `where` the server returns before any check (on `open`, and with a hint) is an offset into the **original** sentence.
+
+**Client** (`static/js/dt-repair-sheet.js`, `static/css/dt-repair.css`, `static/i18n/*.json`)
+- Step state: `retranslate` (`mode === 'daily' && flow === 'retranslate' && step_kind !== 'unsure'`), `stage`
+  (`'mistake'` until Next; a step with a `last_text` is a resume and starts at `'fix'`), `serverText` (true once the server
+  holds a checked text for the sitting), `sameBefore`. The box starts empty; `checkedText` starts as the original sentence so
+  that typing the old mistake again is caught client-side with no request.
+- `where` is applied to the box only once `serverText` is true (a `where` from `open` or from a hint before the first check
+  would underline the wrong part of the new text).
+- View `mistake` (`mistakeHtml`): eyebrow, `h2` "Your mistake", block "You wrote" (`markMistake`: ranges in `<del>`, a
+  zero-width mark as `<span class="dtr-gap" role="img" aria-label="…">`), quiet "Mine is fine", primary **Next**
+  (`data-act="translate"`). Fitted like the answer view (`fitAnswer`), so long sentences step down and clamp.
+- View `fix` for a re-translation: no eyebrow, the L1 sentence as `.dtr-prompt.dtr-source` (larger, four lines; it stays visible
+  with the keyboard open, where an edit-flow prompt is hidden), label "Your translation", placeholder "Type your translation",
+  no "Mine is fine". "Same" message: `dt_repair.same_before` when the text equals the original mistake.
+- Answer views: a re-translation that ended with the answer tags the original "Your mistake"; one accepted as another good
+  wording (`no_issue`) shows the learner's own text as "You wrote".
+- A `direct` step is entered like any other in a re-translation (it is revealed at once only in the pass). Closing the sheet on it
+  posts `skip` with `closed_early`.
+- New strings (all four locales): `dt_repair.mistake_title`, `mistake_tag`, `label_translate`, `placeholder_translate`,
+  `same_before`, `gap_here`. **The zh / ja / es texts were drafted without a native-speaker review.**
+
+**What is not on the device before the answer is asked for**: unchanged. The mistake and translate screens hold the
+learner's own sentence, the marks, the L1 sentence and nothing else (`tests/unit/dt-repair-contract.test.js` asserts that the
+reference sentence, explanation and `with it.` are absent from the DOM, storage and the sheet state on both screens).
+
+**Verification (2026-12-02):** `tests/test_dt_repair_service.py::TestDailyRetranslate` (10), the regenerated contract fixtures
+(`DT_REPAIR_WRITE_FIXTURES=1`; the diff is only `flow` / `learner_marks`), `tests/unit/dt-repair-sheet.test.js` (daily
+re-translation and edit describes), `dt-repair-contract.test.js` (replay of the real daily responses through the new screens),
+`tests/e2e/dt-repair/noscroll.cjs` (1,817 checks over 390x844, 375x667, 1280x800, two keyboard viewports, light / dark,
+en / zh / ja UI; new `mistake` assertions), `integrated.cjs` against the real app over the in-memory store (200 checks).
+
+**Known gaps**
+- No numeric grade is shown for a re-translation ("grade" = fixed / still / no issue). Open question on the plain page.
+- `integrated.cjs`'s "reload resumes the open pass" stage times out on the code as it was before this change too
+  (`resumeAndClean`, after the 2026-12-01 hub entry); the other stages pass. Not fixed here.
+- Not tried on a real phone, Safari or an IME keyboard (the existing TASK for real devices covers the sheet as a whole).

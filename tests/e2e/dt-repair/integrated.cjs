@@ -265,10 +265,25 @@ async function mainPass(browser, vp) {
   // daily practice next day: both sentences are due
   await post(page, `${BASE}/__dev/advance?hours=26`);
   await page.goto(`${BASE}/__dev/daily`);
-  await waitView(page, 'fix', `${vp.name} daily`);
+  // daily practice re-translates: first the mistake (the learner's own sentence, flagged part struck) ...
+  await waitView(page, 'mistake', `${vp.name} daily mistake`);
+  ok(!!(await page.$('.dtr-eyebrow')), `${vp.name}: daily from-date eyebrow`);
+  ok((await page.textContent('#dtr-cmp-mine del')) === 'without it', `${vp.name}: daily mistake not marked`);
+  ok((await page.textContent('#dtr-cmp-mine .dtr-sent')) === 'You can make many things without it.', `${vp.name}: daily mistake is not the learner's sentence`);
+  ok(!(await page.$('#dtr-ta')) && !(await page.$('#dtr-cmp-ans')), `${vp.name}: daily mistake screen shows a box or an answer`);
+  held = await browserHolds(page);
+  for (const sec of SECRETS[2]) ok(!held.includes(sec), `${vp.name}: "${sec}" in the page on the daily mistake screen`);
+  await layout(page, `${vp.name} daily mistake`);
+  await shot(page, vp, '12b-daily-mistake');
+  // ... then, on Next, the sentence in the learner's language and an empty box
+  await page.click('#dtr-translate');
+  await waitView(page, 'fix', `${vp.name} daily translate`);
   ok((await page.getAttribute('#dtr-field', 'lang')) === 'en', `${vp.name}: daily field lang`);
   ok((await page.getAttribute('#dtr-prompt', 'lang')) === 'zh', `${vp.name}: daily prompt lang`);
-  ok(!!(await page.$('.dtr-eyebrow')), `${vp.name}: daily from-date eyebrow`);
+  ok((await page.inputValue('#dtr-ta')) === '', `${vp.name}: daily box is not empty`);
+  ok(!(await page.$('#dtr-fine')), `${vp.name}: "Mine is fine" over an empty box`);
+  held = await browserHolds(page);
+  for (const sec of SECRETS[2]) ok(!held.includes(sec), `${vp.name}: "${sec}" in the page before the daily answer`);
   await layout(page, `${vp.name} daily fix`);
   await shot(page, vp, '13-daily-fix');
   await page.fill('#dtr-ta', 'You can make many things with it.');
@@ -276,6 +291,8 @@ async function mainPass(browser, vp) {
   await waitView(page, 'ok', `${vp.name} daily fixed`);
   ok((await page.textContent('.dtr-moment p')) === 'Without any more help', `${vp.name}: daily success line`);
   await page.click('#dtr-next');
+  await waitView(page, 'mistake', `${vp.name} daily 2 mistake`);
+  await page.click('#dtr-translate');
   await waitView(page, 'fix', `${vp.name} daily 2`);
   await page.click('#dtr-hint');
   await page.waitForTimeout(300);
@@ -283,6 +300,7 @@ async function mainPass(browser, vp) {
   await page.waitForTimeout(300);
   await page.click('#dtr-hint');
   await waitView(page, 'reveal', `${vp.name} daily reveal`);
+  ok((await page.textContent('#dtr-cmp-mine .dtr-tag')) === 'Your mistake', `${vp.name}: daily answer tag`);
   await shot(page, vp, '14-daily-answer');
   await page.click('#dtr-next');
   await waitView(page, 'summary', `${vp.name} daily summary`);

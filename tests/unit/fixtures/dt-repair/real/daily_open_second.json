@@ -4,6 +4,7 @@
   "step": {
    "check_cap": 3,
    "checks_used": 0,
+   "flow": "retranslate",
    "from_date": "2026-11-10",
    "hint_level": 1,
    "hint_rungs": [
@@ -16,6 +17,12 @@
    "l2": "en",
    "ladder": "full",
    "last_text": null,
+   "learner_marks": [
+    [
+     7,
+     11
+    ]
+   ],
    "learner_sentence": "It's a sick way to learn by doing.",
    "outcome": null,
    "position": 0,

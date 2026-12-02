@@ -3,7 +3,7 @@ title: Dual Translation — Technical Specification (Feature 1: Grading)
 type: feature-tech
 status: in-progress
 prose_page: ./dual-translation.md
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 open_questions:
   - "OPEN: a losing duplicate submit still overwrites dt_submission.reproduction (and idempotency_key) before its grade insert fails; proposed fix [[decisions/ADR-061-one-transactional-write-per-dt-submission]]. Owner decision."
   - "OPEN (owner): production grades with two free models that failed the gold-set check ([[evaluations/dt-free-grader-goldset-2026-11-23]]). Revert the defaults to the validated pair? See the status note in [[decisions/ADR-044-dt-single-call-generative-grader]]."
@@ -740,6 +740,7 @@ prompt, the dedupe helpers) and the module's own copy of the sentence segmenter 
 - [[features/dual-translation]] — prose
 - [[decisions/ADR-044-dt-single-call-generative-grader]] — single-call generative grader (flag-gated, default on since 2026-11-14)
 - [[tasklist/dt-single-call-grader.tasks]] — rollout tasks for the single-call grader
+- [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]] — 2026-12-02: **withdrawn** (not in the code): leaving identical sentences out of the grader request saved about nothing
 - [[features/dual-translation-remediation.tech]] — Feature 2
 - [[algorithms/translation-grading-cascade.tech]] — cascade + cost levers
 - [[business-rules/translation-error-taxonomy]] — taxonomy + promotion
