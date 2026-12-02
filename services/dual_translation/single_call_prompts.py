@@ -62,6 +62,12 @@ PROMPT_VARIANT_FREE = "v2_mit"
 # pair (single_call_grader.VALIDATED_MODELS), so the validated prompts stay
 # byte-identical. Recorded as its own variant ("v2_guard" / "v2_mit_guard").
 PROMPT_VARIANT_GUARD_SUFFIX = "_guard"
+# 2026-12-01: the learner sentences that exactly equal their reference are left
+# out of the user message (``build_user_prompt(..., skip_same=True)``). Only the
+# per-submission message differs - the system prompt, type list, schema and request
+# parameters are untouched, so ``PROMPT_VERSION`` stays - and the variant says that
+# the message was built that way. Added only when at least one sentence was left out.
+PROMPT_VARIANT_SKIP_SAME_SUFFIX = "_skipsame"
 
 # Temperature 0; strict json_schema response format. v1 used 600 tokens; v2 returns
 # two quotes, an L1 explanation and two judgments, so the cap is higher.
@@ -247,19 +253,42 @@ The "(usually ...)" hint is the typical severity for that type; override it when
     return text
 
 
-def build_user_prompt(pairs, l1_code: str = "", l2_code: str = "", guard: bool = False) -> str:
+def same_sentence(pair) -> bool:
+    """True when the learner's sentence is exactly the reference sentence (the
+    ``S<n> SAME`` case): nothing in it can be a translation error."""
+    return pair.ref.text.strip() == pair.repro.text.strip()
+
+
+def omitted_indices(pairs) -> frozenset:
+    """0-based indexes of the pairs ``build_user_prompt(..., skip_same=True)`` leaves
+    out: the exact matches. Empty when every pair is an exact match - then there
+    would be nothing left to grade, so everything is sent as before (the Tier 0
+    pre-pass resolves such a passage before any model call, so this is only a guard
+    against building an empty request)."""
+    same = frozenset(i for i, pair in enumerate(pairs) if same_sentence(pair))
+    return same if len(same) < len(pairs) else frozenset()
+
+
+def build_user_prompt(pairs, l1_code: str = "", l2_code: str = "", guard: bool = False,
+                      skip_same: bool = False) -> str:
     """The per-submission message: the learner's L1, then numbered sentence pairs
     (1-based), then the L1 instruction again. A sentence identical to its
-    reference is shown once as ``S<n> SAME``. ``pairs`` is
-    ``sentence_pairs.build_sentence_pairs(...).pairs``.
+    reference is shown once as ``S<n> SAME``, or - with ``skip_same`` - left out:
+    the other sentences keep their numbers (so the model's ``sentence`` values still
+    index ``pairs``) and one short line names the numbers that were left out, so the
+    gaps are not read as missing sentences and the two whole-text judgments count them
+    as correct and natural. ``pairs`` is ``sentence_pairs.build_sentence_pairs(...).pairs``.
 
     The L1 is stated twice on purpose: with it only at the top, the model wrote
     most explanations of Chinese/Japanese errors in Chinese/Japanese (measured on
     gold, 43 of 81) instead of the learner's L1."""
     l1 = LANG_NAME.get(l1_code, l1_code or "the learner's first language")
     l2 = LANG_NAME.get(l2_code, "target-language")
+    omit = omitted_indices(pairs) if skip_same else frozenset()
     out = [f"Learner's L1: {l1}."]
     for n, pair in enumerate(pairs, 1):
+        if n - 1 in omit:
+            continue
         ref, lrn = pair.ref.text.strip(), pair.repro.text.strip()
         if guard:
             # A line break inside the learner text could forge an "S<n> REF:" line.
@@ -268,6 +297,10 @@ def build_user_prompt(pairs, l1_code: str = "", l2_code: str = "", guard: bool =
             out.append(f"S{n} SAME: {ref}")
         else:
             out.append(f"S{n} REF: {ref}\nS{n} LRN: {lrn}")
+    if omit:
+        numbers = ", ".join(f"S{i + 1}" for i in sorted(omit))
+        # Short on purpose: the line must cost less than the sentences it replaces.
+        out.append(f"Not shown (identical to REF, so correct and natural): {numbers}.")
     out.append(f"Write every explanation in {l1} (the learner's L1), not in the language of the "
                f"passage; quote the {l2} words exactly as written.")
     return "\n".join(out)
@@ -312,6 +345,8 @@ def response_schema(l2_code: str, l1_code: str = "") -> dict:
         "required": list(props), "properties": props}}
 
 
-def prompt_variant(free_translation: bool, guard: bool = False) -> str:
+def prompt_variant(free_translation: bool, guard: bool = False, skip_same: bool = False) -> str:
     base = PROMPT_VARIANT_FREE if free_translation else PROMPT_VARIANT_BASE
+    if skip_same:
+        base += PROMPT_VARIANT_SKIP_SAME_SUFFIX
     return base + PROMPT_VARIANT_GUARD_SUFFIX if guard else base
