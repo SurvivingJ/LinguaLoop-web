@@ -87,6 +87,8 @@ def recheck_sentence(
         return _result(STATUS_UNSUPPORTED)
     free = bool(Config.DT_SINGLE_CALL_FREE_TRANSLATION)
     pairs = build_sentence_pairs(reference_sentence, revised_sentence).pairs
+    # the same message builder as grading: a sentence equal to its reference is left out
+    variant = sc_prompts.prompt_variant(free, skip_same=bool(sc_prompts.omitted_indices(pairs)))
     system = sc_prompts.build_system_prompt(l2_code, free_translation=free, band_descriptors="")
     user = sc_prompts.build_user_prompt(pairs, l1_code, l2_code)
     schema = sc_prompts.response_schema(l2_code, l1_code)
@@ -101,7 +103,7 @@ def recheck_sentence(
         latency = int((time.monotonic() - started) * 1000)
         status = STATUS_TIMEOUT if _is_timeout(exc) else STATUS_CALL_FAILED
         logger.warning("dt_repair.recheck: call to %r failed (%s): %s", slug, status, exc)
-        res = _result(status, model=slug, latency_ms=latency)
+        res = _result(status, model=slug, latency_ms=latency, prompt_variant=variant)
         _log_failure(res, l2_code, system, user, None, f"{type(exc).__name__}: {exc}")
         return res
 
@@ -110,7 +112,8 @@ def recheck_sentence(
                else int((time.monotonic() - started) * 1000))
     tokens = {"in": int(call.get("tokens_in") or 0), "out": int(call.get("tokens_out") or 0),
               "cached": call.get("cached_tokens")}
-    meta = {"model": slug, "tokens": tokens, "cost_usd": call.get("cost_usd"), "latency_ms": latency}
+    meta = {"model": slug, "tokens": tokens, "cost_usd": call.get("cost_usd"), "latency_ms": latency,
+            "prompt_variant": variant}
     raw = call.get("content") or ""
     try:
         payload = json.loads(clean_json_response(raw))

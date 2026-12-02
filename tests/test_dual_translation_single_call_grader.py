@@ -1497,24 +1497,6 @@ class TestSkipSameSentences:
         # Not an "unusable answer": the good entry still grades.
         assert sc['dropped_total'] == 0 and sc['path'] == 'primary'
 
-    def test_the_switch_off_sends_every_sentence_as_before(self, monkeypatch, logged):
-        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_SKIP_SAME', False)
-        model = _use_model(monkeypatch, {PRIMARY: {'errors': [
-            _entry(1, 'Arduino', 'word_choice', 'minor', '用词不当。', ref='Arduino'),
-        ]}})
-
-        contract = _grade(EN_GOLD, EN_TENSE, 'en')
-
-        user = model.calls[0]['user']
-        assert 'S1 SAME: First, you need an Arduino board.' in user
-        assert 'S3 SAME: You can make many things with it.' in user
-        assert 'Not shown' not in user
-        sc = contract['grader_trace']['single_call']
-        assert sc['prompt_variant'] == 'v2'
-        assert sc['sentence_pairs']['skipped_same'] == 0 and sc['sentence_pairs']['sent'] == 3
-        # With the switch off the old behaviour stands, including an error on a SAME sentence.
-        assert [e['sentence_index'] for e in contract['errors']] == [0]
-
     def test_nothing_is_left_out_when_no_sentence_matches(self, monkeypatch, logged):
         model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
         rewritten = 'At first, you need a board. This was a computer. You can make lots with it.'
@@ -1536,13 +1518,15 @@ class TestSkipSameSentences:
         from services.dual_translation.sentence_pairs import build_sentence_pairs
         pairs = build_sentence_pairs(EN_GOLD, EN_TENSE).pairs
         assert sc_prompts.omitted_indices(pairs) == frozenset({0, 2})
-        # The default is unchanged: the re-check and the old arm still get "SAME" lines.
-        assert 'S1 SAME: First, you need an Arduino board.' in sc_prompts.build_user_prompt(pairs, 'zh', 'en')
+        # There is no switch: every caller of the message builder (grading and the re-check) leaves them out.
+        text = sc_prompts.build_user_prompt(pairs, 'zh', 'en')
+        assert 'SAME' not in text and 'S2 LRN: This was a small computer.' in text
+        assert 'Not shown (identical to REF, so correct and natural): S1, S3.' in text
         # Every sentence equal (only the blanks between them differ): nothing would be left to grade, so
-        # everything is sent as before (Tier 0 resolves such a passage first, so this is only a guard).
+        # everything is sent (Tier 0 resolves such a passage first, so this is only a guard).
         padded = build_sentence_pairs(EN_GOLD, EN_GOLD.replace('computer. ', 'computer.  ').replace('board. ', 'board.\n'))
         assert sc_prompts.omitted_indices(padded.pairs) == frozenset()
-        text = sc_prompts.build_user_prompt(padded.pairs, 'zh', 'en', skip_same=True)
+        text = sc_prompts.build_user_prompt(padded.pairs, 'zh', 'en')
         assert text.count('SAME:') == 3 and 'Not shown' not in text
 
     def test_a_single_character_difference_is_still_sent(self):

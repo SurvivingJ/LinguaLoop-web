@@ -913,12 +913,6 @@ class TestDailyRetranslate:
         opened = service.open_item(None, USER, steps[0]["item_id"], self.DAILY)["step"]
         assert opened["flow"] == "edit" and opened["learner_marks"] is None
 
-    def test_the_setting_off_gives_the_old_edit_screen(self, scenario, monkeypatch):
-        monkeypatch.setattr(settings, "DT_REPAIR_DAILY_RETRANSLATE", False)
-        steps = self._due(scenario)
-        assert {s["flow"] for s in steps.values()} == {"edit"}
-        assert {s["learner_marks"] for s in steps.values()} == {None}
-
     def test_the_repair_pass_is_unchanged(self, scenario):
         submit(scenario)
         for step in service.get_session(None, USER, 9001)["steps"]:
