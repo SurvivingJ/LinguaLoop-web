@@ -316,13 +316,6 @@ class Config:
     # with prompt v2. Turning it on changes the recorded prompt variant.
     DT_SINGLE_CALL_FREE_TRANSLATION = (
         os.environ.get('DT_SINGLE_CALL_FREE_TRANSLATION', 'False').lower() == 'true')
-    # Leave the learner sentences that exactly equal their reference sentence out of
-    # the single-call grader's request (2026-12-01). Such a sentence cannot hold a
-    # translation error, so sending it only costs input tokens and latency; the
-    # sentence numbers of the others are unchanged and the prompt says which were
-    # left out. Default ON; turning it off sends them as "S<n> SAME" lines again.
-    # Recorded as the prompt variant suffix "_skipsame" on the grades it applied to.
-    DT_SINGLE_CALL_SKIP_SAME = os.environ.get('DT_SINGLE_CALL_SKIP_SAME', 'True').lower() == 'true'
     # Also run the v2 Explainer (one more cheap L1 call per error-bearing
     # submission) on single-call grades. Default OFF: the flow stays one call and
     # the learner is shown the Rule template plus the grading model's own L1

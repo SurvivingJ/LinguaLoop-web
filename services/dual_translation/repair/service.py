@@ -189,8 +189,9 @@ def _flow(surface: str, prompt_l1: Optional[str]) -> str:
     learner is shown their mistake, then the sentence in their own language and an empty
     box to translate it again. It needs the sentence-level L1 prompt - the whole-passage
     fallback does not say which sentence to translate - and falls back to ``edit`` (the
-    pre-filled "fix your sentence" box) without one, or with the setting off."""
-    if surface == DAILY and settings.DT_REPAIR_DAILY_RETRANSLATE and (prompt_l1 or "").strip():
+    pre-filled "fix your sentence" box, which is also what the repair pass uses) without
+    one."""
+    if surface == DAILY and (prompt_l1 or "").strip():
         return FLOW_RETRANSLATE
     return FLOW_EDIT
 

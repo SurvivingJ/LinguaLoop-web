@@ -94,8 +94,8 @@ Sentences identical to the reference are not sent
 -------------------------------------------------
 A learner sentence that exactly equals its reference sentence (``strip()``-equal,
 the ``S<n> SAME`` case) holds no error, so it is left out of the request
-(``Config.DT_SINGLE_CALL_SKIP_SAME``, default on; ``single_call_prompts.
-omitted_indices``). The other sentences keep their numbers, so ``sentence`` values
+(``single_call_prompts.omitted_indices``; no switch - it is how the request is built
+since 2026-12-02). The other sentences keep their numbers, so ``sentence`` values
 and every index downstream (``pairs``, ``sentence_index``) are unchanged, and one
 line in the user message names the numbers left out. An entry the model places in
 such a sentence anyway is dropped and counted (``omitted_sentence_errors_dropped``).
@@ -446,8 +446,7 @@ def _grade(
     # A learner sentence that exactly equals its reference cannot hold an error:
     # it is not sent (2026-12-01). The others keep their numbers, so the model's
     # `sentence` values and everything downstream still index `pairs`.
-    omitted = (sc_prompts.omitted_indices(pairs) if Config.DT_SINGLE_CALL_SKIP_SAME
-               else frozenset())
+    omitted = sc_prompts.omitted_indices(pairs)
     descriptors = _band_descriptors(rubric_cfg, age_tier, l2_code)
     schema = sc_prompts.response_schema(l2_code, l1_code)
     subtype_meta = (taxonomy_cfg or {}).get("subtype_meta", {}) or {}
@@ -470,8 +469,7 @@ def _grade(
         system_prompt = sc_prompts.build_system_prompt(
             l2_code, free_translation=free_translation, band_descriptors=descriptors, guard=guard,
         )
-        user_prompt = sc_prompts.build_user_prompt(
-            pairs, l1_code, l2_code, guard=guard, skip_same=bool(omitted))
+        user_prompt = sc_prompts.build_user_prompt(pairs, l1_code, l2_code, guard=guard)
         prompt_hash = hashlib.sha256((system_prompt + "\n\x00\n" + user_prompt).encode("utf-8")).digest()
         attempt, raw_text, parsed = _attempt(role, slug, system_prompt, user_prompt, schema)
         attempts.append(attempt)

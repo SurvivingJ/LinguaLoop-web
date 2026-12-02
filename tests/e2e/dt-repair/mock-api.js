@@ -278,7 +278,7 @@
         l2: isDaily ? daily.l2 : sc.l2,
         prompt_l1_passage: null, // daily items only, and only when prompt_l1 is null
         // daily practice re-translates (mistake screen, then an empty box); options.flow = 'edit'
-        // gives the old pre-filled "fix your sentence" box
+        // is what the server sends for an item with no sentence-level prompt: the pre-filled box
         flow: surface === 'daily_practice' && opt.flow !== 'edit' ? 'retranslate' : 'edit',
         learner_marks: null,
       };

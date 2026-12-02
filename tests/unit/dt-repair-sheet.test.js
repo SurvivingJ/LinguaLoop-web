@@ -745,7 +745,7 @@ describe('daily mode: re-translation (mistake, then the sentence and an empty bo
 });
 
 describe('daily mode: the pre-filled "fix your sentence" box', () => {
-  it('is used when the server sends flow "edit" (no sentence prompt, or the setting off)', async () => {
+  it('is used when the server sends flow "edit" (an item with no sentence of its own to translate from)', async () => {
     openDaily('daily_en', { flow: 'edit' });
     expect(view()).toBe('fix');
     expect($('.dtr-eyebrow').textContent).toMatch(/^From your translation on /);
