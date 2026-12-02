@@ -496,16 +496,17 @@ configured flow ──> its contract + grader_trace.single_call{used:false, path
 ### Exact-match sentences are not sent (2026-12-02)
 
 [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]], TASK-1306. A learner sentence equal (after `strip()`) to its
-reference sentence is left out of the user message when `Config.DT_SINGLE_CALL_SKIP_SAME` is on (default): the other sentences
-keep their numbers (`S2`, `S4`, …), and one line says `Not shown (identical to REF, so correct and natural): S1, S3.` The old
-`S<n> SAME: …` line is only sent with the switch off, to the repair re-check, or when every pair is identical (Tier 0
-resolves that passage first). `single_call_prompts.omitted_indices(pairs)` is the one definition; `build_user_prompt(...,
-skip_same=True)` and `single_call_grader._grade` both use it. `_decode(..., omitted=...)` drops an entry that lands in an
+reference sentence is left out of the user message (no switch: it is how the message is built, and the repair re-check
+builds its message the same way): the other sentences keep their numbers (`S2`, `S4`, …), and one line says
+`Not shown (identical to REF, so correct and natural): S1, S3.` The old `S<n> SAME: …` line is only sent when every pair is
+identical (Tier 0 resolves that passage first, so it is a guard). `single_call_prompts.omitted_indices(pairs)` is the one
+definition; `build_user_prompt` and `single_call_grader._grade` both use it. `_decode(..., omitted=...)` drops an entry that lands in an
 omitted sentence and counts it (`grader_trace.single_call.omitted_sentence_errors_dropped`; not part of `dropped`, so it is
 never an "unusable answer" signal). The system prompt and `PROMPT_VERSION` are untouched; the prompt variant gains the suffix
 `_skipsame` (`v2_skipsame`, `v2_mit_skipsame`, `v2_skipsame_guard`) and `grader_trace.single_call.sentence_pairs` gains
-`sent` and `skipped_same`. Measured saving on a sample passage: about 0.8 % of the request text (the system prompt dominates).
-**Not yet re-measured on the gold set.**
+`sent` and `skipped_same`. Measured saving (estimated tokens, [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]]): 2.2 % on a seven-sentence English
+passage, 0.8 % on a four-sentence one, 0.2 % for Chinese and 0.1 % *more* for Japanese (the note costs about what one very short
+sentence saves; the system prompt dominates). **Not yet re-measured on the gold set.**
 
 ### Decode, per model entry
 

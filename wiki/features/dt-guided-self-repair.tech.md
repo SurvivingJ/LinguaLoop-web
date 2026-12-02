@@ -101,7 +101,6 @@ monkeypatch the module attributes.
 | `DT_REPAIR_RECHECK_TIMEOUT_S` | `5` | Server-side timeout for the re-check call. |
 | `DT_REPAIR_TEXT_MAX_CHARS` | `400` | Max revision length (chars, after normalisation). Also rejected if longer than `2 × len(original sentence) + 40`. |
 | `DT_REPAIR_DAILY_ITEMS` | `6` (was `3` until 2026-12-01) | Max items per batch: the daily block and each batch of the Dual Translation page's review (SPEC §8.2). |
-| `DT_REPAIR_DAILY_RETRANSLATE` | `true` | Daily practice works a step as a re-translation (`flow: "retranslate"`, §17): the mistake, then the learner-language sentence and an empty box. Off → every step is `edit` (the pre-filled box). A step with no sentence-level `prompt_l1` is `edit` whatever this says. [[decisions/ADR-076-dt-review-is-a-retranslation]] |
 | `DT_REPAIR_AHEAD_COOLDOWN_HOURS` | `12` | "Keep reviewing" never pulls forward an item practised within this many hours. |
 | `DT_REPAIR_FIRST_DUE_MIN_HOURS` | `20` | First daily due not sooner than this after the episode closed. |
 | `DT_REPAIR_EXPIRY_DAYS` | `30` | Unresolved items expire this long after they were queued. |
@@ -1688,8 +1687,8 @@ grade". Applies to both daily surfaces (the Dual Translation page's "Review past
 `dt_repair` block), which share the sheet (`mode: 'daily'`). The repair pass (`mode: 'pass'`) is unchanged.
 
 **Server** (`services/dual_translation/repair/service.py`, `settings.py`)
-- `_flow(surface, prompt_l1)` → `"retranslate"` when the surface is daily, `DT_REPAIR_DAILY_RETRANSLATE` is on and the
-  sentence-level `prompt_l1` is non-blank; else `"edit"`. The whole-passage fallback (`prompt_l1_passage`) does not count:
+- `_flow(surface, prompt_l1)` → `"retranslate"` when the surface is daily and the sentence-level `prompt_l1` is
+  non-blank; else `"edit"`. There is no setting for it (removed on request, 2026-12-02). The whole-passage fallback (`prompt_l1_passage`) does not count:
   it cannot say which sentence to translate.
 - `_mistake_marks(db, item, cache)` → `learner_marks`: the item's sentence's error rows (all of them, not only the item's
   target), minus those with `span_source == "sentence"` or `correction_source == "reference_sentence"`, as local

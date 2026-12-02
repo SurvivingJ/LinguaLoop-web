@@ -16,7 +16,8 @@ passage before any model call.)
 
 ## Decision
 1. A pair whose learner sentence and reference sentence are equal after `strip()` is **not sent**
-   (`single_call_prompts.omitted_indices`; `Config.DT_SINGLE_CALL_SKIP_SAME`, default on).
+   (`single_call_prompts.omitted_indices`). **There is no switch** (the owner asked for none, 2026-12-02): it is how
+   the message is built; undoing it means reverting the commit.
 2. The other sentences **keep their numbers** (`S2`, `S4`, …), so the model's `sentence` values and every index
    downstream (`pairs`, `sentence_index`, the repair items) are unchanged. One short line names what was left out:
    `Not shown (identical to REF, so correct and natural): S1, S3.` It keeps the gaps from being read as missing
@@ -29,8 +30,9 @@ passage before any model call.)
 5. The system prompt, type list, schema and request parameters are untouched, so `PROMPT_VERSION` stays. The
    prompt **variant** gets the suffix `_skipsame` on the grades it applied to (`v2_skipsame`, `v2_mit_skipsame`,
    `v2_skipsame_guard`), and the trace records `sentence_pairs.sent` / `skipped_same`.
-6. The repair re-check (one sentence against its reference) is not changed: it still builds its prompt without the
-   skip, and it already resolves "equal to the reference" with no model call.
+6. The repair re-check builds its message with the same function, so a revision of several sentences is treated the
+   same way and its recorded variant says so; a one-sentence revision is unaffected (an exact match is resolved
+   before the call, with no model call).
 
 ## Consequences
 - Fewer input tokens per request: the text of each omitted sentence (once, since `SAME` already showed it once),
@@ -46,8 +48,13 @@ passage before any model call.)
   their evidence quote can only come from a shown sentence.
 - **Not re-measured.** The gold-set numbers of ADR-044 were taken with `SAME` lines present. The change only
   removes text from the per-submission message, but until the gold set is run through the `_skipsame` arm the
-  naturalness / range bands of passages with omitted sentences are unvalidated. `DT_SINGLE_CALL_SKIP_SAME=false`
-  restores the old message exactly.
+  naturalness / range bands of passages with omitted sentences are unvalidated. With no switch, the way back is to
+  revert the change.
+- **Short sentences gain nothing.** The note line costs about as much as one very short sentence, so on the preview's
+  examples the request got 0.8 % and 2.2 % smaller for English, 0.2 % smaller for Chinese and 0.1 % *bigger* for
+  Japanese (estimated tokens). The owner reviewed this and kept the note as it is (not shortened, and not made
+  conditional on a net saving). Two options remain if it matters: skip only when the omitted sentences are longer
+  than the note, or word the note more tersely (not re-measured).
 
 ## Alternatives Considered
 - **Keep sending `SAME` lines.** What it did before; costs the tokens this removes.
