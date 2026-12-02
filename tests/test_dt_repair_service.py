@@ -850,3 +850,108 @@ class TestDailyPractice:
                                          not_before="2026-11-01T00:00:00+00:00",
                                          expires_at="2026-12-30T00:00:00+00:00")
         assert service.count_due(None, USER, 2) == 0
+
+
+class TestDailyRetranslate:
+    """2026-12-01: daily practice / "Review past mistakes" shows the learner their
+    mistake, then the sentence in their own language with an empty box (`flow`
+    "retranslate", `learner_marks`), instead of the pre-filled "fix your sentence" box."""
+
+    DAILY = {"surface": "daily_practice"}
+
+    def _due(self, scenario, rows=None):
+        submit(scenario, rows)
+        for iid in [i["id"] for i in _items(scenario)]:
+            service.reveal(None, USER, iid, body(reason="asked"))
+        service.finish(None, USER, 501, {"closed_early": False})
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        return {s["sentence_index"]: s for s in service.practice_due(None, USER, 2)["items"]}
+
+    def test_daily_steps_are_retranslations_with_the_mistake_marked(self, scenario):
+        steps = self._due(scenario)
+        assert set(steps) == {0, 2}
+        first, third = steps[0], steps[2]
+        assert first["flow"] == third["flow"] == "retranslate"
+        assert first["prompt_l1"] == L1_SENTENCES[0]
+        assert first["learner_sentence"] == "It's a sick way to learn by doing."
+        assert first["learner_marks"] == [[7, 11]]            # "sick"
+        start = REPRO.index("You can make")
+        assert third["learner_marks"] == [[len("You can make many things "),
+                                           len("You can make many things without it")]]
+        assert REPRO[start + third["learner_marks"][0][0]:start + third["learner_marks"][0][1]] == "without it"
+        # only where the mistake is, never what it should be
+        assert_no_secrets([first, third])
+
+    def test_opening_an_item_gives_the_same_marks(self, scenario):
+        steps = self._due(scenario)
+        step = service.open_item(None, USER, steps[0]["item_id"], self.DAILY)["step"]
+        assert step["flow"] == "retranslate" and step["learner_marks"] == [[7, 11]]
+        assert_no_secrets(step)
+
+    def test_an_omission_is_a_zero_width_mark_and_a_whole_sentence_error_has_none(self, scenario):
+        rows = error_rows()
+        rows[0].update(span_reproduction=[11, 11], learner_form="", corrected_form="very")   # a point
+        rows[1].update(span_source="sentence", span_reproduction=_span(REPRO, REPRO[REPRO.index("You can"):
+                                                                                 REPRO.index(" This arm")]))
+        steps = self._due(scenario, rows)
+        assert steps[0]["learner_marks"] == [[11, 11]]
+        assert steps[2]["learner_marks"] == []
+
+    def test_every_error_of_the_sentence_is_marked_not_only_the_item_target(self, scenario):
+        rows = error_rows()
+        rows.append({**rows[0], "id": 103, "severity": "minor", "subtype": "word_choice",
+                     "span_reproduction": _span(REPRO, "learn"), "learner_form": "learn",
+                     "span_reference": _span(GOLD, "learn")})
+        steps = self._due(scenario, rows)
+        assert steps[0]["learner_marks"] == [[7, 11], [19, 24]]
+
+    def test_without_a_sentence_level_prompt_the_old_edit_screen_is_used(self, scenario):
+        scenario.store.l1 = {}
+        steps = self._due(scenario)
+        for step in steps.values():
+            assert step["flow"] == "edit" and step["learner_marks"] is None and step["prompt_l1"] is None
+        opened = service.open_item(None, USER, steps[0]["item_id"], self.DAILY)["step"]
+        assert opened["flow"] == "edit" and opened["learner_marks"] is None
+
+    def test_the_setting_off_gives_the_old_edit_screen(self, scenario, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_DAILY_RETRANSLATE", False)
+        steps = self._due(scenario)
+        assert {s["flow"] for s in steps.values()} == {"edit"}
+        assert {s["learner_marks"] for s in steps.values()} == {None}
+
+    def test_the_repair_pass_is_unchanged(self, scenario):
+        submit(scenario)
+        for step in service.get_session(None, USER, 9001)["steps"]:
+            assert step["flow"] == "edit" and step["learner_marks"] is None
+
+    def test_typing_the_reference_from_an_empty_box_is_fixed_without_a_model_call(self, scenario):
+        steps = self._due(scenario)
+        iid = steps[0]["item_id"]
+        service.open_item(None, USER, iid, self.DAILY)
+        r = service.check(None, USER, iid, {**self.DAILY, "text": "It's a great way to learn by doing.",
+                                            "client_check_id": CID.format(1)})
+        assert r["result"] == "fixed" and r["closed"] and scenario.rc.calls == []
+        assert scenario.store.items[iid]["queue_status"] == "resolved"
+
+    def test_a_fresh_translation_is_graded_on_its_own_text(self, scenario):
+        """Not an edit of the old sentence: the box starts empty, so the model sees the new
+        text, and a new serious error is reported where it sits in that text."""
+        steps = self._due(scenario)
+        iid = steps[0]["item_id"]
+        service.open_item(None, USER, iid, self.DAILY)
+        text = "It is a good method of learning by doing."
+        at = text.index("method")
+        scenario.rc.ok(rc_err("word_choice", "major", [at, at + 6], "method", "way"))
+        r = service.check(None, USER, iid, {**self.DAILY, "text": text, "client_check_id": CID.format(2)})
+        assert scenario.rc.calls[0]["revised_sentence"] == text
+        assert r["result"] == "still_flagged" and r["reason"] == "new_error"
+        assert r["where"] == {"start": at, "end": at + 6, "text": "method", "point": False}
+        assert r["closed"] is False and r["checks_used"] == 1
+
+    def test_the_same_mistaken_sentence_typed_again_is_unchanged_and_costs_nothing(self, scenario):
+        steps = self._due(scenario)
+        iid = steps[0]["item_id"]
+        service.open_item(None, USER, iid, self.DAILY)
+        r = service.check(None, USER, iid, {**self.DAILY, "text": "It's a sick way to learn by doing.",
+                                            "client_check_id": CID.format(3)})
+        assert r["result"] == "unchanged" and r["checks_used"] == 0 and scenario.rc.calls == []

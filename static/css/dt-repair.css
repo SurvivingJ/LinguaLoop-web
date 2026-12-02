@@ -455,6 +455,20 @@
   text-underline-offset: 4px;
 }
 
+/* re-translation (daily practice): the sentence in the learner's own language is the task to
+   work from, not a cue beside a sentence they already have */
+.dtr-prompt.dtr-source {
+  margin-bottom: 18px;
+  color: var(--dtr-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dtr-prompt.dtr-source span {
+  -webkit-line-clamp: 4;
+}
+
 .dtr-lab {
   flex: none;
   display: flex;
@@ -572,6 +586,11 @@
   overflow: auto;
   height: 100%;
   caret-color: var(--dtr-primary);
+}
+
+.dtr-field textarea::placeholder {
+  color: var(--dtr-text-2);
+  opacity: 0.75;
 }
 
 .dtr-field:focus-within {
@@ -746,6 +765,16 @@
   padding: 0 2px;
 }
 
+/* "your mistake": a missing word is a caret where it belongs (a wrong part is struck, as above) */
+.dtr-sent .dtr-gap {
+  display: inline-block;
+  width: 0;
+  height: 1.1em;
+  margin: 0 2px;
+  border-inline-start: 3px solid var(--dtr-mark);
+  vertical-align: text-bottom;
+}
+
 .dtr-sent b {
   font-weight: 700;
   background: var(--dtr-surface);
@@ -770,6 +799,26 @@
 .dtr-kb .dtr-prompt,
 .dtr-kb .dtr-eyebrow {
   display: none;
+}
+
+/* ... except the sentence being translated: it stays in view, smaller, and the label steps aside */
+.dtr-kb .dtr-prompt.dtr-source {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.dtr-kb .dtr-prompt.dtr-source span {
+  -webkit-line-clamp: 2;
+}
+
+.dtr-kb .dtr-source + .dtr-lab {
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .dtr-kb .dtr-hd {
