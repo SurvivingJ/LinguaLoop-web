@@ -1017,6 +1017,14 @@ describe('drill: copy it five times', () => {
     expect(mock.callsTo(/drill/).length).toBe(0); // phase 1 asks the server for nothing
   });
 
+  it('a typographic apostrophe, quote, dash or ellipsis matches its plain form, so a sentence that has one can be copied', async () => {
+    await toCopy();
+    put(dBox(), REF.replace("'", '\u2019')); // a keyboard types ' where the reference may hold U+2019
+    expect($('#dtr-dcount').textContent).toBe('Copy 2 of 5');
+    put(dBox(), REF.replace('.', '\u2026')); // but a different punctuation mark is still a miss
+    expect($('#dtr-dcount').textContent).toBe('Copy 2 of 5');
+  });
+
   it('the box stops a phone keyboard and a spell checker from touching the copy', async () => {
     await toCopy();
     const b = dBox();
@@ -1395,6 +1403,13 @@ describe('drill: in full', () => {
     }
     expect(view()).toBe('drill_full');
   }
+
+  it('paste into the re-translation box does nothing: the answer cannot be pasted back in', async () => {
+    await toFull();
+    const paste = new Event('paste', { bubbles: true, cancelable: true });
+    $('#dtr-dfull').dispatchEvent(paste);
+    expect(paste.defaultPrevented).toBe(true);
+  });
   const fullBox = () => $('#dtr-dfull');
   const FIXED = "It's a great way to learn by doing.";
 

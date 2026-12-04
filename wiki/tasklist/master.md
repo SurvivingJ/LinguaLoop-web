@@ -19,15 +19,15 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 100 | 116 |
+| Not Started | 90 | 106 |
 | In Progress (`[~]`) | 18 | 25 |
 | Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 81 | 80 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 248 | 400 |
+| Done | 258 | 410 |
 | **Total distinct task ids** | **453** | **628** |
 
-*2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 Not Started (+10), TASK-1327 (real phone / IME try-out) and TASK-1328 (apply the migration, awaiting the owner) are `[?]` (+2).
+*2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; migration not applied, nothing deployed), TASK-1327 (real phone / IME try-out) and TASK-1328 (apply the migration, awaiting the owner) are `[?]` (+2).
 
 *2026-12-04 (prestudy: mark a word known):* four new ids in [[tasklist/prestudy-known-words.tasks]] ([[decisions/ADR-078-prestudy-self-reported-known-words]]): TASK-1309, 1310 and 1311 Done (Done +3), TASK-1308 (the migration) was Awaiting live apply and is now Done too (applied 2026-12-04): net Done +4, Awaiting 0; total +4.
 
@@ -1713,16 +1713,16 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 
 | ID | Feature | Title | Status | Complexity | Depends On |
 |----|---------|-------|--------|------------|------------|
-| TASK-1317 | dt-guided-self-repair | Migration widening the `dt_repair_event.kind` CHECK (written, not applied) | [ ] | S | — |
-| TASK-1318 | dt-guided-self-repair | Drill planner: units, random gap rounds, sentence penalty | [ ] | M | — |
-| TASK-1319 | dt-guided-self-repair | Settings and the `drill` payload on the answer responses | [ ] | L | TASK-1318 |
-| TASK-1320 | dt-guided-self-repair | `drill/check` and `drill/finish` endpoints | [ ] | L | TASK-1317, TASK-1319 |
-| TASK-1321 | dt-guided-self-repair | Sheet: "Practise it" button and copy x5 phase; strings | [ ] | L | TASK-1319 |
-| TASK-1322 | dt-guided-self-repair | Sheet: fill-the-gaps phase | [ ] | L | TASK-1321 |
-| TASK-1323 | dt-guided-self-repair | Sheet: full phase, finish, close behaviour | [ ] | L | TASK-1322, TASK-1320 |
-| TASK-1324 | dt-guided-self-repair | Drill styling and no-scroll checks | [ ] | M | TASK-1323 |
-| TASK-1325 | dt-guided-self-repair | Contract fixtures and leak tests | [ ] | M | TASK-1320, TASK-1323 |
-| TASK-1326 | dt-guided-self-repair | Documentation sync | [ ] | S | TASK-1320 |
+| TASK-1317 | dt-guided-self-repair | Migration widening the `dt_repair_event.kind` CHECK (written, not applied) | [x] Done (2026-12-04, repo; not deployed) | S | — |
+| TASK-1318 | dt-guided-self-repair | Drill planner: units, random gap rounds, sentence penalty | [x] Done (2026-12-04, repo; not deployed) | M | — |
+| TASK-1319 | dt-guided-self-repair | Settings and the `drill` payload on the answer responses | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1318 |
+| TASK-1320 | dt-guided-self-repair | `drill/check` and `drill/finish` endpoints | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1317, TASK-1319 |
+| TASK-1321 | dt-guided-self-repair | Sheet: "Practise it" button and copy x5 phase; strings | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1319 |
+| TASK-1322 | dt-guided-self-repair | Sheet: fill-the-gaps phase | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1321 |
+| TASK-1323 | dt-guided-self-repair | Sheet: full phase, finish, close behaviour | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1322, TASK-1320 |
+| TASK-1324 | dt-guided-self-repair | Drill styling and no-scroll checks | [x] Done (2026-12-04, repo; not deployed) | M | TASK-1323 |
+| TASK-1325 | dt-guided-self-repair | Contract fixtures and leak tests | [x] Done (2026-12-04, repo; not deployed) | M | TASK-1320, TASK-1323 |
+| TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [?] Awaiting owner go-ahead | XS | TASK-1317 |
 

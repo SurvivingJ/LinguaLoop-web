@@ -215,10 +215,19 @@
   // ------------------------------------------------- lock-in drill helpers (tech §18)
   // Equality for the drill's exact copies. The client twin of the server's Tier 0 equality
   // (§4.6 step 4): the sheet's own `norm` (NFC, spaces collapsed, trimmed) and then NFKC, so a
-  // full-width letter or digit matches its half-width form. Case, punctuation and (for Japanese)
-  // the kana script are NOT folded: a copy has to be a copy.
+  // full-width letter or digit matches its half-width form. Case, ordinary punctuation and (for
+  // Japanese) the kana script are NOT folded: a copy has to be a copy. The one exception is the
+  // typographic quotes, dashes and ellipsis a keyboard cannot type: they match their plain forms, or
+  // a reference sentence containing one could never be copied (review, 2026-12-04).
+  const foldChar = (c) =>
+    c
+      .normalize('NFKC')
+      .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+      .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+      .replace(/[\u2010-\u2015\u2212]/g, '-');
+  const foldText = (s) => foldChar(s).replace(/\u2026/g, '...');
   function sameText(a, b) {
-    return norm(a).normalize('NFKC') === norm(b).normalize('NFKC');
+    return foldText(norm(a)) === foldText(norm(b));
   }
 
   const isSpace = (c) => /\s/.test(c);
@@ -235,7 +244,7 @@
       const c = t[i];
       if (isSpace(c) && (i === 0 || isSpace(t[i - 1]) || j >= g.length)) continue;
       if (j >= g.length) return { at: i, end: false };
-      if (c.normalize('NFKC') !== g[j].normalize('NFKC')) return { at: i, end: false };
+      if (foldChar(c) !== foldChar(g[j])) return { at: i, end: false };
       j += 1;
     }
     while (j < g.length && isSpace(g[j])) j += 1;
@@ -1553,7 +1562,7 @@
           `<p class="dtr-eyebrow" id="dtr-deye">${esc(tr('dt_repair.drill_full_title', null, 'Now in full'))}</p>` +
           prompt +
           `<label class="dtr-lab" id="dtr-lab" for="dtr-dfull" tabindex="-1">${ICON.pen}<span>${esc(label)}</span></label>` +
-          `<div class="dtr-field" id="dtr-dfield"${lg}><div class="dtr-mirror" id="dtr-dmirror" aria-hidden="true"></div><textarea id="dtr-dfull" rows="1" ${PLAIN_INPUT} enterkeyhint="done"${recall ? ' data-nopaste' : ''}${placeholder} aria-describedby="dtr-dslot"></textarea></div>` +
+          `<div class="dtr-field" id="dtr-dfield"${lg}><div class="dtr-mirror" id="dtr-dmirror" aria-hidden="true"></div><textarea id="dtr-dfull" rows="1" ${PLAIN_INPUT} enterkeyhint="done" data-nopaste${placeholder} aria-describedby="dtr-dslot"></textarea></div>` +
           `<div class="dtr-slot" id="dtr-dslot"></div>`,
         act: primaryBtn('dtr-dcheck', tr('dt_repair.check', null, 'Check'), 'dcheck'),
       };
@@ -2403,7 +2412,7 @@
       if (S.closed) return;
       if (e.key === 'Escape') {
         // Escape cancels an IME composition; it must not also close the sheet
-        if (e.isComposing || S.composing) return;
+        if (e.isComposing) return;
         const full = sheet.querySelector('.dtr-full');
         e.preventDefault();
         if (full) closeFull(full);
@@ -2551,7 +2560,8 @@
     });
     sheet.addEventListener('focusout', (e) => {
       const t = e.target;
-      if (S.rendering || S.closed || !t || !t.dataset || t.dataset.gap == null) return;
+      if (S.rendering || S.closed || S.composing || !t || !t.dataset || t.dataset.gap == null)
+        return;
       judgeGap(Number(t.dataset.gap), 'blur');
     });
 

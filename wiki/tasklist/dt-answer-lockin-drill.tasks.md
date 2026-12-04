@@ -4,7 +4,7 @@ feature: dt-guided-self-repair
 prose_page: ../features/dt-guided-self-repair.md
 tech_page: ../features/dt-guided-self-repair.tech.md
 total_tasks: 12
-done: 1
+done: 10
 last_updated: 2026-12-04
 ---
 
@@ -67,7 +67,7 @@ existing eight kinds stay. Write the forward file and a rollback file in the rep
 
 ## TASK-1318: Drill planner — units, random gap rounds, sentence penalty
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -97,7 +97,7 @@ Create the pure module `services/dual_translation/repair/drill.py` with `plan_ro
 
 ## TASK-1319: Settings and the `drill` payload on the answer responses
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -129,7 +129,7 @@ rubric's severity weights.
 
 ## TASK-1320: `drill/check` and `drill/finish` endpoints
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -159,7 +159,7 @@ event) to the service and the blueprint, exactly as in §18.4–§18.5.
 
 ## TASK-1321: Sheet — "Practise it" button and the copy ×5 phase; strings
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -188,7 +188,7 @@ When an answer response carries a non-null `drill`, the answer view's primary bu
 
 ## TASK-1322: Sheet — fill-the-gaps phase
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -215,7 +215,7 @@ heading "Fill the gaps · round {r} of {R}", three rounds from `drill.rounds`.
 
 ## TASK-1323: Sheet — full phase, finish, close behaviour
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -242,7 +242,7 @@ sentence and compares exactly on the client. Then `drill/finish`, then the sheet
 
 ## TASK-1324: Drill styling and no-scroll checks
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -266,7 +266,7 @@ Style the three drill views and extend the no-scroll harness. The sheet must nev
 
 ## TASK-1325: Contract fixtures and leak tests
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** test
 **Complexity:** M (3-8h)
@@ -289,7 +289,7 @@ Regenerate the contract fixtures (`DT_REPAIR_WRITE_FIXTURES=1`) so `reveal` and 
 
 ## TASK-1326: Documentation sync
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-04, repo; not deployed)
 **Feature:** dt-guided-self-repair
 **Type:** docs
 **Complexity:** S (1-3h)
