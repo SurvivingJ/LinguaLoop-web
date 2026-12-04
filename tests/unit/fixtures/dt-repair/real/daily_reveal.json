@@ -22,6 +22,92 @@
   },
   "back_later": true,
   "closed": true,
+  "drill": {
+   "copies": 5,
+   "copy_marks": [
+    [
+     7,
+     12
+    ]
+   ],
+   "copy_text": "It's a great way to learn by doing.",
+   "full": "retranslate",
+   "full_checks": 2,
+   "gap_misses": 2,
+   "prompt_l1": "这是一个在实践中学习的好方法。",
+   "rounds": [
+    {
+     "gaps": [
+      [
+       7,
+       12
+      ],
+      [
+       26,
+       28
+      ]
+     ],
+     "retry_gaps": [
+      [
+       7,
+       16
+      ]
+     ],
+     "share": 0.3
+    },
+    {
+     "gaps": [
+      [
+       5,
+       16
+      ],
+      [
+       29,
+       34
+      ]
+     ],
+     "retry_gaps": [
+      [
+       7,
+       16
+      ],
+      [
+       26,
+       34
+      ]
+     ],
+     "share": 0.5
+    },
+    {
+     "gaps": [
+      [
+       0,
+       19
+      ],
+      [
+       29,
+       34
+      ]
+     ],
+     "retry_gaps": [
+      [
+       0,
+       4
+      ],
+      [
+       7,
+       16
+      ],
+      [
+       20,
+       34
+      ]
+     ],
+     "share": 0.7
+    }
+   ],
+   "trigger": "asked"
+  },
   "item_id": 7002,
   "outcome": "answer_shown",
   "status": "success"
