@@ -214,6 +214,51 @@ describe('payload rendering', () => {
     expect(D().revealHTML(CLOZE, null)).not.toContain('sat on the mat');
   });
 
+  it('leads the isolate reveal with the full sentence, corrected part highlighted', () => {
+    const card = {
+      ...ISOLATE,
+      prompt_payload: {
+        l1_context: 'They also put in adhesive bandages.',
+        target_sentence: 'He put the cat on the mat.',
+        answer: 'the cat',
+      },
+    };
+    const html = D().revealHTML(card, null);
+    expect(html).toContain('He put <mark class="dtec-focus">the cat</mark> on the mat.');
+    expect(html.indexOf('dtec-target')).toBeLessThan(html.indexOf('dtec-answer'));
+  });
+
+  it('highlights nothing when the answer is absent or ambiguous in the sentence', () => {
+    const absent = {
+      ...ISOLATE,
+      prompt_payload: { ...ISOLATE.prompt_payload, answer: 'a dog' },
+    };
+    const twice = {
+      ...ISOLATE,
+      prompt_payload: { target_sentence: 'The cat saw the cat.', answer: 'cat' },
+    };
+    expect(D().revealHTML(absent, null)).not.toContain('dtec-focus');
+    expect(D().revealHTML(twice, null)).not.toContain('dtec-focus');
+    expect(D().revealHTML(twice, null)).toContain('The cat saw the cat.');
+  });
+
+  it('escapes the highlighted sentence', () => {
+    const nasty = {
+      ...ISOLATE,
+      prompt_payload: { target_sentence: '<i>x</i> cat <b>y</b>', answer: 'cat' },
+    };
+    const html = D().revealHTML(nasty, null);
+    expect(html).not.toContain('<i>');
+    expect(html).not.toContain('<b>');
+    expect(html).toContain('<mark class="dtec-focus">cat</mark>');
+  });
+
+  it('keeps the plain Answer layout for cloze cards', () => {
+    const html = D().revealHTML(CLOZE, null);
+    expect(html).toContain('Answer');
+    expect(html).not.toContain('dtec-target');
+  });
+
   it('escapes payload text rather than injecting it as markup', () => {
     const nasty = {
       card_id: 9,
