@@ -1756,15 +1756,35 @@ language; passing the drill never changes the schedule; no cap on how many drill
 ### 18.1 When it applies (server decision, returned as `drill` on the answer response)
 `service.reveal` and the closing `service.check` (auto reveal) add a `drill` object to their response when **all** hold, else
 `"drill": null` (today's screen, **Next** straight away):
-- `DT_REPAIR_DRILL` is on, and the closed item's `answer_reason` is `asked` (Show answer) or `auto_cap` (check cap reached);
-- not `grader_failed`, `budget`, `direct`; not heading `no_issue` or `disputed` (no drill after "Mine is fine" or an accepted
-  alternative wording); not `unsure` steps;
+- `DT_REPAIR_DRILL` is on, and the item closed with the answer shown, by one of two triggers (returned as `drill.trigger`):
+  - **`asked` / `auto_cap`**: `answer_reason` is `asked` (Show answer) or `auto_cap` (check cap reached), whatever the severity;
+  - **`low_grade`**: `answer_reason` is `direct` (the answer was shown without being asked for: a word-choice step, or a
+    sentence beyond the cap of 3 hinted steps) **and the sentence is low-graded** (§18.1a). Owner, 2026-12-04: it "should fire when
+    a user gets a low grade on a sentence too";
+- not `grader_failed` or `budget` (a system fault, not the learner's result); not heading `no_issue` or `disputed` (no drill after
+  "Mine is fine" or an accepted alternative wording); not `unsure` steps, whatever the penalty;
+- a sentence the learner repaired themselves (outcome `self_repaired` / `repaired_alternative`) gets no drill, low-graded or not:
+  no answer was shown, and they have just produced the sentence;
 - there is **no cap** on drills: every qualifying reveal returns a drill, on all three entry points (repair pass,
   daily-session `dt_repair` block, the Dual Translation page's review). The pass is bounded only by `DT_REPAIR_MAX_TARGETS` (3
   hinted steps) and a daily batch by `DT_REPAIR_DAILY_ITEMS` (6).
 
+### 18.1a What "low grade on a sentence" means
+There is no per-sentence band: the bands (1–4) are per passage. The sentence's grade is its **penalty**, from the errors the
+grader reported in it, using the rubric's existing severity weights (`severity_weights`, `minor` 1 / `major` 5 / `critical` 25;
+[[business-rules/translation-error-taxonomy]]):
+
+`penalty = Σ weight(severity)` over the sentence's errors with `confidence ≥ DT_REPAIR_UNSURE_CONFIDENCE_MAX` (0.45).
+
+A sentence is **low-graded** when `penalty ≥ DT_REPAIR_DRILL_LOW_PENALTY` (**5**). That is: any one `major` or `critical` error
+(the reader stumbles or the meaning breaks), or five `minor` slips together. One or two minor slips do not qualify. The errors
+are the same rows `_mistake_marks` already reads for the sentence (§17), so no new query or column is needed; the weights are read
+from the rubric config, not hard-coded. The default is a design default and its share of flagged sentences is **unmeasured**
+(open question on the prose page).
+
 ```json
 "drill": {
+  "trigger": "asked",                    // "asked" | "auto_cap" | "low_grade"
   "copies": 5,                          // DT_REPAIR_DRILL_COPIES
   "copy_text": "It's a great way to learn by doing.",   // = answer_sentence (already on the device after the reveal)
   "copy_marks": [[7, 12]],              // = answer_marks, the changed phrase (bold in every copy)
@@ -1845,7 +1865,7 @@ results are summarised in the one `drill_finished` event (§18.5).
 `POST /repair/items/<item_id>/drill/finish`, body
 `{"surface", "client_check_id" (uuid, idempotency key), "ended": "completed"|"full_failed"|"full_unchecked"|"abandoned", "copies_done", "copy_misses", "rounds": [{"round", "gaps", "misses", "shown", "repeated"}], "full": {"mode", "checks", "result"}, "active_ms"}`.
 Writes **one** `dt_repair_event` row: `kind = 'drill_finished'`, `hint_level = 4`, `result` = the full-phase result when it is one of
-the table's four values, else NULL, `text` = the last full-phase text (≤ 400), `result_detail` = `{"ended", "copies_done", "copy_misses", "rounds", "full", "active_ms"}`.
+the table's four values, else NULL, `text` = the last full-phase text (≤ 400), `result_detail` = `{"trigger", "ended", "copies_done", "copy_misses", "rounds", "full", "active_ms"}`.
 Idempotent on `(item_id, client_check_id)` (`uq_dt_repair_event_check`). Never changes `outcome`, `queue_status`, `due_on`,
 `failed_sittings` or any score (ADR-079 decision 5). `abandoned` is sent best-effort when the sheet is closed mid-drill
 (`fetch` with `keepalive`); a lost send leaves the item as the reveal left it. Study time: the existing credits
@@ -1855,6 +1875,7 @@ Idempotent on `(item_id, client_check_id)` (`uq_dt_repair_event_check`). Never c
 | Variable | Default | Meaning |
 |---|---|---|
 | `DT_REPAIR_DRILL` | `true` | Master switch; off → `drill: null` everywhere. |
+| `DT_REPAIR_DRILL_LOW_PENALTY` | `5` | Sentence penalty (minor 1 / major 5 / critical 25) at or above which a sentence is low-graded (§18.1a). |
 | `DT_REPAIR_DRILL_COPIES` | `5` | Copies in phase 1, same for every language (owner, 2026-12-04). |
 | `DT_REPAIR_DRILL_GAP_SHARES` | `0.3,0.5,0.7` | Share of the words blanked in rounds 1–3. |
 | `DT_REPAIR_DRILL_GAP_MISSES` | `2` | Misses on one gap before it is filled in. |
@@ -1881,7 +1902,7 @@ the reveal) besides the `abandoned` drill event. Reduced motion: no shake, no au
   for a normal sentence; Chinese uses jieba and falls back to characters; Japanese is per character; an empty `answer_marks` forces
   nothing.
 - **Service:** the eligibility matrix (`asked` and `auto_cap` yes; `grader_failed`, `budget`, `direct`, disputed, no-issue, unsure no;
-  flag off no; all three entry points yes, no cap); `drill/check`: unchanged and Tier 0 make no model call, two model checks at
+  flag off no; `direct` step: yes when low-graded (one major; five minors) and no for one minor; low-confidence errors do not add to the penalty; self-repaired low-graded sentence no; all three entry points yes, no cap); `drill/check`: unchanged and Tier 0 make no model call, two model checks at
   most, budget exhausted ends the drill; `drill/finish` writes exactly one row and is idempotent; outcome, `due_on`,
   `failed_sittings` and scores are identical with and without a drill; no response before the reveal contains `drill`.
 - **Client (vitest):** a counted copy auto-advances and clears the box; a near miss does not count; paste, drop and

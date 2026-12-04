@@ -17,9 +17,13 @@ write it out five times, then test you on parts and then full."* and, after the 
 blank out random parts of the sentence for you to fill in."*
 
 ## Decision
-1. **When.** After "Show answer" (`answer_reason = asked`) or the check-cap automatic reveal (`auto_cap`), in the repair pass
-   and in daily practice, the learner must complete a **lock-in drill** before Next. Not forced after `grader_failed`,
-   `budget`, `direct`, "Mine is fine" or "No issue found" (a system fault or a decision that was not the learner's).
+1. **When.** The learner must complete a **lock-in drill** before Next, in the repair pass and in daily practice, when the answer
+   is shown and either (a) they tapped "Show answer" (`asked`) or the checks ran out (`auto_cap`), any severity; or (b)
+   the answer was shown without being asked for (`direct`) and the sentence is **low-graded**: its penalty, the sum of the
+   rubric's severity weights (minor 1, major 5, critical 25) over its confident errors, is at least **5** (one major or critical
+   error, or five minors). Owner, 2026-12-04: "it should fire when a user gets a low grade on a sentence too". Not forced after
+   `grader_failed`, `budget`, "Mine is fine", "No issue found", for `unsure` steps, or when the learner repaired the sentence
+   themselves.
 2. **Phase 1 — copy ×5.** The answer sentence is typed five times, in every language, with the sentence in view and the
    changed phrase marked. Only exact copies count (Tier 0 normalisation); paste and drop are blocked; an exact copy advances
    by itself.
@@ -44,6 +48,9 @@ blank out random parts of the sentence for you to fill in."*
    an additive migration widening the `kind` CHECK (written, not applied, until the owner says).
 
 ## Consequences
+- A bad passage can mean several drills at once: up to 3 hinted steps plus every low-graded sentence shown directly. Nothing
+  limits it (decision 7).
+- The threshold (penalty 5) is a design default; the share of flagged sentences it catches has not been measured.
 - The learner produces the answer from copy, then from partial cues, then from meaning, in the same minute it was shown.
 - A drill is about 9 inputs per sentence (5 copies, 3 gap rounds, 1 full): up to 27 in a pass, up to 54 in a full daily block of 6 (nothing limits it). Chinese and Japanese typing through an IME is slower; the owner chose five copies for every language anyway.
 - The answer is already on the device after the reveal, so the leak checks ([[features/dt-guided-self-repair.tech]] §13) are
