@@ -6,6 +6,7 @@
 import { getPlayer, preloadPlayers, prefetchItem } from './player_registry.js';
 import { createSaveQueue } from './save_queue.js';
 import { T, escapeHtml, applyI18n, toastSaveFailed } from './dom.js';
+import { leftText, roundText, doneFraction } from './progress.js';
 import {
   hasTail,
   tailCounts,
@@ -280,6 +281,15 @@ function applyModeLabels() {
   if (header) {
     header.setAttribute('data-i18n', 'session.header_practice');
     header.textContent = T('session.header_practice', null, 'Practice');
+  }
+
+  const strip = $('sessionProgress');
+  if (strip) {
+    strip.setAttribute('data-i18n-aria', 'session.practice_progress_label');
+    strip.setAttribute(
+      'aria-label',
+      T('session.practice_progress_label', null, 'Practice progress')
+    );
   }
 
   const title = $('sessionStartTitle');
@@ -596,6 +606,15 @@ function makeFrame(item, stage) {
   const live = () => session.running && session.queue[session.index] === item;
   return {
     stage,
+    // Practice mode shows "exercises left" in the strip, so the player's own
+    // header then carries only the accuracy.
+    progressInStrip: session.practiceOnly,
+    // The player's snapshot of what is left ({ left, words, total, atLeast }).
+    setProgress(p) {
+      if (!live()) return;
+      item.progress = p;
+      updateProgressHeader();
+    },
     setHeader(opts) {
       const sh = shell();
       if (sh && live()) sh.setTaskHeader(opts || {});
@@ -693,6 +712,7 @@ function runCurrent() {
   }
 
   const item = session.queue[session.index];
+  item.progress = null; // a resumed item reports afresh
   enterRun();
   $('sessionProgress').classList.remove('d-none');
   updateProgressHeader();
@@ -820,11 +840,50 @@ function onItemSkip(item) {
   advance();
 }
 
+// "Round 2 of 3" among the practice rounds of a practice-mode run; null when
+// the item is not a round or there is only one.
+function roundOf(item) {
+  if (!session.practiceOnly || !item || item.kind !== 'practice') return null;
+  const rounds = session.queue.filter((q) => q.kind === 'practice');
+  return rounds.length > 1 ? { i: rounds.indexOf(item) + 1, n: rounds.length } : null;
+}
+
+// The strip. Practice mode, once the round on screen has reported what is
+// left: "7 exercises left", the round dots (a bar when there is one item) and
+// "Round 1 of 3". Everything else keeps "Practice" / "Daily Session", the dots
+// and done/total.
 function updateProgressHeader() {
   const total = session.queue.length;
   const done = session.queue.filter((q) => q.is_completed).length;
-  $('sessionProgressCount').textContent = `${done}/${total}`;
-  $('sessionProgressFill').style.width = total ? `${(done / total) * 100}%` : '0%';
+  const cur = session.queue[session.index];
+  const p = session.practiceOnly && cur && cur.progress ? cur.progress : null;
+  const round = roundOf(cur);
+  const practiceItem =
+    session.practiceOnly && cur && (cur.kind === 'practice' || cur.kind === 'speed_round');
+
+  const left = $('sessionProgressLeft');
+  if (left) {
+    left.classList.toggle('d-none', !p);
+    left.classList.toggle('is-done', !!p && p.left <= 0);
+    left.textContent = p ? leftText(p) : '';
+  }
+  const headerLabel = $('sessionHeaderLabel');
+  if (headerLabel) headerLabel.classList.toggle('d-none', !!p);
+  const asBar = !!p && total === 1;
+  const bar = $('sessionProgressBar');
+  if (bar) bar.classList.toggle('d-none', !asBar);
+  $('sessionDots').classList.toggle('d-none', asBar);
+
+  $('sessionProgressCount').textContent = round
+    ? roundText(round.i, round.n)
+    : practiceItem
+      ? ''
+      : `${done}/${total}`;
+  $('sessionProgressFill').style.width = p
+    ? `${doneFraction(p) * 100}%`
+    : total
+      ? `${(done / total) * 100}%`
+      : '0%';
   $('sessionDots').innerHTML = session.queue
     .map((q, i) => {
       let cls = '';

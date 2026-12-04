@@ -5,6 +5,7 @@
 // to the session. Styles live in static/css/redesign/session.css (.ex-screen).
 
 import { T } from '../dom.js';
+import { shortLeftText } from '../progress.js';
 
 /**
  * The player's screen: a scrolling stage (progress row + #exerciseCard) and a
@@ -38,8 +39,8 @@ export function sessionHeadHtml(icon, headingKey, heading) {
 
 /**
  * Mark the screen as running inside the session frame: the runner's header
- * then carries the title and the "3 / 12 · 80%" count, so the in-stage title
- * and numbers are hidden (the bar stays). No-op without a frame.
+ * then carries the title and the progress text, so the in-stage title and
+ * numbers are hidden (the bar stays). No-op without a frame.
  */
 export function useFrame(container, ctx) {
   const frame = ctx && ctx.frame;
@@ -78,10 +79,16 @@ export function renderProgress(container, done, total, correct, answered) {
   q('scoreText').textContent = `${accuracyPct(correct, answered)}%`;
 }
 
-/** The header's right-hand count: "3 / 12 · 80%" (no accuracy before an answer). */
-export function progressEndText(done, total, correct, answered) {
-  const pos = `${Math.min(done + 1, total)} / ${total}`;
-  return answered ? `${pos} · ${accuracyPct(correct, answered)}%` : pos;
+/**
+ * The header's right-hand text. Where the session strip already says how many
+ * exercises are left (practice mode, `inStrip`) the header carries only the
+ * running accuracy; elsewhere it is "7 left · 80%". Nothing before an answer
+ * has accuracy to show, and nothing is "left" once the round is done.
+ */
+export function progressEndText(left, correct, answered, inStrip) {
+  const acc = answered ? `${accuracyPct(correct, answered)}%` : '';
+  const rest = inStrip || left <= 0 ? '' : shortLeftText(left);
+  return [rest, acc].filter(Boolean).join(' · ');
 }
 
 /** Fill the renderer's #exerciseFeedback and reveal its Next button. */

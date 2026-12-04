@@ -187,7 +187,8 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
   `LinguaShell.setTaskHeader(headerFor(item))` (title = item type, subtitle = test title, glyph =
   seal); on the start card and summary it calls `setTaskMode(false)` (tab page).
 - Layout: `body.ld-task` > `header#ldTaskbar` + `main.ld-main--task` > `#sessionProgress.ld-strip`
-  (dots `#sessionDots`, count `#sessionProgressCount`; the old fill bar is kept but `hidden`) +
+  (label `#sessionHeaderLabel`, exercises-left text `#sessionProgressLeft`, dots `#sessionDots`, single-item bar
+  `#sessionProgressBar`/`#sessionProgressFill`, count `#sessionProgressCount`) +
   `#sessionSaveStatus` + `#sessionStage.session-stage` (flex column filling the remaining height;
   `overflow-y: auto` only as a fallback). The old `.session-stage { min-height: 50vh }` is gone.
 - `mount(container, ctx)` additionally receives optional `ctx.frame = { setHeader, onBack, stage }`;
@@ -198,9 +199,26 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
   `/session?mode=practice` (`session.practiceOnly`).
 - No runner-level Skip button; a player that allows skipping renders its own control and calls
   `ctx.onSkip()`.
+- **Progress reporting ("exercises left", 2026-12-04).** `ctx.frame` also has `progressInStrip` (true in
+  practice mode) and `setProgress({ left, words, total, atLeast })`; the controller stores it on
+  `item.progress` (cleared when the item starts; ignored from an item no longer on stage) and
+  `updateProgressHeader()` renders it — practice mode only: `#sessionProgressLeft` replaces the
+  label, dots stay (a bar when the queue has one item), the count reads "Round i of n" over the
+  `kind==='practice'` items (blank for one round or a speed round), otherwise done/total as before.
+  Snapshot maths and wording live in `static/js/session/progress.js` (`pendingProgress`: rest of
+  the list + `retryQueue`, ladder markers uncounted; `atLeast` marks the new-word drill's lower
+  bound from `createDrill().exercisesLeft()`). Players: `practice.js` (right answer updates at once,
+  a miss after the attempt POST says whether it requeues), `speed_round.js`, `intro_drill.js` via
+  `opts.setProgress`. Header right side = `progressEndText(left, correct, answered, inStrip)`:
+  accuracy only when the strip carries the count, else "N left · accuracy". i18n keys
+  `session.progress_left[_one]`, `session.progress_left_min[_one]`, `session.progress_done`,
+  `session.progress_short`, `session.round_of`, `session.words_left[_one]`,
+  `session.practice_progress_label`; `intro.progress` is now "New words — {n} left". Tests:
+  `tests/unit/session-practice-progress.test.js`, `session-practice-strip.test.js`. See
+  [[tasklist/practice-progress-clarity.tasks]].
 
 ### Accessibility (TASK-709)
-- `#sessionProgress`: `aria-live="polite"`, `data-i18n-aria="session.progress_label"`.
+- `#sessionProgress`: `aria-live="polite"`, `data-i18n-aria="session.progress_label"` (practice mode repoints it to `session.practice_progress_label`).
 - `#sessionDots`: `role="list"`; each dot `role="listitem"` with
   `aria-label = T('session.dot_label', {type, state})`, built from `itemTypeLabel()`
   and `dotStateLabel()`.

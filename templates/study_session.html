@@ -112,9 +112,11 @@
 <div id="sessionProgress" class="ld-strip session-strip d-none" role="group" aria-live="polite"
      aria-label="Session progress" data-i18n-aria="session.progress_label">
     <span class="session-strip__label" id="sessionHeaderLabel" data-i18n="session.header">Daily Session</span>
+    <!-- Practice mode: what is left in the round on screen (set by controller.js) -->
+    <span class="session-strip__left ld-num d-none" id="sessionProgressLeft"></span>
     <div class="ld-dots session-dots" id="sessionDots" role="list"></div>
+    <span class="session-strip__bar d-none" id="sessionProgressBar" aria-hidden="true"><i id="sessionProgressFill"></i></span>
     <span class="session-strip__count ld-num" id="sessionProgressCount">0/0</span>
-    <span class="session-strip__bar" hidden><span id="sessionProgressFill"></span></span>
 </div>
 
 <!-- Shown by controller.js while a completed item could not be saved; never blocks the session -->

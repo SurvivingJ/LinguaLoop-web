@@ -18,6 +18,7 @@
 import { extraRequestUrl } from '../tail.js';
 import { runIntroDrill, INTRO_STYLES } from './intro_drill.js';
 import { T, escapeHtml, nowMs, toastSaveFailed } from '../dom.js';
+import { pendingProgress, wordsLeftText } from '../progress.js';
 import {
   exerciseScreenHtml,
   useFrame,
@@ -178,6 +179,10 @@ export function mount(container, ctx) {
     correctCount: 0,
     totalAnswered: 0,
     isAnswered: false,
+    // The exercise on screen has been answered, so it no longer counts as left.
+    counted: false,
+    // Exercises left when the round started (the strip's bar), set on first report.
+    initialLeft: null,
     // TASK-701: timestamp (performance.now) of when the current item was
     // rendered, so we can measure render→submit elapsed and credit real
     // practice minutes server-side.
@@ -291,6 +296,17 @@ export function mount(container, ctx) {
             if (headEl) headEl.textContent = t;
             if (frame) frame.setHeader({ subtitle: t });
           },
+          // While the drill runs, "left" is the drill's own remaining right
+          // answers (a lower bound) plus the round's items still to come.
+          setProgress: (d) => {
+            if (!frame) return;
+            const used = new Set(spacers.slice(0, d.usedSpacers));
+            const p = pendingProgress(
+              items.filter((it) => !used.has(it)),
+              { atLeast: true, extra: d }
+            );
+            reportProgress(p, false); // the drill keeps its own subtitle
+          },
           spacers,
           onSpacer: (ex, ok, response, ms) => {
             state.totalAnswered++;
@@ -341,6 +357,7 @@ export function mount(container, ctx) {
 
   function renderExercise() {
     state.isAnswered = false;
+    state.counted = false;
     updateProgress();
     // The previous item's feedback / Next (or an error card's leftovers) go.
     clearDock();
@@ -483,6 +500,10 @@ export function mount(container, ctx) {
     if (!ex) return;
     state.totalAnswered++;
     if (ok) state.correctCount++;
+    // A right answer takes one off at once. A miss waits for the server's word
+    // on whether it comes back, so the number never ticks down and then up.
+    state.counted = true;
+    if (ok) updateProgress();
 
     // Measure once, before the retry loop, so a retry doesn't inflate the
     // elapsed time. 0 when the timer never started — the server credits the
@@ -504,6 +525,7 @@ export function mount(container, ctx) {
     } else if (data.requeue && !ok && !ex.battery) {
       state.retryQueue.push({ ...ex, _retry: true });
     }
+    if (!ok) updateProgress();
     // Battery items are first-try only; the last one submits the battery.
     if (ex.battery) {
       ex.battery.results.push({ exercise_id: ex.exercise_id, is_correct: !!ok });
@@ -620,6 +642,27 @@ export function mount(container, ctx) {
     renderExercise();
   }
 
+  // Exercises still to answer: the rest of the list plus queued retries. The
+  // one on screen stops counting once it is answered.
+  function pendingExercises() {
+    const from = state.currentIndex + (state.counted ? 1 : 0);
+    return state.exercises.slice(from).concat(state.retryQueue);
+  }
+
+  // Hand a progress snapshot to the session strip and, unless `header` is
+  // false, to the header's subtitle (words left) and right-hand text.
+  function reportProgress(p, header = true) {
+    if (state.initialLeft === null) state.initialLeft = p.left;
+    p.total = state.initialLeft;
+    frame.setProgress(p);
+    if (!header) return;
+    const words = p.left > 0 && p.words > 0 ? wordsLeftText(p.words) : '';
+    frame.setHeader({
+      subtitle: [baseSubtitle, words].filter(Boolean).join(' · '),
+      end: progressEndText(p.left, state.correctCount, state.totalAnswered, frame.progressInStrip),
+    });
+  }
+
   function updateProgress() {
     renderProgress(
       container,
@@ -629,20 +672,16 @@ export function mount(container, ctx) {
       state.totalAnswered
     );
     if (frame && state.exercises.length && state.currentIndex < state.exercises.length) {
-      frame.setHeader({
-        end: progressEndText(
-          state.currentIndex,
-          state.exercises.length,
-          state.correctCount,
-          state.totalAnswered
-        ),
-      });
+      reportProgress(pendingProgress(pendingExercises()));
     }
   }
 
   function showComplete() {
     q('progressArea').style.display = 'none';
-    if (frame) frame.setHeader({ end: '' });
+    if (frame) {
+      frame.setProgress({ left: 0, words: 0, total: state.initialLeft || 0, atLeast: false });
+      frame.setHeader({ subtitle: baseSubtitle, end: '' });
+    }
     const acc = accuracyPct(state.correctCount, state.totalAnswered);
     toTop();
     q('exerciseCard').innerHTML = `
