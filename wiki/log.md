@@ -7563,3 +7563,6 @@ Owner idea: "Dual translation, if you ask to show the answer it should force you
 ## [2026-12-04] update | DT lock-in drill: the cap is removed
 Owner: the drill "should apply whenever a user clicks the I don't know button in dual translation - whether it's part of the session or just DT". My earlier reading of "just do 5" as a cap of 5 per day was wrong: the cap was a guess about effort, not a request. Removed from [[decisions/ADR-079-dt-show-answer-lock-in-drill]] (decision 7 now "No cap"), [[features/dt-guided-self-repair]] (open question and sentence removed), [[features/dt-guided-self-repair.tech]] §18.1, the config table (`DT_REPAIR_DRILL_DAILY_CAP` gone), §18.9, §18.10, and the index line. Still open: which button is "I don't know" (there is none in Dual Translation today; the nearest are "Show answer" in the repair sheet and "Skip this passage" before submitting). No code.
 
+
+## [2026-12-04] update | DT lock-in drill: trigger confirmed
+Owner: the trigger is "Show answer" only (no new "I don't know" button on the translation screen, no change to "Skip this passage"). The ADR and specification already said this; no page changed. Still included, flagged to the owner: the automatic reveal after the checks run out (`auto_cap`).
