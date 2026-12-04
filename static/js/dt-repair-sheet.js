@@ -273,9 +273,9 @@
     let w = 0;
     Array.from(text).forEach((c) => {
       const n = c.codePointAt(0);
-      w += n >= 0x2e80 && n <= 0xffef ? 1 : 0.62;
+      w += n >= 0x2e80 && n <= 0xffef ? 1 : 0.6;
     });
-    return Math.max(2.6, w + 1.4);
+    return Math.max(2.2, w + 0.8);
   }
 
   // The drill object from an answer response, checked and trimmed to what the sheet uses.
@@ -1638,9 +1638,22 @@
     function fitGaps() {
       const w = $('#dtr-dwrap');
       if (!w) return;
-      w.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3', 'dtr-pc', 'dtr-tt', 'dtr-np');
+      w.classList.remove(
+        'dtr-f1',
+        'dtr-f2',
+        'dtr-f3',
+        'dtr-f4',
+        'dtr-pc',
+        'dtr-tt',
+        'dtr-np',
+        'dtr-cp'
+      );
       w.style.removeProperty('--dtr-cl');
-      const over = () => stageEl.scrollHeight > stageEl.clientHeight + 1;
+      const card = $('#dtr-dsent');
+      // too tall for the stage, or running under the buttons by even a pixel
+      const over = () =>
+        stageEl.scrollHeight > stageEl.clientHeight + 1 ||
+        (!!card && card.getBoundingClientRect().bottom > actEl.getBoundingClientRect().top + 0.5);
       for (const c of ['dtr-f1', 'dtr-f2', 'dtr-f3']) {
         if (!over()) break;
         w.classList.add(c);
@@ -1652,6 +1665,8 @@
       }
       if (over()) w.classList.add('dtr-tt');
       if (over()) w.classList.add('dtr-np'); // the prompt steps aside, as in the edit flow
+      if (over()) w.classList.add('dtr-cp'); // tighter lines and gaps
+      if (over()) w.classList.add('dtr-f4'); // and, last of all, smaller type
     }
 
     function paintFull() {
@@ -1671,12 +1686,18 @@
       }
       m.innerHTML = (html == null ? esc(v) : html) + '​';
       f.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3');
+      const pr = $('#dtr-dprompt');
+      if (pr) pr.classList.remove('dtr-p1', 'dtr-pn');
+      const tooLong = () => m.scrollHeight > m.clientHeight + 1;
       for (const c of ['dtr-f1', 'dtr-f2', 'dtr-f3']) {
-        if (m.scrollHeight <= m.clientHeight + 1) break;
+        if (!tooLong()) break;
         f.classList.add(c);
       }
+      // a long translation on a short screen: the sentence to translate gives way, one line and
+      // then not at all, before the box has to scroll inside itself
+      if (pr && tooLong()) pr.classList.add('dtr-p1');
+      if (pr && tooLong()) pr.classList.add('dtr-pn');
       m.scrollTop = ta.scrollTop;
-      const pr = $('#dtr-dprompt');
       if (pr) {
         const sp = pr.firstElementChild;
         const more = sp.scrollHeight > sp.clientHeight + 1;
@@ -1949,6 +1970,7 @@
     function fullMessage(dr, key, fb, say) {
       dr.full.msg = key;
       drillSlot(slotMsg(key, fb));
+      paintFull(); // the message takes room: the box is sized again
       shakeEl($('#dtr-dfield'));
       if (say) live(tr(key, null, fb));
       const ta = $('#dtr-dfull');

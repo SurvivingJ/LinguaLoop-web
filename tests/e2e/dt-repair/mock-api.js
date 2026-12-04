@@ -414,7 +414,7 @@
         const hit = units.findIndex((u) => marks.some((m) => u[0] < m[1] && m[0] < u[1]));
         if (hit >= 0) pick.push(hit);
         for (let t = 0; pick.length < k && t < n * 3; t++) {
-          const at = (r * 5 + t * 7 + attempt * 3 + 1) % n;
+          const at = (r * 5 + t * 7 + attempt * 3 + 4) % n;
           if (!pick.includes(at)) pick.push(at);
         }
         pick.sort((a, b) => a - b);
@@ -687,7 +687,7 @@
                   auto_reveal: true,
                   answer: answerFor(st, 'compare'),
                 });
-                if (opt.drill) mock.lastDrill = res.drill = drillFor(st);
+                mock.lastDrill = res.drill = drillFor(st); // only an automatic reveal carries it
               } else {
                 res = Object.assign(base, {
                   result: 'still_flagged',
@@ -715,7 +715,8 @@
             answer: answerFor(st, st.outcome === 'repaired_alternative' ? 'no_issue' : 'compare'),
             back_later: backLater(st),
           };
-          if (opt.drill) mock.lastDrill = out.drill = drillFor(st);
+          // the real server always sends the key on a reveal: the object, or null
+          mock.lastDrill = out.drill = drillFor(st);
           return ok(out);
         }
         if (action === 'dispute') {

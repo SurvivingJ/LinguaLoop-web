@@ -6,7 +6,9 @@
    Run (no server needed):
      NODE_PATH=/opt/node-tools/node_modules node tests/e2e/dt-repair/noscroll.cjs [--quick]
    Prints "N checks, M failures" and exits non-zero on any failure.
-   --quick: 390x844 + 375x340 light only (smoke). */
+   --quick: 390x844 + 375x340 light only (smoke).
+   Also walks the lock-in drill (copy, gaps, full, end, abandoned close) on 60-character Japanese and
+   40-word English answer sentences (tech §18). */
 const path = require('path');
 const fs = require('fs');
 // Prefer the Playwright on NODE_PATH (the preinstalled one that matches the preinstalled Chromium)
@@ -123,6 +125,83 @@ async function assertStep(page, tag, expectFocus, ui) {
           if (sheet.querySelector('#dtr-cmp-ans, .dtr-why, #dtr-ta')) out.push('mistake step: the answer, the explanation or the box is on screen');
           if (!sheet.querySelector('#dtr-translate')) out.push('mistake step: no Next button');
         }
+        const dstage = sheet.querySelector('#dtr-stage');
+        if (view === 'drill_copy' || view === 'drill_gaps' || view === 'drill_full') {
+          // the lock-in drill (tech §18): what each phase must show, and what it must not
+          const phase = sheet.dataset.drill;
+          const ref = st && st.x.ref;
+          const text = dstage.textContent;
+          const fontOk = (el, px) => parseFloat(getComputedStyle(el).fontSize) >= px - 0.01;
+          const plain = (el) => el.getAttribute('autocomplete') === 'off' && el.getAttribute('autocorrect') === 'off' && el.getAttribute('autocapitalize') === 'off' && el.getAttribute('spellcheck') === 'false';
+          if (phase === 'copy') {
+            const sent = sheet.querySelector('#dtr-dsent');
+            const ta = sheet.querySelector('#dtr-dbox');
+            const cnt = sheet.querySelector('#dtr-dcount');
+            if (!sent || !vis(sent)) out.push('copy: the sentence to copy is not shown');
+            else {
+              const sp = sent.querySelector('.dtr-sent');
+              if (ref && sp.textContent !== ref) out.push('copy: the sentence shown is not the answer');
+              if (sp.scrollHeight > sp.clientHeight + 1 && !sent.classList.contains('dtr-more')) out.push('copy: sentence cut off with no way to read it');
+              const b = sent.querySelector('b');
+              if (!b || !vis(b)) out.push('copy: the changed phrase is not marked');
+              else if (!getComputedStyle(b).textDecorationLine.includes('underline') || getComputedStyle(b).fontWeight < 600) out.push('copy: the changed phrase relies on colour alone (needs bold + underline)');
+            }
+            if (!cnt || !vis(cnt) || !/\d/.test(cnt.textContent)) out.push('copy: no "Copy i of n" counter');
+            if (sheet.querySelectorAll('#dtr-pips i').length < 1) out.push('copy: no progress dots');
+            if (!ta || !vis(ta)) out.push('copy: the box is not shown');
+            else {
+              if (!plain(ta)) out.push('copy: the box lets a phone keyboard correct the text');
+              if (!fontOk(ta, 15)) out.push('copy: box type below 15px');
+              const m = sheet.querySelector('#dtr-dmirror');
+              if (m && m.scrollHeight > m.clientHeight + 1) out.push('copy: the typed text does not fit the box');
+              if (ta.scrollHeight > ta.clientHeight + 1) out.push('copy: the box scrolls inside itself');
+            }
+            if (sheet.querySelector('.dtr-act .dtr-btn')) out.push('copy: a button is on screen (there should be none)');
+          }
+          if (phase === 'gaps') {
+            const inputs = [...sheet.querySelectorAll('.dtr-gin')];
+            if (!inputs.length) out.push('gaps: no gap inputs');
+            inputs.forEach((i, k) => {
+              if (!vis(i)) out.push(`gaps: gap ${k + 1} not visible`);
+              if (!/\d+/.test(i.getAttribute('aria-label') || '')) out.push(`gaps: gap ${k + 1} has no label`);
+              if (!plain(i)) out.push('gaps: a gap lets a phone keyboard correct the text');
+              if (!fontOk(i, 16)) out.push('gaps: gap type below 16px (iOS zoom)');
+              if (i.scrollWidth > i.clientWidth + 1) out.push(`gaps: gap ${k + 1} text does not fit its box`);
+              if (i.classList.contains('dtr-shown') && !(getComputedStyle(i).fontWeight >= 600 && vis(sheet.querySelector('#dtr-g' + k + 'm')))) out.push('gaps: a shown gap is not bold + labelled');
+              if (i.classList.contains('dtr-miss') && getComputedStyle(i).borderBottomStyle !== 'dotted') out.push('gaps: a miss relies on colour alone (needs the dotted underline)');
+            });
+            if (ref && text.includes(ref)) out.push('gaps: the whole answer is on screen');
+            if (sheet.querySelector('#dtr-stage textarea')) out.push('gaps: a text area is on screen');
+          }
+          if (phase === 'full') {
+            if (ref && text.includes(ref)) out.push('full: the answer is on screen before the drill ends');
+            const ta = sheet.querySelector('#dtr-dfull');
+            const lab = sheet.querySelector('label[for="dtr-dfull"]');
+            if (!ta || !vis(ta)) out.push('full: the box is not shown');
+            else {
+              if (!lab || !lab.textContent.trim()) out.push('full: the box has no real label');
+              if (!fontOk(ta, 15)) out.push('full: box type below 15px');
+              if (ta.value === '' && ta.getBoundingClientRect().bottom > box.top + (box.bottom - box.top) * 0.7 && !sheet.classList.contains('dtr-kb')) out.push('full: the box is not in the upper part of the screen');
+              const m = sheet.querySelector('#dtr-dmirror');
+              const pr = sheet.querySelector('#dtr-dprompt');
+              // the box may scroll inside itself only when type is at its smallest step and the
+              // sentence to translate has already given way (the existing fix field's last resort)
+              const spent = sheet.querySelector('#dtr-dfield').classList.contains('dtr-f3') && (!pr || !vis(pr));
+              if (m && m.scrollHeight > m.clientHeight + 1 && !spent) out.push('full: the typed text does not fit the box');
+            }
+            if (sheet.querySelector('#dtr-dprompt') && (!vis(sheet.querySelector('#dtr-dprompt')) && !sheet.classList.contains('dtr-kb'))) out.push('full: the sentence to translate is not shown');
+          }
+          if (phase === 'end') {
+            if (!sheet.querySelector('#dtr-next')) out.push('end: no Next / Finish button');
+            const ans = sheet.querySelector('#dtr-cmp-ans');
+            if (ans) {
+              if (!vis(ans)) out.push('end: the answer block is not visible');
+              const bb = ans.querySelector('b');
+              if (ref && ans.querySelector('.dtr-sent').textContent.trim() !== ref) out.push('end: the answer shown is not the reference sentence');
+              if (bb && !getComputedStyle(bb).textDecorationLine.includes('underline')) out.push('end: marking relies on colour alone (b)');
+            }
+          }
+        }
         const stage = sheet.querySelector('#dtr-stage');
         const act = sheet.querySelector('#dtr-act').getBoundingClientRect();
         const stb = stage.getBoundingClientRect();
@@ -156,6 +235,12 @@ async function assertStep(page, tag, expectFocus, ui) {
         if (expectFocus === 'ta' && !(a && a.id === 'dtr-ta')) out.push(`focus should be on the field, is on ${a && (a.id || a.tagName)}`);
         if (expectFocus === 'field') {
           const want = matchMedia('(pointer: fine)').matches ? 'dtr-ta' : 'dtr-lab';
+          if (!(a && a.id === want)) out.push(`focus should be on #${want}, is on ${a && (a.id || a.tagName)}`);
+        }
+        if (expectFocus === 'dbox' && !(a && a.id === 'dtr-dbox')) out.push(`focus should be on the copy box, is on ${a && (a.id || a.tagName)}`);
+        if (expectFocus === 'gap' && !(a && a.classList.contains('dtr-gin'))) out.push(`focus should be on a gap, is on ${a && (a.id || a.tagName)}`);
+        if (expectFocus === 'dfield') {
+          const want = matchMedia('(pointer: fine)').matches ? 'dtr-dfull' : 'dtr-lab';
           if (!(a && a.id === want)) out.push(`focus should be on #${want}, is on ${a && (a.id || a.tagName)}`);
         }
         if (expectFocus && !sheet.contains(a)) out.push('focus escaped the sheet');
@@ -224,6 +309,22 @@ async function run(browser, vp, scheme, fn, { ui = 'en', shots = null, reduced =
     slotHas: (re) => page.waitForFunction((r) => new RegExp(r).test((document.querySelector('#dtr-slot') || {}).textContent || ''), re.source),
     closed: () => page.waitForSelector('#dtr-sheet', { state: 'detached' }),
     fail: (action, ...kinds) => page.evaluate(([a, k]) => window.H.mock.fail(a, ...k), [action, kinds]),
+    // the lock-in drill: type into a drill box the way a keyboard does (an input event, no paste)
+    put: (sel, text) =>
+      page.evaluate(([q, t]) => {
+        const el = document.querySelector(q);
+        el.value = t;
+        el.dispatchEvent(new InputEvent('input', { bubbles: true }));
+      }, [sel, text]),
+    enter: (sel) => page.evaluate((q) => document.querySelector(q).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })), sel),
+    drill: () => page.evaluate(() => window.H.mock.lastDrill),
+    gapTexts: (r, retry) =>
+      page.evaluate(([r, retry]) => {
+        const d = window.H.mock.lastDrill;
+        return (retry ? d.rounds[r].retry_gaps : d.rounds[r].gaps).map((sp) => Array.from(d.copy_text).slice(sp[0], sp[1]).join(''));
+      }, [r, !!retry]),
+    dslotHas: () => page.waitForFunction(() => ((document.querySelector('#dtr-dslot') || {}).textContent || '').trim().length > 0),
+    dataset: (k) => page.evaluate((key) => document.querySelector('#dtr-sheet').dataset[key], k),
   };
   await fn(T);
   if (errs.length) failures.push(`${vp.name} ${scheme} ${ui}: page errors ${errs.join(' | ')}`);
@@ -357,6 +458,66 @@ const stress = (lang) => async (T) => {
   if (await T.page.$('.dtr-cmp.dtr-more')) { await T.click('.dtr-cmp.dtr-more'); await T.page.waitForSelector('.dtr-full'); await T.step(`stress-${lang} full-sentence`); await T.page.keyboard.press('Escape'); await T.page.waitForSelector('.dtr-full', { state: 'detached' }); checks++; }
 };
 
+// The lock-in drill (tech §18): Show answer -> Practise it -> copy x5 -> gaps x3 (one round with a gap
+// shown, so it repeats) -> in full -> the end -> Next; every view on the way is measured.
+const drillPath = (scen, { recall = false, close = null } = {}) => async (T) => {
+  await T.goto(scen, `&drill=${recall ? 'recall' : '1'}`); await T.submit(); await T.view('result'); await T.click('#dtr-go'); await T.view('fix');
+  for (let k = 0; k < 8 && (await T.dataset('view')) !== 'reveal'; k++) { await T.click('#dtr-hint'); await T.page.waitForTimeout(40); }
+  await T.view('reveal'); await T.step(`${scen} drill answer`, 'h2');
+  const label = (await T.page.textContent('#dtr-drill')).trim();
+  if (label !== BUNDLES[T.ui]['dt_repair.drill_start']) failures.push(`${T.vp.name} ${T.scheme} ${T.ui}: primary is "${label}", not "Practise it"`); else checks++;
+  await T.click('#dtr-drill'); await T.view('drill_copy'); await T.step(`${scen} copy 1`, 'dbox');
+  const d = await T.drill();
+  await T.put('#dtr-dbox', d.copy_text + '!'); await T.enter('#dtr-dbox'); await T.step(`${scen} copy: full-length wrong copy, marked`, 'dbox');
+  if (!(await T.page.$('#dtr-dmirror .dtr-miss, #dtr-dmirror .dtr-miss-end'))) failures.push(`${T.vp.name} ${T.scheme} ${T.ui}: ${scen} a wrong copy was not marked`); else checks++;
+  if (close === 'copy') {
+    await T.click('#dtr-close'); await T.closed();
+    const fin = await T.page.evaluate(() => window.H.mock.calls.filter((c) => /drill\/finish$/.test(c.url)).map((c) => [c.body.ended, c.keepalive]));
+    if (!(fin.length === 1 && fin[0][0] === 'abandoned' && fin[0][1] === true)) failures.push(`${T.vp.name} close mid-drill: ${JSON.stringify(fin)}`); else checks++;
+    return;
+  }
+  await T.put('#dtr-dbox', d.copy_text); await T.page.waitForTimeout(40); await T.step(`${scen} copy 2`, 'dbox');
+  for (let k = 1; k < d.copies; k++) await T.put('#dtr-dbox', d.copy_text);
+  await T.view('drill_gaps'); await T.step(`${scen} gaps r1`, 'gap');
+  // round 1, first pass: the first gap is missed twice and shown
+  await T.put('#dtr-g0', 'zzz'); await T.enter('#dtr-g0'); await T.step(`${scen} gap miss`);
+  await T.put('#dtr-g0', 'yyy'); await T.enter('#dtr-g0'); await T.step(`${scen} gap shown`);
+  const g0 = await T.gapTexts(0);
+  for (let j = 1; j < g0.length; j++) await T.put(`#dtr-g${j}`, g0[j]);
+  await T.page.waitForSelector('#dtr-dnext'); await T.step(`${scen} round 1 done, once more`);
+  if (close === 'gaps') {
+    await T.page.keyboard.press('Escape'); await T.closed();
+    const fin = await T.page.evaluate(() => window.H.mock.calls.filter((c) => /drill\/finish$/.test(c.url)).map((c) => [c.body.ended, c.keepalive]));
+    if (!(fin.length === 1 && fin[0][0] === 'abandoned' && fin[0][1] === true)) failures.push(`${T.vp.name} escape mid-gaps: ${JSON.stringify(fin)}`); else checks++;
+    return;
+  }
+  await T.click('#dtr-dnext'); await T.step(`${scen} gaps r1 again`, 'gap');
+  for (let r = 0; r < d.rounds.length; r++) {
+    const texts = await T.gapTexts(r, r === 0);
+    for (let j = 0; j < texts.length; j++) await T.put(`#dtr-g${j}`, texts[j]);
+    await T.page.waitForSelector('#dtr-dnext'); await T.step(`${scen} round ${r + 1} done`);
+    await T.click('#dtr-dnext');
+    if (r < d.rounds.length - 1) { await T.page.waitForSelector(`#dtr-sheet[data-view="drill_gaps"]`); await T.step(`${scen} gaps r${r + 2}`, 'gap'); }
+  }
+  await T.view('drill_full'); await T.step(`${scen} full`, 'dfield');
+  if (recall) {
+    await T.put('#dtr-dfull', 'I do not remember it'); await T.click('#dtr-dcheck'); await T.dslotHas(); await T.step(`${scen} recall try 1`);
+    await T.put('#dtr-dfull', 'No idea'); await T.click('#dtr-dcheck');
+  } else {
+    const mine = await T.page.evaluate(() => { const sh = document.querySelector('#dtr-sheet'); const m = window.H.mock; return m.state[m.session.steps[Number(sh.dataset.i)].item_id].x.text; });
+    await T.put('#dtr-dfull', mine + '!'); await T.click('#dtr-dcheck'); await T.settle(); await T.dslotHas();
+    await T.step(`${scen} full still`);
+    await T.put('#dtr-dfull', d.copy_text); await T.click('#dtr-dcheck');
+  }
+  await T.page.waitForSelector('#dtr-sheet[data-drill="end"]'); await T.step(`${scen} drill end`, 'h2');
+  const fin = await T.page.evaluate(() => window.H.mock.calls.filter((c) => /drill\/finish$/.test(c.url)).map((c) => c.body.ended));
+  if (fin.length !== 1) failures.push(`${T.vp.name} ${T.scheme} ${T.ui}: ${scen} drill/finish posted ${fin.length} times`); else checks++;
+  await T.click('#dtr-next');
+  await T.page.waitForFunction(() => ['summary', 'fix'].includes(document.querySelector('#dtr-sheet').dataset.view));
+  const after = await T.dataset('view');
+  await T.step(`${scen} after the drill: ${after}`, after === 'fix' ? 'field' : 'h2');
+};
+
 const closeEarly = (T) => T.goto('en_errors').then(async () => {
   await T.submit(); await T.click('#dtr-go'); await T.view('fix');
   await T.click('#dtr-close'); await T.closed(); await T.step('closed early');
@@ -382,6 +543,12 @@ const closeEarly = (T) => T.goto('en_errors').then(async () => {
       for (const lang of ['en', 'zh']) await run(browser, vp, scheme, daily(lang));
       for (const lang of ['en', 'zh', 'ja']) await run(browser, vp, scheme, stress(lang));
       await run(browser, vp, scheme, closeEarly);
+      // the lock-in drill after Show answer (tech §18): all three phases, the end, the abandoned close
+      for (const scen of ['en_errors', 'zh_errors', 'drill_ja60', 'drill_en40']) await run(browser, vp, scheme, drillPath(scen));
+      await run(browser, vp, scheme, drillPath('en_errors', { recall: true }));
+      await run(browser, vp, scheme, drillPath('drill_ja60', { recall: true }));
+      await run(browser, vp, scheme, drillPath('en_errors', { close: 'copy' }));
+      await run(browser, vp, scheme, drillPath('en_errors', { close: 'gaps' }));
     }
     for (const vp of kb) {
       for (const lang of ['en', 'zh', 'ja']) await run(browser, vp, scheme, stress(lang));
@@ -390,6 +557,8 @@ const closeEarly = (T) => T.goto('en_errors').then(async () => {
       await run(browser, vp, scheme, firstTry('en_errors'));
       await run(browser, vp, scheme, allHints('zh_errors'));
       await run(browser, vp, scheme, mixed());
+      for (const scen of ['en_errors', 'drill_ja60', 'drill_en40']) await run(browser, vp, scheme, drillPath(scen));
+      await run(browser, vp, scheme, drillPath('drill_en40', { recall: true }));
     }
     // the interface in Chinese and Japanese (longer chrome strings)
     for (const ui of ['zh', 'ja']) {
@@ -400,6 +569,8 @@ const closeEarly = (T) => T.goto('en_errors').then(async () => {
         await run(browser, vp, scheme, unsure('en_unsure'), { ui });
         await run(browser, vp, scheme, clean('en_clean'), { ui });
         await run(browser, vp, scheme, daily('en'), { ui });
+        await run(browser, vp, scheme, drillPath('en_errors'), { ui });
+        await run(browser, vp, scheme, drillPath('drill_ja60'), { ui });
       }
     }
   }
