@@ -63,7 +63,11 @@ row, and remember where I got to if I close the tab halfway through.
    [[decisions/ADR-048-mobile-app-shell]]): the tab bar and top bar disappear, a header shows
    a **Back** button, the item's type as title, the test title as subtitle and sometimes a
    counter or clock on the right; under it a slim progress strip shows a row of dots — one
-   per item — and a done/total count. Only the middle of the screen scrolls; each player's
+   per item — and a done/total count. **In Practice mode** (since 2026-12-04) the strip instead says how much is left in the round on
+   screen — "7 exercises left" — with the round dots and "Round 1 of 3" (a plain bar when there is only
+   one round); a missed exercise that will come back keeps the count where it was, the header's
+   subtitle gives "4 words left", and the header's right side shows just the running accuracy. Speed round and
+   the new-word drill ("At least 5 exercises left") report the same way. Only the middle of the screen scrolls; each player's
    Check / Next / Submit sits in a pinned action area at the bottom. **Back** returns to the
    start card, which then offers "Resume session".
 

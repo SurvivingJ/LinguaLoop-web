@@ -17,6 +17,7 @@
 //     ladder — see services/vocabulary_ladder/speed_round.py.
 
 import { T, escapeHtml, nowMs as now, toastSaveFailed } from '../dom.js';
+import { pendingProgress } from '../progress.js';
 import { prefetchJson, takePrefetch } from '../prefetch.js';
 import {
   exerciseScreenHtml,
@@ -64,6 +65,8 @@ export function mount(container, ctx) {
     totalAnswered: 0,
     timedOutCount: 0,
     isAnswered: false,
+    // The item on screen has been answered, so it no longer counts as left.
+    counted: false,
     renderedAt: 0,
     // Handles for the running clock, cleared on every transition so a stale
     // timer can never submit against the *next* item.
@@ -166,6 +169,7 @@ export function mount(container, ctx) {
   function renderExercise() {
     stopClock();
     state.isAnswered = false;
+    state.counted = false;
     updateProgress();
 
     if (state.currentIndex >= state.items.length) {
@@ -247,6 +251,8 @@ export function mount(container, ctx) {
 
     state.totalAnswered++;
     if (ok) state.correctCount++;
+    state.counted = true;
+    updateProgress();
 
     const elapsedMs = state.renderedAt ? Math.max(0, Math.round(now() - state.renderedAt)) : 0;
 
@@ -293,12 +299,17 @@ export function mount(container, ctx) {
       state.totalAnswered
     );
     if (frame && state.currentIndex < state.items.length) {
+      // Every item is served once (no retries), so "left" is the rest of the list.
+      const p = pendingProgress(state.items.slice(state.currentIndex + (state.counted ? 1 : 0)));
+      p.words = 0; // a speed round is timed items, not words to finish
+      p.total = state.items.length;
+      frame.setProgress(p);
       frame.setHeader({
         end: progressEndText(
-          state.currentIndex,
-          state.items.length,
+          p.left,
           state.correctCount,
-          state.totalAnswered
+          state.totalAnswered,
+          frame.progressInStrip
         ),
       });
     }
@@ -310,7 +321,10 @@ export function mount(container, ctx) {
     const timerWrap = q('speedTimer');
     if (timerWrap) timerWrap.style.display = 'none';
 
-    if (frame) frame.setHeader({ end: '' });
+    if (frame) {
+      frame.setProgress({ left: 0, words: 0, total: state.items.length, atLeast: false });
+      frame.setHeader({ end: '' });
+    }
     const acc = accuracyPct(state.correctCount, state.totalAnswered);
     q('exerciseCard').innerHTML = `
             <div class="ex-done">

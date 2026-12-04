@@ -464,8 +464,42 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   flex: none;
 }
 
+/* Practice mode: exercises left, in the label's place. */
+.session-strip__left {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* The round dots keep a visible width on a narrow phone; the count text gives way first. */
+.session-strip .session-dots {
+  min-width: 40px;
+}
+
+.session-strip__left.is-done {
+  color: var(--good);
+}
+
+/* One item in the run: a bar of the round's progress in place of the dots. */
 .session-strip__bar {
-  display: none;
+  flex: 1;
+  min-width: 14px;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.session-strip__bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--brand);
+  transition: width 0.3s var(--ease-standard);
 }
 
 /* ---------- Save-failure banner ---------- */
