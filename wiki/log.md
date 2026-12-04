@@ -7566,3 +7566,6 @@ Owner: the drill "should apply whenever a user clicks the I don't know button in
 
 ## [2026-12-04] update | DT lock-in drill: trigger confirmed
 Owner: the trigger is "Show answer" only (no new "I don't know" button on the translation screen, no change to "Skip this passage"). The ADR and specification already said this; no page changed. Still included, flagged to the owner: the automatic reveal after the checks run out (`auto_cap`).
+
+## [2026-12-04] update | DT lock-in drill: low-grade trigger added
+Owner: "It should fire when a user gets a low grade on a sentence too - decide on a threshold." Decision: a sentence is low-graded when its penalty (sum of the rubric severity weights minor 1 / major 5 / critical 25 over errors with confidence >= 0.45) is at least 5, i.e. one major or critical error or five minors; `DT_REPAIR_DRILL_LOW_PENALTY`. Fires when the answer is shown without being asked for (`direct`); not for sentences the learner fixed themselves. Unmeasured; no code. Pages updated: [[decisions/ADR-079-dt-show-answer-lock-in-drill]], [[features/dt-guided-self-repair]], [[features/dt-guided-self-repair.tech]] (§18.1, new §18.1a), index.
