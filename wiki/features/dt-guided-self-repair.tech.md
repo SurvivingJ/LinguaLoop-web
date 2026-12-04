@@ -1750,7 +1750,7 @@ en / zh / ja UI; new `mistake` assertions), `integrated.cjs` against the real ap
 
 [[decisions/ADR-079-dt-show-answer-lock-in-drill]]. Owner, 2026-12-04: after "Show answer" the learner must write the answer out
 five times, then be tested on parts (random blanks), then in full. Answers to the design questions: five copies in every
-language; passing the drill never changes the schedule; at most 5 forced drills (no cap of 3). Both surfaces (`mode: 'pass'`,
+language; passing the drill never changes the schedule; no cap on how many drills a learner is forced through. Both surfaces (`mode: 'pass'`,
 `mode: 'daily'`) share the sheet, so both get it. Every threshold below is a design default, not a tuned value.
 
 ### 18.1 When it applies (server decision, returned as `drill` on the answer response)
@@ -1759,10 +1759,9 @@ language; passing the drill never changes the schedule; at most 5 forced drills 
 - `DT_REPAIR_DRILL` is on, and the closed item's `answer_reason` is `asked` (Show answer) or `auto_cap` (check cap reached);
 - not `grader_failed`, `budget`, `direct`; not heading `no_issue` or `disputed` (no drill after "Mine is fine" or an accepted
   alternative wording); not `unsure` steps;
-- on the daily surface, fewer than `DT_REPAIR_DRILL_DAILY_CAP` (5) `drill_finished` events for this user on
-  `surface = 'daily_practice'` today (`plan_today_iso`). The server has no identity for a "block", so the cap is per learner-local
-  day on the daily surface, not per block (open question on the prose page). The repair pass has no cap beyond
-  `DT_REPAIR_MAX_TARGETS` (3 hinted steps).
+- there is **no cap** on drills: every qualifying reveal returns a drill, on all three entry points (repair pass,
+  daily-session `dt_repair` block, the Dual Translation page's review). The pass is bounded only by `DT_REPAIR_MAX_TARGETS` (3
+  hinted steps) and a daily batch by `DT_REPAIR_DAILY_ITEMS` (6).
 
 ```json
 "drill": {
@@ -1860,7 +1859,6 @@ Idempotent on `(item_id, client_check_id)` (`uq_dt_repair_event_check`). Never c
 | `DT_REPAIR_DRILL_GAP_SHARES` | `0.3,0.5,0.7` | Share of the words blanked in rounds 1–3. |
 | `DT_REPAIR_DRILL_GAP_MISSES` | `2` | Misses on one gap before it is filled in. |
 | `DT_REPAIR_DRILL_FULL_CHECKS` | `2` | Model checks allowed in phase 3. |
-| `DT_REPAIR_DRILL_DAILY_CAP` | `5` | Forced drills per learner-local day on the daily surface. |
 
 ### 18.7 Database
 One additive migration `migrations/dt_repair_drill_event.sql` (+ rollback): drop and recreate the `kind` CHECK on `dt_repair_event`
@@ -1883,7 +1881,7 @@ the reveal) besides the `abandoned` drill event. Reduced motion: no shake, no au
   for a normal sentence; Chinese uses jieba and falls back to characters; Japanese is per character; an empty `answer_marks` forces
   nothing.
 - **Service:** the eligibility matrix (`asked` and `auto_cap` yes; `grader_failed`, `budget`, `direct`, disputed, no-issue, unsure no;
-  flag off no; daily cap reached no, pass uncapped); `drill/check`: unchanged and Tier 0 make no model call, two model checks at
+  flag off no; all three entry points yes, no cap); `drill/check`: unchanged and Tier 0 make no model call, two model checks at
   most, budget exhausted ends the drill; `drill/finish` writes exactly one row and is idempotent; outcome, `due_on`,
   `failed_sittings` and scores are identical with and without a drill; no response before the reveal contains `drill`.
 - **Client (vitest):** a counted copy auto-advances and clears the box; a near miss does not count; paste, drop and
@@ -1894,5 +1892,5 @@ the reveal) besides the `abandoned` drill event. Reduced motion: no shake, no au
 - **Not covered until tried:** a real phone, Safari and an IME keyboard (the existing real-device task covers the sheet as a whole).
 
 ### 18.10 Open questions
-See the frontmatter of [[features/dt-guided-self-repair]]: schedule effect of a passed drill (decided: none), per-day versus
-per-block cap, study-time clamp, and the unreviewed zh / ja / es strings.
+See the frontmatter of [[features/dt-guided-self-repair]]: study-time clamp and the unreviewed zh / ja / es strings. Decided: a
+passed drill never changes the schedule; there is no cap.
