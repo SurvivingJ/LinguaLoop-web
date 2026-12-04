@@ -157,6 +157,34 @@ def _record_prestudy_exercises(db, user_id, exercise_answers, allowed):
     return recorded
 
 
+@tests_bp.route('/<identifier>/prestudy/known', methods=['POST'])
+@supabase_jwt_required
+@api_errors('Failed to record known words')
+def mark_prestudy_known(identifier):
+    """"I already know this word": record the learner's self-report (ADR-078).
+
+    Body: {sense_ids: [int, ...]} (at most prestudy.MAX_KNOWN_PER_CALL). Only
+    senses of this test are written; others are ignored. The estimate rises to
+    at least 0.90 and never falls; no ladder admission, no frequency inference.
+    Returns {saved, sense_ids}: ``saved`` is false when the write failed, and the
+    page then keeps the marks and sends them again.
+    """
+    db = get_db()
+    test = _find_test_for_prestudy(db, identifier)
+    if not test:
+        return not_found("Test not found")
+    body = json_body(silent=True)
+    ids = body.get('sense_ids')
+    if not isinstance(ids, list) or not ids:
+        return bad_request("sense_ids must be a non-empty list")
+    from services import prestudy
+    if len(ids) > prestudy.MAX_KNOWN_PER_CALL:
+        return bad_request(f"at most {prestudy.MAX_KNOWN_PER_CALL} sense_ids")
+    written = prestudy.record_self_reported_known(
+        db, g.current_user_id, int(test['language_id']), ids, prestudy.test_sense_ids(db, test))
+    return api_success(data={'saved': written is not None, 'sense_ids': written or []})
+
+
 @tests_bp.route('/<identifier>/prestudy/evidence', methods=['POST'])
 @supabase_jwt_required
 @api_errors('Failed to record prestudy answers')
@@ -195,23 +223,29 @@ def submit_test_prestudy_evidence(identifier):
     user_id = g.current_user_id
     language_id = int(test['language_id'])
     allowed = prestudy.test_sense_ids(db, test)
+    # Words the learner marked "I already know this" (ADR-078): the self-report is
+    # their evidence, so earlier answers about them are not written (the last
+    # statement wins), they are never admitted as new words, and nothing is generated.
+    in_metrics = body.get('metrics') if isinstance(body.get('metrics'), dict) else {}
+    marked_known = set(prestudy._sense_list(in_metrics.get('marked_known_sense_ids'), allowed))
+    allowed_evidence = allowed - marked_known
     session = prestudy.get_session(db, user_id, body.get('session_id'))
     if session and session.get('test_id') != test['id']:
         session = None
     mode = 'followup' if (body.get('mode') == 'followup' or (session or {}).get('mode') == 'followup') else 'prime'
 
-    rows = prestudy.evidence_rows(answers, allowed)
+    rows = prestudy.evidence_rows(answers, allowed_evidence)
     updates = []
     if rows:
         updates = VocabularyKnowledgeService(db).update_from_word_tests_batch(
             user_id=user_id, language_id=language_id,
             results=rows, side_effects=(mode == 'followup'),
         ) or []
-    n_ex = _record_prestudy_exercises(db, user_id, exercise_answers, allowed) if exercise_answers else 0
+    n_ex = _record_prestudy_exercises(db, user_id, exercise_answers, allowed_evidence) if exercise_answers else 0
 
     out = {'updates': updates, 'recorded': len(rows), 'exercises_recorded': n_ex, 'session': None}
     if session and session.get('status') == 'open':
-        reasons = prestudy.followups_from_answers(answers, allowed)
+        reasons = prestudy.followups_from_answers(answers, allowed_evidence)
         if mode == 'followup':
             prime = prestudy.latest_prime_session(db, user_id, test['id'])
             reasons.update(prestudy.primed_missed((prime or {}).get('words_quizzed'), answers, allowed))
@@ -220,7 +254,7 @@ def submit_test_prestudy_evidence(identifier):
         if mode == 'prime':
             # Primed words with no ladder exercises -> generation (reason prestudy)
             quizzed = [int(s) for s in (metrics.get('words_quizzed') or []) if str(s).isdigit()]
-            quizzed = [s for s in quizzed if s in allowed]
+            quizzed = [s for s in quizzed if s in allowed and s not in marked_known]
             have = prestudy.senses_with_exercises(db, quizzed) if quizzed else set()
             out['generation_queued'] = prestudy.request_generation(
                 db, quizzed, language_id, {str(s): [True] for s in have})
@@ -232,7 +266,8 @@ def submit_test_prestudy_evidence(identifier):
             from services import intro_drill
             from services.practice_session_service import PracticeSessionService
             metrics = body.get('metrics') if isinstance(body.get('metrics'), dict) else {}
-            drilled = [int(s) for s in (metrics.get('words_quizzed') or []) if str(s).isdigit() and int(s) in allowed]
+            drilled = [int(s) for s in (metrics.get('words_quizzed') or [])
+                       if str(s).isdigit() and int(s) in allowed_evidence]
             met = {int(s) for s in (metrics.get('met_sense_ids') or []) if str(s).isdigit()}
             out['intro'] = intro_drill.admit_prestudy(
                 PracticeSessionService(db), user_id, language_id, drilled, met)

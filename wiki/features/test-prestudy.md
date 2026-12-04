@@ -3,7 +3,7 @@ title: Test Prestudy (tests as teaching material)
 type: feature
 status: in-progress
 tech_page: ./test-prestudy.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-04
 demo: ../demos/test-prestudy-demo.html
 open_questions:
   - "ANSWERED 2026-10-29: ELO for a first attempt made after prestudy = reduced K with factor 0.5 (`test_attempts.prestudied = true`, `elo_reduction_factor = 0.5`, existing badge)."
@@ -202,6 +202,17 @@ learner can **add any other word**: tapping a passage word opens its popover, wh
 marked in the passage and in the word list and are drilled like the rest. If a word is added
 after the prime has started, its items are appended to the end of the queue; if nothing has been
 answered yet the prime is rebuilt. Adding a word records no evidence by itself — the drill does.
+
+**Words the learner already knows (decided 2026-12-04, [[decisions/ADR-078-prestudy-self-reported-known-words]]).**
+The popover also carries "I already know this", and every main-prime item has "I already know this word" in the
+dock. A marked word is treated as **fully known**: it leaves the drill, the word list and the unknown highlights at
+once, and the learner's stored estimate for it is raised to at least 0.90 (never lowered), recorded as a
+self-report rather than a test answer. Marking on the preview can be undone until the prime starts; marking in
+the prime takes the word's remaining items out and is saved at once. The mark replaces anything the learner
+answered about that word earlier in the prime, the word is not admitted as a new word, and no exercises are
+generated for it. A self-report does not spread to other words (no frequency inference) and is not spot-checked
+later; the usual evidence (test questions, the word quiz, the ladder) corrects it if the learner overclaimed. Not
+offered in the post-test follow-up.
 
 The drill list is ordered: appears in a question's `sense_ids` (the words the test actually turns
 on) first; then occurrences in the passage; then lower frequency rank. The **unknown share** that
