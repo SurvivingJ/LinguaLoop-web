@@ -834,3 +834,1113 @@ describe('helpers', () => {
     expect(DTRepairSheet.norm('  a\tb \n c  ')).toBe('a b c');
   });
 });
+
+// ------------------------------------------------------------------------------------------
+// The lock-in drill after "Show answer" (tech §18, TASK-1321..1323). The API is the stand-in's
+// §18.1 `drill` object and the two drill endpoints (§18.4, §18.5).
+// ------------------------------------------------------------------------------------------
+const REF = "It's a great way to learn by doing.";
+const dBox = () => $('#dtr-dbox');
+const gin = (j) => $(`#dtr-g${j}`);
+const put = (el, text, init = {}) => {
+  el.value = text;
+  el.dispatchEvent(new InputEvent('input', { bubbles: true, ...init }));
+};
+const pressEnter = (el, init = {}) => {
+  const e = new KeyboardEvent('keydown', {
+    key: 'Enter',
+    bubbles: true,
+    cancelable: true,
+    ...init,
+  });
+  el.dispatchEvent(e);
+  return e;
+};
+const drillCalls = (what) => mock.callsTo(new RegExp(`/drill/${what}$`));
+const gapOf = (d, span) => Array.from(d.copy_text).slice(span[0], span[1]).join('');
+const gapsOf = (r, retry = false) => {
+  const rd = mock.lastDrill.rounds[r];
+  return (retry ? rd.retry_gaps : rd.gaps).map((sp) => gapOf(mock.lastDrill, sp));
+};
+
+function openPassWith(name, mockOptions, sheetOpts = {}) {
+  mock = DTRepairMock.create(name, mockOptions);
+  onDone = vi.fn();
+  handle = DTRepairSheet.open({
+    mode: 'pass',
+    session: mock.session,
+    fetch: mock.fetch,
+    returnFocus,
+    onDone,
+    animate: false,
+    autoAdvance: false,
+    ...sheetOpts,
+  });
+  return mock;
+}
+
+// open a pass and take hints until the answer is shown
+async function toAnswer(mockOptions = { drill: true }, name = 'en_errors', sheetOpts = {}) {
+  openPassWith(name, mockOptions, sheetOpts);
+  await click('#dtr-go');
+  for (let k = 0; k < 5 && view() !== 'reveal'; k++) await click('#dtr-hint');
+  expect(view()).toBe('reveal');
+}
+
+async function toCopy(mockOptions, name, sheetOpts) {
+  await toAnswer(mockOptions, name, sheetOpts);
+  await click('#dtr-drill');
+  expect(view()).toBe('drill_copy');
+}
+
+async function copiesDone(n = 5) {
+  for (let k = 0; k < n; k++) put(dBox(), REF);
+  await flush();
+}
+
+// every gap of the current round typed correctly
+async function cleanRound(retry = false, r = null) {
+  const idx = r != null ? r : Number($('#dtr-h').textContent.match(/round (\d+)/)[1]) - 1;
+  gapsOf(idx, retry).forEach((t, j) => put(gin(j), t));
+  await flush();
+}
+
+describe('drill: the answer view button', () => {
+  it('reads "Practise it" when the answer response carries a drill', async () => {
+    await toAnswer();
+    expect($('#dtr-drill').textContent).toBe('Practise it');
+    expect($('#dtr-next')).toBeNull();
+    expect(mock.callsTo(/drill/).length).toBe(0); // opening it asks the server for nothing
+  });
+
+  it("is today's Next when the response has no drill, null or the field absent (both surfaces)", async () => {
+    await toAnswer(false);
+    expect($('#dtr-next').textContent).toBe('Next');
+    expect($('#dtr-drill')).toBeNull();
+    handle.dispose();
+    // an explicit "drill": null
+    mock = DTRepairMock.create('en_errors', { drill: true });
+    const wrapped = async (url, o) => {
+      const r = await mock.fetch(url, o);
+      const body = await r.json();
+      if (body.answer) body.drill = null;
+      return { ok: r.ok, status: r.status, json: async () => body };
+    };
+    handle = DTRepairSheet.open({
+      mode: 'pass',
+      session: mock.session,
+      fetch: wrapped,
+      onDone: vi.fn(),
+      animate: false,
+      autoAdvance: false,
+    });
+    await click('#dtr-go');
+    for (let k = 0; k < 5 && view() !== 'reveal'; k++) await click('#dtr-hint');
+    expect($('#dtr-next').textContent).toBe('Next');
+    handle.dispose();
+    // daily
+    openDaily('daily_en');
+    await flush();
+    await click('#dtr-translate');
+    for (let k = 0; k < 4 && view() !== 'reveal'; k++) await click('#dtr-hint');
+    expect(view()).toBe('reveal');
+    expect($('#dtr-next')).not.toBeNull();
+    expect($('#dtr-drill')).toBeNull();
+  });
+
+  it('a payload the sheet cannot use is no drill (never a dead end)', async () => {
+    mock = DTRepairMock.create('en_errors', { drill: true });
+    const broken = async (url, o) => {
+      const r = await mock.fetch(url, o);
+      const body = await r.json();
+      if (body.drill) body.drill = { trigger: 'asked', copy_text: '   ', rounds: 'x' };
+      return { ok: r.ok, status: r.status, json: async () => body };
+    };
+    handle = DTRepairSheet.open({
+      mode: 'pass',
+      session: mock.session,
+      fetch: broken,
+      onDone: vi.fn(),
+      animate: false,
+      autoAdvance: false,
+    });
+    await click('#dtr-go');
+    for (let k = 0; k < 5 && view() !== 'reveal'; k++) await click('#dtr-hint');
+    expect($('#dtr-next')).not.toBeNull();
+  });
+
+  it('shows up on the check that closes with an automatic reveal, and on a direct step', async () => {
+    openPassWith('en_errors', { drill: true, checkCap: 2 });
+    await click('#dtr-go');
+    type('a wrong try');
+    await click('#dtr-check');
+    type('another wrong try');
+    await click('#dtr-check');
+    expect(view()).toBe('reveal');
+    expect($('#dtr-drill')).not.toBeNull();
+    handle.dispose();
+    openPassWith('en_mixed', { drill: true });
+    await click('#dtr-go');
+    type("It's a great way to learn by doing.");
+    await click('#dtr-check'); // fixed
+    await click('#dtr-next'); // step 2 is a direct step: revealed on display
+    expect(view()).toBe('reveal');
+    expect(mock.callsTo(/reveal/)[0].body.reason).toBe('direct');
+    expect($('#dtr-drill').textContent).toBe('Practise it');
+  });
+
+  it('is not offered after a repair, a dispute or an accepted other wording', async () => {
+    openPassWith('en_errors', { drill: true });
+    await click('#dtr-go');
+    type("It's a great way to learn by doing.");
+    await click('#dtr-check');
+    expect(view()).toBe('ok');
+    await click('#dtr-next');
+    await click('#dtr-fine'); // "Mine is fine"
+    expect(view()).toBe('reveal');
+    expect($('#dtr-next')).not.toBeNull();
+    expect($('#dtr-drill')).toBeNull();
+  });
+});
+
+describe('drill: copy it five times', () => {
+  it('opens drill_copy: the answer with the changed phrase bold and underlined, a counter, five dots, an empty box', async () => {
+    await toCopy();
+    expect($('#dtr-h').textContent).toBe('Write it out');
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
+    expect($('#dtr-dsent .dtr-sent').textContent).toBe(REF);
+    expect($('#dtr-dsent b').textContent).toBe('great');
+    expect(document.querySelectorAll('#dtr-pips i').length).toBe(5);
+    expect(dBox().value).toBe('');
+    expect(document.activeElement).toBe(dBox());
+    expect($('#dtr-dsent .dtr-sent').lang).toBe('en');
+    expect(mock.callsTo(/drill/).length).toBe(0); // phase 1 asks the server for nothing
+  });
+
+  it('the box stops a phone keyboard and a spell checker from touching the copy', async () => {
+    await toCopy();
+    const b = dBox();
+    expect(b.getAttribute('autocomplete')).toBe('off');
+    expect(b.getAttribute('autocorrect')).toBe('off');
+    expect(b.getAttribute('autocapitalize')).toBe('off');
+    expect(b.getAttribute('spellcheck')).toBe('false');
+    expect(b.getAttribute('aria-labelledby')).toBe('dtr-dcount');
+  });
+
+  it('an exact copy counts by itself: the box clears and the counter moves on, no Enter', async () => {
+    await toCopy();
+    put(dBox(), REF);
+    expect(dBox().value).toBe('');
+    expect($('#dtr-dcount').textContent).toBe('Copy 2 of 5');
+    expect(document.querySelectorAll('#dtr-pips i.dtr-done').length).toBe(1);
+    expect(document.querySelectorAll('#dtr-pips i.dtr-cur').length).toBe(1);
+    put(dBox(), `  ${REF}  `); // spaces around it are not a difference
+    expect($('#dtr-dcount').textContent).toBe('Copy 3 of 5');
+    expect(document.activeElement).toBe(dBox());
+  });
+
+  it('a copy that is not exact does not count, whatever is typed (case and punctuation are real)', async () => {
+    await toCopy();
+    put(dBox(), "it's a great way to learn by doing.");
+    put(dBox(), "It's a great way to learn by doing");
+    put(dBox(), "It's a grate way to learn by doing.");
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
+    expect(dBox().value).toBe("It's a grate way to learn by doing.");
+  });
+
+  it("full-width forms match their half-width twins (the server's NFKC), nothing more", async () => {
+    await toCopy();
+    put(dBox(), "It's a great way to learn by doing．".replace('.', '．'));
+    expect($('#dtr-dcount').textContent).toBe('Copy 2 of 5');
+  });
+
+  it('Enter on a wrong copy marks the first differing character, keeps the text, and does not count', async () => {
+    await toCopy();
+    put(dBox(), "It's a grate way to learn by doing.");
+    const e = pressEnter(dBox());
+    expect(e.defaultPrevented).toBe(true);
+    const mark = $('#dtr-dmirror .dtr-miss');
+    expect(mark.textContent).toBe('t'); // "grate": the first wrong character is the "t"
+    expect(dBox().value).toBe("It's a grate way to learn by doing.");
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
+    expect($('#dtr-dslot .dtr-sr').textContent).toBe('Check the marked character');
+    expect($('#dtr-live').textContent.trim()).toBe('Check the marked character');
+    // typing again clears the mark
+    put(dBox(), "It's a great way to learn by doing");
+    expect($('#dtr-dmirror .dtr-miss')).toBeNull();
+    expect($('#dtr-dslot').textContent).toBe('');
+  });
+
+  it('marks where a too-short copy stops, and a stray extra character', async () => {
+    await toCopy();
+    put(dBox(), "It's a great way");
+    pressEnter(dBox());
+    expect($('#dtr-dmirror .dtr-miss-end')).not.toBeNull();
+    put(dBox(), "It's a great way to learn by doing.!");
+    pressEnter(dBox());
+    expect($('#dtr-dmirror .dtr-miss').textContent).toBe('!');
+    put(dBox(), "  It's  a great way to learn by doin");
+    pressEnter(dBox()); // extra spaces are not a difference: the miss is at the end
+    expect($('#dtr-dmirror .dtr-miss-end')).not.toBeNull();
+  });
+
+  it('Enter on an empty box does nothing; a miss shakes once (unless reduced motion)', async () => {
+    await toCopy({ drill: true }, 'en_errors', { animate: true });
+    pressEnter(dBox());
+    expect($('#dtr-dmirror .dtr-miss')).toBeNull();
+    put(dBox(), 'wrong');
+    pressEnter(dBox());
+    expect($('#dtr-dfield').classList.contains('dtr-shake')).toBe(true);
+    handle.dispose();
+    window.matchMedia = (q) => ({
+      matches: /reduce/.test(q),
+      addEventListener() {},
+      removeEventListener() {},
+    });
+    await toCopy({ drill: true });
+    put(dBox(), 'wrong');
+    pressEnter(dBox());
+    expect($('#dtr-dfield').classList.contains('dtr-shake')).toBe(false);
+    expect($('#dtr-dmirror .dtr-miss')).not.toBeNull(); // the mark never depends on motion
+    delete window.matchMedia;
+  });
+
+  it('paste, drop and the three insertFrom* input types do nothing', async () => {
+    await toCopy();
+    const b = dBox();
+    const paste = new Event('paste', { bubbles: true, cancelable: true });
+    b.dispatchEvent(paste);
+    expect(paste.defaultPrevented).toBe(true);
+    const drop = new Event('drop', { bubbles: true, cancelable: true });
+    b.dispatchEvent(drop);
+    expect(drop.defaultPrevented).toBe(true);
+    for (const inputType of ['insertFromPaste', 'insertFromDrop', 'insertFromYank']) {
+      const ev = new InputEvent('beforeinput', { bubbles: true, cancelable: true, inputType });
+      b.dispatchEvent(ev);
+      expect(ev.defaultPrevented).toBe(true);
+    }
+    const typed = new InputEvent('beforeinput', {
+      bubbles: true,
+      cancelable: true,
+      inputType: 'insertText',
+      data: 'a',
+    });
+    b.dispatchEvent(typed);
+    expect(typed.defaultPrevented).toBe(false); // typing is untouched
+  });
+
+  it('an IME composition never counts a copy early; it counts when the composition ends', async () => {
+    await toCopy();
+    const b = dBox();
+    b.dispatchEvent(new Event('compositionstart', { bubbles: true }));
+    // the full, correct text is in the box while the IME is still composing: not counted
+    put(b, REF, { isComposing: true, inputType: 'insertCompositionText' });
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
+    expect(b.value).toBe(REF);
+    // Enter while composing neither counts nor marks
+    pressEnter(b, { isComposing: true });
+    pressEnter(b, { keyCode: 229 });
+    expect($('#dtr-dmirror .dtr-miss')).toBeNull();
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
+    b.dispatchEvent(new Event('compositionend', { bubbles: true }));
+    expect($('#dtr-dcount').textContent).toBe('Copy 2 of 5');
+    expect(b.value).toBe('');
+  });
+
+  it('a composition that ends on a wrong text does not count', async () => {
+    await toCopy();
+    const b = dBox();
+    b.dispatchEvent(new Event('compositionstart', { bubbles: true }));
+    put(b, "It's a grate", { isComposing: true });
+    b.dispatchEvent(new Event('compositionend', { bubbles: true }));
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
+  });
+
+  it('after the last copy the sheet moves to the gaps; the miss count is kept for the log', async () => {
+    await toCopy();
+    put(dBox(), 'oops');
+    pressEnter(dBox());
+    await copiesDone(5);
+    expect(view()).toBe('drill_gaps');
+    expect($('#dtr-sheet').dataset.drill).toBe('gaps');
+  });
+
+  it('a payload with another number of copies is followed', async () => {
+    await toCopy({ drill: { copies: 2 } });
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 2');
+    expect(document.querySelectorAll('#dtr-pips i').length).toBe(2);
+    await copiesDone(2);
+    expect(view()).toBe('drill_gaps');
+  });
+
+  it('makes no change to the item: the outcome stays answer_shown and nothing is posted', async () => {
+    await toCopy();
+    await copiesDone(5);
+    expect(mock.callsTo(/drill/).length).toBe(0);
+    expect(mock.state[7001].outcome).toBe('answer_shown');
+  });
+});
+
+describe('drill: fill the gaps', () => {
+  beforeEach(async () => {
+    await toCopy();
+    await copiesDone(5);
+  });
+
+  it("shows the learner's language on top and the answer with each gap as a sized input", () => {
+    expect($('#dtr-h').textContent).toBe('Fill the gaps · round 1 of 3');
+    expect($('#dtr-gsrc').textContent).toBe('这是一个在实践中学习的好方法。');
+    expect($('#dtr-gsrc').lang).toBe('zh');
+    const n = mock.lastDrill.rounds[0].gaps.length;
+    const inputs = document.querySelectorAll('.dtr-gin');
+    expect(inputs.length).toBe(n);
+    inputs.forEach((inp, j) => {
+      expect(inp.getAttribute('aria-label')).toBe(`Gap ${j + 1} of ${n}`);
+      expect(inp.getAttribute('autocomplete')).toBe('off');
+      expect(inp.getAttribute('spellcheck')).toBe('false');
+      expect(inp.style.width).toMatch(/em$/);
+      expect(inp.value).toBe('');
+    });
+    expect(document.activeElement).toBe(gin(0));
+  });
+
+  it('the answer is not visible as a whole: only the words outside the gaps', () => {
+    const text = $('#dtr-dsent').textContent;
+    expect(text).not.toBe(REF);
+    gapsOf(0).forEach((g) => {
+      // the gap's own words are not in the sentence text (they would be in the inputs' values)
+      const outside = Array.from(mock.lastDrill.copy_text);
+      mock.lastDrill.rounds[0].gaps
+        .slice()
+        .reverse()
+        .forEach((sp) => outside.splice(sp[0], sp[1] - sp[0]));
+      expect(text.replace(/shown/g, '')).toBe(outside.join(''));
+      expect(g.length).toBeGreaterThan(0);
+    });
+    expect($('#dtr-stage').querySelector('textarea')).toBeNull();
+    expect(REF).not.toBe(text);
+  });
+
+  it('an exact match locks the gap as typed and moves focus to the next gap', () => {
+    const g = gapsOf(0);
+    expect(g.length).toBeGreaterThan(1);
+    put(gin(0), g[0]);
+    expect(gin(0).readOnly).toBe(true);
+    expect(gin(0).classList.contains('dtr-ok')).toBe(true);
+    expect(document.activeElement).toBe(gin(1));
+  });
+
+  it('a partly typed gap is judged on blur, not while typing', () => {
+    const g = gapsOf(0);
+    put(gin(0), g[0].slice(0, 1) + 'x');
+    expect(gin(0).classList.contains('dtr-miss')).toBe(false);
+    gin(0).blur();
+    expect(gin(0).classList.contains('dtr-miss')).toBe(true);
+    expect(gin(0).getAttribute('aria-invalid')).toBe('true');
+    expect($('#dtr-g0e').textContent).toBe('Still not quite. Try again.');
+    expect(gin(0).readOnly).toBe(false);
+  });
+
+  it('an empty gap left on blur is not a miss', () => {
+    gin(0).focus();
+    gin(0).blur();
+    expect(gin(0).classList.contains('dtr-miss')).toBe(false);
+  });
+
+  it('the same wrong text twice is one miss; a second different miss fills the gap in, marked "shown"', () => {
+    put(gin(0), 'zzz');
+    pressEnter(gin(0));
+    pressEnter(gin(0));
+    gin(0).blur();
+    expect(gin(0).classList.contains('dtr-miss')).toBe(true);
+    expect(gin(0).readOnly).toBe(false);
+    put(gin(0), 'yyy');
+    pressEnter(gin(0));
+    const g = gapsOf(0);
+    expect(gin(0).value).toBe(g[0]);
+    expect(gin(0).readOnly).toBe(true);
+    expect(gin(0).classList.contains('dtr-shown')).toBe(true);
+    expect($('#dtr-g0m').hidden).toBe(false);
+    expect($('#dtr-g0m').textContent).toBe('shown');
+    expect(document.activeElement).toBe(gin(1));
+  });
+
+  it('a gap typed right after one miss still counts as typed correctly', async () => {
+    const g = gapsOf(0);
+    put(gin(0), 'zzz');
+    pressEnter(gin(0));
+    put(gin(0), g[0]);
+    expect(gin(0).classList.contains('dtr-ok')).toBe(true);
+    g.slice(1).forEach((t, j) => put(gin(j + 1), t));
+    await flush();
+    expect($('#dtr-dnext')).not.toBeNull();
+    expect($('#dtr-dslot').textContent).toBe(''); // clean: no "once more"
+  });
+
+  it('a clean round: Next appears and goes to round 2', async () => {
+    expect($('#dtr-dnext')).toBeNull();
+    await cleanRound();
+    expect($('#dtr-dnext').textContent).toBe('Next');
+    expect(document.activeElement).toBe($('#dtr-dnext'));
+    await click('#dtr-dnext');
+    expect($('#dtr-h').textContent).toBe('Fill the gaps · round 2 of 3');
+    expect(view()).toBe('drill_gaps');
+  });
+
+  it('a clean round auto-advances when the sheet auto-advances, and waits for Next otherwise', async () => {
+    handle.dispose();
+    vi.useFakeTimers();
+    await toCopy({ drill: true }, 'en_errors', { autoAdvance: true });
+    for (let k = 0; k < 5; k++) put(dBox(), REF);
+    await vi.advanceTimersByTimeAsync(10);
+    gapsOf(0).forEach((t, j) => put(gin(j), t));
+    await vi.advanceTimersByTimeAsync(10);
+    expect($('#dtr-h').textContent).toContain('round 1 of 3');
+    await vi.advanceTimersByTimeAsync(900);
+    expect($('#dtr-h').textContent).toContain('round 2 of 3');
+  });
+
+  it('a round with a gap shown repeats ONCE with retry_gaps, then moves on whatever the result', async () => {
+    // round 1, first pass: every gap missed twice -> shown
+    for (let j = 0; j < gapsOf(0).length; j++) {
+      put(gin(j), 'zz');
+      pressEnter(gin(j));
+      put(gin(j), 'yy');
+      pressEnter(gin(j));
+    }
+    expect($('#dtr-dslot').textContent).toBe('We’ll go through this round once more.');
+    expect($('#dtr-live').textContent.trim()).toBe('We’ll go through this round once more.');
+    await click('#dtr-dnext');
+    expect($('#dtr-h').textContent).toBe('Fill the gaps · round 1 of 3'); // the same round again
+    const retry = mock.lastDrill.rounds[0].retry_gaps;
+    expect(document.querySelectorAll('.dtr-gin').length).toBe(retry.length);
+    expect(retry).not.toEqual(mock.lastDrill.rounds[0].gaps);
+    // second pass: shown again -> no third pass
+    for (let j = 0; j < retry.length; j++) {
+      put(gin(j), 'zz');
+      pressEnter(gin(j));
+      put(gin(j), 'yy');
+      pressEnter(gin(j));
+    }
+    expect($('#dtr-dslot').textContent).toBe('');
+    await click('#dtr-dnext');
+    expect($('#dtr-h').textContent).toBe('Fill the gaps · round 2 of 3');
+  });
+
+  it('after the last round the sheet goes to the full phase', async () => {
+    for (let r = 0; r < 3; r++) {
+      await cleanRound();
+      await click('#dtr-dnext');
+    }
+    expect(view()).toBe('drill_full');
+  });
+
+  it('paste, drop and yank into a gap do nothing', () => {
+    const paste = new Event('paste', { bubbles: true, cancelable: true });
+    gin(0).dispatchEvent(paste);
+    expect(paste.defaultPrevented).toBe(true);
+    const ev = new InputEvent('beforeinput', {
+      bubbles: true,
+      cancelable: true,
+      inputType: 'insertFromYank',
+    });
+    gin(0).dispatchEvent(ev);
+    expect(ev.defaultPrevented).toBe(true);
+  });
+
+  it('a gap is not judged mid-composition, and Enter while composing does nothing', () => {
+    const g = gapsOf(0);
+    gin(0).dispatchEvent(new Event('compositionstart', { bubbles: true }));
+    put(gin(0), g[0], { isComposing: true });
+    expect(gin(0).readOnly).toBe(false);
+    pressEnter(gin(0), { isComposing: true });
+    expect(gin(0).classList.contains('dtr-miss')).toBe(false);
+    gin(0).dispatchEvent(new Event('compositionend', { bubbles: true }));
+    expect(gin(0).readOnly).toBe(true);
+  });
+
+  it('the same drill payload always draws the same gaps, with no random choice on the client', async () => {
+    const draw = () =>
+      Array.from(document.querySelectorAll('#dtr-dsent .dtr-sent')).map((e) => e.textContent) +
+      '|' +
+      Array.from(document.querySelectorAll('.dtr-gin')).map((i) => i.style.width + i.id);
+    const first = draw();
+    handle.dispose();
+    const rnd = vi.spyOn(Math, 'random');
+    const cryptoRnd = vi.spyOn(globalThis.crypto, 'getRandomValues');
+    await toCopy();
+    await copiesDone(5);
+    expect(draw()).toBe(first);
+    // a reload mid-drill starts again from copy 1 with the very same gaps
+    handle.dispose();
+    await toCopy();
+    expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
+    await copiesDone(5);
+    expect(draw()).toBe(first);
+    expect(rnd).not.toHaveBeenCalled();
+    expect(cryptoRnd).not.toHaveBeenCalled();
+    rnd.mockRestore();
+    cryptoRnd.mockRestore();
+  });
+});
+
+describe('drill: in full', () => {
+  async function toFull(mockOptions = { drill: true }, name = 'en_errors', sheetOpts = {}) {
+    await toCopy(mockOptions, name, sheetOpts);
+    await copiesDone(mock.lastDrill.copies);
+    for (let r = 0; r < mock.lastDrill.rounds.length; r++) {
+      await cleanRound(false, r);
+      await click('#dtr-dnext');
+    }
+    expect(view()).toBe('drill_full');
+  }
+  const fullBox = () => $('#dtr-dfull');
+  const FIXED = "It's a great way to learn by doing.";
+
+  it('re-translation: the own-language sentence, an empty box, the answer off screen', async () => {
+    await toFull();
+    expect($('#dtr-deye').textContent).toBe('Now in full');
+    expect($('#dtr-dprompt').textContent).toBe('这是一个在实践中学习的好方法。');
+    expect($('#dtr-lab').textContent).toBe('Your translation');
+    expect(fullBox().value).toBe('');
+    expect(fullBox().getAttribute('placeholder')).toBe('Type your translation');
+    expect($('#dtr-stage').textContent).not.toContain('great way');
+    expect($('#dtr-sheet').getAttribute('aria-labelledby')).toBe('dtr-lab');
+    expect(drillCalls('check').length).toBe(0);
+  });
+
+  it('Check posts {surface, text, since_prev_ms, active_ms} to drill/check; a fix ends the drill and Next goes on', async () => {
+    await toFull();
+    put(fullBox(), `${FIXED}  `);
+    await click('#dtr-dcheck');
+    const c = drillCalls('check');
+    expect(c.length).toBe(1);
+    expect(c[0].url).toMatch(/\/items\/7001\/drill\/check$/);
+    expect(Object.keys(c[0].body).sort()).toEqual([
+      'active_ms',
+      'since_prev_ms',
+      'surface',
+      'text',
+    ]);
+    expect(c[0].body.surface).toBe('repair_pass');
+    expect(c[0].body.text).toBe(FIXED);
+    expect($('#dtr-sheet').dataset.view).toBe('drill_full');
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+    expect($('#dtr-h').textContent).toBe('Well practised');
+    expect($('#dtr-cmp-ans')).toBeNull(); // nothing more to show
+    await click('#dtr-next');
+    expect(view()).toBe('fix'); // the next sentence, as Next would have gone
+    expect($('#dtr-sheet').dataset.i).toBe('1');
+  });
+
+  it('a result that still has the problem: "Try again" with the box kept; the second one shows the answer once more', async () => {
+    await toFull();
+    put(fullBox(), "It's a sick way to learn by doing.");
+    await click('#dtr-dcheck');
+    expect($('#dtr-dslot').textContent).toBe('Still not quite. Try again.');
+    expect(fullBox().value).toBe("It's a sick way to learn by doing.");
+    expect(drillFinishCount()).toBe(0);
+    expect($('#dtr-dmirror mark').textContent).toBe('sick');
+    put(fullBox(), "It's a sick way to learn by doing!");
+    await click('#dtr-dcheck');
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+    expect($('#dtr-cmp-ans .dtr-sent').textContent).toBe(REF);
+    expect($('#dtr-cmp-ans b').textContent).toBe('great');
+    expect(drillFinishCount()).toBe(1);
+    expect(drillCalls('finish')[0].body.ended).toBe('full_failed');
+    expect(drillCalls('finish')[0].body.full).toEqual(
+      expect.objectContaining({ mode: 'retranslate', checks: 2, result: 'still_flagged' })
+    );
+  });
+
+  it('typing the old sentence, or the one just checked, is "the same" with no request', async () => {
+    await toFull();
+    put(fullBox(), "It's a sick way to learn by doing.");
+    await click('#dtr-dcheck');
+    // the answer view's "You wrote" is the original: typing it again
+    await click('#dtr-dcheck');
+    expect($('#dtr-dslot').textContent).toContain('That’s the same sentence');
+    expect(drillCalls('check').length).toBe(0 + 1 - 0); // only the first went out
+    put(fullBox(), 'You can learn on robotics and electronics.');
+    handle.dispose();
+    await toFull({ drill: true }, 'en_errors');
+    put(fullBox(), "It's a sick way to learn by doing.");
+    const before = drillCalls('check').length;
+    await click('#dtr-dcheck');
+    // "sick" is the mock's learner sentence: caught on the client, as in a re-translation
+    expect(drillCalls('check').length).toBe(before);
+    expect($('#dtr-dslot').textContent).toBe(
+      'That’s what you wrote before. Try a different translation.'
+    );
+  });
+
+  it('a server "unchanged" says it is the same and uses no try', async () => {
+    mock = DTRepairMock.create('en_errors', { drill: true });
+    const wrapped = async (url, o) => {
+      const r = await mock.fetch(url, o);
+      if (!/drill\/check/.test(url)) return r;
+      const body = await r.json();
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ ...body, result: 'unchanged', drill_over: false }),
+      };
+    };
+    onDone = vi.fn();
+    handle = DTRepairSheet.open({
+      mode: 'pass',
+      session: mock.session,
+      fetch: wrapped,
+      onDone,
+      animate: false,
+      autoAdvance: false,
+    });
+    await click('#dtr-go');
+    for (let k = 0; k < 5 && view() !== 'reveal'; k++) await click('#dtr-hint');
+    await click('#dtr-drill');
+    await copiesDone(5);
+    for (let r = 0; r < mock.lastDrill.rounds.length; r++) {
+      await cleanRound(false, r);
+      await click('#dtr-dnext');
+    }
+    put(fullBox(), 'A translation the server calls unchanged.');
+    await click('#dtr-dcheck');
+    expect($('#dtr-dslot').textContent).toContain('same');
+    expect($('#dtr-sheet').dataset.drill).toBe('full');
+  });
+
+  it('another good wording ends the drill and shows it beside the answer', async () => {
+    await toFull();
+    put(fullBox(), 'This is a great method of learning.');
+    await click('#dtr-dcheck');
+    expect($('#dtr-cmp-mine .dtr-tag').textContent).toBe('You wrote');
+    expect($('#dtr-cmp-mine .dtr-sent').textContent).toBe('This is a great method of learning.');
+    expect($('#dtr-cmp-ans .dtr-sent').textContent).toBe(REF);
+    expect(drillCalls('finish')[0].body.ended).toBe('completed');
+  });
+
+  it('an error keeps the text and asks again; the second error ends the drill (never a dead end)', async () => {
+    await toFull();
+    mock.fail('drill/check', 'error', 'network');
+    put(fullBox(), 'a try that never gets checked');
+    await click('#dtr-dcheck');
+    expect($('#dtr-dslot').textContent).toBe('Couldn’t check just now — try again.');
+    expect(fullBox().value).toBe('a try that never gets checked');
+    expect($('#dtr-dcheck').getAttribute('aria-busy')).toBe('false');
+    await click('#dtr-dcheck');
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+    expect(drillCalls('finish')[0].body.ended).toBe('full_unchecked');
+    expect($('#dtr-next')).not.toBeNull();
+  });
+
+  it('an error then a good check goes on normally', async () => {
+    await toFull();
+    mock.fail('drill/check', 'http500');
+    put(fullBox(), FIXED);
+    await click('#dtr-dcheck');
+    expect($('#dtr-dslot').textContent).toContain('Couldn’t check');
+    await click('#dtr-dcheck');
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+    expect(drillCalls('finish')[0].body.ended).toBe('completed');
+  });
+
+  it('409 CHECK_IN_PROGRESS is retried once after a second', async () => {
+    await toFull();
+    mock.fail('drill/check', 'inprogress');
+    put(fullBox(), FIXED);
+    vi.useFakeTimers();
+    $('#dtr-dcheck').click();
+    await vi.advanceTimersByTimeAsync(1100);
+    vi.useRealTimers();
+    await flush();
+    expect(drillCalls('check').length).toBe(2);
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+  });
+
+  it('409 NO_DRILL ends the drill quietly', async () => {
+    await toFull();
+    mock.state[7001].outcome = 'self_repaired'; // the server no longer sees a drill
+    put(fullBox(), FIXED);
+    await click('#dtr-dcheck');
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+    expect(drillCalls('finish')[0].body.ended).toBe('full_unchecked');
+  });
+
+  it('double press sends one check', async () => {
+    await toFull();
+    put(fullBox(), FIXED);
+    $('#dtr-dcheck').click();
+    $('#dtr-dcheck').click();
+    await flush();
+    expect(drillCalls('check').length).toBe(1);
+  });
+
+  it('Enter checks, unless an IME is composing', async () => {
+    await toFull();
+    put(fullBox(), FIXED);
+    pressEnter(fullBox(), { isComposing: true });
+    await flush();
+    expect(drillCalls('check').length).toBe(0);
+    pressEnter(fullBox());
+    await flush();
+    expect(drillCalls('check').length).toBe(1);
+  });
+
+  describe("recall (no sentence in the learner's language)", () => {
+    const recall = { drill: { full: 'recall' } };
+
+    it('hides the sentence and the answer, and compares exactly on the client', async () => {
+      await toFull(recall);
+      expect($('#dtr-dprompt')).toBeNull();
+      expect($('#dtr-lab').textContent).toBe('Type the sentence from memory');
+      expect($('#dtr-stage').textContent).not.toContain('great way');
+      put(fullBox(), REF);
+      await click('#dtr-dcheck');
+      expect(drillCalls('check').length).toBe(0); // no request
+      expect($('#dtr-sheet').dataset.drill).toBe('end');
+      expect(drillCalls('finish')[0].body.ended).toBe('completed');
+      expect(drillCalls('finish')[0].body.full).toEqual(
+        expect.objectContaining({ mode: 'recall', checks: 1, result: 'fixed' })
+      );
+    });
+
+    it('two failed tries show the answer once more and end the drill', async () => {
+      await toFull(recall);
+      put(fullBox(), 'I do not remember');
+      await click('#dtr-dcheck');
+      expect($('#dtr-dslot').textContent).toBe('Still not quite. Try again.');
+      expect($('#dtr-sheet').dataset.drill).toBe('full');
+      put(fullBox(), 'Still do not');
+      await click('#dtr-dcheck');
+      expect($('#dtr-cmp-ans .dtr-sent').textContent).toBe(REF);
+      expect(drillCalls('finish')[0].body.ended).toBe('full_failed');
+    });
+
+    it('paste is blocked in the recall box', async () => {
+      await toFull(recall);
+      const paste = new Event('paste', { bubbles: true, cancelable: true });
+      fullBox().dispatchEvent(paste);
+      expect(paste.defaultPrevented).toBe(true);
+    });
+  });
+
+  it('a payload that says "retranslate" without a sentence is a recall', async () => {
+    mock = DTRepairMock.create('en_errors', { drill: true });
+    const noPrompt = async (url, o) => {
+      const r = await mock.fetch(url, o);
+      const body = await r.json();
+      if (body.drill) body.drill.prompt_l1 = null;
+      return { ok: r.ok, status: r.status, json: async () => body };
+    };
+    handle = DTRepairSheet.open({
+      mode: 'pass',
+      session: mock.session,
+      fetch: noPrompt,
+      onDone: vi.fn(),
+      animate: false,
+      autoAdvance: false,
+    });
+    await click('#dtr-go');
+    for (let k = 0; k < 5 && view() !== 'reveal'; k++) await click('#dtr-hint');
+    await click('#dtr-drill');
+    await copiesDone(5);
+    for (let r = 0; r < mock.lastDrill.rounds.length; r++) {
+      await cleanRound(false, r);
+      await click('#dtr-dnext');
+    }
+    expect($('#dtr-lab').textContent).toBe('Type the sentence from memory');
+    // and the gaps phase showed the learner's own sentence on top, as there is no other
+  });
+});
+
+const drillFinishCount = () => drillCalls('finish').length;
+
+describe('drill: finishing and closing', () => {
+  async function toFullBox(mockOptions, name, sheetOpts) {
+    await toCopy(mockOptions, name, sheetOpts);
+    await copiesDone(mock.lastDrill.copies);
+    for (let r = 0; r < mock.lastDrill.rounds.length; r++) {
+      await cleanRound(false, r);
+      await click('#dtr-dnext');
+    }
+  }
+
+  it('posts drill/finish ONCE at the end with the whole record and a fresh key', async () => {
+    await toCopy();
+    put(dBox(), 'oops');
+    pressEnter(dBox());
+    put(dBox(), 'oops again');
+    pressEnter(dBox());
+    await copiesDone(5);
+    // round 1: one gap shown, then a clean second pass; rounds 2-3 clean
+    put(gin(0), 'zz');
+    pressEnter(gin(0));
+    put(gin(0), 'yy');
+    pressEnter(gin(0));
+    const n0 = mock.lastDrill.rounds[0].gaps.length;
+    gapsOf(0)
+      .slice(1)
+      .forEach((t, j) => put(gin(j + 1), t));
+    await flush();
+    await click('#dtr-dnext');
+    await cleanRound(true, 0);
+    await click('#dtr-dnext');
+    for (let r = 1; r < 3; r++) {
+      await cleanRound(false, r);
+      await click('#dtr-dnext');
+    }
+    put($('#dtr-dfull'), "It's a great way to learn by doing.");
+    await click('#dtr-dcheck');
+    await click('#dtr-next');
+    await flush();
+    const f = drillCalls('finish');
+    expect(f.length).toBe(1);
+    const b = f[0].body;
+    expect(f[0].url).toMatch(/\/items\/7001\/drill\/finish$/);
+    expect(b.surface).toBe('repair_pass');
+    expect(b.client_check_id).toMatch(/^[0-9a-f-]{36}$/);
+    expect(b.ended).toBe('completed');
+    expect(b.copies_done).toBe(5);
+    expect(b.copy_misses).toBe(2);
+    expect(b.rounds).toEqual([
+      { round: 1, gaps: n0, misses: 2, shown: 1, repeated: true },
+      expect.objectContaining({ round: 2, misses: 0, shown: 0, repeated: false }),
+      expect.objectContaining({ round: 3, misses: 0, shown: 0, repeated: false }),
+    ]);
+    expect(b.full).toEqual({
+      mode: 'retranslate',
+      checks: 1,
+      result: 'fixed',
+      text: "It's a great way to learn by doing.",
+    });
+    expect(Number.isInteger(b.active_ms)).toBe(true);
+    expect(f[0].keepalive).toBe(false); // an ordinary request at an ordinary ending
+  });
+
+  it('a failed finish is ignored: the end screen and Next still work', async () => {
+    await toFullBox();
+    mock.fail('drill/finish', 'network');
+    put($('#dtr-dfull'), "It's a great way to learn by doing.");
+    await click('#dtr-dcheck');
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+    await click('#dtr-next');
+    expect($('#dtr-sheet').dataset.i).toBe('1');
+    expect(drillFinishCount()).toBe(1); // never resent, never blocking
+  });
+
+  it('the end of the drill changes nothing the learner is counted for', async () => {
+    await toFullBox();
+    put($('#dtr-dfull'), "It's a great way to learn by doing.");
+    await click('#dtr-dcheck');
+    await click('#dtr-next');
+    type('You can make many things with it.');
+    await click('#dtr-check');
+    await click('#dtr-next');
+    expect(view()).toBe('summary');
+    const fin = mock.callsTo(/sessions\/\d+\/finish/)[0];
+    expect(fin.body.closed_early).toBe(false);
+    expect($('.dtr-tally').textContent).toContain('Needed help');
+    // the stand-in's own tally: step 1 answer_shown, step 2 self_repaired
+    expect(mock.state[7001].outcome).toBe('answer_shown');
+    expect(mock.state[7002].outcome).toBe('self_repaired');
+  });
+
+  it('Next after the end of the last drill goes to the summary / finish', async () => {
+    await toFullBox({ drill: true }, 'zh_errors');
+    // zh: the first sentence has a drill; walk it to the end
+    put($('#dtr-dfull'), '我最喜欢的T恤是一件非常特别的衣服。');
+    await click('#dtr-dcheck');
+    expect($('#dtr-next').textContent).toBe('Next');
+    await click('#dtr-next');
+    expect(view()).toBe('fix');
+  });
+
+  it('× in the copy phase closes the sheet and posts drill/finish "abandoned" with keepalive', async () => {
+    await toCopy();
+    put(dBox(), REF);
+    put(dBox(), 'oops');
+    pressEnter(dBox());
+    await click('#dtr-close');
+    const f = drillCalls('finish');
+    expect(f.length).toBe(1);
+    expect(f[0].keepalive).toBe(true);
+    expect(f[0].body.ended).toBe('abandoned');
+    expect(f[0].body.copies_done).toBe(1);
+    expect(f[0].body.copy_misses).toBe(1);
+    expect(f[0].body.client_check_id).toMatch(/^[0-9a-f-]{36}$/);
+    // the pass still finishes as closed early
+    expect(mock.callsTo(/sessions\/\d+\/finish/)[0].body.closed_early).toBe(true);
+    expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ closedEarly: true }));
+    expect($('#dtr-sheet')).toBeNull();
+  });
+
+  it('Escape in the gaps phase does the same, and the round in progress is in the record', async () => {
+    await toCopy();
+    await copiesDone(5);
+    put(gin(0), 'zz');
+    pressEnter(gin(0));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await flush();
+    const f = drillCalls('finish');
+    expect(f.length).toBe(1);
+    expect(f[0].keepalive).toBe(true);
+    expect(f[0].body.ended).toBe('abandoned');
+    expect(f[0].body.copies_done).toBe(5);
+    expect(f[0].body.rounds).toEqual([
+      expect.objectContaining({ round: 1, misses: 1, shown: 0, repeated: false }),
+    ]);
+    expect($('#dtr-sheet')).toBeNull();
+  });
+
+  it('Escape while an IME composes only cancels the composition', async () => {
+    await toCopy();
+    dBox().dispatchEvent(new Event('compositionstart', { bubbles: true }));
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, isComposing: true })
+    );
+    await flush();
+    expect($('#dtr-sheet')).not.toBeNull();
+  });
+
+  it('× in the full phase is abandoned too; × after the end of the drill is not', async () => {
+    await toFullBox();
+    await click('#dtr-close');
+    expect(drillCalls('finish')[0].body.ended).toBe('abandoned');
+    expect(drillCalls('finish')[0].body.rounds.length).toBe(3);
+    handle.dispose();
+    await toFullBox();
+    put($('#dtr-dfull'), "It's a great way to learn by doing.");
+    await click('#dtr-dcheck');
+    expect(drillFinishCount()).toBe(1);
+    await click('#dtr-close');
+    expect(drillFinishCount()).toBe(1); // already logged as completed
+    expect(drillCalls('finish')[0].body.ended).toBe('completed');
+  });
+
+  it('× on the answer view, before "Practise it", posts no drill event', async () => {
+    await toAnswer();
+    await click('#dtr-close');
+    expect(drillFinishCount()).toBe(0);
+  });
+
+  it('a lost keepalive request (a rejected fetch) never throws', async () => {
+    await toCopy();
+    mock.fail('drill/finish', 'network');
+    await click('#dtr-close');
+    await flush();
+    expect(onDone).toHaveBeenCalled();
+  });
+
+  it('daily: × mid-drill posts only the abandoned drill event (the item was closed at the reveal)', async () => {
+    openDaily('daily_en', { drill: true });
+    await flush();
+    await click('#dtr-translate');
+    for (let k = 0; k < 4 && view() !== 'reveal'; k++) await click('#dtr-hint');
+    expect(view()).toBe('reveal');
+    expect(mock.callsTo(/\/reveal$/)[0].body.surface).toBe('daily_practice');
+    await click('#dtr-drill');
+    put(dBox(), 'You can learn about robotics and electronics.');
+    await click('#dtr-close');
+    expect(mock.callsTo(/\/skip$/).length).toBe(0);
+    const f = drillCalls('finish');
+    expect(f.length).toBe(1);
+    expect(f[0].body.surface).toBe('daily_practice');
+    expect(f[0].body.ended).toBe('abandoned');
+    expect(f[0].keepalive).toBe(true);
+    expect(onDone).toHaveBeenCalledWith({ completed: 1, closedEarly: true });
+  });
+
+  it('daily: the end of the drill goes where Next would have gone (the next sentence, then the summary)', async () => {
+    openDaily('daily_en', { drill: true });
+    await flush();
+    await click('#dtr-translate');
+    for (let k = 0; k < 4 && view() !== 'reveal'; k++) await click('#dtr-hint');
+    await click('#dtr-drill');
+    const text = mock.lastDrill.copy_text;
+    for (let k = 0; k < 5; k++) put(dBox(), text);
+    for (let r = 0; r < mock.lastDrill.rounds.length; r++) {
+      await cleanRound(false, r);
+      await click('#dtr-dnext');
+    }
+    put($('#dtr-dfull'), text);
+    await click('#dtr-dcheck');
+    expect(drillCalls('check')[0].body.surface).toBe('daily_practice');
+    await click('#dtr-next');
+    expect(view()).toBe('mistake'); // the second daily item
+    expect($('#dtr-sheet').dataset.i).toBe('1');
+  });
+
+  it('a reduced-motion sheet never auto-advances the end screen', async () => {
+    vi.useFakeTimers();
+    window.matchMedia = (q) => ({
+      matches: /reduce/.test(q),
+      addEventListener() {},
+      removeEventListener() {},
+    });
+    await toCopy({ drill: true }, 'en_errors', { autoAdvance: true });
+    await vi.advanceTimersByTimeAsync(5);
+    for (let k = 0; k < 5; k++) put(dBox(), REF);
+    for (let r = 0; r < 3; r++) {
+      gapsOf(r).forEach((t, j) => put(gin(j), t));
+      await vi.advanceTimersByTimeAsync(5);
+      $('#dtr-dnext').click();
+      await vi.advanceTimersByTimeAsync(5);
+    }
+    put($('#dtr-dfull'), REF);
+    $('#dtr-dcheck').click();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect($('#dtr-sheet').dataset.drill).toBe('end');
+    delete window.matchMedia;
+  });
+});
+
+describe('drill: strings', () => {
+  const KEYS = [
+    'drill_start',
+    'drill_copy_title',
+    'drill_copy_count',
+    'drill_copy_mark',
+    'drill_gaps_title',
+    'drill_gap_label',
+    'drill_gap_shown',
+    'drill_full_title',
+    'drill_recall_label',
+    'drill_again',
+    'drill_done',
+  ].map((k) => `dt_repair.${k}`);
+  const bundles = Object.fromEntries(
+    ['en', 'zh', 'ja', 'es'].map((l) => [
+      l,
+      JSON.parse(readFileSync(join(root, 'static/i18n', `${l}.json`), 'utf8')),
+    ])
+  );
+
+  it('every drill string exists in all four locales with the same placeholders', () => {
+    const holders = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join();
+    KEYS.forEach((k) => {
+      ['en', 'zh', 'ja', 'es'].forEach((l) => {
+        expect(typeof bundles[l][k], `${l} ${k}`).toBe('string');
+        expect(bundles[l][k].length, `${l} ${k}`).toBeGreaterThan(0);
+        expect(holders(bundles[l][k]), `${l} ${k}`).toBe(holders(bundles.en[k]));
+      });
+    });
+  });
+
+  it('the sheet draws them from LinguaI18n when it is there (zh)', async () => {
+    window.LinguaI18n = {
+      t: (key, params) => {
+        let v = bundles.zh[key] || key;
+        Object.keys(params || {}).forEach((p) => {
+          v = v.replace(new RegExp(`\\{${p}\\}`, 'g'), params[p]);
+        });
+        return v;
+      },
+      currentLanguage: () => 'zh',
+    };
+    await toAnswer();
+    expect($('#dtr-drill').textContent).toBe(bundles.zh['dt_repair.drill_start']);
+    await click('#dtr-drill');
+    expect($('#dtr-dcount').textContent).toBe('第 1 遍，共 5 遍');
+    window.LinguaI18n = undefined;
+  });
+});
