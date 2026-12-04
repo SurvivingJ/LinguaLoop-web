@@ -1779,7 +1779,9 @@ grader reported in it, using the rubric's existing severity weights (`severity_w
 A sentence is **low-graded** when `penalty ≥ DT_REPAIR_DRILL_LOW_PENALTY` (**5**). That is: any one `major` or `critical` error
 (the reader stumbles or the meaning breaks), or five `minor` slips together. One or two minor slips do not qualify. The errors
 are the same rows `_mistake_marks` already reads for the sentence (§17), so no new query or column is needed; the weights are read
-from the rubric config, not hard-coded. The default is a design default and its share of flagged sentences is **unmeasured**
+from the rubric config, not hard-coded. Known difference: passage scoring skips errors the grader marks `is_mistake` (a self-corrected slip), the drill's penalty does not (the
+repair store does not read that column). Single-call grades, the only ones that reach the sheet, never set it, so nothing changes today.
+The default is a design default and its share of flagged sentences is **unmeasured**
 (open question on the prose page).
 
 ```json
@@ -1798,14 +1800,17 @@ from the rubric config, not hard-coded. The default is a design default and its 
   "gap_misses": 2                        // DT_REPAIR_DRILL_GAP_MISSES
 }
 ```
-All offsets are code-point offsets into `copy_text`. Nothing in `drill` is sent before the answer is asked for (it is built only
+All offsets are **code-point** offsets into `copy_text` (Python). JavaScript strings are UTF-16, so the client slices through
+`Array.from(text)`, never `String.slice`, or an emoji or rare kanji shifts every later gap. Nothing in `drill` is sent before the answer is asked for (it is built only
 inside the reveal / closing-check response), so the pre-reveal leak checks (§13, §14) are unchanged.
 
 ### 18.2 Phase 1 — copy ×5 (client, no request)
 - View `drill_copy`. Shows `copy_text` with `copy_marks` in bold + underline (never colour alone), a counter "Copy {i} of 5" and
   five progress dots, an empty single-line-or-wrapping box, no button.
-- A copy counts when the typed text equals `copy_text` under the Tier 0 equality `check` uses (§4.6: `normalize_text`, then
-  the same case / width / trailing-punctuation rules). The match is evaluated on `input` **only when `!event.isComposing`** and again
+- A copy counts when the typed text equals `copy_text` after the sheet's own `norm` (NFC, line breaks and runs of spaces collapsed,
+  trimmed) and then NFKC on both sides: **case- and punctuation-sensitive, no katakana folding**. Copying must be exact, so this is
+  deliberately stricter than the server's Tier 0 used in phase 3 (`tier0._normalize_l2`: NFKC, plus katakana to hiragana for Japanese).
+  The gaps and the `recall` mode use the same client rule. The match is evaluated on `input` **only when `!event.isComposing`** and again
   on `compositionend`; a match counts the copy, clears the box, and moves the counter on by itself (so there is no Enter and no IME
   submit problem). Enter on a non-matching, non-empty box marks the first differing character (dotted underline plus
   sr-only "Check the marked character", shake unless reduced motion); the copy does not count, the text is kept.
@@ -1829,6 +1834,9 @@ Python) and returned in `drill.rounds`.
 4. **Retry set.** `attempt = 1` gives `retry_gaps` for a round that is repeated once; it is resampled up to 5 times until it
    differs from `gaps` (accepted equal for sentences too short to differ).
 5. Seeded, so a reload or resume shows the same gaps. If `answer_marks` is empty (the whole sentence differs), no unit is forced.
+6. Edge cases as built: fewer shares than rounds gives fewer rounds; a sentence with no word-like unit gives `drill: null`; marks that
+   overlap no unit force nothing; in Japanese (and in Chinese when jieba is missing) a Latin letter or digit inside the text is one unit
+   per character, as step 1 says literally.
 
 **Client** — view `drill_gaps`: the own-language sentence on top (`prompt_l1`; the learner's own sentence if there is none), then
 `copy_text` with each gap replaced by a sized text input (`aria-label` "Gap {j} of {m}"), heading "Fill the gaps · round {r} of
@@ -1850,9 +1858,13 @@ whose reveal returned a non-null `drill`; else 409 `NO_DRILL`. Same text validat
 1. Text equal to the learner's original sentence → `{"result": "unchanged"}`: no call, no check used.
 2. Tier 0 equal to the reference → `fixed`, no call (`detail.t0`).
 3. Else the re-check ([[features/dt-guided-self-repair.tech]] §6, same `recheck_sentence`), subject to `budget.recheck_allowed`; the
-   drill has its own counter, at most `DT_REPAIR_DRILL_FULL_CHECKS` (2) model checks, and each also counts toward
-   `DT_REPAIR_MAX_CHECKS_PER_DAY` and the token allowance. The item's own check cap is not used (it is closed).
-Response: `{"status":"success","item_id":7001,"result":"fixed"|"no_issue_found"|"still_flagged"|"unchanged"|"error"|"budget_exhausted","full_checks_used":1,"full_checks":2,"where":{…}|null,"drill_over":false,"answer":null}`.
+   drill has its own counter, at most `DT_REPAIR_DRILL_FULL_CHECKS` (2) model calls (errors count), kept in `item.active["drill"]`
+   as `{calls, errors}` (not shown to the learner; it survives a reload mid-drill and is reset when a daily sitting opens).
+   Each call is **checked against** `DT_REPAIR_MAX_CHECKS_PER_DAY` and the token allowance but is **not added to them**: the budget
+   counts `revision_checked` rows and a drill check writes none, so the 2-call cap per drill is the bound (decided 2026-12-04;
+   counting them would need a `budget.py` change). The item's own check cap is not used (it is closed).
+Errors: 409 `NO_DRILL`, 409 `CHECK_IN_PROGRESS`, 503 `DRILL_DISABLED` (flag off). Rate limit `dt_repair.drill_check`: 20 per minute, 300 per
+hour (`web/rate_limits.py`). Response: `{"status":"success","item_id":7001,"result":"fixed"|"no_issue_found"|"still_flagged"|"unchanged"|"error"|"budget_exhausted","full_checks_used":1,"full_checks":2,"where":{…}|null,"drill_over":false,"answer":null}`.
 `still_flagged` with a check left: "Still not quite. Try again." and the box is kept. The second `still_flagged`, `budget_exhausted`,
 or a second consecutive `error` returns `drill_over: true` (and, for `still_flagged` and `budget_exhausted`, `answer` — the same
 Answer object as §4.7 — so the learner sees it once more); the drill ends, never in a dead end. `fixed` and `no_issue_found` return
@@ -1864,6 +1876,10 @@ results are summarised in the one `drill_finished` event (§18.5).
 ### 18.5 Finishing and logging
 `POST /repair/items/<item_id>/drill/finish`, body
 `{"surface", "client_check_id" (uuid, idempotency key), "ended": "completed"|"full_failed"|"full_unchecked"|"abandoned", "copies_done", "copy_misses", "rounds": [{"round", "gaps", "misses", "shown", "repeated"}], "full": {"mode", "checks", "result"}, "active_ms"}`.
+Response `{"item_id", "recorded"}`; `recorded` is false (HTTP 200, nothing written, one log line per process) when the database
+rejects the `drill_finished` kind because the migration is not applied. Everything is clamped, never a 400, except `surface`,
+`client_check_id` and `ended`; `rounds[].gaps`, `misses` and `shown` accept a count or a list (its length is used); `text` is read from
+`full.text` or a top-level `text`; `trigger` is the server's, not the client's; 409 `NO_DRILL` for an item that does not qualify.
 Writes **one** `dt_repair_event` row: `kind = 'drill_finished'`, `hint_level = 4`, `result` = the full-phase result when it is one of
 the table's four values, else NULL, `text` = the last full-phase text (≤ 400), `result_detail` = `{"trigger", "ended", "copies_done", "copy_misses", "rounds", "full", "active_ms"}`.
 Idempotent on `(item_id, client_check_id)` (`uq_dt_repair_event_check`). Never changes `outcome`, `queue_status`, `due_on`,

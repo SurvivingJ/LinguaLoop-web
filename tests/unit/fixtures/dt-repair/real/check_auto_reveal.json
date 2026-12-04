@@ -25,6 +25,100 @@
   "check_cap": 4,
   "checks_used": 4,
   "closed": true,
+  "drill": {
+   "copies": 5,
+   "copy_marks": [
+    [
+     7,
+     12
+    ]
+   ],
+   "copy_text": "It's a great way to learn by doing.",
+   "full": "retranslate",
+   "full_checks": 2,
+   "gap_misses": 2,
+   "prompt_l1": "这是一个在实践中学习的好方法。",
+   "rounds": [
+    {
+     "gaps": [
+      [
+       5,
+       12
+      ]
+     ],
+     "retry_gaps": [
+      [
+       7,
+       12
+      ],
+      [
+       29,
+       34
+      ]
+     ],
+     "share": 0.3
+    },
+    {
+     "gaps": [
+      [
+       7,
+       12
+      ],
+      [
+       17,
+       19
+      ],
+      [
+       26,
+       34
+      ]
+     ],
+     "retry_gaps": [
+      [
+       7,
+       16
+      ],
+      [
+       20,
+       25
+      ],
+      [
+       29,
+       34
+      ]
+     ],
+     "share": 0.5
+    },
+    {
+     "gaps": [
+      [
+       0,
+       4
+      ],
+      [
+       7,
+       12
+      ],
+      [
+       17,
+       34
+      ]
+     ],
+     "retry_gaps": [
+      [
+       0,
+       12
+      ],
+      [
+       20,
+       34
+      ]
+     ],
+     "share": 0.7
+    }
+   ],
+   "trigger": "auto_cap"
+  },
   "hints_used": 3,
   "item_id": 7002,
   "outcome": "answer_shown",
