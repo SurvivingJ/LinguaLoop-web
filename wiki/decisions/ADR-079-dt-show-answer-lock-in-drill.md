@@ -34,10 +34,10 @@ blank out random parts of the sentence for you to fill in."*
    "No"). The score is never touched.
 6. **Forced, but never a trap.** No skip control; × / Escape still close the sheet (logged as abandoned). A gap missed twice is
    filled in; a missed round repeats once; a failed phase 3 twice shows the answer once more and ends the drill.
-7. **Cap.** At most **5** forced drills per learner-local day on the daily surface (owner: "just do 5"; a daily block holds at
-   most 6 items). The server has no identity for a block, so the cap is per day; whether that matches the owner's intent is an
-   open question. Unlimited in the pass (at most `DT_REPAIR_MAX_TARGETS` = 3 hinted steps). Items beyond the cap keep today's
-   answer screen.
+7. **No cap.** Every time it applies (decision 1) the drill is forced, on every surface: the repair pass right after a submit, the
+   daily session's "Fix your sentences" block and the Dual Translation page's "Review past mistakes" (owner, 2026-12-04: it applies
+   "whenever" the learner asks for the answer, in a session or on the page). An earlier draft capped forced drills per day; the cap
+   was my guess about effort, not the owner's request, and is removed.
 8. **Cost.** Phases 1 and 2 are string comparisons with no model call. Phase 3 is the existing re-check, capped at 2 checks
    per drill, counted in the daily re-check allowance.
 9. **One logged row.** One `dt_repair_event` of the new kind `drill_finished` per drill, detail in `result_detail`. This needs
@@ -45,7 +45,7 @@ blank out random parts of the sentence for you to fill in."*
 
 ## Consequences
 - The learner produces the answer from copy, then from partial cues, then from meaning, in the same minute it was shown.
-- A drill is about 9 inputs per sentence (5 copies, 3 gap rounds, 1 full): up to 27 in a pass, up to 45 on the daily surface in a day at the cap. Chinese and Japanese typing through an IME is slower; the owner chose five copies for every language anyway.
+- A drill is about 9 inputs per sentence (5 copies, 3 gap rounds, 1 full): up to 27 in a pass, up to 54 in a full daily block of 6 (nothing limits it). Chinese and Japanese typing through an IME is slower; the owner chose five copies for every language anyway.
 - The answer is already on the device after the reveal, so the leak checks ([[features/dt-guided-self-repair.tech]] §13) are
   unchanged; the drill adds no new pre-reveal data.
 - Passing the drill is not evidence of learning (it is a same-minute result); the next-day re-translation stays the real test.
@@ -57,7 +57,7 @@ blank out random parts of the sentence for you to fill in."*
 - **Fewer copies for Chinese and Japanese.** Offered (IME cost; [[design/dt-feedback/option-1-focused-correction/SPEC]] dropped
   retyping for that reason); the owner chose five everywhere.
 - **Letting a passed full test shorten the schedule.** Rejected by the owner.
-- **A cap of 3 forced drills.** Rejected by the owner in favour of 5.
+- **A cap on forced drills per day or per block (3, then 5).** Rejected: the owner wants the drill whenever the answer is asked for.
 - **Grading the copies and gaps with the model.** Rejected: exact text is known, so a string comparison is free and exact.
 - **A skip button.** Rejected: the owner asked for the drill to be forced; × remains for accessibility and the no-dead-end rule.
 

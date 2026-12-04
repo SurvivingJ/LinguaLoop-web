@@ -5,7 +5,6 @@ status: in-progress
 tech_page: ./dt-guided-self-repair.tech.md
 last_updated: 2026-12-04
 open_questions:
-  - "OPEN (owner, proposed 2026-12-04): the lock-in drill's cap of 5 is counted per learner-local day on the daily surface, because the server has no identity for a daily block. If 5 per block was meant, the block needs an id. See [[decisions/ADR-079-dt-show-answer-lock-in-drill]]."
   - "OPEN (owner, proposed 2026-12-04): the drill's time is credited as study time under the existing clamp (300 s for a repair pass); a drill of 9 inputs on up to 3 sentences can exceed it. Raise the clamp or leave it? Default: leave."
   - "OPEN (data, not a decision): drill thresholds (5 copies, gap shares 30/50/70 %, 2 misses per gap, 2 full checks) are design defaults; zh / ja / es drill strings will be unreviewed; not tried with a real IME keyboard."
   - "OPEN (owner): known issues of the re-check (unguarded prompt variant, no injection protection, stricter JSON parsing) are recorded in [[features/dt-guided-self-repair.tech]] section 15; fixing them needs a gold-set re-validation."
@@ -144,7 +143,9 @@ instead of Next, and three stages follow:
 It applies after "Show answer" and after the answer is shown automatically because the checks ran out, in the repair pass and in
 daily practice. It does not apply after "Mine is fine", "No issue found", a checker failure or an exhausted budget, or a
 sentence that is only shown (a word the learner did not know, in the pass). It is forced in the sense that there is no skip
-button; closing the sheet still works, so nobody is trapped. At most 5 forced drills per day in daily practice.
+button; closing the sheet still works, so nobody is trapped. There is no daily limit: it happens every time, whether the
+learner is in the repair pass after a submit, in the daily session's "Fix your sentences" block, or in the page's "Review past
+mistakes".
 
 **It changes nothing else.** The sentence still counts as "needed the answer": it comes back after 2 days, then 4, exactly as
 before, and the score is untouched. Passing the drill does not shorten that (owner: no). Typing the answer back a minute after
