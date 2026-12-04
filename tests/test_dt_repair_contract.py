@@ -30,7 +30,7 @@ from pathlib import Path
 import pytest
 
 import routes.dual_translation as dt_routes
-from services.dual_translation.repair import budget, settings, store
+from services.dual_translation.repair import budget, service, settings, store
 from tests.test_dt_repair_service import (  # noqa: F401  (scenario is a fixture)
     CID, GOLD, NOW, REPRO, SECRETS, USER, contract_for, error_rows, rc_err, scenario,
 )
@@ -191,8 +191,10 @@ def test_auto_reveal_and_budget(client, auth_headers, wired, rec, monkeypatch):
         text="You can make many things using it.", client_check_id=CID.format(8))))
 
 
-def test_unsure_and_direct_steps(client, auth_headers, wired, rec):
+def test_unsure_and_direct_steps(client, auth_headers, wired, rec, monkeypatch):
     sc = wired
+    # no rubric to read here: a directly shown sentence is not low-graded, so no drill (tech 18.1a)
+    monkeypatch.setattr(service, "_severity_weights", lambda db: None)
     rows = error_rows()
     rows[0]["confidence"] = 0.3          # every error of sentence 0 below the unsure threshold
     rows[0]["confidence_label"] = "low"
@@ -204,6 +206,71 @@ def test_unsure_and_direct_steps(client, auth_headers, wired, rec):
     rec("dispute_unsure", client.post(f"{BASE}/items/{first}/dispute", headers=auth_headers, json=_pass()))
     rec("reveal_direct", client.post(f"{BASE}/items/{second}/reveal", headers=auth_headers,
                                      json=_pass(reason="direct")))
+
+
+def test_direct_low_grade_reveal(client, auth_headers, wired, rec, monkeypatch):
+    """18.1: a sentence shown without being asked for, with a penalty of 5 or more (one major
+    error), is offered the drill with ``trigger: "low_grade"``."""
+    sc = wired
+    monkeypatch.setattr(service, "_severity_weights", lambda db: {"minor": 1, "major": 5, "critical": 25})
+    rows = error_rows()
+    rows[1]["subtype"] = "word_choice"   # ladder 'none' -> a direct step
+    rows[1]["severity"] = "major"
+    _submit(client, auth_headers, sc, rows)
+    _, second = _ids(sc)
+    body = rec("reveal_direct_low_grade", client.post(f"{BASE}/items/{second}/reveal", headers=auth_headers,
+                                                      json=_pass(reason="direct")))
+    assert body["outcome"] == "shown_directly" and body["drill"]["trigger"] == "low_grade"
+
+
+def test_drill_endpoints(client, auth_headers, wired, rec, monkeypatch):
+    """The two drill endpoints (tech 18.4, 18.5), in the order the sheet calls them."""
+    sc = wired
+    _submit(client, auth_headers, sc)
+    first, second = _ids(sc)
+    # an item that has not been revealed has no drill
+    rec("error_409_no_drill", client.post(f"{BASE}/items/{first}/drill/check", headers=auth_headers, json=_pass(
+        text="It's a fine way to learn by doing.")))
+    client.post(f"{BASE}/items/{first}/reveal", headers=auth_headers, json=_pass(reason="asked"))
+    rec("drill_check_unchanged", client.post(f"{BASE}/items/{first}/drill/check", headers=auth_headers, json=_pass(
+        text="It's a sick way to learn by doing.", since_prev_ms=800, active_ms=9000)))
+    assert sc.rc.calls == []
+    sc.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+    rec("drill_check_still", client.post(f"{BASE}/items/{first}/drill/check", headers=auth_headers, json=_pass(
+        text="It's a sick way to learn by doing!!", since_prev_ms=1200, active_ms=15000)))
+    sc.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+    over = rec("drill_check_over", client.post(f"{BASE}/items/{first}/drill/check", headers=auth_headers,
+                                               json=_pass(text="It's a sick way to learn by doing?")))
+    assert over["drill_over"] is True and over["answer"]["answer_sentence"] == "It's a great way to learn by doing."
+    finished = rec("drill_finish", client.post(f"{BASE}/items/{first}/drill/finish", headers=auth_headers, json=_pass(
+        client_check_id=CID.format(5), ended="full_failed", copies_done=5, copy_misses=1,
+        rounds=[{"round": 1, "gaps": 2, "misses": 1, "shown": 0, "repeated": False},
+                {"round": 2, "gaps": 2, "misses": 3, "shown": 1, "repeated": True},
+                {"round": 3, "gaps": 2, "misses": 0, "shown": 0, "repeated": False}],
+        full={"mode": "retranslate", "checks": 2, "result": "still_flagged",
+              "text": "It's a sick way to learn by doing?"},
+        active_ms=84000)))
+    assert finished == {"status": "success", "item_id": first, "recorded": True}
+    # the second sentence: the reference typed back is Tier 0 equal (no call), another good wording is
+    # accepted by the model, and the daily allowance can end the drill
+    client.post(f"{BASE}/items/{second}/reveal", headers=auth_headers, json=_pass(reason="asked"))
+    rec("drill_check_fixed", client.post(f"{BASE}/items/{second}/drill/check", headers=auth_headers, json=_pass(
+        text="You can make many things with it.")))
+    sc.rc.ok()
+    rec("drill_check_no_issue", client.post(f"{BASE}/items/{second}/drill/check", headers=auth_headers,
+                                            json=_pass(text="You can make many things using it.")))
+    monkeypatch.setattr(budget, "recheck_allowed", lambda db, u: False)
+    budget_body = rec("drill_check_budget", client.post(f"{BASE}/items/{second}/drill/check", headers=auth_headers,
+                                                       json=_pass(text="You can build many things with it.")))
+    assert budget_body["result"] == "budget_exhausted" and budget_body["answer"]["answer_sentence"]
+    # a database without migrations/dt_repair_drill_event.sql: the finish succeeds, nothing is written
+    sc.store.allowed_kinds.discard("drill_finished")
+    not_recorded = rec("drill_finish_not_recorded", client.post(
+        f"{BASE}/items/{second}/drill/finish", headers=auth_headers,
+        json=_pass(client_check_id=CID.format(6), ended="completed", copies_done=5, copy_misses=0, rounds=[],
+                   full={"mode": "retranslate", "checks": 0, "result": "fixed"})))
+    assert not_recorded["recorded"] is False
+    assert sum(1 for e in sc.store.events if e["kind"] == "drill_finished") == 1   # only the first finish
 
 
 def test_submit_variants(client, auth_headers, wired, rec, monkeypatch):
@@ -320,6 +387,7 @@ def test_nothing_before_reveal_carries_the_answer(client, auth_headers, wired):
         text = raw.decode("utf-8")
         for secret in SECRETS:
             assert secret not in text, (secret, text[:300])
+        assert '"drill"' not in text, text[:300]      # the drill rides only on a reveal (tech 18.1)
     # after the reveal of sentence 0 only its own answer arrives
     after = client.post(f"{BASE}/items/{first}/reveal", headers=auth_headers, json=_pass(reason="asked")).data
     assert "It's a great way to learn by doing." in after.decode("utf-8")
