@@ -197,7 +197,7 @@ The post-test word quiz (`word_quiz`) uses `get_word_quiz_candidates`, which liv
 ## Self-reported known words (ADR-078, 2026-12-04)
 
 Decision and rationale: [[decisions/ADR-078-prestudy-self-reported-known-words]]. Tasks: [[tasklist/prestudy-known-words.tasks]].
-Migration `migrations/prestudy_self_report_known.sql` (**not applied**; rollback file present).
+Migration `migrations/prestudy_self_report_known.sql` (**applied to the live database 2026-12-04**; rollback file present).
 
 - **Database.** `user_vocabulary_knowledge.self_report_known smallint NOT NULL DEFAULT 0`;
   `prestudy_sessions.marked_known_senses integer[] NOT NULL DEFAULT '{}'`; RPC

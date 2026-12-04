@@ -4,20 +4,20 @@ feature: test-prestudy
 prose_page: ../features/test-prestudy.md
 tech_page: ../features/test-prestudy.tech.md
 total_tasks: 4
-done: 3
+done: 4
 last_updated: 2026-12-04
 ---
 
 # Prestudy: mark a word known — Task Breakdown
 
 Decision: [[decisions/ADR-078-prestudy-self-reported-known-words]]. Owner request 2026-12-04. Built on branch
-`claude/lucid-babbage-uk550g`; nothing deployed, the migration is **not applied**.
+`claude/lucid-babbage-uk550g`; the Python and JavaScript are not deployed. The migration is **applied to the live database** (2026-12-04).
 
 ---
 
 ## TASK-1308: Migration — self-report evidence kind
 
-**Status:** [?] Done in the repo, awaiting live apply (owner applies migrations)
+**Status:** [x] Done 2026-12-04 (applied to the live database)
 **Feature:** test-prestudy
 **Type:** infra
 **Complexity:** S (1-3h)
@@ -29,8 +29,8 @@ Decision: [[decisions/ADR-078-prestudy-self-reported-known-words]]. Owner reques
 
 **Acceptance Criteria:**
 - [x] File and rollback written, in the security-lint shape (`SET search_path`, REVOKE from PUBLIC/anon/authenticated, GRANT service_role)
-- [ ] Applied to the live database; `tests/sql/check_function_acls.sql` returns nothing
-- [ ] Live probe: a mark on a word at 0.2 gives 0.90 / `known`; a second mark on a word at 0.97 leaves 0.97; `word_test_correct` unchanged
+- [x] Applied to the live database (Supabase migration `prestudy_self_report_known`); catalog check: EXECUTE held only by `postgres` and `service_role`, not SECURITY DEFINER, `search_path=public, pg_temp`. `tests/sql/check_function_acls.sql` itself was not run
+- [x] Live probe, rolled back: p 0.3975 -> 0.9000 / `known`; p 0.98 stays 0.98; a sense with no row is created at 0.90 and a duplicate id counts once; a sense of another language is ignored; `self_report_known` 1, `word_test_correct` 0, `word_test_wrong` 0. After the probe: 1,208 rows, none self-reported
 
 **Files to Create / Modify:**
 - `migrations/prestudy_self_report_known.sql`, `migrations/prestudy_self_report_known_rollback.sql`
