@@ -1315,6 +1315,7 @@ Bayesian Knowledge Tracing (BKT) state for each user-sense pair.
 | `updated_at` | timestamptz | YES | now() | |
 | `placement_correct` | smallint | NO | 0 | Placement answers counted as correct evidence (`placement_evidence_kind.sql`) |
 | `placement_wrong` | smallint | NO | 0 | Placement answers counted as wrong evidence |
+| `self_report_known` | smallint | NO | 0 | Times the learner marked the sense "I already know this" in prestudy (ADR-078; `prestudy_self_report_known.sql`, **not applied**). Never counted as a word-test answer |
 
 - **Primary Key:** `user_vocabulary_knowledge_pkey (id)`
 - **Unique:** `user_vocabulary_knowledge_user_id_sense_id_key (user_id, sense_id)`
@@ -2152,6 +2153,8 @@ tables are service-role only (RLS on, all client privileges revoked, no policy).
 
 ### `prestudy_sessions`
 One row per prestudy session (the Measurement record).
+
+*2026-12-04: `marked_known_senses integer[] NOT NULL DEFAULT '{}'` (words marked "I already know this"; ADR-078, `prestudy_self_report_known.sql`, not applied) is added to the table below.*
 
 | Column | Type | Notes |
 |---|---|---|
