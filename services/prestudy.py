@@ -466,6 +466,30 @@ def test_sense_ids(db, test: dict) -> set[int]:
     return allowed
 
 
+MAX_KNOWN_PER_CALL = 200
+
+
+def record_self_reported_known(db, user_id: str, language_id: int, sense_ids,
+                               allowed: set[int]) -> Optional[list[int]]:
+    """The learner marked words "I already know this" on the prestudy page.
+
+    Only senses of this test are accepted (``allowed``, from ``test_sense_ids``).
+    Returns the sense ids written, [] when none of ``sense_ids`` is the test's,
+    and None when the write failed (the page keeps the marks pending and sends
+    them again). See ADR-078: p_known goes to at least 0.90, as a self-report
+    evidence kind, with no ladder admission and no frequency inference.
+    """
+    from services.vocabulary.knowledge_service import VocabularyKnowledgeService
+    ids = _sense_list(sense_ids, allowed, MAX_KNOWN_PER_CALL)
+    if not ids:
+        return []
+    rows = VocabularyKnowledgeService(db).update_from_self_report_batch(user_id, language_id, ids)
+    if rows is None:
+        return None
+    return sorted(int(r.get('out_sense_id') or r.get('sense_id')) for r in rows
+                  if (r.get('out_sense_id') or r.get('sense_id')) is not None)
+
+
 def start_session(db, user_id: str, test: dict, *, test_type: str = 'reading', trigger: str = 'opt_in',
                   plan_mode: Optional[str] = None, unknown_share=None, mode: str = 'prime',
                   session_block_id: Optional[str] = None, load_date: Optional[str] = None) -> Optional[str]:
@@ -635,10 +659,23 @@ def complete_session(db, user_id: str, session: dict, metrics: dict, allowed: se
     if session.get('mode') == 'followup':
         update['followup'] = {'words': words_quizzed, 'first_try_correct': update['first_try_correct'],
                               'first_try_total': update['first_try_total']}
+    marked_known = _sense_list(m.get('marked_known_sense_ids'), allowed)
+    if marked_known:
+        update['marked_known_senses'] = marked_known
     try:
         db.table('prestudy_sessions').update(update).eq('id', session['id']).eq('user_id', user_id).execute()
     except Exception as e:
-        logger.warning("prestudy session complete failed: %s", e)
+        # marked_known_senses needs migrations/prestudy_self_report_known.sql; without it
+        # the whole row would be refused, so the record is kept without that field.
+        if marked_known:
+            update.pop('marked_known_senses', None)
+            try:
+                db.table('prestudy_sessions').update(update).eq('id', session['id']).eq('user_id', user_id).execute()
+                e = None
+            except Exception as e2:
+                e = e2
+        if e is not None:
+            logger.warning("prestudy session complete failed: %s", e)
     credited = False
     if update['active_seconds'] > 0:
         try:

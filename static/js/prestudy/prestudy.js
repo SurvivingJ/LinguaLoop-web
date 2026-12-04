@@ -77,6 +77,9 @@
     followSenses: [],
     canProduce: true, // payload produce_available (false: the follow-up ends without Produce)
     added: new Set(), // senses the learner marked "I don't know this" in the preview
+    knownMarked: new Set(), // senses marked "I already know this" (ADR-078); never drilled, never in `added`
+    knownPending: new Set(), // marked but not yet sent: Undo is possible until they are
+    knownPrev: {}, // sid -> S.know value before the mark, for Undo
     hasEx: new Set(), // linked senses with ladder exercises (payload has_exercises)
     exLoader: null, // on-demand exercises for words that join the drill set
     buildToken: 0, // the prime build waiting for exercises (a newer build cancels it)
@@ -87,6 +90,9 @@
   // The prime drills every unknown, encountered and learning word (below
   // probably_known), plus any word the learner adds from the passage.
   const DRILL_MAX_P = 0.75;
+  // "I already know this" (ADR-078): the word is treated as fully known. The server
+  // (update_vocabulary_from_self_report_batch) raises p_known to at least this value.
+  const KNOWN_P = 0.9;
   const MAX_EST_MINUTES = 30;
   // Senses per on-demand exercises request (services/prestudy.py MAX_ON_DEMAND_SENSES).
   const MAX_FETCH_SENSES = 20;
@@ -952,7 +958,7 @@
       <div class="ps-pop-d">${esc(g.def || T('prestudy.no_gloss'))}</div>
       ${g.ex ? `<div class="ps-pop-ex ld-tl" lang="${lang}">${esc(g.ex)}</div>` : ''}
       <div class="ps-pop-meta ld-wrap"><span class="ld-tag ld-tag--${STATUS_TAG[status(p)]}">${esc(T('prestudy.status_' + status(p)))}</span><span class="ld-tag">${esc(T('prestudy.pop_in_passage', { n: r.occ || 0 }))}</span>${r.inQ ? `<span class="ld-tag ld-tag--brand">${esc(T('prestudy.in_question'))}</span>` : ''}${p < DRILL_MAX_P && !S.added.has(sid) && S.mode !== 'followup' ? `<span class="ld-tag">${esc(T('prestudy.pop_in_drill'))}</span>` : ''}</div>
-      <div class="ld-row ps-pop-actions">${popAddButton(sid, p)}<button type="button" class="ld-btn ld-btn--sm ld-btn--ghost ps-pop-close" id="psPopClose">${esc(T('prestudy.pop_close'))}</button></div>`;
+      <div class="ld-row ps-pop-actions">${popAddButton(sid, p)}${popKnownButton(sid, p)}<button type="button" class="ld-btn ld-btn--sm ld-btn--ghost ps-pop-close" id="psPopClose">${esc(T('prestudy.pop_close'))}</button></div>`;
     $('psPopClose').onclick = (ev) => {
       ev.stopPropagation();
       hidePop(true);
@@ -988,18 +994,120 @@
       POP.style.top = Math.max(8, top) + 'px';
       POP.style.left = Math.max(8, Math.min(rc.left, vw - w - 8)) + 'px';
     }
-    const first = POP.querySelector('#psPopAdd') || $('psPopClose');
+    const knownBtn = $('psPopKnown');
+    if (knownBtn)
+      knownBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (S.knownPending.has(sid)) undoKnown(sid);
+        else markKnown(sid);
+        hidePop(true);
+      };
+    const first = POP.querySelector('#psPopAdd') || knownBtn || $('psPopClose');
     if (first) first.focus({ preventScroll: true });
   }
   // Words below probably_known are always drilled; any other linked word can be
   // added by the learner ("I don't know this") and removed again.
   function popAddButton(sid, p) {
-    if (S.mode === 'followup') return '';
+    if (S.mode === 'followup' || S.knownMarked.has(sid)) return '';
     if (isDrilled(p, false) && !S.added.has(sid)) return '';
     const on = S.added.has(sid);
     return `<button type="button" class="ld-btn ld-btn--sm ld-grow ${on ? 'ld-btn--ghost' : ''}" id="psPopAdd">${esc(T(on ? 'prestudy.pop_remove' : 'prestudy.pop_add'))}</button>`;
   }
+  // "I already know this": offered on any word the learner has not yet said they
+  // know and the stored estimate does not already call known; a marked word shows
+  // Undo until the mark is sent (when the prime starts), then only a tag.
+  function popKnownButton(sid, p) {
+    if (S.mode === 'followup') return '';
+    if (S.knownMarked.has(sid)) {
+      return S.knownPending.has(sid)
+        ? `<button type="button" class="ld-btn ld-btn--sm ld-btn--ghost ld-grow" id="psPopKnown">${esc(T('prestudy.pop_known_undo'))}</button>`
+        : `<span class="ld-tag ld-tag--ok">${esc(T('prestudy.pop_known_tag'))}</span>`;
+    }
+    if (p >= KNOWN_P) return '';
+    return `<button type="button" class="ld-btn ld-btn--sm ld-grow" id="psPopKnown">${esc(T('prestudy.pop_known'))}</button>`;
+  }
+  // The word is known from now on: out of the drill, out of the unknown highlights,
+  // and out of a prime already built. Its earlier answers in this prime stay in
+  // S.answers, but the server skips marked words when it writes evidence.
+  function markKnown(sid) {
+    if (S.mode === 'followup' || S.knownMarked.has(sid)) return;
+    S.knownPrev[sid] = S.know[sid];
+    S.knownMarked.add(sid);
+    S.knownPending.add(sid);
+    S.added.delete(sid);
+    S.know[sid] = Math.max(pNow(sid), KNOWN_P);
+    applyKnownToQuiz(sid);
+    if (S.step === 1) drawPreview();
+    // in the prime the learner has just said it: send it now; in the preview it waits
+    // for the prime to start so that Undo stays a purely local action
+    if (S.step === 2) flushKnown();
+  }
+  function undoKnown(sid) {
+    if (!S.knownPending.has(sid)) return;
+    S.knownPending.delete(sid);
+    S.knownMarked.delete(sid);
+    if (S.knownPrev[sid] === undefined) delete S.know[sid];
+    else S.know[sid] = S.knownPrev[sid];
+    delete S.knownPrev[sid];
+    // its prime items went with the mark: rebuild the prime if nothing was answered yet
+    if (S.quiz && S.phase === 'prime' && !S.quiz.queue.some((it) => it.answered != null))
+      S.quiz = null;
+    drawPreview();
+  }
+  // Drop the word's unanswered items from a prime that is already built (answered
+  // items stay: they are history). A prime with nothing answered is rebuilt.
+  function applyKnownToQuiz(sid) {
+    const q = S.quiz;
+    if (!q || S.mode === 'followup' || S.phase !== 'prime') return;
+    if (!q.queue.some((it) => it.answered != null)) {
+      S.quiz = null;
+      if (S.step === 2) {
+        buildQuiz();
+        updateActionBar();
+      }
+      return;
+    }
+    // everything before q.i is answered, so removing later items leaves q.i valid
+    q.queue = q.queue.filter((it) => String(it.sid) !== String(sid) || it.answered != null);
+    q.words = q.words.filter((w) => String(w) !== String(sid));
+    if (S.step === 2) {
+      drawQuiz();
+      updateActionBar();
+    }
+  }
+  // Send the pending marks (POST .../prestudy/known). A failed or unsaved send keeps
+  // them pending; the next flush (prime start, a prime mark, leaving the page) retries.
+  let knownInFlight = null;
+  async function flushKnown(opts) {
+    const sids = Array.from(S.knownPending);
+    if (!sids.length) return true;
+    if (knownInFlight && !(opts && opts.keepalive)) return knownInFlight;
+    knownInFlight = (async () => {
+      try {
+        const res = await window.authFetch(
+          `/api/tests/${encodeURIComponent(S.slug)}/prestudy/known`,
+          {
+            method: 'POST',
+            body: JSON.stringify({ sense_ids: sids.map(Number) }),
+            keepalive: !!(opts && opts.keepalive),
+          }
+        );
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const j = await res.json();
+        if (!((j && j.data) || j || {}).saved) throw new Error('not saved');
+        sids.forEach((sid) => S.knownPending.delete(sid));
+        return true;
+      } catch (e) {
+        console.warn('[prestudy] known words not saved yet:', e);
+        return false;
+      } finally {
+        knownInFlight = null;
+      }
+    })();
+    return knownInFlight;
+  }
   function toggleAdded(sid) {
+    if (S.knownMarked.has(sid)) return;
     if (S.added.has(sid)) S.added.delete(sid);
     else S.added.add(sid);
     // an added word's exercises load now, before the prime needs them; its count chip follows
@@ -2058,6 +2166,7 @@
       active_seconds: S.timer ? Math.round(S.timer.stop() / 1000) : 0,
       tests_dropped_today: S.droppedToday,
       met_sense_ids: S.mode === 'prime' ? metSenses(q) : [],
+      marked_known_sense_ids: Array.from(S.knownMarked).map(Number),
     };
   }
   // New-word drill (ADR-040): a word whose prime met intro session 1's target
@@ -2294,10 +2403,12 @@
     const next = $('psNextStep'),
       note = $('psBarNote'),
       idk = $('psIdk'),
+      know = $('psKnow'),
       chk = $('psCheck');
     if (!next) return;
     let showNext = true,
       showIdk = false,
+      showKnow = false,
       showCheck = false,
       hint = '';
     next.disabled = false;
@@ -2322,6 +2433,9 @@
           showCheck = !!S.check;
           hint = T('prestudy.idk_note');
           idk.onclick = () => answer(false, null, { idk: true });
+          // "I already know this word": only in the main prime, not the extra round
+          showKnow = S.phase === 'prime' && S.mode !== 'followup';
+          if (showKnow) know.onclick = () => markKnown(String(it.sid));
         }
       } else if (S.phase === 'ready' && R && !R.results && R.i < R.words.length) {
         next.textContent = T('prestudy.next');
@@ -2355,6 +2469,7 @@
     }
     next.hidden = !showNext;
     idk.hidden = !showIdk;
+    if (know) know.hidden = !showKnow;
     chk.hidden = !showCheck;
     idk.classList.toggle('ld-btn--block', showIdk && !showCheck && !showNext);
     // step 3 buttons
@@ -2374,6 +2489,8 @@
   }
   function go(n) {
     S.step = n;
+    // the preview is over: marks made there are final (Undo only lives on the preview)
+    if (n !== 1) flushKnown();
     document.querySelectorAll('.ps-step').forEach((s) => {
       const on = s.dataset.step === String(n);
       s.classList.toggle('active', on);
@@ -2711,6 +2828,11 @@
     }
   }
 
+  // leaving the page with marks not yet sent: send them with keepalive
+  window.addEventListener('pagehide', () => {
+    if (S.knownPending.size) flushKnown({ keepalive: true });
+  });
+
   // exposed for unit-style checks in the browser console and tests
   window.LinguaPrestudy = {
     gradeJa,
@@ -2730,6 +2852,7 @@
     isDrilled,
     createExerciseLoader,
     DRILL_MAX_P,
+    KNOWN_P,
     MAX_FETCH_SENSES,
   };
 
