@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-02
+last_updated: 2026-12-04
 ---
 
 # Master Task List
@@ -24,8 +24,10 @@ below.
 | Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 79 | 78 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 244 | 396 |
-| **Total distinct task ids** | **437** | **612** |
+| Done | 248 | 400 |
+| **Total distinct task ids** | **441** | **616** |
+
+*2026-12-04 (prestudy: mark a word known):* four new ids in [[tasklist/prestudy-known-words.tasks]] ([[decisions/ADR-078-prestudy-self-reported-known-words]]): TASK-1309, 1310 and 1311 Done (Done +3), TASK-1308 (the migration) was Awaiting live apply and is now Done too (applied 2026-12-04): net Done +4, Awaiting 0; total +4.
 
 *2026-12-02 (DT: past-mistake review is a re-translation):* two new ids in [[tasklist/dt-review-retranslate.tasks]]: TASK-1307 (the review re-translation, [[decisions/ADR-076-dt-review-is-a-retranslation]]) is **Done** in the repo; TASK-1306 (leave sentences identical to the reference out of the grader request, [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]]) was built and then **withdrawn** the same day, so it is Won't Do and not in the code. Nothing is incomplete, so no row joins this file; in the union Done +1, Won't Do +1 and two new ids (612). Not deployed.
 
