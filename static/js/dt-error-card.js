@@ -188,24 +188,56 @@ const DTErrorCard = (function () {
         '</div>';
     }
 
-    html +=
-      '<div class="dtec-label small fw-semibold mb-1">' +
-      esc(t('dt_card.answer_label', 'Answer')) +
-      '</div>' +
-      '<p class="dtec-answer fs-5 mb-3">' +
-      esc(answerOf(card)) +
-      '</p>';
+    const answer = answerOf(card);
 
     if (card && card.card_type === CARD_TYPE_ISOLATE && p.target_sentence) {
+      // The learner was asked to translate a whole sentence, so the reveal leads
+      // with that sentence (corrected part highlighted), then names the drilled
+      // part separately. Leading with the bare fragment read like a cloze answer
+      // with the blank missing.
       html +=
         '<div class="dtec-label small fw-semibold mb-1">' +
         esc(t('dt_card.full_sentence_label', 'Full sentence')) +
         '</div>' +
         '<blockquote class="dtec-target border-start border-3 ps-3 mb-3">' +
-        esc(p.target_sentence) +
-        '</blockquote>';
+        highlightedSentenceHTML(String(p.target_sentence), answer) +
+        '</blockquote>' +
+        '<div class="dtec-label small fw-semibold mb-1">' +
+        esc(t('dt_card.key_part_label', 'Corrected part')) +
+        '</div>' +
+        '<p class="dtec-answer fs-5 mb-3">' +
+        esc(answer) +
+        '</p>';
+      return html;
     }
+
+    html +=
+      '<div class="dtec-label small fw-semibold mb-1">' +
+      esc(t('dt_card.answer_label', 'Answer')) +
+      '</div>' +
+      '<p class="dtec-answer fs-5 mb-3">' +
+      esc(answer) +
+      '</p>';
     return html;
+  }
+
+  /**
+   * `sentence` as escaped HTML with the corrected `answer` wrapped in
+   * <mark class="dtec-focus">. Highlights only when `answer` occurs exactly
+   * once - with zero or several matches there is no safe guess at which span
+   * the card is about, so the sentence is shown plain (same conservatism as
+   * _blank_span_for in services/dual_translation/cards.py).
+   */
+  function highlightedSentenceHTML(sentence, answer) {
+    const first = answer ? sentence.indexOf(answer) : -1;
+    if (first === -1 || sentence.indexOf(answer, first + 1) !== -1) return esc(sentence);
+    return (
+      esc(sentence.slice(0, first)) +
+      '<mark class="dtec-focus">' +
+      esc(answer) +
+      '</mark>' +
+      esc(sentence.slice(first + answer.length))
+    );
   }
 
   function ratingHTML() {
