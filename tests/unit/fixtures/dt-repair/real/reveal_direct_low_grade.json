@@ -1,0 +1,120 @@
+{
+ "body": {
+  "answer": {
+   "answer_marks": [
+    [
+     25,
+     32
+    ]
+   ],
+   "answer_sentence": "You can make many things with it.",
+   "explanation": "Meaning reversed: “without it” → “with it”.",
+   "explanation_lang": "zh",
+   "heading": "compare",
+   "l2": "en",
+   "learner_marks": [
+    [
+     25,
+     35
+    ]
+   ],
+   "learner_sentence": "You can make many things without it."
+  },
+  "back_later": null,
+  "closed": true,
+  "drill": {
+   "copies": 5,
+   "copy_marks": [
+    [
+     25,
+     32
+    ]
+   ],
+   "copy_text": "You can make many things with it.",
+   "full": "retranslate",
+   "full_checks": 2,
+   "gap_misses": 2,
+   "prompt_l1": "你可以用它做很多东西。",
+   "rounds": [
+    {
+     "gaps": [
+      [
+       13,
+       17
+      ],
+      [
+       25,
+       29
+      ]
+     ],
+     "retry_gaps": [
+      [
+       13,
+       17
+      ],
+      [
+       30,
+       32
+      ]
+     ],
+     "share": 0.3
+    },
+    {
+     "gaps": [
+      [
+       0,
+       3
+      ],
+      [
+       18,
+       32
+      ]
+     ],
+     "retry_gaps": [
+      [
+       8,
+       24
+      ],
+      [
+       30,
+       32
+      ]
+     ],
+     "share": 0.5
+    },
+    {
+     "gaps": [
+      [
+       4,
+       7
+      ],
+      [
+       13,
+       32
+      ]
+     ],
+     "retry_gaps": [
+      [
+       0,
+       12
+      ],
+      [
+       18,
+       24
+      ],
+      [
+       30,
+       32
+      ]
+     ],
+     "share": 0.7
+    }
+   ],
+   "trigger": "low_grade"
+  },
+  "item_id": 7003,
+  "outcome": "shown_directly",
+  "status": "success"
+ },
+ "http": 200
+}

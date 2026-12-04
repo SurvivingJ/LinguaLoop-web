@@ -1,0 +1,37 @@
+{
+ "body": {
+  "answer": {
+   "answer_marks": [
+    [
+     7,
+     12
+    ]
+   ],
+   "answer_sentence": "It's a great way to learn by doing.",
+   "explanation": "“sick” 是俚语，这里应该用 “great”。",
+   "explanation_lang": "zh",
+   "heading": "compare",
+   "l2": "en",
+   "learner_marks": [
+    [
+     7,
+     11
+    ]
+   ],
+   "learner_sentence": "It's a sick way to learn by doing."
+  },
+  "drill_over": true,
+  "full_checks": 2,
+  "full_checks_used": 2,
+  "item_id": 7002,
+  "result": "still_flagged",
+  "status": "success",
+  "where": {
+   "end": 11,
+   "point": false,
+   "start": 7,
+   "text": "sick"
+  }
+ },
+ "http": 200
+}
