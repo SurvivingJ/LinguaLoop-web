@@ -862,6 +862,14 @@
   color: var(--ink);
 }
 
+.dtec .dtec-focus {
+  padding: 0 2px;
+  border-radius: var(--r-sm, 4px);
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+  color: inherit;
+  font-weight: 600;
+}
+
 .dtec textarea {
   font-size: 1rem;
 }
