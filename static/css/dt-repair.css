@@ -795,6 +795,279 @@
   font-size: 0.9375rem;
 }
 
+/* ---------- lock-in drill after "Show answer" (tech §18): copy, gaps, in full ---------- */
+.dtr-drill {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 8px;
+}
+
+.dtr-drill > * {
+  flex: none;
+}
+
+.dtr-drill > .dtr-field {
+  flex: 0 1 auto;
+}
+
+.dtr-drill h2 {
+  font-family: var(--dtr-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--dtr-text-2);
+}
+
+/* "Copy 2 of 5" and five dots: a filled dot is a counted copy, a ringed one the copy being typed,
+   an empty one a copy to come. The words carry the count; the dots are only a picture of it. */
+.dtr-dprog {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.dtr-dcount {
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.dtr-pips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dtr-pips i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--dtr-field-border);
+  background: transparent;
+}
+
+.dtr-pips i.dtr-done {
+  background: var(--dtr-success);
+  border-color: var(--dtr-success);
+}
+
+.dtr-pips i.dtr-cur {
+  border-color: var(--dtr-primary);
+  box-shadow: 0 0 0 3px var(--dtr-focus);
+}
+
+/* the sentence being copied: the same bold + underline for the changed phrase as the answer view */
+.dtr-drill .dtr-cmp {
+  margin-bottom: 12px;
+}
+
+.dtr-drill.dtr-f1 .dtr-sent {
+  font-size: 1.1875rem;
+}
+
+.dtr-drill.dtr-f2 .dtr-sent {
+  font-size: 1.0625rem;
+}
+
+.dtr-drill.dtr-f3 .dtr-sent {
+  font-size: 0.9375rem;
+}
+
+.dtr-drill.dtr-f1 .dtr-field {
+  font-size: 1.125rem;
+}
+
+.dtr-drill.dtr-f2 .dtr-field {
+  font-size: 1rem;
+}
+
+.dtr-drill.dtr-f3 .dtr-field {
+  font-size: 0.9375rem;
+}
+
+.dtr-drill.dtr-clamp #dtr-dsent .dtr-sent {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--dtr-cl, 3);
+  overflow: hidden;
+}
+
+.dtr-drill.dtr-clamp .dtr-cmp.dtr-more {
+  cursor: pointer;
+}
+
+.dtr-drill.dtr-tt h2 {
+  /* hidden visually on the tightest screens, still focusable and read out */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dtr-drill.dtr-tt .dtr-cmp {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.dtr-drill.dtr-tt .dtr-dprog {
+  margin-bottom: 6px;
+}
+
+/* the first wrong character of a copy: a dotted underline on a tint, never colour alone */
+.dtr-mirror .dtr-miss {
+  background: var(--dtr-mark-wash);
+  border-radius: 3px;
+  text-decoration: underline dotted 3px var(--dtr-mark);
+  text-underline-offset: 5px;
+}
+
+.dtr-mirror .dtr-miss-end {
+  display: inline-block;
+  width: 0.8em;
+  height: 1em;
+  vertical-align: text-bottom;
+  border-bottom: 3px dotted var(--dtr-mark);
+}
+
+/* fill the gaps */
+.dtr-gsrc {
+  margin: 0 0 12px;
+  color: var(--dtr-text-2);
+  font-size: 0.9375rem;
+}
+
+.dtr-gsrc span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.dtr-drill.dtr-pc .dtr-gsrc span {
+  -webkit-line-clamp: var(--dtr-cl, 2);
+}
+
+.dtr-drill.dtr-np .dtr-gsrc {
+  display: none;
+}
+
+.dtr-gapsent .dtr-sent {
+  line-height: 2;
+}
+
+.dtr-gapsent .dtr-sent:lang(zh),
+.dtr-gapsent .dtr-sent:lang(ja) {
+  line-height: 2;
+}
+
+.dtr-gw {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0 2px;
+}
+
+.dtr-gin {
+  font: inherit;
+  font-size: max(1em, 16px); /* never below 16px: iOS zooms into a smaller field */
+  color: inherit;
+  height: 1.55em;
+  min-width: 0;
+  padding: 0 4px;
+  text-align: center;
+  background: var(--dtr-surface);
+  border: 0;
+  border-bottom: 3px solid var(--dtr-field-border);
+  border-radius: 6px 6px 0 0;
+  vertical-align: middle;
+}
+
+.dtr-gin:focus {
+  border-bottom-color: var(--dtr-primary);
+  box-shadow: 0 0 0 3px var(--dtr-focus);
+}
+
+/* a miss: dotted underline (and the screen-reader text), never colour alone */
+.dtr-gin.dtr-miss {
+  background: var(--dtr-mark-wash);
+  border-bottom: 3px dotted var(--dtr-mark);
+}
+
+/* typed right: it locks and reads as part of the sentence */
+.dtr-gin.dtr-ok {
+  background: transparent;
+  border-bottom: 3px solid var(--dtr-success);
+  font-weight: 600;
+}
+
+/* filled in for the learner after the misses: bold, with the word "shown" beside it */
+.dtr-gin.dtr-shown {
+  background: var(--dtr-wash);
+  border-bottom: 3px solid var(--dtr-primary);
+  font-weight: 700;
+}
+
+.dtr-gtag {
+  margin-inline-start: 3px;
+  font-size: 0.6875em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dtr-text-2);
+}
+
+.dtr-gw.dtr-shake {
+  animation: dtr-shake 0.3s;
+}
+
+/* a long sentence on a short screen: tighter lines and gaps, then smaller type, before anything
+   would have to scroll */
+.dtr-drill.dtr-cp .dtr-gapsent .dtr-sent {
+  line-height: 1.65;
+}
+
+.dtr-drill.dtr-cp .dtr-gin {
+  height: 1.3em;
+  padding: 0 2px;
+  border-bottom-width: 2px;
+}
+
+.dtr-drill.dtr-cp .dtr-gw {
+  margin: 0;
+}
+
+.dtr-kb .dtr-drill.dtr-cp .dtr-cmp {
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+.dtr-kb .dtr-drill.dtr-cp .dtr-dprog {
+  margin-bottom: 3px;
+}
+
+.dtr-drill.dtr-f4 .dtr-sent {
+  font-size: 0.8125rem;
+}
+
+/* the full phase: the sentence to translate gives way to a long translation */
+.dtr-prompt.dtr-p1 span {
+  -webkit-line-clamp: 1;
+}
+
+.dtr-prompt.dtr-pn {
+  display: none;
+}
+
+/* no button below the copy and gap views until a round is done: no dead strip under them */
+.dtr-act:empty {
+  padding-block: 6px;
+}
+
 /* ---------- keyboard open on a phone: label, field, hint, one row of actions ---------- */
 .dtr-kb .dtr-prompt,
 .dtr-kb .dtr-eyebrow {
@@ -930,6 +1203,65 @@
   flex: 1 1 0;
 }
 
+/* the lock-in drill with the keyboard open: the title steps aside (the counter says it), the
+   sentence and the gap view get tighter */
+.dtr-kb .dtr-drill h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dtr-kb .dtr-dprog {
+  margin-bottom: 6px;
+}
+
+.dtr-kb .dtr-drill .dtr-cmp {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.dtr-kb .dtr-drill .dtr-sent {
+  font-size: 1.125rem;
+}
+
+.dtr-kb .dtr-drill.dtr-f1 .dtr-sent,
+.dtr-kb .dtr-drill.dtr-f2 .dtr-sent {
+  font-size: 1rem;
+}
+
+.dtr-kb .dtr-drill.dtr-f3 .dtr-sent {
+  font-size: 0.9375rem;
+}
+
+.dtr-kb .dtr-drill.dtr-f4 .dtr-sent {
+  font-size: 0.8125rem;
+}
+
+.dtr-kb .dtr-prompt.dtr-source.dtr-p1 span {
+  -webkit-line-clamp: 1;
+}
+
+.dtr-kb .dtr-prompt.dtr-source.dtr-pn {
+  display: none;
+}
+
+.dtr-kb .dtr-gsrc {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+}
+
+.dtr-kb .dtr-gapsent .dtr-sent {
+  line-height: 1.9;
+}
+
+.dtr-kb .dtr-drill .dtr-slot {
+  margin-top: 6px;
+}
+
 /* ---------- full-text overlay (tap a truncated prompt or sentence) ---------- */
 .dtr-full {
   position: absolute;
@@ -983,7 +1315,8 @@
   .dtr-slot.dtr-in,
   .dtr-pop,
   .dtr-field,
-  .dtr-field.dtr-shake {
+  .dtr-field.dtr-shake,
+  .dtr-gw.dtr-shake {
     animation: none;
     transition: none;
   }

@@ -894,7 +894,7 @@ async function toCopy(mockOptions, name, sheetOpts) {
 }
 
 async function copiesDone(n = 5) {
-  for (let k = 0; k < n; k++) put(dBox(), REF);
+  for (let k = 0; k < n; k++) put(dBox(), mock.lastDrill.copy_text);
   await flush();
 }
 
@@ -972,9 +972,9 @@ describe('drill: the answer view button', () => {
   it('shows up on the check that closes with an automatic reveal, and on a direct step', async () => {
     openPassWith('en_errors', { drill: true, checkCap: 2 });
     await click('#dtr-go');
-    type('a wrong try');
+    type("It's a sick way to learn by doing!");
     await click('#dtr-check');
-    type('another wrong try');
+    type("It's a sick way to study by doing!");
     await click('#dtr-check');
     expect(view()).toBe('reveal');
     expect($('#dtr-drill')).not.toBeNull();
@@ -1060,7 +1060,7 @@ describe('drill: copy it five times', () => {
     const e = pressEnter(dBox());
     expect(e.defaultPrevented).toBe(true);
     const mark = $('#dtr-dmirror .dtr-miss');
-    expect(mark.textContent).toBe('t'); // "grate": the first wrong character is the "t"
+    expect(mark.textContent).toBe('a'); // "grate": the first wrong character is the "a"
     expect(dBox().value).toBe("It's a grate way to learn by doing.");
     expect($('#dtr-dcount').textContent).toBe('Copy 1 of 5');
     expect($('#dtr-dslot .dtr-sr').textContent).toBe('Check the marked character');
@@ -1092,6 +1092,7 @@ describe('drill: copy it five times', () => {
     pressEnter(dBox());
     expect($('#dtr-dfield').classList.contains('dtr-shake')).toBe(true);
     handle.dispose();
+    document.querySelectorAll('.dtr-scrim').forEach((e) => e.remove()); // the animated one lingers
     window.matchMedia = (q) => ({
       matches: /reduce/.test(q),
       addEventListener() {},
@@ -1289,8 +1290,8 @@ describe('drill: fill the gaps', () => {
 
   it('a clean round auto-advances when the sheet auto-advances, and waits for Next otherwise', async () => {
     handle.dispose();
-    vi.useFakeTimers();
     await toCopy({ drill: true }, 'en_errors', { autoAdvance: true });
+    vi.useFakeTimers();
     for (let k = 0; k < 5; k++) put(dBox(), REF);
     await vi.advanceTimersByTimeAsync(10);
     gapsOf(0).forEach((t, j) => put(gin(j), t));
@@ -1435,13 +1436,13 @@ describe('drill: in full', () => {
 
   it('a result that still has the problem: "Try again" with the box kept; the second one shows the answer once more', async () => {
     await toFull();
-    put(fullBox(), "It's a sick way to learn by doing.");
+    put(fullBox(), 'A sick way to learn by doing.');
     await click('#dtr-dcheck');
     expect($('#dtr-dslot').textContent).toBe('Still not quite. Try again.');
-    expect(fullBox().value).toBe("It's a sick way to learn by doing.");
+    expect(fullBox().value).toBe('A sick way to learn by doing.');
     expect(drillFinishCount()).toBe(0);
     expect($('#dtr-dmirror mark').textContent).toBe('sick');
-    put(fullBox(), "It's a sick way to learn by doing!");
+    put(fullBox(), 'A sick way to study by doing.');
     await click('#dtr-dcheck');
     expect($('#dtr-sheet').dataset.drill).toBe('end');
     expect($('#dtr-cmp-ans .dtr-sent').textContent).toBe(REF);
@@ -1455,23 +1456,19 @@ describe('drill: in full', () => {
 
   it('typing the old sentence, or the one just checked, is "the same" with no request', async () => {
     await toFull();
+    // the learner's own first sentence is caught on the client, as in a re-translation
     put(fullBox(), "It's a sick way to learn by doing.");
     await click('#dtr-dcheck');
-    // the answer view's "You wrote" is the original: typing it again
-    await click('#dtr-dcheck');
-    expect($('#dtr-dslot').textContent).toContain('That’s the same sentence');
-    expect(drillCalls('check').length).toBe(0 + 1 - 0); // only the first went out
-    put(fullBox(), 'You can learn on robotics and electronics.');
-    handle.dispose();
-    await toFull({ drill: true }, 'en_errors');
-    put(fullBox(), "It's a sick way to learn by doing.");
-    const before = drillCalls('check').length;
-    await click('#dtr-dcheck');
-    // "sick" is the mock's learner sentence: caught on the client, as in a re-translation
-    expect(drillCalls('check').length).toBe(before);
+    expect(drillCalls('check').length).toBe(0);
     expect($('#dtr-dslot').textContent).toBe(
       'That’s what you wrote before. Try a different translation.'
     );
+    put(fullBox(), 'A sick way to learn by doing.');
+    await click('#dtr-dcheck');
+    expect(drillCalls('check').length).toBe(1);
+    await click('#dtr-dcheck'); // the same text again: no second request, no second try
+    expect(drillCalls('check').length).toBe(1);
+    expect($('#dtr-dslot').textContent).toContain('That’s the same sentence');
   });
 
   it('a server "unchanged" says it is the same and uses no try', async () => {
@@ -1709,7 +1706,7 @@ describe('drill: finishing and closing', () => {
     ]);
     expect(b.full).toEqual({
       mode: 'retranslate',
-      checks: 1,
+      checks: 0, // an exact match is settled without a model check
       result: 'fixed',
       text: "It's a great way to learn by doing.",
     });
@@ -1871,14 +1868,13 @@ describe('drill: finishing and closing', () => {
   });
 
   it('a reduced-motion sheet never auto-advances the end screen', async () => {
-    vi.useFakeTimers();
     window.matchMedia = (q) => ({
       matches: /reduce/.test(q),
       addEventListener() {},
       removeEventListener() {},
     });
     await toCopy({ drill: true }, 'en_errors', { autoAdvance: true });
-    await vi.advanceTimersByTimeAsync(5);
+    vi.useFakeTimers();
     for (let k = 0; k < 5; k++) put(dBox(), REF);
     for (let r = 0; r < 3; r++) {
       gapsOf(r).forEach((t, j) => put(gin(j), t));
