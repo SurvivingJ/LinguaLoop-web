@@ -6,7 +6,7 @@ date: 2026-12-04
 
 # ADR-079: Show answer is followed by a forced lock-in drill (copy ×5, random gaps, full)
 
-Status: **proposed** (owner idea and answers, 2026-12-04; nothing built, no migration written). Specification:
+Status: **proposed** (owner idea and answers, 2026-12-04). **Built in the repository on 2026-12-04 (TASK-1317–1326), not deployed, migration written and not applied.** Specification:
 [[features/dt-guided-self-repair.tech]] §18. Prose: [[features/dt-guided-self-repair]].
 
 ## Context

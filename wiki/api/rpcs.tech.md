@@ -271,7 +271,9 @@ All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `
 | POST | `/api/dual-translation/repair/items/<id>/open` | `dt_repair.open_item` | start or resume a step | yes |
 | POST | `/api/dual-translation/repair/items/<id>/hint` | `dt_repair.hint` | next hint rung; limit 60/min | yes |
 | POST | `/api/dual-translation/repair/items/<id>/check` | `dt_repair.check` | re-check a revision (one model call at most); limit 20/min, 300/h | yes |
-| POST | `/api/dual-translation/repair/items/<id>/reveal` | `dt_repair.reveal` | show the answer | yes |
+| POST | `/api/dual-translation/repair/items/<id>/reveal` | `dt_repair.reveal` | show the answer; the response carries `drill` (object or null) when a lock-in drill follows (ADR-079; repo only, not deployed) | yes |
+| POST | `/api/dual-translation/repair/items/<id>/drill/check` | `dt_repair.drill_check` | the drill's full phase: Tier 0, else at most 2 re-check calls; limit 20/min, 300/h (ADR-079; repo only) | yes |
+| POST | `/api/dual-translation/repair/items/<id>/drill/finish` | `dt_repair.drill_finish` | record how a drill ended: one `drill_finished` event per item and sitting; `recorded:false` when the migration is not applied (ADR-079; repo only) | yes |
 | POST | `/api/dual-translation/repair/items/<id>/dispute` | `dt_repair.dispute` | "mine is fine" | yes |
 | POST | `/api/dual-translation/repair/items/<id>/skip` | `dt_repair.skip` | skip a daily-practice item | yes |
 | POST | `/api/dual-translation/repair/sessions/<id>/finish` | `dt_repair.finish` | end the pass | yes |

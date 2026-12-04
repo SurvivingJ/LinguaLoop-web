@@ -239,6 +239,13 @@ def get_check_event(db, item_id: int, client_check_id: str) -> Optional[dict]:
                 .limit(1).execute())
 
 
+def get_drill_event(db, item_id: int, sitting: int) -> Optional[dict]:
+    """The ``drill_finished`` event of this item's sitting, if one was written (one per drill)."""
+    return _one(db.table("dt_repair_event").select("*")
+                .eq("item_id", item_id).eq("kind", "drill_finished").eq("sitting", sitting)
+                .limit(1).execute())
+
+
 def last_episode_event(db, item_id: int) -> Optional[dict]:
     return _one(db.table("dt_repair_event").select("*")
                 .eq("item_id", item_id).eq("kind", "episode_closed")

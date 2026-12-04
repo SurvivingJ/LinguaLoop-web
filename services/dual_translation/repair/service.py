@@ -10,6 +10,7 @@ Model boundary: ``recheck.recheck_sentence``. DB boundary: ``store`` (plus
 from __future__ import annotations
 
 import logging
+import math
 import re
 import unicodedata
 import uuid
@@ -94,13 +95,13 @@ def normalize_text(value: str) -> str:
 
 def _since_prev(body: dict) -> Optional[int]:
     value = (body or {}).get("since_prev_ms")
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         return None
     return int(max(0, min(SINCE_PREV_MAX_MS, value)))
 
 
 def _opt_ms(value) -> Optional[int]:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
         return None
     return int(min(value, 2_000_000_000))
 
@@ -1081,7 +1082,10 @@ def _drill_for_close(db, item: dict, ctx: dict, outcome: Optional[str], reason: 
 
 def _drill_target(db, item: dict, surface: str) -> str:
     """The trigger of an item that is closed with the answer shown and qualifies for a drill;
-    else 409 NO_DRILL."""
+    else 409 NO_DRILL. The pass surface is refused while a daily sitting is open on the item: the
+    drill belongs to the surface that showed the answer."""
+    if surface == PASS and item.get("sitting_open"):
+        raise RepairError(409, "NO_DRILL", "this sentence has no drill")
     if _item_closed_for(item, surface):
         outcome, reason = _closed_state(db, item, surface)
         trigger = _drill_trigger(db, item, outcome, reason)
@@ -1217,6 +1221,11 @@ def drill_finish(db, user_id: str, item_id: int, body: dict) -> dict:
     if store.get_check_event(db, item_id, ccid):
         return {"item_id": item["id"], "recorded": True}
     trigger = _drill_target(db, item, surface)
+    try:
+        if store.get_drill_event(db, item["id"], int(item.get("sitting") or 0)):
+            return {"item_id": item["id"], "recorded": True}  # one row per drill, whatever the key
+    except Exception as exc:  # noqa: BLE001 - recording a drill never fails the learner
+        logger.warning("dt_repair: drill_finished lookup for item %s failed: %s", item["id"], exc)
     detail, result, text = _finish_detail(body, trigger)
     row = {"item_id": item["id"], "user_id": item["user_id"], "surface": surface,
            "sitting": int(item.get("sitting") or 0), "kind": "drill_finished", "hint_level": 4,

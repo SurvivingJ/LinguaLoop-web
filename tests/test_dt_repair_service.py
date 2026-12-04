@@ -89,7 +89,7 @@ class FakeStore:
                      "insert_session", "get_session", "get_session_by_submission", "update_session",
                      "open_sessions", "insert_items", "get_item", "get_items", "update_item",
                      "due_candidates", "expire_items", "acquire_check_lock", "release_check_lock",
-                     "insert_event", "get_check_event", "last_episode_event"):
+                     "insert_event", "get_check_event", "get_drill_event", "last_episode_event"):
             mp.setattr(store, name, getattr(self, name))
         mp.setattr(repair_sentences, "_range_l1_texts", self.range_l1_texts)
 
@@ -195,6 +195,11 @@ class FakeStore:
     def get_check_event(self, db, iid, ccid):
         return next((copy.deepcopy(e) for e in self.events
                      if e["item_id"] == iid and e.get("client_check_id") == ccid), None)
+
+    def get_drill_event(self, db, iid, sitting):
+        return next((copy.deepcopy(e) for e in self.events
+                     if e["item_id"] == iid and e["kind"] == "drill_finished"
+                     and e.get("sitting") == sitting), None)
 
     def last_episode_event(self, db, iid):
         evs = [e for e in self.events if e["item_id"] == iid and e["kind"] == "episode_closed"]
@@ -1655,8 +1660,24 @@ class TestDrillFinish:
         self.finish(shown)
         again = self.finish(shown, copies_done=1)
         assert again == {"item_id": shown.iid, "recorded": True} and len(self.drill_events(shown)) == 1
-        self.finish(shown, cid=2)
-        assert len(self.drill_events(shown)) == 2          # a different key is a different finish
+        again = self.finish(shown, cid=2)                  # a different key on the same drill: still one row
+        assert again == {"item_id": shown.iid, "recorded": True} and len(self.drill_events(shown)) == 1
+
+    def test_a_non_finite_time_is_ignored_not_a_500(self, shown):
+        r = self.finish(shown, active_ms=float("nan"))
+        assert r["recorded"] is True
+        [ev] = self.drill_events(shown)
+        assert ev["result_detail"]["active_ms"] in (None, 0)
+
+    def test_the_pass_surface_is_refused_while_a_daily_sitting_is_open(self, shown):
+        shown.store.items[shown.iid]["sitting_open"] = True
+        with pytest.raises(service.RepairError) as e:
+            self.finish(shown)
+        assert e.value.code == "NO_DRILL"
+        with pytest.raises(service.RepairError) as e:
+            service.drill_check(None, USER, shown.iid, drill_body("whatever it is"))
+        assert e.value.code == "NO_DRILL"
+        assert self.drill_events(shown) == []
 
     def test_a_race_on_the_unique_key_is_still_success(self, shown, monkeypatch):
         real = shown.store.get_check_event

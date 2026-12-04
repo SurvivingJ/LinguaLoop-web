@@ -1746,7 +1746,13 @@ en / zh / ja UI; new `mistake` assertions), `integrated.cjs` against the real ap
   (`resumeAndClean`, after the 2026-12-01 hub entry); the other stages pass. Not fixed here.
 - Not tried on a real phone, Safari or an IME keyboard (the existing TASK for real devices covers the sheet as a whole).
 
-## 18. Lock-in drill after "Show answer" (proposed 2026-12-04, nothing built)
+## 18. Lock-in drill after "Show answer" (built in the repo 2026-12-04; not deployed; migration not applied)
+
+**Status (2026-12-04):** TASK-1317–1326 are done in the repository (backend, sheet, contract tests, docs); the migration is written and
+**not applied**, nothing is deployed, and nothing was tried on a real phone or IME (TASK-1327, TASK-1328). An independent review the same
+day found no blocker; its fixes are in (typographic punctuation folded in copies, one `drill_finished` row per item and sitting, the pass
+surface refused while a daily sitting is open, non-finite times ignored, Escape and blur while composing, paste blocked in the full
+phase). Section 18.1: a closing check that does not auto-reveal carries **no** `drill` key (absent, read as null).
 
 [[decisions/ADR-079-dt-show-answer-lock-in-drill]]. Owner, 2026-12-04: after "Show answer" the learner must write the answer out
 five times, then be tested on parts (random blanks), then in full. Answers to the design questions: five copies in every
@@ -1810,6 +1816,8 @@ inside the reveal / closing-check response), so the pre-reveal leak checks (§13
 - A copy counts when the typed text equals `copy_text` after the sheet's own `norm` (NFC, line breaks and runs of spaces collapsed,
   trimmed) and then NFKC on both sides: **case- and punctuation-sensitive, no katakana folding**. Copying must be exact, so this is
   deliberately stricter than the server's Tier 0 used in phase 3 (`tier0._normalize_l2`: NFKC, plus katakana to hiragana for Japanese).
+  One exception: typographic quotes (U+2018/2019/201A/201B/2032 and U+201C–201F/2033), dashes (U+2010–2015, U+2212) and the ellipsis
+  (U+2026) match their plain forms (`'`, `"`, `-`, `...`), or a sentence containing one could never be copied on an ordinary keyboard.
   The gaps and the `recall` mode use the same client rule. The match is evaluated on `input` **only when `!event.isComposing`** and again
   on `compositionend`; a match counts the copy, clears the box, and moves the counter on by itself (so there is no Enter and no IME
   submit problem). Enter on a non-matching, non-empty box marks the first differing character (dotted underline plus
@@ -1882,7 +1890,9 @@ rejects the `drill_finished` kind because the migration is not applied. Everythi
 `full.text` or a top-level `text`; `trigger` is the server's, not the client's; 409 `NO_DRILL` for an item that does not qualify.
 Writes **one** `dt_repair_event` row: `kind = 'drill_finished'`, `hint_level = 4`, `result` = the full-phase result when it is one of
 the table's four values, else NULL, `text` = the last full-phase text (≤ 400), `result_detail` = `{"trigger", "ended", "copies_done", "copy_misses", "rounds", "full", "active_ms"}`.
-Idempotent on `(item_id, client_check_id)` (`uq_dt_repair_event_check`). Never changes `outcome`, `queue_status`, `due_on`,
+Idempotent on `(item_id, client_check_id)` (`uq_dt_repair_event_check`), and **one row per item and sitting whatever the key**: a
+finish for an item and sitting that already has a `drill_finished` row returns `recorded: true` and writes nothing. The pass surface is
+refused (409 `NO_DRILL`) while a daily sitting is open on the item, for both routes. Never changes `outcome`, `queue_status`, `due_on`,
 `failed_sittings` or any score (ADR-079 decision 5). `abandoned` is sent best-effort when the sheet is closed mid-drill
 (`fetch` with `keepalive`); a lost send leaves the item as the reveal left it. Study time: the existing credits
 (§7.5) already cover the sheet's active time; the pass clamp (300 s) is left as it is (open question).
