@@ -211,6 +211,39 @@ class VocabularyKnowledgeService:
             logger.error(f"BKT batch word test failed: {e}")
             return []
 
+    def update_from_self_report_batch(
+        self, user_id: str, language_id: int, sense_ids: list[int],
+    ) -> list[dict] | None:
+        """The learner said "I already know this word" (prestudy, ADR-078).
+
+        A self-report is its own evidence kind: the RPC raises ``p_known`` to
+        at least 0.90 ('known') and bumps ``self_report_known``; it never lowers
+        an estimate and never counts as a word-test answer. No side effects run
+        here on purpose: no ladder seeding, no flashcards and no frequency
+        inference (``bkt_infer_from_frequency``), because the claim has not been
+        checked by any exercise.
+
+        Returns one {out_sense_id, out_p_known_before, out_p_known_after,
+        out_status} row per sense written, [] when ``sense_ids`` is empty, and
+        None when the write failed (so the caller can tell "nothing to do" from
+        "not saved").
+        """
+        ids = list(dict.fromkeys(int(s) for s in sense_ids or []))
+        if not ids:
+            return []
+        try:
+            response = self.db.rpc('update_vocabulary_from_self_report_batch', {
+                'p_user_id': user_id,
+                'p_language_id': language_id,
+                'p_sense_ids': ids,
+            }).execute()
+            rows = response.data or []
+            logger.info(f"Self-report known: user={user_id}, {len(ids)} senses → {len(rows)} written")
+            return rows
+        except Exception as e:
+            logger.error(f"Self-report known update failed: {e}")
+            return None
+
     def get_word_quiz_candidates(
         self, user_id: str, sense_ids: list[int], language_id: int, max_words: int = 5
     ) -> list[dict]:

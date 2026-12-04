@@ -3,7 +3,7 @@ title: Test Prestudy — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./test-prestudy.md
-last_updated: 2026-11-23
+last_updated: 2026-12-04
 dependencies:
   - "services/prestudy.py (payload, drill rule, on-demand exercises, evidence, follow-ups, daily-session plan)"
   - "routes/tests/prestudy.py (GET payload, GET exercises on demand, POST session / evidence / admit-overflow / produce)"
@@ -193,6 +193,35 @@ See [[decisions/ADR-049-exercise-content-in-storage]] (open question 1).
 `submit_test_attempt` (`routes/tests/submit.py`) treats an attempt as prestudied when a completed prime for the test exists in the last 6 hours (`find_prestudy_for_attempt`, server-verified); the client flag only counts while `prestudy_sessions` does not exist. It passes `p_prestudied` to `process_test_submission` only when true, and repeats the call without it if PostgREST reports the function missing (PGRST202). Live (checked 2026-11-23): the 9-argument function and `test_attempts.prestudied` exist. That function now grades in one set-based query and reads the rating rows `FOR UPDATE` ([[algorithms/elo-implementation-analysis.tech]]).
 
 The post-test word quiz (`word_quiz`) uses `get_word_quiz_candidates`, which live offers only words with `p_known` between 0.25 and 0.75; a retake can get zero candidates and no quiz. The tiered fallback was never applied (`migrations/word_quiz_retake_fallback_hardened.sql` is pending a decision). See [[features/comprehension-tests.tech]].
+
+## Self-reported known words (ADR-078, 2026-12-04)
+
+Decision and rationale: [[decisions/ADR-078-prestudy-self-reported-known-words]]. Tasks: [[tasklist/prestudy-known-words.tasks]].
+Migration `migrations/prestudy_self_report_known.sql` (**applied to the live database 2026-12-04**; rollback file present).
+
+- **Database.** `user_vocabulary_knowledge.self_report_known smallint NOT NULL DEFAULT 0`;
+  `prestudy_sessions.marked_known_senses integer[] NOT NULL DEFAULT '{}'`; RPC
+  `update_vocabulary_from_self_report_batch(p_user_id uuid, p_language_id smallint, p_sense_ids jsonb)` (service role only):
+  one row per sense of that language, `p_known = GREATEST(current, 0.90)`, `status = bkt_status(p_known)`,
+  `evidence_count + 1`, `self_report_known + 1`; `word_test_*` untouched. Returns
+  `(out_sense_id, out_p_known_before, out_p_known_after, out_status)`. See [[database/schema.tech]].
+- **`POST /api/tests/<identifier>/prestudy/known`** (`routes/tests/prestudy.py::mark_prestudy_known`). Body `{sense_ids: [int]}`,
+  1 to `prestudy.MAX_KNOWN_PER_CALL` (200) entries, else 400; 404 for an unknown or inactive test. Only the test's senses
+  (`test_sense_ids`) are written. Returns `{saved: bool, sense_ids: [written]}`; `saved` is false when the write failed
+  (for example the migration is not applied) and the page keeps the marks pending. Side effects: none beyond the row.
+  Service: `prestudy.record_self_reported_known` -> `VocabularyKnowledgeService.update_from_self_report_batch` (returns None on
+  failure; runs no ladder seeding, flashcards or `bkt_infer_from_frequency`). See [[api/rpcs.tech]].
+- **Evidence route.** `metrics.marked_known_sense_ids` (restricted to the test's senses) removes those senses from the word
+  evidence, the exercise attempts, the next-day reviews, the generation requests and `intro_drill.admit_prestudy`.
+  `complete_session` stores them in `marked_known_senses`; if that column is missing the update is repeated without it.
+- **Page (`prestudy.js`).** State `S.knownMarked` (all marks), `S.knownPending` (not yet sent), `S.knownPrev` (Undo).
+  `markKnown(sid)` sets `S.know[sid] = max(pNow, KNOWN_P)` (`KNOWN_P = 0.9`, exported), removes the sense from `S.added`, and
+  `applyKnownToQuiz` drops its unanswered items and `q.words` entry (a prime with no answer yet is rebuilt). `undoKnown` is
+  local, pending marks only. `flushKnown` sends the pending marks: from `go(n)` when n is not 1, at once from a prime mark,
+  and on `pagehide` with `keepalive`; an HTTP error or `saved: false` leaves them pending. The dock button `psKnow` shows on
+  an unanswered main-prime item (`S.phase === 'prime'`, not follow-up). `S.snapshot` and the plan mode are untouched.
+- **Tests.** `tests/test_prestudy_known.py`, `tests/unit/prestudy-known.test.js`.
+- **Open:** the browser matrix (`tests/e2e/redesign`) does not yet walk the new buttons.
 
 ## Related Pages
 

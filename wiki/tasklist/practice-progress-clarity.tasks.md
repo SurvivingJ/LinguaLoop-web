@@ -13,11 +13,11 @@ Owner: "In practice mode, it needs to be clearer how many words/exercises are le
 says session which isn't informative." Decisions (owner, 2026-12-04): the unit is **exercises left**;
 queued retries **count**; speed round and the new-word drill get the same treatment. Mockup:
 `wiki/demos/practice-progress-mockup.html`. Header right side: option B (accuracy only in practice
-mode) — recommended, not explicitly confirmed (see TASK-1312).
+mode) — recommended, not explicitly confirmed (see TASK-1316).
 
 ---
 
-## TASK-1308: Shared "left" helpers and wording
+## TASK-1312: Shared "left" helpers and wording
 
 **Status:** [x] Done (repo)
 **Feature:** practice-progress-clarity
@@ -40,13 +40,13 @@ markers excluded, optional extra work for the drill), `leftText`, `wordsLeftText
 
 ---
 
-## TASK-1309: Players report what is left
+## TASK-1313: Players report what is left
 
 **Status:** [x] Done (repo)
 **Feature:** practice-progress-clarity
 **Type:** feature
 **Complexity:** M
-**Depends On:** TASK-1308
+**Depends On:** TASK-1312
 
 **Description:** `practice.js`, `speed_round.js` and the new-word drill call `frame.setProgress`.
 Practice: left = rest of the list + `retryQueue`; a right answer updates at once, a miss after the
@@ -65,13 +65,13 @@ else "N left · accuracy". Header subtitle: "N words left" (drill keeps "New wor
 
 ---
 
-## TASK-1310: Strip shows it in practice mode
+## TASK-1314: Strip shows it in practice mode
 
 **Status:** [x] Done (repo)
 **Feature:** practice-progress-clarity
 **Type:** feature
 **Complexity:** M
-**Depends On:** TASK-1309
+**Depends On:** TASK-1313
 
 **Description:** `controller.js` `makeFrame` gains `setProgress` and `progressInStrip`;
 `updateProgressHeader` shows "N exercises left" in place of the label, the round dots plus
@@ -90,13 +90,13 @@ shrinks first), practice-mode `aria-label` "Practice progress".
 
 ---
 
-## TASK-1311: Wiki and spec updates
+## TASK-1315: Wiki and spec updates
 
 **Status:** [x] Done (repo)
 **Feature:** practice-progress-clarity
 **Type:** docs
 **Complexity:** XS
-**Depends On:** TASK-1310
+**Depends On:** TASK-1314
 
 **Description:** [[pages/study-session]], [[pages/study-session.tech]], this file, index, log.
 
@@ -107,13 +107,13 @@ shrinks first), practice-mode `aria-label` "Practice progress".
 
 ---
 
-## TASK-1312: Browser check in the real app, and the header choice
+## TASK-1316: Browser check in the real app, and the header choice
 
 **Status:** [ ] Not Started (needs a live run)
 **Feature:** practice-progress-clarity
 **Type:** test
 **Complexity:** S
-**Depends On:** TASK-1310
+**Depends On:** TASK-1314
 
 **Description:** Not run in a real app session (no Supabase here): the strip was checked with the
 real CSS and markup in a headless browser at 390 and 320 px, and all logic by unit tests. Run
