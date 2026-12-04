@@ -19,8 +19,8 @@
 --   * prestudy_sessions.marked_known_senses: the words marked in that session,
 --     so the evaluation can separate "already knew it" from "learned it".
 --
--- Rollback: prestudy_self_report_known_rollback.sql. Owner-applied; no existing
--- row is changed.
+-- Rollback: prestudy_self_report_known_rollback.sql. Applied to the live database
+-- 2026-12-04 (Supabase migration prestudy_self_report_known); no existing row changed.
 -- =============================================================================
 
 ALTER TABLE public.user_vocabulary_knowledge

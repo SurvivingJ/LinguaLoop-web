@@ -43,8 +43,8 @@ offer the button in the prime as well as the preview; no spot-check of marked wo
   the unknown share for later tests drops too. No change to `drill_sense_ids` or its JS twin.
 - A learner can overclaim. The estimate corrects itself through the usual evidence (test questions, the word quiz, the ladder), because
   p_known 0.90 is a starting point for BKT, not a lock. Self-reported words are identifiable by `self_report_known > 0 AND word_test_correct = 0`.
-- A new migration must be applied before marks persist: until then `POST .../known` answers `saved: false`, the page keeps the marks for the visit, and the
-  session record is written without `marked_known_senses`.
+- The migration is applied (2026-12-04). Had it not been, `POST .../known` would answer `saved: false`, the page would keep the marks for the visit, and the
+  session record would be written without `marked_known_senses`.
 
 ## Alternatives Considered
 - **Count it as a correct word-test answer.** Rejected: from p 0.3 it reaches only about 0.63, so the word would stay in the drill, and it would inflate the "directly checked" counters.
