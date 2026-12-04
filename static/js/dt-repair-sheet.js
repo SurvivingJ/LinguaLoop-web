@@ -212,6 +212,105 @@
     return best;
   }
 
+  // ------------------------------------------------- lock-in drill helpers (tech §18)
+  // Equality for the drill's exact copies. The client twin of the server's Tier 0 equality
+  // (§4.6 step 4): the sheet's own `norm` (NFC, spaces collapsed, trimmed) and then NFKC, so a
+  // full-width letter or digit matches its half-width form. Case, punctuation and (for Japanese)
+  // the kana script are NOT folded: a copy has to be a copy.
+  function sameText(a, b) {
+    return norm(a).normalize('NFKC') === norm(b).normalize('NFKC');
+  }
+
+  const isSpace = (c) => /\s/.test(c);
+
+  // The first place `typed` stops being `target`: {at, end}. `at` is a code-point index into
+  // `typed`; `end` means the text is merely too short (the mark sits after its last character).
+  // null when the two are the same. Extra spaces (leading, doubled, trailing) are skipped, as
+  // `norm` does not count them.
+  function firstDiff(typed, target) {
+    const t = Array.from(String(typed == null ? '' : typed));
+    const g = Array.from(String(target == null ? '' : target));
+    let j = 0;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (isSpace(c) && (i === 0 || isSpace(t[i - 1]) || j >= g.length)) continue;
+      if (j >= g.length) return { at: i, end: false };
+      if (c.normalize('NFKC') !== g[j].normalize('NFKC')) return { at: i, end: false };
+      j += 1;
+    }
+    while (j < g.length && isSpace(g[j])) j += 1;
+    return j < g.length ? { at: t.length, end: true } : null;
+  }
+
+  // The mirror under a drill box with the first wrong character marked (dotted underline).
+  function markDiffHtml(value, diff) {
+    if (!diff) return null;
+    const chars = Array.from(String(value || ''));
+    const at = Math.min(diff.at, chars.length);
+    if (diff.end || at >= chars.length) {
+      return `${esc(chars.join(''))}<span class="dtr-miss dtr-miss-end"></span>`;
+    }
+    return `${esc(chars.slice(0, at).join(''))}<span class="dtr-miss">${esc(chars[at])}</span>${esc(chars.slice(at + 1).join(''))}`;
+  }
+
+  // Gap spans from the server: sorted, inside the sentence, not overlapping, never empty.
+  function cleanSpans(spans, len) {
+    const out = [];
+    (Array.isArray(spans) ? spans : [])
+      .filter((r) => Array.isArray(r) && Number.isInteger(r[0]) && Number.isInteger(r[1]))
+      .map((r) => [Math.max(0, r[0]), Math.min(len, r[1])])
+      .filter((r) => r[1] > r[0])
+      .sort((a, b) => a[0] - b[0])
+      .forEach((r) => {
+        const last = out[out.length - 1];
+        if (!last || r[0] >= last[1]) out.push(r);
+      });
+    return out;
+  }
+
+  // Width of a gap in em, from the text it takes: a CJK character is one em, anything else less.
+  function gapWidthEm(text) {
+    let w = 0;
+    Array.from(text).forEach((c) => {
+      const n = c.codePointAt(0);
+      w += n >= 0x2e80 && n <= 0xffef ? 1 : 0.62;
+    });
+    return Math.max(2.6, w + 1.4);
+  }
+
+  // The drill object from an answer response, checked and trimmed to what the sheet uses.
+  // Anything unusable is "no drill": the learner just gets Next.
+  function readDrill(d) {
+    if (!d || typeof d !== 'object' || typeof d.copy_text !== 'string' || !norm(d.copy_text)) {
+      return null;
+    }
+    const text = d.copy_text;
+    const len = Array.from(text).length;
+    const rounds = (Array.isArray(d.rounds) ? d.rounds : [])
+      .slice(0, 3)
+      .map((r) => ({
+        gaps: cleanSpans(r && r.gaps, len),
+        retry: cleanSpans(r && r.retry_gaps, len),
+      }))
+      .filter((r) => r.gaps.length);
+    const prompt = typeof d.prompt_l1 === 'string' ? d.prompt_l1.trim() : '';
+    return {
+      trigger: d.trigger || null,
+      text,
+      marks: cleanSpans(d.copy_marks, len),
+      copies: d.copies == null ? 5 : Math.min(20, count(d.copies)),
+      rounds,
+      full: d.full === 'retranslate' && prompt ? 'retranslate' : 'recall',
+      prompt,
+      gapMisses: Math.max(1, count(d.gap_misses) || 2),
+    };
+  }
+
+  const NO_PASTE = ['insertFromPaste', 'insertFromDrop', 'insertFromYank'];
+  // A phone keyboard must not touch a copy: no correction, no capitals, no suggestions.
+  const PLAIN_INPUT =
+    'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+
   // ---------------------------------------------------------------- the sheet
   let current = null; // the one open sheet
 
@@ -295,6 +394,8 @@
         closedNow: st.state === 'closed',
         outcome: st.outcome || null,
         answer: null,
+        drill: null, // the lock-in drill the answer response offered (tech §18), or null
+        dr: null, // its run state once the learner starts it
         openP: null,
         tShown: 0,
         tPrev: 0,
@@ -443,8 +544,18 @@
     // ---------------------------------------------------------------- views
     function dots() {
       const showDots =
-        ['mistake', 'fix', 'ok', 'kept', 'reveal', 'alt', 'answer_loading'].includes(S.view) &&
-        S.steps.length > 1;
+        [
+          'mistake',
+          'fix',
+          'ok',
+          'kept',
+          'reveal',
+          'alt',
+          'answer_loading',
+          'drill_copy',
+          'drill_gaps',
+          'drill_full',
+        ].includes(S.view) && S.steps.length > 1;
       dotsEl.innerHTML = showDots
         ? S.steps
             .map((_, k) => `<i class="${k < S.i ? 'dtr-done' : k === S.i ? 'dtr-cur' : ''}"></i>`)
@@ -517,6 +628,9 @@
         };
       }
       if (view === 'reveal' || view === 'alt') return answerHtml(s);
+      if (view === 'drill_copy') return copyHtml(s);
+      if (view === 'drill_gaps') return gapsHtml(s);
+      if (view === 'drill_full') return fullHtml(s);
       if (view === 'answer_loading') {
         return {
           stage: `<div class="dtr-moment"><h2 id="dtr-h" class="dtr-sr" tabindex="-1">${esc(tr('dt_repair.loading', null, 'Loading…'))}</h2><span class="dtr-spin dtr-spinner-big" aria-hidden="true"></span></div>`,
@@ -671,7 +785,9 @@
           `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(mineTag)}</span><span class="dtr-sent"${lang}>${mine}</span></div>` +
           `<div class="dtr-cmp dtr-ans" id="dtr-cmp-ans"><span class="dtr-tag">${esc(tr('dt_repair.answer', null, 'Answer'))}</span><span class="dtr-sent"${lang}>${ans}</span></div>` +
           `${why}</div>`,
-        act: primaryBtn('dtr-next', nextLabel(), 'next'),
+        act: s.drill
+          ? primaryBtn('dtr-drill', tr('dt_repair.drill_start', null, 'Practise it'), 'drill')
+          : primaryBtn('dtr-next', nextLabel(), 'next'),
       };
     }
 
@@ -681,12 +797,19 @@
       S.view = view;
       S.tk += 1;
       const html = viewHtml(view);
+      S.rendering = true; // a focused input going away is not a blur to judge
       stageEl.innerHTML = html.stage;
       actEl.innerHTML = html.act;
+      S.rendering = false;
+      const dr = DRILL_VIEWS.includes(view) && cur() ? cur().dr : null;
       sheet.dataset.view = view;
       sheet.dataset.fieldState = '';
+      sheet.dataset.drill = dr ? dr.phase : '';
       sheet.dataset.i = String(S.i);
-      sheet.setAttribute('aria-labelledby', view === 'fix' ? 'dtr-lab' : 'dtr-h');
+      sheet.setAttribute(
+        'aria-labelledby',
+        view === 'fix' || (dr && dr.phase === 'full') ? 'dtr-lab' : 'dtr-h'
+      );
       stageEl.classList.remove('dtr-hinted');
       dots();
       if (animate && !(opt && opt.quiet)) {
@@ -701,12 +824,17 @@
         s.tShown = s.tShown || Date.now();
         refreshField();
         focusField();
+      } else if (dr) {
+        initDrill(dr);
       } else {
         const h = stageEl.querySelector('h2');
         if (h) h.focus({ preventScroll: true });
         if (view === 'reveal' || view === 'alt' || view === 'mistake') fitAnswer();
       }
-      if ((view === 'ok' || view === 'kept') && autoMs > 0) {
+      if (
+        ((view === 'ok' || view === 'kept') && autoMs > 0) ||
+        (dr && dr.phase === 'end' && dr.ended === 'completed' && !dr.end.showAnswer && autoMs > 0)
+      ) {
         S.timer = setTimeout(() => next(), autoMs);
       }
       const ann =
@@ -991,6 +1119,12 @@
       s.closedNow = true;
       s.outcome = data.outcome || s.outcome;
       if (data.answer) s.answer = data.answer;
+      // The drill rides only on an answer the learner was shown (tech §18.1); anything else, or
+      // a payload that cannot be used, is today's Next.
+      s.drill =
+        s.outcome === 'answer_shown' || s.outcome === 'shown_directly'
+          ? readDrill(data.drill)
+          : null;
       noteBackLater(s, data);
     }
 
@@ -1260,6 +1394,824 @@
       next();
     }
 
+    // ------------------------------------------------------ lock-in drill (tech §18)
+    // After an answer the server offered a drill (`s.drill`): copy it five times, fill the gaps of
+    // up to three rounds, then write it in full. Nothing here changes the item's outcome, the
+    // queue or any score; the only requests are drill/check (phase 3) and one drill/finish.
+    const DRILL_VIEWS = ['drill_copy', 'drill_gaps', 'drill_full'];
+    const ROUND_PAUSE_MS = 700;
+    const langAttr = (L) => (L ? ` lang="${esc(L)}"` : '');
+
+    // the drill that is running on the current step (none once it has ended)
+    function drillOf() {
+      const s = cur();
+      return s && s.dr && !s.dr.finished ? s.dr : null;
+    }
+
+    function drActive(dr, stop) {
+      if (dr.timer) {
+        dr.acc += dr.timer.stop();
+        if (!stop) dr.timer.start();
+        return dr.acc;
+      }
+      return Math.max(0, Math.min(3600000, Date.now() - dr.t0));
+    }
+
+    function shakeEl(el) {
+      if (!el || !animate) return;
+      el.classList.remove('dtr-shake');
+      void el.offsetWidth;
+      el.classList.add('dtr-shake');
+    }
+
+    function startDrill() {
+      const s = cur();
+      if (!s || !s.drill || s.dr) return undefined;
+      const timer =
+        window.ActiveTimer && typeof window.ActiveTimer.create === 'function'
+          ? window.ActiveTimer.create()
+          : null;
+      if (timer) timer.start();
+      s.dr = {
+        d: s.drill,
+        phase: 'copy',
+        copyDone: 0,
+        copyMisses: 0,
+        miss: null,
+        rIdx: 0,
+        attempt: 0,
+        rs: null,
+        rlog: [],
+        full: {
+          mode: s.drill.full,
+          checks: 0,
+          tries: 0,
+          result: null,
+          text: '',
+          last: '',
+          msg: '',
+          where: null,
+          errStreak: 0,
+          busy: false,
+        },
+        finished: false,
+        sent: false,
+        ended: null,
+        end: null,
+        timer,
+        acc: 0,
+        t0: Date.now(),
+      };
+      return s.dr.d.copies > 0 ? render('drill_copy') : enterGaps(s);
+    }
+
+    // ---- views
+    const copyCount = (dr) =>
+      tr(
+        'dt_repair.drill_copy_count',
+        { i: Math.min(dr.copyDone + 1, dr.d.copies), n: dr.d.copies },
+        'Copy {i} of {n}'
+      );
+
+    function copyHtml(s) {
+      const dr = s.dr;
+      const d = dr.d;
+      const lg = langAttr(l2Of(s));
+      const pips = Array.from(
+        { length: d.copies },
+        (_, k) =>
+          `<i class="${k < dr.copyDone ? 'dtr-done' : k === dr.copyDone ? 'dtr-cur' : ''}"></i>`
+      ).join('');
+      return {
+        stage:
+          `<div class="dtr-drill" id="dtr-dwrap"><h2 id="dtr-h" tabindex="-1">${esc(tr('dt_repair.drill_copy_title', null, 'Write it out'))}</h2>` +
+          `<div class="dtr-dprog"><span class="dtr-dcount" id="dtr-dcount">${esc(copyCount(dr))}</span><span class="dtr-pips" id="dtr-pips" aria-hidden="true">${pips}</span></div>` +
+          `<div class="dtr-cmp dtr-ans" id="dtr-dsent"><span class="dtr-sent"${lg}>${markup(d.text, d.marks, 'b')}</span></div>` +
+          `<div class="dtr-field" id="dtr-dfield"${lg}><div class="dtr-mirror" id="dtr-dmirror" aria-hidden="true"></div><textarea id="dtr-dbox" rows="1" ${PLAIN_INPUT} enterkeyhint="done" data-nopaste aria-labelledby="dtr-dcount" aria-describedby="dtr-dslot"></textarea></div>` +
+          `<div class="dtr-slot" id="dtr-dslot"></div></div>`,
+        act: '',
+      };
+    }
+
+    function gapInputHtml(g, m) {
+      const label = tr('dt_repair.drill_gap_label', { j: g.j + 1, m }, 'Gap {j} of {m}');
+      const shown = tr('dt_repair.drill_gap_shown', null, 'shown');
+      return (
+        `<span class="dtr-gw"><input class="dtr-gin" type="text" id="dtr-g${g.j}" data-gap="${g.j}" data-nopaste ${PLAIN_INPUT} enterkeyhint="${g.j < m - 1 ? 'next' : 'done'}" aria-label="${esc(label)}" aria-describedby="dtr-g${g.j}e dtr-g${g.j}m">` +
+        `<small class="dtr-gtag" id="dtr-g${g.j}m" hidden>${esc(shown)}</small><span class="dtr-sr" id="dtr-g${g.j}e"></span></span>`
+      );
+    }
+
+    function gapsHtml(s) {
+      const dr = s.dr;
+      const d = dr.d;
+      const rs = dr.rs;
+      const chars = Array.from(d.text);
+      let sentence = '';
+      let pos = 0;
+      rs.spans.forEach((sp, j) => {
+        sentence += esc(chars.slice(pos, sp[0]).join(''));
+        sentence += gapInputHtml(rs.gaps[j], rs.gaps.length);
+        pos = sp[1];
+      });
+      sentence += esc(chars.slice(pos).join(''));
+      const top = d.prompt || s.learner_sentence || '';
+      const topLang = d.prompt ? l1Of(s) : l2Of(s);
+      const title = tr(
+        'dt_repair.drill_gaps_title',
+        { round: dr.rIdx + 1, rounds: d.rounds.length },
+        'Fill the gaps · round {round} of {rounds}'
+      );
+      return {
+        stage:
+          `<div class="dtr-drill" id="dtr-dwrap"><h2 id="dtr-h" tabindex="-1">${esc(title)}</h2>` +
+          `<div class="dtr-gsrc" id="dtr-gsrc"${langAttr(topLang)}><span>${esc(top)}</span></div>` +
+          `<div class="dtr-cmp dtr-ans dtr-gapsent" id="dtr-dsent"><span class="dtr-sent"${langAttr(l2Of(s))}>${sentence}</span></div>` +
+          `<div class="dtr-slot" id="dtr-dslot"></div></div>`,
+        act: '',
+      };
+    }
+
+    function fullHtml(s) {
+      const dr = s.dr;
+      if (dr.phase === 'end') return endHtml(s);
+      const recall = dr.full.mode === 'recall';
+      const lg = langAttr(l2Of(s));
+      const label = recall
+        ? tr('dt_repair.drill_recall_label', null, 'Type the sentence from memory')
+        : tr('dt_repair.label_translate', null, 'Your translation');
+      const placeholder = recall
+        ? ''
+        : ` placeholder="${esc(tr('dt_repair.placeholder_translate', null, 'Type your translation'))}"`;
+      // the sentence in the learner's own language, as in a daily re-translation (§17); with no
+      // such sentence the answer is asked for from memory and nothing is shown
+      const prompt = recall
+        ? ''
+        : `<button class="dtr-prompt dtr-source" id="dtr-dprompt" type="button" data-act="dprompt"${langAttr(l1Of(s))} tabindex="-1"><span>${esc(dr.d.prompt)}</span></button>`;
+      return {
+        stage:
+          `<p class="dtr-eyebrow" id="dtr-deye">${esc(tr('dt_repair.drill_full_title', null, 'Now in full'))}</p>` +
+          prompt +
+          `<label class="dtr-lab" id="dtr-lab" for="dtr-dfull" tabindex="-1">${ICON.pen}<span>${esc(label)}</span></label>` +
+          `<div class="dtr-field" id="dtr-dfield"${lg}><div class="dtr-mirror" id="dtr-dmirror" aria-hidden="true"></div><textarea id="dtr-dfull" rows="1" ${PLAIN_INPUT} enterkeyhint="done"${recall ? ' data-nopaste' : ''}${placeholder} aria-describedby="dtr-dslot"></textarea></div>` +
+          `<div class="dtr-slot" id="dtr-dslot"></div>`,
+        act: primaryBtn('dtr-dcheck', tr('dt_repair.check', null, 'Check'), 'dcheck'),
+      };
+    }
+
+    // The drill is over. With an answer to show (a failed or unchecked full phase, or the
+    // learner's own good wording) it is the answer view's blocks again; else a short "well
+    // practised".
+    function endHtml(s) {
+      const dr = s.dr;
+      const o = dr.end || {};
+      const title = tr('dt_repair.drill_done', null, 'Well practised');
+      const act = primaryBtn('dtr-next', nextLabel(), 'next');
+      const a = o.showAnswer ? o.answer || s.answer : null;
+      if (a) {
+        const lg = langAttr(a.l2 || l2Of(s));
+        const own = o.ownText
+          ? `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(tr('dt_repair.you_wrote', null, 'You wrote'))}</span><span class="dtr-sent"${lg}>${esc(o.ownText)}</span></div>`
+          : '';
+        const sentence = a.answer_sentence != null ? a.answer_sentence : dr.d.text;
+        const marks = a.answer_marks != null ? a.answer_marks : dr.d.marks;
+        return {
+          stage:
+            `<div class="dtr-orig" id="dtr-orig"><h2 id="dtr-h" tabindex="-1">${esc(title)}</h2>${own}` +
+            `<div class="dtr-cmp dtr-ans" id="dtr-cmp-ans"><span class="dtr-tag">${esc(tr('dt_repair.answer', null, 'Answer'))}</span><span class="dtr-sent"${lg}>${markup(sentence, marks, 'b')}</span></div></div>`,
+          act,
+        };
+      }
+      const done = dr.ended === 'completed';
+      return {
+        stage: `<div class="dtr-moment"><div class="dtr-badge${done ? '' : ' dtr-n'} dtr-pop">${done ? ICON.tick : ICON.dash}</div><h2 id="dtr-h" tabindex="-1">${esc(title)}</h2></div>`,
+        act,
+      };
+    }
+
+    // ---- fitting (the sheet never scrolls; long sentences step down like the answer view)
+    function paintCopy() {
+      const dr = drillOf();
+      const ta = $('#dtr-dbox');
+      const m = $('#dtr-dmirror');
+      if (!dr || !ta || !m) return;
+      const html = dr.miss ? markDiffHtml(ta.value, dr.miss) : null;
+      m.innerHTML = (html == null ? esc(ta.value) : html) + '​';
+      m.scrollTop = ta.scrollTop;
+    }
+
+    function fitCopy() {
+      const dr = drillOf();
+      const w = $('#dtr-dwrap');
+      const sent = $('#dtr-dsent');
+      const m = $('#dtr-dmirror');
+      if (!dr || !w || !sent || !m) return;
+      w.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3', 'dtr-clamp', 'dtr-tt');
+      w.style.removeProperty('--dtr-cl');
+      // size for the fullest the box will get: as long as the sentence it copies
+      m.innerHTML = esc(dr.d.text) + '​';
+      const over = () =>
+        stageEl.scrollHeight > stageEl.clientHeight + 1 || m.scrollHeight > m.clientHeight + 1;
+      for (const c of ['dtr-f1', 'dtr-f2', 'dtr-f3']) {
+        if (!over()) break;
+        w.classList.add(c);
+      }
+      for (const n of [3, 2, 1]) {
+        if (!over()) break;
+        w.classList.add('dtr-clamp');
+        w.style.setProperty('--dtr-cl', n);
+      }
+      if (over()) w.classList.add('dtr-tt');
+      const sp = sent.querySelector('.dtr-sent');
+      const more = w.classList.contains('dtr-clamp') && sp.scrollHeight > sp.clientHeight + 1;
+      sent.classList.toggle('dtr-more', more);
+      if (more) {
+        sent.setAttribute('role', 'button');
+        sent.tabIndex = 0;
+      } else {
+        sent.removeAttribute('role');
+        sent.removeAttribute('tabindex');
+      }
+      paintCopy();
+    }
+
+    function fitGaps() {
+      const w = $('#dtr-dwrap');
+      if (!w) return;
+      w.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3', 'dtr-pc', 'dtr-tt', 'dtr-np');
+      w.style.removeProperty('--dtr-cl');
+      const over = () => stageEl.scrollHeight > stageEl.clientHeight + 1;
+      for (const c of ['dtr-f1', 'dtr-f2', 'dtr-f3']) {
+        if (!over()) break;
+        w.classList.add(c);
+      }
+      for (const n of [2, 1]) {
+        if (!over()) break;
+        w.classList.add('dtr-pc');
+        w.style.setProperty('--dtr-cl', n);
+      }
+      if (over()) w.classList.add('dtr-tt');
+      if (over()) w.classList.add('dtr-np'); // the prompt steps aside, as in the edit flow
+    }
+
+    function paintFull() {
+      const dr = drillOf();
+      const ta = $('#dtr-dfull');
+      const m = $('#dtr-dmirror');
+      const f = $('#dtr-dfield');
+      if (!dr || !ta || !m || !f) return;
+      const v = ta.value;
+      const w = dr.full.where;
+      let html = null;
+      if (w && w.text && !w.point) {
+        const k = locate(v, w);
+        if (k >= 0) {
+          html = `${esc(v.slice(0, k))}<mark>${esc(w.text)}</mark>${esc(v.slice(k + w.text.length))}`;
+        }
+      }
+      m.innerHTML = (html == null ? esc(v) : html) + '​';
+      f.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3');
+      for (const c of ['dtr-f1', 'dtr-f2', 'dtr-f3']) {
+        if (m.scrollHeight <= m.clientHeight + 1) break;
+        f.classList.add(c);
+      }
+      m.scrollTop = ta.scrollTop;
+      const pr = $('#dtr-dprompt');
+      if (pr) {
+        const sp = pr.firstElementChild;
+        const more = sp.scrollHeight > sp.clientHeight + 1;
+        pr.classList.toggle('dtr-more', more);
+        pr.tabIndex = more ? 0 : -1;
+      }
+    }
+
+    function fitDrillView() {
+      const dr = cur() && cur().dr;
+      if (!dr) return;
+      if (S.view === 'drill_copy') fitCopy();
+      else if (S.view === 'drill_gaps') fitGaps();
+      else if (dr.phase === 'end') {
+        const o = $('#dtr-orig');
+        if (o) {
+          o.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3', 'dtr-clamp', 'dtr-tt');
+          fitAnswer();
+        }
+      } else paintFull();
+    }
+
+    function drillSlot(html) {
+      const el = $('#dtr-dslot');
+      if (!el) return;
+      el.innerHTML = html || '';
+      if (html && animate) {
+        el.classList.remove('dtr-in');
+        void el.offsetWidth;
+        el.classList.add('dtr-in');
+      }
+    }
+
+    const slotMsg = (key, fb) => `${ICON.again}<p>${esc(tr(key, null, fb))}</p>`;
+
+    // After a drill view is drawn: size it and put the cursor where the typing is.
+    function initDrill(dr) {
+      if (dr.phase === 'copy') {
+        fitCopy();
+        const ta = $('#dtr-dbox');
+        if (ta) ta.focus({ preventScroll: true });
+      } else if (dr.phase === 'gaps') {
+        fitGaps();
+        const first = $('#dtr-g0');
+        if (first) first.focus({ preventScroll: true });
+      } else if (dr.phase === 'full') {
+        paintFull();
+        const ta = $('#dtr-dfull');
+        if (ta && mq('(pointer: fine)')) {
+          ta.focus({ preventScroll: true });
+        } else {
+          const lab = $('#dtr-lab');
+          if (lab) lab.focus({ preventScroll: true });
+        }
+      } else {
+        const h = stageEl.querySelector('h2');
+        if (h) h.focus({ preventScroll: true });
+        fitDrillView();
+        live(tr('dt_repair.drill_done', null, 'Well practised'));
+      }
+    }
+
+    // ---- phase 1: copies
+    function countCopy(ta) {
+      const s = cur();
+      const dr = drillOf();
+      dr.copyDone += 1;
+      dr.miss = null;
+      ta.value = '';
+      drillSlot('');
+      if (dr.copyDone >= dr.d.copies) return enterGaps(s);
+      const c = $('#dtr-dcount');
+      if (c) c.textContent = copyCount(dr);
+      sheet.querySelectorAll('#dtr-pips i').forEach((el, k) => {
+        el.className = k < dr.copyDone ? 'dtr-done' : k === dr.copyDone ? 'dtr-cur' : '';
+      });
+      paintCopy();
+      live(copyCount(dr));
+      return undefined;
+    }
+
+    function tryCopy(ta) {
+      const dr = drillOf();
+      if (dr && dr.phase === 'copy' && sameText(ta.value, dr.d.text)) countCopy(ta);
+    }
+
+    function copyMiss(ta) {
+      const dr = drillOf();
+      if (!norm(ta.value) || sameText(ta.value, dr.d.text)) return;
+      dr.copyMisses += 1;
+      dr.miss = firstDiff(ta.value, dr.d.text);
+      paintCopy();
+      const hint = tr('dt_repair.drill_copy_mark', null, 'Check the marked character');
+      drillSlot(`<p class="dtr-sr">${esc(hint)}</p>`);
+      shakeEl($('#dtr-dfield'));
+      live(hint);
+    }
+
+    // ---- phase 2: gaps
+    function enterGaps(s) {
+      const dr = s.dr;
+      if (dr.rIdx >= dr.d.rounds.length) return enterFull(s);
+      const r = dr.d.rounds[dr.rIdx];
+      const spans = dr.attempt && r.retry.length ? r.retry : r.gaps;
+      const chars = Array.from(dr.d.text);
+      dr.phase = 'gaps';
+      dr.rs = {
+        spans,
+        gaps: spans.map((sp, j) => ({
+          j,
+          text: chars.slice(sp[0], sp[1]).join(''),
+          status: 'open',
+          misses: 0,
+          judged: null,
+        })),
+        misses: 0,
+        shown: 0,
+        done: false,
+        again: false,
+      };
+      render('drill_gaps');
+      // each gap is as wide as the text it takes
+      dr.rs.gaps.forEach((g) => {
+        const inp = $(`#dtr-g${g.j}`);
+        if (inp) inp.style.width = `${gapWidthEm(g.text)}em`;
+      });
+      fitGaps();
+      return undefined;
+    }
+
+    const gapEl = (j) => $(`#dtr-g${j}`);
+
+    function resolveGap(dr, j, status) {
+      const g = dr.rs.gaps[j];
+      const inp = gapEl(j);
+      g.status = status;
+      if (status === 'shown') {
+        dr.rs.shown += 1;
+        inp.value = g.text;
+      }
+      inp.readOnly = true;
+      inp.tabIndex = -1;
+      inp.classList.remove('dtr-miss');
+      inp.removeAttribute('aria-invalid');
+      inp.classList.add(status === 'ok' ? 'dtr-ok' : 'dtr-shown');
+      const tag = $(`#dtr-g${j}m`);
+      if (tag && status === 'shown') tag.hidden = false;
+      const er = $(`#dtr-g${j}e`);
+      if (er) er.textContent = '';
+    }
+
+    function nextOpenGap(dr, from) {
+      const gs = dr.rs.gaps;
+      for (let k = 1; k <= gs.length; k++) {
+        const g = gs[(from + k) % gs.length];
+        if (g.status === 'open') return g.j;
+      }
+      return -1;
+    }
+
+    // Judge one gap. how: 'type' (the text changed: only an exact match counts), 'enter', 'blur'.
+    function judgeGap(j, how) {
+      const s = cur();
+      const dr = drillOf();
+      if (!dr || dr.phase !== 'gaps' || !dr.rs || dr.rs.done) return;
+      const g = dr.rs.gaps[j];
+      const inp = g && gapEl(j);
+      if (!inp || !inp.isConnected || g.status !== 'open') return;
+      const v = inp.value;
+      if (!norm(v)) return;
+      if (sameText(v, g.text)) {
+        resolveGap(dr, j, 'ok');
+      } else if (how === 'type' || g.judged === v) {
+        return; // not finished typing, or the same wrong text again: not a new attempt
+      } else {
+        g.judged = v;
+        g.misses += 1;
+        dr.rs.misses += 1;
+        if (g.misses >= dr.d.gapMisses) {
+          resolveGap(dr, j, 'shown');
+          live(`${tr('dt_repair.drill_gap_shown', null, 'shown')}: ${g.text}`);
+        } else {
+          const msg = tr('dt_repair.still_last', null, 'Still not quite. Try again.');
+          inp.classList.add('dtr-miss');
+          inp.setAttribute('aria-invalid', 'true');
+          const er = $(`#dtr-g${j}e`);
+          if (er) er.textContent = msg;
+          shakeEl(inp.parentNode);
+          live(msg);
+          return;
+        }
+      }
+      const rest = nextOpenGap(dr, j);
+      if (rest < 0) {
+        roundDone(s);
+        return;
+      }
+      if (how !== 'blur') gapEl(rest).focus({ preventScroll: true });
+      fitGaps();
+    }
+
+    // Every gap of the round is typed or shown. A round with no gap shown is clean. One that is
+    // not goes round once more with its retry gaps; after that the learner moves on whatever the
+    // result.
+    function roundDone(s) {
+      const dr = s.dr;
+      const rs = dr.rs;
+      rs.done = true;
+      const clean = rs.shown === 0;
+      const prev = dr.rlog[dr.rIdx];
+      const log =
+        prev ||
+        (dr.rlog[dr.rIdx] = {
+          round: dr.rIdx + 1,
+          gaps: rs.gaps.length,
+          misses: 0,
+          shown: 0,
+          repeated: false,
+        });
+      if (prev) log.repeated = true;
+      log.misses += rs.misses;
+      log.shown += rs.shown;
+      rs.again = !clean && dr.attempt === 0;
+      if (rs.again) {
+        drillSlot(slotMsg('dt_repair.drill_again', 'We’ll go through this round once more.'));
+        live(tr('dt_repair.drill_again', null, 'We’ll go through this round once more.'));
+      }
+      actEl.innerHTML = primaryBtn('dtr-dnext', tr('dt_repair.next', null, 'Next'), 'dnext');
+      fitGaps();
+      const b = $('#dtr-dnext');
+      if (b) b.focus({ preventScroll: true });
+      if (clean && autoMs > 0) S.timer = setTimeout(() => guard(roundNext), ROUND_PAUSE_MS);
+    }
+
+    function roundNext() {
+      const s = cur();
+      const dr = drillOf();
+      if (!dr || dr.phase !== 'gaps' || !dr.rs || !dr.rs.done) return undefined;
+      if (dr.rs.again) {
+        dr.attempt = 1;
+      } else {
+        dr.rIdx += 1;
+        dr.attempt = 0;
+      }
+      return enterGaps(s);
+    }
+
+    // ---- phase 3: in full
+    function enterFull(s) {
+      s.dr.phase = 'full';
+      s.dr.rs = null;
+      render('drill_full');
+    }
+
+    function setFullChecking(on) {
+      const dr = drillOf();
+      if (dr) dr.full.busy = on;
+      const cb = $('#dtr-dcheck');
+      const ta = $('#dtr-dfull');
+      if (cb) {
+        cb.setAttribute('aria-busy', on ? 'true' : 'false');
+        cb.innerHTML = on
+          ? `<span class="dtr-spin" aria-hidden="true"></span>${esc(tr('dt_repair.checking', null, 'Checking…'))}`
+          : esc(tr('dt_repair.check', null, 'Check'));
+      }
+      if (ta) ta.readOnly = on;
+      sheet.dataset.fieldState = on ? 'checking' : '';
+    }
+
+    function fullMessage(dr, key, fb, say) {
+      dr.full.msg = key;
+      drillSlot(slotMsg(key, fb));
+      shakeEl($('#dtr-dfield'));
+      if (say) live(tr(key, null, fb));
+      const ta = $('#dtr-dfull');
+      if (ta) ta.focus({ preventScroll: true });
+    }
+
+    async function drillFullCheck() {
+      const s = cur();
+      const dr = drillOf();
+      if (!dr || dr.phase !== 'full' || S.view !== 'drill_full' || dr.full.busy) return;
+      const f = dr.full;
+      const ta = $('#dtr-dfull');
+      const text = norm(ta ? ta.value : '');
+      if (!text) {
+        if (ta) ta.focus({ preventScroll: true });
+        return;
+      }
+      f.text = text;
+      if (f.mode === 'recall') {
+        // from memory: compared exactly here, no request
+        f.checks += 1;
+        if (sameText(text, dr.d.text)) {
+          f.result = 'fixed';
+          endDrill(s, 'completed');
+          return;
+        }
+        f.tries += 1;
+        f.result = 'still_flagged';
+        if (f.tries >= 2) {
+          endDrill(s, 'full_failed', { showAnswer: true });
+          return;
+        }
+        fullMessage(dr, 'dt_repair.still_last', 'Still not quite. Try again.', true);
+        return;
+      }
+      // re-translation: the learner's old sentence, or what was just checked, is not a new try
+      const before = text === norm(s.learner_sentence);
+      if (before || text === norm(f.last)) {
+        fullMessage(
+          dr,
+          before ? 'dt_repair.same_before' : 'dt_repair.same',
+          before
+            ? 'That’s what you wrote before. Try a different translation.'
+            : 'That’s the same sentence. Change something first.',
+          true
+        );
+        return;
+      }
+      setFullChecking(true);
+      live(tr('dt_repair.checking', null, 'Checking…'));
+      const tk = S.tk;
+      const body = { surface, text, since_prev_ms: sincePrev(s), active_ms: drActive(dr) };
+      const path = `/items/${s.item_id}/drill/check`;
+      let r = await api(path, body, CHECK_TIMEOUT_MS);
+      if (S.closed || S.tk !== tk) return;
+      if (r.status === 409 && r.data.error_code === 'CHECK_IN_PROGRESS') {
+        await sleep(1000);
+        if (S.closed || S.tk !== tk) return;
+        r = await api(path, body, CHECK_TIMEOUT_MS);
+        if (S.closed || S.tk !== tk) return;
+      }
+      setFullChecking(false);
+      onDrillCheck(s, dr, text, r);
+    }
+
+    // The answer to show once more: the one the check returned, else the one already held.
+    const answerOnce = (s, d) => (d && d.answer) || s.answer;
+
+    function onDrillCheck(s, dr, text, r) {
+      const d = r.data || {};
+      const f = dr.full;
+      if (
+        (r.status === 409 && d.error_code === 'NO_DRILL') ||
+        (r.status === 503 && d.error_code === 'DRILL_DISABLED')
+      ) {
+        endDrill(s, 'full_unchecked');
+        return;
+      }
+      const res = r.ok ? d.result : null;
+      if (
+        !res ||
+        !['fixed', 'no_issue_found', 'still_flagged', 'unchanged', 'budget_exhausted'].includes(res)
+      ) {
+        // an error, a timeout, a failed request: the text stays; a second one ends the drill
+        f.errStreak += 1;
+        f.result = 'error';
+        if (d.drill_over || f.errStreak >= 2) {
+          endDrill(s, 'full_unchecked');
+          return;
+        }
+        fullMessage(dr, 'dt_repair.check_failed', 'Couldn’t check just now — try again.', true);
+        return;
+      }
+      f.errStreak = 0;
+      f.result = res;
+      if (d.full_checks_used != null) f.checks = count(d.full_checks_used);
+      else if (res !== 'unchanged') f.checks += 1;
+      f.last = text;
+      if (res === 'unchanged') {
+        const before = text === norm(s.learner_sentence);
+        fullMessage(
+          dr,
+          before ? 'dt_repair.same_before' : 'dt_repair.same',
+          before
+            ? 'That’s what you wrote before. Try a different translation.'
+            : 'That’s the same sentence. Change something first.',
+          true
+        );
+        return;
+      }
+      if (res === 'fixed') {
+        endDrill(s, 'completed');
+        return;
+      }
+      if (res === 'no_issue_found') {
+        // another good wording: show it beside the answer
+        endDrill(s, 'completed', { showAnswer: true, ownText: text, answer: answerOnce(s, d) });
+        return;
+      }
+      if (res === 'budget_exhausted') {
+        endDrill(s, 'full_unchecked', { showAnswer: true, answer: answerOnce(s, d) });
+        return;
+      }
+      // still_flagged
+      if (d.drill_over) {
+        endDrill(s, 'full_failed', { showAnswer: true, answer: answerOnce(s, d) });
+        return;
+      }
+      f.where = d.where || null;
+      paintFull();
+      fullMessage(dr, 'dt_repair.still_last', 'Still not quite. Try again.', true);
+    }
+
+    // ---- the end, and the one drill/finish
+    function drillFinish(s, ended, keepalive) {
+      const dr = s && s.dr;
+      if (!dr || dr.sent) return;
+      dr.sent = true;
+      const f = dr.full;
+      const rounds = dr.rlog.filter(Boolean).map((r) => Object.assign({}, r));
+      if (dr.rs && !dr.rs.done && dr.phase === 'gaps') {
+        // the round that was under way when the sheet was closed
+        const at = rounds.find((r) => r.round === dr.rIdx + 1);
+        if (at) {
+          at.misses += dr.rs.misses;
+          at.shown += dr.rs.shown;
+          at.repeated = true;
+        } else {
+          rounds.push({
+            round: dr.rIdx + 1,
+            gaps: dr.rs.gaps.length,
+            misses: dr.rs.misses,
+            shown: dr.rs.shown,
+            repeated: dr.attempt > 0,
+          });
+        }
+      }
+      const body = {
+        surface,
+        client_check_id: uuid(),
+        ended,
+        copies_done: dr.copyDone,
+        copy_misses: dr.copyMisses,
+        rounds,
+        full: { mode: f.mode, checks: f.checks, result: f.result, text: f.text.slice(0, 400) },
+        active_ms: drActive(dr, true),
+      };
+      const path = `/items/${s.item_id}/drill/finish`;
+      if (!keepalive) {
+        // a lost log never blocks the learner (api never rejects)
+        api(path, body, FINISH_TIMEOUT_MS);
+        return;
+      }
+      // the sheet is going away: the request has to outlive it
+      try {
+        const p = doFetch(BASE + path, {
+          method: 'POST',
+          body: JSON.stringify(body),
+          keepalive: true,
+        });
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch {
+        /* best effort */
+      }
+    }
+
+    function endDrill(s, ended, extra) {
+      const dr = s.dr;
+      if (!dr || dr.finished) return;
+      dr.finished = true;
+      dr.ended = ended;
+      dr.end = extra || {};
+      dr.phase = 'end';
+      drillFinish(s, ended, false);
+      render('drill_full');
+    }
+
+    // ---- events
+    function onDrillInput(e) {
+      const t = e.target;
+      const dr = drillOf();
+      if (!t || !dr) return;
+      if (t.id === 'dtr-dbox' && dr.phase === 'copy') {
+        const clean = t.value.replace(/[\r\n]+/g, ' ');
+        if (clean !== t.value) t.value = clean;
+        if (dr.miss) {
+          dr.miss = null;
+          drillSlot('');
+        }
+        paintCopy();
+        if (!e.isComposing) tryCopy(t); // not while an IME is still composing
+      } else if (t.dataset && t.dataset.gap != null && dr.phase === 'gaps') {
+        if (t.classList.contains('dtr-miss')) {
+          t.classList.remove('dtr-miss');
+          t.removeAttribute('aria-invalid');
+          const er = $(`#dtr-g${t.dataset.gap}e`);
+          if (er) er.textContent = '';
+        }
+        if (!e.isComposing) judgeGap(Number(t.dataset.gap), 'type');
+      } else if (t.id === 'dtr-dfull' && dr.phase === 'full') {
+        const clean = t.value.replace(/[\r\n]+/g, ' ');
+        if (clean !== t.value) t.value = clean;
+        if (dr.full.msg) {
+          dr.full.msg = '';
+          drillSlot('');
+        }
+        paintFull();
+      }
+    }
+
+    function onDrillKey(e) {
+      if (e.key !== 'Enter') return;
+      const t = e.target;
+      const dr = drillOf();
+      if (!t || !dr) return;
+      const copy = t.id === 'dtr-dbox' && dr.phase === 'copy';
+      const gap = t.dataset && t.dataset.gap != null && dr.phase === 'gaps';
+      const full = t.id === 'dtr-dfull' && dr.phase === 'full';
+      if (!copy && !gap && !full) return;
+      e.preventDefault(); // one line
+      if (e.isComposing || e.keyCode === 229 || S.composing) return;
+      if (copy) {
+        if (sameText(t.value, dr.d.text)) countCopy(t);
+        else copyMiss(t);
+      } else if (gap) judgeGap(Number(t.dataset.gap), 'enter');
+      else guard(drillFullCheck);
+    }
+
+    function onDrillCompositionEnd(e) {
+      const t = e.target;
+      const dr = drillOf();
+      if (!t || !dr) return;
+      if (t.id === 'dtr-dbox' && dr.phase === 'copy') tryCopy(t);
+      else if (t.dataset && t.dataset.gap != null && dr.phase === 'gaps') {
+        judgeGap(Number(t.dataset.gap), 'type');
+      }
+    }
+
+    // No pasting, dropping or yanking into a copy, a gap or a recall box: that is the exercise.
+    function blockPaste(e) {
+      if (e.target && e.target.closest && e.target.closest('[data-nopaste]')) e.preventDefault();
+    }
+
     // -------------------------------------------------------------- closing
     async function requestClose() {
       if (S.closed) return;
@@ -1267,6 +2219,8 @@
       const s = cur();
       S.closed = true;
       clearTimeout(S.timer);
+      // A drill left unfinished is logged as abandoned, best effort, outliving the sheet.
+      if (s && s.dr && !s.dr.finished) drillFinish(s, 'abandoned', true);
       teardownUi();
       let summary = null;
       let completed = 0;
@@ -1311,6 +2265,7 @@
       if (S.closed) return;
       S.closed = true;
       clearTimeout(S.timer);
+      if (cur() && cur().dr && !cur().dr.finished) drillFinish(cur(), 'abandoned', true);
       teardownUi();
       const done = () => {
         if (typeof opts.onDone === 'function') opts.onDone({ closedEarly: true, error: true });
@@ -1411,6 +2366,7 @@
       sheet.classList.toggle('dtr-kb', window.innerWidth < 600 && h < 560);
       sheet.classList.toggle('dtr-tight', h < 400);
       if (S.view === 'fix') paint();
+      else if (DRILL_VIEWS.includes(S.view)) fitDrillView();
       else if (S.view === 'reveal' || S.view === 'alt' || S.view === 'mistake') {
         const o = $('#dtr-orig');
         if (o) {
@@ -1424,6 +2380,8 @@
     function onDocKey(e) {
       if (S.closed) return;
       if (e.key === 'Escape') {
+        // Escape cancels an IME composition; it must not also close the sheet
+        if (e.isComposing || S.composing) return;
         const full = sheet.querySelector('.dtr-full');
         e.preventDefault();
         if (full) closeFull(full);
@@ -1432,7 +2390,9 @@
       }
       if (e.key === 'Tab') {
         const items = Array.from(
-          sheet.querySelectorAll('button:not(:disabled), textarea:not([readonly]), [tabindex="0"]')
+          sheet.querySelectorAll(
+            'button:not(:disabled), textarea:not([readonly]), input:not([readonly]):not(:disabled), [tabindex="0"]'
+          )
         ).filter((el) => !el.closest('[hidden]') && el.getClientRects().length);
         if (!items.length) return;
         const first = items[0];
@@ -1477,7 +2437,8 @@
       const cmp = e.target.closest && e.target.closest('.dtr-cmp.dtr-more');
       if (cmp) {
         const sp = cmp.querySelector('.dtr-sent');
-        const full = showFull(sp.innerHTML, sp.lang, cmp.querySelector('.dtr-tag').textContent);
+        const tag = cmp.querySelector('.dtr-tag');
+        const full = showFull(sp.innerHTML, sp.lang, tag ? tag.textContent : '');
         full.dataset.returnTo = `#${cmp.id}`;
         return;
       }
@@ -1494,6 +2455,9 @@
         if (act === 'next') return next();
         if (act === 'check') return check();
         if (act === 'translate') return toTranslate();
+        if (act === 'drill') return startDrill();
+        if (act === 'dcheck') return drillFullCheck();
+        if (act === 'dnext') return roundNext();
         if (act === 'hint') return hint();
         if (act === 'fine') return dispute();
         if (act === 'retry') {
@@ -1502,6 +2466,14 @@
         }
         if (act === 'skip') return skipItem();
         if (act === 'full-close') return closeFull(btn);
+        if (act === 'dprompt') {
+          const pr = $('#dtr-dprompt');
+          const dr = drillOf();
+          if (!pr || !dr || !pr.classList.contains('dtr-more')) return undefined;
+          const full = showFull(esc(dr.d.prompt), l1Of(cur()));
+          full.dataset.returnTo = '#dtr-dprompt';
+          return undefined;
+        }
         if (act === 'prompt') {
           const pr = $('#dtr-prompt');
           if (!pr || !pr.classList.contains('dtr-more')) return undefined;
@@ -1545,6 +2517,20 @@
       setTimeout(() => {
         S.composing = false;
       }, 0);
+    });
+    // the lock-in drill's boxes (tech §18)
+    sheet.addEventListener('input', onDrillInput);
+    sheet.addEventListener('keydown', onDrillKey);
+    sheet.addEventListener('compositionend', onDrillCompositionEnd);
+    sheet.addEventListener('paste', blockPaste);
+    sheet.addEventListener('drop', blockPaste);
+    sheet.addEventListener('beforeinput', (e) => {
+      if (NO_PASTE.includes(e.inputType)) blockPaste(e);
+    });
+    sheet.addEventListener('focusout', (e) => {
+      const t = e.target;
+      if (S.rendering || S.closed || !t || !t.dataset || t.dataset.gap == null) return;
+      judgeGap(Number(t.dataset.gap), 'blur');
     });
 
     sheet.addEventListener('input', (e) => {
