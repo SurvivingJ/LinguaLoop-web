@@ -21,13 +21,13 @@ below.
 |--------|-------------------|------------------------------------------|
 | Not Started | 90 | 106 |
 | In Progress (`[~]`) | 18 | 25 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 81 | 80 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 80 | 79 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 258 | 410 |
+| Done | 259 | 411 |
 | **Total distinct task ids** | **453** | **628** |
 
-*2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; migration not applied, nothing deployed), TASK-1327 (real phone / IME try-out) and TASK-1328 (apply the migration, awaiting the owner) are `[?]` (+2).
+*2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; the code is not deployed), TASK-1328 (apply the migration) was **applied and verified live 2026-12-05** (+1 Done); TASK-1327 (real phone / IME try-out) is `[?]` (+1).
 
 *2026-12-04 (prestudy: mark a word known):* four new ids in [[tasklist/prestudy-known-words.tasks]] ([[decisions/ADR-078-prestudy-self-reported-known-words]]): TASK-1309, 1310 and 1311 Done (Done +3), TASK-1308 (the migration) was Awaiting live apply and is now Done too (applied 2026-12-04): net Done +4, Awaiting 0; total +4.
 
@@ -1724,7 +1724,7 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1325 | dt-guided-self-repair | Contract fixtures and leak tests | [x] Done (2026-12-04, repo; not deployed) | M | TASK-1320, TASK-1323 |
 | TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
-| TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [?] Awaiting owner go-ahead | XS | TASK-1317 |
+| TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
 
 ## Fully complete (archived, nothing remaining)
 

@@ -1746,10 +1746,11 @@ en / zh / ja UI; new `mistake` assertions), `integrated.cjs` against the real ap
   (`resumeAndClean`, after the 2026-12-01 hub entry); the other stages pass. Not fixed here.
 - Not tried on a real phone, Safari or an IME keyboard (the existing TASK for real devices covers the sheet as a whole).
 
-## 18. Lock-in drill after "Show answer" (built in the repo 2026-12-04; not deployed; migration not applied)
+## 18. Lock-in drill after "Show answer" (built in the repo 2026-12-04; migration applied live 2026-12-05; code not deployed until merged)
 
-**Status (2026-12-04):** TASK-1317–1326 are done in the repository (backend, sheet, contract tests, docs); the migration is written and
-**not applied**, nothing is deployed, and nothing was tried on a real phone or IME (TASK-1327, TASK-1328). An independent review the same
+**Status (2026-12-04):** TASK-1317–1326 are done in the repository (backend, sheet, contract tests, docs); the migration was **applied to the live
+database on 2026-12-05** (TASK-1328; the `kind` CHECK now lists nine kinds, validated), the code is not deployed until the pull request is
+merged, and nothing was tried on a real phone or IME (TASK-1327). An independent review the same
 day found no blocker; its fixes are in (typographic punctuation folded in copies, one `drill_finished` row per item and sitting, the pass
 surface refused while a daily sitting is open, non-finite times ignored, Escape and blur while composing, paste blocked in the full
 phase). Section 18.1: a closing check that does not auto-reveal carries **no** `drill` key (absent, read as null).

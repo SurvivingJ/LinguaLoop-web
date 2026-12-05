@@ -32,7 +32,11 @@
 -- fresh database must apply it first, then this file.
 --
 -- Rollback: dt_repair_drill_event_rollback.sql.
--- Written, NOT applied: applying is the owner's go-ahead.
+-- APPLIED to the live project on 2026-12-05 (owner: "Apply the migration"), through the
+-- Supabase MCP as migration `dt_repair_drill_event` (version 20261205010917): the DROP and
+-- the ADD ... NOT VALID in one apply_migration call, then VALIDATE CONSTRAINT as its own
+-- statement. Before: the live constraint was dt_repair_event_kind_check, validated, eight
+-- kinds; 116 rows, none drill_finished. After: nine kinds, validated, the same 116 rows.
 --
 -- VERIFY after applying:
 --   SELECT pg_get_constraintdef(oid) FROM pg_constraint
