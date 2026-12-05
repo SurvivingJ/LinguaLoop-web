@@ -10,6 +10,7 @@ Model boundary: ``recheck.recheck_sentence``. DB boundary: ``store`` (plus
 from __future__ import annotations
 
 import logging
+import math
 import re
 import unicodedata
 import uuid
@@ -17,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 from services.dual_translation.repair import (
-    budget, classify, hints, planner, recheck, scheduling, sentences, settings, store,
+    budget, classify, drill, hints, planner, recheck, scheduling, sentences, settings, store,
 )
 from services.dual_translation.tier0 import _normalize_l2
 
@@ -94,13 +95,13 @@ def normalize_text(value: str) -> str:
 
 def _since_prev(body: dict) -> Optional[int]:
     value = (body or {}).get("since_prev_ms")
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         return None
     return int(max(0, min(SINCE_PREV_MAX_MS, value)))
 
 
 def _opt_ms(value) -> Optional[int]:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
         return None
     return int(min(value, 2_000_000_000))
 
@@ -826,6 +827,22 @@ def _closed_outcome(db, item: dict, surface: str) -> Optional[str]:
     return item.get("outcome") if surface == PASS else _daily_last_outcome(db, item)
 
 
+def _closed_state(db, item: dict, surface: str) -> tuple:
+    """``(outcome, answer_reason)`` of the episode that closed the item. The repair pass
+    keeps both on the item; a daily sitting keeps them only in its ``episode_closed``
+    event (``o`` / ``a``). ``(None, None)`` when there is no closed episode."""
+    if surface == PASS:
+        return item.get("outcome"), item.get("answer_reason")
+    try:
+        ev = store.last_episode_event(db, item["id"])
+    except Exception:  # noqa: BLE001
+        return None, None
+    if not ev or int(ev.get("sitting") or 0) <= 0:
+        return None, None
+    detail = ev.get("result_detail") or {}
+    return detail.get("o"), detail.get("a")
+
+
 def check(db, user_id: str, item_id: int, body: dict) -> dict:
     item = _owned_item(db, user_id, item_id)
     surface = _surface(body)
@@ -925,9 +942,11 @@ def _do_check(db, item, ctx, surface, text, ccid, body) -> dict:
     if int(item.get("checks_used") or 0) >= cap:
         _close(db, item, ctx, surface, "answer_shown", answer_reason="auto_cap", body=body,
                event_kind="answer_shown", extra={"result_detail": {"a": "auto_cap"}})
-        return _check_response(db, item, ctx, surface, result, reason=outcome_cls["reason"], closed=True,
-                               outcome="answer_shown", auto_reveal=True,
-                               answer=_answer(db, item, ctx, "compare"))
+        answer = _answer(db, item, ctx, "compare")
+        resp = _check_response(db, item, ctx, surface, result, reason=outcome_cls["reason"], closed=True,
+                               outcome="answer_shown", auto_reveal=True, answer=answer)
+        resp["drill"] = _drill_for_close(db, item, ctx, "answer_shown", "auto_cap", answer)
+        return resp
     return _check_response(db, item, ctx, surface, result, reason=outcome_cls["reason"])
 
 
@@ -947,8 +966,11 @@ def _replay(db, item: dict, event: dict, surface: str) -> dict:
     answer = None
     if closed and (result == classify.NO_ISSUE or auto):
         answer = _answer(db, item, ctx, _heading(outcome))
-    return _check_response(db, item, ctx, surface, result, reason=detail.get("r"), closed=closed,
+    resp = _check_response(db, item, ctx, surface, result, reason=detail.get("r"), closed=closed,
                            outcome=outcome, auto_reveal=auto, answer=answer)
+    if auto and _closed_state(db, item, surface)[1] == "auto_cap":
+        resp["drill"] = _drill_for_close(db, item, ctx, outcome, "auto_cap", answer)
+    return resp
 
 
 def reveal(db, user_id: str, item_id: int, body: dict) -> dict:
@@ -959,18 +981,270 @@ def reveal(db, user_id: str, item_id: int, body: dict) -> dict:
         raise RepairError(400, "BAD_REQUEST", "reason must be asked, grader_failed or direct")
     ctx = _ctx(db, item)
     if _item_closed_for(item, surface):
-        outcome = _closed_outcome(db, item, surface)
+        outcome, closed_reason = _closed_state(db, item, surface)
         if outcome is None:
             raise RepairError(409, "NOT_OPENED", "open the item first")
-        return {"item_id": item["id"], "closed": True, "outcome": outcome,
-                "answer": _answer(db, item, ctx, _heading(outcome)),
-                "back_later": _back_later(item, surface, True)}
+        answer = _answer(db, item, ctx, _heading(outcome))
+        return {"item_id": item["id"], "closed": True, "outcome": outcome, "answer": answer,
+                "back_later": _back_later(item, surface, True),
+                "drill": _drill_for_close(db, item, ctx, outcome, closed_reason, answer)}
     _require_open(db, item, surface)
     outcome = "shown_directly" if reason == "direct" else "answer_shown"
     _close(db, item, ctx, surface, outcome, answer_reason=reason, body=body, event_kind="answer_shown",
            extra={"result_detail": {"a": reason}})
-    return {"item_id": item["id"], "closed": True, "outcome": outcome,
-            "answer": _answer(db, item, ctx, "compare"), "back_later": _back_later(item, surface, True)}
+    answer = _answer(db, item, ctx, "compare")
+    return {"item_id": item["id"], "closed": True, "outcome": outcome, "answer": answer,
+            "back_later": _back_later(item, surface, True),
+            "drill": _drill_for_close(db, item, ctx, outcome, reason, answer)}
+
+
+# ---------------------------------------------------------------------------
+# Lock-in drill after "Show answer" (tech 18)
+# ---------------------------------------------------------------------------
+
+TRIGGER_LOW_GRADE = "low_grade"
+DRILL_ENDED = ("completed", "full_failed", "full_unchecked", "abandoned")
+DRILL_EVENT_RESULTS = ("fixed", "no_issue_found", "still_flagged", "error")  # dt_repair_event.result CHECK
+DRILL_TEXT_MAX = 400
+
+
+def _severity_weights(db) -> Optional[dict]:
+    """The grading rubric's ``severity_weights`` (minor / major / critical), read through
+    the accessor the grader uses (``grader_cascade.get_active_rubric`` validated by
+    ``scoring.scoring_params``). None when the rubric cannot be read: a sentence is then
+    not treated as low-graded (never a guessed weight)."""
+    try:
+        from services.dual_translation import grader_cascade, scoring
+        return dict(scoring.scoring_params(grader_cascade.get_active_rubric(db))["severity_weights"])
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("dt_repair: severity weights unavailable, no low-grade drill: %s", exc)
+        return None
+
+
+def _drill_trigger(db, item: dict, outcome: Optional[str], reason: Optional[str]) -> Optional[str]:
+    """18.1: why this closed item gets a drill (``asked`` | ``auto_cap`` | ``low_grade``), or
+    None. Pure decision from the closed state; reads the sentence's error rows only for the
+    low-grade rule."""
+    if not settings.DT_REPAIR_DRILL:
+        return None
+    if outcome not in ("answer_shown", "shown_directly") or item.get("step_kind") == "unsure":
+        return None
+    if reason in ("asked", "auto_cap"):
+        return reason
+    if reason == "direct":
+        weights = _severity_weights(db)
+        if weights and drill.is_low_graded(_sentence_rows(db, item, what="the drill"), weights,
+                                           settings.DT_REPAIR_UNSURE_CONFIDENCE_MAX,
+                                           settings.DT_REPAIR_DRILL_LOW_PENALTY):
+            return TRIGGER_LOW_GRADE
+    return None
+
+
+def _build_drill(db, item: dict, ctx: dict, trigger: str, answer: dict) -> Optional[dict]:
+    """The 18.1 ``drill`` object. None when there is nothing to practise (blank answer
+    sentence or no word-like unit in it)."""
+    text = answer.get("answer_sentence") or ""
+    marks = answer.get("answer_marks") or []
+    rounds = drill.plan_rounds(text, marks, ctx.get("l2"), item["id"], int(item.get("sitting") or 0),
+                               shares=settings.DT_REPAIR_DRILL_GAP_SHARES)
+    if not text.strip() or not rounds:
+        return None
+    try:
+        prompts, _ = _prompts_for(db, ctx)
+        prompt = (_at(prompts, item["sentence_index"]) or "").strip() or None
+    except Exception as exc:  # noqa: BLE001 - without a prompt the full phase is a recall
+        logger.warning("dt_repair: drill prompt unavailable for item %s: %s", item["id"], exc)
+        prompt = None
+    return {
+        "trigger": trigger,
+        "copies": settings.DT_REPAIR_DRILL_COPIES,
+        "copy_text": text,
+        "copy_marks": marks,
+        "rounds": rounds,
+        "full": "retranslate" if prompt else "recall",
+        "prompt_l1": prompt,
+        "full_checks": settings.DT_REPAIR_DRILL_FULL_CHECKS,
+        "gap_misses": settings.DT_REPAIR_DRILL_GAP_MISSES,
+    }
+
+
+def _drill_for_close(db, item: dict, ctx: dict, outcome: Optional[str], reason: Optional[str],
+                     answer: dict) -> Optional[dict]:
+    """``drill`` for an answer response: the object, or None (today's screen). Reads only;
+    never changes the item, and never fails the reveal."""
+    try:
+        trigger = _drill_trigger(db, item, outcome, reason)
+        return _build_drill(db, item, ctx, trigger, answer) if trigger else None
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("dt_repair: drill for item %s not built: %s", item.get("id"), exc, exc_info=True)
+        return None
+
+
+def _drill_target(db, item: dict, surface: str) -> str:
+    """The trigger of an item that is closed with the answer shown and qualifies for a drill;
+    else 409 NO_DRILL. The pass surface is refused while a daily sitting is open on the item: the
+    drill belongs to the surface that showed the answer."""
+    if surface == PASS and item.get("sitting_open"):
+        raise RepairError(409, "NO_DRILL", "this sentence has no drill")
+    if _item_closed_for(item, surface):
+        outcome, reason = _closed_state(db, item, surface)
+        trigger = _drill_trigger(db, item, outcome, reason)
+        if trigger:
+            return trigger
+    raise RepairError(409, "NO_DRILL", "this sentence has no drill")
+
+
+def _drill_state(item: dict) -> dict:
+    """The drill's model-call counter (``calls``) and consecutive ``errors``. The item has no
+    column for it and a drill check writes no event row, so it rides in ``active["drill"]``:
+    ``active`` is not read once the sitting is closed and is replaced when a daily sitting
+    opens, which starts the next drill from zero."""
+    raw = (item.get("active") or {}).get("drill")
+    raw = raw if isinstance(raw, dict) else {}
+    return {"calls": int(raw.get("calls") or 0), "errors": int(raw.get("errors") or 0)}
+
+
+def _save_drill_state(db, item: dict, state: dict) -> None:
+    active = dict(item.get("active") or {})
+    active["drill"] = state
+    item["active"] = active
+    store.update_item(db, item["id"], {"active": active})
+
+
+def _drill_check_response(item: dict, result: str, state: dict, *, where=None, over=False, answer=None) -> dict:
+    return {"item_id": item["id"], "result": result, "full_checks_used": state["calls"],
+            "full_checks": settings.DT_REPAIR_DRILL_FULL_CHECKS, "where": where,
+            "drill_over": over, "answer": answer}
+
+
+def drill_check(db, user_id: str, item_id: int, body: dict) -> dict:
+    """18.4: re-check the full re-translation of a drill. No event row, no change to the
+    item's outcome, queue or schedule; at most ``DT_REPAIR_DRILL_FULL_CHECKS`` model calls."""
+    item = _owned_item(db, user_id, item_id)
+    surface = _surface(body)
+    ctx = _ctx(db, item)
+    text = _validate_text(body.get("text"), ctx["learner"])
+    _drill_target(db, item, surface)
+    now = _now()
+    until = now + timedelta(seconds=settings.DT_REPAIR_CHECK_LOCK_S)
+    if not store.acquire_check_lock(db, item_id, _iso(now), _iso(until)):
+        raise RepairError(409, "CHECK_IN_PROGRESS", "a check is already running for this sentence")
+    try:
+        item = store.get_item(db, item_id) or item  # the counter is read under the lock
+        return _do_drill_check(db, item, ctx, surface, text)
+    finally:
+        try:
+            store.release_check_lock(db, item_id)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("dt_repair: releasing the check lock of item %s failed: %s", item_id, exc)
+
+
+def _do_drill_check(db, item: dict, ctx: dict, surface: str, text: str) -> dict:
+    state = _drill_state(item)
+    cap = settings.DT_REPAIR_DRILL_FULL_CHECKS
+    if normalize_text(text) == normalize_text(ctx["learner"]):
+        return _drill_check_response(item, "unchanged", state)
+    if _normalize_l2(text, ctx["l2"]) == _normalize_l2(ctx["reference"], ctx["l2"]):
+        return _drill_check_response(item, classify.FIXED, state, over=True)
+    if state["calls"] >= cap or not budget.recheck_allowed(db, item["user_id"]):
+        return _drill_check_response(item, "budget_exhausted", state, over=True,
+                                     answer=_answer(db, item, ctx, "compare"))
+
+    rc = recheck.recheck_sentence(
+        db, reference_sentence=ctx["reference"], revised_sentence=text, l2_code=ctx["l2"],
+        l1_code=ctx["l1"], l2_language_id=ctx["l2_id"], l1_language_id=ctx["l1_id"])
+    state["calls"] += 1
+    if rc.get("status") != recheck.STATUS_OK:
+        state["errors"] += 1
+        _save_drill_state(db, item, state)
+        return _drill_check_response(item, "error", state, over=state["errors"] >= 2 or state["calls"] >= cap)
+    state["errors"] = 0
+    outcome_cls = classify.classify(_original_active(db, item), text, ctx["reference"],
+                                    rc.get("errors") or [], ctx["l2"])
+    _save_drill_state(db, item, state)
+    result = outcome_cls["result"]
+    if result != classify.STILL:
+        return _drill_check_response(item, result, state, over=True)
+    over = state["calls"] >= cap
+    return _drill_check_response(
+        item, result, state, over=over,
+        where=classify.where_for(outcome_cls["active"], text),
+        answer=_answer(db, item, ctx, "compare") if over else None)
+
+
+def _count(value, high: int) -> int:
+    """A client count (an int, or a list whose length is the count) clamped to 0..high."""
+    if isinstance(value, (list, tuple)):
+        value = len(value)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return 0
+    return int(max(0, min(high, value)))
+
+
+def _short_word(value, limit: int = 24) -> Optional[str]:
+    if not isinstance(value, str) or not re.fullmatch(r"[a-z_]{1,%d}" % limit, value):
+        return None
+    return value
+
+
+def _finish_detail(body: dict, trigger: str) -> tuple:
+    """-> ``(result_detail, event result, text)`` of a ``drill_finished`` row, every client
+    value clamped (a drill result is a record, never a reason to refuse the learner)."""
+    rounds = []
+    for r in (body.get("rounds") if isinstance(body.get("rounds"), list) else [])[:6]:
+        if isinstance(r, dict):
+            rounds.append({"round": _count(r.get("round"), 3), "gaps": _count(r.get("gaps"), 50),
+                           "misses": _count(r.get("misses"), 50), "shown": _count(r.get("shown"), 50),
+                           "repeated": r.get("repeated") is True})
+    full_in = body.get("full") if isinstance(body.get("full"), dict) else {}
+    full = {"mode": full_in.get("mode") if full_in.get("mode") in ("retranslate", "recall") else None,
+            "checks": _count(full_in.get("checks"), 10), "result": _short_word(full_in.get("result"))}
+    raw_text = full_in.get("text") if isinstance(full_in.get("text"), str) else body.get("text")
+    text = normalize_text(raw_text)[:DRILL_TEXT_MAX] if isinstance(raw_text, str) else ""
+    active_ms = _opt_ms(body.get("active_ms"))
+    detail = {"trigger": trigger, "ended": body["ended"], "copies_done": _count(body.get("copies_done"), 100),
+              "copy_misses": _count(body.get("copy_misses"), 1000), "rounds": rounds, "full": full,
+              "active_ms": active_ms}
+    return detail, (full["result"] if full["result"] in DRILL_EVENT_RESULTS else None), (text or None)
+
+
+def drill_finish(db, user_id: str, item_id: int, body: dict) -> dict:
+    """18.5: record how a drill ended, as one ``drill_finished`` event (idempotent on
+    ``client_check_id``). Changes nothing else. A database without
+    ``migrations/dt_repair_drill_event.sql`` rejects the kind: that is answered as success
+    with nothing written (``recorded: false``), logged once."""
+    item = _owned_item(db, user_id, item_id)
+    surface = _surface(body)
+    ccid = _uuid(body.get("client_check_id"), "client_check_id")
+    if body.get("ended") not in DRILL_ENDED:
+        raise RepairError(400, "BAD_REQUEST", "ended must be one of " + ", ".join(DRILL_ENDED))
+    if store.get_check_event(db, item_id, ccid):
+        return {"item_id": item["id"], "recorded": True}
+    trigger = _drill_target(db, item, surface)
+    try:
+        if store.get_drill_event(db, item["id"], int(item.get("sitting") or 0)):
+            return {"item_id": item["id"], "recorded": True}  # one row per drill, whatever the key
+    except Exception as exc:  # noqa: BLE001 - recording a drill never fails the learner
+        logger.warning("dt_repair: drill_finished lookup for item %s failed: %s", item["id"], exc)
+    detail, result, text = _finish_detail(body, trigger)
+    row = {"item_id": item["id"], "user_id": item["user_id"], "surface": surface,
+           "sitting": int(item.get("sitting") or 0), "kind": "drill_finished", "hint_level": 4,
+           "client_check_id": ccid, "result_detail": detail}
+    if result:
+        row["result"] = result
+    if text:
+        row["text"] = text
+    try:
+        store.insert_event(db, row)
+    except store.DuplicateCheck:
+        pass  # a retry of the same finish
+    except Exception as exc:  # noqa: BLE001 - recording a drill never fails the learner
+        if store.is_unknown_kind_error(exc):
+            store.note_unknown_kind(exc)
+        else:
+            logger.warning("dt_repair: drill_finished for item %s not recorded: %s", item["id"], exc)
+        return {"item_id": item["id"], "recorded": False}
+    return {"item_id": item["id"], "recorded": True}
 
 
 def dispute(db, user_id: str, item_id: int, body: dict) -> dict:

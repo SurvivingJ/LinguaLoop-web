@@ -10,7 +10,11 @@
  *   mock.session            the session payload the submit response would carry (§4.2)
  *   mock.items              the daily payload (§4.11) for the scenario, if it has one
  *   mock.fetch(url, opts)   authFetch-compatible; records every call in mock.calls
- *   mock.fail(action, kind) queue a failure for the next call(s) of an action (see FAILS)
+ *   mock.fail(action, kind) queue a failure for the next call(s) of an action (see FAILS);
+ *                           'drill/check' and 'drill/finish' are actions too
+ *   options.drill           true | {copies, full: 'recall', trigger, gapMisses}: the answer
+ *                           responses (reveal, and the check that closes with an automatic
+ *                           reveal) carry a lock-in `drill` (tech §18.1); off by default
  *
  * The sentences are the real gold-set reproductions the design mockup uses
  * (tests/fixtures/dt_gold_v6); prompts, clues and explanations are illustrative.
@@ -161,6 +165,31 @@
       why: 'Both words work here; “fun” is the more everyday choice.',
       ok: 'a fun',
     },
+    // the longest answer sentences of the drill's no-scroll runs: 60 characters, 40 words
+    ja60: {
+      prompt:
+        'Every morning I get up at six, walk the dog in the nearby park for about thirty minutes, then go home and have a leisurely breakfast with my whole family.',
+      text: '私は毎朝六時に起きて、近くの公園まで犬と一緒で三十分ほど散歩をしてから、家に帰って家族全員で朝ごはんをゆっくり食べます。',
+      ref: '私は毎朝六時に起きて、近くの公園まで犬と一緒に三十分ほど散歩をしてから、家に帰って家族全員で朝ごはんをゆっくり食べます。',
+      bad: '一緒で',
+      good: '一緒に',
+      kind: 'Particle (を / に / で …)',
+      clue: 'Which particle goes with 一緒 when you do something together with someone?',
+      why: '一緒に is the set way to say “together with”.',
+      ok: '一緒に',
+    },
+    en40: {
+      prompt:
+        '周一早上开了很长的会之后，我们的小团队终于决定从头重写那个旧的预订工具，因为每一次快速修补都让代码更难读，也更难好好测试，今天晚些时候就开始。',
+      text: 'After the long meeting on Monday morning our small team finally agreed to rebuild the old booking tool from scratch, because every quick fix had made the code much harder to read and even harder in test properly later today.',
+      ref: 'After the long meeting on Monday morning our small team finally agreed to rebuild the old booking tool from scratch, because every quick fix had made the code much harder to read and even harder to test properly later today.',
+      bad: 'harder in test',
+      good: 'harder to test',
+      kind: 'Preposition',
+      clue: 'Which small word links “harder” to the verb that follows?',
+      why: 'An infinitive follows the adjective: harder to test.',
+      ok: 'harder to test',
+    },
     direct: {
       prompt: '这个机械臂只是其中一个想法。',
       text: 'This robot arm is just one idea of them.',
@@ -228,6 +257,15 @@
     stress_ja: { l1: 'en', l2: 'ja', nClean: 3, passage: X.ja.prompt, steps: ['ja'], idx: [1] },
     stress_zh: { l1: 'en', l2: 'zh', nClean: 3, passage: X.keep.prompt, steps: ['keep'], idx: [1] },
     stress_en: { l1: 'zh', l2: 'en', nClean: 3, passage: PASSAGE.en, steps: ['en_long'], idx: [1] },
+    drill_ja60: {
+      l1: 'en',
+      l2: 'ja',
+      nClean: 3,
+      passage: X.ja60.prompt,
+      steps: ['ja60'],
+      idx: [1],
+    },
+    drill_en40: { l1: 'zh', l2: 'en', nClean: 3, passage: PASSAGE.en, steps: ['en40'], idx: [1] },
   };
   const DAILY = {
     en: { l1: 'zh', l2: 'en', items: ['learn_on', 'article'], ago: [3, 9] },
@@ -342,6 +380,79 @@
       };
     }
 
+    // ---- the lock-in drill (tech §18): a stand-in for services/.../repair/drill.py. Deterministic,
+    // never random; the real planner is the server's (jieba and the seeded choice stay in Python).
+    const wide = (c) => c.codePointAt(0) >= 0x2e80 && c.codePointAt(0) <= 0xffef;
+    const wordy = (c) => /[\p{L}\p{N}'’-]/u.test(c) && !/[、。，．！？「」（）：；]/.test(c);
+    function unitsOf(text) {
+      const chars = Array.from(text);
+      const out = [];
+      let i = 0;
+      while (i < chars.length) {
+        if (!wordy(chars[i])) {
+          i += 1;
+        } else if (wide(chars[i])) {
+          out.push([i, i + 1]);
+          i += 1;
+        } else {
+          let j = i;
+          while (j < chars.length && wordy(chars[j]) && !wide(chars[j])) j += 1;
+          out.push([i, j]);
+          i = j;
+        }
+      }
+      return out;
+    }
+    function planGaps(text, marks, attempt) {
+      const units = unitsOf(text);
+      const n = units.length;
+      const rounds = Math.min(3, Math.max(1, n - 1));
+      const shares = [0.3, 0.5, 0.7].slice(0, rounds);
+      return shares.map((share, r) => {
+        const k = Math.min(Math.max(1, n - 1), Math.max(1, Math.floor(share * n + 0.5)));
+        const pick = [];
+        const hit = units.findIndex((u) => marks.some((m) => u[0] < m[1] && m[0] < u[1]));
+        if (hit >= 0) pick.push(hit);
+        for (let t = 0; pick.length < k && t < n * 3; t++) {
+          const at = (r * 5 + t * 7 + attempt * 3 + 4) % n;
+          if (!pick.includes(at)) pick.push(at);
+        }
+        pick.sort((a, b) => a - b);
+        const spans = [];
+        pick.forEach((u) => {
+          const last = spans[spans.length - 1];
+          const gap = last && Array.from(text).slice(last[1], units[u][0]).join('');
+          if (last && gap !== null && gap.trim() === '') last[1] = units[u][1];
+          else spans.push([units[u][0], units[u][1]]);
+        });
+        return { share, spans };
+      });
+    }
+    function drillFor(st) {
+      if (!opt.drill || !st.closed) return null;
+      if (st.outcome !== 'answer_shown' && st.outcome !== 'shown_directly') return null;
+      const o = opt.drill === true ? {} : opt.drill;
+      const ans = answerFor(st, 'compare');
+      const first = planGaps(ans.answer_sentence, ans.answer_marks, 0);
+      const retry = planGaps(ans.answer_sentence, ans.answer_marks, 1);
+      const recall = o.full === 'recall';
+      return {
+        trigger: o.trigger || 'asked',
+        copies: o.copies != null ? o.copies : 5,
+        copy_text: ans.answer_sentence,
+        copy_marks: ans.answer_marks,
+        rounds: first.map((r, k) => ({
+          share: r.share,
+          gaps: r.spans,
+          retry_gaps: retry[k].spans,
+        })),
+        full: recall ? 'recall' : 'retranslate',
+        prompt_l1: recall ? null : st.x.prompt,
+        full_checks: 2,
+        gap_misses: o.gapMisses != null ? o.gapMisses : 2,
+      };
+    }
+
     if (isDaily) {
       mock.items = daily.items.map((key, i) =>
         makeStep(key, i, null, 1 + i, 'daily_practice', isoDaysAgo(daily.ago[i]))
@@ -430,7 +541,7 @@
       const body = o && o.body ? JSON.parse(o.body) : {};
       const path = String(url).replace(BASE, '');
       let m;
-      if ((m = path.match(/^\/items\/(\d+)\/(\w+)$/))) {
+      if ((m = path.match(/^\/items\/(\d+)\/(\w+(?:\/\w+)?)$/))) {
         const id = Number(m[1]);
         const action = m[2];
         const st = mock.state[id];
@@ -465,6 +576,46 @@
             where: whereFor(st.x, st.last),
             next: more ? 'hint' : 'answer',
           });
+        }
+        if (action === 'drill/check') {
+          const d = drillFor(st);
+          if (!d) return err(409, 'NO_DRILL');
+          const text = norm(body.text);
+          const dc = (st.drillChecks = st.drillChecks || { used: 0 });
+          const base = {
+            item_id: id,
+            full_checks_used: dc.used,
+            full_checks: 2,
+            where: null,
+            drill_over: false,
+            answer: null,
+          };
+          if (text === norm(st.x.text)) return ok(Object.assign(base, { result: 'unchanged' }));
+          if (text === norm(st.x.ref)) {
+            return ok(Object.assign(base, { result: 'fixed', drill_over: true }));
+          }
+          dc.used += 1;
+          base.full_checks_used = dc.used;
+          if (text.includes(st.x.ok) && (st.x.bad === '' || !text.includes(st.x.bad))) {
+            return ok(Object.assign(base, { result: 'fixed', drill_over: true }));
+          }
+          if (st.x.bad && !text.includes(st.x.bad)) {
+            return ok(Object.assign(base, { result: 'no_issue_found', drill_over: true }));
+          }
+          const over = dc.used >= 2;
+          return ok(
+            Object.assign(base, {
+              result: 'still_flagged',
+              where: whereFor(st.x, text),
+              drill_over: over,
+              answer: over ? answerFor(st, 'compare') : null,
+            })
+          );
+        }
+        if (action === 'drill/finish') {
+          if (!drillFor(st)) return err(409, 'NO_DRILL');
+          (st.drillFinished = st.drillFinished || {})[body.client_check_id] = body;
+          return ok({ item_id: id, recorded: true });
         }
         if (action === 'check') {
           if (st.closed) return err(409, 'ITEM_CLOSED');
@@ -536,6 +687,7 @@
                   auto_reveal: true,
                   answer: answerFor(st, 'compare'),
                 });
+                mock.lastDrill = res.drill = drillFor(st); // only an automatic reveal carries it
               } else {
                 res = Object.assign(base, {
                   result: 'still_flagged',
@@ -556,13 +708,16 @@
         if (action === 'reveal') {
           st.closed = true;
           st.outcome = st.outcome || (body.reason === 'direct' ? 'shown_directly' : 'answer_shown');
-          return ok({
+          const out = {
             item_id: id,
             closed: true,
             outcome: st.outcome,
             answer: answerFor(st, st.outcome === 'repaired_alternative' ? 'no_issue' : 'compare'),
             back_later: backLater(st),
-          });
+          };
+          // the real server always sends the key on a reveal: the object, or null
+          mock.lastDrill = out.drill = drillFor(st);
+          return ok(out);
         }
         if (action === 'dispute') {
           st.closed = true;
@@ -682,6 +837,7 @@
         url: String(url),
         method: (o && o.method) || 'GET',
         body: o && o.body ? JSON.parse(o.body) : null,
+        keepalive: !!(o && o.keepalive),
       };
       mock.calls.push(rec);
       if (opt.latency) await new Promise((r) => setTimeout(r, opt.latency));

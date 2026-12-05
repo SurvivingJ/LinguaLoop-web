@@ -22,6 +22,96 @@
   },
   "back_later": null,
   "closed": true,
+  "drill": {
+   "copies": 5,
+   "copy_marks": [
+    [
+     25,
+     32
+    ]
+   ],
+   "copy_text": "You can make many things with it.",
+   "full": "retranslate",
+   "full_checks": 2,
+   "gap_misses": 2,
+   "prompt_l1": "你可以用它做很多东西。",
+   "rounds": [
+    {
+     "gaps": [
+      [
+       13,
+       17
+      ],
+      [
+       25,
+       29
+      ]
+     ],
+     "retry_gaps": [
+      [
+       13,
+       17
+      ],
+      [
+       30,
+       32
+      ]
+     ],
+     "share": 0.3
+    },
+    {
+     "gaps": [
+      [
+       0,
+       3
+      ],
+      [
+       18,
+       32
+      ]
+     ],
+     "retry_gaps": [
+      [
+       8,
+       24
+      ],
+      [
+       30,
+       32
+      ]
+     ],
+     "share": 0.5
+    },
+    {
+     "gaps": [
+      [
+       4,
+       7
+      ],
+      [
+       13,
+       32
+      ]
+     ],
+     "retry_gaps": [
+      [
+       0,
+       12
+      ],
+      [
+       18,
+       24
+      ],
+      [
+       30,
+       32
+      ]
+     ],
+     "share": 0.7
+    }
+   ],
+   "trigger": "asked"
+  },
   "item_id": 7003,
   "outcome": "answer_shown",
   "status": "success"
