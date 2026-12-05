@@ -80,13 +80,16 @@ class FakeStore:
         self.ids = itertools.count(1)
         self.lock_held = set()
         self.fail_insert_session = False
+        # the kind CHECK of dt_repair_event: drill_finished needs migrations/dt_repair_drill_event.sql
+        self.allowed_kinds = {"step_opened", "hint_shown", "revision_checked", "answer_shown", "disputed",
+                              "kept", "skipped", "episode_closed", "drill_finished"}
 
     def install(self, mp):
         for name in ("get_submission", "get_passage", "get_error_rows",
                      "insert_session", "get_session", "get_session_by_submission", "update_session",
                      "open_sessions", "insert_items", "get_item", "get_items", "update_item",
                      "due_candidates", "expire_items", "acquire_check_lock", "release_check_lock",
-                     "insert_event", "get_check_event", "last_episode_event"):
+                     "insert_event", "get_check_event", "get_drill_event", "last_episode_event"):
             mp.setattr(store, name, getattr(self, name))
         mp.setattr(repair_sentences, "_range_l1_texts", self.range_l1_texts)
 
@@ -178,6 +181,9 @@ class FakeStore:
     # events
     def insert_event(self, db, row):
         json.dumps(row)
+        if row["kind"] not in self.allowed_kinds:
+            raise RuntimeError('{"code": "23514", "message": "new row for relation \\"dt_repair_event\\" '
+                               'violates check constraint \\"dt_repair_event_kind_check\\""}')
         if row.get("client_check_id") and any(
                 e["item_id"] == row["item_id"] and e.get("client_check_id") == row["client_check_id"]
                 for e in self.events):
@@ -189,6 +195,11 @@ class FakeStore:
     def get_check_event(self, db, iid, ccid):
         return next((copy.deepcopy(e) for e in self.events
                      if e["item_id"] == iid and e.get("client_check_id") == ccid), None)
+
+    def get_drill_event(self, db, iid, sitting):
+        return next((copy.deepcopy(e) for e in self.events
+                     if e["item_id"] == iid and e["kind"] == "drill_finished"
+                     and e.get("sitting") == sitting), None)
 
     def last_episode_event(self, db, iid):
         evs = [e for e in self.events if e["item_id"] == iid and e["kind"] == "episode_closed"]
@@ -949,3 +960,856 @@ class TestDailyRetranslate:
         r = service.check(None, USER, iid, {**self.DAILY, "text": "It's a sick way to learn by doing.",
                                             "client_check_id": CID.format(3)})
         assert r["result"] == "unchanged" and r["checks_used"] == 0 and scenario.rc.calls == []
+
+
+# ---------------------------------------------------------------------------
+# Lock-in drill after "Show answer" (tech 18)
+# ---------------------------------------------------------------------------
+
+WEIGHTS = {"minor": 1, "major": 5, "critical": 25}
+DRILL_KEYS = {"trigger", "copies", "copy_text", "copy_marks", "rounds", "full", "prompt_l1", "full_checks",
+              "gap_misses"}
+DAILY = {"surface": "daily_practice"}
+FROZEN = ("outcome", "queue_status", "due_on", "failed_sittings", "hinted_sittings", "answer_reason",
+          "hint_level", "max_hint_level", "queued_at", "not_before", "expires_at", "checks_used", "n_checks",
+          "last_text", "sitting", "sitting_open")
+
+
+def has_key(obj, key):
+    if isinstance(obj, dict):
+        return key in obj or any(has_key(v, key) for v in obj.values())
+    if isinstance(obj, (list, tuple)):
+        return any(has_key(v, key) for v in obj)
+    return False
+
+
+def minor_rows(n):
+    """``n`` minor errors in sentence 0 (and no other error)."""
+    base = error_rows()[0]
+    rows = []
+    for k in range(n):
+        rows.append({**base, "id": 201 + k, "severity": "minor", "subtype": f"minor_{k}",
+                     "span_reproduction": [k, k + 1]})
+    return rows
+
+
+@pytest.fixture
+def weights(monkeypatch):
+    monkeypatch.setattr(service, "_severity_weights", lambda db: dict(WEIGHTS))
+
+
+class TestDrillPayload:
+    """18.1 / 18.1a / 18.9: who gets a drill, and what the payload carries."""
+
+    def reveal(self, scenario, index=0, reason="asked", rows=None, surface=None):
+        submit(scenario, rows)
+        iid = _items(scenario)[index]["id"]
+        return iid, service.reveal(None, USER, iid, body(reason=reason))
+
+    def test_asked_reveal_returns_the_whole_payload(self, scenario, weights):
+        iid, r = self.reveal(scenario)
+        d = r["drill"]
+        assert set(d) == DRILL_KEYS
+        assert d["trigger"] == "asked" and d["copies"] == 5 and d["full_checks"] == 2 and d["gap_misses"] == 2
+        assert d["copy_text"] == "It's a great way to learn by doing." == r["answer"]["answer_sentence"]
+        assert d["copy_marks"] == r["answer"]["answer_marks"] == [[7, 12]]
+        assert d["full"] == "retranslate" and d["prompt_l1"] == L1_SENTENCES[0]
+        assert [x["share"] for x in d["rounds"]] == [0.3, 0.5, 0.7] and len(d["rounds"]) == 3
+        for rd in d["rounds"]:
+            assert set(rd) == {"share", "gaps", "retry_gaps"}
+            for gaps in (rd["gaps"], rd["retry_gaps"]):
+                assert gaps and all(0 <= a < b <= len(d["copy_text"]) for a, b in gaps)
+                assert any(a < 12 and 7 < b for a, b in gaps)          # the changed phrase is always practised
+        assert set(r) == {"item_id", "closed", "outcome", "answer", "back_later", "drill"}
+
+    def test_the_same_reveal_again_is_idempotent_and_carries_the_same_drill(self, scenario, weights):
+        iid, first = self.reveal(scenario)
+        again = service.reveal(None, USER, iid, body(reason="asked"))
+        assert again["drill"] == first["drill"]
+        assert scenario.store.kinds(iid).count("answer_shown") == 1
+
+    def test_an_example_payload(self, scenario, weights):
+        _, r = self.reveal(scenario, index=1)
+        print(json.dumps(r["drill"], ensure_ascii=False))
+        assert r["drill"]["trigger"] == "asked" and r["drill"]["copy_text"] == "You can make many things with it."
+
+    def test_without_a_sentence_level_prompt_the_full_phase_is_a_recall(self, scenario, weights):
+        scenario.store.l1 = {}
+        _, r = self.reveal(scenario)
+        assert r["drill"]["full"] == "recall" and r["drill"]["prompt_l1"] is None
+
+    def test_whole_sentence_correction_has_no_marks_and_still_a_drill(self, scenario, weights):
+        rows = error_rows()
+        rows[0]["correction_source"] = "reference_sentence"
+        _, r = self.reveal(scenario, rows=rows)
+        assert r["drill"]["copy_marks"] == [] and r["drill"]["rounds"]
+
+    def test_auto_cap_check_returns_a_drill_trigger_auto_cap(self, scenario, weights, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_CHECK_CAP_PASS", 1)
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        scenario.rc.ok(rc_err("register", "major", [7, 11], "cool", "great"))
+        r = service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
+                                                client_check_id=CID.format(1)))
+        assert r["auto_reveal"] and r["drill"]["trigger"] == "auto_cap" and set(r["drill"]) == DRILL_KEYS
+        # a lost response re-sent gets the same drill
+        again = service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
+                                                    client_check_id=CID.format(1)))
+        assert again["drill"] == r["drill"]
+
+    def test_an_auto_cap_drill_whatever_the_severity(self, scenario, weights, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_CHECK_CAP_PASS", 1)
+        submit(scenario, minor_rows(1))
+        iid = _items(scenario)[0]["id"]
+        scenario.rc.ok(rc_err("minor_0", "minor", [0, 1], "I", "It"))
+        r = service.check(None, USER, iid, body(text="X's a sick way to learn by doing.",
+                                                client_check_id=CID.format(1)))
+        assert r["drill"]["trigger"] == "auto_cap"
+
+    def test_a_non_closing_check_has_no_drill_key(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        scenario.rc.ok(rc_err("register", "major", [7, 11], "cool", "great"))
+        r = service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
+                                                client_check_id=CID.format(1)))
+        assert not r["closed"] and "drill" not in r
+        assert "drill" not in service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
+                                                                  client_check_id=CID.format(1)))
+
+    @pytest.mark.parametrize("how", ["fixed", "no_issue", "budget"])
+    def test_other_closing_checks_have_no_drill_key(self, scenario, weights, monkeypatch, how):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        text = {"fixed": "It's a great way to learn by doing.", "no_issue": "It's a fine way to learn by doing.",
+                "budget": "It's a fine way."}[how]
+        if how == "no_issue":
+            scenario.rc.ok()
+        if how == "budget":
+            monkeypatch.setattr(budget, "recheck_allowed", lambda db, u: False)
+        r = service.check(None, USER, iid, body(text=text, client_check_id=CID.format(1)))
+        assert r["closed"] and "drill" not in r
+
+    def test_grader_failed_and_budget_reveals_get_no_drill(self, scenario, weights, monkeypatch):
+        iid, r = self.reveal(scenario, reason="grader_failed")
+        assert r["drill"] is None and r["outcome"] == "answer_shown"
+        second = _items(scenario)[1]["id"]
+        monkeypatch.setattr(budget, "recheck_allowed", lambda db, u: False)
+        service.check(None, USER, second, body(text="You can make.", client_check_id=CID.format(1)))
+        again = service.reveal(None, USER, second, body(reason="asked"))
+        assert scenario.store.items[second]["answer_reason"] == "budget" and again["drill"] is None
+
+    def test_disputed_gets_no_drill(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        service.dispute(None, USER, iid, body())
+        r = service.reveal(None, USER, iid, body(reason="asked"))
+        assert r["outcome"] == "disputed" and r["drill"] is None
+
+    def test_self_repaired_and_alternative_get_no_drill(self, scenario, weights):
+        submit(scenario)
+        first, second = [i["id"] for i in _items(scenario)]
+        service.check(None, USER, first, body(text="It's a great way to learn by doing.",
+                                              client_check_id=CID.format(1)))
+        scenario.rc.ok()
+        service.check(None, USER, second, body(text="You can make many things using it.",
+                                               client_check_id=CID.format(2)))
+        for iid, outcome in ((first, "self_repaired"), (second, "repaired_alternative")):
+            r = service.reveal(None, USER, iid, body(reason="asked"))
+            assert r["outcome"] == outcome and r["drill"] is None
+
+    def test_a_self_repair_after_the_what_kind_and_clue_hints_gets_none(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        for level in (1, 2, 3):
+            service.next_hint(None, USER, iid, body(expected_level=level))
+        r = service.check(None, USER, iid, body(text="It's a great way to learn by doing.",
+                                                client_check_id=CID.format(1)))
+        assert r["outcome"] == "self_repaired" and "drill" not in r
+        assert service.reveal(None, USER, iid, body(reason="asked"))["drill"] is None
+
+    def test_unsure_steps_get_no_drill_whatever_the_reason(self, scenario, weights):
+        rows = error_rows()
+        rows[0]["confidence"] = 0.3
+        rows[0]["severity"] = "critical"
+        submit(scenario, rows)
+        iid = _items(scenario)[0]["id"]
+        assert scenario.store.items[iid]["step_kind"] == "unsure"
+        assert service.reveal(None, USER, iid, body(reason="asked"))["drill"] is None
+
+    def test_unsure_step_revealed_directly_gets_no_drill(self, scenario, weights):
+        rows = error_rows()
+        rows[0].update(confidence=0.3, severity="critical")
+        submit(scenario, rows)
+        iid = _items(scenario)[0]["id"]
+        assert service.reveal(None, USER, iid, body(reason="direct"))["drill"] is None
+
+    def test_the_flag_off_means_null_everywhere(self, scenario, weights, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_DRILL", False)
+        iid, r = self.reveal(scenario)
+        assert r["drill"] is None
+        assert service.reveal(None, USER, iid, body(reason="asked"))["drill"] is None
+
+    # -- direct: low grade ---------------------------------------------------
+
+    def test_a_direct_answer_with_one_major_is_low_graded(self, scenario, weights):
+        _, r = self.reveal(scenario, reason="direct")
+        assert r["outcome"] == "shown_directly" and r["drill"]["trigger"] == "low_grade"
+
+    def test_a_direct_answer_with_one_critical_is_low_graded(self, scenario, weights):
+        _, r = self.reveal(scenario, index=1, reason="direct")
+        assert r["drill"]["trigger"] == "low_grade"
+
+    def test_a_direct_answer_with_one_minor_is_not(self, scenario, weights):
+        _, r = self.reveal(scenario, reason="direct", rows=minor_rows(1))
+        assert r["outcome"] == "shown_directly" and r["drill"] is None
+
+    @pytest.mark.parametrize("n,trigger", [(4, None), (5, "low_grade")])
+    def test_four_minors_are_not_low_five_are(self, scenario, weights, n, trigger):
+        _, r = self.reveal(scenario, reason="direct", rows=minor_rows(n))
+        assert (r["drill"] or {}).get("trigger") == trigger
+
+    def test_low_confidence_errors_do_not_add_to_the_penalty(self, scenario, weights):
+        rows = minor_rows(1)
+        rows.append({**error_rows()[0], "id": 301, "severity": "major", "subtype": "x", "confidence": 0.3,
+                     "span_reproduction": [10, 12]})
+        _, r = self.reveal(scenario, reason="direct", rows=rows)
+        # the major is below 0.45 (adds nothing) and the one minor is 1 < 5
+        assert r["drill"] is None
+
+    def test_the_low_penalty_threshold_is_a_setting(self, scenario, weights, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_DRILL_LOW_PENALTY", 26)
+        _, r = self.reveal(scenario, index=1, reason="direct")      # one critical = 25 < 26
+        assert r["drill"] is None
+
+    def test_without_rubric_weights_a_direct_answer_is_never_low_graded(self, scenario, monkeypatch):
+        monkeypatch.setattr(service, "_severity_weights", lambda db: None)
+        _, r = self.reveal(scenario, reason="direct")
+        assert r["drill"] is None
+        _, asked = self.reveal(scenario, index=1)
+        assert asked["drill"]["trigger"] == "asked"      # the asked trigger needs no weights
+
+    def test_the_weights_come_from_the_active_rubric(self, monkeypatch):
+        from services.dual_translation import grader_cascade
+        cfg = {"severity_weights": {"minor": 2, "major": 9, "critical": 40},
+               "understandability_weights": {"minor": 1, "major": 2, "critical": 3},
+               "band_thresholds": {"accuracy": [1, 2, 3], "fidelity": [1, 2, 3], "understandability": [1, 2, 3]}}
+        monkeypatch.setattr(grader_cascade, "get_active_rubric", lambda db: cfg)
+        assert service._severity_weights(object()) == {"minor": 2, "major": 9, "critical": 40}
+        monkeypatch.setattr(grader_cascade, "get_active_rubric", lambda db: {})
+        assert service._severity_weights(object()) is None
+
+    # -- entry points, no cap --------------------------------------------------
+
+    def test_every_reveal_gets_a_drill_there_is_no_cap(self, scenario, weights):
+        submit(scenario)
+        first, second = [i["id"] for i in _items(scenario)]
+        for iid in (first, second):
+            assert service.reveal(None, USER, iid, body(reason="asked"))["drill"]["trigger"] == "asked"
+        for iid in (first, second):
+            service.reveal(None, USER, iid, body(reason="asked"))      # and again: idempotent, same drill
+        assert [service.reveal(None, USER, i, body(reason="asked"))["drill"] is not None
+                for i in (first, second)] == [True, True]
+
+    def _due(self, scenario):
+        submit(scenario)
+        for iid in [i["id"] for i in _items(scenario)]:
+            service.reveal(None, USER, iid, body(reason="asked"))
+        service.finish(None, USER, 501, {"closed_early": False})
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        return {s["sentence_index"]: s["item_id"] for s in service.practice_due(None, USER, 2)["items"]}
+
+    def test_daily_practice_asked_reveal(self, scenario, weights):
+        ids = self._due(scenario)
+        service.open_item(None, USER, ids[0], DAILY)
+        r = service.reveal(None, USER, ids[0], {**DAILY, "reason": "asked"})
+        assert r["drill"]["trigger"] == "asked" and set(r["drill"]) == DRILL_KEYS
+        assert r["drill"]["full"] == "retranslate"
+        again = service.reveal(None, USER, ids[0], {**DAILY, "reason": "asked"})
+        assert again["drill"] == r["drill"]                             # from the episode_closed event
+
+    def test_daily_practice_again_and_again_has_no_cap(self, scenario, weights):
+        ids = self._due(scenario)
+        for _ in range(3):
+            service.open_item(None, USER, ids[0], DAILY)
+            r = service.reveal(None, USER, ids[0], {**DAILY, "reason": "asked"})
+            assert r["drill"]["trigger"] == "asked"
+            scenario.store.items[ids[0]].update(queue_status="due", due_on="2026-11-15", not_before=None)
+            scenario.clock.now += timedelta(days=1, hours=1)
+
+    def test_daily_practice_auto_cap(self, scenario, weights, monkeypatch):
+        ids = self._due(scenario)
+        monkeypatch.setattr(settings, "DT_REPAIR_CHECK_CAP_DAILY", 1)
+        service.open_item(None, USER, ids[0], DAILY)
+        scenario.rc.ok(rc_err("register", "major", [5, 9], "cool", "great"))
+        r = service.check(None, USER, ids[0], {**DAILY, "text": "It is a cool way to learn.",
+                                               "client_check_id": CID.format(1)})
+        assert r["auto_reveal"] and r["drill"]["trigger"] == "auto_cap"
+
+    def test_daily_practice_direct_low_grade(self, scenario, weights):
+        ids = self._due(scenario)
+        service.open_item(None, USER, ids[2], DAILY)
+        r = service.reveal(None, USER, ids[2], {**DAILY, "reason": "direct"})
+        assert r["outcome"] == "shown_directly" and r["drill"]["trigger"] == "low_grade"
+
+    def test_the_drill_seed_follows_the_sitting(self, scenario, weights):
+        ids = self._due(scenario)
+        pass_drill = service.reveal(None, USER, ids[0], body(reason="asked"))["drill"]
+        service.open_item(None, USER, ids[0], DAILY)
+        daily = service.reveal(None, USER, ids[0], {**DAILY, "reason": "asked"})["drill"]
+        assert pass_drill["copy_text"] == daily["copy_text"]
+        assert scenario.store.items[ids[0]]["sitting"] == 1
+
+    # -- nothing before the reveal ---------------------------------------------
+
+    def test_no_pre_reveal_response_has_a_drill_or_the_answer(self, scenario, weights):
+        resp = submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        scenario.rc.ok(rc_err("register", "major", [7, 11], "cool", "great"))
+        responses = [resp, service.get_session(None, USER, 9001),
+                     service.open_item(None, USER, iid, body())]
+        for lvl in (1, 2, 3):
+            responses.append(service.next_hint(None, USER, iid, body(expected_level=lvl)))
+        responses.append(service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
+                                                             client_check_id=CID.format(1))))
+        for r in responses:
+            assert not has_key(r, "drill")
+            assert_no_secrets(r)
+        service.finish(None, USER, 501, {"closed_early": False})
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        daily = service.practice_due(None, USER, 2)
+        assert daily["items"] and not has_key(daily, "drill")
+        assert_no_secrets(daily)
+        assert not has_key(service.open_item(None, USER, daily["items"][0]["item_id"], DAILY), "drill")
+        assert not has_key(service.practice_summary(None, USER, 2), "drill")
+
+    def test_the_session_payload_of_a_closed_step_has_no_drill_either(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        service.reveal(None, USER, iid, body(reason="asked"))
+        assert not has_key(service.get_session(None, USER, 9001), "drill")
+
+    # -- the schedule is untouched ---------------------------------------------
+
+    @staticmethod
+    def _run_flow(sc):
+        submit(sc)
+        first, second = [i["id"] for i in _items(sc)]
+        out = [service.reveal(None, USER, first, body(reason="asked")),
+               service.reveal(None, USER, second, body(reason="direct"))]
+        service.finish(None, USER, 501, {"closed_early": False})
+        sc.clock.now = NOW + timedelta(days=1, hours=1)
+        service.open_item(None, USER, first, DAILY)
+        out.append(service.reveal(None, USER, first, {**DAILY, "reason": "asked"}))
+        state = [{k: i.get(k) for k in FROZEN} for i in sorted(sc.store.items.values(), key=lambda i: i["id"])]
+        events = [(e["item_id"], e["kind"], e.get("result_detail")) for e in sc.store.events]
+        return out, state, events
+
+    def test_outcome_queue_and_due_are_identical_with_the_drill_on_and_off(self, scenario, weights, monkeypatch):
+        on, state_on, events_on = self._run_flow(scenario)
+        assert all(r["drill"] for r in on)
+        monkeypatch.setattr(settings, "DT_REPAIR_DRILL", False)
+        fresh = FakeStore()
+        fresh.install(monkeypatch)
+        scenario.store = fresh
+        scenario.clock.now = NOW
+        off, state_off, events_off = self._run_flow(scenario)
+        assert all(r["drill"] is None for r in off)
+        assert state_on == state_off and events_on == events_off
+        strip = lambda rs: [{k: v for k, v in r.items() if k != "drill"} for r in rs]  # noqa: E731
+        assert strip(on) == strip(off)
+        assert any(s["queue_status"] == "due" for s in state_on)
+
+    def test_building_the_drill_writes_nothing(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        service.reveal(None, USER, iid, body(reason="asked"))
+        before = (json.dumps(scenario.store.items, sort_keys=True), list(scenario.store.events))
+        service.reveal(None, USER, iid, body(reason="asked"))
+        assert (json.dumps(scenario.store.items, sort_keys=True), list(scenario.store.events)) == before
+
+    def test_a_fault_while_building_the_drill_never_fails_the_reveal(self, scenario, weights, monkeypatch):
+        monkeypatch.setattr(service.drill, "plan_rounds", lambda *a, **k: 1 / 0)
+        _, r = self.reveal(scenario)
+        assert r["closed"] and r["answer"]["answer_sentence"] and r["drill"] is None
+
+
+class TestDrillSettings:
+    def test_defaults(self):
+        assert settings.DT_REPAIR_DRILL is True
+        assert settings.DT_REPAIR_DRILL_COPIES == 5
+        assert settings.DT_REPAIR_DRILL_GAP_SHARES == (0.3, 0.5, 0.7)
+        assert settings.DT_REPAIR_DRILL_GAP_MISSES == 2
+        assert settings.DT_REPAIR_DRILL_FULL_CHECKS == 2
+        assert settings.DT_REPAIR_DRILL_LOW_PENALTY == 5
+
+    def test_read_like_the_other_settings(self, monkeypatch):
+        import importlib
+        env = {"DT_REPAIR_DRILL": "false", "DT_REPAIR_DRILL_COPIES": "3", "DT_REPAIR_DRILL_GAP_SHARES": "0.2, 0.9",
+               "DT_REPAIR_DRILL_GAP_MISSES": "4", "DT_REPAIR_DRILL_FULL_CHECKS": "1",
+               "DT_REPAIR_DRILL_LOW_PENALTY": "25"}
+        for k, v in env.items():
+            monkeypatch.setenv(k, v)
+        try:
+            importlib.reload(settings)
+            assert settings.DT_REPAIR_DRILL is False and settings.DT_REPAIR_DRILL_COPIES == 3
+            assert settings.DT_REPAIR_DRILL_GAP_SHARES == (0.2, 0.9)
+            assert (settings.DT_REPAIR_DRILL_GAP_MISSES, settings.DT_REPAIR_DRILL_FULL_CHECKS,
+                    settings.DT_REPAIR_DRILL_LOW_PENALTY) == (4, 1, 25)
+        finally:
+            monkeypatch.undo()
+            importlib.reload(settings)
+        assert settings.DT_REPAIR_DRILL is True
+
+    @pytest.mark.parametrize("raw", ["", "a,b", "0.5,x", "0,0.5", "1.5", "-0.2", "0.3;0.5"])
+    def test_invalid_shares_fall_back_to_the_default(self, monkeypatch, raw):
+        import importlib
+        monkeypatch.setenv("DT_REPAIR_DRILL_GAP_SHARES", raw)
+        monkeypatch.setenv("DT_REPAIR_DRILL_COPIES", "many")
+        monkeypatch.setenv("DT_REPAIR_DRILL_LOW_PENALTY", "")
+        try:
+            importlib.reload(settings)
+            assert settings.DT_REPAIR_DRILL_GAP_SHARES == (0.3, 0.5, 0.7)
+            assert settings.DT_REPAIR_DRILL_COPIES == 5 and settings.DT_REPAIR_DRILL_LOW_PENALTY == 5
+        finally:
+            monkeypatch.undo()
+            importlib.reload(settings)
+
+
+def drill_body(text, surface="repair_pass", **kw):
+    return {"surface": surface, "text": text, **kw}
+
+
+def finish_body(cid=1, **kw):
+    out = {"surface": "repair_pass", "client_check_id": CID.format(cid), "ended": "completed", "copies_done": 5,
+           "copy_misses": 2, "rounds": [{"round": 1, "gaps": 2, "misses": 1, "shown": 0, "repeated": False},
+                                        {"round": 2, "gaps": 3, "misses": 4, "shown": 1, "repeated": True}],
+           "full": {"mode": "retranslate", "checks": 1, "result": "fixed"}, "active_ms": 61000}
+    out.update(kw)
+    return out
+
+
+class TestDrillCheck:
+    """18.4: the full phase's re-check."""
+
+    ORIGINAL = "It's a sick way to learn by doing."
+    REFERENCE = "It's a great way to learn by doing."
+    STILL = "It's a sick way to learn by doing!!"
+
+    @pytest.fixture
+    def shown(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        service.reveal(None, USER, iid, body(reason="asked"))
+        scenario.iid = iid
+        return scenario
+
+    def check(self, sc, text, **kw):
+        return service.drill_check(None, USER, sc.iid, drill_body(text, **kw))
+
+    def snapshot(self, sc):
+        item = {k: v for k, v in sc.store.items[sc.iid].items() if k != "active"}
+        return json.dumps(item, sort_keys=True), list(sc.store.events)
+
+    def test_response_shape(self, shown):
+        shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        r = self.check(shown, self.STILL)
+        assert set(r) == {"item_id", "result", "full_checks_used", "full_checks", "where", "drill_over", "answer"}
+        assert r == {"item_id": shown.iid, "result": "still_flagged", "full_checks_used": 1, "full_checks": 2,
+                     "where": {"start": 7, "end": 11, "text": "sick", "point": False}, "drill_over": False,
+                     "answer": None}
+
+    def test_the_original_sentence_is_unchanged_with_no_call(self, shown):
+        r = self.check(shown, "  It's a sick way to\nlearn by doing. ")
+        assert r["result"] == "unchanged" and r["full_checks_used"] == 0 and not r["drill_over"]
+        assert r["answer"] is None and shown.rc.calls == []
+
+    def test_an_equal_reference_is_fixed_with_no_call(self, shown):
+        r = self.check(shown, self.REFERENCE)
+        assert r["result"] == "fixed" and r["drill_over"] is True and r["answer"] is None
+        assert r["full_checks_used"] == 0 and shown.rc.calls == []
+        again = self.check(shown, "\uff29t's a great way to learn by doing.")   # Tier 0 folds full-width forms
+        assert again["result"] == "fixed" and shown.rc.calls == []
+
+    def test_tier0_equal_costs_nothing_even_when_the_checks_are_used_up(self, shown):
+        shown.store.items[shown.iid]["active"] = {"drill": {"calls": 2, "errors": 0}}
+        assert self.check(shown, self.REFERENCE)["result"] == "fixed"
+        assert self.check(shown, self.ORIGINAL)["result"] == "unchanged"
+        assert shown.rc.calls == []
+
+    def test_a_model_check_that_finds_it_fixed_ends_the_drill_without_the_answer(self, shown):
+        shown.rc.ok()
+        r = self.check(shown, "It's a great way to learn, by doing.")
+        assert r["result"] == "fixed" and r["drill_over"] is True and r["answer"] is None
+        assert r["full_checks_used"] == 1 and len(shown.rc.calls) == 1
+        assert shown.rc.calls[0]["revised_sentence"] == "It's a great way to learn, by doing."
+        assert shown.rc.calls[0]["reference_sentence"] == self.REFERENCE
+
+    def test_another_good_wording_ends_the_drill(self, shown):
+        shown.rc.ok()
+        r = self.check(shown, "It's a fine way to learn by doing.")
+        assert r["result"] == "no_issue_found" and r["drill_over"] is True and r["answer"] is None
+
+    def test_two_still_flagged_checks_then_the_answer_once_more(self, shown):
+        shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        first = self.check(shown, self.STILL)
+        assert first["drill_over"] is False and first["answer"] is None and first["full_checks_used"] == 1
+        shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        second = self.check(shown, "It's a sick way to learn by doing?")
+        assert second["result"] == "still_flagged" and second["drill_over"] is True
+        assert second["full_checks_used"] == 2
+        assert second["answer"]["answer_sentence"] == self.REFERENCE and second["answer"]["heading"] == "compare"
+        assert len(shown.rc.calls) == 2
+
+    def test_never_more_than_the_allowed_model_checks(self, shown):
+        for n in range(2):
+            shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+            self.check(shown, f"It's a sick way to learn by doing{'!' * (n + 1)}")
+        shown.rc.ok()                                       # would be a third call: must not be made
+        r = self.check(shown, "It's a fine way to learn by doing.")
+        assert r["result"] == "budget_exhausted" and r["drill_over"] is True and r["answer"]
+        assert len(shown.rc.calls) == 2 and len(shown.rc.script) == 1
+
+    def test_the_setting_sets_the_number_of_checks(self, shown, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_DRILL_FULL_CHECKS", 3)
+        for n in range(2):
+            shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+            r = self.check(shown, f"It's a sick way to learn by doing{'!' * (n + 1)}")
+            assert r["drill_over"] is False and r["full_checks"] == 3
+        shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        assert self.check(shown, "It's a sick way to learn by doing...")["drill_over"] is True
+
+    def test_the_daily_allowance_ends_the_drill_with_the_answer(self, shown, monkeypatch):
+        monkeypatch.setattr(budget, "recheck_allowed", lambda db, u: False)
+        r = self.check(shown, "It's a fine way to learn by doing.")
+        assert r["result"] == "budget_exhausted" and r["drill_over"] is True
+        assert r["answer"]["answer_sentence"] == self.REFERENCE and shown.rc.calls == []
+
+    def test_a_second_consecutive_error_ends_the_drill_without_the_answer(self, shown, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_DRILL_FULL_CHECKS", 5)
+        shown.rc.fail("timeout")
+        first = self.check(shown, "It's a fine way to learn by doing.")
+        assert first["result"] == "error" and first["drill_over"] is False and first["answer"] is None
+        shown.rc.fail("malformed")
+        second = self.check(shown, "It's a fine way to learn by doing.")
+        assert second["result"] == "error" and second["drill_over"] is True and second["answer"] is None
+
+    def test_an_error_between_good_results_is_not_consecutive(self, shown, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_DRILL_FULL_CHECKS", 5)
+        shown.rc.fail("timeout")
+        assert self.check(shown, "It's a fine way to learn by doing.")["drill_over"] is False
+        shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        assert self.check(shown, self.STILL)["drill_over"] is False
+        shown.rc.fail("timeout")
+        assert self.check(shown, "It's a fine way to learn by doing.")["drill_over"] is False
+
+    def test_errors_use_up_the_model_checks_too(self, shown):
+        shown.rc.fail("timeout")
+        assert self.check(shown, "It's a fine way to learn by doing.")["drill_over"] is False
+        shown.rc.fail("timeout")
+        assert self.check(shown, "It's a fine way to learn by doing.")["drill_over"] is True   # also the second error
+        assert len(shown.rc.calls) == 2
+
+    def test_a_drill_check_writes_no_row_and_changes_nothing_on_the_item(self, shown):
+        before = self.snapshot(shown)
+        shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        self.check(shown, self.STILL)
+        shown.rc.ok()
+        self.check(shown, "It's a fine way to learn by doing.")
+        self.check(shown, self.ORIGINAL)
+        self.check(shown, self.REFERENCE)
+        assert self.snapshot(shown) == before
+        item = shown.store.items[shown.iid]
+        assert item["outcome"] == "answer_shown" and item["queue_status"] == "due" and not item["check_lock_until"]
+        assert shown.iid not in shown.store.lock_held
+
+    def test_the_counter_is_not_leaked_to_the_learner(self, shown):
+        shown.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        self.check(shown, self.STILL)
+        assert shown.store.items[shown.iid]["active"]["drill"] == {"calls": 1, "errors": 0}
+        assert not has_key(service.get_session(None, USER, 9001), "drill")
+
+    def test_check_in_progress(self, shown):
+        shown.store.lock_held.add(shown.iid)
+        with pytest.raises(service.RepairError) as e:
+            self.check(shown, self.STILL)
+        assert e.value.status == 409 and e.value.code == "CHECK_IN_PROGRESS" and shown.rc.calls == []
+        shown.store.lock_held.clear()
+
+    def test_the_lock_is_released_after_a_failure(self, shown, monkeypatch):
+        monkeypatch.setattr(recheck, "recheck_sentence", lambda db, **kw: 1 / 0)
+        with pytest.raises(ZeroDivisionError):
+            self.check(shown, self.STILL)
+        assert shown.iid not in shown.store.lock_held
+
+    @pytest.mark.parametrize("text,code", [("", "BAD_REQUEST"), ("  ", "BAD_REQUEST"), (7, "BAD_REQUEST"),
+                                           ("x" * 401, "TEXT_TOO_LONG"), ("y" * 120, "TEXT_TOO_LONG")])
+    def test_text_validation(self, shown, text, code):
+        with pytest.raises(service.RepairError) as e:
+            self.check(shown, text)
+        assert e.value.status == 400 and e.value.code == code and shown.rc.calls == []
+
+    def test_bad_surface(self, shown):
+        with pytest.raises(service.RepairError) as e:
+            service.drill_check(None, USER, shown.iid, {"surface": "nope", "text": "abc"})
+        assert e.value.status == 400
+
+    def test_no_drill_for_an_open_item(self, scenario, weights):
+        submit(scenario)
+        with pytest.raises(service.RepairError) as e:
+            service.drill_check(None, USER, _items(scenario)[0]["id"], drill_body("It's a fine way."))
+        assert e.value.status == 409 and e.value.code == "NO_DRILL"
+
+    @pytest.mark.parametrize("how", ["self_repaired", "disputed", "grader_failed", "flag_off", "direct_minor"])
+    def test_no_drill_for_an_item_that_would_not_have_one(self, scenario, weights, monkeypatch, how):
+        rows = minor_rows(1) if how == "direct_minor" else None
+        submit(scenario, rows)
+        iid = _items(scenario)[0]["id"]
+        if how == "self_repaired":
+            service.check(None, USER, iid, body(text=self.REFERENCE, client_check_id=CID.format(1)))
+        elif how == "disputed":
+            service.dispute(None, USER, iid, body())
+        elif how == "grader_failed":
+            service.reveal(None, USER, iid, body(reason="grader_failed"))
+        elif how == "direct_minor":
+            service.reveal(None, USER, iid, body(reason="direct"))
+        else:
+            service.reveal(None, USER, iid, body(reason="asked"))
+            monkeypatch.setattr(settings, "DT_REPAIR_DRILL", False)
+        with pytest.raises(service.RepairError) as e:
+            service.drill_check(None, USER, iid, drill_body("It's a fine way to learn by doing."))
+        assert e.value.status == 409 and e.value.code == "NO_DRILL" and scenario.rc.calls == []
+
+    def test_a_direct_low_graded_item_has_a_drill_check(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        service.reveal(None, USER, iid, body(reason="direct"))
+        assert service.drill_check(None, USER, iid, drill_body(self.REFERENCE))["result"] == "fixed"
+
+    def test_not_owner_and_not_found(self, shown):
+        with pytest.raises(service.RepairError) as e:
+            service.drill_check(None, OTHER, shown.iid, drill_body("abc"))
+        assert e.value.status == 403
+        with pytest.raises(service.RepairError) as e:
+            service.drill_check(None, USER, 1, drill_body("abc"))
+        assert e.value.status == 404
+
+    def test_daily_practice_drill_check(self, scenario, weights):
+        submit(scenario)
+        for iid in [i["id"] for i in _items(scenario)]:
+            service.reveal(None, USER, iid, body(reason="asked"))
+        service.finish(None, USER, 501, {"closed_early": False})
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        iid = _items(scenario)[0]["id"]
+        scenario.iid = iid
+        with pytest.raises(service.RepairError) as e:           # a daily sitting not open: nothing to drill
+            service.drill_check(None, USER, iid, drill_body(self.STILL, surface="daily_practice"))
+        assert e.value.code == "NO_DRILL"
+        service.open_item(None, USER, iid, DAILY)
+        with pytest.raises(service.RepairError) as e:           # open sitting: not yet
+            service.drill_check(None, USER, iid, drill_body(self.STILL, surface="daily_practice"))
+        assert e.value.code == "NO_DRILL"
+        service.reveal(None, USER, iid, {**DAILY, "reason": "asked"})
+        before = self.snapshot(scenario)
+        scenario.rc.ok(rc_err("register", "major", [7, 11], "sick", "great"))
+        r = service.drill_check(None, USER, iid, drill_body(self.STILL, surface="daily_practice"))
+        assert r["result"] == "still_flagged" and r["full_checks_used"] == 1
+        assert service.drill_check(None, USER, iid, drill_body(self.REFERENCE, surface="daily_practice"))["result"] == "fixed"
+        assert self.snapshot(scenario) == before
+        # a new sitting starts the next drill from zero
+        scenario.store.items[iid].update(queue_status="due", due_on="2026-11-15", not_before=None)
+        scenario.clock.now += timedelta(days=2)
+        service.open_item(None, USER, iid, DAILY)
+        service.reveal(None, USER, iid, {**DAILY, "reason": "asked"})
+        assert service._drill_state(scenario.store.items[iid]) == {"calls": 0, "errors": 0}
+
+
+class TestDrillFinish:
+    """18.5: one drill_finished event, never anything else."""
+
+    @pytest.fixture
+    def shown(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        service.reveal(None, USER, iid, body(reason="asked"))
+        scenario.iid = iid
+        return scenario
+
+    def finish(self, sc, **kw):
+        return service.drill_finish(None, USER, sc.iid, finish_body(**kw))
+
+    @staticmethod
+    def drill_events(sc):
+        return [e for e in sc.store.events if e["kind"] == "drill_finished"]
+
+    def test_writes_exactly_one_row(self, shown):
+        r = self.finish(shown, text=None)
+        assert r == {"item_id": shown.iid, "recorded": True}
+        [ev] = self.drill_events(shown)
+        item = shown.store.items[shown.iid]
+        assert ev["item_id"] == shown.iid and ev["user_id"] == USER and ev["surface"] == "repair_pass"
+        assert ev["kind"] == "drill_finished" and ev["hint_level"] == 4 and ev["sitting"] == 0
+        assert ev["client_check_id"] == CID.format(1) and ev["result"] == "fixed" and "text" not in ev
+        assert ev["result_detail"] == {
+            "trigger": "asked", "ended": "completed", "copies_done": 5, "copy_misses": 2,
+            "rounds": [{"round": 1, "gaps": 2, "misses": 1, "shown": 0, "repeated": False},
+                       {"round": 2, "gaps": 3, "misses": 4, "shown": 1, "repeated": True}],
+            "full": {"mode": "retranslate", "checks": 1, "result": "fixed"}, "active_ms": 61000}
+        assert item["outcome"] == "answer_shown"
+
+    def test_idempotent_on_client_check_id(self, shown):
+        self.finish(shown)
+        again = self.finish(shown, copies_done=1)
+        assert again == {"item_id": shown.iid, "recorded": True} and len(self.drill_events(shown)) == 1
+        again = self.finish(shown, cid=2)                  # a different key on the same drill: still one row
+        assert again == {"item_id": shown.iid, "recorded": True} and len(self.drill_events(shown)) == 1
+
+    def test_a_non_finite_time_is_ignored_not_a_500(self, shown):
+        r = self.finish(shown, active_ms=float("nan"))
+        assert r["recorded"] is True
+        [ev] = self.drill_events(shown)
+        assert ev["result_detail"]["active_ms"] in (None, 0)
+
+    def test_the_pass_surface_is_refused_while_a_daily_sitting_is_open(self, shown):
+        shown.store.items[shown.iid]["sitting_open"] = True
+        with pytest.raises(service.RepairError) as e:
+            self.finish(shown)
+        assert e.value.code == "NO_DRILL"
+        with pytest.raises(service.RepairError) as e:
+            service.drill_check(None, USER, shown.iid, drill_body("whatever it is"))
+        assert e.value.code == "NO_DRILL"
+        assert self.drill_events(shown) == []
+
+    def test_a_race_on_the_unique_key_is_still_success(self, shown, monkeypatch):
+        real = shown.store.get_check_event
+        monkeypatch.setattr(store, "get_check_event", lambda db, i, c: None)   # the first read misses
+        self.finish(shown)
+        monkeypatch.setattr(store, "get_check_event", real)
+        monkeypatch.setattr(store, "get_check_event", lambda db, i, c: None)
+        r = self.finish(shown)                                # the insert hits the unique index
+        assert r["recorded"] is True and len(self.drill_events(shown)) == 1
+
+    def test_changes_nothing_else(self, shown):
+        items_before = json.dumps(shown.store.items, sort_keys=True)
+        sessions_before = json.dumps(shown.store.sessions, sort_keys=True)
+        events_before = len(shown.store.events)
+        self.finish(shown)
+        assert json.dumps(shown.store.items, sort_keys=True) == items_before
+        assert json.dumps(shown.store.sessions, sort_keys=True) == sessions_before
+        assert len(shown.store.events) == events_before + 1 and shown.credits == []
+
+    @pytest.mark.parametrize("result,stored", [("fixed", "fixed"), ("no_issue_found", "no_issue_found"),
+                                               ("still_flagged", "still_flagged"), ("error", "error"),
+                                               ("unchanged", None), ("budget_exhausted", None), (None, None),
+                                               ("Mixed Case!", None), ("x" * 40, None)])
+    def test_result_column_only_takes_the_tables_four_values(self, shown, result, stored):
+        self.finish(shown, full={"mode": "retranslate", "checks": 0, "result": result})
+        ev = self.drill_events(shown)[0]
+        assert ev.get("result") == stored
+
+    def test_text_is_the_last_full_phase_text_capped_at_400(self, shown):
+        self.finish(shown, full={"mode": "retranslate", "checks": 2, "result": "still_flagged",
+                                 "text": "  It's  a\nsick way " + "z" * 600})
+        ev = self.drill_events(shown)[0]
+        assert len(ev["text"]) == 400 and ev["text"].startswith("It's a sick way z")
+        shown.store.events.clear()
+        self.finish(shown, cid=2, text="top level text", full={"mode": "recall", "checks": 0, "result": None})
+        assert self.drill_events(shown)[0]["text"] == "top level text"
+
+    @pytest.mark.parametrize("ended", ["completed", "full_failed", "full_unchecked", "abandoned"])
+    def test_every_ending(self, shown, ended):
+        self.finish(shown, ended=ended)
+        assert self.drill_events(shown)[0]["result_detail"]["ended"] == ended
+
+    def test_client_values_are_clamped_and_never_refuse_the_learner(self, shown):
+        self.finish(shown, copies_done="five", copy_misses=-3, rounds="x", full=[], active_ms=-1)
+        d = self.drill_events(shown)[0]["result_detail"]
+        assert d["copies_done"] == 0 and d["copy_misses"] == 0 and d["rounds"] == []
+        assert d["full"] == {"mode": None, "checks": 0, "result": None} and d["active_ms"] is None
+        shown.store.events.clear()
+        self.finish(shown, cid=2, copies_done=10 ** 9, rounds=[{"round": 9, "gaps": [1, 2, 3], "misses": 99999,
+                                                                "shown": True, "repeated": "yes"}] * 20)
+        d = self.drill_events(shown)[0]["result_detail"]
+        assert d["copies_done"] == 100 and len(d["rounds"]) == 6
+        assert d["rounds"][0] == {"round": 3, "gaps": 3, "misses": 50, "shown": 0, "repeated": False}
+
+    def test_the_trigger_is_the_servers(self, scenario, weights):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        service.reveal(None, USER, iid, body(reason="direct"))
+        service.drill_finish(None, USER, iid, finish_body(trigger="asked"))
+        assert [e for e in scenario.store.events if e["kind"] == "drill_finished"][0]["result_detail"]["trigger"] == "low_grade"
+
+    @pytest.mark.parametrize("patch", [{"ended": "nope"}, {"ended": None}, {"client_check_id": "not-a-uuid"},
+                                       {"client_check_id": None}, {"surface": "x"}])
+    def test_bad_requests(self, shown, patch):
+        with pytest.raises(service.RepairError) as e:
+            service.drill_finish(None, USER, shown.iid, finish_body(**patch))
+        assert e.value.status == 400 and self.drill_events(shown) == []
+
+    def test_no_drill_for_an_open_or_ineligible_item(self, scenario, weights):
+        submit(scenario)
+        first, second = [i["id"] for i in _items(scenario)]
+        with pytest.raises(service.RepairError) as e:
+            service.drill_finish(None, USER, first, finish_body())
+        assert e.value.status == 409 and e.value.code == "NO_DRILL"
+        service.dispute(None, USER, second, body())
+        with pytest.raises(service.RepairError) as e:
+            service.drill_finish(None, USER, second, finish_body())
+        assert e.value.code == "NO_DRILL" and not [e for e in scenario.store.events if e["kind"] == "drill_finished"]
+
+    def test_not_owner(self, shown):
+        with pytest.raises(service.RepairError) as e:
+            service.drill_finish(None, OTHER, shown.iid, finish_body())
+        assert e.value.status == 403
+
+    def test_the_sheet_closed_mid_drill_after_the_pass_finished(self, shown):
+        service.finish(None, USER, 501, {"closed_early": True})
+        r = self.finish(shown, ended="abandoned")
+        assert r["recorded"] is True and self.drill_events(shown)[0]["result_detail"]["ended"] == "abandoned"
+
+    def test_daily_surface(self, scenario, weights):
+        submit(scenario)
+        for iid in [i["id"] for i in _items(scenario)]:
+            service.reveal(None, USER, iid, body(reason="asked"))
+        service.finish(None, USER, 501, {"closed_early": False})
+        scenario.clock.now = NOW + timedelta(days=1, hours=1)
+        iid = _items(scenario)[0]["id"]
+        service.open_item(None, USER, iid, DAILY)
+        service.reveal(None, USER, iid, {**DAILY, "reason": "asked"})
+        service.drill_finish(None, USER, iid, finish_body(surface="daily_practice"))
+        ev = [e for e in scenario.store.events if e["kind"] == "drill_finished"][0]
+        assert ev["surface"] == "daily_practice" and ev["sitting"] == 1
+
+    # -- a database without migrations/dt_repair_drill_event.sql ---------------
+
+    def test_without_the_migration_finish_succeeds_writes_nothing_and_logs_once(self, shown, caplog):
+        shown.store.allowed_kinds.discard("drill_finished")
+        caplog.set_level("DEBUG", logger="services.dual_translation.repair.store")
+        events_before = list(shown.store.events)
+        first = self.finish(shown)
+        second = self.finish(shown, cid=2)
+        assert first == second == {"item_id": shown.iid, "recorded": False}
+        assert shown.store.events == events_before
+        warnings = [r for r in caplog.records if r.levelname == "WARNING" and "drill_finished" in r.getMessage()]
+        assert len(warnings) == 1 and "dt_repair_drill_event.sql" in warnings[0].getMessage()
+        item = shown.store.items[shown.iid]
+        assert item["outcome"] == "answer_shown" and item["queue_status"] == "due"
+
+    def test_the_drill_payload_and_check_still_work_without_the_migration(self, shown):
+        shown.store.allowed_kinds.discard("drill_finished")
+        assert service.reveal(None, USER, shown.iid, body(reason="asked"))["drill"]["trigger"] == "asked"
+        assert service.drill_check(None, USER, shown.iid,
+                                   drill_body("It's a great way to learn by doing."))["result"] == "fixed"
+
+    def test_another_database_fault_is_also_not_a_500(self, shown, monkeypatch):
+        def boom(db, row):
+            raise RuntimeError("connection reset")
+        monkeypatch.setattr(store, "insert_event", boom)
+        assert self.finish(shown) == {"item_id": shown.iid, "recorded": False}
+
+    def test_unknown_kind_detection(self):
+        assert store.is_unknown_kind_error(RuntimeError(
+            'new row for relation "dt_repair_event" violates check constraint "dt_repair_event_kind_check"'))
+        assert store.is_unknown_kind_error(RuntimeError("{'code': '23514', 'message': 'dt_repair_event ...'}"))
+        assert not store.is_unknown_kind_error(RuntimeError("connection reset"))
+        assert not store.is_unknown_kind_error(RuntimeError("23505 duplicate key dt_repair_event"))

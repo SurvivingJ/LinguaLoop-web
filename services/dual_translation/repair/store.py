@@ -71,6 +71,35 @@ def note_missing_tables(exc: BaseException) -> None:
 def reset_availability() -> None:
     """Tests: forget a recorded missing-tables failure."""
     _availability.update(unavailable_until=0.0, warned=False)
+    _drill_kind["warned"] = False
+
+
+# ── availability: migrations/dt_repair_drill_event.sql not applied ──────────
+# Until the owner applies it, dt_repair_event.kind does not allow 'drill_finished' and
+# that insert fails with a CHECK violation. The drill must still work: the caller
+# answers success with nothing written, and the first such failure is logged once per
+# process (not on every drill).
+_drill_kind = {"warned": False}
+
+
+def is_unknown_kind_error(exc: BaseException) -> bool:
+    """Postgres 23514 on the ``kind`` CHECK of dt_repair_event (PostgREST: 'new row for
+    relation "dt_repair_event" violates check constraint "dt_repair_event_kind_check"')."""
+    text = str(exc)
+    if "dt_repair_event_kind_check" in text:
+        return True
+    return "23514" in text and "dt_repair_event" in text
+
+
+def note_unknown_kind(exc: BaseException) -> None:
+    if not _drill_kind["warned"]:
+        _drill_kind["warned"] = True
+        logger.warning(
+            "dt_repair: dt_repair_event does not accept kind 'drill_finished' (%s). Is "
+            "migrations/dt_repair_drill_event.sql applied? Drill results are not recorded; "
+            "the learner is not affected. Logged once per process.", exc)
+    else:
+        logger.debug("dt_repair: drill_finished still not accepted: %s", exc)
 
 
 def _one(resp) -> Optional[dict]:
@@ -207,6 +236,13 @@ def insert_event(db, row: dict) -> Optional[dict]:
 def get_check_event(db, item_id: int, client_check_id: str) -> Optional[dict]:
     return _one(db.table("dt_repair_event").select("*")
                 .eq("item_id", item_id).eq("client_check_id", client_check_id)
+                .limit(1).execute())
+
+
+def get_drill_event(db, item_id: int, sitting: int) -> Optional[dict]:
+    """The ``drill_finished`` event of this item's sitting, if one was written (one per drill)."""
+    return _one(db.table("dt_repair_event").select("*")
+                .eq("item_id", item_id).eq("kind", "drill_finished").eq("sitting", sitting)
                 .limit(1).execute())
 
 

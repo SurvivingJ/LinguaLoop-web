@@ -3,8 +3,11 @@ title: DT Guided Self-Repair
 type: feature
 status: in-progress
 tech_page: ./dt-guided-self-repair.tech.md
-last_updated: 2026-12-02
+last_updated: 2026-12-04
 open_questions:
+  - "OPEN (owner, proposed 2026-12-04): the low-grade threshold of the lock-in drill (sentence penalty 5: one major or critical error, or five minors) is a default; the share of flagged sentences it catches is unmeasured. Should a low-graded sentence that the learner fixed with the \"what kind\" or clue hint also get the drill? Default: no."
+  - "OPEN (owner, proposed 2026-12-04): the drill's time is credited as study time under the existing clamp (300 s for a repair pass); a drill of 9 inputs on up to 3 sentences can exceed it. Raise the clamp or leave it? Default: leave."
+  - "OPEN (data, not a decision): drill thresholds (5 copies, gap shares 30/50/70 %, 2 misses per gap, 2 full checks) are design defaults; zh / ja / es drill strings will be unreviewed; not tried with a real IME keyboard."
   - "OPEN (owner): known issues of the re-check (unguarded prompt variant, no injection protection, stricter JSON parsing) are recorded in [[features/dt-guided-self-repair.tech]] section 15; fixing them needs a gold-set re-validation."
   - "OPEN (owner): Everyone or an A/B test? Default in this spec: every learner whose grade comes from the single-call grader gets the guided flow (DT_GUIDED_REPAIR=on). The A/B test in the design spec (§7) is not built; the existing correction-style arm is still stamped on each submission and applies to the full result screen shown after the flow."
   - "OPEN (owner): Should 'maybe' flags (the grader's own low-confidence errors) be shown as the 'This part may need another look' step? Default: no. The grader withholds them today (DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE=off) because on the gold set every one was a false alarm. The step is fully specified and built, so turning it on is a config change, but it would also count those errors in the score."
@@ -123,6 +126,35 @@ its `mockup.html`.
     they needed the answer, it comes back after 2 days, then 4; after 3 such sittings it is
     retired. Anything still on the list after 30 days expires. "Mine is fine" removes it.
 
+### Lock-in after "Show answer" (proposed 2026-12-04, not built)
+Owner: "if you ask to show the answer it should force you to write it out five times, then test you on parts and then full",
+with the middle stage "blank out random parts of the sentence for you to fill in"
+([[decisions/ADR-079-dt-show-answer-lock-in-drill]]). After the learner reads the answer, the button says **Practise it**
+instead of Next, and three stages follow:
+1. **Copy it five times.** The answer sentence stays on screen with the changed phrase in bold. The learner types it five
+   times, in every language. A copy counts only when it is exact; as soon as it is, the box clears and the count moves on. Paste
+   is switched off. A typo marks the first wrong character and does not count.
+2. **Fill the gaps.** The answer is hidden; the learner's own-language sentence stays visible. Three rounds; each blanks a
+   different random set of words (characters in Japanese): about a third, a half, then most of them, always including part of the
+   changed phrase. The learner types what is missing. A gap missed twice is filled in for them; a round that was not clean is
+   repeated once with new gaps.
+3. **Translate it in full.** The existing re-translation screen: the sentence in the learner's own language and an empty box,
+   checked as before (another good wording counts). Two failed checks show the answer once more and end the drill.
+
+It applies after "Show answer" and after the answer is shown automatically because the checks ran out, whatever the severity; and
+it applies when the answer is shown without being asked for (a word the learner did not know, or a sentence beyond the first
+three) **and the sentence got a low grade**. A sentence is low-graded when its errors add up to at least one "major" problem (a
+place where the reader stumbles) or any "critical" one (the meaning breaks), or five "minor" slips together; one or two small slips
+do not count. It does not apply after "Mine is fine", "No issue found", a checker failure or an exhausted budget, to a checker
+flag it was unsure about, or to a sentence the learner fixed themselves. It is forced in the sense that there is no skip
+button; closing the sheet still works, so nobody is trapped. There is no daily limit: it happens every time, whether the
+learner is in the repair pass after a submit, in the daily session's "Fix your sentences" block, or in the page's "Review past
+mistakes".
+
+**It changes nothing else.** The sentence still counts as "needed the answer": it comes back after 2 days, then 4, exactly as
+before, and the score is untouched. Passing the drill does not shorten that (owner: no). Typing the answer back a minute after
+reading it shows short-term memory; the return visit is the real test.
+
 ## Constraints & Edge Cases
 - **Which grades get the flow.** Only grades from the single-call grader (or a passage identical
   to the original, which shows "No issues found"). If the grader fell back to the older flow, or
@@ -172,6 +204,7 @@ See frontmatter. All other choices in this page are design defaults recorded in 
 - [[tasklist/dt-guided-self-repair.tasks]] — task breakdown
 - [[tasklist/dt-review-retranslate.tasks]] — the 2026-12-02 re-translation review (TASK-1307)
 - [[decisions/ADR-076-dt-review-is-a-retranslation]] — daily review is a re-translation
+- [[decisions/ADR-079-dt-show-answer-lock-in-drill]] — proposed: the forced lock-in drill after Show answer
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]] — the chosen design
 - [[features/dual-translation]] · [[features/dual-translation.tech]]
 - [[features/dual-translation-remediation.tech]] — the existing error cards (kept alongside)

@@ -38,6 +38,18 @@ def _int_list(name: str, default: str) -> tuple:
         return tuple(int(p) for p in default.split(","))
 
 
+def _share_list(name: str, default: str) -> tuple:
+    """Comma-separated shares in (0, 1]; any bad entry falls back to the whole default."""
+    fallback = tuple(float(p) for p in default.split(","))
+    try:
+        values = tuple(float(part) for part in os.environ.get(name, default).split(",") if part.strip())
+    except (TypeError, ValueError):
+        return fallback
+    if not values or any(not (0 < v <= 1) for v in values):
+        return fallback
+    return values
+
+
 # Feature flag. Off -> no session, submit is exactly today's response, every
 # /repair/* endpoint answers 503 REPAIR_DISABLED, no daily block.
 DT_GUIDED_REPAIR = _bool("DT_GUIDED_REPAIR", "true")
@@ -79,6 +91,17 @@ DT_REPAIR_TOKEN_ALLOWANCE = _int("DT_REPAIR_TOKEN_ALLOWANCE", 40000, 0)
 DT_REPAIR_MAX_CHECKS_PER_DAY = _int("DT_REPAIR_MAX_CHECKS_PER_DAY", 60, 0)
 DT_REPAIR_SESSION_STALE_HOURS = _int("DT_REPAIR_SESSION_STALE_HOURS", 24, 1)
 DT_REPAIR_AUTO_ADVANCE_MS = _int("DT_REPAIR_AUTO_ADVANCE_MS", 1600, 0)
+
+# Lock-in drill after "Show answer" (tech 18.6). Design defaults, not tuned values.
+# DT_REPAIR_DRILL off -> `drill: null` on every answer response and the two drill
+# endpoints refuse (503 DRILL_DISABLED).
+DT_REPAIR_DRILL = _bool("DT_REPAIR_DRILL", "true")
+DT_REPAIR_DRILL_COPIES = _int("DT_REPAIR_DRILL_COPIES", 5, 1)
+DT_REPAIR_DRILL_GAP_SHARES = _share_list("DT_REPAIR_DRILL_GAP_SHARES", "0.3,0.5,0.7")
+DT_REPAIR_DRILL_GAP_MISSES = _int("DT_REPAIR_DRILL_GAP_MISSES", 2, 1)
+DT_REPAIR_DRILL_FULL_CHECKS = _int("DT_REPAIR_DRILL_FULL_CHECKS", 2, 1)
+# A sentence is low-graded at this penalty (minor 1 / major 5 / critical 25), tech 18.1a.
+DT_REPAIR_DRILL_LOW_PENALTY = _int("DT_REPAIR_DRILL_LOW_PENALTY", 5, 1)
 
 # Not in the tech table but fixed by the text of tech 4.4 / 4.6 / 7.5.
 DT_REPAIR_SITTING_RESUME_HOURS = 2       # 4.4: a daily sitting opened < 2 h ago resumes
