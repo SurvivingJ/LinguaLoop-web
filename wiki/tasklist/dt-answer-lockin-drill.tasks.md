@@ -4,7 +4,7 @@ feature: dt-guided-self-repair
 prose_page: ../features/dt-guided-self-repair.md
 tech_page: ../features/dt-guided-self-repair.tech.md
 total_tasks: 12
-done: 10
+done: 11
 last_updated: 2026-12-04
 ---
 
@@ -39,7 +39,7 @@ rounds of random gaps, then re-translates it in full. Not after a self-repair, "
 
 ## TASK-1317: Migration widening the `dt_repair_event.kind` CHECK (written, not applied)
 
-**Status:** [x] Done (2026-12-04, repo; not applied)
+**Status:** [x] Done (2026-12-04, repo; applied live 2026-12-05, see TASK-1328)
 **Feature:** dt-guided-self-repair
 **Type:** infra
 **Complexity:** S (1-3h)
@@ -329,7 +329,7 @@ Nothing here has been tried on a real phone, Safari, or an IME keyboard. Open a 
 
 ## TASK-1328: Apply the migration to the live database
 
-**Status:** [?] Awaiting owner go-ahead
+**Status:** [x] Done (2026-12-05, applied and verified)
 **Feature:** dt-guided-self-repair
 **Type:** infra
 **Complexity:** XS (<1h)
@@ -339,6 +339,6 @@ Nothing here has been tried on a real phone, Safari, or an IME keyboard. Open a 
 Apply `migrations/dt_repair_drill_event.sql` through the Supabase tooling only when the owner says so, **First confirm the live constraint's name** (`SELECT conname FROM pg_constraint WHERE conrelid = 'public.dt_repair_event'::regclass AND contype = 'c'`): the files assume `dt_repair_event_kind_check`, PostgreSQL's automatic name for the unnamed inline CHECK in `dt_guided_self_repair.sql`, and a different live name would leave the old eight-value constraint in place beside the new one. Then verify the constraint lists the nine kinds and no row changed. Until then a database without it must still work (TASK-1320: `drill/finish` degrades).
 
 **Acceptance Criteria:**
-- [ ] The owner has said to apply it; the constraint is verified; the rollback file is kept.
+- [x] The owner said to apply it (2026-12-05); the live constraint name was confirmed first (`dt_repair_event_kind_check`, validated, eight kinds, 116 rows, no `drill_finished`); it was applied as migration `dt_repair_drill_event` (version 20261205010917); the constraint now lists the nine kinds, is validated, and the same 116 rows remain; the rollback file is kept.
 
 **Verification:** `SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conrelid = 'dt_repair_event'::regclass AND contype = 'c'`.
