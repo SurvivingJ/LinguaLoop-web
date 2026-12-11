@@ -1226,6 +1226,8 @@ def _run_weekly_plan_recompute(min_users: int = 0) -> Dict[str, Any]:
             resp = (
                 db.table('user_study_plans')
                 .select('user_id, language_id')
+                .order('user_id')
+                .order('language_id')
                 .range(offset, offset + page_size - 1)
                 .execute()
             )

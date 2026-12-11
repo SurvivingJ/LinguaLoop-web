@@ -379,6 +379,7 @@ def _load_entries(db, language_id: int) -> list[LexEntry]:
             # put English definitions in a Japanese word's distractor pool
             # (mixed-language options).
             .eq('definition_language_id', language_id)
+            .order('id')
             .range(offset, offset + _PAGE - 1)
             .execute()
         )
@@ -419,6 +420,7 @@ def _load_components(db) -> dict[str, set[str]]:
             resp = (
                 db.table('dim_character_components')
                 .select('character, components')
+                .order('character')
                 .range(offset, offset + _PAGE - 1)
                 .execute()
             )

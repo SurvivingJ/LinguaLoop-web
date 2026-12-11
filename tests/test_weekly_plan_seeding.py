@@ -131,7 +131,7 @@ class TestCronTargetsUpcomingWeek:
         assert expected_week.weekday() == 0
 
         db = MagicMock()
-        db.table.return_value.select.return_value.range.return_value.execute.return_value = (
+        db.table.return_value.select.return_value.order.return_value.order.return_value.range.return_value.execute.return_value = (
             SimpleNamespace(data=[{'user_id': 'u1', 'language_id': 1}])
         )
 
@@ -180,7 +180,7 @@ class TestWeeklyRecomputeAdvisoryLock:
 
     def test_worker_with_lock_runs_then_releases(self):
         db = MagicMock()
-        db.table.return_value.select.return_value.range.return_value.execute.return_value = (
+        db.table.return_value.select.return_value.order.return_value.order.return_value.range.return_value.execute.return_value = (
             SimpleNamespace(data=[{'user_id': 'u1', 'language_id': 1}])
         )
 
