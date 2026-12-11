@@ -55,6 +55,7 @@ class FakePlacementSQL:
     def install(self, monkeypatch):
         cp._cache.clear()
         monkeypatch.setattr(cp, '_rpc', self.rpc)
+        monkeypatch.setattr(cp, '_frame_cache', {'at': None, 'value': None})  # per-test frame bands
         monkeypatch.setattr(cp, '_session_row', self.session_row)
         monkeypatch.setattr(cp, '_open_session', self.open_session)
         monkeypatch.setattr(cp, '_starts_today', self.starts_today)

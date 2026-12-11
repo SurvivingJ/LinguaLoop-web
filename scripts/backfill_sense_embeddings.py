@@ -131,9 +131,46 @@ def fetch_pending(db, language_id: int, force: bool) -> list[dict]:
     return out
 
 
+# Vectors written per set_sense_embeddings call (migrations/set_sense_embeddings_rpc.sql).
+# 512 floats a row keeps one call around 600 KB of JSON.
+_WRITE_CHUNK = 100
+
+
+def store_vectors(db, pairs: list[tuple[int, list[float]]], state: dict) -> tuple[int, int]:
+    """Write (sense id, vector) pairs; returns (stored, failed).
+
+    One set_sense_embeddings RPC call per chunk instead of one UPDATE per
+    sense (each round trip is ~200 ms from the app region). When the RPC is
+    missing or errors, the chunk falls back to the old per-row update and the
+    rest of the run stays on that path.
+    """
+    stored = failed = 0
+    for start in range(0, len(pairs), _WRITE_CHUNK):
+        chunk = pairs[start:start + _WRITE_CHUNK]
+        if state.get('rpc', True):
+            try:
+                db.rpc('set_sense_embeddings', {
+                    'p_rows': [{'id': sid, 'embedding': vec} for sid, vec in chunk],
+                }).execute()
+                stored += len(chunk)
+                continue
+            except Exception as exc:
+                logger.warning('set_sense_embeddings unavailable (%s); writing row by row', exc)
+                state['rpc'] = False
+        for sid, vec in chunk:
+            try:
+                db.table('dim_word_senses').update({'embedding': vec}).eq('id', sid).execute()
+                stored += 1
+            except Exception as exc:
+                logger.error('failed to store embedding for sense %s: %s', sid, exc)
+                failed += 1
+    return stored, failed
+
+
 def embed_and_store(db, embedder, rows: list[dict], batch_size: int) -> dict:
-    """Embed in batches and write each vector back."""
+    """Embed in batches and write the vectors back in chunks."""
     stats = {'embedded': 0, 'failed': 0, 'api_calls': 0, 'tokens_est': 0}
+    write_state: dict = {}
     for start in range(0, len(rows), batch_size):
         window = rows[start:start + batch_size]
         try:
@@ -149,18 +186,15 @@ def embed_and_store(db, embedder, rows: list[dict], batch_size: int) -> dict:
         # an order-of-magnitude surprise.
         stats['tokens_est'] += sum(len(r['text']) for r in window) // 4
 
+        pairs = []
         for row, vector in zip(window, vectors):
             if not vector:
                 stats['failed'] += 1
                 continue
-            try:
-                db.table('dim_word_senses').update(
-                    {'embedding': sense_vector(vector)}).eq('id', row['id']).execute()
-                stats['embedded'] += 1
-            except Exception as exc:
-                logger.error('failed to store embedding for sense %s: %s',
-                             row['id'], exc)
-                stats['failed'] += 1
+            pairs.append((row['id'], sense_vector(vector)))
+        stored, failed = store_vectors(db, pairs, write_state)
+        stats['embedded'] += stored
+        stats['failed'] += failed
 
         logger.info('  %d/%d embedded', stats['embedded'], len(rows))
     return stats
