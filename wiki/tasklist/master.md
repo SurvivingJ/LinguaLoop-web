@@ -19,12 +19,12 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 89 | 105 |
+| Not Started | 88 | 104 |
 | In Progress (`[~]`) | 19 | 26 |
 | Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 80 | 79 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 259 | 411 |
+| Done | 260 | 412 |
 | **Total distinct task ids** | **453** | **628** |
 
 *2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; the code is not deployed), TASK-1328 (apply the migration) was **applied and verified live 2026-12-05** (+1 Done); TASK-1327 (real phone / IME try-out) is `[?]` (+1).
@@ -1580,7 +1580,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1212 | codebase-review-2026-11-22 | Make two submission functions return the generic error like the other three | [ ] | S | — |
 | TASK-1213 | codebase-review-2026-11-22 | Database leftovers: ambiguous overloads, documented-as-dropped functions, backups | [ ] | M | TASK-1201 |
 | TASK-1214 | codebase-review-2026-11-22 | Audit EXECUTE grants on public functions | [ ] | S | — |
-| TASK-1215 | codebase-review-2026-11-22 | Enforce the Content-Security-Policy and review access-token storage | [ ] | XL | TASK-1216 |
+| TASK-1215 | codebase-review-2026-11-22 | Enforce the Content-Security-Policy and review access-token storage | [x] | XL | TASK-1216 |
 | TASK-1216 | codebase-review-2026-11-22 | Cut /session page weight | [ ] | XL | E2E coverage for /session (first sub-step) |
 | TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap | [~] | L | — |
 | TASK-1218 | codebase-review-2026-11-22 | Pipeline script safety: align write conventions and fix the skill text (convention + skill text done 2026-11-23; transactional classifier rebuild / sentence-reference upload RPCs and `Corpuses/ingest_corpus.py` open) | [~] | L | — |
