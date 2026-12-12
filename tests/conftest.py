@@ -180,6 +180,17 @@ def _knowledge_summary_cache():
 
 
 @pytest.fixture(autouse=True)
+def _no_jwks_fetch(monkeypatch):
+    """ES256 tokens are not verified against a fetched JWKS unless a test asks
+    (tests/test_auth_jwks.py installs a local key set)."""
+    from middleware import auth
+    monkeypatch.setenv('AUTH_LOCAL_JWKS', 'false')
+    auth.reset_jwks_client()
+    yield
+    auth.reset_jwks_client()
+
+
+@pytest.fixture(autouse=True)
 def _exercise_content_store():
     """A fresh ADR-049 exercise-content store per test, backed by an empty InMemoryBackend.
 
