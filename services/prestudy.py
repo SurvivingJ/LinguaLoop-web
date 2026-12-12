@@ -44,7 +44,7 @@ from typing import Iterable, Optional
 
 from services import language_registry
 from services.calibration_service import MODE_DEFINITION
-from services.concurrency import run_parallel
+from services.concurrency import read_chunks, run_parallel
 from services.exercise_content import store
 from services.pagination import fetch_all
 
@@ -180,12 +180,10 @@ def _with_zh_numbered(reading: Optional[str], language_id) -> Optional[str]:
 
 def _load_senses(db, sense_ids: list[int], gloss_language_id: Optional[int]) -> dict[str, dict]:
     """Lemma, POS, frequency, reading and glosses (native + preferred) per sense."""
-    rows: list[dict] = []
-    for part in _chunks(sense_ids):
-        rows += db.table('dim_word_senses').select(
-            'id, vocab_id, sense_rank, definition_level, definition, definition_language_id, example_sentence, '
-            'pronunciation, dim_vocabulary(lemma, part_of_speech, frequency_rank, reading, language_id)'
-        ).in_('id', part).execute().data or []
+    rows: list[dict] = read_chunks(lambda part: db.table('dim_word_senses').select(
+        'id, vocab_id, sense_rank, definition_level, definition, definition_language_id, example_sentence, '
+        'pronunciation, dim_vocabulary(lemma, part_of_speech, frequency_rank, reading, language_id)'
+    ).in_('id', part).execute().data, sense_ids)
     senses: dict[str, dict] = {}
     # (vocab_id, sense_rank) -> [(linked sense id, its definition_level)]
     wanted: dict[tuple, list[tuple[int, Optional[str]]]] = {}
@@ -802,11 +800,10 @@ def choose_produce_window(db, test: dict, l1_language_id: int, primed: list[int]
                           for i in range(min(present), max(present) + 1) if i not in present],
                   key=lambda r: int(r['idx']))
     by_id = {r['id']: r for r in fresh}
-    refs = []
-    for part in _chunks(list(by_id)):
-        refs += db.table('test_sentence_references').select('sentence_id, tightness, review_verdict, faithful_reviews') \
-            .in_('sentence_id', part).eq('l1_language_id', int(l1_language_id)).eq('is_active', True) \
-            .in_('review_verdict', list(_USABLE_VERDICTS)).execute().data or []
+    refs = read_chunks(lambda part: db.table('test_sentence_references')
+                       .select('sentence_id, tightness, review_verdict, faithful_reviews')
+                       .in_('sentence_id', part).eq('l1_language_id', int(l1_language_id)).eq('is_active', True)
+                       .in_('review_verdict', list(_USABLE_VERDICTS)).execute().data, list(by_id))
     refs_ok, tight, agreed = set(), {}, set()
     for r in refs:
         row = by_id.get(r['sentence_id'])
@@ -1013,14 +1010,17 @@ def plan_for_tests(db, user_id: str, language_id: int, tests: list[dict]) -> dic
     if not all_ids:
         return {}
     if bundle is None:
-        knowledge = _load_knowledge(db, user_id, all_ids)
+        # Knowledge and ability are independent; frequency is read for the
+        # senses the learner has no knowledge row for.
+        knowledge, ability = run_parallel(
+            lambda: _load_knowledge(db, user_id, all_ids),
+            lambda: _ability_zipf(db, user_id, language_id),
+        )
         missing = [s for s in all_ids if str(s) not in knowledge]
-        freq = {}
-        for part in _chunks(missing):
-            for r in db.table('dim_word_senses').select('id, dim_vocabulary(frequency_rank)').in_('id', part) \
-                    .execute().data or []:
-                freq[int(r['id'])] = (r.get('dim_vocabulary') or {}).get('frequency_rank')
-        ability = _ability_zipf(db, user_id, language_id)
+        freq = {int(r['id']): (r.get('dim_vocabulary') or {}).get('frequency_rank')
+                for r in read_chunks(lambda part: db.table('dim_word_senses')
+                                     .select('id, dim_vocabulary(frequency_rank)').in_('id', part)
+                                     .execute().data, missing)}
 
     p = _p_known_fn(knowledge, freq, ability)
     # The page's drill rule (drill_sense_ids); every linked sense counts here (no
