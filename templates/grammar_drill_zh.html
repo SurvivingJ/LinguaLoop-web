@@ -21,7 +21,7 @@
    map gives every relative import its ?v= URL: the grammar modules (and the
    optional generators, loaded with import()) plus js/session for dom.js. #}
 {% set _imports = dict(module_assets('js/session').import_map.imports, **module_assets('js/grammar').import_map.imports) %}
-<script type="importmap">{{ {'imports': _imports}|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ {'imports': _imports}|tojson }}</script>
 {% for href in page_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}

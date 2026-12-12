@@ -104,6 +104,14 @@
       ensureSerif(code);
     },
   };
+  // Stylesheets loaded without blocking render (<link media="print"
+  // data-async-css>): switch them to all media once loaded. This replaces an
+  // inline onload="" handler, which the Content-Security-Policy forbids.
+  document.querySelectorAll('link[data-async-css]').forEach(function (link) {
+    const apply = function () { link.media = 'all'; };
+    if (link.sheet) apply();
+    else link.addEventListener('load', apply, { once: true });
+  });
   window.LinguaFonts.ensureForStudyLanguage(stored('selectedLanguageId'));
   ensureFont(stored('linguadojo-ui-lang'));
 
