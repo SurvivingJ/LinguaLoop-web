@@ -52,7 +52,7 @@ from services.dual_translation import cards as dt_cards
 from services.dual_translation import primed_token
 from services.dual_translation import output_sanitizer
 from services.dual_translation import provider_errors
-from services.concurrency import run_parallel
+from services.concurrency import read_chunks, run_parallel
 from services.dual_translation.grader_cascade import grade_submission, get_active_rubric
 from services.dual_translation.repair import budget as repair_budget
 from services.dual_translation.repair import hooks as repair_hooks
@@ -1071,14 +1071,11 @@ def _served_history(db, user_id: str, l1_language_id: Optional[int] = None) -> d
     ))
     grades: dict = {}
     sub_ids = [row['id'] for row in subs]
-    for i in range(0, len(sub_ids), 200):
-        part = sub_ids[i:i + 200]
-        rows = (
-            db.table('dt_grade').select('submission_id, created_at, overall_band')
-            .in_('submission_id', part).execute()
-        ).data or []
-        for r in rows:
-            grades[r['submission_id']] = r
+    for r in read_chunks(lambda part: (
+        db.table('dt_grade').select('submission_id, created_at, overall_band')
+        .in_('submission_id', part).execute()
+    ).data, sub_ids):
+        grades[r['submission_id']] = r
     history: dict = {}
     for row in subs:
         pid = row['passage_id']
@@ -1212,24 +1209,18 @@ def _parse_iso(value) -> Optional[datetime]:
 def _graded_try_counts(db, user_id: str, passage_ids: list) -> dict:
     """``{passage_id: number of this learner's graded submissions}``, read in
     chunks. Only called when a retry is due."""
+    subs = read_chunks(lambda part: _read_all_pages(lambda: (
+        db.table('dt_submission').select('id, passage_id')
+        .eq('user_id', user_id).in_('passage_id', part).order('id')
+    )), passage_ids)
+    by_sub = {s['id']: s['passage_id'] for s in subs}
     counts: dict = {}
-    for i in range(0, len(passage_ids), 200):
-        part = passage_ids[i:i + 200]
-        subs = _read_all_pages(lambda: (
-            db.table('dt_submission').select('id, passage_id')
-            .eq('user_id', user_id).in_('passage_id', part).order('id')
-        ))
-        by_sub = {s['id']: s['passage_id'] for s in subs}
-        sub_ids = list(by_sub)
-        for j in range(0, len(sub_ids), 200):
-            rows = (
-                db.table('dt_grade').select('submission_id')
-                .in_('submission_id', sub_ids[j:j + 200]).execute()
-            ).data or []
-            for r in rows:
-                pid = by_sub.get(r['submission_id'])
-                if pid is not None:
-                    counts[pid] = counts.get(pid, 0) + 1
+    for r in read_chunks(lambda part: (
+        db.table('dt_grade').select('submission_id').in_('submission_id', part).execute()
+    ).data, list(by_sub)):
+        pid = by_sub.get(r['submission_id'])
+        if pid is not None:
+            counts[pid] = counts.get(pid, 0) + 1
     return counts
 
 
@@ -1517,13 +1508,10 @@ class _TableInputs(_NextInputs):
         key = bool(attempted)
         if key not in self._tests:
             if key:
-                ids = sorted(self.attempted)
-                tests = []
-                for i in range(0, len(ids), 100):
-                    tests += (
-                        self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
-                        .in_('id', ids[i:i + 100]).eq('is_active', True).execute()
-                    ).data or []
+                tests = read_chunks(lambda part: (
+                    self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
+                    .in_('id', part).eq('is_active', True).execute()
+                ).data, sorted(self.attempted), size=100)
             else:
                 tests = _read_all_pages(lambda: (
                     self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
@@ -1601,21 +1589,23 @@ def _attach_elo(db, user_id: str, l2: int, tests: list) -> None:
     """``t['elo']`` = the get_recommended_tests distance: min over test types of
     |test ELO - learner ELO (1200 when unrated)|; None when the test is unrated."""
     try:
-        mine = {
-            int(r['test_type_id']): r.get('elo_rating')
-            for r in (db.table('user_skill_ratings').select('test_type_id, elo_rating')
-                      .eq('user_id', user_id).eq('language_id', l2).execute()).data or []
-        }
         ids = [str(t['id']) for t in tests]
+        # The learner's ratings and the tests' ratings are independent reads.
+        mine_rows, test_rows = run_parallel(
+            lambda: (db.table('user_skill_ratings').select('test_type_id, elo_rating')
+                     .eq('user_id', user_id).eq('language_id', l2).execute()).data or [],
+            lambda: read_chunks(lambda part: (
+                db.table('test_skill_ratings').select('test_id, test_type_id, elo_rating')
+                .in_('test_id', part).execute()).data, ids),
+        )
+        mine = {int(r['test_type_id']): r.get('elo_rating') for r in mine_rows}
         best: dict = {}
-        for i in range(0, len(ids), 200):
-            for r in (db.table('test_skill_ratings').select('test_id, test_type_id, elo_rating')
-                      .in_('test_id', ids[i:i + 200]).execute()).data or []:
-                if r.get('elo_rating') is None:
-                    continue
-                d = abs(int(r['elo_rating']) - int(mine.get(int(r['test_type_id'])) or 1200))
-                tid = str(r['test_id'])
-                best[tid] = min(best.get(tid, d), d)
+        for r in test_rows:
+            if r.get('elo_rating') is None:
+                continue
+            d = abs(int(r['elo_rating']) - int(mine.get(int(r['test_type_id'])) or 1200))
+            tid = str(r['test_id'])
+            best[tid] = min(best.get(tid, d), d)
         for t in tests:
             t['elo'] = best.get(str(t['id']))
     except Exception as e:  # ordering only: never block serving
@@ -1765,15 +1755,11 @@ def _open_or_create_submission(db, user_id: str, inputs: _NextInputs, passage_id
 
 def _passages_by_id(db, passage_ids: list) -> list:
     """dt_passage rows (no text) for these ids, read in chunks."""
-    rows: list = []
-    for i in range(0, len(passage_ids), 200):
-        part = passage_ids[i:i + 200]
-        rows += (
-            db.table('dt_passage')
-            .select('id, age_tier, l2_language_id, status, source_ref_id, sentence_start, sentence_end')
-            .in_('id', part).execute()
-        ).data or []
-    return rows
+    return read_chunks(lambda part: (
+        db.table('dt_passage')
+        .select('id, age_tier, l2_language_id, status, source_ref_id, sentence_start, sentence_end')
+        .in_('id', part).execute()
+    ).data, passage_ids)
 
 
 def _served_ranges(served_passages: list) -> dict:
@@ -1803,26 +1789,14 @@ def _window_materials(db, tests: list, l1_language_id: int) -> dict:
     count as referenced, as open_range_passage would refuse them), the indices
     with an active ``pass``/``rewritten`` reference in ``l1_language_id`` and
     their tightness."""
+    batches = [tests[i:i + _WINDOW_TEST_BATCH] for i in range(0, len(tests), _WINDOW_TEST_BATCH)]
+    batch_rows = run_parallel(*[(lambda b=b: _window_sentence_rows(db, b)) for b in batches])
     out: dict = {}
-    for i in range(0, len(tests), _WINDOW_TEST_BATCH):
-        batch = tests[i:i + _WINDOW_TEST_BATCH]
-        rows = (
-            db.table('test_sentences')
-            .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
-            .in_('test_id', [str(t['id']) for t in batch]).order('idx').execute()
-        ).data or []
-        if len(rows) >= _POSTGREST_ROW_CAP:
-            rows = []
-            for t in batch:
-                rows += (
-                    db.table('test_sentences')
-                    .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
-                    .eq('test_id', str(t['id'])).order('idx').execute()
-                ).data or []
+    by_id: dict = {}
+    for batch, rows in zip(batches, batch_rows):
         by_test: dict = {}
         for r in rows:
             by_test.setdefault(str(r['test_id']), []).append(r)
-        by_id: dict = {}
         for t in batch:
             test_rows = by_test.get(str(t['id']), [])
             stored_hash = t.get('transcript_hash')
@@ -1843,20 +1817,42 @@ def _window_materials(db, tests: list, l1_language_id: int) -> dict:
                 ]
             test_rows.sort(key=lambda r: int(r['idx']))
             out[str(t['id'])] = (test_rows, set(), {})
-        ids = list(by_id)
-        for j in range(0, len(ids), 200):
-            refs = _get_usable_references(db, ids[j:j + 200], l1_language_id)
-            for sentence_id, ref in refs.items():
-                row = by_id.get(sentence_id)
-                if not row:
-                    continue
-                _, refs_ok, tightness = out[str(row['test_id'])]
-                refs_ok.add(int(row['idx']))
-                if ref.get('tightness') is not None:
-                    tightness[int(row['idx'])] = float(ref['tightness'])
-                if (ref.get('faithful_reviews') or 0) >= FLOOR_OVERRIDE_REVIEWS:
-                    row['agreed'] = True
+    ids = list(by_id)
+    ref_maps = run_parallel(*[
+        (lambda part=ids[j:j + 200]: _get_usable_references(db, part, l1_language_id))
+        for j in range(0, len(ids), 200)
+    ])
+    for refs in ref_maps:
+        for sentence_id, ref in refs.items():
+            row = by_id.get(sentence_id)
+            if not row:
+                continue
+            _, refs_ok, tightness = out[str(row['test_id'])]
+            refs_ok.add(int(row['idx']))
+            if ref.get('tightness') is not None:
+                tightness[int(row['idx'])] = float(ref['tightness'])
+            if (ref.get('faithful_reviews') or 0) >= FLOOR_OVERRIDE_REVIEWS:
+                row['agreed'] = True
     return out
+
+
+def _window_sentence_rows(db, batch: list) -> list:
+    """test_sentences rows for a batch of tests, in idx order. A batch whose
+    one read hits PostgREST's row cap is read again test by test."""
+    rows = (
+        db.table('test_sentences')
+        .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
+        .in_('test_id', [str(t['id']) for t in batch]).order('idx').execute()
+    ).data or []
+    if len(rows) >= _POSTGREST_ROW_CAP:
+        rows = []
+        for t in batch:
+            rows += (
+                db.table('test_sentences')
+                .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
+                .eq('test_id', str(t['id'])).order('idx').execute()
+            ).data or []
+    return rows
 
 
 def _tightness_floor(l2_language_id: int) -> float:

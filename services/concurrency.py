@@ -31,3 +31,17 @@ def run_parallel(*calls: Callable[[], Any]) -> List[Any]:
         return [c() for c in calls]
     futures = [_pool.submit(c) for c in calls]
     return [f.result() for f in futures]
+
+
+def read_chunks(fetch: Callable[[list], List[Any]], items: list, size: int = 200) -> List[Any]:
+    """``fetch`` each ``size``-item chunk of ``items`` concurrently; the rows
+    concatenated in chunk order (what a sequential loop over the chunks gives).
+
+    For independent ``.in_(col, chunk)`` reads. The same rules as
+    :func:`run_parallel`: ``fetch`` runs outside the request context.
+    """
+    chunks = [items[i:i + size] for i in range(0, len(items), size)]
+    out: List[Any] = []
+    for rows in run_parallel(*[(lambda c=c: fetch(c)) for c in chunks]):
+        out.extend(rows or [])
+    return out
