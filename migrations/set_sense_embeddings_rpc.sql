@@ -1,3 +1,4 @@
+-- Applied to the live database on 2026-12-12.
 -- Batched sense-embedding writes for scripts/backfill_sense_embeddings.py.
 -- One call stores up to ~100 vectors instead of one UPDATE round trip per sense.
 -- p_rows: [{"id": <sense id>, "embedding": [512 floats]}, ...]; returns rows updated.
