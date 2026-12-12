@@ -25,6 +25,7 @@ from web.errors import register_error_handlers
 from web.pages import register_pages
 from web.rate_limits import init_rate_limits
 from web.scheduler import init_scheduler
+from web.preload import scheduler_starts_post_fork
 from web.security import init_request_size_limit, init_security_headers
 
 # Import blueprints
@@ -84,8 +85,10 @@ def create_app(config_class=Config):
     init_static_assets(app)
 
     _initialize_services(app, config_class)
-    # Test apps never run background jobs.
-    if not app.config.get('TESTING'):
+    # Test apps never run background jobs. Under gunicorn (gunicorn.conf.py)
+    # this runs in the --preload master, so the post_fork hook starts the
+    # scheduler in each worker instead.
+    if not app.config.get('TESTING') and not scheduler_starts_post_fork():
         _initialize_scheduler(app)
 
     _register_blueprints(app)
