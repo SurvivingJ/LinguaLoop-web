@@ -66,6 +66,15 @@ def _format_subject(
     return concept or ', '.join(parts)
 
 
+# The validator rejects a question whose right answer is clearly the longest
+# choice (question_validator.answer_length_error); saying so up front keeps
+# those rejections, and the regeneration they cost, rare.
+CHOICE_LENGTH_DIRECTIVE = (
+    "CHOICE LENGTH: write all four choices at about the same length and in the "
+    "same grammatical form. The correct answer must not be the longest choice."
+)
+
+
 class QuestionGenerator:
     """Generates comprehension questions using LLM."""
 
@@ -551,6 +560,12 @@ class QuestionGenerator:
                 question_type_code,
                 previous_questions,
             )
+
+        # Appended in code, like avoid_context below, so it reaches both the
+        # DB-template and the legacy inline prompt without a migration.
+        if stem_directive:
+            prompt = f"{prompt}\n\n{stem_directive}"
+        prompt = f"{prompt}\n\n{CHOICE_LENGTH_DIRECTIVE}"
 
         if avoid_context:
             prompt = (
