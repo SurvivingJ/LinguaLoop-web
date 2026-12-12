@@ -118,6 +118,7 @@ def apply_definition_language_preference(
             .eq('definition_language_id', preferred_language_id)
             .eq('source', 'llm_gloss')
             .in_('vocab_id', vocab_ids)
+            .order('id')
             .range(offset, offset + PAGE - 1)
             .execute()
         ).data or []

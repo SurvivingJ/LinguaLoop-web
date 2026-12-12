@@ -664,18 +664,19 @@ def complete_session(db, user_id: str, session: dict, metrics: dict, allowed: se
         update['marked_known_senses'] = marked_known
     try:
         db.table('prestudy_sessions').update(update).eq('id', session['id']).eq('user_id', user_id).execute()
-    except Exception as e:
+    except Exception as first_error:
         # marked_known_senses needs migrations/prestudy_self_report_known.sql; without it
         # the whole row would be refused, so the record is kept without that field.
+        error = first_error
         if marked_known:
             update.pop('marked_known_senses', None)
             try:
                 db.table('prestudy_sessions').update(update).eq('id', session['id']).eq('user_id', user_id).execute()
-                e = None
-            except Exception as e2:
-                e = e2
-        if e is not None:
-            logger.warning("prestudy session complete failed: %s", e)
+                error = None
+            except Exception as retry_error:
+                error = retry_error
+        if error is not None:
+            logger.warning("prestudy session complete failed: %s", error)
     credited = False
     if update['active_seconds'] > 0:
         try:

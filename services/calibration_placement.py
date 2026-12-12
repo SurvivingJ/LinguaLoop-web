@@ -138,9 +138,33 @@ def _clean_sql_message(msg: str) -> str:
     return 'Invalid placement request'
 
 
+# knowledge_frame_bands() takes about 1.4 s and only changes when the word pool
+# does, so placement keeps it for FRAME_TTL_S per process (the knowledge report
+# keeps its own copy for the same time). A pair missing from the cached copy is
+# looked up once more before the 404, so a newly added pool is not hidden.
+FRAME_TTL_S = 3600
+_frame_cache: dict = {'at': None, 'value': None}
+_frame_lock = threading.Lock()
+
+
+def _frame_bands(fresh: bool = False) -> dict:
+    now = time.monotonic()
+    with _frame_lock:
+        at, value = _frame_cache['at'], _frame_cache['value']
+        if not fresh and value is not None and at is not None and now - at < FRAME_TTL_S:
+            return value
+    value = _rpc('knowledge_frame_bands', {}) or {}
+    if value:
+        with _frame_lock:
+            _frame_cache['at'], _frame_cache['value'] = now, value
+    return value
+
+
 def frame_for(language_id: int, definition_language_id: int) -> list[int]:
-    data = _rpc('knowledge_frame_bands', {}) or {}
-    frame = data.get(f'{int(language_id)}:{int(definition_language_id)}')
+    key = f'{int(language_id)}:{int(definition_language_id)}'
+    frame = _frame_bands().get(key)
+    if not frame or len(frame) != pd.N_BANDS:
+        frame = _frame_bands(fresh=True).get(key)
     if not frame or len(frame) != pd.N_BANDS:
         raise PlacementError('No word pool for this language pair', 404, 'NOT_FOUND')
     return [int(x) for x in frame]
