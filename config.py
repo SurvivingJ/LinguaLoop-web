@@ -310,6 +310,8 @@ class Config:
     # Items per session request whose explanations are generated ahead, in the
     # background, so they are ready by the time the learner answers.
     EXERCISE_EXPLANATION_WARM_PER_REQUEST = _env_int('EXERCISE_EXPLANATION_WARM_PER_REQUEST', 8)
+    # Per-process cache of knowledge_report_summary per (user, language), seconds; 0 = off.
+    KNOWLEDGE_SUMMARY_CACHE_SECONDS = _env_int('KNOWLEDGE_SUMMARY_CACHE_SECONDS', 180)
     # Track E's "free translations are expected" prompt paragraph. Default OFF:
     # with prompt v1 it removed false flags on rephrased sentences but lowered
     # recall on near-verbatim answers (gpt-6-luna .88 -> .80). Not re-measured
