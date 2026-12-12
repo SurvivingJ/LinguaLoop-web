@@ -1,0 +1,46 @@
+# Build context for Railway's image builders (they build a Docker image).
+# Mirrors .slugignore — keep the two in step (tests/test_deploy_ignore.py) —
+# plus local and VCS clutter. Runtime reads only app code, static/, templates/,
+# and data/collocations, data/classifier_curation, data/counter_curation,
+# data/lexicon, data/fsrs.
+
+# --- .slugignore ---
+data/eval
+data/exercise_seeding
+data/sense_seeding
+data/sentence_refs
+data/calibration
+data/arena_runs
+tests
+wiki
+sandbox
+scratch_offline
+scripts
+Portal
+Project Knowledge
+Corpuses
+archive
+raw
+.claude
+.github
+.playwright-mcp
+playwright
+
+# --- not needed in the image ---
+.git
+.gitignore
+migrations
+logs
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+node_modules
+coverage
+playwright-report
+test-results
+.env
+.env.*
+venv
+.venv
+*.whl

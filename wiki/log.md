@@ -7597,3 +7597,6 @@ Code review 2026-12-11 item 12. `call_llm(..., response_format='json_object', sc
 
 ## [2026-12-12] update | Embed-on-create writes vectors through set_sense_embeddings
 Code review 2026-12-11 item 13. `SenseGenerator._embed_new_senses` writes a word's vectors in one `set_sense_embeddings` call, with the backfill's per-row fallback. The shared helpers moved from `scripts/backfill_sense_embeddings.py` to `services/vocabulary/sense_embeddings.py`: the app imported them from `scripts/`, which the deploy leaves out (`.slugignore`), and importing the script also ran its `bootstrap()` in the web process. Pages updated: 0.
+
+## [2026-12-12] update | Repo and page weight (review item 14, TASK-1216 partial)
+`.dockerignore` mirrors `.slugignore` (test keeps them in step); the unused committed `pypinyin` wheel removed (requirements already pins `pypinyin==0.55.0`); root-level leftovers moved to `wiki/archive/root-files-2026-12/`; own JS/CSS served minified (rjsmin/rcssmin, built once per deploy in the gunicorn master): `/session` JS+CSS 205 → 161 KB gzip. Moving `Portal/` to its own repo proposed, not done. Pages created: 1 (archive README). Pages updated: 3.
