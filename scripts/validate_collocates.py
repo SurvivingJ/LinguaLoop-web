@@ -50,6 +50,7 @@ bootstrap(log_format='%(asctime)s %(levelname)-7s %(message)s')
 
 
 from services import language_registry  # noqa: E402
+from services import word_asset_content  # noqa: E402
 from services.vocabulary_ladder.collocation_grounding import (  # noqa: E402
     GROUNDING_ASSERTED, GROUNDING_CORPUS, GROUNDING_NO_SOURCE,
     CollocationGrounder,
@@ -109,7 +110,7 @@ class CollocateValidationRun:
     def _load_assets(self) -> list[dict]:
         query = (
             self.db.table('word_assets')
-            .select('id, sense_id, content')
+            .select(word_asset_content.columns('id, sense_id, asset_type, content'))
             .eq('asset_type', 'prompt1_core')
             .eq('language_id', self.language_id)
             .eq('is_valid', True)
@@ -118,7 +119,7 @@ class CollocateValidationRun:
         if self.limit:
             query = query.limit(self.limit)
         try:
-            return (query.execute().data or [])
+            return word_asset_content.hydrate(query.execute().data or [])
         except Exception as exc:
             logger.error('Could not load assets: %s', exc)
             return []
@@ -149,7 +150,7 @@ class CollocateValidationRun:
 
         content['collocate_grounding'] = grounding.to_tag()
         if not self.dry_run:
-            self._write_tag(row['id'], content)
+            self._write_tag(row['id'], content, row.get('sense_id'))
 
     def _reprompt_once(self, row, content, lemma, record):
         """Ask P1 for a collocate it can justify. One attempt, then give up.
@@ -199,11 +200,13 @@ class CollocateValidationRun:
         self.counts[GROUNDING_CORPUS] += 1
         return grounding
 
-    def _write_tag(self, asset_id, content: dict) -> None:
+    def _write_tag(self, asset_id, content: dict, sense_id=None) -> None:
         try:
-            self.db.table('word_assets').update(
-                {'content': content}
-            ).eq('id', asset_id).execute()
+            # ADR-080: in 'write' mode the content goes to the sense's Storage file.
+            fields = word_asset_content.row_fields(
+                self.db, sense_id, self.language_id, 'prompt1_core', content) \
+                if sense_id is not None else {'content': content}
+            self.db.table('word_assets').update(fields).eq('id', asset_id).execute()
         except Exception as exc:
             logger.error('Could not write tag for asset %s: %s', asset_id, exc)
 

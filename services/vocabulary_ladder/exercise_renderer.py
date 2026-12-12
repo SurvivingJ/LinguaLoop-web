@@ -10,6 +10,7 @@ work without modification.
 This runs at admin upload time (offline), not in the request path.
 """
 
+from services import word_asset_content
 import logging
 import random
 from uuid import uuid4
@@ -1180,12 +1181,16 @@ class LadderExerciseRenderer:
         try:
             resp = (
                 self.db.table('word_assets')
-                .select('asset_type, content')
+                .select(word_asset_content.columns('sense_id, asset_type, content'))
                 .eq('sense_id', sense_id)
                 .eq('is_valid', True)
                 .execute()
             )
-            return {row['asset_type']: row['content'] for row in (resp.data or [])}
+            rows = word_asset_content.hydrate(resp.data or [])
+            # A row whose stored file could not be read is left out, as a
+            # missing asset is, rather than handed to the renderer as None.
+            return {row['asset_type']: row['content'] for row in rows
+                    if row.get('content') is not None}
         except Exception as e:
             logger.error("Failed to load assets for sense %s: %s", sense_id, e)
             return {}
