@@ -7594,3 +7594,6 @@ Code review 2026-12-11 item 11. `web/security.py` sends an enforcing policy (`sc
 
 ## [2026-12-12] update | Structured outputs: Pydantic schemas sent as strict json_schema
 Code review 2026-12-11 item 12. `call_llm(..., response_format='json_object', schema=Model)` now sends `response_format: {type: json_schema, strict: true}` built by `services/llm_json_schema.py` (strict for every current schema; free-form maps fall back to `strict: false`). A provider that refuses it is retried with `json_object` and remembered per process; `LLM_JSON_SCHEMA=off` restores the old behaviour. Prompt caching: `scripts/audit_prompt_cache_prefix.py` (read-only) — 1 of 157 active templates has a cacheable (≥1,024-token) fixed prefix today, 32 would with their placeholders moved to the end; rewriting them waits on the owner. Pages updated: 0.
+
+## [2026-12-12] update | Embed-on-create writes vectors through set_sense_embeddings
+Code review 2026-12-11 item 13. `SenseGenerator._embed_new_senses` writes a word's vectors in one `set_sense_embeddings` call, with the backfill's per-row fallback. The shared helpers moved from `scripts/backfill_sense_embeddings.py` to `services/vocabulary/sense_embeddings.py`: the app imported them from `scripts/`, which the deploy leaves out (`.slugignore`), and importing the script also ran its `bootstrap()` in the web process. Pages updated: 0.
