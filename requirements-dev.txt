@@ -2,3 +2,8 @@
 pytest==8.3.4
 pytest-cov==6.0.0
 ruff==0.17.5
+# tests/test_prewrite_explanations_anthropic_batch.py (TASK from PR 61). anthropic 2.x
+# is built on httpx2 (pydantic's httpx fork, a real package, not a typo for httpx);
+# the test builds httpx2.Request/Response objects for the SDK's error types.
+anthropic==2.20.0
+httpx2==2.18.1

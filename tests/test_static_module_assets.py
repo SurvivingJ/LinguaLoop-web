@@ -164,6 +164,8 @@ class TestSessionModuleGraph:
             'js/session/tail.js',
             # The Today card's run-sheet: pure, no imports of its own, painted on first load.
             'js/session/runsheet.js',
+            # "Exercises left" wording for the session strip: pure, imports only dom.js.
+            'js/session/progress.js',
         }
 
     def test_every_relative_import_resolves_to_a_mapped_module(self, repo_app):
