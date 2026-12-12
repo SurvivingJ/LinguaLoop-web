@@ -14,7 +14,7 @@ def _q(answer, wrong):
 
 def test_choice_length_ignores_spaces_and_punctuation():
     assert choice_length('三本目。') == 3
-    assert choice_length(' a big, red dog. ') == 9
+    assert choice_length(' a big, red dog. ') == 10  # a + big + red + dog
 
 
 def test_clearly_longest_answer_is_rejected():
