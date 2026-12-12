@@ -37,7 +37,10 @@ reverse-reading generator must still work off homophones alone.
 
 from __future__ import annotations
 
+import gzip
+import json
 import logging
+import os
 import random
 import re
 import threading
@@ -321,8 +324,11 @@ _lock = threading.Lock()
 
 def reset_cache() -> None:
     """Drop every cached language. For tests and post-backfill drains."""
+    global _components
     with _lock:
         _cache.clear()
+    with _components_lock:
+        _components = None
 
 
 def get_lexicon(db, language_id: int) -> Lexicon:
@@ -407,32 +413,82 @@ def _load_entries(db, language_id: int) -> list[LexEntry]:
     return entries
 
 
+# Character -> component set. dim_character_components is the same for every
+# language, so it is read once per process (with gunicorn --preload, once per
+# master) and shared by every language's Lexicon.
+COMPONENTS_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+    'data', 'lexicon', 'character_components.json.gz',
+)
+_components: dict[str, set[str]] | None = None
+_components_lock = threading.Lock()
+
+
 def _load_components(db) -> dict[str, set[str]]:
-    """Character → component set, from ``dim_character_components``.
+    """Character → component set (process-wide, loaded once).
+
+    Source, in order: the file ``scripts/build_character_components_file.py``
+    writes at deploy time (``COMPONENTS_FILE``, or ``CHARACTER_COMPONENTS_FILE``
+    if set), else ``dim_character_components`` read in primary-key order with
+    keyset paging, so each page is an index range scan rather than the full
+    scan and sort that LIMIT/OFFSET ordered by ``character`` cost.
 
     An absent or empty table is a normal state before the TASK-529 import has
-    been run, so a failure here is logged at debug and swallowed.
+    been run, so a failure is logged at debug and gives ``{}`` (not cached, so
+    a later load can still succeed).
     """
-    mapping: dict[str, set[str]] = {}
-    offset = 0
+    global _components
+    with _components_lock:
+        if _components is not None:
+            return _components
+        mapping = _read_components_file(os.environ.get('CHARACTER_COMPONENTS_FILE') or COMPONENTS_FILE)
+        if mapping is None:
+            mapping = _read_components_table(db)
+        if mapping:
+            _components = mapping
+        return mapping
+
+
+def _read_components_file(path: str) -> dict[str, set[str]] | None:
+    """``{char: [components]}`` gzipped JSON → mapping; None when absent or unreadable."""
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            raw = json.load(f)
+        mapping = {c: set(parts or ()) for c, parts in raw.items() if c}
+    except Exception as exc:
+        logger.warning('character components file %s unreadable, using the table: %s', path, exc)
+        return None
+    logger.info('character components: %d from %s', len(mapping), path)
+    return mapping
+
+
+def iter_component_rows(db):
+    """Every ``(character, components)`` row, in ``character`` order (keyset paging)."""
+    last = None
     while True:
-        try:
-            resp = (
-                db.table('dim_character_components')
-                .select('character, components')
-                .order('character')
-                .range(offset, offset + _PAGE - 1)
-                .execute()
-            )
-        except Exception as exc:
-            logger.debug('dim_character_components unavailable: %s', exc)
-            return mapping
-        rows = resp.data or []
+        query = db.table('dim_character_components').select('character, components')
+        if last is not None:
+            query = query.gt('character', last)
+        rows = query.order('character').limit(_PAGE).execute().data or []
         for row in rows:
+            yield row
+        if len(rows) < _PAGE:
+            return
+        last = rows[-1]['character']
+
+
+def _read_components_table(db) -> dict[str, set[str]]:
+    mapping: dict[str, set[str]] = {}
+    if db is None:
+        return mapping
+    try:
+        for row in iter_component_rows(db):
             char = row.get('character')
             if char:
                 mapping[char] = set(row.get('components') or ())
-        if len(rows) < _PAGE:
-            break
-        offset += _PAGE
+    except Exception as exc:
+        logger.debug('dim_character_components unavailable: %s', exc)
+        return {}
     return mapping
