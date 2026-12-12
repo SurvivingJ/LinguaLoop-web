@@ -1079,6 +1079,165 @@
   flex: none;
 }
 
+/* plain-language rebuild 2026-12-12: one section per study language, expandable types */
+.dtp-page .dtp-lang {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dtp-page .dtp-lang-name {
+  margin: 8px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.dtp-page .dtp-type {
+  border-radius: 14px;
+}
+
+.dtp-page .dtp-type > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.dtp-page .dtp-type > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dtp-page .dtp-type[open] > summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dtp-page .dtp-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dtp-page .dtp-what {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.dtp-page .dtp-meta {
+  color: var(--ink-2);
+}
+
+.dtp-page .dtp-detail {
+  padding: 4px 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+.dtp-page .dtp-detail-note {
+  margin: 8px 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.dtp-page .dtp-tip {
+  margin: 10px 0 4px;
+  font-size: 0.9375rem;
+}
+
+.dtp-page .dtp-h {
+  margin: 14px 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.dtp-page .dtp-mistakes,
+.dtp-page .dtp-words,
+.dtp-page .dtp-examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dtp-page .dtp-mistakes > li {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dtp-page .dtp-mistakes > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dtp-page .dtp-pair {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+
+.dtp-page .dtp-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.dtp-page .dtp-better .dtp-tag {
+  color: var(--good);
+}
+
+.dtp-page .dtp-sent {
+  display: block;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.dtp-page .dtp-sent del,
+.dtp-page .dtp-words del {
+  text-decoration: line-through 2px var(--glow);
+  background: var(--glow-wash);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.dtp-page .dtp-sent b,
+.dtp-page .dtp-words b {
+  background: var(--good-wash);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.dtp-page .dtp-gap {
+  color: var(--glow);
+  font-weight: 700;
+}
+
+.dtp-page .dtp-why,
+.dtp-page .dtp-gloss,
+.dtp-page .dtp-not {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.dtp-page .dtp-times {
+  font-weight: 700;
+}
+
+.dtp-page .dtp-once > summary {
+  cursor: pointer;
+  padding: 6px 2px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
 /* ================================================================
    Flashcards — standalone page (templates/flashcards.html)
    Overrides the older ".flashcards-page" block in styles.css.

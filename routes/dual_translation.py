@@ -52,6 +52,7 @@ from services.dual_translation import cards as dt_cards
 from services.dual_translation import primed_token
 from services.dual_translation import output_sanitizer
 from services.dual_translation import provider_errors
+from services.dual_translation import profile_view
 from services.concurrency import run_parallel
 from services.dual_translation.grader_cascade import grade_submission, get_active_rubric
 from services.dual_translation.repair import budget as repair_budget
@@ -933,6 +934,34 @@ def get_profile() -> ApiResponse:
     except Exception as e:
         logger.error("Error fetching error profile for %s: %s", g.current_user_id, e)
         return server_error("Failed to fetch error profile")
+
+
+@dual_translation_bp.route('/profile/<l2>/<subtype>', methods=['GET'])
+@supabase_jwt_required
+def get_profile_detail(l2: str, subtype: str) -> ApiResponse:
+    """One mistake type of the error profile, opened: its plain-language meaning,
+    the learner's own recent mistakes of that type with corrections, the words to
+    learn (word-level types), written correct examples, and sentences from tests
+    the learner has taken that use the corrected words. Reads only."""
+    if l2 not in profile_view.L2_CODES:
+        return bad_request("Unknown study language")
+    if subtype not in profile_view.explainers():
+        return bad_request("Unknown mistake type")
+    try:
+        db = current_app.supabase_service
+        if not db:
+            return server_error("Database service not configured")
+        l2_id = DimensionService.get_language_id(l2)
+        if not l2_id:
+            return bad_request("Unknown study language")
+        l1_id = _resolve_l1_language_id(db, g.current_user_id)
+        data = profile_view.detail(
+            db, user_id=g.current_user_id, subtype=subtype, l2_code=l2, l2_language_id=l2_id,
+            l1_code=DimensionService.get_language_code(l1_id), l1_language_id=l1_id)
+        return api_success(data)
+    except Exception as e:
+        logger.error("Error fetching error-profile detail %s/%s for %s: %s", l2, subtype, g.current_user_id, e)
+        return server_error("Failed to fetch this part of your error profile")
 
 
 # ============================================================================
@@ -2369,18 +2398,25 @@ def _fetch_profile_entries(db, user_id: str) -> list:
         .order('severity_rank', desc=True)
         .execute()
     )
-    return [
-        {
+    out = []
+    for row in (resp.data or []):
+        l1 = DimensionService.get_language_code(row['l1_language_id'])
+        plain = profile_view.explainer(row['subtype'], l1)
+        out.append({
             'subtype': row['subtype'],
-            'l1_language': DimensionService.get_language_code(row['l1_language_id']),
+            'l1_language': l1,
             'l2_language': DimensionService.get_language_code(row['l2_language_id']),
             'count': row['count'],
             'severity_rank': row['severity_rank'],
             'remediation_status': row['remediation_status'],
             'trend': row.get('trend'),
-        }
-        for row in (resp.data or [])
-    ]
+            # plain-language name and meaning, in the learner's language (profile_view)
+            'title': plain['title'],
+            'what': plain['what'],
+            'text_lang': plain['lang'],
+            'word_level': row['subtype'] in profile_view.WORD_LEVEL,
+        })
+    return out
 
 
 # ============================================================================

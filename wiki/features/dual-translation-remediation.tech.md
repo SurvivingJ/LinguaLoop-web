@@ -3,7 +3,7 @@ title: Dual Translation — Technical Specification (Feature 2: Error Synthesis 
 type: feature-tech
 status: in-progress
 prose_page: ./dual-translation.md
-last_updated: 2026-11-23
+last_updated: 2026-12-12
 open_questions:
   - "OPEN: there is no separate prose page for Feature 2 (error synthesis and card remediation); [[features/dual-translation]] covers both features, so prose_page keeps pointing there. A checker expects features/dual-translation-remediation.md; create it, or accept the shared prose page?"
   - "OPEN (owner): two remediation systems run side by side (this FSRS dt_card system: 4 cards, 0 reviews; guided repair: 22 sessions). Proposed in [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]]."
@@ -137,8 +137,26 @@ vocab/math labs and must be validated on our own remediation data.
 
 ### `GET /api/dual-translation/profile`
 - **Purpose:** the learner's error-profile dashboard (ranked by frequency×severity, with trend).
-- **Returns:** `[{subtype, count, severity_rank, trend, remediation_status}]`.
-- **Note:** gamify the *shrinking profile*, never the score (Black & Wiliam reward-chasing warning).
+- **Returns:** `{entries: [{subtype, l1_language, l2_language, count, severity_rank, trend, remediation_status, title, what, text_lang, word_level}]}`. `title` / `what` are the plain name and one-line meaning in the learner's language (en, zh or ja; es and any other language falls back to English; an unknown subtype gets its humanized slug and `what: null`). `text_lang` is the language they are written in. `word_level` marks the word-level types (word_choice, collocation, kanji_choice, measure_word, counter, lexical_form, phrasal_verb).
+- **Note:** gamify the *shrinking profile*, never the score (Black & Wiliam reward-chasing warning). The page never shows `severity_rank` or a percentage.
+
+### `GET /api/dual-translation/profile/<l2>/<subtype>` (added 2026-12-12)
+- **Purpose:** what one mistake type means, with the learner's own mistakes and correct examples. Loaded when the learner opens a card on the profile page.
+- **Arguments:** `l2` must be en/zh/ja and `subtype` a known slug, otherwise 400. The L1 is resolved as for the other DT routes.
+- **Returns:** `{subtype, l2, title, what, tip, lang, word_level, mistakes, words, examples, from_your_tests}`.
+  - `mistakes` (at most 3, newest first, `is_mistake` slips dropped, repeats merged on learner/corrected form with `times`): `{learner_sentence, learner_marks, corrected_sentence, corrected_marks, learner_form, corrected_form, missing, explanation, times}`. The corrected sentence is the learner's sentence with the correction spliced in, or the reference sentence when the correction covers the whole sentence. `missing` means an omission, so there is nothing of the learner's to strike. Marks are code-point offsets.
+  - `words` (word-level types only, at most 12): `{wrote, use, times}`.
+  - `examples`: hand-written correct sentences for that type in that study language, `{text, marks, not, gloss, gloss_lang}`.
+  - `from_your_tests` (word-level types only): up to 3 sentences from tests the learner has taken that contain a corrected word (at most 5 words searched, `ilike`, with words holding PostgREST-unsafe characters skipped), with the active L1 reference as gloss.
+- **Reads:** `dt_submission`, `dt_error_instance`, `dt_passage`, `test_attempts`, `test_sentences`, `test_sentence_references`. No writes, no schema change.
+- **Code:** `services/dual_translation/profile_view.py`. Content: `services/dual_translation/profile_content/explainers.json` (40 types × en/zh/ja `{title, what, tip}`), `examples_{en,zh,ja}.json` (two correct examples per type in that language's taxonomy, glossed in the other two languages).
+- **Not reviewed:** the zh and ja explanations and all the written examples were written by Claude and have not been checked by a native speaker.
+- **word_choice is not split.** Owner (2026-12-12): finer categories can't be graded reliably without asking the learner, so word_choice shows a word list instead. A possible follow-up is to ask the learner "did you know this word?".
+
+### Error profile page (`/dual-translation/profile`, rebuilt 2026-12-12)
+- Owner: the page was "too broad and not plain English enough"; it should show the error type, the learner's own sentences with corrections, and other correct examples.
+- `static/js/dual_translation_profile.js`: one section per study language (heading only when there is more than one). Each type is a `<details class="dtp-type">` card with plain name, meaning, "N times recently", a trend in words and a plain status. Types seen once fold into "Seen once (n)"; sorted types are listed last with their language. Opening a card fetches the detail once, with a retry button on failure, and shows: tip, "Your mistakes" (struck / bold), "Words to learn", "Correct examples", "From tests you've done".
+- Tests: `tests/test_dt_profile_view.py`, `tests/test_dual_translation_routes.py`, `tests/unit/dual-translation-profile.test.js`.
 
 ### `POST /api/dual-translation/cards/<id>/review` (`GET /cards/due` removed 2026-11-23, TASK-1221)
 - Due cards reach the client through `GET /next` and the practice engine (subtypes are interleaved there); the separate `GET /cards/due` route had no caller and was removed.
