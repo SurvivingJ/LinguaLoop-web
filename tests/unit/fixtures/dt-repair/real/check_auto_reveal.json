@@ -8,10 +8,24 @@
     ]
    ],
    "answer_sentence": "It's a great way to learn by doing.",
+   "corrected_marks": [
+    [
+     7,
+     12
+    ]
+   ],
+   "corrected_sentence": "It's a great way to learn by doing.",
    "explanation": "“sick” 是俚语，这里应该用 “great”。",
    "explanation_lang": "zh",
    "heading": "compare",
    "l2": "en",
+   "last_marks": [
+    [
+     7,
+     10
+    ]
+   ],
+   "last_sentence": "It's a c3l way to learn by doing.",
    "learner_marks": [
     [
      7,
@@ -19,6 +33,103 @@
     ]
    ],
    "learner_sentence": "It's a sick way to learn by doing."
+  },
+  "attempts": {
+   "attempts": [
+    {
+     "kinds": [
+      {
+       "lang": "zh",
+       "slug": "register",
+       "text": "语体不符"
+      }
+     ],
+     "marks": [
+      [
+       7,
+       11
+      ]
+     ],
+     "result": "original",
+     "text": "It's a sick way to learn by doing."
+    },
+    {
+     "kinds": [
+      {
+       "lang": "zh",
+       "slug": "register",
+       "text": "语体不符"
+      }
+     ],
+     "marks": [
+      [
+       7,
+       11
+      ]
+     ],
+     "result": "still_flagged",
+     "text": "It's a c0l way to learn by doing."
+    },
+    {
+     "kinds": [
+      {
+       "lang": "zh",
+       "slug": "register",
+       "text": "语体不符"
+      }
+     ],
+     "marks": [
+      [
+       7,
+       11
+      ]
+     ],
+     "result": "still_flagged",
+     "text": "It's a c1l way to learn by doing."
+    },
+    {
+     "kinds": [
+      {
+       "lang": "zh",
+       "slug": "register",
+       "text": "语体不符"
+      }
+     ],
+     "marks": [
+      [
+       7,
+       11
+      ]
+     ],
+     "result": "still_flagged",
+     "text": "It's a c2l way to learn by doing."
+    },
+    {
+     "kinds": [
+      {
+       "lang": "zh",
+       "slug": "register",
+       "text": "语体不符"
+      }
+     ],
+     "marks": [
+      [
+       7,
+       11
+      ]
+     ],
+     "result": "still_flagged",
+     "text": "It's a c3l way to learn by doing."
+    }
+   ],
+   "common": [
+    {
+     "count": 5,
+     "lang": "zh",
+     "slug": "register",
+     "text": "语体不符"
+    }
+   ]
   },
   "auto_reveal": true,
   "back_later": null,
@@ -121,6 +232,7 @@
   },
   "hints_used": 3,
   "item_id": 7002,
+  "kind": null,
   "outcome": "answer_shown",
   "reason": "target_present",
   "result": "still_flagged",

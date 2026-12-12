@@ -274,6 +274,36 @@ describe('fix view', () => {
     expect($('#dtr-ta').value).toBe('You can make many things without it.');
   });
 
+  it('from the second failed check the issue is marked and named without a hint', async () => {
+    type("It's a sick way to learn by doing. once");
+    await click('#dtr-check');
+    expect($('#dtr-mirror mark')).toBeNull();
+    expect($('#dtr-slot').textContent).not.toContain('marked part');
+    type("It's a sick way to learn by doing. twice");
+    await click('#dtr-check');
+    expect(view()).toBe('fix');
+    expect($('#dtr-mirror mark').textContent).toBe('sick');
+    expect($('#dtr-slot').textContent).toContain('Look at the marked part');
+    expect($('#dtr-slot b').textContent).toBe('Register — how formal it sounds');
+    expect(document.body.textContent).not.toContain('great way');
+  });
+
+  it('fixed after a wrong try: the attempts review, then Next', async () => {
+    type("It's a sick way to learn by doing. once");
+    await click('#dtr-check');
+    type("It's a great way to learn by doing.");
+    await click('#dtr-check');
+    expect(view()).toBe('review');
+    expect($('#dtr-h').textContent).toBe('Fixed');
+    expect($('.dtr-review .dtr-sub').textContent).toBe('On your own');
+    const rows = document.querySelectorAll('.dtr-att');
+    expect(rows.length).toBe(3);
+    expect(rows[2].classList.contains('dtr-att-ok')).toBe(true);
+    expect(rows[2].querySelector('del')).toBeNull();
+    await click('#dtr-next');
+    expect(view()).toBe('fix');
+  });
+
   it('still flagged: message, underline updated, no answer in the DOM', async () => {
     await click('#dtr-hint');
     type("It's a sick way to learn by doing. really");
@@ -376,25 +406,69 @@ describe('hint ladder', () => {
 });
 
 describe('answer view', () => {
-  it('shows You wrote (the ORIGINAL sentence, struck) above Answer (marked), then the explanation', async () => {
+  it('after checks: your LAST try (struck), the same try corrected, then the model answer', async () => {
     openPass('en_errors');
     await click('#dtr-go');
-    type("It's a cool way to learn by doing.");
     for (let i = 0; i < 4; i++) {
       type(`It's a sick way to learn by doing.${'y'.repeat(i + 1)}`);
       await click('#dtr-check');
     }
     expect(view()).toBe('reveal');
     const mine = $('#dtr-cmp-mine');
+    const fixd = $('#dtr-cmp-fixd');
     const ans = $('#dtr-cmp-ans');
-    expect(mine.compareDocumentPosition(ans) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(mine.querySelector('.dtr-tag').textContent).toBe('You wrote');
-    expect(ans.querySelector('.dtr-tag').textContent).toBe('Answer');
-    expect(mine.querySelector('.dtr-sent').textContent).toBe("It's a sick way to learn by doing.");
+    expect(mine.compareDocumentPosition(fixd) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(fixd.compareDocumentPosition(ans) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(mine.querySelector('.dtr-tag').textContent).toBe('Your last try');
+    expect(mine.querySelector('.dtr-sent').textContent).toBe(
+      "It's a sick way to learn by doing.yyyy"
+    );
     expect(mine.querySelector('del').textContent).toBe('sick');
+    expect(fixd.querySelector('.dtr-tag').textContent).toBe('Corrected');
+    expect(fixd.querySelector('.dtr-sent').textContent).toBe(
+      "It's a great way to learn by doing.yyyy"
+    );
+    expect(fixd.querySelector('b').textContent).toBe('great');
+    expect(ans.querySelector('.dtr-tag').textContent).toBe('Model answer');
     expect(ans.querySelector('b').textContent).toBe('great');
     expect(mine.querySelector('.dtr-sent').lang).toBe('en');
     expect($('.dtr-why').textContent).toContain('slang');
+  });
+
+  it('without a check: You wrote (the original, struck) above Answer', async () => {
+    openPass('en_errors');
+    await click('#dtr-go');
+    await click('#dtr-hint');
+    await click('#dtr-hint');
+    await click('#dtr-hint');
+    await click('#dtr-hint');
+    expect(view()).toBe('reveal');
+    expect($('#dtr-cmp-mine .dtr-tag').textContent).toBe('You wrote');
+    expect($('#dtr-cmp-mine .dtr-sent').textContent).toBe("It's a sick way to learn by doing.");
+    expect($('#dtr-cmp-fixd')).toBeNull();
+    expect($('#dtr-cmp-ans .dtr-tag').textContent).toBe('Answer');
+    expect($('#dtr-review')).toBeNull();
+  });
+
+  it('"See your attempts" lists every try and goes back to the answer', async () => {
+    openPass('en_errors');
+    await click('#dtr-go');
+    for (let i = 0; i < 4; i++) {
+      type(`It's a sick way to learn by doing.${'z'.repeat(i + 1)}`);
+      await click('#dtr-check');
+    }
+    await click('#dtr-review');
+    expect(view()).toBe('review');
+    expect($('#dtr-h').textContent).toBe('Your attempts');
+    const rows = document.querySelectorAll('.dtr-att');
+    expect(rows.length).toBe(5);
+    expect(rows[0].querySelector('.dtr-tag').textContent).toContain('Original');
+    expect(rows[4].querySelector('.dtr-tag').textContent).toContain('Try 4');
+    expect(rows[4].querySelector('del').textContent).toBe('sick');
+    expect($('.dtr-common').textContent).toContain('×5');
+    await click('#dtr-back');
+    expect(view()).toBe('reveal');
+    expect($('#dtr-cmp-mine .dtr-tag').textContent).toBe('Your last try');
   });
 
   it('renders both sentences unmarked when the mark lists are empty', async () => {

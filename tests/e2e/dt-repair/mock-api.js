@@ -331,6 +331,7 @@
         outcome: null,
         answer: null,
         ids: {},
+        tries: [], // every checked text and its result, for the attempts review
         last: x.text,
       };
       if (surface === 'daily_practice' && step.hint_rungs.includes(1)) {
@@ -368,6 +369,11 @@
         const s = cp(text.slice(0, k));
         return [[s, s + cp(frag)]];
       };
+      // the latest checked attempt and the same attempt with the flagged part corrected
+      const tried = heading !== 'no_issue' && st.tries.length ? st.last : null;
+      const lastMarks = tried ? marks(tried, x.bad, 'l') : [];
+      const fix = (x.good || '').trim();
+      const corrected = tried && lastMarks.length && fix ? tried.replace(x.bad, fix) : null;
       return {
         heading: heading || 'compare',
         learner_sentence: x.text,
@@ -377,7 +383,31 @@
         explanation: x.why,
         explanation_lang: x.kindLang || (st.step.step_kind === 'unsure' ? 'en' : 'en'),
         l2: isDaily ? daily.l2 : sc.l2,
+        last_sentence: tried,
+        last_marks: lastMarks,
+        corrected_sentence: corrected,
+        corrected_marks: corrected ? marks(corrected, fix, 'a') : [],
       };
+    }
+
+    // The attempts review (tech §4.8): the original, then every checked try; null before a check.
+    function attemptsFor(st) {
+      if (!st.tries.length) return null;
+      const x = st.x;
+      const kind = { slug: 'kind', text: x.kind || 'Mistake', lang: x.kindLang || 'en' };
+      const row = (text, result) => {
+        const flagged = result === 'original' || result === 'still_flagged';
+        const w = flagged ? whereFor(x, text) : null;
+        return {
+          text,
+          result,
+          marks: w ? [[w.start, w.end]] : [],
+          kinds: flagged ? [kind] : [],
+        };
+      };
+      const attempts = [row(x.text, 'original')].concat(st.tries.map((t) => row(t.text, t.result)));
+      const n = attempts.filter((a) => a.kinds.length).length;
+      return { attempts, common: n >= 2 ? [Object.assign({ count: n }, kind)] : [] };
     }
 
     // ---- the lock-in drill (tech §18): a stand-in for services/.../repair/drill.py. Deterministic,
@@ -517,11 +547,13 @@
           check_cap: opt.checkCap,
           hints_used: 0,
           where: null,
+          kind: null,
           closed: false,
           outcome: null,
           auto_reveal: false,
           answer: null,
           back_later: null,
+          attempts: null,
         });
       }
       return null;
@@ -632,16 +664,27 @@
                 (isDaily && st.step.hint_rungs.includes(1) ? 1 : 0)
             ),
             where: null,
+            kind: null,
             closed: false,
             outcome: null,
             auto_reveal: false,
             answer: null,
+            attempts: null,
           };
           let res;
           if (text === norm(st.last))
             res = Object.assign(base, { result: 'unchanged', checks_used: st.checksUsed });
           else {
             const fixedRe = text.includes(st.x.ok) && (st.x.bad === '' || !text.includes(st.x.bad));
+            const altRe = !fixedRe && st.x.bad && !text.includes(st.x.bad) && !st.x.point;
+            st.tries.push({
+              text,
+              result: fixedRe
+                ? 'fixed'
+                : altRe || st.step.step_kind === 'unsure'
+                  ? 'no_issue_found'
+                  : 'still_flagged',
+            });
             if (fixedRe) {
               st.closed = true;
               st.outcome = 'self_repaired';
@@ -689,18 +732,22 @@
                 });
                 mock.lastDrill = res.drill = drillFor(st); // only an automatic reveal carries it
               } else {
+                // from the second failed check on, the issue is shown without a hint
+                const free = st.checksUsed >= 2;
                 res = Object.assign(base, {
                   result: 'still_flagged',
                   reason: 'target_present',
                   checks_used: st.checksUsed,
                   where:
-                    st.hintLevel >= 1 || st.step.step_kind === 'unsure'
+                    free || st.hintLevel >= 1 || st.step.step_kind === 'unsure'
                       ? whereFor(st.x, text)
                       : null,
+                  kind: free ? { text: st.x.kind || 'Mistake', lang: st.x.kindLang || 'en' } : null,
                 });
               }
             }
           }
+          if (res.closed) res.attempts = attemptsFor(st);
           res.back_later = backLater(st);
           if (body.client_check_id) st.ids[body.client_check_id] = res;
           return ok(res);
@@ -714,6 +761,7 @@
             outcome: st.outcome,
             answer: answerFor(st, st.outcome === 'repaired_alternative' ? 'no_issue' : 'compare'),
             back_later: backLater(st),
+            attempts: attemptsFor(st),
           };
           // the real server always sends the key on a reveal: the object, or null
           mock.lastDrill = out.drill = drillFor(st);
@@ -729,6 +777,7 @@
               outcome: 'unsure_dismissed',
               answer: null,
               back_later: backLater(st),
+              attempts: attemptsFor(st),
             });
           }
           st.outcome = 'disputed';
@@ -738,6 +787,7 @@
             outcome: 'disputed',
             answer: answerFor(st, 'disputed'),
             back_later: backLater(st),
+            attempts: attemptsFor(st),
           });
         }
         if (action === 'skip') {
