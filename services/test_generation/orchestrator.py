@@ -1048,7 +1048,8 @@ class TestGenerationOrchestrator:
                 choices=q['choices'],
                 answer=q['answer'],
                 question_type_id=type_id,
-                distractor_types=q.get('distractor_types')
+                distractor_types=q.get('distractor_types'),
+                answer_explanation=q.get('explanation')
             ))
         self.db.insert_questions(db_questions)
 
