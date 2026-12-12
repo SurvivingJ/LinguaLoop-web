@@ -756,7 +756,18 @@ class TestFetchProfileEntries:
             'severity_rank': 8.0,
             'remediation_status': 'queued',
             'trend': {'window_days': 30, 'current_count': 5, 'previous_count': 8, 'delta_pct': -37.5},
+            # an unknown (retired) type keeps its bare name; a known one gets its plain name
+            'title': 'Article omission', 'what': None, 'text_lang': 'en', 'word_level': False,
         }]
+
+    def test_plain_name_in_the_learners_language(self, monkeypatch):
+        db = _FakeDB({'dt_error_profile_entry': [{
+            'l1_language_id': 1, 'l2_language_id': 3, 'subtype': 'wa_ga', 'count': 2,
+            'severity_rank': 2.0, 'trend': None, 'remediation_status': 'watching'}]})
+        monkeypatch.setattr(DimensionService, 'get_language_code',
+                            classmethod(lambda cls, lid: {1: 'zh', 3: 'ja'}[lid]))
+        row = dt_routes._fetch_profile_entries(db, 'u1')[0]
+        assert row['title'] == 'は 还是 が' and row['text_lang'] == 'zh' and row['what']
 
     def test_empty_when_no_rows(self):
         db = _FakeDB({'dt_error_profile_entry': []})

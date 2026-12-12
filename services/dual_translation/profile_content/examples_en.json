@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "l2": "en",
+  "note": "Correct example sentences per mistake type for learners of English. `mark` is the part (or list of parts) that shows the pattern (each must occur in `text`); `not` is a common wrong version, optional. Glosses in zh and ja.",
+  "subtypes": {
+    "omission": [
+      {"text": "I met a friend at the new café near the station.", "mark": "near the station", "not": "I met a friend at the new café.", "gloss": {"zh": "我在车站附近新开的咖啡馆见了朋友。", "ja": "駅の近くの新しいカフェで友達に会いました。"}},
+      {"text": "She walks her dog for thirty minutes every morning.", "mark": "for thirty minutes", "not": "She walks her dog every morning.", "gloss": {"zh": "她每天早上遛狗三十分钟。", "ja": "彼女は毎朝三十分犬の散歩をします。"}}
+    ],
+    "addition": [
+      {"text": "I read a book at home on Saturday.", "mark": "read a book", "not": "I happily read a lot of my favourite books at home on Saturday.", "gloss": {"zh": "星期六我在家看了一本书。", "ja": "土曜日に家で本を読みました。"}},
+      {"text": "The shop is open on Sundays too.", "mark": "open on Sundays too", "not": "The shop is open until late on Sundays too.", "gloss": {"zh": "这家店星期天也开门。", "ja": "その店は日曜日も開いています。"}}
+    ],
+    "word_choice": [
+      {"text": "Could you tell me the way to the station?", "mark": "tell me", "not": "Could you teach me the way to the station?", "gloss": {"zh": "你能告诉我去车站怎么走吗？", "ja": "駅への行き方を教えていただけますか。"}},
+      {"text": "This problem is very serious.", "mark": "serious", "not": "This problem is very heavy.", "gloss": {"zh": "这个问题很严重。", "ja": "この問題はとても深刻です。"}}
+    ],
+    "collocation": [
+      {"text": "He finally made a decision.", "mark": "made a decision", "not": "He finally did a decision.", "gloss": {"zh": "他终于做出了决定。", "ja": "彼はついに決断しました。"}},
+      {"text": "It was raining heavily all night.", "mark": "raining heavily", "not": "It was raining strongly all night.", "gloss": {"zh": "整晚都在下大雨。", "ja": "一晩中雨が激しく降っていました。"}}
+    ],
+    "word_order": [
+      {"text": "I studied English at the library yesterday.", "mark": "at the library yesterday", "not": "I studied at the library yesterday English.", "gloss": {"zh": "我昨天在图书馆学了英语。", "ja": "昨日、図書館で英語を勉強しました。"}},
+      {"text": "She often drinks green tea.", "mark": "often drinks", "not": "She drinks often green tea.", "gloss": {"zh": "她经常喝绿茶。", "ja": "彼女はよく緑茶を飲みます。"}}
+    ],
+    "register": [
+      {"text": "Dear Ms Chen, I would be grateful if you could send me the report.", "mark": "I would be grateful if you could", "not": "Dear Ms Chen, send me the report, OK?", "gloss": {"zh": "陈女士您好，如果您能把报告发给我，我将不胜感激。", "ja": "陳様、報告書をお送りいただけますと幸いです。"}},
+      {"text": "Hey, want to grab lunch?", "mark": "want to grab lunch", "not": "Hey, would you be so kind as to accompany me to luncheon?", "gloss": {"zh": "嘿，一起去吃午饭吗？", "ja": "ねえ、お昼食べに行かない？"}}
+    ],
+    "orthography": [
+      {"text": "I received your message yesterday.", "mark": "received", "not": "I recieved your message yesterday.", "gloss": {"zh": "我昨天收到了你的消息。", "ja": "昨日あなたのメッセージを受け取りました。"}},
+      {"text": "Their house is over there.", "mark": "Their", "not": "There house is over there.", "gloss": {"zh": "他们的房子在那边。", "ja": "彼らの家はあそこです。"}}
+    ],
+    "cohesion_connective": [
+      {"text": "It was raining. Even so, the match went ahead.", "mark": "Even so", "not": "It was raining. So, the match went ahead.", "gloss": {"zh": "当时在下雨。尽管如此，比赛还是照常进行了。", "ja": "雨が降っていました。それでも試合は行われました。"}},
+      {"text": "First, wash the rice. Then, put it in the pot.", "mark": "Then", "not": "First, wash the rice. But, put it in the pot.", "gloss": {"zh": "先把米洗干净，然后放进锅里。", "ja": "まずお米を洗います。それから鍋に入れます。"}}
+    ],
+    "semantic_anomaly": [
+      {"text": "I was thirsty, so I drank some water.", "mark": "drank some water", "not": "I was thirsty, so I ate some water.", "gloss": {"zh": "我渴了，所以喝了点水。", "ja": "喉が渇いたので、水を飲みました。"}},
+      {"text": "He goes to work by train.", "mark": "by train", "not": "He goes to work by telephone.", "gloss": {"zh": "他坐火车上班。", "ja": "彼は電車で通勤しています。"}}
+    ],
+    "contradiction": [
+      {"text": "The meeting started at three and finished at five.", "mark": "started at three", "not": "The meeting started at five and finished at three.", "gloss": {"zh": "会议三点开始，五点结束。", "ja": "会議は三時に始まり、五時に終わりました。"}},
+      {"text": "My brother is two years older than me.", "mark": "older", "not": "My brother is two years younger than me.", "gloss": {"zh": "我哥哥比我大两岁。", "ja": "兄は私より二歳年上です。"}}
+    ],
+    "meaning_inversion": [
+      {"text": "You can make many things with it.", "mark": "with it", "not": "You can make many things without it.", "gloss": {"zh": "你可以用它做很多东西。", "ja": "それを使っていろいろなものが作れます。"}},
+      {"text": "I haven't finished my homework yet.", "mark": "haven't finished", "not": "I have already finished my homework.", "gloss": {"zh": "我还没做完作业。", "ja": "まだ宿題が終わっていません。"}}
+    ],
+    "article_determiner": [
+      {"text": "I saw a cat in the garden. The cat was black.", "mark": ["a cat", "The cat"], "not": "I saw cat in garden. Cat was black.", "gloss": {"zh": "我在花园里看到一只猫。那只猫是黑色的。", "ja": "庭で猫を見かけました。その猫は黒でした。"}},
+      {"text": "Water is important for life.", "mark": "Water", "not": "The water is important for the life.", "gloss": {"zh": "水对生命很重要。", "ja": "水は生命にとって大切です。"}}
+    ],
+    "preposition": [
+      {"text": "She is interested in music.", "mark": "interested in", "not": "She is interested about music.", "gloss": {"zh": "她对音乐感兴趣。", "ja": "彼女は音楽に興味があります。"}},
+      {"text": "I'll see you on Monday at six.", "mark": ["on Monday", "at six"], "not": "I'll see you in Monday on six.", "gloss": {"zh": "星期一六点见。", "ja": "月曜日の六時に会いましょう。"}}
+    ],
+    "verb_form_tense": [
+      {"text": "I have lived here since 2020.", "mark": "have lived", "not": "I live here since 2020.", "gloss": {"zh": "我从2020年起就住在这里。", "ja": "2020年からここに住んでいます。"}},
+      {"text": "Yesterday we went to the beach.", "mark": "went", "not": "Yesterday we go to the beach.", "gloss": {"zh": "昨天我们去了海边。", "ja": "昨日、海に行きました。"}}
+    ],
+    "complementation": [
+      {"text": "I enjoy cooking for my friends.", "mark": "enjoy cooking", "not": "I enjoy to cook for my friends.", "gloss": {"zh": "我喜欢给朋友做饭。", "ja": "友達のために料理をするのが好きです。"}},
+      {"text": "She wants to study abroad.", "mark": "wants to study", "not": "She wants studying abroad.", "gloss": {"zh": "她想出国留学。", "ja": "彼女は留学したいと思っています。"}}
+    ],
+    "agreement": [
+      {"text": "My brother lives in London.", "mark": "brother lives", "not": "My brother live in London.", "gloss": {"zh": "我哥哥住在伦敦。", "ja": "兄はロンドンに住んでいます。"}},
+      {"text": "The children are playing outside.", "mark": "children are", "not": "The children is playing outside.", "gloss": {"zh": "孩子们在外面玩。", "ja": "子どもたちは外で遊んでいます。"}}
+    ],
+    "pronoun": [
+      {"text": "My sister called me, and she sounded happy.", "mark": "she", "not": "My sister called me, and he sounded happy.", "gloss": {"zh": "我姐姐给我打了电话，她听起来很开心。", "ja": "姉から電話があって、うれしそうでした。"}},
+      {"text": "I bought a new phone, but I don't like it.", "mark": "it", "not": "I bought a new phone, but I don't like.", "gloss": {"zh": "我买了一部新手机，但是我不喜欢它。", "ja": "新しいスマホを買ったけれど、気に入っていません。"}}
+    ],
+    "plural_number": [
+      {"text": "I have two brothers.", "mark": "two brothers", "not": "I have two brother.", "gloss": {"zh": "我有两个兄弟。", "ja": "兄弟が二人います。"}},
+      {"text": "Many people like coffee.", "mark": "Many people", "not": "Many peoples likes coffee.", "gloss": {"zh": "很多人喜欢咖啡。", "ja": "コーヒーが好きな人はたくさんいます。"}}
+    ],
+    "phrasal_verb": [
+      {"text": "She looks after her grandmother.", "mark": "looks after", "not": "She looks her grandmother after.", "gloss": {"zh": "她照顾她的奶奶。", "ja": "彼女はおばあさんの世話をしています。"}},
+      {"text": "Don't give up!", "mark": "give up", "not": "Don't give!", "gloss": {"zh": "别放弃！", "ja": "あきらめないで！"}}
+    ],
+    "lexical_form": [
+      {"text": "She sang beautifully.", "mark": "beautifully", "not": "She sang beautiful.", "gloss": {"zh": "她唱得很好听。", "ja": "彼女は美しく歌いました。"}},
+      {"text": "Happiness is important.", "mark": "Happiness", "not": "Happy is important.", "gloss": {"zh": "幸福很重要。", "ja": "幸せは大切です。"}}
+    ]
+  }
+}

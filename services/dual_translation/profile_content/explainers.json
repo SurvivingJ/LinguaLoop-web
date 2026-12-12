@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "note": "Plain-language name, meaning and tip for each dual-translation mistake type, in the learner's own language (en / zh / ja). Shown on the error profile page. es is not written yet: an es learner sees English.",
+  "subtypes": {
+    "omission": {
+      "en": {"title": "Something left out", "what": "Part of the meaning didn't make it into your translation.", "tip": "Before you finish, read the original again and tick off each idea in your version."},
+      "zh": {"title": "漏译了内容", "what": "原文的一部分意思没有出现在你的译文里。", "tip": "写完后再读一遍原文，逐个确认每层意思都译出来了。"},
+      "ja": {"title": "訳し漏れ", "what": "原文の意味の一部が訳文に入っていません。", "tip": "書き終えたら原文をもう一度読み、内容を一つずつ確認しましょう。"}
+    },
+    "addition": {
+      "en": {"title": "Something added", "what": "Your translation says something the original doesn't.", "tip": "Check that every word you wrote has a match in the original."},
+      "zh": {"title": "多加了内容", "what": "你的译文里有原文没有的意思。", "tip": "检查你写的每个词在原文里是否都有对应。"},
+      "ja": {"title": "余計な内容", "what": "原文にない内容が訳文に入っています。", "tip": "書いた語が原文のどこに対応するか確かめましょう。"}
+    },
+    "word_choice": {
+      "en": {"title": "Wrong word", "what": "The word you used doesn't mean what the original means here, or isn't the word people would use.", "tip": "These are usually words to learn one by one: add them to your flashcards."},
+      "zh": {"title": "用错了词", "what": "你用的词在这里意思不对，或者不是人们通常会用的词。", "tip": "这类错误通常要一个词一个词地记，可以加入单词卡。"},
+      "ja": {"title": "語の選び間違い", "what": "使った語がこの場面の意味に合っていないか、普通は使わない語です。", "tip": "一語ずつ覚えるタイプのミスです。単語カードに追加しましょう。"}
+    },
+    "collocation": {
+      "en": {"title": "Words that don't go together", "what": "Each word is fine on its own, but native speakers pair them differently.", "tip": "Learn the pair as one chunk (\"make a decision\", not \"do a decision\")."},
+      "zh": {"title": "搭配不当", "what": "单个词没错，但母语者不会这样搭配。", "tip": "把固定搭配当作一个整体来记，例如“做决定”“提高水平”。"},
+      "ja": {"title": "語の組み合わせが不自然", "what": "一つ一つの語は正しくても、その組み合わせは普通使いません。", "tip": "「傘をさす」のように、組み合わせごと覚えましょう。"}
+    },
+    "word_order": {
+      "en": {"title": "Word order", "what": "The right words are there, but in an order that sounds wrong or changes the meaning.", "tip": "Notice where time, place and the verb go in the model sentences."},
+      "zh": {"title": "语序不对", "what": "词都对，但顺序不自然，或者改变了意思。", "tip": "注意参考句里时间、地点和动词的位置。"},
+      "ja": {"title": "語順", "what": "語は合っていますが、並び方が不自然か、意味が変わっています。", "tip": "見本の文で、時・場所・動詞の位置に注目しましょう。"}
+    },
+    "register": {
+      "en": {"title": "Too casual or too formal", "what": "The meaning is right, but the tone doesn't match the original.", "tip": "Ask who is speaking to whom, and keep the same level of politeness."},
+      "zh": {"title": "语气太随便或太正式", "what": "意思对，但语气和原文不一致。", "tip": "想一想是谁在对谁说话，保持同样的礼貌程度。"},
+      "ja": {"title": "くだけすぎ・かたすぎ", "what": "意味は合っていますが、文体が原文と合っていません。", "tip": "誰が誰に話しているかを考え、同じ丁寧さに合わせましょう。"}
+    },
+    "orthography": {
+      "en": {"title": "Spelling or writing", "what": "The word is right, but it's spelled or written incorrectly.", "tip": "Slow down on words you know you often misspell."},
+      "zh": {"title": "拼写或书写错误", "what": "词选对了，但写错了（错别字、拼写错误）。", "tip": "遇到自己常写错的词时放慢速度。"},
+      "ja": {"title": "表記の間違い", "what": "語は合っていますが、書き方（かな・漢字・つづり）が違います。", "tip": "よく間違える語は、書く前に一度確認しましょう。"}
+    },
+    "cohesion_connective": {
+      "en": {"title": "Linking ideas", "what": "The words that join sentences (but, so, then...) are missing or say the wrong thing.", "tip": "Check how each sentence connects to the one before it."},
+      "zh": {"title": "句子之间的衔接", "what": "连接句子的词（但是、所以、然后……）缺了或用错了。", "tip": "检查每句话和前一句是什么关系。"},
+      "ja": {"title": "文と文のつながり", "what": "文をつなぐ言葉（でも・だから・それから など）が抜けているか、合っていません。", "tip": "前の文との関係（逆接・理由・順序）を確かめましょう。"}
+    },
+    "semantic_anomaly": {
+      "en": {"title": "Doesn't make sense", "what": "The sentence is grammatical but its meaning doesn't work.", "tip": "Read your sentence on its own: would it make sense to someone who hasn't seen the original?"},
+      "zh": {"title": "意思说不通", "what": "句子语法上没问题，但意思讲不通。", "tip": "单独读一遍你的句子：没看过原文的人能看懂吗？"},
+      "ja": {"title": "意味が通らない", "what": "文法は正しくても、意味として成り立っていません。", "tip": "原文を知らない人が読んでも意味がわかるか、確かめましょう。"}
+    },
+    "contradiction": {
+      "en": {"title": "Contradicts the original", "what": "Your sentence says something that conflicts with the original.", "tip": "Compare the facts (who, what, how many, when) one by one."},
+      "zh": {"title": "与原文矛盾", "what": "你的句子说的内容和原文相冲突。", "tip": "逐项核对人物、事情、数量和时间。"},
+      "ja": {"title": "原文と食い違う", "what": "訳文の内容が原文と矛盾しています。", "tip": "誰が・何を・いくつ・いつ、を一つずつ比べましょう。"}
+    },
+    "meaning_inversion": {
+      "en": {"title": "Says the opposite", "what": "Your sentence means the opposite of the original, often from a missing or extra \"not\".", "tip": "Check every negative and every pair of opposites (with/without, can/can't)."},
+      "zh": {"title": "意思说反了", "what": "你的句子和原文意思相反，常常是多了或少了否定。", "tip": "检查每个否定词，以及“有/没有、能/不能”这样的反义对。"},
+      "ja": {"title": "意味が逆", "what": "訳文の意味が原文と逆です。否定の入れ忘れや入れすぎが多い原因です。", "tip": "否定形と、「ある/ない」「できる/できない」のような対を確認しましょう。"}
+    },
+    "article_determiner": {
+      "en": {"title": "a, an, the", "what": "A missing, extra or wrong \"a\", \"an\" or \"the\" (or this/that/some).", "tip": "Use \"the\" for something already known, \"a\" for something new; uncountable nouns often take none."},
+      "zh": {"title": "冠词 a / an / the", "what": "少了、多了或用错了 a、an、the（或 this、that、some）。", "tip": "已知的事物用 the，第一次提到的用 a；不可数名词常常不用冠词。"},
+      "ja": {"title": "冠詞 a / an / the", "what": "a・an・the（this・that・some など）が抜けている、余分、または間違っています。", "tip": "既に分かっているものには the、初めて出るものには a。数えられない名詞には付けないことが多いです。"}
+    },
+    "preposition": {
+      "en": {"title": "Small linking words (in, on, at, for...)", "what": "The wrong preposition, or one missing where English needs it.", "tip": "Learn prepositions with the word they go with: \"interested in\", \"good at\"."},
+      "zh": {"title": "介词（in、on、at、for……）", "what": "介词用错了，或在英语需要的地方漏掉了。", "tip": "把介词和前面的词一起记，比如 interested in、good at。"},
+      "ja": {"title": "前置詞（in・on・at・for など）", "what": "前置詞の選び間違い、または必要な前置詞の抜けです。", "tip": "interested in、good at のように、前の語とセットで覚えましょう。"}
+    },
+    "verb_form_tense": {
+      "en": {"title": "Verb tense or form", "what": "The verb is in the wrong tense or form (goes / went / has gone / going).", "tip": "Find the time words in the sentence (yesterday, since, now) and match the verb to them."},
+      "zh": {"title": "动词时态或形式", "what": "动词的时态或形式不对（goes / went / has gone / going）。", "tip": "找出句子里的时间词（yesterday、since、now），让动词和它们一致。"},
+      "ja": {"title": "動詞の時制・形", "what": "動詞の時制や形（goes / went / has gone / going）が合っていません。", "tip": "yesterday・since・now などの時の言葉に動詞を合わせましょう。"}
+    },
+    "complementation": {
+      "en": {"title": "What follows the verb", "what": "The verb is followed by the wrong pattern (to do / doing / that...).", "tip": "Some verbs take \"to\" (want to go), others \"-ing\" (enjoy going): learn them in pairs."},
+      "zh": {"title": "动词后面接什么", "what": "动词后面接的形式不对（to do / doing / that……）。", "tip": "有的动词接 to（want to go），有的接 -ing（enjoy going），要成对地记。"},
+      "ja": {"title": "動詞の後に続く形", "what": "動詞の後の形（to do / doing / that 節 など）が間違っています。", "tip": "want to go、enjoy going のように、動詞ごとに続く形を覚えましょう。"}
+    },
+    "agreement": {
+      "en": {"title": "Matching subject and verb", "what": "The verb doesn't match its subject (he go / they goes).", "tip": "With he, she, it or one thing, present-tense verbs take -s."},
+      "zh": {"title": "主谓不一致", "what": "动词和主语不一致（he go / they goes）。", "tip": "主语是 he、she、it 或单个事物时，一般现在时动词要加 -s。"},
+      "ja": {"title": "主語と動詞の一致", "what": "動詞の形が主語と合っていません（he go / they goes）。", "tip": "主語が he・she・it や一つのものなら、現在形の動詞に -s が付きます。"}
+    },
+    "pronoun": {
+      "en": {"title": "he, she, it, they...", "what": "The wrong pronoun, or one that is missing or unclear.", "tip": "Check who each pronoun points back to."},
+      "zh": {"title": "代词（he、she、it、they……）", "what": "代词用错了、漏了，或者指代不清。", "tip": "检查每个代词指的是谁。"},
+      "ja": {"title": "代名詞（he・she・it・they など）", "what": "代名詞が間違っている、抜けている、または何を指すか不明確です。", "tip": "それぞれの代名詞が誰・何を指すか確認しましょう。"}
+    },
+    "plural_number": {
+      "en": {"title": "One or many", "what": "Singular where English needs plural, or the other way round.", "tip": "If there's more than one, add -s, even when your own language doesn't mark it."},
+      "zh": {"title": "单数还是复数", "what": "该用复数时用了单数，或者相反。", "tip": "不止一个时要加 -s，即使中文里不用标出来。"},
+      "ja": {"title": "単数・複数", "what": "複数にすべきところが単数、またはその逆になっています。", "tip": "日本語では区別しなくても、二つ以上なら -s を付けましょう。"}
+    },
+    "phrasal_verb": {
+      "en": {"title": "Verb + little word (give up, look after)", "what": "A two-part verb is wrong, incomplete or split the wrong way.", "tip": "Learn the whole phrase as one word: \"look after\" means \"take care of\"."},
+      "zh": {"title": "短语动词（give up、look after）", "what": "短语动词用错了、不完整，或者拆分方式不对。", "tip": "把整个短语当一个词来记：look after 就是“照顾”。"},
+      "ja": {"title": "句動詞（give up・look after など）", "what": "句動詞の間違い、不完全、または語の位置が違います。", "tip": "look after =「世話をする」のように、まとまりで覚えましょう。"}
+    },
+    "lexical_form": {
+      "en": {"title": "Right word, wrong form", "what": "You chose the right word family but the wrong form (happy / happiness / happily).", "tip": "Check whether the slot needs a noun, a verb, an adjective or an adverb."},
+      "zh": {"title": "词对了，词形不对", "what": "词根选对了，但词形不对（happy / happiness / happily）。", "tip": "看清这里需要名词、动词、形容词还是副词。"},
+      "ja": {"title": "語は合っているが形が違う", "what": "語の仲間は合っていますが、品詞の形が違います（happy / happiness / happily）。", "tip": "その位置に名詞・動詞・形容詞・副詞のどれが必要か確認しましょう。"}
+    },
+    "measure_word": {
+      "en": {"title": "Measure words (个, 本, 张...)", "what": "The wrong measure word between a number (or 这/那) and a noun, or none where one is needed.", "tip": "Learn each noun together with its measure word: 一本书, 一张纸."},
+      "zh": {"title": "量词", "what": "数词（或“这、那”）和名词之间的量词用错了或漏了。", "tip": "名词和量词一起记：一本书、一张纸。"},
+      "ja": {"title": "量詞（个・本・张 など）", "what": "数（または 这・那）と名詞の間の量詞が間違っているか、抜けています。", "tip": "一本书・一张纸 のように、名詞と量詞をセットで覚えましょう。"}
+    },
+    "aspect_negation": {
+      "en": {"title": "了, 过, 着 and 不 / 没", "what": "The wrong marker for a finished, experienced or ongoing action, or 不 where 没 is needed (or the reverse).", "tip": "没 negates what happened (or 有); 不 negates habits, wishes and the future."},
+      "zh": {"title": "了、过、着 和 不 / 没", "what": "表示完成、经历、持续的助词用错了，或者该用“没”时用了“不”（或相反）。", "tip": "“没”否定已经发生的事和“有”；“不”否定习惯、意愿和将来。"},
+      "ja": {"title": "了・过・着 と 不／没", "what": "完了・経験・持続を表す語の誤り、または「没」と「不」の取り違えです。", "tip": "「没」は起きたこと（と「有」）を否定し、「不」は習慣・意志・未来を否定します。"}
+    },
+    "de_particle": {
+      "en": {"title": "的, 得, 地", "what": "The wrong one of 的 / 得 / 地, or one missing where it's needed.", "tip": "的 before a noun, 地 before a verb, 得 after a verb to say how well."},
+      "zh": {"title": "“的、得、地”", "what": "“的、得、地”用混了，或者该用的地方漏了。", "tip": "名词前用“的”，动词前用“地”，动词后说明程度用“得”。"},
+      "ja": {"title": "的・得・地", "what": "的・得・地 の取り違え、または必要な所での抜けです。", "tip": "名詞の前は「的」、動詞の前は「地」、動詞の後で程度を言うときは「得」。"}
+    },
+    "complement": {
+      "en": {"title": "Result and direction endings (完, 到, 上来...)", "what": "The ending after a verb that shows the result, direction or whether it's possible is wrong or missing.", "tip": "Ask whether the action succeeded or where it moved: 看完, 找到, 走进来."},
+      "zh": {"title": "补语（完、到、上来……）", "what": "动词后表示结果、趋向或可能的补语用错了或漏了。", "tip": "想一想动作有没有完成、往哪个方向：看完、找到、走进来。"},
+      "ja": {"title": "補語（完・到・上来 など）", "what": "動詞の後ろで結果・方向・可能を表す部分が間違っているか、抜けています。", "tip": "動作が完了したか、どちらへ動いたかを考えましょう：看完・找到・走进来。"}
+    },
+    "ba_bei": {
+      "en": {"title": "把 and 被 sentences", "what": "A 把 or 被 sentence is built wrongly, or one is used where it doesn't fit.", "tip": "With 把 and 被 the verb needs something after it (a result, a place): 把书放在桌上."},
+      "zh": {"title": "“把”字句和“被”字句", "what": "“把”字句或“被”字句结构不对，或者用在了不合适的地方。", "tip": "“把”“被”句里的动词后面要有其他成分（结果、地点）：把书放在桌上。"},
+      "ja": {"title": "「把」構文と「被」構文", "what": "把・被 の文の組み立てが間違っているか、合わない所で使っています。", "tip": "把・被 の文では、動詞の後に結果や場所などが必要です：把书放在桌上。"}
+    },
+    "separable_verb": {
+      "en": {"title": "Split verbs (见面, 帮忙...)", "what": "A verb that splits in two (见面, 睡觉) has an object or ending in the wrong place.", "tip": "Put the other person before the verb (跟他见面) or inside it (帮他的忙), not after it."},
+      "zh": {"title": "离合词（见面、帮忙……）", "what": "离合词（见面、睡觉）的宾语或其他成分放错了位置。", "tip": "对象放在前面（跟他见面）或中间（帮他的忙），不要放在后面。"},
+      "ja": {"title": "離合詞（见面・帮忙 など）", "what": "离合词（见面・睡觉 など）で、目的語などの位置が間違っています。", "tip": "相手は前（跟他见面）か間（帮他的忙）に置き、後ろには置きません。"}
+    },
+    "coverb": {
+      "en": {"title": "在, 给, 跟, 对... before the verb", "what": "The wrong word for \"at / to / with / towards\", or it's in the wrong place.", "tip": "In Chinese these phrases come before the verb: 在家吃饭, 给他打电话."},
+      "zh": {"title": "介词短语（在、给、跟、对……）", "what": "介词用错了，或者介词短语放错了位置。", "tip": "中文里介词短语放在动词前面：在家吃饭、给他打电话。"},
+      "ja": {"title": "在・给・跟・对 など（動詞の前の前置詞）", "what": "「〜で・〜に・〜と・〜に対して」に当たる語の間違い、または位置の間違いです。", "tip": "中国語ではこの部分を動詞の前に置きます：在家吃饭・给他打电话。"}
+    },
+    "connective": {
+      "en": {"title": "Paired linking words (虽然…但是, 因为…所以)", "what": "A linking word or its partner is wrong, missing or out of place.", "tip": "Many Chinese connectives come in pairs: learn both halves together."},
+      "zh": {"title": "关联词（虽然……但是、因为……所以）", "what": "关联词或与之搭配的另一半用错了、漏了或位置不对。", "tip": "很多关联词是成对出现的，两部分一起记。"},
+      "ja": {"title": "接続の語（虽然…但是・因为…所以）", "what": "接続の語やその対になる語が間違っている、抜けている、または位置が違います。", "tip": "中国語の接続語は対で使うものが多いので、両方まとめて覚えましょう。"}
+    },
+    "topic_comment": {
+      "en": {"title": "What the sentence is about", "what": "The sentence doesn't start from the right topic, so it sounds unnatural.", "tip": "Put what you're talking about first, then say something about it."},
+      "zh": {"title": "话题和说明", "what": "句子没有从合适的话题说起，所以听起来不自然。", "tip": "先说你要谈的事物，再对它进行说明。"},
+      "ja": {"title": "何について話しているか", "what": "文が適切な話題から始まっておらず、不自然に聞こえます。", "tip": "まず話題を出し、それについて述べる形にしましょう。"}
+    },
+    "wa_ga": {
+      "en": {"title": "は or が", "what": "は used where が is needed, or the other way round.", "tip": "は marks what you're talking about; が marks who did it or new information (and goes with 好き, ある, いる)."},
+      "zh": {"title": "は 还是 が", "what": "该用 が 的地方用了 は，或者相反。", "tip": "は 表示话题；が 表示动作的主体或新信息（也用于 好き、ある、いる）。"},
+      "ja": {"title": "「は」と「が」", "what": "「が」を使うべき所で「は」、またはその逆になっています。", "tip": "「は」は話題、「が」は動作の主体や新しい情報を示します（好き・ある・いる と一緒に使う）。"}
+    },
+    "case_particle": {
+      "en": {"title": "を, に, で, へ, と...", "what": "The wrong particle after a noun, or one missing.", "tip": "Ask what the noun is doing: the thing acted on (を), where you go (に/へ), where it happens (で)."},
+      "zh": {"title": "格助词（を、に、で、へ、と……）", "what": "名词后面的助词用错了或漏了。", "tip": "想一想这个名词的作用：动作对象（を）、去的地方（に/へ）、发生的地点（で）。"},
+      "ja": {"title": "格助詞（を・に・で・へ・と など）", "what": "名詞の後の助詞が間違っているか、抜けています。", "tip": "名詞の役割を考えましょう：動作の対象（を）、行き先（に・へ）、動作の場所（で）。"}
+    },
+    "particle_other": {
+      "en": {"title": "Other small words (も, だけ, しか, ね, よ...)", "what": "A particle that adds meaning or tone is wrong or missing.", "tip": "しか always goes with a negative: 一つしかない."},
+      "zh": {"title": "其他助词（も、だけ、しか、ね、よ……）", "what": "表示意思或语气的助词用错了或漏了。", "tip": "しか 一定和否定一起用：一つしかない。"},
+      "ja": {"title": "その他の助詞（も・だけ・しか・ね・よ など）", "what": "意味や気持ちを加える助詞が間違っているか、抜けています。", "tip": "「しか」は必ず否定と一緒に使います：一つしかない。"}
+    },
+    "conjugation": {
+      "en": {"title": "Verb or adjective endings", "what": "The verb or adjective is in the wrong form (食べる / 食べて / 食べた).", "tip": "Check which form the next word needs: て-form before いる, plain form before こと."},
+      "zh": {"title": "动词、形容词的变形", "what": "动词或形容词的活用形不对（食べる / 食べて / 食べた）。", "tip": "看后面接什么：接 いる 用て形，接 こと 用普通形。"},
+      "ja": {"title": "活用の間違い", "what": "動詞や形容詞の形が間違っています（食べる／食べて／食べた）。", "tip": "後ろに来る語に合う形か確認しましょう：「いる」の前はて形、「こと」の前は普通形。"}
+    },
+    "tam": {
+      "en": {"title": "Past, present or ongoing", "what": "The verb shows the wrong time (did / does) or the wrong ongoing form (ている).", "tip": "ている is for something going on or a state that continues; plain ます is for habits and the future."},
+      "zh": {"title": "过去、现在还是正在进行", "what": "动词表示的时间不对（做了 / 做），或 ている 用得不对。", "tip": "ている 表示正在进行或持续的状态；ます 表示习惯或将来。"},
+      "ja": {"title": "時制・「ている」", "what": "動詞の時（〜した／〜する）や「ている」の使い方が合っていません。", "tip": "「ている」は進行中や続いている状態、「ます」は習慣や未来に使います。"}
+    },
+    "keigo": {
+      "en": {"title": "Polite language", "what": "The level of politeness (です/ます, 尊敬語, 謙譲語) is wrong for the situation.", "tip": "Raise the other person (いらっしゃる), lower yourself (参ります); don't mix plain and polite in one sentence."},
+      "zh": {"title": "敬语", "what": "礼貌程度（です/ます、尊敬语、谦让语）和场合不符。", "tip": "抬高对方（いらっしゃる），降低自己（参ります）；一句话里不要混用简体和敬体。"},
+      "ja": {"title": "敬語", "what": "丁寧さ（です・ます、尊敬語、謙譲語）が場面に合っていません。", "tip": "相手を高める（いらっしゃる）、自分を低める（参ります）。一文の中で普通体と丁寧体を混ぜないようにしましょう。"}
+    },
+    "counter": {
+      "en": {"title": "Counting words (〜つ, 〜人, 〜枚...)", "what": "The wrong counter for the thing being counted.", "tip": "Flat things 枚, long things 本, people 人, small things 個, and つ when unsure."},
+      "zh": {"title": "日语量词（〜つ、〜人、〜枚……）", "what": "计数用的量词和所数的东西不匹配。", "tip": "扁平的用 枚，细长的用 本，人用 人，小东西用 個，不确定时用 つ。"},
+      "ja": {"title": "助数詞（〜つ・〜人・〜枚 など）", "what": "数えるものに合わない助数詞を使っています。", "tip": "薄いものは枚、細長いものは本、人は人、小さいものは個。迷ったら「つ」。"}
+    },
+    "transitivity_voice": {
+      "en": {"title": "Who does it: 開ける / 開く, passive", "what": "You used the \"someone does it\" verb where the \"it happens\" verb is needed (or the reverse), or the wrong passive or causative form.", "tip": "ドアを開ける (someone opens it) vs ドアが開く (it opens): look at を and が."},
+      "zh": {"title": "自动词、他动词和被动", "what": "该用自动词时用了他动词（或相反），或者被动、使役形式不对。", "tip": "ドアを開ける（有人开门）和 ドアが開く（门开了）：看是 を 还是 が。"},
+      "ja": {"title": "自動詞・他動詞、受身・使役", "what": "自動詞と他動詞の取り違え、または受身・使役の形の間違いです。", "tip": "ドアを開ける（誰かが開ける）／ドアが開く（自然に開く）。「を」と「が」に注目しましょう。"}
+    },
+    "modification": {
+      "en": {"title": "Describing a noun", "what": "A phrase describing a noun is built or placed wrongly (no の / な, or the wrong order).", "tip": "In Japanese the description goes right before the noun: 昨日買った本."},
+      "zh": {"title": "修饰名词的方法", "what": "修饰名词的部分结构或位置不对（漏了 の / な，或顺序不对）。", "tip": "日语里修饰语直接放在名词前面：昨日買った本。"},
+      "ja": {"title": "名詞の修飾", "what": "名詞を説明する部分の作り方や位置が間違っています（「の」「な」の抜け、順序の誤り）。", "tip": "説明は名詞のすぐ前に置きます：昨日買った本。"}
+    },
+    "clause_linkage": {
+      "en": {"title": "Joining clauses (て, から, けど, たら...)", "what": "Two parts of a sentence are joined with the wrong form, so the link (and, because, but, if) is off.", "tip": "から gives a reason, けど a contrast, たら a condition, て simply \"and then\"."},
+      "zh": {"title": "分句的连接（て、から、けど、たら……）", "what": "两个分句的连接形式不对，导致“和、因为、但是、如果”的关系错了。", "tip": "から 表原因，けど 表转折，たら 表条件，て 表示“然后”。"},
+      "ja": {"title": "節のつなぎ方（て・から・けど・たら など）", "what": "文の前半と後半のつなぎ方が間違っていて、理由・逆接・条件などの関係がずれています。", "tip": "「から」は理由、「けど」は逆接、「たら」は条件、「て」は順序です。"}
+    },
+    "kanji_choice": {
+      "en": {"title": "Wrong kanji", "what": "The word is right but written with the wrong kanji (often one that sounds the same).", "tip": "Check the meaning of each kanji, not just the reading: 会う (meet) vs 合う (fit)."},
+      "zh": {"title": "汉字写错了", "what": "词是对的，但用了错误的汉字（常常是同音字）。", "tip": "不只看读音，也要看每个汉字的意思：会う（见面）和 合う（合适）。"},
+      "ja": {"title": "漢字の選び間違い", "what": "語は合っていますが、違う漢字（同じ読みのことが多い）で書いています。", "tip": "読みだけでなく意味で選びましょう：会う（人に会う）と合う（サイズが合う）。"}
+    }
+  }
+}
