@@ -854,8 +854,15 @@ describe('the real sheet against the real responses', () => {
     expect($('#dtr-mirror mark').textContent).toBe('cool');
     type("It's a great way to learn by doing!");
     await click('#dtr-check');
-    expect(view()).toBe('ok');
-    expect($('.dtr-moment p').textContent).toBe('With 3 hints');
+    // fixed after a wrong try: every try this sitting, the original first, then the summary
+    expect(view()).toBe('review');
+    expect($('.dtr-review .dtr-sub').textContent).toBe('With 3 hints');
+    const tries = Array.from(document.querySelectorAll('.dtr-att .dtr-sent')).map(
+      (n) => n.textContent
+    );
+    expect(tries).toEqual(real('check_fixed').body.attempts.attempts.map((x) => x.text));
+    expect($('.dtr-att del').textContent).toBe('sick');
+    expect($('.dtr-common').textContent).toContain('×2');
     await click('#dtr-next');
     expect(view()).toBe('fix');
     await click('#dtr-hint');
@@ -1207,8 +1214,11 @@ describe('the real sheet against the real responses', () => {
     expect($('#dtr-sheet').textContent).toContain('Still not quite');
     type('You can make many things with it.');
     await click('#dtr-check');
-    expect(view()).toBe('ok');
-    expect($('.dtr-moment p').textContent).toBe('Without any more help');
+    expect(view()).toBe('review');
+    expect($('.dtr-review .dtr-sub').textContent).toBe('Without any more help');
+    expect(document.querySelectorAll('.dtr-att').length).toBe(
+      real('daily_check_fixed').body.attempts.attempts.length
+    );
     await click('#dtr-next');
     expect(view()).toBe('mistake');
     await click('#dtr-translate');

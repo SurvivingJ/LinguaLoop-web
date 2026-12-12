@@ -403,6 +403,9 @@
         closedNow: st.state === 'closed',
         outcome: st.outcome || null,
         answer: null,
+        issueKind: null, // the kind of the mistake in the text just checked, once the server names it
+        attempts: null, // {attempts, common}: every try this sitting, sent when the step closes
+        reviewFrom: null,
         drill: null, // the lock-in drill the answer response offered (tech §18), or null
         dr: null, // its run state once the learner starts it
         openP: null,
@@ -561,6 +564,7 @@
           'reveal',
           'alt',
           'answer_loading',
+          'review',
           'drill_copy',
           'drill_gaps',
           'drill_full',
@@ -615,16 +619,7 @@
       if (view === 'mistake') return mistakeHtml(s);
       if (view === 'fix') return fixHtml(s);
       if (view === 'ok') {
-        // hints_used already excludes the free "where" level a daily sitting opens with
-        const n = s.hintsUsedNow != null ? s.hintsUsedNow : s.hintsAsked;
-        const sub =
-          n === 0
-            ? mode === 'daily'
-              ? tr('dt_repair.fixed_no_more', null, 'Without any more help')
-              : tr('dt_repair.fixed_own', null, 'On your own')
-            : n === 1
-              ? tr('dt_repair.fixed_hints_one', null, 'With 1 hint')
-              : tr('dt_repair.fixed_hints_many', { n }, 'With {n} hints');
+        const sub = fixedSub(s);
         return {
           stage: `<div class="dtr-moment"><div class="dtr-badge dtr-pop">${ICON.tick}</div><h2 id="dtr-h" tabindex="-1">${esc(tr('dt_repair.fixed', null, 'Fixed'))}</h2><p>${esc(sub)}</p></div>`,
           act: primaryBtn('dtr-next', nextLabel(), 'next'),
@@ -637,6 +632,7 @@
         };
       }
       if (view === 'reveal' || view === 'alt') return answerHtml(s);
+      if (view === 'review') return reviewHtml(s);
       if (view === 'drill_copy') return copyHtml(s);
       if (view === 'drill_gaps') return gapsHtml(s);
       if (view === 'drill_full') return fullHtml(s);
@@ -670,6 +666,18 @@
         };
       }
       return { stage: '', act: '' };
+    }
+
+    function fixedSub(s) {
+      // hints_used already excludes the free "where" level a daily sitting opens with
+      const n = s.hintsUsedNow != null ? s.hintsUsedNow : s.hintsAsked;
+      return n === 0
+        ? mode === 'daily'
+          ? tr('dt_repair.fixed_no_more', null, 'Without any more help')
+          : tr('dt_repair.fixed_own', null, 'On your own')
+        : n === 1
+          ? tr('dt_repair.fixed_hints_one', null, 'With 1 hint')
+          : tr('dt_repair.fixed_hints_many', { n }, 'With {n} hints');
     }
 
     function promptText(s) {
@@ -788,14 +796,105 @@
       const why = a.explanation
         ? `<p class="dtr-why" ${a.explanation_lang ? `lang="${esc(a.explanation_lang)}"` : ''}>${esc(a.explanation)}</p>`
         : '';
+      // After at least one check the comparison starts from the attempt just submitted, not the
+      // original sentence: that attempt with its flagged part marked, then the same attempt with
+      // only that part corrected (when the correction is local), then the model answer.
+      const last = !accepted && a.last_sentence ? a.last_sentence : null;
+      const mineBlock = last
+        ? `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(tr('dt_repair.last_try', null, 'Your last try'))}</span><span class="dtr-sent"${lang}>${markMistake(last, a.last_marks)}</span></div>` +
+          (a.corrected_sentence
+            ? `<div class="dtr-cmp dtr-fixd" id="dtr-cmp-fixd"><span class="dtr-tag">${esc(tr('dt_repair.corrected', null, 'Corrected'))}</span><span class="dtr-sent"${lang}>${markup(a.corrected_sentence, a.corrected_marks, 'b')}</span></div>`
+            : '')
+        : `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(mineTag)}</span><span class="dtr-sent"${lang}>${mine}</span></div>`;
+      const ansTag = last
+        ? tr('dt_repair.model_answer', null, 'Model answer')
+        : tr('dt_repair.answer', null, 'Answer');
+      const review = hasAttempts(s, 1)
+        ? `<div class="dtr-quiet"><button class="dtr-txt" id="dtr-review" type="button" data-act="review">${esc(tr('dt_repair.see_attempts', null, 'See your attempts'))}</button></div>`
+        : '';
       return {
         stage:
           `<div class="dtr-orig" id="dtr-orig"><h2 id="dtr-h" tabindex="-1">${esc(heading)}</h2>` +
-          `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(mineTag)}</span><span class="dtr-sent"${lang}>${mine}</span></div>` +
-          `<div class="dtr-cmp dtr-ans" id="dtr-cmp-ans"><span class="dtr-tag">${esc(tr('dt_repair.answer', null, 'Answer'))}</span><span class="dtr-sent"${lang}>${ans}</span></div>` +
+          mineBlock +
+          `<div class="dtr-cmp dtr-ans" id="dtr-cmp-ans"><span class="dtr-tag">${esc(ansTag)}</span><span class="dtr-sent"${lang}>${ans}</span></div>` +
           `${why}</div>`,
-        act: s.drill
-          ? primaryBtn('dtr-drill', tr('dt_repair.drill_start', null, 'Practise it'), 'drill')
+        act:
+          review +
+          (s.drill
+            ? primaryBtn('dtr-drill', tr('dt_repair.drill_start', null, 'Practise it'), 'drill')
+            : primaryBtn('dtr-next', nextLabel(), 'next')),
+      };
+    }
+
+    // At least `n` checked attempts this sitting (the original sentence is not one).
+    function hasAttempts(s, n) {
+      const list = s && s.attempts && Array.isArray(s.attempts.attempts) ? s.attempts.attempts : [];
+      return list.filter((x) => x && x.result !== 'original').length >= n;
+    }
+
+    // Every try at the sentence this sitting, oldest first, with what was flagged in each, and the
+    // kinds of mistake that came up more than once.
+    function reviewHtml(s) {
+      const data = s.attempts || {};
+      const list = Array.isArray(data.attempts) ? data.attempts : [];
+      const L = l2Of(s);
+      const lang = L ? ` lang="${esc(L)}"` : '';
+      const kindsHtml = (kinds) =>
+        (kinds || [])
+          .map(
+            (k) =>
+              `<span class="dtr-kind" ${k.lang ? `lang="${esc(k.lang)}"` : ''}>${esc(k.text)}</span>`
+          )
+          .join('');
+      let tryNo = 0;
+      const rows = list
+        .map((x) => {
+          const original = x.result === 'original';
+          if (!original) tryNo += 1;
+          const ok = x.result === 'fixed' || x.result === 'no_issue_found';
+          const tag = original
+            ? tr('dt_repair.attempt_original', null, 'Original')
+            : tr('dt_repair.attempt_n', { n: tryNo }, 'Try {n}');
+          const icon = ok ? '✓' : '✗';
+          const state = ok
+            ? tr('dt_repair.attempt_ok', null, 'Accepted')
+            : tr('dt_repair.attempt_flagged', null, 'Flagged');
+          return (
+            `<li class="dtr-att${ok ? ' dtr-att-ok' : ''}"><span class="dtr-tag"><span aria-hidden="true">${icon}</span> ${esc(tag)}<span class="dtr-sr"> (${esc(state)})</span></span>` +
+            `<span class="dtr-sent"${lang}>${ok ? esc(x.text) : markMistake(x.text, x.marks)}</span>` +
+            (ok ? '' : `<span class="dtr-kinds">${kindsHtml(x.kinds)}</span>`) +
+            '</li>'
+          );
+        })
+        .join('');
+      const common = Array.isArray(data.common) ? data.common : [];
+      const commonHtml = common.length
+        ? `<p class="dtr-common"><b>${esc(tr('dt_repair.keeps_coming_up', null, 'Keeps coming up:'))}</b> ${common
+            .map(
+              (k) =>
+                `<span class="dtr-kind" ${k.lang ? `lang="${esc(k.lang)}"` : ''}>${esc(k.text)} ×${count(k.count)}</span>`
+            )
+            .join(' ')}</p>`
+        : '';
+      const fromAnswer = s.reviewFrom === 'reveal' || s.reviewFrom === 'alt';
+      const title = fromAnswer
+        ? tr('dt_repair.attempts_title', null, 'Your attempts')
+        : tr('dt_repair.fixed', null, 'Fixed');
+      const badge = fromAnswer
+        ? ''
+        : `<div class="dtr-badge dtr-badge-sm dtr-pop">${ICON.tick}</div>`;
+      return {
+        stage:
+          `<div class="dtr-review">${badge}<h2 id="dtr-h" tabindex="-1">${esc(title)}</h2>` +
+          (fromAnswer ? '' : `<p class="dtr-sub">${esc(fixedSub(s))}</p>`) +
+          commonHtml +
+          `<ol class="dtr-atts">${rows}</ol></div>`,
+        act: fromAnswer
+          ? primaryBtn(
+              'dtr-back',
+              tr('dt_repair.back_to_answer', null, 'Back to the answer'),
+              'unreview'
+            )
           : primaryBtn('dtr-next', nextLabel(), 'next'),
       };
     }
@@ -853,6 +952,11 @@
             ? tr('dt_repair.kept_title', null, 'Kept as written')
             : '';
       if (ann) live(ann);
+      else if (
+        view === 'review' &&
+        !(cur() && (cur().reviewFrom === 'reveal' || cur().reviewFrom === 'alt'))
+      )
+        live(tr('dt_repair.fixed', null, 'Fixed'));
     }
 
     function focusField() {
@@ -932,9 +1036,11 @@
       const msg = (key, fb) => `${ICON.again}<p>${esc(tr(key, null, fb))}</p>`;
       if (s.msg === 'still') {
         h =
-          nextRung(s) && !s.noMore
-            ? msg('dt_repair.still', 'Still not quite. Try again, or take a hint.')
-            : msg('dt_repair.still_last', 'Still not quite. Try again.');
+          s.issueKind && s.issueKind.text
+            ? `${ICON.again}<p>${esc(tr('dt_repair.still_kind', null, 'Still not quite. Look at the marked part:'))} <b ${s.issueKind.lang ? `lang="${esc(s.issueKind.lang)}"` : ''}>${esc(s.issueKind.text)}</b></p>`
+            : nextRung(s) && !s.noMore
+              ? msg('dt_repair.still', 'Still not quite. Try again, or take a hint.')
+              : msg('dt_repair.still_last', 'Still not quite. Try again.');
       } else if (s.msg === 'same')
         h = s.sameBefore
           ? msg(
@@ -1128,6 +1234,7 @@
       s.closedNow = true;
       s.outcome = data.outcome || s.outcome;
       if (data.answer) s.answer = data.answer;
+      if (data.attempts) s.attempts = data.attempts;
       // The drill rides only on an answer the learner was shown (tech §18.1); anything else, or
       // a payload that cannot be used, is today's Next.
       s.drill =
@@ -1333,7 +1440,13 @@
       if (d.result === 'fixed') {
         s.closedNow = true;
         s.outcome = d.outcome || 'self_repaired';
+        if (d.attempts) s.attempts = d.attempts;
         noteBackLater(s, d);
+        // right after at least one wrong try: show every try and what kept coming up
+        if (hasAttempts(s, 2)) {
+          s.reviewFrom = 'ok';
+          return render('review');
+        }
         return render('ok');
       }
       if (d.closed && d.answer) {
@@ -1349,13 +1462,18 @@
       }
       // still_flagged, not closed
       s.where = d.where || null;
+      s.issueKind = d.kind || null;
       s.pointStale = false;
       s.msg = 'still';
       setChecking(false);
       refreshField();
       slot(true);
       shake();
-      live(tr('dt_repair.still', null, 'Still not quite. Try again, or take a hint.'));
+      live(
+        s.issueKind && s.issueKind.text
+          ? `${tr('dt_repair.still_kind', null, 'Still not quite. Look at the marked part:')} ${s.issueKind.text}`
+          : tr('dt_repair.still', null, 'Still not quite. Try again, or take a hint.')
+      );
       const ta = $('#dtr-ta');
       if (ta) ta.focus({ preventScroll: true });
     }
@@ -2496,6 +2614,16 @@
           return s && s.retryAction ? s.retryAction() : undefined;
         }
         if (act === 'skip') return skipItem();
+        if (act === 'review') {
+          const s = cur();
+          if (!s || !s.attempts) return undefined;
+          s.reviewFrom = S.view;
+          return render('review');
+        }
+        if (act === 'unreview') {
+          const s = cur();
+          return render(s && s.reviewFrom ? s.reviewFrom : 'reveal');
+        }
         if (act === 'full-close') return closeFull(btn);
         if (act === 'dprompt') {
           const pr = $('#dtr-dprompt');

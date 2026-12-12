@@ -163,10 +163,27 @@ def _where(item: dict, ctx: dict) -> Optional[dict]:
     unsure step with a location)."""
     rungs = _rungs(item)
     entitled = ((int(item.get("hint_level") or 0) >= 1 and 1 in rungs)
-                or (item.get("step_kind") == "unsure" and item.get("location_available")))
+                or (item.get("step_kind") == "unsure" and item.get("location_available"))
+                or _issue_shown(item))
     if not entitled or not isinstance(item.get("active"), dict):
         return None
     return classify.where_for(item["active"], _current_text(item, ctx))
+
+
+def _issue_shown(item: dict) -> bool:
+    """From the Nth failed check of a sitting on, the issue in the text just checked
+    (where it is, what kind) is shown without a hint being asked."""
+    return (bool(item.get("last_text"))
+            and int(item.get("checks_used") or 0) >= settings.DT_REPAIR_FREE_WHERE_AFTER_FAILS)
+
+
+def _issue_kind(db, item: dict, ctx: dict) -> Optional[dict]:
+    """The kind label of the error flagged in the text just checked, once it is shown."""
+    subtype = (item.get("active") or {}).get("subtype") if isinstance(item.get("active"), dict) else None
+    if not subtype or not _issue_shown(item):
+        return None
+    text, lang = hints.render_kind(subtype, ctx["l1"], _taxonomy(db))[:2]
+    return {"text": text, "lang": lang}
 
 
 def _hints_used(item: dict, surface: str) -> int:
@@ -319,7 +336,41 @@ def _mistake_marks(db, item: dict, cache: Optional[dict] = None) -> list:
     return _merge(marks)
 
 
-def _answer(db, item: dict, ctx: dict, heading: str) -> dict:
+def _last_attempt(item: dict, ctx: dict) -> dict:
+    """The learner's latest checked attempt, its flagged part marked, and the same
+    attempt with that part corrected (tech 4.7 ``last_*`` / ``corrected_*``). Empty
+    when nothing was checked this sitting. The corrected sentence is left out when the
+    flag has no usable location or the correction is the whole reference sentence."""
+    last = item.get("last_text")
+    if not last:
+        return {}
+    out = {"last_sentence": last, "last_marks": [], "corrected_sentence": None, "corrected_marks": []}
+    active = item.get("active") if isinstance(item.get("active"), dict) else {}
+    if active.get("span_source") not in planner.LOCATABLE_SOURCES:
+        return out
+    start = active.get("start")
+    span = classify.locate(last, active.get("form") or "", ctx["l2"],
+                           start if isinstance(start, int) else None)
+    if span is None and isinstance(start, int) and start == active.get("end") and 0 <= start <= len(last):
+        span = (start, start)  # an omission: a zero-width mark where the words belong
+    if span is None:
+        return out
+    out["last_marks"] = [list(span)]
+    corrected = active.get("corrected_form") or ""
+    if corrected and active.get("correction_source") != "reference_sentence":
+        a, b = span
+        out["corrected_sentence"] = last[:a] + corrected + last[b:]
+        out["corrected_marks"] = [[a, a + len(corrected)]]
+    return out
+
+
+def _attempt_shown(outcome: Optional[str]) -> bool:
+    """Whether the answer screen of an episode closed with ``outcome`` shows the latest
+    attempt: not when that attempt was itself accepted (its flag no longer applies)."""
+    return outcome not in ("self_repaired", "repaired_alternative", "unsure_revised", "unsure_dismissed")
+
+
+def _answer(db, item: dict, ctx: dict, heading: str, *, with_attempt: bool = False) -> dict:
     rows = _sentence_rows(db, item)
     learner_marks, answer_marks = [], []
     for r in rows:
@@ -341,7 +392,7 @@ def _answer(db, item: dict, ctx: dict, heading: str) -> dict:
     if not explanation:
         # the kind label may itself fall back to English: say so
         explanation, explanation_lang = hints.render_kind(item.get("subtype") or "", ctx["l1"], None)[:2]
-    return {
+    answer = {
         "heading": heading,
         "learner_sentence": ctx["learner"],
         "learner_marks": _merge(learner_marks),
@@ -350,7 +401,60 @@ def _answer(db, item: dict, ctx: dict, heading: str) -> dict:
         "explanation": explanation,
         "explanation_lang": explanation_lang,
         "l2": ctx["l2"],
+        "last_sentence": None, "last_marks": [], "corrected_sentence": None, "corrected_marks": [],
     }
+    if with_attempt and heading != "no_issue":
+        answer.update(_last_attempt(item, ctx))
+    return answer
+
+
+def _attempts(db, item: dict, ctx: dict) -> Optional[dict]:
+    """Every attempt at the sentence this sitting - the original first, then each
+    checked revision with what was flagged in it - and the kinds of mistake that
+    came up in more than one (tech 4.8). None when nothing was checked."""
+    try:
+        events = store.check_events(db, item["id"], int(item.get("sitting") or 0))
+    except Exception as exc:  # noqa: BLE001 - the review is optional
+        logger.warning("dt_repair: attempts of item %s unavailable: %s", item["id"], exc)
+        return None
+    checked = [e for e in events if e.get("text") and e.get("result") in
+               (classify.FIXED, classify.NO_ISSUE, classify.STILL)]
+    if not checked:
+        return None
+    taxonomy = _taxonomy(db)
+    labels: dict = {}
+
+    def kind(slug):
+        if slug not in labels:
+            text, lang = hints.render_kind(slug, ctx["l1"], taxonomy)[:2]
+            labels[slug] = {"slug": slug, "text": text, "lang": lang}
+        return labels[slug]
+
+    original = {"text": ctx["learner"], "result": "original", "marks": _mistake_marks(db, item),
+                "kinds": [item["subtype"]] if item.get("subtype") else []}
+    attempts = [original]
+    for ev in checked:
+        text = ev["text"]
+        marks, kinds = [], []
+        if ev["result"] == classify.STILL:
+            for e in (ev.get("result_detail") or {}).get("e") or []:
+                if not isinstance(e, (list, tuple)) or len(e) < 4:
+                    continue
+                slug, _sev, a, b = e[0], e[1], e[2], e[3]
+                if slug and slug not in kinds:
+                    kinds.append(slug)
+                if isinstance(a, int) and isinstance(b, int) and 0 <= a <= b <= len(text):
+                    marks.append([a, b])
+        attempts.append({"text": text, "result": ev["result"], "marks": _merge(marks), "kinds": kinds})
+    counts: dict = {}
+    for at in attempts:
+        for slug in at["kinds"]:
+            counts[slug] = counts.get(slug, 0) + 1
+    common = [{**kind(slug), "count": n}
+              for slug, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])) if n >= 2]
+    for at in attempts:
+        at["kinds"] = [kind(slug) for slug in at["kinds"]]
+    return {"attempts": attempts, "common": common}
 
 
 def _heading(outcome: Optional[str]) -> str:
@@ -789,15 +893,17 @@ def _back_later(item: dict, surface: str, closed: bool) -> Optional[bool]:
 
 def _check_response(db, item, ctx, surface, result, *, reason=None, closed=False, outcome=None,
                     auto_reveal=False, answer=None) -> dict:
-    where = None
+    where = kind = None
     if result == classify.STILL and not closed:
         where = _where(item, ctx)
+        kind = _issue_kind(db, item, ctx)
     return {
         "item_id": item["id"], "result": result, "reason": reason,
         "checks_used": int(item.get("checks_used") or 0), "check_cap": _cap(surface),
-        "hints_used": _hints_used(item, surface), "where": where, "closed": closed,
+        "hints_used": _hints_used(item, surface), "where": where, "kind": kind, "closed": closed,
         "outcome": outcome, "auto_reveal": auto_reveal, "answer": answer,
         "back_later": _back_later(item, surface, closed),
+        "attempts": _attempts(db, item, ctx) if closed else None,
     }
 
 
@@ -884,7 +990,8 @@ def _do_check(db, item, ctx, surface, text, ccid, body) -> dict:
                event_kind="answer_shown",
                extra={"text": text, "client_check_id": ccid, "result_detail": {"a": "budget"}})
         return _check_response(db, item, ctx, surface, "budget_exhausted", closed=True,
-                               outcome="answer_shown", answer=_answer(db, item, ctx, "compare"))
+                               outcome="answer_shown",
+                               answer=_answer(db, item, ctx, "compare", with_attempt=True))
 
     fields: dict = {}
     if body.get("first_edit_ms") is not None and item.get("first_edit_ms") is None:
@@ -942,7 +1049,7 @@ def _do_check(db, item, ctx, surface, text, ccid, body) -> dict:
     if int(item.get("checks_used") or 0) >= cap:
         _close(db, item, ctx, surface, "answer_shown", answer_reason="auto_cap", body=body,
                event_kind="answer_shown", extra={"result_detail": {"a": "auto_cap"}})
-        answer = _answer(db, item, ctx, "compare")
+        answer = _answer(db, item, ctx, "compare", with_attempt=True)
         resp = _check_response(db, item, ctx, surface, result, reason=outcome_cls["reason"], closed=True,
                                outcome="answer_shown", auto_reveal=True, answer=answer)
         resp["drill"] = _drill_for_close(db, item, ctx, "answer_shown", "auto_cap", answer)
@@ -957,7 +1064,8 @@ def _replay(db, item: dict, event: dict, surface: str) -> dict:
     outcome = _closed_outcome(db, item, surface) if closed else None
     if event.get("kind") == "answer_shown":
         return _check_response(db, item, ctx, surface, "budget_exhausted", closed=True,
-                               outcome="answer_shown", answer=_answer(db, item, ctx, "compare"))
+                               outcome="answer_shown",
+                               answer=_answer(db, item, ctx, "compare", with_attempt=True))
     result = event.get("result") or "error"
     detail = event.get("result_detail") or {}
     if result == "error":
@@ -965,7 +1073,7 @@ def _replay(db, item: dict, event: dict, surface: str) -> dict:
     auto = (closed and result == classify.STILL and outcome == "answer_shown")
     answer = None
     if closed and (result == classify.NO_ISSUE or auto):
-        answer = _answer(db, item, ctx, _heading(outcome))
+        answer = _answer(db, item, ctx, _heading(outcome), with_attempt=_attempt_shown(outcome))
     resp = _check_response(db, item, ctx, surface, result, reason=detail.get("r"), closed=closed,
                            outcome=outcome, auto_reveal=auto, answer=answer)
     if auto and _closed_state(db, item, surface)[1] == "auto_cap":
@@ -984,18 +1092,20 @@ def reveal(db, user_id: str, item_id: int, body: dict) -> dict:
         outcome, closed_reason = _closed_state(db, item, surface)
         if outcome is None:
             raise RepairError(409, "NOT_OPENED", "open the item first")
-        answer = _answer(db, item, ctx, _heading(outcome))
+        answer = _answer(db, item, ctx, _heading(outcome), with_attempt=_attempt_shown(outcome))
         return {"item_id": item["id"], "closed": True, "outcome": outcome, "answer": answer,
                 "back_later": _back_later(item, surface, True),
-                "drill": _drill_for_close(db, item, ctx, outcome, closed_reason, answer)}
+                "drill": _drill_for_close(db, item, ctx, outcome, closed_reason, answer),
+                "attempts": _attempts(db, item, ctx)}
     _require_open(db, item, surface)
     outcome = "shown_directly" if reason == "direct" else "answer_shown"
     _close(db, item, ctx, surface, outcome, answer_reason=reason, body=body, event_kind="answer_shown",
            extra={"result_detail": {"a": reason}})
-    answer = _answer(db, item, ctx, "compare")
+    answer = _answer(db, item, ctx, "compare", with_attempt=True)
     return {"item_id": item["id"], "closed": True, "outcome": outcome, "answer": answer,
             "back_later": _back_later(item, surface, True),
-            "drill": _drill_for_close(db, item, ctx, outcome, reason, answer)}
+            "drill": _drill_for_close(db, item, ctx, outcome, reason, answer),
+            "attempts": _attempts(db, item, ctx)}
 
 
 # ---------------------------------------------------------------------------
@@ -1255,17 +1365,20 @@ def dispute(db, user_id: str, item_id: int, body: dict) -> dict:
         outcome = _closed_outcome(db, item, surface)
         if outcome is None:
             raise RepairError(409, "NOT_OPENED", "open the item first")
-        answer = None if outcome == "unsure_dismissed" else _answer(db, item, ctx, _heading(outcome))
+        answer = (None if outcome == "unsure_dismissed"
+                  else _answer(db, item, ctx, _heading(outcome),
+                               with_attempt=_attempt_shown(outcome)))
         return {"item_id": item["id"], "closed": True, "outcome": outcome, "answer": answer,
-                "back_later": _back_later(item, surface, True)}
+                "back_later": _back_later(item, surface, True), "attempts": _attempts(db, item, ctx)}
     _require_open(db, item, surface)
     if item.get("step_kind") == "unsure":
         _close(db, item, ctx, surface, "unsure_dismissed", body=body, event_kind="kept")
         return {"item_id": item["id"], "closed": True, "outcome": "unsure_dismissed", "answer": None,
-                "back_later": _back_later(item, surface, True)}
+                "back_later": _back_later(item, surface, True), "attempts": _attempts(db, item, ctx)}
     _close(db, item, ctx, surface, "disputed", body=body, event_kind="disputed")
     return {"item_id": item["id"], "closed": True, "outcome": "disputed",
-            "answer": _answer(db, item, ctx, "disputed"), "back_later": _back_later(item, surface, True)}
+            "answer": _answer(db, item, ctx, "disputed", with_attempt=True),
+            "back_later": _back_later(item, surface, True), "attempts": _attempts(db, item, ctx)}
 
 
 def skip(db, user_id: str, item_id: int, body: dict) -> dict:

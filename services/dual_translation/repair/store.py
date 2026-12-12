@@ -246,6 +246,14 @@ def get_drill_event(db, item_id: int, sitting: int) -> Optional[dict]:
                 .limit(1).execute())
 
 
+def check_events(db, item_id: int, sitting: int) -> list:
+    """This sitting's ``revision_checked`` events of an item, oldest first: the
+    learner's checked attempts (text, result, result_detail)."""
+    return (db.table("dt_repair_event").select("text, result, result_detail")
+            .eq("item_id", item_id).eq("kind", "revision_checked").eq("sitting", sitting)
+            .order("id").execute()).data or []
+
+
 def last_episode_event(db, item_id: int) -> Optional[dict]:
     return _one(db.table("dt_repair_event").select("*")
                 .eq("item_id", item_id).eq("kind", "episode_closed")

@@ -1,6 +1,58 @@
 {
  "body": {
   "answer": null,
+  "attempts": {
+   "attempts": [
+    {
+     "kinds": [
+      {
+       "lang": "zh",
+       "slug": "meaning_inversion",
+       "text": "意思相反"
+      }
+     ],
+     "marks": [
+      [
+       25,
+       35
+      ]
+     ],
+     "result": "original",
+     "text": "You can make many things without it."
+    },
+    {
+     "kinds": [
+      {
+       "lang": "zh",
+       "slug": "meaning_inversion",
+       "text": "意思相反"
+      }
+     ],
+     "marks": [
+      [
+       28,
+       38
+      ]
+     ],
+     "result": "still_flagged",
+     "text": "You can make lots of things without it."
+    },
+    {
+     "kinds": [],
+     "marks": [],
+     "result": "fixed",
+     "text": "You can make many things with it."
+    }
+   ],
+   "common": [
+    {
+     "count": 2,
+     "lang": "zh",
+     "slug": "meaning_inversion",
+     "text": "意思相反"
+    }
+   ]
+  },
   "auto_reveal": false,
   "back_later": false,
   "check_cap": 3,
@@ -8,6 +60,7 @@
   "closed": true,
   "hints_used": 0,
   "item_id": 7003,
+  "kind": null,
   "outcome": "self_repaired",
   "reason": null,
   "result": "fixed",
