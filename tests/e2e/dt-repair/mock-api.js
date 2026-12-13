@@ -50,6 +50,7 @@
       clue: 'One word here is casual slang. The passage is plain, neutral writing.',
       why: '“Sick” for “very good” is slang; neutral writing uses “great”.',
       ok: 'a great way',
+      wordChoice: 101, // asks "did you know this word?" on the answer screen
     },
     without: {
       prompt: '你可以用它做很多东西。',
@@ -387,6 +388,10 @@
         last_marks: lastMarks,
         corrected_sentence: corrected,
         corrected_marks: corrected ? marks(corrected, fix, 'a') : [],
+        ask_words:
+          heading !== 'no_issue' && x.wordChoice
+            ? [{ error_id: x.wordChoice, word: fix, wrote: x.bad }]
+            : [],
       };
     }
 
@@ -571,6 +576,8 @@
 
     async function route(url, o) {
       const body = o && o.body ? JSON.parse(o.body) : {};
+      if (String(url) === '/api/dual-translation/word-known')
+        return ok({ group: body.answer, updated: (body.error_ids || []).length, word_saved: null });
       const path = String(url).replace(BASE, '');
       let m;
       if ((m = path.match(/^\/items\/(\d+)\/(\w+(?:\/\w+)?)$/))) {

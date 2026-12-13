@@ -3,7 +3,7 @@ title: Dual Translation — Technical Specification (Feature 2: Error Synthesis 
 type: feature-tech
 status: in-progress
 prose_page: ./dual-translation.md
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 open_questions:
   - "OPEN: there is no separate prose page for Feature 2 (error synthesis and card remediation); [[features/dual-translation]] covers both features, so prose_page keeps pointing there. A checker expects features/dual-translation-remediation.md; create it, or accept the shared prose page?"
   - "OPEN (owner): two remediation systems run side by side (this FSRS dt_card system: 4 cards, 0 reviews; guided repair: 22 sessions). Proposed in [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]]."
@@ -151,7 +151,15 @@ vocab/math labs and must be validated on our own remediation data.
 - **Reads:** `dt_submission`, `dt_error_instance`, `dt_passage`, `test_attempts`, `test_sentences`, `test_sentence_references`. No writes, no schema change.
 - **Code:** `services/dual_translation/profile_view.py`. Content: `services/dual_translation/profile_content/explainers.json` (40 types × en/zh/ja `{title, what, tip}`), `examples_{en,zh,ja}.json` (two correct examples per type in that language's taxonomy, glossed in the other two languages).
 - **Not reviewed:** the zh and ja explanations and all the written examples were written by Claude and have not been checked by a native speaker.
-- **word_choice is not split.** Owner (2026-12-12): finer categories can't be graded reliably without asking the learner, so word_choice shows a word list instead. A possible follow-up is to ask the learner "did you know this word?".
+- **word_choice is split by asking the learner** (2026-12-13, [[decisions/ADR-080-dt-wrong-word-split-by-asking]]): each `words` entry of a `word_choice` detail also has `error_ids` (the merged mistakes, newest first, at most 20) and `group` (`new` when `explanation_variant` is `wrong_word` or empty, else `mixed`). The page shows "New words" and "Mixed-up words", each word with a button that moves it to the other group.
+
+### `POST /api/dual-translation/word-known` (added 2026-12-13)
+- **Purpose:** the learner's answer to "did you know this word?" for their wrong-word mistakes.
+- **Body:** `{error_ids: [int] (1–20, all the learner's own word_choice mistakes, one study language), answer: 'new' | 'mixed'}`.
+- **Returns:** `{group, updated, word_saved}`; `word_saved` is null when the corrected form is not one dictionary word, false when the vocabulary write failed (the mistake answer is still saved).
+- **Errors:** 400 bad answer / ids / mixed languages; 404 when any id is missing, not `word_choice`, or another learner's; 401 without auth.
+- **Writes:** `dt_error_instance.explanation_variant` (new → `wrong_word`; mixed → `false_synonym`, a `wrong_sense` kept); vocabulary evidence for the resolved senses (senses the learner already has, else the first-ranked native sense): new → one wrong answer through `update_vocabulary_from_word_tests_batch` without side effects, mixed → `update_vocabulary_from_self_report_batch`. No flashcards. Code: `services/dual_translation/word_known.py`; tests `tests/test_dt_word_known.py`.
+- **Repair sheet:** answer payloads carry `ask_words: [{error_id, word, wrote}]` (the sentence's word_choice rows with a local correction, at most 3; empty on `no_issue`); see [[features/dt-guided-self-repair.tech]] §19.
 
 ### Error profile page (`/dual-translation/profile`, rebuilt 2026-12-12)
 - Owner: the page was "too broad and not plain English enough"; it should show the error type, the learner's own sentences with corrections, and other correct examples.
@@ -186,6 +194,7 @@ vocab/math labs and must be validated on our own remediation data.
 ## Related Pages
 - [[features/dual-translation]] — prose (covers both features)
 - [[features/dt-guided-self-repair.tech]] — the second remediation system
+- [[decisions/ADR-080-dt-wrong-word-split-by-asking]] — wrong-word mistakes split by asking the learner
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: one remediation system
 - [[features/dual-translation.tech]] — Feature 1 (grading) + shared data model
 - [[features/flashcards.tech]] — FSRS-4 implementation reused

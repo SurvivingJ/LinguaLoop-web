@@ -370,6 +370,22 @@ def _attempt_shown(outcome: Optional[str]) -> bool:
     return outcome not in ("self_repaired", "repaired_alternative", "unsure_revised", "unsure_dismissed")
 
 
+def _ask_words(rows: list) -> list:
+    """The sentence's wrong-word mistakes with a one-word-or-phrase correction, for the
+    answer screen's "did you know this word?" (services/dual_translation/word_known.py)."""
+    out, seen = [], set()
+    for r in rows:
+        word = (r.get("corrected_form") or "").strip()
+        if (r.get("subtype") != "word_choice" or not word or r.get("id") is None
+                or r.get("correction_source") == "reference_sentence" or r.get("span_source") == "sentence"):
+            continue
+        if word in seen:
+            continue
+        seen.add(word)
+        out.append({"error_id": r["id"], "word": word, "wrote": (r.get("learner_form") or "").strip()})
+    return out[:3]
+
+
 def _answer(db, item: dict, ctx: dict, heading: str, *, with_attempt: bool = False) -> dict:
     rows = _sentence_rows(db, item)
     learner_marks, answer_marks = [], []
@@ -402,6 +418,7 @@ def _answer(db, item: dict, ctx: dict, heading: str, *, with_attempt: bool = Fal
         "explanation_lang": explanation_lang,
         "l2": ctx["l2"],
         "last_sentence": None, "last_marks": [], "corrected_sentence": None, "corrected_marks": [],
+        "ask_words": [] if heading == "no_issue" else _ask_words(rows),
     }
     if with_attempt and heading != "no_issue":
         answer.update(_last_attempt(item, ctx))

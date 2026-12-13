@@ -241,8 +241,9 @@ class TestWordLevel:
     def test_word_list_and_sentences_from_the_learners_tests(self):
         d = _detail(self._db(), subtype="word_choice")
         assert d["word_level"] is True
-        assert d["words"] == [{"wrote": "知道", "use": "了解", "times": 1},
-                              {"wrote": "厉害", "use": "严重", "times": 1}]
+        assert d["words"] == [
+            {"wrote": "知道", "use": "了解", "times": 1, "error_ids": [2], "group": "new"},
+            {"wrote": "厉害", "use": "严重", "times": 1, "error_ids": [1], "group": "new"}]
         found = {f["text"]: f for f in d["from_your_tests"]}
         assert set(found) == {"我想了解你的想法。", "情况越来越严重了。"}
         assert found["情况越来越严重了。"]["gloss"] == "It is getting more serious."
@@ -271,8 +272,9 @@ class TestRoute:
         seen = {}
         app.supabase_service = object()
         monkeypatch.setattr(dt_routes, "_resolve_l1_language_id", lambda db, uid: 1)
-        monkeypatch.setattr(DimensionService, "get_language_id", classmethod(lambda cls, c, *a: 3))
-        monkeypatch.setattr(DimensionService, "get_language_code", classmethod(lambda cls, i: {1: "zh"}[i]))
+        # plain functions work whether DimensionService is the class or conftest's mock
+        monkeypatch.setattr(DimensionService, "get_language_id", lambda *a, **k: 3)
+        monkeypatch.setattr(DimensionService, "get_language_code", lambda *a: {1: "zh"}[a[-1]])
         monkeypatch.setattr(pv, "detail", lambda db, **kw: seen.update(kw) or {"subtype": kw["subtype"]})
         r = client.get("/api/dual-translation/profile/ja/wa_ga", headers=auth_headers)
         assert r.status_code == 200

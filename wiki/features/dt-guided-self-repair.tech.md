@@ -3,7 +3,7 @@ title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -1989,4 +1989,14 @@ answer (owner decision: offered after a reveal too). The list scrolls inside the
 fixtures regenerated (`DT_REPAIR_WRITE_FIXTURES=1`). Tests: `TestLastTryAndAttempts` (5) in
 `tests/test_dt_repair_service.py`; sheet tests for the free issue, the review after fixed, the last-try answer screen
 and the review link; the contract walkthroughs now expect `review` after a fix that followed a wrong try.
+
+### 19.1 "Did you know this word?" (added 2026-12-13)
+Every answer payload has `ask_words: [{error_id, word, wrote}]`: the sentence's `word_choice` mistakes with a local
+correction (not a whole-sentence one), deduplicated by word, at most 3; `[]` for `no_issue`. The answer screen shows
+"Did you know this word? **word**" with **New to me** / **Knew it, mixed them up** under the explanation. Optional,
+not a hint, Next works without it; the reply is kept on the step (`s.asked`) across the attempts review. A tap posts
+`POST /api/dual-translation/word-known` (`{error_ids: [error_id], answer}`) and replaces the buttons with "Noted: …";
+a failure keeps the buttons with "Couldn't save that". See [[features/dual-translation-remediation.tech]] and
+[[decisions/ADR-080-dt-wrong-word-split-by-asking]]. Tests: `tests/unit/dt-repair-sheet.test.js` ("asks did you know
+this word"); the stand-in API's `sick` item carries `wordChoice: 101`.
 
