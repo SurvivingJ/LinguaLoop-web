@@ -19,13 +19,15 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 86 | 102 |
+| Not Started | 87 | 103 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 79 | 78 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 82 | 81 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
 | Done | 262 | 414 |
-| **Total distinct task ids** | **453** | **628** |
+| **Total distinct task ids** | **457** | **632** |
+
+*2026-12-13 (review item 15, filed):* four new ids in [[tasklist/answer-length-distractors.tasks]] (owner: "wait for now"): TASK-1329, 1330 and 1331 are `[?]` (+3 Awaiting), TASK-1332 (token cap for the judge) is Not Started (+1): Not Started 86→87 (union 102→103), Awaiting 79→82 (78→81), total 453→457 (union 628→632).
 
 *2026-12-13 (review item 16):* TASK-1201 (the nine November migrations) and TASK-1211 (FSRS review day, group 10) confirmed live by their post-checks and marked Done: Not Started 87→86 (union 103→102), Awaiting 80→79 (79→78), Done 260→262 (412→414).
 
@@ -1584,7 +1586,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1214 | codebase-review-2026-11-22 | Audit EXECUTE grants on public functions | [ ] | S | — |
 | TASK-1215 | codebase-review-2026-11-22 | Enforce the Content-Security-Policy and review access-token storage | [x] | XL | TASK-1216 |
 | TASK-1216 | codebase-review-2026-11-22 | Cut /session page weight | [~] | XL | E2E coverage for /session (first sub-step) |
-| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap | [~] | L | — |
+| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap (2026-12-13: migration, two index drops and llm_calls VACUUM FULL applied; the word_assets backfill waits for the deploy) | [~] | L | — |
 | TASK-1218 | codebase-review-2026-11-22 | Pipeline script safety: align write conventions and fix the skill text (convention + skill text done 2026-11-23; transactional classifier rebuild / sentence-reference upload RPCs and `Corpuses/ingest_corpus.py` open) | [~] | L | — |
 | TASK-1219 | codebase-review-2026-11-22 | Test-suite follow-ups | [ ] | L | — |
 | TASK-1220 | codebase-review-2026-11-22 | Unknown test slug on the submit routes probably returns 500 instead of 404 | [ ] | S | — |
@@ -1727,6 +1729,10 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
+| TASK-1329 | answer-length-distractors | Judged preview of 10 rewrites per language | [?] Blocked (OpenRouter key limit; owner go-ahead) | S | — |
+| TASK-1330 | answer-length-distractors | First live batch of 50 rewritten questions | [?] Blocked (after TASK-1329; owner go-ahead) | S | TASK-1329 |
+| TASK-1331 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1330) | M | TASK-1330 |
+| TASK-1332 | answer-length-distractors | Give the distractor judge a token cap | [ ] | XS | — |
 
 ## Fully complete (archived, nothing remaining)
 
