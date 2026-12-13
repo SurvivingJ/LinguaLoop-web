@@ -4,7 +4,9 @@
 -- Date: 2026-12-12   Task: TASK-1217 (code review 2026-12-11, item 8)
 -- Spec: wiki/decisions/ADR-080-word-asset-content-in-storage.md
 --
--- STATUS: NOT APPLIED. Written for review; apply only with the owner's go-ahead.
+-- STATUS: APPLIED to the live project 2026-12-13 (owner's go-ahead), VALIDATE CONSTRAINT run after.
+--   Checked after: content nullable, 0 rows with content_path, constraint validated, bucket private/1 MB,
+--   view runs (14 rows), both functions service_role-only. The backfill has NOT been run.
 --
 -- Additive and catalog-only: no existing row is rewritten (the database is ~439 MB of the
 -- 500 MB cap; an UPDATE of all 96,930 rows would write ~112 MB of new row versions).
