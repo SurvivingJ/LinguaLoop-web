@@ -310,6 +310,13 @@ class TestOpenRangePassage:
         assert status == 422
         assert data['error_code'] == 'SENTENCES_MISSING'
 
+    def test_422_when_range_longer_than_two_sentences(self, app, monkeypatch):
+        created = self._wire(app, monkeypatch)
+        status, data, _ = self._open(app, sentence_end=2)
+        assert status == 422
+        assert data['error_code'] == 'WINDOW_TOO_LONG'
+        assert created == []
+
     def test_409_when_hash_stale(self, app, monkeypatch):
         stale = [dict(SENTENCES[0], transcript_hash='old'), SENTENCES[1]]
         self._wire(app, monkeypatch, sentences=stale)

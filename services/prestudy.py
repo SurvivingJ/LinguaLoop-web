@@ -781,10 +781,12 @@ def primed_missed(prime_words, followup_answers: list[dict], allowed: set[int]) 
 
 def choose_produce_window(db, test: dict, l1_language_id: int, primed: list[int],
                           wrong: list[int]) -> Optional[tuple[int, int]]:
-    """The 2-4 sentence window with the most primed senses (then wrong-question
-    senses, then shorter) whose references all exist in ``l1_language_id`` and
-    clear the language's tightness floor."""
-    from services.dual_translation.passage_builder import select_window_for_primed
+    """The two-sentence window with the most primed senses (then wrong-question
+    senses, then shorter) whose references all exist in ``l1_language_id``,
+    clear the language's tightness floor and stay within the language's
+    character cap."""
+    from services.dual_translation.passage_builder import max_window_chars, select_window_for_primed
+    from services.dual_translation.sentence_refs import LANG_CODE
     from services.dual_translation.sentence_refs import FLOOR_OVERRIDE_REVIEWS
     rows = db.table('test_sentences').select('id, idx, l2_text, token_start, token_end, transcript_hash') \
         .eq('test_id', test['id']).order('idx').execute().data or []
@@ -819,7 +821,8 @@ def choose_produce_window(db, test: dict, l1_language_id: int, primed: list[int]
             agreed.add(int(row['idx']))
     floor = PRODUCE_TIGHTNESS_FLOOR.get(int(test['language_id']), 0.6)
     return select_window_for_primed(rows, primed, wrong, refs_ok, tight, floor,
-                                    token_map=test.get('vocab_token_map'), agreed=frozenset(agreed))
+                                    token_map=test.get('vocab_token_map'), agreed=frozenset(agreed),
+                                    max_chars=max_window_chars(LANG_CODE.get(int(test['language_id']))))
 
 
 def resolve_produce_l1(test_language_id, preferred) -> Optional[int]:
