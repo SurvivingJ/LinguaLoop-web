@@ -26,6 +26,7 @@
   'use strict';
 
   const BASE = '/api/dual-translation/repair';
+  const WORD_KNOWN = '/api/dual-translation/word-known';
   const DEFAULT_AUTO_MS = 1600;
   const CHECK_TIMEOUT_MS = 7000;
   const CALL_TIMEOUT_MS = 10000;
@@ -817,13 +818,80 @@
           `<div class="dtr-orig" id="dtr-orig"><h2 id="dtr-h" tabindex="-1">${esc(heading)}</h2>` +
           mineBlock +
           `<div class="dtr-cmp dtr-ans" id="dtr-cmp-ans"><span class="dtr-tag">${esc(ansTag)}</span><span class="dtr-sent"${lang}>${ans}</span></div>` +
-          `${why}</div>`,
+          `${why}${askHtml(s, L)}</div>`,
         act:
           review +
           (s.drill
             ? primaryBtn('dtr-drill', tr('dt_repair.drill_start', null, 'Practise it'), 'drill')
             : primaryBtn('dtr-next', nextLabel(), 'next')),
       };
+    }
+
+    // "Did you know this word?" under the answer, for each wrong-word mistake in the sentence.
+    // Optional: Next works without an answer. The answer is kept on the step (s.asked).
+    function askHtml(s, L) {
+      const words = (s.answer && Array.isArray(s.answer.ask_words) && s.answer.ask_words) || [];
+      if (!words.length) return '';
+      return `<div class="dtr-ask" id="dtr-ask">${words.map((w) => askWordHtml(s, w, L)).join('')}</div>`;
+    }
+
+    function askWordHtml(s, w, L) {
+      const state = (s.asked || {})[w.error_id];
+      const word = `<b${L ? ` lang="${esc(L)}"` : ''}>${esc(w.word)}</b>`;
+      let body;
+      if (state === 'new' || state === 'mixed') {
+        body = `<p class="dtr-ask-q" role="status">${word} · ${esc(
+          state === 'new'
+            ? tr('dt_repair.ask_saved_new', null, 'Noted: a new word')
+            : tr('dt_repair.ask_saved_mixed', null, 'Noted: you mixed up two words')
+        )}</p>`;
+      } else {
+        const busy = state === 'saving' ? ' disabled' : '';
+        const err =
+          state === 'error'
+            ? `<p class="dtr-ask-err">${esc(tr('dt_repair.ask_error', null, "Couldn't save that. Try again."))}</p>`
+            : '';
+        body =
+          `<p class="dtr-ask-q">${esc(tr('dt_repair.ask_known', null, 'Did you know this word?'))} ${word}</p>` +
+          `<div class="dtr-ask-btns"><button class="dtr-btn dtr-plain dtr-ask-b" type="button" data-act="known" data-ans="new" data-eid="${esc(w.error_id)}"${busy}>${esc(tr('dt_repair.ask_new', null, 'New to me'))}</button>` +
+          `<button class="dtr-btn dtr-plain dtr-ask-b" type="button" data-act="known" data-ans="mixed" data-eid="${esc(w.error_id)}"${busy}>${esc(tr('dt_repair.ask_mixed', null, 'Knew it, mixed them up'))}</button></div>` +
+          err;
+      }
+      return `<div class="dtr-askw" data-eid="${esc(w.error_id)}">${body}</div>`;
+    }
+
+    async function answerKnown(btn) {
+      const s = cur();
+      const eid = Number(btn.dataset.eid);
+      const ans = btn.dataset.ans;
+      const words = (s && s.answer && s.answer.ask_words) || [];
+      const w = words.find((x) => x.error_id === eid);
+      if (!w || (ans !== 'new' && ans !== 'mixed')) return;
+      s.asked = s.asked || {};
+      const redraw = () => {
+        const box = $(`.dtr-askw[data-eid="${eid}"]`);
+        if (box) box.outerHTML = askWordHtml(s, w, (s.answer && s.answer.l2) || l2Of(s));
+      };
+      s.asked[eid] = 'saving';
+      redraw();
+      let ok = false;
+      try {
+        const res = await doFetch(WORD_KNOWN, {
+          method: 'POST',
+          body: JSON.stringify({ error_ids: [eid], answer: ans }),
+        });
+        ok = !!(res && res.ok);
+      } catch {
+        ok = false;
+      }
+      s.asked[eid] = ok ? ans : 'error';
+      redraw();
+      if (ok)
+        live(
+          ans === 'new'
+            ? tr('dt_repair.ask_saved_new', null, 'Noted: a new word')
+            : tr('dt_repair.ask_saved_mixed', null, 'Noted: you mixed up two words')
+        );
     }
 
     // At least `n` checked attempts this sitting (the original sentence is not one).
@@ -2614,6 +2682,7 @@
           return s && s.retryAction ? s.retryAction() : undefined;
         }
         if (act === 'skip') return skipItem();
+        if (act === 'known') return answerKnown(btn);
         if (act === 'review') {
           const s = cur();
           if (!s || !s.attempts) return undefined;

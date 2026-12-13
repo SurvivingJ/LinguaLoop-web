@@ -11,14 +11,15 @@ here from what is already stored, with no new tables:
   identical mistakes are merged and counted;
 * ``words`` - for word-level types (wrong word, kanji, measure word ...), every
   distinct "you wrote X -> use Y" pair, because those are words to learn one by
-  one rather than one pattern;
+  one rather than one pattern; wrong-word mistakes also carry their mistake ids and
+  a ``group`` (``new`` word or ``mixed`` up, word_known.py) the learner can change;
 * ``examples`` - written correct examples of the type in the study language
   (``profile_content/examples_<l2>.json``), glossed in the learner's language;
 * ``from_your_tests`` - for word-level types, sentences from tests the learner
   has taken that use one of the corrected words, with their translation.
 
 Reads: dt_submission, dt_passage, dt_error_instance, test_attempts,
-test_sentences, test_sentence_references. Writes nothing.
+test_sentences, test_sentence_references. Writes nothing (answers go through word_known).
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ import logging
 import os
 from typing import Optional
 
+from services.dual_translation import word_known
 from services.dual_translation.repair import sentences
 
 logger = logging.getLogger(__name__)
@@ -172,7 +174,7 @@ def _errors(db, submission_ids: list, subtype: str) -> list:
         rows += (db.table("dt_error_instance")
                  .select("id, submission_id, sentence_index, span_reproduction, span_reference, "
                          "learner_form, corrected_form, explanation, model_note, explanation_source, "
-                         "span_source, correction_source, is_mistake, created_at")
+                         "span_source, correction_source, is_mistake, explanation_variant, created_at")
                  .in_("submission_id", part).eq("subtype", subtype).execute()).data or []
     # the profile leaves out slips the learner corrected themselves (synthesis.gate_mistakes)
     rows = [r for r in rows if not r.get("is_mistake")]
@@ -223,6 +225,8 @@ def _mistake(err: dict, sub: dict, passage: dict) -> Optional[dict]:
         "at": err.get("created_at"),
         "times": 1,
         "_reference": reference,
+        "_ids": [err["id"]],
+        "_variant": err.get("explanation_variant"),
     }
 
 
@@ -234,6 +238,7 @@ def _merge(mistakes: list) -> list:
             else (_norm(m["learner_sentence"]), _norm(m["corrected_sentence"]))
         if key in out:
             out[key]["times"] += 1
+            out[key]["_ids"] += m["_ids"]
         else:
             out[key] = m
     return list(out.values())
@@ -321,12 +326,19 @@ def detail(db, *, user_id: str, subtype: str, l2_code: str, l2_language_id: int,
             built.append(m)
     merged = _merge(built)
     skip = {_norm(m["_reference"]) for m in built}
+    words = []
     for m in merged:
         m.pop("_reference", None)
+        ids, variant = m.pop("_ids"), m.pop("_variant")
+        if m["corrected_form"]:
+            word = {"wrote": m["learner_form"], "use": m["corrected_form"], "times": m["times"]}
+            if subtype == "word_choice":
+                # newest mistake first, so its variant is the latest answer or guess
+                word.update(error_ids=ids[:word_known.MAX_ERRORS], group=word_known.group_of(variant))
+            words.append(word)
     out["mistakes"] = merged[:MAX_MISTAKES]
     if subtype in WORD_LEVEL:
-        out["words"] = [{"wrote": m["learner_form"], "use": m["corrected_form"], "times": m["times"]}
-                        for m in merged if m["corrected_form"]][:MAX_WORDS]
+        out["words"] = words[:MAX_WORDS]
         try:
             out["from_your_tests"] = _test_sentences(
                 db, user_id, l2_language_id, l1_language_id,

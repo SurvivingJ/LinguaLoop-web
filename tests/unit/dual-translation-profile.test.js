@@ -127,14 +127,20 @@ const DETAIL = {
 };
 
 let calls;
+let posts = [];
 let detailOk;
 
 async function boot(entries = ENTRIES) {
   document.body.innerHTML = contentBlock();
   calls = [];
   window.LinguaI18n = undefined;
-  window.authFetch = async (url) => {
+  posts = [];
+  window.authFetch = async (url, o) => {
     calls.push(url);
+    if (o && o.method === 'POST') {
+      posts.push({ url, body: JSON.parse(o.body) });
+      return { ok: true, status: 200, json: async () => ({}) };
+    }
     if (url === '/api/dual-translation/profile') {
       return { ok: true, status: 200, json: async () => ({ entries }) };
     }
@@ -237,6 +243,33 @@ describe('opening a mistake type', () => {
     card.dispatchEvent(new Event('toggle'));
     await open(card);
     expect(calls.length).toBe(n);
+  });
+
+  it('wrong words split into new and mixed-up; moving one saves the answer', async () => {
+    const original = DETAIL.words;
+    DETAIL.words = [
+      { wrote: 'スキル', use: '技法', times: 2, error_ids: [7, 3], group: 'new' },
+      { wrote: '習って', use: '教えて', times: 1, error_ids: [5], group: 'mixed' },
+    ];
+    try {
+      await boot();
+      const card = $('.dtp-type[data-subtype="word_choice"]');
+      await open(card);
+      expect(card.querySelector('.dtp-words--new').textContent).toContain('スキル → 技法');
+      expect(card.querySelector('.dtp-words--mixed').textContent).toContain('習って → 教えて');
+      const btn = card.querySelector('.dtp-words--new .dtp-move');
+      expect(btn.textContent).toBe('I knew it, I mixed them up');
+      posts.length = 0;
+      btn.click();
+      await settle();
+      expect(posts).toEqual([
+        { url: '/api/dual-translation/word-known', body: { error_ids: [7, 3], answer: 'mixed' } },
+      ]);
+      expect(card.querySelector('.dtp-words--new')).toBeNull();
+      expect(card.querySelectorAll('.dtp-words--mixed li').length).toBe(2);
+    } finally {
+      DETAIL.words = original;
+    }
   });
 
   it('a failed load offers a retry that loads it', async () => {

@@ -53,6 +53,7 @@ from services.dual_translation import primed_token
 from services.dual_translation import output_sanitizer
 from services.dual_translation import provider_errors
 from services.dual_translation import profile_view
+from services.dual_translation import word_known
 from services.concurrency import run_parallel
 from services.dual_translation.grader_cascade import grade_submission, get_active_rubric
 from services.dual_translation.repair import budget as repair_budget
@@ -962,6 +963,30 @@ def get_profile_detail(l2: str, subtype: str) -> ApiResponse:
     except Exception as e:
         logger.error("Error fetching error-profile detail %s/%s for %s: %s", l2, subtype, g.current_user_id, e)
         return server_error("Failed to fetch this part of your error profile")
+
+
+@dual_translation_bp.route('/word-known', methods=['POST'])
+@supabase_jwt_required
+def post_word_known() -> ApiResponse:
+    """The learner's answer to "did you know this word?" for their wrong-word
+    mistakes: body ``{error_ids: [int], answer: 'new' | 'mixed'}``. Saved on the
+    mistakes and, when the word is in the dictionary, as vocabulary evidence
+    (services/dual_translation/word_known.py). No flashcards are added."""
+    body = request.get_json(silent=True) or {}
+    try:
+        db = current_app.supabase_service
+        if not db:
+            return server_error("Database service not configured")
+        data = word_known.answer(db, user_id=g.current_user_id, error_ids=body.get('error_ids'),
+                                 answer=body.get('answer'))
+        return api_success(data)
+    except word_known.WordKnownError as e:
+        if e.status == 404:
+            return not_found(e.message)
+        return bad_request(e.message)
+    except Exception as e:
+        logger.error("Error saving word-known answer for %s: %s", g.current_user_id, e)
+        return server_error("Couldn't save your answer")
 
 
 # ============================================================================

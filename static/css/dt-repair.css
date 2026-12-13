@@ -795,6 +795,44 @@
   font-size: 0.9375rem;
 }
 
+/* ---------- "did you know this word?" under a wrong-word answer ---------- */
+.dtr-ask {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dtr-ask-q {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  color: var(--dtr-text-2);
+}
+
+.dtr-ask-q b {
+  color: var(--dtr-text);
+}
+
+.dtr-ask-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dtr-btn.dtr-ask-b {
+  width: auto;
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+}
+
+.dtr-ask-err {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  color: var(--dtr-text-2);
+}
+
 /* ---------- lock-in drill after "Show answer" (tech §18): copy, gaps, in full ---------- */
 .dtr-drill {
   flex: 1 1 auto;

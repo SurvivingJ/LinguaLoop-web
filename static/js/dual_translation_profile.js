@@ -335,7 +335,97 @@
       return;
     }
     card.dataset.loaded = '1';
+    card._detail = data;
     box.innerHTML = detailHtml(data, card.dataset.l2);
+    box.addEventListener('click', function (e) {
+      const btn = e.target.closest && e.target.closest('.dtp-move');
+      if (btn && !btn.disabled) moveWord(card, btn);
+    });
+  }
+
+  function wordGroupHtml(words, group, head, L2) {
+    if (!words.length) return '';
+    const move =
+      group === 'new'
+        ? label('dual_translation.profile.move_mixed', 'I knew it, I mixed them up')
+        : label('dual_translation.profile.move_new', 'It was new to me');
+    return (
+      head +
+      '<p class="dtp-detail-note">' +
+      escapeHtml(
+        group === 'new'
+          ? label('dual_translation.profile.new_words_what', 'Words you didn’t know yet.')
+          : label(
+              'dual_translation.profile.mixed_words_what',
+              'Words you know but used in the wrong place.'
+            )
+      ) +
+      '</p><ul class="dtp-words dtp-words--' +
+      group +
+      '">' +
+      words
+        .map(function (w) {
+          const ids = (w.error_ids || []).join(',');
+          return (
+            '<li><span' +
+            L2 +
+            '><del>' +
+            escapeHtml(w.wrote) +
+            '</del> → <b>' +
+            escapeHtml(w.use) +
+            '</b></span>' +
+            (w.times > 1
+              ? ' <span class="dtp-times">' +
+                escapeHtml(label('dual_translation.profile.times', '×{n}', { n: w.times | 0 })) +
+                '</span>'
+              : '') +
+            (ids
+              ? ' <button type="button" class="dtp-move ld-btn" data-ids="' +
+                escapeHtml(ids) +
+                '" data-to="' +
+                (group === 'new' ? 'mixed' : 'new') +
+                '">' +
+                escapeHtml(move) +
+                '</button>'
+              : '') +
+            '</li>'
+          );
+        })
+        .join('') +
+      '</ul>'
+    );
+  }
+
+  // Move one word to the other group: save the answer, then redraw the open detail.
+  async function moveWord(card, btn) {
+    const data = card._detail;
+    const ids = String(btn.dataset.ids || '')
+      .split(',')
+      .map(Number)
+      .filter((n) => n > 0);
+    const to = btn.dataset.to;
+    if (!data || !ids.length || (to !== 'new' && to !== 'mixed')) return;
+    btn.disabled = true;
+    let ok = false;
+    try {
+      const resp = await window.authFetch('/api/dual-translation/word-known', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ error_ids: ids, answer: to }),
+      });
+      ok = !!(resp && resp.ok);
+    } catch (e) {
+      ok = false;
+    }
+    if (!ok) {
+      btn.disabled = false;
+      btn.textContent = label('dual_translation.profile.move_error', "Couldn't save. Try again");
+      return;
+    }
+    (data.words || []).forEach(function (w) {
+      if ((w.error_ids || []).join(',') === ids.join(',')) w.group = to;
+    });
+    card.querySelector('.dtp-detail').innerHTML = detailHtml(data, card.dataset.l2);
   }
 
   function heading(key, fallback) {
@@ -399,7 +489,22 @@
     }
 
     const words = Array.isArray(d.words) ? d.words : [];
-    if (d.word_level && words.length) {
+    if (d.word_level && words.some((w) => w.group)) {
+      // Wrong-word mistakes: words the learner did not know, and words they mixed up. The
+      // grader's guess places each word; the learner's answer moves it (POST /word-known).
+      html += wordGroupHtml(
+        words.filter((w) => w.group !== 'mixed'),
+        'new',
+        heading('dual_translation.profile.new_words', 'New words'),
+        L2
+      );
+      html += wordGroupHtml(
+        words.filter((w) => w.group === 'mixed'),
+        'mixed',
+        heading('dual_translation.profile.mixed_words', 'Mixed-up words'),
+        L2
+      );
+    } else if (d.word_level && words.length) {
       html +=
         heading('dual_translation.profile.words', 'Words to learn') +
         '<ul class="dtp-words">' +

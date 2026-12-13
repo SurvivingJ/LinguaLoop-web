@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-12 (**DT ERROR PROFILE IN PLAIN LANGUAGE** — owner: the profile page was too broad and not plain English; it now shows each mistake type in plain words (en/zh/ja), the learner's own mistakes with corrections, words to learn, written correct examples and sentences from their tests; new `GET /api/dual-translation/profile/<l2>/<subtype>`; no schema change. See [[features/dual-translation-remediation.tech]].)
+Last updated: 2026-12-13 (**DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-080-dt-wrong-word-split-by-asking]].)
+
+Prior: 2026-12-12 (**DT ERROR PROFILE IN PLAIN LANGUAGE** — owner: the profile page was too broad and not plain English; it now shows each mistake type in plain words (en/zh/ja), the learner's own mistakes with corrections, words to learn, written correct examples and sentences from their tests; new `GET /api/dual-translation/profile/<l2>/<subtype>`; no schema change. See [[features/dual-translation-remediation.tech]].)
 
 Prior: 2026-12-12 (**DT REPAIR: LAST TRY + ATTEMPTS REVIEW** — owner: retrying should show the correction of the answer just submitted and, once right, every attempt and what kept coming up; no schema change. Code and tests only. See [[features/dt-guided-self-repair.tech]] section 19.)
 
@@ -417,6 +419,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]] — **WITHDRAWN 2026-12-02** (built, then taken out; not in the code): leave sentences identical to the reference out of the single-call grader request; saving -0.1 % to 2.2 % of a request, none for short zh / ja sentences; the grader still sends every sentence
 - [[decisions/ADR-078-prestudy-self-reported-known-words]] — **ACCEPTED 2026-12-04**: a learner can mark a word known in prestudy (preview popover, prime dock); it is treated as fully known (p_known >= 0.90, own evidence kind, no side effects), and the word's other prestudy evidence is skipped
 - [[decisions/ADR-079-dt-show-answer-lock-in-drill]] — **PROPOSED 2026-12-04**: after Show answer in the DT repair sheet the learner must copy the answer 5 times, fill random gaps (3 rounds), then re-translate in full; no change to scheduling or score; no cap; also fires on a low-graded sentence (penalty 5: one major, or five minors); one additive migration (not written). Spec: [[features/dt-guided-self-repair.tech]] §18
+- [[decisions/ADR-080-dt-wrong-word-split-by-asking]] — **ACCEPTED 2026-12-13**: wrong-word mistakes split into new words and mixed-up words by asking the learner; stored in `explanation_variant` and vocabulary evidence (no new table, no migration, no flashcards)
 
 ## Task Lists
 - [[tasklist/zh-ja-content-seeding.tasks]] — **NEW 2026-11-22** (TASK-1034–1043, draft for owner review): apply the staged zh/ja fat-seed exercise assets and the 573 staged topics; database-space decision first (TASK-1034)

@@ -450,6 +450,30 @@ describe('answer view', () => {
     expect($('#dtr-review')).toBeNull();
   });
 
+  it('asks "did you know this word?" under a wrong-word answer and saves the reply', async () => {
+    openPass('en_errors');
+    await click('#dtr-go');
+    for (let i = 0; i < 4; i++) {
+      type(`It's a sick way to learn by doing.${'q'.repeat(i + 1)}`);
+      await click('#dtr-check');
+    }
+    expect(view()).toBe('reveal');
+    const ask = $('.dtr-askw[data-eid="101"]');
+    expect(ask.querySelector('.dtr-ask-q').textContent).toBe('Did you know this word? great');
+    expect(ask.querySelector('b').lang).toBe('en');
+    await click('.dtr-ask-b[data-ans="mixed"]');
+    const sent = mock.callsTo(/word-known/);
+    expect(sent.length).toBe(1);
+    expect(sent[0].body).toEqual({ error_ids: [101], answer: 'mixed' });
+    expect($('.dtr-askw[data-eid="101"]').textContent).toContain('Noted: you mixed up two words');
+    expect($('.dtr-ask-b')).toBeNull();
+    // the reply stays after a trip to the attempts review
+    await click('#dtr-review');
+    await click('#dtr-back');
+    expect($('.dtr-askw[data-eid="101"]').textContent).toContain('Noted');
+    expect($('#dtr-next')).not.toBeNull();
+  });
+
   it('"See your attempts" lists every try and goes back to the answer', async () => {
     openPass('en_errors');
     await click('#dtr-go');
