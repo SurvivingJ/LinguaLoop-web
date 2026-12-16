@@ -327,6 +327,14 @@ def test_noun_with_only_collective_measures_is_skipped():
     assert any('collective' in s.reason for s in skips)
 
 
+def test_noun_with_only_a_vague_measure_is_skipped():
+    # 粮食 and 纤维 take only 种 ("a kind of"), which fits nearly any noun.
+    build_index('classifier', ZH, ZH_WORDS, [pair('粮食', 40, primary=True, row_id=1)])
+    items, skips = generate(zh_ctx('粮食'), 'classifier_match')
+    assert items == []
+    assert any('collective' in s.reason for s in skips)
+
+
 def test_collective_alongside_an_individual_measure_still_builds():
     rows = [pair('羊', 23, primary=True, row_id=1), pair('羊', 20, row_id=2)]
     build_index('classifier', ZH, ZH_WORDS, rows)

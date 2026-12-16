@@ -48,7 +48,7 @@ def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
     if index.only_collective(answers):
         skips.append(Skip(
             _TYPE,
-            f'{ctx.lemma!r} only takes collective/part classifiers '
+            f'{ctx.lemma!r} only takes collective, part or vague classifiers '
             f'({", ".join(w.form for w in answers)})',
         ))
         return []

@@ -101,6 +101,13 @@ COLLECTIVE_FORMS: dict[str, frozenset[str]] = {
     'counter': frozenset(),
 }
 
+# Vague measures ("a kind of", "some", "a bit of") fit nearly any noun, so a
+# noun whose only answer is one of these has nothing to test either.
+VAGUE_FORMS: dict[str, frozenset[str]] = {
+    'classifier': frozenset({'种', '些', '点'}),
+    'counter': frozenset(),
+}
+
 # 一 + counter when the dictionary lists no irregular reading for "1".
 _ICHI = 'いち'
 
@@ -176,8 +183,10 @@ class MeasureIndex:
         return word.group_label in CONTAINER_GROUPS.get(self.kind, frozenset())
 
     def only_collective(self, answers: list[MeasureWord]) -> bool:
-        """True when every (non-generic) answer is a collective/part measure."""
-        collective = COLLECTIVE_FORMS.get(self.kind, frozenset())
+        """True when every (non-generic) answer is a collective, part or
+        vague measure, leaving no individual measure word to ask about."""
+        collective = (COLLECTIVE_FORMS.get(self.kind, frozenset())
+                      | VAGUE_FORMS.get(self.kind, frozenset()))
         return bool(answers) and all(w.form in collective for w in answers)
 
     def answers_for(self, lemma: str, sense_id: int | None = None) -> list[MeasureWord]:
