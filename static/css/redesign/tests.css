@@ -9,6 +9,7 @@
      2. Dictation player (.dict-player) — /test/<slug>/dictation and /session
      3. Browse Tests (.tl-page) — /tests
      4. Test intro "i" button (static/js/test-intro.js) — every test page
+     5. Shadowing player (.shadow-player) — /test/<slug>/shadowing (ADR-080)
    The test preview page (/test/<slug>/preview) is in css/pages/test-preview.css.
 
    Legacy rules in styles.css (".test-page …") still match some of the
@@ -514,7 +515,8 @@
 
 /* Loading overlay. */
 .rl-player .loading-overlay,
-.dict-player .loading-overlay {
+.dict-player .loading-overlay,
+.shadow-player .loading-overlay {
   position: fixed;
   inset: 0;
   z-index: 1080;
@@ -526,7 +528,8 @@
 }
 
 .rl-player .loading-spinner,
-.dict-player .loading-spinner {
+.dict-player .loading-spinner,
+.shadow-player .loading-spinner {
   padding: 24px 32px;
   border-radius: var(--r-card);
   background: var(--surface);
@@ -536,7 +539,8 @@
 }
 
 .rl-player .spinner-icon,
-.dict-player .spinner-icon {
+.dict-player .spinner-icon,
+.shadow-player .spinner-icon {
   width: 36px;
   height: 36px;
   margin: 0 auto 10px;
@@ -1295,8 +1299,369 @@ body:not(.ld-task) .ld-taskbar .test-intro-btn {
   .rl-player .rl-sw,
   .rl-player .rl-sw::after,
   .rl-player .spinner-icon,
-  .dict-player .spinner-icon {
+  .dict-player .spinner-icon,
+  .shadow-player .spinner-icon {
     transition: none;
     animation-duration: 2.4s;
+  }
+}
+
+/* ==================================================================
+   5. Shadowing player (.shadow-player) — static/js/session/players/shadowing.js
+   Hear a sentence, say it back, the next one starts by itself. The ring in
+   the middle shows whose turn it is; data-phase on the root drives it.
+   ================================================================== */
+
+/* The player shows and hides its parts with the hidden attribute; the flex
+   rules below would otherwise win over it. */
+.shadow-player [hidden] {
+  display: none !important;
+}
+
+.shadow-player .sh-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shadow-player .sh-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shadow-player--framed .sh-head {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.shadow-player .sh-how {
+  padding: 16px;
+}
+
+.shadow-player .sh-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.shadow-player .sh-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.shadow-player .sh-steps i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-wash);
+  color: var(--brand);
+  font-size: 1.05rem;
+}
+
+.shadow-player .sh-note {
+  margin: 0;
+}
+
+.shadow-player .sh-keys {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shadow-player .sh-keys {
+    display: block;
+  }
+}
+
+/* Settings: a quiet disclosure under the main card. */
+.shadow-player .sh-settings {
+  padding: 4px 16px;
+}
+
+.shadow-player .sh-settings > summary {
+  padding: 10px 0;
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shadow-player .sh-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 14px;
+}
+
+.shadow-player .sh-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.shadow-player .sh-field select {
+  width: auto;
+  min-width: 9rem;
+}
+
+/* Progress. */
+.shadow-player .sh-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.shadow-player .sh-progress-track {
+  flex: 1 0 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.shadow-player .sh-progress-bar {
+  width: 0;
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.3s ease;
+}
+
+/* The turn ring: listen (brand), your turn (glow), heard (good). */
+.shadow-player .sh-ring {
+  --ring: var(--brand);
+  --ring-wash: var(--brand-wash);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+.shadow-player[data-phase='listen'] .sh-ring,
+.shadow-player[data-phase='speaking'] .sh-ring,
+.shadow-player[data-phase='tap'] .sh-ring {
+  --ring: var(--glow);
+  --ring-wash: var(--glow-wash);
+}
+
+.shadow-player[data-phase='gap'] .sh-ring {
+  --ring: var(--good);
+  --ring-wash: var(--good-wash);
+}
+
+.shadow-player[data-phase='paused'] .sh-ring,
+.shadow-player[data-phase='calibrate'] .sh-ring {
+  --ring: var(--ink-3);
+  --ring-wash: var(--surface-2);
+}
+
+.shadow-player .sh-ring-core {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--ring-wash);
+  color: var(--ring);
+  font-size: 2.1rem;
+  box-shadow: 0 0 0 3px var(--ring);
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shadow-player .sh-phase {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Mic level: a short bar under the ring, live only while it is your turn. */
+.shadow-player .sh-meter {
+  --level: 0;
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.shadow-player[data-phase='listen'] .sh-meter,
+.shadow-player[data-phase='speaking'] .sh-meter {
+  visibility: visible;
+}
+
+.shadow-player .sh-meter > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--glow);
+  transform: scaleX(var(--level));
+  transform-origin: left center;
+  transition: transform 60ms linear;
+}
+
+/* The sentence. */
+.shadow-player .sh-line {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px 12px;
+}
+
+.shadow-player .sh-text {
+  margin: 0;
+  min-height: 2.6em;
+  color: var(--ink);
+  font-size: 1.35rem;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.shadow-player .sh-text:lang(en),
+.shadow-player .sh-text:lang(es),
+.shadow-player .sh-text:lang(de),
+.shadow-player .sh-text:lang(it) {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.shadow-player .sh-text rt {
+  color: var(--ink-3);
+  font-size: 0.5em;
+}
+
+.shadow-player .sh-text.is-hidden {
+  display: grid;
+  place-items: center;
+}
+
+.shadow-player .sh-text-mask {
+  display: block;
+  width: min(70%, 260px);
+  height: 0.8em;
+  border-radius: 0.4em;
+  background: repeating-linear-gradient(90deg, var(--surface-2) 0 1.2em, transparent 1.2em 1.5em);
+}
+
+.shadow-player .sh-translation {
+  margin: 0;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.shadow-player .sh-line-tools {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shadow-player .sh-line-tools .ld-chip[aria-pressed='true'] {
+  background: var(--brand-wash);
+  color: var(--brand);
+}
+
+/* Dock controls. */
+.shadow-player .sh-dock {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.shadow-player .sh-start {
+  flex: 1;
+  max-width: 420px;
+}
+
+.shadow-player .sh-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.shadow-player .sh-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.shadow-player .sh-ctl--main {
+  flex: 1;
+  max-width: 200px;
+  justify-content: center;
+}
+
+/* Summary. */
+.shadow-player .sh-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.shadow-player .sh-summary-icon {
+  color: var(--good);
+  font-size: 2.6rem;
+}
+
+.shadow-player .sh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.shadow-player .sh-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shadow-player .sh-stat {
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shadow-player[data-phase='speaking'] .sh-ring-core {
+    animation: sh-breathe 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes sh-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  50% {
+    box-shadow: 0 0 0 9px var(--ring-wash), 0 0 0 3px var(--ring);
   }
 }
