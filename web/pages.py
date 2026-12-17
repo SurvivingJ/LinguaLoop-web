@@ -18,6 +18,7 @@ PAGES = (
     ('/test/<slug>/pinyin', 'pinyin_test_page', 'test_pinyin.html'),
     ('/test/<slug>/pitch-accent', 'pitch_accent_test_page', 'test_pitch_accent.html'),
     ('/test/<slug>/dictation', 'dictation_test_page', 'test_dictation.html'),
+    ('/test/<slug>/shadowing', 'shadowing_test_page', 'test_shadowing.html'),
     ('/flashcards', 'flashcards', 'flashcards.html'),
     ('/word-list', 'word_list_page', 'word_list.html'),
     ('/calibration', 'calibration_page', 'calibration.html'),
