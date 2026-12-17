@@ -63,6 +63,7 @@ export default [
     files: [
       'static/js/pages/test.js',
       'static/js/pages/test-dictation.js',
+      'static/js/pages/test-shadowing.js',
       'static/js/pages/test-prestudy.js',
     ],
     languageOptions: { sourceType: 'module' },
