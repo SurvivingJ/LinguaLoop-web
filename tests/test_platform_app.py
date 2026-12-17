@@ -64,6 +64,7 @@ EXPECTED_PAGE_URLS = {
     'pinyin_test_page': '/test/abc/pinyin',
     'pitch_accent_test_page': '/test/abc/pitch-accent',
     'dictation_test_page': '/test/abc/dictation',
+    'shadowing_test_page': '/test/abc/shadowing',
     'flashcards': '/flashcards',
     'word_list_page': '/word-list',
     'calibration_page': '/calibration',
