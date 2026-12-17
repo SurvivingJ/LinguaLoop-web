@@ -402,8 +402,6 @@ export function mount(container, ctx) {
     if (state.stopListen) state.stopListen();
   }
 
-  const sleep = (ms) => new Promise((r) => window.setTimeout(r, ms));
-
   async function runLine() {
     stopRun();
     const token = state.token;
@@ -628,15 +626,6 @@ export function mount(container, ctx) {
     if (name === 'intro') state.phase = 'intro';
   }
 
-  const PHASES = {
-    calibrate: { icon: 'bi-soundwave', key: 'shadowing.phase.calibrate', en: 'Checking your mic. Stay quiet a moment.' },
-    play: { icon: 'bi-volume-up', key: 'shadowing.phase.listen', en: 'Listen' },
-    listen: { icon: 'bi-mic', key: 'shadowing.phase.your_turn', en: 'Your turn: say it back' },
-    speaking: { icon: 'bi-mic-fill', key: 'shadowing.phase.speaking', en: 'Listening…' },
-    gap: { icon: 'bi-check2', key: 'shadowing.phase.got_it', en: 'Got it' },
-    tap: { icon: 'bi-hand-index', key: 'shadowing.phase.tap', en: 'Say it, then tap Next' },
-    paused: { icon: 'bi-pause-fill', key: 'shadowing.phase.paused', en: 'Paused' },
-  };
 
   function setPhase(phase) {
     state.phase = phase;
@@ -743,6 +732,18 @@ export function mount(container, ctx) {
     state.wakeLock = null;
   }
 }
+
+const sleep = (ms) => new Promise((r) => window.setTimeout(r, ms));
+
+const PHASES = {
+  calibrate: { icon: 'bi-soundwave', key: 'shadowing.phase.calibrate', en: 'Checking your mic. Stay quiet a moment.' },
+  play: { icon: 'bi-volume-up', key: 'shadowing.phase.listen', en: 'Listen' },
+  listen: { icon: 'bi-mic', key: 'shadowing.phase.your_turn', en: 'Your turn: say it back' },
+  speaking: { icon: 'bi-mic-fill', key: 'shadowing.phase.speaking', en: 'Listening…' },
+  gap: { icon: 'bi-check2', key: 'shadowing.phase.got_it', en: 'Got it' },
+  tap: { icon: 'bi-hand-index', key: 'shadowing.phase.tap', en: 'Say it, then tap Next' },
+  paused: { icon: 'bi-pause-fill', key: 'shadowing.phase.paused', en: 'Paused' },
+};
 
 function formatSeconds(s) {
   const m = Math.floor(s / 60);
