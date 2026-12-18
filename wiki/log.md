@@ -7612,3 +7612,6 @@ Applied to `kpfqrjtfxmujzolwsvdq`: `fsrs_params_single_source` (fsrs_schedule_re
 
 ## [2026-12-13] update | Item 15 filed: answer-length distractor rewrite waits (TASK-1329–1332)
 Owner: "wait for now, file in wiki". Created [[evaluations/answer-length-distractors-2026-12-13]] (695 of 4,075 flagged; zh 355, en 127, ja 213; 6-question preview; why the judge is required) and [[tasklist/answer-length-distractors.tasks]] (TASK-1329–1331 blocked `[?]`, TASK-1332 token cap for the judges, Not Started). Pages created: 2. Pages updated: 2.
+
+## [2026-12-18] update | FSRS: a failed card is due tomorrow in Python, as in SQL
+Owner, asked whether the Python scheduler's minute learning steps (Again; Hard while learning) should stay due the same day or follow the SQL scheduler: "Tomorrow". `services/vocabulary/fsrs.py` now schedules all five one-minute steps for the next day; `tests/test_fsrs_parity.py` asserts the same `due_date` on all 56 reviews and adds `test_a_failed_card_is_due_tomorrow_not_today`. The 9 existing same-day cards are not rewritten. Pages updated: 2 ([[tasklist/review-2026-11-22.tasks]] TASK-1211, [[features/practice-engine.tech]]).
