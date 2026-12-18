@@ -145,17 +145,12 @@ def _no_definition_language(monkeypatch):
 
 @pytest.fixture
 def quiet_session(monkeypatch):
-    """get_session's side reads switched off: no follow-ups, no intro words, no DT cards."""
+    """get_session's side reads switched off: no follow-ups, no intro words."""
     monkeypatch.setattr(session_assembly, 'plan_today_iso', lambda db, u, lang: '2026-11-17')
     monkeypatch.setattr(session_assembly, 'local_today_iso', lambda tz, now=None: '2026-11-17')
     monkeypatch.setattr(prestudy, 'due_followup_senses', lambda *a, **k: [])
     monkeypatch.setattr(prestudy, 'mark_followups', lambda *a, **k: None)
     monkeypatch.setattr(intro_drill, 'ENABLED', False)
-    cards = []
-    monkeypatch.setattr(
-        'services.dual_translation.cards.select_error_exercises_for_practice',
-        lambda *a, **k: [dict(c) for c in cards])
-    return cards
 
 
 # ---------------------------------------------------------------------------
@@ -253,17 +248,13 @@ def test_hydrated_content_is_what_the_script_swap_and_jumbled_prep_rewrite(quiet
                               'hant': {'chunks': ['我們', '一起', '去']}}
 
 
-def test_markers_and_error_cards_are_left_alone(quiet_session, monkeypatch):
+def test_markers_are_left_alone(quiet_session, monkeypatch):
     fake = FakeHydrate({'e1': {'q': 'one'}})
     monkeypatch.setattr(store, 'hydrate', fake)
     gate = {'is_gate_marker': True, 'gate_name': 'gate_a', 'sense_id': 31,
             'expected_seconds': 180, 'mode': 'acquisition'}
     stress = {'is_stress_test_marker': True, 'sense_id': 32, 'expected_seconds': 420,
               'mode': 'acquisition'}
-    card = {'id': 'dt-error-7', 'exercise_type': 'dt_error', 'type': 'error_card',
-            'is_error_exercise': True, 'word_sense_id': None, 'card_id': 7,
-            'prompt_payload': {'p': 1}}
-    quiet_session.append(card)
     db = FakeDB(rpc_data={'get_practice_session': {'items': [
         _item('e1', 11, mode='acquisition'), dict(gate), dict(stress)]}})
     payload = _service(db).get_session('u', 3, mode='acquisition')
@@ -271,9 +262,8 @@ def test_markers_and_error_cards_are_left_alone(quiet_session, monkeypatch):
     assert len(fake.calls) == 1
     hydrated = fake.calls[0]['items']
     assert gate in hydrated and stress in hydrated          # passed through, untouched
-    assert not any(i.get('is_error_exercise') for i in hydrated)
     assert gate in payload['items'] and stress in payload['items']
-    assert card in payload['items'] and payload['error_cards_injected'] == 1
+    assert 'error_cards_injected' not in payload
     assert next(i for i in payload['items'] if i.get('exercise_id') == 'e1')['content'] == \
         {'q': 'one'}
 
@@ -531,8 +521,6 @@ def test_a_session_request_makes_at_most_two_hydrate_calls(monkeypatch):
     monkeypatch.setattr(intro_drill, 'block_for_session',
                         lambda svc, u, lang, mode, gloss_lang=None: intro_drill.build_block(
                             svc.db, u, lang, _ladder_rows(41), gloss_lang=gloss_lang))
-    monkeypatch.setattr('services.dual_translation.cards.select_error_exercises_for_practice',
-                        lambda *a, **k: [])
     fake = FakeHydrate({'x1': {'q': 'one'}, 'x2': {'q': 'two'}, 'e1': {'q': 'e'}})
     monkeypatch.setattr(store, 'hydrate', fake)
     db = FakeDB(tables={'exercises': rows},

@@ -256,16 +256,15 @@ Blueprint `grammar_drill` at `/api/grammar-drill`; validation and storage in `se
 
 ## Dual translation — [routes/dual_translation.py](../../routes/dual_translation.py) and [routes/dt_repair.py](../../routes/dt_repair.py)
 
-All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `dt_error_instance`, `dt_grading_call`, `dt_card`, `dt_card_review`, `dt_error_profile_entry`) have no RLS ownership rule the routes rely on: every handler re-checks `user_id`. Full behaviour is in [[features/dual-translation.tech]] and [[features/dt-guided-self-repair.tech]].
+All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `dt_error_instance`, `dt_grading_call`, `dt_error_profile_entry`; `dt_card` and `dt_card_review` are kept but unused since 2026-12-18) have no RLS ownership rule the routes rely on: every handler re-checks `user_id`. Full behaviour is in [[features/dual-translation.tech]] and [[features/dt-guided-self-repair.tech]].
 
 | Method | Path | Handler | Reaches | Client |
 |---|---|---|---|---|
-| GET | `/api/dual-translation/next` | `dual_translation.get_next` | `language_id?`, `reserve=1`, `test_id?`; RPC `dt_next_inputs` (per-table fallback), `dt_submission` insert/reuse, `dt_card`; `404 ALL_DONE` / `NO_PASSAGES`; about 1 in `DT_ERROR_CARD_INTERLEAVE_EVERY` calls serves a due error card (`type:'error_card'`) | yes |
+| GET | `/api/dual-translation/next` | `dual_translation.get_next` | `language_id?`, `reserve=1`, `test_id?`; RPC `dt_next_inputs` (per-table fallback), `dt_submission` insert/reuse; `404 ALL_DONE` / `NO_PASSAGES`; always a passage (the due-error-card branch was retired 2026-12-18) | yes |
 | GET | `/api/dual-translation/test-available` | `dual_translation.get_test_available` | `?test_id=` or `?slug=` → `{available, test_id, l1_language_id}` | `dt-test-entry.js` |
 | POST | `/api/dual-translation/<submission_id>/submit` | `dual_translation.submit` | see below; limit 10/min, 120/h | yes |
 | POST | `/api/dual-translation/<submission_id>/skip` | `dual_translation.skip` | marks an open submission skipped; `409 ALREADY_SUBMITTED` once translated | yes |
 | GET | `/api/dual-translation/profile` | `dual_translation.get_profile` | `dt_error_profile_entry` | `dual_translation_profile.js` |
-| POST | `/api/dual-translation/cards/<card_id>/review` | `dual_translation.submit_card_review` | FSRS on `dt_card`, `dt_card_review`, `dt_error_profile_entry`; credits study time (≤ 120 s) | yes |
 | GET | `/api/dual-translation/repair/submissions/<id>/session` | `dt_repair.get_session` | guided-repair session | yes |
 | GET | `/api/dual-translation/repair/submissions/<id>/result` | `dt_repair.get_result` | full grade contract once the session is finished | yes |
 | POST | `/api/dual-translation/repair/items/<id>/open` | `dt_repair.open_item` | start or resume a step | yes |

@@ -7,7 +7,7 @@ open_questions:
   - "OPEN (TASK-1202): which dual-translation grader model pair is the production default, given that the two free defaults failed the gold set?"
   - "OPEN (TASK-1203): re-grade or only mark the 21 live grades made by unvalidated models?"
   - "OPEN (TASK-1206): accept ADR-061 (one transactional write per DT submission)?"
-  - "OPEN (TASK-1207): accept ADR-062 (retire dt_card review cards, choose the /next window in SQL)?"
+  - "ANSWERED 2026-12-18 (TASK-1207): retire the dt_card review cards: yes (built); choose the /next window in SQL: parked (TASK-1339)."
   - "OPEN (TASK-1208): accept ADR-063 (fat-seed as the bulk ladder path, nightly drain as the only top-up)?"
   - "ANSWERED 2026-11-23 (TASK-1210): the token economy is retired; see 'After the review (2026-11-23)'."
   - "ANSWERED 2026-11-23 (TASK-1221): the owner confirmed no outside client calls the API; 20 caller-less routes removed, /api/health, /api/tests/ and the admin vocab preview kept; see 'After the review (2026-11-23)'."

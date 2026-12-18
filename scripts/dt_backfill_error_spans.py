@@ -11,15 +11,13 @@ that cannot be located at all is dropped. It landed on **2026-07-19**.
 Every ``dt_error_instance`` row written *before* that date went through the
 un-reconciled decoder, so its ``span_reference``/``span_reproduction`` can point at
 text that has nothing to do with its ``corrected_form``/``learner_form``. Those rows
-are the input to synthesis, profile entries and cards — a drifted span produces a
-cloze card whose prompt blanks one clause while asking for a different one, i.e. a
-prompt containing its own answer.
+are the input to synthesis, profile entries and the repair sheet — a drifted span
+points the learner at the wrong clause.
 
 This script re-runs the *current* reconciler over persisted rows and rewrites the
 spans (and, where a normalization-folded match changes it, the form) in place. It
-fixes the data at the source rather than leaning on the card-level guard in
-``services/dual_translation/cards.py`` (``_blank_span_for`` / the drop-if-leaking
-check), which remains as defence-in-depth.
+fixes the data at the source. (The card builder's own drop-if-leaking guard went
+with the card queue, retired 2026-12-18.)
 
 Idempotent: a row already consistent with the reconciler is left untouched, so a
 second run reports 0 repairs.

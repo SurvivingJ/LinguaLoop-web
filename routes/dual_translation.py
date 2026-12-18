@@ -1,29 +1,23 @@
 # routes/dual_translation.py
-"""Dual Translation routes (TASK-607, +TASK-614) — serve + grade L1->L2
-reproductions, plus the spaced-remediation card queue.
+"""Dual Translation routes (TASK-607) — serve + grade L1->L2 reproductions.
 
 Endpoints:
   GET  /api/dual-translation/next               — serve the next passage
-                                                    (interleaved with due
-                                                    error cards, TASK-614)
   POST /api/dual-translation/<id>/submit        — grade a reproduction
   GET  /api/dual-translation/profile            — error-profile dashboard
-  POST /api/dual-translation/cards/<id>/review  — grade a card review
 
 This module owns the dt_submission/dt_grade/dt_error_instance persistence;
 the actual grading is delegated wholesale to
 ``services.dual_translation.grader_cascade.grade_submission`` (TASK-606),
 which is a pure function of (gold, reproduction, config) and never touches
-the DB itself. Card generation (``dt_card`` rows from promoted
-``dt_error_profile_entry`` clusters) is delegated to
-``services.dual_translation.cards.generate_cards_for_queued_entries``
-(TASK-614); FSRS scheduling reuses ``services.vocabulary.fsrs`` as-is —
-error cards are NOT sense-linked, so they get their own ``dt_card`` table
-rather than living in ``user_flashcards``.
+the DB itself. Mistakes are practised through guided self-repair
+(``services.dual_translation.repair``). The older spaced "error card" queue
+(``dt_card``) was retired 2026-12-18 (ADR-062, part 1); its tables are kept,
+unused.
 
 dt_* tables have no RLS yet (TASK-602 notes: "ownership enforcement ... is
 called out in the tech spec as an application-layer" concern) — every
-submission/card read here re-checks ``user_id`` by hand before returning
+submission read here re-checks ``user_id`` by hand before returning
 anything.
 
 L1 resolution: no table recorded a learner's native language before this
@@ -38,9 +32,8 @@ import hashlib
 import logging
 import time
 import os
-import random
 import threading
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from flask import Blueprint, request, g, current_app
@@ -49,7 +42,6 @@ from config import Config
 from middleware.auth import jwt_required as supabase_jwt_required
 from services.dimension_service import DimensionService
 from services.dual_translation import atomic_save
-from services.dual_translation import cards as dt_cards
 from services.dual_translation import primed_token
 from services.dual_translation import output_sanitizer
 from services.dual_translation import provider_errors
@@ -62,23 +54,13 @@ from services.dual_translation.passage_builder import (
 )
 from services.dual_translation.sentence_refs import LANG_CODE as _LANG_CODE, FLOOR_OVERRIDE_REVIEWS
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
-from services.study_time import clamp_active_ms, credit_study_time, parse_client_event_id
-from services.vocabulary.fsrs import AGAIN, CardState, schedule_review
+from services.study_time import clamp_active_ms, credit_study_time
 from utils.responses import (
     ApiResponse, api_success, api_error, bad_request, not_found, forbidden, server_error,
 )
 
 logger = logging.getLogger(__name__)
 dual_translation_bp = Blueprint("dual_translation", __name__)
-
-# TASK-614: roughly 1-in-N GET /next calls serves a due error card instead of
-# a passage. Not a strict counter — a counter driven off dt_submission rows
-# would get stuck re-triggering every subsequent call once the ratio is hit,
-# since serving a card doesn't itself create a dt_submission row to advance
-# past the threshold. A per-call probability self-corrects instead. Read
-# straight from the environment (not Config) to match the other DT_* nightly
-# tunables' convention (services/dual_translation/synthesis.py knobs).
-DT_ERROR_CARD_INTERLEAVE_EVERY = max(1, int(os.environ.get('DT_ERROR_CARD_INTERLEAVE_EVERY', '4')))
 
 # GET /next retries (2026-11-30): a passage the learner translated and got
 # wrong comes back, ahead of anything new, once the wait is over. "Wrong" is a
@@ -107,10 +89,6 @@ ALL_DONE = 'ALL_DONE'
 # examined per call (two small reads each), which bounds the call's latency for
 # a learner with many attempted tests whose sentences have no references.
 MAX_WINDOW_TESTS_PER_CALL = 40
-
-# Weekly minutes: one error-card review is credited at most this long
-# (task AC: DT card 120 s; the submit path allows 900 s).
-DT_CARD_REVIEW_MAX_SECONDS = 120
 
 # ADR-018: naturalness is de-emphasized everywhere and hidden outright in the
 # rubric "feed-up" at the lowest age tiers, to avoid demotivation.
@@ -207,17 +185,6 @@ def get_next() -> ApiResponse:
                 )
             l2_language_id = int(scoped_test['language_id'])
 
-        # TASK-614: interleave due error-remediation cards into the passage
-        # stream. Only when the study language is known (TASK-991: a card of
-        # another language is never served), and never on an explicit
-        # reserve / single-test request.
-        wants_card = not reserve and only_test is None and _should_serve_error_card()
-        if wants_card and l2_language_id is not None:
-            error_card = _next_due_error_card(db, user_id, l2_language_id)
-            if error_card:
-                return api_success({'type': 'error_card', **error_card})
-            wants_card = False
-
         inputs = _next_inputs(db, user_id, l2_language_id)
         l2_language_id = inputs.l2
         if l2_language_id is None:
@@ -225,11 +192,6 @@ def get_next() -> ApiResponse:
                 "No dual-translation passage yet - choose a study language first", 404,
                 error_code=NO_PASSAGES,
             )
-        if wants_card:
-            error_card = _next_due_error_card(db, user_id, l2_language_id)
-            if error_card:
-                return api_success({'type': 'error_card', **error_card})
-
         choice = _choose_next(db, user_id, inputs.l1, l2_language_id, None,
                               reserve=reserve, test_id=only_test, inputs=inputs)
         if choice['kind'] == 'none':
@@ -942,74 +904,6 @@ def get_profile() -> ApiResponse:
     except Exception as e:
         logger.error("Error fetching error profile for %s: %s", g.current_user_id, e)
         return server_error("Failed to fetch error profile")
-
-
-# ============================================================================
-# POST /cards/<card_id>/review
-# ============================================================================
-
-@dual_translation_bp.route('/cards/<int:card_id>/review', methods=['POST'])
-@supabase_jwt_required
-def submit_card_review(card_id: int) -> ApiResponse:
-    """Grade a review of one error-remediation card (TASK-614).
-
-    Body: ``{rating: 1-4, was_correct: bool (optional)}``. ``rating`` drives
-    the FSRS state update via the reused ``services.vocabulary.fsrs``
-    scheduler (mirrors ``routes/flashcards.py``'s ``submit_review``, minus
-    the BKT update — error cards are subtype-keyed, not sense-linked).
-    ``was_correct`` defaults to ``rating != AGAIN`` when the client doesn't
-    pass an explicit value; it is logged separately from ``rating`` because
-    it drives the recurrence-reduction dashboard metric, not scheduling.
-    """
-    try:
-        db = current_app.supabase_service
-        if not db:
-            return server_error("Database service not configured")
-
-        data = request.get_json() or {}
-        rating = data.get('rating')
-        if rating not in (1, 2, 3, 4):
-            return bad_request("valid rating (1-4) required")
-
-        card_row = _get_card(db, card_id)
-        if not card_row:
-            return not_found("Card not found")
-        if card_row['user_id'] != g.current_user_id:
-            return forbidden("This card does not belong to you")
-
-        new_card = _apply_card_review(card_row, rating)
-
-        db.table('dt_card').update({
-            'stability': new_card.stability,
-            'difficulty': new_card.difficulty,
-            'due_date': new_card.due_date.isoformat() if new_card.due_date else None,
-            'last_review': datetime.now(timezone.utc).isoformat(),
-            'reps': new_card.reps,
-            'lapses': new_card.lapses,
-            'state': new_card.state,
-            'updated_at': datetime.now(timezone.utc).isoformat(),
-        }).eq('id', card_id).execute()
-
-        was_correct = data.get('was_correct')
-        if was_correct is None:
-            was_correct = rating != AGAIN
-        db.table('dt_card_review').insert({
-            'card_id': card_id,
-            'rating': rating,
-            'was_correct': was_correct,
-        }).execute()
-
-        _credit_card_review_time(db, card_row, data)
-
-        return api_success({
-            'next_due': new_card.due_date.isoformat() if new_card.due_date else None,
-            'new_state': new_card.state,
-            'stability': round(new_card.stability, 2) if new_card.stability else None,
-        })
-
-    except Exception as e:
-        logger.error("Error submitting review for dual-translation card %s: %s", card_id, e)
-        return server_error("Failed to submit card review")
 
 
 # ============================================================================
@@ -2315,132 +2209,3 @@ def _fetch_profile_entries(db, user_id: str) -> list:
         }
         for row in (resp.data or [])
     ]
-
-
-# ============================================================================
-# TASK-614 — error-card interleaving, due queue, FSRS review
-# ============================================================================
-
-def _should_serve_error_card() -> bool:
-    """~1-in-``DT_ERROR_CARD_INTERLEAVE_EVERY`` GET /next calls serve a due
-    error card instead of a passage."""
-    return random.random() < (1.0 / DT_ERROR_CARD_INTERLEAVE_EVERY)
-
-
-def _next_due_error_card(db, user_id: str, l2_language_id: Optional[int] = None) -> Optional[dict]:
-    """One due error card (subtype-interleaved), materialising cards for any
-    newly-``queued`` profile entries first. ``None`` if nothing is due. With
-    ``l2_language_id`` only cards whose profile entry is in that study language
-    qualify (GET /next serves one language)."""
-    dt_cards.generate_cards_for_queued_entries(db, user_id)
-    due = _fetch_due_cards(db, user_id)
-    if due and l2_language_id is not None:
-        allowed = _card_ids_for_language(db, user_id, l2_language_id)
-        due = [c for c in due if c['card_id'] in allowed]
-    if not due:
-        return None
-    return dt_cards.interleave_by_subtype(due)[0]
-
-
-def _card_ids_for_language(db, user_id: str, l2_language_id: int) -> set:
-    """Ids of this user's dt_card rows whose profile entry is in ``l2_language_id``."""
-    entries = (
-        db.table('dt_error_profile_entry').select('id')
-        .eq('user_id', user_id).eq('l2_language_id', l2_language_id).execute()
-    ).data or []
-    entry_ids = [e['id'] for e in entries]
-    if not entry_ids:
-        return set()
-    cards = (
-        db.table('dt_card').select('id')
-        .eq('user_id', user_id).in_('profile_entry_id', entry_ids).execute()
-    ).data or []
-    return {c['id'] for c in cards}
-
-
-def _fetch_due_cards(db, user_id: str) -> list:
-    """This user's due ``dt_card`` rows (``due_date`` today-or-earlier, or
-    never-yet-reviewed ``new`` cards), oldest-due first. Not yet interleaved
-    by subtype — callers run this through ``dt_cards.interleave_by_subtype``."""
-    today = date.today().isoformat()
-    resp = (
-        db.table('dt_card')
-        .select('id, card_type, subtype, prompt_payload, state, due_date')
-        .eq('user_id', user_id)
-        .or_(f'due_date.lte.{today},state.eq.new')
-        .order('due_date')
-        .execute()
-    )
-    return [
-        {
-            'card_id': row['id'],
-            'card_type': row['card_type'],
-            'subtype': row['subtype'],
-            'prompt_payload': row['prompt_payload'],
-            'state': row.get('state'),
-            'due_date': row.get('due_date'),
-        }
-        for row in (resp.data or [])
-    ]
-
-
-def _credit_card_review_time(db, card_row: dict, data: dict) -> None:
-    """Weekly minutes: credit an error-card review (kind dual_translation).
-
-    Needs a valid ``client_event_id`` and ``active_ms > 0``. The card has no
-    language column, so the language is the profile entry's L2; a card with no
-    resolvable language earns nothing. Never raises.
-    """
-    try:
-        event_id = parse_client_event_id(data.get('client_event_id'))
-        seconds = clamp_active_ms('dual_translation', data.get('active_ms'))
-        # Per-card reviews are short; cap at the flashcard-style 120 s.
-        seconds = min(seconds, DT_CARD_REVIEW_MAX_SECONDS)
-        if not event_id or seconds <= 0 or not card_row.get('profile_entry_id'):
-            return
-        resp = (
-            db.table('dt_error_profile_entry')
-            .select('l2_language_id')
-            .eq('id', card_row['profile_entry_id'])
-            .limit(1)
-            .execute()
-        )
-        if not resp.data or not resp.data[0].get('l2_language_id'):
-            return
-        credit_study_time(
-            db, card_row['user_id'], resp.data[0]['l2_language_id'],
-            'dual_translation', seconds, 'dt_card_review', event_id,
-        )
-    except Exception as e:
-        logger.warning("dt card review credit skipped (non-fatal): %s", e)
-
-
-def _get_card(db, card_id: int) -> Optional[dict]:
-    resp = (
-        db.table('dt_card')
-        .select('id, user_id, profile_entry_id, stability, difficulty, due_date, last_review, reps, lapses, state')
-        .eq('id', card_id)
-        .limit(1)
-        .execute()
-    )
-    return resp.data[0] if resp.data else None
-
-
-def _apply_card_review(card_row: dict, rating: int) -> CardState:
-    """Build the pre-review ``CardState`` from a ``dt_card`` row and run it
-    through the reused FSRS scheduler (``services.vocabulary.fsrs``) — same
-    reconstruction as ``routes/flashcards.py``'s ``submit_review``."""
-    last_review = None
-    if card_row.get('last_review'):
-        last_review = datetime.fromisoformat(card_row['last_review'].replace('Z', '+00:00')).date()
-
-    card = CardState(
-        stability=card_row.get('stability') or 0,
-        difficulty=card_row.get('difficulty') or 0.3,
-        due_date=date.fromisoformat(card_row['due_date']) if card_row.get('due_date') else None,
-        last_review=last_review,
-        reps=card_row.get('reps') or 0,
-        lapses=card_row.get('lapses') or 0,
-        state=card_row.get('state') or 'new',
-    )
-    return schedule_review(card, rating)

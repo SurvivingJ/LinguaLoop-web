@@ -127,7 +127,7 @@ A script under `scripts/` that can write to the live database or Storage writes 
 
 | Job id | Schedule (UTC) | Target | What it does |
 |---|---|---|---|
-| `dt_error_synthesis_nightly` | daily 03:50 | `scripts.dt_nightly_synthesis:run_nightly_synthesis` | Clusters the day's `dt_error_instance` rows into `dt_error_profile_entry` and queues error cards, before the morning's first request; advisory lock. |
+| `dt_error_synthesis_nightly` | daily 03:50 | `scripts.dt_nightly_synthesis:run_nightly_synthesis` | Clusters the day's `dt_error_instance` rows into `dt_error_profile_entry` for the `/profile` page (it used to queue error cards, retired 2026-12-18), before the morning's first request; advisory lock. |
 | `irt_calibration_nightly` | daily 04:00 | `services.irt.calibrator:calibrate_all_active_languages` | 2PL fit of `irt_difficulty` / `irt_discrimination` for every active language; lock `irt_try_lock`. |
 | `exercise_time_estimate_refresh` | daily 04:05 | `services.study_plan_service:_refresh_exercise_time_estimates` | RPCs `refresh_practice_time_estimates` (p50 seconds per exercise type and test type, last 30 days, at least 30 samples) and `refresh_new_word_minutes`. |
 | `slug_health_nightly` | daily 04:10 | `services.model_health:run_slug_health_check` | Probes the model slugs in use; logs an ERROR naming dead ones; advisory lock. |
