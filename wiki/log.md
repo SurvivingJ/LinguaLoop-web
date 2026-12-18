@@ -7615,3 +7615,11 @@ Owner: "wait for now, file in wiki". Created [[evaluations/answer-length-distrac
 
 ## [2026-12-18] update | FSRS: a failed card is due tomorrow in Python, as in SQL
 Owner, asked whether the Python scheduler's minute learning steps (Again; Hard while learning) should stay due the same day or follow the SQL scheduler: "Tomorrow". `services/vocabulary/fsrs.py` now schedules all five one-minute steps for the next day; `tests/test_fsrs_parity.py` asserts the same `due_date` on all 56 reviews and adds `test_a_failed_card_is_due_tomorrow_not_today`. The 9 existing same-day cards are not rewritten. Pages updated: 2 ([[tasklist/review-2026-11-22.tasks]] TASK-1211, [[features/practice-engine.tech]]).
+
+## [2026-12-18] decision | ADR-061 accepted and built; two items left for now
+Owner, answering five open questions: "1. Yes 2. Explain further 3. No, leave for now 4. No, leave it for now 5. Tomorrow".
+(1) ADR-061 / TASK-1206 **accepted and built in the repository**: `migrations/dt_transactional_save.sql` (+ rollback; `dt_json_insert`, `dt_save_graded_submission`, `dt_save_repair_session`, service-role only), `services/dual_translation/atomic_save.py`, `_persist_grade` and `start_session` call them and fall back to the old write while the functions are missing. Departures from the proposal (two functions; lock after grading, so a cross-worker duplicate still pays the grader twice; in-process lock kept; old path kept until TASK-1334) are in the ADR's "Amendment: as built". Tests: 14 on a throwaway Postgres 16 (both concurrency tests fail without the lock), 41 for the Python side; full suite 7,566 passed. **Not applied to the live database; waits for the owner's go-ahead (TASK-1333).**
+(2) TASK-1207 / ADR-062: owner asked for a further explanation; the decision is still open. Correction of an earlier summary: the "window" in ADR-062 is the set of sentences and tests `/next` serves next, not a time window.
+(3) Rewriting 32 prompt templates for caching: left for now (TASK-1336). (4) Moving `Portal/` out of the repository: left for now (TASK-1337).
+(5) FSRS: see the entry above (a failed card is due tomorrow in Python too).
+Pages created: 2 ([[tasklist/dt-transactional-save.tasks]], [[tasklist/review-2026-12-11.tasks]]). Pages updated: 5 (ADR-061, features/dual-translation.tech, review-2026-11-22.tasks, master, index).

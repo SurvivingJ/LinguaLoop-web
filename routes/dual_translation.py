@@ -48,6 +48,7 @@ from flask import Blueprint, request, g, current_app
 from config import Config
 from middleware.auth import jwt_required as supabase_jwt_required
 from services.dimension_service import DimensionService
+from services.dual_translation import atomic_save
 from services.dual_translation import cards as dt_cards
 from services.dual_translation import primed_token
 from services.dual_translation import output_sanitizer
@@ -468,10 +469,10 @@ def submit(submission_id: int) -> ApiResponse:
 
         try:
             if repeat_of:
-                _persist_grade(db, submission_id, reproduction, idempotency_key, contract,
-                               repeat_of=repeat_of)
+                saved = _persist_grade(db, submission_id, reproduction, idempotency_key, contract,
+                                       repeat_of=repeat_of)
             else:
-                _persist_grade(db, submission_id, reproduction, idempotency_key, contract)
+                saved = _persist_grade(db, submission_id, reproduction, idempotency_key, contract)
         except Exception as e:
             # A-01: a concurrent submit of the same submission (another worker,
             # or past the lock wait) stored its grade while this one was grading,
@@ -487,6 +488,16 @@ def submit(submission_id: int) -> ApiResponse:
                 "DT submission %s was graded by a concurrent submit; serving the stored "
                 "grade (this request's grade not stored: %s)", submission_id, e,
             )
+            return _cached_response(db, g.current_user_id, submission_id, stored)
+        if saved is False:
+            # ADR-061: a concurrent submit stored its grade first; nothing of this request was
+            # written (not even its reproduction). Serve the stored grade, as a cached re-submit.
+            stored = _cached_grade(db, submission_id)
+            if stored is None:
+                raise RuntimeError("dt_save_graded_submission reported a stored grade that "
+                                   "cannot be read back")
+            logger.info("DT submission %s was graded by a concurrent submit; serving the "
+                        "stored grade", submission_id)
             return _cached_response(db, g.current_user_id, submission_id, stored)
         _persist_grading_assets(db, submission_id, call_records)
 
@@ -2167,7 +2178,7 @@ def _error_row(error: dict, submission_id: int, columns: tuple) -> dict:
 def _persist_grade(
     db, submission_id: int, reproduction: str, idempotency_key: Optional[str], contract: dict,
     repeat_of: Optional[dict] = None,
-) -> None:
+) -> bool:
     """Write the reproduction text back onto dt_submission (it was created
     with a '' placeholder at /next time) plus N dt_error_instance rows and one
     dt_grade row from the cascade's contract.
@@ -2194,14 +2205,14 @@ def _persist_grade(
     errors twice, and a second try after seeing the gold measures recall of the
     correction, not the learner's level. They are kept, column-whitelisted, in
     ``grader_trace.repeat`` with the earlier grade, so the cached grade still
-    shows them."""
-    db.table('dt_submission').update({
-        'reproduction': reproduction,
-        'idempotency_key': idempotency_key,
-    }).eq('id', submission_id).execute()
+    shows them.
 
+    ADR-061: with ``migrations/dt_transactional_save.sql`` applied this is ONE transaction under a
+    per-submission advisory lock (``atomic_save.save_graded_submission``) and returns False, having
+    written nothing, when a grade is already stored (a concurrent submit won). Without it, the
+    statement order and ``_discard_error_rows`` below are what keep the rows consistent, and the
+    return value is always True (a lost race raises on the dt_grade insert, as before)."""
     trace = contract['grader_trace']
-    inserted = None  # this call's dt_error_instance insert response
     if repeat_of:
         columns = _error_columns(with_assets=True)
         trace = {**(trace or {}), 'repeat': {
@@ -2209,6 +2220,32 @@ def _persist_grade(
             'errors': [{k: v for k, v in _error_row(e, submission_id, columns).items()
                         if k != 'submission_id'} for e in (contract['errors'] or [])],
         }}
+
+    # ADR-061: one transaction (and one per-submission lock) writes the reproduction, the error
+    # rows and the grade, or nothing. A repeat stores no error rows. None = the RPC is not
+    # deployed yet: fall through to the statement-by-statement write below.
+    error_rows = []
+    if not repeat_of and contract['errors']:
+        columns = _error_columns()
+        error_rows = [{k: v for k, v in _error_row(error, submission_id, columns).items()
+                       if k != 'submission_id'} for error in contract['errors']]
+    saved = atomic_save.save_graded_submission(
+        db, submission_id=submission_id, reproduction=reproduction,
+        idempotency_key=idempotency_key, error_rows=error_rows,
+        scores=contract['scores'], overall_band=contract['overall_band'],
+        diff=contract['diff'], grader_trace=trace)
+    if saved is not None:
+        return saved
+
+    # --- the statement-by-statement write (until migrations/dt_transactional_save.sql is applied) ---
+    db.table('dt_submission').update({
+        'reproduction': reproduction,
+        'idempotency_key': idempotency_key,
+    }).eq('id', submission_id).execute()
+
+    inserted = None  # this call's dt_error_instance insert response
+    if repeat_of:
+        pass  # a repeat keeps its errors in the trace only (built above)
     elif contract['errors']:
         columns = _error_columns()
         rows = [_error_row(error, submission_id, columns) for error in contract['errors']]
@@ -2241,6 +2278,7 @@ def _persist_grade(
         # inserted again by the retry, and nightly synthesis would count both.
         _discard_error_rows(db, submission_id, inserted, e)
         raise
+    return True
 
 
 def _is_unique_violation(error: Exception) -> bool:

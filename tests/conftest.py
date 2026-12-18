@@ -171,6 +171,23 @@ def _dt_single_call_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _dt_transactional_save_off(monkeypatch):
+    """Dual Translation writes go statement by statement unless a test opts in.
+
+    In production ``dt_save_graded_submission`` / ``dt_save_repair_session`` are called
+    first (ADR-061). The bare MagicMock client answers every ``rpc()`` with ``{}``, which
+    is not a function result, so the older route and repair tests would fail on it.
+    ``tests/test_dt_atomic_save.py`` sets ``DT_TRANSACTIONAL_SAVE=auto`` per test and
+    supplies a client whose rpc() behaves like the database's.
+    """
+    from services.dual_translation import atomic_save
+    monkeypatch.setenv('DT_TRANSACTIONAL_SAVE', 'off')
+    atomic_save.reset()
+    yield
+    atomic_save.reset()
+
+
+@pytest.fixture(autouse=True)
 def _knowledge_summary_cache():
     """No knowledge_report_summary result leaks from one test into another."""
     from services.vocabulary import knowledge_report
