@@ -93,7 +93,7 @@ Error returns (dict with `error` and `code`): `invalid_mode` / `E_MODE`, `target
 7. `tail` echoed as `payload['tail'] = True`; `score_breakdown` stripped unless `debug`.
 8. **Hydration** (ADR-049): `_hydrate_items` = one `store.hydrate(items, language_id, id_key='exercise_id', sense_key='sense_id')`; items with no content are dropped, `no_content_reason='content_unavailable'` if that empties the list.
 9. **Script variant** (Chinese Traditional preference) then **jumbled preparation** (`prepare_jumbled_content` for `jumbled_sentence` items).
-10. **DT error cards**: `dual_translation.cards.select_error_exercises_for_practice(db, user, language_id=, normal_item_count=)` interleaved by `_interleave_extras`; `error_cards_injected`.
+10. ~~DT error cards~~ (`cards.select_error_exercises_for_practice`, `error_cards_injected`): removed 2026-12-18 with the card queue ([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1).
 
 Every step after the RPC is wrapped so its failure is logged and the session is still returned.
 

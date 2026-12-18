@@ -21,11 +21,13 @@ below.
 |--------|-------------------|------------------------------------------|
 | Not Started | 87 | 103 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 86 | 85 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 87 | 86 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 263 | 415 |
-| **Total distinct task ids** | **462** | **637** |
+| Done | 264 | 416 |
+| **Total distinct task ids** | **464** | **639** |
+
+*2026-12-18 (ADR-062 part 1 built):* TASK-1207 is Done in the repo (the `dt_card` error cards are retired; owner: "1. Yes  2. Leave parked for now"), so Awaiting 87→86 rows from it and Done +1. Two new ids in [[tasklist/retire-dt-cards.tasks]], both `[?]`: TASK-1338 (export and drop the unused `dt_card` / `dt_card_review` tables; owner go-ahead) and TASK-1339 (ADR-062 part 2, choose the `/next` window in SQL; parked). Net: Awaiting 86→87 (85→86), Done 263→264 (415→416), total 462→464 (637→639); Not Started unchanged.
 
 *2026-12-18 (ADR-061 built; two items left for now):* TASK-1206 is Done in the repo and moves from "decision" to "awaiting live apply" (still `[?]`, no count change). Five new ids: [[tasklist/dt-transactional-save.tasks]] TASK-1333 (apply the migration, owner go-ahead) `[?]`, TASK-1334 (delete the old write path; done the same day, no switch) Done, TASK-1335 (lock before grading) `[?]`; [[tasklist/review-2026-12-11.tasks]] TASK-1336 (prompt-template rewrite for caching) and TASK-1337 (move `Portal/`) `[?]`, both "leave for now". Not Started 87 (union 103), Awaiting 82→86 (81→85), Done 262→263 (414→415), total 457→462 (union 632→637).
 
@@ -1578,7 +1580,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1204 | codebase-review-2026-11-22 | Add numeric pass thresholds to ADR-044 | [ ] | XS | — |
 | TASK-1205 | codebase-review-2026-11-22 | Repair re-check parity with the grader | [ ] | L | TASK-1202 |
 | TASK-1206 | codebase-review-2026-11-22 | ADR-061: one transactional write per DT submission (accepted; Done in the repo 2026-12-18, `dt_transactional_save.sql` not applied) | [?] Awaiting live apply (TASK-1333) | XL | — |
-| TASK-1207 | codebase-review-2026-11-22 | Decide ADR-062: retire `dt_card` review cards, choose the /next window in SQL | [?] | L | — |
+| TASK-1207 | codebase-review-2026-11-22 | ADR-062 part 1: retire the `dt_card` review cards (part 2 is TASK-1339) | [x] Done 2026-12-18 (repo) | L | — |
 | TASK-1208 | codebase-review-2026-11-22 | Decide ADR-063: ladder generation paths | [?] | XL | — |
 | TASK-1209 | codebase-review-2026-11-22 | Generation queue health and requeue policy | [ ] | M | — |
 | TASK-1210 | codebase-review-2026-11-22 | Token economy: rebuild or retire | Done (repo) — retired 2026-11-23, future implementation proposed | L | — |
@@ -1740,6 +1742,8 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1335 | dt-transactional-save | Decide: take the submission lock before grading? | [?] Blocked (owner decision) | M | TASK-1333 |
 | TASK-1336 | review-2026-12-11 | Rewrite prompt templates so fixed text comes first (prompt caching) | [?] Deferred (owner: leave for now) | L | — |
 | TASK-1337 | review-2026-12-11 | Move `Portal/` out of the repository | [?] Deferred (owner: leave for now) | M | — |
+| TASK-1338 | retire-dt-cards | Export and drop the unused `dt_card` / `dt_card_review` tables | [?] Blocked (owner go-ahead) | S | TASK-1207 |
+| TASK-1339 | retire-dt-cards | ADR-062 part 2: choose the `/next` window in SQL | [?] Parked (owner: leave parked for now) | L | — |
 
 ## Fully complete (archived, nothing remaining)
 

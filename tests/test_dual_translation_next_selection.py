@@ -765,35 +765,6 @@ class TestSentenceWindowQuality:
 
 
 # ---------------------------------------------------------------------------
-# Error cards follow the study language too
-# ---------------------------------------------------------------------------
-
-class TestErrorCardLanguage:
-
-    def test_only_cards_of_the_study_language(self, monkeypatch):
-        monkeypatch.setattr(dt_routes.dt_cards, 'generate_cards_for_queued_entries', lambda db, uid: None)
-        monkeypatch.setattr(dt_routes, '_fetch_due_cards', lambda db, uid: [
-            {'card_id': 11, 'card_type': 'cloze', 'subtype': 'a', 'prompt_payload': {}, 'state': 'new',
-             'due_date': None},
-            {'card_id': 12, 'card_type': 'cloze', 'subtype': 'b', 'prompt_payload': {}, 'state': 'new',
-             'due_date': None},
-        ])
-        db = _TableDB({
-            'dt_error_profile_entry': [
-                {'id': 1, 'user_id': USER, 'l2_language_id': ZH},
-                {'id': 2, 'user_id': USER, 'l2_language_id': JA},
-            ],
-            'dt_card': [
-                {'id': 11, 'user_id': USER, 'profile_entry_id': 1},
-                {'id': 12, 'user_id': USER, 'profile_entry_id': 2},
-            ],
-        })
-        assert dt_routes._next_due_error_card(db, USER, JA)['card_id'] == 12
-        assert dt_routes._next_due_error_card(db, USER, ZH)['card_id'] == 11
-        assert dt_routes._next_due_error_card(db, USER, EN) is None
-
-
-# ---------------------------------------------------------------------------
 # Route: GET /next and the submit of a sentence-window passage
 # ---------------------------------------------------------------------------
 
@@ -801,7 +772,6 @@ class TestErrorCardLanguage:
 def table_app(app, monkeypatch):
     db = _TableDB(_tables())
     app.supabase_service = db
-    monkeypatch.setattr(dt_routes, '_should_serve_error_card', lambda: False)
     monkeypatch.setattr(DimensionService, 'get_language_code',
                         classmethod(lambda cls, lid: {1: 'zh', 2: 'en', 3: 'ja'}.get(lid)))
 
