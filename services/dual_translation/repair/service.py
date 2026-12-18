@@ -466,18 +466,8 @@ def start_session(db, *, user_id: str, submission: dict, passage: dict, reproduc
 
     # ADR-061: the session and its items in ONE transaction under a per-submission lock
     # (migrations/dt_transactional_save.sql). An existing session is returned as it is and gets
-    # items only while it has none. None = the RPC is not deployed yet: the old two inserts.
-    session = atomic_save.save_repair_session(db, session_row, rows)
-    if session is not None:
-        return session
-
-    session = store.insert_session(db, session_row)
-    if not isinstance(session, dict) or not isinstance(session.get("id"), int):
-        raise RuntimeError("dt_repair_session insert returned an unusable row")
-    if session.get("submission_id") != submission["id"] or store.get_items(db, session["id"]):
-        return session  # an existing session (race / re-submit): keep it as is
-    store.insert_items(db, [{**row, "session_id": session["id"]} for row in rows])
-    return session
+    # items only while it has none.
+    return atomic_save.save_repair_session(db, session_row, rows)
 
 
 def summary(items: list) -> dict:

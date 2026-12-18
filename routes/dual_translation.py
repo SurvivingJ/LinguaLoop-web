@@ -474,13 +474,11 @@ def submit(submission_id: int) -> ApiResponse:
             else:
                 saved = _persist_grade(db, submission_id, reproduction, idempotency_key, contract)
         except Exception as e:
-            # A-01: a concurrent submit of the same submission (another worker,
-            # or past the lock wait) stored its grade while this one was grading,
-            # so this grade insert hit UNIQUE(dt_grade.submission_id).
-            # _persist_grade has already removed this request's error rows; the
-            # learner gets the stored grade exactly as a cached re-submit would.
-            # With no stored grade the failure is real and stays a 500 (the
-            # TASK-633 retry path).
+            # The save is one transaction, so a failure here left nothing behind, unless the
+            # failure is a lost answer (a timeout after the commit) or the other request's grade
+            # landed meanwhile: then the stored grade is the right answer, as for a cached
+            # re-submit. With no stored grade the failure is real and stays a 500 (the learner's
+            # retry grades again).
             stored = _cached_grade(db, submission_id)
             if stored is None:
                 raise
@@ -2183,20 +2181,12 @@ def _persist_grade(
     with a '' placeholder at /next time) plus N dt_error_instance rows and one
     dt_grade row from the cascade's contract.
 
-    Ordering is load-bearing (TASK-633). ``_cached_grade`` keys entirely off
-    the dt_grade row (submission_id is UNIQUE — never re-graded once present),
-    so the dt_grade insert is deliberately LAST: the error rows must have
-    landed before a cache-satisfying grade can exist. Were the grade written
-    first and the error insert then failed (an un-migrated severity CHECK, a
-    transient error), the cache would serve that submission forever with
-    ``errors: []`` — silent, permanent loss of all evidence, violating the
-    evidence-first invariant (ADR-019). Writing the grade last means a failed
-    error insert leaves no grade behind, so the retry re-grades cleanly. The
-    reverse partial failure (errors stored, grade insert failed — e.g. a
-    concurrent submit's grade won the UNIQUE) removes this call's error rows
-    before re-raising (``_discard_error_rows``), so neither a concurrent winner
-    nor the retry ends up beside orphan rows. dt_error_instance FKs dt_submission, not dt_grade, so nothing requires the
-    reverse order.
+    ADR-061 (replaces the TASK-633 ordering rule, ADR-019's evidence-first invariant still
+    holds): ONE transaction under a per-submission advisory lock
+    (``atomic_save.save_graded_submission``) writes the reproduction, the error rows and the
+    grade, so a grade cannot exist without its error rows and a failed write leaves nothing. It
+    returns False, having written nothing (not even the reproduction), when a grade is already
+    stored: a concurrent submit won and the caller serves the stored grade.
 
     TASK-989: for a repeat (``repeat_of``: the learner's earlier grade of the same
     passage) the error rows are NOT written to dt_error_instance — every
@@ -2205,13 +2195,7 @@ def _persist_grade(
     errors twice, and a second try after seeing the gold measures recall of the
     correction, not the learner's level. They are kept, column-whitelisted, in
     ``grader_trace.repeat`` with the earlier grade, so the cached grade still
-    shows them.
-
-    ADR-061: with ``migrations/dt_transactional_save.sql`` applied this is ONE transaction under a
-    per-submission advisory lock (``atomic_save.save_graded_submission``) and returns False, having
-    written nothing, when a grade is already stored (a concurrent submit won). Without it, the
-    statement order and ``_discard_error_rows`` below are what keep the rows consistent, and the
-    return value is always True (a lost race raises on the dt_grade insert, as before)."""
+    shows them."""
     trace = contract['grader_trace']
     if repeat_of:
         columns = _error_columns(with_assets=True)
@@ -2222,101 +2206,17 @@ def _persist_grade(
         }}
 
     # ADR-061: one transaction (and one per-submission lock) writes the reproduction, the error
-    # rows and the grade, or nothing. A repeat stores no error rows. None = the RPC is not
-    # deployed yet: fall through to the statement-by-statement write below.
+    # rows and the grade, or nothing. A repeat stores no error rows.
     error_rows = []
     if not repeat_of and contract['errors']:
         columns = _error_columns()
         error_rows = [{k: v for k, v in _error_row(error, submission_id, columns).items()
                        if k != 'submission_id'} for error in contract['errors']]
-    saved = atomic_save.save_graded_submission(
+    return atomic_save.save_graded_submission(
         db, submission_id=submission_id, reproduction=reproduction,
         idempotency_key=idempotency_key, error_rows=error_rows,
         scores=contract['scores'], overall_band=contract['overall_band'],
         diff=contract['diff'], grader_trace=trace)
-    if saved is not None:
-        return saved
-
-    # --- the statement-by-statement write (until migrations/dt_transactional_save.sql is applied) ---
-    db.table('dt_submission').update({
-        'reproduction': reproduction,
-        'idempotency_key': idempotency_key,
-    }).eq('id', submission_id).execute()
-
-    inserted = None  # this call's dt_error_instance insert response
-    if repeat_of:
-        pass  # a repeat keeps its errors in the trace only (built above)
-    elif contract['errors']:
-        columns = _error_columns()
-        rows = [_error_row(error, submission_id, columns) for error in contract['errors']]
-        if not _names_asset_columns(columns):
-            inserted = db.table('dt_error_instance').insert(rows).execute()
-        else:
-            # ADR-044: the grading-asset columns are extras. If the insert fails
-            # with them, retry without them; only a failure of the plain insert
-            # (the pre-ADR-044 statement) propagates and leaves the submission
-            # ungraded, exactly as before.
-            try:
-                inserted = db.table('dt_error_instance').insert(rows).execute()
-            except Exception as e:
-                plain = _error_columns(with_assets=False)
-                rows = [_error_row(error, submission_id, plain) for error in contract['errors']]
-                inserted = db.table('dt_error_instance').insert(rows).execute()
-                _asset_columns_failed('insert into dt_error_instance', e)
-
-    try:
-        db.table('dt_grade').insert({
-            'submission_id': submission_id,
-            'scores': contract['scores'],
-            'overall_band': contract['overall_band'],
-            'diff': contract['diff'],
-            'grader_trace': trace,
-        }).execute()
-    except Exception as e:
-        # A-01/A-03: the error rows above belong to a grade that was not stored.
-        # Left in place they would sit beside a concurrent winner's rows, or be
-        # inserted again by the retry, and nightly synthesis would count both.
-        _discard_error_rows(db, submission_id, inserted, e)
-        raise
-    return True
-
-
-def _is_unique_violation(error: Exception) -> bool:
-    return getattr(error, 'code', None) == '23505' or 'duplicate key' in str(error).lower()
-
-
-def _discard_error_rows(db, submission_id: int, inserted, grade_error: Exception) -> None:
-    """Delete the dt_error_instance rows one ``_persist_grade`` call inserted,
-    after its dt_grade insert failed. By id, never by submission: a concurrent
-    winner's rows for the same submission stay.
-
-    Deleted when the grade is known not to be this call's: the insert hit the
-    UNIQUE constraint (another request's grade is stored), or no grade exists.
-    Any other failure while a grade exists (e.g. a timeout after the insert
-    committed) may mean the grade IS this call's, so its rows are evidence and
-    are kept. Never raises: the caller re-raises the grade error."""
-    data = getattr(inserted, 'data', None)
-    ids = [r['id'] for r in data if isinstance(r, dict) and r.get('id') is not None] \
-        if isinstance(data, list) else []
-    if not ids:
-        if data:
-            logger.warning("DT submission %s: grade not stored and the error rows inserted "
-                           "for it returned no ids; they are left in place", submission_id)
-        return
-    try:
-        if not _is_unique_violation(grade_error):
-            has_grade = (
-                db.table('dt_grade').select('submission_id')
-                .eq('submission_id', submission_id).limit(1).execute()
-            ).data
-            if has_grade:
-                logger.warning("DT submission %s: grade insert failed (%s) but a grade exists; "
-                               "keeping its %d error rows", submission_id, grade_error, len(ids))
-                return
-        db.table('dt_error_instance').delete().in_('id', ids).execute()
-    except Exception as e:  # noqa: BLE001 - the grade error is what the caller reports
-        logger.error("DT submission %s: could not remove %d error rows of an unstored grade: %s",
-                     submission_id, len(ids), e)
 
 
 def _repeat_of(db, user_id: str, submission_row: dict) -> Optional[dict]:

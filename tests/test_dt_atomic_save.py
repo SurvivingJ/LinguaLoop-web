@@ -5,9 +5,9 @@ The SQL (one transaction, one per-submission lock) is tested in
 (``atomic_save``), ``_persist_grade`` and the submit route, and ``repair.service.start_session``,
 with a fake database that answers the two RPCs the way the SQL does.
 
-Until ``migrations/dt_transactional_save.sql`` is applied the functions do not exist, and every
-path must then behave exactly as before (the older tests cover that path; the "not deployed"
-cases here pin the fall-back itself).
+There is one write path. A function missing from the database is an error that names the
+migration (apply ``migrations/dt_transactional_save.sql`` before deploying this code), not a
+silent switch to another way of writing.
 """
 
 import copy
@@ -23,12 +23,12 @@ from tests.test_dt_submit_concurrency import (
     SID, FakeStore, _contract, _forms, _store, _winner_persists,
 )
 
+_real_save_repair_session = atomic_save.save_repair_session
+
 
 @pytest.fixture(autouse=True)
-def _rpc_on(monkeypatch):
-    """conftest pins the save off; these tests are about it being on."""
-    monkeypatch.setenv('DT_TRANSACTIONAL_SAVE', 'auto')
-    atomic_save.reset()
+def _dt_save_over_tables():
+    """Overrides conftest's double: these tests use the real client."""
 
 
 class NotDeployed(Exception):
@@ -102,48 +102,25 @@ class TestClient:
         class DB:
             def rpc(self, name, params):
                 return _Call(lambda: [{'saved': True}])
-        assert atomic_save.call(DB(), 'dt_save_graded_submission', {}) == (True, {'saved': True})
+        assert atomic_save.call(DB(), 'dt_save_graded_submission', {}) == {'saved': True}
 
-    def test_a_missing_function_means_not_deployed_and_is_remembered(self, monkeypatch):
+    def test_a_missing_function_is_an_error_that_names_the_migration(self):
         db = RpcStore({}, deployed=False)
-        assert atomic_save.call(db, 'dt_save_graded_submission', {}) == (False, None)
-        assert atomic_save.call(db, 'dt_save_graded_submission', {}) == (False, None)
-        assert len(db.rpc_calls) == 1  # not asked again within the recheck window
-
-        later = atomic_save.time.monotonic() + atomic_save.MISSING_RECHECK_S + 1
-        monkeypatch.setattr(atomic_save.time, 'monotonic', lambda: later)
-        db.deployed = True
-        db.rpc = lambda name, params: _Call(lambda: {'saved': True})  # it has been deployed since
-        assert atomic_save.call(db, 'dt_save_graded_submission', {}) == (True, {'saved': True})
-
-    def test_the_memory_is_per_function(self):
-        db = RpcStore({}, deployed=False)
-        atomic_save.call(db, 'dt_save_graded_submission', {})
-        atomic_save.call(db, 'dt_save_repair_session', {})
-        assert [name for name, _ in db.rpc_calls] == ['dt_save_graded_submission', 'dt_save_repair_session']
+        with pytest.raises(RuntimeError, match='dt_transactional_save.sql'):
+            atomic_save.call(db, 'dt_save_graded_submission', {})
 
     @pytest.mark.parametrize('error', [RuntimeError('connection reset'), TimeoutError('read timed out'),
                                        RuntimeError('permission denied for function dt_save_graded_submission')])
-    def test_any_other_error_is_raised_and_not_remembered(self, error):
+    def test_any_other_error_is_raised_as_it_is(self, error):
         db = RpcStore({})
         db.fail_with = error
-        with pytest.raises(type(error)):
+        with pytest.raises(type(error)) as caught:
             atomic_save.call(db, 'dt_save_graded_submission', {})
-        db.fail_with = None
-        db.deployed = False
-        assert atomic_save.call(db, 'dt_save_graded_submission', {}) == (False, None)
-        assert len(db.rpc_calls) == 2  # the first failure did not mark it missing
+        assert caught.value is error
 
-    def test_switched_off_never_calls_the_database(self, monkeypatch):
-        monkeypatch.setenv('DT_TRANSACTIONAL_SAVE', 'off')
-        db = RpcStore({})
-        assert atomic_save.enabled() is False
-        assert atomic_save.call(db, 'dt_save_graded_submission', {}) == (False, None)
-        assert db.rpc_calls == []
-
-    def test_a_client_without_rpc_means_not_deployed(self):
-        assert atomic_save.call(object(), 'dt_save_graded_submission', {}) == (False, None)
-        assert atomic_save.call(None, 'dt_save_graded_submission', {}) == (False, None)
+    def test_a_client_without_rpc_is_an_error_not_a_silent_skip(self):
+        with pytest.raises(AttributeError):
+            atomic_save.call(object(), 'dt_save_graded_submission', {})
 
     @pytest.mark.parametrize('data', [None, [], [{'a': 1}, {'b': 2}], 'ok', 3])
     def test_a_result_that_is_not_one_object_is_an_error(self, data):
@@ -175,12 +152,6 @@ class TestClient:
             scores={}, overall_band=3, diff=[], grader_trace={})
         assert out is False
 
-    def test_save_graded_submission_says_none_when_not_deployed(self):
-        out = atomic_save.save_graded_submission(
-            _rpc_store(deployed=False), submission_id=SID, reproduction='mine', idempotency_key=None,
-            error_rows=[], scores={}, overall_band=3, diff=[], grader_trace={})
-        assert out is None
-
     @pytest.mark.parametrize('data', [{}, {'saved': None}, {'saved': 1}, {'saved': 'true'}])
     def test_a_result_without_a_real_saved_flag_is_not_read_as_already_graded(self, data):
         class DB:
@@ -199,7 +170,6 @@ class TestClient:
                                       'items_inserted': 1})
         assert atomic_save.save_repair_session(DB(), {'submission_id': 5}, [{'step_order': 0}]) == {
             'id': 12, 'submission_id': 5}
-        assert atomic_save.save_repair_session(RpcStore({}, deployed=False), {}, []) is None
 
     @pytest.mark.parametrize('session', [None, {}, {'id': '12'}, 'x'])
     def test_save_repair_session_refuses_an_unusable_session_row(self, session):
@@ -263,23 +233,14 @@ class TestPersistGrade:
 
         assert db.rows('dt_grade') == [] and db.rows('dt_error_instance') == []
 
-    def test_not_deployed_writes_statement_by_statement_as_before(self):
+    def test_a_missing_function_fails_the_save_and_writes_nothing(self):
         db = _rpc_store(deployed=False)
+        _no_table_writes(db)
 
-        assert dt_routes._persist_grade(db, SID, 'mine', 'k', _contract(3, 'MINE')) is True
+        with pytest.raises(RuntimeError, match='dt_transactional_save.sql'):
+            dt_routes._persist_grade(db, SID, 'mine', 'k', _contract(3, 'MINE'))
 
-        assert [n for n, _ in db.rpc_calls] == ['dt_save_graded_submission']
-        assert _forms(db) == ['MINE'] and len(db.rows('dt_grade')) == 1
-        assert db.rows('dt_submission')[0]['reproduction'] == 'mine'
-        assert db.rows('dt_submission')[0]['idempotency_key'] == 'k'
-
-    def test_switched_off_does_not_ask_the_database(self, monkeypatch):
-        monkeypatch.setenv('DT_TRANSACTIONAL_SAVE', 'off')
-        db = _rpc_store()
-
-        assert dt_routes._persist_grade(db, SID, 'mine', None, _contract(3, 'MINE')) is True
-
-        assert db.rpc_calls == [] and _forms(db) == ['MINE']
+        assert db.rows('dt_grade') == [] and db.rows('dt_error_instance') == []
 
 
 # ---------------------------------------------------------------------------
@@ -361,13 +322,13 @@ class TestSubmitRoute:
         assert retry.status_code == 200 and wired['grade_calls'] == 2
         assert _forms(db) == ['LOSER'] and len(db.rows('dt_grade')) == 1
 
-    def test_not_deployed_the_route_works_as_before(self, client, auth_headers, wired):
+    def test_a_missing_function_is_a_500_that_stores_nothing(self, client, auth_headers, wired):
         wired['store'].deployed = False
 
         resp = _post(client, auth_headers)
 
-        assert resp.status_code == 200 and json.loads(resp.data)['answered_by'] == 'fresh'
-        assert _forms(wired['store']) == ['LOSER'] and len(wired['store'].rows('dt_grade')) == 1
+        assert resp.status_code == 500
+        assert wired['store'].rows('dt_grade') == [] and wired['store'].rows('dt_error_instance') == []
 
     def test_a_reported_loss_with_no_readable_grade_is_an_error(self, client, auth_headers, wired, monkeypatch):
         monkeypatch.setattr(dt_routes, '_persist_grade', lambda *a, **k: False)
@@ -414,6 +375,11 @@ def _after_grade(scenario, db, rows=None):  # noqa: F811
 
 
 class TestRepairSession:
+    @pytest.fixture(autouse=True)
+    def _real_client(self, scenario, monkeypatch):  # noqa: F811
+        """The scenario's FakeStore replaces the client; these tests exercise the real one."""
+        monkeypatch.setattr(atomic_save, 'save_repair_session', _real_save_repair_session)
+
     def test_the_session_and_its_items_go_in_one_call(self, scenario):  # noqa: F811
         db = RepairRpcDB(scenario.store)
 
@@ -429,17 +395,20 @@ class TestRepairSession:
         assert len(items) == len(params['p_items']) and all(i['session_id'] == session['id'] for i in items)
         assert resp['repair']['status'] == 'open'
 
-    def test_the_response_is_the_same_as_without_the_function(self, scenario):  # noqa: F811
+    def test_the_response_matches_the_double_the_other_repair_tests_use(self, scenario, monkeypatch):  # noqa: F811
+        """The repair tests run on FakeStore's own save_repair_session; this pins it to the RPC
+        contract (same session, same items, same response)."""
         with_rpc = _after_grade(scenario, RepairRpcDB(scenario.store))
 
         scenario.store.sessions.clear()
         scenario.store.items.clear()
-        without = _after_grade(scenario, None)
+        monkeypatch.setattr(atomic_save, 'save_repair_session', scenario.store.save_repair_session)
+        with_double = _after_grade(scenario, None)
 
         def shape(resp):
             return json.loads(json.dumps(resp), object_hook=lambda d: {
                 k: v for k, v in d.items() if k not in ('id', 'session_id', 'item_id')})
-        assert shape(with_rpc) == shape(without)
+        assert shape(with_rpc) == shape(with_double)
 
     def test_a_second_call_returns_the_session_and_adds_no_items(self, scenario):  # noqa: F811
         db = RepairRpcDB(scenario.store)
@@ -450,14 +419,13 @@ class TestRepairSession:
 
         assert len(scenario.store.sessions) == 1 and len(scenario.store.items) == n_items
 
-    def test_not_deployed_it_inserts_the_session_then_the_items_as_before(self, scenario):  # noqa: F811
+    def test_a_missing_function_serves_the_full_result_and_stores_no_session(self, scenario):  # noqa: F811
         db = RepairRpcDB(scenario.store, deployed=False)
 
         resp = _after_grade(scenario, db)
 
         assert [n for n, _ in db.calls] == ['dt_save_repair_session']
-        session, = scenario.store.sessions.values()
-        assert scenario.store.get_items(db, session['id']) and resp['repair']['status'] == 'open'
+        assert 'repair' not in resp and scenario.store.sessions == {} and scenario.store.items == {}
 
     def test_a_failure_in_the_function_serves_the_full_result_without_a_session(self, scenario):  # noqa: F811
         class Broken(RepairRpcDB):

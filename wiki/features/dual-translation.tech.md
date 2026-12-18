@@ -701,33 +701,30 @@ The only edits it makes to this route file are the submit hook (`repair.hooks.af
    Results are unpacked in the old serial order so a failure surfaces where it did. Counted in the code:
    the sequential database round trips before the grading call are now 5 (submission, cached grade, then the slowest
    of the three parallel reads, the token-budget read with 3 queries; `_repeat_of` takes 1-2, `_get_passage` 1), down from 8.
-5. Grade (`grade_submission` under `provider_errors.capture()`), sanitise, then `_persist_grade`. **Since 2026-12-18
-   (ADR-061)**, when `migrations/dt_transactional_save.sql` is applied, this is one call to
-   `dt_save_graded_submission` (one transaction, one per-submission advisory lock): reproduction, error rows and
-   `dt_grade` together or not at all; it returns `{"saved": false}` and writes nothing when a grade already exists.
-   While the function is missing, `_persist_grade` writes statement by statement as before: update the
-   submission's reproduction, insert the `dt_error_instance` rows, insert `dt_grade` **last** (UNIQUE `submission_id`),
-   so a failed error insert leaves no grade behind (ADR-019).
-6. **Loser of a race.** With the function: `saved: false` makes `submit()` read `_cached_grade` and serve it as a
-   cached re-submit (this request's grading-call assets are not stored). Without it: if the `dt_grade` insert fails, `_discard_error_rows` deletes only the error rows this call
-   inserted (by id, never by submission), when the failure is a unique violation or no grade exists; if a grade exists
-   after any other failure its rows are kept. `submit()` then reads `_cached_grade`: a stored grade is returned as a
-   cached one (warning logged); with no stored grade the original error is re-raised (500; a retry re-grades).
+5. Grade (`grade_submission` under `provider_errors.capture()`), sanitise, then `_persist_grade`: one call to
+   `dt_save_graded_submission` (ADR-061, `migrations/dt_transactional_save.sql`): one transaction under a
+   per-submission advisory lock writes the reproduction, the error rows and `dt_grade` together or not at all (a failed
+   error insert leaves no grade, ADR-019); it returns `{"saved": false}` and writes nothing when a grade already
+   exists. There is no other write path; a missing function is a 500 that names the migration.
+6. **Loser of a race.** `saved: false` makes `submit()` read `_cached_grade` and serve it as a cached re-submit (this
+   request's grading-call assets are not stored). If the save raises (a failed transaction left nothing; a lost answer
+   after a commit may have left the grade), `submit()` reads `_cached_grade`: a stored grade is returned as a cached
+   one (warning logged); with no stored grade the error is re-raised (500; a retry re-grades).
 7. Then `_persist_grading_assets`, the repair hook `after_grade`, target-word evidence and study time.
 
 **Repair session (ADR-061).** `repair.service.start_session` calls `dt_save_repair_session(session, items)`: the session
 and its items in one transaction under a per-submission lock; an existing session is returned as it is and gets items only
-while it has none. Without the function it inserts the session, then the items, as before (and `hooks._recreate_items`
-heals a session left without items).
+while it has none (`hooks._recreate_items` still heals sessions stored before ADR-061 without items, through the same
+function).
 
-**Known limit (before the migration is applied; after it, only the cost point).** `Procfile` starts `gunicorn wsgi:app --workers 2 --worker-class gthread --threads 8`. The lock is per
-process, so a double submit that lands on the other worker passes `_cached_grade` in both and **grades twice** (two grader
-calls are paid); the loser is cleaned up by step 6. The error rows, the grade, the repair session and its items remain
-separate statements with no transaction. A **losing duplicate submit still overwrites `dt_submission.reproduction`
-(and `idempotency_key`)** in `_persist_grade` before its grade insert fails (pre-existing behaviour): the stored grade then belongs to
-the winner's text while the row holds the loser's. Fixed in the repository 2026-12-18, live once the migration is applied:
-[[decisions/ADR-061-one-transactional-write-per-dt-submission]] (with the function, the loser writes nothing). What stays
-even then: the grader is paid twice for a cross-worker duplicate, because the lock is taken after grading (TASK-1335).
+**Known limit (cost only).** `Procfile` starts `gunicorn wsgi:app --workers 2 --worker-class gthread --threads 8`. The
+in-process `_SubmissionLock` makes a second submit in the same process wait and find the stored grade, but a double
+submit that lands on the other worker passes `_cached_grade` in both and **grades twice** (two grader calls are paid);
+the database lock is taken after grading, so the loser is answered from the stored grade and writes nothing (step 6).
+Taking the lock before grading is TASK-1335. Before ADR-061 the error rows, the grade, the repair session and its items
+were separate statements with no transaction and a losing duplicate overwrote `dt_submission.reproduction`; that is
+fixed once `migrations/dt_transactional_save.sql` is applied (TASK-1333):
+[[decisions/ADR-061-one-transactional-write-per-dt-submission]].
 
 ### Retired code in `passage_builder.py` (commit 39a56023)
 

@@ -19,15 +19,15 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 88 | 104 |
+| Not Started | 87 | 103 |
 | In Progress (`[~]`) | 20 | 27 |
 | Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 86 | 85 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 262 | 414 |
+| Done | 263 | 415 |
 | **Total distinct task ids** | **462** | **637** |
 
-*2026-12-18 (ADR-061 built; two items left for now):* TASK-1206 is Done in the repo and moves from "decision" to "awaiting live apply" (still `[?]`, no count change). Five new ids: [[tasklist/dt-transactional-save.tasks]] TASK-1333 (apply the migration, owner go-ahead) `[?]`, TASK-1334 (delete the old write path) Not Started, TASK-1335 (lock before grading) `[?]`; [[tasklist/review-2026-12-11.tasks]] TASK-1336 (prompt-template rewrite for caching) and TASK-1337 (move `Portal/`) `[?]`, both "leave for now". Not Started 87→88 (union 103→104), Awaiting 82→86 (81→85), total 457→462 (union 632→637).
+*2026-12-18 (ADR-061 built; two items left for now):* TASK-1206 is Done in the repo and moves from "decision" to "awaiting live apply" (still `[?]`, no count change). Five new ids: [[tasklist/dt-transactional-save.tasks]] TASK-1333 (apply the migration, owner go-ahead) `[?]`, TASK-1334 (delete the old write path; done the same day, no switch) Done, TASK-1335 (lock before grading) `[?]`; [[tasklist/review-2026-12-11.tasks]] TASK-1336 (prompt-template rewrite for caching) and TASK-1337 (move `Portal/`) `[?]`, both "leave for now". Not Started 87 (union 103), Awaiting 82→86 (81→85), Done 262→263 (414→415), total 457→462 (union 632→637).
 
 *2026-12-13 (review item 15, filed):* four new ids in [[tasklist/answer-length-distractors.tasks]] (owner: "wait for now"): TASK-1329, 1330 and 1331 are `[?]` (+3 Awaiting), TASK-1332 (token cap for the judge) is Not Started (+1): Not Started 86→87 (union 102→103), Awaiting 79→82 (78→81), total 453→457 (union 628→632).
 
@@ -1736,7 +1736,7 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1331 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1330) | M | TASK-1330 |
 | TASK-1332 | answer-length-distractors | Give the distractor judge a token cap | [ ] | XS | — |
 | TASK-1333 | dt-transactional-save | Apply `dt_transactional_save.sql` to the live database | [?] Blocked (owner go-ahead) | XS | TASK-1206 |
-| TASK-1334 | dt-transactional-save | Delete the statement-by-statement write path | [ ] | M | TASK-1333 |
+| TASK-1334 | dt-transactional-save | Delete the statement-by-statement write path (done with the build: no switch, one path) | [x] Done 2026-12-18 (repo) | M | TASK-1206 |
 | TASK-1335 | dt-transactional-save | Decide: take the submission lock before grading? | [?] Blocked (owner decision) | M | TASK-1333 |
 | TASK-1336 | review-2026-12-11 | Rewrite prompt templates so fixed text comes first (prompt caching) | [?] Deferred (owner: leave for now) | L | — |
 | TASK-1337 | review-2026-12-11 | Move `Portal/` out of the repository | [?] Deferred (owner: leave for now) | M | — |
