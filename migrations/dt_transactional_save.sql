@@ -5,9 +5,10 @@
 -- Spec: wiki/decisions/ADR-061-one-transactional-write-per-dt-submission.md
 --
 -- STATUS: NOT APPLIED. Written for review; apply only with the owner's go-ahead.
--- APPLY THIS BEFORE (or together with) deploying the Python that calls it. The Python
--- falls back to the old statement-by-statement write when these functions are absent
--- (PostgREST PGRST202), so either order works, but only the new path is atomic.
+-- APPLY THIS BEFORE deploying the Python that calls it. There is no switch and no old write
+-- path: with the functions absent, every submit fails with an error that names this file (the
+-- grade is not stored; the learner's retry grades again). The functions are new, so applying them
+-- first changes nothing for the code that is live now.
 --
 -- What it adds (nothing existing is changed or dropped):
 --   * dt_json_insert(table, rows, fixed)      internal: insert a JSON array of rows into one of
@@ -40,7 +41,8 @@
 --   SELECT proname, proacl FROM pg_proc WHERE pronamespace = 'public'::regnamespace
 --    AND proname IN ('dt_json_insert', 'dt_save_graded_submission', 'dt_save_repair_session');
 --
--- Rollback: migrations/dt_transactional_save_rollback.sql (the Python falls back by itself).
+-- Rollback: migrations/dt_transactional_save_rollback.sql. Run it only together with reverting the Python
+-- that calls these functions (nothing falls back: submits would fail while the functions are absent).
 -- =============================================================================
 
 BEGIN;

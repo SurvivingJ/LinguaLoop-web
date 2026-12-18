@@ -4,7 +4,7 @@ feature: dt-transactional-save
 prose_page: ../decisions/ADR-061-one-transactional-write-per-dt-submission.md
 tech_page: ../features/dual-translation.tech.md
 total_tasks: 3
-done: 0
+done: 1
 last_updated: 2026-12-18
 ---
 
@@ -24,12 +24,12 @@ tasks are what remains: applying the migration (needs the owner), deleting the o
 **Depends On:** TASK-1206
 
 **Description:**
-Create `dt_json_insert`, `dt_save_graded_submission` and `dt_save_repair_session` on the live project. They are new functions and change no existing object or row. Until they exist the Python uses the old path (it logs one warning per function, once per 10 minutes, "is not deployed"). Either deploy order works.
+Create `dt_json_insert`, `dt_save_graded_submission` and `dt_save_repair_session` on the live project. They are new functions and change no existing object or row, so applying them first is safe for the code that is live now. **Apply them before deploying PR #84: the new code has no other way to write a graded submission, and without the functions every submit fails with an error that names this migration.**
 
 **Acceptance Criteria:**
 - [ ] The owner approves the apply
 - [ ] The three functions exist, `SECURITY INVOKER`, `search_path = public, pg_temp`, executable by `service_role` only (`tests/sql/check_function_acls.sql` returns no rows)
-- [ ] One real submission after the deploy is written through `dt_save_graded_submission` (no "is not deployed" warning; the submission has its reproduction, error rows and one grade)
+- [ ] One real submission after the deploy is written through `dt_save_graded_submission` (the submission has its reproduction, error rows and one grade)
 - [ ] `NOTIFY pgrst, 'reload schema'` took effect (the RPC is callable without a PostgREST restart)
 
 **Technical Notes:**
@@ -45,30 +45,30 @@ The migration's VERIFY AFTER query; then one submission through the app and a re
 
 ## TASK-1334: Delete the statement-by-statement write path
 
-**Status:** [ ] Not Started
+**Status:** [x] Done 2026-12-18 (repo), as part of ADR-061's build (owner, same day: code changes are live, no environment variable switches between new and old code)
 **Feature:** dt-transactional-save
 **Type:** refactor
 **Complexity:** M (3-8h)
-**Depends On:** TASK-1333
+**Depends On:** TASK-1206
 
 **Description:**
-After the functions have been live for about two weeks with no "is not deployed" warnings and no loser-path log lines you cannot explain, delete what the functions replaced: the fallback body of `_persist_grade`, `_discard_error_rows`, the unique-violation branch in `submit()`, the legacy half of `repair.service.start_session`, and the item-less-session rebuild (`hooks._recreate_items`, `for_cached` healing). Make the functions mandatory (a missing function is then a 500, not a silent old path). Keep `_SubmissionLock` unless TASK-1335 decides otherwise.
+There is one write path. `_persist_grade` and `repair.service.start_session` only call the two functions through `atomic_save`; `_discard_error_rows`, the unique-violation retry, the per-table insert with asset-column retry, `repair.store.insert_session` / `insert_items` and the `DT_TRANSACTIONAL_SAVE` switch are deleted. `_SubmissionLock` stays (cost guard, TASK-1335) and so does `hooks._recreate_items` (it heals sessions stored before ADR-061 without items, through the same function).
 
 **Acceptance Criteria:**
-- [ ] No code path writes `dt_error_instance`, `dt_grade`, `dt_repair_session` or `dt_repair_item` for a submission except through the two functions
-- [ ] `tests/test_dt_submit_concurrency.py` and the fallback cases in `tests/test_dt_atomic_save.py` are replaced by tests of the function path only
-- [ ] `DT_TRANSACTIONAL_SAVE` is removed
-- [ ] `wiki/features/dual-translation.tech.md` "Submit flow" lists no fallback
+- [x] No code path writes `dt_error_instance`, `dt_grade`, `dt_repair_session` or `dt_repair_item` for a submission except through the two functions
+- [x] Older route tests run on a double of the function (`tests/_dt_save_fakes.py`, installed by `tests/conftest.py`); `tests/test_dt_atomic_save.py` tests the real client
+- [x] `DT_TRANSACTIONAL_SAVE` does not exist
+- [x] `wiki/features/dual-translation.tech.md` "Submit flow" lists no fallback
 
 **Technical Notes:**
-Do not start before TASK-1333 is live and observed. `tests/conftest.py` pins `DT_TRANSACTIONAL_SAVE=off` for older tests; those tests then need a fake RPC like `RpcStore` in `tests/test_dt_atomic_save.py`.
+The grading-asset columns are no longer retried without when missing: the SQL function writes only the columns the table has. The read side and the `dt_grading_call` write keep their own degradation (`_asset_columns_usable`).
 
 **Files to Create / Modify:**
-- `routes/dual_translation.py`, `services/dual_translation/atomic_save.py`, `services/dual_translation/repair/service.py`, `services/dual_translation/repair/hooks.py`
+- `routes/dual_translation.py`, `services/dual_translation/atomic_save.py`, `services/dual_translation/repair/service.py`, `services/dual_translation/repair/store.py`
 - `tests/`
 
 **Verification:**
-`ruff check .` and `python -m pytest -q`; grep for `_discard_error_rows` returns nothing.
+`ruff check .` and `python -m pytest -q`; grep for `_discard_error_rows` and `DT_TRANSACTIONAL_SAVE` returns nothing in code.
 
 ---
 
