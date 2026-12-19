@@ -4,8 +4,8 @@ type: evaluation
 status: in-progress
 last_updated: 2026-12-13
 open_questions:
-  - "OPEN: Owner decision 2026-12-13: wait before rewriting any live question. When should the judged preview (TASK-1329) and the first batch of 50 (TASK-1330) run?"
-  - "OPEN: The OpenRouter key in the cloud session cannot afford the judge's calls (each asks for up to 65,536 tokens; about 40,000 were affordable). Raise the key's limit, or run the script where the production key is set? TASK-1332 would also cap the judge's own request."
+  - "OPEN: Owner decision 2026-12-13: wait before rewriting any live question. When should the judged preview (TASK-1349) and the first batch of 50 (TASK-1350) run?"
+  - "OPEN: The OpenRouter key in the cloud session cannot afford the judge's calls (each asks for up to 65,536 tokens; about 40,000 were affordable). Raise the key's limit, or run the script where the production key is set? TASK-1352 would also cap the judge's own request."
   - "OPEN: 43 flagged questions have 78 learner attempts whose selected_answer keeps the old wrong-choice text. Accept that history showing the old text, or leave those 43 questions out of the rewrite?"
 ---
 

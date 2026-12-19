@@ -889,7 +889,8 @@
   padding: 8px 12px;
   border-radius: var(--r-md);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
 }
 
 /* ==================================================================

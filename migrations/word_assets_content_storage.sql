@@ -1,8 +1,8 @@
 -- =============================================================================
--- word_assets_content_storage.sql — ADR-080 Phase 1: word_assets.content can live in
+-- word_assets_content_storage.sql — ADR-083 Phase 1: word_assets.content can live in
 -- Supabase Storage (one file per sense), with the private bucket and the move RPC.
 -- Date: 2026-12-12   Task: TASK-1217 (code review 2026-12-11, item 8)
--- Spec: wiki/decisions/ADR-080-word-asset-content-in-storage.md
+-- Spec: wiki/decisions/ADR-083-word-asset-content-in-storage.md
 --
 -- STATUS: APPLIED to the live project 2026-12-13 (owner's go-ahead), VALIDATE CONSTRAINT run after.
 --   Checked after: content nullable, 0 rows with content_path, constraint validated, bucket private/1 MB,
@@ -52,10 +52,10 @@ ALTER TABLE public.word_assets
     CHECK (content IS NOT NULL OR content_path IS NOT NULL) NOT VALID;
 
 COMMENT ON COLUMN public.word_assets.content_path IS
-    'ADR-080: Storage file (bucket word-asset-content) holding {asset_type: content} for the '
+    'ADR-083: Storage file (bucket word-asset-content) holding {asset_type: content} for the '
     'whole sense. Inline content, when present, wins.';
 COMMENT ON COLUMN public.word_assets.sentence_n IS
-    'ADR-080: prompt1_core sentence count, for v_ladder_judge_reject_rates once content is NULL.';
+    'ADR-083: prompt1_core sentence count, for v_ladder_judge_reject_rates once content is NULL.';
 
 -- -----------------------------------------------------------------------------
 -- Per-sense move. p_expected is {asset_type: content} as the caller read it and wrote to

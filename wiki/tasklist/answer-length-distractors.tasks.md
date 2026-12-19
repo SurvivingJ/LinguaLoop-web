@@ -14,7 +14,7 @@ Owner decision 2026-12-13: **wait for now** before rewriting any live question; 
 
 ---
 
-## TASK-1329: Judged preview of 10 rewrites per language
+## TASK-1349: Judged preview of 10 rewrites per language
 
 **Status:** [?] Blocked — needs an OpenRouter key whose limit allows the judge's calls (owner), and the owner's go-ahead to spend on it
 **Feature:** answer-length-distractors
@@ -31,7 +31,7 @@ Run `PYTHONPATH=. python scripts/regenerate_long_answer_distractors.py --preview
 - [ ] The rate of "failed after 3 attempts" is recorded in [[evaluations/answer-length-distractors-2026-12-13]]
 
 **Technical Notes:**
-`LLM_CALLS_DB_LOGGING=false`. The judge sends no `max_tokens`, so OpenRouter reserves up to 65,536 tokens per call; a key with less than that left refuses every call (see TASK-1332).
+`LLM_CALLS_DB_LOGGING=false`. The judge sends no `max_tokens`, so OpenRouter reserves up to 65,536 tokens per call; a key with less than that left refuses every call (see TASK-1352).
 
 **Files to Create / Modify:**
 - `wiki/evaluations/answer-length-distractors-2026-12-13.md` — the results
@@ -41,13 +41,13 @@ The command prints 30 sets and a count line such as `{'preview ok': N, 'failed':
 
 ---
 
-## TASK-1330: First live batch of 50
+## TASK-1350: First live batch of 50
 
-**Status:** [?] Blocked — after TASK-1329 and the owner's go-ahead
+**Status:** [?] Blocked — after TASK-1349 and the owner's go-ahead
 **Feature:** answer-length-distractors
 **Type:** infra
 **Complexity:** S (1-3h)
-**Depends On:** TASK-1329
+**Depends On:** TASK-1349
 
 **Description:**
 Run `--apply --limit 50 --out run1.jsonl` and have the owner read the old and new choices. The owner also decides whether the 43 questions with learner attempts are included (their stored `selected_answer` keeps the old text).
@@ -68,13 +68,13 @@ Re-run the dry run: flagged count = 695 minus the rewrites. `SELECT choices, ans
 
 ---
 
-## TASK-1331: Rewrite the remaining flagged questions in batches
+## TASK-1351: Rewrite the remaining flagged questions in batches
 
-**Status:** [?] Blocked — after TASK-1330
+**Status:** [?] Blocked — after TASK-1350
 **Feature:** answer-length-distractors
 **Type:** infra
 **Complexity:** M (3-8h)
-**Depends On:** TASK-1330
+**Depends On:** TASK-1350
 
 **Description:**
 Run the remaining flagged questions (about 645) in batches of 100 to 200, one language at a time, reading a sample of each batch.
@@ -95,7 +95,7 @@ Questions the script gives up on after 3 attempts stay flagged; review them by h
 
 ---
 
-## TASK-1332: Give the distractor judge a token cap
+## TASK-1352: Give the distractor judge a token cap
 
 **Status:** [ ] Not Started
 **Feature:** answer-length-distractors
