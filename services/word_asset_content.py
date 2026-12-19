@@ -1,4 +1,4 @@
-"""word_assets.content in Supabase Storage, one file per sense (ADR-080, TASK-1217).
+"""word_assets.content in Supabase Storage, one file per sense (ADR-083, TASK-1217).
 
 The asset JSON of a sense (all its asset types) lives in one immutable,
 content-addressed file in the private bucket ``WORD_ASSET_CONTENT_BUCKET``
