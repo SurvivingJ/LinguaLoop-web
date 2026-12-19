@@ -917,7 +917,8 @@ Mechanism: the existing block pattern (`intro_reviews`, ADR-040), not a parallel
 
 Coexistence with `dt_card`: kept as is. `dt_card` drills subtype clusters promoted by the nightly
 synthesis; repair items re-fix one specific sentence. No dedupe between them in this build (open
-for TASK-940's measurement of transfer).
+for TASK-940's measurement of transfer). **Update 2026-12-18:** the `dt_card` system was retired
+([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1); guided repair is now the only remediation.
 
 ## 8. Frontend specification (WP-FE)
 
@@ -1644,13 +1645,13 @@ These concern grading logic that is validated and was deliberately not changed. 
 - [[tasklist/dt-guided-self-repair.tasks]] — tasks
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]] — design (Revision 2)
 - [[features/dual-translation.tech]] — grading, single-call grader section
-- [[features/dual-translation-remediation.tech]] — `dt_card` (coexists)
+- [[features/dual-translation-remediation.tech]] — `dt_card` (retired 2026-12-18)
 - [[decisions/ADR-044-dt-single-call-generative-grader]]
 - [[evaluations/dt-decision-grading-2026-11-14]]
 - [[features/study-plans.tech]] — session queue
 - [[database/schema.tech]] · [[api/rpcs.tech]]
-- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — proposed: atomic write of grade, errors, session and items
-- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: retire `dt_card`
+- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — accepted and built: atomic write of grade, errors, session and items
+- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — part 1 built: `dt_card` retired; part 2 parked
 - [[decisions/ADR-073-dt-entry-choice-and-review-ahead]] — §16, the page's entry choice
 - [[decisions/ADR-076-dt-review-is-a-retranslation]] — §17, daily review is a re-translation
 - [[tasklist/dt-review-retranslate.tasks]] — TASK-1307 (TASK-1306, a grader change, was withdrawn)

@@ -27,6 +27,8 @@ REMOVED = [
     ('GET', '/api/flashcards/stats', 404),
     ('POST', '/api/flashcards/skip', 404),
     ('GET', '/api/dual-translation/cards/due', 404),
+    # Error-card queue retired 2026-12-18 (ADR-062 part 1).
+    ('POST', '/api/dual-translation/cards/7/review', 404),
     ('POST', '/api/dual-translation/passage-from-sentences', 404),
     ('POST', '/api/corpus/ingest', 404),
     ('POST', '/api/corpus/style-analyze', 404),
@@ -61,7 +63,6 @@ KEPT = [
     ('GET', '/api/dual-translation/next'),
     ('POST', '/api/dual-translation/7/submit'),
     ('POST', '/api/dual-translation/7/skip'),
-    ('POST', '/api/dual-translation/cards/7/review'),
     ('GET', '/api/dual-translation/profile'),
     ('GET', '/api/dual-translation/test-available'),
     ('GET', '/api/admin/vocab/word/1/preview'),

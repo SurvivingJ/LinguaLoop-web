@@ -47,7 +47,15 @@
 
     {% block extra_css %}{% endblock %}
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>🎓</text></svg>">
+    {# Install as an app (ADR-081): manifest, icons (scripts/build_app_icons.py),
+       full screen from the iPhone Home Screen. #}
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ url_for('static', filename='icons/favicon-64.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ url_for('web_manifest') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="LinguaDojo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 {#- ---------------------------------------------------------------------
     App shell switches (set at the top of a child template):

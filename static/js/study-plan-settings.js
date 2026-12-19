@@ -11,8 +11,8 @@
  * effective_new_words. Rounding is floor(x + 0.5), NOT Math.round-on-negative /
  * banker's rounding, so JS, Python and SQL agree on .5 ties.
  *
- * Exposed as a plain global (window.StudyPlanSettings) like ExRenderers and
- * DTErrorCard: the page loads it with a classic <script> tag.
+ * Exposed as a plain global (window.StudyPlanSettings) like ExRenderers: the
+ * page loads it with a classic <script> tag.
  */
 const StudyPlanSettings = (function () {
   'use strict';
