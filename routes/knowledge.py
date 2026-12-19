@@ -22,6 +22,7 @@ from flask import Blueprint, g
 from config import Config
 from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
+from services import root_garden as root_garden_service
 from services.vocabulary import knowledge_report
 from utils.responses import (
     ApiResponse, api_errors, api_success, bad_request, forbidden, service_unavailable,
@@ -54,6 +55,18 @@ def _guard(language_id: int):
     if language_id not in Config.VALID_LANGUAGE_IDS:
         return bad_request('Unsupported language_id')
     return None
+
+
+@knowledge_bp.route('/root-garden', methods=['GET'])
+@supabase_jwt_required
+@api_errors("Failed to load your root garden")
+@require_language_id
+def root_garden(language_id: int) -> ApiResponse:
+    """The learner's words as one tree grouped by root (services/root_garden.py, ADR-081)."""
+    blocked = _guard(language_id)
+    if blocked:
+        return blocked
+    return api_success(root_garden_service.build_tree(get_db(), g.current_user_id, language_id))
 
 
 @knowledge_bp.route('/summary', methods=['GET'])

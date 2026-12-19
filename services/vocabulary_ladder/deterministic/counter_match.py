@@ -8,10 +8,17 @@ same problem, and there is no reason for the learner-facing item or the code
 behind it to differ.
 
 One Japanese-specific wrinkle: counters fuse phonologically with the numeral
-(一本 = いっぽん, not いちほん). The item is built around the counter *form*, with
-the dictionary's reading carried alongside when present, so the front end can
-show what the phrase actually sounds like without this generator having to
-model rendaku.
+(一本 = いっぽん, not いちほん; 一皿 = ひとさら). The item is built around the
+counter *form*, with the dictionary's readings carried alongside:
+``option_readings`` (the bare counter), ``option_numeral_readings`` (一 + each
+option, from ``dim_counters.numeral_readings["1"]``, falling back to いち +
+reading) and ``stem_reading`` (一 + the key), so the front end can show what
+the phrase actually sounds like without this generator modelling rendaku.
+
+Like ``classifier_match``, it skips nouns whose key is a container counter
+(杯/缶/瓶/袋 — several would be correct) or whose counters are all
+collective/part measures, and never offers a counter paired with the noun in
+any row as a distractor.
 
 When the noun is absent from the counter dictionary this emits nothing — not a
 ``particle_selection`` item. The §6.10 fallback is a *routing* decision owned
@@ -42,8 +49,30 @@ def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
             _TYPE, f'{ctx.lemma!r} is not in the counter dictionary'))
         return []
 
+    # A noun counted only by collective/part measures has no individual
+    # counter to ask about (COLLECTIVE_FORMS['counter'] is empty for now).
+    if index.only_collective(answers):
+        skips.append(Skip(
+            _TYPE,
+            f'{ctx.lemma!r} only takes collective/part counters '
+            f'({", ".join(w.form for w in answers)})',
+        ))
+        return []
+
+    key = answers[0]
+    # A container key (コーヒー一杯) has rivals that are just as right (一缶/
+    # 一瓶), so the item would have more than one correct option.
+    if index.is_container_key(key):
+        skips.append(Skip(
+            _TYPE,
+            f'counter {key.form!r} for {ctx.lemma!r} is a container '
+            f'({key.group_label}); other containers would also be correct',
+        ))
+        return []
+
     rng = random.Random(f'{_TYPE}:{ctx.sense_id}:{ctx.variant}')
-    distractors = index.distractors_for(answers, count=3, rng=rng)
+    distractors = index.distractors_for(
+        answers, count=3, rng=rng, lemma=ctx.lemma)
     if len(distractors) < 3:
         skips.append(Skip(
             _TYPE,
@@ -52,7 +81,6 @@ def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
         ))
         return []
 
-    key = answers[0]
     options = [key.form] + [d.form for d in distractors]
     rng.shuffle(options)
 
@@ -66,6 +94,12 @@ def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
         'accepted_answers': [w.form for w in answers],
         'option_readings': {
             w.form: w.reading for w in [*answers, *distractors] if w.reading
+        },
+        # 一 + counter as actually pronounced (一本 いっぽん, 一皿 ひとさら).
+        'stem_reading': key.numeral_reading('1'),
+        'option_numeral_readings': {
+            w.form: r for w in [*answers, *distractors]
+            if (r := w.numeral_reading('1'))
         },
         'semantic_label': key.semantic_label,
         'distractor_group': key.group_label,
