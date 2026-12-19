@@ -17,7 +17,7 @@ shippable alone, merged by the owner.
 | TASK-1340 | Shell: language pop-up in the top bar, tab glyphs, Back one level up | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
 | TASK-1341 | Me Settings card, Practice icon launcher (Review / Drills / Trainer), test selection paper cards | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
 | TASK-1342 | Today seal calendar (per-language seals), month-end scroll, seal press and sound | [x] Done (2026-12-19, repo, PR open) | L | TASK-1339 |
-| TASK-1343 | Root garden page under Me and its data endpoint | [ ] Not Started | L | TASK-1339 |
+| TASK-1343 | Root garden page under Me and its data endpoint | [x] Done (2026-12-19, repo, PR open) | L | TASK-1339 |
 | TASK-1344 | Install sheet, grain textures, page transitions | [ ] Not Started | M | TASK-1340 |
 | TASK-1345 | Check every page on real phones in light and dark, all six themes | [?] Blocked (needs a device) | M | TASK-1339 |
 
@@ -48,3 +48,9 @@ shippable alone, merged by the owner.
   `POST /api/study-session/seal`, which the runner calls from "Session complete"). No migration. Today shows the
   month; the press animates once per seal (again when it turns full) with a Web Audio tap that Me > Settings can turn
   off; the month-end scroll opens by itself once in a new month and saves as a PNG (share sheet, else download).
+- **TASK-1343**: `GET /api/knowledge/root-garden?language_id` (`services/root_garden.py`) groups the learner's own
+  words (from `user_vocabulary_knowledge`) by the radicals of their Han characters (`dim_character_components`; Kangxi
+  radical code points read through NFKC), with the stage K / P / L / E / U and p(known). Chinese and Japanese only;
+  other languages get `supported: false` and the empty state. Page `/root-garden` (Me > Root garden, Back to Me) draws
+  one tree: a branch and a sign per radical, a blossom per word (shape by stage), tap a blossom for the word pop-up,
+  10 roots then "Grow more". No sample words.

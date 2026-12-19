@@ -46,6 +46,7 @@ PAGES = (
     ('/dual-translation/profile', 'dual_translation_profile_page', 'dual_translation_profile.html'),
     # Knowledge Report ("My vocabulary"); always on.
     ('/knowledge', 'knowledge_page', 'knowledge.html'),
+    ('/root-garden', 'root_garden_page', 'root_garden.html'),
     ('/admin/vocab-preview', 'admin_vocab_preview', 'admin_vocab_preview.html'),
 )
 
