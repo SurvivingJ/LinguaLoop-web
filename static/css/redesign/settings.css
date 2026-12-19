@@ -415,3 +415,15 @@
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* ----- Highlight text on the Me tab and its pages (ADR-081): the study
+   language's own red in Dojo and Inkstone, the theme's accent in the
+   others (--accent-text, styles.css). Gold stays for hairlines. ----- */
+.ld-tab-me :is(h2, .ld-h2, .ld-eyebrow, .ld-link, .ld-num),
+.ld-tab-me .ld-seal {
+  color: var(--accent-text, var(--brand));
+}
+
+.ld-tab-me .ld-seal {
+  background: color-mix(in srgb, var(--accent-text, var(--brand)) 12%, var(--surface));
+}

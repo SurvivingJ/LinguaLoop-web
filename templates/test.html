@@ -4,13 +4,11 @@
 {# One task per screen (FOUNDATION.md): Back pill header, scrolling stage,
    pinned dock. The player fills the header (title, subtitle, seal, clock). #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Take Test | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 test-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('tests') }}{% endblock %}
 {% block task_title %}<span data-i18n="test.loading_title">Loading...</span>{% endblock %}
 
 {% block extra_css %}

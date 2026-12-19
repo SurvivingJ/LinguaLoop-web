@@ -304,7 +304,10 @@ window.showToast = function (message, type = 'error') {
       setText('ldTaskGlyph', o.glyph);
       setText('ldTaskEnd', o.end);
       const back = el('ldBack');
-      if (back && o.backHref) back.setAttribute('href', o.backHref);
+      if (back && o.backHref) {
+        back.setAttribute('href', o.backHref);
+        back.dataset.ldBackFixed = '1'; // the page chose its target: go there
+      }
       if (back && o.backLabel) {
         const label = back.querySelector('[data-i18n]') || back.lastElementChild;
         if (label) {
@@ -322,6 +325,27 @@ window.showToast = function (message, type = 'error') {
     },
   };
 
+  /**
+   * True when Back should return to the previous page as it is: it is ours
+   * and its path is one Back may return to (okJson: JSON list of paths, the
+   * page's ancestors and the tab roots).
+   */
+  function backToReferrer(referrer, okJson) {
+    if (!referrer) return false;
+    let ref;
+    let ok;
+    try {
+      ref = new URL(referrer);
+      ok = JSON.parse(okJson || '[]');
+    } catch {
+      return false;
+    }
+    if (ref.origin !== location.origin || !Array.isArray(ok)) return false;
+    const path = ref.pathname.replace(/\/+$/, '') || '/';
+    return ok.indexOf(path) !== -1;
+  }
+  window.LinguaShell.backToReferrer = backToReferrer;
+
   document.addEventListener('click', function (e) {
     const back = e.target.closest && e.target.closest('#ldBack');
     if (!back) return;
@@ -337,15 +361,15 @@ window.showToast = function (message, type = 'error') {
         return;
       }
     }
-    // data-ld-back="history": go back when the previous page is ours.
-    if (document.body.dataset.ldBack === 'history' && window.history.length > 1) {
-      let sameOrigin = false;
-      try {
-        sameOrigin = !!document.referrer && new URL(document.referrer).origin === location.origin;
-      } catch {
-        sameOrigin = false;
-      }
-      if (sameOrigin) {
+    // data-ld-back="up" (web/page_tree.py, ADR-081): Back goes one level up,
+    // to the link's href. When the page was opened from one of its ancestors
+    // or a tab root, it goes back there instead (history.back keeps that
+    // page's scroll position and query, e.g. Today vs Practice).
+    if (document.body.dataset.ldBack === 'up' && !back.dataset.ldBackFixed) {
+      if (
+        window.history.length > 1 &&
+        backToReferrer(document.referrer, document.body.dataset.ldBackOk)
+      ) {
         e.preventDefault();
         window.history.back();
       }
@@ -463,8 +487,128 @@ function applyLanguageGating() {
   });
 }
 
+/**
+ * Language pop-up (#ldLangSheet in base.html, ADR-081): the study languages
+ * this device has used, the current one ticked. Picking one makes it the study
+ * language and opens the current tab's root in it. The list is kept in
+ * localStorage (STUDIED_KEY) as language ids, most recent first; the current
+ * language is always in it.
+ */
+const LinguaLangSheet = (function () {
+  const STUDIED_KEY = 'ld-studied-languages';
+
+  function currentId() {
+    return parseInt(localStorage.getItem('selectedLanguageId'), 10) || null;
+  }
+
+  function studied() {
+    let ids = [];
+    try {
+      ids = JSON.parse(localStorage.getItem(STUDIED_KEY) || '[]');
+    } catch {
+      ids = [];
+    }
+    if (!Array.isArray(ids)) ids = [];
+    ids = ids.map(Number).filter(function (id) {
+      return id > 0;
+    });
+    const cur = currentId();
+    if (cur && ids.indexOf(cur) === -1) ids.unshift(cur);
+    return ids.filter(function (id, i) {
+      return ids.indexOf(id) === i && !!LinguaLanguages.find(id);
+    });
+  }
+
+  function remember(id) {
+    id = Number(id);
+    if (!(id > 0)) return;
+    const ids = studied().filter(function (x) {
+      return x !== id;
+    });
+    ids.unshift(id);
+    try {
+      localStorage.setItem(STUDIED_KEY, JSON.stringify(ids.slice(0, 12)));
+    } catch {
+      /* storage blocked: the list lasts for this page only */
+    }
+  }
+
+  function choose(id, root) {
+    remember(id);
+    localStorage.setItem('selectedLanguageId', String(id));
+    // The legacy JSON copy would win over the id in the app bar; drop it.
+    localStorage.removeItem('selectedLanguage');
+    if (window.LinguaStudyLang) window.LinguaStudyLang.set(id);
+    if (root) window.location.assign(root);
+  }
+
+  function render(list) {
+    if (!list) return;
+    const cur = currentId();
+    const t = window.LinguaI18n && window.LinguaI18n.t ? window.LinguaI18n.t.bind(window.LinguaI18n) : null;
+    const nowText = (t && t('lang_sheet.current')) || 'Studying now';
+    list.textContent = '';
+    studied().forEach(function (id) {
+      const lang = LinguaLanguages.find(id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ld-trow ld-langsheet__row';
+      btn.setAttribute('role', 'listitem');
+      btn.dataset.langId = String(id);
+      const on = id === cur;
+      btn.setAttribute('aria-current', on ? 'true' : 'false');
+      const flag = document.createElement('span');
+      flag.className = 'ld-langsheet__flag';
+      flag.setAttribute('aria-hidden', 'true');
+      flag.textContent = lang.flag || '🌐';
+      const mid = document.createElement('span');
+      mid.className = 'ld-trow__mid';
+      const b = document.createElement('b');
+      b.textContent = lang.nativeName || lang.name;
+      if (lang.locale) b.lang = lang.locale;
+      const small = document.createElement('small');
+      small.textContent = on ? lang.name + ' · ' + nowText : lang.name;
+      mid.appendChild(b);
+      mid.appendChild(small);
+      const tick = document.createElement('span');
+      tick.className = 'ld-langsheet__tick';
+      tick.setAttribute('aria-hidden', 'true');
+      tick.textContent = on ? '✓' : '';
+      btn.appendChild(flag);
+      btn.appendChild(mid);
+      btn.appendChild(tick);
+      list.appendChild(btn);
+    });
+  }
+
+  function init() {
+    const sheet = document.getElementById('ldLangSheet');
+    if (!sheet) return;
+    const list = document.getElementById('ldLangSheetList');
+    if (currentId()) remember(currentId());
+    sheet.addEventListener('show.bs.modal', function () {
+      render(list);
+    });
+    list.addEventListener('click', function (e) {
+      const row = e.target.closest && e.target.closest('[data-lang-id]');
+      if (!row) return;
+      const id = Number(row.dataset.langId);
+      if (id === currentId()) {
+        const modal = window.bootstrap && window.bootstrap.Modal.getInstance(sheet);
+        if (modal) modal.hide();
+        return;
+      }
+      choose(id, sheet.dataset.ldRoot);
+    });
+  }
+
+  return { studied: studied, remember: remember, choose: choose, render: render, init: init };
+})();
+window.LinguaLangSheet = LinguaLangSheet;
+
 document.addEventListener('DOMContentLoaded', function () {
   updateLanguageIndicator();
+  LinguaLangSheet.init();
   applyLanguageGating();
 
   // Logout: the app bar's #logout-btn and any [data-ld-logout] (the Me page).
