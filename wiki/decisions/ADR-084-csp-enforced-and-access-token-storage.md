@@ -1,10 +1,10 @@
 ---
-title: "ADR-081: Enforce a nonce-based CSP; keep the access token in Web Storage for now"
+title: "ADR-084: Enforce a nonce-based CSP; keep the access token in Web Storage for now"
 status: accepted
 date: 2026-12-12
 ---
 
-# ADR-081: Enforce a nonce-based CSP; keep the access token in Web Storage for now
+# ADR-084: Enforce a nonce-based CSP; keep the access token in Web Storage for now
 
 Status: **accepted** (owner request, code review 2026-12-11 item 11; TASK-1215). Built 2026-12-12; takes effect when the pull request is deployed.
 
