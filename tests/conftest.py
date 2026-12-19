@@ -350,3 +350,21 @@ def auth_headers():
     any token triggers the mock Supabase auth path which always succeeds.
     """
     return {'Authorization': 'Bearer fake-jwt-token-for-testing'}
+
+
+@pytest.fixture(autouse=True)
+def _clear_prompt_template_cache():
+    """get_template_config / get_template_text cache per client; tests reuse mocks."""
+    from services.prompt_service import clear_template_cache
+    clear_template_cache()
+    yield
+    clear_template_cache()
+
+
+@pytest.fixture(autouse=True)
+def _clear_test_generation_shared_rows():
+    """TestDatabaseClient shares dimension rows process-wide; tests reuse mocks."""
+    from services.test_generation.database_client import TestDatabaseClient
+    TestDatabaseClient._shared.clear()
+    yield
+    TestDatabaseClient._shared.clear()

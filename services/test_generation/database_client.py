@@ -7,9 +7,10 @@ Uses the existing SupabaseFactory for client management.
 
 import json
 import logging
+import time
 import re
 from datetime import datetime, timedelta, timezone
-from typing import List, Dict, Optional
+from typing import Any, List, Dict, Optional
 from uuid import UUID, uuid4
 from dataclasses import dataclass, field
 
@@ -162,6 +163,25 @@ class TestGenMetrics:
 class TestDatabaseClient:
     """Supabase database client for test generation."""
 
+    # Rows that change only by migration, shared by every instance in the
+    # process for SHARED_TTL_S. Pipelines build a client per item, so the
+    # per-instance caches alone left dim_languages and dim_test_types read
+    # about 33,000 times each this year (efficiency review 2026-12-19).
+    SHARED_TTL_S = 600
+    _shared: Dict[Any, tuple] = {}
+
+    @classmethod
+    def _shared_get(cls, key):
+        hit = cls._shared.get(key)
+        if hit and time.monotonic() - hit[0] < cls.SHARED_TTL_S:
+            return hit[1]
+        return None
+
+    @classmethod
+    def _shared_put(cls, key, value) -> None:
+        if value:
+            cls._shared[key] = (time.monotonic(), value)
+
     def __init__(self):
         self.client = get_supabase_admin()
         if not self.client:
@@ -195,12 +215,14 @@ class TestDatabaseClient:
         pending_status_id = self._get_status_id('pending')
 
         # Get active language IDs first
-        active_langs = self.client.table('dim_languages') \
-            .select('id') \
-            .eq('is_active', True) \
-            .execute()
-
-        active_lang_ids = [lang['id'] for lang in active_langs.data] if active_langs.data else []
+        active_lang_ids = self._shared_get('active_language_ids')
+        if active_lang_ids is None:
+            active_langs = self.client.table('dim_languages') \
+                .select('id') \
+                .eq('is_active', True) \
+                .execute()
+            active_lang_ids = [lang['id'] for lang in active_langs.data] if active_langs.data else []
+            self._shared_put('active_language_ids', active_lang_ids)
 
         if not active_lang_ids:
             logger.warning("No active languages found - skipping test generation")
@@ -426,6 +448,12 @@ class TestDatabaseClient:
         """
         if self._language_cache and language_id in self._language_cache:
             return self._language_cache[language_id]
+        shared = self._shared_get(('language', language_id))
+        if shared is not None:
+            if self._language_cache is None:
+                self._language_cache = {}
+            self._language_cache[language_id] = shared
+            return shared
 
         response = self.client.table('dim_languages') \
             .select('*') \
@@ -443,6 +471,7 @@ class TestDatabaseClient:
         if self._language_cache is None:
             self._language_cache = {}
         self._language_cache[language_id] = config
+        self._shared_put(('language', language_id), config)
 
         return config
 
@@ -567,12 +596,16 @@ class TestDatabaseClient:
         Returns:
             List of dicts with keys: id, type_code, requires_audio
         """
+        shared = self._shared_get('active_test_types')
+        if shared is not None:
+            return [dict(r) for r in shared]
         response = self.client.table('dim_test_types') \
             .select('id, type_code, requires_audio') \
             .eq('is_active', True) \
             .execute()
-
-        return response.data if response.data else []
+        rows = response.data if response.data else []
+        self._shared_put('active_test_types', [dict(r) for r in rows])
+        return rows
 
     # ============================================================
     # QUESTION TYPE DISTRIBUTION
@@ -949,7 +982,8 @@ class TestDatabaseClient:
         return self._status_cache[status_code]
 
     def clear_caches(self) -> None:
-        """Clear all cached data."""
+        """Clear all cached data (the process-wide shared rows too)."""
+        TestDatabaseClient._shared.clear()
         self._language_cache = None
         self._tier_cache = None
         self._question_type_cache = None

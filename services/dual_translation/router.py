@@ -131,6 +131,8 @@ def clear_caches() -> None:
     """Test/ops hook: drop the cached prompt_templates rows so the next
     `resolve_tier` call re-reads the DB (e.g. after an operator edits a slug)."""
     _cfg_cache.clear()
+    from services.prompt_service import clear_template_cache
+    clear_template_cache()
 
 
 # ---------------------------------------------------------------------------
@@ -138,11 +140,10 @@ def clear_caches() -> None:
 # ---------------------------------------------------------------------------
 
 def _load_cfg(db, tier: str, language_id: int) -> dict:
-    key = (tier, language_id)
-    if key not in _cfg_cache:
-        task_name = TASK_NAME_BY_TIER[tier]
-        _cfg_cache[key] = get_template_config(db, task_name, language_id)
-    return _cfg_cache[key]
+    # get_template_config caches for PROMPT_TEMPLATE_CACHE_TTL (5 min): a slug
+    # or prompt edit now reaches grading without a restart, which the
+    # process-lifetime cache here used to need (efficiency review 2026-12-19).
+    return get_template_config(db, TASK_NAME_BY_TIER[tier], language_id)
 
 
 def _slug_is_listed(slug: str) -> bool:
