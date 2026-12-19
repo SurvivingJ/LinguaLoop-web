@@ -71,23 +71,30 @@
   }
 
   // Seal sound (Me > Settings): read by js/seals/seal-calendar.js ('off' = silent).
-  function wireSealSound() {
-    const box = document.getElementById('meSealSound');
+  // Me > Settings switches kept in localStorage: 'off' when switched off.
+  function wireSwitch(id, key) {
+    const box = document.getElementById(id);
     if (!box) return;
     let off = false;
     try {
-      off = localStorage.getItem('ld-seal-sound') === 'off';
+      off = localStorage.getItem(key) === 'off';
     } catch {
       off = false;
     }
     box.checked = !off;
     box.addEventListener('change', function () {
       try {
-        localStorage.setItem('ld-seal-sound', box.checked ? 'on' : 'off');
+        localStorage.setItem(key, box.checked ? 'on' : 'off');
       } catch {
         /* storage blocked: lasts for this page */
       }
     });
+  }
+
+  function wireSealSound() {
+    wireSwitch('meSealSound', 'ld-seal-sound');
+    // Seal press and flight (js/seals/seal-calendar.js motionOn).
+    wireSwitch('meSealMotion', 'ld-seal-motion');
   }
 
   // Paper grain (ADR-081): base-head.js applies html[data-grain] from this key.

@@ -4,12 +4,16 @@
  *   GET  /api/study-session/seals?language_id=L&month=YYYY-MM  (services/seals.py)
  *
  * Markup hooks (templates/study_session.html):
- *   #sealCalendar   the month card on Today (hidden until it has loaded)
+ *   #sealCalendar   the month card on Today (hidden until it has loaded); it moves
+ *                   between [data-seal-slot="start"] (Today) and
+ *                   [data-seal-slot="done"] (under the session seal)
  *   #sessionSeal    today's seal on the "Session complete" screen
  *   #sealScroll     the month-end scroll (a Bootstrap modal)
  *
  * localStorage:
  *   ld-seal-sound           'off' turns the press sound off (Me > Settings)
+ *   ld-seal-motion          'off' turns the press and flight animations off
+ *                           (Me > Settings); reduced motion turns them off too
  *   ld-seal-seen-<lang>     'YYYY-MM-DD:kind' of the last seal pressed, so a
  *                           seal is pressed once, and again when it turns full
  *   ld-seal-scroll-<lang>   the last month whose scroll opened by itself
@@ -17,6 +21,7 @@
 import { SEAL_INFO, SEAL_DEFS, ensureDefs, sealBody, sealStyle, sealSvg } from './seal-art.js';
 
 const SOUND_KEY = 'ld-seal-sound';
+const MOTION_KEY = 'ld-seal-motion';
 
 function t(key, fallback, params) {
   const i18n = window.LinguaI18n;
@@ -44,6 +49,16 @@ export function soundOn() {
 
 export function setSound(on) {
   store(SOUND_KEY, on ? 'on' : 'off');
+}
+
+/** Seal press and flight animations: off on Me, or when the device asks for less motion. */
+export function motionOn() {
+  if (store(MOTION_KEY) === 'off') return false;
+  try {
+    return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  } catch {
+    return true;
+  }
 }
 
 // ---- data ------------------------------------------------------------------
@@ -220,11 +235,76 @@ export function takeNewPress(code, seal) {
 
 function press(el) {
   if (!el) return;
+  if (!motionOn()) {
+    playTap();
+    return;
+  }
   el.classList.remove('is-pressing');
   // restart the animation
   void el.offsetWidth;
   el.classList.add('is-pressing');
   playTap();
+}
+
+// ---- flight from the session seal to today's square -------------------------
+
+/**
+ * Fly a copy of `fromEl` onto `toEl` (both on screen), then resolve. Resolves at
+ * once when motion is off or the browser has no Web Animations.
+ */
+export function flySeal(fromEl, toEl) {
+  if (!fromEl || !toEl || !motionOn() || typeof fromEl.animate !== 'function') {
+    return Promise.resolve(false);
+  }
+  const a = fromEl.getBoundingClientRect();
+  const b = toEl.getBoundingClientRect();
+  if (!a.width || !b.width) return Promise.resolve(false);
+  const ghost = fromEl.cloneNode(true);
+  ghost.removeAttribute('id');
+  ghost.classList.remove('is-pressing');
+  ghost.classList.add('seal-flight');
+  ghost.setAttribute('aria-hidden', 'true');
+  Object.assign(ghost.style, {
+    position: 'fixed',
+    left: a.left + 'px',
+    top: a.top + 'px',
+    width: a.width + 'px',
+    height: a.height + 'px',
+    margin: '0',
+    zIndex: '1070',
+    pointerEvents: 'none',
+  });
+  document.body.appendChild(ghost);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const k = b.width / a.width;
+  const anim = ghost.animate(
+    [
+      { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(${(1 + k) / 2}) rotate(-8deg)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${k}) rotate(0deg)`, opacity: 0.2 },
+    ],
+    { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }
+  );
+  return new Promise((resolve) => {
+    const done = () => {
+      ghost.remove();
+      resolve(true);
+    };
+    anim.onfinish = done;
+    anim.oncancel = done;
+  });
+}
+
+/** Put the month card in the slot of what the page shows: Today, or "Session complete". */
+export function placeCalendar(doc = document) {
+  const root = doc.getElementById('sealCalendar');
+  const summary = doc.getElementById('sessionSummary');
+  if (!root) return null;
+  const done = summary && !summary.classList.contains('d-none');
+  const slot = doc.querySelector(`[data-seal-slot="${done ? 'done' : 'start'}"]`);
+  if (slot && root.parentNode !== slot) slot.appendChild(root);
+  return slot;
 }
 
 // ---- month-end scroll -------------------------------------------------------
@@ -389,13 +469,40 @@ export async function sealSessionDone(languageId) {
   slot.querySelector('[data-seal-art]').innerHTML = sealSvg(style, seal.kind, seal.glyph || fallbackGlyph(lang));
   slot.querySelector('[data-seal-caption]').textContent = detailText(seal, lang);
   slot.classList.remove('d-none');
-  if (takeNewPress(code, seal)) press(slot.querySelector('[data-seal-art]'));
+  const art = slot.querySelector('[data-seal-art]');
+  const fresh = takeNewPress(code, seal);
+  if (fresh) press(art);
+  // Then the seal flies down to today's square in the month card, which turns full.
+  const root = document.getElementById('sealCalendar');
+  // Only the first time this seal is pressed: a later visit shows it already in place.
+  if (fresh && root && !root.hidden) {
+    placeCalendar();
+    setTimeout(
+      () => {
+        const target = root.querySelector('.seal-grid__d.is-today');
+        flySeal(art, target)
+          .then(() => renderCalendar(root, { open: false }))
+          .then(() => press(root.querySelector('.seal-grid__d.is-today')))
+          .catch(() => {});
+      },
+      motionOn() ? 700 : 0
+    );
+  }
   return true;
 }
 
 export function init() {
   const root = document.getElementById('sealCalendar');
   if (root) renderCalendar(root).catch(() => {});
+  // The card follows the page between Today and "Session complete".
+  const summary = document.getElementById('sessionSummary');
+  if (root && summary && typeof MutationObserver === 'function') {
+    placeCalendar();
+    new MutationObserver(() => placeCalendar()).observe(summary, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  }
   document.addEventListener('lingua:session-done', (e) => {
     sealSessionDone(e.detail && e.detail.languageId).catch(() => {});
   });

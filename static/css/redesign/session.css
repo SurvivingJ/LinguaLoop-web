@@ -1500,3 +1500,60 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
     }
   }
 }
+
+/* ---------- Want more today? and the seal calendar's two places (ADR-081) ---------- */
+.want-more {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.want-more.d-none,
+/* Today's own leftovers come first: the tail prompt sits just above. */
+#sessionTailPrompt:not(.d-none) ~ .want-more {
+  display: none;
+}
+
+.seal-slot:empty {
+  display: none;
+}
+
+.seal-flight svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Wide screens: the month card (and on "Session complete" the seal) beside the session. */
+@media (width >= 1024px) {
+  .study-session-page .session-today:has(> .seal-slot > .seal-cal:not([hidden])),
+  .study-session-page .session-summary:has(> .seal-slot > .seal-cal:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    column-gap: 24px;
+    row-gap: 14px;
+    align-items: start;
+    max-width: calc(var(--ld-task-max-w) + 384px);
+  }
+
+  .study-session-page .session-today:has(> .seal-slot > .seal-cal:not([hidden])) > *,
+  .study-session-page .session-summary:has(> .seal-slot > .seal-cal:not([hidden])) > * {
+    grid-column: 1;
+  }
+
+  .study-session-page .session-today > .seal-slot,
+  .study-session-page .session-summary > .seal-slot {
+    grid-column: 2;
+    grid-row: 2 / span 30;
+    position: sticky;
+    top: 16px;
+  }
+
+  .study-session-page .session-today > .seal-slot {
+    grid-row: 1 / span 30;
+  }
+
+  .study-session-page .session-summary:has(> .seal-slot > .seal-cal:not([hidden])) > .session-seal {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
