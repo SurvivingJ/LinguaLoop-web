@@ -1,14 +1,19 @@
-"""Work the gunicorn master does once before it forks the workers (--preload).
+"""Work around the gunicorn fork (--preload): what the master does before it
+forks the workers, and what each worker does right after.
 
-gunicorn.conf.py calls :func:`warm_shared_caches` in the master, after the app
-is built and before any worker exists, and :func:`start_worker` in each worker
+gunicorn.conf.py calls :func:`before_fork` in the master, after the app is
+built and before any worker exists, and :func:`start_worker` in each worker
 right after the fork.
 
-Loading the big read-only word lists in the master means a worker restart (or
-the second worker) does not pay for them again: the children start with the
-lists already in memory, shared copy-on-write. ``gc.freeze()`` moves those
-objects out of the collector's reach so a collection in a worker does not touch
-(and so copy) every page that holds them.
+The big read-only word lists are warmed in each worker, on a background
+thread, after the fork (:func:`start_worker`). They used to be loaded in the
+master before the first fork, but that load takes about 50 s against the
+production database, and gunicorn starts no worker until ``when_ready``
+returns: after every restart the app answered nothing for that long, so the
+login page and the session check timed out on phones (2026-12-19). Warming in
+the background means the first requests are served at once; a request that
+needs a list before the warm-up has finished waits for the load in flight
+(``definition_serving.get_pool``), as it did before preloading.
 
 What is warmed is set by two environment variables:
 
@@ -31,6 +36,7 @@ from __future__ import annotations
 import gc
 import logging
 import os
+import threading
 import time
 
 logger = logging.getLogger(__name__)
@@ -115,9 +121,10 @@ def warm_shared_caches(app) -> dict:
 
 
 def before_fork(app) -> None:
-    """Master, once, after the app is built and before the first fork."""
-    summary = warm_shared_caches(app)
-    logger.info('preload: warmed %s', summary)
+    """Master, once, after the app is built and before the first fork.
+
+    Quick on purpose: gunicorn serves nothing until this returns.
+    """
     # The master serves nothing: drop its connections so no child inherits one.
     from services.supabase_factory import SupabaseFactory
     SupabaseFactory.forget_clients()
@@ -125,7 +132,19 @@ def before_fork(app) -> None:
     gc.freeze()
 
 
+def _warm_in_background(app) -> threading.Thread:
+    def run():
+        summary = warm_shared_caches(app)
+        logger.info('preload: warmed %s (pid %s)', summary, os.getpid())
+
+    thread = threading.Thread(target=run, name='preload-warm', daemon=True)
+    thread.start()
+    return thread
+
+
 def start_worker(app) -> None:
-    """Each worker, right after the fork."""
+    """Each worker, right after the fork: scheduler, then warm the word lists
+    without holding up the worker's first request."""
     from web.scheduler import init_scheduler
     init_scheduler(app)
+    _warm_in_background(app)

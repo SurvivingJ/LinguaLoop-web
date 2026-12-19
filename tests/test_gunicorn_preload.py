@@ -101,8 +101,47 @@ def test_start_worker_starts_scheduler(monkeypatch):
     import web.scheduler as sched
     started = []
     monkeypatch.setattr(sched, 'init_scheduler', lambda app: started.append(app))
+    monkeypatch.setattr(preload, 'warm_shared_caches', lambda app: {})
     preload.start_worker('app')
     assert started == ['app']
+
+
+def test_before_fork_does_not_warm(monkeypatch):
+    """gunicorn serves nothing until when_ready returns: the ~50 s word-list
+    load must not run there (2026-12-19: the login page timed out after every
+    restart)."""
+    from services.supabase_factory import SupabaseFactory
+    warmed = []
+    monkeypatch.setattr(preload, 'warm_shared_caches', lambda app: warmed.append(app))
+    monkeypatch.setattr(SupabaseFactory, 'forget_clients', classmethod(lambda cls: None))
+    import gc
+    try:
+        preload.before_fork('app')
+    finally:
+        gc.unfreeze()
+    assert warmed == []
+
+
+def test_start_worker_warms_in_background_without_blocking(monkeypatch):
+    import threading
+    import web.scheduler as sched
+    monkeypatch.setattr(sched, 'init_scheduler', lambda app: None)
+    release = threading.Event()
+    warmed = []
+
+    def slow_warm(app):
+        release.wait(5)
+        warmed.append(app)
+        return {}
+
+    monkeypatch.setattr(preload, 'warm_shared_caches', slow_warm)
+    preload.start_worker('app')  # returns while the warm-up is still waiting
+    assert warmed == []
+    release.set()
+    for t in threading.enumerate():
+        if t.name == 'preload-warm':
+            t.join(5)
+    assert warmed == ['app']
 
 
 def test_procfile_preloads_with_config():
