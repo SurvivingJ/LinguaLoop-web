@@ -129,6 +129,7 @@ const session = {
   // `/session?mode=practice&extra=reviews` (the knowledge page's "Review in Practice",
   // TASK-1043): start a reviews round at once when nothing required is left today.
   extraDeepLink: false,
+  newWordsDeepLink: false,
 };
 
 document.addEventListener('DOMContentLoaded', init);
@@ -188,16 +189,17 @@ export function takeResumeMarker(loc = window.location, hist = window.history) {
   return marker;
 }
 
-// `extra=reviews` on a practice-mode URL: true once, and the parameter is removed so a
-// reload does not start another round.
-export function takeExtraDeepLink(loc = window.location, hist = window.history) {
+// `extra=<value>` on a practice-mode URL: true once, and the parameter is removed so a
+// reload does not start another round. `reviews` starts a reviews round (knowledge page,
+// Today's "Want more today?"); `new_words` starts on new words (Today's "Want more today?").
+export function takeExtraParam(value, loc = window.location, hist = window.history) {
   let params;
   try {
     params = new URLSearchParams(loc.search || '');
   } catch {
     return false;
   }
-  if (params.get('extra') !== 'reviews') return false;
+  if (params.get('extra') !== value) return false;
   params.delete('extra');
   const qs = params.toString();
   try {
@@ -208,6 +210,10 @@ export function takeExtraDeepLink(loc = window.location, hist = window.history) 
     /* history blocked: still used only once per page load */
   }
   return true;
+}
+
+export function takeExtraDeepLink(loc = window.location, hist = window.history) {
+  return takeExtraParam('reviews', loc, hist);
 }
 
 // The queue index to open straight away for `marker`, or -1 for the Today card.
@@ -231,6 +237,7 @@ async function init() {
   // Consumed now, before any await: a reload never sees it again.
   const resume = takeResumeMarker();
   session.extraDeepLink = session.practiceOnly && takeExtraDeepLink();
+  session.newWordsDeepLink = session.practiceOnly && takeExtraParam('new_words');
   applyModeLabels();
 
   session.languageId = parseInt(localStorage.getItem('selectedLanguageId') || '0', 10);
@@ -404,8 +411,9 @@ async function loadSession({ resume = null } = {}) {
   } else {
     renderStart();
   }
-  // The deep link applies to this first load only.
+  // The deep links apply to this first load only.
   session.extraDeepLink = false;
+  session.newWordsDeepLink = false;
   return false;
 }
 
@@ -421,7 +429,7 @@ function renderStart() {
 
   if (remaining === 0) {
     // already finished today's load
-    if (startDeepLinkedReviews()) return;
+    if (startDeepLinkedNewWords() || startDeepLinkedReviews()) return;
     showSummary();
     return;
   }
@@ -995,6 +1003,10 @@ function showSummary() {
   // and can fail or be slow; offerTail only refines it with today's quota.
   renderExtraPanel();
   offerTail();
+  // "Want more today?" (ADR-081): the daily session is done, so point to Practice.
+  // session.css hides it while the tail prompt (today's own leftovers) shows.
+  const wantMore = $('sessionWantMore');
+  if (wantMore) wantMore.classList.toggle('d-none', session.practiceOnly || !total || done !== total);
   // A finished daily session earns the full seal (ADR-081): once the last
   // completions are saved, js/seals/seal-calendar.js asks the server to record
   // it and presses today's seal on this screen.
@@ -1246,12 +1258,31 @@ function startDeepLinkedReviews() {
   return true;
 }
 
+// Practice mode with nothing required left: `extra=new_words` starts today's new words if any
+// are waiting, else a round of 5 new words past today's budget, once.
+function startDeepLinkedNewWords() {
+  if (!session.newWordsDeepLink) return false;
+  session.newWordsDeepLink = false;
+  if (!session.practiceOnly) return false;
+  $('sessionLoading').classList.add('d-none');
+  if (newWordsPending()) {
+    $('sessionStart').classList.add('d-none');
+    startNewWords();
+    return true;
+  }
+  const choice = normalizeExtraChoice({ reviews: false, newWords: 5 });
+  if (!isRunnableExtraChoice(choice)) return false;
+  $('sessionStart').classList.add('d-none');
+  startExtraRound(choice);
+  return true;
+}
+
 function showEmpty() {
   leaveRun();
   if (session.practiceOnly) {
     // Practice mode always has something to offer: open-ended extra rounds.
     $('sessionLoading').classList.add('d-none');
-    if (startDeepLinkedReviews()) return;
+    if (startDeepLinkedNewWords() || startDeepLinkedReviews()) return;
     showEmptyWithTail();
     renderNewWordsPrompt();
     renderExtraPanel();

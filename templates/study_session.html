@@ -70,6 +70,10 @@
     {% if request.args.get('mode') != 'practice' %}
     {# Seal calendar (ADR-081): a seal for each day studied this month, gold or
        its language's own full colour for a whole session; js/seals/seal-calendar.js. #}
+    {# The slot moves (seal-calendar.js placeCalendar) with what the page shows:
+       here on Today, under the session seal on "Session complete". Wide screens
+       put it beside the session (session.css). #}
+    <div class="seal-slot" data-seal-slot="start">
     <section class="ld-card seal-cal" id="sealCalendar" aria-labelledby="sealCalendarTitle" hidden>
         <div class="ld-sech seal-cal__head">
             <h2 class="ld-h2" id="sealCalendarTitle" data-seal-title></h2>
@@ -79,6 +83,7 @@
         <p class="ld-small seal-cal__detail" data-seal-detail role="status" aria-live="polite"></p>
         <div data-seal-legend></div>
     </section>
+    </div>
     {% endif %}
 
     {% if request.args.get('mode') == 'practice' %}
@@ -210,6 +215,9 @@
         <span class="session-seal__art" data-seal-art aria-hidden="true"></span>
         <p class="ld-small mb-0" data-seal-caption></p>
     </div>
+    {% if request.args.get('mode') != 'practice' %}
+    <div class="seal-slot" data-seal-slot="done"></div>
+    {% endif %}
     <!-- Optional tail: shown by controller.js when reviews / new words are left today -->
     <div id="sessionTailPrompt" class="ld-note ld-col session-prompt d-none" role="status">
         <p class="mb-0 fw-bold" id="sessionTailMessage"></p>
@@ -219,6 +227,18 @@
             <button type="button" class="ld-btn ld-btn--sm ld-btn--ghost ld-grow" id="sessionTailDone" data-i18n="session.tail.done">Done for today</button>
         </div>
     </div>
+    {% if request.args.get('mode') != 'practice' %}
+    <!-- Want more today? (ADR-081): today's session is done; more waits in Practice.
+         Shown by controller.js; hidden while the tail prompt above is showing (session.css). -->
+    <section id="sessionWantMore" class="ld-card want-more d-none" aria-labelledby="sessionWantMoreTitle">
+        <h2 class="ld-h2" id="sessionWantMoreTitle" data-i18n="session.want_more.title">Want more today?</h2>
+        <p class="ld-small ld-muted mb-0" data-i18n="session.want_more.body">Today's session is done. You can keep going in Practice.</p>
+        <div class="ld-row">
+            <a class="ld-btn ld-btn--sm ld-grow" id="sessionWantMoreNew" href="{{ url_for('study_session_page', mode='practice', extra='new_words') }}" data-i18n="session.want_more.new_words">Learn new words</a>
+            <a class="ld-btn ld-btn--sm ld-btn--ghost ld-grow" id="sessionWantMoreKeep" href="{{ url_for('study_session_page', mode='practice', extra='reviews') }}" data-i18n="session.want_more.keep">Keep practising</a>
+        </div>
+    </section>
+    {% endif %}
     <!-- Learn new words (practice mode only): today's new-word chunks, offered once the exercises are done -->
     <div id="sessionNewWordsPrompt" class="ld-note ld-col session-prompt d-none" role="status">
         <p class="mb-0 fw-bold" data-i18n="session.new_words.prompt">Exercises done — want to learn some new words?</p>
