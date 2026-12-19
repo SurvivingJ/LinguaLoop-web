@@ -6,13 +6,11 @@
    (static/js/pages/particle-drill.js); views switch on the URL hash, so the
    Back pill steps from a drill to its guide to the ladder. #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Particles | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 trainer-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('study_session_page', mode='practice') }}{% endblock %}
 {% block task_title %}<span data-pd-title>Particles</span>{% endblock %}
 {% block task_glyph %}は{% endblock %}
 
