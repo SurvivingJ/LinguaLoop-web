@@ -45,6 +45,7 @@ Hydration, per call:
 
 from __future__ import annotations
 
+import os
 import copy
 import logging
 import threading
@@ -74,6 +75,15 @@ def _fetch_executor() -> ThreadPoolExecutor:
             _executor = ThreadPoolExecutor(max_workers=workers,
                                            thread_name_prefix=FETCH_THREAD_PREFIX)
         return _executor
+
+
+def _forget_pool_after_fork() -> None:
+    global _executor
+    _executor = None
+
+# gunicorn --preload: a worker forked from a master that used this pool would
+# inherit its bookkeeping but not its threads. Each child builds its own.
+os.register_at_fork(after_in_child=_forget_pool_after_fork)
 
 
 def _reset() -> None:

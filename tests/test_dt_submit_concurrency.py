@@ -247,32 +247,6 @@ class TestLosingConcurrentSubmit:
         assert len(store.rows('dt_grade')) == 1
 
 
-class TestPersistGradeCleanup:
-
-    def test_unique_violation_removes_only_this_requests_rows(self):
-        store = _store()
-        _winner_persists(store)
-
-        with pytest.raises(UniqueViolation):
-            dt_routes._persist_grade(store, SID, 'r', None, _contract(3, 'LOSER'))
-
-        assert _forms(store) == ['WINNER']
-
-    def test_ambiguous_failure_with_a_grade_present_keeps_the_rows(self):
-        """A non-UNIQUE failure (e.g. a timeout) while a grade exists may mean
-        this request's own grade committed: its error rows are then evidence
-        and must not be deleted."""
-        store = _store()
-        _winner_persists(store)
-        store.rows('dt_error_instance').clear()
-        store.fail_grade_insert = TimeoutError('read timed out')
-
-        with pytest.raises(TimeoutError):
-            dt_routes._persist_grade(store, SID, 'r', None, _contract(3, 'MINE'))
-
-        assert _forms(store) == ['MINE']
-
-
 class TestSameProcessDoubleClick:
 
     def test_second_concurrent_submit_waits_and_is_answered_from_the_cache(

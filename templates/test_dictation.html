@@ -15,7 +15,7 @@
 {# The page script and the player it mounts are ES modules: the import map
    gives every session module its ?v= URL. It must come before any module. #}
 {% set player_js = module_assets('js/session', 'players/dictation.js') %}
-<script type="importmap">{{ player_js.import_map|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ player_js.import_map|tojson }}</script>
 {% for href in player_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}

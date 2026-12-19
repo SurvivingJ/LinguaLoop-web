@@ -219,11 +219,22 @@ def load_corrections(db, sense_ids: list[int]) -> Optional[dict[int, list[dict]]
     read. None when the read failed (callers fall back to one query per sense)."""
     if not sense_ids:
         return {}
+    from services import word_asset_content
     try:
-        rows = fetch_all(lambda: (db.table('word_assets')
-                                  .select('id, sense_id, l7:content->level_7')
-                                  .in_('sense_id', sense_ids)
-                                  .in_('asset_type', TRANSFORM_ASSETS).order('id')))
+        if word_asset_content.mode() == 'off':
+            rows = fetch_all(lambda: (db.table('word_assets')
+                                      .select('id, sense_id, l7:content->level_7')
+                                      .in_('sense_id', sense_ids)
+                                      .in_('asset_type', TRANSFORM_ASSETS).order('id')))
+        else:
+            # ADR-083: content may live in Storage, so read it whole and hydrate.
+            rows = word_asset_content.hydrate(fetch_all(lambda: (
+                db.table('word_assets')
+                .select(word_asset_content.columns('id, sense_id, asset_type, content'))
+                .in_('sense_id', sense_ids)
+                .in_('asset_type', TRANSFORM_ASSETS).order('id'))))
+            for r in rows:
+                r['l7'] = (r.get('content') or {}).get('level_7')
     except Exception as exc:
         logger.warning('corrected-sentence bulk read failed for %d senses: %s', len(sense_ids), exc)
         return None

@@ -282,15 +282,21 @@ def stratified_select(candidates: list[dict], n: int) -> list[dict]:
 
 
 def fetch_word_asset_snapshot(db, sense_id: int, language_id: int) -> list[dict]:
+    from services import word_asset_content
     resp = (db.table('word_assets')
-            .select('asset_type,model_used,is_valid,content,generation_batch_id,created_at')
+            .select(word_asset_content.columns(
+                'sense_id,asset_type,model_used,is_valid,content,generation_batch_id,created_at'))
             .eq('sense_id', sense_id)
             .eq('language_id', language_id)
             .eq('model_used', BENCHMARK_MODEL)
             .eq('is_valid', True)
             .order('asset_type')
             .execute())
-    return resp.data or []
+    rows = word_asset_content.hydrate(resp.data or [])
+    for r in rows:
+        r.pop('content_path', None)
+        r.pop('sense_id', None)
+    return rows
 
 
 def fetch_exercise_snapshot(db, sense_id: int) -> list[dict]:
