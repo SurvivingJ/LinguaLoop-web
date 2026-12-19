@@ -340,6 +340,21 @@ def warm(db, language_id: Optional[int], nl_language_id: Optional[int]) -> None:
         logger.warning('definition gloss pool warm-up failed: %s', exc)
 
 
+def cached_pool(language_id: int, gloss_language_id: int) -> Optional[GlossPool]:
+    """The pool already loaded in this process, or None. Never loads or waits.
+
+    For readers that have their own database fallback (gloss_lookup): the
+    pool may be up to POOL_TTL_S old.
+    """
+    try:
+        key = (int(language_id), int(gloss_language_id))
+    except (TypeError, ValueError):
+        return None
+    with _lock:
+        pool = _pools.get(key)
+    return pool if pool is not None and pool.ok else None
+
+
 def get_pool(db, language_id: int, gloss_language_id: int,
              timeout: float = POOL_LOAD_TIMEOUT_S) -> Optional[GlossPool]:
     """The cached pool, waiting up to ``timeout`` for a load in flight."""
