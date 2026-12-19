@@ -19,13 +19,13 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 91 | 107 |
+| Not Started | 92 | 108 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 87 | 86 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 88 | 87 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
 | Done | 269 | 421 |
-| **Total distinct task ids** | **474** | **649** |
+| **Total distinct task ids** | **476** | **651** |
 
 *2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
 
@@ -1657,6 +1657,9 @@ Full spec: [[tasklist/grammar-drills.tasks]]. Feature: [[features/grammar-drills
 | TASK-1273 | new-language-content-packs | Drill page reads a pack's built files | [ ] | M | — |
 | TASK-1274 | new-language-content-packs | Cross-field checks for pack dictionaries | [ ] | S | — |
 | TASK-1275 | language-registry | Language registry follow-ups (glyph tables, dim_languages check, feature gates) | [ ] | M | — |
+| TASK-1347 | word-upload-queue | Queue uploaded words for offline asset building (ADR-082) — Done (repo) 2026-11-28, awaiting live apply of `migrations/word_upload_queue.sql` | [?] | L | — |
+| TASK-1348 | word-upload-queue | Japanese inflection and CJK compounds in the shared word resolver | [ ] | S | — |
+
 ### Particle Drill (Japanese) — NEW 2026-11-27
 Full spec: [[tasklist/particle-drill.tasks]]. Feature: [[features/particle-drill]]. Built in one session: 10,549 reviewed exercise items, 138 guides, 278 pattern packs, the conjugation gym and the `/particle-drill` page. Four rows are `[?]` (owner: spot check, live apply, two decisions).
 
