@@ -7585,3 +7585,6 @@ Code review 2026-12-11 item 8. New `services/word_asset_content.py` (mode flag `
 
 ## [2026-12-12] update | search_path for the 61 unpinned public functions (proposed)
 Code review 2026-12-11 item 9. `migrations/security_function_search_path_2026_12.sql` pins `search_path = public, pg_temp` on 56 functions; none references another schema (checked live). Five one-expression SQL functions that Postgres inlines into hot RPCs (`bkt_effective_p_known` ×2, `ladder_get_family`, `calibration_zipf_band`, `calibration_band_midpoint`) are left commented out: a SET clause stops inlining (measured 0.26 → 4.1 µs per call). Not applied. Follows TASK-877. Pages updated: 0.
+
+## [2026-12-12] update | FSRS-4.5 parameters in one file, Python/SQL parity test
+Code review 2026-12-11 item 10. `data/fsrs/fsrs45_params.json` is the one source: `services/vocabulary/fsrs.py` reads it; `migrations/fsrs_params_single_source.sql` (not applied) adds `public.fsrs_params()` generated from it and makes `fsrs_schedule_review` read its weights from that. `tests/test_fsrs_parity.py` starts a throwaway Postgres and runs both schedulers on 56 reviews: identical apart from one known difference — Python's minute learning steps (Again, and Hard while learning) stay due the same day, SQL schedules them for tomorrow. Pages updated: 0.
