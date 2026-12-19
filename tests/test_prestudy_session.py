@@ -278,8 +278,9 @@ class TestServiceHelpers:
                  'is_active': True} for i in range(4)],
         })
         test = {'id': T1, 'language_id': 3,
-                'vocab_token_map': [['a', 0], ['b', 0], ['c', 5], ['d', 0], ['e', 0], ['f', 0], ['g', 6], ['h', 0]]}
-        assert prestudy.choose_produce_window(db, test, 2, [5, 6], []) == (1, 3)
+                'vocab_token_map': [['a', 0], ['b', 0], ['c', 5], ['d', 0], ['e', 6], ['f', 0], ['g', 0], ['h', 0]]}
+        # primed senses sit in sentences 1 and 2: the two-sentence window over them wins
+        assert prestudy.choose_produce_window(db, test, 2, [5, 6], []) == (1, 2)
         low = _DB({**db.tables, 'test_sentence_references': [
             {**r, 'tightness': 0.3} for r in db.tables['test_sentence_references']]})
         assert prestudy.choose_produce_window(low, test, 2, [5, 6], []) is None
