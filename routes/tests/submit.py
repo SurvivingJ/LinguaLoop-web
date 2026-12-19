@@ -198,11 +198,13 @@ def _record_submission(rpc_result, db, data, user_id, language_id, test_id,
         return server_error(failure_message), []
 
     # Phase 13 — persist timing + bump Study Plan counter (best-effort).
+    slot = attempts.defer(_complete_daily_slot, user_id=user_id, language_id=language_id,
+                          test_id=test_id, db=db)
+    slot.daily_slot = True  # read back by attempts.daily_slot_completed
     return None, [
         attempts.defer(_apply_timing_and_progress, db, rpc_result.get('attempt_id'), data,
                        user_id=user_id, language_id=language_id),
-        attempts.defer(_complete_daily_slot, user_id=user_id, language_id=language_id,
-                       test_id=test_id, db=db),
+        slot,
     ]
 
 
@@ -295,6 +297,7 @@ def submit_test_attempt(slug, db, current_user_id, data):
             result['prestudied'] = True
     finally:
         attempts.join(pending)
+    result['daily_slot_completed'] = attempts.daily_slot_completed(pending)
     return api_success(data={'result': result})
 
 
@@ -340,6 +343,7 @@ def _submit_counted(slug, db, user_id, data, *, correct_key, total_key, mode,
     attempts.join(pending)
 
     return api_success(data={'result': {
+        'daily_slot_completed': attempts.daily_slot_completed(pending),
         'accuracy': round(accuracy * 100, 1),
         correct_key: correct,
         total_key: total,
@@ -490,6 +494,7 @@ def submit_dictation_attempt(slug, db, current_user_id, data):
     attempts.join(pending)
 
     return api_success(data={'result': {
+        'daily_slot_completed': attempts.daily_slot_completed(pending),
         'accuracy': round(result.accuracy * 100, 1),
         'word_correct': result.word_correct,
         'word_total': result.word_total,

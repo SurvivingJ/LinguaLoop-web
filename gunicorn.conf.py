@@ -9,16 +9,24 @@ forked from it. Two hooks follow from that:
 * ``post_fork`` (each worker): start APScheduler there, and warm the big
   read-only word lists on a background thread. A scheduler started in
   the master would not survive the fork (threads do not), and the master must
-  not run jobs itself. One scheduler per worker is what ran before; each job
-  serialises itself across processes (web/scheduler.py).
+  not run jobs itself. Each job serialises itself across processes
+  (web/scheduler.py); with the single worker in the Procfile there is one
+  scheduler anyway, and DISABLE_SCHEDULER=true hands the jobs to a separate
+  process (web/run_scheduler.py).
+
+Loading this file also caps glibc's malloc arenas (web/preload.py
+``limit_malloc_arenas``) before any thread exists: threaded Python otherwise
+grows an arena per busy thread and keeps their freed memory.
 """
 
 import os
 
-from web.preload import SCHEDULER_IN_POST_FORK_ENV
+from web.preload import SCHEDULER_IN_POST_FORK_ENV, limit_malloc_arenas
 
 # Read by create_app (app.py): leave the scheduler to post_fork.
 os.environ[SCHEDULER_IN_POST_FORK_ENV] = '1'
+
+limit_malloc_arenas()
 
 
 def when_ready(server):

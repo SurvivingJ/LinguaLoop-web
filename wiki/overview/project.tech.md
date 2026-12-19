@@ -33,8 +33,8 @@ Verified 2026-11-23 against the merged code at commit `0d345e98` and, for the da
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │                            Railway                           │
-│  gunicorn wsgi:app  --workers 2 --worker-class gthread       │
-│                     --threads 8 --timeout 120   (Procfile)   │
+│  gunicorn wsgi:app  --workers 1 --worker-class gthread       │
+│                     --threads 16 --timeout 120  (Procfile)   │
 │  ┌────────────────────────────────────────────────────────┐  │
 │  │   Flask app (app.create_app), one per worker process   │  │
 │  │                                                        │  │
