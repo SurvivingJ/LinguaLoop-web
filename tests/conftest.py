@@ -368,3 +368,21 @@ def _clear_user_settings_cache():
     user_settings_cache.clear()
     yield
     user_settings_cache.clear()
+
+
+@pytest.fixture(autouse=True)
+def _clear_prompt_template_cache():
+    """get_template_config / get_template_text cache per client; tests reuse mocks."""
+    from services.prompt_service import clear_template_cache
+    clear_template_cache()
+    yield
+    clear_template_cache()
+
+
+@pytest.fixture(autouse=True)
+def _clear_test_generation_shared_rows():
+    """TestDatabaseClient shares dimension rows process-wide; tests reuse mocks."""
+    from services.test_generation.database_client import TestDatabaseClient
+    TestDatabaseClient._shared.clear()
+    yield
+    TestDatabaseClient._shared.clear()
