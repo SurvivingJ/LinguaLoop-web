@@ -2101,7 +2101,28 @@ One row per sentence of an active test's transcript, written by `scripts/build_t
 - **Foreign Keys:** `test_id` -> `tests.id` (CASCADE)
 - **Triggers:** BEFORE INSERT OR UPDATE OF test_id, char_start, char_end, l2_text -> `test_sentences_check_l2_text()` (check_violation on mismatch or span past the transcript end)
 - **RLS:** Enabled, no policies; `REVOKE ALL FROM PUBLIC, anon, authenticated`; `GRANT ALL TO service_role`
-- **Referenced by:** test_sentence_references
+- **Referenced by:** test_sentence_references, test_sentence_audio (not applied)
+
+### `test_sentence_audio` — **written, not applied** (TASK-1329, ADR-080)
+
+One TTS clip per shadowing line (a sentence, or one part of a long sentence) and speed. Migration
+`migrations/shadowing_sentence_audio.sql` (rollback `_rollback.sql`); filled by `scripts/build_sentence_audio.py`
+(TASK-1335, not written). Read by `GET /api/tests/<id>/shadowing`, which works without the table.
+
+| Column | Type | Nullable | Default | Notes |
+|--------|------|----------|---------|-------|
+| `id` | bigint | NO | identity | PK |
+| `sentence_id` | bigint | NO | | FK -> test_sentences ON DELETE CASCADE |
+| `chunk_idx` | smallint | NO | 0 | Part of a long sentence (`services.shadowing.build_lines`). CHECK >= 0 |
+| `speed` | real | NO | 1.0 | CHECK 0.25 < speed <= 2 |
+| `voice` | text | NO | | Azure voice name |
+| `audio_url` | text | NO | | CHECK `^https://` |
+| `duration_ms` | integer | NO | | CHECK > 0 |
+| `text_hash` | text | NO | | sha256(line text)[:32]; a clip is served only while it matches the line |
+| `created_at` | timestamptz | NO | now() | |
+
+- **Unique:** (`sentence_id`, `chunk_idx`, `speed`)
+- **RLS:** Enabled, no policies; `REVOKE ALL FROM PUBLIC, anon, authenticated`; `GRANT ALL TO service_role`
 
 ### `test_sentence_references`
 

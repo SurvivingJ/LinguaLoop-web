@@ -15,7 +15,7 @@ tasks are what remains: applying the migration (needs the owner), deleting the o
 
 ---
 
-## TASK-1333: Apply `dt_transactional_save.sql` to the live database
+## TASK-1353: Apply `dt_transactional_save.sql` to the live database
 
 **Status:** [?] Blocked — owner go-ahead (changes the live database)
 **Feature:** dt-transactional-save
@@ -43,7 +43,7 @@ The migration's VERIFY AFTER query; then one submission through the app and a re
 
 ---
 
-## TASK-1334: Delete the statement-by-statement write path
+## TASK-1354: Delete the statement-by-statement write path
 
 **Status:** [x] Done 2026-12-18 (repo), as part of ADR-061's build (owner, same day: code changes are live, no environment variable switches between new and old code)
 **Feature:** dt-transactional-save
@@ -52,7 +52,7 @@ The migration's VERIFY AFTER query; then one submission through the app and a re
 **Depends On:** TASK-1206
 
 **Description:**
-There is one write path. `_persist_grade` and `repair.service.start_session` only call the two functions through `atomic_save`; `_discard_error_rows`, the unique-violation retry, the per-table insert with asset-column retry, `repair.store.insert_session` / `insert_items` and the `DT_TRANSACTIONAL_SAVE` switch are deleted. `_SubmissionLock` stays (cost guard, TASK-1335) and so does `hooks._recreate_items` (it heals sessions stored before ADR-061 without items, through the same function).
+There is one write path. `_persist_grade` and `repair.service.start_session` only call the two functions through `atomic_save`; `_discard_error_rows`, the unique-violation retry, the per-table insert with asset-column retry, `repair.store.insert_session` / `insert_items` and the `DT_TRANSACTIONAL_SAVE` switch are deleted. `_SubmissionLock` stays (cost guard, TASK-1355) and so does `hooks._recreate_items` (it heals sessions stored before ADR-061 without items, through the same function).
 
 **Acceptance Criteria:**
 - [x] No code path writes `dt_error_instance`, `dt_grade`, `dt_repair_session` or `dt_repair_item` for a submission except through the two functions
@@ -72,13 +72,13 @@ The grading-asset columns are no longer retried without when missing: the SQL fu
 
 ---
 
-## TASK-1335: Decide: take the submission lock before grading?
+## TASK-1355: Decide: take the submission lock before grading?
 
 **Status:** [?] Blocked — owner decision
 **Feature:** dt-transactional-save
 **Type:** feature
 **Complexity:** M (3-8h)
-**Depends On:** TASK-1333
+**Depends On:** TASK-1353
 
 **Question for the owner:** A double submit that lands on the other server process still pays the grader twice, because the database lock is taken after grading. Taking it before grading (or writing a "grading in progress" mark) avoids that, but holds a database connection for the length of a model call (several seconds) or needs a new column or table and cleanup of marks left by a crashed request. Is the saving worth it?
 

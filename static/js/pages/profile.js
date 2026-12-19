@@ -43,15 +43,23 @@
       el.setAttribute('aria-label', tf(el.dataset.meTAria, el.dataset.meEnAria));
     });
     syncThemeRows();
+    syncLanguageRow();
   }
 
-  // Colour theme row: name of the current theme. Appearance row: says when a
-  // named theme decides the scheme (the segmented control then shows no choice).
+  // Language row (Settings card): the study language, e.g. "中文 · Chinese".
+  function syncLanguageRow() {
+    const el = document.getElementById('meLanguageCurrent');
+    const id = parseInt(localStorage.getItem('selectedLanguageId'), 10);
+    const lang = id && window.LinguaLanguages ? window.LinguaLanguages.find(id) : null;
+    if (!el || !lang) return;
+    el.textContent = (lang.flag ? lang.flag + ' ' : '') + lang.nativeName + ' · ' + lang.name;
+  }
+
+  // Colour theme row: name of the current theme. Every theme has light and
+  // dark variants (ADR-081), so the Appearance row is never locked.
   function syncThemeRows() {
     const LT = window.LinguaTheme;
     const nameEl = document.getElementById('meThemeCurrent');
-    const noteEl = document.getElementById('meModeNote');
-    const modeRow = document.getElementById('meModeRow');
     if (!LT || typeof LT.current !== 'function') return;
     const id = LT.current();
     const theme = (LT.list() || []).find(function (th) {
@@ -60,17 +68,30 @@
     if (nameEl) {
       nameEl.textContent = theme ? tf(theme.nameKey, theme.name) : '';
     }
-    const named = id !== 'default';
-    if (modeRow) modeRow.classList.toggle('is-locked', named);
-    if (noteEl) {
-      if (noteEl.dataset.meEn === undefined) noteEl.dataset.meEn = noteEl.textContent;
-      noteEl.textContent = named
-        ? tf('theme.mode_locked', 'Set by the colour theme')
-        : tf('me.appearance_sub', noteEl.dataset.meEn);
+  }
+
+  // Seal sound (Me > Settings): read by js/seals/seal-calendar.js ('off' = silent).
+  function wireSealSound() {
+    const box = document.getElementById('meSealSound');
+    if (!box) return;
+    let off = false;
+    try {
+      off = localStorage.getItem('ld-seal-sound') === 'off';
+    } catch {
+      off = false;
     }
+    box.checked = !off;
+    box.addEventListener('change', function () {
+      try {
+        localStorage.setItem('ld-seal-sound', box.checked ? 'on' : 'off');
+      } catch {
+        /* storage blocked: lasts for this page */
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    wireSealSound();
     loadProfile();
     loadNativeLanguage();
     loadScriptVariant();

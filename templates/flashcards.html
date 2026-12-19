@@ -6,12 +6,10 @@
     static/js/pages/flashcards.js — keep them. -#}
 {% set defer_base_scripts = true %}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Flashcards | LinguaDojo{% endblock %}
 {% block body_class %}bg-slate-50 flashcards-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('study_session_page') }}?mode=practice{% endblock %}
 {% block task_title %}<span data-i18n="flashcards.title">Flashcards</span>{% endblock %}
 {% block task_subtitle %}<span class="flashcard-progress-text" id="fcProgressText"><span data-i18n="flashcards.card">Card</span> <span id="currentCardNum">1</span> <span data-i18n="flashcards.of">of</span> <span id="totalCards">0</span></span>{% endblock %}
 
