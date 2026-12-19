@@ -21,11 +21,13 @@ below.
 |--------|-------------------|------------------------------------------|
 | Not Started | 92 | 108 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 88 | 87 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 86 | 85 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 269 | 421 |
+| Done | 271 | 423 |
 | **Total distinct task ids** | **476** | **651** |
+
+*2026-12-19 (ADR-061 migration applied live):* TASK-1353 and TASK-1206 are Done, so Awaiting 88→86 (87→85) and Done 269→271 (421→423); total unchanged. A duplicate TASK-1207 row (the old "Decide ADR-062" one, left beside the Done row by a merge) was removed without recomputing the other counts.
 
 *2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
 
@@ -1578,8 +1580,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1204 | codebase-review-2026-11-22 | Add numeric pass thresholds to ADR-044 | [ ] | XS | — |
 | TASK-1205 | codebase-review-2026-11-22 | Repair re-check parity with the grader | [ ] | L | TASK-1202 |
 | TASK-1207 | codebase-review-2026-11-22 | ADR-062 part 1: retire the `dt_card` review cards (part 2 is TASK-1359) | [x] Done 2026-12-18 (repo) | L | — |
-| TASK-1206 | codebase-review-2026-11-22 | ADR-061: one transactional write per DT submission (accepted; Done in the repo 2026-12-18, `dt_transactional_save.sql` not applied) | [?] Awaiting live apply (TASK-1353) | XL | — |
-| TASK-1207 | codebase-review-2026-11-22 | Decide ADR-062: retire `dt_card` review cards, choose the /next window in SQL | [?] | L | — |
+| TASK-1206 | codebase-review-2026-11-22 | ADR-061: one transactional write per DT submission (accepted; Done 2026-12-18, migration applied live 2026-12-19) | [x] Done | XL | — |
 | TASK-1208 | codebase-review-2026-11-22 | Decide ADR-063: ladder generation paths | [?] | XL | — |
 | TASK-1209 | codebase-review-2026-11-22 | Generation queue health and requeue policy | [ ] | M | — |
 | TASK-1210 | codebase-review-2026-11-22 | Token economy: rebuild or retire | Done (repo) — retired 2026-11-23, future implementation proposed | L | — |
@@ -1737,7 +1738,7 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
 | TASK-1358 | retire-dt-cards | Export and drop the unused `dt_card` / `dt_card_review` tables | [?] Blocked (owner go-ahead) | S | TASK-1207 |
 | TASK-1359 | retire-dt-cards | ADR-062 part 2: choose the `/next` window in SQL | [?] Parked (owner: leave parked for now) | L | — |
-| TASK-1353 | dt-transactional-save | Apply `dt_transactional_save.sql` to the live database | [?] Blocked (owner go-ahead) | XS | TASK-1206 |
+| TASK-1353 | dt-transactional-save | Apply `dt_transactional_save.sql` to the live database | [x] Done 2026-12-19 (live) | XS | TASK-1206 |
 | TASK-1354 | dt-transactional-save | Delete the statement-by-statement write path (done with the build: no switch, one path) | [x] Done 2026-12-18 (repo) | M | TASK-1206 |
 | TASK-1355 | dt-transactional-save | Decide: take the submission lock before grading? | [?] Blocked (owner decision) | M | TASK-1353 |
 | TASK-1356 | review-2026-12-11 | Rewrite prompt templates so fixed text comes first (prompt caching) | [?] Deferred (owner: leave for now) | L | — |

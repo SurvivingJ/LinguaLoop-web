@@ -4,8 +4,8 @@ feature: dt-transactional-save
 prose_page: ../decisions/ADR-061-one-transactional-write-per-dt-submission.md
 tech_page: ../features/dual-translation.tech.md
 total_tasks: 3
-done: 1
-last_updated: 2026-12-18
+done: 2
+last_updated: 2026-12-19
 ---
 
 # DT transactional save (ADR-061) — Follow-up Tasks
@@ -17,7 +17,7 @@ tasks are what remains: applying the migration (needs the owner), deleting the o
 
 ## TASK-1353: Apply `dt_transactional_save.sql` to the live database
 
-**Status:** [?] Blocked — owner go-ahead (changes the live database)
+**Status:** [x] Done 2026-12-19 — applied with the owner's go-ahead ("Yes, apply the migration"); the first real submission after the deploy is still to be read back (below)
 **Feature:** dt-transactional-save
 **Type:** infra
 **Complexity:** XS (<1h)
@@ -27,10 +27,11 @@ tasks are what remains: applying the migration (needs the owner), deleting the o
 Create `dt_json_insert`, `dt_save_graded_submission` and `dt_save_repair_session` on the live project. They are new functions and change no existing object or row, so applying them first is safe for the code that is live now. **Apply them before deploying PR #84: the new code has no other way to write a graded submission, and without the functions every submit fails with an error that names this migration.**
 
 **Acceptance Criteria:**
-- [ ] The owner approves the apply
-- [ ] The three functions exist, `SECURITY INVOKER`, `search_path = public, pg_temp`, executable by `service_role` only (`tests/sql/check_function_acls.sql` returns no rows)
+- [x] The owner approves the apply
+- [x] The three functions exist, `SECURITY INVOKER`, `search_path = public, pg_temp`, ACL `{postgres=X/postgres,service_role=X/postgres}` (read from `pg_proc`; `tests/sql/check_function_acls.sql` itself not run)
 - [ ] One real submission after the deploy is written through `dt_save_graded_submission` (the submission has its reproduction, error rows and one grade)
-- [ ] `NOTIFY pgrst, 'reload schema'` took effect (the RPC is callable without a PostgREST restart)
+- [x] A rolled-back smoke test on the live project: two attempts on one passage by one user both saved (two submissions, two grades, the error row kept), a repeat save of the first refused and its reproduction untouched; no test row left behind
+- [ ] `NOTIFY pgrst, 'reload schema'` took effect (the RPC is callable without a PostgREST restart): only visible from the app
 
 **Technical Notes:**
 Apply with `apply_migration` without the file's BEGIN/COMMIT (the tool wraps its own transaction), as for the November and December migrations. Rollback: `migrations/dt_transactional_save_rollback.sql`. The functions are tested only on a throwaway Postgres 16 with minimal copies of the five tables; compare the real column lists first (`dt_error_instance` has optional asset columns that the dynamic insert intersects with the real columns).
