@@ -120,7 +120,7 @@ _REGISTRY: tuple = (
         id=3, code='ja', name='japanese', display='Japanese', native_name='日本語',
         locale='ja-JP', flag='🇯🇵', glyph='日', script=CJK, legacy_codes=('jp',),
         wordfreq='ja', langdetect=('ja',),
-        web_font_sans='Noto+Sans+JP:wght@400;500;700', web_font_serif='Noto+Serif+JP:wght@500;700',
+        web_font_sans='Noto+Sans+JP:wght@400;500;700', web_font_serif='Shippori+Mincho:wght@500;700',
         features=frozenset({'furigana', 'pitch_accent', 'particles', 'counter_drill',
                             'pronunciation_calibration', 'translation_exercises'}),
     ),
