@@ -78,10 +78,6 @@
   margin-left: auto;
 }
 
-.me-page .me-set--wrap.is-locked [data-ld-mode-picker] {
-  opacity: 0.6;
-}
-
 .me-page .me-set--stack {
   flex-direction: column;
   align-items: stretch;
