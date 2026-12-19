@@ -30,11 +30,11 @@ Owner, 2026-12-18: "1. Yes" (retire the cards) and "2. Leave parked for now", af
 
 **Removed from the code:** the error-card branch of `GET /next` (and with it card generation on a GET); `POST /cards/<id>/review` (and its study-time credit); `services/dual_translation/cards.py` and `metrics.py`; the error-card interleaving in `services/practice/session_assembly.py` (the `error_cards_injected` payload key, `DT_PRACTICE_ERROR_CARD_MAX` / `_FRACTION`); `DT_ERROR_CARD_INTERLEAVE_EVERY` and `DT_CARD_REVIEW_MAX_SECONDS`; the `is_error_exercise` special cases in `services/intro_drill.py` and the practice player; `static/js/dt-error-card.js`, its CSS (`.dtec*`, `.dt-errorcard*`), the `#dtErrorCard` containers, the `dt_card.*` and `session.dt_error_card_pending` strings in all four languages; and the tests that covered them (`tests/unit/dt-error-card.test.js`, `test_dual_translation_cards.py`, `test_dual_translation_metrics.py`, `test_practice_error_card_injection.py`, the card sections of the route tests).
 
-**Kept:** the tables `dt_card` and `dt_card_review` (4 cards, 0 reviews, now read and written by nothing; dropping them is a live-database change and waits for the owner: TASK-1338); `dt_error_profile_entry`, the nightly synthesis and the `/profile` page (the synthesis still promotes entries to `queued`, which now has no consumer); `scripts/reset_test_user.py` and `scripts/dt_rewrite_history_v6.py` (they still name the tables, harmlessly); `PracticeSessionService._interleave_extras` (used by the prestudy and new-word-drill blocks).
+**Kept:** the tables `dt_card` and `dt_card_review` (4 cards, 0 reviews, now read and written by nothing; dropping them is a live-database change and waits for the owner: TASK-1358); `dt_error_profile_entry`, the nightly synthesis and the `/profile` page (the synthesis still promotes entries to `queued`, which now has no consumer); `scripts/reset_test_user.py` and `scripts/dt_rewrite_history_v6.py` (they still name the tables, harmlessly); `PracticeSessionService._interleave_extras` (used by the prestudy and new-word-drill blocks).
 
 **Verified:** `ruff check .` clean; `python -m pytest -q` and `npx vitest run` (1,756 tests) pass.
 
-**Open:** TASK-1338 (export and drop the two tables, owner go-ahead). TASK-1339 (decision 2, parked).
+**Open:** TASK-1358 (export and drop the two tables, owner go-ahead). TASK-1359 (decision 2, parked).
 
 ## Consequences
 

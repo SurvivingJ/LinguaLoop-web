@@ -340,7 +340,7 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
   `/next` no longer interleaves due `dt_card` rows into the passage stream, no longer writes on a GET (card
   generation from queued profile entries is gone), and `POST /cards/<id>/review` and `cards.py` /
   `metrics.py` were deleted. The `dt_card` / `dt_card_review` tables and their 4 cards are left in place, unused
-  (dropping them needs the owner's go-ahead: TASK-1338). The learner's mistakes are worked through the guided
+  (dropping them needs the owner's go-ahead: TASK-1358). The learner's mistakes are worked through the guided
   repair sheet instead ([[features/dt-guided-self-repair.tech]]). Before the retirement a `/next` that built
   cards cost 8-9 round trips more (TASK-1003) and could card a Chinese entry from a Japanese error (live
   `dt_card` ids 11 and 12).

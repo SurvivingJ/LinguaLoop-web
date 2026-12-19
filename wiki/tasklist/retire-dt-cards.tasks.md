@@ -16,7 +16,7 @@ was parked ("leave parked for now").
 
 ---
 
-## TASK-1338: Export and drop the unused `dt_card` and `dt_card_review` tables
+## TASK-1358: Export and drop the unused `dt_card` and `dt_card_review` tables
 
 **Status:** [?] Blocked — owner go-ahead (drops live tables)
 **Feature:** retire-dt-cards
@@ -47,7 +47,7 @@ Dry run prints the 4 rows it would export and the objects it would drop; after t
 
 ---
 
-## TASK-1339: ADR-062 part 2: choose the `/next` window in SQL
+## TASK-1359: ADR-062 part 2: choose the `/next` window in SQL
 
 **Status:** [?] Parked — owner, 2026-12-18: "Leave parked for now"
 **Feature:** retire-dt-cards
