@@ -177,6 +177,9 @@ class Config:
     # SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. These tuning settings are read
     # only through services.exercise_content.store internals, at call time.
     EXERCISE_CONTENT_BUCKET = (os.environ.get('EXERCISE_CONTENT_BUCKET') or '').strip() or 'exercise-content'
+    # word_assets.content in Storage (ADR-080): off (default, pre-migration) | read | write.
+    WORD_ASSET_CONTENT_MODE = (os.environ.get('WORD_ASSET_CONTENT_MODE') or 'off').strip().lower()
+    WORD_ASSET_CONTENT_BUCKET = (os.environ.get('WORD_ASSET_CONTENT_BUCKET') or '').strip() or 'word-asset-content'
     # Process-wide LRU of raw file bytes, per process (2 gunicorn workers -> 2x).
     EXERCISE_CONTENT_CACHE_MB = _env_int('EXERCISE_CONTENT_CACHE_MB', 32)
     # Size of the store's own fetch pool (never services.concurrency's pool).
@@ -310,6 +313,8 @@ class Config:
     # Items per session request whose explanations are generated ahead, in the
     # background, so they are ready by the time the learner answers.
     EXERCISE_EXPLANATION_WARM_PER_REQUEST = _env_int('EXERCISE_EXPLANATION_WARM_PER_REQUEST', 8)
+    # Per-process cache of knowledge_report_summary per (user, language), seconds; 0 = off.
+    KNOWLEDGE_SUMMARY_CACHE_SECONDS = _env_int('KNOWLEDGE_SUMMARY_CACHE_SECONDS', 180)
     # Track E's "free translations are expected" prompt paragraph. Default OFF:
     # with prompt v1 it removed false flags on rephrased sentences but lowered
     # recall on near-verbatim answers (gpt-6-luna .88 -> .80). Not re-measured
