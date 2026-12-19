@@ -25,7 +25,7 @@ test submit (routes/tests/submit.py, classifier/counter drill in routes/drills.p
 POST /api/practice/attempt (PracticeSessionService)     --> record_exercise_attempt RPC --> credit_study_time(kind practice) inside its transaction   [in or out of session]
 POST /api/flashcards/review {active_ms,client_event_id} --> credit_study_time(kind flashcard)
 POST /api/dual-translation/<id>/submit {active_ms}      --> credit_study_time(kind dual_translation)
-POST /api/dual-translation/cards/<id>/review {active_ms,client_event_id} --> same kind
+(POST /api/dual-translation/cards/<id>/review {active_ms,client_event_id} --> same kind: route removed 2026-12-18)
 GET  /api/study-plan --> get_weekly_study_seconds(week = plan_today Monday) --> `weekly_study` field --> study_plan.html
 ```
 Decision rationale: [[decisions/ADR-035-study-time-ledger]]. All credits are best-effort and never fail the learner's request (log a warning). Week attribution: the SQL function derives the week from `week_start_for(plan_local_date(user, language))` at credit time (same helpers `record_session_progress` uses, `migrations/task716_local_day_boundary.sql`).
@@ -46,7 +46,7 @@ CREATE TABLE public.study_time_ledger (
   week_start_date date     NOT NULL,                 -- learner-local Monday
   kind            text     NOT NULL CHECK (kind IN ('test','practice','flashcard','dual_translation','drill')),
   seconds         integer  NOT NULL CHECK (seconds BETWEEN 1 AND 1200),
-  source_table    text     NOT NULL,                 -- 'test_attempts' | 'exercise_attempts' | 'flashcard_review' | 'dt_submission' | 'dt_card_review'
+  source_table    text     NOT NULL,                 -- 'test_attempts' | 'exercise_attempts' | 'flashcard_review' | 'dt_submission' | 'dt_card_review' (no longer written since the card review route was retired 2026-12-18; old ledger rows keep the value)
   source_id       text     NOT NULL,                 -- attempt uuid / submission id / client_event_id
   credited_at     timestamptz NOT NULL DEFAULT now(),
   UNIQUE (kind, source_table, source_id)
@@ -77,7 +77,7 @@ Current local week per user/language only. Sources: `test_attempts` (`duration_m
 - `weekly_study_summary(db, user_id, language_id, week_start, target_minutes) -> dict`.
 
 ### Endpoint changes
-- Request bodies: `POST /api/flashcards/review` adds optional `active_ms: int` and `client_event_id: uuid`; `POST /api/dual-translation/<id>/submit` adds optional `active_ms`; `POST /api/dual-translation/cards/<id>/review` adds optional `active_ms`, `client_event_id`. Absent -> no credit (old cached JS). Credit source ids: flashcard `client_event_id` (fallback none -> no credit), DT submit `str(submission_id)`, DT card `client_event_id`.
+- Request bodies: `POST /api/flashcards/review` adds optional `active_ms: int` and `client_event_id: uuid`; `POST /api/dual-translation/<id>/submit` adds optional `active_ms`; `POST /api/dual-translation/cards/<id>/review` (removed 2026-12-18) added optional `active_ms`, `client_event_id`. Absent -> no credit (old cached JS). Credit source ids: flashcard `client_event_id` (fallback none -> no credit), DT submit `str(submission_id)`, DT card `client_event_id`.
 - Tests/drills: seconds from the already validated window (`validate_attempt_window`, `services/attempt_timing.py:55`); no window -> no credit. Source `('test_attempts', str(attempt_id))`.
 - Practice: in `PracticeSessionService` after the attempt insert (`practice_session_service.py` ~696), credit `delta_seconds` as kind `practice`, source `('exercise_attempts', str(attempt_id))`, whether or not a session item was supplied.
 - `GET /api/study-plan` adds top-level field `weekly_study`:

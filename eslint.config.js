@@ -54,8 +54,8 @@ export default [
   },
   {
     // ES modules (import/export) — everything else in static/js is a classic script.
-    files: ['static/js/session/**/*.js'],
-    // LinguaI18n is declared by dt-error-card.js / exercise-renderers.js; the session modules read it as a global.
+    files: ['static/js/session/**/*.js', 'static/js/seals/**/*.js'],
+    // LinguaI18n is declared by exercise-renderers.js; the session modules read it as a global.
     languageOptions: { sourceType: 'module', globals: { LinguaI18n: 'readonly' } },
   },
   {
@@ -63,6 +63,7 @@ export default [
     files: [
       'static/js/pages/test.js',
       'static/js/pages/test-dictation.js',
+      'static/js/pages/test-shadowing.js',
       'static/js/pages/test-prestudy.js',
     ],
     languageOptions: { sourceType: 'module' },

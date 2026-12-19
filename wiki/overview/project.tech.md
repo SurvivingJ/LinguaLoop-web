@@ -33,8 +33,8 @@ Verified 2026-11-23 against the merged code at commit `0d345e98` and, for the da
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │                            Railway                           │
-│  gunicorn wsgi:app  --workers 2 --worker-class gthread       │
-│                     --threads 8 --timeout 120   (Procfile)   │
+│  gunicorn wsgi:app  --workers 1 --worker-class gthread       │
+│                     --threads 16 --timeout 120  (Procfile)   │
 │  ┌────────────────────────────────────────────────────────┐  │
 │  │   Flask app (app.create_app), one per worker process   │  │
 │  │                                                        │  │
@@ -127,12 +127,13 @@ A script under `scripts/` that can write to the live database or Storage writes 
 
 | Job id | Schedule (UTC) | Target | What it does |
 |---|---|---|---|
-| `dt_error_synthesis_nightly` | daily 03:50 | `scripts.dt_nightly_synthesis:run_nightly_synthesis` | Clusters the day's `dt_error_instance` rows into `dt_error_profile_entry` and queues error cards, before the morning's first request; advisory lock. |
+| `dt_error_synthesis_nightly` | daily 03:50 | `scripts.dt_nightly_synthesis:run_nightly_synthesis` | Clusters the day's `dt_error_instance` rows into `dt_error_profile_entry` for the `/profile` page (it used to queue error cards, retired 2026-12-18), before the morning's first request; advisory lock. |
 | `irt_calibration_nightly` | daily 04:00 | `services.irt.calibrator:calibrate_all_active_languages` | 2PL fit of `irt_difficulty` / `irt_discrimination` for every active language; lock `irt_try_lock`. |
 | `exercise_time_estimate_refresh` | daily 04:05 | `services.study_plan_service:_refresh_exercise_time_estimates` | RPCs `refresh_practice_time_estimates` (p50 seconds per exercise type and test type, last 30 days, at least 30 samples) and `refresh_new_word_minutes`. |
 | `slug_health_nightly` | daily 04:10 | `services.model_health:run_slug_health_check` | Probes the model slugs in use; logs an ERROR naming dead ones; advisory lock. |
 | `generation_queue_drain_nightly` | daily 04:15 | `services.vocabulary_ladder.queue_drain:run_nightly_drain` | Enqueues fresh coverage gaps, then drains the generation queue; advisory lock. |
 | `word_upload_watchlist_sweep_nightly` | daily 04:20 | `services.word_list_import.sweep_cron:run_watchlist_sweep` | Scans tests created since a watermark and matches them to active `user_word_watchlist` rows. **Currently fails every night:** its state table `word_upload_sweep_state` and its two lock functions do not exist live (checked 2026-11-23); `_read_cursor` raises on the missing table and the runner logs "Word-upload watchlist sweep crashed". Nothing is written. Fix: apply `migrations/word_upload_sweep_advisory_lock_hardened.sql` (pending, needs a watermark-seed decision; `migrations/PENDING-2026-11-23.md` item 9). |
+| `word_upload_queue_advance_hourly` | hourly at :35 | `services.word_list_import.queue:run_scheduled_advance` | Lookup-only advance of `word_upload_queue` ([[features/word-upload-queue]], ADR-082): finishes queued words whose assets all exist (writes their watchlist rows, runs the match sweep) and refreshes `missing` on the rest. No LLM, no new dictionary rows. Until `migrations/word_upload_queue.sql` is applied the read fails and the job logs the error. |
 | `knowledge_snapshots_nightly` | daily 04:25 | `services.knowledge_snapshots:run_nightly` | One `user_knowledge_snapshots` row per active (user, language) pair for the UTC day, then prune; idempotent upsert; always runs (ADR-053). |
 | `placement_close_stale_nightly` | daily 04:30 | `services.calibration_placement:run_nightly_close` | Closes placements idle for 24 h as `abandoned`, with a frozen result and the evidence write; always runs. |
 | `llm_calls_archive_weekly` | Sundays 03:40 | `services.llm_calls_archive:run_weekly` | Moves `llm_calls` rows older than `LLM_CALLS_ARCHIVE_KEEP_DAYS` (3) whole UTC days to Storage (`llm-logs-archive`, gzip JSON Lines + manifest), verifies the upload, then deletes exactly those rows. One worker claims the week's cutoff by creating `llm_calls/locks/cutoff_<cutoff>.json` (no advisory-lock RPC needed); the other skips. |

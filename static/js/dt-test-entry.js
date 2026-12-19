@@ -1,7 +1,7 @@
 /* Dual translation entry on the test preview page (2026-11-17).
  *
- * "Translate a passage from this test": shown only when the test has a 2-4
- * sentence window whose reviewed references in the learner's language clear
+ * "Translate a passage from this test": shown only when the test has a
+ * two-sentence window whose reviewed references in the learner's language clear
  * the quality bar (GET /api/dual-translation/test-available, the prestudy
  * Produce rule). It opens /dual-translation?test_id=<id>, where every passage
  * comes from this test. A passage of a test not taken yet says so on screen.

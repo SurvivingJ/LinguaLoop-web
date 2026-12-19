@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from services.dual_translation import atomic_save
 from services.dual_translation.repair import budget, hooks, recheck, service, settings, store
 from services.dual_translation.repair import sentences as repair_sentences
 from services.dual_translation.sentence_refs import LANG_CODE
@@ -80,19 +81,21 @@ class FakeStore:
         self.ids = itertools.count(1)
         self.lock_held = set()
         self.fail_insert_session = False
+        self.leave_session_without_items = 0
         # the kind CHECK of dt_repair_event: drill_finished needs migrations/dt_repair_drill_event.sql
         self.allowed_kinds = {"step_opened", "hint_shown", "revision_checked", "answer_shown", "disputed",
                               "kept", "skipped", "episode_closed", "drill_finished"}
 
     def install(self, mp):
         for name in ("get_submission", "get_passage", "get_error_rows",
-                     "insert_session", "get_session", "get_session_by_submission", "update_session",
-                     "open_sessions", "insert_items", "get_item", "get_items", "update_item",
+                     "get_session", "get_session_by_submission", "update_session",
+                     "open_sessions", "get_item", "get_items", "update_item",
                      "due_candidates", "expire_items", "acquire_check_lock", "release_check_lock",
                      "insert_event", "get_check_event", "get_drill_event", "last_episode_event",
                      "check_events"):
             mp.setattr(store, name, getattr(self, name))
         mp.setattr(repair_sentences, "_range_l1_texts", self.range_l1_texts)
+        mp.setattr(atomic_save, "save_repair_session", self.save_repair_session)
 
     # existing tables
     def get_submission(self, db, sid):
@@ -120,6 +123,20 @@ class FakeStore:
         self.sessions[sid] = {"id": sid, "created_at": NOW.isoformat(), "closed_early": None,
                               "finished_at": None, "total_ms": None, **copy.deepcopy(row)}
         return copy.deepcopy(self.sessions[sid])
+
+    def save_repair_session(self, db, session_row, item_rows):
+        """dt_save_repair_session (ADR-061): the session and its items in one transaction; an
+        existing session for the submission is returned as it is and gets items only while it has
+        none. ``leave_session_without_items`` models a session as an older version of the code
+        could leave it (the session row stored, the items insert failed)."""
+        if self.leave_session_without_items:
+            self.leave_session_without_items -= 1
+            self.insert_session(db, session_row)
+            raise RuntimeError("items insert failed")
+        session = self.insert_session(db, session_row)
+        if item_rows and not self.get_items(db, session["id"]):
+            self.insert_items(db, [{**row, "session_id": session["id"]} for row in item_rows])
+        return session
 
     def get_session(self, db, sid):
         return copy.deepcopy(self.sessions.get(sid))
@@ -367,21 +384,14 @@ class TestStart:
 
 
 class TestCachedSessionWithoutItems:
-    """B-05: the session row and its items are two inserts. When the items
-    insert fails, the open session is left with no items; the cached re-submit
-    path used to serve it as a redacted grade with zero steps for 24 h."""
+    """B-05: before ADR-061 the session row and its items were two inserts, and a failed items
+    insert left an open session with no items (the cached re-submit path used to serve it as a
+    redacted grade with zero steps for 24 h). New sessions are written in one transaction, but
+    sessions already stored this way are still healed on the cached path."""
 
     @staticmethod
     def _fail_items_once(scenario, monkeypatch, times=1):
-        real = scenario.store.insert_items
-        left = {"n": times}
-
-        def flaky(db, rows):
-            if left["n"]:
-                left["n"] -= 1
-                raise RuntimeError("items insert failed")
-            return real(db, rows)
-        monkeypatch.setattr(store, "insert_items", flaky)
+        scenario.store.leave_session_without_items = times
 
     def test_items_are_recreated_on_the_cached_path(self, scenario, monkeypatch):
         self._fail_items_once(scenario, monkeypatch)
@@ -421,9 +431,9 @@ class TestCachedSessionWithoutItems:
         assert session["status"] == "finished" and scenario.store.items == {}
         before = copy.deepcopy(scenario.store.sessions)
 
-        def no_insert(db, rows):
+        def no_insert(db, session_row, rows):
             raise AssertionError("a finished session must not be re-planned")
-        monkeypatch.setattr(store, "insert_items", no_insert)
+        monkeypatch.setattr(atomic_save, "save_repair_session", no_insert)
         resp = hooks.for_cached(None, USER, 9001, contract_for([]))
         assert resp["repair"]["clean"] is True and "redacted" not in resp
         assert scenario.store.sessions == before
@@ -432,9 +442,9 @@ class TestCachedSessionWithoutItems:
         submit(scenario)
         n_items = len(scenario.store.items)
 
-        def no_insert(db, rows):
+        def no_insert(db, session_row, rows):
             raise AssertionError("no re-plan for a healthy session")
-        monkeypatch.setattr(store, "insert_items", no_insert)
+        monkeypatch.setattr(atomic_save, "save_repair_session", no_insert)
         resp = hooks.for_cached(None, USER, 9001, contract_for(error_rows()))
         assert resp["redacted"] is True and len(resp["repair"]["steps"]) == 2
         assert len(scenario.store.items) == n_items

@@ -29,7 +29,7 @@ open_questions:
 
 The Practice Engine is a single SQL-RPC-driven surface with mode dispatch. All scoring, candidate-pool composition, fall-through logic, and time accounting live in `get_practice_session`. Python (`services/practice/`, composed by `services/practice_session_service.py`; module map in [[features/practice-package.tech]]) orchestrates:
 - Ladder intake from learner evidence before the RPC (two nomination queues behind one supply gate; see [[features/new-word-drill.tech]] and [[features/practice-package.tech]]). Pack-based cold-start intake was removed 2026-09-21 with the language-packs archive; the pack pseudo-code below is historical.
-- Post-RPC steps: session-size floor, prestudy follow-ups, new-word drill block, ordering, content hydration, script variant, jumbled preparation, DT error cards.
+- Post-RPC steps: session-size floor, prestudy follow-ups, new-word drill block, ordering, content hydration, script variant, jumbled preparation (DT error cards were interleaved here until 2026-12-18; see below).
 - Gate / stress-test battery composition (delegated to existing `LadderService` methods).
 - Attempt recording: one RPC, `record_exercise_attempt`, plus FSRS in Python.
 
@@ -44,7 +44,7 @@ GET /api/practice/session?mode=auto&minutes=15&language_id=L          (routes/pr
       4. _apply_session_floor (acquisition|auto), _inject_prestudy_followups (maintenance|auto, not tail)
       5. intro_drill: route_untaught, drop intro senses from items, block_for_session
       6. _order_items; strip score_breakdown unless debug; hydrate content (ADR-049)
-      7. _apply_script_variant, _prepare_jumbled_items, DT error cards interleaved
+      7. _apply_script_variant, _prepare_jumbled_items
 
 POST /api/practice/attempt                                             (routes/practice.py)
   -> typed re-grade (cloze_typed only) -> record_attempt_with_updates   (services/practice/attempt_recording.py)
@@ -509,7 +509,7 @@ The zone is configured in exactly two places; change both together (a test, `tes
 
 Stays on the UTC date on purpose (not FSRS): `get_practice_session`'s anti-repetition `v_today` (compared with `user_exercise_history.session_date`, whose default is `CURRENT_DATE`), and the ladder's own `family_success_dates`, `review_due_at` and `last_success_session_date` in `ladder_record_attempt`. `last_review` is `timestamptz`; both old and new rows store the calendar date at 00:00 UTC.
 
-**Until the SQL file is applied the system is mixed** once the Python is deployed: deploy the Python and apply the file in one window in which the Sydney and UTC dates are equal, so old and new code agree: 00:00 to 13:00 UTC during daylight saving (11:00 to midnight Sydney time; the window on 2026-11-23) and 00:00 to 14:00 UTC otherwise (10:00 to midnight Sydney time). If the halves straddle the end of the window (13:00-24:00 UTC in daylight saving, 14:00-24:00 UTC otherwise), for up to 11 hours the flashcard page and the practice / daily session disagree by one day about which cards are due. Existing rows are not backfilled: cards now come due up to 11 hours earlier in daylight saving, 10 otherwise (at most one review day early), never later. The 9 live cards with `due_date = last_review` are all `relearning`: AGAIN on a review card schedules `review_date + 1 minute`, which on a `date` is the same day (intended same-day relearning).
+**Until the SQL file is applied the system is mixed** once the Python is deployed: deploy the Python and apply the file in one window in which the Sydney and UTC dates are equal, so old and new code agree: 00:00 to 13:00 UTC during daylight saving (11:00 to midnight Sydney time; the window on 2026-11-23) and 00:00 to 14:00 UTC otherwise (10:00 to midnight Sydney time). If the halves straddle the end of the window (13:00-24:00 UTC in daylight saving, 14:00-24:00 UTC otherwise), for up to 11 hours the flashcard page and the practice / daily session disagree by one day about which cards are due. Existing rows are not backfilled: cards now come due up to 11 hours earlier in daylight saving, 10 otherwise (at most one review day early), never later. The 9 live cards with `due_date = last_review` are all `relearning`: AGAIN on a review card scheduled `review_date + 1 minute`, which on a `date` is the same day. **Changed 2026-12-18 (owner: "Tomorrow"):** the Python scheduler's minute steps are now one day, matching the SQL scheduler, so a failed card is due the next review day (`services/vocabulary/fsrs.py`, `tests/test_fsrs_parity.py`).
 
 ## Exercise content hydration (ADR-049, TASK-1019; modes removed in TASK-1031)
 
@@ -530,7 +530,7 @@ fallback and the `EXERCISE_CONTENT_SOURCE` / `_WRITE` / `_DB_FALLBACK` / `_SHADO
   2026-11-19): after the floor, follow-ups, intro routing/filtering, `_order_items` and the
   `score_breakdown` strip, and immediately before `_apply_script_variant` and
   `_prepare_jumbled_items` (which rewrite content in place; hydrate hands every item a fresh
-  object). DT error cards are injected afterwards and never hydrated; gate / stress markers have
+  object). Gate / stress markers have
   no `exercise_id` and pass through.
 - An item whose content cannot be found (no file, a corrupt file, past the per-call cap or
   deadline) is dropped, order kept. When that empties a non-empty list:
@@ -560,40 +560,18 @@ reads the learner's language (`nl`) and the plan row (with the follow-ups) besid
 and seeds both into the request cache; `definition_serving.warm` starts the gloss pool load right
 after. See [[features/exercise-explanations.tech]], [[evaluations/latency-2026-11-26]].
 
-## Post-RPC error-card injection (Dual Translation, TASK-618)
+## Post-RPC error-card injection (Dual Translation, TASK-618) — retired 2026-12-18
 
-After `get_practice_session` returns, `PracticeSessionService.get_session` interleaves due
-Dual-Translation error-remediation cards into `payload['items']` as a **separate, non-sense-linked
-stream** — they never pass through the RPC's sense-keyed candidate pools or the `sense_id IS NOT
-NULL` filter (decision 6 above). This keeps remediation in the flow of normal practice without
-Study-Plan orchestration.
-
-- **Selector:** `services/dual_translation/cards.py::select_error_exercises_for_practice(db,
-  user_id, *, language_id, normal_item_count, max_cards=None, fraction=None)`. Materialises due
-  cards first (idempotent `generate_cards_for_queued_entries`), fetches due `dt_card` rows
-  (`due_date ≤ today OR state='new'`) **scoped to the session L2** (`dt_card` has no language
-  column → scope via `profile_entry_id → dt_error_profile_entry.l2_language_id`), and round-robins
-  them through the existing `interleave_by_subtype`.
-- **Cap (does not crowd out normal practice):** `min(available_due, max_cards,
-  ceil(fraction × normal_item_count))`. Env knobs `DT_PRACTICE_ERROR_CARD_MAX` (default 3) and
-  `DT_PRACTICE_ERROR_CARD_FRACTION` (default 0.34), read straight from the environment to match
-  `DT_ERROR_CARD_INTERLEAVE_EVERY`. With `normal_item_count = 0` the fraction cap is 0, so an empty
-  practice session stays empty — `GET /api/dual-translation/next` remains the surface for a due
-  queue with no accompanying practice.
-- **Placement:** `PracticeSessionService._interleave_extras` spreads the capped items evenly
-  through the normal items (never clumped at the tail; the session still opens on a normal item).
-- **Item shape:** `{ id: "dt-error-<card_id>", exercise_type: "dt_error_card", type: "error_card",
-  is_error_exercise: true, word_sense_id: null, card_id, card_type, subtype, prompt_payload,
-  state, due_date }`. Graded via the existing `POST /api/dual-translation/cards/<id>/review`
-  (FSRS state lives on `dt_card`), **not** `POST /api/practice/attempt`. The payload also gains
-  `error_cards_injected: <n>` when any were injected.
-- **Best-effort:** the whole injection is wrapped so a remediation failure is logged and never
-  breaks the practice session.
-- **FE (deferred):** the v1 practice player (`static/js/session/players/practice.js`) and the
-  legacy `get_or_create_daily_session` shape both **skip** `is_error_exercise` items exactly as
-  they skip gate / stress-test markers, so nothing renders broken. Wiring the cloze /
-  isolate-retranslate renderer into the practice player is the tracked follow-up; the cards ride
-  in the payload regardless.
+`PracticeSessionService.get_session` used to interleave due Dual-Translation error-remediation
+cards into `payload['items']` as a separate, non-sense-linked stream (selector
+`cards.select_error_exercises_for_practice`, capped by `DT_PRACTICE_ERROR_CARD_MAX` /
+`DT_PRACTICE_ERROR_CARD_FRACTION`, items `{type:'error_card', is_error_exercise:true, ...}`,
+`error_cards_injected` in the payload, rendered by `static/js/dt-error-card.js`). That whole path was
+deleted with the card queue ([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1;
+[[features/dual-translation-remediation.tech]]): the practice payload now carries only sense-keyed items
+and markers, the two environment knobs are gone, and the player and `intro_drill.route_untaught` no
+longer special-case `is_error_exercise`. `PracticeSessionService._interleave_extras` stays (the
+prestudy follow-up and new-word drill blocks use it).
 
 ## Parity test (R4.7) — historical
 

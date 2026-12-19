@@ -90,7 +90,7 @@ account). Where the build differs from the plan above, **this section wins**:
     `intro_drill.route_untaught(db, user_id, language_id, payload)` runs in `get_session` (every
     mode, tail included) after prestudy follow-ups and before the intro block, and on the review
     half of `get_extra_round`. For each served `sense_id` (skipping prestudy follow-ups, gate /
-    stress-test markers and DT error cards) it calls `untaught_sense_ids`: no `user_word_ladder` row,
+    stress-test markers; DT error cards were also skipped until 2026-12-18) it calls `untaught_sense_ids`: no `user_word_ladder` row,
     `user_vocabulary_knowledge.word_test_correct = 0` and `p_known < UNTAUGHT_MAX_P_KNOWN` (0.5), or no
     knowledge row. Of those, `drillable_sense_ids` (lemma + gloss, as `build_block` needs) are
     admitted, at most `UNTAUGHT_MAX_PER_SESSION` (5), as intro stage-1 rows due today with

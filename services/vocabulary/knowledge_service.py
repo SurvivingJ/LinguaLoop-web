@@ -332,6 +332,39 @@ class VocabularyKnowledgeService:
             for sid, lang in requests
         ])
 
+    def _pool_distractors(
+        self, language_id: int, gloss_language_id: int,
+        correct_defs: dict[int, str], meta: dict,
+    ) -> dict[int, list[dict]]:
+        """Wrong options for glossed quiz words from the process-wide gloss pool
+        (services/vocabulary_ladder/definition_serving.py), keyed by sense id.
+
+        Only words the pool can fill with a full set are returned; the caller
+        sends the others to get_quiz_distractors. ``lemma`` is None on every
+        option, so no headword is masked: gloss text is in the learner's
+        language and does not contain the target-language headword.
+        """
+        import random
+        try:
+            from services.vocabulary_ladder import definition_serving
+            pool = definition_serving.get_pool(self.db, int(language_id), int(gloss_language_id))
+        except Exception as e:
+            logger.warning(f"gloss pool unavailable for word quiz: {e}")
+            return {}
+        if pool is None or not pool.ok:
+            return {}
+        out: dict[int, list[dict]] = {}
+        rng = random.Random()
+        for sid, key in correct_defs.items():
+            row = meta.get(sid) or {}
+            if row.get('vocab_id') is None:
+                continue
+            picks = definition_serving.pick_distractors(
+                pool, int(row['vocab_id']), key, row.get('definition_level'), rng)
+            if len(picks) >= definition_serving.DISTRACTORS:
+                out[sid] = [{'definition': d, 'lemma': None} for d in picks]
+        return out
+
     def build_quiz_with_distractors(
         self, user_id: str, sense_ids: list[int], language_id: int, max_words: int = 5,
         preferred_definition_language_id: int | None = None,
@@ -362,7 +395,12 @@ class VocabularyKnowledgeService:
         # Resolve the correct-definition gloss for every candidate in one
         # batched lookup rather than per-candidate.
         correct_defs: dict[int, str] = {}
+        row_by_sense_id: dict = {}
         if preferred_definition_language_id and preferred_definition_language_id != language_id:
+            # Start loading the gloss pool the wrong options come from, so it
+            # overlaps the lookups below (a no-op when it is already cached).
+            from services.vocabulary_ladder import definition_serving
+            definition_serving.warm(self.db, language_id, preferred_definition_language_id)
             cand_sense_ids = [c.get('out_sense_id') or c.get('sense_id') for c in candidates]
             cand_sense_ids = [sid for sid in cand_sense_ids if sid]
             meta_resp = self.db.table('dim_word_senses') \
@@ -370,7 +408,6 @@ class VocabularyKnowledgeService:
                 .in_('id', cand_sense_ids) \
                 .execute()
             gloss_rows = []
-            row_by_sense_id = {}
             for row in (meta_resp.data or []):
                 vocab = row.get('dim_vocabulary') or {}
                 gr = {
@@ -403,11 +440,22 @@ class VocabularyKnowledgeService:
                 'candidate': c, 'sid': sid, 'native_def': native_def,
                 'correct_def': correct_defs.get(sid, native_def), 'is_gloss': is_gloss,
             })
+        # Glossed words take their wrong options from the in-memory gloss pool
+        # (no database call, and matched on frequency and length so the right
+        # answer does not stand out); the rest, and any the pool cannot fill,
+        # use get_quiz_distractors as before.
+        from_pool = self._pool_distractors(
+            language_id, preferred_definition_language_id, correct_defs, row_by_sense_id,
+        ) if correct_defs else {}
+        for p in plans:
+            if p['sid'] in from_pool:
+                p['distractors'] = from_pool[p['sid']]
+        rest = [p for p in plans if 'distractors' not in p]
         fetched = self._distractors_for(
-            [(p['sid'], preferred_definition_language_id if p['is_gloss'] else None) for p in plans],
+            [(p['sid'], preferred_definition_language_id if p['is_gloss'] else None) for p in rest],
             language_id,
         )
-        for p, distractors in zip(plans, fetched):
+        for p, distractors in zip(rest, fetched):
             p['distractors'] = distractors
         # If gloss distractors came up short (few other glossed words yet),
         # fall back to a same-language native quiz for this word rather than

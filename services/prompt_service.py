@@ -11,6 +11,11 @@ logger = logging.getLogger(__name__)
 def get_template_config(db, task_name: str, language_id: int) -> dict:
     """Fetch the active prompt template, model, and provider for a task/language.
 
+    Cached per client for TEMPLATE_CACHE_TTL_SECONDS, like load_template_text:
+    the generation pipelines read prompt_templates about 213,000 times this
+    year, once per LLM call (efficiency review 2026-12-19). A prompt edit is
+    picked up within the TTL. Misses and errors are never cached.
+
     Single source of truth for "how do I run this LLM call for this task" —
     paired so a prompt can only ship with its intended model.
 
@@ -26,6 +31,11 @@ def get_template_config(db, task_name: str, language_id: int) -> dict:
         RuntimeError: if no active row exists, or if model/provider is null.
             No silent fallback — operator must populate the table.
     """
+    return dict(_cached(db, ('config', task_name, language_id),
+                        lambda: _fetch_template_config(db, task_name, language_id)))
+
+
+def _fetch_template_config(db, task_name: str, language_id: int) -> dict:
     resp = (
         db.table('prompt_templates')
         .select('template_text, model, provider, version')
@@ -80,7 +90,14 @@ def get_template_text(db, task_name: str, language_id: int) -> str:
     Raises:
         RuntimeError: if no active row exists for the task/language. No silent
             cross-language fallback — a missing per-language prompt fails loud.
+
+    Cached like get_template_config.
     """
+    return _cached(db, ('text', task_name, language_id),
+                   lambda: _fetch_active_template_text(db, task_name, language_id))
+
+
+def _fetch_active_template_text(db, task_name: str, language_id: int) -> str:
     resp = (
         db.table('prompt_templates')
         .select('template_text, version')
@@ -110,6 +127,30 @@ def clear_template_cache() -> None:
     """Drop every cached template so the next lookup re-reads the table."""
     with _template_cache_lock:
         _template_cache.clear()
+
+
+def _cached(db, key: tuple, load):
+    """``load()`` cached per client for TEMPLATE_CACHE_TTL_SECONDS (0 disables).
+
+    Shares load_template_text's per-client store; its keys are 2-tuples, these
+    are 3-tuples, so they never collide. Exceptions are not cached.
+    """
+    ttl = TEMPLATE_CACHE_TTL_SECONDS
+    per_client = None
+    if ttl > 0:
+        try:
+            with _template_cache_lock:
+                per_client = _template_cache.setdefault(db, {})
+                hit = per_client.get(key)
+        except TypeError:  # client cannot be weak-referenced: skip caching
+            per_client, hit = None, None
+        if hit and time.monotonic() - hit[0] < ttl:
+            return hit[1]
+    value = load()
+    if per_client is not None:
+        with _template_cache_lock:
+            per_client[key] = (time.monotonic(), value)
+    return value
 
 
 def _fetch_template_text(db, task_name: str, language_id: int) -> Optional[str]:

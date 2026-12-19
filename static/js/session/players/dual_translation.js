@@ -7,15 +7,11 @@
 //
 // Reuses the existing standalone endpoints unchanged:
 //   GET  /api/dual-translation/next              -> {type:'passage', ...}
-//                                                |  {type:'error_card', ...}
 //   POST /api/dual-translation/<id>/submit       -> grade envelope
 //
-// error_card items ARE rendered here (TASK-731) via the shared global
-// window.DTErrorCard (static/js/dt-error-card.js, loaded by study_session.html),
-// the same renderer the standalone page and the practice player use. The card
-// grades itself to POST /api/dual-translation/cards/<id>/review — NOT to the
-// submit endpoint above — because FSRS state for error cards lives on dt_card.
-// One served card satisfies the queue item, exactly as one passage does.
+// (The error-card queue that used to ride along on /next was retired
+// 2026-12-18, ADR-062 part 1: mistakes are now worked through the guided
+// repair sheet below.)
 
 import { T, escapeHtml as esc } from '../dom.js';
 
@@ -69,7 +65,6 @@ export function mount(container, ctx) {
     submissionId: null,
     submitting: false,
     destroyed: false,
-    card: null,
     primedToken: null,
     l1Text: '',
     ageTier: null,
@@ -114,7 +109,6 @@ export function mount(container, ctx) {
       state.destroyed = true;
       if (state.sheet) state.sheet.dispose();
       if (timer) timer.reset();
-      if (state.card) state.card.destroy();
     },
   };
 
@@ -189,34 +183,8 @@ export function mount(container, ctx) {
     }
     if (state.destroyed) return;
 
-    if (data.type === 'error_card') {
-      renderErrorCard(data);
-      return;
-    }
-
     state.submissionId = data.submission_id;
     renderPassage(data);
-  }
-
-  function renderErrorCard(card) {
-    if (state.destroyed) return;
-    // The shared renderer is a plain global; if the script tag is missing we
-    // degrade to the skip affordance rather than trapping the learner.
-    if (!window.DTErrorCard) {
-      console.error('dual_translation: DTErrorCard global not loaded');
-      renderUnavailable(
-        T('session.dt_unavailable', null, 'Couldn’t load a translation passage right now.')
-      );
-      return;
-    }
-    if (dock()) dock().hidden = false;
-    state.card = window.DTErrorCard.mount(body(), card, {
-      dock: dock() || undefined,
-      onDone: () => {
-        if (state.destroyed) return;
-        if (ctx.onComplete) ctx.onComplete({ card_id: card.card_id });
-      },
-    });
   }
 
   function renderUnavailable(message, opts = {}) {

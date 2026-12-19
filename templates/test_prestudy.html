@@ -10,7 +10,6 @@
 {% block body_class %}bg-slate-50 prestudy-page{% endblock %}
 
 {# prestudy.js points the Back pill at this test's preview (or /session). #}
-{% block task_back_href %}{{ url_for('tests') }}{% endblock %}
 {% block task_glyph %}学{% endblock %}
 {% block task_title %}<span data-i18n="prestudy.page_title">Study first</span>{% endblock %}
 
@@ -19,7 +18,7 @@
 {# js/pages/test-prestudy.js imports session modules: the import map gives each
    its ?v= URL. It must come before any module. #}
 {% set session_js = module_assets('js/session', 'players/intro_drill.js') %}
-<script type="importmap">{{ session_js.import_map|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ session_js.import_map|tojson }}</script>
 {% for href in session_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}

@@ -4,20 +4,18 @@
 {# One task per screen (FOUNDATION.md): Back pill header, scrolling stage,
    pinned dock. The player fills the header (title, subtitle, seal, clock). #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Take Test | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 test-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('tests') }}{% endblock %}
 {% block task_title %}<span data-i18n="test.loading_title">Loading...</span>{% endblock %}
 
 {% block extra_css %}
 {# The page script and the player it mounts are ES modules: the import map
    gives every session module its ?v= URL. It must come before any module. #}
 {% set player_js = module_assets('js/session', 'players/reading_listening.js') %}
-<script type="importmap">{{ player_js.import_map|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ player_js.import_map|tojson }}</script>
 {% for href in player_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}

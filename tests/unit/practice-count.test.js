@@ -30,19 +30,6 @@ describe('summarizePracticePayload', () => {
     expect(s).toEqual({ exercises: 1, newWords: 3, drillReviews: 2, minutes: 6 });
   });
 
-  it('leaves DT error cards out when their renderer is not loaded', () => {
-    const saved = window.DTErrorCard;
-    delete window.DTErrorCard;
-    try {
-      const s = summarizePracticePayload({ items: [{ is_error_exercise: true }, {}] });
-      expect(s.exercises).toBe(1);
-      window.DTErrorCard = {};
-      expect(summarizePracticePayload({ items: [{ is_error_exercise: true }, {}] }).exercises).toBe(2);
-    } finally {
-      window.DTErrorCard = saved;
-    }
-  });
-
   it('is empty for an empty round', () => {
     expect(summarizePracticePayload({ items: [] })).toEqual({ exercises: 0, newWords: 0, drillReviews: 0, minutes: 0 });
     expect(summarizePracticePayload(null)).toEqual({ exercises: 0, newWords: 0, drillReviews: 0, minutes: 0 });

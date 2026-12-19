@@ -2101,7 +2101,28 @@ One row per sentence of an active test's transcript, written by `scripts/build_t
 - **Foreign Keys:** `test_id` -> `tests.id` (CASCADE)
 - **Triggers:** BEFORE INSERT OR UPDATE OF test_id, char_start, char_end, l2_text -> `test_sentences_check_l2_text()` (check_violation on mismatch or span past the transcript end)
 - **RLS:** Enabled, no policies; `REVOKE ALL FROM PUBLIC, anon, authenticated`; `GRANT ALL TO service_role`
-- **Referenced by:** test_sentence_references
+- **Referenced by:** test_sentence_references, test_sentence_audio (not applied)
+
+### `test_sentence_audio` — **written, not applied** (TASK-1329, ADR-080)
+
+One TTS clip per shadowing line (a sentence, or one part of a long sentence) and speed. Migration
+`migrations/shadowing_sentence_audio.sql` (rollback `_rollback.sql`); filled by `scripts/build_sentence_audio.py`
+(TASK-1335, not written). Read by `GET /api/tests/<id>/shadowing`, which works without the table.
+
+| Column | Type | Nullable | Default | Notes |
+|--------|------|----------|---------|-------|
+| `id` | bigint | NO | identity | PK |
+| `sentence_id` | bigint | NO | | FK -> test_sentences ON DELETE CASCADE |
+| `chunk_idx` | smallint | NO | 0 | Part of a long sentence (`services.shadowing.build_lines`). CHECK >= 0 |
+| `speed` | real | NO | 1.0 | CHECK 0.25 < speed <= 2 |
+| `voice` | text | NO | | Azure voice name |
+| `audio_url` | text | NO | | CHECK `^https://` |
+| `duration_ms` | integer | NO | | CHECK > 0 |
+| `text_hash` | text | NO | | sha256(line text)[:32]; a clip is served only while it matches the line |
+| `created_at` | timestamptz | NO | now() | |
+
+- **Unique:** (`sentence_id`, `chunk_idx`, `speed`)
+- **RLS:** Enabled, no policies; `REVOKE ALL FROM PUBLIC, anon, authenticated`; `GRANT ALL TO service_role`
 
 ### `test_sentence_references`
 
@@ -2312,12 +2333,12 @@ One detected error in a submission. Inserted by `routes/dual_translation.py` (al
 Columns (NN = not null): `id` bigint NN identity; `submission_id` bigint NN; `span_reproduction` jsonb NN; `span_reference` jsonb NN; `category` text NN (CHECK `grammatical`,`lexical`,`pragmatic_expressional`); `subtype` text NN; `source` text NN (CHECK `interlingual`,`intralingual`); `severity` text NN (CHECK `minor`,`major`,`critical`); `learner_form` text NN; `corrected_form` text NN; `explanation` text NN; `confidence` real NN; `is_mistake` boolean default `false`; `created_at` timestamptz default `now()`; `taxonomy_version` smallint; `explanation_variant` text (CHECK: only when `subtype = 'word_choice'`, one of `wrong_word`,`wrong_sense`,`false_synonym`); `remap_flag` text (CHECK `split_needs_review`); `sentence_index` smallint (CHECK >= 0); `model_severity` text (CHECK `minor`,`major`,`critical`); `model_note` text (CHECK length <= 240); `span_source` text (CHECK `exact`,`normalised`,`fuzzy`,`diff_hunk`,`sentence`); `correction_source` text (CHECK `model_quote`,`aligned_diff`,`reference_sentence`); `confidence_label` text (CHECK `high`,`medium`,`low`); `explanation_source` text (CHECK `model`,`template`,`explainer`). FK `submission_id` -> `dt_submission(id)` (no cascade). Index `idx_dt_error_instance_submission (submission_id)`.
 
 #### `dt_error_profile_entry`
-Rolling per-learner error profile: one row per (learner, L1, L2, subtype). Upserted by `scripts/dt_nightly_synthesis.py` and `services/dual_translation/cards.py`; read by `routes/dual_translation.py`.
+Rolling per-learner error profile: one row per (learner, L1, L2, subtype). Upserted by `scripts/dt_nightly_synthesis.py` (the card builder in `services/dual_translation/cards.py`, which also wrote it, was deleted 2026-12-18); read by `routes/dual_translation.py` (`/profile`). Its `queued` / `drilling` statuses no longer lead to anything.
 
 Columns: `id` bigint NN identity, `user_id` uuid NN, `l1_language_id` integer NN, `l2_language_id` integer NN, `subtype` text NN, `count` integer NN, `severity_rank` real NN, `trend` jsonb, `remediation_status` text NN (CHECK `watching`,`queued`,`drilling`,`resolved`), `updated_at` timestamptz default `now()`, `taxonomy_version` smallint, `remap_flag` text (CHECK `split_needs_review`,`merged`). UNIQUE `(user_id, l1_language_id, l2_language_id, subtype)`; FKs `user_id` -> `users(id)`, both language ids -> `dim_languages(id)`. Indexes `idx_dt_error_profile_entry_severity_rank (user_id, severity_rank DESC)`, `idx_dt_error_profile_entry_status (remediation_status) WHERE remediation_status IN ('queued','drilling')`, `idx_dt_error_profile_entry_user (user_id)`.
 
 #### `dt_card` and `dt_card_review`
-Spaced-repetition drill cards built from profile entries, and their review log. `dt_card` is written by `services/dual_translation/cards.py` and `routes/dual_translation.py`; `dt_card_review` is inserted by `routes/dual_translation.py` on review submit. Defined in `migrations/dt_cards.sql`.
+**Retired 2026-12-18 ([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1): no code reads or writes these tables any more; they hold 4 cards and 0 reviews and stay until the owner agrees to drop them (TASK-1358).** Spaced-repetition drill cards built from profile entries, and their review log. Before the retirement `dt_card` was written by `services/dual_translation/cards.py` and `routes/dual_translation.py`, and `dt_card_review` by the review route. Defined in `migrations/dt_cards.sql`.
 
 - `dt_card`: `id` bigint NN identity, `user_id` uuid NN, `profile_entry_id` bigint, `origin_error_id` bigint, `card_type` text NN (CHECK `cloze`,`isolate_retranslate`), `subtype` text NN, `prompt_payload` jsonb NN, `stability` real, `difficulty` real, `due_date` date, `state` text (CHECK `new`,`learning`,`review`,`relearning`), `reps` integer, `lapses` integer, `last_review` timestamptz, `created_at` timestamptz default `now()`, `updated_at` timestamptz default `now()`, `taxonomy_version` smallint. FKs `origin_error_id` -> `dt_error_instance(id)`, `profile_entry_id` -> `dt_error_profile_entry(id)`, `user_id` -> `users(id)` (none cascade). Indexes `idx_dt_card_due (user_id, due_date) WHERE due_date IS NOT NULL`, `idx_dt_card_origin_error (origin_error_id)`, `idx_dt_card_profile_entry (profile_entry_id)`, `idx_dt_card_subtype (user_id, subtype)`, `idx_dt_card_user (user_id)`.
 - `dt_card_review`: `id` bigint NN identity, `card_id` bigint NN, `rating` smallint NN (CHECK 1..4), `was_correct` boolean, `reviewed_at` timestamptz default `now()`. FK `card_id` -> `dt_card(id)`. Indexes `idx_dt_card_review_card (card_id)`, `idx_dt_card_review_reviewed_at (reviewed_at)`.
@@ -2448,7 +2469,7 @@ Chinese tone-variant support for placement reading items. Both are service-role 
 ### Generation, queue and operations tables
 
 #### `generation_queue`
-Work queue of senses that need (re)generation of exercise assets, keyed by reason. Written by `services/vocabulary_ladder/queue_drain.py` (and `services/vocabulary/sense_quarantine.py`, `services/practice/new_word_admission.py`, `routes/word_list_import.py`, which enqueue); defined in `migrations/generation_queue.sql`. Service-role only (RLS on, no policy, no client grant).
+Work queue of senses that need (re)generation of exercise assets, keyed by reason. Written by `services/vocabulary_ladder/queue_drain.py` (and `services/vocabulary/sense_quarantine.py`, `services/practice/new_word_admission.py` and `scripts/backfill_exercise_audio.py`, which enqueue; corrected 2026-11-28: `routes/word_list_import.py` never wrote it — learner uploads use `word_upload_queue`, see section below); defined in `migrations/generation_queue.sql`. Service-role only (RLS on, no policy, no client grant).
 
 | Column | Type | Null | Default |
 |---|---|---|---|
@@ -2595,7 +2616,7 @@ The week's plan target and progress per learner and language (Monday-anchored). 
 PK `(user_id, language_id, week_start_date)`. FKs: `language_id` -> `dim_languages(id)`, `user_id` -> `auth.users(id)` ON DELETE CASCADE. Indexes `idx_weekly_plan_states_user_lang (user_id, language_id, week_start_date DESC)`, `idx_weekly_plan_states_week (week_start_date)`. RLS policy `weekly_plan_states_self_select` (SELECT, public role, own rows); authenticated has SELECT only.
 
 #### `user_word_watchlist`
-Words a learner uploaded to be matched against newly generated tests (word-list import). Written by `services/word_list_import/upload_handler.py` (insert) and `match_sweep.py` (match columns); read by `build_daily_session`, `knowledge_report_summary`, `knowledge_report_words`, `sweep_cron.py`, `batch_limits.py`. Service-role access in practice: policy `rls_select` (SELECT, public role: service_role, owner, or admin) exists but `authenticated` holds no table grant. See `migrations/security_watchlist_reports_no_client_writes.sql`.
+Words a learner uploaded to be matched against newly generated tests (word-list import). Written by `services/word_list_import/upload_handler.py` (insert, inline mode) and `services/word_list_import/queue.py` (insert when a queued word is finished, ADR-082) and `match_sweep.py` (match columns); read by `build_daily_session`, `knowledge_report_summary`, `knowledge_report_words`, `sweep_cron.py`, `batch_limits.py`. Service-role access in practice: policy `rls_select` (SELECT, public role: service_role, owner, or admin) exists but `authenticated` holds no table grant. See `migrations/security_watchlist_reports_no_client_writes.sql`.
 
 Columns: `id` bigint NN identity (ALWAYS), `user_id` uuid NN, `sense_id` integer NN, `language_id` smallint NN, `upload_batch_id` uuid NN, `created_at` timestamptz NN default `now()`, `ladder_exercises_generated` boolean NN default `false`, `last_matched_test_id` uuid, `last_matched_at` timestamptz, `active` boolean NN default `true`, `last_matched_surfaced_at` timestamptz. FKs: `language_id` -> `dim_languages(id)`, `last_matched_test_id` -> `tests(id)`, `sense_id` -> `dim_word_senses(id)`, `user_id` -> `users(id)` ON DELETE CASCADE. Indexes: `idx_user_word_watchlist_active_sense_id (sense_id) WHERE active = true`, `idx_user_word_watchlist_language_id (language_id)`, `idx_user_word_watchlist_last_matched_test_id (last_matched_test_id) WHERE last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_pending_word_upload (user_id, language_id) WHERE active = true AND last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_sense_id (sense_id)`, `idx_user_word_watchlist_upload_batch_id (upload_batch_id)`, `idx_user_word_watchlist_user_id (user_id)`. The watermark table for the nightly sweep (`word_upload_sweep_state`) is **not live**: see the Pending section.
 
@@ -2852,6 +2873,18 @@ Primary key `grammar_drill_state_pkey (user_id, language_id, topic)`; no other i
 **`record_grammar_drill_round(p_user_id uuid, p_language_id smallint, p_round_key uuid, p_practice_day date, p_topics jsonb) RETURNS jsonb`**: plpgsql, VOLATILE, SECURITY DEFINER, `search_path = public, pg_temp`, owner postgres, EXECUTE service_role only. One transaction per round; per topic (in slug order) it creates or locks the state row, skips the topic when `last_round_key = p_round_key`, otherwise adds the counts to the daily row (creating it; `stage` = GREATEST, `instant` = new value, `sub_misses` added per key; a day's row stops growing at 50,000 answers), skips the daily row when `answers = 0`, and merges the state (the side with the later `l` wins; `u` never goes down). Returns `{success, recorded, replayed}`. Caller: `services/grammar_drill_tracking.record_round` (route `POST /api/grammar-drill/round`, [[api/rpcs.tech]]).
 
 **Size (measured on a scratch PostgreSQL 16, 472,680 daily rows):** about 246 bytes per daily row including the primary key index (167 heap + 79 index); 665 bytes per state row for two stages of results, about 1,250 at the most; both tables empty 32 kB. Queries for the owner, including table sizes against the 480 MB line: [[tasklist/grammar-drill-tracking-runbook]].
+
+### Word-upload queue (PENDING, written 2026-11-28; not live)
+
+`migrations/word_upload_queue.sql` (TASK-1347, [[decisions/ADR-082-word-upload-queue]]; rollback `migrations/word_upload_queue_rollback.sql`; apply entry `migrations/PENDING-2026-11-28.md`). One new table, nothing existing changes. Full column list and lifecycle: [[features/word-upload-queue.tech]].
+
+**`word_upload_queue`**: one row per (learner, language, raw uploaded word). Written by `services/word_list_import/queue.py` (`enqueue_words` from `POST /api/word-list/submit`; `resolve_rows`, `advance` from the post-submit job, the hourly `word_upload_queue_advance_hourly` job and `scripts/word_upload_queue.py`); read by `GET /api/word-list/watchlist` and the daily batch cap.
+
+Columns: `id` bigint NN identity (ALWAYS) PK, `user_id` uuid NN FK `users(id)` ON DELETE CASCADE, `upload_batch_id` uuid NN, `language_id` smallint NN FK `dim_languages(id)`, `raw_word` text NN CHECK length 1..40, `gloss_language_id` smallint FK `dim_languages(id)` (CHECK distinct from `language_id`), `vocab_id` integer FK `dim_vocabulary(id)`, `sense_id` integer FK `dim_word_senses(id)`, `status` text NN default `'pending'` CHECK (`pending`,`building`,`done`,`failed`,`cancelled`), `missing` text[] NN default `'{}'`, `detail` jsonb, `requested_at` / `updated_at` timestamptz NN default `now()`, `completed_at` timestamptz. UNIQUE `word_upload_queue_user_lang_word_key (user_id, language_id, raw_word)`; indexes `idx_word_upload_queue_status_lang_requested (status, language_id, requested_at)`, `idx_word_upload_queue_user_requested (user_id, requested_at DESC)`.
+
+**RLS and grants:** RLS on, no policy; `REVOKE ALL FROM PUBLIC, anon, authenticated`; service role only.
+
+**Size:** 32 kB empty; about 250 to 400 bytes per row. Bounded by the submit caps (50 words, 5 batches a day per learner).
 
 ---
 

@@ -6,13 +6,11 @@
     Styles: static/css/pages/word-list.css + static/css/redesign/settings.css (.wl-page). -#}
 {% set defer_base_scripts = true %}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Word List | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 wl-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('profile') }}{% endblock %}
 {% block task_title %}<span data-i18n="word_list.title">Word List</span>{% endblock %}
 {% block task_subtitle %}<span data-wl-t="word_list.subtitle">Upload words you want to keep practicing</span>{% endblock %}
 {% block task_glyph %}＋{% endblock %}
@@ -26,8 +24,8 @@
     <div class="ld-stage wl-stage">
         <h1 class="visually-hidden" data-i18n="word_list.title">Word List</h1>
         <p class="wl-intro ld-small ld-muted" data-i18n="word_list.intro">
-            Upload words you want to keep practicing. Every word is added to your vocabulary
-            ladder right away, and the app watches for matching tests as new ones are created.
+            Upload words you want to keep practicing. Each word joins your vocabulary ladder
+            once its exercises are ready, and the app watches for matching tests as new ones are created.
         </p>
 
         <div class="wl-form-group">

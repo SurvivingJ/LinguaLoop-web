@@ -144,5 +144,7 @@ def update_native_language() -> ApiResponse:
         .update({'native_language_id': language_id}) \
         .eq('id', user_id) \
         .execute()
+    from services import user_settings_cache
+    user_settings_cache.forget(user_id)  # the native language is cached per process
 
     return api_success({"native_language_id": language_id})

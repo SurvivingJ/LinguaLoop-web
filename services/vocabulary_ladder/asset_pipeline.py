@@ -12,6 +12,7 @@ Usage:
     # result = {'sense_id': 42, 'assets': {...}, 'errors': [...]}
 """
 
+from services import word_asset_content
 import logging
 from concurrent.futures import as_completed
 from datetime import datetime, timezone
@@ -1040,14 +1041,14 @@ class VocabAssetPipeline:
         try:
             resp = (
                 self.db.table('word_assets')
-                .select('content')
+                .select(word_asset_content.columns('sense_id, asset_type, content'))
                 .eq('sense_id', sense_id)
                 .eq('asset_type', asset_type)
                 .eq('is_valid', True)
                 .limit(1)
                 .execute()
             )
-            rows = resp.data or []
+            rows = word_asset_content.hydrate(resp.data or [], strict=True)
             return (rows[0].get('content') or {}) if rows else {}
         except Exception as exc:
             logger.warning(
@@ -1104,7 +1105,6 @@ class VocabAssetPipeline:
                 'sense_id': sense_id,
                 'language_id': language_id,
                 'asset_type': asset_type,
-                'content': content,
                 'model_used': model_used,
                 'prompt_version': 'v1',
                 'is_valid': is_valid,
@@ -1112,6 +1112,8 @@ class VocabAssetPipeline:
                 'validation_warnings': validation_warnings,
                 'generation_batch_id': batch_id,
                 'created_at': datetime.now(timezone.utc).isoformat(),
+                # content / content_path / sentence_n (ADR-083)
+                **word_asset_content.row_fields(self.db, sense_id, language_id, asset_type, content),
             }
             self.db.table('word_assets').upsert(
                 row, on_conflict='sense_id,asset_type'

@@ -9,7 +9,6 @@
 
 {% block body_class %}bg-slate-50 dt-page{% endblock %}
 
-{% block task_back_href %}/tests{% endblock %}
 {% block task_title %}<span data-i18n="dual_translation.title">Dual Translation</span>{% endblock %}
 
 {% block extra_css %}
@@ -67,12 +66,6 @@
                 </button>
             </div>
         </div>
-
-        <!-- ===== PHASE 0b: Error-remediation card (TASK-731) =====
-             GET /next interleaves due dt_card rows into the passage stream; the
-             shared window.DTErrorCard renderer fills this container (its action
-             buttons go to #dtErrorCardDock). -->
-        <div id="dtErrorCard" class="dt-errorcard" style="display:none;"></div>
 
         <!-- ===== PHASE 1: Reproduction (feed-up) ===== -->
         <div id="dtReproduce" class="dt-reproduce" style="display:none;">
@@ -170,7 +163,6 @@
     <div class="ld-dock dt-dock" id="dtDock" hidden>
         <button type="button" id="dtSubmit" class="ld-btn dt-submit" data-dt-dock="reproduce" data-i18n="dual_translation.submit">Submit for feedback</button>
         <button type="button" class="ld-link ld-link--quiet dt-skip" id="dtSkip" data-dt-dock="reproduce" data-i18n="dual_translation.skip_passage">Skip this passage</button>
-        <div id="dtErrorCardDock" class="dt-errorcard-dock" data-dt-dock="errorCard"></div>
         <button type="button" class="ld-btn dt-secondary" id="dtTryAnother" data-dt-dock="result" data-i18n="dual_translation.try_another">Try another</button>
         <button type="button" class="ld-btn" id="dtReserve" data-dt-dock="empty" data-i18n="dual_translation.reserve_action">Translate an earlier passage again</button>
         <a class="ld-btn ld-btn--ghost" id="dtBrowseTests" href="/tests" data-dt-dock="empty" data-i18n="dual_translation.browse_tests">Browse tests</a>
@@ -180,7 +172,6 @@
 
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/active-timer.js') }}"></script>
-<script src="{{ url_for('static', filename='js/dt-error-card.js') }}"></script>
 <script src="{{ url_for('static', filename='js/dt-repair-sheet.js') }}"></script>
 <script src="{{ url_for('static', filename='js/dual_translation.js') }}"></script>
 {% endblock %}

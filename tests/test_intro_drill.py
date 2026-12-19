@@ -363,11 +363,11 @@ def test_route_untaught_starts_the_drill_in_every_mode(untaught_db):
         {'sense_id': 12, 'exercise_id': 4},
         {'sense_id': 15, 'exercise_id': 5},                      # no gloss: cannot be drilled
         {'sense_id': 16, 'exercise_id': 6, 'prestudy_followup': True},
-        {'sense_id': None, 'is_error_exercise': True},
+        {'sense_id': None, 'exercise_id': 7},                    # not tied to a word
     ]}
     out = idr.route_untaught(untaught_db, 'u', 3, payload)
     assert out == {'admitted': [11], 'deferred': []}
-    assert [i.get('exercise_id') for i in payload['items']] == [1, 4, 5, 6, None]
+    assert [i.get('exercise_id') for i in payload['items']] == [1, 4, 5, 6, 7]
     row = next(r for r in untaught_db.tables['user_word_ladder'] if r['sense_id'] == 11)
     assert row['word_state'] == 'intro' and row['intro_stage'] == 1
     assert row['intro_due_date'] == '2026-11-15' and row['current_ring'] == 1
