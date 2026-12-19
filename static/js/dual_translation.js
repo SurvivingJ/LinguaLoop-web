@@ -122,9 +122,6 @@
     // TASK-631: the reproduction the learner just submitted, kept so highlight
     // spans (char offsets into this string) can slice out their evidence text.
     reproduction: '',
-    // TASK-731: handle to a mounted DT error card, torn down before the next
-    // one mounts so a stale card's callbacks can't fire into a new item.
-    errorCard: null,
     // Weekly-minutes: active time for this passage. The measurement and event
     // id are fixed on the first submit attempt and reused on retry.
     timer: null,
@@ -437,7 +434,6 @@
       'dtHubReviewSub',
       'dtHubReviewBadge',
       'dtError',
-      'dtErrorCard',
       'dtReproduce',
       'dtReference',
       'dtRubricList',
@@ -462,7 +458,6 @@
       'dtScreen',
       'dtStage',
       'dtDock',
-      'dtErrorCardDock',
       'dtTabs',
       'dtEmpty',
       'dtEmptyMsg',
@@ -481,7 +476,6 @@
     el.loading.style.display = phase === 'loading' ? 'block' : 'none';
     if (el.hub) el.hub.style.display = phase === 'hub' ? 'flex' : 'none';
     el.error.style.display = phase === 'error' ? 'block' : 'none';
-    el.errorCard.style.display = phase === 'errorCard' ? 'block' : 'none';
     el.reproduce.style.display = phase === 'reproduce' ? 'flex' : 'none';
     el.result.style.display = phase === 'result' ? 'flex' : 'none';
     if (el.empty) el.empty.style.display = phase === 'empty' ? 'block' : 'none';
@@ -491,13 +485,13 @@
   // ------------------------------------------------- redesign frame (2026-11)
   // The page is one task screen: the shell's header (Back pill, title), a
   // scrolling stage and a pinned dock. The dock shows only the action of the
-  // current phase (Submit / the error card's buttons / Try another).
+  // current phase (Submit / Try another).
   function syncFrame(phase) {
     if (el.screen) el.screen.dataset.dtPhase = phase;
     if (el.dock) {
       let any = false;
       el.dock.querySelectorAll('[data-dt-dock]').forEach(function (node) {
-        const on = node.dataset.dtDock === phase && (phase !== 'errorCard' || !!node.firstChild);
+        const on = node.dataset.dtDock === phase;
         node.hidden = !on;
         if (on) any = true;
       });
@@ -679,13 +673,6 @@
     }
     const data = await resp.json();
 
-    // TASK-731: GET /next interleaves due error-remediation cards into the
-    // passage stream (~1 call in DT_ERROR_CARD_INTERLEAVE_EVERY). Render it with
-    // the shared window.DTErrorCard; it grades itself to
-    // POST /cards/<id>/review, then we pull the next item.
-    if (data.type === 'error_card') {
-      return showErrorCard(data);
-    }
     startPassage(data);
     if (!state.resumeTried) {
       state.resumeTried = true;
@@ -792,25 +779,6 @@
     renderRubric(data.rubric_descriptors || {});
     showPhase('reproduce');
     el.reproduction.focus();
-  }
-
-  // Mount one due error card into the dedicated phase container. If the shared
-  // renderer global is missing (script tag dropped), fall back to the generic
-  // load error rather than a blank page.
-  function showErrorCard(card) {
-    if (!window.DTErrorCard) {
-      console.error('dual_translation: DTErrorCard global not loaded');
-      return showError(tr('dual_translation.error_load'));
-    }
-    if (state.errorCard) state.errorCard.destroy();
-    showPhase('errorCard');
-    state.errorCard = window.DTErrorCard.mount(el.errorCard, card, {
-      dock: el.errorCardDock || undefined,
-      onDone: function () {
-        loadNext();
-      },
-    });
-    syncFrame('errorCard');
   }
 
   function resetReproduceUI() {

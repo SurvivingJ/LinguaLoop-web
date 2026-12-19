@@ -757,8 +757,7 @@ def route_untaught(db, user_id: str, language_id: int, payload: dict) -> dict:
     items = payload.get('items') or []
     cand = [int(i['sense_id']) for i in items
             if i.get('sense_id') is not None and not i.get('prestudy_followup')
-            and not i.get('is_gate_marker') and not i.get('is_stress_test_marker')
-            and not i.get('is_error_exercise')]
+            and not i.get('is_gate_marker') and not i.get('is_stress_test_marker')]
     untaught = untaught_sense_ids(db, user_id, cand)
     if not untaught:
         return out
@@ -783,5 +782,5 @@ def route_untaught(db, user_id: str, language_id: int, payload: dict) -> dict:
     out['admitted'], out['deferred'] = admit, deferred
     drop = set(admit) | set(deferred)
     payload['items'] = [i for i in items if i.get('sense_id') is None or int(i['sense_id']) not in drop
-                        or i.get('prestudy_followup') or i.get('is_error_exercise')]
+                        or i.get('prestudy_followup')]
     return out

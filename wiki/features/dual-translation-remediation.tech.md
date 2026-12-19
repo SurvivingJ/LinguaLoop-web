@@ -3,10 +3,10 @@ title: Dual Translation — Technical Specification (Feature 2: Error Synthesis 
 type: feature-tech
 status: in-progress
 prose_page: ./dual-translation.md
-last_updated: 2026-11-23
+last_updated: 2026-12-18
 open_questions:
   - "OPEN: there is no separate prose page for Feature 2 (error synthesis and card remediation); [[features/dual-translation]] covers both features, so prose_page keeps pointing there. A checker expects features/dual-translation-remediation.md; create it, or accept the shared prose page?"
-  - "OPEN (owner): two remediation systems run side by side (this FSRS dt_card system: 4 cards, 0 reviews; guided repair: 22 sessions). Proposed in [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]]."
+  - "OPEN (owner): TASK-1358 — export and drop the unused `dt_card` / `dt_card_review` tables (4 cards, 0 reviews) once the owner agrees; until then they stay in the database, untouched by any code."
 dependencies:
   - "table: dt_error_instance (from Feature 1) — source of all remediation"
   - "service: services/vocabulary/fsrs.py (FSRS-4) — reused scheduler"
@@ -17,13 +17,19 @@ breaking_change_risk: low
 
 # Dual Translation — Technical Specification (Feature 2: Error Synthesis + Spaced Remediation)
 
-> **Status 2026-11-23.** Built and live, with almost no use. Live counts: `dt_error_instance` 33 rows, `dt_error_profile_entry` 14 (1 `queued`, 4 `drilling`),
+> **RETIRED 2026-12-18 ([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1, owner: "1. Yes").** Steps 5 to 7 of the pipeline
+> below (cards, FSRS scheduling, injection into `/next` and the practice sessions) and the `POST /cards/<id>/review` route no longer exist:
+> `services/dual_translation/cards.py`, `metrics.py`, the `dt-error-card.js` renderer, its CSS and the `dt_card.*` strings were deleted.
+> Steps 1 to 4 stay (the nightly synthesis still fills `dt_error_profile_entry` for the `/profile` page; its `queued` status now has no consumer).
+> The `dt_card` and `dt_card_review` tables are kept, unused, until the owner agrees to drop them (TASK-1358). Learners work through their
+> mistakes in guided self-repair ([[features/dt-guided-self-repair.tech]]). The text below describes the system as it was.
+
+> **Status 2026-11-23 (before the retirement).** Built and live, with almost no use. Live counts: `dt_error_instance` 33 rows, `dt_error_profile_entry` 14 (1 `queued`, 4 `drilling`),
 > `dt_card` 4, `dt_card_review` 0. The tables below exist. Card generation is `services/dual_translation/cards.py`
 > (`generate_cards_for_queued_entries`, called from `GET /next` when it serves an error card, so `/next` writes on a GET). It is batched
 > (a constant 9 round trips, asserted by the code's own test; all reads before any write, an entry set to `drilling` only with its cards) and builds a card only from an error in the
 > entry's **own language**; before, a Chinese entry could get a card from a Japanese error (live cards 11 and 12; a data-fix migration is pending).
-> Guided self-repair ([[features/dt-guided-self-repair.tech]]) is a second remediation system; the proposal to retire this one is
-> [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]].
+> Guided self-repair ([[features/dt-guided-self-repair.tech]]) was a second remediation system; this one was retired (above).
 
 > Feeds entirely off `dt_error_instance` rows produced by Feature 1
 > ([[features/dual-translation.tech]]). Implements the brief's §3.
@@ -140,7 +146,7 @@ vocab/math labs and must be validated on our own remediation data.
 - **Returns:** `[{subtype, count, severity_rank, trend, remediation_status}]`.
 - **Note:** gamify the *shrinking profile*, never the score (Black & Wiliam reward-chasing warning).
 
-### `POST /api/dual-translation/cards/<id>/review` (`GET /cards/due` removed 2026-11-23, TASK-1221)
+### `POST /api/dual-translation/cards/<id>/review` (**removed 2026-12-18**; `GET /cards/due` removed 2026-11-23, TASK-1221)
 - Due cards reach the client through `GET /next` and the practice engine (subtypes are interleaved there); the separate `GET /cards/due` route had no caller and was removed.
 - `review` updates FSRS state via the reused scheduler and appends `dt_card_review`.
 

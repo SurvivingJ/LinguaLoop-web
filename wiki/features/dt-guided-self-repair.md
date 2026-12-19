@@ -211,5 +211,5 @@ See frontmatter. All other choices in this page are design defaults recorded in 
 - [[decisions/ADR-044-dt-single-call-generative-grader]]
 - [[evaluations/dt-decision-grading-2026-11-14]]
 - [[features/study-plans.tech]] — the daily session queue
-- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — proposed: atomic write of grade, errors, session and items
-- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: retire the `dt_card` system kept alongside
+- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — accepted and built: atomic write of grade, errors, session and items
+- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — part 1 built: the `dt_card` system kept alongside was retired 2026-12-18; part 2 parked
