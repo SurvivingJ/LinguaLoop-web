@@ -15,6 +15,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULE_PAGES = {
     'test.html': ('js/pages/test.js', "module_assets('js/session', 'players/reading_listening.js')"),
     'test_dictation.html': ('js/pages/test-dictation.js', "module_assets('js/session', 'players/dictation.js')"),
+    'test_shadowing.html': ('js/pages/test-shadowing.js', "module_assets('js/session', 'players/shadowing.js')"),
     'test_prestudy.html': ('js/pages/test-prestudy.js', "module_assets('js/session', 'players/intro_drill.js')"),
 }
 DEFERRED_PAGES = sorted(MODULE_PAGES) + ['test_preview.html']

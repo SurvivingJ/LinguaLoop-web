@@ -8,13 +8,11 @@
     See [[features/study-plans.tech]] and ADR-008. -#}
 {% set defer_base_scripts = true %}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Study Plan - LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 sp-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('profile') }}{% endblock %}
 {% block task_title %}<span data-i18n="study_plan.title">Study Plan</span>{% endblock %}
 {% block task_subtitle %}<span data-i18n="study_plan.subtitle">Set your weekly time targets — the system adapts the daily mix.</span>{% endblock %}
 {% block task_glyph %}☰{% endblock %}

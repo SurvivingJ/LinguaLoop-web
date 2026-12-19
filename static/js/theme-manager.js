@@ -6,8 +6,8 @@
  *          'sakura' | 'forest' | 'inkstone'      -> html[data-theme]
  *          (no attribute for 'default')
  *   mode   'system' | 'light' | 'dark'           -> html[data-mode]
- *          (no attribute for 'system'). Only the default theme has light
- *          and dark variants; a named theme is fixed light or dark.
+ *          (no attribute for 'system'). Every theme has a light and a dark
+ *          variant (Ink and Lacquer, ADR-081), so the mode applies to all.
  *
  * pages/base-head.js applies both before first paint (no flash); this file
  * keeps them in sync afterwards, renders the switchers and exposes the API
@@ -16,14 +16,12 @@
  *
  * Public API — window.LinguaTheme:
  *   list()               -> [{ id, name, nameKey, description, descriptionKey,
- *                             scheme: 'auto'|'light'|'dark', swatches: [bg, brand, accent] }]
+ *                             swatches: [light ground, accent, dark ground] }]
  *   current()            -> theme id
  *   setTheme(id)         -> apply + persist a theme ('default' to go back)
  *   apply(id)            -> alias of setTheme (kept for older callers)
  *   mode()               -> 'system' | 'light' | 'dark'
- *   setMode(mode)        -> apply + persist the light/dark preference. Choosing
- *                           light or dark while a named theme is active switches
- *                           back to the default theme (the mode only applies to it).
+ *   setMode(mode)        -> apply + persist the light/dark preference (any theme)
  *   scheme()             -> the resolved scheme now: 'light' | 'dark'
  *   toggleScheme()       -> flip light/dark (the app bar's moon/sun button)
  *   onChange(fn)         -> subscribe; returns an unsubscribe function
@@ -39,55 +37,50 @@
 (function () {
   'use strict';
 
+  // Swatches: [light ground, accent, dark ground] from the ADR-081 palette.
   const THEMES = [
     {
       id: 'default',
       name: 'Dojo (default)',
       nameKey: 'theme.name.default',
-      description: 'Follows light and dark',
+      description: 'Washi and lacquer, vermilion and gold',
       descriptionKey: 'theme.desc.default',
-      scheme: 'auto',
-      swatches: ['#edf3f1', '#0a6b60', '#ef6a35'],
+      swatches: ['#f5eee2', '#c93d22', '#14110f'],
     },
     {
       id: 'stillwater',
       name: 'Still Water',
-      description: 'Light',
-      descriptionKey: 'theme.desc.light',
-      scheme: 'light',
-      swatches: ['#f6f9f8', '#0e7569', '#e8833a'],
+      description: 'Teal',
+      descriptionKey: 'theme.desc.stillwater',
+      swatches: ['#eef5f2', '#2f8f83', '#0e1918'],
     },
     {
       id: 'midnight',
       name: 'Midnight',
-      description: 'Dark',
-      descriptionKey: 'theme.desc.dark',
-      scheme: 'dark',
-      swatches: ['#0b1416', '#3db3a0', '#f0975a'],
+      description: 'Indigo',
+      descriptionKey: 'theme.desc.midnight',
+      swatches: ['#eff1f8', '#4a63c9', '#0d101b'],
     },
     {
       id: 'sakura',
       name: 'Sakura',
-      description: 'Light',
-      descriptionKey: 'theme.desc.light',
-      scheme: 'light',
-      swatches: ['#fbf3f6', '#c0407c', '#e8833a'],
+      description: 'Rose',
+      descriptionKey: 'theme.desc.sakura',
+      swatches: ['#faf1f4', '#c0407c', '#180e14'],
     },
     {
       id: 'forest',
       name: 'Forest',
-      description: 'Light',
-      descriptionKey: 'theme.desc.light',
-      scheme: 'light',
-      swatches: ['#f4f8f4', '#2f7d46', '#b08530'],
+      description: 'Pine',
+      descriptionKey: 'theme.desc.forest',
+      swatches: ['#f1f5ec', '#2f7d46', '#0e1510'],
     },
     {
       id: 'inkstone',
       name: 'Inkstone & Vermilion',
-      description: 'Light',
-      descriptionKey: 'theme.desc.light',
-      scheme: 'light',
-      swatches: ['#f5f1e8', '#b5331e', '#b8862c'],
+      description: 'Stone grey and vermilion',
+      descriptionKey: 'theme.desc.inkstone',
+      swatches: ['#f5f2ea', '#b5331e', '#131417'],
     },
   ];
   const MODES = ['system', 'light', 'dark'];
@@ -144,8 +137,6 @@
   }
 
   function resolvedScheme() {
-    const theme = byId(currentTheme);
-    if (theme && theme.scheme !== 'auto') return theme.scheme;
     if (currentMode === 'light' || currentMode === 'dark') return currentMode;
     return systemDark() ? 'dark' : 'light';
   }
@@ -194,12 +185,6 @@
     if (MODES.indexOf(mode) === -1) mode = 'system';
     currentMode = mode;
     write(MODE_KEY, mode);
-    // The mode only exists for the default theme: picking light/dark from a
-    // named theme means "the default palette, in that scheme".
-    if (mode !== 'system' && currentTheme !== 'default') {
-      currentTheme = 'default';
-      write(STORAGE_KEY, 'default');
-    }
     syncDocument();
     notify();
   }
@@ -208,9 +193,28 @@
     setMode(resolvedScheme() === 'dark' ? 'light' : 'dark');
   }
 
+  // Before ADR-081 a named theme was fixed light or dark. The first load
+  // after the change stores that scheme as the mode, once, so nobody's
+  // screen flips; base-head.js applies the same rule before first paint.
+  const LEGACY_SCHEME = {
+    stillwater: 'light',
+    midnight: 'dark',
+    sakura: 'light',
+    forest: 'light',
+    inkstone: 'light',
+  };
+  const VERSION_KEY = 'linguadojo-theme-v';
+
   function loadTheme() {
     const savedTheme = read(STORAGE_KEY);
-    const savedMode = read(MODE_KEY);
+    let savedMode = read(MODE_KEY);
+    if (read(VERSION_KEY) !== '2') {
+      if (LEGACY_SCHEME[savedTheme] && savedMode !== 'light' && savedMode !== 'dark') {
+        savedMode = LEGACY_SCHEME[savedTheme];
+        write(MODE_KEY, savedMode);
+      }
+      write(VERSION_KEY, '2');
+    }
     currentTheme = byId(savedTheme) ? savedTheme : 'default';
     currentMode = MODES.indexOf(savedMode) !== -1 ? savedMode : 'system';
     syncDocument();
@@ -308,7 +312,6 @@
 
   function updateSwitcherUI() {
     if (!document.body) return;
-    const usesMode = currentTheme === 'default';
     document.querySelectorAll('.ld-theme-opt[data-theme-id]').forEach(function (item) {
       const on = item.dataset.themeId === currentTheme;
       item.classList.toggle('active', on && item.classList.contains('dropdown-item'));
@@ -321,12 +324,7 @@
       }
     });
     document.querySelectorAll('[data-ld-mode-picker] button[data-mode]').forEach(function (btn) {
-      // Under a named theme the segmented control shows no choice: the
-      // colour theme decides. Clicking still works (switches to default).
-      btn.setAttribute(
-        'aria-pressed',
-        usesMode && btn.dataset.mode === currentMode ? 'true' : 'false'
-      );
+      btn.setAttribute('aria-pressed', btn.dataset.mode === currentMode ? 'true' : 'false');
     });
     const dark = resolvedScheme() === 'dark';
     document.querySelectorAll('[data-ld-mode-toggle]').forEach(function (btn) {
@@ -349,7 +347,7 @@
 
   if (darkQuery) {
     const onSystemChange = function () {
-      if (currentTheme === 'default' && currentMode === 'system') {
+      if (currentMode === 'system') {
         syncDocument();
         notify();
       }

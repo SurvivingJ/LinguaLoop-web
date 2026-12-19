@@ -489,33 +489,60 @@ CONTAINER_WORDS = [
 ]
 
 
+# Container keys are skipped (一杯咖啡 — 瓶/壶/盒 are right too), so the
+# group-distractor behaviour is exercised on the flat group instead.
+FLAT_WORDS = [
+    (11, '张', 'zhāng', 'flat objects', 50, 'flat', 1),
+    (12, '块', 'kuài', 'chunks, pieces', 50, 'flat', 2),
+    (13, '片', 'piàn', 'slices, flakes', 50, 'flat', 3),
+    (14, '面', 'miàn', 'flat surfaces', 50, 'flat', 3),
+    (15, '本', 'běn', 'bound volumes', 20, 'bound', 1),
+    (99, '个', 'gè', 'general', 30, 'general', 1),
+]
+
+
+def _table_ctx():
+    return make_ctx(db=object(), lemma='桌子',
+                    core=make_core(pronunciation='zhuō zi'),
+                    pronunciation='zhuō zi')
+
+
 def test_classifier_match_uses_semantic_group_distractors():
-    install_dictionary('classifier', 1, CONTAINER_WORDS, [('咖啡', 1)])
-    ctx = make_ctx(db=object())
-    items, skips = det.generate(ctx, type_codes={'classifier_match'})
+    install_dictionary('classifier', 1, FLAT_WORDS, [('桌子', 11)])
+    items, skips = det.generate(_table_ctx(), type_codes={'classifier_match'})
     assert len(items) == 1, skips
     content = items[0].content
-    assert content['correct_answer'] == '杯'
-    assert set(content['options']) <= {'杯', '瓶', '包', '盒'}
+    assert content['correct_answer'] == '张'
+    assert set(content['options']) <= {'张', '块', '片', '面'}
     assert len(content['options']) == 4
 
 
 def test_classifier_match_never_offers_ge():
     """个 is the 'when in doubt' answer; offering it makes the item free."""
-    install_dictionary('classifier', 1, CONTAINER_WORDS,
-                       [('咖啡', 1), ('咖啡', 99)])
-    ctx = make_ctx(db=object())
-    items, _ = det.generate(ctx, type_codes={'classifier_match'})
+    install_dictionary('classifier', 1, FLAT_WORDS,
+                       [('桌子', 11), ('桌子', 99)])
+    items, skips = det.generate(_table_ctx(), type_codes={'classifier_match'})
+    assert len(items) == 1, skips
     assert '个' not in items[0].content['options']
     assert '个' not in items[0].content['accepted_answers']
 
 
 def test_classifier_match_keeps_every_acceptable_answer():
-    install_dictionary('classifier', 1, CONTAINER_WORDS,
-                       [('咖啡', 1), ('咖啡', 3)])
-    ctx = make_ctx(db=object())
-    items, _ = det.generate(ctx, type_codes={'classifier_match'})
-    assert set(items[0].content['accepted_answers']) == {'杯', '包'}
+    install_dictionary('classifier', 1, FLAT_WORDS,
+                       [('桌子', 11), ('桌子', 12)])
+    items, skips = det.generate(_table_ctx(), type_codes={'classifier_match'})
+    assert len(items) == 1, skips
+    assert set(items[0].content['accepted_answers']) == {'张', '块'}
+    # A second right answer is never offered as a wrong one.
+    assert '块' not in set(items[0].content['options']) - {'张'}
+
+
+def test_classifier_match_skips_a_container_key():
+    install_dictionary('classifier', 1, CONTAINER_WORDS, [('咖啡', 1)])
+    items, skips = det.generate(make_ctx(db=object()),
+                                type_codes={'classifier_match'})
+    assert items == []
+    assert any('container' in s.reason for s in skips)
 
 
 def test_classifier_match_skips_nouns_absent_from_the_dictionary():

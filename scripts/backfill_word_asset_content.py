@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Move word_assets.content to Storage, one file per sense (ADR-080, TASK-1217).
+"""Move word_assets.content to Storage, one file per sense (ADR-083, TASK-1217).
 
 Needs migrations/word_assets_content_storage.sql applied, and the app deployed with
 WORD_ASSET_CONTENT_MODE=read (so every reader can hydrate a row whose content is NULL)
