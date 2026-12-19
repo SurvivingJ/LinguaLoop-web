@@ -11,25 +11,53 @@ References:
 - https://github.com/open-spaced-repetition/fsrs4.5
 """
 
+import json
 import math
 from dataclasses import dataclass
 from datetime import date, timedelta
+from pathlib import Path
 
 from services.day_boundary import review_today
 
 
-# Default FSRS-4.5 parameters (optimized from Anki data)
-DEFAULT_PARAMS = {
-    'w': [
-        0.4, 0.6, 2.4, 5.8,    # initial stability for again/hard/good/easy
-        4.93, 0.94, 0.86, 0.01, # difficulty parameters
-        1.49, 0.14, 0.94,       # stability after failure
-        2.18, 0.05, 0.34,       # stability increase
-        1.26, 0.29, 2.61,       # difficulty adjustment
-    ],
-    'request_retention': 0.9,    # Target retention rate
-    'maximum_interval': 365,     # Max days between reviews
-}
+# FSRS-4.5 parameters. data/fsrs/fsrs45_params.json is the one source: this
+# module reads it, and SQL public.fsrs_params() is generated from it by
+# params_sql() (tests/test_fsrs_parity.py checks the migration still matches).
+PARAMS_FILE = Path(__file__).resolve().parents[2] / 'data' / 'fsrs' / 'fsrs45_params.json'
+
+
+def _load_params(path: Path = PARAMS_FILE) -> dict:
+    raw = json.loads(path.read_text(encoding='utf-8'))
+    w = [float(x) for x in raw['w']]
+    if len(w) != 17:
+        raise ValueError(f'FSRS-4.5 needs 17 weights, {path} has {len(w)}')
+    return {
+        'w': w,
+        'request_retention': float(raw['request_retention']),
+        'maximum_interval': int(raw['maximum_interval']),
+    }
+
+
+DEFAULT_PARAMS = _load_params()
+
+
+def params_sql(params: dict | None = None) -> str:
+    """The CREATE FUNCTION for SQL ``public.fsrs_params()`` built from the JSON file.
+
+    Paste the output into a migration when the parameters change.
+    """
+    p = params or DEFAULT_PARAMS
+    body = json.dumps({'w': p['w'], 'request_retention': p['request_retention'],
+                       'maximum_interval': p['maximum_interval']}, separators=(', ', ': '))
+    return (
+        'CREATE OR REPLACE FUNCTION public.fsrs_params()\n'
+        'RETURNS jsonb\n'
+        'LANGUAGE sql\n'
+        'IMMUTABLE PARALLEL SAFE\n'
+        'SET search_path = public, pg_temp\n'
+        "AS $fsrs$ SELECT '" + body + "'::jsonb $fsrs$;"
+    )
+
 
 # Rating constants
 AGAIN = 1
