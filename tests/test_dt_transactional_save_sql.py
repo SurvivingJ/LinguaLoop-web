@@ -126,6 +126,23 @@ def test_a_second_save_changes_nothing(pg):
     assert _count(pg, 'dt_grade', 'submission_id = 1') == 1
 
 
+def test_several_attempts_by_one_user_on_one_passage_are_all_saved(pg):
+    """A retry is a new dt_submission for the same (user, passage); each is graded and kept.
+    Only a second save of the SAME submission is refused."""
+    pg.query(f"INSERT INTO public.dt_submission (user_id, passage_id, l1_language_id, reproduction) "
+             f"VALUES ('{USER}', 1, 1, ''), ('{USER}', 1, 1, '');")   # ids 3 and 4: passage 1 again
+    for sid, text, band in ((1, 'first try', 2), (3, 'second try', 3), (4, 'third try', 4)):
+        out = json.loads(pg.query(_save(sid, text, [_error()], band=band, key=f'k{sid}')))
+        assert out['saved'] is True
+    assert _count(pg, 'dt_submission', f"user_id = '{USER}' AND passage_id = 1") == 3
+    assert _count(pg, 'dt_grade', 'submission_id IN (1, 3, 4)') == 3
+    assert _count(pg, 'dt_error_instance', 'submission_id IN (1, 3, 4)') == 3
+    assert pg.query('SELECT string_agg(reproduction, \',\' ORDER BY id) FROM public.dt_submission '
+                    'WHERE id IN (1, 3, 4);').strip() == 'first try,second try,third try'
+    # a repeat of a finished submission is still refused, whoever sends it
+    assert json.loads(pg.query(_save(3, 'overwrite', [_error()], key='x'))) == {'saved': False}
+
+
 def test_a_failed_error_insert_leaves_nothing_behind(pg):
     bad = _error(severity='catastrophic')               # violates the severity CHECK
     r = pg.query(_save(1, 'half', [_error(), bad]), check=False)
