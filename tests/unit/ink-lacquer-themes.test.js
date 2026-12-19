@@ -98,6 +98,9 @@ describe('Ink and Lacquer token blocks', () => {
           ['--bad', '--surface'],
           ['--warn', '--surface'],
         ];
+        for (const k of ['listen', 'read', 'dict']) {
+          pairs.push([`--type-${k}`, '--surface'], [`--type-${k}`, `--type-${k}-wash`]);
+        }
         if (t['--accent-text']) pairs.push(['--accent-text', '--surface']);
         for (const [fg, bg] of pairs) {
           expect(contrast(t[fg], t[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
@@ -125,6 +128,12 @@ describe('Ink and Lacquer token blocks', () => {
         ['--brand', '--surface'],
         ['--brand-ink', '--brand'],
         ['--warn', '--surface'],
+        ['--type-listen', '--surface'],
+        ['--type-read', '--surface'],
+        ['--type-dict', '--surface'],
+        ['--brand-ink', '--type-listen'],
+        ['--brand-ink', '--type-read'],
+        ['--brand-ink', '--type-dict'],
       ]) {
         expect(contrast(t[fg], t[bg]), `${theme} paper ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
       }
@@ -143,6 +152,16 @@ describe('Ink and Lacquer token blocks', () => {
       const body = (s) => s.slice(s.indexOf('{') + 1, s.indexOf('}')).replace(/\s+/g, ' ');
       expect(body(region.slice(at))).toBe(body(forced));
     }
+  });
+
+  it('test types take colours from the theme, not the pinyin tone colours', () => {
+    const listen = new Set(THEMES.map((theme) => block(theme, 'light')['--type-listen']));
+    expect(listen.size).toBe(THEMES.length);
+    const tests = readFileSync(join(root, 'static/css/redesign/tests.css'), 'utf8');
+    const paper = tests.slice(tests.indexOf('.tl-page .ld-paper {'));
+    expect(paper).not.toMatch(/--tl-type: var\(--t[1-5]\)/);
+    for (const k of ['listen', 'read', 'dict']) expect(paper).toContain(`var(--type-${k})`);
+    expect(paper).toContain('.tl-page .ld-tag.slot-badge-new');
   });
 
   it('only Dojo and Inkstone use the study language red for highlights', () => {
