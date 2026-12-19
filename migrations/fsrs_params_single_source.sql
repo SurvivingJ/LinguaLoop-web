@@ -1,4 +1,6 @@
--- FSRS-4.5 parameters in one place (code review 2026-12-11, item 10). PROPOSED, NOT APPLIED.
+-- FSRS-4.5 parameters in one place (code review 2026-12-11, item 10). APPLIED 2026-12-13.
+-- Parity check at apply time: fsrs_schedule_review over 2,880 input cases (incl. 48 that raise a
+-- float underflow, as before) returned the same md5 before and after.
 --
 -- data/fsrs/fsrs45_params.json is the one source of the 17 weights, the target
 -- retention and the maximum interval:

@@ -1,6 +1,6 @@
 -- Fix the search_path of the 61 public functions that had none
 -- (code review 2026-12-11, item 9; Supabase advisor function_search_path_mutable).
--- PROPOSED, NOT APPLIED.
+-- APPLIED 2026-12-13: the 56 ALTERs; the VERIFY AFTER query returns exactly the 5 inlined functions.
 --
 -- ALTER FUNCTION ... SET only adds a setting: bodies, owners and ACLs are
 -- unchanged, and each function's body stays canonical in the file that
