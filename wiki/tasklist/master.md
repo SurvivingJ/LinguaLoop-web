@@ -27,7 +27,7 @@ below.
 | Done | 262 | 414 |
 | **Total distinct task ids** | **457** | **632** |
 
-*2026-12-13 (review item 15, filed):* four new ids in [[tasklist/answer-length-distractors.tasks]] (owner: "wait for now"): TASK-1329, 1330 and 1331 are `[?]` (+3 Awaiting), TASK-1332 (token cap for the judge) is Not Started (+1): Not Started 86→87 (union 102→103), Awaiting 79→82 (78→81), total 453→457 (union 628→632).
+*2026-12-13 (review item 15, filed):* four new ids in [[tasklist/answer-length-distractors.tasks]] (owner: "wait for now"): TASK-1349, 1330 and 1331 are `[?]` (+3 Awaiting), TASK-1352 (token cap for the judge) is Not Started (+1): Not Started 86→87 (union 102→103), Awaiting 79→82 (78→81), total 453→457 (union 628→632).
 
 *2026-12-13 (review item 16):* TASK-1201 (the nine November migrations) and TASK-1211 (FSRS review day, group 10) confirmed live by their post-checks and marked Done: Not Started 87→86 (union 103→102), Awaiting 80→79 (79→78), Done 260→262 (412→414).
 
@@ -1729,10 +1729,10 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
-| TASK-1329 | answer-length-distractors | Judged preview of 10 rewrites per language | [?] Blocked (OpenRouter key limit; owner go-ahead) | S | — |
-| TASK-1330 | answer-length-distractors | First live batch of 50 rewritten questions | [?] Blocked (after TASK-1329; owner go-ahead) | S | TASK-1329 |
-| TASK-1331 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1330) | M | TASK-1330 |
-| TASK-1332 | answer-length-distractors | Give the distractor judge a token cap | [ ] | XS | — |
+| TASK-1349 | answer-length-distractors | Judged preview of 10 rewrites per language | [?] Blocked (OpenRouter key limit; owner go-ahead) | S | — |
+| TASK-1350 | answer-length-distractors | First live batch of 50 rewritten questions | [?] Blocked (after TASK-1349; owner go-ahead) | S | TASK-1349 |
+| TASK-1351 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1350) | M | TASK-1350 |
+| TASK-1352 | answer-length-distractors | Give the distractor judge a token cap | [ ] | XS | — |
 
 ## Fully complete (archived, nothing remaining)
 
