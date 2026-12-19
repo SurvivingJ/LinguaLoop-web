@@ -142,6 +142,7 @@ OTP passwordless login. `auth_bp.auth_service` (`AuthService`) and `auth_bp.devi
 | POST | `/api/tests/<identifier>/prestudy/produce` | `prestudy.start_test_prestudy_produce` | JWT | `choose_produce_window`, then `routes.dual_translation.open_range_passage`; `422 NO_WINDOW`, `403` before an attempt | yes |
 | GET | `/api/tests/<identifier>/prestudy/produce-available` | `prestudy.get_test_prestudy_produce_available` | JWT | `{produce_available, l1_language_id}` | `prestudy-links.js` |
 | GET | `/api/tests/<identifier>/sentences` | `sentences.get_test_sentences` | JWT | `test_sentences`, `test_sentence_references`, `users.native_language_id`, `test_attempts`; `?l1=`, `?mode=produce` withholds `l2_text` until an attempt today; `409 SENTENCES_STALE` | `sentences.js` |
+| GET | `/api/tests/<identifier>/shadowing` | `shadowing.get_test_shadowing` | JWT | `test_sentences` (or a transcript split), `test_sentence_references`, `tests.pinyin_payload` / `furigana_payload`, `test_sentence_audio` (fails soft before the migration); `409 DICTATION_PENDING` (ADR-080) | `players/shadowing.js` |
 
 ## `/api/users` — [routes/users.py](../../routes/users.py)
 

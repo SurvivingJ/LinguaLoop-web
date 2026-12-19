@@ -715,9 +715,9 @@ function).
 in-process `_SubmissionLock` makes a second submit in the same process wait and find the stored grade, but a double
 submit that lands on the other worker passes `_cached_grade` in both and **grades twice** (two grader calls are paid);
 the database lock is taken after grading, so the loser is answered from the stored grade and writes nothing (step 6).
-Taking the lock before grading is TASK-1335. Before ADR-061 the error rows, the grade, the repair session and its items
+Taking the lock before grading is TASK-1355. Before ADR-061 the error rows, the grade, the repair session and its items
 were separate statements with no transaction and a losing duplicate overwrote `dt_submission.reproduction`; that is
-fixed once `migrations/dt_transactional_save.sql` is applied (TASK-1333):
+fixed once `migrations/dt_transactional_save.sql` is applied (TASK-1353):
 [[decisions/ADR-061-one-transactional-write-per-dt-submission]].
 
 ### Retired code in `passage_builder.py` (commit 39a56023)

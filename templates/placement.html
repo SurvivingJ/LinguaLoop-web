@@ -8,13 +8,11 @@
    .cal-page styles; the placement's own are .plc-* in
    static/css/redesign/trainers.css. #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Vocabulary placement | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 trainer-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('profile') }}{% endblock %}
 {% block task_title %}<span data-i18n="placement.title">Vocabulary placement</span>{% endblock %}
 {% block task_glyph %}词{% endblock %}
 {% block task_subtitle %}<span id="plcLangName"></span>{% endblock %}

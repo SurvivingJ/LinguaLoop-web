@@ -1133,7 +1133,7 @@
 .flashcards-page .flashcard-face {
   gap: 8px;
   padding: 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   border-radius: var(--r-hero);
   background: var(--surface);
   box-shadow: none;
@@ -1421,7 +1421,8 @@
   gap: 6px;
   min-height: 180px;
   padding: 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   border-radius: var(--r-hero);
   background: var(--surface);
   color: var(--ink);

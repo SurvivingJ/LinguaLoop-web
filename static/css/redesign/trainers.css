@@ -987,7 +987,8 @@
 .syl-trainer .stat-box {
   min-width: 0;
   padding: 10px 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   border-radius: 16px;
   background: var(--surface);
 }
@@ -1732,7 +1733,8 @@
 
 .cal-page .cal-chart {
   padding: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   border-radius: var(--r-card);
   background: var(--surface);
 }

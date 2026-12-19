@@ -177,7 +177,7 @@ class Config:
     # SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. These tuning settings are read
     # only through services.exercise_content.store internals, at call time.
     EXERCISE_CONTENT_BUCKET = (os.environ.get('EXERCISE_CONTENT_BUCKET') or '').strip() or 'exercise-content'
-    # word_assets.content in Storage (ADR-080): off (default, pre-migration) | read | write.
+    # word_assets.content in Storage (ADR-083): off (default, pre-migration) | read | write.
     WORD_ASSET_CONTENT_MODE = (os.environ.get('WORD_ASSET_CONTENT_MODE') or 'off').strip().lower()
     WORD_ASSET_CONTENT_BUCKET = (os.environ.get('WORD_ASSET_CONTENT_BUCKET') or '').strip() or 'word-asset-content'
     # Process-wide LRU of raw file bytes, per process (2 gunicorn workers -> 2x).
