@@ -151,6 +151,52 @@ def test_procfile_preloads_with_config():
     assert '--preload' in line and '--config gunicorn.conf.py' in line
 
 
+def test_procfile_runs_one_threaded_worker():
+    """One worker holds every cache, client and language tool once; the app
+    waits on the database, so threads serve it as well as processes
+    (efficiency review 2026-12-19)."""
+    root = os.path.dirname(os.path.dirname(__file__))
+    with open(os.path.join(root, 'Procfile')) as f:
+        line = f.read()
+    assert '--workers 1 ' in line and '--worker-class gthread' in line and '--threads 16' in line
+
+
+def test_lexicons_are_not_warmed_by_default(monkeypatch):
+    from services.vocabulary_ladder import definition_serving
+    from services.vocabulary_ladder.deterministic import lexicon
+
+    lexicons = []
+    monkeypatch.setattr(definition_serving, 'get_pool', lambda *a, **k: types.SimpleNamespace(ok=True))
+    monkeypatch.setattr(lexicon, 'get_lexicon', lambda db, lang: lexicons.append(lang))
+    monkeypatch.delenv('PRELOAD_LEXICON_LANGUAGES', raising=False)
+    monkeypatch.setenv('PRELOAD_GLOSS_POOLS', '1:2')
+    preload.warm_shared_caches(types.SimpleNamespace(supabase_service=object()))
+    assert lexicons == []
+
+
+def test_before_fork_minifies_static_files(monkeypatch):
+    from services.supabase_factory import SupabaseFactory
+    minified = []
+    monkeypatch.setattr(preload, 'warm_minified_static', lambda app: minified.append(app) or 3)
+    monkeypatch.setattr(SupabaseFactory, 'forget_clients', classmethod(lambda cls: None))
+    import gc
+    try:
+        preload.before_fork('app')
+    finally:
+        gc.unfreeze()
+    assert minified == ['app']
+
+
+def test_limit_malloc_arenas_respects_settings(monkeypatch):
+    monkeypatch.setenv('MALLOC_ARENA_MAX', '4')
+    assert preload.limit_malloc_arenas() is False   # glibc already read the variable
+    monkeypatch.delenv('MALLOC_ARENA_MAX')
+    monkeypatch.setenv('LINGUADOJO_MALLOC_ARENAS', '0')
+    assert preload.limit_malloc_arenas() is False   # switched off
+    monkeypatch.setenv('LINGUADOJO_MALLOC_ARENAS', 'junk')
+    preload.limit_malloc_arenas()                    # falls back to the default, never raises
+
+
 # ---------------------------------------------------------------------------
 # Fork safety
 # ---------------------------------------------------------------------------
