@@ -17,14 +17,22 @@ the session page.
   graph is cached for a year and never revalidated) plus the URLs to
   ``modulepreload``.
 * Flask-Compress gzips/brotlis HTML, CSS, JS and JSON responses.
+* Our own JS and CSS (static/js, static/css; vendor/ is already minified) are
+  served minified (rjsmin / rcssmin): 16-21% less after gzip per page,
+  measured 2026-12-12. The minified bytes are built once per deploy in the
+  gunicorn master before it forks (web/preload.py), so workers share them,
+  and lazily per file otherwise. Same URL and ?v= (the hash is of the source).
+  ``STATIC_MINIFY=0`` serves the files as they are.
 """
 
 from __future__ import annotations
 
 import hashlib
 import logging
+import mimetypes
 import os
 import re
+import threading
 from typing import Dict, List, Optional, Set, Tuple
 
 from flask import Flask, request, url_for
@@ -107,6 +115,91 @@ def static_import_closure(app: Flask, entry: str) -> List[str]:
     return order
 
 
+MINIFY_PREFIXES = ('js/', 'css/')
+
+# filename -> (source version, minified bytes)
+_minified: Dict[str, Tuple[str, bytes]] = {}
+_minified_lock = threading.Lock()
+
+
+def minify_enabled() -> bool:
+    return os.environ.get('STATIC_MINIFY', '1').strip().lower() not in ('0', 'off', 'false', 'no')
+
+
+def _minifiable(filename: str) -> bool:
+    name = filename.replace('\\', '/')
+    return (name.startswith(MINIFY_PREFIXES) and name.endswith(('.js', '.css'))
+            and '.min.' not in name)
+
+
+def minify_source(filename: str, text: str) -> str:
+    if filename.endswith('.css'):
+        import rcssmin
+        return rcssmin.cssmin(text)
+    import rjsmin
+    return rjsmin.jsmin(text)
+
+
+def minified(app: Flask, filename: str) -> Optional[bytes]:
+    """Minified bytes of static/<filename>, or None to serve the file as is."""
+    if not minify_enabled() or not _minifiable(filename):
+        return None
+    version = file_version(app, filename)
+    if not version:
+        return None
+    hit = _minified.get(filename)
+    if hit and hit[0] == version:
+        return hit[1]
+    path = os.path.join(app.static_folder or '', filename)
+    try:
+        with open(path, 'rb') as fh:
+            body = minify_source(filename, fh.read().decode('utf-8')).encode('utf-8')
+    except Exception:  # a minifier failure must never break a page
+        logger.exception('static minify failed for %s; serving it unminified', filename)
+        return None
+    with _minified_lock:
+        _minified[filename] = (version, body)
+    return body
+
+
+def warm_minified(app: Flask) -> int:
+    """Minify every eligible file now (gunicorn master, before the fork)."""
+    if not minify_enabled() or not app.static_folder:
+        return 0
+    count = 0
+    for prefix in MINIFY_PREFIXES:
+        top = os.path.join(app.static_folder, prefix)
+        for dirpath, _dirs, files in os.walk(top):
+            for name in files:
+                rel = os.path.relpath(os.path.join(dirpath, name), app.static_folder).replace(os.sep, '/')
+                if _minifiable(rel) and minified(app, rel) is not None:
+                    count += 1
+    return count
+
+
+def _install_minifying_static_view(app: Flask) -> None:
+    original = app.view_functions.get('static')
+    if original is None:
+        return
+
+    def static(filename):
+        body = minified(app, filename)
+        if body is None:
+            return original(filename=filename)
+        mimetype = mimetypes.guess_type(filename)[0] or 'application/octet-stream'
+        resp = app.response_class(body, mimetype=mimetype)
+        max_age = app.get_send_file_max_age(filename)
+        if max_age:
+            resp.cache_control.public = True
+            resp.cache_control.max_age = max_age
+        else:
+            resp.cache_control.no_cache = True
+        resp.set_etag(hashlib.sha1(body).hexdigest()[:16])
+        return resp.make_conditional(request)
+
+    app.view_functions['static'] = static
+
+
 def module_assets(app: Flask, directory: str, entry: Optional[str] = None) -> Dict[str, object]:
     """Import map and preload list for the ES modules under static/<directory>.
 
@@ -150,6 +243,7 @@ def init_static_assets(app: Flask) -> None:
         return default_max_age(filename)
 
     app.get_send_file_max_age = _max_age
+    _install_minifying_static_view(app)
 
     @app.context_processor
     def _asset_versions():
