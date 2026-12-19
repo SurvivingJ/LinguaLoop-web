@@ -1112,7 +1112,7 @@ class VocabAssetPipeline:
                 'validation_warnings': validation_warnings,
                 'generation_batch_id': batch_id,
                 'created_at': datetime.now(timezone.utc).isoformat(),
-                # content / content_path / sentence_n (ADR-080)
+                # content / content_path / sentence_n (ADR-083)
                 **word_asset_content.row_fields(self.db, sense_id, language_id, asset_type, content),
             }
             self.db.table('word_assets').upsert(

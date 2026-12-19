@@ -19,17 +19,17 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 87 | 103 |
+| Not Started | 91 | 107 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 86 | 85 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 87 | 86 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 263 | 415 |
-| **Total distinct task ids** | **462** | **637** |
+| Done | 268 | 420 |
+| **Total distinct task ids** | **472** | **647** |
 
-*2026-12-18 (ADR-061 built; two items left for now):* TASK-1206 is Done in the repo and moves from "decision" to "awaiting live apply" (still `[?]`, no count change). Five new ids: [[tasklist/dt-transactional-save.tasks]] TASK-1353 (apply the migration, owner go-ahead) `[?]`, TASK-1354 (delete the old write path; done the same day, no switch) Done, TASK-1355 (lock before grading) `[?]`; [[tasklist/review-2026-12-11.tasks]] TASK-1356 (prompt-template rewrite for caching) and TASK-1357 (move `Portal/`) `[?]`, both "leave for now". Not Started 87 (union 103), Awaiting 82→86 (81→85), Done 262→263 (414→415), total 457→462 (union 632→637).
+*2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
 
-*2026-12-13 (review item 15, filed):* four new ids in [[tasklist/answer-length-distractors.tasks]] (owner: "wait for now"): TASK-1329, 1330 and 1331 are `[?]` (+3 Awaiting), TASK-1332 (token cap for the judge) is Not Started (+1): Not Started 86→87 (union 102→103), Awaiting 79→82 (78→81), total 453→457 (union 628→632).
+*2026-12-18 (Shadowing, proposed):* ten new ids in [[tasklist/shadowing.tasks]] ([[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]]): TASK-1329–1333 **Done in the repo** (+5 Done; not deployed, migration not applied); TASK-1334, 1335, 1337, 1338 Not Started (+4); TASK-1336 (real phones) `[?]` (+1).
 
 *2026-12-13 (review item 16):* TASK-1201 (the nine November migrations) and TASK-1211 (FSRS review day, group 10) confirmed live by their post-checks and marked Done: Not Started 87→86 (union 103→102), Awaiting 80→79 (79→78), Done 260→262 (412→414).
 
@@ -1731,15 +1731,31 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
-| TASK-1329 | answer-length-distractors | Judged preview of 10 rewrites per language | [?] Blocked (OpenRouter key limit; owner go-ahead) | S | — |
-| TASK-1330 | answer-length-distractors | First live batch of 50 rewritten questions | [?] Blocked (after TASK-1329; owner go-ahead) | S | TASK-1329 |
-| TASK-1331 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1330) | M | TASK-1330 |
-| TASK-1332 | answer-length-distractors | Give the distractor judge a token cap | [ ] | XS | — |
 | TASK-1353 | dt-transactional-save | Apply `dt_transactional_save.sql` to the live database | [?] Blocked (owner go-ahead) | XS | TASK-1206 |
 | TASK-1354 | dt-transactional-save | Delete the statement-by-statement write path (done with the build: no switch, one path) | [x] Done 2026-12-18 (repo) | M | TASK-1206 |
 | TASK-1355 | dt-transactional-save | Decide: take the submission lock before grading? | [?] Blocked (owner decision) | M | TASK-1353 |
 | TASK-1356 | review-2026-12-11 | Rewrite prompt templates so fixed text comes first (prompt caching) | [?] Deferred (owner: leave for now) | L | — |
 | TASK-1357 | review-2026-12-11 | Move `Portal/` out of the repository | [?] Deferred (owner: leave for now) | M | — |
+| TASK-1349 | answer-length-distractors | Judged preview of 10 rewrites per language | [?] Blocked (OpenRouter key limit; owner go-ahead) | S | — |
+| TASK-1350 | answer-length-distractors | First live batch of 50 rewritten questions | [?] Blocked (after TASK-1349; owner go-ahead) | S | TASK-1349 |
+| TASK-1351 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1350) | M | TASK-1350 |
+| TASK-1352 | answer-length-distractors | Give the distractor judge a token cap | [ ] | XS | — |
+
+### Shadowing (ADR-080, proposed) — NEW 2026-12-18
+Full spec: [[tasklist/shadowing.tasks]] · [[features/shadowing.tech]] · [[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]].
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1329 | shadowing | Migration `test_sentence_audio` (written, not applied) | [x] Done (2026-12-18, repo) | S | — |
+| TASK-1330 | shadowing | Lines service and `GET /api/tests/<id>/shadowing` | [x] Done (2026-12-18, repo) | M | — |
+| TASK-1331 | shadowing | Player, page, preview tile, styles, strings | [x] Done (2026-12-18, repo) | L | TASK-1330 |
+| TASK-1332 | shadowing | Tests (pytest, vitest) | [x] Done (2026-12-18, repo) | M | TASK-1331 |
+| TASK-1333 | shadowing | Documentation | [x] Done (2026-12-18) | S | TASK-1331 |
+| TASK-1334 | shadowing | Apply the migration | [ ] Not Started (owner) | XS | TASK-1329 |
+| TASK-1335 | shadowing | Make the per-sentence clips | [ ] Not Started | M | TASK-1334 |
+| TASK-1336 | shadowing | Real-phone try-out | [?] Blocked (needs a device) | S | TASK-1331 |
+| TASK-1337 | shadowing | In the daily session | [ ] Not Started | M | TASK-1336 |
+| TASK-1338 | shadowing | Silero VAD, if needed | [ ] Not Started (conditional) | M | TASK-1336 |
 
 ## Fully complete (archived, nothing remaining)
 
