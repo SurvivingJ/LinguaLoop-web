@@ -227,7 +227,7 @@ def load_corrections(db, sense_ids: list[int]) -> Optional[dict[int, list[dict]]
                                       .in_('sense_id', sense_ids)
                                       .in_('asset_type', TRANSFORM_ASSETS).order('id')))
         else:
-            # ADR-080: content may live in Storage, so read it whole and hydrate.
+            # ADR-083: content may live in Storage, so read it whole and hydrate.
             rows = word_asset_content.hydrate(fetch_all(lambda: (
                 db.table('word_assets')
                 .select(word_asset_content.columns('id, sense_id, asset_type, content'))
