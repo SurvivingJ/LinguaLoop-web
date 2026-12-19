@@ -328,3 +328,59 @@ def test_practice_hydrate_step_localises_definition_items(monkeypatch):
     svc._hydrate_items(payload, JA, nl_language_id=EN)
     assert [i['exercise_id'] for i in payload['items']] == ['a', 'c']   # 犬 has no English gloss
     assert payload['items'][0]['content']['correct_answer'].startswith('a human')
+
+
+# ---------------------------------------------------------------------------
+# Snapshot file (efficiency review 2026-12-19)
+# ---------------------------------------------------------------------------
+
+def _snapshot_rows():
+    return [
+        {'id': 11, 'vocab_id': 1, 'sense_rank': 1, 'definition_level': 'standard',
+         'definition': 'a person',
+         'dim_vocabulary': {'lemma': '人', 'frequency_rank': 5.1, 'part_of_speech': 'noun'}},
+        {'id': 12, 'vocab_id': 2, 'sense_rank': 1, 'definition_level': 'standard',
+         'definition': 'a mountain',
+         'dim_vocabulary': {'lemma': '山', 'frequency_rank': 4.2, 'part_of_speech': 'noun'}},
+    ]
+
+
+def test_first_load_reads_the_snapshot_file_then_the_database(tmp_path, monkeypatch):
+    ds.reset_cache()
+    monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path))
+    ds.write_pool_file(ds.pool_file_path(3, 2), 3, 2, _snapshot_rows())
+    fetched = []
+    monkeypatch.setattr(ds, '_fetch_rows', lambda db, s, g: fetched.append((s, g)) or _snapshot_rows()[:1])
+
+    pool = ds._load_pool(object(), 3, 2)
+    assert fetched == []                                   # from the file
+    assert pool.key_gloss(2, 1, 'standard') == ('a mountain', 'standard')
+    assert pool.ids_of_vocab[1] == (11,)
+
+    pool = ds._load_pool(object(), 3, 2)                   # a refresh after the TTL
+    assert fetched == [(3, 2)]
+    assert 2 not in pool.ids_of_vocab
+    ds.reset_cache()
+
+
+def test_mismatched_or_broken_snapshot_falls_back_to_the_database(tmp_path, monkeypatch):
+    ds.reset_cache()
+    monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path))
+    ds.write_pool_file(ds.pool_file_path(3, 2), 1, 2, _snapshot_rows())   # wrong pair inside
+    (tmp_path / 'gloss_pool_1_2.json.gz').write_bytes(b'not gzip')
+    fetched = []
+    monkeypatch.setattr(ds, '_fetch_rows', lambda db, s, g: fetched.append((s, g)) or _snapshot_rows())
+    assert ds._load_pool(object(), 3, 2).ok
+    assert ds._load_pool(object(), 1, 2).ok
+    assert fetched == [(3, 2), (1, 2)]
+    ds.reset_cache()
+
+
+def test_build_script_writes_files(tmp_path, monkeypatch):
+    from scripts import build_gloss_pool_files as builder
+    ds.reset_cache()
+    monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path))
+    monkeypatch.setattr(ds, '_fetch_rows', lambda db, s, g: _snapshot_rows())
+    assert builder.main(['--pairs', '1:2,3:2'], db=object()) == 0
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['gloss_pool_1_2.json.gz', 'gloss_pool_3_2.json.gz']
+    assert ds._read_pool_file(1, 2)[0]['dim_vocabulary']['lemma'] == '人'
