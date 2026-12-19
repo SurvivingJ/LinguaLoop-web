@@ -390,3 +390,63 @@ def test_cloze_fill_is_guarded_and_null_only():
     assert code.count('UPDATE ') == 1 and 'DELETE' not in code and 'TRUNCATE' not in code
     rb = _read('task998_classifier_cloze_sentences_fill_rollback.sql')
     assert 'SET example_sentence = NULL' in rb
+
+
+# ---------------------------------------------------------------------------
+# Batch mastery update (efficiency review 2026-12-19)
+# ---------------------------------------------------------------------------
+
+def _batch_drill():
+    d = _drill()
+    d.mastery_batch_rpc = 'update_classifier_mastery_batch'
+    return d
+
+
+def test_a_round_is_one_batch_call_in_answer_order():
+    db = MagicMock()
+    sent = []
+
+    def rpc(name, params):
+        sent.append((name, params))
+        chain = MagicMock()
+        chain.execute.return_value = SimpleNamespace(
+            data=[{'classifier_id': it['classifier_id']} for it in params['p_items']][:1] + [None])
+        return chain
+
+    db.rpc.side_effect = rpc
+    out = _batch_drill()._update_mastery(db, 'u', [
+        {'classifier_id': 379, 'is_correct': True},
+        {'classifier_id': 376, 'is_correct': 'yes'},
+    ], limit=2)
+    assert sent == [('update_classifier_mastery_batch', {'p_user_id': 'u', 'p_items': [
+        {'classifier_id': 379, 'is_correct': True}, {'classifier_id': 376, 'is_correct': False}]})]
+    assert out == [{'classifier_id': 379}]          # the failed answer (null) is left out
+
+
+def test_missing_batch_function_falls_back_and_is_remembered():
+    db, sent = _mastery_db()
+    batch_calls = []
+
+    def rpc(name, params):
+        if name == 'update_classifier_mastery_batch':
+            batch_calls.append(params)
+            raise RuntimeError("{'code': 'PGRST202', 'message': 'Could not find the function'}")
+        sent.append((name, params))
+        chain = MagicMock()
+        chain.execute.return_value = SimpleNamespace(data={'classifier_id': params['p_classifier_id']})
+        return chain
+
+    db.rpc.side_effect = rpc
+    drill = _batch_drill()
+    answers = [{'classifier_id': 379, 'is_correct': True}]
+    assert drill._update_mastery(db, 'u', answers, limit=1) == [{'classifier_id': 379}]
+    assert drill._update_mastery(db, 'u', answers, limit=1) == [{'classifier_id': 379}]
+    assert len(batch_calls) == 1 and len(sent) == 2
+
+
+def test_a_failed_batch_is_not_retried_per_answer():
+    db = MagicMock()
+    db.rpc.side_effect = RuntimeError('timeout')
+    assert _batch_drill()._update_mastery(db, 'u', [{'classifier_id': 379, 'is_correct': True}],
+                                          limit=1) == []
+    assert db.rpc.call_count == 1

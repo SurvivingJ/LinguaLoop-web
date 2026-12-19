@@ -22,6 +22,7 @@ import logging
 import re
 import threading
 from typing import Dict, List, Optional
+from services.concurrency import read_chunks
 
 logger = logging.getLogger(__name__)
 
@@ -163,28 +164,30 @@ def known_words(db, user_id: str, language_id: int, lexicon: Dict[str, List[dict
     if not rows:
         return {'words': [], 'verbs': 0, 'adjectives': 0, 'skipped': 0}
 
+    # Each step's chunks are read side by side (read_chunks), not one after
+    # another: a learner with a few thousand known words made about 30
+    # sequential reads per page load (efficiency review 2026-12-19).
     p_by_sense = {r['sense_id']: float(r.get('p_known') or 0) for r in rows}
     vocab_p: Dict[int, float] = {}
-    for part in _chunks(list(p_by_sense)):
-        for s in (db.table('dim_word_senses').select('id, vocab_id')
-                  .in_('id', part).execute().data or []):
-            vocab_p[s['vocab_id']] = max(vocab_p.get(s['vocab_id'], 0.0), p_by_sense.get(s['id'], 0.0))
+    for s in read_chunks(lambda part: db.table('dim_word_senses').select('id, vocab_id')
+                         .in_('id', part).execute().data or [], list(p_by_sense), CHUNK):
+        vocab_p[s['vocab_id']] = max(vocab_p.get(s['vocab_id'], 0.0), p_by_sense.get(s['id'], 0.0))
 
-    vocab: List[dict] = []
-    for part in _chunks(list(vocab_p)):
-        vocab += (db.table('dim_vocabulary')
-                  .select('id, lemma, reading, part_of_speech, part_of_speech_raw, level_tag')
-                  .in_('id', part).eq('language_id', language_id)
-                  .in_('part_of_speech', ['verb', 'adjective']).execute().data or [])
+    vocab: List[dict] = read_chunks(
+        lambda part: (db.table('dim_vocabulary')
+                      .select('id, lemma, reading, part_of_speech, part_of_speech_raw, level_tag')
+                      .in_('id', part).eq('language_id', language_id)
+                      .in_('part_of_speech', ['verb', 'adjective']).execute().data or []),
+        list(vocab_p), CHUNK)
 
     glosses: Dict[int, tuple] = {}
-    for part in _chunks([v['id'] for v in vocab]):
-        for s in (db.table('dim_word_senses').select('vocab_id, definition, sense_rank')
-                  .in_('vocab_id', part).eq('definition_language_id', gloss_language_id)
-                  .execute().data or []):
-            rank = s.get('sense_rank') or 99
-            if s.get('definition') and (s['vocab_id'] not in glosses or rank < glosses[s['vocab_id']][0]):
-                glosses[s['vocab_id']] = (rank, s['definition'])
+    for s in read_chunks(lambda part: (db.table('dim_word_senses').select('vocab_id, definition, sense_rank')
+                                       .in_('vocab_id', part).eq('definition_language_id', gloss_language_id)
+                                       .execute().data or []),
+                         [v['id'] for v in vocab], CHUNK):
+        rank = s.get('sense_rank') or 99
+        if s.get('definition') and (s['vocab_id'] not in glosses or rank < glosses[s['vocab_id']][0]):
+            glosses[s['vocab_id']] = (rank, s['definition'])
 
     curated = {(w['d'], w['k']): w for name in ('verbs', 'adjectives') for w in lexicon.get(name) or []}
     by_lemma: Dict[str, List[dict]] = {}
