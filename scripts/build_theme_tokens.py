@@ -139,6 +139,18 @@ def block(name, mode, p):
     a(f'color-scheme: {mode};')
     return L
 
+PAPER = {'default': '#FAF6EE', 'inkstone': '#F7F4EC'}
+
+
+def paper(name):
+    """The theme's light palette on a paper ground (cream for Dojo and Inkstone)."""
+    p = dict(T[name]['light'])
+    ground = PAPER.get(name) or mix(p['lq'], '#FFFFFF', 0.5)
+    p.update(card=ground, lq=mix(ground, '#000000', 0.97), lq3=mix(ground, '#000000', 0.95),
+             line='#E2D6C2' if name in PAPER else p['line'], cline='#E2D6C2' if name in PAPER else p['cline'])
+    return p
+
+
 def emit(sel, lines, indent='  '):
     return sel+' {\n'+''.join(indent+l+'\n' for l in lines)+'}\n'
 
@@ -162,6 +174,21 @@ for name in T:
                 out.append('@media (prefers-color-scheme: dark) {\n'+inner+'}\n\n')
                 out.append(emit(f":root[data-theme='{name}'][data-mode='dark']", L))
         out.append('\n')
+    # .ld-paper in dark mode: a light island (test selection keeps paper cards,
+    # ADR-081). The theme's light tokens on a paper ground, with a deeper shadow
+    # that reads on lacquer. In light mode the page is already light.
+    P=paper(name)
+    L=[l for l in block(name+'/paper','light',P) if not l.startswith('--card-shadow')]
+    L.insert(L.index(next(l for l in L if l.startswith('--brand:'))),
+             '--card-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), 0 16px 30px -12px rgb(0 0 0 / 80%);')
+    if name=='default':
+        sys_sel="  :root:not([data-theme], [data-mode='light']) .ld-paper"; forced=":root[data-mode='dark']:not([data-theme]) .ld-paper"
+    else:
+        sys_sel=f"  :root[data-theme='{name}']:not([data-mode='light']) .ld-paper"; forced=f":root[data-theme='{name}'][data-mode='dark'] .ld-paper"
+    inner=emit(sys_sel, L, '    ').replace('\n}', '\n  }')
+    out.append('@media (prefers-color-scheme: dark) {\n'+inner+'}\n\n')
+    out.append(emit(forced, L))
+    out.append('\n')
 
 
 def main():

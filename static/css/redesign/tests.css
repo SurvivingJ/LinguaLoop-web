@@ -1668,3 +1668,61 @@ body:not(.ld-task) .ld-taskbar .test-intro-btn {
     box-shadow: 0 0 0 9px var(--ring-wash), 0 0 0 3px var(--ring);
   }
 }
+
+/* ----- Test selection keeps paper cards in dark mode too (ADR-081):
+   .ld-paper is a light island (tokens in styles.css). A coloured spine
+   and glyph tile tell the test types apart. ----- */
+.tl-page .ld-paper {
+  --tl-type: var(--brand);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-color: var(--card-line);
+  box-shadow: var(--card-shadow);
+  color: var(--ink);
+}
+
+.tl-page .ld-paper[data-type='listening'] {
+  --tl-type: var(--t1);
+}
+
+.tl-page .ld-paper[data-type='reading'] {
+  --tl-type: var(--t4);
+}
+
+.tl-page .ld-paper[data-type='dictation'] {
+  --tl-type: var(--t2);
+}
+
+.tl-page .ld-paper.is-done {
+  --tl-type: var(--good);
+}
+
+.tl-page .ld-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--tl-type);
+}
+
+.tl-page .ld-paper:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    var(--card-shadow),
+    0 0 0 1px var(--tl-type);
+}
+
+.tl-page .ld-paper .ld-trow__glyph {
+  background: var(--tl-type);
+  color: var(--brand-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tl-page .ld-paper {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+}

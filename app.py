@@ -3,7 +3,7 @@ Flask Backend for LinguaDojo Language Learning Platform
 Clean, production-ready implementation with proper error handling
 """
 
-from flask import Flask, request, jsonify, make_response
+from flask import Flask, request, jsonify, make_response, url_for, has_request_context
 from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
 from datetime import datetime, timezone
@@ -22,6 +22,7 @@ from services.auth_service import AuthService
 from services.device_service import DeviceService
 from services.dimension_service import DimensionService
 from web.errors import register_error_handlers
+from web import page_tree
 from web.pages import register_pages
 from web.rate_limits import init_rate_limits
 from web.scheduler import init_scheduler
@@ -277,6 +278,9 @@ def _register_core_routes(app):
             'study_languages': language_registry.all_languages(),
             'native_language_choices': language_registry.native_language_choices(Config.DEFAULT_NATIVE_LANGUAGE),
         }
+        # Where the task header's Back goes (web/page_tree.py, ADR-081).
+        registry['ld_back'] = (page_tree.back_for(request.endpoint, request.view_args, url_for)
+                               if has_request_context() else None)
         if isinstance(langs, list) and langs and isinstance(types, list) and types:
             return {'lingua_metadata': {'languages': langs, 'test_types': types, 'status': 'success'}, **registry}
         return {'lingua_metadata': None, **registry}
