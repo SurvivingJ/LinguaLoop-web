@@ -58,6 +58,8 @@
         ? 'dark'
         : 'light';
   html.setAttribute('data-bs-theme', scheme);
+  // Paper and lacquer grain (ADR-081): on unless Me > Settings turned it off.
+  html.setAttribute('data-grain', stored('ld-grain') === 'off' ? 'off' : 'on');
 
   // ---- CJK web fonts: only the families for the study / UI language.
   // Sans covers UI text in a zh/ja interface; Serif is the redesign's face
