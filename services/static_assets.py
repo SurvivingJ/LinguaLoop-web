@@ -23,10 +23,20 @@ the session page.
   gunicorn master before it forks (web/preload.py), so workers share them,
   and lazily per file otherwise. Same URL and ?v= (the hash is of the source).
   ``STATIC_MINIFY=0`` serves the files as they are.
+* Static text files (our minified JS/CSS, vendor JS/CSS, JSON, SVG) are
+  compressed once per file and version and the bytes kept, instead of
+  Flask-Compress compressing them again on every response (2-3 ms per file,
+  about 50 ms for the 1.4 MB idiom JSON; efficiency review 2026-12-19). At
+  most ``STATIC_COMPRESSED_CACHE_MB`` (default 16) of compressed bytes are
+  kept; past that a file is compressed per response as before.
+* After the gunicorn master calls :func:`freeze`, the files are treated as
+  immutable for the life of the deploy: versions are not re-checked on disk and
+  each page's import map is built once.
 """
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import logging
 import mimetypes
@@ -35,7 +45,7 @@ import re
 import threading
 from typing import Dict, List, Optional, Set, Tuple
 
-from flask import Flask, request, url_for
+from flask import Flask, has_request_context, request, url_for
 
 logger = logging.getLogger(__name__)
 
@@ -47,8 +57,29 @@ _hashes: Dict[str, Tuple[int, int, str]] = {}
 I18N_LANGS = ('en', 'es', 'ja', 'zh')
 
 
+FROZEN_CONFIG = 'STATIC_ASSETS_FROZEN'
+
+
+def freeze(app: Flask) -> None:
+    """Treat static/ as immutable from now on (gunicorn master, before the fork).
+
+    A deploy never edits files in place, so versions need no stat per url_for
+    and import maps need no rebuild per render. Development servers and tests
+    do not call this and keep checking the disk.
+    """
+    app.config[FROZEN_CONFIG] = True
+
+
+def _frozen(app: Flask) -> bool:
+    return bool(app.config.get(FROZEN_CONFIG))
+
+
 def file_version(app: Flask, filename: str) -> Optional[str]:
     """Short content hash of a file under static/, or None if it is missing."""
+    if _frozen(app):
+        hit = _hashes.get(filename)
+        if hit:
+            return hit[2]
     root = app.static_folder or ''
     path = os.path.normpath(os.path.join(root, filename))
     if not path.startswith(os.path.normpath(root) + os.sep):
@@ -177,6 +208,130 @@ def warm_minified(app: Flask) -> int:
     return count
 
 
+COMPRESSIBLE_MIMETYPES = frozenset({
+    'text/css', 'text/javascript', 'application/javascript', 'application/json',
+    'image/svg+xml', 'text/plain',
+})
+COMPRESS_MIN_BYTES = 1024
+COMPRESS_MAX_FILE_BYTES = 4 * 1024 * 1024
+
+try:  # pragma: no cover - brotli is installed with flask-compress
+    import brotli as _brotli
+except ImportError:  # pragma: no cover
+    _brotli = None
+
+# filename -> (source version, etag of the served body, {encoding: bytes})
+_compressed: Dict[str, Tuple[str, str, Dict[str, bytes]]] = {}
+_compressed_bytes = 0
+_compressed_lock = threading.Lock()
+
+
+def _compressed_budget() -> int:
+    try:
+        return int(float(os.environ.get('STATIC_COMPRESSED_CACHE_MB', '16')) * 1024 * 1024)
+    except ValueError:
+        return 16 * 1024 * 1024
+
+
+def pick_encoding(accept_encoding: str) -> Optional[str]:
+    """'br' or 'gzip' as the client accepts them (q > 0), br first; None for neither."""
+    prefs: Dict[str, float] = {}
+    for part in (accept_encoding or '').split(','):
+        token, _, params = part.strip().partition(';')
+        token = token.strip().lower()
+        if not token:
+            continue
+        q = 1.0
+        for param in params.split(';'):
+            key, _, value = param.strip().partition('=')
+            if key.strip() == 'q':
+                try:
+                    q = float(value)
+                except ValueError:
+                    q = 0.0
+        prefs[token] = q
+    for encoding in ('br', 'gzip'):
+        if encoding == 'br' and _brotli is None:
+            continue
+        q = prefs.get(encoding, prefs.get('*', 0.0))
+        if q > 0:
+            return encoding
+    return None
+
+
+def _encode(body: bytes, encoding: str) -> bytes:
+    if encoding == 'br':
+        return _brotli.compress(body, quality=9)
+    return gzip.compress(body, compresslevel=9, mtime=0)
+
+
+def compressed(app: Flask, filename: str, body: Optional[bytes], encoding: str) -> Optional[Tuple[bytes, str]]:
+    """``(encoded bytes, etag of the uncompressed body)`` for a static text
+    file, compressed once per version; None to leave the file to the plain view.
+
+    ``body`` is the minified bytes when there are any, else the file is read.
+    """
+    global _compressed_bytes
+    version = file_version(app, filename)
+    if not version:
+        return None
+    hit = _compressed.get(filename)
+    if hit and hit[0] == version and encoding in hit[2]:
+        return hit[2][encoding], hit[1]
+    if body is None:
+        if (mimetypes.guess_type(filename)[0] or '') not in COMPRESSIBLE_MIMETYPES:
+            return None
+        path = os.path.join(app.static_folder or '', filename)
+        try:
+            size = os.path.getsize(path)
+            if not (COMPRESS_MIN_BYTES <= size <= COMPRESS_MAX_FILE_BYTES):
+                return None
+            with open(path, 'rb') as fh:
+                body = fh.read()
+        except OSError:
+            return None
+    elif len(body) < COMPRESS_MIN_BYTES:
+        return None
+    etag = hit[1] if (hit and hit[0] == version) else hashlib.sha1(body).hexdigest()[:16]
+    encoded = _encode(body, encoding)
+    with _compressed_lock:
+        entry = _compressed.get(filename)
+        if not entry or entry[0] != version:
+            if entry:
+                _compressed_bytes -= sum(len(b) for b in entry[2].values())
+            entry = (version, etag, {})
+            _compressed[filename] = entry
+        if encoding not in entry[2] and _compressed_bytes + len(encoded) <= _compressed_budget():
+            entry[2][encoding] = encoded
+            _compressed_bytes += len(encoded)
+    return encoded, etag
+
+
+def warm_compressed(app: Flask) -> int:
+    """Compress every minified file now, in both encodings (gunicorn master)."""
+    count = 0
+    for filename, (_version, body) in list(_minified.items()):
+        for encoding in ('br', 'gzip'):
+            if encoding == 'br' and _brotli is None:
+                continue
+            if compressed(app, filename, body, encoding) is not None:
+                count += 1
+    return count
+
+
+# filename -> etag of the minified body (computed once per version, not per request)
+_minified_etags: Dict[str, Tuple[str, str]] = {}
+
+
+def _cache_headers(app: Flask, resp, filename: str) -> None:
+    max_age = app.get_send_file_max_age(filename)
+    if max_age:
+        resp.cache_control.public = True
+        resp.cache_control.max_age = max_age
+    else:
+        resp.cache_control.no_cache = True
+
+
 def _install_minifying_static_view(app: Flask) -> None:
     original = app.view_functions.get('static')
     if original is None:
@@ -184,17 +339,27 @@ def _install_minifying_static_view(app: Flask) -> None:
 
     def static(filename):
         body = minified(app, filename)
-        if body is None:
+        encoding = pick_encoding(request.headers.get('Accept-Encoding', ''))
+        hit = compressed(app, filename, body, encoding) if encoding else None
+        if hit is None and body is None:
             return original(filename=filename)
         mimetype = mimetypes.guess_type(filename)[0] or 'application/octet-stream'
-        resp = app.response_class(body, mimetype=mimetype)
-        max_age = app.get_send_file_max_age(filename)
-        if max_age:
-            resp.cache_control.public = True
-            resp.cache_control.max_age = max_age
+        if hit is not None:
+            data, etag = hit
+            resp = app.response_class(data, mimetype=mimetype)
+            # Flask-Compress leaves a response that already has an encoding alone.
+            resp.headers['Content-Encoding'] = encoding
+            resp.vary.add('Accept-Encoding')
+            resp.set_etag(f'{etag}:{encoding}')
         else:
-            resp.cache_control.no_cache = True
-        resp.set_etag(hashlib.sha1(body).hexdigest()[:16])
+            resp = app.response_class(body, mimetype=mimetype)
+            version = file_version(app, filename) or ''
+            known = _minified_etags.get(filename)
+            if not known or known[0] != version:
+                known = (version, hashlib.sha1(body).hexdigest()[:16])
+                _minified_etags[filename] = known
+            resp.set_etag(known[1])
+        _cache_headers(app, resp, filename)
         return resp.make_conditional(request)
 
     app.view_functions['static'] = static
@@ -206,8 +371,24 @@ def module_assets(app: Flask, directory: str, entry: Optional[str] = None) -> Di
     Returns ``{'import_map': {'imports': {plain_url: versioned_url}},
     'preload': [versioned_url, ...], 'entry': versioned_url or None}``.
     ``preload`` is the entry module and everything it imports statically.
-    Needs a request or application context (``url_for``).
+    Needs a request or application context (``url_for``). Built once per
+    deploy after :func:`freeze` (27 template calls walked and re-read the
+    module folders on every render).
     """
+    if _frozen(app):
+        key = (directory, entry, request.script_root if has_request_context() else '')
+        hit = _module_assets_cache.get(key)
+        if hit is None:
+            hit = _build_module_assets(app, directory, entry)
+            _module_assets_cache[key] = hit
+        return hit
+    return _build_module_assets(app, directory, entry)
+
+
+_module_assets_cache: Dict[Tuple[str, Optional[str], str], Dict[str, object]] = {}
+
+
+def _build_module_assets(app: Flask, directory: str, entry: Optional[str]) -> Dict[str, object]:
     imports: Dict[str, str] = {}
     for filename in module_files(app, directory):
         versioned = url_for('static', filename=filename)
