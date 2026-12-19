@@ -19,17 +19,19 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 91 | 107 |
+| Not Started | 90 | 106 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 81 | 80 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 80 | 79 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 265 | 417 |
+| Done | 267 | 419 |
 | **Total distinct task ids** | **463** | **638** |
 
 *2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
 
 *2026-12-18 (Shadowing, proposed):* ten new ids in [[tasklist/shadowing.tasks]] ([[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]]): TASK-1329–1333 **Done in the repo** (+5 Done; not deployed, migration not applied); TASK-1334, 1335, 1337, 1338 Not Started (+4); TASK-1336 (real phones) `[?]` (+1).
+
+*2026-12-13 (review item 16):* TASK-1201 (the nine November migrations) and TASK-1211 (FSRS review day, group 10) confirmed live by their post-checks and marked Done: Not Started 87→86 (union 103→102), Awaiting 80→79 (79→78), Done 260→262 (412→414).
 
 *2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; the code is not deployed), TASK-1328 (apply the migration) was **applied and verified live 2026-12-05** (+1 Done); TASK-1327 (real phone / IME try-out) is `[?]` (+1).
 
@@ -1570,7 +1572,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | ID | Feature | Title | Status | Complexity | Depends On |
 |----|---------|-------|--------|------------|------------|
 | TASK-1200 | codebase-review-2026-11-22 | Smoke-test `record_exercise_attempt` on the live database before deploying | [ ] | S | — |
-| TASK-1201 | codebase-review-2026-11-22 | Apply the nine pending migrations in the order of `migrations/PENDING-2026-11-23.md` | [ ] | M | TASK-1200 |
+| TASK-1201 | codebase-review-2026-11-22 | Apply the nine pending migrations in the order of `migrations/PENDING-2026-11-23.md` (all confirmed live 2026-12-13) | [x] | M | TASK-1200 |
 | TASK-1202 | codebase-review-2026-11-22 | Decide the DT grader models (production defaults failed the gold set) | Done (repo) — defaults reverted to the ADR-044 pair 2026-11-23; owner checks host env and key limit | S | — |
 | TASK-1203 | codebase-review-2026-11-22 | Re-grade or mark the 21 live grades made by unvalidated models | [?] | S | TASK-1202 |
 | TASK-1204 | codebase-review-2026-11-22 | Add numeric pass thresholds to ADR-044 | [ ] | XS | — |
@@ -1580,7 +1582,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1208 | codebase-review-2026-11-22 | Decide ADR-063: ladder generation paths | [?] | XL | — |
 | TASK-1209 | codebase-review-2026-11-22 | Generation queue health and requeue policy | [ ] | M | — |
 | TASK-1210 | codebase-review-2026-11-22 | Token economy: rebuild or retire | Done (repo) — retired 2026-11-23, future implementation proposed | L | — |
-| TASK-1211 | codebase-review-2026-11-22 | FSRS review dating on one app-wide review day (midnight Sydney time); code done, `fsrs_review_day_aest.sql` awaiting live apply with the deploy | [?] Done (repo), awaiting live apply | M | — |
+| TASK-1211 | codebase-review-2026-11-22 | FSRS review dating on one app-wide review day (midnight Sydney time); `fsrs_review_day_aest.sql` confirmed live 2026-12-13 | [x] | M | — |
 | TASK-1212 | codebase-review-2026-11-22 | Make two submission functions return the generic error like the other three | [ ] | S | — |
 | TASK-1213 | codebase-review-2026-11-22 | Database leftovers: ambiguous overloads, documented-as-dropped functions, backups | [ ] | M | TASK-1201 |
 | TASK-1214 | codebase-review-2026-11-22 | Audit EXECUTE grants on public functions | [ ] | S | — |
