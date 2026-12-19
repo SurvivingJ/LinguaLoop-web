@@ -67,7 +67,8 @@
   padding: 6px 12px 6px 6px;
   border-radius: 18px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
 }
 
 .prestudy-page .ps-play {

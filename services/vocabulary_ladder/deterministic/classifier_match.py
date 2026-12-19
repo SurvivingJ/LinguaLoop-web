@@ -14,7 +14,10 @@ any other ladder exercise. The drill trains classifiers as a topic; this trains
 
 Nouns absent from the dictionary produce nothing and say so — the matrix's
 ``requires: classifier_dict`` token cannot be evaluated at planning time, so
-the skip has to happen here.
+the skip has to happen here. Two more cases skip rather than ship an item with
+two right answers: a container key (一杯咖啡 — 瓶/壶/盒 would be right too), and
+a noun whose only classifiers are collective/part measures (群, 串, 瓣, …).
+Distractors never include a classifier paired with the noun in any row.
 """
 
 from __future__ import annotations
@@ -40,8 +43,30 @@ def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
             _TYPE, f'{ctx.lemma!r} is not in the classifier dictionary'))
         return []
 
+    # A noun counted only by collective/part measures (一群羊, 一串葡萄) has
+    # no individual classifier to ask about.
+    if index.only_collective(answers):
+        skips.append(Skip(
+            _TYPE,
+            f'{ctx.lemma!r} only takes collective, part or vague classifiers '
+            f'({", ".join(w.form for w in answers)})',
+        ))
+        return []
+
+    key = answers[0]
+    # A container key (一杯咖啡) has rivals that are just as right (一瓶/一壶/
+    # 一盒咖啡), so the item would have more than one correct option.
+    if index.is_container_key(key):
+        skips.append(Skip(
+            _TYPE,
+            f'classifier {key.form!r} for {ctx.lemma!r} is a container '
+            f'({key.group_label}); other containers would also be correct',
+        ))
+        return []
+
     rng = random.Random(f'{_TYPE}:{ctx.sense_id}:{ctx.variant}')
-    distractors = index.distractors_for(answers, count=3, rng=rng)
+    distractors = index.distractors_for(
+        answers, count=3, rng=rng, lemma=ctx.lemma)
     if len(distractors) < 3:
         skips.append(Skip(
             _TYPE,
@@ -50,7 +75,6 @@ def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
         ))
         return []
 
-    key = answers[0]
     options = [key.form] + [d.form for d in distractors]
     rng.shuffle(options)
 

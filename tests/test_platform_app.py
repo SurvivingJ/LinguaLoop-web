@@ -64,6 +64,7 @@ EXPECTED_PAGE_URLS = {
     'pinyin_test_page': '/test/abc/pinyin',
     'pitch_accent_test_page': '/test/abc/pitch-accent',
     'dictation_test_page': '/test/abc/dictation',
+    'shadowing_test_page': '/test/abc/shadowing',
     'flashcards': '/flashcards',
     'word_list_page': '/word-list',
     'calibration_page': '/calibration',
@@ -82,6 +83,7 @@ EXPECTED_PAGE_URLS = {
     'dual_translation_page': '/dual-translation',
     'dual_translation_profile_page': '/dual-translation/profile',
     'knowledge_page': '/knowledge',
+    'root_garden_page': '/root-garden',
     'admin_vocab_preview': '/admin/vocab-preview',
     'logout': '/logout',
 }
