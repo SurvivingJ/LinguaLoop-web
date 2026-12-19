@@ -7582,3 +7582,6 @@ Code review 2026-12-11 item 7. `middleware/auth.py` verifies ES256/RS256 access 
 
 ## [2026-12-12] decision | word_assets.content to Storage (ADR-080, TASK-1217)
 Code review 2026-12-11 item 8. New `services/word_asset_content.py` (mode flag `WORD_ASSET_CONTENT_MODE`, default off), readers and the asset pipeline writer wired through it, `migrations/word_assets_content_storage.sql` + rollback, `scripts/backfill_word_asset_content.py` (dry run default, `--verify`, `--restore`), `migrations/drop_unused_indexes_2026_12.sql`. Nothing applied live. Pages created: 1 (ADR-080). Pages updated: 3 (index, tasklist, master).
+
+## [2026-12-12] update | search_path for the 61 unpinned public functions (proposed)
+Code review 2026-12-11 item 9. `migrations/security_function_search_path_2026_12.sql` pins `search_path = public, pg_temp` on 56 functions; none references another schema (checked live). Five one-expression SQL functions that Postgres inlines into hot RPCs (`bkt_effective_p_known` ×2, `ladder_get_family`, `calibration_zipf_band`, `calibration_band_midpoint`) are left commented out: a SET clause stops inlining (measured 0.26 → 4.1 µs per call). Not applied. Follows TASK-877. Pages updated: 0.
