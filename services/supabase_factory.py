@@ -74,6 +74,11 @@ class _PerThreadClient:
         """Forget the calling thread's client; the next access takes a new one."""
         self._local.__dict__.pop('lease', None)
 
+    def _forget_all(self) -> None:
+        """Forget every thread's client and the idle pool (after ``fork``)."""
+        object.__setattr__(self, '_local', threading.local())
+        object.__setattr__(self, '_idle', [])
+
     def __getattr__(self, name):
         return getattr(self._client(), name)
 
@@ -213,6 +218,20 @@ class SupabaseFactory:
         return cls._auth_client
 
     @classmethod
+    def forget_clients(cls) -> None:
+        """Drop every built client; the next call on each proxy builds a new one.
+
+        Runs in each forked child (gunicorn --preload): a client the master
+        used holds an open HTTP/2 connection, and two processes writing to
+        one socket corrupt each other's responses. The old clients are only
+        dereferenced, never closed, so no shutdown frames reach a socket that
+        another process still holds.
+        """
+        for proxy in (cls._anon_client, cls._service_client, cls._auth_client):
+            if isinstance(proxy, _PerThreadClient):
+                proxy._forget_all()
+
+    @classmethod
     def is_initialized(cls) -> bool:
         """Check if the factory has been initialized."""
         return cls._initialized
@@ -241,3 +260,6 @@ def get_supabase_admin() -> Optional[Client]:
 def get_supabase_auth() -> Optional[Client]:
     """Get the client reserved for login-flow calls (never for table/RPC access)."""
     return SupabaseFactory.get_auth_client()
+
+
+os.register_at_fork(after_in_child=SupabaseFactory.forget_clients)

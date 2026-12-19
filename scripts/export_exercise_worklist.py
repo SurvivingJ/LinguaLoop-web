@@ -153,9 +153,11 @@ def valid_core_assets(db, sense_ids: list[int]) -> dict[int, dict]:
     found: dict[int, dict] = {}
     for i in range(0, len(sense_ids), 200):
         chunk = sense_ids[i:i + 200]
-        rows = (db.table('word_assets').select('sense_id, content')
-                  .eq('asset_type', 'prompt1_core').eq('is_valid', True)
-                  .in_('sense_id', chunk).execute().data or [])
+        from services import word_asset_content
+        rows = word_asset_content.hydrate(
+            db.table('word_assets').select(word_asset_content.columns('sense_id, asset_type, content'))
+            .eq('asset_type', 'prompt1_core').eq('is_valid', True)
+            .in_('sense_id', chunk).execute().data or [])
         for r in rows:
             if isinstance(r.get('content'), dict):
                 found[r['sense_id']] = r['content']
