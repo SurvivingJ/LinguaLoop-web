@@ -106,6 +106,31 @@ describe('Ink and Lacquer token blocks', () => {
     }
   }
 
+  it('every theme has a light paper island for dark mode (test selection cards)', () => {
+    for (const theme of THEMES) {
+      const sel =
+        theme === 'default'
+          ? ":root[data-mode='dark']:not([data-theme]) .ld-paper {"
+          : `:root[data-theme='${theme}'][data-mode='dark'] .ld-paper {`;
+      const at = region.indexOf(sel);
+      expect(at, theme).toBeGreaterThan(-1);
+      const body = region.slice(at, region.indexOf('}', at));
+      const t = {};
+      body.replace(/(--[\w-]+):\s*([^;]+);/g, (_, k, v) => {
+        t[k] = v.trim();
+      });
+      for (const [fg, bg] of [
+        ['--ink', '--surface'],
+        ['--ink-3', '--surface'],
+        ['--brand', '--surface'],
+        ['--brand-ink', '--brand'],
+        ['--warn', '--surface'],
+      ]) {
+        expect(contrast(t[fg], t[bg]), `${theme} paper ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it('the system-dark blocks repeat the forced-dark values', () => {
     for (const theme of THEMES) {
       const forced = region.slice(region.indexOf(selectorFor(theme, 'dark') + ' {'));

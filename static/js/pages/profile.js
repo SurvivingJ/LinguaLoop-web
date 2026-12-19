@@ -43,6 +43,16 @@
       el.setAttribute('aria-label', tf(el.dataset.meTAria, el.dataset.meEnAria));
     });
     syncThemeRows();
+    syncLanguageRow();
+  }
+
+  // Language row (Settings card): the study language, e.g. "中文 · Chinese".
+  function syncLanguageRow() {
+    const el = document.getElementById('meLanguageCurrent');
+    const id = parseInt(localStorage.getItem('selectedLanguageId'), 10);
+    const lang = id && window.LinguaLanguages ? window.LinguaLanguages.find(id) : null;
+    if (!el || !lang) return;
+    el.textContent = (lang.flag ? lang.flag + ' ' : '') + lang.nativeName + ' · ' + lang.name;
   }
 
   // Colour theme row: name of the current theme. Every theme has light and

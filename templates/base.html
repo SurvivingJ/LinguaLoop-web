@@ -71,7 +71,7 @@
       else 'me' if _ep in ('profile', 'study_plan_page', 'word_list_page', 'calibration_page', 'language_selection', 'dual_translation_profile_page', 'knowledge_page')
       else '' -%}
 {%- set _shell = 'ld-task' if task_mode else ('ld-bare' if hide_navbar else 'ld-has-tabs') -%}
-<body class="{% block body_class %}bg-slate-50{% endblock %} ld-body {{ _shell }}"{% if ld_back %} data-ld-back="up" data-ld-back-ok="{{ ld_back.ok_paths|tojson|forceescape }}"{% endif %}>
+<body class="{% block body_class %}bg-slate-50{% endblock %} ld-body {{ _shell }}{% if _tab %} ld-tab-{{ _tab }}{% endif %}"{% if ld_back %} data-ld-back="up" data-ld-back-ok="{{ ld_back.ok_paths|tojson|forceescape }}"{% endif %}>
 
     <a href="#main-content" class="visually-hidden-focusable ld-skip">Skip to main content</a>
 
