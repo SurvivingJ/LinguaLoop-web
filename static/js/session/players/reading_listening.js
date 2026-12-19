@@ -936,10 +936,12 @@ export function mount(container, ctx) {
         ...(ctx.resultActions || {
           returnTo: 'session',
           beforeLeave: () =>
-            window.authFetch('/api/tests/daily-load/complete', {
-              method: 'POST',
-              body: JSON.stringify({ test_id: ctx.item.id, language_id: ctx.languageId }),
-            }),
+            res && res.daily_slot_completed
+              ? Promise.resolve()
+              : window.authFetch('/api/tests/daily-load/complete', {
+                  method: 'POST',
+                  body: JSON.stringify({ test_id: ctx.item.id, language_id: ctx.languageId }),
+                }),
         }),
       });
     }
@@ -951,7 +953,10 @@ export function mount(container, ctx) {
     submitBtn.replaceWith(nextBtn);
     nextBtn.disabled = false;
     if (typeof ctx.finishButton === 'function') {
-      ctx.finishButton(nextBtn, result, { testId: state.testId });
+      ctx.finishButton(nextBtn, result, {
+        testId: state.testId,
+        slotDone: !!(res && res.daily_slot_completed),
+      });
     } else {
       nextBtn.classList.remove('btn-success', 'ld-btn--ok');
       nextBtn.classList.add('btn-primary');

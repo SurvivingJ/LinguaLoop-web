@@ -51,6 +51,9 @@ every request.
 
 from __future__ import annotations
 
+import gzip
+import json
+import os
 import logging
 import random
 import re
@@ -73,12 +76,29 @@ POOL_TTL_S = 6 * 3600
 FAILED_POOL_TTL_S = 60
 POOL_LOAD_TIMEOUT_S = 5.0
 _PAGE = 1000                 # PostgREST's default row cap per request
-_SENSE_PAGES_PER_WAVE = 16   # gloss pages fetched at once (ja -> en is 14 pages)
-_VOCAB_PAGES_PER_WAVE = 8    # vocabulary pages fetched at once (ja is 7 pages)
+# Pages fetched at once. Each fetching thread keeps a database client (about
+# 2.8 MB) and may grow a malloc arena for the life of the process, so the
+# waves are kept small: 6 + 4 threads instead of 16 + 8 (efficiency review
+# 2026-12-19). ja -> en is 14 gloss pages and 7 vocabulary pages: 3 waves.
+_SENSE_PAGES_PER_WAVE = 6
+_VOCAB_PAGES_PER_WAVE = 4
 _IN_CHUNK = 200              # ids per ``in.(...)`` filter
 _MIN_SLICE = 40              # smallest distractor slice worth matching on
 _OVERSAMPLE = 12             # candidates drawn before the overlap filter
 _LEVEL_ORDER = ('standard', 'simple')
+
+# Snapshot files written by scripts/build_gloss_pool_files.py. When one is
+# present, a process's first load of that pair reads it instead of paging
+# dim_word_senses and dim_vocabulary (about 22 pages, seconds of database time
+# after every restart); the pool then refreshes from the database after
+# POOL_TTL_S as before. GLOSS_POOL_DIR overrides the folder.
+POOL_FILE_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    'data', 'lexicon',
+)
+# Row order in a snapshot: the gloss row, then its word.
+_FILE_FIELDS = ('id', 'vocab_id', 'sense_rank', 'definition_level', 'definition',
+                'lemma', 'frequency_rank', 'part_of_speech')
 
 _LANG_CODE = language_registry.id_to_code()
 _LANG_FAMILY = {lang.code: lang.script for lang in language_registry.all_languages()}
@@ -101,7 +121,8 @@ class GlossPool:
     # vocab_id -> Zipf frequency (dim_vocabulary.frequency_rank)
     frequency: dict[int, Optional[float]] = field(default_factory=dict)
     # vocab_id -> gloss row ids, so a key's own word never returns as a distractor
-    ids_of_vocab: dict[int, set[int]] = field(default_factory=dict)
+    # (a tuple: most words have one or two, and a set costs about 200 bytes)
+    ids_of_vocab: dict[int, tuple[int, ...]] = field(default_factory=dict)
     # vocab_id -> part of speech
     pos_of: dict[int, Optional[str]] = field(default_factory=dict)
     # distractor lexicons of rank-1 glosses: per (level, part of speech), per
@@ -163,11 +184,23 @@ def _pool_executor() -> ThreadPoolExecutor:
         return _executor
 
 
+def _after_fork_in_child() -> None:
+    # Loaded pools are kept (that is the point of loading them in the gunicorn
+    # master); the executor and any load still in flight belong to the parent.
+    global _executor
+    _executor = None
+    _loading.clear()
+
+
+os.register_at_fork(after_in_child=_after_fork_in_child)
+
+
 def reset_cache() -> None:
     """Drop every cached pool (tests; after a gloss backfill)."""
     with _lock:
         _pools.clear()
         _loading.clear()
+        _loaded_once.clear()
 
 
 def _gloss_page(db, language_id: int, gloss_language_id: int, start: int) -> list[dict]:
@@ -252,7 +285,9 @@ def _build_pool(language_id: int, gloss_language_id: int, rows: Iterable[dict]) 
         pos = vocab.get('part_of_speech')
         pool.frequency.setdefault(vid, freq)
         pool.pos_of.setdefault(vid, pos)
-        pool.ids_of_vocab.setdefault(vid, set()).add(gid)
+        ids = pool.ids_of_vocab.get(vid, ())
+        if gid not in ids:
+            pool.ids_of_vocab[vid] = ids + (gid,)
         if rank != 1:
             continue                      # distractors are words' main meanings
         entry = LexEntry(sense_id=gid, lemma=vocab.get('lemma') or '', definition=text,
@@ -270,19 +305,86 @@ def _build_pool(language_id: int, gloss_language_id: int, rows: Iterable[dict]) 
     return pool
 
 
+def pool_file_path(language_id: int, gloss_language_id: int) -> str:
+    folder = os.environ.get('GLOSS_POOL_DIR') or POOL_FILE_DIR
+    return os.path.join(folder, f'gloss_pool_{int(language_id)}_{int(gloss_language_id)}.json.gz')
+
+
+def rows_to_file_payload(rows: Iterable[dict]) -> list[list]:
+    """``_fetch_rows`` output as compact lists (``_FILE_FIELDS`` order)."""
+    out = []
+    for r in rows:
+        v = r.get('dim_vocabulary') or {}
+        out.append([r.get('id'), r.get('vocab_id'), r.get('sense_rank'), r.get('definition_level'),
+                    r.get('definition'), v.get('lemma'), v.get('frequency_rank'), v.get('part_of_speech')])
+    return out
+
+
+def write_pool_file(path: str, language_id: int, gloss_language_id: int, rows: Iterable[dict]) -> int:
+    payload = rows_to_file_payload(rows)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + '.tmp'
+    with gzip.open(tmp, 'wt', encoding='utf-8') as f:
+        json.dump({'language_id': int(language_id), 'gloss_language_id': int(gloss_language_id),
+                   'fields': list(_FILE_FIELDS), 'rows': payload},
+                  f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, path)
+    return len(payload)
+
+
+def _read_pool_file(language_id: int, gloss_language_id: int) -> Optional[list[dict]]:
+    """Rows in ``_fetch_rows``' shape from the snapshot file; None when absent or unreadable."""
+    path = pool_file_path(language_id, gloss_language_id)
+    if not os.path.exists(path):
+        return None
+    try:
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            raw = json.load(f)
+        if (raw.get('fields') != list(_FILE_FIELDS)
+                or raw.get('language_id') != language_id
+                or raw.get('gloss_language_id') != gloss_language_id):
+            logger.warning('gloss pool file %s does not match this code; using the database', path)
+            return None
+        rows = []
+        for gid, vid, rank, level, text, lemma, freq, pos in raw.get('rows') or ():
+            rows.append({'id': gid, 'vocab_id': vid, 'sense_rank': rank, 'definition_level': level,
+                         'definition': text,
+                         'dim_vocabulary': {'lemma': lemma, 'frequency_rank': freq,
+                                            'part_of_speech': pos}})
+        return rows or None
+    except Exception as exc:
+        logger.warning('gloss pool file %s unreadable, using the database: %s', path, exc)
+        return None
+
+
+# Pairs already loaded once in this process: only the first load may come from
+# the snapshot file, every refresh after the TTL reads the database.
+_loaded_once: set[tuple[int, int]] = set()
+
+
 def _load_pool(db, language_id: int, gloss_language_id: int) -> GlossPool:
     started = time.monotonic()
+    key = (language_id, gloss_language_id)
+    source = 'database'
     try:
-        pool = _build_pool(language_id, gloss_language_id,
-                           _fetch_rows(db, language_id, gloss_language_id))
+        rows = None
+        if key not in _loaded_once:
+            rows = _read_pool_file(language_id, gloss_language_id)
+            if rows is not None:
+                source = 'file'
+        if rows is None:
+            rows = _fetch_rows(db, language_id, gloss_language_id)
+        pool = _build_pool(language_id, gloss_language_id, rows)
+        del rows
+        _loaded_once.add(key)
     except Exception as exc:
         logger.error('definition gloss pool load failed (lang=%s gloss=%s): %s',
                      language_id, gloss_language_id, exc)
         pool = GlossPool(language_id=language_id, gloss_language_id=gloss_language_id, ok=False)
     else:
-        logger.info('definition gloss pool lang=%s gloss=%s: %d meanings in %.0f ms',
+        logger.info('definition gloss pool lang=%s gloss=%s: %d meanings in %.0f ms (%s)',
                     language_id, gloss_language_id, len(pool.glosses),
-                    (time.monotonic() - started) * 1000)
+                    (time.monotonic() - started) * 1000, source)
     with _lock:
         _pools[(language_id, gloss_language_id)] = pool
         _loading.pop((language_id, gloss_language_id), None)
@@ -326,6 +428,21 @@ def warm(db, language_id: Optional[int], nl_language_id: Optional[int]) -> None:
         _pool_future(db, int(language_id), int(nl_language_id))
     except Exception as exc:
         logger.warning('definition gloss pool warm-up failed: %s', exc)
+
+
+def cached_pool(language_id: int, gloss_language_id: int) -> Optional[GlossPool]:
+    """The pool already loaded in this process, or None. Never loads or waits.
+
+    For readers that have their own database fallback (gloss_lookup): the
+    pool may be up to POOL_TTL_S old.
+    """
+    try:
+        key = (int(language_id), int(gloss_language_id))
+    except (TypeError, ValueError):
+        return None
+    with _lock:
+        pool = _pools.get(key)
+    return pool if pool is not None and pool.ok else None
 
 
 def get_pool(db, language_id: int, gloss_language_id: int,
@@ -415,6 +532,30 @@ def _stored_options(content: dict) -> tuple[list, str]:
             str(content.get('correct_answer') or content.get('correct_definition') or ''))
 
 
+def pick_distractors(pool: GlossPool, vocab_id: int, key: str, key_level: Optional[str],
+                     rng: random.Random, count: int = DISTRACTORS) -> list[str]:
+    """Up to ``count`` wrong glosses for the meaning of ``vocab_id`` whose
+    right gloss is ``key``: same part of speech and level where the pool
+    allows, similar word frequency and gloss length first
+    (``Lexicon.definitions_near``), never another gloss of the same word.
+
+    Oversampled, then any candidate sharing a gloss term with the key is
+    dropped ("simply; merely" beside the key "just a little; merely" makes
+    two options right). Also used by the post-test word quiz.
+    """
+    lex = pool.lexicon_for(key_level, pool.pos_of.get(vocab_id))
+    if lex is None or not key:
+        return []
+    key_terms = gloss_terms(key)
+    return [d for d in lex.definitions_near(
+        frequency=pool.frequency.get(vocab_id),
+        key_definition=key,
+        exclude_sense_ids=pool.ids_of_vocab.get(vocab_id, set()),
+        count=_OVERSAMPLE,
+        rng=rng,
+    ) if not (gloss_terms(d) & key_terms)][:count]
+
+
 def rebuild(plan: Plan, sense_id: int, content: dict) -> Optional[dict]:
     """``content`` with options in the learner's language, or None when impossible."""
     pool = plan.pool
@@ -425,21 +566,8 @@ def rebuild(plan: Plan, sense_id: int, content: dict) -> Optional[dict]:
     key, key_level = pool.key_gloss(vocab_id, rank, level)
     if not key:
         return None
-    lex = pool.lexicon_for(key_level, pool.pos_of.get(vocab_id))
-    if lex is None:
-        return None
     rng = random.Random(f'{TYPE}:l1:{sense_id}:{plan.nl_language_id}')
-    # Oversampled, then any candidate sharing a gloss term with the key is
-    # dropped ("simply; merely" beside the key "just a little; merely" makes
-    # two options right).
-    key_terms = gloss_terms(key)
-    distractors = [d for d in lex.definitions_near(
-        frequency=pool.frequency.get(vocab_id),
-        key_definition=key,
-        exclude_sense_ids=pool.ids_of_vocab.get(vocab_id, set()),
-        count=_OVERSAMPLE,
-        rng=rng,
-    ) if not (gloss_terms(d) & key_terms)][:DISTRACTORS]
+    distractors = pick_distractors(pool, vocab_id, key, key_level, rng)
     if len(distractors) < DISTRACTORS:
         return None
     options = [key] + distractors

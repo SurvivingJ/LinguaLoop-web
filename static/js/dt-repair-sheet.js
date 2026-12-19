@@ -7,7 +7,7 @@
  * an editable field, an optional hint ladder, and a Check button that asks the server to re-check
  * the revision. The answer is only ever shown after the server hands it over (reveal).
  *
- * Exposed as a plain global (window.DTRepairSheet), like window.DTErrorCard, because the standalone
+ * Exposed as a plain global (window.DTRepairSheet) because the standalone
  * DT page is a classic script while the session players are ES modules.
  *
  *   DTRepairSheet.open({ mode: 'pass'|'daily', session, items, fetch, returnFocus, onDone,

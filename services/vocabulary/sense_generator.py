@@ -206,6 +206,8 @@ class SenseGenerator:
         # state accessed concurrently for the first time.
         self._sense_cache: dict[int, list[dict]] = {}
         self._lock = threading.Lock()
+        # store_vectors state: {'rpc': False} once set_sense_embeddings failed.
+        self._embed_write_state: dict = {}
 
         # Stats
         self.stats = {
@@ -553,8 +555,8 @@ class SenseGenerator:
         # sense generation must stay importable in environments (tests, offline
         # CLI runs) that never embed anything.
         try:
-            from scripts.backfill_sense_embeddings import (
-                build_text, is_embedded_row, sense_vector)
+            from services.vocabulary.sense_embeddings import (
+                build_text, is_embedded_row, sense_vector, store_vectors)
             from services.topic_generation.agents.embedder import EmbeddingService
         except Exception as exc:
             logger.debug("embed-on-create unavailable: %s", exc)
@@ -578,18 +580,23 @@ class SenseGenerator:
             self._bump('embeddings_failed', len(rows))
             return
 
+        pairs = []
         for (sense_id, _), vector in zip(rows, vectors):
             if not vector:
                 self._bump('embeddings_failed')
                 continue
-            try:
-                self._db.table('dim_word_senses').update(
-                    {'embedding': sense_vector(vector)}).eq('id', sense_id).execute()
-                self._bump('embeddings_written')
-            except Exception as exc:
-                logger.warning("  %s: could not store embedding for sense %s: %s",
-                               lemma, sense_id, exc)
-                self._bump('embeddings_failed')
+            pairs.append((sense_id, sense_vector(vector)))
+        if not pairs:
+            return
+        # One set_sense_embeddings call for the word's senses; if the RPC is
+        # missing or errors, store_vectors writes row by row and the rest of
+        # this generator's run stays on that path (same as the backfill).
+        state = self.__dict__.setdefault('_embed_write_state', {})
+        stored, failed = store_vectors(self._db, pairs, state)
+        if failed:
+            logger.warning("  %s: could not store %d of %d embeddings", lemma, failed, len(pairs))
+        self._bump('embeddings_written', stored)
+        self._bump('embeddings_failed', failed)
 
     def _lookup_standard_id(self, vocab_id: int, sense_rank: int) -> int | None:
         resp = self._db.table('dim_word_senses') \

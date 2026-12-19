@@ -52,55 +52,10 @@ logger = logging.getLogger('backfill_embeddings')
 _PAGE = 1000
 _USD_PER_MILLION_TOKENS = 0.02          # text-embedding-3-small
 
-
-def build_text(lemma: str | None, definition: str | None) -> str:
-    """The string that gets embedded.
-
-    Defined once so the batch backfill and the embed-on-create hook can never
-    disagree — a corpus half-embedded one way and half the other would produce
-    silently wrong neighbours with nothing to indicate it.
-    """
-    lemma = (lemma or '').strip()
-    definition = (definition or '').strip()
-    if lemma and definition:
-        return f'{lemma}: {definition}'
-    return lemma or definition
-
-
-#: dim_word_senses.embedding is halfvec(512) since 2026-10-28
-#: (migrations/sense_vectors_native_standard_512.sql). text-embedding-3-small
-#: is Matryoshka-trained: truncating to the first N dims and re-normalising is
-#: exactly what the API's ``dimensions=N`` returns, so this keeps new vectors
-#: identical in kind to the migrated ones. Topic/passage embeddings are NOT
-#: sense embeddings and stay 1536-d — do not change EmbeddingService globally.
-SENSE_EMBEDDING_DIMS = 512
-
-
-def is_embedded_row(row: dict) -> bool:
-    """True for the one row of a sense that stores its vector.
-
-    The native standard row: definition_level 'standard' and the definition
-    written in the word's own language. The database enforces the same rule
-    (CHECK dim_word_senses_embedding_native_standard_chk).
-    """
-    return (row.get('definition_level') == 'standard'
-            and row.get('definition_language_id') is not None
-            and row.get('definition_language_id') == row.get('word_language_id'))
-
-
-def sense_vector(vector: list[float] | None) -> list[float] | None:
-    """Truncate a 1536-d embedding to SENSE_EMBEDDING_DIMS and L2-normalise it.
-
-    Every writer of dim_word_senses.embedding must pass its vector through this;
-    the column rejects any other length.
-    """
-    if not vector:
-        return vector
-    head = list(vector[:SENSE_EMBEDDING_DIMS])
-    if len(head) != SENSE_EMBEDDING_DIMS:
-        raise ValueError(f'expected >= {SENSE_EMBEDDING_DIMS} dims, got {len(vector)}')
-    norm = sum(x * x for x in head) ** 0.5
-    return [x / norm for x in head] if norm else head
+# Shared with the embed-on-create hook; re-exported here for existing callers.
+from services.vocabulary.sense_embeddings import (  # noqa: E402,F401
+    SENSE_EMBEDDING_DIMS, build_text, is_embedded_row, sense_vector, store_vectors,
+)
 
 
 def fetch_pending(db, language_id: int, force: bool) -> list[dict]:
@@ -132,8 +87,9 @@ def fetch_pending(db, language_id: int, force: bool) -> list[dict]:
 
 
 def embed_and_store(db, embedder, rows: list[dict], batch_size: int) -> dict:
-    """Embed in batches and write each vector back."""
+    """Embed in batches and write the vectors back in chunks."""
     stats = {'embedded': 0, 'failed': 0, 'api_calls': 0, 'tokens_est': 0}
+    write_state: dict = {}
     for start in range(0, len(rows), batch_size):
         window = rows[start:start + batch_size]
         try:
@@ -149,18 +105,15 @@ def embed_and_store(db, embedder, rows: list[dict], batch_size: int) -> dict:
         # an order-of-magnitude surprise.
         stats['tokens_est'] += sum(len(r['text']) for r in window) // 4
 
+        pairs = []
         for row, vector in zip(window, vectors):
             if not vector:
                 stats['failed'] += 1
                 continue
-            try:
-                db.table('dim_word_senses').update(
-                    {'embedding': sense_vector(vector)}).eq('id', row['id']).execute()
-                stats['embedded'] += 1
-            except Exception as exc:
-                logger.error('failed to store embedding for sense %s: %s',
-                             row['id'], exc)
-                stats['failed'] += 1
+            pairs.append((row['id'], sense_vector(vector)))
+        stored, failed = store_vectors(db, pairs, write_state)
+        stats['embedded'] += stored
+        stats['failed'] += failed
 
         logger.info('  %d/%d embedded', stats['embedded'], len(rows))
     return stats

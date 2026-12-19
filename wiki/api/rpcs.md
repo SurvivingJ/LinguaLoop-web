@@ -34,7 +34,7 @@ LinguaDojo's API is a Flask REST API of 89 endpoints under `/api/`, grouped into
 | Daily session and practice | Get today's ordered session, practice items, extra rounds and a speed round; submit each answer; pass the gate and stress-test batteries. |
 | Study plan | Read and change daily minutes, modules and new-word settings. |
 | Flashcards and drills | Review due cards; do the measure-word and counter drills. |
-| Dual translation | Get a passage, submit a translation, repair mistakes with hints, review error cards and see the error profile. |
+| Dual translation | Get a passage, submit a translation, repair mistakes with hints and see the error profile. |
 | Vocabulary check, placement and report | Measure vocabulary on a frequency scale, take the adaptive placement, read "My vocabulary". |
 | Word lists | Upload words and watch their status. |
 | Account | Preferences, native language, reports to the team. |

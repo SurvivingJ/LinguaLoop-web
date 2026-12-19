@@ -161,7 +161,5 @@ def test_ordering_failure_is_non_fatal_in_get_session(monkeypatch):
     s._apply_script_variant = lambda *a, **k: None
     s._prepare_jumbled_items = lambda *a, **k: None
     s._order_items = MagicMock(side_effect=RuntimeError('boom'))
-    monkeypatch.setattr('services.dual_translation.cards.select_error_exercises_for_practice',
-                        lambda *a, **k: [])
     payload = s.get_session('u', 1, mode='acquisition', tail=True)
     assert payload['tail'] is True and len(payload['items']) == 2

@@ -17,6 +17,7 @@ import uuid
 from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
+from services.dual_translation import atomic_save
 from services.dual_translation.repair import (
     budget, classify, drill, hints, planner, recheck, scheduling, sentences, settings, store,
 )
@@ -558,11 +559,6 @@ def start_session(db, *, user_id: str, submission: dict, passage: dict, reproduc
     if status in (planner.STATUS_CLEAN, planner.STATUS_BYPASSED):
         session_row["finished_at"] = _iso(now)
         session_row["total_ms"] = 0
-    session = store.insert_session(db, session_row)
-    if not isinstance(session, dict) or not isinstance(session.get("id"), int):
-        raise RuntimeError("dt_repair_session insert returned an unusable row")
-    if session.get("submission_id") != submission["id"] or store.get_items(db, session["id"]):
-        return session  # an existing session (race / re-submit): keep it as is
     local_today = _local_today(db, user_id, passage["l2_language_id"]) if status == planner.STATUS_BYPASSED else None
     rows = []
     for p in planned:
@@ -571,7 +567,7 @@ def start_session(db, *, user_id: str, submission: dict, passage: dict, reproduc
         span = p["span"]
         active = {k: v for k, v in p["active"].items() if k != "model_note"}
         row = {
-            "session_id": session["id"], "user_id": user_id, "submission_id": submission["id"],
+            "user_id": user_id, "submission_id": submission["id"],
             "error_id": err["id"], "l2_language_id": passage["l2_language_id"],
             "sentence_index": p["sentence_index"], "step_order": p["step_order"],
             "step_kind": p["step_kind"], "ladder": p["ladder"],
@@ -588,8 +584,11 @@ def start_session(db, *, user_id: str, submission: dict, passage: dict, reproduc
                        hint_level=4, closed_at=_iso(now), n_checks=0, time_ms=0,
                        **scheduling.first_queue_state(local_today, now))
         rows.append(row)
-    store.insert_items(db, rows)
-    return session
+
+    # ADR-061: the session and its items in ONE transaction under a per-submission lock
+    # (migrations/dt_transactional_save.sql). An existing session is returned as it is and gets
+    # items only while it has none.
+    return atomic_save.save_repair_session(db, session_row, rows)
 
 
 def summary(items: list) -> dict:

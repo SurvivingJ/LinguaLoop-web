@@ -3,11 +3,10 @@ title: Dual Translation — Technical Specification (Feature 1: Grading)
 type: feature-tech
 status: in-progress
 prose_page: ./dual-translation.md
-last_updated: 2026-12-02
+last_updated: 2026-12-18
 open_questions:
-  - "OPEN: a losing duplicate submit still overwrites dt_submission.reproduction (and idempotency_key) before its grade insert fails; proposed fix [[decisions/ADR-061-one-transactional-write-per-dt-submission]]. Owner decision."
   - "OPEN (owner): production grades with two free models that failed the gold-set check ([[evaluations/dt-free-grader-goldset-2026-11-23]]). Revert the defaults to the validated pair? See the status note in [[decisions/ADR-044-dt-single-call-generative-grader]]."
-  - "OPEN: proposed [[decisions/ADR-061-one-transactional-write-per-dt-submission]] and [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] need the owner's decision."
+  - "PARKED (owner, 2026-12-18: 'leave parked for now'): [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 2, choosing the /next window in SQL (the RPC still returns every candidate test's sentences, about 176 KB for zh)."
 dependencies:
   - "table: tests (transcript) — L2 source for passages (mystery scenes were never sourced; the mystery feature was removed from the codebase 2026-11-23)"
   - "table: dim_languages (1=ZH, 2=EN, 3=JA), users, user_languages"
@@ -323,7 +322,7 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
 - **Returns:** `{type:'passage', source:'sentence_refs', passage_id, submission_id, l1_text,
   n_sentences, age_tier, rubric_descriptors, correction_style, primed_token, from_untaken_test,
   resumed, repeat_of:{graded_at, band}|null}` (`source:'passage'`, the retired whole-passage pool,
-  is no longer produced; the session player shows "Skip this passage" only when `source` is set). Or `{type:'error_card', ...}` (below).
+  is no longer produced; the session player shows "Skip this passage" only when `source` is set). `/next` always serves a passage: the `{type:'error_card'}` branch was retired 2026-12-18 (below).
 - **404 codes:** `ALL_DONE` — nothing new left and the learner has had a passage graded in this
   language; both clients then show the all-done screen with **"Translate an earlier passage again"**
   (calls `?reserve=1`; the session player does not offer it again after a re-serve that finds
@@ -337,18 +336,14 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
   call count. Whether to resume the newest never-started passage first is an owner decision.
 - **Retired windows (TASK-991):** `/next` never opens a non-active window passage, and
   `open_range_passage` (behind `POST /api/tests/<id>/prestudy/produce`) answers **409 `PASSAGE_RETIRED`** before creating a submission.
-- **Error cards:** due cards are interleaved only when the study language is known (TASK-991), and
-  filtered to it (`_card_ids_for_language`). `/next` can therefore **write on a GET**: when it serves the
-  error-card branch it first materialises newly queued profile entries
-  (`dt_cards.generate_cards_for_queued_entries`). Before 2026-11-23 this cost about 8 round trips per queued
-  entry (one Japanese call that built three cards took 8.5 s on 2026-11-17; TASK-1003). It is now batched (`cards.py`): all reads for all entries first (submissions and passages in the
-  entries' languages, latest errors per (subtype, language), window sentences, references, taxonomy stamp), then one
-  multi-row insert of the cards and one update flipping the entries to `drilling`: a constant 9 round trips whatever the number of queued entries (asserted by
-  `tests/test_dual_translation_cards.py`: 9 for 1, 3 and 8 entries; 2 when nothing is uncarded; the taxonomy-stamp read adds one when `DT_TAXONOMY_COLUMNS` is on and the stamp is not cached). All reads happen before any write. An entry is set to
-  `drilling` only after its cards are written (if a batch write fails, each entry is retried on its own). The error
-  a card is built from is now the latest one **in the entry's own language**; before, a Chinese entry could be carded
-  from a Japanese error (live `dt_card` ids 11 and 12 are two such cards; a one-off data-fix migration written
-  2026-11-23 is pending and not applied). An entry with no error in its language stays `queued`.
+- **Error cards (retired 2026-12-18, [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1):**
+  `/next` no longer interleaves due `dt_card` rows into the passage stream, no longer writes on a GET (card
+  generation from queued profile entries is gone), and `POST /cards/<id>/review` and `cards.py` /
+  `metrics.py` were deleted. The `dt_card` / `dt_card_review` tables and their 4 cards are left in place, unused
+  (dropping them needs the owner's go-ahead: TASK-1358). The learner's mistakes are worked through the guided
+  repair sheet instead ([[features/dt-guided-self-repair.tech]]). Before the retirement a `/next` that built
+  cards cost 8-9 round trips more (TASK-1003) and could card a Chinese entry from a Japanese error (live
+  `dt_card` ids 11 and 12).
 - **Reads (TASK-990):** one RPC, `dt_next_inputs(p_user_id, p_l2, p_l1)` (see [[api/rpcs.tech]]),
   returns attempts, served/graded history, eligible tests with ELO, and windows' sentence
   references (the `legacy` array of whole passages was removed 2026-11-17; the revised
@@ -360,8 +355,7 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
   595 ms en); it was 77.6 KB zh / 41.2 KB ja on 2026-11-17, before more references were reviewed.
 - **Round trips (read from the code at the merged HEAD, 2026-11-23):** on the RPC path `/next` makes 1 to 5 database calls, typically 2 to 3
   after the RPC itself: the RPC (1), 0-2 for a window-text read miss, 0-1 to create the window's `dt_passage`,
-  0-1 to open or create the `dt_submission` (0 on resume). It makes **no LLM call**. The error-card branch (1
-  `/next` in 4, `DT_ERROR_CARD_INTERLEAVE_EVERY`) adds the card queries above. The per-table fallback path
+  0-1 to open or create the `dt_submission` (0 on resume). It makes **no LLM call**. The per-table fallback path
   (`_TableInputs`) costs roughly 15 to 30 round trips and duplicates the RPC path's logic by hand; see the proposed
   [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]].
 - **Latency (HTTP from gunicorn next to a remote DB, test account, 2026-11-17):** zh 2.65 / 1.20 /
@@ -570,7 +564,7 @@ the configured flow ("taxonomy mismatch").
 | `DT_SINGLE_CALL_FREE_TRANSLATION` | `False` | Appends Track E's "free translations are expected" paragraph (prompt variant `v2_mit`). Not re-measured with prompt v2. |
 | `DT_SINGLE_CALL_EXPLAINER` | `False` | Also runs the v2 Explainer (one more call); its Application layer then replaces the grading model's explanation. |
 | `DT_SINGLE_CALL_LOG_LLM_CALLS` | `True` | Logs each call to `llm_calls` (pipeline `dual_translation`, task `dt_single_call_grade`). |
-| `DT_TAXONOMY_COLUMNS` | `True` (was `False` until 2026-11-14) | Read/write `dt_error_instance.taxonomy_version` / `.explanation_variant` and the `dt_error_profile_entry` / `dt_card` `taxonomy_version` stamps. On only because `migrations/dt_taxonomy_v6_columns.sql` (column part) is applied in production; set `false` for a database without those columns, or PostgREST rejects every graded submission. |
+| `DT_TAXONOMY_COLUMNS` | `True` (was `False` until 2026-11-14) | Read/write `dt_error_instance.taxonomy_version` / `.explanation_variant` and the `dt_error_profile_entry` `taxonomy_version` stamp (the `dt_card` stamp went with the card builder). On only because `migrations/dt_taxonomy_v6_columns.sql` (column part) is applied in production; set `false` for a database without those columns, or PostgREST rejects every graded submission. |
 | `DT_GRADING_ASSET_COLUMNS` | `True` | Read/write what `migrations/dt_grading_assets.sql` adds. Safe if the migration is missing (see Persistence). |
 
 The daily token budget (`DT_DAILY_TOKEN_BUDGET`) does not degrade this flow; its tokens still count.
@@ -701,21 +695,29 @@ The only edits it makes to this route file are the submit hook (`repair.hooks.af
    Results are unpacked in the old serial order so a failure surfaces where it did. Counted in the code:
    the sequential database round trips before the grading call are now 5 (submission, cached grade, then the slowest
    of the three parallel reads, the token-budget read with 3 queries; `_repeat_of` takes 1-2, `_get_passage` 1), down from 8.
-5. Grade (`grade_submission` under `provider_errors.capture()`), sanitise, then `_persist_grade`: update the
-   submission's reproduction, insert the `dt_error_instance` rows, insert `dt_grade` **last** (UNIQUE `submission_id`),
-   so a failed error insert leaves no grade behind (ADR-019).
-6. **Loser of a race.** If the `dt_grade` insert fails, `_discard_error_rows` deletes only the error rows this call
-   inserted (by id, never by submission), when the failure is a unique violation or no grade exists; if a grade exists
-   after any other failure its rows are kept. `submit()` then reads `_cached_grade`: a stored grade is returned as a
-   cached one (warning logged); with no stored grade the original error is re-raised (500; a retry re-grades).
+5. Grade (`grade_submission` under `provider_errors.capture()`), sanitise, then `_persist_grade`: one call to
+   `dt_save_graded_submission` (ADR-061, `migrations/dt_transactional_save.sql`): one transaction under a
+   per-submission advisory lock writes the reproduction, the error rows and `dt_grade` together or not at all (a failed
+   error insert leaves no grade, ADR-019); it returns `{"saved": false}` and writes nothing when a grade already
+   exists. There is no other write path; a missing function is a 500 that names the migration.
+6. **Loser of a race.** `saved: false` makes `submit()` read `_cached_grade` and serve it as a cached re-submit (this
+   request's grading-call assets are not stored). If the save raises (a failed transaction left nothing; a lost answer
+   after a commit may have left the grade), `submit()` reads `_cached_grade`: a stored grade is returned as a cached
+   one (warning logged); with no stored grade the error is re-raised (500; a retry re-grades).
 7. Then `_persist_grading_assets`, the repair hook `after_grade`, target-word evidence and study time.
 
-**Known limit.** `Procfile` starts `gunicorn wsgi:app --workers 2 --worker-class gthread --threads 8`. The lock is per
-process, so a double submit that lands on the other worker passes `_cached_grade` in both and **grades twice** (two grader
-calls are paid); the loser is cleaned up by step 6. The error rows, the grade, the repair session and its items remain
-separate statements with no transaction. A **losing duplicate submit still overwrites `dt_submission.reproduction`
-(and `idempotency_key`)** in `_persist_grade` before its grade insert fails (pre-existing behaviour): the stored grade then belongs to
-the winner's text while the row holds the loser's. Proposed fix:
+**Repair session (ADR-061).** `repair.service.start_session` calls `dt_save_repair_session(session, items)`: the session
+and its items in one transaction under a per-submission lock; an existing session is returned as it is and gets items only
+while it has none (`hooks._recreate_items` still heals sessions stored before ADR-061 without items, through the same
+function).
+
+**Known limit (cost only).** `Procfile` starts `gunicorn wsgi:app --workers 2 --worker-class gthread --threads 8`. The
+in-process `_SubmissionLock` makes a second submit in the same process wait and find the stored grade, but a double
+submit that lands on the other worker passes `_cached_grade` in both and **grades twice** (two grader calls are paid);
+the database lock is taken after grading, so the loser is answered from the stored grade and writes nothing (step 6).
+Taking the lock before grading is TASK-1355. Before ADR-061 the error rows, the grade, the repair session and its items
+were separate statements with no transaction and a losing duplicate overwrote `dt_submission.reproduction`; that is
+fixed once `migrations/dt_transactional_save.sql` is applied (TASK-1353):
 [[decisions/ADR-061-one-transactional-write-per-dt-submission]].
 
 ### Retired code in `passage_builder.py` (commit 39a56023)
@@ -751,5 +753,5 @@ prompt, the dedupe helpers) and the module's own copy of the sentence segmenter 
 - [[features/test-prestudy]] — Produce shares the sentence-window rules
 - [[features/model-arena.tech]] — OpenRouter pricing/runner pattern reused for the router
 - [[evaluations/dt-free-grader-goldset-2026-11-23]] — gold-set check of the two free models production uses
-- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — proposed: one atomic write per graded submission
-- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: one remediation system, window chosen in SQL
+- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — accepted and built: one atomic write per graded submission
+- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — part 1 accepted and built (error cards retired 2026-12-18); part 2 (window chosen in SQL) parked

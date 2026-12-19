@@ -137,8 +137,10 @@ def corrections_for(db, sense_ids: list[int], say) -> dict[int, list[dict]]:
         else:
             out.update(got)
     for sid in failed:
-        rows = db.table('word_assets').select('content').eq('sense_id', sid) \
-            .in_('asset_type', pw.TRANSFORM_ASSETS).execute().data or []
+        from services import word_asset_content
+        rows = word_asset_content.hydrate(
+            db.table('word_assets').select(word_asset_content.columns('sense_id, asset_type, content'))
+            .eq('sense_id', sid).in_('asset_type', pw.TRANSFORM_ASSETS).execute().data or [])
         out[sid] = [r['content']['level_7'] for r in rows
                     if isinstance((r.get('content') or {}).get('level_7'), dict)]
     if failed:

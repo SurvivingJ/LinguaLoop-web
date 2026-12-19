@@ -177,6 +177,9 @@ class Config:
     # SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. These tuning settings are read
     # only through services.exercise_content.store internals, at call time.
     EXERCISE_CONTENT_BUCKET = (os.environ.get('EXERCISE_CONTENT_BUCKET') or '').strip() or 'exercise-content'
+    # word_assets.content in Storage (ADR-083): off (default, pre-migration) | read | write.
+    WORD_ASSET_CONTENT_MODE = (os.environ.get('WORD_ASSET_CONTENT_MODE') or 'off').strip().lower()
+    WORD_ASSET_CONTENT_BUCKET = (os.environ.get('WORD_ASSET_CONTENT_BUCKET') or '').strip() or 'word-asset-content'
     # Process-wide LRU of raw file bytes, per process (2 gunicorn workers -> 2x).
     EXERCISE_CONTENT_CACHE_MB = _env_int('EXERCISE_CONTENT_CACHE_MB', 32)
     # Size of the store's own fetch pool (never services.concurrency's pool).
@@ -262,8 +265,7 @@ class Config:
     # whitelists both columns and _cached_grade reads them back; TASK-851 adds
     # the remediation writers — scripts/dt_nightly_synthesis.py stamps
     # dt_error_profile_entry.taxonomy_version and warns once per run on subtypes
-    # outside the active pair lists, cards.generate_cards_for_queued_entries
-    # stamps dt_card.taxonomy_version. Export DT_TAXONOMY_COLUMNS=false ONLY for a
+    # outside the active pair lists. Export DT_TAXONOMY_COLUMNS=false ONLY for a
     # database that does not have those columns (a fresh restore from before the
     # migration): PostgREST rejects an insert/select naming a missing column,
     # which would fail every graded submission.
@@ -310,6 +312,8 @@ class Config:
     # Items per session request whose explanations are generated ahead, in the
     # background, so they are ready by the time the learner answers.
     EXERCISE_EXPLANATION_WARM_PER_REQUEST = _env_int('EXERCISE_EXPLANATION_WARM_PER_REQUEST', 8)
+    # Per-process cache of knowledge_report_summary per (user, language), seconds; 0 = off.
+    KNOWLEDGE_SUMMARY_CACHE_SECONDS = _env_int('KNOWLEDGE_SUMMARY_CACHE_SECONDS', 180)
     # Track E's "free translations are expected" prompt paragraph. Default OFF:
     # with prompt v1 it removed false flags on rephrased sentences but lowered
     # recall on near-verbatim answers (gpt-6-luna .88 -> .80). Not re-measured
@@ -352,6 +356,12 @@ class Config:
     # and not for the knowledge report's word-by-word view before its Pro launch
     # gate (TASK-1059). The report's stub seam ignores it (it can never deny).
     ENTITLEMENTS_ENFORCED = _env_bool('ENTITLEMENTS_ENFORCED', False)
+
+    # Word-list upload (ADR-082). Off (default): submitted words go to the
+    # word_upload_queue table and the operator builds their assets offline
+    # (scripts/word_upload_queue.py). On: the old path, which resolves each word
+    # and runs the ladder LLM pipeline in a web-process worker thread.
+    WORD_LIST_INLINE_GENERATION = _env_bool('WORD_LIST_INLINE_GENERATION', False)
 
     # ==========================================================================
     # ELO & GAME CONSTANTS

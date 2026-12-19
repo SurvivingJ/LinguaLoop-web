@@ -171,6 +171,37 @@ def _dt_single_call_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _dt_save_over_tables(monkeypatch):
+    """The graded-submission save (ADR-061) is a database function. The older tests use fake
+    databases that have tables only, so for them it is replaced by a double that does the same
+    writes through the table API (``tests/_dt_save_fakes.py``). A test of the real client
+    (``tests/test_dt_atomic_save.py``) overrides this fixture."""
+    from services.dual_translation import atomic_save
+    from tests._dt_save_fakes import save_graded_submission_over_tables
+    monkeypatch.setattr(atomic_save, 'save_graded_submission', save_graded_submission_over_tables)
+
+
+@pytest.fixture(autouse=True)
+def _knowledge_summary_cache():
+    """No knowledge_report_summary result leaks from one test into another."""
+    from services.vocabulary import knowledge_report
+    knowledge_report.reset_summary_cache()
+    yield
+    knowledge_report.reset_summary_cache()
+
+
+@pytest.fixture(autouse=True)
+def _no_jwks_fetch(monkeypatch):
+    """ES256 tokens are not verified against a fetched JWKS unless a test asks
+    (tests/test_auth_jwks.py installs a local key set)."""
+    from middleware import auth
+    monkeypatch.setenv('AUTH_LOCAL_JWKS', 'false')
+    auth.reset_jwks_client()
+    yield
+    auth.reset_jwks_client()
+
+
+@pytest.fixture(autouse=True)
 def _exercise_content_store():
     """A fresh ADR-049 exercise-content store per test, backed by an empty InMemoryBackend.
 
@@ -319,3 +350,39 @@ def auth_headers():
     any token triggers the mock Supabase auth path which always succeeds.
     """
     return {'Authorization': 'Bearer fake-jwt-token-for-testing'}
+
+
+@pytest.fixture(autouse=True)
+def _forget_empty_intakes():
+    """The process-wide memo of empty new-word intakes must not leak between tests."""
+    from services.practice import new_word_admission
+    new_word_admission._empty_intakes.clear()
+    yield
+    new_word_admission._empty_intakes.clear()
+
+
+@pytest.fixture(autouse=True)
+def _clear_user_settings_cache():
+    """Per-process cached timezones and native languages must not leak between tests."""
+    from services import user_settings_cache
+    user_settings_cache.clear()
+    yield
+    user_settings_cache.clear()
+
+
+@pytest.fixture(autouse=True)
+def _clear_prompt_template_cache():
+    """get_template_config / get_template_text cache per client; tests reuse mocks."""
+    from services.prompt_service import clear_template_cache
+    clear_template_cache()
+    yield
+    clear_template_cache()
+
+
+@pytest.fixture(autouse=True)
+def _clear_test_generation_shared_rows():
+    """TestDatabaseClient shares dimension rows process-wide; tests reuse mocks."""
+    from services.test_generation.database_client import TestDatabaseClient
+    TestDatabaseClient._shared.clear()
+    yield
+    TestDatabaseClient._shared.clear()

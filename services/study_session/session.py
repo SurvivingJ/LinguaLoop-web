@@ -380,6 +380,22 @@ def build_study_session(
     }
 
 
+def word_stats_only(
+    user_id: str, language_id: int, *, practice_service, mpnw: Callable[[], float],
+) -> Optional[Dict[str, Any]]:
+    """The start card's ``word_stats`` alone (GET /api/study-session/word-stats).
+
+    Today asked for the whole session again just to repaint these numbers when
+    a learner came back mid-session: a second queue build, intake included.
+    This reads only the new-word state and minutes per new word, the same
+    inputs and the same arithmetic as the full payload.
+    """
+    state_outcome = _attempt(lambda: practice_service.new_word_state(user_id, language_id))
+    has_state = state_outcome[1] is None and state_outcome[0] is not None
+    mpnw_outcome = _attempt(mpnw) if has_state else None
+    return _governor_and_tail(state_outcome, mpnw_outcome, [], [])['word_stats']
+
+
 # ---------------------------------------------------------------------------
 # POST /api/study-session/complete-block
 # ---------------------------------------------------------------------------

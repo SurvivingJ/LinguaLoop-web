@@ -1,8 +1,6 @@
 """Guided self-repair settings (tech section 2).
 
-Read from the environment at import - the same convention as
-``routes/dual_translation.DT_ERROR_CARD_INTERLEAVE_EVERY`` - so ``config.py`` is not
-touched. Tests monkeypatch the module attributes; every reader looks them up on
+Read from the environment at import, so ``config.py`` is not touched. Tests monkeypatch the module attributes; every reader looks them up on
 this module at call time (``settings.X``), never copies them at import.
 """
 

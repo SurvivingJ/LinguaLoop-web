@@ -44,10 +44,16 @@ def get_user_definition_language_id(db, user_id: str) -> int | None:
     client also asks once for the native language (base.html), falling back to
     the browser language, then English.
     """
+    from services import user_settings_cache
     from services.request_cache import memo
+    native = user_settings_cache.native_language(user_id)
+    if native:
+        return native
     native = memo(_request_key(user_id), lambda: _read_native_language_id(db, user_id),
                   cache_none=False)
     if native:
+        # Per process too (PATCH /api/users/native-language forgets it).
+        user_settings_cache.remember_native_language(user_id, native)
         return native
     return _default_definition_language_id()
 
@@ -105,6 +111,11 @@ def apply_definition_language_preference(
         return
 
     needed = [r for r in rows if r.get('language_id') != preferred_language_id]
+    # Words whose language has a gloss pool loaded in this process
+    # (definition_serving, warmed at start-up for zh->en and ja->en) are
+    # served from it: the same llm_gloss rows, without a database read per
+    # flashcards or test load (efficiency review 2026-12-19).
+    needed = _fill_from_loaded_pools(needed, preferred_language_id)
     vocab_ids = sorted({r['vocab_id'] for r in needed if r.get('vocab_id') is not None})
     if not vocab_ids:
         return
@@ -118,6 +129,7 @@ def apply_definition_language_preference(
             .eq('definition_language_id', preferred_language_id)
             .eq('source', 'llm_gloss')
             .in_('vocab_id', vocab_ids)
+            .order('id')
             .range(offset, offset + PAGE - 1)
             .execute()
         ).data or []
@@ -134,3 +146,28 @@ def apply_definition_language_preference(
             r['definition'] = gloss
             r['definition_language_id'] = preferred_language_id
             r['definition_is_gloss'] = True
+
+
+def _fill_from_loaded_pools(needed: list[dict], preferred_language_id: int) -> list[dict]:
+    """Substitute glosses from loaded pools; return the rows still to look up."""
+    try:
+        from services.vocabulary_ladder.definition_serving import cached_pool
+    except Exception:  # pragma: no cover - never blocks the database path
+        return needed
+    left = []
+    pools: dict = {}
+    for r in needed:
+        lang = r.get('language_id')
+        if lang not in pools:
+            pools[lang] = cached_pool(lang, preferred_language_id) if lang is not None else None
+        pool = pools[lang]
+        if pool is None or r.get('vocab_id') is None:
+            left.append(r)
+            continue
+        by_level = pool.glosses.get((r.get('vocab_id'), int(r.get('sense_rank') or 1))) or {}
+        gloss = by_level.get(r.get('definition_level') or '')
+        if gloss:
+            r['definition'] = gloss
+            r['definition_language_id'] = preferred_language_id
+            r['definition_is_gloss'] = True
+    return left

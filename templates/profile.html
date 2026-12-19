@@ -1,7 +1,8 @@
 {% extends "base.html" %}
-{#- Redesign 2026-11: the Me tab (mockup screens.me + Profile()). A hub of
-    links and settings (study tools, colour theme, appearance, interface
-    language, report, logout), followed by the existing profile content.
+{#- Redesign 2026-11, Ink and Lacquer 2026-12 (ADR-081): the Me tab. Study
+    tools (the drills and trainers live in the Practice launcher), then one
+    Settings card (language, colour theme, appearance, interface language,
+    report, logout), followed by the existing profile content.
     Styles: static/css/redesign/settings.css (+ css/pages/profile.css).
     Element ids are the contract with static/js/pages/profile.js.
     data-me-t marks strings whose keys live in static/i18n/_redesign/settings.json:
@@ -31,6 +32,11 @@
                         <span><b data-i18n="common.nav.knowledge">My vocabulary</b><small data-i18n="me.knowledge_sub">What the app knows about your words</small></span></span>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
                 </a>
+                <a class="ld-set" href="{{ url_for('root_garden_page') }}" id="meGardenRow">
+                    <span class="me-set__main"><span class="ld-seal" aria-hidden="true">根</span>
+                        <span><b data-i18n="garden.title">Root garden</b><small data-i18n="garden.me_sub">Your words as one tree, grouped by root</small></span></span>
+                    <span class="ld-set__chev" aria-hidden="true">›</span>
+                </a>
                 <a class="ld-set" href="{{ url_for('placement_page') }}" id="mePlacementRow">
                     <span class="me-set__main"><span class="ld-seal" aria-hidden="true">級</span>
                         <span><b data-i18n="placement.title">Vocabulary placement</b><small data-i18n="me.placement_sub">Find your level in about 7 minutes</small></span></span>
@@ -41,19 +47,9 @@
                         <span><b data-i18n="common.nav.study_plan">Study Plan</b><small data-me-t="me.study_plan_sub">Daily minutes, modules, new words, prestudy</small></span></span>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
                 </a>
-                <a class="ld-set" href="{{ url_for('calibration_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" aria-hidden="true">◎</span>
-                        <span><b data-i18n="common.nav.calibration">Calibration</b><small data-me-t="me.calibration_sub">Measure your vocabulary size</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
                 <a class="ld-set" href="{{ url_for('word_list_page') }}">
                     <span class="me-set__main"><span class="ld-seal" aria-hidden="true">＋</span>
                         <span><b data-i18n="common.nav.word_list">Word List</b><small data-me-t="me.word_list_sub">Upload words to keep practising</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set" href="{{ url_for('dual_translation_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" aria-hidden="true">译</span>
-                        <span><b data-i18n="dual_translation.title">Dual Translation</b><small data-i18n="dual_translation.me_sub">Translate a passage into the language you're studying</small></span></span>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
                 </a>
                 <a class="ld-set" href="{{ url_for('dual_translation_profile_page') }}">
@@ -61,81 +57,42 @@
                         <span><b data-i18n="dual_translation.profile.title">My Error Profile</b><small data-me-t="me.error_profile_sub">Patterns from your translations</small></span></span>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
                 </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="zh" href="{{ url_for('classifier_drill_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="zh" aria-hidden="true">量</span>
-                        <span><b data-i18n="common.nav.classifier_drill">Measure Words</b><small data-me-t="me.classifier_drill_sub">Practise Chinese measure words</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="zh" href="{{ url_for('grammar_drill_zh_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="zh" aria-hidden="true">法</span>
-                        <span><b data-i18n="common.nav.grammar_drill">Grammar Drills</b><small data-me-t="me.grammar_drill_sub">Drill Chinese grammar points until they are instant</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="zh" href="{{ url_for('idiom_trainer_zh_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="zh" aria-hidden="true">成</span>
-                        <span><b data-i18n="common.nav.idiom_trainer">Idioms</b><small data-me-t="me.idiom_trainer_sub">Idioms with their stories, practised in context</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="ja" href="{{ url_for('counter_drill_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="ja" aria-hidden="true">個</span>
-                        <span><b data-i18n="common.nav.counter_drill">Counters</b><small data-me-t="me.counter_drill_sub">Practise Japanese counters</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="ja" href="{{ url_for('particle_drill_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="ja" aria-hidden="true">は</span>
-                        <span><b data-i18n="common.nav.particle_drill">Particles</b><small data-me-t="me.particle_drill_sub">Drill Japanese particles until they are instant</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="ja" href="{{ url_for('conjugation_drill_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="ja" aria-hidden="true">て</span>
-                        <span><b data-i18n="common.nav.conjugation_drill">Conjugation</b><small data-me-t="me.conjugation_drill_sub">Conjugate the verbs you know, endlessly</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="ja" href="{{ url_for('grammar_drill_ja_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="ja" aria-hidden="true">文</span>
-                        <span><b data-i18n="common.nav.grammar_drill">Grammar</b><small data-me-t="me.ja_grammar_drill_sub">Patterns, keigo, kanji readings: the second ladder</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="ja" href="{{ url_for('idiom_trainer_ja_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="ja" aria-hidden="true">諺</span>
-                        <span><b data-i18n="common.nav.idiom_trainer">Idioms</b><small data-me-t="me.idiom_trainer_sub">Idioms with their stories, practised in context</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="ja" href="{{ url_for('reading_drill_page') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="ja" aria-hidden="true">数</span>
-                        <span><b data-i18n="common.nav.reading_drill">Numbers &amp; kana</b><small data-me-t="me.reading_drill_sub">Read prices, times, dates and katakana at speed</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="zh" href="{{ url_for('tests') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="zh" aria-hidden="true">声</span>
-                        <span><b data-me-t="me.pinyin_trainer">Pinyin tone trainer</b><small data-me-t="me.trainer_sub">Runs on a test passage: pick a test, then choose this mode</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set lang-gate d-none" data-lang-gate="ja" href="{{ url_for('tests') }}">
-                    <span class="me-set__main"><span class="ld-seal" lang="ja" aria-hidden="true">音</span>
-                        <span><b data-me-t="me.pitch_trainer">Pitch accent trainer</b><small data-me-t="me.trainer_sub">Runs on a test passage: pick a test, then choose this mode</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
-                <a class="ld-set" href="{{ url_for('language_selection') }}">
-                    <span class="me-set__main"><span class="ld-seal" aria-hidden="true">文</span>
-                        <span><b data-i18n="common.nav.language_selection">Language Selection</b><small data-me-t="me.language_selection_sub">Change the language you are studying</small></span></span>
-                    <span class="ld-set__chev" aria-hidden="true">›</span>
-                </a>
             </nav>
 
             <section class="ld-card ld-card--list me-settings" aria-label="Settings" data-me-t-aria="me.settings">
+                {# Settings in one card (ADR-081). Language opens the language pop-up in base.html. #}
+                <button type="button" class="ld-set" id="meLanguageRow" data-bs-toggle="modal" data-bs-target="#ldLangSheet" aria-haspopup="dialog">
+                    <span><b data-i18n="me.language">Language</b><small id="meLanguageCurrent" data-me-t="me.language_selection_sub">Change the language you are studying</small></span>
+                    <span class="ld-set__chev" aria-hidden="true">›</span>
+                </button>
                 <button type="button" class="ld-set" id="meThemeRow" data-bs-toggle="modal" data-bs-target="#meThemeSheet" aria-haspopup="dialog">
                     <span><b data-i18n="theme.picker_title">Colour theme</b><small id="meThemeCurrent"></small></span>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
                 </button>
                 <div class="ld-set me-set--wrap" id="meModeRow">
-                    <span><b data-i18n="theme.mode_label">Appearance</b><small id="meModeNote" data-me-t="me.appearance_sub">For the default palette</small></span>
+                    <span><b data-i18n="theme.mode_label">Appearance</b><small id="meModeNote" data-me-t="me.appearance_sub">Light or dark, for every theme</small></span>
                     <div data-ld-mode-picker></div>
                 </div>
                 <div class="ld-set me-set--stack">
                     <b data-i18n="common.ui_language">Interface language</b>
                     <div data-ld-ui-lang-picker></div>
                 </div>
+                <div class="ld-set">
+                    <label class="me-set__label" for="meSealSound"><b data-i18n="seals.sound">Seal sound</b><small data-i18n="seals.sound_sub">A soft tap when a seal is pressed</small></label>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="meSealSound" checked></div>
+                </div>
+                <div class="ld-set">
+                    <label class="me-set__label" for="meSealMotion"><b data-i18n="seals.motion">Seal animation</b><small data-i18n="seals.motion_sub">The seal press and its flight to the calendar</small></label>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="meSealMotion" checked></div>
+                </div>
+                <div class="ld-set">
+                    <label class="me-set__label" for="meGrain"><b data-i18n="me.grain">Paper grain</b><small data-i18n="me.grain_sub">A faint washi grain in light mode, lacquer in dark</small></label>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="meGrain" checked></div>
+                </div>
+                <button type="button" class="ld-set" id="meInstallRow" data-bs-toggle="modal" data-bs-target="#ldInstallSheet" aria-haspopup="dialog">
+                    <span class="me-set__label"><b data-i18n="install.row">Install as an app</b><small data-i18n="install.row_sub">Add LinguaDojo to your Home Screen</small></span>
+                    <span class="ld-set__chev" aria-hidden="true">›</span>
+                </button>
                 <button type="button" class="ld-set" data-bs-toggle="modal" data-bs-target="#reportModal" aria-haspopup="dialog">
                     <b><span aria-hidden="true">⚑ </span><span data-me-t="me.report_issue">Report an issue</span></b>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
@@ -242,8 +199,46 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" data-i18n-aria="common.close"></button>
             </div>
             <div class="modal-body">
-                <p class="ld-small ld-muted" data-me-t="me.theme_sheet_hint">The default palette follows light and dark. The others are fixed colour themes.</p>
+                <p class="ld-small ld-muted" data-me-t="me.theme_sheet_hint">Every theme has a light and a dark version. Pick one under Appearance.</p>
                 <div data-ld-theme-picker></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Install as an app (ADR-081). js/pages/install-sheet.js shows the Install
+     button when the browser offers one and hides the Me row once installed. -->
+<div class="modal fade ld-install" id="ldInstallSheet" tabindex="-1" aria-labelledby="ldInstallTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title ld-h2" id="ldInstallTitle" data-i18n="install.title">Install as an app</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" data-i18n-aria="common.close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="ld-small ld-muted" data-i18n="install.lead">LinguaDojo then opens from your Home Screen like any other app, full screen, with no browser bar.</p>
+                <figure class="ld-install__icon">
+                    <img src="{{ url_for('static', filename='icons/icon-192.png') }}" width="72" height="72" alt="">
+                    <figcaption class="ld-small ld-muted" data-i18n="install.icon_caption">Your Home Screen icon</figcaption>
+                </figure>
+                <button type="button" class="ld-btn ld-btn--block" id="ldInstallNow" hidden data-i18n="install.button">Install LinguaDojo</button>
+                <p class="ld-note ld-note--ok" id="ldInstallDone" hidden data-i18n="install.installed">LinguaDojo is on your Home Screen.</p>
+                <section class="ld-install__how" data-install-os="ios">
+                    <h3 data-i18n="install.ios_title">On iPhone or iPad</h3>
+                    <ol class="ld-small">
+                        <li data-i18n="install.ios_1">Open LinguaDojo in Safari.</li>
+                        <li data-i18n="install.ios_2">Tap Share, then Add to Home Screen.</li>
+                        <li data-i18n="install.ios_3">Tap Add.</li>
+                    </ol>
+                </section>
+                <section class="ld-install__how" data-install-os="android">
+                    <h3 data-i18n="install.android_title">On Android</h3>
+                    <ol class="ld-small">
+                        <li data-i18n="install.android_1">Open LinguaDojo in Chrome.</li>
+                        <li data-i18n="install.android_2">Tap the menu ⋮, then Install app or Add to Home screen.</li>
+                        <li data-i18n="install.android_3">Tap Install.</li>
+                    </ol>
+                </section>
             </div>
         </div>
     </div>
@@ -251,5 +246,6 @@
 {% endblock %}
 
 {% block extra_js %}
+<script defer src="{{ url_for('static', filename='js/pages/install-sheet.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/pages/profile.js') }}"></script>
 {% endblock %}

@@ -7,19 +7,17 @@
    client script and ladder as the particle drill; data-course="grammar"
    selects the content (data/particle_drill/ja-grammar). #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Grammar | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 trainer-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('study_session_page', mode='practice') }}{% endblock %}
 {% block task_title %}<span data-pd-title>Grammar</span>{% endblock %}
 {% block task_glyph %}文{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign/particles.css') }}">
-<script type="importmap">{{ module_assets('js/particles').import_map|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ module_assets('js/particles').import_map|tojson }}</script>
 {% for href in page_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}

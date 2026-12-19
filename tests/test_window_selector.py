@@ -67,8 +67,29 @@ class TestScoring:
     def test_longer_window_when_it_adds_primed_senses(self):
         rows, tm = FIX_A
         refs, tight = _all_ok(rows)
-        # primed 1 and 7: sentences 0 and 3 -> needs a 4-window (0..3)
-        assert select_window_for_primed(rows, [1, 7], [], refs, tight, 0.5, token_map=tm) == (0, 3)
+        # primed 1 and 7: sentences 0 and 3 -> needs a 4-window (0..3), which
+        # only a caller that raises max_size can get
+        assert select_window_for_primed(rows, [1, 7], [], refs, tight, 0.5, token_map=tm,
+                                        max_size=4) == (0, 3)
+
+    def test_default_window_is_at_most_two_sentences(self):
+        rows, tm = FIX_A
+        refs, tight = _all_ok(rows)
+        start, end = select_window_for_primed(rows, [1, 7], [], refs, tight, 0.5, token_map=tm)
+        assert end - start + 1 <= 2
+
+    def test_char_cap_excludes_long_window(self):
+        rows = [
+            {'idx': 0, 'l2_text': 'a' * 50, 'sense_ids': [1]},
+            {'idx': 1, 'l2_text': 'b' * 50, 'sense_ids': [2]},
+            {'idx': 2, 'l2_text': 'c' * 10, 'sense_ids': [3]},
+            {'idx': 3, 'l2_text': 'd' * 10, 'sense_ids': [4]},
+        ]
+        refs, tight = _all_ok(rows)
+        # (0,1) covers both primed senses but is 100 characters
+        assert select_window_for_primed(rows, [1, 2], [], refs, tight, 0.5) == (0, 1)
+        assert select_window_for_primed(rows, [1, 2], [], refs, tight, 0.5, max_chars=60) == (1, 2)
+        assert select_window_for_primed(rows, [1, 2], [], refs, tight, 0.5, max_chars=15) is None
 
     def test_no_primed_prefers_shortest_earliest(self):
         rows, tm = FIX_A
@@ -123,7 +144,8 @@ class TestEligibility:
         # (2,3) covers every primed sense but has no recorded tightness -> fails
         # a floor > 0; (0,3) also covers them and its mean over recorded values
         # (just sentence 0: 0.9) passes, so it wins despite being longer.
-        assert select_window_for_primed(rows, [5, 6, 7, 8], [], refs, tight, 0.5, token_map=tm) == (0, 3)
+        assert select_window_for_primed(rows, [5, 6, 7, 8], [], refs, tight, 0.5, token_map=tm,
+                                        max_size=4) == (0, 3)
         # with a zero floor the unrecorded window is eligible and shorter wins
         assert select_window_for_primed(rows, [5, 6, 7, 8], [], refs, tight, 0.0, token_map=tm) == (2, 3)
 

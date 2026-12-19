@@ -4,8 +4,8 @@
    .ld-* components documented in FOUNDATION.md; scope rules to this area's
    page or player root so they cannot leak into other pages.
 
-   Covers: Dual Translation (page .dt-page, session player .dt-player, the
-   shared error card .dtec), the daily "Fix your sentences" block (.dtr-block;
+   Covers: Dual Translation (page .dt-page, session player .dt-player), the
+   daily "Fix your sentences" block (.dtr-block;
    the sheet itself is static/css/dt-repair.css), the error profile
    (.dtp-page) and flashcards (page .flashcards-page, session player
    .fc-player). Source of truth: wiki/demos/mobile-redesign-mockup.html. */
@@ -849,53 +849,6 @@
 }
 
 /* ================================================================
-   DT error card (static/js/dt-error-card.js) — page, DT player, practice
-   ================================================================ */
-.dtec .dtec-prompt,
-.dtec .dtec-target {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: var(--r-md);
-  background: var(--surface);
-  border-left: 3px solid var(--brand);
-  color: var(--ink);
-}
-
-.dtec .dtec-focus {
-  padding: 0 2px;
-  border-radius: var(--r-sm, 4px);
-  background: color-mix(in srgb, var(--brand) 18%, transparent);
-  color: inherit;
-  font-weight: 600;
-}
-
-.dtec textarea {
-  font-size: 1rem;
-}
-
-.dtec-actions,
-.dtec-actions > .btn {
-  width: 100%;
-}
-
-.dtec-rate .d-flex {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-
-.dtec-rate .btn {
-  min-height: 48px;
-  padding-inline: 4px;
-}
-
-.dt-errorcard-dock .dtec-rate .dtec-label {
-  margin-bottom: 4px;
-  text-align: center;
-}
-
-/* ================================================================
    Dual Translation — session player (static/js/session/players/dual_translation.js)
    ================================================================ */
 .dt-player .dt-player__body {
@@ -1350,7 +1303,7 @@
 .flashcards-page .flashcard-face {
   gap: 8px;
   padding: 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   border-radius: var(--r-hero);
   background: var(--surface);
   box-shadow: none;
@@ -1638,7 +1591,8 @@
   gap: 6px;
   min-height: 180px;
   padding: 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   border-radius: var(--r-hero);
   background: var(--surface);
   color: var(--ink);

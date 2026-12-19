@@ -36,7 +36,8 @@
 .level-section {
   background: var(--bg-surface);
   border-radius: 12px;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   padding: 20px;
   margin-bottom: 16px;
 }

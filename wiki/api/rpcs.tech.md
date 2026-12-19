@@ -142,6 +142,7 @@ OTP passwordless login. `auth_bp.auth_service` (`AuthService`) and `auth_bp.devi
 | POST | `/api/tests/<identifier>/prestudy/produce` | `prestudy.start_test_prestudy_produce` | JWT | `choose_produce_window`, then `routes.dual_translation.open_range_passage`; `422 NO_WINDOW`, `403` before an attempt | yes |
 | GET | `/api/tests/<identifier>/prestudy/produce-available` | `prestudy.get_test_prestudy_produce_available` | JWT | `{produce_available, l1_language_id}` | `prestudy-links.js` |
 | GET | `/api/tests/<identifier>/sentences` | `sentences.get_test_sentences` | JWT | `test_sentences`, `test_sentence_references`, `users.native_language_id`, `test_attempts`; `?l1=`, `?mode=produce` withholds `l2_text` until an attempt today; `409 SENTENCES_STALE` | `sentences.js` |
+| GET | `/api/tests/<identifier>/shadowing` | `shadowing.get_test_shadowing` | JWT | `test_sentences` (or a transcript split), `test_sentence_references`, `tests.pinyin_payload` / `furigana_payload`, `test_sentence_audio` (fails soft before the migration); `409 DICTATION_PENDING` (ADR-080) | `players/shadowing.js` |
 
 ## `/api/users` — [routes/users.py](../../routes/users.py)
 
@@ -256,16 +257,15 @@ Blueprint `grammar_drill` at `/api/grammar-drill`; validation and storage in `se
 
 ## Dual translation — [routes/dual_translation.py](../../routes/dual_translation.py) and [routes/dt_repair.py](../../routes/dt_repair.py)
 
-All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `dt_error_instance`, `dt_grading_call`, `dt_card`, `dt_card_review`, `dt_error_profile_entry`) have no RLS ownership rule the routes rely on: every handler re-checks `user_id`. Full behaviour is in [[features/dual-translation.tech]] and [[features/dt-guided-self-repair.tech]].
+All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `dt_error_instance`, `dt_grading_call`, `dt_error_profile_entry`; `dt_card` and `dt_card_review` are kept but unused since 2026-12-18) have no RLS ownership rule the routes rely on: every handler re-checks `user_id`. Full behaviour is in [[features/dual-translation.tech]] and [[features/dt-guided-self-repair.tech]].
 
 | Method | Path | Handler | Reaches | Client |
 |---|---|---|---|---|
-| GET | `/api/dual-translation/next` | `dual_translation.get_next` | `language_id?`, `reserve=1`, `test_id?`; RPC `dt_next_inputs` (per-table fallback), `dt_submission` insert/reuse, `dt_card`; `404 ALL_DONE` / `NO_PASSAGES`; about 1 in `DT_ERROR_CARD_INTERLEAVE_EVERY` calls serves a due error card (`type:'error_card'`) | yes |
+| GET | `/api/dual-translation/next` | `dual_translation.get_next` | `language_id?`, `reserve=1`, `test_id?`; RPC `dt_next_inputs` (per-table fallback), `dt_submission` insert/reuse; `404 ALL_DONE` / `NO_PASSAGES`; always a passage (the due-error-card branch was retired 2026-12-18) | yes |
 | GET | `/api/dual-translation/test-available` | `dual_translation.get_test_available` | `?test_id=` or `?slug=` → `{available, test_id, l1_language_id}` | `dt-test-entry.js` |
 | POST | `/api/dual-translation/<submission_id>/submit` | `dual_translation.submit` | see below; limit 10/min, 120/h | yes |
 | POST | `/api/dual-translation/<submission_id>/skip` | `dual_translation.skip` | marks an open submission skipped; `409 ALREADY_SUBMITTED` once translated | yes |
 | GET | `/api/dual-translation/profile` | `dual_translation.get_profile` | `dt_error_profile_entry` | `dual_translation_profile.js` |
-| POST | `/api/dual-translation/cards/<card_id>/review` | `dual_translation.submit_card_review` | FSRS on `dt_card`, `dt_card_review`, `dt_error_profile_entry`; credits study time (≤ 120 s) | yes |
 | GET | `/api/dual-translation/repair/submissions/<id>/session` | `dt_repair.get_session` | guided-repair session | yes |
 | GET | `/api/dual-translation/repair/submissions/<id>/result` | `dt_repair.get_result` | full grade contract once the session is finished | yes |
 | POST | `/api/dual-translation/repair/items/<id>/open` | `dt_repair.open_item` | start or resume a step | yes |
@@ -301,8 +301,8 @@ Body `{reproduction, idempotency_key?, primed_token?, active_ms?}`. Order of eve
 |---|---|---|---|---|---|
 | GET | `/api/test-intros/seen` | `test_intros.get_seen` | JWT | `user_test_intros_seen` | `test-intro.js` |
 | POST | `/api/test-intros/seen` | `test_intros.mark_seen` | JWT | `{test_type}` ∈ reading, listening, dictation, pinyin, pitch_accent, classifier_drill, counter_drill | yes |
-| POST | `/api/word-list/submit` | `word_list_import.submit` | JWT; 5/h, 20/day | `{words ≤ 50, language}`; validation, admission control (`batch_limits`), background `process_word_list_upload`; `202 {upload_batch_id}`; `429` over quota | `word_list.js` |
-| GET | `/api/word-list/watchlist` | `word_list_import.watchlist` | JWT | `user_word_watchlist` joined with lemmas (`dim_word_senses`, `dim_vocabulary`) | yes |
+| POST | `/api/word-list/submit` | `word_list_import.submit` | JWT; 5/h, 20/day | `{words ≤ 50, language}`; validation, daily batch cap. **Queue mode (default, ADR-082):** rows in `word_upload_queue`, background lookup-only `queue.advance`; `202 {upload_batch_id, mode:'queue', queued, already_queued}`; `503 WORD_QUEUE_UNAVAILABLE`. **Inline mode** (`WORD_LIST_INLINE_GENERATION=true`): admission control (`batch_limits`), background `process_word_list_upload`; `202 {upload_batch_id, mode:'inline'}`. `429` over quota | `word_list.js` |
+| GET | `/api/word-list/watchlist` | `word_list_import.watchlist` | JWT | `user_word_watchlist` joined with lemmas (`dim_word_senses`, `dim_vocabulary`), plus `queue`: the learner's open `word_upload_queue` rows (fail-soft `[]`) | yes |
 | POST | `/api/calibration/start` | `calibration.start` | JWT | `calibration_sessions` insert; `{word_language_id, definition_language_id, mode?}` | `calibration.js` |
 | GET | `/api/calibration/next` | `calibration.next_item` | JWT | RPC `calibration_build_items`; `count` ≤ `MAX_BATCH` | yes |
 | POST | `/api/calibration/answer` | `calibration.answer` | JWT | RPC `calibration_record_answer` (no session read first) | yes |
