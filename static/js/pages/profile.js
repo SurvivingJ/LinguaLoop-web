@@ -45,13 +45,11 @@
     syncThemeRows();
   }
 
-  // Colour theme row: name of the current theme. Appearance row: says when a
-  // named theme decides the scheme (the segmented control then shows no choice).
+  // Colour theme row: name of the current theme. Every theme has light and
+  // dark variants (ADR-081), so the Appearance row is never locked.
   function syncThemeRows() {
     const LT = window.LinguaTheme;
     const nameEl = document.getElementById('meThemeCurrent');
-    const noteEl = document.getElementById('meModeNote');
-    const modeRow = document.getElementById('meModeRow');
     if (!LT || typeof LT.current !== 'function') return;
     const id = LT.current();
     const theme = (LT.list() || []).find(function (th) {
@@ -59,14 +57,6 @@
     });
     if (nameEl) {
       nameEl.textContent = theme ? tf(theme.nameKey, theme.name) : '';
-    }
-    const named = id !== 'default';
-    if (modeRow) modeRow.classList.toggle('is-locked', named);
-    if (noteEl) {
-      if (noteEl.dataset.meEn === undefined) noteEl.dataset.meEn = noteEl.textContent;
-      noteEl.textContent = named
-        ? tf('theme.mode_locked', 'Set by the colour theme')
-        : tf('me.appearance_sub', noteEl.dataset.meEn);
     }
   }
 

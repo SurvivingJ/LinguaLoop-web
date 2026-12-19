@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="LinguaDojo — language as discipline. Active practice, honest difficulty, ELO-matched comprehension.">
     {# Updated to the theme's --bg by theme-manager.js. #}
-    <meta name="theme-color" content="#edf3f1">
+    <meta name="theme-color" content="#f5eee2">
     <meta name="color-scheme" content="light dark">
     <title>{% block title %}LinguaDojo{% endblock %}</title>
 
@@ -15,16 +15,16 @@
     <!-- Web fonts never block first paint (latency 2026-11, TASK-933): text
          paints in the fallback stack and swaps when the font arrives
          (display=swap, as before).
-         Bricolage Grotesque (display) + Instrument Sans (body) are the
-         redesign's UI faces; JetBrains Mono covers tabular figures.
-         CJK families (Noto Sans SC/JP for UI text, Noto Serif SC/JP for
+         Cormorant Garamond (display) + Manrope (body) are the Ink and
+         Lacquer UI faces (ADR-081); JetBrains Mono covers tabular figures.
+         CJK families (Noto Sans SC/JP for UI text, Noto Serif SC / Shippori Mincho for
          target-language text) are ~90 KB of CSS EACH, so only the families
          for the learner's study language and UI language are requested
          (window.LinguaFonts in js/pages/base-head.js, also called on a
          UI-language switch). -->
     <link rel="stylesheet" media="print" onload="this.media='all'"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+JP:wght@500;700&display=swap"></noscript>
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500&family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500&family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap"></noscript>
     {# Server data for the scripts below; read by js/pages/base-head.js. #}
     <script type="application/json" id="lingua-boot">{{ {'metadata': lingua_metadata, 'i18nVersions': i18n_versions, 'apiBase': url_for('index')}|tojson }}</script>
     {% if i18n_versions.get('en') %}<link rel="preload" as="fetch" crossorigin href="/static/i18n/en.json?v={{ i18n_versions['en'] }}">{% endif %}
