@@ -175,14 +175,12 @@ def backend():
 
 @pytest.fixture
 def serve_env(monkeypatch):
-    """The session's side reads: one prestudy follow-up, no intro drill, no DT cards,
+    """The session's side reads: one prestudy follow-up, no intro drill,
     the prestudy page's word/knowledge reads."""
     monkeypatch.setattr(session_assembly, 'plan_today_iso', lambda db, u, lang: '2026-11-17')
     monkeypatch.setattr(prestudy, 'due_followup_senses', lambda *a, **k: [FOLLOWUP_SENSE])
     monkeypatch.setattr(prestudy, 'mark_followups', lambda *a, **k: None)
     monkeypatch.setattr(intro_drill, 'ENABLED', False)
-    monkeypatch.setattr('services.dual_translation.cards.select_error_exercises_for_practice',
-                        lambda *a, **k: [])
     # prestudy: 101 (p 0.2) and 103 (no row, no frequency -> prior 0.3) are drilled;
     # 102 (p 0.9) and 104 (p 0.8) are not.
     knowledge = {'101': {'p': 0.2, 'status': 'learning', 'n': 2},

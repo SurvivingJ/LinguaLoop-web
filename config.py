@@ -265,8 +265,7 @@ class Config:
     # whitelists both columns and _cached_grade reads them back; TASK-851 adds
     # the remediation writers — scripts/dt_nightly_synthesis.py stamps
     # dt_error_profile_entry.taxonomy_version and warns once per run on subtypes
-    # outside the active pair lists, cards.generate_cards_for_queued_entries
-    # stamps dt_card.taxonomy_version. Export DT_TAXONOMY_COLUMNS=false ONLY for a
+    # outside the active pair lists. Export DT_TAXONOMY_COLUMNS=false ONLY for a
     # database that does not have those columns (a fresh restore from before the
     # migration): PostgREST rejects an insert/select naming a missing column,
     # which would fail every graded submission.
