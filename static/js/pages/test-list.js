@@ -131,7 +131,7 @@
     ];
 
     return `
-            <button type="button" class="test-card ld-trow" data-slug="${escapeHtml(test.slug || '')}">
+            <button type="button" class="test-card ld-trow ld-paper" data-slug="${escapeHtml(test.slug || '')}" data-type="${escapeHtml(test.test_type || 'listening')}">
                 <span class="ld-trow__glyph"${langAttr(test.language_id)} aria-hidden="true">${escapeHtml(glyph)}</span>
                 <span class="ld-trow__mid">
                     <span class="tl-row-title"${langAttr(test.language_id)}>${escapeHtml(title)}</span>
@@ -400,7 +400,8 @@
   function createRecommendedCard(test) {
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'tl-pick suggested-card recommended-card';
+    card.className = 'tl-pick ld-paper suggested-card recommended-card';
+    card.dataset.type = test.test_type || 'listening';
     card.onclick = () => goToTestPreviewRecommended(test.slug, test.test_type);
 
     const testTypeIcon = getTestTypeIcon(test.test_type);
@@ -554,7 +555,9 @@
   function createDailyLoadCard(test, index) {
     const card = document.createElement('div');
     const isCompleted = test.is_completed;
-    card.className = 'tl-pick daily-card' + (isCompleted ? ' is-done daily-card-completed' : '');
+    card.className =
+      'tl-pick ld-paper daily-card' + (isCompleted ? ' is-done daily-card-completed' : '');
+    card.dataset.type = test.test_type || 'listening';
 
     if (!isCompleted) {
       card.onclick = function () {
