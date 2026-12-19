@@ -7,6 +7,7 @@ Everything here takes the database client explicitly and never reads Flask's
 from __future__ import annotations
 
 import logging
+import os
 import traceback
 from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime
@@ -27,6 +28,17 @@ logger = logging.getLogger(__name__)
 # so they overlap with building the response instead of preceding it. Tasks
 # must be self-contained: they must not wait on other pooled work.
 _pool = ThreadPoolExecutor(max_workers=16, thread_name_prefix='attempt')
+
+
+def _new_pool_after_fork() -> None:
+    global _pool
+    _pool = ThreadPoolExecutor(max_workers=16, thread_name_prefix='attempt')
+
+
+# gunicorn --preload forks workers from a master that may have used this pool:
+# the child inherits its bookkeeping but not its threads, so it would queue
+# work that never runs. Each child starts with a fresh pool.
+os.register_at_fork(after_in_child=_new_pool_after_fork)
 
 
 def defer(fn: Callable, *args, **kwargs) -> Future:

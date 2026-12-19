@@ -1,12 +1,12 @@
 ---
 title: "ADR-061: One transactional write per Dual Translation submission"
-status: proposed
+status: accepted
 date: 2026-11-23
 ---
 
 # ADR-061: One transactional write per Dual Translation submission
 
-**Proposal. Not decided. This needs the owner's decision; nothing described under "Decision" has been built.**
+**Accepted 2026-12-18** (owner: "Yes" to building it). Built in the repository the same day; the migration `migrations/dt_transactional_save.sql` is **not applied** to the live database and waits for the owner's go-ahead (TASK-1353). The section "Decision (proposed)" below is the original proposal; "Amendment: as built" says where the build differs from it.
 
 ## Context
 
@@ -57,8 +57,24 @@ The grader call stays outside the transaction (it is slow); the second worker st
 - **Unique constraints only** (for example a unique key on `dt_repair_item` by session and sentence, plus `ON CONFLICT DO NOTHING` inserts). Fixes the duplicate items but not orphan error rows or the double grading; the error rows would need their own key.
 - **Single worker or sticky routing per submission.** Removes the cross-worker case without SQL, but constrains deployment and does not fix the partial-write cases.
 
+## Amendment: as built (2026-12-18)
+
+What was built, and where it differs from the proposal above.
+
+1. **Two functions, not one.** `public.dt_save_graded_submission(...)` writes the reproduction, the `dt_error_instance` rows and the `dt_grade` in one transaction. `public.dt_save_repair_session(session, items)` writes the repair session and its items in a second transaction. They are separate because the repair plan is made from the stored error rows' ids, which exist only after the first function returns; folding the session into the first function would have moved the planner into SQL. Both are `SECURITY INVOKER`, `search_path = public, pg_temp`, `service_role` only. A helper `dt_json_insert(table, rows, fixed)` (whitelist: `dt_error_instance`, `dt_repair_session`, `dt_repair_item`) inserts the union of the rows' keys that are real columns, so PostgREST's bulk-insert behaviour (missing key = NULL, unknown key ignored) and the optional asset columns need no special code.
+2. **Same lock, per submission, both functions** (`pg_advisory_xact_lock(hashtextextended('dt_save_graded_submission:' || id, 0))`; the session function uses its own key). The second concurrent call waits, then sees the stored grade (or session) and **writes nothing, not even its reproduction**. That closes the "a losing submit overwrites `dt_submission.reproduction`" gap. The first function returns `{"saved": false}`; `submit()` then serves the stored grade as a cached re-submit. The second function returns the existing session as it is and inserts items only while the session has none, which closes the duplicate-items gap without a unique constraint on `dt_repair_item`.
+3. **The lock is taken after grading (the open question in the proposal).** The grader call stays outside the transaction and no database connection is held for a model call. A duplicate that lands on the other worker therefore still pays the grader twice; the database makes the result correct, not cheaper. Taking it before grading is TASK-1355 (owner decision).
+4. **The in-process lock stays.** The proposal said to remove `_SubmissionLock`. It is kept as a cost guard: inside one process the second submit still waits for the first and finds the stored grade instead of paying the grader a second time. It is no longer needed for correctness.
+5. **One path, no switch (owner, 2026-12-18: code changes are live, no environment variable switches between new and old code).** `routes/dual_translation.py` and `repair/service.py` call the functions through `services/dual_translation/atomic_save.py`, and there is no other way to write a graded submission or a repair session: the statement-by-statement write, `_discard_error_rows` and `repair.store.insert_session/insert_items` are deleted. A missing function fails the request with an error that names the migration (the grade is not stored; the learner's retry grades again), so **the migration must be applied before the code is deployed**; the functions are new, so applying them first changes nothing for the code that is live now. `hooks._recreate_items` stays: it heals sessions stored before this change without items, now through the same function.
+6. **`dt_grading_call` rows stay a separate best-effort write**, as proposed.
+
+**Tests.** `tests/test_dt_transactional_save_sql.py` runs the functions on a throwaway Postgres 16 (14 tests: rollback when an error insert or the grade insert fails, a second save changes nothing, two concurrent saves leave one set of rows, items inserted once, the helper refuses other tables, `service_role` only, rollback file drops them); with the advisory-lock lines removed both concurrency tests fail. `tests/test_dt_atomic_save.py` covers the Python side (a missing function names the migration, other errors raised as they are, the loser answered from the stored grade, the repair session through the real client). Older route tests run on a double of the function over their fake tables (`tests/_dt_save_fakes.py`). The two files replace the in-process-only concurrency tests as the evidence for the rule; `tests/test_dt_submit_concurrency.py` keeps the route-level cases (the loser is answered from the stored grade, a failed grade insert leaves nothing, a retry grades again).
+
+**Apply order.** Migration first, then deploy. Rollback: revert the code, then run `migrations/dt_transactional_save_rollback.sql` (it drops the three functions; run alone it would make every submit fail).
+
 ## Related Pages
 - [[features/dual-translation.tech]] — submit flow and the known limit
+- [[tasklist/dt-transactional-save.tasks]] — apply the migration, lock before grading
 - [[features/dt-guided-self-repair.tech]] — session and item inserts, known issues
 - [[decisions/ADR-045-dt-guided-self-repair]]
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — the companion proposal

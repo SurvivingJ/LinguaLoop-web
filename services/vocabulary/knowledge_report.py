@@ -35,6 +35,12 @@ FRAME_RPC = 'knowledge_frame_bands'
 SNAPSHOT_TABLE = 'user_knowledge_snapshots'
 
 FRAME_TTL_S = 3600
+# knowledge_report_summary costs ~450 ms and changes only as the learner answers, so its
+# result is kept per (user, language, day, anchors) for a few minutes, per process. Evidence
+# is written by many RPCs (and the other worker), so there is no invalidation: the report may
+# lag a fresh answer by up to this long. 0 turns the cache off.
+SUMMARY_TTL_S = float(getattr(Config, 'KNOWLEDGE_SUMMARY_CACHE_SECONDS', 180) or 0)
+SUMMARY_CACHE_MAX = 512
 SNAPSHOT_LOOKBACK_DAYS = 97          # covers the 90-day anchor window [today − 97, today − 90]
 SNAPSHOT_COLUMNS = ('snapshot_date, method_version, rated_known_words, cal_definition_language_id, '
                     'cal_bands, frame_bands, cal_first_answer_at, cal_last_answer_at')
@@ -470,6 +476,45 @@ def _comparable_since(snapshots: list, today: date, since_by_days: Mapping[int, 
     return out
 
 
+_summary_cache = None  # services.test_service.TTLCache, built on first use
+_summary_cache_lock = threading.Lock()
+
+
+def _summary_rpc_cache():
+    global _summary_cache
+    if SUMMARY_TTL_S <= 0:
+        return None
+    with _summary_cache_lock:
+        if _summary_cache is None:
+            from services.test_service import TTLCache
+            _summary_cache = TTLCache(maxsize=SUMMARY_CACHE_MAX, ttl=SUMMARY_TTL_S)
+        return _summary_cache
+
+
+def reset_summary_cache() -> None:
+    """Forget every cached summary (tests)."""
+    global _summary_cache
+    with _summary_cache_lock:
+        _summary_cache = None
+
+
+def _cached_summary_rpc(db, user_id: str, language_id: int, today: date,
+                        since_list: list) -> Optional[dict]:
+    """``knowledge_report_summary`` for these arguments, from the per-user cache when fresh.
+    A failed call (None) is not cached."""
+    cache = _summary_rpc_cache()
+    key = (str(user_id), language_id, today.isoformat(), tuple(since_list))
+    if cache is not None:
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
+    rpc = call_bundle(db, SUMMARY_RPC, {'p_user_id': user_id, 'p_language_id': language_id,
+                                        'p_cal_since': since_list})
+    if rpc is not None and cache is not None:
+        cache.put(key, rpc)
+    return rpc
+
+
 def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = None) -> Optional[dict]:
     """The §6.3 payload (without ``status``), or None when the summary RPC or the frame is not
     available (the route answers 503)."""
@@ -484,8 +529,7 @@ def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = Non
         if ts is not None and ts not in since_list:
             since_list.append(ts)
 
-    rpc = call_bundle(db, SUMMARY_RPC, {'p_user_id': user_id, 'p_language_id': int(language_id),
-                                        'p_cal_since': since_list})
+    rpc = _cached_summary_rpc(db, user_id, int(language_id), today, since_list)
     if rpc is None:
         return None
     frames = frame_bands(db)

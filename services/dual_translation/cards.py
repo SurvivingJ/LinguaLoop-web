@@ -217,7 +217,7 @@ def build_isolate_retranslate_card(error: dict, gold_l2: str, l1_text: str) -> d
     ``target_sentence`` when that correspondence can be trusted, not the whole
     ``l1_text`` passage (see ``_l1_context_for``). The FE's fixed instruction
     copy is "Translate this into the language you are studying" pointing
-    straight at ``l1_context`` -- if that is the whole 2-4 sentence passage
+    straight at ``l1_context`` -- if that is the whole two-sentence passage
     while only one sentence is ever graded (``answer``/``target_sentence`` are
     always scoped to one sentence), the card asks for one thing and grades
     another.
