@@ -16,7 +16,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign/particles.css') }}">
-<script type="importmap">{{ module_assets('js/particles').import_map|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ module_assets('js/particles').import_map|tojson }}</script>
 {% for href in page_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}

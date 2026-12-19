@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign/particles.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign/idioms.css') }}">
 {% set _imports = dict(module_assets('js/particles').import_map.imports, **module_assets('js/idioms').import_map.imports) %}
-<script type="importmap">{{ {'imports': _imports}|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ {'imports': _imports}|tojson }}</script>
 {% for href in page_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}
