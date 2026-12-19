@@ -4,13 +4,11 @@
    the details and type tiles in the stage, Start pinned in the dock. Styles:
    static/css/pages/test-preview.css. #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Test Preview | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 test-preview-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('tests') }}{% endblock %}
 {% block task_title %}<span data-i18n="test_preview.breadcrumb_preview">Test Preview</span>{% endblock %}
 {% block task_subtitle %}<span data-i18n="test_preview.breadcrumb_tests">Tests</span>{% endblock %}
 

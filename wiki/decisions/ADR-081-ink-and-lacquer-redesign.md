@@ -64,7 +64,11 @@ not a reskin, and made these decisions along the way (his words where quoted):
    4. Today seal calendar, month-end scroll, seal press and sound.
    5. Root garden page and its data endpoint.
    6. Install sheet, grain textures, page transitions.
-6. **No prototype sample data ships.** Screens that show the learner's data read it from the existing APIs or a new
+6. **Back follows one table.** `web/page_tree.py` gives every page one parent. Back goes there, except that it returns
+   to the previous page as it is (history.back) when that page is one of the parent's ancestors or a tab root, so a
+   drill opened from Today returns to Today. It never returns to a page further down, which is what made the old
+   "history" Back jump and loop. A page that sets its own target (`LinguaShell.setTaskHeader({backHref})`) keeps it.
+7. **No prototype sample data ships.** Screens that show the learner's data read it from the existing APIs or a new
    endpoint; where the app has no data for a language (Spanish and German today), the screen shows its empty state.
 
 ## Consequences
