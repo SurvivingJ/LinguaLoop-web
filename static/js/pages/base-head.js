@@ -32,29 +32,31 @@
   // Mirrors theme-manager.js (which owns these keys): data-theme for a named
   // theme ('default' = no attribute), data-mode for a forced light/dark, and
   // data-bs-theme for Bootstrap's own dark styles.
-  const NAMED_THEMES = {
+  // Every theme has light and dark variants (ADR-081): the mode applies to
+  // all. Before that, a named theme was fixed light or dark; until
+  // theme-manager.js has stored that scheme as the mode (theme-v 2), use it.
+  const LEGACY_SCHEME = {
     stillwater: 'light',
     midnight: 'dark',
     sakura: 'light',
     forest: 'light',
     inkstone: 'light',
   };
+  const NAMED_THEMES = Object.keys(LEGACY_SCHEME);
   const theme = stored('linguadojo-theme');
-  const mode = stored('linguadojo-theme-mode');
-  const html = document.documentElement;
-  let scheme;
-  if (theme && NAMED_THEMES[theme]) {
-    html.setAttribute('data-theme', theme);
-    scheme = NAMED_THEMES[theme];
-  } else {
-    if (mode === 'light' || mode === 'dark') html.setAttribute('data-mode', mode);
-    scheme =
-      mode === 'light' || mode === 'dark'
-        ? mode
-        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
+  let mode = stored('linguadojo-theme-mode');
+  if (stored('linguadojo-theme-v') !== '2' && LEGACY_SCHEME[theme] && mode !== 'light' && mode !== 'dark') {
+    mode = LEGACY_SCHEME[theme];
   }
+  const html = document.documentElement;
+  if (theme && NAMED_THEMES.indexOf(theme) !== -1) html.setAttribute('data-theme', theme);
+  if (mode === 'light' || mode === 'dark') html.setAttribute('data-mode', mode);
+  const scheme =
+    mode === 'light' || mode === 'dark'
+      ? mode
+      : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
   html.setAttribute('data-bs-theme', scheme);
 
   // ---- CJK web fonts: only the families for the study / UI language.
@@ -113,6 +115,18 @@
     else link.addEventListener('load', apply, { once: true });
   });
   window.LinguaFonts.ensureForStudyLanguage(stored('selectedLanguageId'));
+
+  // ---- Study language on <html> (data-study-lang="zh" ...): CSS picks the
+  // language's own highlight red (--accent-text, ADR-081) and seal colours
+  // from it. html[lang] is the interface language, so it can't be used.
+  window.LinguaStudyLang = {
+    set: function (id) {
+      const code = codeForStudyLanguage(id);
+      if (code) html.setAttribute('data-study-lang', code);
+      else html.removeAttribute('data-study-lang');
+    },
+  };
+  window.LinguaStudyLang.set(stored('selectedLanguageId'));
   ensureFont(stored('linguadojo-ui-lang'));
 
   // ---- i18n preload: base.html preloads en.json (always needed as the
