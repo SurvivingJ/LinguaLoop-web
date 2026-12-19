@@ -5,13 +5,11 @@
    stage with its actions in a pinned dock. The Back pill steps drill -> topic
    -> hub (static/js/grammar/app.js) and leaves the page from the hub. #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Grammar Drills | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 trainer-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('profile') }}{% endblock %}
 {% block task_title %}<span data-i18n="grammar_drill.title">Grammar Drills</span>{% endblock %}
 {% block task_glyph %}法{% endblock %}
 

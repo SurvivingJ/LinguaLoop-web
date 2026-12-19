@@ -4,7 +4,6 @@
     Every card stays hidden (d-none) until static/js/pages/knowledge.js renders it; element ids
     are the contract with that script. Styles: static/css/pages/knowledge.css (.kn-page). -#}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}My vocabulary | LinguaDojo{% endblock %}
 
@@ -14,7 +13,6 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/knowledge.css') }}">
 {% endblock %}
 
-{% block task_back_href %}{{ url_for('profile') }}{% endblock %}
 {% block task_title %}<span data-i18n="knowledge.title">My vocabulary</span>{% endblock %}
 {% block task_subtitle %}<span id="knSubtitle"></span>{% endblock %}
 {% block task_glyph %}語{% endblock %}

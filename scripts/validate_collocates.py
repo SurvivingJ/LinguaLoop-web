@@ -202,7 +202,7 @@ class CollocateValidationRun:
 
     def _write_tag(self, asset_id, content: dict, sense_id=None) -> None:
         try:
-            # ADR-080: in 'write' mode the content goes to the sense's Storage file.
+            # ADR-083: in 'write' mode the content goes to the sense's Storage file.
             fields = word_asset_content.row_fields(
                 self.db, sense_id, self.language_id, 'prompt1_core', content) \
                 if sense_id is not None else {'content': content}
