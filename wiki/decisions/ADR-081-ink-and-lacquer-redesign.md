@@ -70,7 +70,10 @@ not a reskin, and made these decisions along the way (his words where quoted):
    to the previous page as it is (history.back) when that page is one of the parent's ancestors or a tab root, so a
    drill opened from Today returns to Today. It never returns to a page further down, which is what made the old
    "history" Back jump and loop. A page that sets its own target (`LinguaShell.setTaskHeader({backHref})`) keeps it.
-8. **No prototype sample data ships.** Screens that show the learner's data read it from the existing APIs or a new
+8. **Seals without a new table.** A day's full seal is the block id `session_done` in that day's
+   `daily_test_loads.completed_blocks`, written by the server only when its own queue shows every required item done.
+   Part seals and glyphs are read from existing rows (`services/seals.py`). Days before the change show part seals.
+9. **No prototype sample data ships.** Screens that show the learner's data read it from the existing APIs or a new
    endpoint; where the app has no data for a language (Spanish and German today), the screen shows its empty state.
 
 ## Consequences

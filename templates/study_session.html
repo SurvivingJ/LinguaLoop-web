@@ -91,6 +91,20 @@
         </div>
     </div>
 
+    {% if request.args.get('mode') != 'practice' %}
+    {# Seal calendar (ADR-081): a seal for each day studied this month, gold or
+       its language's own full colour for a whole session; js/seals/seal-calendar.js. #}
+    <section class="ld-card seal-cal" id="sealCalendar" aria-labelledby="sealCalendarTitle" hidden>
+        <div class="ld-sech seal-cal__head">
+            <h2 class="ld-h2" id="sealCalendarTitle" data-seal-title></h2>
+            <span class="ld-small ld-muted" data-i18n="seals.subtitle">Your seals this month</span>
+        </div>
+        <div data-seal-grid></div>
+        <p class="ld-small seal-cal__detail" data-seal-detail role="status" aria-live="polite"></p>
+        <div data-seal-legend></div>
+    </section>
+    {% endif %}
+
     {% if request.args.get('mode') == 'practice' %}
     {# Practice: an icon launcher with everything showing (ADR-081), grouped
        Review / Drills / Trainer. Language-only tools are gated (base.js
@@ -215,6 +229,11 @@
     <span class="session-summary__wm" id="sessionDoneWm" aria-hidden="true"></span>
     <h1 class="ld-eyebrow" id="sessionDoneHeading"><span aria-hidden="true">🎉 </span><span id="sessionDoneTitle" data-i18n="session.done_title">Session complete!</span></h1>
     <div id="sessionSummaryBody" class="session-summary__body"></div>
+    <!-- Today's seal, pressed when the whole session is done (js/seals/seal-calendar.js) -->
+    <div id="sessionSeal" class="session-seal d-none" role="status" aria-live="polite">
+        <span class="session-seal__art" data-seal-art aria-hidden="true"></span>
+        <p class="ld-small mb-0" data-seal-caption></p>
+    </div>
     <!-- Optional tail: shown by controller.js when reviews / new words are left today -->
     <div id="sessionTailPrompt" class="ld-note ld-col session-prompt d-none" role="status">
         <p class="mb-0 fw-bold" id="sessionTailMessage"></p>
@@ -263,6 +282,27 @@
     </div>
 </section>
 
+
+<!-- Month-end scroll: opens by itself the first time Today is seen in a new month -->
+<div class="modal fade seal-scroll" id="sealScroll" tabindex="-1" aria-hidden="true" aria-labelledby="sealScrollTitle">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content ld-paper seal-scroll__paper">
+            <div class="modal-header border-0">
+                <h2 class="modal-title ld-h2" id="sealScrollTitle" data-seal-scroll-title></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-aria="common.close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="ld-eyebrow" data-i18n="seals.scroll_eyebrow">Month complete</p>
+                <p class="ld-muted" data-seal-scroll-summary></p>
+                <div data-seal-scroll-grid></div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="ld-btn ld-btn--ghost" data-seal-scroll-save data-i18n="seals.save_picture">Save as picture</button>
+                <button type="button" class="ld-btn" data-bs-dismiss="modal" data-i18n="seals.scroll_close">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
@@ -285,4 +325,5 @@
 <script defer src="{{ url_for('static', filename='js/dt-error-card.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/dt-repair-sheet.js') }}"></script>
 <script type="module" src="{{ url_for('static', filename='js/session/controller.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/seals/seal-calendar.js') }}"></script>
 {% endblock %}

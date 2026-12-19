@@ -70,7 +70,28 @@
     }
   }
 
+  // Seal sound (Me > Settings): read by js/seals/seal-calendar.js ('off' = silent).
+  function wireSealSound() {
+    const box = document.getElementById('meSealSound');
+    if (!box) return;
+    let off = false;
+    try {
+      off = localStorage.getItem('ld-seal-sound') === 'off';
+    } catch {
+      off = false;
+    }
+    box.checked = !off;
+    box.addEventListener('change', function () {
+      try {
+        localStorage.setItem('ld-seal-sound', box.checked ? 'on' : 'off');
+      } catch {
+        /* storage blocked: lasts for this page */
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    wireSealSound();
     loadProfile();
     loadNativeLanguage();
     loadScriptVariant();
