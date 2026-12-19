@@ -1652,73 +1652,59 @@ class TestDefaultsOnAndMissingMigration:
         ]}})
         return _grade(EN_GOLD, EN_TENSE, 'en')
 
-    @pytest.mark.parametrize('missing', [
-        _ASSET_ERROR_COLUMNS,          # migration not applied at all
-        ('explanation_source',),       # an older copy of the migration was applied
-    ])
-    def test_missing_column_still_saves_the_grade(self, monkeypatch, logged, caplog, missing):
+    def test_the_grading_assets_row_failing_does_not_stop_the_grade(self, monkeypatch, logged, caplog):
+        """The error rows go through dt_save_graded_submission, which writes the columns the
+        table has and ignores the rest (tested in test_dt_transactional_save_sql.py), so a
+        database without the grading-asset columns still gets its grade. The call row is the
+        optional part: its failure is logged and swallowed."""
         monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         contract = self._contract(monkeypatch)
         assets = contract.pop('grading_assets')
-        db = _DB(missing_columns=missing, fail_table='dt_grading_call')
+        db = _DB(fail_table='dt_grading_call')
 
         with caplog.at_level('ERROR', logger=dt_routes.logger.name):
             dt_routes._persist_grade(db, 5, EN_TENSE, None, contract)   # must not raise
             dt_routes._persist_grading_assets(db, 5, assets)            # must not raise
 
-        assert len(db.rejected) == 1                       # the first attempt named the columns
-        (rows,) = db.inserts('dt_error_instance')          # ... the retry did not, and landed
-        assert not set(rows[0]) & set(_ASSET_ERROR_COLUMNS)
+        (rows,) = db.inserts('dt_error_instance')
         assert rows[0]['learner_form'] == 'was' and rows[0]['explanation']
         (grade,) = db.inserts('dt_grade')                  # the grade row is written
         assert grade['overall_band'] == contract['overall_band']
         assert db.inserts('dt_grading_call') == []
-        errors = [r for r in caplog.records if 'grading-asset columns unavailable' in r.getMessage()]
-        assert len(errors) == 1 and 'dt_grading_assets.sql' in errors[0].getMessage()
 
-    def test_missing_column_is_logged_once_and_later_submissions_skip_the_doomed_attempt(
-            self, monkeypatch, logged, caplog):
+    def test_missing_column_is_logged_once_and_later_reads_skip_the_doomed_attempt(
+            self, monkeypatch, caplog):
         monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
-        contract = self._contract(monkeypatch)
-        contract.pop('grading_assets')
-        db = _DB(missing_columns=_ASSET_ERROR_COLUMNS)
+        data = {
+            'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
+            'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],
+        }
+        db = _DB(data, missing_columns=('confidence_label',))
 
         with caplog.at_level('ERROR', logger=dt_routes.logger.name):
             for submission_id in (5, 6, 7):
-                dt_routes._persist_grade(db, submission_id, EN_TENSE, None, contract)
+                dt_routes._cached_grade(db, submission_id)
 
-        assert len(db.inserts('dt_error_instance')) == 3 and len(db.inserts('dt_grade')) == 3
-        assert len(db.rejected) == 1  # only the first submission paid for a failed insert
+        reads = db.selects('dt_error_instance')
+        assert len(reads) == 4  # the first read tried with the columns and without; the others only without
         assert sum('grading-asset columns unavailable' in r.getMessage() for r in caplog.records) == 1
 
-    def test_columns_are_probed_again_after_the_pause(self, monkeypatch, logged):
+    def test_columns_are_probed_again_after_the_pause(self, monkeypatch):
         """Applying the migration later needs no restart."""
         monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
-        contract = self._contract(monkeypatch)
-        contract.pop('grading_assets')
-        dt_routes._persist_grade(_DB(missing_columns=_ASSET_ERROR_COLUMNS), 5, EN_TENSE, None, contract)
+        data = {
+            'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
+            'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],
+        }
+        dt_routes._cached_grade(_DB(data, missing_columns=('confidence_label',)), 5)
         assert dt_routes._asset_columns_usable() is False
 
         dt_routes._asset_columns_state['unavailable_until'] = 0.0  # the pause is over; migration applied
-        db = _DB()
-        dt_routes._persist_grade(db, 6, EN_TENSE, None, contract)
+        db = _DB(data)
+        dt_routes._cached_grade(db, 5)
 
-        (rows,) = db.inserts('dt_error_instance')
-        assert rows[0]['span_source'] == 'exact'
-
-    def test_a_failure_of_the_plain_insert_still_propagates(self, monkeypatch, logged):
-        """Only the extra columns are optional. If the insert fails without them
-        too, the submission stays ungraded (no dt_grade row), exactly as before."""
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
-        contract = self._contract(monkeypatch)
-        contract.pop('grading_assets')
-        db = _DB(fail_table='dt_error_instance')
-
-        with pytest.raises(RuntimeError):
-            dt_routes._persist_grade(db, 5, EN_TENSE, None, contract)
-
-        assert db.inserts('dt_grade') == []
-        assert dt_routes._asset_columns_usable() is True  # not blamed on the asset columns
+        (read,) = db.selects('dt_error_instance')
+        assert 'confidence_label' in read
 
     def test_missing_column_on_read_still_serves_the_cached_grade(self, monkeypatch, caplog):
         monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)

@@ -105,6 +105,10 @@ class _RpcCall:
         self.db, self.name, self.params = db, name, params
 
     def execute(self):
+        if self.name != 'dt_next_inputs':
+            # Every other function (the transactional-save RPCs) is "not deployed" here,
+            # so the routes take their statement-by-statement path.
+            raise RuntimeError(f'PGRST202 Could not find the function public.{self.name}')
         self.db.reads.append(f'rpc:{self.name}')
         if self.db.rpc_broken:
             raise RuntimeError('PGRST202 Could not find the function public.dt_next_inputs')

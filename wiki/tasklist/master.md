@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-04
+last_updated: 2026-12-18
 ---
 
 # Master Task List
@@ -21,11 +21,11 @@ below.
 |--------|-------------------|------------------------------------------|
 | Not Started | 91 | 107 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 83 | 82 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 87 | 86 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 267 | 419 |
-| **Total distinct task ids** | **467** | **642** |
+| Done | 268 | 420 |
+| **Total distinct task ids** | **472** | **647** |
 
 *2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
 
@@ -1577,7 +1577,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1203 | codebase-review-2026-11-22 | Re-grade or mark the 21 live grades made by unvalidated models | [?] | S | TASK-1202 |
 | TASK-1204 | codebase-review-2026-11-22 | Add numeric pass thresholds to ADR-044 | [ ] | XS | — |
 | TASK-1205 | codebase-review-2026-11-22 | Repair re-check parity with the grader | [ ] | L | TASK-1202 |
-| TASK-1206 | codebase-review-2026-11-22 | Decide ADR-061: one transactional write per DT submission | [?] | XL | — |
+| TASK-1206 | codebase-review-2026-11-22 | ADR-061: one transactional write per DT submission (accepted; Done in the repo 2026-12-18, `dt_transactional_save.sql` not applied) | [?] Awaiting live apply (TASK-1353) | XL | — |
 | TASK-1207 | codebase-review-2026-11-22 | Decide ADR-062: retire `dt_card` review cards, choose the /next window in SQL | [?] | L | — |
 | TASK-1208 | codebase-review-2026-11-22 | Decide ADR-063: ladder generation paths | [?] | XL | — |
 | TASK-1209 | codebase-review-2026-11-22 | Generation queue health and requeue policy | [ ] | M | — |
@@ -1731,6 +1731,11 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
+| TASK-1353 | dt-transactional-save | Apply `dt_transactional_save.sql` to the live database | [?] Blocked (owner go-ahead) | XS | TASK-1206 |
+| TASK-1354 | dt-transactional-save | Delete the statement-by-statement write path (done with the build: no switch, one path) | [x] Done 2026-12-18 (repo) | M | TASK-1206 |
+| TASK-1355 | dt-transactional-save | Decide: take the submission lock before grading? | [?] Blocked (owner decision) | M | TASK-1353 |
+| TASK-1356 | review-2026-12-11 | Rewrite prompt templates so fixed text comes first (prompt caching) | [?] Deferred (owner: leave for now) | L | — |
+| TASK-1357 | review-2026-12-11 | Move `Portal/` out of the repository | [?] Deferred (owner: leave for now) | M | — |
 | TASK-1349 | answer-length-distractors | Judged preview of 10 rewrites per language | [?] Blocked (OpenRouter key limit; owner go-ahead) | S | — |
 | TASK-1350 | answer-length-distractors | First live batch of 50 rewritten questions | [?] Blocked (after TASK-1349; owner go-ahead) | S | TASK-1349 |
 | TASK-1351 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1350) | M | TASK-1350 |

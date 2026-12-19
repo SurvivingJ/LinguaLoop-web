@@ -171,6 +171,17 @@ def _dt_single_call_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _dt_save_over_tables(monkeypatch):
+    """The graded-submission save (ADR-061) is a database function. The older tests use fake
+    databases that have tables only, so for them it is replaced by a double that does the same
+    writes through the table API (``tests/_dt_save_fakes.py``). A test of the real client
+    (``tests/test_dt_atomic_save.py``) overrides this fixture."""
+    from services.dual_translation import atomic_save
+    from tests._dt_save_fakes import save_graded_submission_over_tables
+    monkeypatch.setattr(atomic_save, 'save_graded_submission', save_graded_submission_over_tables)
+
+
+@pytest.fixture(autouse=True)
 def _knowledge_summary_cache():
     """No knowledge_report_summary result leaks from one test into another."""
     from services.vocabulary import knowledge_report

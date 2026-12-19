@@ -10,19 +10,14 @@ public.fsrs_schedule_review next to fsrs.schedule_review on a grid of reviews.
 It is skipped where no Postgres binaries are installed.
 """
 
-import glob
 import json
-import os
-import shutil
-import socket
-import subprocess
-import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
 
 from services.vocabulary import fsrs
+from tests._temp_postgres import temp_postgres
 
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATION = ROOT / 'migrations' / 'fsrs_params_single_source.sql'
@@ -65,65 +60,11 @@ def test_a_wrong_weight_count_is_refused(tmp_path):
 # A throwaway Postgres
 # ---------------------------------------------------------------------------
 
-def _pg_bin():
-    for d in sorted(glob.glob('/usr/lib/postgresql/*/bin'), reverse=True):
-        if os.path.exists(os.path.join(d, 'initdb')):
-            return d
-    found = shutil.which('initdb')
-    return os.path.dirname(found) if found else None
-
-
-def _free_port():
-    with socket.socket() as s:
-        s.bind(('127.0.0.1', 0))
-        return s.getsockname()[1]
-
-
 @pytest.fixture(scope='module')
 def psql():
-    bindir = _pg_bin()
-    if not bindir:
-        pytest.skip('no Postgres binaries installed')
-    as_user = []
-    if os.geteuid() == 0:                       # initdb refuses to run as root
-        if not shutil.which('runuser'):
-            pytest.skip('running as root without runuser')
-        try:
-            import pwd
-            pwd.getpwnam('postgres')
-        except KeyError:
-            pytest.skip('running as root and there is no postgres user')
-        as_user = ['runuser', '-u', 'postgres', '--']
-
-    work = tempfile.mkdtemp(prefix='fsrs-pg-')
-    os.chmod(work, 0o777)
-    data, port = os.path.join(work, 'data'), _free_port()
-    run = lambda *cmd: subprocess.run(as_user + list(cmd), capture_output=True, text=True, timeout=60)  # noqa: E731
-    r = run(os.path.join(bindir, 'initdb'), '-D', data, '-A', 'trust', '-U', 'postgres', '--no-sync')
-    if r.returncode:
-        shutil.rmtree(work, ignore_errors=True)
-        pytest.skip('initdb failed: ' + r.stderr[-300:])
-    r = run(os.path.join(bindir, 'pg_ctl'), '-D', data, '-w', '-l', os.path.join(work, 'log'),
-            '-o', f"-p {port} -k {work} -c listen_addresses='' -c fsync=off", 'start')
-    if r.returncode:
-        shutil.rmtree(work, ignore_errors=True)
-        pytest.skip('postgres did not start: ' + r.stderr[-300:])
-
-    def query(sql):
-        out = subprocess.run(
-            [os.path.join(bindir, 'psql'), '-h', work, '-p', str(port), '-U', 'postgres',
-             '-d', 'postgres', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1'],
-            input=sql, capture_output=True, text=True, timeout=60)
-        assert out.returncode == 0, out.stderr
-        return out.stdout
-
-    try:
-        query('CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;')
-        query(SQL)
-        yield query
-    finally:
-        run(os.path.join(bindir, 'pg_ctl'), '-D', data, '-m', 'immediate', 'stop')
-        shutil.rmtree(work, ignore_errors=True)
+    with temp_postgres('fsrs-pg-') as pg:
+        pg.query(SQL)
+        yield pg.query
 
 
 # ---------------------------------------------------------------------------
