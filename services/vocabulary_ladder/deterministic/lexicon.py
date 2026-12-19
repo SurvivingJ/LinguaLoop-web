@@ -52,7 +52,7 @@ logger = logging.getLogger(__name__)
 _PAGE = 1000            # supabase-py caps a select at 1000 rows by default
 
 
-@dataclass
+@dataclass(slots=True)
 class LexEntry:
     """One sense, flattened to what a distractor picker needs."""
 
@@ -77,6 +77,9 @@ class Lexicon:
     by_lemma: dict[str, LexEntry] = field(default_factory=dict)
     lemma_readings: dict[str, set[str]] = field(default_factory=dict)
     components: dict[str, set[str]] = field(default_factory=dict)
+    # sense_id -> entry, built on first frequency_of (a scan of every entry per
+    # lookup before; 0.7 ms on the 28,700 zh senses)
+    _by_sense: dict[int, LexEntry] | None = field(default=None, repr=False, compare=False)
 
     def is_polyphonic(self, lemma: str) -> bool:
         """Whether the corpus records more than one reading for this lemma.
@@ -97,9 +100,15 @@ class Lexicon:
         entry carries it, unlike the sentence ``complexity_tier`` that the
         pipeline hands builders, which is a property of one example sentence.
         """
-        for entry in self.entries:
-            if entry.sense_id == sense_id and entry.frequency is not None:
-                return entry.frequency
+        if self._by_sense is None:
+            index: dict[int, LexEntry] = {}
+            for e in self.entries:
+                if e.frequency is not None:
+                    index.setdefault(e.sense_id, e)
+            self._by_sense = index
+        hit = self._by_sense.get(sense_id) if sense_id is not None else None
+        if hit is not None:
+            return hit.frequency
         entry = self.by_lemma.get(lemma or '')
         return entry.frequency if entry is not None else None
 
