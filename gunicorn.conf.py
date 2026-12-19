@@ -3,9 +3,11 @@
 With ``--preload`` the app is built once, in the master, and the workers are
 forked from it. Two hooks follow from that:
 
-* ``when_ready`` (master, before the first worker): load the big read-only word
-  lists once so every worker starts with them (web/preload.py).
-* ``post_fork`` (each worker): start APScheduler there. A scheduler started in
+* ``when_ready`` (master, before the first worker): drop the master's
+  connections and freeze what is in memory. It must stay quick: gunicorn
+  starts no worker, so serves nothing, until it returns (web/preload.py).
+* ``post_fork`` (each worker): start APScheduler there, and warm the big
+  read-only word lists on a background thread. A scheduler started in
   the master would not survive the fork (threads do not), and the master must
   not run jobs itself. One scheduler per worker is what ran before; each job
   serialises itself across processes (web/scheduler.py).
