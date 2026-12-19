@@ -51,6 +51,7 @@ every request.
 
 from __future__ import annotations
 
+import os
 import logging
 import random
 import re
@@ -161,6 +162,17 @@ def _pool_executor() -> ThreadPoolExecutor:
             _executor = ThreadPoolExecutor(max_workers=_SENSE_PAGES_PER_WAVE + _VOCAB_PAGES_PER_WAVE,
                                            thread_name_prefix='gloss-pool')
         return _executor
+
+
+def _after_fork_in_child() -> None:
+    # Loaded pools are kept (that is the point of loading them in the gunicorn
+    # master); the executor and any load still in flight belong to the parent.
+    global _executor
+    _executor = None
+    _loading.clear()
+
+
+os.register_at_fork(after_in_child=_after_fork_in_child)
 
 
 def reset_cache() -> None:

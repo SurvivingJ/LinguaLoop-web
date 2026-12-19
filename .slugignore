@@ -1,5 +1,5 @@
 # Not needed at runtime: keeps the deploy slug small.
-# Runtime reads only data/collocations, data/classifier_curation, data/counter_curation, data/lexicon.
+# Runtime reads only data/collocations, data/classifier_curation, data/counter_curation, data/lexicon, data/fsrs.
 data/eval
 data/exercise_seeding
 data/sense_seeding

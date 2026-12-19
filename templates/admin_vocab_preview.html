@@ -18,14 +18,14 @@
 
 <div class="container" style="padding-top:20px;padding-bottom:40px;">
     <div class="search-bar">
-        <input type="number" id="senseIdInput" placeholder="Enter sense_id..." onkeydown="if(event.key==='Enter')loadPreview()">
+        <input type="number" id="senseIdInput" placeholder="Enter sense_id...">
         <div class="d-flex gap-2 mt-2">
             <select id="langSelect" class="form-select" style="max-width:150px">
                 <option value="2" selected>English</option>
                 <option value="1">Chinese</option>
                 <option value="3">Japanese</option>
             </select>
-            <button class="btn btn-primary" onclick="loadPreview()">Load Preview</button>
+            <button class="btn btn-primary" id="loadPreviewBtn" type="button">Load Preview</button>
         </div>
     </div>
 

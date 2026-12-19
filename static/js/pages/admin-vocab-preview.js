@@ -93,7 +93,7 @@
 
       if (ex) {
         h += `<div class="exercise-preview">${renderExercisePreview(ex, lv)}</div>`;
-        h += `<div class="json-toggle" onclick="this.nextElementSibling.classList.toggle('show')">Toggle JSON</div>`;
+        h += `<div class="json-toggle">Toggle JSON</div>`;
         h += `<div class="json-block"><pre>${esc(JSON.stringify(ex.content, null, 2))}</pre></div>`;
       }
 
@@ -104,7 +104,7 @@
     h += '<h2 style="margin-top:24px;font-size:16px;font-weight:600">Raw Assets</h2>';
     Object.entries(assets).forEach(([type, asset]) => {
       h += `<div class="level-section">
-                <div class="json-toggle" style="margin-bottom:8px" onclick="this.nextElementSibling.classList.toggle('show')">${esc(type)} (${asset.model_used}) — click to expand</div>
+                <div class="json-toggle" style="margin-bottom:8px">${esc(type)} (${asset.model_used}) — click to expand</div>
                 <div class="json-block"><pre>${esc(JSON.stringify(asset.content, null, 2))}</pre></div>
             </div>`;
     });
@@ -149,4 +149,16 @@
 
     return h;
   }
+
+  // Event wiring (no inline handlers: the Content-Security-Policy forbids them).
+  document.getElementById('senseIdInput').addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') window.loadPreview();
+  });
+  document.getElementById('loadPreviewBtn').addEventListener('click', function () {
+    window.loadPreview();
+  });
+  document.getElementById('previewContent').addEventListener('click', function (event) {
+    const toggle = event.target.closest('.json-toggle');
+    if (toggle && toggle.nextElementSibling) toggle.nextElementSibling.classList.toggle('show');
+  });
 })();
