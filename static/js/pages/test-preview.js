@@ -12,8 +12,8 @@
   // Type tiles carry the study language's seal (as the session runner's
   // GLYPHS); other languages keep the icon.
   const SEALS = {
-    zh: { listening: '听', reading: '读', dictation: '写', pinyin: '调', pitch_accent: '调' },
-    ja: { listening: '聴', reading: '読', dictation: '書', pinyin: '音', pitch_accent: '音' },
+    zh: { listening: '听', reading: '读', dictation: '写', shadowing: '跟', pinyin: '调', pitch_accent: '调' },
+    ja: { listening: '聴', reading: '読', dictation: '書', shadowing: '影', pinyin: '音', pitch_accent: '音' },
   };
 
   // A registry feature of the test's language, named by its code or its id.
@@ -188,6 +188,8 @@
     // Audio availability
     if (test.audio_generated || test.audio_url) {
       document.getElementById('audioAvailable').classList.remove('d-none');
+      // Shadowing (ADR-080): say each sentence back after hearing it.
+      document.getElementById('shadowingOptionWrapper').style.display = '';
     }
 
     // Attempts
@@ -245,11 +247,14 @@
       return;
     }
 
-    // Get rating for selected test type (with case-insensitive fallback)
+    // Get rating for selected test type (with case-insensitive fallback).
+    // Shadowing has no rating of its own (v1 keeps no score): it shows the
+    // listening difficulty, the skill it leans on.
+    const ratingKey = testType === 'shadowing' ? 'listening' : testType;
     const rating =
-      skillRatings[testType] ||
+      skillRatings[ratingKey] ||
       skillRatings[
-        Object.keys(skillRatings).find((k) => k.toLowerCase() === testType.toLowerCase())
+        Object.keys(skillRatings).find((k) => k.toLowerCase() === ratingKey.toLowerCase())
       ];
 
     if (!rating) {
@@ -333,6 +338,8 @@
         window.location.href = `/test/${testSlug}/pitch-accent`;
       } else if (selectedTestType === 'dictation') {
         window.location.href = `/test/${testSlug}/dictation`;
+      } else if (selectedTestType === 'shadowing') {
+        window.location.href = `/test/${testSlug}/shadowing`;
       } else {
         window.location.href = `/test/${testSlug}?type=${selectedTestType}`;
       }

@@ -174,6 +174,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function persistSelectedLanguage() {
     if (selectedLanguage) {
       localStorage.setItem('selectedLanguageId', selectedLanguage.id.toString());
+      if (window.LinguaStudyLang) window.LinguaStudyLang.set(selectedLanguage.id);
+      if (window.LinguaLangSheet) window.LinguaLangSheet.remember(selectedLanguage.id);
     }
   }
 
