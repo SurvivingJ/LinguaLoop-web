@@ -159,17 +159,6 @@ def _sql_results(psql, cases):
     return [json.loads(line) for line in out.splitlines() if line.strip()]
 
 
-def _sub_day_step(state, rating):
-    """Python's 1/5/10-minute learning steps.
-
-    fsrs.py adds timedelta(minutes=...) to a date, which leaves the date
-    unchanged (due again today); the SQL port schedules them for tomorrow.
-    """
-    if rating == 1:
-        return True
-    return rating == 2 and state in ('new', 'learning', 'relearning')
-
-
 def test_python_and_sql_schedule_the_same_reviews(psql):
     cases = _cases()
     sql = _sql_results(psql, cases)
@@ -187,12 +176,17 @@ def test_python_and_sql_schedule_the_same_reviews(psql):
         assert float(got['stability']) == pytest.approx(py.stability, rel=2e-5, abs=2e-4), case
         assert float(got['difficulty']) == pytest.approx(py.difficulty, rel=2e-5, abs=2e-4), case
 
-        sql_due = date.fromisoformat(got['due_date'])
-        if _sub_day_step(st, rating):
-            assert py.due_date == TODAY, case
-            assert sql_due == TODAY + timedelta(days=1), case
-        else:
-            assert sql_due == py.due_date, case
+        # Since 2026-12-13 (owner: "Tomorrow") Again/Hard learning steps are due the next
+        # day in Python as well, as they always were in SQL: the due dates are equal.
+        assert date.fromisoformat(got['due_date']) == py.due_date, case
+
+
+def test_a_failed_card_is_due_tomorrow_not_today():
+    card = fsrs.CardState(stability=5.0, difficulty=5.0, last_review=TODAY - timedelta(days=10),
+                          reps=3, lapses=0, state='review')
+    assert fsrs.schedule_review(card, 1, TODAY).due_date == TODAY + timedelta(days=1)
+    new = fsrs.CardState(state='new')
+    assert fsrs.schedule_review(new, 2, TODAY).due_date == TODAY + timedelta(days=1)
 
 
 def test_sql_reads_the_weights_from_fsrs_params(psql):

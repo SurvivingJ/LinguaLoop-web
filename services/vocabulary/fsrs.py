@@ -123,10 +123,10 @@ def _schedule_new(card, rating, review_date, w, retention, max_interval):
 
     if rating == AGAIN:
         new_card.state = 'learning'
-        new_card.due_date = review_date + timedelta(minutes=1)
+        new_card.due_date = review_date + timedelta(days=1)
     elif rating == HARD:
         new_card.state = 'learning'
-        new_card.due_date = review_date + timedelta(minutes=5)
+        new_card.due_date = review_date + timedelta(days=1)
     elif rating == GOOD:
         new_card.state = 'review'
         interval = _next_interval(s, retention, max_interval)
@@ -154,10 +154,10 @@ def _schedule_learning(card, rating, review_date, w, retention, max_interval):
 
     if rating == AGAIN:
         new_card.state = 'relearning' if card.state == 'review' else 'learning'
-        new_card.due_date = review_date + timedelta(minutes=1)
+        new_card.due_date = review_date + timedelta(days=1)
     elif rating == HARD:
         new_card.state = card.state
-        new_card.due_date = review_date + timedelta(minutes=10)
+        new_card.due_date = review_date + timedelta(days=1)
     elif rating == GOOD:
         new_card.state = 'review'
         interval = _next_interval(s, retention, max_interval)
@@ -186,7 +186,7 @@ def _schedule_review(card, rating, review_date, w, retention, max_interval):
         new_card.stability = s
         new_card.state = 'relearning'
         new_card.lapses = card.lapses + 1
-        new_card.due_date = review_date + timedelta(minutes=1)
+        new_card.due_date = review_date + timedelta(days=1)
     else:
         s = _stability_after_success(w, card.stability, d, elapsed_days, rating)
         new_card.stability = s
