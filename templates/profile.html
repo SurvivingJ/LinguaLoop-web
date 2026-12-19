@@ -81,6 +81,14 @@
                     <label class="me-set__label" for="meSealSound"><b data-i18n="seals.sound">Seal sound</b><small data-i18n="seals.sound_sub">A soft tap when a seal is pressed</small></label>
                     <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="meSealSound" checked></div>
                 </div>
+                <div class="ld-set">
+                    <label class="me-set__label" for="meGrain"><b data-i18n="me.grain">Paper grain</b><small data-i18n="me.grain_sub">A faint washi grain in light mode, lacquer in dark</small></label>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="meGrain" checked></div>
+                </div>
+                <button type="button" class="ld-set" id="meInstallRow" data-bs-toggle="modal" data-bs-target="#ldInstallSheet" aria-haspopup="dialog">
+                    <span class="me-set__label"><b data-i18n="install.row">Install as an app</b><small data-i18n="install.row_sub">Add LinguaDojo to your Home Screen</small></span>
+                    <span class="ld-set__chev" aria-hidden="true">›</span>
+                </button>
                 <button type="button" class="ld-set" data-bs-toggle="modal" data-bs-target="#reportModal" aria-haspopup="dialog">
                     <b><span aria-hidden="true">⚑ </span><span data-me-t="me.report_issue">Report an issue</span></b>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
@@ -193,8 +201,47 @@
         </div>
     </div>
 </div>
+
+<!-- Install as an app (ADR-081). js/pages/install-sheet.js shows the Install
+     button when the browser offers one and hides the Me row once installed. -->
+<div class="modal fade ld-install" id="ldInstallSheet" tabindex="-1" aria-labelledby="ldInstallTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title ld-h2" id="ldInstallTitle" data-i18n="install.title">Install as an app</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" data-i18n-aria="common.close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="ld-small ld-muted" data-i18n="install.lead">LinguaDojo then opens from your Home Screen like any other app, full screen, with no browser bar.</p>
+                <figure class="ld-install__icon">
+                    <img src="{{ url_for('static', filename='icons/icon-192.png') }}" width="72" height="72" alt="">
+                    <figcaption class="ld-small ld-muted" data-i18n="install.icon_caption">Your Home Screen icon</figcaption>
+                </figure>
+                <button type="button" class="ld-btn ld-btn--block" id="ldInstallNow" hidden data-i18n="install.button">Install LinguaDojo</button>
+                <p class="ld-note ld-note--ok" id="ldInstallDone" hidden data-i18n="install.installed">LinguaDojo is on your Home Screen.</p>
+                <section class="ld-install__how" data-install-os="ios">
+                    <h3 data-i18n="install.ios_title">On iPhone or iPad</h3>
+                    <ol class="ld-small">
+                        <li data-i18n="install.ios_1">Open LinguaDojo in Safari.</li>
+                        <li data-i18n="install.ios_2">Tap Share, then Add to Home Screen.</li>
+                        <li data-i18n="install.ios_3">Tap Add.</li>
+                    </ol>
+                </section>
+                <section class="ld-install__how" data-install-os="android">
+                    <h3 data-i18n="install.android_title">On Android</h3>
+                    <ol class="ld-small">
+                        <li data-i18n="install.android_1">Open LinguaDojo in Chrome.</li>
+                        <li data-i18n="install.android_2">Tap the menu ⋮, then Install app or Add to Home screen.</li>
+                        <li data-i18n="install.android_3">Tap Install.</li>
+                    </ol>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
+<script defer src="{{ url_for('static', filename='js/pages/install-sheet.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/pages/profile.js') }}"></script>
 {% endblock %}

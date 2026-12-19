@@ -19,7 +19,7 @@ shippable alone, merged by the owner.
 | TASK-1342 | Today seal calendar (per-language seals), month-end scroll, seal press and sound | [x] Done (2026-12-19, repo, PR open) | L | TASK-1339 |
 | TASK-1343 | Root garden page under Me and its data endpoint | [x] Done (2026-12-19, repo, PR open) | L | TASK-1339 |
 | TASK-1346 | Tests page follows the theme: test type colours per theme, neutral "New" tag | [x] Done (2026-12-19, repo, PR open) | S | TASK-1341 |
-| TASK-1344 | Install sheet, grain textures, page transitions | [ ] Not Started | M | TASK-1340 |
+| TASK-1344 | Install sheet, grain textures, page transitions | [x] Done (2026-12-19, repo, PR open) | M | TASK-1340 |
 | TASK-1345 | Check every page on real phones in light and dark, all six themes | [?] Blocked (needs a device) | M | TASK-1339 |
 
 ## Acceptance notes

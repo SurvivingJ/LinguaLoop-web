@@ -427,3 +427,53 @@
 .ld-tab-me .ld-seal {
   background: color-mix(in srgb, var(--accent-text, var(--brand)) 12%, var(--surface));
 }
+
+/* Install as an app (ADR-081): Me > Settings > Install as an app. */
+.me-page .ld-install .ld-install__icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.me-page .ld-install .ld-install__icon img {
+  width: 72px;
+  height: 72px;
+  border-radius: 17px;
+  box-shadow: var(--shadow-md);
+}
+
+.me-page .ld-install .ld-install__how {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.me-page .ld-install .ld-install__how h3 {
+  margin: 0 0 6px;
+  font: 600 1rem/1.3 var(--f-body);
+  color: var(--ink);
+}
+
+.me-page .ld-install .ld-install__how ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+}
+
+.me-page .ld-install #ldInstallNow {
+  margin-top: 4px;
+}
+
+.me-page button.ld-set .me-set__label {
+  text-align: left;
+}
+
+/* .ld-set and .ld-btn set display, so [hidden] needs saying again. */
+.me-page .ld-set[hidden],
+.me-page .ld-install [hidden] {
+  display: none;
+}
