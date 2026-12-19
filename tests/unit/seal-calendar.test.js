@@ -98,3 +98,42 @@ describe('press, sound and scroll', () => {
     expect(svg).toContain('ldsLeaf');
   });
 });
+
+describe('the month card follows the page, and the seal flies to it', () => {
+  function page(summaryShown) {
+    document.body.innerHTML = `
+      <section id="sessionStart"><div data-seal-slot="start">
+        <section id="sealCalendar"><span class="seal-grid__d is-today"></span></section>
+      </div></section>
+      <section id="sessionSummary" class="${summaryShown ? '' : 'd-none'}">
+        <div id="sessionSeal"><span data-seal-art></span></div>
+        <div data-seal-slot="done"></div>
+      </section>`;
+  }
+
+  it('sits on Today, and under the seal on "Session complete"', () => {
+    page(false);
+    cal.placeCalendar();
+    expect(document.getElementById('sealCalendar').parentNode.dataset.sealSlot).toBe('start');
+    document.getElementById('sessionSummary').classList.remove('d-none');
+    cal.placeCalendar();
+    expect(document.getElementById('sealCalendar').parentNode.dataset.sealSlot).toBe('done');
+  });
+
+  it('the animation switch is remembered and turns the flight off', async () => {
+    window.matchMedia = () => ({ matches: false });
+    expect(cal.motionOn()).toBe(true);
+    localStorage.setItem('ld-seal-motion', 'off');
+    expect(cal.motionOn()).toBe(false);
+    page(true);
+    const from = document.querySelector('[data-seal-art]');
+    const to = document.querySelector('.is-today');
+    await expect(cal.flySeal(from, to)).resolves.toBe(false);
+    expect(document.querySelectorAll('.seal-flight')).toHaveLength(0);
+  });
+
+  it('reduced motion turns it off too', () => {
+    window.matchMedia = (q) => ({ matches: q.includes('reduce') });
+    expect(cal.motionOn()).toBe(false);
+  });
+});
