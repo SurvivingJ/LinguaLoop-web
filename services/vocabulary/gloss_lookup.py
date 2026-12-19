@@ -44,10 +44,16 @@ def get_user_definition_language_id(db, user_id: str) -> int | None:
     client also asks once for the native language (base.html), falling back to
     the browser language, then English.
     """
+    from services import user_settings_cache
     from services.request_cache import memo
+    native = user_settings_cache.native_language(user_id)
+    if native:
+        return native
     native = memo(_request_key(user_id), lambda: _read_native_language_id(db, user_id),
                   cache_none=False)
     if native:
+        # Per process too (PATCH /api/users/native-language forgets it).
+        user_settings_cache.remember_native_language(user_id, native)
         return native
     return _default_definition_language_id()
 
