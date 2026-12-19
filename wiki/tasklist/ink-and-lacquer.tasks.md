@@ -2,7 +2,7 @@
 title: "Ink and Lacquer redesign — Task Breakdown"
 feature: ink-and-lacquer
 total_tasks: 7
-done: 3
+done: 4
 last_updated: 2026-12-19
 ---
 
@@ -16,7 +16,7 @@ shippable alone, merged by the owner.
 | TASK-1339 | Look and themes: tokens for six themes in light and dark, card edges, fonts, chevrons, theme switching, study language on `<html>` | [x] Done (2026-12-19, repo, PR open) | L | — |
 | TASK-1340 | Shell: language pop-up in the top bar, tab glyphs, Back one level up | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
 | TASK-1341 | Me Settings card, Practice icon launcher (Review / Drills / Trainer), test selection paper cards | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
-| TASK-1342 | Today seal calendar (per-language seals), month-end scroll, seal press and sound | [ ] Not Started | L | TASK-1339 |
+| TASK-1342 | Today seal calendar (per-language seals), month-end scroll, seal press and sound | [x] Done (2026-12-19, repo, PR open) | L | TASK-1339 |
 | TASK-1343 | Root garden page under Me and its data endpoint | [ ] Not Started | L | TASK-1339 |
 | TASK-1344 | Install sheet, grain textures, page transitions | [ ] Not Started | M | TASK-1340 |
 | TASK-1345 | Check every page on real phones in light and dark, all six themes | [?] Blocked (needs a device) | M | TASK-1339 |
@@ -40,3 +40,11 @@ shippable alone, merged by the owner.
   Settings is one card (Language, Colour theme, Appearance, Interface language, Report, Logout). Highlight text on
   the Me tab uses `--accent-text`. Test selection cards are `.ld-paper` (a generated light island in dark mode) with a
   spine per test type.
+- **TASK-1342**: `GET /api/study-session/seals?language_id&month` (`services/seals.py`): a seal per studied day, `full`
+  when the day's `completed_blocks` holds `session_done`, else `part` (a completed block, test or practice round, or a
+  word first met). The glyph is the first Han character (zh / ja) or first letter of the word first met that day that
+  the learner now knows best, else of a word practised that day, else the language's glyph. `session_done` is written
+  by the server only when it sees every required queue item done (on `GET /api/study-session` and on the new
+  `POST /api/study-session/seal`, which the runner calls from "Session complete"). No migration. Today shows the
+  month; the press animates once per seal (again when it turns full) with a Web Audio tap that Me > Settings can turn
+  off; the month-end scroll opens by itself once in a new month and saves as a PNG (share sheet, else download).
