@@ -171,6 +171,15 @@ def _dt_single_call_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _knowledge_summary_cache():
+    """No knowledge_report_summary result leaks from one test into another."""
+    from services.vocabulary import knowledge_report
+    knowledge_report.reset_summary_cache()
+    yield
+    knowledge_report.reset_summary_cache()
+
+
+@pytest.fixture(autouse=True)
 def _exercise_content_store():
     """A fresh ADR-049 exercise-content store per test, backed by an empty InMemoryBackend.
 
