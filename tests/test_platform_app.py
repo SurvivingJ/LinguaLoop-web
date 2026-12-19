@@ -83,6 +83,7 @@ EXPECTED_PAGE_URLS = {
     'dual_translation_page': '/dual-translation',
     'dual_translation_profile_page': '/dual-translation/profile',
     'knowledge_page': '/knowledge',
+    'root_garden_page': '/root-garden',
     'admin_vocab_preview': '/admin/vocab-preview',
     'logout': '/logout',
 }
