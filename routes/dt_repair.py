@@ -13,8 +13,11 @@ ownership and every rule), shape the response.
   POST /items/<id>/reveal          show the answer
   POST /items/<id>/dispute         "Mine is fine"
   POST /items/<id>/skip            skip a daily-practice item
+  POST /items/<id>/drill/check     lock-in drill: re-check the full re-translation (tech 18.4)
+  POST /items/<id>/drill/finish    lock-in drill: record how it ended, one event (tech 18.5)
   POST /sessions/<id>/finish       end the repair pass
-  GET  /practice/due               today's daily-practice items
+  GET  /practice/due               today's daily-practice items (?ahead=1: then queued items not due yet)
+  GET  /practice/summary           counts: due now, more queued (read-only)
 """
 
 import logging
@@ -42,6 +45,13 @@ def _run(fn, *args):
     except Exception as e:  # noqa: BLE001
         logger.error("dt_repair %s failed: %s", getattr(fn, "__name__", fn), e, exc_info=True)
         return api_error("Something went wrong", 500, error_code="SERVER_ERROR")
+
+
+def _run_drill(fn, *args):
+    """``_run`` for the two drill endpoints: also answers 503 while ``DT_REPAIR_DRILL`` is off."""
+    if settings.DT_GUIDED_REPAIR and not settings.DT_REPAIR_DRILL:
+        return api_error("The practice drill is turned off", 503, error_code="DRILL_DISABLED")
+    return _run(fn, *args)
 
 
 def _body() -> dict:
@@ -97,6 +107,18 @@ def skip(item_id: int) -> ApiResponse:
     return _run(service.skip, item_id, _body())
 
 
+@dt_repair_bp.route('/items/<int:item_id>/drill/check', methods=['POST'])
+@supabase_jwt_required
+def drill_check(item_id: int) -> ApiResponse:
+    return _run_drill(service.drill_check, item_id, _body())
+
+
+@dt_repair_bp.route('/items/<int:item_id>/drill/finish', methods=['POST'])
+@supabase_jwt_required
+def drill_finish(item_id: int) -> ApiResponse:
+    return _run_drill(service.drill_finish, item_id, _body())
+
+
 @dt_repair_bp.route('/sessions/<int:session_id>/finish', methods=['POST'])
 @supabase_jwt_required
 def finish(session_id: int) -> ApiResponse:
@@ -113,4 +135,18 @@ def practice_due() -> ApiResponse:
         if not settings.DT_GUIDED_REPAIR:
             return api_error("Guided repair is turned off", 503, error_code="REPAIR_DISABLED")
         return api_error("language_id must be an integer", 400, error_code="BAD_REQUEST")
-    return _run(service.practice_due, language_id)
+    ahead = request.args.get('ahead') in ('1', 'true')
+    return _run(service.practice_due, language_id, ahead)
+
+
+@dt_repair_bp.route('/practice/summary', methods=['GET'])
+@supabase_jwt_required
+def practice_summary() -> ApiResponse:
+    raw = request.args.get('language_id')
+    try:
+        language_id = int(raw)
+    except (TypeError, ValueError):
+        if not settings.DT_GUIDED_REPAIR:
+            return api_error("Guided repair is turned off", 503, error_code="REPAIR_DISABLED")
+        return api_error("language_id must be an integer", 400, error_code="BAD_REQUEST")
+    return _run(service.practice_summary, language_id)

@@ -3,7 +3,7 @@ title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-11-23
+last_updated: 2026-12-04
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -91,7 +91,8 @@ monkeypatch the module attributes.
 |---|---|---|
 | `DT_GUIDED_REPAIR` | `true` | Feature flag. Off → no session is created, submit returns the full contract exactly as today, all `/repair/*` endpoints return 503 `REPAIR_DISABLED`, and the daily block is never added. Default ON because the grader contract it needs (ADR-044 prompt v2, `DT_SINGLE_CALL_GRADER` default true since 2026-11-14) is available; per-submission eligibility (§3.2) still falls back to today's result view whenever a grade is not a single-call grade. |
 | `DT_REPAIR_MAX_TARGETS` | `3` | Max sentences per pass that get the hint ladder (SPEC §1.1 cap). |
-| `DT_REPAIR_BYPASS_FLAGGED` | `5` | Flagged sentences at or above which the pass is bypassed (SPEC §1.5). |
+| `DT_REPAIR_BYPASS_FLAGGED` | `0` (was `5` until 2026-11-30) | Flagged sentences at or above which the pass is bypassed (SPEC §1.5); `0` never bypasses. |
+| `DT_REPAIR_BYPASS_ON_BAND_ONE` | `false` (the rule was always on until 2026-11-30) | Bypass a grade with any dimension scored 1. [[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]] |
 | `DT_REPAIR_UNSURE_CONFIDENCE_MAX` | `0.45` | **Provisional.** A sentence whose every error has `confidence` below this is an `unsure` step. With the grader's mapping (high 0.9 / medium 0.6 / low 0.3) only `low` qualifies; such errors only exist when `DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE` is on (default off), so the unsure step is dormant by default. Not tuned. |
 | `DT_REPAIR_CHECK_CAP_PASS` | `4` | Failed checks (`still_flagged`) before the answer is shown automatically, repair pass. |
 | `DT_REPAIR_CHECK_CAP_DAILY` | `3` | Same, daily practice. |
@@ -99,7 +100,8 @@ monkeypatch the module attributes.
 | `DT_REPAIR_LOCATION_MAX_SHARE` | `0.4` | A span covering more than this share of the learner sentence is "not locatable" (SPEC §5.2). |
 | `DT_REPAIR_RECHECK_TIMEOUT_S` | `5` | Server-side timeout for the re-check call. |
 | `DT_REPAIR_TEXT_MAX_CHARS` | `400` | Max revision length (chars, after normalisation). Also rejected if longer than `2 × len(original sentence) + 40`. |
-| `DT_REPAIR_DAILY_ITEMS` | `3` | Max items per daily block (SPEC §8.2). |
+| `DT_REPAIR_DAILY_ITEMS` | `6` (was `3` until 2026-12-01) | Max items per batch: the daily block and each batch of the Dual Translation page's review (SPEC §8.2). |
+| `DT_REPAIR_AHEAD_COOLDOWN_HOURS` | `12` | "Keep reviewing" never pulls forward an item practised within this many hours. |
 | `DT_REPAIR_FIRST_DUE_MIN_HOURS` | `20` | First daily due not sooner than this after the episode closed. |
 | `DT_REPAIR_EXPIRY_DAYS` | `30` | Unresolved items expire this long after they were queued. |
 | `DT_REPAIR_HINTED_RETURN_DAYS` | `3` | Return interval after a daily fix that needed "what kind" or "clue". |
@@ -188,7 +190,8 @@ the grader does not set it on single-call grades).
 **Clean**: no flagged sentences → session `status='finished'`, `n_steps=0`; response carries the
 full contract and `repair.clean = true` (the sheet shows "No issues found").
 
-**Bypass** (SPEC §1.5): flagged sentences ≥ `DT_REPAIR_BYPASS_FLAGGED`, or any value in `scores`
+**Bypass** (SPEC §1.5; **off by default since 2026-11-30**, [[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]]):
+flagged sentences ≥ `DT_REPAIR_BYPASS_FLAGGED` (when > 0), or, with `DT_REPAIR_BYPASS_ON_BAND_ONE` on, any value in `scores`
 equals 1 → session `status='bypassed'`; one item per flagged sentence with `step_kind='direct'`,
 `step_order=NULL`, `outcome='shown_directly'`, closed at once and queued (§7.1); response = full
 contract + `repair.status='bypassed'`; the client shows today's result view (no sheet).
@@ -341,7 +344,9 @@ Idempotency: unchanged (`dt_grade.submission_id` UNIQUE). A re-submit returns th
   "from_date": null,                // daily items only: learner-local ISO date of the original submission
   "l1": "zh",                       // the item's own learner L1 (prompt, hint and explanation language)
   "l2": "en",                       // the item's own L2 (the field and both answer sentences)
-  "prompt_l1_passage": null         // daily items only, and only when prompt_l1 is null: the whole L1 passage
+  "prompt_l1_passage": null,        // daily items only, and only when prompt_l1 is null: the whole L1 passage
+  "flow": "edit",                   // "edit" | "retranslate" (2026-12-02, §17): "retranslate" on daily steps that have prompt_l1
+  "learner_marks": null             // retranslate steps only: [[start, end], ...] in learner_sentence (code points); [p, p] = a word left out
 }
 ```
 
@@ -350,8 +355,14 @@ player has no session object to take them from (it used to guess `l2` from the p
 is the UI language). A **closed** step has `where: null` (its target offsets no longer describe its
 `last_text`).
 
+`flow` and `learner_marks` were added on 2026-12-02 ([[decisions/ADR-076-dt-review-is-a-retranslation]]).
+A client that gets no `flow` treats the step as `edit`. `learner_marks` covers every error of the
+sentence with a usable location (not a whole-sentence span), merged, and is `null` unless the step is a
+`retranslate` one.
+
 **Never in a Step**: reference sentence, `corrected_form`, `span_reference`, subtype, kind label,
-clue, explanation, other errors.
+clue, explanation. (`learner_marks` only says *where* in the learner's own sentence; it never says what
+should be there.)
 
 **Where object**: `{"start": 7, "end": 11, "text": "sick", "point": false}` — offsets into the
 text the learner currently has in the field (the original sentence before any check, the
@@ -569,7 +580,7 @@ persisted grade. Ownership checked on `dt_submission.user_id`.
 
 ### 4.11 Daily practice
 
-`GET /repair/practice/due?language_id=<int>` → up to `DT_REPAIR_DAILY_ITEMS` due items for that L2
+`GET /repair/practice/due?language_id=<int>[&ahead=1]` → up to `DT_REPAIR_DAILY_ITEMS` due items for that L2
 (§7.2 selection), each a Step (§4.2) with `surface: "daily_practice"`, `check_cap:
 DT_REPAIR_CHECK_CAP_DAILY`, `from_date` set, `hint_level` as it would be after open (1 if rung 1
 exists, else 0) and `where` filled accordingly, `state: "open"`, plus `"total_due": int` (all due
@@ -580,10 +591,10 @@ whole L1 passage in `prompt_l1_passage`; the sheet shows `prompt_l1 ?? prompt_l1
 
 `POST /repair/items/<item_id>/skip` — body `{"surface": "daily_practice", "since_prev_ms"?,
 "active_ms"?, "client_event_id"?}`. Closes the sitting with event `skipped` (episode outcome
-`skipped`); `due_on` = tomorrow (learner local), not counted as failed. repair_pass items are
+`skipped`); the item is retired (since 2026-11-30; before, `due_on` was tomorrow, not counted as failed). repair_pass items are
 skipped only via finish (400 if surface is repair_pass). Response `{"status":"success","item_id",
-"closed": true, "outcome": "skipped", "answer": null, "back_later": true}` (also when no sitting
-was open: then nothing changes).
+"closed": true, "outcome": "skipped", "answer": null, "back_later": false}` (`true` when no sitting
+was open: then nothing changes and the item is still due).
 
 **No daily finish endpoint.** Daily sittings are closed one item at a time by the calls above, so
 there is no set-level row to finish. The daily summary is counted by the client from what the
@@ -864,7 +875,7 @@ without a rating mapping. Fixed rules live in `scheduling.py` (pure).
 | fixed / no_issue_found with level 2–3 | stays `due`, `due_on = today + DT_REPAIR_HINTED_RETURN_DAYS`; if this item already had a hinted fix sitting before, still `due` (the next unaided fix resolves it) |
 | answer shown (asked, auto after 3 checks, grader failure, budget) | `failed_sittings += 1`; 1 → `due_on = today + 2`; 2 → `today + 4`; 3 (`DT_REPAIR_RETIRE_AFTER_FAILED`) → `retired` |
 | disputed | `disputed` (removed; logged for grader QA) |
-| skipped | stays `due`, `due_on = today + 1`, not counted |
+| skipped | `retired` (since 2026-11-30: a sentence the learner explicitly skips in daily practice is not served again; it used to stay `due` with `due_on = today + 1`, not counted). A sitting closed because the sheet was closed (`closed_early`) stays `due`, `due_on = today + 1` (2026-12-01) |
 | any, if `sitting ≥ DT_REPAIR_MAX_SITTINGS` and not resolved | `retired` |
 
 SPEC §8.4 lists "2 days, then 4, then 7" and "retired after 3 such sittings"; both cannot hold, so
@@ -1002,7 +1013,7 @@ One sheet at a time; `open` while open closes the previous one first.
 
 ### 8.5 State machine (matches mockup views 1:1)
 
-Views (`data-view` on the sheet): `result`, `clean`, `fix`, `ok`, `kept`, `reveal` (heading
+Views (`data-view` on the sheet): `result`, `clean`, `mistake` (daily re-translation only, §17), `fix`, `ok`, `kept`, `reveal` (heading
 compare/disputed), `alt` (reveal with heading no_issue), `summary`; plus transient
 `answer_loading` (spinner in the stage while reveal is fetched). `fix` has sub-states in `fieldState`:
 `idle`, `checking`, `still`, `same`, `error`, and `hintLoading`.
@@ -1011,7 +1022,9 @@ compare/disputed), `alt` (reveal with heading no_issue), `summary`; plus transie
 |---|---|---|---|
 | (open, pass) | `session.clean` | — | `clean` |
 | (open, pass) | steps present | — | `result` (count = steps.length; label "to fix", or "to look at" if every step is `unsure`/`direct`; "The other {n_clean} look fine." hidden when n_clean = 0) |
-| (open, daily) | — | — | `fix` for item 0 |
+| (open, daily) | — | — | `fix` for item 0 (`flow: "edit"`), or `mistake` (`flow: "retranslate"`, no `last_text` yet; with a `last_text` it is a resume and goes to `fix`) |
+| mistake | Next | — | `fix` with an EMPTY box (§17) |
+| mistake | "Mine is fine" | dispute | `reveal` heading "Noted. Compare:" |
 | result | Start | — | first open step |
 | (enter step) | step_kind `direct` | reveal{reason:direct} | `answer_loading` → `reveal` |
 | (enter step) | repair / unsure | open | `fix` (idle) |
@@ -1638,3 +1651,294 @@ These concern grading logic that is validated and was deliberately not changed. 
 - [[database/schema.tech]] · [[api/rpcs.tech]]
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — proposed: atomic write of grade, errors, session and items
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: retire `dt_card`
+- [[decisions/ADR-073-dt-entry-choice-and-review-ahead]] — §16, the page's entry choice
+- [[decisions/ADR-076-dt-review-is-a-retranslation]] — §17, daily review is a re-translation
+- [[tasklist/dt-review-retranslate.tasks]] — TASK-1307 (TASK-1306, a grader change, was withdrawn)
+- [[decisions/ADR-079-dt-show-answer-lock-in-drill]] — §18, proposed: the forced lock-in drill after Show answer
+
+
+## 16. Dual Translation page entry choice and review-ahead (2026-12-01)
+
+[[decisions/ADR-073-dt-entry-choice-and-review-ahead]]. A plain visit to `/dual-translation` opens on two
+choice cards, "Translate something new" (primary, on the hero gradient) and "Review past mistakes" with a
+count pill ("N due", or "N queued" when nothing is due) (`static/js/dual_translation.js` `showEntry`,
+`renderHub`; markup `#dtHub`, styles in `static/css/redesign/translation.css`). The review runs the same `DTRepairSheet` in `mode: 'daily'` as the daily
+session's `dt_repair` block. When a batch ends the page shows "Practice done" with "Keep reviewing past
+mistakes" (pill "N left") and "Translate something new". Skipped straight to the passage: `?test_id=`, a prestudy Produce
+handoff, a "See full feedback" handoff, or a remembered open repair pass; also when the summary call fails
+(guided repair off, 503) or no study language is stored.
+
+- `GET /repair/practice/summary?language_id=` → `{status, due, more}`: `due` = queued items due now
+  (including a sitting left open); `more` = queued items not due yet that review-ahead may serve. Read-only.
+- `GET /repair/practice/due?language_id=&ahead=1`: the batch is the due items first, then `more` items
+  soonest first. Each not-due item in the batch is **pulled forward** (`due_on` = learner-local today,
+  `not_before` = now) so it opens like a due item; `open` still enforces the due check. Excluded from `more`:
+  expired items, items practised in the last `DT_REPAIR_AHEAD_COOLDOWN_HOURS`, items of a submission whose
+  repair pass is still open. `total_due` counts the whole pool in this mode.
+- The hub's first review click uses `ahead` only when nothing is due; "Keep reviewing" always does.
+- `POST /items/<id>/skip` with `closed_early: true` (the sheet closed on a sentence) keeps the item queued,
+  back tomorrow; without it (an explicit "Skip this sentence") the item is retired
+  ([[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]]).
+
+## 17. Daily practice is a re-translation (2026-12-02)
+
+[[decisions/ADR-076-dt-review-is-a-retranslation]], [[tasklist/dt-review-retranslate.tasks]] (TASK-1307). Owner, 2026-12-02:
+"show me my mistake; then when I click next it shows me the English and a box for me to type my translation; then check and
+grade". Applies to both daily surfaces (the Dual Translation page's "Review past mistakes" and the daily session's
+`dt_repair` block), which share the sheet (`mode: 'daily'`). The repair pass (`mode: 'pass'`) is unchanged.
+
+**Server** (`services/dual_translation/repair/service.py`, `settings.py`)
+- `_flow(surface, prompt_l1)` → `"retranslate"` when the surface is daily and the sentence-level `prompt_l1` is
+  non-blank; else `"edit"`. There is no setting for it (removed on request, 2026-12-02). The whole-passage fallback (`prompt_l1_passage`) does not count:
+  it cannot say which sentence to translate.
+- `_mistake_marks(db, item, cache)` → `learner_marks`: the item's sentence's error rows (all of them, not only the item's
+  target), minus those with `span_source == "sentence"` or `correction_source == "reference_sentence"`, as local
+  `[start, end]` spans in code points (a zero-width `[p, p]` for an omission), merged. `practice_due` reads a submission's
+  rows once per batch (`cache`); `open_item` (daily) returns the same two fields. They are computed only for
+  `retranslate` steps.
+- `check`, `hint`, `reveal`, `dispute`, `skip` and every queue rule (§7) are **unchanged**. What the existing code does with
+  a fresh, empty-box translation:
+
+  | Typed text | Result |
+  |---|---|
+  | equal to the learner's original sentence (the last checked text if any) | `unchanged`: no model call, no check used |
+  | equal to the reference after Tier 0 normalisation | `fixed`, no model call (`detail.t0`) |
+  | anything else | re-check (§6); `classify`: `still_flagged` (`target_present` if the flagged error type is reported again, `new_error` for a different serious error), `no_issue_found` (a valid alternative: no error and the corrected form absent), `fixed` (no error and the corrected form present) |
+
+- A daily sitting still opens at `hint_level` 1 when a "where" rung exists, i.e. the location is treated as already given
+  (it is the mistake screen). The first hint a learner can ask for is therefore rung 2 ("what kind"), then 3 ("clue"), then
+  "Show answer". `max_hint_level ≤ 1` at the end of the sitting still resolves the item (§7.3).
+- The `where` the server returns before any check (on `open`, and with a hint) is an offset into the **original** sentence.
+
+**Client** (`static/js/dt-repair-sheet.js`, `static/css/dt-repair.css`, `static/i18n/*.json`)
+- Step state: `retranslate` (`mode === 'daily' && flow === 'retranslate' && step_kind !== 'unsure'`), `stage`
+  (`'mistake'` until Next; a step with a `last_text` is a resume and starts at `'fix'`), `serverText` (true once the server
+  holds a checked text for the sitting), `sameBefore`. The box starts empty; `checkedText` starts as the original sentence so
+  that typing the old mistake again is caught client-side with no request.
+- `where` is applied to the box only once `serverText` is true (a `where` from `open` or from a hint before the first check
+  would underline the wrong part of the new text).
+- View `mistake` (`mistakeHtml`): eyebrow, `h2` "Your mistake", block "You wrote" (`markMistake`: ranges in `<del>`, a
+  zero-width mark as `<span class="dtr-gap" role="img" aria-label="…">`), quiet "Mine is fine", primary **Next**
+  (`data-act="translate"`). Fitted like the answer view (`fitAnswer`), so long sentences step down and clamp.
+- View `fix` for a re-translation: no eyebrow, the L1 sentence as `.dtr-prompt.dtr-source` (larger, four lines; it stays visible
+  with the keyboard open, where an edit-flow prompt is hidden), label "Your translation", placeholder "Type your translation",
+  no "Mine is fine". "Same" message: `dt_repair.same_before` when the text equals the original mistake.
+- Answer views: a re-translation that ended with the answer tags the original "Your mistake"; one accepted as another good
+  wording (`no_issue`) shows the learner's own text as "You wrote".
+- A `direct` step is entered like any other in a re-translation (it is revealed at once only in the pass). Closing the sheet on it
+  posts `skip` with `closed_early`.
+- New strings (all four locales): `dt_repair.mistake_title`, `mistake_tag`, `label_translate`, `placeholder_translate`,
+  `same_before`, `gap_here`. **The zh / ja / es texts were drafted without a native-speaker review.**
+
+**What is not on the device before the answer is asked for**: unchanged. The mistake and translate screens hold the
+learner's own sentence, the marks, the L1 sentence and nothing else (`tests/unit/dt-repair-contract.test.js` asserts that the
+reference sentence, explanation and `with it.` are absent from the DOM, storage and the sheet state on both screens).
+
+**Verification (2026-12-02):** `tests/test_dt_repair_service.py::TestDailyRetranslate` (10), the regenerated contract fixtures
+(`DT_REPAIR_WRITE_FIXTURES=1`; the diff is only `flow` / `learner_marks`), `tests/unit/dt-repair-sheet.test.js` (daily
+re-translation and edit describes), `dt-repair-contract.test.js` (replay of the real daily responses through the new screens),
+`tests/e2e/dt-repair/noscroll.cjs` (1,817 checks over 390x844, 375x667, 1280x800, two keyboard viewports, light / dark,
+en / zh / ja UI; new `mistake` assertions), `integrated.cjs` against the real app over the in-memory store (200 checks).
+
+**Known gaps**
+- No numeric grade is shown for a re-translation ("grade" = fixed / still / no issue). Open question on the plain page.
+- `integrated.cjs`'s "reload resumes the open pass" stage times out on the code as it was before this change too
+  (`resumeAndClean`, after the 2026-12-01 hub entry); the other stages pass. Not fixed here.
+- Not tried on a real phone, Safari or an IME keyboard (the existing TASK for real devices covers the sheet as a whole).
+
+## 18. Lock-in drill after "Show answer" (built in the repo 2026-12-04; migration applied live 2026-12-05; code not deployed until merged)
+
+**Status (2026-12-04):** TASK-1317–1326 are done in the repository (backend, sheet, contract tests, docs); the migration was **applied to the live
+database on 2026-12-05** (TASK-1328; the `kind` CHECK now lists nine kinds, validated), the code is not deployed until the pull request is
+merged, and nothing was tried on a real phone or IME (TASK-1327). An independent review the same
+day found no blocker; its fixes are in (typographic punctuation folded in copies, one `drill_finished` row per item and sitting, the pass
+surface refused while a daily sitting is open, non-finite times ignored, Escape and blur while composing, paste blocked in the full
+phase). Section 18.1: a closing check that does not auto-reveal carries **no** `drill` key (absent, read as null).
+
+[[decisions/ADR-079-dt-show-answer-lock-in-drill]]. Owner, 2026-12-04: after "Show answer" the learner must write the answer out
+five times, then be tested on parts (random blanks), then in full. Answers to the design questions: five copies in every
+language; passing the drill never changes the schedule; no cap on how many drills a learner is forced through. Both surfaces (`mode: 'pass'`,
+`mode: 'daily'`) share the sheet, so both get it. Every threshold below is a design default, not a tuned value.
+
+### 18.1 When it applies (server decision, returned as `drill` on the answer response)
+`service.reveal` and the closing `service.check` (auto reveal) add a `drill` object to their response when **all** hold, else
+`"drill": null` (today's screen, **Next** straight away):
+- `DT_REPAIR_DRILL` is on, and the item closed with the answer shown, by one of two triggers (returned as `drill.trigger`):
+  - **`asked` / `auto_cap`**: `answer_reason` is `asked` (Show answer) or `auto_cap` (check cap reached), whatever the severity;
+  - **`low_grade`**: `answer_reason` is `direct` (the answer was shown without being asked for: a word-choice step, or a
+    sentence beyond the cap of 3 hinted steps) **and the sentence is low-graded** (§18.1a). Owner, 2026-12-04: it "should fire when
+    a user gets a low grade on a sentence too";
+- not `grader_failed` or `budget` (a system fault, not the learner's result); not heading `no_issue` or `disputed` (no drill after
+  "Mine is fine" or an accepted alternative wording); not `unsure` steps, whatever the penalty;
+- a sentence the learner repaired themselves (outcome `self_repaired` / `repaired_alternative`) gets no drill, low-graded or not:
+  no answer was shown, and they have just produced the sentence;
+- there is **no cap** on drills: every qualifying reveal returns a drill, on all three entry points (repair pass,
+  daily-session `dt_repair` block, the Dual Translation page's review). The pass is bounded only by `DT_REPAIR_MAX_TARGETS` (3
+  hinted steps) and a daily batch by `DT_REPAIR_DAILY_ITEMS` (6).
+
+### 18.1a What "low grade on a sentence" means
+There is no per-sentence band: the bands (1–4) are per passage. The sentence's grade is its **penalty**, from the errors the
+grader reported in it, using the rubric's existing severity weights (`severity_weights`, `minor` 1 / `major` 5 / `critical` 25;
+[[business-rules/translation-error-taxonomy]]):
+
+`penalty = Σ weight(severity)` over the sentence's errors with `confidence ≥ DT_REPAIR_UNSURE_CONFIDENCE_MAX` (0.45).
+
+A sentence is **low-graded** when `penalty ≥ DT_REPAIR_DRILL_LOW_PENALTY` (**5**). That is: any one `major` or `critical` error
+(the reader stumbles or the meaning breaks), or five `minor` slips together. One or two minor slips do not qualify. The errors
+are the same rows `_mistake_marks` already reads for the sentence (§17), so no new query or column is needed; the weights are read
+from the rubric config, not hard-coded. Known difference: passage scoring skips errors the grader marks `is_mistake` (a self-corrected slip), the drill's penalty does not (the
+repair store does not read that column). Single-call grades, the only ones that reach the sheet, never set it, so nothing changes today.
+The default is a design default and its share of flagged sentences is **unmeasured**
+(open question on the prose page).
+
+```json
+"drill": {
+  "trigger": "asked",                    // "asked" | "auto_cap" | "low_grade"
+  "copies": 5,                          // DT_REPAIR_DRILL_COPIES
+  "copy_text": "It's a great way to learn by doing.",   // = answer_sentence (already on the device after the reveal)
+  "copy_marks": [[7, 12]],              // = answer_marks, the changed phrase (bold in every copy)
+  "rounds": [                            // 1–3 entries (§18.3)
+    {"share": 0.3, "gaps": [[7, 12]], "retry_gaps": [[3, 7]]},
+    {"share": 0.5, "gaps": [[0, 4], [7, 12]], "retry_gaps": [[2, 6], [10, 15]]}
+  ],
+  "full": "retranslate",                // "retranslate" (sentence-level own-language prompt exists) | "recall"
+  "prompt_l1": "…",                      // the sentence-level own-language prompt; null when full == "recall"
+  "full_checks": 2,                      // DT_REPAIR_DRILL_FULL_CHECKS
+  "gap_misses": 2                        // DT_REPAIR_DRILL_GAP_MISSES
+}
+```
+All offsets are **code-point** offsets into `copy_text` (Python). JavaScript strings are UTF-16, so the client slices through
+`Array.from(text)`, never `String.slice`, or an emoji or rare kanji shifts every later gap. Nothing in `drill` is sent before the answer is asked for (it is built only
+inside the reveal / closing-check response), so the pre-reveal leak checks (§13, §14) are unchanged.
+
+### 18.2 Phase 1 — copy ×5 (client, no request)
+- View `drill_copy`. Shows `copy_text` with `copy_marks` in bold + underline (never colour alone), a counter "Copy {i} of 5" and
+  five progress dots, an empty single-line-or-wrapping box, no button.
+- A copy counts when the typed text equals `copy_text` after the sheet's own `norm` (NFC, line breaks and runs of spaces collapsed,
+  trimmed) and then NFKC on both sides: **case- and punctuation-sensitive, no katakana folding**. Copying must be exact, so this is
+  deliberately stricter than the server's Tier 0 used in phase 3 (`tier0._normalize_l2`: NFKC, plus katakana to hiragana for Japanese).
+  One exception: typographic quotes (U+2018/2019/201A/201B/2032 and U+201C–201F/2033), dashes (U+2010–2015, U+2212) and the ellipsis
+  (U+2026) match their plain forms (`'`, `"`, `-`, `...`), or a sentence containing one could never be copied on an ordinary keyboard.
+  The gaps and the `recall` mode use the same client rule. The match is evaluated on `input` **only when `!event.isComposing`** and again
+  on `compositionend`; a match counts the copy, clears the box, and moves the counter on by itself (so there is no Enter and no IME
+  submit problem). Enter on a non-matching, non-empty box marks the first differing character (dotted underline plus
+  sr-only "Check the marked character", shake unless reduced motion); the copy does not count, the text is kept.
+- Paste and drop are blocked (`paste`, `drop`, `beforeinput` with `insertFromPaste` / `insertFromDrop` / `insertFromYank`);
+  `autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"` so a phone keyboard cannot fix the text.
+- After 5 counted copies: `drill_gaps`, round 1. Misses are counted (`copy_misses`) and never block beyond needing an exact copy.
+
+### 18.3 Phase 2 — random gaps (`services/dual_translation/repair/drill.py`, pure, new)
+`plan_rounds(answer_sentence, answer_marks, l2_code, item_id, sitting) -> list[Round]` is computed on the server (jieba stays in
+Python) and returned in `drill.rounds`.
+1. **Units.** Word-like units with their code-point spans: English / Spanish — maximal runs of letters, digits, apostrophes and
+   hyphens; Chinese — the jieba segmentation (the same segmenter as `services/dictation/tokenizer.py`; falls back to one unit per
+   character when jieba is missing); Japanese — one unit per non-punctuation character (the repository has no Japanese
+   segmenter; the dictation tokenizer is character-level too). Punctuation and spaces are never units and are never blanked.
+2. **Rounds.** `n` = number of units; rounds = `min(3, max(1, n − 1))`; shares are the first `rounds` of
+   `DT_REPAIR_DRILL_GAP_SHARES` (`0.3,0.5,0.7`). Blank count `k = clamp(floor(share × n + 0.5), 1, max(1, n − 1))`.
+3. **Which units.** `rng = random.Random(f"{item_id}:{sitting}:{round}:{attempt}")`. If `answer_marks` is non-empty, one unit that
+   overlaps a mark is chosen first (so every round practises the changed phrase), then `k − 1` more uniformly from the rest. The
+   chosen units are sorted; units that are consecutive (only whitespace between them, or adjacent) merge into **one gap** whose
+   text is the whole run. Gaps are `[start, end]` code-point spans.
+4. **Retry set.** `attempt = 1` gives `retry_gaps` for a round that is repeated once; it is resampled up to 5 times until it
+   differs from `gaps` (accepted equal for sentences too short to differ).
+5. Seeded, so a reload or resume shows the same gaps. If `answer_marks` is empty (the whole sentence differs), no unit is forced.
+6. Edge cases as built: fewer shares than rounds gives fewer rounds; a sentence with no word-like unit gives `drill: null`; marks that
+   overlap no unit force nothing; in Japanese (and in Chinese when jieba is missing) a Latin letter or digit inside the text is one unit
+   per character, as step 1 says literally.
+
+**Client** — view `drill_gaps`: the own-language sentence on top (`prompt_l1`; the learner's own sentence if there is none), then
+`copy_text` with each gap replaced by a sized text input (`aria-label` "Gap {j} of {m}"), heading "Fill the gaps · round {r} of
+{R}". A gap is judged when it is blurred or Enter is pressed (and automatically on an exact match, evaluated as in §18.2): exact
+match under Tier 0 → the gap locks as typed and focus moves to the next; a non-matching, non-empty gap is a miss (dotted
+underline + sr text); after `gap_misses` (2) misses on one gap the gap is **filled in** with its text (marked "shown", bold) and the
+round is recorded as not clean. A round with every gap typed correctly passes. A round that is not clean is repeated **once** with
+`retry_gaps`; after that the learner moves on whatever the result. After the last round: phase 3.
+
+### 18.4 Phase 3 — full
+- `full == "retranslate"`: the existing re-translation screen (§17: own-language prompt, empty box, label "Your translation").
+  The box starts empty; the answer is off screen. **Check** calls `POST /repair/items/<id>/drill/check`.
+- `full == "recall"` (no sentence-level prompt): the sentence is hidden and the box is empty; the learner types it from memory
+  and Check compares exactly (client side, no request). Two failed tries show the answer once more and end the drill.
+
+#### `POST /repair/items/<item_id>/drill/check`
+Body `{"surface", "text", "since_prev_ms"?, "active_ms"?}`. Only for an item already closed `answer_shown`
+whose reveal returned a non-null `drill`; else 409 `NO_DRILL`. Same text validation as §4.6 (non-empty, ≤ `DT_REPAIR_TEXT_MAX_CHARS`).
+1. Text equal to the learner's original sentence → `{"result": "unchanged"}`: no call, no check used.
+2. Tier 0 equal to the reference → `fixed`, no call (`detail.t0`).
+3. Else the re-check ([[features/dt-guided-self-repair.tech]] §6, same `recheck_sentence`), subject to `budget.recheck_allowed`; the
+   drill has its own counter, at most `DT_REPAIR_DRILL_FULL_CHECKS` (2) model calls (errors count), kept in `item.active["drill"]`
+   as `{calls, errors}` (not shown to the learner; it survives a reload mid-drill and is reset when a daily sitting opens).
+   Each call is **checked against** `DT_REPAIR_MAX_CHECKS_PER_DAY` and the token allowance but is **not added to them**: the budget
+   counts `revision_checked` rows and a drill check writes none, so the 2-call cap per drill is the bound (decided 2026-12-04;
+   counting them would need a `budget.py` change). The item's own check cap is not used (it is closed).
+Errors: 409 `NO_DRILL`, 409 `CHECK_IN_PROGRESS`, 503 `DRILL_DISABLED` (flag off). Rate limit `dt_repair.drill_check`: 20 per minute, 300 per
+hour (`web/rate_limits.py`). Response: `{"status":"success","item_id":7001,"result":"fixed"|"no_issue_found"|"still_flagged"|"unchanged"|"error"|"budget_exhausted","full_checks_used":1,"full_checks":2,"where":{…}|null,"drill_over":false,"answer":null}`.
+`still_flagged` with a check left: "Still not quite. Try again." and the box is kept. The second `still_flagged`, `budget_exhausted`,
+or a second consecutive `error` returns `drill_over: true` (and, for `still_flagged` and `budget_exhausted`, `answer` — the same
+Answer object as §4.7 — so the learner sees it once more); the drill ends, never in a dead end. `fixed` and `no_issue_found` return
+`drill_over: true` with `answer: null` (for `no_issue_found` the client shows the learner's wording beside the answer already held).
+A call while another drill check for the same item is in flight returns 409 `CHECK_IN_PROGRESS` (the §4.6 mechanism). There is no replay
+store: a lost response is re-sent and counts as a new check, which the cap of 2 model checks bounds. Drill checks write no row; their
+results are summarised in the one `drill_finished` event (§18.5).
+
+### 18.5 Finishing and logging
+`POST /repair/items/<item_id>/drill/finish`, body
+`{"surface", "client_check_id" (uuid, idempotency key), "ended": "completed"|"full_failed"|"full_unchecked"|"abandoned", "copies_done", "copy_misses", "rounds": [{"round", "gaps", "misses", "shown", "repeated"}], "full": {"mode", "checks", "result"}, "active_ms"}`.
+Response `{"item_id", "recorded"}`; `recorded` is false (HTTP 200, nothing written, one log line per process) when the database
+rejects the `drill_finished` kind because the migration is not applied. Everything is clamped, never a 400, except `surface`,
+`client_check_id` and `ended`; `rounds[].gaps`, `misses` and `shown` accept a count or a list (its length is used); `text` is read from
+`full.text` or a top-level `text`; `trigger` is the server's, not the client's; 409 `NO_DRILL` for an item that does not qualify.
+Writes **one** `dt_repair_event` row: `kind = 'drill_finished'`, `hint_level = 4`, `result` = the full-phase result when it is one of
+the table's four values, else NULL, `text` = the last full-phase text (≤ 400), `result_detail` = `{"trigger", "ended", "copies_done", "copy_misses", "rounds", "full", "active_ms"}`.
+Idempotent on `(item_id, client_check_id)` (`uq_dt_repair_event_check`), and **one row per item and sitting whatever the key**: a
+finish for an item and sitting that already has a `drill_finished` row returns `recorded: true` and writes nothing. The pass surface is
+refused (409 `NO_DRILL`) while a daily sitting is open on the item, for both routes. Never changes `outcome`, `queue_status`, `due_on`,
+`failed_sittings` or any score (ADR-079 decision 5). `abandoned` is sent best-effort when the sheet is closed mid-drill
+(`fetch` with `keepalive`); a lost send leaves the item as the reveal left it. Study time: the existing credits
+(§7.5) already cover the sheet's active time; the pass clamp (300 s) is left as it is (open question).
+
+### 18.6 Configuration (`settings.py`)
+| Variable | Default | Meaning |
+|---|---|---|
+| `DT_REPAIR_DRILL` | `true` | Master switch; off → `drill: null` everywhere. |
+| `DT_REPAIR_DRILL_LOW_PENALTY` | `5` | Sentence penalty (minor 1 / major 5 / critical 25) at or above which a sentence is low-graded (§18.1a). |
+| `DT_REPAIR_DRILL_COPIES` | `5` | Copies in phase 1, same for every language (owner, 2026-12-04). |
+| `DT_REPAIR_DRILL_GAP_SHARES` | `0.3,0.5,0.7` | Share of the words blanked in rounds 1–3. |
+| `DT_REPAIR_DRILL_GAP_MISSES` | `2` | Misses on one gap before it is filled in. |
+| `DT_REPAIR_DRILL_FULL_CHECKS` | `2` | Model checks allowed in phase 3. |
+
+### 18.7 Database
+One additive migration `migrations/dt_repair_drill_event.sql` (+ rollback): drop and recreate the `kind` CHECK on `dt_repair_event`
+with `drill_finished` added. No new table, no new column. **Written, not applied**, until the owner says so (the repository's
+migration rule). Update [[database/schema.tech]] and [[api/rpcs.tech]] when it is.
+
+### 18.8 Client changes
+Files: `static/js/dt-repair-sheet.js` (views `drill_copy`, `drill_gaps`, `drill_full`; the answer view's primary button reads
+"Practise it" when `drill` is non-null, **Next** otherwise), `static/css/dt-repair.css`, `static/i18n/{en,zh,ja,es}.json`. New
+strings (all four locales, zh / ja / es unreviewed): `dt_repair.drill_start`, `drill_copy_title`, `drill_copy_count`,
+`drill_copy_mark`, `drill_gaps_title`, `drill_gap_label`, `drill_gap_shown`, `drill_full_title`, `drill_again`, `drill_done`.
+The no-scroll rule holds: long sentences use `fitAnswer`; a gap round of a 60-character Japanese sentence must fit at 375×667 with
+the keyboard open (prompt hidden as in the edit flow if it does not). Closing (× / Escape) during a drill closes the sheet:
+pass → `finish{closed_early:true}` (items are already queued from the reveal); daily → nothing more to post (the item was closed at
+the reveal) besides the `abandoned` drill event. Reduced motion: no shake, no auto-advance delay beyond the match itself.
+
+### 18.9 Testing strategy
+- **Unit (Python, `drill.py`):** the same seed gives the same gaps; every round includes a unit overlapping `answer_marks`; `k`
+  within bounds for n = 1, 2, 3, 4, 12; consecutive units merge into one gap; punctuation is never in a gap; `retry_gaps` differ
+  for a normal sentence; Chinese uses jieba and falls back to characters; Japanese is per character; an empty `answer_marks` forces
+  nothing.
+- **Service:** the eligibility matrix (`asked` and `auto_cap` yes; `grader_failed`, `budget`, `direct`, disputed, no-issue, unsure no;
+  flag off no; `direct` step: yes when low-graded (one major; five minors) and no for one minor; low-confidence errors do not add to the penalty; self-repaired low-graded sentence no; all three entry points yes, no cap); `drill/check`: unchanged and Tier 0 make no model call, two model checks at
+  most, budget exhausted ends the drill; `drill/finish` writes exactly one row and is idempotent; outcome, `due_on`,
+  `failed_sittings` and scores are identical with and without a drill; no response before the reveal contains `drill`.
+- **Client (vitest):** a counted copy auto-advances and clears the box; a near miss does not count; paste, drop and
+  `insertFromPaste` do nothing; composition does not submit or count mid-IME; gap flow (typed, missed twice → shown, round repeats
+  once); a reload shows the same gaps; × closes and posts `abandoned`.
+- **E2E:** extend `tests/e2e/dt-repair/noscroll.cjs` with the three drill views at 390×844, 375×667, 1280×800 and two keyboard
+  viewports, en / zh / ja. The leak assertions (reference sentence absent before the reveal) stay as they are.
+- **Not covered until tried:** a real phone, Safari and an IME keyboard (the existing real-device task covers the sheet as a whole).
+
+### 18.10 Open questions
+See the frontmatter of [[features/dt-guided-self-repair]]: study-time clamp and the unreviewed zh / ja / es strings. Decided: a
+passed drill never changes the schedule; there is no cap.

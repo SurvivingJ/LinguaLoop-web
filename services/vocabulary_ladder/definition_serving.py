@@ -415,6 +415,30 @@ def _stored_options(content: dict) -> tuple[list, str]:
             str(content.get('correct_answer') or content.get('correct_definition') or ''))
 
 
+def pick_distractors(pool: GlossPool, vocab_id: int, key: str, key_level: Optional[str],
+                     rng: random.Random, count: int = DISTRACTORS) -> list[str]:
+    """Up to ``count`` wrong glosses for the meaning of ``vocab_id`` whose
+    right gloss is ``key``: same part of speech and level where the pool
+    allows, similar word frequency and gloss length first
+    (``Lexicon.definitions_near``), never another gloss of the same word.
+
+    Oversampled, then any candidate sharing a gloss term with the key is
+    dropped ("simply; merely" beside the key "just a little; merely" makes
+    two options right). Also used by the post-test word quiz.
+    """
+    lex = pool.lexicon_for(key_level, pool.pos_of.get(vocab_id))
+    if lex is None or not key:
+        return []
+    key_terms = gloss_terms(key)
+    return [d for d in lex.definitions_near(
+        frequency=pool.frequency.get(vocab_id),
+        key_definition=key,
+        exclude_sense_ids=pool.ids_of_vocab.get(vocab_id, set()),
+        count=_OVERSAMPLE,
+        rng=rng,
+    ) if not (gloss_terms(d) & key_terms)][:count]
+
+
 def rebuild(plan: Plan, sense_id: int, content: dict) -> Optional[dict]:
     """``content`` with options in the learner's language, or None when impossible."""
     pool = plan.pool
@@ -425,21 +449,8 @@ def rebuild(plan: Plan, sense_id: int, content: dict) -> Optional[dict]:
     key, key_level = pool.key_gloss(vocab_id, rank, level)
     if not key:
         return None
-    lex = pool.lexicon_for(key_level, pool.pos_of.get(vocab_id))
-    if lex is None:
-        return None
     rng = random.Random(f'{TYPE}:l1:{sense_id}:{plan.nl_language_id}')
-    # Oversampled, then any candidate sharing a gloss term with the key is
-    # dropped ("simply; merely" beside the key "just a little; merely" makes
-    # two options right).
-    key_terms = gloss_terms(key)
-    distractors = [d for d in lex.definitions_near(
-        frequency=pool.frequency.get(vocab_id),
-        key_definition=key,
-        exclude_sense_ids=pool.ids_of_vocab.get(vocab_id, set()),
-        count=_OVERSAMPLE,
-        rng=rng,
-    ) if not (gloss_terms(d) & key_terms)][:DISTRACTORS]
+    distractors = pick_distractors(pool, vocab_id, key, key_level, rng)
     if len(distractors) < DISTRACTORS:
         return None
     options = [key] + distractors

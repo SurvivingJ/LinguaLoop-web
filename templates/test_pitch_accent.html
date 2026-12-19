@@ -6,13 +6,11 @@
    scrolling stage, the Quick pad / Contour scratchpad in a pinned dock. The
    player fills the header's subtitle (test title) and right-hand slot (clock). #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Pitch Accent Trainer | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 trainer-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('tests') }}{% endblock %}
 {% block task_title %}<span data-i18n="pitch.title">Pitch Accent Trainer</span>{% endblock %}
 {% block task_glyph %}音{% endblock %}
 

@@ -87,7 +87,7 @@ export function countWord(stage, attempts, nWords, formats) {
 
 /**
  * words: [{sense_id, stage, target, cap, cold, formats:[...]}]
- * Returns { next(), answer(item, res), remaining(), progress(sid) }.
+ * Returns { next(), answer(item, res), remaining(), exercisesLeft(), activeSenseIds(), progress(sid) }.
  */
 export function createDrill(words, opts = {}) {
   const rng = opts.rng || Math.random;
@@ -221,6 +221,10 @@ export function createDrill(words, opts = {}) {
     answer,
     skip,
     remaining: () => active().length,
+    // Right answers the words still being drilled need, at the least: a miss
+    // or an uncounted answer (too close to the last, same format) adds more.
+    exercisesLeft: () => active().reduce((n, x) => n + Math.max(0, x.target - x.counted), 0),
+    activeSenseIds: () => active().map((x) => x.w.sense_id),
     progress: (sid) => {
       const x = W.get(sid);
       return x ? { counted: x.counted, target: x.target } : null;
@@ -496,13 +500,14 @@ export function runIntroDrill(cardEl, block, opts = {}) {
 
     function header() {
       if (opts.setHeader) {
-        opts.setHeader(
-          T(
-            'intro.progress',
-            { n: drill.remaining(), total: words.length },
-            'New words — {n} of {total} to go'
-          )
-        );
+        opts.setHeader(T('intro.progress', { n: drill.remaining() }, 'New words — {n} left'));
+      }
+      if (opts.setProgress) {
+        opts.setProgress({
+          exercises: drill.exercisesLeft(),
+          senseIds: drill.activeSenseIds(),
+          usedSpacers,
+        });
       }
     }
 

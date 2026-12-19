@@ -54,7 +54,7 @@ export default [
   },
   {
     // ES modules (import/export) — everything else in static/js is a classic script.
-    files: ['static/js/session/**/*.js'],
+    files: ['static/js/session/**/*.js', 'static/js/seals/**/*.js'],
     // LinguaI18n is declared by dt-error-card.js / exercise-renderers.js; the session modules read it as a global.
     languageOptions: { sourceType: 'module', globals: { LinguaI18n: 'readonly' } },
   },
@@ -63,6 +63,7 @@ export default [
     files: [
       'static/js/pages/test.js',
       'static/js/pages/test-dictation.js',
+      'static/js/pages/test-shadowing.js',
       'static/js/pages/test-prestudy.js',
     ],
     languageOptions: { sourceType: 'module' },
@@ -76,6 +77,16 @@ export default [
       'static/js/pages/counter-drill.js',
       'static/js/pages/grammar-drill.js',
       'static/js/grammar/**/*.js',
+    ],
+    languageOptions: { sourceType: 'module', globals: { escapeHtml: 'off' } },
+  },
+  {
+    // Particle drill: ES modules (engine in static/js/particles, page in pages/particle-drill.js).
+    files: [
+      'static/js/particles/**/*.js',
+      'static/js/pages/particle-drill.js',
+      'static/js/idioms/**/*.js',
+      'static/js/pages/idiom-trainer.js',
     ],
     languageOptions: { sourceType: 'module', globals: { escapeHtml: 'off' } },
   },

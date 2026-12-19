@@ -3,7 +3,7 @@ title: Daily Session Runner (`/session`) — Technical Specification
 type: page-tech
 status: complete
 prose_page: study-session.md
-last_updated: 2026-11-23
+last_updated: 2026-12-01
 dependencies:
   - "route: `/session` is registered by `web/pages.py::register_pages` (table entry `('/session', 'study_session_page', 'study_session.html')`) → templates/study_session.html"
   - "blueprint: routes/study_session.py (study_session_bp, url_prefix /api/study-session, registered in app.py::_register_blueprints)"
@@ -64,6 +64,11 @@ The ordering layer is **pure Python** (`services/study_session/queue.py`; it rea
     "progress": { "completed": 0, "total": 7 }, "next_index": 0,
     "governor": { "level": "normal", "overdue_items": 0, "overdue_minutes": 0, "threshold_minutes": 0,
                   "new_words_quota": 10, "new_words_effective": 10 } /* null without a plan */,
+    "word_stats": null /* or { reviews_due, review_minutes, new_words_target, new_words_started,
+                  new_words_left, new_words_minutes } — present from the first load of the day,
+                  same arithmetic as `tail` (reviews_due = governor.due_items, 0 if 'practice' is
+                  excluded; new_words_left = max(0, min(E - ST, U))) */,
+    "test_minutes": 12.0 /* daily_session_targets.test_budget_minutes (0 when unknown) */,
     "tail": null /* or { reviews_left_items, reviews_left_minutes, new_words_left, new_words_left_minutes } */,
     "tail_queue": [] /* optional practice chunks, is_bonus + is_tail, never part of queue/progress */,
     "queue": [
@@ -123,7 +128,7 @@ key and degrades to no surface items.
 ## Ordering Algorithm
 
 `services/study_session/queue.py::build_session_queue(tests, targets, completed_blocks, user_id, load_date, speed_round_available=False)`
-composes the pure helpers below (flashcards first, then tests interleaved with practice chunks and Dual Translation items, then the optional speed round). Determinism is the contract: two GETs must yield identical order.
+composes the pure helpers below (tests interleaved with practice chunks and Dual Translation items; the 10-card flashcards blocks divided evenly over every gap, i.e. the start, after each test and the end, by `_interleave_flashcards`; then pre-study inserted directly before its test, so a flashcards block never sits between them; then the optional speed round). Determinism is the contract: two GETs must yield identical order.
 
 1. **`_stable_seed(user_id, load_date)`** — `int(sha256(f"{user_id}:{load_date}")[:8], 16)`.
    Seeds a `random.Random` so ordering is fixed per learner per day.
@@ -149,6 +154,11 @@ appears mid-session; identical order across GETs; `next_index` still points at t
 incomplete item (`_next_incomplete_index`).
 
 ## Component Specification
+
+### `runsheet.js` (ES module, `static/js/session/runsheet.js`) — Today-card run-sheet
+- **`buildRunSheet({ queue, newWordItems, wordStats, testMinutes, practiceOnly })`** → `{ sections, rows, done, total, minutesLeft }`. Rows: `review`, `learn` (words section), `flashcards`, `prestudy`, `tests`, `dt`, `dt_repair`. Tail, extra and deferred (`is_bonus`) items are never counted. A review/learn row with no planned practice chunk is `optional` and excluded from `done`/`total`/`minutesLeft`; `minutesLeft` is null unless every unfinished planned row has an estimate (tests use `test_minutes / tests`, practice uses chunk `minutes`, prestudy `minutes_est`).
+- **`renderRunSheet(sheet, { t, esc })`** → HTML string for `#sessionRunSheet` (classes `.session-sheet*` in `static/css/redesign/session.css`). i18n keys `session.sheet.*` in all four locales.
+- **Controller wiring:** `loadSession` stores `word_stats` / `test_minutes`; `renderStart` calls `paintRunSheet()`, and when items are already done also `refreshWordStats()` (re-GET, repaint only; skipped when the page has no `#sessionRunSheet`). The old per-item seal strip (`#sessionStartItems`) was removed. Tests: `tests/unit/session-runsheet.test.js`, `tests/test_study_session_tail.py` (word_stats cases).
 
 ### `controller.js` (ES module, `static/js/session/controller.js`)
 - **Module state (`session`):** `languageId`, `queue[]`, `index`, `player`,
@@ -177,7 +187,8 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
   `LinguaShell.setTaskHeader(headerFor(item))` (title = item type, subtitle = test title, glyph =
   seal); on the start card and summary it calls `setTaskMode(false)` (tab page).
 - Layout: `body.ld-task` > `header#ldTaskbar` + `main.ld-main--task` > `#sessionProgress.ld-strip`
-  (dots `#sessionDots`, count `#sessionProgressCount`; the old fill bar is kept but `hidden`) +
+  (label `#sessionHeaderLabel`, exercises-left text `#sessionProgressLeft`, dots `#sessionDots`, single-item bar
+  `#sessionProgressBar`/`#sessionProgressFill`, count `#sessionProgressCount`) +
   `#sessionSaveStatus` + `#sessionStage.session-stage` (flex column filling the remaining height;
   `overflow-y: auto` only as a fallback). The old `.session-stage { min-height: 50vh }` is gone.
 - `mount(container, ctx)` additionally receives optional `ctx.frame = { setHeader, onBack, stage }`;
@@ -188,9 +199,26 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
   `/session?mode=practice` (`session.practiceOnly`).
 - No runner-level Skip button; a player that allows skipping renders its own control and calls
   `ctx.onSkip()`.
+- **Progress reporting ("exercises left", 2026-12-04).** `ctx.frame` also has `progressInStrip` (true in
+  practice mode) and `setProgress({ left, words, total, atLeast })`; the controller stores it on
+  `item.progress` (cleared when the item starts; ignored from an item no longer on stage) and
+  `updateProgressHeader()` renders it — practice mode only: `#sessionProgressLeft` replaces the
+  label, dots stay (a bar when the queue has one item), the count reads "Round i of n" over the
+  `kind==='practice'` items (blank for one round or a speed round), otherwise done/total as before.
+  Snapshot maths and wording live in `static/js/session/progress.js` (`pendingProgress`: rest of
+  the list + `retryQueue`, ladder markers uncounted; `atLeast` marks the new-word drill's lower
+  bound from `createDrill().exercisesLeft()`). Players: `practice.js` (right answer updates at once,
+  a miss after the attempt POST says whether it requeues), `speed_round.js`, `intro_drill.js` via
+  `opts.setProgress`. Header right side = `progressEndText(left, correct, answered, inStrip)`:
+  accuracy only when the strip carries the count, else "N left · accuracy". i18n keys
+  `session.progress_left[_one]`, `session.progress_left_min[_one]`, `session.progress_done`,
+  `session.progress_short`, `session.round_of`, `session.words_left[_one]`,
+  `session.practice_progress_label`; `intro.progress` is now "New words — {n} left". Tests:
+  `tests/unit/session-practice-progress.test.js`, `session-practice-strip.test.js`. See
+  [[tasklist/practice-progress-clarity.tasks]].
 
 ### Accessibility (TASK-709)
-- `#sessionProgress`: `aria-live="polite"`, `data-i18n-aria="session.progress_label"`.
+- `#sessionProgress`: `aria-live="polite"`, `data-i18n-aria="session.progress_label"` (practice mode repoints it to `session.practice_progress_label`).
 - `#sessionDots`: `role="list"`; each dot `role="listitem"` with
   `aria-label = T('session.dot_label', {type, state})`, built from `itemTypeLabel()`
   and `dotStateLabel()`.

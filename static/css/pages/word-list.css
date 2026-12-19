@@ -161,7 +161,7 @@
   color: var(--ink-2);
 }
 
-/* Words still in word_upload_queue (ADR-069). */
+/* Words still in word_upload_queue (ADR-082). */
 .wl-page .wl-badge.queued {
   background: var(--surface-2);
   color: var(--ink-2);

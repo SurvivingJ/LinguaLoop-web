@@ -39,6 +39,21 @@ _PROCESSOR_CLASSES: dict[str, type[BaseLanguageProcessor]] = {
 }
 
 
+def drop_spaced_phrases(phrases: list[dict], language_code: str) -> list[dict]:
+    """Discard detected phrases that contain whitespace in unspaced languages.
+
+    Japanese and Chinese are written without spaces, so a phrase like
+    "為る ます た" is the model echoing the space-joined lemma list rather than
+    naming an expression. 90 such entries reached dim_vocabulary as headwords.
+    """
+    if not get_nlp_metadata(language_code).needs_segmentation:
+        return phrases
+    kept = [p for p in phrases if not any(c.isspace() for c in p.get("phrase", ""))]
+    if len(kept) != len(phrases):
+        logger.info("Dropped %d spaced %s phrase(s)", len(phrases) - len(kept), language_code)
+    return kept
+
+
 class VocabularyExtractionPipeline:
     """
     Main entry point for vocabulary extraction.
@@ -144,6 +159,7 @@ class VocabularyExtractionPipeline:
                 language_id=lang_config.id,
                 model=phrase_cfg['model'],
             )
+            phrases = drop_spaced_phrases(phrases, language_code)
 
         # Step 3: Replace component lemmas with combined phrases
         lemmas = [t.lemma for t in lemma_tokens]
@@ -269,6 +285,7 @@ class VocabularyExtractionPipeline:
                 language_id=lang_config.id,
                 model=phrase_cfg['model'],
             )
+            phrases = drop_spaced_phrases(phrases, language_code)
 
         # Build lookup maps for metadata
         # lemma → dominant POS (first occurrence wins)

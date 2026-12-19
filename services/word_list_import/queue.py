@@ -1,4 +1,4 @@
-"""Word-upload work queue (ADR-069, wiki/features/word-upload-queue.tech.md).
+"""Word-upload work queue (ADR-082, wiki/features/word-upload-queue.tech.md).
 
 A learner's uploaded words land in ``word_upload_queue`` as raw text. No LLM
 runs in the web process: the operator builds the missing assets offline with

@@ -62,6 +62,7 @@ ENDPOINT_LIMITS = {
     'dual_translation.submit': (('10 per minute; 120 per hour', user_or_ip),),
     'dt_repair.check': (('20 per minute; 300 per hour', user_or_ip),),
     'dt_repair.hint': (('60 per minute', user_or_ip),),
+    'dt_repair.drill_check': (('20 per minute; 300 per hour', user_or_ip),),
     'dt_repair.practice_due': (('30 per minute', user_or_ip),),
     # A cache miss makes a model call (ADR-064): generous for a learner, bounded for a script.
     'practice.get_exercise_explanations': (('30 per minute; 600 per day', user_or_ip),),

@@ -49,7 +49,6 @@ HISTORICAL_DEFINER_FILES: frozenset[str] = frozenset({
     "phase13_apply_study_plan_template.sql",
     "phase13_build_daily_session.sql",
     "phase13_compute_weekly_plan_helpers.sql",
-    "phase13_refresh_practice_time_estimates.sql",
     "phase18_practice_time_seconds.sql",
     "phase3_rpc_fixes.sql",
     "phase6_security_hardening.sql",

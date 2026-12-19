@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Work the word-upload queue: learners' uploaded words -> every asset -> watchlist.
 
-ADR-069 / wiki/features/word-upload-queue.tech.md. Learners' words wait in
+ADR-082 / wiki/features/word-upload-queue.tech.md. Learners' words wait in
 ``word_upload_queue``; this script is the operator's side. It never calls an
 LLM itself. It writes the worklists the authoring skills already answer, and
 after each upload it re-checks the queue and finishes every word whose

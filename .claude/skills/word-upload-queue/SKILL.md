@@ -5,7 +5,7 @@ description: Work the learner word-upload queue (word_upload_queue table) — tu
 
 # Word-Upload Queue
 
-Learners upload words on `/word-list`. By default (ADR-069) the web app does no
+Learners upload words on `/word-list`. By default (ADR-082) the web app does no
 LLM work: each word becomes a `pending` row in `word_upload_queue`. This skill is
 the operator's side. **You write the content**, using the existing authoring
 skills; `scripts/word_upload_queue.py` tells you which skill to run on which

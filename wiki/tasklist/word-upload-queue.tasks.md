@@ -11,7 +11,7 @@ done: 0
 
 ---
 
-## TASK-1276: Queue uploaded words for offline asset building
+## TASK-1347: Queue uploaded words for offline asset building
 
 **Status:** [?] Done (repo) 2026-11-28, awaiting live apply of `migrations/word_upload_queue.sql`
 **Feature:** word-upload-queue
@@ -22,7 +22,7 @@ done: 0
 **Description:**
 Owner: "Ideally they get put into a queue db table and then I can run ai LLM over them to
 build the assets etc." — keep the inline path as an option, build every asset, no credits.
-Built per [[decisions/ADR-069-word-upload-queue]] and [[features/word-upload-queue.tech]].
+Built per [[decisions/ADR-082-word-upload-queue]] and [[features/word-upload-queue.tech]].
 
 **Acceptance Criteria:**
 - [x] `word_upload_queue` table with RLS on, service role only (migration lint passes).
@@ -41,7 +41,7 @@ seconds; `python scripts/word_upload_queue.py status` lists the second as buildi
 
 ---
 
-## TASK-1277: Japanese inflection and CJK compounds in the shared word resolver
+## TASK-1348: Japanese inflection and CJK compounds in the shared word resolver
 
 **Status:** [ ] Not Started
 **Feature:** word-upload-queue

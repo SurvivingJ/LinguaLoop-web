@@ -5,7 +5,7 @@ status: complete
 prose_page: daily-session-implementation-analysis.md
 last_updated: 2026-11-23
 dependencies:
-  - "build_daily_session RPC (migrations/build_daily_session_dt_agreed.sql — canonical since 2026-11-17; live md5(prosrc) 43a63508… verified 2026-11-23)"
+  - "build_daily_session RPC (migrations/archive/build_daily_session_dt_agreed.sql — canonical since 2026-11-17; live md5(prosrc) 43a63508… verified 2026-11-23)"
   - "get_recommended_tests RPC (migrations/dictation_cap_cjk_word_count.sql — canonical; live md5(prosrc) 1e110653… verified 2026-11-23)"
   - "services/study_plan_service.py, services/test_service.py, routes/study_session.py"
   - "static/js/session/* , templates/study_session.html"
@@ -207,7 +207,7 @@ Feedback: submit handlers → apply_attempt_timing_and_progress →
 
 ### F13 (L) — Migration/live drift risk on build_daily_session — 🟡 MITIGATED, not eliminated (TASK-710, 2026-08-07)
 - Update 2026-11-23: the canonical definition of the function is now
-  `migrations/build_daily_session_dt_agreed.sql` (live body checked by md5);
+  `migrations/archive/build_daily_session_dt_agreed.sql` (live body checked by md5);
   the older definitions, including `migrations/archive/phase13_build_daily_session_classifier_drill.sql`,
   are in `migrations/archive/`. `migrations/phase13_build_daily_session.sql`
   stays because it also holds `test_time_estimate` and `week_start_for`.

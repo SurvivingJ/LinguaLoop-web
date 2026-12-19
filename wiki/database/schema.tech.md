@@ -3,7 +3,7 @@ title: Database Schema — Technical Specification
 type: schema-tech
 status: complete
 prose_page: ../database/schema.md
-last_updated: 2026-11-27
+last_updated: 2026-12-01
 dependencies:
   - "Supabase PostgreSQL"
   - "pgvector extension"
@@ -28,6 +28,7 @@ The schema lives in Supabase PostgreSQL with Row-Level Security (RLS) policies o
 **Total relations (live, 2026-11-23):** 108 in schema `public`: 100 tables and 8 views (the 2026-05-12 count of 64 is superseded; 28 tables were dropped on 2026-09-22 and about 60 were added since, all listed below). `language_model_config` was dropped by the 2026-05-05 model-routing refactor ([migrations/drop_dim_languages_model_columns.sql](../../migrations/drop_dim_languages_model_columns.sql)).
 **Enum types:** 1 (`exercise_source_type`, values `grammar, vocabulary, collocation, conversation, style`; only `vocabulary` and `collocation` rows remain meaningful after the archive)
 **Views:** 8, all `security_invoker = true` (see Views)
+*Added after this count (2026-12-01, ADR-075): `time_estimate_excluded_users` and `surface_time_estimates`, both RLS on with no policy.*
 **Triggers:** 23 across 17 tables (see Triggers)
 **RLS coverage:** all 100 tables have RLS enabled; 42 carry at least one policy, the rest are RLS-on with no policy (service role only). No table grants INSERT, UPDATE or DELETE to `anon` or `authenticated`.
 **Application functions:** 214 (85 SECURITY DEFINER), plus extension functions; see [[database/rpcs.tech]]. Extensions installed: `plpgsql`, `pg_stat_statements`, `uuid-ossp`, `pgcrypto`, `intarray`, `supabase_vault`, `vector` 0.8.0, `pg_trgm`, `fuzzystrmatch`.
@@ -1314,6 +1315,7 @@ Bayesian Knowledge Tracing (BKT) state for each user-sense pair.
 | `updated_at` | timestamptz | YES | now() | |
 | `placement_correct` | smallint | NO | 0 | Placement answers counted as correct evidence (`placement_evidence_kind.sql`) |
 | `placement_wrong` | smallint | NO | 0 | Placement answers counted as wrong evidence |
+| `self_report_known` | smallint | NO | 0 | Times the learner marked the sense "I already know this" in prestudy (ADR-078; `prestudy_self_report_known.sql`, applied 2026-12-04). Never counted as a word-test answer |
 
 - **Primary Key:** `user_vocabulary_knowledge_pkey (id)`
 - **Unique:** `user_vocabulary_knowledge_user_id_sense_id_key (user_id, sense_id)`
@@ -2099,7 +2101,28 @@ One row per sentence of an active test's transcript, written by `scripts/build_t
 - **Foreign Keys:** `test_id` -> `tests.id` (CASCADE)
 - **Triggers:** BEFORE INSERT OR UPDATE OF test_id, char_start, char_end, l2_text -> `test_sentences_check_l2_text()` (check_violation on mismatch or span past the transcript end)
 - **RLS:** Enabled, no policies; `REVOKE ALL FROM PUBLIC, anon, authenticated`; `GRANT ALL TO service_role`
-- **Referenced by:** test_sentence_references
+- **Referenced by:** test_sentence_references, test_sentence_audio (not applied)
+
+### `test_sentence_audio` — **written, not applied** (TASK-1329, ADR-080)
+
+One TTS clip per shadowing line (a sentence, or one part of a long sentence) and speed. Migration
+`migrations/shadowing_sentence_audio.sql` (rollback `_rollback.sql`); filled by `scripts/build_sentence_audio.py`
+(TASK-1335, not written). Read by `GET /api/tests/<id>/shadowing`, which works without the table.
+
+| Column | Type | Nullable | Default | Notes |
+|--------|------|----------|---------|-------|
+| `id` | bigint | NO | identity | PK |
+| `sentence_id` | bigint | NO | | FK -> test_sentences ON DELETE CASCADE |
+| `chunk_idx` | smallint | NO | 0 | Part of a long sentence (`services.shadowing.build_lines`). CHECK >= 0 |
+| `speed` | real | NO | 1.0 | CHECK 0.25 < speed <= 2 |
+| `voice` | text | NO | | Azure voice name |
+| `audio_url` | text | NO | | CHECK `^https://` |
+| `duration_ms` | integer | NO | | CHECK > 0 |
+| `text_hash` | text | NO | | sha256(line text)[:32]; a clip is served only while it matches the line |
+| `created_at` | timestamptz | NO | now() | |
+
+- **Unique:** (`sentence_id`, `chunk_idx`, `speed`)
+- **RLS:** Enabled, no policies; `REVOKE ALL FROM PUBLIC, anon, authenticated`; `GRANT ALL TO service_role`
 
 ### `test_sentence_references`
 
@@ -2151,6 +2174,8 @@ tables are service-role only (RLS on, all client privileges revoked, no policy).
 
 ### `prestudy_sessions`
 One row per prestudy session (the Measurement record).
+
+*2026-12-04: `marked_known_senses integer[] NOT NULL DEFAULT '{}'` (words marked "I already know this"; ADR-078, `prestudy_self_report_known.sql`, applied 2026-12-04) is added to the table below.*
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2331,7 +2356,7 @@ Defined in `migrations/dt_guided_self_repair.sql`; written only by `services/dua
 
 `dt_repair_item`: `id` bigint NN identity; `session_id` bigint NN; `user_id` uuid NN; `submission_id` bigint NN; `error_id` bigint NN; `l2_language_id` integer NN; `sentence_index` smallint NN (>= 0); `step_order` smallint (null or >= 0); `step_kind` text NN (CHECK `repair`,`unsure`,`direct`); `ladder` text NN (CHECK `full`,`short`,`none`); `location_available` boolean NN; `subtype` text NN; `severity` text NN (CHECK `minor`,`major`,`critical`); `confidence` real; `repro_start`, `repro_end`, `ref_start`, `ref_end` integer NN (CHECK each end >= its start); `span_start`, `span_end` smallint (both null or both set); `sitting` smallint NN default `0`; `sitting_open` boolean NN default `false`; `hint_level` smallint NN default `0` (CHECK 0..4); `checks_used`, `calls_used` smallint NN default `0`; `last_text` text (CHECK length <= 400); `active` jsonb; `opened_at` timestamptz; `check_lock_until` timestamptz; `outcome` text (CHECK `self_repaired`,`repaired_alternative`,`answer_shown`,`shown_directly`,`disputed`,`skipped`,`unsure_revised`,`unsure_dismissed`,`unsure_skipped`); `answer_reason` text (CHECK `asked`,`auto_cap`,`grader_failed`,`budget`,`direct`); `max_hint_level` smallint (null or 0..4); `n_checks` smallint NN default `0`; `time_ms`, `first_edit_ms` integer; `closed_at` timestamptz; `queue_status` text NN default `'none'` (CHECK `none`,`due`,`resolved`,`retired`,`expired`,`disputed`); `queued_at` timestamptz; `due_on` date; `not_before` timestamptz; `expires_at` timestamptz; `failed_sittings`, `hinted_sittings` smallint NN default `0`; `last_practiced_at` timestamptz; `created_at` timestamptz NN default `now()`. FKs (all ON DELETE CASCADE): `error_id` -> `dt_error_instance(id)`, `session_id` -> `dt_repair_session(id)`, `submission_id` -> `dt_submission(id)`, `user_id` -> `users(id)`; `l2_language_id` -> `dim_languages(id)`. Indexes `idx_dt_repair_item_due (user_id, l2_language_id, due_on) WHERE queue_status = 'due'`, `idx_dt_repair_item_error (error_id)`, `idx_dt_repair_item_session (session_id)`.
 
-`dt_repair_event`: `id` bigint NN identity; `item_id` bigint NN; `user_id` uuid NN; `surface` text NN (CHECK `repair_pass`,`daily_practice`); `sitting` smallint NN; `kind` text NN (CHECK `step_opened`,`hint_shown`,`revision_checked`,`answer_shown`,`disputed`,`kept`,`skipped`,`episode_closed`); `hint_level` smallint NN (0..4); `since_prev_ms` integer; `hint_source` text (CHECK `grader_span`,`template`,`taxonomy_gloss`,`type_neutral`); `hint_template_id` text; `client_check_id` uuid; `text` text (CHECK length <= 400); `result` text (CHECK `fixed`,`no_issue_found`,`still_flagged`,`error`); `result_detail` jsonb; `latency_ms`, `tokens_in`, `tokens_out` integer; `cost_usd` numeric(12,8); `model_slug` text; `prompt_version` text; `created_at` timestamptz NN default `now()`. FK `item_id` -> `dt_repair_item(id)` ON DELETE CASCADE (`user_id` has no FK). Indexes `idx_dt_repair_event_item (item_id)`, `idx_dt_repair_event_user_checks (user_id, created_at) WHERE kind = 'revision_checked'`, unique `uq_dt_repair_event_check (item_id, client_check_id) WHERE client_check_id IS NOT NULL` (idempotent re-check).
+`dt_repair_event`: `id` bigint NN identity; `item_id` bigint NN; `user_id` uuid NN; `surface` text NN (CHECK `repair_pass`,`daily_practice`); `sitting` smallint NN; `kind` text NN (CHECK `step_opened`,`hint_shown`,`revision_checked`,`answer_shown`,`disputed`,`kept`,`skipped`,`episode_closed`) **[2026-12-05, live: `migrations/dt_repair_drill_event.sql` applied as migration `dt_repair_drill_event` (version 20261205010917); the constraint `dt_repair_event_kind_check` (name confirmed first) now lists these eight plus `drill_finished`, validated; the 116 existing rows unchanged; see [[tasklist/dt-answer-lockin-drill.tasks]] TASK-1328]**; `hint_level` smallint NN (0..4); `since_prev_ms` integer; `hint_source` text (CHECK `grader_span`,`template`,`taxonomy_gloss`,`type_neutral`); `hint_template_id` text; `client_check_id` uuid; `text` text (CHECK length <= 400); `result` text (CHECK `fixed`,`no_issue_found`,`still_flagged`,`error`); `result_detail` jsonb; `latency_ms`, `tokens_in`, `tokens_out` integer; `cost_usd` numeric(12,8); `model_slug` text; `prompt_version` text; `created_at` timestamptz NN default `now()`. FK `item_id` -> `dt_repair_item(id)` ON DELETE CASCADE (`user_id` has no FK). Indexes `idx_dt_repair_event_item (item_id)`, `idx_dt_repair_event_user_checks (user_id, created_at) WHERE kind = 'revision_checked'`, unique `uq_dt_repair_event_check (item_id, client_check_id) WHERE client_check_id IS NOT NULL` (idempotent re-check).
 
 ### Calibration placement tables
 
@@ -2507,6 +2532,27 @@ Idempotent ledger of study seconds credited per week, per learner and language, 
 
 UNIQUE `(kind, source_table, source_id)` (the idempotency key); FKs `language_id` -> `dim_languages(id)`, `user_id` -> `auth.users(id)` ON DELETE CASCADE (note: `auth.users`, not `public.users`). Index `study_time_ledger_week_idx (user_id, language_id, week_start_date)`.
 
+#### `time_estimate_excluded_users`
+Accounts whose usage is never a timing sample (ADR-075). Columns: `user_id` uuid PK, `reason` text NN, `created_at` timestamptz NN `now()`. Seeded with the dedicated test account (`110fb390-0c84-4852-bb52-f7cca62a91cc`). Read by `is_time_estimate_excluded(uuid)`, which also excludes any `@testing-linguadojo.com` email. Migration `measured_time_estimates.sql` (applied 2026-12-01). RLS on, no policy, no client grants: service role only.
+
+#### `surface_time_estimates`
+Measured minutes per budgeted slot for the two plannable surfaces (ADR-075); a slot is one 10-card flashcards block or one dual-translation passage. Written by `refresh_measured_time_estimates()` (nightly 04:07 UTC); read by `test_time_estimate(text)` and by `_measured_surface_minutes` in `services/study_plan_service.py`. One row per skill.
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `skill` | text | NN | PK, CHECK `flashcards`,`dual_translation` |
+| `n` | int | NN | usable samples (test account, non-positive and over-cap rows dropped) |
+| `p50_minutes`, `quantile_minutes`, `p90_minutes` | numeric | | per slot |
+| `quantile` | numeric | NN | 0.75 |
+| `seed_minutes` | numeric | NN | 4.7 / 12.0 |
+| `estimate_minutes` | numeric | NN | what the planner reads: the measured quantile clamped to [0.25, 3 x seed], or the seed below the minimum |
+| `source` | text | NN | CHECK `seed`,`measured` |
+| `excluded_rows` | int | NN | test-account ledger rows left out |
+| `window_days` | int | NN | 60 |
+| `computed_at` | timestamptz | NN | `now()` |
+
+Migration `measured_time_estimates.sql` (applied 2026-12-01). Live on first run: flashcards `n 52, measured, 0.33`; dual_translation `n 8, measured, 1.54`. RLS on, no policy, no client grants: service role only.
+
 #### `user_classifier_mastery`
 Per-learner mastery of each Chinese classifier in Classifier Drill. Written by function `update_classifier_mastery`; read by `get_classifier_drill_session_v2` and `max_unlocked_tier`. Migration `task998_classifier_drill_levels.sql`. Service-role only.
 
@@ -2570,7 +2616,7 @@ The week's plan target and progress per learner and language (Monday-anchored). 
 PK `(user_id, language_id, week_start_date)`. FKs: `language_id` -> `dim_languages(id)`, `user_id` -> `auth.users(id)` ON DELETE CASCADE. Indexes `idx_weekly_plan_states_user_lang (user_id, language_id, week_start_date DESC)`, `idx_weekly_plan_states_week (week_start_date)`. RLS policy `weekly_plan_states_self_select` (SELECT, public role, own rows); authenticated has SELECT only.
 
 #### `user_word_watchlist`
-Words a learner uploaded to be matched against newly generated tests (word-list import). Written by `services/word_list_import/upload_handler.py` (insert, inline mode) and `services/word_list_import/queue.py` (insert when a queued word is finished, ADR-069) and `match_sweep.py` (match columns); read by `build_daily_session`, `knowledge_report_summary`, `knowledge_report_words`, `sweep_cron.py`, `batch_limits.py`. Service-role access in practice: policy `rls_select` (SELECT, public role: service_role, owner, or admin) exists but `authenticated` holds no table grant. See `migrations/security_watchlist_reports_no_client_writes.sql`.
+Words a learner uploaded to be matched against newly generated tests (word-list import). Written by `services/word_list_import/upload_handler.py` (insert, inline mode) and `services/word_list_import/queue.py` (insert when a queued word is finished, ADR-082) and `match_sweep.py` (match columns); read by `build_daily_session`, `knowledge_report_summary`, `knowledge_report_words`, `sweep_cron.py`, `batch_limits.py`. Service-role access in practice: policy `rls_select` (SELECT, public role: service_role, owner, or admin) exists but `authenticated` holds no table grant. See `migrations/security_watchlist_reports_no_client_writes.sql`.
 
 Columns: `id` bigint NN identity (ALWAYS), `user_id` uuid NN, `sense_id` integer NN, `language_id` smallint NN, `upload_batch_id` uuid NN, `created_at` timestamptz NN default `now()`, `ladder_exercises_generated` boolean NN default `false`, `last_matched_test_id` uuid, `last_matched_at` timestamptz, `active` boolean NN default `true`, `last_matched_surfaced_at` timestamptz. FKs: `language_id` -> `dim_languages(id)`, `last_matched_test_id` -> `tests(id)`, `sense_id` -> `dim_word_senses(id)`, `user_id` -> `users(id)` ON DELETE CASCADE. Indexes: `idx_user_word_watchlist_active_sense_id (sense_id) WHERE active = true`, `idx_user_word_watchlist_language_id (language_id)`, `idx_user_word_watchlist_last_matched_test_id (last_matched_test_id) WHERE last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_pending_word_upload (user_id, language_id) WHERE active = true AND last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_sense_id (sense_id)`, `idx_user_word_watchlist_upload_batch_id (upload_batch_id)`, `idx_user_word_watchlist_user_id (user_id)`. The watermark table for the nightly sweep (`word_upload_sweep_state`) is **not live**: see the Pending section.
 
@@ -2782,7 +2828,11 @@ compared). Readers of the filled `frequency_rank`: `selection_vocab_ability` (mo
 `bkt_infer_from_frequency` (can raise low-evidence rows upward), `calibration_anchor_pool` (picks the
 words up on its next manual refresh). See [[decisions/ADR-047-basic-word-knowledge-prior]].
 
-### Grammar drill tracking (PENDING, written 2026-11-27; not live)
+### Grammar drill tracking (LIVE since 2026-11-28)
+
+**Applied to the live project on 2026-11-28** (owner: "push to db", then chose "Apply tracking migration"), as migration `grammar_drill_tracking` through the Supabase tooling. Before: none of the three objects existed, database 431 MB. After (read back): both tables RLS on with one policy each, no privilege for `anon` or `authenticated`, `service_role` may write; function `SECURITY DEFINER`, `search_path=public, pg_temp`, owner `postgres`, ACL `{postgres=X/postgres,service_role=X/postgres}`; `grammar_drill_daily.stage` CHECK 1 to 7; both tables empty (16 kB each); database 431 MB. What follows was written while it was pending.
+
+**Shared by every language since 2026-11-28** ([[decisions/ADR-070-one-tracking-structure-for-every-language]]): the Chinese grammar drills (language 1, topics of `static/data/grammar/zh`, stages 1 to 4) and the Japanese drills (language 3: every particle and grammar skill id, stages 1 to 7; `conj-<form>` and `read-<category>`, stages 1 to 4). `stage` is CHECKed 1 to 7; the per-topic limit and the shape of `state` are enforced in `services/grammar_drill_tracking.py` (`Profile`). `state` always holds `u` (highest stage reached) and `l` (epoch seconds of the last answer); Chinese adds `r`, `q`, `e`; Japanese adds `s` (the browser's ladder state: `l, la, e, n, c, rt, due, iv, last, miss`). The table `user_drill_progress` that the particle drill had pending is withdrawn (never applied).
 
 `migrations/grammar_drill_tracking.sql` (TASK-1259, [[decisions/ADR-066-grammar-drill-daily-tracking]]; rollback `migrations/grammar_drill_tracking_rollback.sql`; apply entry `migrations/PENDING-2026-11-27.md`). Two new tables and one new function; nothing existing changes. Not counted in the live totals on this page until applied (then 102 tables). Owner decision 2026-11-27: the database stop line is **480 MB** (was 475 MB). Feature specification: [[features/grammar-drills.tech]].
 
@@ -2826,7 +2876,7 @@ Primary key `grammar_drill_state_pkey (user_id, language_id, topic)`; no other i
 
 ### Word-upload queue (PENDING, written 2026-11-28; not live)
 
-`migrations/word_upload_queue.sql` (TASK-1276, [[decisions/ADR-069-word-upload-queue]]; rollback `migrations/word_upload_queue_rollback.sql`; apply entry `migrations/PENDING-2026-11-28.md`). One new table, nothing existing changes. Full column list and lifecycle: [[features/word-upload-queue.tech]].
+`migrations/word_upload_queue.sql` (TASK-1347, [[decisions/ADR-082-word-upload-queue]]; rollback `migrations/word_upload_queue_rollback.sql`; apply entry `migrations/PENDING-2026-11-28.md`). One new table, nothing existing changes. Full column list and lifecycle: [[features/word-upload-queue.tech]].
 
 **`word_upload_queue`**: one row per (learner, language, raw uploaded word). Written by `services/word_list_import/queue.py` (`enqueue_words` from `POST /api/word-list/submit`; `resolve_rows`, `advance` from the post-submit job, the hourly `word_upload_queue_advance_hourly` job and `scripts/word_upload_queue.py`); read by `GET /api/word-list/watchlist` and the daily batch cap.
 

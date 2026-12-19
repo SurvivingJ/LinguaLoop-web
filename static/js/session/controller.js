@@ -6,6 +6,7 @@
 import { getPlayer, preloadPlayers, prefetchItem } from './player_registry.js';
 import { createSaveQueue } from './save_queue.js';
 import { T, escapeHtml, applyI18n, toastSaveFailed } from './dom.js';
+import { leftText, roundText, doneFraction } from './progress.js';
 import {
   hasTail,
   tailCounts,
@@ -20,6 +21,7 @@ import {
   makeExtraItem,
   splitPracticeQueue,
 } from './tail.js';
+import { buildRunSheet, renderRunSheet } from './runsheet.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -108,6 +110,10 @@ const session = {
   // the FULL queue) can't be trusted once we've filtered; see loadSession().
   practiceOnly: false,
   newWordItems: [],
+  // Today-card run-sheet inputs from the session payload (runsheet.js).
+  wordStats: null,
+  testMinutes: 0,
+  _sheetToken: 0, // guards a slow background refresh from painting stale numbers
   newWordsDeclined: false,
   // Optional end-of-session tail (session-budget-settings). The learner said
   // "Done for today"; stop re-offering until the page is reloaded.
@@ -277,6 +283,15 @@ function applyModeLabels() {
     header.textContent = T('session.header_practice', null, 'Practice');
   }
 
+  const strip = $('sessionProgress');
+  if (strip) {
+    strip.setAttribute('data-i18n-aria', 'session.practice_progress_label');
+    strip.setAttribute(
+      'aria-label',
+      T('session.practice_progress_label', null, 'Practice progress')
+    );
+  }
+
   const title = $('sessionStartTitle');
   if (title) {
     title.setAttribute('data-i18n', 'session.start_title_practice');
@@ -362,6 +377,8 @@ async function loadSession({ resume = null } = {}) {
     session.newWordItems = newWords;
   }
   session.queue = queue;
+  session.wordStats = data.word_stats || null;
+  session.testMinutes = Number(data.test_minutes) || 0;
   // Start importing the players today's queue needs while the start card shows.
   preloadPlayers(queue.concat(session.newWordItems || []));
 
@@ -430,6 +447,10 @@ function renderStart() {
   const start = $('sessionStart');
   start.classList.remove('d-none');
   paintDecor();
+  paintRunSheet();
+  // Coming back mid-session: the word counts were read at page load, so ask the
+  // server for today's live ones (only when the page has a run-sheet to paint).
+  if (done > 0) refreshWordStats();
   $('sessionStartBtn').onclick = () => {
     start.classList.add('d-none');
     runCurrent();
@@ -457,22 +478,7 @@ function paintDecor() {
     doneWm.textContent = glyphFor('done');
     doneWm.lang = code;
   }
-  const seals = $('sessionStartItems');
-  const empty = !session.queue.length;
   const next = firstPendingIndex();
-  if (seals) {
-    seals.lang = code;
-    // One seal per item: done, the one up next, the rest.
-    seals.innerHTML = empty
-      ? ''
-      : session.queue
-          .map((q, i) => {
-            const cls = q.is_completed ? ' is-done' : i === next ? ' is-current' : '';
-            return `<span class="ld-seal${cls}" title="${escapeHtml(itemTypeLabel(q))}">${escapeHtml(itemGlyph(q))}</span>`;
-          })
-          .join('');
-    seals.classList.toggle('d-none', empty);
-  }
   const up = $('sessionUpNext');
   if (up) {
     const item = session.queue[next];
@@ -491,6 +497,44 @@ function paintDecor() {
       const ty = $('sessionUpNextType');
       if (ty) ty.textContent = title === type ? '' : type;
     }
+  }
+}
+
+// ---- Today card run-sheet ------------------------------------------------
+// One row per kind of work (review / learn / flashcards / tests ...), see
+// runsheet.js. Absent from older page templates, so everything is guarded.
+
+function paintRunSheet() {
+  const box = $('sessionRunSheet');
+  if (!box) return;
+  const sheet = buildRunSheet({
+    queue: session.queue,
+    newWordItems: session.newWordItems,
+    wordStats: session.wordStats,
+    testMinutes: session.testMinutes,
+    practiceOnly: session.practiceOnly,
+  });
+  box.innerHTML = renderRunSheet(sheet, { t: T, esc: escapeHtml });
+  box.classList.toggle('d-none', !sheet.rows.length);
+}
+
+// Best effort: refresh `word_stats` only, then repaint the sheet. A failure
+// leaves the numbers from page load.
+async function refreshWordStats() {
+  if (!$('sessionRunSheet') || typeof window.authFetch !== 'function') return;
+  const token = ++session._sheetToken;
+  try {
+    await settleSaves();
+    const res = await window.authFetch(studySessionUrl());
+    if (!res || !res.ok) return;
+    const body = await res.json();
+    const data = body.data || body;
+    if (token !== session._sheetToken || !data) return;
+    session.wordStats = data.word_stats || null;
+    const start = $('sessionStart');
+    if (start && !start.classList.contains('d-none')) paintRunSheet();
+  } catch (e) {
+    console.warn('[session] word count refresh failed:', e);
   }
 }
 
@@ -562,6 +606,15 @@ function makeFrame(item, stage) {
   const live = () => session.running && session.queue[session.index] === item;
   return {
     stage,
+    // Practice mode shows "exercises left" in the strip, so the player's own
+    // header then carries only the accuracy.
+    progressInStrip: session.practiceOnly,
+    // The player's snapshot of what is left ({ left, words, total, atLeast }).
+    setProgress(p) {
+      if (!live()) return;
+      item.progress = p;
+      updateProgressHeader();
+    },
     setHeader(opts) {
       const sh = shell();
       if (sh && live()) sh.setTaskHeader(opts || {});
@@ -659,6 +712,7 @@ function runCurrent() {
   }
 
   const item = session.queue[session.index];
+  item.progress = null; // a resumed item reports afresh
   enterRun();
   $('sessionProgress').classList.remove('d-none');
   updateProgressHeader();
@@ -786,11 +840,50 @@ function onItemSkip(item) {
   advance();
 }
 
+// "Round 2 of 3" among the practice rounds of a practice-mode run; null when
+// the item is not a round or there is only one.
+function roundOf(item) {
+  if (!session.practiceOnly || !item || item.kind !== 'practice') return null;
+  const rounds = session.queue.filter((q) => q.kind === 'practice');
+  return rounds.length > 1 ? { i: rounds.indexOf(item) + 1, n: rounds.length } : null;
+}
+
+// The strip. Practice mode, once the round on screen has reported what is
+// left: "7 exercises left", the round dots (a bar when there is one item) and
+// "Round 1 of 3". Everything else keeps "Practice" / "Daily Session", the dots
+// and done/total.
 function updateProgressHeader() {
   const total = session.queue.length;
   const done = session.queue.filter((q) => q.is_completed).length;
-  $('sessionProgressCount').textContent = `${done}/${total}`;
-  $('sessionProgressFill').style.width = total ? `${(done / total) * 100}%` : '0%';
+  const cur = session.queue[session.index];
+  const p = session.practiceOnly && cur && cur.progress ? cur.progress : null;
+  const round = roundOf(cur);
+  const practiceItem =
+    session.practiceOnly && cur && (cur.kind === 'practice' || cur.kind === 'speed_round');
+
+  const left = $('sessionProgressLeft');
+  if (left) {
+    left.classList.toggle('d-none', !p);
+    left.classList.toggle('is-done', !!p && p.left <= 0);
+    left.textContent = p ? leftText(p) : '';
+  }
+  const headerLabel = $('sessionHeaderLabel');
+  if (headerLabel) headerLabel.classList.toggle('d-none', !!p);
+  const asBar = !!p && total === 1;
+  const bar = $('sessionProgressBar');
+  if (bar) bar.classList.toggle('d-none', !asBar);
+  $('sessionDots').classList.toggle('d-none', asBar);
+
+  $('sessionProgressCount').textContent = round
+    ? roundText(round.i, round.n)
+    : practiceItem
+      ? ''
+      : `${done}/${total}`;
+  $('sessionProgressFill').style.width = p
+    ? `${doneFraction(p) * 100}%`
+    : total
+      ? `${(done / total) * 100}%`
+      : '0%';
   $('sessionDots').innerHTML = session.queue
     .map((q, i) => {
       let cls = '';
@@ -902,6 +995,16 @@ function showSummary() {
   // and can fail or be slow; offerTail only refines it with today's quota.
   renderExtraPanel();
   offerTail();
+  // A finished daily session earns the full seal (ADR-081): once the last
+  // completions are saved, js/seals/seal-calendar.js asks the server to record
+  // it and presses today's seal on this screen.
+  if (!session.practiceOnly && total > 0 && done === total) {
+    settleSaves().then(() => {
+      document.dispatchEvent(
+        new CustomEvent('lingua:session-done', { detail: { languageId: session.languageId } })
+      );
+    });
+  }
 }
 
 function doneLine() {
@@ -1157,6 +1260,8 @@ function showEmpty() {
   }
   $('sessionStart').classList.remove('d-none');
   $('sessionStart').classList.add('is-empty');
+  const sheet = $('sessionRunSheet');
+  if (sheet) sheet.classList.add('d-none');
   $('sessionStartSummary').textContent = emptyMessage();
   $('sessionStartBtn').classList.add('d-none');
   paintDecor();

@@ -3,7 +3,7 @@ Flask Backend for LinguaDojo Language Learning Platform
 Clean, production-ready implementation with proper error handling
 """
 
-from flask import Flask, request, jsonify, make_response
+from flask import Flask, request, jsonify, make_response, url_for, has_request_context
 from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
 from datetime import datetime, timezone
@@ -22,6 +22,7 @@ from services.auth_service import AuthService
 from services.device_service import DeviceService
 from services.dimension_service import DimensionService
 from web.errors import register_error_handlers
+from web import page_tree
 from web.pages import register_pages
 from web.rate_limits import init_rate_limits
 from web.scheduler import init_scheduler
@@ -38,6 +39,7 @@ from routes.vocab_dojo import vocab_dojo_bp
 from routes.vocab_admin import vocab_admin_bp
 from routes.calibration import calibration_bp
 from routes.drills import classifier_drill_bp, counter_drill_bp
+from routes.particle_drill import particle_drill_bp
 from routes.grammar_drill import grammar_drill_bp
 from routes.practice import practice_bp
 from routes.study_plan import study_plan_bp
@@ -225,6 +227,7 @@ def _register_blueprints(app):
     app.register_blueprint(calibration_bp, url_prefix='/api/calibration')
     app.register_blueprint(classifier_drill_bp, url_prefix='/api/classifier-drill')
     app.register_blueprint(counter_drill_bp, url_prefix='/api/counter-drill')
+    app.register_blueprint(particle_drill_bp, url_prefix='/api/particle-drill')
     app.register_blueprint(grammar_drill_bp, url_prefix='/api/grammar-drill')
     # Phase 12/13: unified Practice surface + Study Plan orchestration.
     app.register_blueprint(practice_bp, url_prefix='/api/practice')
@@ -275,6 +278,9 @@ def _register_core_routes(app):
             'study_languages': language_registry.all_languages(),
             'native_language_choices': language_registry.native_language_choices(Config.DEFAULT_NATIVE_LANGUAGE),
         }
+        # Where the task header's Back goes (web/page_tree.py, ADR-081).
+        registry['ld_back'] = (page_tree.back_for(request.endpoint, request.view_args, url_for)
+                               if has_request_context() else None)
         if isinstance(langs, list) and langs and isinstance(types, list) and types:
             return {'lingua_metadata': {'languages': langs, 'test_types': types, 'status': 'success'}, **registry}
         return {'lingua_metadata': None, **registry}

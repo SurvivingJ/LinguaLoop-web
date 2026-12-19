@@ -1,5 +1,5 @@
 -- =============================================================================
--- word_upload_queue.sql  (ADR-069, wiki/features/word-upload-queue.md)
+-- word_upload_queue.sql  (ADR-082, wiki/features/word-upload-queue.md)
 -- =============================================================================
 -- Purpose: give the word-list upload a durable work queue. A learner's
 -- uploaded words are stored here as raw text; the operator builds every
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS public.word_upload_queue (
 );
 
 COMMENT ON TABLE public.word_upload_queue IS
-  'Word-list upload work queue (ADR-069). One row per (user, language, raw word). '
+  'Word-list upload work queue (ADR-082). One row per (user, language, raw word). '
   'Built offline by scripts/word_upload_queue.py; done rows have a user_word_watchlist row.';
 COMMENT ON COLUMN public.word_upload_queue.gloss_language_id IS
   'Language the cross-language gloss is written in: the uploader''s native language '

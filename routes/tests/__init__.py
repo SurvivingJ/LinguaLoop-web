@@ -8,7 +8,7 @@ The names below are imported by other route modules and by tests
 from services.test_service import DimensionService, TestService, get_test_service
 
 from .blueprint import tests_bp
-from . import catalog, submit, sentences, prestudy  # noqa: F401  (register the routes)
+from . import catalog, submit, sentences, prestudy, shadowing  # noqa: F401  (register the routes)
 from .catalog import normalize_audio_url
 from .submit import (
     _apply_timing_and_progress,

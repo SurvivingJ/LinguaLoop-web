@@ -84,6 +84,14 @@ Pages are client-side rendered: each route only renders its template (no data, n
 | `/placement` | `placement_page` | `templates/placement.html` (the page says "not available" while its API answers 404) |
 | `/classifier-drill` | `classifier_drill_page` | `templates/classifier_drill.html` |
 | `/counter-drill` | `counter_drill_page` | `templates/counter_drill.html` |
+| `/grammar-drill/ja` | `grammar_drill_ja_page` | `templates/grammar_drill_ja.html` (the Japanese grammar course; the particle page script with `data-course="grammar"`; [[features/japanese-grammar-drill.tech]]) |
+| `/grammar-drill/zh` | `grammar_drill_zh_page` | `templates/grammar_drill_zh.html` (the Chinese grammar drills; [[features/grammar-drills.tech]]) |
+| `/idiom-trainer/zh`, `/idiom-trainer/ja` | `idiom_trainer_zh_page`, `idiom_trainer_ja_page` | `templates/idiom_trainer_<lang>.html` (idiom trainer; static content, [[features/idiom-trainer.tech]]) |
+| `/idiom-trainer` | `idiom_trainer_page` | `templates/idiom_trainer.html`: sends the browser to its study language's page |
+| `/grammar-drill` | `grammar_drill_page` | `templates/grammar_drill.html`: sends the browser to its study language's page (`static/js/pages/grammar-drill-redirect.js`) |
+| `/reading-drill` | `reading_drill_page` | `templates/reading_drill.html` (numbers, times, dates, katakana; same script, `data-home="read"`) |
+| `/conjugation-drill` | `conjugation_drill_page` | `templates/conjugation_drill.html` (the conjugation drill; same script as `/particle-drill`) |
+| `/particle-drill` | `particle_drill_page` | `templates/particle_drill.html` (hash-routed: ladder, guide, drill, conjugation; [[features/particle-drill.tech]]) |
 | `/dual-translation` | `dual_translation_page` | `templates/dual_translation.html` |
 | `/dual-translation/profile` | `dual_translation_profile_page` | `templates/dual_translation_profile.html` |
 | `/knowledge` | `knowledge_page` | `templates/knowledge.html` (shows "not available yet" while its API answers 404) |
@@ -129,10 +137,12 @@ OTP passwordless login. `auth_bp.auth_service` (`AuthService`) and `auth_bp.devi
 | GET | `/api/tests/<identifier>/prestudy/exercises` | `prestudy.get_test_prestudy_exercises` | JWT | `prestudy.on_demand_exercises`; `sense_ids` 1–20 else `400`; never queues generation | `prestudy.js` |
 | POST | `/api/tests/<identifier>/prestudy/session` | `prestudy.start_test_prestudy_session` | JWT | `prestudy.start_session` (`prestudy_sessions`); `{session_id}` | yes |
 | POST | `/api/tests/<identifier>/prestudy/evidence` | `prestudy.submit_test_prestudy_evidence` | JWT | `update_from_word_tests_batch` (RPC `update_vocabulary_from_word_tests_batch`), prestudy exercise attempts (`exercises`, `exercise_attempts`), session close, generation requests, `intro_drill.admit_prestudy` | `prestudy.js` |
+| POST | `/api/tests/<identifier>/prestudy/known` | `prestudy.mark_prestudy_known` | JWT | `prestudy.record_self_reported_known` -> RPC `update_vocabulary_from_self_report_batch` (migration applied 2026-12-04); `sense_ids` 1–200, only the test's senses; returns `{saved, sense_ids}` (ADR-078) | `prestudy.js` |
 | POST | `/api/tests/<identifier>/prestudy/admit-overflow` | `prestudy.admit_prestudy_overflow` | JWT | `intro_drill.overload`; `sense_ids` 1–200 | `prestudy.js` |
 | POST | `/api/tests/<identifier>/prestudy/produce` | `prestudy.start_test_prestudy_produce` | JWT | `choose_produce_window`, then `routes.dual_translation.open_range_passage`; `422 NO_WINDOW`, `403` before an attempt | yes |
 | GET | `/api/tests/<identifier>/prestudy/produce-available` | `prestudy.get_test_prestudy_produce_available` | JWT | `{produce_available, l1_language_id}` | `prestudy-links.js` |
 | GET | `/api/tests/<identifier>/sentences` | `sentences.get_test_sentences` | JWT | `test_sentences`, `test_sentence_references`, `users.native_language_id`, `test_attempts`; `?l1=`, `?mode=produce` withholds `l2_text` until an attempt today; `409 SENTENCES_STALE` | `sentences.js` |
+| GET | `/api/tests/<identifier>/shadowing` | `shadowing.get_test_shadowing` | JWT | `test_sentences` (or a transcript split), `test_sentence_references`, `tests.pinyin_payload` / `furigana_payload`, `test_sentence_audio` (fails soft before the migration); `409 DICTATION_PENDING` (ADR-080) | `players/shadowing.js` |
 
 ## `/api/users` — [routes/users.py](../../routes/users.py)
 
@@ -230,10 +240,15 @@ All `@jwt_required`.
 | POST | `/api/classifier-drill/submit` | `classifier_drill.submit_drill` | `{language_id, correct_items, total_items, time_taken?, idempotency_key?, item_results?}`; RPC `process_classifier_drill_submission`, then `update_classifier_mastery` per answer; `attempts.apply_timing_and_progress` (kind `drill`) | yes |
 | GET | `/api/counter-drill/session?language_id=3&count=` | `counter_drill.get_drill_session` | RPC `get_counter_drill_session` | `classifier_drill.js` (shared engine) |
 | POST | `/api/counter-drill/submit` | `counter_drill.submit_drill` | same, no mastery step | yes |
+| GET | `/api/particle-drill/catalog?language_id=3[&course=grammar]` | `particle_drill.get_catalog` | static content (`services/particle_drill/content.py`): stages, groups, skills with item and pack counts; ETag by content version, `private, max-age=3600`; no database | `pages/particle-drill.js` |
+| GET | `/api/particle-drill/skill/<skill_id>?language_id=3` | `particle_drill.get_skill` | the skill's guide section, every exercise item and its pattern packs; 404 unknown skill | yes |
+| GET | `/api/particle-drill/reading?language_id=3` | `particle_drill.get_reading` | `{katakana[{k, en, lv}]}` for the reading drill, from `data/particle_drill/ja-grammar/reading/katakana.json` | yes |
+| GET | `/api/particle-drill/conjugation?language_id=3` | `particle_drill.get_conjugation` | conjugation guides, verb and adjective lists | yes |
+| GET | `/api/particle-drill/conjugation/words?language_id=3` | `particle_drill.get_conjugation_words` | `services/particle_drill/conjugation.known_words`: the caller's known verbs and adjectives from `user_vocabulary_knowledge`, classified (`{d, k, c, en, lv, known}`); read only | yes |
 
 ### Grammar drill tracking — [routes/grammar_drill.py](../../routes/grammar_drill.py) (added 2026-11-27; migration PENDING)
 
-Blueprint `grammar_drill` at `/api/grammar-drill`; validation and storage in `services/grammar_drill_tracking.py`. Both `@jwt_required`, Chinese only (`language_id` 1), own data only. Until `migrations/grammar_drill_tracking.sql` is applied both answer `503` with `error_code: GRAMMAR_TRACKING_UNAVAILABLE` (logged; remembered 600 s per process) and the page ignores it. Full specification (arguments, bounds, errors): [[features/grammar-drills.tech]] "API / RPC Surface"; decision: [[decisions/ADR-066-grammar-drill-daily-tracking]].
+Blueprint `grammar_drill` at `/api/grammar-drill`; validation and storage in `services/grammar_drill_tracking.py`. Both `@jwt_required`, own data only, for the languages that have a profile: Chinese (`language_id` 1) and, since 2026-11-28, Japanese (3: particle, grammar, conjugation and reading drills; [[decisions/ADR-070-one-tracking-structure-for-every-language]]). Until `migrations/grammar_drill_tracking.sql` is applied both answer `503` with `error_code: GRAMMAR_TRACKING_UNAVAILABLE` (logged; remembered 600 s per process) and the page ignores it. Full specification (arguments, bounds, errors): [[features/grammar-drills.tech]] "API / RPC Surface"; decision: [[decisions/ADR-066-grammar-drill-daily-tracking]].
 
 | Method | Path | Handler | Reaches | Client |
 |---|---|---|---|---|
@@ -257,7 +272,9 @@ All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `
 | POST | `/api/dual-translation/repair/items/<id>/open` | `dt_repair.open_item` | start or resume a step | yes |
 | POST | `/api/dual-translation/repair/items/<id>/hint` | `dt_repair.hint` | next hint rung; limit 60/min | yes |
 | POST | `/api/dual-translation/repair/items/<id>/check` | `dt_repair.check` | re-check a revision (one model call at most); limit 20/min, 300/h | yes |
-| POST | `/api/dual-translation/repair/items/<id>/reveal` | `dt_repair.reveal` | show the answer | yes |
+| POST | `/api/dual-translation/repair/items/<id>/reveal` | `dt_repair.reveal` | show the answer; the response carries `drill` (object or null) when a lock-in drill follows (ADR-079; repo only, not deployed) | yes |
+| POST | `/api/dual-translation/repair/items/<id>/drill/check` | `dt_repair.drill_check` | the drill's full phase: Tier 0, else at most 2 re-check calls; limit 20/min, 300/h (ADR-079; repo only) | yes |
+| POST | `/api/dual-translation/repair/items/<id>/drill/finish` | `dt_repair.drill_finish` | record how a drill ended: one `drill_finished` event per item and sitting; `recorded:false` when the migration is not applied (ADR-079; repo only) | yes |
 | POST | `/api/dual-translation/repair/items/<id>/dispute` | `dt_repair.dispute` | "mine is fine" | yes |
 | POST | `/api/dual-translation/repair/items/<id>/skip` | `dt_repair.skip` | skip a daily-practice item | yes |
 | POST | `/api/dual-translation/repair/sessions/<id>/finish` | `dt_repair.finish` | end the pass | yes |
@@ -285,7 +302,7 @@ Body `{reproduction, idempotency_key?, primed_token?, active_ms?}`. Order of eve
 |---|---|---|---|---|---|
 | GET | `/api/test-intros/seen` | `test_intros.get_seen` | JWT | `user_test_intros_seen` | `test-intro.js` |
 | POST | `/api/test-intros/seen` | `test_intros.mark_seen` | JWT | `{test_type}` ∈ reading, listening, dictation, pinyin, pitch_accent, classifier_drill, counter_drill | yes |
-| POST | `/api/word-list/submit` | `word_list_import.submit` | JWT; 5/h, 20/day | `{words ≤ 50, language}`; validation, daily batch cap. **Queue mode (default, ADR-069):** rows in `word_upload_queue`, background lookup-only `queue.advance`; `202 {upload_batch_id, mode:'queue', queued, already_queued}`; `503 WORD_QUEUE_UNAVAILABLE`. **Inline mode** (`WORD_LIST_INLINE_GENERATION=true`): admission control (`batch_limits`), background `process_word_list_upload`; `202 {upload_batch_id, mode:'inline'}`. `429` over quota | `word_list.js` |
+| POST | `/api/word-list/submit` | `word_list_import.submit` | JWT; 5/h, 20/day | `{words ≤ 50, language}`; validation, daily batch cap. **Queue mode (default, ADR-082):** rows in `word_upload_queue`, background lookup-only `queue.advance`; `202 {upload_batch_id, mode:'queue', queued, already_queued}`; `503 WORD_QUEUE_UNAVAILABLE`. **Inline mode** (`WORD_LIST_INLINE_GENERATION=true`): admission control (`batch_limits`), background `process_word_list_upload`; `202 {upload_batch_id, mode:'inline'}`. `429` over quota | `word_list.js` |
 | GET | `/api/word-list/watchlist` | `word_list_import.watchlist` | JWT | `user_word_watchlist` joined with lemmas (`dim_word_senses`, `dim_vocabulary`), plus `queue`: the learner's open `word_upload_queue` rows (fail-soft `[]`) | yes |
 | POST | `/api/calibration/start` | `calibration.start` | JWT | `calibration_sessions` insert; `{word_language_id, definition_language_id, mode?}` | `calibration.js` |
 | GET | `/api/calibration/next` | `calibration.next_item` | JWT | RPC `calibration_build_items`; `count` ≤ `MAX_BATCH` | yes |

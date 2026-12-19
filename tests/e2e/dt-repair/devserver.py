@@ -298,6 +298,7 @@ def build(delay_s: float):
         rc.calls = 0
         mode.update(tier="single_call", band1=False)
         settings.DT_GUIDED_REPAIR = True
+        settings.DT_REPAIR_BYPASS_ON_BAND_ONE = False
         fs.fail_insert_session = False
         store.reset_availability()
         return jsonify({"ok": True})
@@ -309,6 +310,8 @@ def build(delay_s: float):
             mode["tier"] = request.args["tier"]
         if "band1" in request.args:
             mode["band1"] = request.args["band1"] == "1"
+            # bypass is opt-in since 2026-11-30; this mode is how the e2e run opts in
+            settings.DT_REPAIR_BYPASS_ON_BAND_ONE = mode["band1"]
         if "flag" in request.args:
             settings.DT_GUIDED_REPAIR = request.args["flag"] == "1"
         return jsonify({**mode, "flag": settings.DT_GUIDED_REPAIR})
