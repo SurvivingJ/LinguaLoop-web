@@ -176,7 +176,8 @@ class DrillService:
                  session_rpc: str, to_item: Callable[[dict], dict],
                  finish_items: Optional[Callable] = None,
                  mastery_rpc: Optional[str] = None,
-                 fallback_session_rpc: Optional[str] = None):
+                 fallback_session_rpc: Optional[str] = None,
+                 mastery_batch_rpc: Optional[str] = None):
         self.name = name
         self.language_id = language_id
         self.sentinel_slug = sentinel_slug
@@ -184,6 +185,10 @@ class DrillService:
         self.to_item = to_item
         self.finish_items = finish_items
         self.mastery_rpc = mastery_rpc
+        # One call for a whole round (migrations/classifier_mastery_batch.sql);
+        # until that migration is applied the per-answer calls are used.
+        self.mastery_batch_rpc = mastery_batch_rpc
+        self._mastery_batch_missing = False
         self.fallback_session_rpc = fallback_session_rpc
         self._sentinel_test_id: Optional[str] = None
         self._session_rpc_missing_until = 0.0
@@ -308,6 +313,12 @@ class DrillService:
             and 0 < it['classifier_id'] < 32768
         ][:max(0, min(limit, MAX_ITEM_RESULTS))]
 
+        if not valid:
+            return []
+        batched = self._update_mastery_batch(db, user_id, valid)
+        if batched is not None:
+            return batched
+
         chains: dict[int, list[tuple[int, bool]]] = {}
         for pos, item in enumerate(valid):
             chains.setdefault(item['classifier_id'], []).append(
@@ -334,6 +345,36 @@ class DrillService:
         return [data for _, data in sorted((pair for chain in done for pair in chain),
                                            key=lambda pair: pair[0])]
 
+    def _update_mastery_batch(self, db, user_id: str, valid: list[dict]) -> Optional[list[dict]]:
+        """The whole round in one call, in answer order; None to use the
+        per-answer calls (the batch function is not deployed).
+
+        A round of 20 answers was 20 calls (efficiency review 2026-12-19).
+        """
+        if not self.mastery_batch_rpc or self._mastery_batch_missing:
+            return None
+        items = [{'classifier_id': it['classifier_id'], 'is_correct': it.get('is_correct') is True}
+                 for it in valid]
+        try:
+            resp = db.rpc(self.mastery_batch_rpc, {
+                'p_user_id': user_id, 'p_items': items,
+            }).execute()
+        except Exception as exc:
+            text = str(exc)
+            if 'PGRST202' in text or 'Could not find the function' in text:
+                self._mastery_batch_missing = True
+                logger.info('%s is not deployed; using %s per answer',
+                            self.mastery_batch_rpc, self.mastery_rpc)
+                return None
+            # The batch may have been applied before the error reached us, so
+            # it is not retried per answer (that could count answers twice);
+            # like a failed per-answer call, the round's updates are left out.
+            logger.warning('%s failed: %s', self.mastery_batch_rpc, exc)
+            return []
+        data = resp.data if isinstance(resp.data, list) else []
+        return [d for d in data if d]
+
+
 CLASSIFIER_DRILL = DrillService(
     name='classifier_drill',
     language_id=ZH_LANGUAGE_ID,
@@ -343,6 +384,7 @@ CLASSIFIER_DRILL = DrillService(
     to_item=_classifier_item,
     finish_items=_attach_correct_pinyin,
     mastery_rpc='update_classifier_mastery',
+    mastery_batch_rpc='update_classifier_mastery_batch',
 )
 
 COUNTER_DRILL = DrillService(
