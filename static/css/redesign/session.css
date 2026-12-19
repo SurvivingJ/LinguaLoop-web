@@ -655,7 +655,8 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   padding: 8px 12px;
   border-radius: var(--r-md);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   font-size: 0.875rem;
   color: var(--ink);
 }
@@ -1080,7 +1081,8 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   padding: 24px 16px;
   border-radius: var(--r-card);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   text-align: center;
 }
 
@@ -1282,5 +1284,219 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
 
   .ex-screen .intro-word {
     font-size: 3.25rem;
+  }
+}
+
+/* ----- Practice launcher (ADR-081): every tool as an icon, grouped
+   Review / Drills / Trainer. ----- */
+.ld-launcher {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.ld-lgroup:not(:has(.ld-lapp:not(.d-none))) {
+  display: none;
+}
+
+.ld-lgroup__h {
+  margin: 0 0 10px;
+}
+
+.ld-lgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 8px;
+}
+
+.ld-lapp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.ld-lapp:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ld-lapp__ic {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
+  color: var(--glow-text);
+  font: 500 1.75rem/1 var(--f-cjk);
+}
+
+.ld-lapp__ic[lang='ja'] {
+  font-family: var(--f-cjk-ja, 'Shippori Mincho', 'Noto Serif JP', serif);
+}
+
+.ld-lapp:active .ld-lapp__ic {
+  transform: scale(0.94);
+}
+
+.ld-lapp__lb {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ld-lgroup__note {
+  margin: 10px 0 0;
+}
+
+@media (width >= 768px) {
+  .ld-lgrid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+}
+
+/* ----- Seal calendar on Today, the summary seal, the month-end scroll
+   (ADR-081; js/seals/seal-calendar.js). The seal art carries its own
+   colours; the calendar itself sits on the theme. ----- */
+.seal-cal {
+  margin-top: 16px;
+}
+
+.seal-cal[hidden] {
+  display: none;
+}
+
+.seal-cal__head {
+  align-items: baseline;
+}
+
+.seal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.seal-grid__h {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.seal-grid__d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.seal-grid__d.is-empty {
+  background: none;
+}
+
+.seal-grid__d.has-seal {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.seal-grid__d.is-today {
+  outline: 2px dashed var(--brand);
+  outline-offset: -2px;
+}
+
+.seal-grid__d .ld-sealsvg {
+  width: 100%;
+  height: 100%;
+}
+
+.seal-cal__detail {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+
+.seal-legend ul {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seal-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seal-legend li span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.seal-legend small {
+  color: var(--ink-2);
+}
+
+.seal-legend__mini {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.session-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.session-seal__art {
+  display: block;
+  width: 112px;
+  height: 112px;
+}
+
+.seal-scroll__paper .seal-grid__d {
+  background: var(--surface-2);
+}
+
+/* The press: the seal comes down, squashes into the paper and lifts away. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-pressing {
+    animation: ld-seal-press 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes ld-seal-press {
+    0% {
+      opacity: 0;
+      transform: translateY(-14px) scale(1.35) rotate(var(--tilt, -4deg));
+    }
+
+    55% {
+      opacity: 1;
+      transform: translateY(0) scale(0.92) rotate(var(--tilt, -4deg));
+    }
+
+    100% {
+      transform: scale(1) rotate(var(--tilt, -4deg));
+    }
   }
 }

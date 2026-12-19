@@ -1,10 +1,10 @@
 ---
-title: "ADR-080: word_assets.content moves to Storage, one file per sense"
+title: "ADR-083: word_assets.content moves to Storage, one file per sense"
 status: accepted
 date: 2026-12-12
 ---
 
-# ADR-080: word_assets.content moves to Storage, one file per sense
+# ADR-083: word_assets.content moves to Storage, one file per sense
 
 Status: **accepted** (owner go-ahead 2026-12-13; code review 2026-12-11, item 8; TASK-1217). **Migration applied live 2026-12-13** (columns, move/restore functions, view, private bucket). **The backfill has not been run**: it needs the reader code deployed with `WORD_ASSET_CONTENT_MODE=read` first (PR #69 is not in `main`), otherwise the live site would read rows whose content is NULL. Pattern: [[decisions/ADR-049-exercise-content-in-storage]].
 
