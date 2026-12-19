@@ -82,6 +82,11 @@ def warm_shared_caches(app) -> dict:
     """
     started = time.monotonic()
     done = {'gloss_pools': [], 'lexicons': []}
+    try:
+        from services.static_assets import warm_minified
+        done['minified_static_files'] = warm_minified(app)
+    except Exception:
+        logger.exception('preload: static minify warm-up failed')
     db = getattr(app, 'supabase_service', None)
     if db is None:
         logger.warning('preload: no service client, nothing warmed')
