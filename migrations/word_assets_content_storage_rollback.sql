@@ -1,5 +1,5 @@
 -- =============================================================================
--- word_assets_content_storage_rollback.sql — undo ADR-080 Phase 1.
+-- word_assets_content_storage_rollback.sql — undo ADR-083 Phase 1.
 -- STATUS: NOT APPLIED.
 --
 -- Precondition: every row has its content inline again. Run first:
