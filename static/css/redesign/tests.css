@@ -158,7 +158,8 @@
   padding: 8px 10px;
   border-radius: 18px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
 }
 
 .rl-player .rl-audio__row {
@@ -557,7 +558,7 @@
   padding: 16px;
   border-radius: var(--r-card);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   color: var(--ink);
   box-shadow: var(--shadow);
 }
@@ -598,7 +599,7 @@ body.test-page .word-popover-backdrop {
   padding: 22px 20px;
   border-radius: var(--r-sheet);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   color: var(--ink);
   box-shadow: var(--shadow);
 }
@@ -725,7 +726,8 @@ body.test-page .word-popover-backdrop {
   padding: 10px;
   border-radius: 18px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
 }
 
 .dict-player .dict-audio-row {
@@ -1021,7 +1023,8 @@ body.ld-task .dict-player .dict-actions-row > .dict-back {
   padding: 14px;
   border-radius: var(--r-card);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   color: var(--ink);
   text-align: left;
   cursor: pointer;

@@ -655,7 +655,8 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   padding: 8px 12px;
   border-radius: var(--r-md);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   font-size: 0.875rem;
   color: var(--ink);
 }
@@ -1080,7 +1081,8 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   padding: 24px 16px;
   border-radius: var(--r-card);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   text-align: center;
 }
 
