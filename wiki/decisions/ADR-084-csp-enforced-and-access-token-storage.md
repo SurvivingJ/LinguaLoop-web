@@ -14,7 +14,7 @@ The Content-Security-Policy was report-only and allowed `'unsafe-inline'` script
 ## Decision
 1. `web/security.py` sends an **enforcing** policy on HTML responses: `script-src 'self' 'nonce-<per request>'`, `script-src-attr 'none'`, `object-src 'none'`; no `'unsafe-inline'` or `'unsafe-eval'` for scripts. Styles keep `'unsafe-inline'` (style attributes are widespread; a later step).
 2. Inline import maps (they cannot be files) carry `nonce="{{ csp_nonce() }}"`. Every other inline script and inline event handler moved to static files and `addEventListener`.
-3. `CSP_MODE` = `enforce` (default) | `report` | `off` is the rollback without a code change.
+3. ~~`CSP_MODE` = `enforce` | `report` | `off`~~ **Removed 2026-12-19** (owner: no environment switch between new and old code). The policy is always enforced; the rollback is a code revert.
 4. The access token stays in Web Storage until the httpOnly-cookie session lands (owner: "can come later").
 
 ## Threat model

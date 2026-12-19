@@ -11,15 +11,11 @@ Each row keeps ``content_path`` (the file) and, once the inline copy is cleared,
 object costs a ``storage.objects`` row (~600 B) in the same database:
 97k per-row files would spend most of what the move saves.
 
-``WORD_ASSET_CONTENT_MODE`` walks the rollout:
-
-``off``   (default) the migration is not applied: no ``content_path`` column is
-          read or written; behaviour is exactly as before.
-``read``  the migration is applied: readers also select ``content_path`` and
-          fill ``content`` from Storage where it is NULL; writers still write
-          inline and clear ``content_path`` (inline content always wins).
-``write`` new and regenerated assets go to Storage: the sense's file is
-          rewritten with the new asset and every row of the sense points at it.
+One path, no switch (owner, 2026-12-18: code changes ship live). Readers also
+select ``content_path`` and fill ``content`` from Storage where it is NULL
+(inline content always wins); new and regenerated assets go to Storage: the
+sense's file is rewritten with the new asset and every row of the sense points
+at it. Needs ``migrations/word_assets_content_storage.sql`` (applied 2026-12-13).
 
 Readers: ``columns()`` for the select list, then ``hydrate(rows)``. Writers:
 ``row_fields(db, sense_id, language_id, asset_type, content)`` gives the fields
@@ -43,7 +39,6 @@ from services import language_registry
 
 logger = logging.getLogger(__name__)
 
-MODES = ('off', 'read', 'write')
 TABLE = 'word_assets'
 _CACHE_MAX = 512          # files (one per sense); immutable, so never stale
 _WORKERS = 8
@@ -53,15 +48,9 @@ class WordAssetContentError(Exception):
     """A file a row points at is missing, unreadable or does not match its hash."""
 
 
-def mode() -> str:
-    m = (os.environ.get('WORD_ASSET_CONTENT_MODE')
-         or getattr(Config, 'WORD_ASSET_CONTENT_MODE', None) or 'off').strip().lower()
-    return m if m in MODES else 'off'
-
-
 def columns(base: str) -> str:
-    """``base`` (a select list naming ``content``) plus ``content_path`` once the column exists."""
-    return base if mode() == 'off' else f'{base}, content_path'
+    """``base`` (a select list naming ``content``) plus ``content_path``."""
+    return f'{base}, content_path'
 
 
 # ---------------------------------------------------------------------------
@@ -230,19 +219,13 @@ def sentence_count(asset_type: str, content) -> Optional[int]:
 def row_fields(db, sense_id: int, language_id: int, asset_type: str, content) -> dict:
     """The content fields to put on the ``(sense_id, asset_type)`` row.
 
-    ``write`` mode stores the sense's file first (all its asset types, this one
-    replaced) and repoints the sense's other rows at it, so a row only ever
-    names a complete, existing file. Raises ``WordAssetContentError`` (writing
+    Stores the sense's file first (all its asset types, this one replaced) and
+    repoints the sense's other rows at it, so a row only ever names a
+    complete, existing file. Raises ``WordAssetContentError`` (writing
     nothing) when another asset of the sense cannot be read: rewriting the
     file without it would lose that asset.
     """
-    m = mode()
-    if m == 'off':
-        return {'content': content}
     fields = {'sentence_n': sentence_count(asset_type, content)}
-    if m == 'read':
-        return {**fields, 'content': content, 'content_path': None}
-
     rows = (db.table(TABLE).select('asset_type, content, content_path')
             .eq('sense_id', int(sense_id)).execute().data or [])
     hydrate(rows, strict=True)

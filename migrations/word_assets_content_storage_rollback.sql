@@ -4,7 +4,7 @@
 --
 -- Precondition: every row has its content inline again. Run first:
 --   PYTHONPATH=. python scripts/backfill_word_asset_content.py --restore --apply
--- and set WORD_ASSET_CONTENT_MODE=off (deploy) so nothing selects content_path.
+-- and revert the code that selects content_path and writes to Storage (there is no mode switch).
 --
 -- VERIFY BEFORE (must be 0, or SET NOT NULL fails):
 --   SELECT count(*) FROM public.word_assets WHERE content IS NULL;

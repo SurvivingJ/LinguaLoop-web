@@ -95,7 +95,8 @@ def _screen_sense_definition_mismatch(monkeypatch):
 def _validate_collocates(monkeypatch):
     mod = _mod('validate_collocates')
     db = install(monkeypatch, RecordingDB(rows={'word_assets': [
-        {'id': 'a1', 'sense_id': 5, 'content': {'sentences': ['s'], 'primary_collocate': 'c'}}]}), mod)
+        {'id': 'a1', 'sense_id': 5, 'asset_type': 'prompt1_core',
+         'content': {'sentences': ['s'], 'primary_collocate': 'c'}}]}), mod)
 
     class Grounder:
         def __init__(self, db_):

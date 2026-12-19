@@ -1406,21 +1406,17 @@ def _log_failed_primary(exc: Exception, **log_kwargs) -> None:
 # Structured outputs (code review 2026-12-11 item 12). A call that asks for
 # ``json_object`` and passes a Pydantic schema sends the schema as
 # ``response_format: json_schema`` (strict where the schema allows it; see
-# services/llm_json_schema.py). LLM_JSON_SCHEMA=off restores json_object.
-# A model whose provider refuses json_schema is retried once with json_object
-# and remembered for the life of the process.
+# services/llm_json_schema.py). There is no switch. A model whose provider
+# refuses json_schema is retried once with json_object and remembered for the
+# life of the process (a provider limit, not a choice between old and new code).
 _JSON_SCHEMA_REFUSED: set[str] = set()
 _JSON_SCHEMA_LOCK = threading.Lock()
-
-
-def json_schema_enabled() -> bool:
-    return os.environ.get('LLM_JSON_SCHEMA', 'on').strip().lower() not in ('off', '0', 'false', 'no')
 
 
 def _response_format_payload(response_format: str, schema, model: str) -> dict | None:
     if response_format != 'json_object':
         return None
-    if schema is not None and json_schema_enabled() and model not in _JSON_SCHEMA_REFUSED:
+    if schema is not None and model not in _JSON_SCHEMA_REFUSED:
         return llm_json_schema.response_format_for(schema)
     return {'type': 'json_object'}
 
