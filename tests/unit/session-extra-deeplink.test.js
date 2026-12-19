@@ -47,6 +47,7 @@ function buildDom() {
         <p id="sessionExtraWarning" class="d-none"></p>
         <button id="sessionExtraStart"></button><button id="sessionExtraDone"></button>
       </div>
+      <section id="sessionWantMore" class="d-none"></section>
       <div id="sessionTailPrompt" class="d-none">
         <p id="sessionTailMessage"></p><p id="sessionTailGovernor" class="d-none"></p>
         <button id="sessionTailKeepGoing"></button><button id="sessionTailDone"></button>
@@ -159,5 +160,48 @@ describe('takeExtraDeepLink', () => {
     expect(
       mod.takeExtraDeepLink({ pathname: '/session', search: '?extra=new', hash: '' }, hist)
     ).toBe(false);
+  });
+});
+
+describe('practice deep link extra=new_words (Today: Want more today?)', () => {
+  it("starts today's new words when some are waiting", async () => {
+    await boot('/session?mode=practice&extra=new_words', [DONE, NEW_WORDS]);
+    expect(mounts.some((item) => item && item.id === 'acq_0')).toBe(true);
+    expect(extraMounts()).toHaveLength(0);
+    expect(window.location.search).toBe('?mode=practice');
+  });
+
+  it('starts a round of five new words when none are left today', async () => {
+    await boot('/session?mode=practice&extra=new_words', [DONE]);
+    expect(extraMounts()).toHaveLength(1);
+    expect(extraMounts()[0].extra).toMatchObject({ reviews: false, newWords: 5 });
+  });
+
+  it('changes nothing while exercises are left today', async () => {
+    await boot('/session?mode=practice&extra=new_words', [OPEN]);
+    expect(mounts).toHaveLength(0);
+    expect($('sessionStart').classList.contains('d-none')).toBe(false);
+  });
+
+  it('takeExtraParam reads and removes only its own value', async () => {
+    const mod = await boot('/session?mode=practice', [OPEN]);
+    const hist = { state: null, replaceState: vi.fn() };
+    const loc = { pathname: '/session', search: '?mode=practice&extra=new_words', hash: '' };
+    expect(mod.takeExtraParam('reviews', loc, hist)).toBe(false);
+    expect(mod.takeExtraParam('new_words', loc, hist)).toBe(true);
+    expect(hist.replaceState).toHaveBeenCalledWith(null, '', '/session?mode=practice');
+  });
+});
+
+describe('Want more today? on the finished daily session', () => {
+  it('shows once every daily item is done', async () => {
+    await boot('/session', [DONE]);
+    expect($('sessionSummary').classList.contains('d-none')).toBe(false);
+    expect($('sessionWantMore').classList.contains('d-none')).toBe(false);
+  });
+
+  it('stays hidden in practice mode', async () => {
+    await boot('/session?mode=practice', [DONE]);
+    expect($('sessionWantMore').classList.contains('d-none')).toBe(true);
   });
 });
