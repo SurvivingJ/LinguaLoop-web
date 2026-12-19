@@ -19,7 +19,7 @@
  *     which case the "Word" column falls back to "Sense #<id>".
  *              queue: [{ id, raw_word, language_id, upload_batch_id, status:
  *                        'pending'|'building'|'failed', missing, requested_at }] }
- *     `queue` (ADR-069) lists the words still waiting in word_upload_queue;
+ *     `queue` (ADR-082) lists the words still waiting in word_upload_queue;
  *     a word moves from `queue` to `watchlist` once all its assets exist.
  *     Every active/matched row for the authenticated user, in no guaranteed
  *     order, and NOT filterable by batch server-side -- "this upload's

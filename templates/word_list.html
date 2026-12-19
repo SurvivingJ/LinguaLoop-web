@@ -6,13 +6,11 @@
     Styles: static/css/pages/word-list.css + static/css/redesign/settings.css (.wl-page). -#}
 {% set defer_base_scripts = true %}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Word List | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 wl-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('profile') }}{% endblock %}
 {% block task_title %}<span data-i18n="word_list.title">Word List</span>{% endblock %}
 {% block task_subtitle %}<span data-wl-t="word_list.subtitle">Upload words you want to keep practicing</span>{% endblock %}
 {% block task_glyph %}＋{% endblock %}

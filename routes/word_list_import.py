@@ -28,7 +28,7 @@ The nightly ``generation_queue`` drain
 (``services/vocabulary_ladder/queue_drain.py``) is not used here: a word
 uploaded at any other time of day would wait up to ~24h for its exercises.
 
-Two modes (ADR-069), chosen per request by ``Config.WORD_LIST_INLINE_GENERATION``:
+Two modes (ADR-082), chosen per request by ``Config.WORD_LIST_INLINE_GENERATION``:
 
 * **Queue (default).** The words are inserted into ``word_upload_queue`` and
   the route answers 202 at once. A pool job then runs

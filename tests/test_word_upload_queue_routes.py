@@ -1,4 +1,4 @@
-"""routes/word_list_import.py in queue mode (the default, ADR-069):
+"""routes/word_list_import.py in queue mode (the default, ADR-082):
 POST /api/word-list/submit stores the words in word_upload_queue and calls no
 LLM; GET /api/word-list/watchlist also returns the learner's open queue rows.
 The inline path is covered by tests/test_word_list_import_routes.py."""

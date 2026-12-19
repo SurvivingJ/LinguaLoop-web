@@ -7,6 +7,8 @@
 <!-- Loads the REAL stylesheet and script of the feature, with the app's own CSS underneath
      (Bootstrap reboot + Still Water tokens), against a stand-in API (mock-api.js).
      Query: scenario=<name> daily=en|zh theme=midnight ui=en|zh|ja auto=<ms> lat=<ms> fast
+            drill=1|recall  (answer responses carry a lock-in drill, tech §18; recall = no own-language
+            sentence for the full phase)
      Used by tests/e2e/dt-repair/noscroll.cjs and by the screenshot run. -->
 <link rel="stylesheet" href="../../../static/vendor/bootstrap-5.3.2/css/bootstrap.min.css">
 <link rel="stylesheet" href="../../../static/css/styles.css">
@@ -79,11 +81,14 @@
   function lat() {
     return Q.has('lat') ? Number(Q.get('lat')) : Q.has('fast') ? 5 : 40;
   }
+  function drillOpt() {
+    return Q.has('drill') ? (Q.get('drill') === 'recall' ? { drill: { full: 'recall' } } : { drill: true }) : {};
+  }
   function auto() {
     return Q.has('auto') ? { autoAdvanceMs: Number(Q.get('auto')) } : {};
   }
   document.getElementById('submit').onclick = (e) => {
-    const mock = (window.H.mock = DTRepairMock.create(sel.value, Object.assign({ latency: lat() }, auto())));
+    const mock = (window.H.mock = DTRepairMock.create(sel.value, Object.assign({ latency: lat() }, auto(), drillOpt())));
     window.H.sheet = DTRepairSheet.open({
       mode: 'pass',
       session: mock.session,
@@ -95,7 +100,7 @@
   };
   document.getElementById('daily').onclick = (e) => {
     const name = 'daily_' + (Q.get('daily') || 'en');
-    const mock = (window.H.mock = DTRepairMock.create(name, { latency: lat() }));
+    const mock = (window.H.mock = DTRepairMock.create(name, Object.assign({ latency: lat() }, drillOpt())));
     window.H.sheet = DTRepairSheet.open({
       mode: 'daily',
       items: mock.items,

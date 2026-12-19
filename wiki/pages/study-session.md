@@ -3,7 +3,7 @@ title: Daily Session Runner (`/session`)
 type: page
 status: complete
 tech_page: study-session.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-01
 open_questions:
   - "ANSWERED — flashcards and dual_translation are planned surfaces; listening_lab and mystery are outside the planner and are no longer test types at all ([[decisions/ADR-021-plannable-surface-boundary]]; TASK-711)."
   - "ANSWERED — the day boundary is the learner's local date from user_study_plans.timezone, UTC when unset ([[decisions/ADR-022-local-day-boundary]]; TASK-716). Known limitation: flashcard (FSRS) due dates are still read in UTC by several readers, see [[features/practice-engine.tech]]."
@@ -36,10 +36,18 @@ row, and remember where I got to if I close the tab halfway through.
    ordered queue containing today's test slots and today's practice time, split into
    chunks. Each item carries a flag saying whether it is already finished.
 
-3. **Start or resume.** Before starting, the learner sees a one-line summary — how many
-   tests, how much practice, how many items are left. If some items are already done the
-   button reads "Resume session" instead of "Start session", and the runner jumps
-   straight to the first unfinished item.
+3. **Start or resume.** Before starting, the learner sees a one-line summary and, under it,
+   a **run-sheet**: one row per kind of work in today's session, grouped as Words, Tests and
+   Writing. Each row shows how much is left, the time it should take and a progress bar —
+   **Review** (words due now), **Learn new** (today's new-word quota, e.g. "4 of 10 started
+   today"), **Flashcards**, **Pre-study**, **Comprehension tests** (with the type breakdown) and
+   the Dual Translation / repair blocks. A finished row shows a tick. Words that are due or still
+   to learn but have no block in today's plan are marked "Optional · after your session" and
+   do not count toward the header's "x / y done" (which counts session items, like the progress strip once a run starts) or its time estimate; tests the server deferred to make room for pre-study show as "+N optional" on the tests row; the time estimate is
+   shown only when every unfinished row has one. If some items are already done the button
+   reads "Resume session" instead of "Start session", the runner jumps straight to the first
+   unfinished item, and returning to this card re-reads the live word counts. The Practice tab
+   shows only the Review and Learn new rows.
 
 4. **Ordering.** The queue is deliberately mixed rather than grouped:
    - No two tests of the same type sit next to each other while a different type is
@@ -55,7 +63,11 @@ row, and remember where I got to if I close the tab halfway through.
    [[decisions/ADR-048-mobile-app-shell]]): the tab bar and top bar disappear, a header shows
    a **Back** button, the item's type as title, the test title as subtitle and sometimes a
    counter or clock on the right; under it a slim progress strip shows a row of dots — one
-   per item — and a done/total count. Only the middle of the screen scrolls; each player's
+   per item — and a done/total count. **In Practice mode** (since 2026-12-04) the strip instead says how much is left in the round on
+   screen — "7 exercises left" — with the round dots and "Round 1 of 3" (a plain bar when there is only
+   one round); a missed exercise that will come back keeps the count where it was, the header's
+   subtitle gives "4 words left", and the header's right side shows just the running accuracy. Speed round and
+   the new-word drill ("At least 5 exercises left") report the same way. Only the middle of the screen scrolls; each player's
    Check / Next / Submit sits in a pinned action area at the bottom. **Back** returns to the
    start card, which then offers "Resume session".
 

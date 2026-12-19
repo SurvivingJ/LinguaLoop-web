@@ -14,7 +14,7 @@ breaking_change_risk: medium
 
 # Word-Upload Queue — Technical Specification
 
-Decision: [[decisions/ADR-069-word-upload-queue]]. Original feature (watchlist, sweeps,
+Decision: [[decisions/ADR-082-word-upload-queue]]. Original feature (watchlist, sweeps,
 slot scheduling): [[tasklist/word-list-import.plan]].
 
 ## Architecture Overview
@@ -99,7 +99,7 @@ word's language. Fixed at submit.
 .get_processor`). For ja, trailing `助動詞` tokens are dropped first (食べた → 食べる,
 走ります → 走る). A CJK word the tokeniser still splits (お茶 → 御 + 茶) is stored and
 looked up under the raw word. Lookup order: lemma, then raw word. The shared
-`_tokenize_single_word` (inline path) still has the old behaviour (TASK-1277).
+`_tokenize_single_word` (inline path) still has the old behaviour (TASK-1348).
 
 ## API / RPC Surface
 
@@ -142,7 +142,7 @@ submit shows `word_list.queued_message` and keeps it shown. New i18n keys in all
 files; `word_list.intro` reworded (no longer "right away").
 
 ## Key Architectural Decisions
-1. **Own table, not `generation_queue`** — see ADR-069 (sense_id NOT NULL; not per learner).
+1. **Own table, not `generation_queue`** — see ADR-082 (sense_id NOT NULL; not per learner).
 2. **Lookup only in the web process** — learner text enters `dim_vocabulary` only via the
    operator run.
 3. **Claim by conditional update** — `building -> done` with `.eq('status','building')`; the

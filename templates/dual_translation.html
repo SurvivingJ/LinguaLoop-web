@@ -9,7 +9,6 @@
 
 {% block body_class %}bg-slate-50 dt-page{% endblock %}
 
-{% block task_back_href %}/tests{% endblock %}
 {% block task_title %}<span data-i18n="dual_translation.title">Dual Translation</span>{% endblock %}
 
 {% block extra_css %}
@@ -33,6 +32,39 @@
              earlier passage (TASK-989), NO_PASSAGES points to the tests. -->
         <div id="dtEmpty" class="ld-card dt-empty" role="status" style="display:none;">
             <p class="dt-empty__msg" id="dtEmptyMsg"></p>
+        </div>
+
+        <!-- ===== PHASE 0a: Entry choice (2026-12-01) =====
+             Shown on a plain visit: translate a passage, or review the sentences
+             queued from earlier mistakes (the daily-practice items). After a
+             review batch it offers more reviewing or new translations. Skipped
+             when the page is opened for one test, or from a handoff. -->
+        <div id="dtHub" class="dt-hub" role="group" aria-labelledby="dtHubTitle" style="display:none;">
+            <div class="dt-hub__head">
+                <h2 class="dt-hub__title" id="dtHubTitle"></h2>
+                <p class="dt-hub__text" id="dtHubText"></p>
+            </div>
+            <div class="dt-hub__choices">
+                <button type="button" class="dt-choice dt-choice--primary" id="dtHubTranslate">
+                    <span class="dt-choice__icon" aria-hidden="true"><i class="bi bi-translate"></i></span>
+                    <span class="dt-choice__body">
+                        <span class="dt-choice__head"><span class="dt-choice__title" id="dtHubTranslateTitle"></span></span>
+                        <span class="dt-choice__sub" id="dtHubTranslateSub"></span>
+                    </span>
+                    <span class="dt-choice__chev" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+                </button>
+                <button type="button" class="dt-choice" id="dtHubReview">
+                    <span class="dt-choice__icon" aria-hidden="true"><i class="bi bi-arrow-repeat"></i></span>
+                    <span class="dt-choice__body">
+                        <span class="dt-choice__head">
+                            <span class="dt-choice__title" id="dtHubReviewTitle"></span>
+                            <span class="dt-choice__badge" id="dtHubReviewBadge" hidden></span>
+                        </span>
+                        <span class="dt-choice__sub" id="dtHubReviewSub"></span>
+                    </span>
+                    <span class="dt-choice__chev" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+                </button>
+            </div>
         </div>
 
         <!-- ===== PHASE 0b: Error-remediation card (TASK-731) =====

@@ -1,4 +1,4 @@
-"""services/word_list_import/queue.py — the word-upload work queue (ADR-069).
+"""services/word_list_import/queue.py — the word-upload work queue (ADR-082).
 
 No database, no tokeniser model, no LLM: tables are tests/_word_queue_fakes.FakeDB
 and the tokeniser is replaced by a dict lookup.

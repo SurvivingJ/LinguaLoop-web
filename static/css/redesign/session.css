@@ -77,14 +77,158 @@
   letter-spacing: 0;
 }
 
-.session-hero__seals {
+/* Run-sheet: one row per kind of work, in the hero card (runsheet.js). */
+.session-sheet {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px 6px;
 }
 
-.session-hero__seals:empty {
+.session-sheet.d-none {
   display: none;
+}
+
+.session-sheet__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.session-sheet__label {
+  margin: 10px 0 0;
+  font: 700 0.6875rem/1.2 var(--f-body);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.session-sheet__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.session-sheet__row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(72px, auto);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.session-sheet__row:first-child {
+  border-top: 0;
+}
+
+.session-sheet__ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 0.9375rem;
+  background: var(--brand-wash);
+  color: var(--brand);
+}
+
+.session-sheet__ic--info {
+  background: var(--info-wash);
+  color: var(--info);
+}
+
+.session-sheet__ic--glow {
+  background: var(--glow-wash);
+  color: var(--glow-text);
+}
+
+.session-sheet__ic--good {
+  background: var(--good-wash);
+  color: var(--good);
+}
+
+.session-sheet__ic--bad {
+  background: var(--bad-wash);
+  color: var(--bad);
+}
+
+.session-sheet__mid {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.session-sheet__mid b {
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+/* Very narrow phones: give the label column back some room. */
+@media (width <= 359px) {
+  .session-sheet__row {
+    grid-template-columns: 30px minmax(0, 1fr) minmax(52px, auto);
+    gap: 8px;
+  }
+
+  .session-sheet__ic {
+    width: 30px;
+    height: 30px;
+  }
+
+  .session-sheet__mid b {
+    font-size: 0.8125rem;
+  }
+}
+
+.session-sheet__mid small {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.session-sheet__bar {
+  height: 4px;
+  margin-top: 5px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.session-sheet__bar i {
+  display: block;
+  height: 100%;
+  background: var(--good);
+}
+
+.session-sheet__val {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.session-sheet__val small {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.session-sheet__row.is-done .session-sheet__mid b,
+.session-sheet__row.is-done .session-sheet__mid small {
+  color: var(--ink-3);
+}
+
+.session-sheet__row.is-done .session-sheet__val {
+  color: var(--good);
 }
 
 .session-hero__count {
@@ -320,8 +464,42 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   flex: none;
 }
 
+/* Practice mode: exercises left, in the label's place. */
+.session-strip__left {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* The round dots keep a visible width on a narrow phone; the count text gives way first. */
+.session-strip .session-dots {
+  min-width: 40px;
+}
+
+.session-strip__left.is-done {
+  color: var(--good);
+}
+
+/* One item in the run: a bar of the round's progress in place of the dots. */
 .session-strip__bar {
-  display: none;
+  flex: 1;
+  min-width: 14px;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.session-strip__bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--brand);
+  transition: width 0.3s var(--ease-standard);
 }
 
 /* ---------- Save-failure banner ---------- */
@@ -477,7 +655,8 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   padding: 8px 12px;
   border-radius: var(--r-md);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   font-size: 0.875rem;
   color: var(--ink);
 }
@@ -902,7 +1081,8 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   padding: 24px 16px;
   border-radius: var(--r-card);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
   text-align: center;
 }
 
@@ -1104,5 +1284,219 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
 
   .ex-screen .intro-word {
     font-size: 3.25rem;
+  }
+}
+
+/* ----- Practice launcher (ADR-081): every tool as an icon, grouped
+   Review / Drills / Trainer. ----- */
+.ld-launcher {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.ld-lgroup:not(:has(.ld-lapp:not(.d-none))) {
+  display: none;
+}
+
+.ld-lgroup__h {
+  margin: 0 0 10px;
+}
+
+.ld-lgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 8px;
+}
+
+.ld-lapp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.ld-lapp:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ld-lapp__ic {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
+  color: var(--glow-text);
+  font: 500 1.75rem/1 var(--f-cjk);
+}
+
+.ld-lapp__ic[lang='ja'] {
+  font-family: var(--f-cjk-ja, 'Shippori Mincho', 'Noto Serif JP', serif);
+}
+
+.ld-lapp:active .ld-lapp__ic {
+  transform: scale(0.94);
+}
+
+.ld-lapp__lb {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ld-lgroup__note {
+  margin: 10px 0 0;
+}
+
+@media (width >= 768px) {
+  .ld-lgrid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+}
+
+/* ----- Seal calendar on Today, the summary seal, the month-end scroll
+   (ADR-081; js/seals/seal-calendar.js). The seal art carries its own
+   colours; the calendar itself sits on the theme. ----- */
+.seal-cal {
+  margin-top: 16px;
+}
+
+.seal-cal[hidden] {
+  display: none;
+}
+
+.seal-cal__head {
+  align-items: baseline;
+}
+
+.seal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.seal-grid__h {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.seal-grid__d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.seal-grid__d.is-empty {
+  background: none;
+}
+
+.seal-grid__d.has-seal {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.seal-grid__d.is-today {
+  outline: 2px dashed var(--brand);
+  outline-offset: -2px;
+}
+
+.seal-grid__d .ld-sealsvg {
+  width: 100%;
+  height: 100%;
+}
+
+.seal-cal__detail {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+
+.seal-legend ul {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seal-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seal-legend li span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.seal-legend small {
+  color: var(--ink-2);
+}
+
+.seal-legend__mini {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.session-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.session-seal__art {
+  display: block;
+  width: 112px;
+  height: 112px;
+}
+
+.seal-scroll__paper .seal-grid__d {
+  background: var(--surface-2);
+}
+
+/* The press: the seal comes down, squashes into the paper and lifts away. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-pressing {
+    animation: ld-seal-press 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes ld-seal-press {
+    0% {
+      opacity: 0;
+      transform: translateY(-14px) scale(1.35) rotate(var(--tilt, -4deg));
+    }
+
+    55% {
+      opacity: 1;
+      transform: translateY(0) scale(0.92) rotate(var(--tilt, -4deg));
+    }
+
+    100% {
+      transform: scale(1) rotate(var(--tilt, -4deg));
+    }
   }
 }

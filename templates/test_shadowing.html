@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set defer_base_scripts = true %}
+{# Shadowing (TASK-1331, ADR-080): hear a sentence, say it back, the next one
+   starts by itself. One task per screen (FOUNDATION.md): Back pill header,
+   scrolling stage, pinned dock. The player fills the header. #}
+{% set task_mode = true %}
+
+{% block title %}Shadowing | LinguaDojo{% endblock %}
+
+{% block body_class %}bg-slate-50 test-shadowing-page{% endblock %}
+
+{% block task_title %}<span data-i18n="shadowing.badge">Shadowing</span>{% endblock %}
+
+{% block extra_css %}
+{# ES modules: the import map gives every session module its ?v= URL. It must come before any module. #}
+{% set player_js = module_assets('js/session', 'players/shadowing.js') %}
+<script type="importmap">{{ player_js.import_map|tojson }}</script>
+{% for href in player_js.preload %}<link rel="modulepreload" href="{{ href }}">
+{% endfor %}
+{% endblock %}
+
+{% block content %}
+{# static/js/pages/test-shadowing.js mounts the shadowing player here. #}
+<div id="testStage" class="ld-screen">
+    <div class="ld-stage">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden" data-i18n="common.loading">Loading...</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{{ url_for('static', filename='js/pages/test-shadowing.js') }}"></script>
+{% endblock %}

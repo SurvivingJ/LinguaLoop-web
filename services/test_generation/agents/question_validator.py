@@ -67,6 +67,44 @@ def check_quoted_phrase_in_passage(question_text: str, prose: str) -> Optional[s
     return None
 
 
+# A correct answer may be at most this much longer than the longest wrong
+# choice (ratio), and the gap must also reach MIN_GAP_CHARS so that two short
+# CJK options a character apart ("三本" / "三本目") are not rejected.
+ANSWER_LENGTH_MAX_RATIO = 1.2
+ANSWER_LENGTH_MIN_GAP_CHARS = 2
+_LENGTH_IGNORED = re.compile(r'[\s\W_]+', re.UNICODE)
+
+
+def choice_length(text: str) -> int:
+    """Visible length of a choice: letters, digits and CJK characters, with
+    spaces and punctuation left out, so a trailing full stop or a space-free
+    language is measured the same way as any other."""
+    return len(_LENGTH_IGNORED.sub('', text or ''))
+
+
+def answer_length_error(answer: str, choices: List[str]) -> Optional[str]:
+    """An error message when the right answer is clearly the longest choice.
+
+    The answer counts as clearly longest when it is longer than every wrong
+    choice by more than ANSWER_LENGTH_MAX_RATIO and by at least
+    ANSWER_LENGTH_MIN_GAP_CHARS characters. Returns None otherwise.
+    """
+    answer_stripped = (answer or '').strip()
+    others = [c for c in (choices or []) if (c or '').strip() != answer_stripped]
+    if not answer_stripped or not others:
+        return None
+    answer_len = choice_length(answer_stripped)
+    longest_other = max(choice_length(c) for c in others)
+    if (answer_len > ANSWER_LENGTH_MAX_RATIO * longest_other
+            and answer_len - longest_other >= ANSWER_LENGTH_MIN_GAP_CHARS):
+        return (
+            f"Correct answer is clearly the longest choice ({answer_len} vs "
+            f"{longest_other} characters); write the wrong choices at about "
+            f"the same length as the answer"
+        )
+    return None
+
+
 class QuestionValidator:
     """Validates question quality and format."""
 
@@ -208,10 +246,12 @@ class QuestionValidator:
         if len(set(lengths)) == 1 and max(lengths) > 20:
             logger.debug("All choices have same length - may indicate pattern")
 
-        # Check answer isn't obviously the longest or shortest
-        answer_len = len(answer.strip())
-        if answer_len == max(lengths) and answer_len > 1.5 * min(lengths):
-            logger.debug("Answer is notably longest option")
+        # The right answer must not stand out as the longest choice: in the
+        # live bank (2026-12-11) it was strictly the longest in 50% of 3,275
+        # questions, so "pick the longest" beat chance (25%) twice over.
+        length_error = answer_length_error(answer, choices)
+        if length_error:
+            raise ValueError(length_error)
 
     def _check_overlap(
         self,

@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-11-28
+last_updated: 2026-12-04
 ---
 
 # Master Task List
@@ -19,15 +19,47 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 89 | 105 |
+| Not Started | 95 | 111 |
 | In Progress (`[~]`) | 18 | 25 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 74 | 73 |
-| Won't Do (obsolete) | 3 | 3 |
-| Superseded | 2 | 2 |
-| Done | 230 | 374 |
-| **Total distinct task ids** | **411** | **577** |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 82 | 81 |
+| Won't Do (obsolete) | 3 | 4 |
+| Superseded | 3 | 3 |
+| Done | 264 | 416 |
+| **Total distinct task ids** | **465** | **640** |
 
-*2026-11-28 (word-upload queue built, TASK-1276–1277):* 2 new ids, each with a row here and a block in [[tasklist/word-upload-queue.tasks]]: TASK-1276 `[?]` Done (repo), awaiting live apply (Blocked / awaiting +1 in both columns); TASK-1277 Not Started (+1 in both columns).
+*2026-12-19 (merge of main into the word-upload-queue branch, PR #53):* both sides' rows kept; the summary is main's plus this branch's two ids (Not Started +1, Awaiting +1). This branch's ids were renumbered TASK-1276–1277 → TASK-1347–1348 and its ADR-069 → ADR-082, because main took those numbers.
+
+*2026-11-28 (word-upload queue built, TASK-1347–1348):* 2 new ids, each with a row here and a block in [[tasklist/word-upload-queue.tasks]]: TASK-1347 `[?]` Done (repo), awaiting live apply (Blocked / awaiting +1 in both columns); TASK-1348 Not Started (+1 in both columns).
+
+*2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
+
+*2026-12-18 (Shadowing, proposed):* ten new ids in [[tasklist/shadowing.tasks]] ([[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]]): TASK-1329–1333 **Done in the repo** (+5 Done; not deployed, migration not applied); TASK-1334, 1335, 1337, 1338 Not Started (+4); TASK-1336 (real phones) `[?]` (+1).
+
+*2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; the code is not deployed), TASK-1328 (apply the migration) was **applied and verified live 2026-12-05** (+1 Done); TASK-1327 (real phone / IME try-out) is `[?]` (+1).
+
+*2026-12-04 (prestudy: mark a word known):* four new ids in [[tasklist/prestudy-known-words.tasks]] ([[decisions/ADR-078-prestudy-self-reported-known-words]]): TASK-1309, 1310 and 1311 Done (Done +3), TASK-1308 (the migration) was Awaiting live apply and is now Done too (applied 2026-12-04): net Done +4, Awaiting 0; total +4.
+
+*2026-12-02 (DT: past-mistake review is a re-translation):* two new ids in [[tasklist/dt-review-retranslate.tasks]]: TASK-1307 (the review re-translation, [[decisions/ADR-076-dt-review-is-a-retranslation]]) is **Done** in the repo; TASK-1306 (leave sentences identical to the reference out of the grader request, [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]]) was built and then **withdrawn** the same day, so it is Won't Do and not in the code. Nothing is incomplete, so no row joins this file; in the union Done +1, Won't Do +1 and two new ids (612). Not deployed.
+
+*2026-12-01 (planner: flashcards and translation reach the queue):* eight new ids, TASK-1298–1305 ([[tasklist/planner-surface-fixes.tasks]]). The owner said yes to the real-data run, the live apply and the tests' cap (TASK-1299 applied and verified by body hash; 1300 and 1304 Done), decided ADR-075 (TASK-1302 Done), then approved the wiring: TASK-1303 is **Done** (both migrations applied and verified; the owner still has to deploy the Python). TASK-1305 is new and `[?]`: the nightly `refresh_practice_time_estimates()` cannot run (a `round(double precision, int)` type error) and fixing it changes test minutes, so it waits for a decision. Counts: in this file In Progress −1 and `[?]` +1 (row 1303 left the list, row 1305 joined it: 437 rows, checked by counting the ids listed); in the union In Progress −1, `[?]` +1, Done +1 and one new id (610).
+
+*2026-11-29 (second merge of main, PR #49):* both sides' rows kept. Not Started is main's 88/104 plus this branch's +2 (90/106); the other rows are this branch's (main did not change them); the total adds main's five new ids to this branch's 431/597. This branch's ids were renumbered again, TASK-1276–1290 → TASK-1283–1297 and ADR-069/068 → ADR-069/070, because main took TASK-1276–1275, ADR-069 and ADR-070.
+
+*2026-11-28 (idiom full tier):* TASK-1297 Awaiting → Done (Awaiting −1, Done +1).
+
+*2026-11-28 (tracking migration applied):* TASK-1259 `[?]` awaiting live apply → Done (Awaiting −1, Done +1).
+
+*2026-11-28 (idiom trainer):* new TASK-1294 and TASK-1295 Done, TASK-1296 and TASK-1297 Awaiting (Done +2, Awaiting +2, 4 ids).
+
+*2026-11-28 (more drills for Japanese and Chinese):* new TASK-1291 Done, TASK-1292 Done, TASK-1293 Awaiting (Done +2, Awaiting +1, 3 ids).
+
+*2026-11-28 (shared grammar-drill tracking):* TASK-1280 Awaiting → Superseded (its table was withdrawn); new TASK-1289 Done and TASK-1290 Not Started (Awaiting −1, Superseded +1, Done +1, Not Started +1, 2 ids).
+
+*2026-11-28 (merge of main into the particle-drill branch):* both sides' rows kept; the summary is main's (83/99, 18/25, 73/72, 230/374, 409/575) plus this branch's changes (Not Started +1, Awaiting +5, Done +7, 13 ids). This branch's ids were renumbered TASK-1276–1246 → TASK-1276–1281 and its ADR-069 → ADR-069, because main took those numbers.
+
+*2026-11-27 (grammar drill):* added TASK-1285 to TASK-1288 by arithmetic on the table above (Done +3, Awaiting +1); no other row changed.
+
+*2026-11-27 (particle drill):* added TASK-1276 to TASK-1284 by arithmetic on the table above (Done +4, Not Started +1, Awaiting +4); no other row changed.
 
 *2026-11-27 (merge of main into the grammar-drills branch):* both sides' rows kept; the summary above is the pre-merge base (71/87, 18/25, 59/58, 221/365, 374/540) plus both sides' changes (grammar drills: +4, +6, +5; main: +8, +8, +4). The grammar-drill ids were renumbered from TASK-1234–1248 to TASK-1254–1268 because main had taken TASK-1234–1253. Added by hand, not recounted with the checker.
 
@@ -1611,7 +1643,7 @@ Full spec: [[tasklist/grammar-drills.tasks]]. Feature: [[features/grammar-drills
 | TASK-1256 | grammar-drills | Drill content authored, blind-reviewed and built (105 batches, 10,209 items) | Done | XL | TASK-1254, TASK-1255 |
 | TASK-1257 | grammar-drills | `/grammar-drill` page: engine, four-stage ladder, local progress, i18n, profile link | Done | XL | TASK-1254 |
 | TASK-1258 | grammar-drills | Infinite-practice generators (22 generators, 13 topics) and Endless mode | Done | L | TASK-1257 |
-| TASK-1259 | grammar-drills | Track grammar-drill progress on the server (daily summaries + state row; ADR-066) — Done (repo) 2026-11-27, awaiting live apply of `migrations/grammar_drill_tracking.sql` | [?] | L | — |
+| TASK-1259 | grammar-drills | Track grammar-drill progress on the server (daily summaries + state row; ADR-066) — repo 2026-11-27; migration applied to the live project 2026-11-28 | [x] | L | — |
 | TASK-1260 | grammar-drills | Decide whether grammar drills join the Study Plan / daily session and feed ELO | [?] | XL | TASK-1259 |
 | TASK-1261 | grammar-drills | Native-speaker audit of the drill content | [ ] | XL | — |
 | TASK-1262 | grammar-drills | Decide the languages for guide and explanation text | [?] | XL | — |
@@ -1626,8 +1658,58 @@ Full spec: [[tasklist/grammar-drills.tasks]]. Feature: [[features/grammar-drills
 | TASK-1273 | new-language-content-packs | Drill page reads a pack's built files | [ ] | M | — |
 | TASK-1274 | new-language-content-packs | Cross-field checks for pack dictionaries | [ ] | S | — |
 | TASK-1275 | language-registry | Language registry follow-ups (glyph tables, dim_languages check, feature gates) | [ ] | M | — |
-| TASK-1276 | word-upload-queue | Queue uploaded words for offline asset building (ADR-069) — Done (repo) 2026-11-28, awaiting live apply of `migrations/word_upload_queue.sql` | [?] | L | — |
-| TASK-1277 | word-upload-queue | Japanese inflection and CJK compounds in the shared word resolver | [ ] | S | — |
+| TASK-1347 | word-upload-queue | Queue uploaded words for offline asset building (ADR-082) — Done (repo) 2026-11-28, awaiting live apply of `migrations/word_upload_queue.sql` | [?] | L | — |
+| TASK-1348 | word-upload-queue | Japanese inflection and CJK compounds in the shared word resolver | [ ] | S | — |
+
+### Particle Drill (Japanese) — NEW 2026-11-27
+Full spec: [[tasklist/particle-drill.tasks]]. Feature: [[features/particle-drill]]. Built in one session: 10,549 reviewed exercise items, 138 guides, 278 pattern packs, the conjugation gym and the `/particle-drill` page. Four rows are `[?]` (owner: spot check, live apply, two decisions).
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1276 | particle-drill | Content format, catalog, validator and authoring pipeline | [x] | L | — |
+| TASK-1277 | particle-drill | Author and review the content (guides, items, packs, conjugation) | [x] | XL | TASK-1276 |
+| TASK-1278 | particle-drill | Drill page, engine, routes and tests | [x] | L | TASK-1276 |
+| TASK-1279 | particle-drill | Native-speaker spot check of the answer keys | [?] | M | TASK-1277 |
+| TASK-1280 | particle-drill | Apply the progress table (`migrations/particle_drill_progress.sql`) | Superseded by TASK-1259 / TASK-1289 | XS | TASK-1278 |
+| TASK-1281 | particle-drill | Count particle drilling in study time, the daily session and (optionally) ELO | [?] | M | TASK-1280 |
+| TASK-1282 | particle-drill | Guides and reasons in the learner's interface language | [?] | L | TASK-1277 |
+| TASK-1283 | particle-drill | "Report this sentence" from the drill | [ ] | S | TASK-1278 |
+| TASK-1284 | particle-drill | Conjugation drill as its own page, fed by the words the learner knows | [x] | M | TASK-1278 |
+| TASK-1289 | particle-drill | Shared tracking structure; a grammar-drill page per language | [x] | L | TASK-1278, TASK-1259 |
+| TASK-1290 | particle-drill | Progress charts for the Japanese drills | [ ] | M | TASK-1289, TASK-1259 |
+| TASK-1291 | particle-drill | Depth and five more areas for the Japanese drills | [x] | XL | TASK-1277, TASK-1286 |
+| TASK-1292 | grammar-drills | Five more Chinese topics and a worker runner | [x] | L | TASK-1254 |
+| TASK-1293 | particle-drill | Listening drills (Japanese sound length; Chinese tones and initials) | [?] | L | — |
+
+### Idiom Trainer (Chinese and Japanese)
+
+Full spec: [[tasklist/idiom-trainer.tasks]]. Feature: [[features/idiom-trainer]]. A card per idiom with its story where one exists, six contexts each, a five-step ladder with spaced reviews; core tier 652 idioms.
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1294 | idiom-trainer | Idiom trainer: contract, engine, pages, tracking | [x] | L | TASK-1289 |
+| TASK-1295 | idiom-trainer | Author and review the core tier | [x] | XL | TASK-1294 |
+| TASK-1296 | idiom-trainer | Native-speaker check of the lists, cards and stories | [?] | M | TASK-1295 |
+| TASK-1297 | idiom-trainer | The full tier | [x] | XL | TASK-1295 |
+
+### Grammar Drill and Reading Drill (Japanese)
+
+Full spec: [[tasklist/japanese-grammar-drill.tasks]]. Feature: [[features/japanese-grammar-drill]]. A second course on the particle pipeline and ladder (182 skills, 8,340 reviewed items, 48 guides) and a rule-generated reading drill.
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1285 | japanese-grammar-drill | Second course in the pipeline, service, routes and page | [x] | L | TASK-1278 |
+| TASK-1286 | japanese-grammar-drill | Author and review the grammar content | [x] | XL | TASK-1285 |
+| TASK-1287 | japanese-grammar-drill | Reading drill (numbers, prices, times, dates, durations, ages, katakana) | [x] | M | TASK-1284 |
+| TASK-1288 | japanese-grammar-drill | Native-speaker spot check of the grammar answer keys | [?] | M | TASK-1286 |
+
+### Planner: flashcards and translation reach the daily queue
+
+Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-075-measured-time-estimates]] (accepted and applied). TASK-1298 (surfaces no longer snowball), TASK-1299 (pool cap, applied), TASK-1300 (real-data run), TASK-1301 (measured-minutes prep, test account excluded), TASK-1302 (ADR decided), TASK-1303 (measured minutes and 10-card blocks wired and applied) and TASK-1304 (tests' carry-over capped) are Done and not listed.
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1305 | planner-surface-fixes | Decide what to do about the nightly `refresh_practice_time_estimates()` that cannot run (type error; fixing it changes test minutes) | [?] | XS | owner decision |
 
 ### Language Packs (existing — unchanged)
 
@@ -1636,6 +1718,40 @@ Full spec: [[tasklist/grammar-drills.tasks]]. Feature: [[features/grammar-drills
 | — | language-packs | (all tasks blocked) | [?] | — | Design resolution needed |
 
 See [[tasklist/archive/language-packs.tasks]] and [[features/language-packs.tech]] `open_questions` for blockers.
+
+### DT lock-in drill after Show answer (ADR-079, proposed) — NEW 2026-12-04
+Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-self-repair.tech]] §18 · [[decisions/ADR-079-dt-show-answer-lock-in-drill]].
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1317 | dt-guided-self-repair | Migration widening the `dt_repair_event.kind` CHECK (written, not applied) | [x] Done (2026-12-04, repo; not deployed) | S | — |
+| TASK-1318 | dt-guided-self-repair | Drill planner: units, random gap rounds, sentence penalty | [x] Done (2026-12-04, repo; not deployed) | M | — |
+| TASK-1319 | dt-guided-self-repair | Settings and the `drill` payload on the answer responses | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1318 |
+| TASK-1320 | dt-guided-self-repair | `drill/check` and `drill/finish` endpoints | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1317, TASK-1319 |
+| TASK-1321 | dt-guided-self-repair | Sheet: "Practise it" button and copy x5 phase; strings | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1319 |
+| TASK-1322 | dt-guided-self-repair | Sheet: fill-the-gaps phase | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1321 |
+| TASK-1323 | dt-guided-self-repair | Sheet: full phase, finish, close behaviour | [x] Done (2026-12-04, repo; not deployed) | L | TASK-1322, TASK-1320 |
+| TASK-1324 | dt-guided-self-repair | Drill styling and no-scroll checks | [x] Done (2026-12-04, repo; not deployed) | M | TASK-1323 |
+| TASK-1325 | dt-guided-self-repair | Contract fixtures and leak tests | [x] Done (2026-12-04, repo; not deployed) | M | TASK-1320, TASK-1323 |
+| TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
+| TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
+| TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
+
+### Shadowing (ADR-080, proposed) — NEW 2026-12-18
+Full spec: [[tasklist/shadowing.tasks]] · [[features/shadowing.tech]] · [[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]].
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1329 | shadowing | Migration `test_sentence_audio` (written, not applied) | [x] Done (2026-12-18, repo) | S | — |
+| TASK-1330 | shadowing | Lines service and `GET /api/tests/<id>/shadowing` | [x] Done (2026-12-18, repo) | M | — |
+| TASK-1331 | shadowing | Player, page, preview tile, styles, strings | [x] Done (2026-12-18, repo) | L | TASK-1330 |
+| TASK-1332 | shadowing | Tests (pytest, vitest) | [x] Done (2026-12-18, repo) | M | TASK-1331 |
+| TASK-1333 | shadowing | Documentation | [x] Done (2026-12-18) | S | TASK-1331 |
+| TASK-1334 | shadowing | Apply the migration | [ ] Not Started (owner) | XS | TASK-1329 |
+| TASK-1335 | shadowing | Make the per-sentence clips | [ ] Not Started | M | TASK-1334 |
+| TASK-1336 | shadowing | Real-phone try-out | [?] Blocked (needs a device) | S | TASK-1331 |
+| TASK-1337 | shadowing | In the daily session | [ ] Not Started | M | TASK-1336 |
+| TASK-1338 | shadowing | Silero VAD, if needed | [ ] Not Started (conditional) | M | TASK-1336 |
 
 ## Fully complete (archived, nothing remaining)
 

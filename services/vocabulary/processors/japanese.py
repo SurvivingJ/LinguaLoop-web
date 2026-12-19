@@ -57,6 +57,16 @@ _SKIP_POS = {"助詞", "助動詞", "記号", "補助記号", "空白"}
 _KANJI_RANGE = re.compile(r'[一-鿿㐀-䶿]')
 
 
+# Bare numbers (1, 2026, ８) and single Latin letters (B, T) are not vocabulary:
+# 27 of them reached dim_vocabulary with full generated senses and exercises, and
+# one ("T", a fragment of Tシャツ) was put in front of a learner.
+_NON_WORD_LEMMA = re.compile(r'[0-9０-９]+|[A-Za-zＡ-Ｚａ-ｚ]')
+
+
+def _is_content_lemma(pos: str, lemma: str) -> bool:
+    return pos in _CONTENT_POS and not _NON_WORD_LEMMA.fullmatch(lemma or '')
+
+
 def _has_kanji(text: str) -> bool:
     return bool(text) and bool(_KANJI_RANGE.search(text))
 
@@ -70,6 +80,17 @@ _LOANWORD_LEMMA = re.compile(r'-[A-Za-z]')
 
 def _is_loanword_lemma(lemma: str) -> bool:
     return bool(lemma) and bool(_LOANWORD_LEMMA.search(lemma))
+
+
+# UniDic also disambiguates homographs with a Japanese annotation: 引く-他動詞,
+# そう-様態, オウシュウ-外国. Like the loanword gloss it is dictionary metadata,
+# not part of the headword, and its kanji (他動詞) is what let these through the
+# kana-only -> kanji-lemma preference below. Keep only the headword.
+def _strip_lemma_annotation(lemma):
+    if not lemma or lemma == '*' or '-' not in lemma:
+        return lemma
+    head = lemma.split('-', 1)[0]
+    return head or None
 
 
 # UniDic tags classical conjugations as 文語形容詞-ク, 文語助動詞-ケリ, and so on.
@@ -132,7 +153,7 @@ class JapaneseProcessor(BaseLanguageProcessor):
                 lemma=lemma,
                 pos=pos,
                 is_stop=pos in _SKIP_POS,
-                is_content=pos in _CONTENT_POS,
+                is_content=_is_content_lemma(pos, lemma),
                 reading=_to_hiragana(kana) if kana else '',
             ))
 
@@ -147,7 +168,7 @@ class JapaneseProcessor(BaseLanguageProcessor):
                 continue
             pos = word.feature.pos1
             lemma = self._orth_lemma(word)
-            is_content = pos in _CONTENT_POS
+            is_content = _is_content_lemma(pos, lemma)
             # Captured from THIS token's own analysis, in its actual
             # sentence context — not re-derived from `lemma` afterward (see
             # base.py docstring for why that would be unsafe for a lemma
@@ -186,6 +207,7 @@ class JapaneseProcessor(BaseLanguageProcessor):
         lemma = feature.lemma
         if _is_loanword_lemma(lemma):
             lemma = None
+        lemma = _strip_lemma_annotation(lemma)
 
         if _is_classical(getattr(feature, "cType", None)) and lemma and lemma != '*':
             return lemma

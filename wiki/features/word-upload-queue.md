@@ -69,7 +69,7 @@ is still there as a switch (off by default).
 
 ## Related Pages
 - [[features/word-upload-queue.tech]]
-- [[decisions/ADR-069-word-upload-queue]]
+- [[decisions/ADR-082-word-upload-queue]]
 - [[tasklist/word-list-import.plan]] — the original upload feature (watchlist, match sweep)
 - [[tasklist/word-upload-queue.tasks]]
 - [[database/schema.tech]]
