@@ -19,13 +19,13 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 90 | 106 |
+| Not Started | 91 | 107 |
 | In Progress (`[~]`) | 20 | 27 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 80 | 79 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 83 | 82 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
 | Done | 267 | 419 |
-| **Total distinct task ids** | **463** | **638** |
+| **Total distinct task ids** | **467** | **642** |
 
 *2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
 
@@ -1588,7 +1588,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1214 | codebase-review-2026-11-22 | Audit EXECUTE grants on public functions | [ ] | S | — |
 | TASK-1215 | codebase-review-2026-11-22 | Enforce the Content-Security-Policy and review access-token storage | [x] | XL | TASK-1216 |
 | TASK-1216 | codebase-review-2026-11-22 | Cut /session page weight | [~] | XL | E2E coverage for /session (first sub-step) |
-| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap | [~] | L | — |
+| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap (2026-12-13: migration, two index drops and llm_calls VACUUM FULL applied; the word_assets backfill waits for the deploy) | [~] | L | — |
 | TASK-1218 | codebase-review-2026-11-22 | Pipeline script safety: align write conventions and fix the skill text (convention + skill text done 2026-11-23; transactional classifier rebuild / sentence-reference upload RPCs and `Corpuses/ingest_corpus.py` open) | [~] | L | — |
 | TASK-1219 | codebase-review-2026-11-22 | Test-suite follow-ups | [ ] | L | — |
 | TASK-1220 | codebase-review-2026-11-22 | Unknown test slug on the submit routes probably returns 500 instead of 404 | [ ] | S | — |
@@ -1731,6 +1731,10 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
+| TASK-1349 | answer-length-distractors | Judged preview of 10 rewrites per language | [?] Blocked (OpenRouter key limit; owner go-ahead) | S | — |
+| TASK-1350 | answer-length-distractors | First live batch of 50 rewritten questions | [?] Blocked (after TASK-1349; owner go-ahead) | S | TASK-1349 |
+| TASK-1351 | answer-length-distractors | Rewrite the remaining flagged questions in batches | [?] Blocked (after TASK-1350) | M | TASK-1350 |
+| TASK-1352 | answer-length-distractors | Give the distractor judge a token cap | [ ] | XS | — |
 
 ### Shadowing (ADR-080, proposed) — NEW 2026-12-18
 Full spec: [[tasklist/shadowing.tasks]] · [[features/shadowing.tech]] · [[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]].
