@@ -350,3 +350,21 @@ def auth_headers():
     any token triggers the mock Supabase auth path which always succeeds.
     """
     return {'Authorization': 'Bearer fake-jwt-token-for-testing'}
+
+
+@pytest.fixture(autouse=True)
+def _forget_empty_intakes():
+    """The process-wide memo of empty new-word intakes must not leak between tests."""
+    from services.practice import new_word_admission
+    new_word_admission._empty_intakes.clear()
+    yield
+    new_word_admission._empty_intakes.clear()
+
+
+@pytest.fixture(autouse=True)
+def _clear_user_settings_cache():
+    """Per-process cached timezones and native languages must not leak between tests."""
+    from services import user_settings_cache
+    user_settings_cache.clear()
+    yield
+    user_settings_cache.clear()

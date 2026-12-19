@@ -40,7 +40,8 @@ function finishButton(btn, _result, info) {
   // The finish action is the primary (brand) button, not Submit's green.
   btn.classList.remove('ld-btn--ok', 'btn-success');
   if (daily) {
-    markDailyLoadComplete(info.testId);
+    // The submit already marked the slot when it says so: skip the extra POST.
+    if (!info.slotDone) markDailyLoadComplete(info.testId);
     btn.innerHTML =
       '<i class="fas fa-arrow-right me-2" aria-hidden="true"></i>' +
       escapeHtml(T('test.continue_daily_load', null, 'Continue Daily Load'));
