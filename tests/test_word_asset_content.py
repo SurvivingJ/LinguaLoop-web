@@ -114,7 +114,6 @@ def _row(i, sense, atype, content, lang=1, path=None):
 def store(monkeypatch):
     b = InMemoryBackend()
     wac.set_backend(b)
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'read')
     yield b
     wac.reset_state()
 
@@ -123,19 +122,7 @@ def store(monkeypatch):
 # Modes and columns
 # ---------------------------------------------------------------------------
 
-def test_mode_defaults_off_and_rejects_junk(monkeypatch):
-    monkeypatch.delenv('WORD_ASSET_CONTENT_MODE', raising=False)
-    assert wac.mode() == 'off'
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'WRITE')
-    assert wac.mode() == 'write'
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'banana')
-    assert wac.mode() == 'off'
-
-
-def test_columns_only_name_content_path_after_the_migration(monkeypatch):
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'off')
-    assert wac.columns('asset_type, content') == 'asset_type, content'
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'read')
+def test_columns_always_name_content_path():
     assert wac.columns('asset_type, content') == 'asset_type, content, content_path'
 
 
@@ -187,17 +174,14 @@ def test_tampered_file_is_refused(store):
 # Writes
 # ---------------------------------------------------------------------------
 
-def test_row_fields_off_and_read(monkeypatch, store):
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'off')
-    assert wac.row_fields(None, 1, 1, 'llm_types_A', {'a': 1}) == {'content': {'a': 1}}
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'read')
-    assert wac.row_fields(None, 1, 1, 'prompt1_core', {'sentences': [1, 2]}) == {
-        'content': {'sentences': [1, 2]}, 'content_path': None, 'sentence_n': 2}
-    assert store.paths() == []
+def test_a_new_asset_goes_to_storage_and_the_row_keeps_only_its_path(store):
+    db = FakeDB([])
+    fields = wac.row_fields(db, 1, 1, 'prompt1_core', {'sentences': [1, 2]})
+    assert fields['content'] is None and fields['sentence_n'] == 2
+    assert wac.read_bundle(fields['content_path']) == {'prompt1_core': {'sentences': [1, 2]}}
 
 
-def test_write_mode_rewrites_the_sense_file_and_repoints_siblings(monkeypatch, store):
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'write')
+def test_the_sense_file_is_rewritten_and_siblings_are_repointed(store):
     old = wac.put_bundle(1, 7, {'prompt1_core': {'sentences': [1]}, 'llm_types_A': {'old': 1}})
     db = FakeDB([_row(1, 7, 'prompt1_core', None, path=old),
                  _row(2, 7, 'llm_types_A', None, path=old),
@@ -214,8 +198,7 @@ def test_write_mode_rewrites_the_sense_file_and_repoints_siblings(monkeypatch, s
     assert store.exists(old)  # never deleted here
 
 
-def test_write_mode_refuses_when_a_sibling_cannot_be_read(monkeypatch, store):
-    monkeypatch.setenv('WORD_ASSET_CONTENT_MODE', 'write')
+def test_a_write_refuses_when_a_sibling_cannot_be_read(store):
     db = FakeDB([_row(1, 7, 'prompt1_core', None, path='zh/7.0000000000000000.json')])
     with pytest.raises(wac.WordAssetContentError):
         wac.row_fields(db, 7, 1, 'llm_types_A', {'new': 2})

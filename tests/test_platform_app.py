@@ -141,8 +141,7 @@ def _nonce(policy):
     return re.search(r"'nonce-([A-Za-z0-9_-]+)'", policy).group(1)
 
 
-def test_csp_is_enforced_without_unsafe_inline_scripts(client, monkeypatch):
-    monkeypatch.delenv('CSP_MODE', raising=False)
+def test_csp_is_enforced_without_unsafe_inline_scripts(client):
     resp = client.get('/login')
     policy = resp.headers['Content-Security-Policy']
     assert 'Content-Security-Policy-Report-Only' not in resp.headers
@@ -156,18 +155,6 @@ def test_csp_nonce_is_fresh_per_request(client):
     a = _nonce(client.get('/login').headers['Content-Security-Policy'])
     b = _nonce(client.get('/login').headers['Content-Security-Policy'])
     assert a != b and len(a) >= 22
-
-
-@pytest.mark.parametrize('mode,header', [('report', 'Content-Security-Policy-Report-Only'),
-                                         ('off', None)])
-def test_csp_mode_switch(client, monkeypatch, mode, header):
-    monkeypatch.setenv('CSP_MODE', mode)
-    resp = client.get('/login')
-    assert 'Content-Security-Policy' not in resp.headers
-    if header:
-        assert resp.headers[header].startswith("default-src 'self'")
-    else:
-        assert 'Content-Security-Policy-Report-Only' not in resp.headers
 
 
 def test_csp_is_not_sent_on_json(client):
