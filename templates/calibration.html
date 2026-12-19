@@ -5,13 +5,11 @@
    Next word (or Start again / Back home on the results) in a pinned dock.
    Styles: static/css/redesign/trainers.css (.cal-page). #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Calibration | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 trainer-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('profile') }}{% endblock %}
 {% block task_title %}<span data-i18n="calibration.title">Calibration</span>{% endblock %}
 {% block task_glyph %}测{% endblock %}
 {% block task_subtitle %}<span class="cal-stat"><b id="calAnswered">0</b> <span data-i18n="calibration.answered">answered</span></span> · <span class="cal-stat"><b id="calAccuracy">—</b> <span data-i18n="calibration.correct">correct</span></span>{% endblock %}

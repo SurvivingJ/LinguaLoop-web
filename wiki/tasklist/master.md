@@ -19,13 +19,17 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 90 | 106 |
+| Not Started | 94 | 110 |
 | In Progress (`[~]`) | 18 | 25 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 80 | 79 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 81 | 80 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 259 | 411 |
-| **Total distinct task ids** | **453** | **628** |
+| Done | 264 | 416 |
+| **Total distinct task ids** | **463** | **638** |
+
+*2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
+
+*2026-12-18 (Shadowing, proposed):* ten new ids in [[tasklist/shadowing.tasks]] ([[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]]): TASK-1329–1333 **Done in the repo** (+5 Done; not deployed, migration not applied); TASK-1334, 1335, 1337, 1338 Not Started (+4); TASK-1336 (real phones) `[?]` (+1).
 
 *2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; the code is not deployed), TASK-1328 (apply the migration) was **applied and verified live 2026-12-05** (+1 Done); TASK-1327 (real phone / IME try-out) is `[?]` (+1).
 
@@ -1725,6 +1729,22 @@ Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-sel
 | TASK-1326 | dt-guided-self-repair | Documentation sync | [x] Done (2026-12-04, repo; not deployed) | S | TASK-1320 |
 | TASK-1327 | dt-guided-self-repair | Try the drill on a real phone with Japanese and Chinese IMEs | [?] Blocked (needs a device) | S | TASK-1324 |
 | TASK-1328 | dt-guided-self-repair | Apply the migration to the live database | [x] Done (2026-12-05, applied and verified) | XS | TASK-1317 |
+
+### Shadowing (ADR-080, proposed) — NEW 2026-12-18
+Full spec: [[tasklist/shadowing.tasks]] · [[features/shadowing.tech]] · [[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]].
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1329 | shadowing | Migration `test_sentence_audio` (written, not applied) | [x] Done (2026-12-18, repo) | S | — |
+| TASK-1330 | shadowing | Lines service and `GET /api/tests/<id>/shadowing` | [x] Done (2026-12-18, repo) | M | — |
+| TASK-1331 | shadowing | Player, page, preview tile, styles, strings | [x] Done (2026-12-18, repo) | L | TASK-1330 |
+| TASK-1332 | shadowing | Tests (pytest, vitest) | [x] Done (2026-12-18, repo) | M | TASK-1331 |
+| TASK-1333 | shadowing | Documentation | [x] Done (2026-12-18) | S | TASK-1331 |
+| TASK-1334 | shadowing | Apply the migration | [ ] Not Started (owner) | XS | TASK-1329 |
+| TASK-1335 | shadowing | Make the per-sentence clips | [ ] Not Started | M | TASK-1334 |
+| TASK-1336 | shadowing | Real-phone try-out | [?] Blocked (needs a device) | S | TASK-1331 |
+| TASK-1337 | shadowing | In the daily session | [ ] Not Started | M | TASK-1336 |
+| TASK-1338 | shadowing | Silero VAD, if needed | [ ] Not Started (conditional) | M | TASK-1336 |
 
 ## Fully complete (archived, nothing remaining)
 
