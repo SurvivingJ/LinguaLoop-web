@@ -57,3 +57,30 @@ def test_no_empty_dock_without_block(app):
     with app.test_request_context('/tests'):
         html = render_template_string('{% extends "base.html" %}{% block content %}x{% endblock %}')
     assert 'id="ldDock"' not in html
+
+
+def test_back_goes_one_level_up(client):
+    """ADR-081: Back's target comes from web/page_tree.py, and the page lists the
+    paths Back may return to as they are (its ancestors and the tab roots)."""
+    import html as htmllib
+    import json
+    import re
+    page = client.get('/test/market-day').get_data(as_text=True)
+    assert 'id="ldBack" href="/test/market-day/preview"' in page
+    m = re.search(r'data-ld-back="up" data-ld-back-ok="([^"]*)"', page)
+    assert m
+    assert json.loads(htmllib.unescape(m.group(1))) == [
+        '/test/market-day/preview', '/tests', '/session', '/profile']
+    drill = client.get('/counter-drill').get_data(as_text=True)
+    assert 'id="ldBack" href="/session?mode=practice"' in drill
+    assert 'data-ld-back="history"' not in drill
+
+
+def test_phone_app_bar_shows_only_the_language(client):
+    page = client.get('/tests').get_data(as_text=True)
+    assert 'data-bs-target="#ldLangSheet"' in page
+    assert 'id="ldLangSheet"' in page and 'data-ld-root="/tests"' in page
+    assert 'ld-phone-only" data-ld-mode-toggle' not in page
+    # tab glyphs
+    for glyph in ('今', '練', '试', '我'):
+        assert glyph in page
