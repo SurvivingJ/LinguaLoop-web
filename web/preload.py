@@ -24,7 +24,14 @@ What is warmed is set by two environment variables:
     use as of 2026-12-12). Empty turns it off.
 ``PRELOAD_LEXICON_LANGUAGES``
     Language ids for the deterministic distractor lexicon
-    (``vocabulary_ladder.deterministic.lexicon``). Default ``1,3``.
+    (``vocabulary_ladder.deterministic.lexicon``). Default empty: no learner
+    request reads it (only the word-list import and the nightly queue drain
+    build items from it, and they load it on first use). Warming zh and ja
+    cost about 63 MB and 43 page reads per worker start (efficiency review
+    2026-12-19).
+
+The minified static files are built in the master (:func:`before_fork`): it
+reads no database and takes well under a second, so the worker shares them.
 
 Fork safety: every module-level thread pool and the Supabase clients reset
 themselves in the child through ``os.register_at_fork``, so nothing here has to
@@ -42,7 +49,7 @@ import time
 logger = logging.getLogger(__name__)
 
 DEFAULT_GLOSS_POOLS = '1:2,3:2'
-DEFAULT_LEXICON_LANGUAGES = '1,3'
+DEFAULT_LEXICON_LANGUAGES = ''
 
 # Set by gunicorn.conf.py when it loads: create_app then leaves the scheduler
 # to the post_fork hook instead of starting it in the master.
@@ -81,6 +88,44 @@ def parse_ids(raw: str | None) -> list[int]:
     return ids
 
 
+def warm_minified_static(app) -> int:
+    """Minify our JS and CSS now; never raises. No database, well under a second."""
+    try:
+        from services.static_assets import warm_minified
+        return warm_minified(app)
+    except Exception:
+        logger.exception('preload: static minify warm-up failed')
+        return 0
+
+
+def limit_malloc_arenas(default: int = 2) -> bool:
+    """Cap glibc's malloc arenas (``mallopt(M_ARENA_MAX)``); never raises.
+
+    Call it before threads start (gunicorn.conf.py does, in the master). Each
+    thread that allocates under contention otherwise gets an arena of its own,
+    up to 8 per core, and memory freed into one is not reused by the others,
+    so a threaded worker's memory keeps growing. ``MALLOC_ARENA_MAX`` in the
+    environment (read by glibc itself) wins; ``LINGUADOJO_MALLOC_ARENAS``
+    overrides the default here, ``0`` turns it off. False where there is no
+    glibc (macOS, musl) or the call fails.
+    """
+    if os.environ.get('MALLOC_ARENA_MAX'):
+        return False
+    try:
+        arenas = int(os.environ.get('LINGUADOJO_MALLOC_ARENAS', default))
+    except ValueError:
+        arenas = default
+    if arenas <= 0:
+        return False
+    try:
+        import ctypes
+        libc = ctypes.CDLL('libc.so.6')
+        M_ARENA_MAX = -8
+        return bool(libc.mallopt(M_ARENA_MAX, arenas))
+    except Exception:
+        return False
+
+
 def warm_shared_caches(app) -> dict:
     """Load the configured word lists in this process; never raises.
 
@@ -88,11 +133,6 @@ def warm_shared_caches(app) -> dict:
     """
     started = time.monotonic()
     done = {'gloss_pools': [], 'lexicons': []}
-    try:
-        from services.static_assets import warm_minified
-        done['minified_static_files'] = warm_minified(app)
-    except Exception:
-        logger.exception('preload: static minify warm-up failed')
     db = getattr(app, 'supabase_service', None)
     if db is None:
         logger.warning('preload: no service client, nothing warmed')
@@ -125,6 +165,9 @@ def before_fork(app) -> None:
 
     Quick on purpose: gunicorn serves nothing until this returns.
     """
+    # No database: built once here, the worker shares the bytes.
+    count = warm_minified_static(app)
+    logger.info('preload: %d static files minified in the master', count)
     # The master serves nothing: drop its connections so no child inherits one.
     from services.supabase_factory import SupabaseFactory
     SupabaseFactory.forget_clients()
