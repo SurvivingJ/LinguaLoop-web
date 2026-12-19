@@ -99,6 +99,17 @@ def update_study_plan() -> ApiResponse:
     db = get_db()
     user_id = g.current_user_id
     language_id = body.language_id
+    # The plan's timezone is cached per process; this request may change it.
+    # Forgotten again once the write is done, in case a read in between cached
+    # the old value.
+    from flask import after_this_request
+    from services import user_settings_cache
+    user_settings_cache.forget(user_id, language_id)
+
+    @after_this_request
+    def _forget_after(response):
+        user_settings_cache.forget(user_id, language_id)
+        return response
 
     def local_today():
         return plan_today(db, user_id, language_id)

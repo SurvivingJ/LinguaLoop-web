@@ -1330,12 +1330,20 @@ class _RpcInputs(_NextInputs):
                 'sentence_start': h.get('s'), 'sentence_end': h.get('e'),
             }
         self._tests = {True: [], False: []}
+        # Materials are built when a test is asked for, not up front: /next
+        # serves the first window that fits, usually from the first test or
+        # two of many (efficiency review 2026-12-19).
         self._materials: dict = {}
+        self._raw_materials: dict = {}
+        self._meta_by_id: dict = {}
         for t in data.get('tests') or []:
             meta = {'id': str(t['id']), 'language_id': self.l2, 'transcript_hash': t.get('h'),
                     'difficulty': t.get('d'), 'elo': t.get('elo')}
-            self._tests[bool(t.get('at'))].append(meta)
-            self._materials[meta['id']] = _materials_from_rows(meta['id'], t.get('rows') or [], t.get('ag') or [])
+            attempted = bool(t.get('at'))
+            self._tests[attempted].append(meta)
+            self._raw_materials[meta['id']] = (t.get('rows') or [], t.get('ag') or [])
+            if attempted or meta['id'] not in self._meta_by_id:
+                self._meta_by_id[meta['id']] = meta
         self._ranges = {
             (str(r['t']), int(r['s']), int(r['e'])): {
                 'id': r['id'], 'age_tier': r.get('a'), 'l2_language_id': self.l2,
@@ -1350,8 +1358,19 @@ class _RpcInputs(_NextInputs):
         return self._tests[bool(attempted)]
 
     def materials(self, tests: list) -> dict:
-        return {str(t['id']): self._materials[str(t['id'])]
-                for t in tests if str(t['id']) in self._materials}
+        out = {}
+        for t in tests:
+            tid = str(t['id'])
+            if tid not in self._materials:
+                raw = self._raw_materials.get(tid)
+                if raw is None:
+                    continue
+                self._materials[tid] = _materials_from_rows(tid, *raw)
+            out[tid] = self._materials[tid]
+        return out
+
+    def test_meta(self, test_id) -> Optional[dict]:
+        return self._meta_by_id.get(str(test_id))
 
     def range_passage(self, test_id: str, start: int, end: int) -> Optional[dict]:
         return self._ranges.get((str(test_id), int(start), int(end)))

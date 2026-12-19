@@ -119,6 +119,23 @@ def get_study_session() -> ApiResponse:
     return api_success(payload)
 
 
+@study_session_bp.route('/word-stats', methods=['GET'])
+@supabase_jwt_required
+@api_errors("Failed to load word stats")
+def get_word_stats() -> ApiResponse:
+    """GET /api/study-session/word-stats?language_id=L: today's live review and
+    new-word figures for the start card, without rebuilding the session."""
+    language_id = parse_language_id(request.args.get('language_id'))
+    if not language_id:
+        return bad_request("Invalid or missing language_id")
+    db = get_db()
+    return api_success({'word_stats': _session.word_stats_only(
+        g.current_user_id, language_id,
+        practice_service=_practice_service(),
+        mpnw=lambda: _mpnw(db, language_id),
+    )})
+
+
 def _build(db, user_id: str, language_id: int) -> dict:
     return _session.build_study_session(
         db, user_id, language_id, _today_iso(db, user_id, language_id),
