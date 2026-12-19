@@ -89,10 +89,17 @@ def parse_ids(raw: str | None) -> list[int]:
 
 
 def warm_minified_static(app) -> int:
-    """Minify our JS and CSS now; never raises. No database, well under a second."""
+    """Minify our JS and CSS and compress them once; never raises. No database.
+
+    Then freeze static/ (no stat per url_for, import maps built once): a
+    deploy never edits files in place.
+    """
     try:
-        from services.static_assets import warm_minified
-        return warm_minified(app)
+        from services import static_assets
+        count = static_assets.warm_minified(app)
+        static_assets.warm_compressed(app)
+        static_assets.freeze(app)
+        return count
     except Exception:
         logger.exception('preload: static minify warm-up failed')
         return 0
