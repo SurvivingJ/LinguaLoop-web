@@ -84,3 +84,41 @@ def test_phone_app_bar_shows_only_the_language(client):
     # tab glyphs
     for glyph in ('今', '練', '试', '我'):
         assert glyph in page
+
+
+def test_practice_shows_the_icon_launcher(client):
+    """ADR-081: Practice lists every tool as an icon, grouped Review / Drills / Trainer;
+    Today keeps its quick-access chips."""
+    practice = client.get('/session?mode=practice').get_data(as_text=True)
+    assert 'class="ld-launcher"' in practice
+    for key in ('practice.group_review', 'practice.group_drills', 'practice.group_trainer'):
+        assert f'data-i18n="{key}"' in practice
+    for path in ('/flashcards', '/dual-translation', '/classifier-drill', '/counter-drill',
+                 '/particle-drill', '/conjugation-drill', '/grammar-drill/zh', '/grammar-drill/ja',
+                 '/idiom-trainer/zh', '/idiom-trainer/ja', '/reading-drill', '/calibration'):
+        assert f'href="{path}"' in practice, path
+    assert 'id="sessionQuickTitle"' not in practice
+    today = client.get('/session').get_data(as_text=True)
+    assert 'id="sessionQuickTitle"' in today and 'class="ld-launcher"' not in today
+
+
+def test_me_groups_settings_in_one_card(client):
+    page = client.get('/profile').get_data(as_text=True)
+    settings = page[page.index('me-settings'):page.index('me-profile"')]
+    for hook in ('id="meLanguageRow"', 'data-bs-target="#ldLangSheet"', 'id="meThemeRow"',
+                 'data-ld-mode-picker', 'data-ld-ui-lang-picker', 'data-bs-target="#reportModal"',
+                 'data-ld-logout'):
+        assert hook in settings, hook
+    hub = page[page.index('me-links'):page.index('me-settings')]
+    # the drills and trainers moved to the Practice launcher
+    for path in ('/classifier-drill', '/counter-drill', '/reading-drill', '/calibration'):
+        assert f'href="{path}"' not in hub, path
+    assert 'ld-tab-me' in page
+
+
+def test_test_selection_cards_are_paper():
+    import os
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'static', 'js', 'pages', 'test-list.js'), encoding='utf-8').read()
+    assert src.count('ld-paper') >= 3       # suggested, daily and list cards
+    assert src.count('dataset.type = ') == 2 and 'data-type="${' in src
