@@ -1,10 +1,10 @@
 ---
-title: "ADR-080: word_assets.content moves to Storage, one file per sense"
+title: "ADR-083: word_assets.content moves to Storage, one file per sense"
 status: proposed
 date: 2026-12-12
 ---
 
-# ADR-080: word_assets.content moves to Storage, one file per sense
+# ADR-083: word_assets.content moves to Storage, one file per sense
 
 Status: **proposed** (code review 2026-12-11, item 8; TASK-1217). Code, migration and backfill script are written; **nothing is applied to the live database or Storage yet**. Pattern: [[decisions/ADR-049-exercise-content-in-storage]].
 
