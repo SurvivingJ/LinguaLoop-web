@@ -152,9 +152,14 @@ def remember_plan_row(user_id: str, language_id: int, row: Optional[dict]) -> No
 def plan_timezone(db, user_id: str, language_id: int) -> str:
     """The learner's configured timezone for (user, language), or ``UTC``.
 
-    Any failure — no plan row, NULL timezone, network error — yields the UTC
+    Cached per process for ``user_settings_cache.TTL_S``; PUT /api/study-plan
+    forgets it. Any failure — no plan row, NULL timezone, network error — yields the UTC
     default. Callers never have to handle an exception from this.
     """
+    from services import user_settings_cache
+    cached = user_settings_cache.timezone(user_id, language_id)
+    if cached:
+        return cached
     try:
         row = plan_row(db, user_id, language_id)
     except Exception as exc:
@@ -166,7 +171,11 @@ def plan_timezone(db, user_id: str, language_id: int) -> str:
 
     if not row:
         return DEFAULT_TIMEZONE
-    return row.get("timezone") or DEFAULT_TIMEZONE
+    tz = row.get("timezone")
+    # Kept per process for a few minutes (services/user_settings_cache.py):
+    # POSTs read it on every call and the request cache only covers GETs.
+    user_settings_cache.remember_timezone(user_id, language_id, tz)
+    return tz or DEFAULT_TIMEZONE
 
 
 def plan_today_iso(

@@ -174,7 +174,7 @@ describe('reading/listening player: page options', () => {
     expect(actions).toEqual({ slug: 's1', type: 'reading', wrong: 1, prestudied: false });
 
     const btn = q('submitBtn');
-    expect(finishButton).toHaveBeenCalledWith(btn, SUBMIT, { testId: 'tid' });
+    expect(finishButton).toHaveBeenCalledWith(btn, SUBMIT, { testId: 'tid', slotDone: false });
     expect(btn.disabled).toBe(false);
     expect(btn.classList.contains('btn-success')).toBe(true);
     btn.click();

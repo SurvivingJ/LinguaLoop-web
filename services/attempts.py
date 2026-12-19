@@ -72,21 +72,43 @@ def normalize_timing(request_body: dict) -> None:
     request_body['finished_at'] = finished
 
 
-def complete_daily_slot(db, user_id, language_id, test_id) -> None:
+def complete_daily_slot(db, user_id, language_id, test_id) -> bool:
     """Post-submission hook — mark today's daily-load slot for this test done.
 
     Best-effort, like apply_timing_and_progress: the learner already has
     their result. Without this the slot was only marked on the results card's
     "Next" button, so leaving from the results card re-served the test.
+
+    True when the slot is now complete: the submit response says so
+    (``daily_slot_completed``), and the client then skips its own
+    POST /daily-load/complete, five database calls that would find it done.
     """
     if not (user_id and language_id and test_id):
-        return
+        return False
     try:
-        TestService(supabase_admin=db)\
-            .mark_daily_slot_complete_on_submit(user_id, language_id, test_id)
+        from services.practice.new_word_admission import forget_empty_intake
+        forget_empty_intake(user_id)  # its wrong answers may be new words to admit
+    except Exception:  # pragma: no cover - never fails a submit
+        pass
+    try:
+        return bool(TestService(supabase_admin=db)
+                    .mark_daily_slot_complete_on_submit(user_id, language_id, test_id))
     except Exception as e:
         logger.warning(
             "daily slot completion on submit failed (test=%s): %s", test_id, e)
+        return False
+
+
+def daily_slot_completed(futures: Iterable[Future]) -> bool:
+    """Whether the deferred :func:`complete_daily_slot` among ``futures``
+    finished the slot. Call after :func:`join`."""
+    for f in futures:
+        if getattr(f, 'daily_slot', False) and f.done():
+            try:
+                return f.result() is True
+            except Exception:
+                return False
+    return False
 
 
 def apply_timing_and_progress(client, attempt_id, request_body,
