@@ -4,6 +4,7 @@
 Upload, asset generation, rendering and wipe run from scripts/ and the ladder
 services, not from HTTP routes."""
 
+from services import word_asset_content
 from flask import Blueprint
 import logging
 
@@ -45,12 +46,14 @@ def preview_word(sense_id: int, language_id: int) -> ApiResponse:
     # Fetch assets
     assets_resp = (
         db.table('word_assets')
-        .select('asset_type, content, model_used, is_valid, validation_errors, '
-                'prompt_version, created_at')
+        .select(word_asset_content.columns(
+            'sense_id, asset_type, content, model_used, is_valid, validation_errors, '
+            'prompt_version, created_at'))
         .eq('sense_id', sense_id)
         .execute()
     )
-    assets = {row['asset_type']: row for row in (assets_resp.data or [])}
+    assets = {row['asset_type']: row
+              for row in word_asset_content.hydrate(assets_resp.data or [])}
 
     # Fetch exercises; content through the exercise-content store (ADR-049),
     # filled before the jumbled preparation below reads it.

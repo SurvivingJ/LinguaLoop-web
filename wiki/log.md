@@ -7579,3 +7579,6 @@ Owner: "Apply the migration and then open a pr". Before applying, read-only chec
 
 ## [2026-12-12] update | ES256 tokens verified locally against the project JWKS (TASK-1239)
 Code review 2026-12-11 item 7. `middleware/auth.py` verifies ES256/RS256 access tokens against `<SUPABASE_URL>/auth/v1/.well-known/jwks.json` (cached 1 h), checking signature, exp, aud, iss and role; falls back to GoTrue when the key set is unavailable. Pages updated: 2 (tasklist).
+
+## [2026-12-12] decision | word_assets.content to Storage (ADR-080, TASK-1217)
+Code review 2026-12-11 item 8. New `services/word_asset_content.py` (mode flag `WORD_ASSET_CONTENT_MODE`, default off), readers and the asset pipeline writer wired through it, `migrations/word_assets_content_storage.sql` + rollback, `scripts/backfill_word_asset_content.py` (dry run default, `--verify`, `--restore`), `migrations/drop_unused_indexes_2026_12.sql`. Nothing applied live. Pages created: 1 (ADR-080). Pages updated: 3 (index, tasklist, master).
