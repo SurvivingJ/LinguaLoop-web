@@ -94,3 +94,14 @@ def test_sense_generator_only_fills_blanks_for_japanese_and_english():
         q = gen._db.table.return_value.update
         assert q.return_value.eq.return_value.or_.call_args.args == (
             'part_of_speech.is.null,part_of_speech.eq.',)
+
+
+def test_frequency_of_uses_an_index_by_sense():
+    from services.vocabulary_ladder.deterministic.lexicon import Lexicon, LexEntry
+    e1 = LexEntry(1, '人', 'person', '', '', None, None, None, 1)      # no frequency
+    e2 = LexEntry(2, '人', 'human', '', '', None, 4.0, None, 2)
+    e3 = LexEntry(3, '山', 'mountain', '', '', None, 3.0, None, 1)
+    lex = Lexicon(language_id=1, entries=[e1, e2, e3], by_lemma={'人': e2, '山': e3})
+    assert lex.frequency_of(3, None) == 3.0
+    assert lex.frequency_of(1, '人') == 4.0        # sense has none: falls back to the lemma
+    assert lex.frequency_of(99, None) is None
