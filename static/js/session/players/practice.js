@@ -7,13 +7,8 @@
 // counters advance. Gate / stress-test marker items are skipped in this v1
 // (they require the separate /api/vocab-dojo battery endpoints).
 //
-// Injected DT error-remediation cards (TASK-618) ARE rendered, by the shared
-// global window.DTErrorCard (static/js/dt-error-card.js) — TASK-731. They are
-// deliberately NOT routed through ER.dispatch or submitAttempt: FSRS state for
-// an error card lives on dt_card and is graded at
-// POST /api/dual-translation/cards/<id>/review. Sending one to
-// /api/practice/attempt would write it into the sense-keyed practice system and
-// silently corrupt the recurrence metric the feature exists to measure.
+// (Dual-Translation error cards used to be injected into this stream and
+// rendered here; that queue was retired 2026-12-18, ADR-062 part 1.)
 
 import { extraRequestUrl } from '../tail.js';
 import { runIntroDrill, INTRO_STYLES } from './intro_drill.js';
@@ -63,7 +58,7 @@ export async function fetchPracticePayload(url) {
 /**
  * What a loaded round holds, so the learner sees it before starting:
  * { exercises, newWords, drillReviews, minutes }. `exercises` counts the items
- * the player will serve (DT error cards only when their renderer is loaded).
+ * the player will serve.
  * The new-word drill is counted in words, since its item count adapts to the
  * answers: `newWords` are on their first drill session, `drillReviews` on
  * sessions 2-4. `minutes` adds the items' expected seconds to the drill's own
@@ -71,10 +66,7 @@ export async function fetchPracticePayload(url) {
  */
 export function summarizePracticePayload(data) {
   const d = data || {};
-  const canRenderErrorCards = typeof window !== 'undefined' && !!window.DTErrorCard;
-  const items = (d.items || d.exercises || []).filter(
-    (it) => canRenderErrorCards || !it.is_error_exercise
-  );
+  const items = d.items || d.exercises || [];
   const intro = d.intro_drill;
   const words = intro && Array.isArray(intro.words) ? intro.words : [];
   const newWords = words.filter((w) => (Number(w.stage) || 1) <= 1).length;
@@ -187,8 +179,6 @@ export function mount(container, ctx) {
     // rendered, so we can measure render→submit elapsed and credit real
     // practice minutes server-side.
     renderedAt: 0,
-    // Handle to a mounted DT error card, so a re-render can tear it down.
-    errorCard: null,
   };
 
   const q = (id) => container.querySelector('#' + id);
@@ -260,19 +250,9 @@ export function mount(container, ctx) {
       }
       if (res.failed) throw new Error('practice load failed'); // network: show the error card
       const data = res.data;
-      // Skip gate / stress markers (they need the separate /api/vocab-dojo
-      // battery endpoints). Injected DT error-remediation cards are kept and
-      // rendered by renderErrorCard below (TASK-731). If the shared renderer
-      // global is missing, drop them rather than showing a broken item.
-      const canRenderErrorCards = !!window.DTErrorCard;
       // Gate / stress-test markers stay in the queue: renderExercise opens
       // their battery (POST /api/vocab-dojo/gate | /stress-test) in place.
-      const items = (data.items || data.exercises || []).filter(
-        (it) => canRenderErrorCards || !it.is_error_exercise
-      );
-      if (!canRenderErrorCards) {
-        console.error('practice: DTErrorCard global not loaded — error cards dropped');
-      }
+      const items = data.items || data.exercises || [];
 
       // New-word drill (ADR-040): due intro words run first, then the items.
       const intro = data.intro_drill;
@@ -283,11 +263,7 @@ export function mount(container, ctx) {
         // served again below.
         const spacers =
           intro.words.length < 5
-            ? items
-                .filter(
-                  (it) => !it.is_gate_marker && !it.is_stress_test_marker && !it.is_error_exercise
-                )
-                .slice(0, 3)
+            ? items.filter((it) => !it.is_gate_marker && !it.is_stress_test_marker).slice(0, 3)
             : [];
         const done = await runIntroDrill(q('exerciseCard'), intro, {
           dockEl: dock(),
@@ -383,13 +359,6 @@ export function mount(container, ctx) {
       return;
     }
 
-    // DT error cards bypass ER.dispatch entirely — different renderer,
-    // different grade endpoint, no sense linkage.
-    if (ex.is_error_exercise) {
-      renderErrorCard(ex);
-      return;
-    }
-
     const c = ex.content || {};
 
     // Surfaced on every render (including the error fallback below) so a
@@ -440,29 +409,6 @@ export function mount(container, ctx) {
       console.error('Render error for', ex.exercise_type, ex.exercise_id, e);
       q('exerciseCard').innerHTML = renderErrorHtml(w, ex, escHtml);
     }
-  }
-
-  // Render one injected DT error card. Grading happens inside DTErrorCard
-  // (POST /api/dual-translation/cards/<id>/review); we only count it toward
-  // the session tallies and advance. `was_correct` is null for
-  // isolate_retranslate cards — there we fall back to the FSRS rating, matching
-  // the server's own default.
-  function renderErrorCard(ex) {
-    clearDock();
-    state.renderedAt = nowMs();
-    state.errorCard = window.DTErrorCard.mount(q('exerciseCard'), ex, {
-      // Show answer / rating buttons sit in the pinned dock (thumb zone).
-      dock: dock(),
-      onDone: (result) => {
-        state.totalAnswered++;
-        const ok =
-          result.was_correct === null || result.was_correct === undefined
-            ? result.rating !== window.DTErrorCard.RATING_AGAIN
-            : result.was_correct;
-        if (ok) state.correctCount++;
-        nextExercise();
-      },
-    });
   }
 
   function showFeedback(ok, expl) {
@@ -634,10 +580,6 @@ export function mount(container, ctx) {
   }
 
   function nextExercise() {
-    if (state.errorCard) {
-      state.errorCard.destroy();
-      state.errorCard = null;
-    }
     state.currentIndex++;
     renderExercise();
   }

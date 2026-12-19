@@ -398,6 +398,8 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-014-batch-service-credential]] — Dedicated batch-service credential, scoped to `jwt_required` only (a second ADR-014 exists; renumbering is TASK-1231)
 - [[decisions/ADR-023-topic-recency-session-exclusion]] — Per-user topic-recency exclusion in `get_recommended_tests`
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — **ACCEPTED 2026-12-18**, built in the repo (two functions, lock after grading, one write path and no switch); **apply the migration before deploying**, not yet applied live: one transactional write per dual-translation submission (TASK-1206, TASK-1353–1355)
+- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — **ACCEPTED 2026-12-18 (part 1)**: the `dt_card` review cards are retired and removed from the code (TASK-1207; tables kept until the owner agrees to drop them, TASK-1358); part 2, choosing the `/next` window in SQL, is **parked** (TASK-1359)
+- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — **ACCEPTED 2026-12-18**, built in the repo (two functions, lock after grading, one write path and no switch); **apply the migration before deploying**, not yet applied live: one transactional write per dual-translation submission (TASK-1206, TASK-1353–1355)
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — **PROPOSED 2026-11-23**: retire `dt_card` review cards, choose the `/next` window in SQL (TASK-1207)
 - [[decisions/ADR-072-dt-retry-wrong-never-bypass-never-reserve-skipped]] — **ACCEPTED 2026-11-30**: `/next` retries passages got wrong (band ≤ 3, after 20 h, up to 3 graded tries), never re-serves skipped ones; the guided repair pass is not bypassed by default
 - [[decisions/ADR-073-dt-entry-choice-and-review-ahead]] — **ACCEPTED 2026-12-01**: Dual Translation opens on translate / review past mistakes; review continues past what is due; daily batch 6; closing the sheet is not a skip
@@ -423,6 +425,10 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-081-ink-and-lacquer-redesign]] — **PROPOSED 2026-12-19**: the clickable-prototype redesign (washi and lacquer, vermilion and gold) in six PRs; every theme gets light and dark, colours stay tokens (checked to 4.5:1), new `--card-line` / `--card-shadow` / `--accent-text`, study language on `<html data-study-lang>`
 
 ## Task Lists
+- [[tasklist/dt-transactional-save.tasks]] — **NEW 2026-12-18** (TASK-1353–1355): apply the ADR-061 migration (owner go-ahead), the old write path (deleted, no switch), decide on taking the lock before grading
+- [[tasklist/review-2026-12-11.tasks]] — **NEW 2026-12-18** (TASK-1356–1357): two items the owner left for now: rewriting 32 prompt templates for caching, moving `Portal/` out of the repository
+- [[tasklist/retire-dt-cards.tasks]] — **NEW 2026-12-18** (TASK-1358–1359): export and drop the unused `dt_card` tables (owner go-ahead), and ADR-062 part 2, choosing the `/next` window in SQL (parked)
+- [[tasklist/answer-length-distractors.tasks]] — **NEW 2026-12-13** (TASK-1349–1352): judged preview, first batch of 50 and the rest of the 695 live questions (blocked; owner said wait), plus a token cap for the judge
 - [[tasklist/dt-transactional-save.tasks]] — **NEW 2026-12-18** (TASK-1353–1355): apply the ADR-061 migration (owner go-ahead), the old write path (deleted, no switch), decide on taking the lock before grading
 - [[tasklist/review-2026-12-11.tasks]] — **NEW 2026-12-18** (TASK-1356–1357): two items the owner left for now: rewriting 32 prompt templates for caching, moving `Portal/` out of the repository
 - [[tasklist/answer-length-distractors.tasks]] — **NEW 2026-12-13** (TASK-1349–1352): judged preview, first batch of 50 and the rest of the 695 live questions (blocked; owner said wait), plus a token cap for the judge

@@ -43,7 +43,7 @@ A learner signs up with an emailed one-time code, picks a target language and ca
 | Vocab ladder: gates and stress test | Working | Per-word ladder with rings and families; exercise content is stored in Supabase Storage rather than in the database. |
 | New-word drill | Working | Short criterion-based sessions before a new word joins the ladder. |
 | Study plan and session budget | Working | Per-language daily minutes, modules and new-word settings; weekly recompute. |
-| Dual translation with guided self-repair | Working | Translation reproduction graded by a single-call model grader; error profile, error cards, guided self-repair. |
+| Dual translation with guided self-repair | Working | Translation reproduction graded by a single-call model grader; error profile, guided self-repair (the older review-card system was retired 2026-12-18). |
 | Measure-word and counter drills | Working | Chinese measure words and Japanese counters, with per-item mastery for Chinese. |
 | Word-list import and watchlist | Working | Learners upload up to 50 words; a nightly sweep is meant to match them to new tests (the sweep currently fails, see the technical page). |
 | Vocabulary check (calibration) | Working | Infinite multiple-choice check that measures vocabulary on a frequency scale. |

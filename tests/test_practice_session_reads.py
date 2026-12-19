@@ -46,9 +46,6 @@ def session_svc(monkeypatch):
     s._prepare_jumbled_items = lambda *a: None
     s.seen = {}
     s._inject_prestudy_followups = lambda payload, u, lang, due=None: s.seen.update(due=due)
-    monkeypatch.setattr(
-        'services.dual_translation.cards.select_error_exercises_for_practice',
-        lambda *a, **k: [])
     return s
 
 
