@@ -5,7 +5,7 @@ Pure logic shared by the routes that build `dt_passage` sentence windows from
 convention, and primed-window selection. Nothing here touches the DB.
 
 The original whole-transcript passage builder (segmenting a transcript into
-2-4 sentence spans, in-app dedupe, and generating one whole-passage L1
+2-4 sentence spans (windows are now exactly two sentences), in-app dedupe, and generating one whole-passage L1
 reference per L1) lost its last production caller with
 `scripts/build_dt_passages.py` (removed 2026-11-17) and was deleted with its
 tests; sentence segmentation now lives only in
@@ -40,9 +40,21 @@ _CJK_CODES = frozenset(language_registry.cjk_codes())
 SOURCE_KIND = 'test_transcript'
 DEFAULT_STATUS = 'active'
 
-# Sentence-window bounds (the "2-4 sentence span" rule).
+# Sentence-window bounds. Exactly two sentences: the owner set "two sentences
+# max" for a dual translation item (2026-12-13); it was 2-4 before.
 MIN_WINDOW = 2
-MAX_WINDOW = 4
+MAX_WINDOW = 2
+
+# Longest window (characters of L2 text) a dual translation item may have, by
+# language code; two long sentences make one item too heavy to translate. Codes
+# not listed use DEFAULT_MAX_WINDOW_CHARS.
+MAX_WINDOW_CHARS = {'zh': 60, 'ja': 90}
+DEFAULT_MAX_WINDOW_CHARS = 200
+
+
+def max_window_chars(language_code: Optional[str]) -> int:
+    """The character cap for one window in this L2 (see MAX_WINDOW_CHARS)."""
+    return MAX_WINDOW_CHARS.get((language_code or '').lower(), DEFAULT_MAX_WINDOW_CHARS)
 
 
 # ---------------------------------------------------------------------------
@@ -142,6 +154,7 @@ def select_window_for_primed(
     max_size: int = MAX_WINDOW,
     token_map: Optional[list] = None,
     agreed: frozenset = frozenset(),
+    max_chars: Optional[int] = None,
 ) -> Optional[tuple[int, int]]:
     """Pick the Produce window for a prestudied test (TASK-909).
 
@@ -170,6 +183,8 @@ def select_window_for_primed(
         tightness: ``{idx: tightness}`` for those references (may be sparse).
         token_map: ``tests.vocab_token_map``; needed when rows carry token
             spans rather than ``sense_ids``.
+        max_chars: when given, a range whose L2 text is longer than this many
+            characters is not eligible (``max_window_chars``).
 
     Returns ``(start_idx, end_idx)`` inclusive, or ``None`` when no eligible
     range exists (too few sentences, or no fully covered window).
@@ -191,6 +206,8 @@ def select_window_for_primed(
             if any(idxs[k] not in refs_ok for k in window):
                 continue
             if not window_meets_floor([idxs[k] for k in window], tightness, floor, agreed):
+                continue
+            if max_chars is not None and sum(chars[k] for k in window) > max_chars:
                 continue
             senses: set[int] = set()
             for k in window:
