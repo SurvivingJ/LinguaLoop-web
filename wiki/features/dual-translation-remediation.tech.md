@@ -6,7 +6,7 @@ prose_page: ./dual-translation.md
 last_updated: 2026-12-18
 open_questions:
   - "OPEN: there is no separate prose page for Feature 2 (error synthesis and card remediation); [[features/dual-translation]] covers both features, so prose_page keeps pointing there. A checker expects features/dual-translation-remediation.md; create it, or accept the shared prose page?"
-  - "OPEN (owner): TASK-1338 — export and drop the unused `dt_card` / `dt_card_review` tables (4 cards, 0 reviews) once the owner agrees; until then they stay in the database, untouched by any code."
+  - "OPEN (owner): TASK-1358 — export and drop the unused `dt_card` / `dt_card_review` tables (4 cards, 0 reviews) once the owner agrees; until then they stay in the database, untouched by any code."
 dependencies:
   - "table: dt_error_instance (from Feature 1) — source of all remediation"
   - "service: services/vocabulary/fsrs.py (FSRS-4) — reused scheduler"
@@ -21,7 +21,7 @@ breaking_change_risk: low
 > below (cards, FSRS scheduling, injection into `/next` and the practice sessions) and the `POST /cards/<id>/review` route no longer exist:
 > `services/dual_translation/cards.py`, `metrics.py`, the `dt-error-card.js` renderer, its CSS and the `dt_card.*` strings were deleted.
 > Steps 1 to 4 stay (the nightly synthesis still fills `dt_error_profile_entry` for the `/profile` page; its `queued` status now has no consumer).
-> The `dt_card` and `dt_card_review` tables are kept, unused, until the owner agrees to drop them (TASK-1338). Learners work through their
+> The `dt_card` and `dt_card_review` tables are kept, unused, until the owner agrees to drop them (TASK-1358). Learners work through their
 > mistakes in guided self-repair ([[features/dt-guided-self-repair.tech]]). The text below describes the system as it was.
 
 > **Status 2026-11-23 (before the retirement).** Built and live, with almost no use. Live counts: `dt_error_instance` 33 rows, `dt_error_profile_entry` 14 (1 `queued`, 4 `drilling`),
