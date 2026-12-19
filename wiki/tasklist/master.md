@@ -27,6 +27,8 @@ below.
 | Done | 264 | 416 |
 | **Total distinct task ids** | **463** | **638** |
 
+*2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
+
 *2026-12-18 (Shadowing, proposed):* ten new ids in [[tasklist/shadowing.tasks]] ([[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]]): TASK-1329–1333 **Done in the repo** (+5 Done; not deployed, migration not applied); TASK-1334, 1335, 1337, 1338 Not Started (+4); TASK-1336 (real phones) `[?]` (+1).
 
 *2026-12-04 (DT: lock-in drill after Show answer, proposed):* twelve new ids in [[tasklist/dt-answer-lockin-drill.tasks]] ([[decisions/ADR-079-dt-show-answer-lock-in-drill]]): TASK-1317–1326 **Done in the repo 2026-12-04** (+10 Done; the code is not deployed), TASK-1328 (apply the migration) was **applied and verified live 2026-12-05** (+1 Done); TASK-1327 (real phone / IME try-out) is `[?]` (+1).
