@@ -7,15 +7,15 @@
 // the Content-Security-Policy allows none).
 (function () {
     try {
-        var lang = parseInt(localStorage.getItem('selectedLanguageId') || '0', 10);
+        const lang = parseInt(localStorage.getItem('selectedLanguageId') || '0', 10);
         if (!lang) return;
-        var practice = new URLSearchParams(window.location.search).get('mode') === 'practice';
-        var early = {
+        const practice = new URLSearchParams(window.location.search).get('mode') === 'practice';
+        const early = {
             url: '/api/study-session?language_id=' + lang + (practice ? '&scope=practice' : ''),
             promise: null
         };
         window.__ldSessionEarly = early;
-        var token = sessionStorage.getItem('jwt_token') || localStorage.getItem('jwt_token');
+        const token = sessionStorage.getItem('jwt_token') || localStorage.getItem('jwt_token');
         if (!token || window.__ldAuthRenewal) return;
         early.promise = fetch(early.url, {
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }
