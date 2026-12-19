@@ -995,6 +995,16 @@ function showSummary() {
   // and can fail or be slow; offerTail only refines it with today's quota.
   renderExtraPanel();
   offerTail();
+  // A finished daily session earns the full seal (ADR-081): once the last
+  // completions are saved, js/seals/seal-calendar.js asks the server to record
+  // it and presses today's seal on this screen.
+  if (!session.practiceOnly && total > 0 && done === total) {
+    settleSaves().then(() => {
+      document.dispatchEvent(
+        new CustomEvent('lingua:session-done', { detail: { languageId: session.languageId } })
+      );
+    });
+  }
 }
 
 function doneLine() {

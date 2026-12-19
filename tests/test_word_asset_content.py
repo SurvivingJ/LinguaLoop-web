@@ -1,4 +1,4 @@
-"""word_assets.content in Storage (ADR-080): modes, hydration, writes, backfill."""
+"""word_assets.content in Storage (ADR-083): modes, hydration, writes, backfill."""
 
 import copy
 import json
