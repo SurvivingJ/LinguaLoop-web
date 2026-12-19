@@ -62,7 +62,7 @@
           "jp"
         ],
         "fontSans": "Noto+Sans+JP:wght@400;500;700",
-        "fontSerif": "Noto+Serif+JP:wght@500;700",
+        "fontSerif": "Shippori+Mincho:wght@500;700",
         "features": [
           "counter_drill",
           "furigana",

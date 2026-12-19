@@ -164,7 +164,7 @@ class TestSessionModuleGraph:
             'js/session/tail.js',
             # The Today card's run-sheet: pure, no imports of its own, painted on first load.
             'js/session/runsheet.js',
-            # "Exercises left" wording for the session strip: pure, imports only dom.js.
+            # "How much is left" wording for the session strip: pure, imports only dom.js.
             'js/session/progress.js',
         }
 
