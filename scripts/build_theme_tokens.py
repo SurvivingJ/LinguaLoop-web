@@ -66,6 +66,17 @@ SEM = {
  'light': dict(good='#2E7A3D',goodh='#245F30',bad='#B0281A',badh='#8E2014',warn='#7A5508',warncore='#C28F2C',info='#2B5F9E',t=('#C2362C','#B35F08','#1C7648','#2B5F9E','#6A6258')),
  'dark':  dict(good='#7CC48E',goodh='#97D3A6',bad='#F2836C',badh='#F6A08E',warn='#E9BE55',warncore='#E9BE55',info='#8FB4EA',t=('#F2836C','#F0A04B','#7CC48E','#8FB4EA','#A89E91')),
 }
+# Test types (listening / reading / dictation) per theme (ADR-081): the spine,
+# glyph tile and type tag on the Tests page. Light values sit on paper or white;
+# dark values are lightened from them until they pass on the dark ground.
+TYPE = {
+ 'default':    dict(listen='#B8321A', read='#2E5C8A', dict='#8A6212'),
+ 'inkstone':   dict(listen='#A12C19', read='#3D4B5C', dict='#7A5A1E'),
+ 'stillwater': dict(listen='#1F6B61', read='#3A5A86', dict='#7A5A2E'),
+ 'midnight':   dict(listen='#2E4496', read='#5B3E8E', dict='#22656F'),
+ 'sakura':     dict(listen='#9C2F63', read='#6A3E7E', dict='#4F6B45'),
+ 'forest':     dict(listen='#256238', read='#6E4B2E', dict='#2E5E73'),
+}
 LIGHT_TXT='#FFF3E6'
 warn=[]
 def block(name, mode, p):
@@ -131,6 +142,16 @@ def block(name, mode, p):
     a(f'--warn: {s["warn"].lower()};'); a(f'--warn-core: {s["warncore"].lower()};'); a(f'--warn-wash: {mix(s["warncore"],surf,0.18)};')
     a(f'--info: {s["info"].lower()};'); a(f'--info-wash: {mix(s["info"],surf,0.16)};')
     for i,c in enumerate(s['t'],1): a(f'--t{i}: {c.lower()};')
+    for k,c in TYPE[name.split('/')[0]].items():
+        if dark:
+            while min(cr(c,surf),cr(c,bg),cr(c,mix(c,surf,0.12)))<4.6: c=mix(c,'#ffffff',0.88)
+        else:
+            need(f'type-{k} under cream',LIGHT_TXT,c)
+        tw=0.14
+        while cr(c,mix(c,surf,tw))<4.5 and tw>0.06: tw-=0.01
+        tint=mix(c,surf,tw)
+        need(f'type-{k}',c,surf); need(f'type-{k} on its wash',c,tint)
+        a(f'--type-{k}: {c.lower()};'); a(f'--type-{k}-wash: {tint};')
     a(f'--hero-a: {p["hero"][0].lower()};'); a(f'--hero-b: {p["hero"][1].lower()};'); a(f'--hero-ink: {p["ink"].lower()};'); a(f'--hero-dim: {p["ink2"].lower()};')
     a(f'--scrim: {scrim};'); a(f'--shadow: {shadow};'); a(f'--shadow-sm: {sh_sm};'); a(f'--shadow-md: {sh_md};')
     a(f'--focus-ring: {rgb(p["redl"] if dark else p["red"],30)};')
