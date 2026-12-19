@@ -2,7 +2,7 @@
 title: "Ink and Lacquer redesign — Task Breakdown"
 feature: ink-and-lacquer
 total_tasks: 7
-done: 2
+done: 3
 last_updated: 2026-12-19
 ---
 
@@ -15,7 +15,7 @@ shippable alone, merged by the owner.
 |----|-------|--------|------------|------------|
 | TASK-1339 | Look and themes: tokens for six themes in light and dark, card edges, fonts, chevrons, theme switching, study language on `<html>` | [x] Done (2026-12-19, repo, PR open) | L | — |
 | TASK-1340 | Shell: language pop-up in the top bar, tab glyphs, Back one level up | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
-| TASK-1341 | Me Settings card, Practice icon launcher (Review / Drills / Trainer), test selection paper cards | [ ] Not Started | M | TASK-1339 |
+| TASK-1341 | Me Settings card, Practice icon launcher (Review / Drills / Trainer), test selection paper cards | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
 | TASK-1342 | Today seal calendar (per-language seals), month-end scroll, seal press and sound | [ ] Not Started | L | TASK-1339 |
 | TASK-1343 | Root garden page under Me and its data endpoint | [ ] Not Started | L | TASK-1339 |
 | TASK-1344 | Install sheet, grain textures, page transitions | [ ] Not Started | M | TASK-1340 |
@@ -33,3 +33,10 @@ shippable alone, merged by the owner.
   `task_back = 'history'` and `task_back_href` overrides removed. On phones the bar shows only the study language,
   which opens the language pop-up (languages this device has studied, kept in `ld-studied-languages`); a switch opens
   the current tab's root. Tabs show 今 練 試 我 (练 试 for Chinese learners).
+- **TASK-1341**: Practice shows every tool as an icon in three groups (Review: flashcards, measure words / counters,
+  Dual Translation; Drills: grammar, particles, conjugation, idioms, numbers and kana, calibration; Trainer: pinyin
+  tones / pitch accent, which run on a test); a group with nothing for the study language hides itself. Today keeps
+  its quick-access chips. Me keeps study tools only (My vocabulary, placement, Study Plan, Word List, Error Profile);
+  Settings is one card (Language, Colour theme, Appearance, Interface language, Report, Logout). Highlight text on
+  the Me tab uses `--accent-text`. Test selection cards are `.ld-paper` (a generated light island in dark mode) with a
+  spine per test type.
