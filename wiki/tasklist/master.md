@@ -24,9 +24,8 @@ below.
 | Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 88 | 87 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 268 | 420 |
 | Done | 269 | 421 |
-| **Total distinct task ids** | **474** | **649** |
+| **Total distinct task ids** | **476** | **651** |
 
 *2026-12-19 (Ink and Lacquer redesign, proposed):* seven new ids in [[tasklist/ink-and-lacquer.tasks]] ([[decisions/ADR-081-ink-and-lacquer-redesign]]): TASK-1339 **Done in the repo** (+1 Done; PR open, not deployed); TASK-1340–1344 Not Started (+5); TASK-1345 (real phones) `[?]` (+1).
 
