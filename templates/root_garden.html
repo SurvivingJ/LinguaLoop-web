@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{#- Root garden (ADR-081): the learner's words as one tree grouped by root, under Me.
+    Data: GET /api/knowledge/root-garden (services/root_garden.py). Drawn by
+    static/js/pages/root-garden.js; styles static/css/pages/root-garden.css (.gtree).
+    Element ids are the contract with that script. -#}
+{% set task_mode = true %}
+{% set defer_base_scripts = true %}
+
+{% block title %}Root garden | LinguaDojo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/root-garden.css') }}">
+{% endblock %}
+
+{% block task_title %}<span data-i18n="garden.title">Root garden</span>{% endblock %}
+{% block task_subtitle %}<span id="gtSubtitle"></span>{% endblock %}
+{% block task_glyph %}根{% endblock %}
+
+{% block content %}
+<div class="ld-screen gt-page">
+    <div class="ld-stage">
+        <div id="gtLoading" class="ld-muted gt-msg" role="status" data-i18n="garden.loading">Growing your tree…</div>
+        <div id="gtError" class="ld-note ld-note--bad gt-msg d-none" role="alert">
+            <p class="mb-2" data-i18n="garden.error">Couldn't load your tree. Try again.</p>
+            <button type="button" id="gtRetry" class="ld-btn ld-btn--sm ld-btn--ghost" data-i18n="garden.retry">Try again</button>
+        </div>
+        <section id="gtEmpty" class="ld-card gt-msg d-none" aria-live="polite">
+            <h2 class="ld-h2" id="gtEmptyTitle" data-i18n="garden.empty_title">Your tree is still a seed</h2>
+            <p class="ld-muted" id="gtEmptyBody" data-i18n="garden.empty_body">Words you meet in tests and practice grow here, grouped by their roots.</p>
+            <a class="ld-btn" href="{{ url_for('tests') }}" data-i18n="garden.empty_cta">Take a test</a>
+        </section>
+        <div class="gtree d-none" id="gtree"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script defer src="{{ url_for('static', filename='js/pages/root-garden.js') }}"></script>
+{% endblock %}

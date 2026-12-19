@@ -52,6 +52,7 @@ PARENT: dict[str, tuple[str, Optional[dict]]] = {
     'placement_page': PROFILE,
     'language_selection': PROFILE,
     'knowledge_page': PROFILE,
+    'root_garden_page': PROFILE,
     'admin_vocab_preview': PROFILE,
 }
 
