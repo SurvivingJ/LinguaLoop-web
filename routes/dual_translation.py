@@ -50,7 +50,7 @@ from services.dual_translation.grader_cascade import grade_submission, get_activ
 from services.dual_translation.repair import budget as repair_budget
 from services.dual_translation.repair import hooks as repair_hooks
 from services.dual_translation.passage_builder import (
-    SOURCE_KIND, DEFAULT_STATUS, difficulty_to_age_tier, join_sentences,
+    SOURCE_KIND, DEFAULT_STATUS, MAX_WINDOW, difficulty_to_age_tier, join_sentences,
 )
 from services.dual_translation.sentence_refs import LANG_CODE as _LANG_CODE, FLOOR_OVERRIDE_REVIEWS
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
@@ -218,7 +218,7 @@ def get_test_available() -> ApiResponse:
     Query: ``test_id`` or ``slug`` (the preview page knows only the slug).
     ``{available, test_id, l1_language_id}``. Same rule
     as the prestudy Produce stage (``services.prestudy.produce_available``: a
-    2-4 sentence window whose references in the learner's L1 all exist and clear
+    two-sentence window whose references in the learner's L1 all exist and clear
     the tightness floor), with the dual-translation L1 (``users.native_language_id``,
     English when unset). Never fails: any read error answers ``available: false``.
     """
@@ -648,6 +648,10 @@ def open_range_passage(db, user_id: str, test_id: str, start: int, end: int, l1_
     submit route grades a submission, not a passage.
     """
     n_sentences = end - start + 1
+    if n_sentences > MAX_WINDOW:
+        return api_error(
+            f"A passage is at most {MAX_WINDOW} sentences", 422, error_code="WINDOW_TOO_LONG",
+        )
     if not _user_has_attempted(db, user_id, test_id):
         return forbidden("Dual translation passages come only from tests you have attempted")
 
@@ -1200,6 +1204,8 @@ def _first_servable(inputs: '_NextInputs', passage_ids: list, l2: int, in_scope)
             continue
         if passage.get('sentence_start') is None or passage.get('sentence_end') is None:
             continue
+        if int(passage['sentence_end']) - int(passage['sentence_start']) + 1 > MAX_WINDOW:
+            continue  # an older, longer window is never served again
         test = inputs.test_meta(passage.get('source_ref_id'))
         if not test:
             continue
@@ -1767,22 +1773,25 @@ def _tightness_floor(l2_language_id: int) -> float:
 
 def _next_sentence_window(tests: list, materials: dict, l2_language_id: int,
                           served_ranges: dict) -> Optional[dict]:
-    """The first fresh 2-4 sentence window over ``tests`` (already in rotation
+    """The first fresh two-sentence window over ``tests`` (already in rotation
     order): every sentence has a usable L1 reference, the mean tightness clears
     the language floor (sentences two independent reviews agreed on are left
-    out of the mean, ADR-050), and no sentence belongs to a window this learner
-    was already served. Window choice is ``select_window_for_primed`` with no
-    primed words (the shortest eligible window, then the earliest)."""
-    from services.dual_translation.passage_builder import select_window_for_primed
+    out of the mean, ADR-050), the window's text is within the language's
+    character cap, and no sentence belongs to a window this learner was already
+    served. Window choice is ``select_window_for_primed`` with no primed words
+    (the shortest eligible window, then the earliest)."""
+    from services.dual_translation.passage_builder import max_window_chars, select_window_for_primed
 
     floor = _tightness_floor(l2_language_id)
+    max_chars = max_window_chars(_LANG_CODE.get(int(l2_language_id)))
     for test in tests:
         rows, refs_ok, tightness = materials.get(str(test['id']), ([], set(), {}))
         if not rows:
             continue
         free = refs_ok - served_ranges.get(str(test['id']), set())
         agreed = frozenset(int(r['idx']) for r in rows if r.get('agreed'))
-        window = select_window_for_primed(rows, [], [], free, tightness, floor, agreed=agreed)
+        window = select_window_for_primed(rows, [], [], free, tightness, floor, agreed=agreed,
+                                          max_chars=max_chars)
         if window:
             return {'test_id': str(test['id']), 'start': int(window[0]), 'end': int(window[1])}
     return None
