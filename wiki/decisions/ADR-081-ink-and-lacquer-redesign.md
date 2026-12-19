@@ -75,6 +75,12 @@ not a reskin, and made these decisions along the way (his words where quoted):
    Part seals and glyphs are read from existing rows (`services/seals.py`). Days before the change show part seals.
 9. **No prototype sample data ships.** Screens that show the learner's data read it from the existing APIs or a new
    endpoint; where the app has no data for a language (Spanish and German today), the screen shows its empty state.
+10. **Install without a service worker.** `/manifest.webmanifest` (`web/pages.py`) and the 道 icons
+   (`static/icons`, drawn by `scripts/build_app_icons.py`) let iPhone and Android add LinguaDojo to the Home Screen and
+   open it full screen. No service worker: the app needs the network for every screen, and a cache would risk serving
+   old pages after a deploy. Chrome offers its own Install prompt without one; Me > Settings shows the steps for each
+   device. Page transitions are the browser's cross-document view transitions (CSS only, off with reduced motion);
+   grain is SVG turbulence in CSS, switchable on Me.
 
 ## Consequences
 - The look changes for every learner at once on deploy; there is no switch back to the November teal palette.

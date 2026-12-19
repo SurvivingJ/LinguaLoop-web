@@ -90,8 +90,25 @@
     });
   }
 
+  // Paper grain (ADR-081): base-head.js applies html[data-grain] from this key.
+  function wireGrain() {
+    const box = document.getElementById('meGrain');
+    if (!box) return;
+    box.checked = document.documentElement.getAttribute('data-grain') !== 'off';
+    box.addEventListener('change', function () {
+      const on = box.checked;
+      document.documentElement.setAttribute('data-grain', on ? 'on' : 'off');
+      try {
+        localStorage.setItem('ld-grain', on ? 'on' : 'off');
+      } catch {
+        /* storage blocked: lasts for this page */
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     wireSealSound();
+    wireGrain();
     loadProfile();
     loadNativeLanguage();
     loadScriptVariant();

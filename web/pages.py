@@ -1,6 +1,8 @@
 """HTML page routes. Pages are client-side rendered: each route only serves its template."""
 
-from flask import redirect, render_template, url_for
+import json
+
+from flask import Response, redirect, render_template, url_for
 
 # (rule, endpoint, template). Endpoint names are referenced by url_for in templates.
 PAGES = (
@@ -71,7 +73,38 @@ def _login_redirect_view(endpoint):
     return view
 
 
+# Web app manifest (ADR-081, install as an app). The icons are drawn by
+# scripts/build_app_icons.py; the splash colour is the Dojo vermilion.
+SPLASH = '#b5331e'
+
+
+def manifest():
+    """The app's install manifest: opens Today, full screen, with the 道 icon."""
+    icons = [
+        {'src': url_for('static', filename='icons/icon-192.png'), 'sizes': '192x192', 'type': 'image/png'},
+        {'src': url_for('static', filename='icons/icon-512.png'), 'sizes': '512x512', 'type': 'image/png'},
+        {'src': url_for('static', filename='icons/icon-maskable-512.png'), 'sizes': '512x512',
+         'type': 'image/png', 'purpose': 'maskable'},
+    ]
+    body = {
+        'name': 'LinguaDojo',
+        'short_name': 'LinguaDojo',
+        'description': 'Language as discipline: daily practice, honest difficulty.',
+        'id': '/',
+        'start_url': url_for('study_session_page'),
+        'scope': '/',
+        'display': 'standalone',
+        'background_color': SPLASH,
+        'theme_color': SPLASH,
+        'icons': icons,
+    }
+    resp = Response(json.dumps(body), mimetype='application/manifest+json')
+    resp.headers['Cache-Control'] = 'public, max-age=3600'
+    return resp
+
+
 def register_pages(app):
+    app.add_url_rule('/manifest.webmanifest', 'web_manifest', manifest)
     for rule, endpoint in LOGIN_REDIRECTS:
         app.add_url_rule(rule, endpoint, _login_redirect_view(endpoint))
     for rule, endpoint, template in PAGES:
