@@ -57,8 +57,9 @@
                          pinned dock, no tabs. Blocks: task_title,
                          task_subtitle, task_glyph, task_header_end,
                          task_back_href, dock. See FOUNDATION.md.
-      task_back          'history' = the Back pill goes back in history when
-                         the previous page is ours (else to task_back_href)
+      Back               goes one level up: the parent in web/page_tree.py
+                         (ADR-081), or back to an ancestor / tab root the
+                         page was opened from. task_back_href overrides it.
       defer_base_scripts base scripts load with defer
       load_test_intro    also load js/test-intro.js
     --------------------------------------------------------------------- -#}
@@ -70,7 +71,7 @@
       else 'me' if _ep in ('profile', 'study_plan_page', 'word_list_page', 'calibration_page', 'language_selection', 'dual_translation_profile_page', 'knowledge_page')
       else '' -%}
 {%- set _shell = 'ld-task' if task_mode else ('ld-bare' if hide_navbar else 'ld-has-tabs') -%}
-<body class="{% block body_class %}bg-slate-50{% endblock %} ld-body {{ _shell }}"{% if task_back == 'history' %} data-ld-back="history"{% endif %}>
+<body class="{% block body_class %}bg-slate-50{% endblock %} ld-body {{ _shell }}"{% if ld_back %} data-ld-back="up" data-ld-back-ok="{{ ld_back.ok_paths|tojson|forceescape }}"{% endif %}>
 
     <a href="#main-content" class="visually-hidden-focusable ld-skip">Skip to main content</a>
 
@@ -81,7 +82,11 @@
     <header class="ld-appbar" id="ldAppbar">
         <div class="ld-appbar__inner">
             <a href="{{ url_for('study_session_page') }}" class="logo ld-appbar__logo text-decoration-none">LinguaDojo</a>
-            <a href="{{ url_for('language_selection') }}" class="navbar-language-indicator ld-langchip" id="navLanguageIndicator" style="display: none;">
+            {# The study language; opens the language pop-up (#ldLangSheet, base.js).
+               The href is the fallback before scripts run. #}
+            <a href="{{ url_for('language_selection') }}" class="navbar-language-indicator ld-langchip" id="navLanguageIndicator" style="display: none;"
+               role="button" data-bs-toggle="modal" data-bs-target="#ldLangSheet" aria-haspopup="dialog"
+               data-i18n-aria="lang_sheet.open" aria-label="Change the language you are studying">
                 <span class="language-flag" id="navLanguageFlag"></span>
                 <span class="language-name" id="navLanguageName"></span>
                 <span class="ld-langchip__caret" aria-hidden="true">▾</span>
@@ -102,13 +107,11 @@
             </nav>
 
             <div class="ld-appbar__actions">
-                <button type="button" class="btn btn-icon" data-bs-toggle="modal" data-bs-target="#reportModal"
+                {# On phones the bar shows only the study language (ADR-081): Report
+                   and Appearance are in the Settings card on Me. #}
+                <button type="button" class="btn btn-icon ld-wide-only" data-bs-toggle="modal" data-bs-target="#reportModal"
                         data-i18n-aria="common.nav.report" aria-label="Report">
                     <i class="fas fa-flag" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn btn-icon ld-phone-only" data-ld-mode-toggle
-                        data-i18n-aria="theme.toggle_dark" aria-label="Switch between light and dark">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
                 <div class="dropdown ld-wide-only">
                     <button class="btn btn-icon" type="button" id="langSwitcherBtn"
@@ -161,7 +164,7 @@
          right-hand slot. Shown only in task mode (body.ld-task); always in the
          DOM so a page can switch task mode on at runtime (LinguaShell). ---- #}
     <header class="ld-taskbar" id="ldTaskbar">
-        <a class="ld-back" id="ldBack" href="{% block task_back_href %}{{ url_for('study_session_page') }}{% endblock %}">
+        <a class="ld-back" id="ldBack" href="{% block task_back_href %}{{ ld_back.href if ld_back else url_for('study_session_page') }}{% endblock %}">
             <span class="ld-back__chev" aria-hidden="true">‹</span><span data-i18n="common.back">Back</span>
         </a>
         <div class="ld-taskbar__title">
@@ -217,23 +220,52 @@
     {% if not hide_navbar %}
     {# ---- Bottom tab bar (phones; the app bar carries these on wide screens). ---- #}
     <nav class="ld-tabbar" id="ldTabbar" aria-label="Main" data-i18n-aria="common.nav.main">
+        {# Glyph icons (ADR-081): 今 today, 練 practise, 試 test, 我 me; Chinese
+           learners see the simplified 练 and 试 (html[data-study-lang="zh"]). #}
         <a class="ld-tab {% if _tab == 'today' %}is-active{% endif %}" href="{{ url_for('study_session_page') }}" {% if _tab == 'today' %}aria-current="page"{% endif %}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>
+            <b class="ld-tab__g" aria-hidden="true">今</b>
             <span data-i18n="common.nav.tab_today">Today</span>
         </a>
         <a class="ld-tab {% if _tab == 'practice' %}is-active{% endif %}" href="{{ url_for('study_session_page', mode='practice') }}" {% if _tab == 'practice' %}aria-current="page"{% endif %}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3m12 0h3M6 7v10M18 7v10M9 12h6"/></svg>
+            <b class="ld-tab__g" aria-hidden="true"><span class="ld-g-trad" lang="ja">練</span><span class="ld-g-simp" lang="zh-Hans">练</span></b>
             <span data-i18n="common.nav.practice">Practice</span>
         </a>
         <a class="ld-tab {% if _tab == 'tests' %}is-active{% endif %}" href="{{ url_for('tests') }}" {% if _tab == 'tests' %}aria-current="page"{% endif %}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+            <b class="ld-tab__g" aria-hidden="true"><span class="ld-g-trad" lang="ja">試</span><span class="ld-g-simp" lang="zh-Hans">试</span></b>
             <span data-i18n="common.nav.tab_tests">Tests</span>
         </a>
         <a class="ld-tab {% if _tab == 'me' %}is-active{% endif %}" href="{{ url_for('profile') }}" {% if _tab == 'me' %}aria-current="page"{% endif %}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5 8-5s6.5 1 8 5"/></svg>
+            <b class="ld-tab__g" aria-hidden="true">我</b>
             <span data-i18n="common.nav.tab_me">Me</span>
         </a>
     </nav>
+    {% endif %}
+
+    {% if not hide_navbar %}
+    {# ---- Language pop-up (ADR-081): the languages this device has studied,
+         the current one ticked; "Add a new language" opens language selection.
+         Rows are filled by base.js (LinguaLangSheet). data-ld-root is where a
+         switch lands: the current tab's root, since a page for one language
+         (a test, a drill) means nothing in another. ---- #}
+    <div class="modal fade" id="ldLangSheet" tabindex="-1" aria-hidden="true" aria-labelledby="ldLangSheetTitle"
+         data-ld-root="{{ url_for('tests') if _tab == 'tests' else url_for('profile') if _tab == 'me' else url_for('study_session_page', mode='practice') if _tab == 'practice' else url_for('study_session_page') }}">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ld-langsheet">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="ldLangSheetTitle" data-i18n="lang_sheet.title">Your languages</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-aria="common.close" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ld-langsheet__list" id="ldLangSheetList" role="list"></div>
+                    <a class="ld-trow ld-langsheet__add" href="{{ url_for('language_selection') }}">
+                        <span class="ld-langsheet__flag" aria-hidden="true">＋</span>
+                        <span class="ld-trow__mid"><b data-i18n="lang_sheet.add">Add a new language</b><small data-i18n="lang_sheet.add_sub">Choose a language and take the short placement</small></span>
+                        <span class="ld-chev" aria-hidden="true">›</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
     {% endif %}
 
     {# Pages whose own scripts are all external + deferred set defer_base_scripts;
