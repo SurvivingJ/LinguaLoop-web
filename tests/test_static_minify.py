@@ -11,7 +11,6 @@ CSS = "/* comment */\n.a  {\n  color : red ;\n}\n"
 
 @pytest.fixture
 def app(tmp_path, monkeypatch):
-    monkeypatch.delenv('STATIC_MINIFY', raising=False)
     sa._minified.clear()
     (tmp_path / 'js').mkdir()
     (tmp_path / 'css').mkdir()
@@ -67,12 +66,6 @@ def test_other_files_are_served_untouched(app, path):
     assert resp.status_code == 200
     original = (app.static_folder + '/' + path)
     assert resp.get_data() == open(original, 'rb').read()
-
-
-def test_switch_off_serves_the_source(app, monkeypatch):
-    monkeypatch.setenv('STATIC_MINIFY', '0')
-    resp = app.test_client().get('/static/js/app.js')
-    assert resp.status_code == 200 and resp.get_data(as_text=True) == JS
 
 
 def test_a_minifier_failure_serves_the_source(app, monkeypatch):

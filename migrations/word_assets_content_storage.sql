@@ -18,8 +18,8 @@
 --   * v_ladder_judge_reject_rates      reads sentence_n when content is NULL
 --   * private bucket word-asset-content (1 MB per file, application/json)
 --
--- Nothing changes behaviour until WORD_ASSET_CONTENT_MODE is set to read (after this
--- migration) and the backfill (scripts/backfill_word_asset_content.py) is run.
+-- Existing rows keep their inline content until the backfill
+-- (scripts/backfill_word_asset_content.py) is run; the code has no mode switch (2026-12-19).
 --
 -- VERIFY BEFORE (expect: content_path absent; 96,930-ish rows; bucket absent):
 --   SELECT column_name FROM information_schema.columns
