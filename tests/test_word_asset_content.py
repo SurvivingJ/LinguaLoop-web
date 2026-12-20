@@ -220,6 +220,26 @@ def test_renderer_load_assets_hydrates_and_drops_unreadable(store):
     assert r._load_assets(7) == {'prompt1_core': {'s': 1}}
 
 
+def test_renderer_reads_asset_ids_from_the_same_query(store):
+    """DB review fix 12: one word_assets read per render, not two."""
+    from services.vocabulary_ladder.exercise_renderer import LadderExerciseRenderer
+    path = wac.put_bundle(1, 7, {'prompt1_core': {'s': 1}})
+    db = FakeDB([dict(_row(1, 7, 'prompt1_core', None, path=path), is_valid=True),
+                 dict(_row(2, 7, 'llm_types_A', None, path='zh/7.0000000000000000.json'), is_valid=True)])
+    calls = []
+    real_table = db.table
+    db.table = lambda name: calls.append(name) or real_table(name)
+    r = LadderExerciseRenderer.__new__(LadderExerciseRenderer)
+    r.db = db
+    r._load_assets(7)
+    # The unreadable asset is left out of the content but keeps its id.
+    assert r._load_asset_ids(7) == {'prompt1_core': 1, 'llm_types_A': 2}
+    assert calls == ['word_assets']
+    # Another sense is not answered from this one's ids.
+    assert r._load_asset_ids(8) == {}
+    assert calls == ['word_assets', 'word_assets']
+
+
 # ---------------------------------------------------------------------------
 # Backfill
 # ---------------------------------------------------------------------------
