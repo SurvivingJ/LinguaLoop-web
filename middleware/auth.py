@@ -205,9 +205,10 @@ def _verify_locally(token, secret):
 # keeps verifying until its token expires (Supabase default: one hour). Tokens
 # revoked through this app's own logout are still refused (_revoked_tokens).
 #
-# When the key set cannot be fetched, the token goes to GoTrue as before, so an
-# outage of the JWKS endpoint never locks anyone out. AUTH_LOCAL_JWKS=false
-# turns local verification off.
+# When the key set cannot be fetched, the token goes to GoTrue (the same call that
+# verifies every other kind of token), so an outage of the JWKS endpoint never
+# locks anyone out. There is no switch: local verification is how these tokens
+# are checked.
 _ASYMMETRIC_ALGS = ('ES256', 'RS256')
 _jwks_client = None
 _jwks_lock = threading.Lock()
@@ -215,10 +216,6 @@ _jwks_lock = threading.Lock()
 
 class JwksUnavailable(Exception):
     """The key set could not be fetched; the caller falls back to GoTrue."""
-
-
-def _local_jwks_enabled() -> bool:
-    return os.getenv('AUTH_LOCAL_JWKS', 'true').lower() not in ('0', 'false', 'no')
 
 
 def _supabase_auth_base():
@@ -357,7 +354,7 @@ def _authenticate(token):
             return None, (jsonify({'error': 'Invalid or expired token'}), 401)
         _auth_cache_put(cache_key, claims, token)
         return claims, None
-    if alg in _ASYMMETRIC_ALGS and _local_jwks_enabled():
+    if alg in _ASYMMETRIC_ALGS:
         try:
             claims = _verify_with_jwks(token)
         except JwksUnavailable as e:

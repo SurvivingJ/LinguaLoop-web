@@ -47,7 +47,6 @@ class FakeJwks:
 @pytest.fixture
 def ctx(monkeypatch):
     monkeypatch.setenv('SUPABASE_URL', URL)
-    monkeypatch.setenv('AUTH_LOCAL_JWKS', 'true')
     monkeypatch.delenv('SUPABASE_JWT_SECRET', raising=False)
     monkeypatch.delenv('BATCH_SERVICE_TOKEN', raising=False)
     monkeypatch.setattr(auth, '_AUTH_CACHE_TTL', 60.0)
@@ -102,12 +101,6 @@ def test_unknown_kid_falls_back_to_gotrue(ctx):
     claims, err = auth._authenticate(_token(kid='rotated'))
     assert err is None
     assert ctx.gotrue.auth.get_user.call_count == 1
-
-
-def test_switch_off_uses_gotrue(ctx):
-    ctx.monkeypatch.setenv('AUTH_LOCAL_JWKS', 'false')
-    auth._authenticate(_token())
-    assert ctx.jwks.calls == 0 and ctx.gotrue.auth.get_user.call_count == 1
 
 
 def test_success_is_cached(ctx):
