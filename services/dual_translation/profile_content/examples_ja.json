@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "l2": "ja",
+  "note": "Correct example sentences per mistake type for learners of Japanese. `mark` is the part that shows the pattern (it must occur in `text`); `not` is a common wrong version, optional. Glosses in en and zh.",
+  "subtypes": {
+    "omission": [
+      {
+        "text": "駅の前の新しいカフェで友達と会いました。",
+        "mark": "駅の前の新しい",
+        "not": "カフェで友達と会いました。",
+        "gloss": {
+          "en": "I met a friend at the new café in front of the station.",
+          "zh": "我在车站前新开的咖啡馆见了朋友。"
+        }
+      },
+      {
+        "text": "毎朝、犬と一緒に公園を三十分歩きます。",
+        "mark": "三十分",
+        "not": "毎朝、犬と一緒に公園を歩きます。",
+        "gloss": {
+          "en": "Every morning I walk in the park with my dog for thirty minutes.",
+          "zh": "我每天早上和狗一起在公园走三十分钟。"
+        }
+      }
+    ],
+    "addition": [
+      {
+        "text": "週末は家で本を読みました。",
+        "mark": "家で本を読みました",
+        "not": "週末は家でゆっくり好きな本を読みました。",
+        "gloss": {
+          "en": "At the weekend I read a book at home.",
+          "zh": "周末我在家看了书。"
+        }
+      },
+      {
+        "text": "この店は日曜日も開いています。",
+        "mark": "日曜日も",
+        "not": "この店は日曜日も夜遅くまで開いています。",
+        "gloss": {
+          "en": "This shop is open on Sundays too.",
+          "zh": "这家店星期天也开门。"
+        }
+      }
+    ],
+    "word_choice": [
+      {
+        "text": "暗いので、電気をつけてください。",
+        "mark": "電気をつけて",
+        "not": "暗いので、電気を開けてください。",
+        "gloss": {
+          "en": "It's dark, so please turn on the light.",
+          "zh": "太暗了，请开灯。"
+        }
+      },
+      {
+        "text": "駅までの道を教えてください。",
+        "mark": "教えて",
+        "not": "駅までの道を習ってください。",
+        "gloss": {
+          "en": "Please tell me the way to the station.",
+          "zh": "请告诉我去车站的路。"
+        }
+      }
+    ],
+    "collocation": [
+      {
+        "text": "雨が降っているので、傘をさしてください。",
+        "mark": "傘をさして",
+        "not": "雨が降っているので、傘を使ってください。",
+        "gloss": {
+          "en": "It's raining, so please put up your umbrella.",
+          "zh": "在下雨，请打伞。"
+        }
+      },
+      {
+        "text": "夜遅くまで仕事をしたので、疲れがたまっています。",
+        "mark": "疲れがたまって",
+        "not": "夜遅くまで仕事をしたので、疲れが多いです。",
+        "gloss": {
+          "en": "I worked late into the night, so the tiredness has built up.",
+          "zh": "工作到很晚，所以积累了很多疲劳。"
+        }
+      }
+    ],
+    "word_order": [
+      {
+        "text": "私は昨日図書館で日本語を勉強しました。",
+        "mark": "昨日図書館で",
+        "not": "私は勉強しました昨日図書館で日本語を。",
+        "gloss": {
+          "en": "Yesterday I studied Japanese at the library.",
+          "zh": "我昨天在图书馆学了日语。"
+        }
+      },
+      {
+        "text": "母が作った料理はおいしいです。",
+        "mark": "母が作った料理",
+        "not": "料理は母が作ったおいしいです。",
+        "gloss": {
+          "en": "The food my mother made is delicious.",
+          "zh": "妈妈做的菜很好吃。"
+        }
+      }
+    ],
+    "register": [
+      {
+        "text": "部長、明日の会議の資料をお送りします。",
+        "mark": "お送りします",
+        "not": "部長、明日の会議の資料を送るね。",
+        "gloss": {
+          "en": "Manager, I'll send you the materials for tomorrow's meeting.",
+          "zh": "部长，我把明天会议的资料发给您。"
+        }
+      },
+      {
+        "text": "ねえ、今日一緒に帰ろうよ。",
+        "mark": "帰ろうよ",
+        "not": "ねえ、今日一緒にお帰りになりましょう。",
+        "gloss": {
+          "en": "Hey, let's go home together today.",
+          "zh": "喂，今天一起回家吧。"
+        }
+      }
+    ],
+    "orthography": [
+      {
+        "text": "コンピューターでメールを書きました。",
+        "mark": "コンピューター",
+        "not": "コンピュタでメールを書きました。",
+        "gloss": {
+          "en": "I wrote an email on the computer.",
+          "zh": "我用电脑写了邮件。"
+        }
+      },
+      {
+        "text": "お茶を一杯ください。",
+        "mark": "お茶",
+        "not": "おちゃあを一杯ください。",
+        "gloss": {
+          "en": "A cup of tea, please.",
+          "zh": "请给我一杯茶。"
+        }
+      }
+    ],
+    "cohesion_connective": [
+      {
+        "text": "雨が降っていました。それでも、試合は行われました。",
+        "mark": "それでも",
+        "not": "雨が降っていました。だから、試合は行われました。",
+        "gloss": {
+          "en": "It was raining. Even so, the match went ahead.",
+          "zh": "当时在下雨。尽管如此，比赛还是举行了。"
+        }
+      },
+      {
+        "text": "まず野菜を切ります。それから、肉を焼きます。",
+        "mark": "それから",
+        "not": "まず野菜を切ります。でも、肉を焼きます。",
+        "gloss": {
+          "en": "First cut the vegetables. Then grill the meat.",
+          "zh": "先切蔬菜，然后烤肉。"
+        }
+      }
+    ],
+    "semantic_anomaly": [
+      {
+        "text": "喉が渇いたので、水を飲みました。",
+        "mark": "水を飲みました",
+        "not": "喉が渇いたので、水を食べました。",
+        "gloss": {
+          "en": "I was thirsty, so I drank some water.",
+          "zh": "我渴了，所以喝了水。"
+        }
+      },
+      {
+        "text": "彼は電車で会社に通っています。",
+        "mark": "電車で",
+        "not": "彼は電話で会社に通っています。",
+        "gloss": {
+          "en": "He commutes to work by train.",
+          "zh": "他坐电车上班。"
+        }
+      }
+    ],
+    "contradiction": [
+      {
+        "text": "会議は三時に始まって、五時に終わりました。",
+        "mark": "三時に始まって",
+        "not": "会議は五時に始まって、三時に終わりました。",
+        "gloss": {
+          "en": "The meeting started at three and finished at five.",
+          "zh": "会议三点开始，五点结束。"
+        }
+      },
+      {
+        "text": "兄は私より二歳年上です。",
+        "mark": "年上",
+        "not": "兄は私より二歳年下です。",
+        "gloss": {
+          "en": "My older brother is two years older than me.",
+          "zh": "哥哥比我大两岁。"
+        }
+      }
+    ],
+    "meaning_inversion": [
+      {
+        "text": "この部屋ではタバコを吸ってはいけません。",
+        "mark": "吸ってはいけません",
+        "not": "この部屋ではタバコを吸ってもいいです。",
+        "gloss": {
+          "en": "You must not smoke in this room.",
+          "zh": "这个房间里不可以吸烟。"
+        }
+      },
+      {
+        "text": "まだ宿題が終わっていません。",
+        "mark": "終わっていません",
+        "not": "もう宿題が終わっています。",
+        "gloss": {
+          "en": "I haven't finished my homework yet.",
+          "zh": "我还没做完作业。"
+        }
+      }
+    ],
+    "wa_ga": [
+      {
+        "text": "誰が窓を開けましたか。—田中さんが開けました。",
+        "mark": "田中さんが",
+        "not": "誰が窓を開けましたか。—田中さんは開けました。",
+        "gloss": {
+          "en": "Who opened the window? — Tanaka did.",
+          "zh": "谁开的窗户？——田中开的。"
+        }
+      },
+      {
+        "text": "私は猫が好きです。",
+        "mark": "猫が好き",
+        "not": "私は猫を好きです。",
+        "gloss": {
+          "en": "I like cats.",
+          "zh": "我喜欢猫。"
+        }
+      }
+    ],
+    "case_particle": [
+      {
+        "text": "毎日図書館で勉強します。",
+        "mark": "図書館で",
+        "not": "毎日図書館に勉強します。",
+        "gloss": {
+          "en": "I study at the library every day.",
+          "zh": "我每天在图书馆学习。"
+        }
+      },
+      {
+        "text": "来週、友達に手紙を書きます。",
+        "mark": "友達に",
+        "not": "来週、友達を手紙を書きます。",
+        "gloss": {
+          "en": "Next week I'll write a letter to a friend.",
+          "zh": "下周我要给朋友写信。"
+        }
+      }
+    ],
+    "particle_other": [
+      {
+        "text": "財布に百円しかありません。",
+        "mark": "百円しかありません",
+        "not": "財布に百円しかあります。",
+        "gloss": {
+          "en": "I only have a hundred yen in my wallet.",
+          "zh": "钱包里只有一百日元。"
+        }
+      },
+      {
+        "text": "弟もサッカーが好きです。",
+        "mark": "弟も",
+        "not": "弟はもサッカーが好きです。",
+        "gloss": {
+          "en": "My younger brother likes football too.",
+          "zh": "我弟弟也喜欢足球。"
+        }
+      }
+    ],
+    "conjugation": [
+      {
+        "text": "今、ご飯を食べています。",
+        "mark": "食べています",
+        "not": "今、ご飯を食べるています。",
+        "gloss": {
+          "en": "I'm eating right now.",
+          "zh": "我现在正在吃饭。"
+        }
+      },
+      {
+        "text": "昨日はとても寒かったです。",
+        "mark": "寒かった",
+        "not": "昨日はとても寒いでした。",
+        "gloss": {
+          "en": "It was very cold yesterday.",
+          "zh": "昨天非常冷。"
+        }
+      }
+    ],
+    "tam": [
+      {
+        "text": "姉は東京に住んでいます。",
+        "mark": "住んでいます",
+        "not": "姉は東京に住みます。",
+        "gloss": {
+          "en": "My older sister lives in Tokyo.",
+          "zh": "我姐姐住在东京。"
+        }
+      },
+      {
+        "text": "寝る前に歯を磨きます。",
+        "mark": "寝る前に",
+        "not": "寝た前に歯を磨きます。",
+        "gloss": {
+          "en": "I brush my teeth before I go to bed.",
+          "zh": "睡觉前我刷牙。"
+        }
+      }
+    ],
+    "keigo": [
+      {
+        "text": "社長は何時にいらっしゃいますか。",
+        "mark": "いらっしゃいます",
+        "not": "社長は何時に参りますか。",
+        "gloss": {
+          "en": "What time will the company president be coming?",
+          "zh": "社长几点过来？"
+        }
+      },
+      {
+        "text": "明日、私がそちらに伺います。",
+        "mark": "伺います",
+        "not": "明日、私がそちらにいらっしゃいます。",
+        "gloss": {
+          "en": "I will come to see you tomorrow.",
+          "zh": "明天我去拜访您。"
+        }
+      }
+    ],
+    "counter": [
+      {
+        "text": "紙を三枚ください。",
+        "mark": "三枚",
+        "not": "紙を三本ください。",
+        "gloss": {
+          "en": "Three sheets of paper, please.",
+          "zh": "请给我三张纸。"
+        }
+      },
+      {
+        "text": "教室に学生が五人います。",
+        "mark": "五人",
+        "not": "教室に学生が五つあります。",
+        "gloss": {
+          "en": "There are five students in the classroom.",
+          "zh": "教室里有五个学生。"
+        }
+      }
+    ],
+    "transitivity_voice": [
+      {
+        "text": "風でドアが開きました。",
+        "mark": "ドアが開きました",
+        "not": "風でドアを開きました。",
+        "gloss": {
+          "en": "The door opened because of the wind.",
+          "zh": "门被风吹开了。"
+        }
+      },
+      {
+        "text": "財布を盗まれました。",
+        "mark": "盗まれました",
+        "not": "財布が盗みました。",
+        "gloss": {
+          "en": "I had my wallet stolen.",
+          "zh": "我的钱包被偷了。"
+        }
+      }
+    ],
+    "modification": [
+      {
+        "text": "これは昨日買った本です。",
+        "mark": "昨日買った本",
+        "not": "これは本昨日買ったです。",
+        "gloss": {
+          "en": "This is the book I bought yesterday.",
+          "zh": "这是我昨天买的书。"
+        }
+      },
+      {
+        "text": "静かな部屋で勉強したいです。",
+        "mark": "静かな部屋",
+        "not": "静か部屋で勉強したいです。",
+        "gloss": {
+          "en": "I want to study in a quiet room.",
+          "zh": "我想在安静的房间里学习。"
+        }
+      }
+    ],
+    "clause_linkage": [
+      {
+        "text": "時間がなかったから、タクシーで行きました。",
+        "mark": "なかったから",
+        "not": "時間がなかったけど、タクシーで行きました。",
+        "gloss": {
+          "en": "I didn't have time, so I went by taxi.",
+          "zh": "因为没时间，所以坐出租车去了。"
+        }
+      },
+      {
+        "text": "駅に着いたら、電話してください。",
+        "mark": "着いたら",
+        "not": "駅に着いて、電話してください。",
+        "gloss": {
+          "en": "Please call me when you get to the station.",
+          "zh": "到了车站请给我打电话。"
+        }
+      }
+    ],
+    "kanji_choice": [
+      {
+        "text": "明日、駅で友達に会います。",
+        "mark": "会います",
+        "not": "明日、駅で友達に合います。",
+        "gloss": {
+          "en": "Tomorrow I'll meet a friend at the station.",
+          "zh": "明天我在车站和朋友见面。"
+        }
+      },
+      {
+        "text": "この靴はサイズが合いません。",
+        "mark": "合いません",
+        "not": "この靴はサイズが会いません。",
+        "gloss": {
+          "en": "These shoes aren't the right size.",
+          "zh": "这双鞋尺码不合适。"
+        }
+      }
+    ],
+    "topic_comment": [
+      {
+        "text": "この本は、子どもにも読みやすいです。",
+        "mark": "この本は",
+        "gloss": {
+          "en": "This book is easy to read, even for children.",
+          "zh": "这本书连孩子也容易读。"
+        }
+      },
+      {
+        "text": "日本の夏は、とても蒸し暑いです。",
+        "mark": "日本の夏は",
+        "gloss": {
+          "en": "Summer in Japan is very hot and humid.",
+          "zh": "日本的夏天非常闷热。"
+        }
+      }
+    ]
+  }
+}
