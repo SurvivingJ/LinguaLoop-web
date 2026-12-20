@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Move word_assets.content to Storage, one file per sense (ADR-083, TASK-1217).
 
-Needs migrations/word_assets_content_storage.sql applied, and the app deployed with
-WORD_ASSET_CONTENT_MODE=read (so every reader can hydrate a row whose content is NULL)
-before --apply is run.
+Needs migrations/word_assets_content_storage.sql applied (2026-12-13), and the app deployed
+with the Storage readers (every reader hydrates a row whose content is NULL) before --apply
+is run.
 
     PYTHONPATH=. python scripts/backfill_word_asset_content.py                    # dry run (default)
     PYTHONPATH=. python scripts/backfill_word_asset_content.py --apply --max-senses 2000

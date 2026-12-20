@@ -30,7 +30,6 @@ class WithMap(BaseModel):
 
 @pytest.fixture(autouse=True)
 def _clean(monkeypatch):
-    monkeypatch.delenv('LLM_JSON_SCHEMA', raising=False)
     monkeypatch.setattr(svc.call_llm.retry, 'sleep', lambda *_a, **_k: None)
     svc._JSON_SCHEMA_REFUSED.clear()
     yield
@@ -143,13 +142,6 @@ def test_json_object_with_schema_sends_json_schema():
     out = _call(client)
     assert isinstance(out, Outer)
     assert client.payloads[0]['response_format'] == js.response_format_for(Outer)
-
-
-def test_switch_off_restores_json_object(monkeypatch):
-    monkeypatch.setenv('LLM_JSON_SCHEMA', 'off')
-    client = _Client([OK])
-    _call(client)
-    assert client.payloads[0]['response_format'] == {'type': 'json_object'}
 
 
 def test_plain_json_callers_are_unchanged():
