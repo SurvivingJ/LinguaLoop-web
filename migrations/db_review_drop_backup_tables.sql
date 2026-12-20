@@ -7,7 +7,7 @@
 -- (backups/2026-12-21-db-review/, outside the database) and each file was checked
 -- against the live table: same row count and same md5 over the rows.
 -- To restore one: schema.sql in that folder, then load its .jsonl.gz.
--- STATUS: not applied yet (2026-12-21).
+-- STATUS: APPLIED to the live project 2026-12-21 (owner approved in Supabase), checked after.
 -- =============================================================================
 
 DROP TABLE IF EXISTS

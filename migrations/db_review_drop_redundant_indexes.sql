@@ -6,7 +6,7 @@
 -- unique key) or are almost never used, about 14 MB. Each line says why. Fewer indexes
 -- on exercises also means 8 index writes per exercise insert instead of 12.
 -- idx_vocab_lemma_lookup is kept: it repeats uq_vocab_lemma but serves LIKE 'x%' searches.
--- STATUS: not applied yet (2026-12-21).
+-- STATUS: APPLIED to the live project 2026-12-21 (owner approved in Supabase), checked after.
 -- Rollback: db_review_drop_redundant_indexes_rollback.sql recreates all 20.
 -- =============================================================================
 
