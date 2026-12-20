@@ -1,6 +1,5 @@
 """Response security headers."""
 
-import os
 import secrets
 
 from flask import abort, g, request
@@ -12,8 +11,7 @@ from flask import abort, g, request
 # Bootstrap Icons are self-hosted under static/vendor/; the only third party
 # left is Google Fonts.
 #
-# CSP_MODE: enforce (default) | report (Report-Only, blocks nothing) | off.
-CSP_MODES = ('enforce', 'report', 'off')
+# The policy is always enforced on HTML responses: there is no switch to report-only or off.
 
 
 def csp_policy(nonce: str) -> str:
@@ -29,11 +27,6 @@ def csp_policy(nonce: str) -> str:
         "base-uri 'self'",
         "frame-ancestors 'self'",
     ])
-
-
-def csp_mode() -> str:
-    mode = (os.environ.get('CSP_MODE') or 'enforce').strip().lower()
-    return mode if mode in CSP_MODES else 'enforce'
 
 
 def csp_nonce() -> str:
@@ -62,11 +55,7 @@ def init_security_headers(app):
         if request.is_secure:
             response.headers.setdefault('Strict-Transport-Security', HSTS)
         if response.headers.get('Content-Type', '').startswith('text/html'):
-            mode = csp_mode()
-            if mode != 'off':
-                header = ('Content-Security-Policy' if mode == 'enforce'
-                          else 'Content-Security-Policy-Report-Only')
-                response.headers.setdefault(header, csp_policy(csp_nonce()))
+            response.headers.setdefault('Content-Security-Policy', csp_policy(csp_nonce()))
         return response
 
     app.jinja_env.globals['csp_nonce'] = csp_nonce
