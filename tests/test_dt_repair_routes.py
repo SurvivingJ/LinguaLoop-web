@@ -43,7 +43,8 @@ def test_happy_path(client, auth_headers, open_session):
         "surface": "repair_pass", "text": "It's a fine way to learn by doing.", "client_check_id": CID.format(1)})
     body = j(r)
     assert set(body) == {"status", "item_id", "result", "reason", "checks_used", "check_cap", "hints_used",
-                         "where", "closed", "outcome", "auto_reveal", "answer", "back_later"}
+                         "where", "kind", "closed", "outcome", "auto_reveal", "answer", "back_later",
+                         "attempts"}
     assert body["result"] == "no_issue_found" and body["answer"]["heading"] == "no_issue"
     second = _items(sc)[1]["id"]
     r = client.post(f"{BASE}/items/{second}/dispute", headers=auth_headers, json={"surface": "repair_pass"})
@@ -199,7 +200,7 @@ def test_reveal_carries_the_drill_and_nothing_before_it_does(client, auth_header
     r = _reveal(client, auth_headers, iid)
     body = j(r)
     assert r.status_code == 200 and set(body) == {"status", "item_id", "closed", "outcome", "answer", "back_later",
-                                                  "drill"}
+                                                  "drill", "attempts"}
     assert body["drill"]["trigger"] == "asked" and body["drill"]["copy_text"] == REFERENCE
     direct = _reveal(client, auth_headers, _items(shown)[1]["id"], reason="grader_failed")
     assert j(direct)["drill"] is None
