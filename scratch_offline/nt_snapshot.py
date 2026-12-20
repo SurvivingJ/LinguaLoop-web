@@ -28,6 +28,12 @@ through the Supabase MCP `execute_sql` tool, read-only, in four steps:
         next `add`) before a re-snapshot, so rows deleted in the database do
         not linger.
 
+word_assets.content may live in Storage (ADR-083): the query also selects
+content_path, and `add` fills content from the bucket before it writes the
+snapshot (needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY; read-only; a file
+that cannot be read stops the run instead of leaving an empty content). The
+snapshot rows keep the old shape: content inline, no content_path.
+
 Columns are the ones the scripts read, as in the Japanese snapshot. Embeddings,
 user ids and other unused columns are left out; snap/ is gitignored because it
 holds table rows.
@@ -63,7 +69,7 @@ TABLES = {
               'language_id = {L}'),
     'exercises': ('id', 'id, language_id, word_sense_id, word_asset_id, exercise_type, ladder_level, is_active',
                   'language_id = {L}'),
-    'word_assets': ('id', 'id, sense_id, language_id, asset_type, content, model_used, prompt_version, is_valid, '
+    'word_assets': ('id', 'id, sense_id, language_id, asset_type, content, content_path, model_used, prompt_version, is_valid, '
                     'validation_errors, validation_warnings, generation_batch_id, created_at',
                     'language_id = {L}'),
 }
@@ -126,6 +132,19 @@ def cmd_queries(args):
         print(f'  {t}: {n} page(s)')
 
 
+def hydrate_rows(table, rows):
+    """Rows ready to store: word_assets content is read back from Storage when the row moved there."""
+    if table != 'word_assets':
+        return rows
+    if any(r.get('content') is None and r.get('content_path') for r in rows):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from services import word_asset_content
+        rows = word_asset_content.hydrate(rows, strict=True)
+    return [{k: v for k, v in r.items() if k != 'content_path'} for r in rows]
+
+
 def cmd_add(args):
     for f in args.files:
         if f == '-':
@@ -136,7 +155,7 @@ def cmd_add(args):
         for table, v in rows.items():
             if table not in TABLES:
                 raise SystemExit(f'{f}: unknown table {table!r}')
-            new = (json.loads(v) if isinstance(v, str) else v) or []
+            new = hydrate_rows(table, (json.loads(v) if isinstance(v, str) else v) or [])
             path = os.path.join(SNAP, f'{table}.json')
             old = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else []
             key = TABLES[table][0]

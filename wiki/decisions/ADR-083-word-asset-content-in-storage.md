@@ -27,7 +27,7 @@ The database is at 439 of 500 MB. `word_assets` is 112 MB, of which `content` (j
 ## Consequences
 - About 80 MB returned to the database after VACUUM FULL; Storage grows by roughly the same (compressible JSON).
 - A render or explanation of a sense costs one Storage GET on a cold cache (LRU of 512 bundles per process).
-- SQL can no longer read word asset content directly; anything new that needs it must go through the Python reader.
+- SQL can no longer read word asset content directly; anything new that needs it must go through the Python reader. The offline snapshot tool (`scratch_offline/nt_snapshot.py`, and `staging/rest_snapshot.py` through it) selects `content_path` and fills `content` from Storage in `add`, so the fat-seed scripts' snapshots keep the old shape (2026-12-20).
 
 ## Alternatives Considered
 - **One file per row** — rejected: ~97k Storage rows in the same database.
