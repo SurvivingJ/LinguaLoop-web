@@ -11,7 +11,7 @@
 --   * knowledge_frame_bands(): returns the cached row while it is under 24 hours old,
 --     otherwise computes it as before and stores it. VOLATILE now, because it writes.
 --     Same name, arguments, result and grants (service_role only).
--- STATUS: not applied yet (2026-12-21).
+-- STATUS: APPLIED to the live project 2026-12-21 (owner approved in Supabase), checked after.
 -- Rollback: db_review_frame_bands_cache_rollback.sql
 -- =============================================================================
 
