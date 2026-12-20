@@ -191,14 +191,28 @@ def _knowledge_summary_cache():
 
 
 @pytest.fixture(autouse=True)
-def _no_jwks_fetch(monkeypatch):
-    """ES256 tokens are not verified against a fetched JWKS unless a test asks
-    (tests/test_auth_jwks.py installs a local key set)."""
+def _no_jwks_fetch(monkeypatch, request):
+    """No test fetches a real key set: the key set counts as unreachable, so an ES256 token
+    goes to the (faked) GoTrue call. tests/test_auth_jwks.py installs a local key set instead."""
     from middleware import auth
-    monkeypatch.setenv('AUTH_LOCAL_JWKS', 'false')
+    if not request.module.__name__.endswith('test_auth_jwks'):
+        monkeypatch.setattr(auth, '_get_jwks_client', lambda: None)
     auth.reset_jwks_client()
     yield
     auth.reset_jwks_client()
+
+
+@pytest.fixture(autouse=True)
+def _word_asset_content_store():
+    """word_assets content (ADR-083) always goes through Storage: an in-memory backend per test,
+    so no test reaches the network. A test can seed it or install its own with ``wac.set_backend``."""
+    from services import word_asset_content as wac
+    from services.exercise_content.backends import InMemoryBackend
+
+    wac.reset_state()
+    wac.set_backend(InMemoryBackend())
+    yield
+    wac.reset_state()
 
 
 @pytest.fixture(autouse=True)
