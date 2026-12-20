@@ -22,7 +22,8 @@ the session page.
   measured 2026-12-12. The minified bytes are built once per deploy in the
   gunicorn master before it forks (web/preload.py), so workers share them,
   and lazily per file otherwise. Same URL and ?v= (the hash is of the source).
-  ``STATIC_MINIFY=0`` serves the files as they are.
+  There is no switch: the minified bytes are what is served. A file the minifier
+  fails on is served as it is (logged), so one bad file never breaks a page.
 """
 
 from __future__ import annotations
@@ -122,10 +123,6 @@ _minified: Dict[str, Tuple[str, bytes]] = {}
 _minified_lock = threading.Lock()
 
 
-def minify_enabled() -> bool:
-    return os.environ.get('STATIC_MINIFY', '1').strip().lower() not in ('0', 'off', 'false', 'no')
-
-
 def _minifiable(filename: str) -> bool:
     name = filename.replace('\\', '/')
     return (name.startswith(MINIFY_PREFIXES) and name.endswith(('.js', '.css'))
@@ -142,7 +139,7 @@ def minify_source(filename: str, text: str) -> str:
 
 def minified(app: Flask, filename: str) -> Optional[bytes]:
     """Minified bytes of static/<filename>, or None to serve the file as is."""
-    if not minify_enabled() or not _minifiable(filename):
+    if not _minifiable(filename):
         return None
     version = file_version(app, filename)
     if not version:
@@ -164,7 +161,7 @@ def minified(app: Flask, filename: str) -> Optional[bytes]:
 
 def warm_minified(app: Flask) -> int:
     """Minify every eligible file now (gunicorn master, before the fork)."""
-    if not minify_enabled() or not app.static_folder:
+    if not app.static_folder:
         return 0
     count = 0
     for prefix in MINIFY_PREFIXES:
