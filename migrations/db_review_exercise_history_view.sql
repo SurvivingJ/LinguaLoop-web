@@ -11,7 +11,7 @@
 --   * id is now the attempt's uuid (only calibrator.py orders by it, for paging).
 --   * Anti-repeat lookups use idx_ea_user_exercise (user_id, exercise_id).
 --   * security_invoker: callers see exactly what exercise_attempts' RLS allows them.
--- STATUS: not applied yet (2026-12-21).
+-- STATUS: APPLIED to the live project 2026-12-21 (owner approved in Supabase). Checked after: view returns the same 778 rows; get_practice_session and irt_compute_user_theta run.
 -- Rollback: db_review_exercise_history_view_rollback.sql (rebuilds the table from attempts).
 -- =============================================================================
 
