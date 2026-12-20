@@ -273,3 +273,8 @@ BEGIN
      ORDER BY d.c_test_type, d.c_rank;
 END;
 $function$;
+-- Same grants as the live function: service role only (migrations/CLAUDE.md).
+REVOKE ALL ON FUNCTION public.recommended_tests_ranked(uuid, smallint, smallint, numeric, timestamptz)
+    FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.recommended_tests_ranked(uuid, smallint, smallint, numeric, timestamptz)
+    TO service_role;
