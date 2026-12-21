@@ -227,8 +227,9 @@ class Config:
     # Dual Translation — per-user/day token budget guardrail (TASK-601). Sum
     # of dt_grade.grader_trace token counts (in+out) for a user's submissions
     # since UTC midnight is compared against this each submit; at/over budget
-    # degrades the cascade to max_tier='tier1' (Tier 2 dimensions fail open to
-    # MAX_BAND) rather than hard-failing the submission. Operator-adjustable
+    # degrades rather than hard-failing: the single-call grader is capped to
+    # its primary model only (no fallback/Explainer call) and the v1/v2 flows
+    # to max_tier='tier1' (Tier 2 dimensions fail open to MAX_BAND). Operator-adjustable
     # so a cost incident can be throttled without a code deploy.
     DT_DAILY_TOKEN_BUDGET = int(os.environ.get('DT_DAILY_TOKEN_BUDGET', '20000'))
 
