@@ -29,7 +29,7 @@ from typing import Optional
 from services import language_registry
 from services.dictation.tokenizer import normalize as _dictation_normalize
 from services.dimension_service import DimensionService
-from services.dual_translation import prompts, explainer
+from services.dual_translation import prompts, provider_errors, explainer
 from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS, grade_tier0, _normalize_l2
 
 logger = logging.getLogger(__name__)
@@ -87,16 +87,20 @@ def grade_submission(
             sentence token spans), used to locate each sense's surface in the gold.
         target_lemmas: ``{sense_id: lemma}`` for the variant (lemma-present) rule.
     """
-    contract = _grade_cascade(
-        db,
-        passage_id=passage_id,
-        gold_l2=gold_l2,
-        reproduction=reproduction,
-        l2_language_id=l2_language_id,
-        l1_language_id=l1_language_id,
-        age_tier=age_tier,
-        max_tier=max_tier,
-    )
+    # The single-call grader's circuit breaker (primary -> fallback) reads the
+    # provider_errors recorder; ensure one exists without shadowing a caller's (the submit
+    # route's capture is how it learns to answer GRADING_UNAVAILABLE).
+    with provider_errors.capture_if_absent():
+        contract = _grade_cascade(
+            db,
+            passage_id=passage_id,
+            gold_l2=gold_l2,
+            reproduction=reproduction,
+            l2_language_id=l2_language_id,
+            l1_language_id=l1_language_id,
+            age_tier=age_tier,
+            max_tier=max_tier,
+        )
     if target_sense_ids:
         l2_code = DimensionService.get_language_code(l2_language_id) or ""
         contract["target_words"] = classify_target_words(
@@ -340,6 +344,10 @@ def _grade_cascade(
         l2_language_id=l2_language_id,
         l1_language_id=l1_language_id,
         age_tier=age_tier,
+        # TASK-601: max_tier below tier2 means the route's daily budget gate
+        # tripped — the single call runs capped to its primary model (see
+        # single_call_grader.grade), never hard-fail.
+        budget_capped=max_tier != "tier2",
     )
     if contract is not None:
         return contract
@@ -979,33 +987,6 @@ def _enum_lookup(enum_values, index) -> Optional[str]:
     if 0 <= idx < len(enum_values):
         return enum_values[idx]
     return None
-
-
-# ===========================================================================
-# TASK-628 — Evidence-First Grading v2 (Detector / Verifier cascade).
-#
-# Dispatched from grade_submission when Tier 0 did not resolve and the
-# single-call grader is off or could not produce a grade. Flow (tech spec §2):
-#   DETECTOR (tier1 slug) — errors[] + highlights[], NO scores.
-#   VERIFIER (tier2 slug) — verdicts (confirm/reject/adjust) on the proposed
-#                           errors + added_errors + naturalness/range judgments
-#                           with mandatory evidence spans.
-#   MERGE (Python)        — confirmed + adjusted + added.
-#   DERIVED SCORING       — services.dual_translation.scoring (TASK-627): the
-#                           accuracy/fidelity/understandability bands come from
-#                           severity-weighted penalties, naturalness/range from
-#                           the judgments; overall is the renormalized weighted mean.
-#
-# Failure modes never silent-full-mark (the v1 leniency this whole framework
-# replaces):
-#   * Detector fails → Verifier still runs (empty proposed list = a full detection
-#     pass) → provisional=True.
-#   * Verifier fails → Detector's errors are used unverified; naturalness/range
-#     have no judgment and drop out of the (renormalized) mean → provisional=True.
-#   * Both fail → no scores (overall_band=None); the route persists nothing so the
-#     learner's retry re-grades (a grade with no evidence would poison the cache —
-#     TASK-633/ADR-019).
-# ===========================================================================
 
 
 def get_active_rubric_version(db) -> Optional[int]:

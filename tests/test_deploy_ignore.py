@@ -28,9 +28,27 @@ def test_runtime_files_stay_in_the_build_context():
               'config.py', 'services/llm_service.py', 'routes', 'web/security.py',
               'middleware/auth.py', 'templates/base.html', 'static/js/pages/base.js',
               'data/lexicon', 'data/fsrs/fsrs45_params.json', 'data/collocations',
-              'data/classifier_curation', 'data/counter_curation', 'package.json']
+              'data/particle_drill', 'package.json']
     wrongly = [p for p in needed if _ignored(p, patterns)]
     assert not wrongly, wrongly
+
+
+def test_non_runtime_data_stays_out_of_the_deploy():
+    # Authoring sources (built output ships in static/data/), seed bundles
+    # and run artefacts: read only by scripts/, never at runtime. The
+    # classifier/counter curation dirs are build-script inputs the same way.
+    # data/particle_drill is the opposite case and is pinned as needed above.
+    non_runtime = ['data/grammar_drills', 'data/idioms', 'data/offline_tests',
+                   'data/language_packs', 'data/topics', 'data/zh_segmentation',
+                   'data/fixtures', 'data/backups', 'data/transcript_cleanup',
+                   'data/token_map_repair', 'data/sense_linking_fixes',
+                   'data/transcript_fixes', 'data/sentence_resegment',
+                   'data/question_audit', 'data/classifier_curation',
+                   'data/counter_curation', 'migrations']
+    for name in ('.slugignore', '.dockerignore'):
+        patterns = _entries(name)
+        shipped = [p for p in non_runtime if not _ignored(p, patterns)]
+        assert not shipped, f'{name} ships non-runtime {shipped}'
 
 
 def test_no_wheel_is_committed():

@@ -190,13 +190,17 @@ def _grade(**kwargs):
 
 class TestGraderPaths:
 
-    def test_both_single_call_models_refused(self, v6, monkeypatch):
+    def test_key_limit_on_the_primary_stops_the_chain(self, v6, monkeypatch):
+        # Circuit breaker: a key-limit refusal on the primary dooms the
+        # fallback (same OpenRouter key), so it is not called. The outcome is
+        # the all-refused one: no grade.
         monkeypatch.setattr(scg, 'call_structured', _raise(key_limit))
         with provider_errors.capture() as calls:
             contract = _grade()
         assert contract.get('overall_band') is None  # what used to reach the learner
         assert calls.refused_without_answer()
-        assert [r['role'] for r in calls.summary()] == ['primary', 'fallback']
+        assert [r['role'] for r in calls.summary()] == ['primary']  # fallback not called
+        assert contract['grader_trace']['single_call']['path'] == 'no_grade'
 
     def test_one_model_answering_is_not_unavailable(self, v6, monkeypatch):
         refused = {'n': 0}
@@ -221,6 +225,108 @@ class TestGraderPaths:
             _grade()
         assert calls.refusals == [] and calls.failed == 2
         assert not calls.refused_without_answer()
+
+
+# ---------------------------------------------------------------------------
+# Circuit breaker: a refusal that dooms the remaining models stops the chain
+# ---------------------------------------------------------------------------
+
+def _generic_quota():
+    return _status_error(openai.RateLimitError, 429, 'Daily quota reached for this model')
+
+
+def _model_forbidden():
+    return _status_error(openai.PermissionDeniedError, 403, 'Model access denied by provider')
+
+
+class TestDoomsChain:
+    """The narrow rule: key/account-level refusals doom the chain; per-model
+    or ambiguous ones never short-circuit."""
+
+    @pytest.mark.parametrize('make, remaining, dooms', [
+        (bad_key, ['a/b'], True),                    # same key signs every call
+        (bad_key, ['a/b:free'], True),               # free models need the key too
+        (bad_key, [None], True),
+        (key_limit, ['a/b:free'], True),             # key limit, named in message
+        (_model_forbidden, ['a/b'], False),          # 403 not naming the key
+        (no_credits, ['a/b'], True),                 # paid model, no credits
+        (no_credits, ['a/b:free'], False),           # free model needs no credits
+        (no_credits, ['a/b', 'c/d:free'], False),
+        (no_credits, [None], False),                 # unresolved slug might be free
+        (no_credits, [], False),
+        (daily_quota, ['a/b:free'], True),           # free-models-per-day, all free left
+        (daily_quota, ['a/b'], False),               # paid model is the way out
+        (daily_quota, [None], False),
+        (_generic_quota, ['a/b'], False),            # may be a per-model quota
+        (_generic_quota, ['a/b:free'], False),
+    ])
+    def test_dooms_chain(self, make, remaining, dooms):
+        refusal = provider_errors.classify(make(), slug='m/x', role='primary')
+        assert refusal is not None
+        assert provider_errors.dooms_chain(refusal, remaining) is dooms
+
+    def test_circuit_open_needs_no_answer_yet(self):
+        with provider_errors.capture() as calls:
+            provider_errors.note_failure(bad_key(), slug='a', role='primary')
+            assert calls.circuit_open(['b/c'])
+            provider_errors.note_answer(slug='b', role='fallback')
+            assert not calls.circuit_open(['c/d'])
+
+
+class TestCircuitBreakerChain:
+
+    def _counting(self, monkeypatch, single_exc):
+        counts = {'single': []}
+
+        def _single(slug, *a, **k):
+            counts['single'].append(slug)
+            raise single_exc()
+
+        monkeypatch.setattr(scg, 'call_structured', _single)
+        return counts
+
+    def test_auth_refusal_calls_nothing_else(self, v6, monkeypatch):
+        counts = self._counting(monkeypatch, bad_key)
+        with provider_errors.capture() as calls:
+            contract = _grade()
+        assert counts == {'single': ['primary/model:free']}
+        assert contract['overall_band'] is None and contract['provisional'] is True
+        assert calls.refused_without_answer()
+
+    def test_no_credits_with_a_paid_fallback_calls_nothing_else(self, v6, monkeypatch):
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_MODEL', 'primary/model')
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model')
+        counts = self._counting(monkeypatch, no_credits)
+        contract = _grade()
+        assert counts == {'single': ['primary/model']}
+        assert contract['overall_band'] is None
+
+    def test_no_credits_still_tries_a_free_fallback(self, v6, monkeypatch):
+        # Fixture slugs are :free: the fallback still gets its turn — a
+        # free model needs no credits.
+        counts = self._counting(monkeypatch, no_credits)
+        _grade()
+        assert counts['single'] == ['primary/model:free', 'fallback/model:free']
+
+    def test_free_quota_skips_a_free_fallback(self, v6, monkeypatch):
+        counts = self._counting(monkeypatch, daily_quota)
+        with provider_errors.capture() as calls:
+            contract = _grade()
+        assert counts['single'] == ['primary/model:free']  # free fallback doomed too
+        assert contract['overall_band'] is None
+        assert calls.refused_without_answer()
+
+    def test_free_quota_still_tries_a_paid_fallback(self, v6, monkeypatch):
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model')
+        counts = self._counting(monkeypatch, daily_quota)
+        _grade()
+        assert counts['single'] == ['primary/model:free', 'fallback/model']
+
+    @pytest.mark.parametrize('make', [_generic_quota, _model_forbidden, timeout, per_minute])
+    def test_ambiguous_and_ordinary_failures_fall_through(self, v6, monkeypatch, make):
+        counts = self._counting(monkeypatch, make)
+        _grade()
+        assert counts['single'] == ['primary/model:free', 'fallback/model:free']
 
 
 # ---------------------------------------------------------------------------
@@ -338,14 +444,16 @@ class TestFailureRecords:
         assert 'Insufficient credits' in provider_errors.failure_text(exc)
 
     def test_single_call_attempts_carry_the_provider_text(self, v6, monkeypatch):
+        # Circuit breaker: only the primary attempt exists — its key-limit
+        # refusal doomed the fallback and v2, which were not called.
         monkeypatch.setattr(scg, 'call_structured', _raise(key_limit))
         with provider_errors.capture() as calls:
             contract = _grade()
         assets = contract['grading_assets']
         assert [(a['role'], a['status']) for a in assets] == [
-            ('primary', 'call_failed'), ('fallback', 'call_failed')]
+            ('primary', 'call_failed')]
         assert all('Key limit exceeded' in a['error'] for a in assets)
-        assert [f['role'] for f in calls.failures] == ['primary', 'fallback']
+        assert [f['role'] for f in calls.failures] == ['primary']
 
 
 class TestSubmitStoresFailedCalls:

@@ -27,21 +27,60 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500&family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap"></noscript>
     {# Server data for the scripts below; read by js/pages/base-head.js. #}
     <script type="application/json" id="lingua-boot">{{ {'metadata': lingua_metadata, 'i18nVersions': i18n_versions, 'apiBase': url_for('index')}|tojson }}</script>
-    {% if i18n_versions.get('en') %}<link rel="preload" as="fetch" crossorigin href="/static/i18n/en.json?v={{ i18n_versions['en'] }}">{% endif %}
+    {# No i18n preload here: base-head.js preloads only the UI language's file
+       (English included) once it knows which one that is. #}
     {# Synchronous on purpose: theme before first paint, session renewal before any page request. #}
     <script src="{{ url_for('static', filename='js/language-registry.js') }}"></script>
     <script src="{{ url_for('static', filename='js/pages/base-head.js') }}"></script>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-5.3.2/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome-6.5.1/css/all.min.css') }}">
-    <!-- Bootstrap Icons ("bi bi-*"): used by the session players (tone trainer key
-         legend, dictation, pitch accent, prestudy) and test pages; loaded here so
-         every page has them, not only the language picker. -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons-1.11.2/bootstrap-icons.min.css') }}">
+    {# Area stylesheets + Bootstrap Icons, only where the page can use them.
+       Each redesign sheet is scoped to its area's page/player roots (see the
+       header comment in static/css/redesign/<area>.css), so a page needs the
+       areas whose roots it renders: the session page renders players from
+       five areas; standalone drill/test pages render their own player (the
+       particle/grammar/idiom pages also need 'trainers' for .trainer-host,
+       plus their own sheet via extra_css); 'settings' also carries the
+       Me-tab highlight rule, so every Me-tab page loads it. Bootstrap Icons
+       ("bi bi-*") appear in the session/test players, prestudy, the test
+       preview, dual translation and the language picker — nowhere else.
+       An endpoint missing from the map (a new page, a dev harness) loads
+       everything, as before; a child template may override with
+       {% set css_areas = ('auth',) %} / {% set load_bootstrap_icons = true %}. #}
+    {%- set _all_areas = ('auth', 'session', 'tests', 'prestudy', 'translation', 'trainers', 'settings') -%}
+    {%- set _areas_by_endpoint = {
+        'login': ('auth',), 'signup': ('auth',), 'welcome': ('auth',),
+        'language_selection': ('auth', 'settings'),
+        'study_session_page': ('session', 'tests', 'prestudy', 'translation', 'trainers'),
+        'tests': ('tests',), 'test_preview': (),
+        'test_page': ('tests',), 'dictation_test_page': ('tests',),
+        'shadowing_test_page': ('tests',),
+        'test_prestudy_page': ('session', 'prestudy'),
+        'pinyin_test_page': ('trainers',), 'pitch_accent_test_page': ('trainers',),
+        'classifier_drill_page': ('trainers',), 'counter_drill_page': ('trainers',),
+        'particle_drill_page': ('trainers',), 'conjugation_drill_page': ('trainers',),
+        'reading_drill_page': ('trainers',), 'grammar_drill_zh_page': ('trainers',),
+        'grammar_drill_ja_page': ('trainers',), 'idiom_trainer_zh_page': ('trainers',),
+        'idiom_trainer_ja_page': ('trainers',),
+        'calibration_page': ('trainers', 'settings'), 'placement_page': ('trainers',),
+        'flashcards': ('translation',), 'dual_translation_page': ('translation',),
+        'dual_translation_profile_page': ('translation', 'settings'),
+        'profile': ('settings',), 'study_plan_page': ('settings',),
+        'word_list_page': ('settings',), 'knowledge_page': ('settings',),
+        'root_garden_page': ('settings',), 'admin_vocab_preview': (),
+    } -%}
+    {%- set _bi_endpoints = ('language_selection', 'study_session_page', 'test_preview',
+        'test_prestudy_page', 'test_page', 'dictation_test_page', 'shadowing_test_page',
+        'pinyin_test_page', 'pitch_accent_test_page', 'dual_translation_page') -%}
+    {%- set _ep = request.endpoint or '' -%}
+    {%- set _areas = css_areas if css_areas is defined
+        else _areas_by_endpoint.get(_ep, _all_areas) -%}
+    {%- set _load_bi = load_bootstrap_icons if load_bootstrap_icons is defined
+        else (_ep in _bi_endpoints or _ep not in _areas_by_endpoint) -%}
+    {% if _load_bi %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons-1.11.2/bootstrap-icons.min.css') }}">{% endif %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    {# Redesign (2026-11): one stylesheet per area, loaded on every page because
-       session players render inside the session page as well as their own. #}
-    {% for area in ('auth', 'session', 'tests', 'prestudy', 'translation', 'trainers', 'settings') %}
+    {% for area in _all_areas if area in _areas %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign/' ~ area ~ '.css') }}">
     {% endfor %}
 
@@ -70,6 +109,9 @@
                          page was opened from. task_back_href overrides it.
       defer_base_scripts base scripts load with defer
       load_test_intro    also load js/test-intro.js
+      css_areas          redesign area sheets to load (default: by endpoint,
+                         all areas for an unmapped endpoint)
+      load_bootstrap_icons  load Bootstrap Icons (default: by endpoint)
     --------------------------------------------------------------------- -#}
 {%- set _ep = request.endpoint or '' -%}
 {%- set _practice = request.args.get('mode') == 'practice' -%}
