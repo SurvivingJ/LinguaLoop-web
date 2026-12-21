@@ -68,6 +68,7 @@
   let currentIntervalMs = null;
   let activeBatch = null; // { id, lastRowCount, startedAt, mode }
   let lastQueueRows = []; // open word_upload_queue rows from the last load
+  let lastTableHtml = null; // last rendered table body, to skip unchanged polls
   const testLinkCache = new Map(); // test_id -> slug string, or null if unresolved
 
   function tr(key, params) {
@@ -368,8 +369,13 @@
       return new Date(b.requested_at) - new Date(a.requested_at);
     });
 
-    el.wlTableBody.innerHTML =
-      queueSorted.map(buildQueueRow).join('') + sorted.map(buildRow).join('');
+    // Polls mostly return the same rows: rebuilding the table would drop
+    // scroll/focus/selection for nothing, so only touch the DOM on change.
+    const html = queueSorted.map(buildQueueRow).join('') + sorted.map(buildRow).join('');
+    if (html !== lastTableHtml) {
+      lastTableHtml = html;
+      el.wlTableBody.innerHTML = html;
+    }
   }
 
   // A word still in word_upload_queue: no sense yet, so no ladder or match.

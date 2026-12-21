@@ -1,4 +1,8 @@
 {% extends "base.html" %}
+{# An error can be served from any endpoint, so name the one area it uses
+   instead of relying on the endpoint map in base.html. #}
+{% set css_areas = ('auth',) %}
+{% set load_bootstrap_icons = false %}
 
 {% block title %}Something went wrong — LinguaDojo{% endblock %}
 

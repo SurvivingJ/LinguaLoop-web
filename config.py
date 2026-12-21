@@ -227,8 +227,8 @@ class Config:
     # Dual Translation — per-user/day token budget guardrail (TASK-601). Sum
     # of dt_grade.grader_trace token counts (in+out) for a user's submissions
     # since UTC midnight is compared against this each submit; at/over budget
-    # passes max_tier='tier1' to the grader rather than hard-failing the
-    # submission. Operator-adjustable
+    # degrades rather than hard-failing: the single-call grader is capped to
+    # its primary model only (no fallback call). Operator-adjustable
     # so a cost incident can be throttled without a code deploy.
     DT_DAILY_TOKEN_BUDGET = int(os.environ.get('DT_DAILY_TOKEN_BUDGET', '20000'))
 
@@ -270,6 +270,18 @@ class Config:
     EXERCISE_EXPLANATION_WARM_PER_REQUEST = _env_int('EXERCISE_EXPLANATION_WARM_PER_REQUEST', 8)
     # Per-process cache of knowledge_report_summary per (user, language), seconds; 0 = off.
     KNOWLEDGE_SUMMARY_CACHE_SECONDS = _env_int('KNOWLEDGE_SUMMARY_CACHE_SECONDS', 180)
+
+    # Dual Translation — cross-worker grading claim. Default ON. Gates every
+    # read/write of dt_submission.grading_claimed_at / grading_claim_token
+    # (migrations/dt_grading_claim.sql): before grading, a submit atomically
+    # claims the submission, so a duplicate submit on another worker waits
+    # for the stored grade instead of paying the grader twice. Safe if the
+    # migration is missing, like DT_GRADING_ASSET_COLUMNS: the claim update
+    # fails, the problem is logged once, and submits fall back to the
+    # in-process lock alone (routes/dual_translation.py, _try_claim) until
+    # the columns are probed again. Apply the migration to get the
+    # cross-worker protection; export DT_GRADING_CLAIM=false to skip it.
+    DT_GRADING_CLAIM = os.environ.get('DT_GRADING_CLAIM', 'True').lower() == 'true'
 
     # Billing enforcement (billing TASK-980/997, ADR-055). Off: gated features
     # log `entitlement_shadow_deny` and serve. Flipped by billing's rollout only,

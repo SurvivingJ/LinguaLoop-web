@@ -93,14 +93,14 @@ def get_conjugation(language_id: int) -> ApiResponse:
 
 
 def _gloss_language_id(db, user_id: str) -> int:
-    """The language the learner reads glosses in (users.native_language_id), else English."""
-    try:
-        rows = db.table('users').select('native_language_id').eq('id', user_id).limit(1).execute().data
-        value = rows[0].get('native_language_id') if rows else None
-        return value if isinstance(value, int) and value != 3 else conjugation.ENGLISH_ID
-    except Exception:  # noqa: BLE001 - a gloss in English is better than no drill
-        logger.exception("could not read native_language_id")
-        return conjugation.ENGLISH_ID
+    """The language the learner reads glosses in (users.native_language_id), else English.
+
+    Through the shared cached resolver, which already swallows (and logs)
+    a read failure -- a gloss in English is better than no drill. Japanese
+    (3) is never a gloss language here: the drill itself is Japanese."""
+    from services.vocabulary.gloss_lookup import get_cached_native_language_id
+    value = get_cached_native_language_id(db, user_id)
+    return value if isinstance(value, int) and value != 3 else conjugation.ENGLISH_ID
 
 
 @particle_drill_bp.route('/conjugation/words', methods=['GET'])

@@ -8,6 +8,7 @@ test_sentence_audio table is not applied live yet; everything here is mocked.
 import json
 
 import routes.tests.shadowing as sh
+from services.concurrency import run_parallel as _real_run_parallel
 from services.shadowing import line_text_hash
 
 TEST = {
@@ -38,8 +39,22 @@ def _wire(monkeypatch, *, test=TEST, rows=ROWS, refs=None, clips=None, withheld=
     monkeypatch.setattr(sh, '_transcript_withheld_for', lambda db, uid, t: withheld)
     monkeypatch.setattr(sh, '_load_sentence_rows', lambda db, tid: rows)
     monkeypatch.setattr(sh, '_resolve_sentence_l1', lambda db, uid, code: 2)
+    monkeypatch.setattr(sh, '_transcript_hash',
+                        lambda db, tid: (test or {}).get('transcript_hash'))
     monkeypatch.setattr(sh, '_load_active_references', lambda db, ids, l1: refs or {})
     monkeypatch.setattr(sh, '_load_clip_rows', lambda db, ids: clips or [])
+
+
+def _count_batches(monkeypatch):
+    """Record run_parallel batch sizes while delegating to the real pool."""
+    batches = []
+
+    def counting(*calls):
+        batches.append(len(calls))
+        return _real_run_parallel(*calls)
+
+    monkeypatch.setattr(sh, 'run_parallel', counting)
+    return batches
 
 
 def test_401_without_jwt(client):
@@ -56,6 +71,46 @@ def test_409_while_todays_dictation_is_pending(client, auth_headers, monkeypatch
     resp = client.get('/api/tests/cats/shadowing', headers=auth_headers)
     assert resp.status_code == 409
     assert _json(resp)['error_code'] == 'DICTATION_PENDING'
+    # Rows are read alongside the withheld check now; none of the text may
+    # leak into the 409 body.
+    assert '本を読む' not in resp.get_data(as_text=True)
+    assert 'lines' not in _json(resp)
+
+
+def test_reads_run_in_two_parallel_batches(client, auth_headers, monkeypatch):
+    _wire(monkeypatch, refs={101: {'l1_text': 'I read a book.'}})
+    batches = _count_batches(monkeypatch)
+    resp = client.get('/api/tests/cats/shadowing', headers=auth_headers)
+    assert resp.status_code == 200
+    # withheld + rows + L1 + transcript hash, then references + clips.
+    assert batches == [4, 2]
+    data = _json(resp)
+    assert [ln['text'] for ln in data['lines']] == ['本を読む。', '猫がいる。']
+    assert data['lines'][0]['reference'] == 'I read a book.'
+
+
+def test_unreadable_transcript_hash_uses_rows_as_they_are(client, auth_headers, monkeypatch):
+    stale = [dict(r, transcript_hash='old') for r in ROWS]
+    _wire(monkeypatch, rows=stale)
+    monkeypatch.setattr(sh, '_transcript_hash', lambda db, tid: None)
+    data = _json(client.get('/api/tests/cats/shadowing', headers=auth_headers))
+    assert data['sentences_source'] == 'server'
+
+
+def test_clip_table_missing_still_serves_lines(client, auth_headers, monkeypatch):
+    real_load_clips = sh._load_clip_rows
+    _wire(monkeypatch)
+
+    class Boom:
+        def table(self, name):
+            raise RuntimeError('relation "test_sentence_audio" does not exist')
+
+    monkeypatch.setattr(sh, '_load_clip_rows', lambda db, ids: real_load_clips(Boom(), ids))
+    resp = client.get('/api/tests/cats/shadowing', headers=auth_headers)
+    assert resp.status_code == 200
+    data = _json(resp)
+    assert data['clips_ready'] == 0
+    assert [ln['text'] for ln in data['lines']] == ['本を読む。', '猫がいる。']
 
 
 def test_lines_with_readings_references_and_no_clips(client, auth_headers, monkeypatch):
@@ -104,3 +159,4 @@ def test_clip_read_error_means_no_clips():
 
     assert sh._load_clip_rows(Boom(), [1, 2]) == []
     assert sh._load_clip_rows(Boom(), [None]) == []
+    assert sh._transcript_hash(Boom(), 't1') is None
