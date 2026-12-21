@@ -166,6 +166,10 @@ class TestSessionModuleGraph:
             'js/session/runsheet.js',
             # "How much is left" wording for the session strip: pure, imports only dom.js.
             'js/session/progress.js',
+            # On-demand loader for the classic session scripts (prestudy,
+            # exercise renderers, repair sheet): no imports of its own; the
+            # scripts it loads are fetched only when a queue item needs them.
+            'js/session/classic_assets.js',
         }
 
     def test_every_relative_import_resolves_to_a_mapped_module(self, repo_app):
