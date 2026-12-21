@@ -97,3 +97,8 @@ data/idioms/_run/
 
 # Offline test bundles: per-shard working files (the assembled tests.jsonl.xz + manifest.json are committed)
 data/offline_tests/*/shards/
+
+# DB backups contain live table rows (user ids, learner text) — local/object
+# storage only, never git. (One 2026-11-17 backup is already tracked; removing
+# it from history is a separate decision.)
+data/backups/

@@ -1721,3 +1721,41 @@ class TestDefaultsOnAndMissingMigration:
         first, second = db.selects('dt_error_instance')
         assert 'confidence_label' in first and not any(c in second for c in _ASSET_ERROR_COLUMNS)
         assert sum('grading-asset columns unavailable' in r.getMessage() for r in caplog.records) == 1
+
+
+class TestBudgetCap:
+    """TASK-601 degrade: over budget = single cheapest call, never hard-fail."""
+
+    def test_over_budget_skips_fallback_model_and_uses_tier1_flow(self, monkeypatch, logged):
+        v2_calls = _sentinel_v2(monkeypatch)
+        model = _use_model(monkeypatch, {
+            PRIMARY: RuntimeError('primary down'),
+            FALLBACK: {'errors': []},  # would succeed — must not be called
+        })
+
+        contract = _grade(EN_GOLD, EN_TENSE, 'en', max_tier='tier1', framework_v2=True)
+
+        assert [c['slug'] for c in model.calls] == [PRIMARY]
+        assert len(v2_calls) == 1
+        assert contract['grader_trace']['single_call']['used'] is False
+
+    def test_under_budget_still_tries_fallback_model(self, monkeypatch, logged):
+        _no_other_flow(monkeypatch)
+        model = _use_model(monkeypatch, {
+            PRIMARY: RuntimeError('primary down'),
+            FALLBACK: {'errors': []},
+        })
+
+        contract = _grade(EN_GOLD, EN_SYNONYM, 'en', max_tier='tier2')
+
+        assert [c['slug'] for c in model.calls] == [PRIMARY, FALLBACK]
+        assert contract['grader_trace']['single_call']['used'] is True
+
+    def test_over_budget_success_is_one_call(self, monkeypatch, logged):
+        _no_other_flow(monkeypatch)
+        model = _use_model(monkeypatch, {PRIMARY: {'errors': []}, FALLBACK: {'errors': []}})
+
+        contract = _grade(EN_GOLD, EN_SYNONYM, 'en', max_tier='tier1')
+
+        assert [c['slug'] for c in model.calls] == [PRIMARY]
+        assert contract['grader_trace']['single_call']['used'] is True

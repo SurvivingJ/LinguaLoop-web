@@ -408,6 +408,10 @@ def _grade_cascade(
             l2_language_id=l2_language_id,
             l1_language_id=l1_language_id,
             age_tier=age_tier,
+            # TASK-601: max_tier below tier2 means the route's daily budget
+            # gate tripped — degrade to the single cheapest call (see
+            # single_call_grader.grade), never hard-fail.
+            budget_capped=not _tier_allowed("tier2", max_tier),
         )
         if contract is not None:
             return contract
