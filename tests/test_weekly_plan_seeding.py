@@ -19,7 +19,6 @@ from datetime import date
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
-import services.test_service as test_service
 import services.study_plan_service as study_plan_service
 from services.test_service import TestService
 
@@ -75,8 +74,7 @@ class TestLazyComputeOnNoWeek:
         ]
         resolver.compute_weekly_plan.return_value = {'target_counts': {'r': 1}}
 
-        with patch.object(test_service.Config, 'STUDY_PLAN_ENABLED', True), \
-             patch('services.study_plan_service.StudyPlanService',
+        with patch('services.study_plan_service.StudyPlanService',
                    return_value=resolver):
             result = svc.get_or_create_daily_load('u1', 1)
 
@@ -106,8 +104,7 @@ class TestLazyComputeOnNoWeek:
             {'error': 'no_week', 'code': 'E_NOWEEK', 'week_start': '2026-07-20'},
         ]
 
-        with patch.object(test_service.Config, 'STUDY_PLAN_ENABLED', True), \
-             patch('services.study_plan_service.StudyPlanService',
+        with patch('services.study_plan_service.StudyPlanService',
                    return_value=resolver):
             result = svc.get_or_create_daily_load('u1', 1)
 

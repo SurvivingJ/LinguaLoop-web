@@ -75,12 +75,12 @@ beforeEach(() => {
     load: async () => ({ languages: [{ id: 3, language_code: 'ja' }] }),
   };
   window.authFetch = vi.fn(async (url, opts) => {
-    // The entry choice's counts: guided repair "off" (503) unless a test says otherwise, so the
+    // The entry choice's counts: unavailable (500) unless a test says otherwise, so the
     // page goes straight to GET /next as these tests expect.
     if (String(url).startsWith('/api/dual-translation/repair/practice/summary')) {
       summaryCalls.push(String(url));
       const q = responses.summary || [];
-      return q.length ? q.shift() : respond(503, { status: 'error', error_code: 'REPAIR_DISABLED' });
+      return q.length ? q.shift() : respond(500, { status: 'error', error_code: 'SERVER_ERROR' });
     }
     if (String(url).startsWith('/api/dual-translation/repair/practice/due')) {
       calls.push({ url, opts });

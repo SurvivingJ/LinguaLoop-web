@@ -82,7 +82,7 @@ def _daily_load_with_intake(
     daily_load = test_service.get_or_create_daily_load(user_id, language_id)
     try:
         intake = practice_service.admit_daily_new_words(user_id, language_id)
-        if intake.get('needs_rebuild') and Config.STUDY_PLAN_ENABLED:
+        if intake.get('needs_rebuild'):
             _plan.StudyPlanService(db).rebuild_today(user_id, language_id)
             # The rebuild rewrites today's targets; recount below.
             request_cache.invalidate('new_word_state')
@@ -219,9 +219,8 @@ def _intro_reviews_status(
     practice_items: List[Dict[str, Any]], targets: Dict[str, Any], completed_blocks: List[str],
 ) -> str:
     try:
-        from services import intro_drill
         return _queue.intro_reviews_status(
-            practice_items, targets, completed_blocks, enabled=intro_drill.ENABLED)
+            practice_items, targets, completed_blocks)
     except Exception as exc:
         logger.warning("intro review chunk failed (non-fatal): %s", exc)
         return 'off'
@@ -259,9 +258,7 @@ def with_intro_reviews(
 
 def _dt_repair_status(targets: Dict[str, Any], completed_blocks: List[str]) -> str:
     try:
-        from services.dual_translation.repair import settings as repair_settings
-        return _queue.dt_repair_status(
-            targets, completed_blocks, enabled=repair_settings.DT_GUIDED_REPAIR)
+        return _queue.dt_repair_status(targets, completed_blocks)
     except Exception as exc:
         logger.warning("dt_repair block failed (non-fatal): %s", exc)
         return 'off'
@@ -367,7 +364,7 @@ def build_study_session(
     return {
         'load_date':          load_date,
         'language_id':        language_id,
-        'study_plan_enabled': bool(Config.STUDY_PLAN_ENABLED),
+        'study_plan_enabled': True,
         'queue':              queue,
         'progress':           {
             'completed': sum(1 for q in queue if q['is_completed']),
@@ -462,7 +459,7 @@ def record_surface_progress(
     (user, language, date, block) so a retried POST dedupes inside the RPC.
     """
     skill = _queue.surface_skill_for(block_id)
-    if not skill or not Config.STUDY_PLAN_ENABLED:
+    if not skill:
         return
 
     attempt_id = uuid.uuid5(

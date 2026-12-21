@@ -716,13 +716,12 @@ describe('nothing before a reveal carries the drill or a reference sentence', ()
     readdirSync(REAL_DIR).forEach((f) => walk(JSON.parse(readFileSync(join(REAL_DIR, f), 'utf8'))));
     return [...out];
   };
-  // A submit that opens no repair session (clean, bypassed on band 1, ineligible, flag off) answers
+  // A submit that opens no repair session (clean, bypassed, ineligible) answers
   // with today's full grade, errors and explanations included, by design: only the drill is checked.
   const NO_SESSION = [
     'submit_clean',
     'submit_bypassed',
     'submit_ineligible',
-    'submit_flag_off',
     'submit_tables_missing',
   ];
   const hasKey = (v, key) =>
@@ -734,10 +733,10 @@ describe('nothing before a reveal carries the drill or a reference sentence', ()
     const names = readdirSync(REAL_DIR).map((f) => f.replace(/\.json$/, ''));
     BEFORE_REVEAL.forEach((n) => expect(names, n).toContain(n));
     const after = names.filter((n) => !BEFORE_REVEAL.includes(n) && !NO_SESSION.includes(n));
-    // everything else is a closing response (answer, drill, finish, result, flag / table errors)
+    // everything else is a closing response (answer, drill, finish, result, table errors)
     after.forEach((n) =>
       expect(n).toMatch(
-        /^(reveal|check_(fixed|alt|closed|auto_reveal|budget_exhausted)|dispute|daily_(reveal|check_fixed|dispute_closed|skip|open_not_due)|drill_|finish|result|session_finished|submit_(cached_finished|tables_missing|flag_off)|flag_off|error_40[13]|error_404|dispute_)/
+        /^(reveal|check_(fixed|alt|closed|auto_reveal|budget_exhausted)|dispute|daily_(reveal|check_fixed|dispute_closed|skip|open_not_due)|drill_|finish|result|session_finished|submit_(cached_finished|tables_missing)|error_40[13]|error_404|dispute_)/
       )
     );
   });

@@ -276,7 +276,7 @@ def test_empty_ladder_fills_up_to_the_per_call_cap():
     )
     assert len(fresh) == LADDER_TOPUP_MAX_PER_CALL
     assert len(db.inserted) == LADDER_TOPUP_MAX_PER_CALL
-    assert all(r['word_state'] == 'new' for r in db.inserted)
+    assert all(r['word_state'] == 'intro' for r in db.inserted)
 
 
 def test_partially_stalled_ladder_still_receives_words():
@@ -355,18 +355,20 @@ def test_no_evidence_returns_empty():
 # 2. The supply gate (T4.1)
 # ----------------------------------------------------------------------
 
-def test_senses_without_exercises_are_never_subscribed():
-    """THE DEAD END: 21 of 24 live subscriptions had zero exercises."""
+def test_senses_without_exercises_are_subscribed_into_the_drill():
+    """Intro session 1 needs no ladder exercises (gloss + sentence +
+    reading), so zero-exercise senses are admitted as intro rows; the
+    starved ones are queued for generation (next tests)."""
     fresh, db = _top_up(
         eligible_count=0,
         evidence=_missed([1, 2, 3, 4]),
         supply={1: 0, 2: 0, 3: 0, 4: 0},
     )
-    assert fresh == []
-    assert db.inserted == []
+    assert sorted(fresh) == [1, 2, 3, 4]
+    assert all(r['word_state'] == 'intro' for r in db.inserted)
 
 
-def test_supply_gate_admits_only_covered_senses():
+def test_admission_does_not_wait_for_exercise_supply():
     fresh, _ = _top_up(
         eligible_count=0,
         evidence=_missed([1, 2, 3, 4]),
@@ -377,15 +379,13 @@ def test_supply_gate_admits_only_covered_senses():
             4: 0,
         },
     )
-    assert sorted(fresh) == [1, 3]
+    assert sorted(fresh) == [1, 2, 3, 4]
 
 
 def test_drill_admits_starved_words_and_still_queues_generation(monkeypatch):
     """New-word drill (ADR-040): intro session 1 needs no ladder exercises, so
     nominations are admitted without 3+ exercises; the starved ones are still
     sent to generation."""
-    from services import intro_drill
-    monkeypatch.setattr(intro_drill, 'ENABLED', True)
     svc = _service(_StubDB(eligible_count=0, evidence=_missed([1, 2])))
     queued = []
     svc._request_generation = lambda sids, _lang: queued.extend(sids)
@@ -394,16 +394,24 @@ def test_drill_admits_starved_words_and_still_queues_generation(monkeypatch):
     assert sorted(queued) == [1, 2]
 
 
-def test_supply_gate_fails_closed_when_the_lookup_breaks():
-    """An unverifiable sense must not be admitted — that is the dead end."""
+def test_supply_lookup_failure_admits_and_queues_generation(monkeypatch):
+    """Supply only decides generation requests now: a broken lookup counts
+    every admitted sense as starved instead of blocking intake."""
+    from services.vocabulary_ladder import queue_drain
+    queued = []
+    monkeypatch.setattr(
+        queue_drain, 'enqueue',
+        lambda db, sense_id, language_id, reason, detail=None: (
+            queued.append(sense_id) or True),
+    )
     db = _StubDB(eligible_count=0, evidence=_missed([1, 2, 3]))
 
     def _boom(_q):
         raise RuntimeError('connection reset')
 
     db._h_exercises = _boom
-    assert _service(db)._maybe_top_up_ladder('user-1', 1) == []
-    assert db.inserted == []
+    assert sorted(_service(db)._maybe_top_up_ladder('user-1', 1)) == [1, 2, 3]
+    assert set(queued) == {1, 2, 3}
 
 
 # ----------------------------------------------------------------------
@@ -479,7 +487,7 @@ def test_starved_nominations_are_queued_for_generation(monkeypatch):
         ),
     )
     _top_up(
-        eligible_count=14,
+        eligible_count=13,
         evidence=[
             _known(50, word_test_wrong=9),
             _known(51, word_test_wrong=8),
@@ -523,7 +531,7 @@ def test_generation_requests_are_capped_per_call(monkeypatch):
         ),
     )
     _top_up(
-        eligible_count=14,
+        eligible_count=0,
         evidence=[_known(i, word_test_wrong=3) for i in range(100, 160)],
         supply={},
     )
@@ -538,11 +546,11 @@ def test_a_broken_generation_queue_does_not_break_the_session(monkeypatch):
 
     monkeypatch.setattr(queue_drain, 'enqueue', _boom)
     fresh, _ = _top_up(
-        eligible_count=14,
+        eligible_count=13,
         evidence=[_known(50, word_test_wrong=9), _known(51)],
         supply={50: 0, 51: LADDER_MIN_EXERCISES_PER_SENSE},
     )
-    assert fresh == [51], 'a queue outage must not cost the servable sense'
+    assert fresh == [50, 51], 'a queue outage must not cost admitted senses'
 
 
 # ----------------------------------------------------------------------
@@ -589,11 +597,4 @@ def test_unservable_subscriptions_are_queued_for_generation(monkeypatch):
     assert set(queued) == {-2, -3, -4, -5}
 
 
-@pytest.fixture(autouse=True)
-def _legacy_supply_gate(monkeypatch):
-    """These tests pin the pre-drill supply gate (a word needs 3+ exercises to
-    be admitted). With the new-word drill on, admission no longer waits for
-    exercises; see test_drill_admits_starved_words_and_still_queues_generation."""
-    from services import intro_drill
-    monkeypatch.setattr(intro_drill, 'ENABLED', False)
 

@@ -47,7 +47,6 @@ for _k in list(os.environ):
                       "DATABASE_URL", "TEST_JWT", "TEST_USER")):
         del os.environ[_k]
 os.environ["SUPABASE_URL"] = "http://127.0.0.1:9"
-os.environ["DT_GUIDED_REPAIR"] = os.environ.get("DT_GUIDED_REPAIR", "true")
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -221,7 +220,6 @@ def build(delay_s: float):
     mp.setattr(service, "_credit", lambda db, *a: credits.append(a))
     mp.setattr(budget, "recheck_allowed", lambda db, u: True)
     mp.setattr(recheck, "recheck_sentence", rc)
-    mp.setattr(settings, "DT_GUIDED_REPAIR", os.environ.get("DT_GUIDED_REPAIR", "true") == "true")
 
     # the submit route's DB reads/writes and the grader
     mp.setattr(dt_routes, "_get_submission", lambda db, sid: copy.deepcopy(
@@ -233,7 +231,7 @@ def build(delay_s: float):
     mp.setattr(dt_routes, "_persist_grading_assets", lambda *a: None)
     mp.setattr(dt_routes, "credit_study_time", lambda *a, **k: None)
 
-    mode = {"tier": "single_call", "band1": False}
+    mode = {"tier": "single_call", "bypass": False}
 
     def grade_submission(db, *, reproduction, **kw):
         sid = grade_submission.current
@@ -242,8 +240,6 @@ def build(delay_s: float):
         contract = contract_for(rows)
         if mode["tier"] != "single_call":   # e.g. a v2-cascade grade: not eligible
             contract["grader_trace"] = {"tier": mode["tier"], "tokens": {"in": 1500, "out": 300}}
-        if mode["band1"]:                   # a score of 1: the pass is bypassed
-            contract["scores"]["accuracy"] = 1
         return json.loads(json.dumps(contract))
 
     def persist_grade(db, sid, reproduction, key, contract):
@@ -296,25 +292,22 @@ def build(delay_s: float):
         fs.submissions.clear(); fs.errors.clear(); grades.clear()  # noqa: E702
         clock.offset = timedelta(0)
         rc.calls = 0
-        mode.update(tier="single_call", band1=False)
-        settings.DT_GUIDED_REPAIR = True
-        settings.DT_REPAIR_BYPASS_ON_BAND_ONE = False
+        mode.update(tier="single_call", bypass=False)
+        settings.DT_REPAIR_BYPASS_FLAGGED = 0
         fs.fail_insert_session = False
         store.reset_availability()
         return jsonify({"ok": True})
 
     @app.route("/__dev/mode", methods=["POST"])
     def dev_mode():
-        """?tier=single_call|tier2  ?band1=0|1  ?flag=0|1"""
+        """?tier=single_call|tier2  ?bypass=0|1"""
         if "tier" in request.args:
             mode["tier"] = request.args["tier"]
-        if "band1" in request.args:
-            mode["band1"] = request.args["band1"] == "1"
+        if "bypass" in request.args:
+            mode["bypass"] = request.args["bypass"] == "1"
             # bypass is opt-in since 2026-11-30; this mode is how the e2e run opts in
-            settings.DT_REPAIR_BYPASS_ON_BAND_ONE = mode["band1"]
-        if "flag" in request.args:
-            settings.DT_GUIDED_REPAIR = request.args["flag"] == "1"
-        return jsonify({**mode, "flag": settings.DT_GUIDED_REPAIR})
+            settings.DT_REPAIR_BYPASS_FLAGGED = 1 if mode["bypass"] else 0
+        return jsonify(mode)
 
     @app.route("/__dev/fail-tables", methods=["POST"])
     def dev_fail_tables():

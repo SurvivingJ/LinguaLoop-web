@@ -5,7 +5,6 @@ import json
 
 import pytest
 
-from services.dual_translation.repair import settings
 from tests.test_dt_repair_service import (  # noqa: F401
     CID, SECRETS, WEIGHTS, _items, has_key, rc_err, scenario, submit,
 )
@@ -95,16 +94,6 @@ def test_404(client, auth_headers, scenario):  # noqa: F811  (imported fixture)
     assert r.status_code == 404 and j(r)["error_code"] == "NOT_FOUND"
     r = client.get(f"{BASE}/submissions/9001/session", headers=auth_headers)
     assert j(r)["error_code"] == "NO_SESSION"
-
-
-def test_503_when_flag_off(client, auth_headers, monkeypatch):
-    monkeypatch.setattr(settings, "DT_GUIDED_REPAIR", False)
-    for method, path in (("get", "/submissions/1/session"), ("get", "/submissions/1/result"),
-                         ("post", "/items/1/open"), ("post", "/items/1/hint"), ("post", "/items/1/check"),
-                         ("post", "/items/1/reveal"), ("post", "/items/1/dispute"), ("post", "/items/1/skip"),
-                         ("post", "/sessions/1/finish"), ("get", "/practice/due?language_id=2")):
-        r = getattr(client, method)(BASE + path, headers=auth_headers, json={} if method == "post" else None)
-        assert r.status_code == 503 and j(r)["error_code"] == "REPAIR_DISABLED", path
 
 
 def test_409_codes(client, auth_headers, open_session):
@@ -281,21 +270,6 @@ def test_drill_400_401_403_404(client, auth_headers, shown):
     for path in ("check", "finish"):
         r = client.post(f"{BASE}/items/999/drill/{path}", headers=auth_headers, json=_finish_body())
         assert r.status_code == 404 and j(r)["error_code"] == "NOT_FOUND"
-
-
-def test_drill_routes_follow_the_flags(client, auth_headers, shown, monkeypatch):
-    iid = _first(shown)
-    _reveal(client, auth_headers, iid)
-    monkeypatch.setattr(settings, "DT_REPAIR_DRILL", False)
-    for path, payload in (("check", {"surface": "repair_pass", "text": "abc"}), ("finish", _finish_body())):
-        r = client.post(f"{BASE}/items/{iid}/drill/{path}", headers=auth_headers, json=payload)
-        assert r.status_code == 503 and j(r)["error_code"] == "DRILL_DISABLED", path
-    assert j(_reveal(client, auth_headers, iid))["drill"] is None
-    monkeypatch.setattr(settings, "DT_REPAIR_DRILL", True)
-    monkeypatch.setattr(settings, "DT_GUIDED_REPAIR", False)
-    for path in ("check", "finish"):
-        r = client.post(f"{BASE}/items/{iid}/drill/{path}", headers=auth_headers, json={})
-        assert r.status_code == 503 and j(r)["error_code"] == "REPAIR_DISABLED", path
 
 
 def test_drill_endpoint_names_exist(app):

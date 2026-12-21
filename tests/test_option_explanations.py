@@ -69,7 +69,6 @@ def particle_answer(**override):
 @pytest.fixture(autouse=True)
 def _clean(monkeypatch):
     xe.reset_state()
-    monkeypatch.setattr(Config, 'EXERCISE_EXPLANATIONS_ENABLED', True)
     monkeypatch.setattr(Config, 'EXERCISE_EXPLANATION_MODEL', 'primary/model')
     monkeypatch.setattr(Config, 'EXERCISE_EXPLANATION_FALLBACK_MODEL', '')
     yield
