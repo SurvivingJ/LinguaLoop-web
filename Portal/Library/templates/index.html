@@ -33,7 +33,7 @@
     </header>
 
     <!-- Search bar (sticky) -->
-    <div class="search-bar">
+    <div class="search-bar" id="search-bar">
         <i class="fas fa-search search-icon"></i>
         <input type="text" id="search-input" placeholder="Search your library..." autocomplete="off">
         <select id="sort-select" class="sort-select" title="Sort">
@@ -46,7 +46,7 @@
     </div>
 
     <!-- Filter bar -->
-    <div class="filter-bar">
+    <div class="filter-bar" id="filter-bar">
         <select id="status-filter" class="filter-select" title="Status">
             <option value="">Any status</option>
             <option value="owned">Owned</option>
@@ -72,6 +72,9 @@
         <button class="tab" data-tab="watched">
             <i class="fas fa-eye"></i> Watched <span id="watched-count" class="tab-count"></span>
         </button>
+        <button class="tab" data-tab="intake">
+            <i class="fas fa-camera"></i> Intake <span id="intake-count" class="tab-count"></span>
+        </button>
     </nav>
 
     <!-- Main content -->
@@ -85,6 +88,42 @@
             <i class="fas fa-book-open"></i>
             <p id="empty-state-text">No items yet.</p>
         </div>
+
+        <!-- Photo intake: photograph shelves, agent proposes, you approve -->
+        <section id="intake-section" style="display:none;">
+            <div class="intake-panel">
+                <p class="intake-intro">Photograph a shelf or rack, upload it here,
+                   then run an agent over the queue — it proposes entries and
+                   nothing enters your library until you approve it.</p>
+                <input type="text" id="intake-hint" class="intake-input"
+                       placeholder="Hint for the agent (e.g. CD rack, top shelf)"
+                       autocomplete="off">
+                <div class="intake-row">
+                    <select id="intake-kind" class="form-select">
+                        <option value="">Any kind</option>
+                        <option value="book">Books</option>
+                        <option value="movie">Movies</option>
+                        <option value="tv">TV</option>
+                        <option value="music">Music</option>
+                    </select>
+                    <input type="text" id="intake-location" class="intake-input"
+                           placeholder="Location (optional)" autocomplete="off">
+                </div>
+                <label class="btn btn-primary intake-upload-btn" id="intake-upload-label">
+                    <i class="fas fa-camera"></i> Take / choose photos
+                    <input type="file" id="intake-file-input" accept="image/*"
+                           capture="environment" multiple hidden>
+                </label>
+                <div id="intake-progress" class="intake-progress" style="display:none;">
+                    <div id="intake-progress-bar" class="intake-progress-bar"></div>
+                </div>
+            </div>
+            <div id="intake-grid" class="intake-grid"></div>
+            <div id="intake-empty" class="empty-state" style="display:none;">
+                <i class="fas fa-camera"></i>
+                <p>No intake photos yet. Photograph a shelf to start.</p>
+            </div>
+        </section>
     </main>
 
     <!-- View toggle FAB (books) -->
@@ -291,6 +330,28 @@
             <button id="bulk-cover-save-btn" class="btn btn-primary" disabled>
                 <i class="fas fa-save"></i> Save selected
             </button>
+        </div>
+    </div>
+
+    <!-- Intake review modal -->
+    <div id="intake-review-modal" class="modal-overlay" style="display:none;">
+        <div class="modal intake-review-modal">
+            <div class="modal-header">
+                <h2>Review photo</h2>
+                <button class="close-btn" data-close="intake-review-modal">&times;</button>
+            </div>
+            <img id="intake-review-img" class="intake-review-img" alt="Intake photo">
+            <p id="intake-review-hint" class="bulk-hint"></p>
+            <p id="intake-review-note" class="intake-agent-note" style="display:none;"></p>
+            <div class="intake-review-actions">
+                <button id="intake-approve-all-btn" class="btn btn-primary">
+                    <i class="fas fa-check-double"></i> Approve all
+                </button>
+                <button id="intake-delete-photo-btn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete photo
+                </button>
+            </div>
+            <div id="intake-proposals" class="intake-proposals"></div>
         </div>
     </div>
 

@@ -31,6 +31,11 @@ Export button ──► library.html (one read-only file, covers inlined)
   covers; manual add/edit for everything.
 - **Watched** is a view over items marked watched, owned or not — no more
   duplicate silo.
+- **Photo intake:** photograph shelves/racks on your phone, upload them to
+  the Intake tab, then run an agent over the queue — it proposes entries
+  for everything it can read, and nothing enters the catalogue until you
+  approve/edit/reject each proposal. The app itself calls no AI API;
+  `AGENT_INTAKE.md` is the ready-to-paste agent brief.
 
 ## Deployment checklist (do these BEFORE deploying this version)
 
@@ -45,8 +50,9 @@ Export button ──► library.html (one read-only file, covers inlined)
 3. Optionally set `LIBRARY_SECRET_KEY` (session signing; otherwise derived
    from the password/token) and `LIBRARY_COOKIE_SECURE=1` behind HTTPS.
 4. Make sure `DATA_DIR` (default `./data`) is on **persistent storage** —
-   it holds `library.db`. If the host's filesystem is ephemeral, the
-   catalogue will vanish on redeploy.
+   it holds `library.db` and `photos/` (intake photos). If the host's
+   filesystem is ephemeral, the catalogue and photos will vanish on
+   redeploy.
 5. Install the updated `requirements.txt` (adds Pillow for cover resizing).
 6. Run the sync script once with the new env vars (below) and check the
    counts; then download the phone file and open it offline.
@@ -61,7 +67,7 @@ App:
 | `LIBRARY_SYNC_TOKEN` | Bearer token for `/api/videos/sync` + sync-state. |
 | `LIBRARY_SECRET_KEY` | Session cookie signing key (optional). |
 | `LIBRARY_COOKIE_SECURE` | `1` to mark the session cookie Secure (HTTPS). |
-| `DATA_DIR` | Where `library.db` (and legacy JSON) live. Default `./data`. |
+| `DATA_DIR` | Where `library.db`, `photos/` (and legacy JSON) live. Default `./data`. |
 | `PORT` | Listen port (default 5000). |
 
 Sync script (`scripts/jellyfin_sync.py`, run wherever Jellyfin is reachable):
@@ -99,9 +105,41 @@ posters; watched entries merge into owned films by title+year, the rest
 become progress-only records). The JSON files are **left untouched** as a
 backup, and a meta flag stops re-migration if you later empty the catalogue.
 
+## Photo intake (agent data entry)
+
+1. **Photograph** a shelf/rack and upload from the **Intake** tab (camera
+   or photo picker, several at once). Add a hint ("CD rack, top shelf")
+   and optionally a default kind/location — the agent uses them as context.
+   Photos are stored under `DATA_DIR/photos/`, resized to max 2048px, with
+   **EXIF (including GPS location) stripped** on upload. Re-uploading the
+   same photo is detected by hash and skipped.
+   - **HEIC:** iPhone HEIC photos can't be decoded server-side. Set
+     Settings → Camera → Formats → **Most Compatible**, or share/export as
+     JPEG first; the upload error will remind you.
+2. **Run an agent** over the queue: give it `AGENT_INTAKE.md`, the app URL
+   and `LIBRARY_AGENT_TOKEN`. It fetches pending photos, identifies every
+   book/CD/DVD/Blu-ray it can read, and posts proposals with confidence
+   and the exact spine/cover text it saw. It is instructed never to invent
+   ISBNs/barcodes/years, and to report unreadable items instead of
+   guessing. Re-running is safe: still-pending proposals are replaced,
+   decided ones are kept.
+3. **Review** in the Intake tab: tap a photo to see proposals beside it,
+   with confidence badges and "already in library" duplicate warnings.
+   Approve, edit-then-approve, or reject each one; **Approve all** takes
+   everything except likely duplicates. Approved proposals become normal
+   catalogue items (`source: photo-intake`); deleting a photo removes the
+   file and its proposals but keeps approved items.
+
+Privacy: photos live only on your server under `DATA_DIR/photos/`, are
+served only to a logged-in session or the agent token, and are **not**
+included in the standalone phone export. The JSON backup includes intake
+metadata/proposals (not photo bytes); `GET /api/intake/export.zip`
+downloads photos + a `manifest.json` for backup or offline agent work.
+
 ## Backup, restore, phone export
 
-- **Backup** button / `GET /api/backup` — full JSON of every item.
+- **Backup** button / `GET /api/backup` — full JSON of every item, plus
+  intake photo metadata and proposals (photo bytes: see export.zip above).
 - Restore: `POST /api/backup/import` (merge by ID) or
   `?mode=replace` to wipe and restore. Auth required.
 - **Phone file** button / `GET /export/library.html` — one standalone,
@@ -128,8 +166,12 @@ python -m pytest tests/ -q
 
 Covers auth on/off, CRUD for all kinds (including no-ISBN books),
 validation, legacy migration with watched merge, sync preserving user
-fields, standalone export (no external references), proxy allowlist, and
-MusicBrainz lookup with mocked HTTP.
+fields, standalone export (no external references), proxy allowlist,
+MusicBrainz lookup with mocked HTTP, and photo intake (EXIF stripping,
+resize, hash dedupe, HEIC/non-image/oversize rejection, session + agent
+token auth, proposal re-runs, duplicate flagging, approve/edit/reject/
+approve-all, photo deletion keeping approved items, backup + zip export,
+standalone export excluding intake).
 
 ## Phone checks after deploying
 
