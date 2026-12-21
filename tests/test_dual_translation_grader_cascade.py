@@ -12,7 +12,7 @@ import json
 import pytest
 
 from services.dimension_service import DimensionService
-from services.dual_translation import grader_cascade, prompts, tier0
+from services.dual_translation import grader_cascade, tier0
 from services.dual_translation.router import ResolvedRoute
 
 
