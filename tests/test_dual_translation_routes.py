@@ -139,6 +139,29 @@ class TestResolveL1LanguageId:
         db = _FakeDB({'users': []})
         assert dt_routes._resolve_l1_language_id(db, 'u1') == dt_routes.DEFAULT_L1_LANGUAGE_ID
 
+    def test_database_error_still_propagates(self):
+        """Unlike the gloss callers, DT never silently served English on a
+        failed users read; routing through the cached resolver keeps that."""
+        class _FailingQuery(_FakeQuery):
+            def execute(self):
+                raise RuntimeError('users down')
+
+        class _FailingDB(_FakeDB):
+            def table(self, name):
+                return _FailingQuery([], self.calls, name)
+
+        with pytest.raises(RuntimeError, match='users down'):
+            dt_routes._resolve_l1_language_id(_FailingDB({}), 'u1')
+
+    def test_second_call_is_served_from_the_native_language_cache(self):
+        db = _FakeDB({'users': [{'native_language_id': 3}]})
+        reads = []
+        real_table = db.table
+        db.table = lambda name: reads.append(name) or real_table(name)
+        assert dt_routes._resolve_l1_language_id(db, 'u1') == 3
+        assert dt_routes._resolve_l1_language_id(db, 'u1') == 3
+        assert reads == ['users']   # one users read for both calls
+
 
 # ---------------------------------------------------------------------------
 # GET /next selection: tests/test_dual_translation_next_selection.py (a

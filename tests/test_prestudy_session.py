@@ -296,7 +296,7 @@ TEST_ROW = {'id': T1, 'slug': 'cats', 'language_id': 3, 'vocab_sense_ids': [11, 
 class TestRoutes:
 
     def test_session_start(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: TEST_ROW)
         seen = {}
         monkeypatch.setattr(prestudy, 'start_session', lambda db, u, t, **kw: seen.update(kw) or 'ps1')
         resp = client.post('/api/tests/cats/prestudy/session', headers=auth_headers,
@@ -305,7 +305,7 @@ class TestRoutes:
         assert seen['trigger'] == 'auto' and seen['unknown_share'] == 0.4
 
     def test_evidence_completes_the_session_and_records_exercises(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: TEST_ROW)
         monkeypatch.setattr(prestudy, 'test_sense_ids', lambda db, t: {11, 12})
         monkeypatch.setattr(prestudy, 'get_session', lambda db, u, sid: {
             'id': sid, 'test_id': T1, 'status': 'open', 'mode': 'prime', 'language_id': 3})
@@ -339,7 +339,7 @@ class TestRoutes:
         assert queued == [([11, 12], {'11'})]
 
     def test_followup_evidence_writes_with_side_effects(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: TEST_ROW)
         monkeypatch.setattr(prestudy, 'test_sense_ids', lambda db, t: {11, 12})
         monkeypatch.setattr(prestudy, 'get_session', lambda db, u, sid: None)
         calls = []
@@ -357,7 +357,7 @@ class TestRoutes:
         assert resp.status_code == 200 and calls == [True]
 
     def test_followup_payload_requires_an_attempt(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: TEST_ROW)
         monkeypatch.setattr('services.vocabulary.gloss_lookup.get_user_definition_language_id', lambda db, u: 2)
         monkeypatch.setattr(prestudy, 'build_prestudy_payload', lambda db, t, u, gl: {'test': {}})
         monkeypatch.setattr(prestudy, 'wrong_question_senses', lambda db, u, t: (None, []))
@@ -368,7 +368,7 @@ class TestRoutes:
         assert data['followup_sense_ids'] == [11] and data['primed_sense_ids'] == [11]
 
     def test_produce_requires_an_attempt_and_a_window(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: TEST_ROW)
         monkeypatch.setattr('services.vocabulary.gloss_lookup.get_user_definition_language_id', lambda db, u: 2)
         monkeypatch.setattr(prestudy, 'wrong_question_senses', lambda db, u, t: (None, []))
         assert client.post('/api/tests/cats/prestudy/produce', headers=auth_headers, json={}).status_code == 403

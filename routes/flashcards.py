@@ -1,7 +1,7 @@
 # routes/flashcards.py
 """Flashcard routes — due cards and SRS review."""
 
-from flask import Blueprint, g
+from flask import Blueprint, g, request
 from datetime import date, datetime
 import logging
 
@@ -22,58 +22,91 @@ flashcards_bp = Blueprint("flashcards", __name__)
 # FSRS rating constants
 GOOD = 3
 
+# Due-deck cap. The session player slices 10-15 cards per block across
+# several blocks and the standalone page renders the whole deck, so the
+# default must cover a large real deck in one response; 500 does, while
+# staying well under PostgREST's ~1000-row ceiling, past which it used to
+# truncate silently (arbitrary subset, no signal to the client). Callers
+# may ask for up to 1000; the response says when the deck was cut.
+DEFAULT_DUE_LIMIT = 500
+MAX_DUE_LIMIT = 1000
+
+
+def _parse_due_limit() -> int:
+    """`limit` query param, clamped like routes/tests/catalog.py's:
+    missing/invalid/0 -> default, otherwise clamped to [1, MAX]."""
+    raw = request.args.get('limit', DEFAULT_DUE_LIMIT, type=int) or DEFAULT_DUE_LIMIT
+    return min(max(raw, 1), MAX_DUE_LIMIT)
+
 
 @flashcards_bp.route('/due', methods=['GET'])
 @supabase_jwt_required
 @api_errors("Failed to fetch flashcards")
 @require_language_id
 def get_due_cards(language_id: int) -> ApiResponse:
-    """Fetch all due flashcards for today.
+    """Fetch due flashcards for today, soonest due first.
 
     Query params:
         language_id: required
+        limit: optional, default 500, clamped to [1, 1000] (see
+            DEFAULT_DUE_LIMIT). One extra row is fetched to report
+            `truncated` when more cards are due than were returned.
     """
     current_user_id = g.current_user_id
+    limit = _parse_due_limit()
 
     db = get_db()
     # FSRS review calendar (one app-wide time zone, TASK-1211): the same
     # date the review writer stamps.
     today = review_today_iso()
 
+    # Only columns the response (or the gloss swap below) reads: FSRS
+    # internals (stability/difficulty/last_review/lapses), the sense id
+    # (already on the card as sense_id) and frequency_rank were fetched
+    # and discarded on every load. `id` is the stable tiebreak for cards
+    # sharing a due_date, so the cap cuts the same tail every time.
     response = db.table('user_flashcards') \
         .select(
-            'id, sense_id, stability, difficulty, due_date, last_review, '
-            'reps, lapses, state, example_sentence, audio_url, '
-            'dim_word_senses(id, vocab_id, definition, pronunciation, '
+            'id, sense_id, due_date, reps, state, example_sentence, '
+            'audio_url, '
+            'dim_word_senses(vocab_id, definition, pronunciation, '
             '  example_sentence, sense_rank, definition_level, '
-            '  dim_vocabulary(lemma, language_id, frequency_rank))'
+            '  dim_vocabulary(lemma, language_id))'
         ) \
         .eq('user_id', current_user_id) \
         .eq('language_id', language_id) \
         .or_(f'due_date.lte.{today},state.eq.new') \
         .order('due_date') \
+        .order('id') \
+        .limit(limit + 1) \
         .execute()
 
     rows = response.data or []
+    truncated = len(rows) > limit
+    rows = rows[:limit]
 
     # Swap in the learner's preferred-language gloss (users.native_language_id),
     # batched across every due card in one query rather than per-card.
-    from services.vocabulary.gloss_lookup import (
-        apply_definition_language_preference, get_user_definition_language_id,
-    )
+    # Skipped entirely when nothing is due: the preference read (users
+    # query on a cold cache) bought nothing for an empty deck.
     gloss_rows = []
-    for row in rows:
-        sense = row.get('dim_word_senses') or {}
-        vocab = sense.get('dim_vocabulary') or {}
-        gloss_rows.append({
-            'vocab_id': sense.get('vocab_id'),
-            'sense_rank': sense.get('sense_rank'),
-            'definition_level': sense.get('definition_level'),
-            'definition': sense.get('definition', ''),
-            'language_id': vocab.get('language_id'),
-        })
-    preferred_lang_id = get_user_definition_language_id(db, current_user_id)
-    apply_definition_language_preference(db, gloss_rows, preferred_lang_id)
+    if rows:
+        from services.vocabulary.gloss_lookup import (
+            apply_definition_language_preference,
+            get_user_definition_language_id,
+        )
+        for row in rows:
+            sense = row.get('dim_word_senses') or {}
+            vocab = sense.get('dim_vocabulary') or {}
+            gloss_rows.append({
+                'vocab_id': sense.get('vocab_id'),
+                'sense_rank': sense.get('sense_rank'),
+                'definition_level': sense.get('definition_level'),
+                'definition': sense.get('definition', ''),
+                'language_id': vocab.get('language_id'),
+            })
+        preferred_lang_id = get_user_definition_language_id(db, current_user_id)
+        apply_definition_language_preference(db, gloss_rows, preferred_lang_id)
 
     cards = []
     for row, gloss_row in zip(rows, gloss_rows):
@@ -97,7 +130,10 @@ def get_due_cards(language_id: int) -> ApiResponse:
             'due_date': row.get('due_date'),
         })
 
-    return api_success({'cards': cards, 'total': len(cards)})
+    return api_success({
+        'cards': cards, 'total': len(cards),
+        'truncated': truncated, 'limit': limit,
+    })
 
 
 @flashcards_bp.route('/review', methods=['POST'])
