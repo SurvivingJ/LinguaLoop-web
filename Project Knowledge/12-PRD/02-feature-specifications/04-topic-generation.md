@@ -280,7 +280,7 @@ class TopicGenConfig:
 - `TOPIC_SIMILARITY_THRESHOLD`: Override similarity threshold
 - `TOPIC_MAX_CANDIDATES`: Override Explorer output size
 - `TOPIC_LLM_MODEL`: Override LLM model
-- `TOPIC_DRY_RUN`: Set to 'true' for testing
+- Dry run: pass `--dry-run` to `scripts/run_topic_generation.py`
 - `OPENROUTER_API_KEY`: Required for LLM calls
 - `OPENAI_API_KEY`: Required for embeddings
 
@@ -468,7 +468,7 @@ LIMIT 1;
 ### Manual Execution
 ```bash
 # Run locally (dry run mode)
-TOPIC_DRY_RUN=true python scripts/run_topic_generation.py
+python scripts/run_topic_generation.py --dry-run
 
 # Run in production
 python scripts/run_topic_generation.py

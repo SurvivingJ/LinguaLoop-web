@@ -346,7 +346,7 @@ class TestGenConfig:
 - `TEST_GEN_TARGET_DIFFICULTIES`: JSON array of difficulties
 - `TEST_GEN_PROSE_MODEL`: Override LLM model for prose
 - `TEST_GEN_QUESTION_MODEL`: Override LLM model for questions
-- `TEST_GEN_DRY_RUN`: Set to 'true' for testing
+- Dry run: pass `--dry-run` to `scripts/run_test_generation.py`
 - `OPENROUTER_API_KEY`: Required for LLM calls
 - `OPENAI_API_KEY`: Required for TTS and embeddings
 
@@ -491,7 +491,7 @@ Stored in `test_generation_runs` table:
 ### Manual Execution
 ```bash
 # Run locally (dry run mode)
-TEST_GEN_DRY_RUN=true python scripts/run_test_generation.py
+python scripts/run_test_generation.py --dry-run
 
 # Run in production
 python scripts/run_test_generation.py

@@ -22,7 +22,7 @@ runner = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(runner)
 
 V6_SEED = _ROOT / "migrations" / "dt_taxonomy_v6_seed.sql"
-V5_SEED = _ROOT / "migrations" / "dt_taxonomy_v5_seed.sql"
+V5_SEED = _ROOT / "migrations" / "archive" / "dt_taxonomy_v5_seed.sql"
 
 
 @pytest.fixture(autouse=True)
@@ -186,7 +186,7 @@ def test_dry_run_with_taxonomy_file_prints_plan_and_spends_nothing(monkeypatch, 
     monkeypatch.setattr(runner, "get_supabase_admin", _boom)
     monkeypatch.setattr("sys.argv", [
         "run_dt_grading_eval.py", "--l2", "en", "--out", str(tmp_path / "r.md"),
-        "--framework-v2", "--taxonomy-file", str(V6_SEED), "--fixture-set", "v6",
+        "--taxonomy-file", str(V6_SEED), "--fixture-set", "v6",
     ])
     assert runner.main() == 0
     out = capsys.readouterr().out

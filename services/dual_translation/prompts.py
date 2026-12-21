@@ -16,11 +16,10 @@ more than an XML tag name would.
 Two prompt halves, matching `services.model_arena.llm_runner.call_model_with_usage`'s
 `(prompt, system_prompt)` split:
 
-  build_system_prompt(...)  — the cacheable prefix: rubric band descriptors for this
-      age tier + the subtype/category/source/severity schema + JSON-shape instructions.
-      Byte-stable for a given (tier, l2_code, age_tier, rubric config, subtypes) — the
-      *content* varies only when dt_rubric_version/dt_taxonomy_version bump, never per
-      submission. This is "the biggest lever" (prompt caching) from the cascade doc.
+  build_detector_system_prompt / build_verifier_system_prompt /
+  build_explainer_system_prompt — cacheable prefixes: rubric band descriptors,
+      subtype/category/source/severity schema, JSON-shape instructions.
+      Byte-stable for a given (l2_code, age_tier, rubric config, subtypes).
   build_user_prompt(...)    — the per-submission suffix: just the gold + reproduction
       text. Never cached, always tiny.
 
@@ -59,26 +58,10 @@ SOURCE_ENUM: tuple[str, ...] = ("interlingual", "intralingual")
 # _decode_error's range check widens automatically via len(SEVERITY_ENUM).
 SEVERITY_ENUM: tuple[str, ...] = ("minor", "major", "critical")
 
-# Which rubric dimensions each tier is responsible for scoring (dual-translation.tech.md
-# "Rubric (Feature 1)" — primary grader tier column).
-TIER_DIMENSIONS: dict[str, tuple[str, ...]] = {
-    "tier1": ("accuracy", "range"),
-    "tier2": ("understandability", "fidelity", "naturalness"),
-}
-
-_REQUIRED_JSON_KEYS = ("confidence", "scores", "errors")
 _REQUIRED_ERROR_KEYS = (
     "span_repro", "span_ref", "category", "source", "severity",
     "subtype", "learner_form", "corrected_form", "confidence",
 )
-
-# The band scale every prompt here asks for (_SCORE_INSTRUCTION's "1-4 scale",
-# _example_schema's "<1-4>") and that validate_raw_response holds responses to.
-# MAX_BAND mirrors tier0.MAX_BAND; the two are asserted equal in
-# tests/test_dual_translation_grader_cascade.py rather than imported, so this
-# module stays a dependency-free string builder.
-MIN_BAND = 1
-MAX_BAND = 4
 
 # ---------------------------------------------------------------------------
 # Per-language instructional text (the only thing that's hand-authored per L2)
@@ -108,30 +91,7 @@ _DIMENSION_NAMES: dict[str, dict[str, str]] = {
     },
 }
 
-_INSTRUCTION_HEADER: dict[str, str] = {
-    "en": (
-        "You are a precise grading assistant for a language-learning app. You will be "
-        "given a REFERENCE text and a LEARNER text that attempts to reproduce it. Compare "
-        "them and find only errors relevant to the dimensions below. Output ONLY a single "
-        "JSON object — no prose, no explanation, no text before or after it."
-    ),
-    "zh": (
-        "你是一个语言学习应用程序中的精确评分助手。系统会给你一段【参考译文】和一段【学习者译文】"
-        "（学习者尝试复现参考译文）。请比较两者，只查找与下列维度相关的错误。"
-        "只输出一个JSON对象——不要任何说明、解释，JSON对象前后不要有任何文字。"
-    ),
-    "ja": (
-        "あなたは語学学習アプリの厳密な採点アシスタントです。「参照文」と、それを再現しようとした"
-        "「学習者文」が与えられます。両者を比較し、以下の観点に関係する誤りのみを見つけてください。"
-        "出力は単一のJSONオブジェクトのみとし、説明文やJSON以外の文字を前後に含めないでください。"
-    ),
-}
 
-_SCORE_INSTRUCTION: dict[str, str] = {
-    "en": "Score the learner text on a 1-4 scale for each of these dimensions: {dims}.",
-    "zh": "请按1到4分的等级，针对以下每个维度对学习者译文打分：{dims}。",
-    "ja": "学習者文について、以下の各観点を1〜4の評価で採点してください：{dims}。",
-}
 
 _BAND_DESCRIPTOR_LABEL: dict[str, str] = {
     "en": "Band descriptors for this dimension at this learner's age tier",
@@ -181,32 +141,6 @@ _SOURCE_GLOSS: dict[str, tuple[str, str]] = {
     "ja": ("言語間転移（母語の影響）", "言語内過剰一般化（目標言語内部での過剰一般化）"),
 }
 
-_JSON_SHAPE_INSTRUCTION: dict[str, str] = {
-    "en": (
-        "For every error found, report: span_repro [start,end] (character offsets into "
-        "the LEARNER text), span_ref [start,end] (character offsets into the REFERENCE "
-        "text), category, source, severity, subtype (the index described above), "
-        "learner_form (exact substring the learner wrote), corrected_form (exact "
-        "substring from the reference it should be), confidence (0.0-1.0), and "
-        "is_mistake (true only if this looks like a self-corrected slip rather than a "
-        "knowledge gap; false otherwise). Respond with exactly this JSON shape:\n{schema}"
-    ),
-    "zh": (
-        "对每个找到的错误，请报告：span_repro [开始,结束]（在【学习者文本】中的字符偏移量）、"
-        "span_ref [开始,结束]（在【参考文本】中的字符偏移量）、category、source、severity、"
-        "subtype（上文所述的索引）、learner_form（学习者所写的确切片段）、corrected_form"
-        "（参考文本中应替换为的确切片段）、confidence（0.0到1.0）、is_mistake（仅当这看起来是"
-        "自我纠正的失误而非知识缺口时为true，否则为false）。请严格按以下JSON结构回复：\n{schema}"
-    ),
-    "ja": (
-        "見つかった各誤りについて、span_repro [開始,終了]（「学習者文」内の文字オフセット）、"
-        "span_ref [開始,終了]（「参照文」内の文字オフセット）、category、source、severity、"
-        "subtype（上記のインデックス）、learner_form（学習者が書いた箇所の正確な文字列）、"
-        "corrected_form（参照文中で置き換えるべき正確な文字列）、confidence（0.0〜1.0）、"
-        "is_mistake（知識不足ではなく自己訂正可能な一時的なミスに見える場合のみtrue、それ以外は"
-        "false）を報告してください。必ず以下のJSON形式で回答してください：\n{schema}"
-    ),
-}
 
 _USER_PROMPT_LABELS: dict[str, tuple[str, str]] = {
     "en": ("REFERENCE", "LEARNER"),
@@ -222,36 +156,13 @@ _REGION_LABEL: dict[str, str] = {
 }
 
 # ---------------------------------------------------------------------------
-# TASK-624 Phase-1 system-prompt blocks (false-positive-reduction levers).
-# New module dicts, same pattern as _INSTRUCTION_HEADER: byte-stable, versioned
-# in code (the *content* the model reads that varies per rubric/taxonomy lives
-# in dt_rubric_version.config — acceptable_variation + exemplars). ZH/JA strings
+# TASK-624 system-prompt blocks (false-positive-reduction levers), shared by
+# the Detector/Verifier builders below. Byte-stable, versioned in code (the
+# *content* the model reads that varies per rubric/taxonomy lives in
+# dt_rubric_version.config — acceptable_variation + exemplars). ZH/JA strings
 # are AI-authored first drafts flagged for native review (same caveat as the
-# module docstring). Authored to the wiki tech spec §7a; the accounted-for rule
-# is the 2-way Phase-1 variant (no highlights — highlights ship in TASK-628).
+# module docstring).
 # ---------------------------------------------------------------------------
-
-# Accounted-for rule: every candidate region is either an error or acceptable
-# variation. (Detector §7a, minus the highlights branch not present this phase.)
-_ACCOUNTED_FOR: dict[str, str] = {
-    "en": (
-        "Every candidate region must be accounted for in exactly one way: (a) reported as an "
-        "error, or (b) recognized as acceptable variation and left unreported. Candidate regions "
-        "are hints from a character diff, not boundaries — merge adjacent regions that form one "
-        "error, and still scan the rest of the text for errors the diff cannot expose."
-    ),
-    "zh": (
-        "每个候选区域必须以且仅以下列一种方式处理：(a) 报告为错误；(b) 判定为可接受的变体并不予报告。"
-        "候选区域只是字符级对比给出的提示，不是边界——相邻区域若构成同一个错误应合并处理，"
-        "同时仍需检查全文，找出对比无法暴露的错误。"
-    ),
-    "ja": (
-        "各候補領域は、必ず次のいずれか一つとして処理してください：(a) 誤りとして報告する、"
-        "(b) 許容される言い換えと判断して報告しない。候補領域は文字単位の差分による手がかりにすぎず、"
-        "境界ではありません——隣接する領域が一つの誤りを構成する場合は統合し、"
-        "差分では検出できない誤りがないか全文も確認してください。"
-    ),
-}
 
 # Acceptable-variation label; the per-L2 bullets come from rubric config
 # (acceptable_variation[l2]) so they version with the rubric — the main FP lever.
@@ -337,97 +248,6 @@ _EXEMPLAR_LABEL: dict[str, str] = {
 }
 
 
-def build_system_prompt(
-    tier: str,
-    l2_code: str,
-    rubric_cfg: dict,
-    age_tier: int,
-    subtypes: list[str],
-    *,
-    subtype_labels: list[str] = None,
-    extra_dims: tuple[str, ...] = (),
-) -> str:
-    """Build the cacheable, L2-only instructional prefix for one cascade tier.
-
-    Args:
-        tier: 'tier1' or 'tier2' — selects TIER_DIMENSIONS' base dimension set.
-        l2_code: ISO 639-1 of the language being graded ('zh'/'en'/'ja') — also
-            the language this entire prompt is written in.
-        rubric_cfg: the active dt_rubric_version.config (see
-            wiki/algorithms/translation-grading-cascade.tech.md for the documented
-            shape). Missing band-descriptor entries degrade gracefully (omitted,
-            not a crash) — dt_rubric_version content (TASK-604) may not exist yet.
-        age_tier: 1-6, selects which band descriptors to quote.
-        subtypes: the resolved per-pair (or L2-baseline) subtype name list — the
-            canonical English identifier slugs (dt_error_instance.subtype values).
-            The model is told to report the 0-based index into this list; this
-            exact list (by position) is what the caller decodes the index back
-            against, regardless of what label text was shown for each entry.
-        subtype_labels: what to actually show the model for each subtype, in
-            l2_code (e.g. a dt_taxonomy_version `subtype_glosses` lookup) — must
-            be the same length/order as `subtypes`. Defaults to `subtypes`
-            itself (the bare English slug) when not given, which is a stopgap
-            for ZH/JA prompts pre-TASK-616/604 content: it works, but the model
-            is then reading a raw English identifier inside an otherwise L2-only
-            prompt. grader_cascade.py resolves real glosses once they exist.
-        extra_dims: additional dimensions to also grade in this call (the Tier 2
-            escalation path also re-checks accuracy/range on low Tier 1
-            confidence or a large Tier 0 diff — see grader_cascade.py).
-    """
-    if l2_code not in _INSTRUCTION_HEADER:
-        raise ValueError(f"No instructional template authored for l2_code={l2_code!r}")
-    if tier not in TIER_DIMENSIONS:
-        raise ValueError(f"Unknown tier {tier!r}; expected one of {list(TIER_DIMENSIONS)}")
-
-    dims = asked_dimensions(tier, extra_dims)
-    names = _DIMENSION_NAMES[l2_code]
-    dims_text = "; ".join(names.get(d, d) for d in dims)
-
-    parts = [
-        _INSTRUCTION_HEADER[l2_code],
-        _SCORE_INSTRUCTION[l2_code].format(dims=dims_text),
-        # TASK-624: accounted-for rule (references the user-prompt candidate regions).
-        _ACCOUNTED_FOR[l2_code],
-    ]
-
-    # TASK-624: acceptable-variation block — the main FP lever. Bullets are
-    # rubric-versioned (config), so the block is omitted (not crashed) until a
-    # rubric carrying acceptable_variation for this L2 is active.
-    variation_block = _acceptable_variation_text(rubric_cfg, l2_code)
-    if variation_block:
-        parts.append(variation_block)
-
-    descriptor_block = _band_descriptors_text(rubric_cfg, dims, age_tier, l2_code)
-    if descriptor_block:
-        parts.append(f"{_BAND_DESCRIPTOR_LABEL[l2_code]}:\n{descriptor_block}")
-
-    enum_lines = _ENUM_LABELS[l2_code]
-    cat_gloss = _CATEGORY_GLOSS[l2_code]
-    src_gloss = _SOURCE_GLOSS[l2_code]
-    parts.append(enum_lines["category"].format(c0=cat_gloss[0], c1=cat_gloss[1], c2=cat_gloss[2]))
-    parts.append(enum_lines["source"].format(s0=src_gloss[0], s1=src_gloss[1]))
-    # TASK-624: reader-impact severity tests replace the terse severity gloss.
-    parts.append(_SEVERITY_TESTS[l2_code])
-
-    labels = subtype_labels if subtype_labels is not None else subtypes
-    subtype_lines = "\n".join(f"{i}: {label}" for i, label in enumerate(labels))
-    parts.append(f"{_SUBTYPE_LIST_LABEL[l2_code]}\n{subtype_lines}")
-
-    # TASK-624: span discipline + operationalized is_mistake.
-    parts.append(_SPAN_DISCIPLINE[l2_code])
-    parts.append(_IS_MISTAKE[l2_code])
-
-    schema = _example_schema(dims)
-    parts.append(_JSON_SHAPE_INSTRUCTION[l2_code].format(schema=schema))
-
-    # TASK-624: one worked exemplar per (L2, tier), from rubric config. Placed
-    # after the schema; scores are projected to this call's dims. Omitted (not
-    # crashed) until a rubric carrying exemplars for this L2 is active.
-    exemplar_block = _exemplar_text(rubric_cfg, l2_code, dims, subtypes)
-    if exemplar_block:
-        parts.append(exemplar_block)
-
-    return "\n\n".join(parts)
 
 
 def build_user_prompt(
@@ -453,58 +273,10 @@ def build_user_prompt(
     return "\n".join(lines)
 
 
-def asked_dimensions(tier: str, extra_dims: tuple[str, ...] = ()) -> tuple[str, ...]:
-    """The rubric dimensions this tier's prompt asks the model to score.
-
-    Single source of truth for both halves of the contract: build_system_prompt
-    renders the score instruction from this, and validate_raw_response holds the
-    response to it. Sharing one definition is what keeps validation from drifting
-    away from what was actually asked (TASK-635).
-    """
-    if tier not in TIER_DIMENSIONS:
-        raise ValueError(f"Unknown tier {tier!r}; expected one of {list(TIER_DIMENSIONS)}")
-    base = TIER_DIMENSIONS[tier]
-    return tuple(base) + tuple(d for d in extra_dims if d not in base)
 
 
-def validate_raw_response(payload: dict, required_dims: tuple[str, ...] = ()) -> bool:
-    """Structural check on a parsed (already-json.loads'd) tier response.
-
-    Checks the outer JSON shape, and — given `required_dims` (normally
-    `asked_dimensions(tier, extra_dims)`) — that every dimension the tier was
-    asked to score came back with a usable band. An incomplete `scores` object
-    is a failed response, not a partial one: grader_cascade defaults any missing
-    dimension to MAX_BAND, so accepting `scores: {}` alongside a high
-    self-reported confidence silently awarded a perfect grade *and* suppressed
-    the Tier-2 re-check, with fell_open=False and nothing in the trace. Failing
-    here routes it down the same fall-open path as malformed JSON, which both
-    records the reason and (via the 0.0 confidence default) forces the re-check
-    — the scores-shaped half of the leniency hole TASK-623 closed for confidence
-    (TASK-635).
-
-    Still deliberately shallow about errors[]: per-error field validation (span
-    bounds, enum range, non-empty learner_form/corrected_form) happens in
-    grader_cascade._decode_error, where a single bad error can be dropped without
-    discarding the whole response.
-    """
-    if not isinstance(payload, dict):
-        return False
-    if not all(k in payload for k in _REQUIRED_JSON_KEYS):
-        return False
-    if not isinstance(payload["scores"], dict) or not isinstance(payload["errors"], list):
-        return False
-    return not missing_score_dims(payload, required_dims)
 
 
-def missing_score_dims(payload: dict, required_dims: tuple[str, ...]) -> list[str]:
-    """Which of `required_dims` the response failed to score usably — missing
-    entirely, non-numeric, or out of band range. Named separately from
-    validate_raw_response so the caller can put the offending dimensions in the
-    grader_trace reason rather than reporting a generic shape failure."""
-    scores = payload.get("scores") if isinstance(payload, dict) else None
-    if not isinstance(scores, dict):
-        return list(required_dims)
-    return [dim for dim in required_dims if not _is_valid_band(scores.get(dim))]
 
 
 def error_has_required_keys(raw_error: dict) -> bool:
@@ -515,25 +287,6 @@ def error_has_required_keys(raw_error: dict) -> bool:
 # Internals
 # ---------------------------------------------------------------------------
 
-def _is_valid_band(value) -> bool:
-    """True iff `value` is a band the model could legitimately have scored: a
-    number within [MIN_BAND, MAX_BAND].
-
-    Non-integers (a 3.5 the prompt never asked for) are accepted and left to
-    grader_cascade._clip_band to round, deliberately. Rejecting a dimension
-    here makes it fall open to MAX_BAND, so being strict about a value that
-    rounds to a real band would be *more* lenient than accepting it — the exact
-    inversion this task exists to close. Only genuinely unusable values
-    (missing, non-numeric, or outside the scale, all of which _clip_band would
-    otherwise silently turn into a perfect band) fail.
-    """
-    if isinstance(value, bool):  # JSON true/false is not a band; float(True) == 1.0
-        return False
-    try:
-        band = float(value)
-    except (TypeError, ValueError):
-        return False
-    return MIN_BAND <= band <= MAX_BAND
 
 
 def _band_descriptors_text(rubric_cfg: dict, dims: tuple[str, ...], age_tier: int, l2_code: str) -> str:
@@ -589,85 +342,8 @@ def _slug_index(enum_values, slug) -> int | None:
         return None
 
 
-def _exemplar_text(rubric_cfg: dict, l2_code: str, dims: tuple[str, ...], subtypes: list[str]) -> str:
-    """Render one worked exemplar from rubric config
-    (config['exemplars'][l2_code]).
-
-    The stored exemplar carries its error's subtype and severity as stable slugs
-    (``subtype_slug`` / ``severity_slug``, not indices); this resolves them
-    against the live ``subtypes`` list and ``SEVERITY_ENUM`` so the shown indices
-    always match the lists the model is reading above — byte-stable for a given
-    (l2, dims, taxonomy version). ``scores`` are projected to this call's
-    ``dims``.
-
-    Returns '' — the prompt simply omits the worked-example block — when the
-    active rubric carries no exemplar for this L2 (TASK-624), *or* when either
-    slug fails to resolve (TASK-637). A missing worked example is strictly better
-    than a silently wrong one: the former costs the model a hint, the latter
-    actively teaches it the wrong label. The skip is logged because an
-    unresolvable slug means the rubric and taxonomy rows have drifted, which is a
-    seeding bug, not a runtime condition."""
-    exemplars = (rubric_cfg or {}).get("exemplars", {})
-    exemplar = exemplars.get(l2_code) if isinstance(exemplars, dict) else None
-    if not exemplar:
-        return ""
-
-    error = dict(exemplar.get("error", {}))
-    subtype_slug = error.pop("subtype_slug", None)
-    severity_slug = error.pop("severity_slug", None)
-    subtype_index = _slug_index(subtypes, subtype_slug)
-    severity_index = _slug_index(SEVERITY_ENUM, severity_slug)
-    if subtype_index is None or severity_index is None:
-        logger.warning(
-            "dual_translation.prompts: dropping the %s exemplar from the prompt — "
-            "subtype_slug=%r resolved to %r against the active taxonomy, severity_slug=%r "
-            "resolved to %r against SEVERITY_ENUM. The rubric and taxonomy rows have "
-            "drifted (ADR-020); re-apply migrations/dt_rubric_v4_seed.sql or check which "
-            "dt_taxonomy_version row is active. Prompt is degraded, not wrong.",
-            l2_code, subtype_slug, subtype_index, severity_slug, severity_index,
-        )
-        return ""
-    error["subtype"] = subtype_index
-    error["severity"] = severity_index
-
-    exemplar_scores = exemplar.get("scores", {}) or {}
-    scores = {d: exemplar_scores[d] for d in dims if d in exemplar_scores}
-    obj = {
-        "confidence": exemplar.get("confidence", error.get("confidence", 0.9)),
-        "scores": scores,
-        "errors": [error],
-    }
-
-    ref_label, learner_label = _USER_PROMPT_LABELS.get(l2_code, _USER_PROMPT_LABELS["en"])
-    body = (
-        f"{ref_label}: {exemplar.get('reference', '')}\n"
-        f"{learner_label}: {exemplar.get('learner', '')}\n"
-        f"→ {json.dumps(obj, ensure_ascii=False)}"
-    )
-    return f"{_EXEMPLAR_LABEL[l2_code]}\n{body}"
 
 
-def _example_schema(dims: tuple[str, ...]) -> str:
-    scores_example = {d: "<1-4>" for d in dims}
-    schema = {
-        "confidence": "<0.0-1.0>",
-        "scores": scores_example,
-        "errors": [
-            {
-                "span_repro": [0, 0],
-                "span_ref": [0, 0],
-                "category": 0,
-                "source": 0,
-                "severity": 0,
-                "subtype": 0,
-                "learner_form": "...",
-                "corrected_form": "...",
-                "confidence": "<0.0-1.0>",
-                "is_mistake": False,
-            }
-        ],
-    }
-    return json.dumps(schema, ensure_ascii=False)
 
 
 # ===========================================================================
@@ -683,7 +359,7 @@ def _example_schema(dims: tuple[str, ...]) -> str:
 # neither model call emits a `scores` object. These builders reuse the same
 # cacheable-prefix architecture and every shared block above (acceptable
 # variation, severity tests, enum/subtype lines, span discipline). ZH/JA strings
-# are AI-authored first drafts flagged for native review, same as the v1 blocks.
+# are AI-authored first drafts flagged for native review, same caveat as above.
 # ===========================================================================
 
 # Highlight reason enum (§6a/§7a highlights) and verdict enum (§6b/§7c). Fixed
@@ -741,7 +417,7 @@ _DETECTOR_HEADER: dict[str, str] = {
 }
 
 # 3-way accounted-for rule (error | highlight | acceptable variation) — the
-# full §7a version, extending the v1 2-way _ACCOUNTED_FOR with the highlight branch.
+# full §7a version, with the highlight branch.
 _ACCOUNTED_FOR_V2: dict[str, str] = {
     "en": (
         "Every candidate region must be accounted for in exactly one way: (a) reported as an "
@@ -1152,7 +828,7 @@ def build_detector_system_prompt(
     band descriptors — the Detector only detects; scores are derived in Python.
 
     Byte-stable for a given (l2_code, rubric config, subtypes) — the prompt-cache
-    lever is preserved. Reuses every shared block from the v1 builder above.
+    lever is preserved. Reuses the shared blocks above.
     """
     if l2_code not in _DETECTOR_HEADER:
         raise ValueError(f"No Detector template authored for l2_code={l2_code!r}")
@@ -1344,7 +1020,7 @@ def _resolve_exemplar_error(error: dict, subtypes: list[str]) -> dict | None:
     """Resolve a stored exemplar error's `subtype_slug`/`severity_slug` to live
     indices, returning the index-form error or None on drift (caller logs + skips).
 
-    Shares the slug-resolution contract of the v1 `_exemplar_text` (a missing worked
+    Slug-resolution contract: a missing worked
     example beats a silently mislabelled one, TASK-637/ADR-020) but returns the
     resolved error so the Detector exemplar can reshape it (drop scores, add
     highlights) rather than duplicating the resolution."""

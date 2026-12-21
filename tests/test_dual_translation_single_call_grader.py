@@ -606,7 +606,7 @@ class TestFallbacks:
             FALLBACK: 'not json at all',
         })
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en')
 
         assert [c['slug'] for c in model.calls] == [PRIMARY, FALLBACK]  # the fallback is tried once
         assert len(v2_calls) == 1
@@ -634,7 +634,7 @@ class TestFallbacks:
         })
         _use_model(monkeypatch, {PRIMARY: RuntimeError('down'), FALLBACK: RuntimeError('down')})
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en')
 
         assert contract['overall_band'] is None and contract['scores'] == {}
         assert contract['grader_trace']['single_call']['used'] is False
@@ -644,7 +644,7 @@ class TestFallbacks:
         monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', '')
         model = _use_model(monkeypatch, {PRIMARY: 'garbage'})
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en')
 
         assert [c['slug'] for c in model.calls] == [PRIMARY]
         assert contract['grader_trace']['single_call']['path'] == 'fallback_flow:v2'
@@ -655,7 +655,7 @@ class TestFallbacks:
         v2_calls = _sentinel_v2(monkeypatch)
         model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en')
 
         assert model.calls == [] and len(v2_calls) == 1
         sc = contract['grader_trace']['single_call']
@@ -670,7 +670,7 @@ class TestFallbacks:
             raise KeyError('boom')
         monkeypatch.setattr(scg, '_decode', _explode)
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en')
 
         assert contract['overall_band'] == 2
         assert 'KeyError' in contract['grader_trace']['single_call']['reason']
@@ -968,7 +968,7 @@ class TestTypeListExhaustive:
         v2_calls = _sentinel_v2(monkeypatch)
         model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en')
 
         assert model.calls == [] and len(v2_calls) == 1
         reason = contract['grader_trace']['single_call']['reason']
@@ -1011,7 +1011,7 @@ class TestUnknownType:
         ]}, FALLBACK: {'errors': [_entry(2, 'was', 'verb_form_tense', 'major', ref='is')]}})
 
         with caplog.at_level('WARNING', logger='services.dual_translation.single_call_grader'):
-            contract = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)
+            contract = _grade(EN_GOLD, EN_TENSE, 'en')
 
         assert v2_calls == []
         sc = contract['grader_trace']['single_call']
@@ -1073,7 +1073,7 @@ class TestDispatch:
         v2_calls = _sentinel_v2(monkeypatch)
         model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', single_call=None, framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en', single_call=None)
 
         assert Config.DT_SINGLE_CALL_GRADER is False
         assert model.calls == [] and logged == []
@@ -1095,7 +1095,7 @@ class TestDispatch:
         monkeypatch.setattr(Config, 'DT_SINGLE_CALL_GRADER', True)
         model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
 
-        _grade(EN_GOLD, EN_TENSE, 'en', single_call=False, framework_v2=True)
+        _grade(EN_GOLD, EN_TENSE, 'en', single_call=False)
 
         assert model.calls == [] and len(v2_calls) == 1
 
@@ -1211,7 +1211,7 @@ class TestTraceAndAssets:
         monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', '')
         _use_model(monkeypatch, {PRIMARY: 'z' * 20000})
 
-        (asset,) = _grade(EN_GOLD, EN_TENSE, 'en', framework_v2=True)['grading_assets']
+        (asset,) = _grade(EN_GOLD, EN_TENSE, 'en')['grading_assets']
 
         assert len(asset['raw_response']) == scg.RAW_RESPONSE_CAP
         assert asset['raw_truncated'] is True
@@ -1677,7 +1677,7 @@ class TestBudgetCap:
             FALLBACK: {'errors': []},  # would succeed — must not be called
         })
 
-        contract = _grade(EN_GOLD, EN_TENSE, 'en', max_tier='tier1', framework_v2=True)
+        contract = _grade(EN_GOLD, EN_TENSE, 'en', max_tier='tier1')
 
         assert [c['slug'] for c in model.calls] == [PRIMARY]
         assert len(v2_calls) == 1

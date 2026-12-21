@@ -1,6 +1,6 @@
 """Model router for the dual-translation grading cascade (TASK-600).
 
-Maps named grading tiers (tier1/tier2/tier3) to OpenRouter slugs. The
+Maps named grading tiers (tier1 Detector / tier2 Verifier) to OpenRouter slugs. The
 mapping is never a code constant — it is read from `prompt_templates`,
 keyed by `task_name` (the tier) + `language_id` (the L2 being graded), via
 the same `get_template_config` helper exercise-gen and the ladder judges
@@ -35,7 +35,7 @@ PIPELINE = 'dual_translation'
 # at all — services.dual_translation.tier0, TASK-605) sits below 'tier1' and
 # is never reached through this router; it's where the cascade lands when
 # even the cheapest paid tier has nothing usable.
-TIER_ORDER: list[str] = ['tier1', 'tier2', 'tier3']
+TIER_ORDER: list[str] = ['tier1', 'tier2']
 
 # prompt_templates.task_name per tier. The row is additionally keyed by
 # language_id (1=ZH, 2=EN, 3=JA), which is how EN ends up on a Gemini-flash
@@ -43,7 +43,6 @@ TIER_ORDER: list[str] = ['tier1', 'tier2', 'tier3']
 TASK_NAME_BY_TIER: dict[str, str] = {
     'tier1': 'dual_translation_tier1',
     'tier2': 'dual_translation_tier2',
-    'tier3': 'dual_translation_tier3',
 }
 
 _cfg_cache: dict[tuple[str, int], dict] = {}  # (tier, language_id) -> prompt_templates row

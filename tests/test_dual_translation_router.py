@@ -167,17 +167,15 @@ def test_resolve_tier_falls_open_to_previous_tier_on_simulated_404(monkeypatch):
     assert trace_entry['fell_open'] is True
 
 
-def test_resolve_tier_falls_open_through_tier3_to_tier1(monkeypatch):
-    """A multi-step fall-open: tier3's slug is delisted AND tier2's row is
-    missing entirely; only tier1 is usable."""
+def test_resolve_tier_falls_open_from_tier2_to_tier1_when_row_missing(monkeypatch):
+    """Fall-open: tier2's row is missing entirely; only tier1 is usable."""
     monkeypatch.setattr(router, 'get_template_config', _cfg_for({
-        ('dual_translation_tier3', 2): {'model': 'google/gemini-dead-slug', 'provider': 'openrouter', 'template': 'x', 'version': 1},
         ('dual_translation_tier1', 2): {'model': 'google/gemini-2.5-flash-lite', 'provider': 'openrouter', 'template': 'x', 'version': 1},
         # tier2 has no row at all for language_id=2 in this fixture.
     }))
     monkeypatch.setattr(router, 'fetch_model_list', _listed('google/gemini-2.5-flash-lite'))
 
-    route = router.resolve_tier(db=None, tier='tier3', language_id=2)
+    route = router.resolve_tier(db=None, tier='tier2', language_id=2)
 
     assert route.used_tier == 'tier1'
     assert route.slug == 'google/gemini-2.5-flash-lite'

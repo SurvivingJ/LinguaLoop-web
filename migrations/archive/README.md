@@ -281,3 +281,43 @@ migrations-only package). It also holds the only `ALTER TYPE exercise_source_typ
 |---|---|---|---|
 | `surface_pool_cap_build_daily_session.sql` | `build_daily_session(uuid,smallint,date)` (the only object it defined) | `flashcard_block_size_10_build_daily_session.sql` (applied 2026-12-01) | `c_cards_per_block constant int := 10;` present in `prosrc`; `md5(replace(prosrc, E'\r\n', E'\n'))` = `add7bdbee714be91f5d699e92ee00ce3`, the new file's body. Its rollback file stays in `migrations/` beside the new one's. |
 | `phase13_refresh_practice_time_estimates.sql` | `refresh_practice_time_estimates()` (the only object it defined) | `measured_time_estimates.sql` (applied 2026-12-01) | `is_time_estimate_excluded` present in `prosrc`; `md5(replace(prosrc, E'\r\n', E'\n'))` = `26a92cc474d7550d0f67e41911c522ad`, the new file's body (the file archived here is the previous body, LF md5 `13b587c8b54c6352bb52872ca65d39ba`). Also removed from `HISTORICAL_DEFINER_FILES` in `tests/test_migration_security_lint.py`, which fails on a stale entry. |
+
+## 2026-12-21 — pre-v6 DT taxonomy/rubric seed files (flag-removal Phase 2, file-only)
+
+Each file seeds exactly one version row (`dt_taxonomy_version` /
+`dt_rubric_version`) and defines no function, table, or column, so rule #4
+(multi-object files) does not apply. The v6 rows are the canonical seeds and
+stay in `migrations/` (`dt_taxonomy_v6_seed.sql` +
+`dt_taxonomy_v6_activate.sql`, applied live 2026-11-14 per that file's header;
+`dt_rubric_v6_seed.sql`, applied live 2026-08-10 per `wiki/log.md`). Re-running
+any file below would re-activate a superseded version (the v2–v5 taxonomy and
+v2/v4/v5 rubric seeds deactivate every other row), which is why they move out
+of the canonical directory. **Not probed against live in this session** — the
+marker to check is `SELECT version FROM public.dt_taxonomy_version WHERE
+is_active;` and the same for `dt_rubric_version`, both expecting `6`.
+
+Tests that parse these seeds as historical fixtures (cross-version equality,
+v5-vs-v6 subtype/meta comparisons, gold-seed scoring pins) and
+`scripts/build_dt_taxonomy_v6.py` (which copies v5 `subtype_meta` for
+historical aliases) were repointed at `migrations/archive/…` in the same
+change; no test was deleted. The `dt_rubric_v*_seed.sql` glob in
+`tests/test_dual_translation_gold_seed_helper.py` now sees only the canonical
+v6 seed, which carries the pinned scoring keys, so that pin still bites.
+
+| Archived file | Object | New canonical file | Marker checked |
+|---|---|---|---|
+| `dt_taxonomy_v1_seed.sql` | `dt_taxonomy_version` version 1 row | `dt_taxonomy_v6_seed.sql` + `dt_taxonomy_v6_activate.sql` | v6 activation applied live 2026-11-14 (activate file header); live active-version probe not run this session, expect 6 |
+| `dt_taxonomy_en_seed.sql` | `dt_taxonomy_version` version 2 row | `dt_taxonomy_v6_seed.sql` + `dt_taxonomy_v6_activate.sql` | as above |
+| `dt_taxonomy_ja_seed.sql` | `dt_taxonomy_version` version 3 row | `dt_taxonomy_v6_seed.sql` + `dt_taxonomy_v6_activate.sql` | as above |
+| `dt_taxonomy_zh_seed.sql` | `dt_taxonomy_version` version 4 row | `dt_taxonomy_v6_seed.sql` + `dt_taxonomy_v6_activate.sql` | as above |
+| `dt_taxonomy_v5_seed.sql` | `dt_taxonomy_version` version 5 row | `dt_taxonomy_v6_seed.sql` + `dt_taxonomy_v6_activate.sql` | as above; v5 row stays in the table inactive (activate file header) |
+| `dt_rubric_v1_seed.sql` | `dt_rubric_version` version 1 row | `dt_rubric_v6_seed.sql` | v6 applied live 2026-08-10 (`wiki/log.md`); live active-version probe not run this session, expect 6 |
+| `dt_rubric_v2_seed.sql` | `dt_rubric_version` version 2 row | `dt_rubric_v6_seed.sql` | as above |
+| `dt_rubric_v4_seed.sql` | `dt_rubric_version` version 4 row | `dt_rubric_v6_seed.sql` | as above |
+| `dt_rubric_v5_seed.sql` | `dt_rubric_version` version 5 row | `dt_rubric_v6_seed.sql` | as above |
+
+**Not archived, deliberately:** `dt_taxonomy_v6_seed.sql`,
+`dt_taxonomy_v6_activate.sql`, `dt_taxonomy_v6_columns.sql`,
+`dt_taxonomy_v6_rollback.sql` and `dt_rubric_v6_seed.sql` (the canonical v6
+record and its rollback), and `dt_rewrite_history_v6.sql` (not a seed file;
+outside this change).

@@ -26,7 +26,7 @@ def _literal(path: pathlib.Path, tag: str) -> dict:
 
 
 RUBRIC = _literal(MIG / "dt_rubric_v6_seed.sql", "rubric")
-TAX_V5 = _literal(MIG / "dt_taxonomy_v5_seed.sql", "taxonomy")
+TAX_V5 = _literal(MIG / "archive" / "dt_taxonomy_v5_seed.sql", "taxonomy")
 TAX_V6 = _literal(MIG / "dt_taxonomy_v6_seed.sql", "taxonomy")
 
 
@@ -188,8 +188,6 @@ def test_v5_prompts_byte_identical(l2):
             == prompts.build_detector_system_prompt(l2, RUBRIC, subtypes))
     assert (prompts.build_verifier_system_prompt(l2, aliased, 3, subtypes)
             == prompts.build_verifier_system_prompt(l2, RUBRIC, 3, subtypes))
-    assert (prompts.build_system_prompt("tier1", l2, aliased, 3, subtypes)
-            == prompts.build_system_prompt("tier1", l2, RUBRIC, 3, subtypes))
 
 
 @pytest.mark.parametrize("l2, v5_slug, v6_slug", [
@@ -209,7 +207,6 @@ def test_v6_maps_en_and_zh_exemplars(l2, v5_slug, v6_slug):
     block = prompts._detector_exemplar_text(aliased, l2, subtypes)
     assert block, "exemplar should render under v6 once aliased"
     assert f'"subtype": {subtypes.index(v6_slug)}' in block
-    assert prompts._exemplar_text(aliased, l2, prompts.TIER_DIMENSIONS["tier1"], subtypes)
 
 
 def test_v6_ja_split_exemplar_is_still_dropped(caplog):
@@ -274,7 +271,7 @@ def test_grade_submission_passes_aliased_rubric_under_pin(monkeypatch):
     out = grader_cascade.grade_submission(
         _db(), passage_id=-841, gold_l2="She has lived in Osaka since 2019.",
         reproduction="She lives in Osaka since 2019.", l2_language_id=2,
-        l1_language_id=1, age_tier=3, framework_v2=True,
+        l1_language_id=1, age_tier=3,
     )
     tier0.clear_cache()
     assert out == {"captured": True}

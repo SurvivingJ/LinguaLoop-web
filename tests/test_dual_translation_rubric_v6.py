@@ -30,7 +30,7 @@ from services.dual_translation.tier0 import RUBRIC_DIMENSIONS, MAX_BAND
 
 MIGRATIONS = pathlib.Path(__file__).resolve().parents[1] / "migrations"
 V6_PATH = MIGRATIONS / "dt_rubric_v6_seed.sql"
-V5_PATH = MIGRATIONS / "dt_rubric_v5_seed.sql"
+V5_PATH = MIGRATIONS / "archive" / "dt_rubric_v5_seed.sql"
 
 L2_CODES = ("zh", "en", "ja")
 TIERS = (1, 2, 3, 4, 5, 6)

@@ -6,7 +6,7 @@ treatable / cloze_suitable — the machinery TASK-627 derived scoring reads), an
 authors per-L2 glosses + per-L1 Rule templates so no live prompt falls back to a
 bare English slug.
 
-These tests extract the taxonomy straight out of migrations/dt_taxonomy_v5_seed.sql
+These tests extract the taxonomy straight out of migrations/archive/dt_taxonomy_v5_seed.sql
 (the file is the source of truth for the seed) and prove:
   * shape: exactly the four top-level keys, incl. the NEW subtype_meta
   * per-L2 subtype lists match §5 exactly (sizes + membership + order = decode index)
@@ -33,7 +33,7 @@ import pytest
 from services.dual_translation import grader_cascade
 
 MIGRATIONS = pathlib.Path(__file__).resolve().parents[1] / "migrations"
-V5_PATH = MIGRATIONS / "dt_taxonomy_v5_seed.sql"
+V5_PATH = MIGRATIONS / "archive" / "dt_taxonomy_v5_seed.sql"
 
 L1S = ("en", "ja", "zh")
 DIMENSIONS = {"accuracy", "fidelity", "naturalness"}

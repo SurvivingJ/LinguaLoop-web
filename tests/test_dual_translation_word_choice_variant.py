@@ -313,7 +313,7 @@ def _seed_taxonomy(name: str) -> dict:
     return json.loads(m.group(1))
 
 
-V5_TAX = _seed_taxonomy("dt_taxonomy_v5_seed.sql")
+V5_TAX = _seed_taxonomy("archive/dt_taxonomy_v5_seed.sql")
 V6_TAX = _seed_taxonomy("dt_taxonomy_v6_seed.sql")
 _RUBRIC = {"acceptable_variation": {}}
 # String review 2026-10-07: en/zh now mark the field required under v6. ja review

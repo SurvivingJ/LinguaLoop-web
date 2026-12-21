@@ -64,7 +64,7 @@ def scoring_params(rubric_cfg: dict) -> dict:
     if missing:
         raise RuntimeError(
             f"active rubric config carries no {missing} — it predates the TASK-627 "
-            "rubric v5 seed (dt_rubric_v5_seed.sql). Seed + activate v5 before "
+            "rubric v5 seed (migrations/archive/dt_rubric_v5_seed.sql). Seed + activate v5 before "
             "deriving bands."
         )
     return _validated({k: rubric_cfg[k] for k in SCORING_KEYS})
