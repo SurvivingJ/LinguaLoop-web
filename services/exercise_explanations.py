@@ -62,6 +62,7 @@ process's memory (``_MEMORY_MAX`` entries).
 
 from __future__ import annotations
 
+import os
 import logging
 import threading
 import time
@@ -152,6 +153,16 @@ def _pool() -> ThreadPoolExecutor:
         if _executor is None:
             _executor = ThreadPoolExecutor(max_workers=_WORKERS, thread_name_prefix='explain')
         return _executor
+
+
+def _forget_pools_after_fork() -> None:
+    global _executor, _read_executor
+    _executor = None
+    _read_executor = None
+
+# gunicorn --preload: a worker forked from a master that used this pool would
+# inherit its bookkeeping but not its threads. Each child builds its own.
+os.register_at_fork(after_in_child=_forget_pools_after_fork)
 
 
 def _read_pool() -> ThreadPoolExecutor:
@@ -712,9 +723,12 @@ def stored_correction(db, sense_id: Optional[int], content: dict) -> Optional[st
         return None
     wrong = {str(s.get('text')).strip() for s in sents if s.get('is_correct') is False}
     try:
-        rows = (db.table('word_assets').select('content').eq('sense_id', int(sense_id))
-                .in_('asset_type', ['prompt3_transforms_A', 'prompt3_transforms_B'])
-                .execute().data or [])
+        from services import word_asset_content
+        rows = word_asset_content.hydrate(
+            db.table('word_assets').select(word_asset_content.columns('sense_id, asset_type, content'))
+            .eq('sense_id', int(sense_id))
+            .in_('asset_type', ['prompt3_transforms_A', 'prompt3_transforms_B'])
+            .execute().data or [])
     except Exception as exc:
         logger.warning('explanation: corrected-sentence lookup failed for sense %s: %s',
                        sense_id, exc)

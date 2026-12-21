@@ -1,29 +1,23 @@
 # routes/dual_translation.py
-"""Dual Translation routes (TASK-607, +TASK-614) — serve + grade L1->L2
-reproductions, plus the spaced-remediation card queue.
+"""Dual Translation routes (TASK-607) — serve + grade L1->L2 reproductions.
 
 Endpoints:
   GET  /api/dual-translation/next               — serve the next passage
-                                                    (interleaved with due
-                                                    error cards, TASK-614)
   POST /api/dual-translation/<id>/submit        — grade a reproduction
   GET  /api/dual-translation/profile            — error-profile dashboard
-  POST /api/dual-translation/cards/<id>/review  — grade a card review
 
 This module owns the dt_submission/dt_grade/dt_error_instance persistence;
 the actual grading is delegated wholesale to
 ``services.dual_translation.grader_cascade.grade_submission`` (TASK-606),
 which is a pure function of (gold, reproduction, config) and never touches
-the DB itself. Card generation (``dt_card`` rows from promoted
-``dt_error_profile_entry`` clusters) is delegated to
-``services.dual_translation.cards.generate_cards_for_queued_entries``
-(TASK-614); FSRS scheduling reuses ``services.vocabulary.fsrs`` as-is —
-error cards are NOT sense-linked, so they get their own ``dt_card`` table
-rather than living in ``user_flashcards``.
+the DB itself. Mistakes are practised through guided self-repair
+(``services.dual_translation.repair``). The older spaced "error card" queue
+(``dt_card``) was retired 2026-12-18 (ADR-062, part 1); its tables are kept,
+unused.
 
 dt_* tables have no RLS yet (TASK-602 notes: "ownership enforcement ... is
 called out in the tech spec as an application-layer" concern) — every
-submission/card read here re-checks ``user_id`` by hand before returning
+submission read here re-checks ``user_id`` by hand before returning
 anything.
 
 L1 resolution: no table recorded a learner's native language before this
@@ -38,9 +32,8 @@ import hashlib
 import logging
 import time
 import os
-import random
 import threading
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from flask import Blueprint, request, g, current_app
@@ -48,36 +41,28 @@ from flask import Blueprint, request, g, current_app
 from config import Config
 from middleware.auth import jwt_required as supabase_jwt_required
 from services.dimension_service import DimensionService
-from services.dual_translation import cards as dt_cards
+from services.dual_translation import atomic_save
 from services.dual_translation import primed_token
 from services.dual_translation import output_sanitizer
 from services.dual_translation import provider_errors
-from services.concurrency import run_parallel
+from services.dual_translation import profile_view
+from services.dual_translation import word_known
+from services.concurrency import read_chunks, run_parallel
 from services.dual_translation.grader_cascade import grade_submission, get_active_rubric
 from services.dual_translation.repair import budget as repair_budget
 from services.dual_translation.repair import hooks as repair_hooks
 from services.dual_translation.passage_builder import (
-    SOURCE_KIND, DEFAULT_STATUS, difficulty_to_age_tier, join_sentences,
+    SOURCE_KIND, DEFAULT_STATUS, MAX_WINDOW, difficulty_to_age_tier, join_sentences,
 )
 from services.dual_translation.sentence_refs import LANG_CODE as _LANG_CODE, FLOOR_OVERRIDE_REVIEWS
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
-from services.study_time import clamp_active_ms, credit_study_time, parse_client_event_id
-from services.vocabulary.fsrs import AGAIN, CardState, schedule_review
+from services.study_time import clamp_active_ms, credit_study_time
 from utils.responses import (
     ApiResponse, api_success, api_error, bad_request, not_found, forbidden, server_error,
 )
 
 logger = logging.getLogger(__name__)
 dual_translation_bp = Blueprint("dual_translation", __name__)
-
-# TASK-614: roughly 1-in-N GET /next calls serves a due error card instead of
-# a passage. Not a strict counter — a counter driven off dt_submission rows
-# would get stuck re-triggering every subsequent call once the ratio is hit,
-# since serving a card doesn't itself create a dt_submission row to advance
-# past the threshold. A per-call probability self-corrects instead. Read
-# straight from the environment (not Config) to match the other DT_* nightly
-# tunables' convention (services/dual_translation/synthesis.py knobs).
-DT_ERROR_CARD_INTERLEAVE_EVERY = max(1, int(os.environ.get('DT_ERROR_CARD_INTERLEAVE_EVERY', '4')))
 
 # GET /next retries (2026-11-30): a passage the learner translated and got
 # wrong comes back, ahead of anything new, once the wait is over. "Wrong" is a
@@ -106,10 +91,6 @@ ALL_DONE = 'ALL_DONE'
 # examined per call (two small reads each), which bounds the call's latency for
 # a learner with many attempted tests whose sentences have no references.
 MAX_WINDOW_TESTS_PER_CALL = 40
-
-# Weekly minutes: one error-card review is credited at most this long
-# (task AC: DT card 120 s; the submit path allows 900 s).
-DT_CARD_REVIEW_MAX_SECONDS = 120
 
 # ADR-018: naturalness is de-emphasized everywhere and hidden outright in the
 # rubric "feed-up" at the lowest age tiers, to avoid demotivation.
@@ -206,17 +187,6 @@ def get_next() -> ApiResponse:
                 )
             l2_language_id = int(scoped_test['language_id'])
 
-        # TASK-614: interleave due error-remediation cards into the passage
-        # stream. Only when the study language is known (TASK-991: a card of
-        # another language is never served), and never on an explicit
-        # reserve / single-test request.
-        wants_card = not reserve and only_test is None and _should_serve_error_card()
-        if wants_card and l2_language_id is not None:
-            error_card = _next_due_error_card(db, user_id, l2_language_id)
-            if error_card:
-                return api_success({'type': 'error_card', **error_card})
-            wants_card = False
-
         inputs = _next_inputs(db, user_id, l2_language_id)
         l2_language_id = inputs.l2
         if l2_language_id is None:
@@ -224,11 +194,6 @@ def get_next() -> ApiResponse:
                 "No dual-translation passage yet - choose a study language first", 404,
                 error_code=NO_PASSAGES,
             )
-        if wants_card:
-            error_card = _next_due_error_card(db, user_id, l2_language_id)
-            if error_card:
-                return api_success({'type': 'error_card', **error_card})
-
         choice = _choose_next(db, user_id, inputs.l1, l2_language_id, None,
                               reserve=reserve, test_id=only_test, inputs=inputs)
         if choice['kind'] == 'none':
@@ -255,7 +220,7 @@ def get_test_available() -> ApiResponse:
     Query: ``test_id`` or ``slug`` (the preview page knows only the slug).
     ``{available, test_id, l1_language_id}``. Same rule
     as the prestudy Produce stage (``services.prestudy.produce_available``: a
-    2-4 sentence window whose references in the learner's L1 all exist and clear
+    two-sentence window whose references in the learner's L1 all exist and clear
     the tightness floor), with the dual-translation L1 (``users.native_language_id``,
     English when unset). Never fails: any read error answers ``available: false``.
     """
@@ -468,18 +433,16 @@ def submit(submission_id: int) -> ApiResponse:
 
         try:
             if repeat_of:
-                _persist_grade(db, submission_id, reproduction, idempotency_key, contract,
-                               repeat_of=repeat_of)
+                saved = _persist_grade(db, submission_id, reproduction, idempotency_key, contract,
+                                       repeat_of=repeat_of)
             else:
-                _persist_grade(db, submission_id, reproduction, idempotency_key, contract)
+                saved = _persist_grade(db, submission_id, reproduction, idempotency_key, contract)
         except Exception as e:
-            # A-01: a concurrent submit of the same submission (another worker,
-            # or past the lock wait) stored its grade while this one was grading,
-            # so this grade insert hit UNIQUE(dt_grade.submission_id).
-            # _persist_grade has already removed this request's error rows; the
-            # learner gets the stored grade exactly as a cached re-submit would.
-            # With no stored grade the failure is real and stays a 500 (the
-            # TASK-633 retry path).
+            # The save is one transaction, so a failure here left nothing behind, unless the
+            # failure is a lost answer (a timeout after the commit) or the other request's grade
+            # landed meanwhile: then the stored grade is the right answer, as for a cached
+            # re-submit. With no stored grade the failure is real and stays a 500 (the learner's
+            # retry grades again).
             stored = _cached_grade(db, submission_id)
             if stored is None:
                 raise
@@ -487,6 +450,16 @@ def submit(submission_id: int) -> ApiResponse:
                 "DT submission %s was graded by a concurrent submit; serving the stored "
                 "grade (this request's grade not stored: %s)", submission_id, e,
             )
+            return _cached_response(db, g.current_user_id, submission_id, stored)
+        if saved is False:
+            # ADR-061: a concurrent submit stored its grade first; nothing of this request was
+            # written (not even its reproduction). Serve the stored grade, as a cached re-submit.
+            stored = _cached_grade(db, submission_id)
+            if stored is None:
+                raise RuntimeError("dt_save_graded_submission reported a stored grade that "
+                                   "cannot be read back")
+            logger.info("DT submission %s was graded by a concurrent submit; serving the "
+                        "stored grade", submission_id)
             return _cached_response(db, g.current_user_id, submission_id, stored)
         _persist_grading_assets(db, submission_id, call_records)
 
@@ -677,6 +650,10 @@ def open_range_passage(db, user_id: str, test_id: str, start: int, end: int, l1_
     submit route grades a submission, not a passage.
     """
     n_sentences = end - start + 1
+    if n_sentences > MAX_WINDOW:
+        return api_error(
+            f"A passage is at most {MAX_WINDOW} sentences", 422, error_code="WINDOW_TOO_LONG",
+        )
     if not _user_has_attempted(db, user_id, test_id):
         return forbidden("Dual translation passages come only from tests you have attempted")
 
@@ -935,72 +912,56 @@ def get_profile() -> ApiResponse:
         return server_error("Failed to fetch error profile")
 
 
-# ============================================================================
-# POST /cards/<card_id>/review
-# ============================================================================
-
-@dual_translation_bp.route('/cards/<int:card_id>/review', methods=['POST'])
+@dual_translation_bp.route('/profile/<l2>/<subtype>', methods=['GET'])
 @supabase_jwt_required
-def submit_card_review(card_id: int) -> ApiResponse:
-    """Grade a review of one error-remediation card (TASK-614).
-
-    Body: ``{rating: 1-4, was_correct: bool (optional)}``. ``rating`` drives
-    the FSRS state update via the reused ``services.vocabulary.fsrs``
-    scheduler (mirrors ``routes/flashcards.py``'s ``submit_review``, minus
-    the BKT update — error cards are subtype-keyed, not sense-linked).
-    ``was_correct`` defaults to ``rating != AGAIN`` when the client doesn't
-    pass an explicit value; it is logged separately from ``rating`` because
-    it drives the recurrence-reduction dashboard metric, not scheduling.
-    """
+def get_profile_detail(l2: str, subtype: str) -> ApiResponse:
+    """One mistake type of the error profile, opened: its plain-language meaning,
+    the learner's own recent mistakes of that type with corrections, the words to
+    learn (word-level types), written correct examples, and sentences from tests
+    the learner has taken that use the corrected words. Reads only."""
+    if l2 not in profile_view.L2_CODES:
+        return bad_request("Unknown study language")
+    if subtype not in profile_view.explainers():
+        return bad_request("Unknown mistake type")
     try:
         db = current_app.supabase_service
         if not db:
             return server_error("Database service not configured")
-
-        data = request.get_json() or {}
-        rating = data.get('rating')
-        if rating not in (1, 2, 3, 4):
-            return bad_request("valid rating (1-4) required")
-
-        card_row = _get_card(db, card_id)
-        if not card_row:
-            return not_found("Card not found")
-        if card_row['user_id'] != g.current_user_id:
-            return forbidden("This card does not belong to you")
-
-        new_card = _apply_card_review(card_row, rating)
-
-        db.table('dt_card').update({
-            'stability': new_card.stability,
-            'difficulty': new_card.difficulty,
-            'due_date': new_card.due_date.isoformat() if new_card.due_date else None,
-            'last_review': datetime.now(timezone.utc).isoformat(),
-            'reps': new_card.reps,
-            'lapses': new_card.lapses,
-            'state': new_card.state,
-            'updated_at': datetime.now(timezone.utc).isoformat(),
-        }).eq('id', card_id).execute()
-
-        was_correct = data.get('was_correct')
-        if was_correct is None:
-            was_correct = rating != AGAIN
-        db.table('dt_card_review').insert({
-            'card_id': card_id,
-            'rating': rating,
-            'was_correct': was_correct,
-        }).execute()
-
-        _credit_card_review_time(db, card_row, data)
-
-        return api_success({
-            'next_due': new_card.due_date.isoformat() if new_card.due_date else None,
-            'new_state': new_card.state,
-            'stability': round(new_card.stability, 2) if new_card.stability else None,
-        })
-
+        l2_id = DimensionService.get_language_id(l2)
+        if not l2_id:
+            return bad_request("Unknown study language")
+        l1_id = _resolve_l1_language_id(db, g.current_user_id)
+        data = profile_view.detail(
+            db, user_id=g.current_user_id, subtype=subtype, l2_code=l2, l2_language_id=l2_id,
+            l1_code=DimensionService.get_language_code(l1_id), l1_language_id=l1_id)
+        return api_success(data)
     except Exception as e:
-        logger.error("Error submitting review for dual-translation card %s: %s", card_id, e)
-        return server_error("Failed to submit card review")
+        logger.error("Error fetching error-profile detail %s/%s for %s: %s", l2, subtype, g.current_user_id, e)
+        return server_error("Failed to fetch this part of your error profile")
+
+
+@dual_translation_bp.route('/word-known', methods=['POST'])
+@supabase_jwt_required
+def post_word_known() -> ApiResponse:
+    """The learner's answer to "did you know this word?" for their wrong-word
+    mistakes: body ``{error_ids: [int], answer: 'new' | 'mixed'}``. Saved on the
+    mistakes and, when the word is in the dictionary, as vocabulary evidence
+    (services/dual_translation/word_known.py). No flashcards are added."""
+    body = request.get_json(silent=True) or {}
+    try:
+        db = current_app.supabase_service
+        if not db:
+            return server_error("Database service not configured")
+        data = word_known.answer(db, user_id=g.current_user_id, error_ids=body.get('error_ids'),
+                                 answer=body.get('answer'))
+        return api_success(data)
+    except word_known.WordKnownError as e:
+        if e.status == 404:
+            return not_found(e.message)
+        return bad_request(e.message)
+    except Exception as e:
+        logger.error("Error saving word-known answer for %s: %s", g.current_user_id, e)
+        return server_error("Couldn't save your answer")
 
 
 # ============================================================================
@@ -1071,14 +1032,11 @@ def _served_history(db, user_id: str, l1_language_id: Optional[int] = None) -> d
     ))
     grades: dict = {}
     sub_ids = [row['id'] for row in subs]
-    for i in range(0, len(sub_ids), 200):
-        part = sub_ids[i:i + 200]
-        rows = (
-            db.table('dt_grade').select('submission_id, created_at, overall_band')
-            .in_('submission_id', part).execute()
-        ).data or []
-        for r in rows:
-            grades[r['submission_id']] = r
+    for r in read_chunks(lambda part: (
+        db.table('dt_grade').select('submission_id, created_at, overall_band')
+        .in_('submission_id', part).execute()
+    ).data, sub_ids):
+        grades[r['submission_id']] = r
     history: dict = {}
     for row in subs:
         pid = row['passage_id']
@@ -1212,24 +1170,18 @@ def _parse_iso(value) -> Optional[datetime]:
 def _graded_try_counts(db, user_id: str, passage_ids: list) -> dict:
     """``{passage_id: number of this learner's graded submissions}``, read in
     chunks. Only called when a retry is due."""
+    subs = read_chunks(lambda part: _read_all_pages(lambda: (
+        db.table('dt_submission').select('id, passage_id')
+        .eq('user_id', user_id).in_('passage_id', part).order('id')
+    )), passage_ids)
+    by_sub = {s['id']: s['passage_id'] for s in subs}
     counts: dict = {}
-    for i in range(0, len(passage_ids), 200):
-        part = passage_ids[i:i + 200]
-        subs = _read_all_pages(lambda: (
-            db.table('dt_submission').select('id, passage_id')
-            .eq('user_id', user_id).in_('passage_id', part).order('id')
-        ))
-        by_sub = {s['id']: s['passage_id'] for s in subs}
-        sub_ids = list(by_sub)
-        for j in range(0, len(sub_ids), 200):
-            rows = (
-                db.table('dt_grade').select('submission_id')
-                .in_('submission_id', sub_ids[j:j + 200]).execute()
-            ).data or []
-            for r in rows:
-                pid = by_sub.get(r['submission_id'])
-                if pid is not None:
-                    counts[pid] = counts.get(pid, 0) + 1
+    for r in read_chunks(lambda part: (
+        db.table('dt_grade').select('submission_id').in_('submission_id', part).execute()
+    ).data, list(by_sub)):
+        pid = by_sub.get(r['submission_id'])
+        if pid is not None:
+            counts[pid] = counts.get(pid, 0) + 1
     return counts
 
 
@@ -1306,6 +1258,8 @@ def _first_servable(inputs: '_NextInputs', passage_ids: list, l2: int, in_scope)
             continue
         if passage.get('sentence_start') is None or passage.get('sentence_end') is None:
             continue
+        if int(passage['sentence_end']) - int(passage['sentence_start']) + 1 > MAX_WINDOW:
+            continue  # an older, longer window is never served again
         test = inputs.test_meta(passage.get('source_ref_id'))
         if not test:
             continue
@@ -1430,12 +1384,20 @@ class _RpcInputs(_NextInputs):
                 'sentence_start': h.get('s'), 'sentence_end': h.get('e'),
             }
         self._tests = {True: [], False: []}
+        # Materials are built when a test is asked for, not up front: /next
+        # serves the first window that fits, usually from the first test or
+        # two of many (efficiency review 2026-12-19).
         self._materials: dict = {}
+        self._raw_materials: dict = {}
+        self._meta_by_id: dict = {}
         for t in data.get('tests') or []:
             meta = {'id': str(t['id']), 'language_id': self.l2, 'transcript_hash': t.get('h'),
                     'difficulty': t.get('d'), 'elo': t.get('elo')}
-            self._tests[bool(t.get('at'))].append(meta)
-            self._materials[meta['id']] = _materials_from_rows(meta['id'], t.get('rows') or [], t.get('ag') or [])
+            attempted = bool(t.get('at'))
+            self._tests[attempted].append(meta)
+            self._raw_materials[meta['id']] = (t.get('rows') or [], t.get('ag') or [])
+            if attempted or meta['id'] not in self._meta_by_id:
+                self._meta_by_id[meta['id']] = meta
         self._ranges = {
             (str(r['t']), int(r['s']), int(r['e'])): {
                 'id': r['id'], 'age_tier': r.get('a'), 'l2_language_id': self.l2,
@@ -1450,8 +1412,19 @@ class _RpcInputs(_NextInputs):
         return self._tests[bool(attempted)]
 
     def materials(self, tests: list) -> dict:
-        return {str(t['id']): self._materials[str(t['id'])]
-                for t in tests if str(t['id']) in self._materials}
+        out = {}
+        for t in tests:
+            tid = str(t['id'])
+            if tid not in self._materials:
+                raw = self._raw_materials.get(tid)
+                if raw is None:
+                    continue
+                self._materials[tid] = _materials_from_rows(tid, *raw)
+            out[tid] = self._materials[tid]
+        return out
+
+    def test_meta(self, test_id) -> Optional[dict]:
+        return self._meta_by_id.get(str(test_id))
 
     def range_passage(self, test_id: str, start: int, end: int) -> Optional[dict]:
         return self._ranges.get((str(test_id), int(start), int(end)))
@@ -1517,13 +1490,10 @@ class _TableInputs(_NextInputs):
         key = bool(attempted)
         if key not in self._tests:
             if key:
-                ids = sorted(self.attempted)
-                tests = []
-                for i in range(0, len(ids), 100):
-                    tests += (
-                        self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
-                        .in_('id', ids[i:i + 100]).eq('is_active', True).execute()
-                    ).data or []
+                tests = read_chunks(lambda part: (
+                    self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
+                    .in_('id', part).eq('is_active', True).execute()
+                ).data, sorted(self.attempted), size=100)
             else:
                 tests = _read_all_pages(lambda: (
                     self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
@@ -1601,21 +1571,23 @@ def _attach_elo(db, user_id: str, l2: int, tests: list) -> None:
     """``t['elo']`` = the get_recommended_tests distance: min over test types of
     |test ELO - learner ELO (1200 when unrated)|; None when the test is unrated."""
     try:
-        mine = {
-            int(r['test_type_id']): r.get('elo_rating')
-            for r in (db.table('user_skill_ratings').select('test_type_id, elo_rating')
-                      .eq('user_id', user_id).eq('language_id', l2).execute()).data or []
-        }
         ids = [str(t['id']) for t in tests]
+        # The learner's ratings and the tests' ratings are independent reads.
+        mine_rows, test_rows = run_parallel(
+            lambda: (db.table('user_skill_ratings').select('test_type_id, elo_rating')
+                     .eq('user_id', user_id).eq('language_id', l2).execute()).data or [],
+            lambda: read_chunks(lambda part: (
+                db.table('test_skill_ratings').select('test_id, test_type_id, elo_rating')
+                .in_('test_id', part).execute()).data, ids),
+        )
+        mine = {int(r['test_type_id']): r.get('elo_rating') for r in mine_rows}
         best: dict = {}
-        for i in range(0, len(ids), 200):
-            for r in (db.table('test_skill_ratings').select('test_id, test_type_id, elo_rating')
-                      .in_('test_id', ids[i:i + 200]).execute()).data or []:
-                if r.get('elo_rating') is None:
-                    continue
-                d = abs(int(r['elo_rating']) - int(mine.get(int(r['test_type_id'])) or 1200))
-                tid = str(r['test_id'])
-                best[tid] = min(best.get(tid, d), d)
+        for r in test_rows:
+            if r.get('elo_rating') is None:
+                continue
+            d = abs(int(r['elo_rating']) - int(mine.get(int(r['test_type_id'])) or 1200))
+            tid = str(r['test_id'])
+            best[tid] = min(best.get(tid, d), d)
         for t in tests:
             t['elo'] = best.get(str(t['id']))
     except Exception as e:  # ordering only: never block serving
@@ -1765,15 +1737,11 @@ def _open_or_create_submission(db, user_id: str, inputs: _NextInputs, passage_id
 
 def _passages_by_id(db, passage_ids: list) -> list:
     """dt_passage rows (no text) for these ids, read in chunks."""
-    rows: list = []
-    for i in range(0, len(passage_ids), 200):
-        part = passage_ids[i:i + 200]
-        rows += (
-            db.table('dt_passage')
-            .select('id, age_tier, l2_language_id, status, source_ref_id, sentence_start, sentence_end')
-            .in_('id', part).execute()
-        ).data or []
-    return rows
+    return read_chunks(lambda part: (
+        db.table('dt_passage')
+        .select('id, age_tier, l2_language_id, status, source_ref_id, sentence_start, sentence_end')
+        .in_('id', part).execute()
+    ).data, passage_ids)
 
 
 def _served_ranges(served_passages: list) -> dict:
@@ -1803,26 +1771,14 @@ def _window_materials(db, tests: list, l1_language_id: int) -> dict:
     count as referenced, as open_range_passage would refuse them), the indices
     with an active ``pass``/``rewritten`` reference in ``l1_language_id`` and
     their tightness."""
+    batches = [tests[i:i + _WINDOW_TEST_BATCH] for i in range(0, len(tests), _WINDOW_TEST_BATCH)]
+    batch_rows = run_parallel(*[(lambda b=b: _window_sentence_rows(db, b)) for b in batches])
     out: dict = {}
-    for i in range(0, len(tests), _WINDOW_TEST_BATCH):
-        batch = tests[i:i + _WINDOW_TEST_BATCH]
-        rows = (
-            db.table('test_sentences')
-            .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
-            .in_('test_id', [str(t['id']) for t in batch]).order('idx').execute()
-        ).data or []
-        if len(rows) >= _POSTGREST_ROW_CAP:
-            rows = []
-            for t in batch:
-                rows += (
-                    db.table('test_sentences')
-                    .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
-                    .eq('test_id', str(t['id'])).order('idx').execute()
-                ).data or []
+    by_id: dict = {}
+    for batch, rows in zip(batches, batch_rows):
         by_test: dict = {}
         for r in rows:
             by_test.setdefault(str(r['test_id']), []).append(r)
-        by_id: dict = {}
         for t in batch:
             test_rows = by_test.get(str(t['id']), [])
             stored_hash = t.get('transcript_hash')
@@ -1843,20 +1799,42 @@ def _window_materials(db, tests: list, l1_language_id: int) -> dict:
                 ]
             test_rows.sort(key=lambda r: int(r['idx']))
             out[str(t['id'])] = (test_rows, set(), {})
-        ids = list(by_id)
-        for j in range(0, len(ids), 200):
-            refs = _get_usable_references(db, ids[j:j + 200], l1_language_id)
-            for sentence_id, ref in refs.items():
-                row = by_id.get(sentence_id)
-                if not row:
-                    continue
-                _, refs_ok, tightness = out[str(row['test_id'])]
-                refs_ok.add(int(row['idx']))
-                if ref.get('tightness') is not None:
-                    tightness[int(row['idx'])] = float(ref['tightness'])
-                if (ref.get('faithful_reviews') or 0) >= FLOOR_OVERRIDE_REVIEWS:
-                    row['agreed'] = True
+    ids = list(by_id)
+    ref_maps = run_parallel(*[
+        (lambda part=ids[j:j + 200]: _get_usable_references(db, part, l1_language_id))
+        for j in range(0, len(ids), 200)
+    ])
+    for refs in ref_maps:
+        for sentence_id, ref in refs.items():
+            row = by_id.get(sentence_id)
+            if not row:
+                continue
+            _, refs_ok, tightness = out[str(row['test_id'])]
+            refs_ok.add(int(row['idx']))
+            if ref.get('tightness') is not None:
+                tightness[int(row['idx'])] = float(ref['tightness'])
+            if (ref.get('faithful_reviews') or 0) >= FLOOR_OVERRIDE_REVIEWS:
+                row['agreed'] = True
     return out
+
+
+def _window_sentence_rows(db, batch: list) -> list:
+    """test_sentences rows for a batch of tests, in idx order. A batch whose
+    one read hits PostgREST's row cap is read again test by test."""
+    rows = (
+        db.table('test_sentences')
+        .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
+        .in_('test_id', [str(t['id']) for t in batch]).order('idx').execute()
+    ).data or []
+    if len(rows) >= _POSTGREST_ROW_CAP:
+        rows = []
+        for t in batch:
+            rows += (
+                db.table('test_sentences')
+                .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
+                .eq('test_id', str(t['id'])).order('idx').execute()
+            ).data or []
+    return rows
 
 
 def _tightness_floor(l2_language_id: int) -> float:
@@ -1868,22 +1846,25 @@ def _tightness_floor(l2_language_id: int) -> float:
 
 def _next_sentence_window(tests: list, materials: dict, l2_language_id: int,
                           served_ranges: dict) -> Optional[dict]:
-    """The first fresh 2-4 sentence window over ``tests`` (already in rotation
+    """The first fresh two-sentence window over ``tests`` (already in rotation
     order): every sentence has a usable L1 reference, the mean tightness clears
     the language floor (sentences two independent reviews agreed on are left
-    out of the mean, ADR-050), and no sentence belongs to a window this learner
-    was already served. Window choice is ``select_window_for_primed`` with no
-    primed words (the shortest eligible window, then the earliest)."""
-    from services.dual_translation.passage_builder import select_window_for_primed
+    out of the mean, ADR-050), the window's text is within the language's
+    character cap, and no sentence belongs to a window this learner was already
+    served. Window choice is ``select_window_for_primed`` with no primed words
+    (the shortest eligible window, then the earliest)."""
+    from services.dual_translation.passage_builder import max_window_chars, select_window_for_primed
 
     floor = _tightness_floor(l2_language_id)
+    max_chars = max_window_chars(_LANG_CODE.get(int(l2_language_id)))
     for test in tests:
         rows, refs_ok, tightness = materials.get(str(test['id']), ([], set(), {}))
         if not rows:
             continue
         free = refs_ok - served_ranges.get(str(test['id']), set())
         agreed = frozenset(int(r['idx']) for r in rows if r.get('agreed'))
-        window = select_window_for_primed(rows, [], [], free, tightness, floor, agreed=agreed)
+        window = select_window_for_primed(rows, [], [], free, tightness, floor, agreed=agreed,
+                                          max_chars=max_chars)
         if window:
             return {'test_id': str(test['id']), 'start': int(window[0]), 'end': int(window[1])}
     return None
@@ -2171,25 +2152,17 @@ def _error_row(error: dict, submission_id: int, columns: tuple) -> dict:
 def _persist_grade(
     db, submission_id: int, reproduction: str, idempotency_key: Optional[str], contract: dict,
     repeat_of: Optional[dict] = None,
-) -> None:
+) -> bool:
     """Write the reproduction text back onto dt_submission (it was created
     with a '' placeholder at /next time) plus N dt_error_instance rows and one
     dt_grade row from the cascade's contract.
 
-    Ordering is load-bearing (TASK-633). ``_cached_grade`` keys entirely off
-    the dt_grade row (submission_id is UNIQUE — never re-graded once present),
-    so the dt_grade insert is deliberately LAST: the error rows must have
-    landed before a cache-satisfying grade can exist. Were the grade written
-    first and the error insert then failed (an un-migrated severity CHECK, a
-    transient error), the cache would serve that submission forever with
-    ``errors: []`` — silent, permanent loss of all evidence, violating the
-    evidence-first invariant (ADR-019). Writing the grade last means a failed
-    error insert leaves no grade behind, so the retry re-grades cleanly. The
-    reverse partial failure (errors stored, grade insert failed — e.g. a
-    concurrent submit's grade won the UNIQUE) removes this call's error rows
-    before re-raising (``_discard_error_rows``), so neither a concurrent winner
-    nor the retry ends up beside orphan rows. dt_error_instance FKs dt_submission, not dt_grade, so nothing requires the
-    reverse order.
+    ADR-061 (replaces the TASK-633 ordering rule, ADR-019's evidence-first invariant still
+    holds): ONE transaction under a per-submission advisory lock
+    (``atomic_save.save_graded_submission``) writes the reproduction, the error rows and the
+    grade, so a grade cannot exist without its error rows and a failed write leaves nothing. It
+    returns False, having written nothing (not even the reproduction), when a grade is already
+    stored: a concurrent submit won and the caller serves the stored grade.
 
     TASK-989: for a repeat (``repeat_of``: the learner's earlier grade of the same
     passage) the error rows are NOT written to dt_error_instance — every
@@ -2199,13 +2172,7 @@ def _persist_grade(
     correction, not the learner's level. They are kept, column-whitelisted, in
     ``grader_trace.repeat`` with the earlier grade, so the cached grade still
     shows them."""
-    db.table('dt_submission').update({
-        'reproduction': reproduction,
-        'idempotency_key': idempotency_key,
-    }).eq('id', submission_id).execute()
-
     trace = contract['grader_trace']
-    inserted = None  # this call's dt_error_instance insert response
     if repeat_of:
         columns = _error_columns(with_assets=True)
         trace = {**(trace or {}), 'repeat': {
@@ -2213,76 +2180,19 @@ def _persist_grade(
             'errors': [{k: v for k, v in _error_row(e, submission_id, columns).items()
                         if k != 'submission_id'} for e in (contract['errors'] or [])],
         }}
-    elif contract['errors']:
+
+    # ADR-061: one transaction (and one per-submission lock) writes the reproduction, the error
+    # rows and the grade, or nothing. A repeat stores no error rows.
+    error_rows = []
+    if not repeat_of and contract['errors']:
         columns = _error_columns()
-        rows = [_error_row(error, submission_id, columns) for error in contract['errors']]
-        if not _names_asset_columns(columns):
-            inserted = db.table('dt_error_instance').insert(rows).execute()
-        else:
-            # ADR-044: the grading-asset columns are extras. If the insert fails
-            # with them, retry without them; only a failure of the plain insert
-            # (the pre-ADR-044 statement) propagates and leaves the submission
-            # ungraded, exactly as before.
-            try:
-                inserted = db.table('dt_error_instance').insert(rows).execute()
-            except Exception as e:
-                plain = _error_columns(with_assets=False)
-                rows = [_error_row(error, submission_id, plain) for error in contract['errors']]
-                inserted = db.table('dt_error_instance').insert(rows).execute()
-                _asset_columns_failed('insert into dt_error_instance', e)
-
-    try:
-        db.table('dt_grade').insert({
-            'submission_id': submission_id,
-            'scores': contract['scores'],
-            'overall_band': contract['overall_band'],
-            'diff': contract['diff'],
-            'grader_trace': trace,
-        }).execute()
-    except Exception as e:
-        # A-01/A-03: the error rows above belong to a grade that was not stored.
-        # Left in place they would sit beside a concurrent winner's rows, or be
-        # inserted again by the retry, and nightly synthesis would count both.
-        _discard_error_rows(db, submission_id, inserted, e)
-        raise
-
-
-def _is_unique_violation(error: Exception) -> bool:
-    return getattr(error, 'code', None) == '23505' or 'duplicate key' in str(error).lower()
-
-
-def _discard_error_rows(db, submission_id: int, inserted, grade_error: Exception) -> None:
-    """Delete the dt_error_instance rows one ``_persist_grade`` call inserted,
-    after its dt_grade insert failed. By id, never by submission: a concurrent
-    winner's rows for the same submission stay.
-
-    Deleted when the grade is known not to be this call's: the insert hit the
-    UNIQUE constraint (another request's grade is stored), or no grade exists.
-    Any other failure while a grade exists (e.g. a timeout after the insert
-    committed) may mean the grade IS this call's, so its rows are evidence and
-    are kept. Never raises: the caller re-raises the grade error."""
-    data = getattr(inserted, 'data', None)
-    ids = [r['id'] for r in data if isinstance(r, dict) and r.get('id') is not None] \
-        if isinstance(data, list) else []
-    if not ids:
-        if data:
-            logger.warning("DT submission %s: grade not stored and the error rows inserted "
-                           "for it returned no ids; they are left in place", submission_id)
-        return
-    try:
-        if not _is_unique_violation(grade_error):
-            has_grade = (
-                db.table('dt_grade').select('submission_id')
-                .eq('submission_id', submission_id).limit(1).execute()
-            ).data
-            if has_grade:
-                logger.warning("DT submission %s: grade insert failed (%s) but a grade exists; "
-                               "keeping its %d error rows", submission_id, grade_error, len(ids))
-                return
-        db.table('dt_error_instance').delete().in_('id', ids).execute()
-    except Exception as e:  # noqa: BLE001 - the grade error is what the caller reports
-        logger.error("DT submission %s: could not remove %d error rows of an unstored grade: %s",
-                     submission_id, len(ids), e)
+        error_rows = [{k: v for k, v in _error_row(error, submission_id, columns).items()
+                       if k != 'submission_id'} for error in contract['errors']]
+    return atomic_save.save_graded_submission(
+        db, submission_id=submission_id, reproduction=reproduction,
+        idempotency_key=idempotency_key, error_rows=error_rows,
+        scores=contract['scores'], overall_band=contract['overall_band'],
+        diff=contract['diff'], grader_trace=trace)
 
 
 def _repeat_of(db, user_id: str, submission_row: dict) -> Optional[dict]:
@@ -2369,144 +2279,22 @@ def _fetch_profile_entries(db, user_id: str) -> list:
         .order('severity_rank', desc=True)
         .execute()
     )
-    return [
-        {
+    out = []
+    for row in (resp.data or []):
+        l1 = DimensionService.get_language_code(row['l1_language_id'])
+        plain = profile_view.explainer(row['subtype'], l1)
+        out.append({
             'subtype': row['subtype'],
-            'l1_language': DimensionService.get_language_code(row['l1_language_id']),
+            'l1_language': l1,
             'l2_language': DimensionService.get_language_code(row['l2_language_id']),
             'count': row['count'],
             'severity_rank': row['severity_rank'],
             'remediation_status': row['remediation_status'],
             'trend': row.get('trend'),
-        }
-        for row in (resp.data or [])
-    ]
-
-
-# ============================================================================
-# TASK-614 — error-card interleaving, due queue, FSRS review
-# ============================================================================
-
-def _should_serve_error_card() -> bool:
-    """~1-in-``DT_ERROR_CARD_INTERLEAVE_EVERY`` GET /next calls serve a due
-    error card instead of a passage."""
-    return random.random() < (1.0 / DT_ERROR_CARD_INTERLEAVE_EVERY)
-
-
-def _next_due_error_card(db, user_id: str, l2_language_id: Optional[int] = None) -> Optional[dict]:
-    """One due error card (subtype-interleaved), materialising cards for any
-    newly-``queued`` profile entries first. ``None`` if nothing is due. With
-    ``l2_language_id`` only cards whose profile entry is in that study language
-    qualify (GET /next serves one language)."""
-    dt_cards.generate_cards_for_queued_entries(db, user_id)
-    due = _fetch_due_cards(db, user_id)
-    if due and l2_language_id is not None:
-        allowed = _card_ids_for_language(db, user_id, l2_language_id)
-        due = [c for c in due if c['card_id'] in allowed]
-    if not due:
-        return None
-    return dt_cards.interleave_by_subtype(due)[0]
-
-
-def _card_ids_for_language(db, user_id: str, l2_language_id: int) -> set:
-    """Ids of this user's dt_card rows whose profile entry is in ``l2_language_id``."""
-    entries = (
-        db.table('dt_error_profile_entry').select('id')
-        .eq('user_id', user_id).eq('l2_language_id', l2_language_id).execute()
-    ).data or []
-    entry_ids = [e['id'] for e in entries]
-    if not entry_ids:
-        return set()
-    cards = (
-        db.table('dt_card').select('id')
-        .eq('user_id', user_id).in_('profile_entry_id', entry_ids).execute()
-    ).data or []
-    return {c['id'] for c in cards}
-
-
-def _fetch_due_cards(db, user_id: str) -> list:
-    """This user's due ``dt_card`` rows (``due_date`` today-or-earlier, or
-    never-yet-reviewed ``new`` cards), oldest-due first. Not yet interleaved
-    by subtype — callers run this through ``dt_cards.interleave_by_subtype``."""
-    today = date.today().isoformat()
-    resp = (
-        db.table('dt_card')
-        .select('id, card_type, subtype, prompt_payload, state, due_date')
-        .eq('user_id', user_id)
-        .or_(f'due_date.lte.{today},state.eq.new')
-        .order('due_date')
-        .execute()
-    )
-    return [
-        {
-            'card_id': row['id'],
-            'card_type': row['card_type'],
-            'subtype': row['subtype'],
-            'prompt_payload': row['prompt_payload'],
-            'state': row.get('state'),
-            'due_date': row.get('due_date'),
-        }
-        for row in (resp.data or [])
-    ]
-
-
-def _credit_card_review_time(db, card_row: dict, data: dict) -> None:
-    """Weekly minutes: credit an error-card review (kind dual_translation).
-
-    Needs a valid ``client_event_id`` and ``active_ms > 0``. The card has no
-    language column, so the language is the profile entry's L2; a card with no
-    resolvable language earns nothing. Never raises.
-    """
-    try:
-        event_id = parse_client_event_id(data.get('client_event_id'))
-        seconds = clamp_active_ms('dual_translation', data.get('active_ms'))
-        # Per-card reviews are short; cap at the flashcard-style 120 s.
-        seconds = min(seconds, DT_CARD_REVIEW_MAX_SECONDS)
-        if not event_id or seconds <= 0 or not card_row.get('profile_entry_id'):
-            return
-        resp = (
-            db.table('dt_error_profile_entry')
-            .select('l2_language_id')
-            .eq('id', card_row['profile_entry_id'])
-            .limit(1)
-            .execute()
-        )
-        if not resp.data or not resp.data[0].get('l2_language_id'):
-            return
-        credit_study_time(
-            db, card_row['user_id'], resp.data[0]['l2_language_id'],
-            'dual_translation', seconds, 'dt_card_review', event_id,
-        )
-    except Exception as e:
-        logger.warning("dt card review credit skipped (non-fatal): %s", e)
-
-
-def _get_card(db, card_id: int) -> Optional[dict]:
-    resp = (
-        db.table('dt_card')
-        .select('id, user_id, profile_entry_id, stability, difficulty, due_date, last_review, reps, lapses, state')
-        .eq('id', card_id)
-        .limit(1)
-        .execute()
-    )
-    return resp.data[0] if resp.data else None
-
-
-def _apply_card_review(card_row: dict, rating: int) -> CardState:
-    """Build the pre-review ``CardState`` from a ``dt_card`` row and run it
-    through the reused FSRS scheduler (``services.vocabulary.fsrs``) — same
-    reconstruction as ``routes/flashcards.py``'s ``submit_review``."""
-    last_review = None
-    if card_row.get('last_review'):
-        last_review = datetime.fromisoformat(card_row['last_review'].replace('Z', '+00:00')).date()
-
-    card = CardState(
-        stability=card_row.get('stability') or 0,
-        difficulty=card_row.get('difficulty') or 0.3,
-        due_date=date.fromisoformat(card_row['due_date']) if card_row.get('due_date') else None,
-        last_review=last_review,
-        reps=card_row.get('reps') or 0,
-        lapses=card_row.get('lapses') or 0,
-        state=card_row.get('state') or 'new',
-    )
-    return schedule_review(card, rating)
+            # plain-language name and meaning, in the learner's language (profile_view)
+            'title': plain['title'],
+            'what': plain['what'],
+            'text_lang': plain['lang'],
+            'word_level': row['subtype'] in profile_view.WORD_LEVEL,
+        })
+    return out

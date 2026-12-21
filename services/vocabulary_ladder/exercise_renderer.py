@@ -10,6 +10,7 @@ work without modification.
 This runs at admin upload time (offline), not in the request path.
 """
 
+from services import word_asset_content
 import logging
 import random
 from uuid import uuid4
@@ -23,7 +24,6 @@ from services.vocabulary_ladder.config import (
     SENTENCE_ASSIGNMENTS_A, SENTENCE_ASSIGNMENTS_B,
     PROMPT3_TYPE_FOR_LEVEL, normalize_semantic_class, type_is_available,
     capability_context_from_core,
-    SENTENCE_SOURCE_GENERATED, SENTENCE_SOURCE_MINED,
     get_sentence_target, blank_target,
 )
 
@@ -175,7 +175,6 @@ class LadderExerciseRenderer:
                 'sentence_assignments': SENTENCE_ASSIGNMENTS_A,
             })
 
-        provenance = self._sentence_provenance(core)
         # TASK-523. Absent on assets generated before grounding existed, in
         # which case the collocation levels simply carry no grounding tag —
         # distinguishable in the report from "checked and unattested".
@@ -254,13 +253,10 @@ class LadderExerciseRenderer:
                             continue
                         seen_context_free_types.add(exercise_type)
 
-                    tags = {
-                        'ladder_level': level,
-                        'semantic_class': semantic_class,
-                        'variant': variant['key'],
-                    }
-                    if provenance:
-                        tags['provenance'] = provenance
+                    # DB review fix 4 (2026-12-21): ladder_level is its own
+                    # column, semantic_class lives on dim_vocabulary and sentence
+                    # provenance on the word asset, so none is copied into tags.
+                    tags = {'variant': variant['key']}
                     # TASK-523: L5 and L8 are the only levels built on the
                     # asserted collocate, so they are the only ones whose
                     # provenance needs to say how well attested it is. Tagging
@@ -304,10 +300,8 @@ class LadderExerciseRenderer:
                 variant=variant,
                 gate_class=gate_class,
                 gate_context=gate_context,
-                semantic_class=semantic_class,
                 tier=tier,
                 asset_ids=asset_ids,
-                provenance=provenance,
                 skips=deterministic_skips,
             )
             # TASK-811: deterministic generation is free (no LLM call), so
@@ -335,10 +329,8 @@ class LadderExerciseRenderer:
                 variant=variant,
                 gate_class=gate_class,
                 gate_context=gate_context,
-                semantic_class=semantic_class,
                 tier=tier,
                 asset_ids=asset_ids,
-                provenance=provenance,
                 skips=deterministic_skips,
                 levels=levels,
             ))
@@ -367,7 +359,7 @@ class LadderExerciseRenderer:
 
     def _render_deterministic(
         self, core, sense_id, language_id, variant, gate_class, gate_context,
-        semantic_class, tier, asset_ids, provenance, skips,
+        tier, asset_ids, skips,
     ) -> list[dict]:
         """Build exercise rows for every applicable deterministic type."""
         from config import Config
@@ -396,14 +388,7 @@ class LadderExerciseRenderer:
         for item in items:
             content = dict(item.content)
             self._render_hant_mirror(content, language_id)
-            tags = {
-                'ladder_level': item.ladder_level,
-                'semantic_class': semantic_class,
-                'variant': variant['key'],
-                'generator': 'deterministic',
-            }
-            if provenance:
-                tags['provenance'] = provenance
+            tags = {'variant': variant['key'], 'generator': 'deterministic'}
             rows.append({
                 'id': str(uuid4()),
                 'language_id': language_id,
@@ -421,7 +406,7 @@ class LadderExerciseRenderer:
 
     def _render_llm_types(
         self, core, sense_id, language_id, variant, gate_class, gate_context,
-        semantic_class, tier, asset_ids, provenance, skips,
+        tier, asset_ids, skips,
         levels: set[int] | None = None,
     ) -> list[dict]:
         """Build rows for every type-registered LLM generator with an asset.
@@ -477,14 +462,7 @@ class LadderExerciseRenderer:
             judge_metas = content.pop('__judge_metas', None) or {}
             self._render_hant_mirror(content, language_id)
 
-            tags = {
-                'ladder_level': cap['ladder_level'],
-                'semantic_class': semantic_class,
-                'variant': variant['key'],
-                'generator': 'llm_typed',
-            }
-            if provenance:
-                tags['provenance'] = provenance
+            tags = {'variant': variant['key'], 'generator': 'llm_typed'}
             for judge_key, meta in judge_metas.items():
                 if meta is not None:
                     tags[f'{judge_key}_judge'] = meta
@@ -533,6 +511,17 @@ class LadderExerciseRenderer:
         return self._vocab_lemma(sense_id) or self._lemma(core, sense_id)
 
     def _vocab_lemma(self, sense_id: int) -> str:
+        # One render asks for the headword several times (lemma fallback,
+        # headword, phonetic L1); read it once per sense (DB review fix 12).
+        memo = getattr(self, '_vocab_lemma_memo', None)
+        if memo and sense_id in memo:
+            return memo[sense_id]
+        lemma = self._read_vocab_lemma(sense_id)
+        if lemma:
+            self._vocab_lemma_memo = {sense_id: lemma}
+        return lemma
+
+    def _read_vocab_lemma(self, sense_id: int) -> str:
         try:
             resp = (
                 self.db.table('dim_word_senses')
@@ -544,32 +533,6 @@ class LadderExerciseRenderer:
             return ((resp.data or {}).get('dim_vocabulary') or {}).get('lemma') or ''
         except Exception:
             return ''
-
-    @staticmethod
-    def _sentence_provenance(core: dict) -> dict | None:
-        """Echo the asset's sentence provenance into every exercise's tags.
-
-        Recorded at asset level rather than per exercise: several renderers
-        pick their own sentence index at render time (L8 scans for one holding
-        the collocate), so a per-row "this item came from a mined sentence"
-        claim would sometimes be wrong. Only the counts are stored: the
-        index-aligned per-sentence list is already on the asset
-        (``word_assets.content.sentences[i].sentence_source``, reached through
-        ``exercises.word_asset_id``), and copying it onto every exercise row
-        cost ~30 MB at 140k rows (removed from the live table 2026-11-17).
-
-        Returns None for pre-TASK-513 assets, so their tags are unchanged.
-        """
-        sentences = (core or {}).get('sentences') or []
-        sources = [
-            s.get('sentence_source') for s in sentences if isinstance(s, dict)
-        ]
-        if not any(sources):
-            return None
-        return {
-            'mined_count': sources.count(SENTENCE_SOURCE_MINED),
-            'generated_count': sources.count(SENTENCE_SOURCE_GENERATED),
-        }
 
     # ------------------------------------------------------------------
     # Per-level renderers
@@ -1176,22 +1139,48 @@ class LadderExerciseRenderer:
             logger.warning("hant mirror failed (sense content): %s", exc)
 
     def _load_assets(self, sense_id: int) -> dict:
-        """Load all valid word_assets for a sense, keyed by asset_type."""
+        """Load all valid word_assets for a sense, keyed by asset_type.
+
+        The same query also picks up each asset's id, kept for
+        ``_load_asset_ids`` so a render reads ``word_assets`` once, not twice
+        (DB review fix 12, 2026-12-21).
+        """
         try:
             resp = (
                 self.db.table('word_assets')
-                .select('asset_type, content')
+                .select(word_asset_content.columns('id, sense_id, asset_type, content'))
                 .eq('sense_id', sense_id)
                 .eq('is_valid', True)
                 .execute()
             )
-            return {row['asset_type']: row['content'] for row in (resp.data or [])}
+            data = resp.data or []
+            # Keep the ids only when every row carried one (a test double or
+            # shadow reader may not), so _load_asset_ids falls back to its own
+            # query rather than return a partial map.
+            if all(row.get('id') is not None for row in data):
+                self._asset_ids_by_sense = {
+                    sense_id: {row['asset_type']: row['id'] for row in data}
+                }
+            else:
+                self._asset_ids_by_sense = {}
+            rows = word_asset_content.hydrate(data)
+            # A row whose stored file could not be read is left out, as a
+            # missing asset is, rather than handed to the renderer as None.
+            return {row['asset_type']: row['content'] for row in rows
+                    if row.get('content') is not None}
         except Exception as e:
             logger.error("Failed to load assets for sense %s: %s", sense_id, e)
             return {}
 
     def _load_asset_ids(self, sense_id: int) -> dict:
-        """Load word_asset IDs for FK reference."""
+        """Load word_asset IDs for FK reference.
+
+        Uses the ids ``_load_assets`` just read for this sense, and queries
+        only when they are not there.
+        """
+        cached = (getattr(self, '_asset_ids_by_sense', None) or {}).get(sense_id)
+        if cached is not None:
+            return dict(cached)
         try:
             resp = (
                 self.db.table('word_assets')

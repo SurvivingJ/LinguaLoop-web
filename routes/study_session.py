@@ -17,6 +17,9 @@ Endpoints (all require auth):
        come from daily_test_loads.daily_session_targets; per-block completion
        from daily_test_loads.completed_blocks.
 
+  POST /api/study-session/seal      (ADR-081) records the full seal once the queue is done
+  GET  /api/study-session/seals?language_id=L&month=YYYY-MM → the month's seal calendar
+
   POST /api/study-session/complete-block
        Body: { language_id, block_id }   block_id ∈ chunked practice ids
          (practice_acq_1, practice_acq_2, practice_maint_1, …; TASK-703) or
@@ -44,7 +47,8 @@ from flask import Blueprint, g, request
 from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
 from services import study_plan_service as _plan  # noqa: F401  (patched by tests)
-from services.day_boundary import plan_today_iso
+from services import seals as _seals
+from services.day_boundary import local_date, plan_timezone, plan_today_iso
 from services.study_session import session as _session
 from services.study_session.queue import (  # noqa: F401  (re-exported: earlier import path)
     SURFACE_BLOCKS as _SURFACE_BLOCKS,
@@ -109,12 +113,75 @@ def get_study_session() -> ApiResponse:
 
     user_id = g.current_user_id
     db = get_db()
-    return api_success(_session.build_study_session(
+    payload = _build(db, user_id, language_id)
+    # A finished day earns the full seal (ADR-081); recorded once, never fails the GET.
+    _seals.mark_session_done(db, user_id, language_id, payload.get('load_date'), payload)
+    return api_success(payload)
+
+
+@study_session_bp.route('/word-stats', methods=['GET'])
+@supabase_jwt_required
+@api_errors("Failed to load word stats")
+def get_word_stats() -> ApiResponse:
+    """GET /api/study-session/word-stats?language_id=L: today's live review and
+    new-word figures for the start card, without rebuilding the session."""
+    language_id = parse_language_id(request.args.get('language_id'))
+    if not language_id:
+        return bad_request("Invalid or missing language_id")
+    db = get_db()
+    return api_success({'word_stats': _session.word_stats_only(
+        g.current_user_id, language_id,
+        practice_service=_practice_service(),
+        mpnw=lambda: _mpnw(db, language_id),
+    )})
+
+
+def _build(db, user_id: str, language_id: int) -> dict:
+    return _session.build_study_session(
         db, user_id, language_id, _today_iso(db, user_id, language_id),
         test_service=get_test_service(),
         practice_service=_practice_service(),
         mpnw=lambda: _mpnw(db, language_id),
-    ))
+    )
+
+
+# ---------------------------------------------------------------------------
+# POST /api/study-session/seal       GET /api/study-session/seals
+# ---------------------------------------------------------------------------
+
+@study_session_bp.route('/seal', methods=['POST'])
+@supabase_jwt_required
+@api_errors("Failed to record the seal")
+def seal_session() -> ApiResponse:
+    """The runner calls this when it shows "Session complete". The server checks the
+    queue itself before recording the full seal, so the client's word is not enough."""
+    data = json_body(silent=True)
+    language_id = parse_language_id(data.get('language_id'))
+    if not language_id:
+        return bad_request("Invalid or missing language_id")
+    user_id = g.current_user_id
+    db = get_db()
+    payload = _build(db, user_id, language_id)
+    sealed = _seals.mark_session_done(db, user_id, language_id, payload.get('load_date'), payload)
+    return api_success({'sealed': sealed, 'load_date': payload.get('load_date')})
+
+
+@study_session_bp.route('/seals', methods=['GET'])
+@supabase_jwt_required
+@api_errors("Failed to load the seal calendar")
+def get_seals() -> ApiResponse:
+    """One month of the seal calendar: GET /api/study-session/seals?language_id=L&month=YYYY-MM
+    (month defaults to the learner's current month)."""
+    language_id = parse_language_id(request.args.get('language_id'))
+    if not language_id:
+        return bad_request("Invalid or missing language_id")
+    user_id = g.current_user_id
+    db = get_db()
+    tz = plan_timezone(db, user_id, language_id)
+    month = _seals.parse_month(request.args.get('month'), local_date(tz))
+    if month is None:
+        return bad_request("month must be YYYY-MM")
+    return api_success(_seals.month_seals(db, user_id, language_id, month, tz))
 
 
 # ---------------------------------------------------------------------------

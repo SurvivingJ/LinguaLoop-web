@@ -195,7 +195,7 @@ RLS, FK enforcement is opt-in per connection).
 
 | Source (local file) | Feeds | Notes |
 |---|---|---|
-| `dim_languages_rows.csv` | `dim_languages` | literal export, 3 rows |
+| `wiki/archive/root-files-2026-12/dim_languages_rows.csv` | `dim_languages` | literal export, 3 rows |
 | `raw/cedict_ts.u8` (CC-CEDICT, 124,933 real entries) | zh `dim_vocabulary` + `dim_word_senses` | one lemma (simplified form) per unique CEDICT headword; multiple CEDICT lines sharing a lemma become multiple senses under one vocab row, exactly like production's polysemy model |
 | `raw/jmdict_eng.json` (JMdict, found during this build, **not** in the recon's source list) | ja `dim_vocabulary` + `dim_word_senses` | filtered to `common: true` entries only (22,630 of 218,461 total) - a real structured dictionary, better than the "derive from corpus" fallback the task anticipated for a language with no local dictionary |
 | `wordfreq` package (`top_n_list('en', 4000)`) + tokens mined from the local EN test transcripts | en `dim_vocabulary` | no local English dictionary exists anywhere in this repo (confirmed - see §"Fidelity gaps" below); this is a real published wordlist standing in for one |

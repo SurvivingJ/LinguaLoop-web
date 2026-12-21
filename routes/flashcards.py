@@ -7,6 +7,7 @@ import logging
 
 from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
+from services.concurrency import run_parallel
 from services.day_boundary import review_today, review_today_iso
 from services.study_time import clamp_active_ms, credit_study_time, parse_client_event_id
 from services.vocabulary.fsrs import CardState, schedule_review
@@ -163,30 +164,39 @@ def submit_review() -> ApiResponse:
         'updated_at': 'now()',
     }
 
-    db.table('user_flashcards') \
-        .update(update_data) \
-        .eq('id', card_id) \
-        .execute()
-
-    # Also update BKT — treat good/easy as correct, again as wrong
+    # The card write, the BKT update and the study-time credit are independent:
+    # run them side by side (one round trip of waiting instead of three or four;
+    # efficiency review 2026-12-19). A failed card write still fails the review.
     knowledge_svc = VocabularyKnowledgeService(db)
     is_correct = rating >= GOOD
-    knowledge_svc.update_from_word_test(
-        user_id=current_user_id,
-        sense_id=row['sense_id'],
-        is_correct=is_correct,
-        language_id=row['language_id'],
-        exercise_type='text_flashcard',
-    )
-
-    # Weekly minutes: best-effort credit, never fails the review.
     event_id = parse_client_event_id(data.get('client_event_id'))
-    if event_id:
-        credit_study_time(
-            db, current_user_id, row['language_id'], 'flashcard',
-            clamp_active_ms('flashcard', data.get('active_ms')),
-            'flashcard_review', event_id,
+    active_ms = clamp_active_ms('flashcard', data.get('active_ms')) if event_id else None
+
+    def _write_card():
+        db.table('user_flashcards') \
+            .update(update_data) \
+            .eq('id', card_id) \
+            .execute()
+
+    def _update_bkt():
+        # good/easy count as correct, again as wrong
+        knowledge_svc.update_from_word_test(
+            user_id=current_user_id,
+            sense_id=row['sense_id'],
+            is_correct=is_correct,
+            language_id=row['language_id'],
+            exercise_type='text_flashcard',
         )
+
+    def _credit_time():
+        # Weekly minutes: best-effort credit, never fails the review.
+        if event_id:
+            credit_study_time(
+                db, current_user_id, row['language_id'], 'flashcard',
+                active_ms, 'flashcard_review', event_id,
+            )
+
+    run_parallel(_write_card, _update_bkt, _credit_time)
 
     return api_success({
         'next_due': new_card.due_date.isoformat() if new_card.due_date else None,

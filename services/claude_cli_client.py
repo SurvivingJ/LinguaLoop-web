@@ -366,7 +366,7 @@ class ClaudeCliClient:
         # The CLI has no response_format parameter; JSON discipline is carried in
         # the system prompt and enforced downstream by clean_json_response plus
         # llm_service's one-shot repair turn.
-        if (payload.get('response_format') or {}).get('type') == 'json_object':
+        if (payload.get('response_format') or {}).get('type') in ('json_object', 'json_schema'):
             system_prompt += (
                 "\n- Respond with a single raw JSON value and nothing else."
             )

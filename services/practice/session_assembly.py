@@ -283,30 +283,6 @@ class SessionAssemblyMixin:
         # swap so a Traditional learner is chunked on the text they will see.
         self._prepare_jumbled_items(payload.get('items'), language_id)
 
-        # TASK-618: interleave due Dual-Translation error-remediation cards into
-        # the session as a separate, non-sense-linked stream — capped so it never
-        # crowds out normal practice, and best-effort so a remediation hiccup
-        # never breaks the practice session. An empty normal session stays empty
-        # (see cards.select_error_exercises_for_practice); GET /next remains the
-        # surface for a due queue with no accompanying practice.
-        try:
-            from services.dual_translation import cards as dt_cards
-            normal_items = payload.get('items', []) or []
-            error_items = dt_cards.select_error_exercises_for_practice(
-                self.db,
-                user_id,
-                language_id=language_id,
-                normal_item_count=len(normal_items),
-            )
-            if error_items:
-                payload['items'] = self._interleave_extras(normal_items, error_items)
-                payload['error_cards_injected'] = len(error_items)
-        except Exception as e:
-            logger.warning(
-                'DT error-card injection failed (non-fatal) for user=%s lang=%s: %s',
-                user_id, language_id, e,
-            )
-
         return payload
 
     def _practice_session_rpc(

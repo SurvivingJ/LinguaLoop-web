@@ -63,10 +63,8 @@ _cfg_cache: dict[tuple[str, int], dict] = {}
 
 
 def _load_cfg(db, pt_name: str, language_id: int) -> dict:
-    key = (pt_name, language_id)
-    if key not in _cfg_cache:
-        _cfg_cache[key] = get_template_config(db, pt_name, language_id)
-    return _cfg_cache[key]
+    # Cached by get_template_config for its TTL (efficiency review 2026-12-19).
+    return get_template_config(db, pt_name, language_id)
 
 
 def pick_homophone_sense(

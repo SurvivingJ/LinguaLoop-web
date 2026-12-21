@@ -6,19 +6,17 @@
    conjugation setup the home view. Words come from the learner's own
    vocabulary (GET /api/particle-drill/conjugation/words) plus the level lists. #}
 {% set task_mode = true %}
-{% set task_back = 'history' %}
 
 {% block title %}Conjugation | LinguaDojo{% endblock %}
 
 {% block body_class %}bg-slate-50 trainer-page{% endblock %}
 
-{% block task_back_href %}{{ url_for('study_session_page', mode='practice') }}{% endblock %}
 {% block task_title %}<span data-pd-title>Conjugation</span>{% endblock %}
 {% block task_glyph %}て{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign/particles.css') }}">
-<script type="importmap">{{ module_assets('js/particles').import_map|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ module_assets('js/particles').import_map|tojson }}</script>
 {% for href in page_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
 {% endblock %}

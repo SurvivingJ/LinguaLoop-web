@@ -45,9 +45,11 @@ from typing import Callable, Iterator
 import httpx
 from openai import (
     OpenAI, APIConnectionError, RateLimitError, APITimeoutError, NotFoundError,
-    APIStatusError, ConflictError, InternalServerError,
+    APIStatusError, BadRequestError, ConflictError, InternalServerError,
 )
 from pydantic import BaseModel, ValidationError
+
+from services import llm_json_schema
 from tenacity import (
     retry,
     stop_after_attempt,
@@ -1132,6 +1134,7 @@ def call_llm(
             disable_reasoning=effective_disable_reasoning,
             language_code=language_code,
             pipeline=log_pipeline,
+            schema=schema,
         )
     except (json.JSONDecodeError, RuntimeError) as exc:
         # A failed headless subprocess (timeout, non-zero exit) is a transport
@@ -1400,6 +1403,33 @@ def _log_failed_primary(exc: Exception, **log_kwargs) -> None:
         logger.warning("failed-primary llm_calls logging failed: %s", log_exc)
 
 
+# Structured outputs (code review 2026-12-11 item 12). A call that asks for
+# ``json_object`` and passes a Pydantic schema sends the schema as
+# ``response_format: json_schema`` (strict where the schema allows it; see
+# services/llm_json_schema.py). There is no switch. A model whose provider
+# refuses json_schema is retried once with json_object and remembered for the
+# life of the process (a provider limit, not a choice between old and new code).
+_JSON_SCHEMA_REFUSED: set[str] = set()
+_JSON_SCHEMA_LOCK = threading.Lock()
+
+
+def _response_format_payload(response_format: str, schema, model: str) -> dict | None:
+    if response_format != 'json_object':
+        return None
+    if schema is not None and model not in _JSON_SCHEMA_REFUSED:
+        return llm_json_schema.response_format_for(schema)
+    return {'type': 'json_object'}
+
+
+def _is_json_schema_refusal(exc: Exception) -> bool:
+    """A 400 or 'no endpoints' 404 that is about the structured-output request."""
+    text = str(exc).lower()
+    if isinstance(exc, NotFoundError):
+        return _is_no_endpoints_for_parameters(exc)
+    return any(k in text for k in ('json_schema', 'response_format', 'structured output',
+                                   'response schema', 'responseschema'))
+
+
 def _make_one_call(
     *,
     client: OpenAI,
@@ -1414,6 +1444,7 @@ def _make_one_call(
     disable_reasoning: bool = False,
     language_code: str | None = None,
     pipeline: str | None = None,
+    schema: type[BaseModel] | None = None,
 ) -> _CallResult:
     """Execute a single API round-trip.
 
@@ -1431,8 +1462,9 @@ def _make_one_call(
         payload['max_tokens'] = max_tokens
     if seed is not None:
         payload['seed'] = seed
-    if response_format == 'json_object':
-        payload['response_format'] = {'type': 'json_object'}
+    rf = _response_format_payload(response_format, schema, model)
+    if rf is not None:
+        payload['response_format'] = rf
     if _is_openrouter(client):
         # Ask OpenRouter to return what the call actually cost. Without this the
         # response carries token counts but no price, and llm_calls.cost_usd
@@ -1562,7 +1594,21 @@ def _make_one_call(
 
     start = time.perf_counter()
     try:
-        response = client.chat.completions.create(**payload)
+        try:
+            response = client.chat.completions.create(**payload)
+        except (BadRequestError, NotFoundError) as exc:
+            if ((payload.get('response_format') or {}).get('type') != 'json_schema'
+                    or not _is_json_schema_refusal(exc)):
+                raise
+            logger.warning(
+                "LLM call to %s refused response_format json_schema (%s) -- retrying "
+                "once with json_object.", model, str(exc)[:200],
+            )
+            payload = {**payload, 'response_format': {'type': 'json_object'}}
+            response = client.chat.completions.create(**payload)
+            # Only now is json_schema known to be the cause: remember it.
+            with _JSON_SCHEMA_LOCK:
+                _JSON_SCHEMA_REFUSED.add(model)
     except NotFoundError as exc:
         extra_body = payload.get('extra_body')
         if not extra_body or not _is_no_endpoints_for_parameters(exc):
@@ -1762,6 +1808,7 @@ def _repair_and_retry(
         disable_reasoning=disable_reasoning,
         language_code=language_code,
         pipeline=log_pipeline,
+        schema=schema,
     )
 
     try:
@@ -1856,6 +1903,7 @@ def _repair_malformed_json(
             disable_reasoning=disable_reasoning,
             language_code=language_code,
             pipeline=log_pipeline,
+            schema=schema,
         )
     except (json.JSONDecodeError, RuntimeError) as exc:
         # Repair turn ALSO failed to produce parseable JSON. Surface the

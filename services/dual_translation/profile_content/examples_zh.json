@@ -1,0 +1,410 @@
+{
+  "version": 1,
+  "l2": "zh",
+  "note": "Correct example sentences per mistake type for learners of Chinese. `mark` is the part (or list of parts) that shows the pattern (it must occur in `text`); `not` is a common wrong version, optional. Glosses in en and ja.",
+  "subtypes": {
+    "omission": [
+      {
+        "text": "我昨天在学校附近的书店买了两本书。",
+        "mark": "学校附近的",
+        "not": "我昨天在书店买了两本书。",
+        "gloss": {
+          "en": "Yesterday I bought two books at the bookshop near school.",
+          "ja": "昨日、学校の近くの本屋で本を二冊買いました。"
+        }
+      },
+      {
+        "text": "他每天早上跑步半个小时。",
+        "mark": "半个小时",
+        "not": "他每天早上跑步。",
+        "gloss": {
+          "en": "He runs for half an hour every morning.",
+          "ja": "彼は毎朝三十分ジョギングします。"
+        }
+      }
+    ],
+    "addition": [
+      {
+        "text": "周末我在家看电视。",
+        "mark": "在家看电视",
+        "not": "周末我在家舒舒服服地看了很多电视。",
+        "gloss": {
+          "en": "At the weekend I watch TV at home.",
+          "ja": "週末は家でテレビを見ます。"
+        }
+      },
+      {
+        "text": "这家饭馆星期天也开门。",
+        "mark": "星期天也开门",
+        "not": "这家饭馆星期天也一直开门到很晚。",
+        "gloss": {
+          "en": "This restaurant is open on Sundays too.",
+          "ja": "このレストランは日曜日も開いています。"
+        }
+      }
+    ],
+    "word_choice": [
+      {
+        "text": "我想了解一下中国的历史。",
+        "mark": "了解",
+        "not": "我想知道一下中国的历史。",
+        "gloss": {
+          "en": "I'd like to learn about Chinese history.",
+          "ja": "中国の歴史について知りたいです。"
+        }
+      },
+      {
+        "text": "这个问题很严重。",
+        "mark": "严重",
+        "not": "这个问题很厉害。",
+        "gloss": {
+          "en": "This problem is very serious.",
+          "ja": "この問題はとても深刻です。"
+        }
+      }
+    ],
+    "collocation": [
+      {
+        "text": "我们应该提高自己的汉语水平。",
+        "mark": "提高",
+        "not": "我们应该增加自己的汉语水平。",
+        "gloss": {
+          "en": "We should improve our level of Chinese.",
+          "ja": "私たちは中国語のレベルを上げるべきです。"
+        }
+      },
+      {
+        "text": "他终于做出了决定。",
+        "mark": "做出了决定",
+        "not": "他终于做了一个决心。",
+        "gloss": {
+          "en": "He finally made a decision.",
+          "ja": "彼はついに決断しました。"
+        }
+      }
+    ],
+    "word_order": [
+      {
+        "text": "我昨天在图书馆学习了三个小时。",
+        "mark": "昨天在图书馆",
+        "not": "我学习了三个小时在图书馆昨天。",
+        "gloss": {
+          "en": "Yesterday I studied at the library for three hours.",
+          "ja": "昨日、図書館で三時間勉強しました。"
+        }
+      },
+      {
+        "text": "她也很喜欢喝茶。",
+        "mark": "也很喜欢",
+        "not": "她很喜欢喝茶也。",
+        "gloss": {
+          "en": "She also really likes drinking tea.",
+          "ja": "彼女もお茶を飲むのがとても好きです。"
+        }
+      }
+    ],
+    "register": [
+      {
+        "text": "王经理，您明天有时间吗？",
+        "mark": "您",
+        "gloss": {
+          "en": "Manager Wang, are you free tomorrow?",
+          "ja": "王部長、明日お時間ありますか。"
+        }
+      },
+      {
+        "text": "哥们儿，晚上一起吃饭呗！",
+        "mark": "一起吃饭呗",
+        "not": "哥们儿，晚上敬请共进晚餐！",
+        "gloss": {
+          "en": "Mate, let's grab dinner tonight!",
+          "ja": "なあ、今晩一緒にご飯食べようぜ。"
+        }
+      }
+    ],
+    "orthography": [
+      {
+        "text": "我在等你的消息。",
+        "mark": "在等",
+        "not": "我再等你的消息。",
+        "gloss": {
+          "en": "I'm waiting for news from you.",
+          "ja": "あなたからの連絡を待っています。"
+        }
+      },
+      {
+        "text": "已经十点了，我们走吧。",
+        "mark": "已经",
+        "not": "己经十点了，我们走吧。",
+        "gloss": {
+          "en": "It's already ten o'clock, let's go.",
+          "ja": "もう十時だから、行きましょう。"
+        }
+      }
+    ],
+    "cohesion_connective": [
+      {
+        "text": "外面下着大雨。尽管如此，比赛还是照常进行了。",
+        "mark": "尽管如此",
+        "not": "外面下着大雨。所以，比赛还是照常进行了。",
+        "gloss": {
+          "en": "It was pouring outside. Even so, the match went ahead as usual.",
+          "ja": "外は大雨でした。それでも、試合は予定どおり行われました。"
+        }
+      },
+      {
+        "text": "先把菜洗干净，然后再切。",
+        "mark": "然后",
+        "not": "先把菜洗干净，但是再切。",
+        "gloss": {
+          "en": "First wash the vegetables, then cut them.",
+          "ja": "まず野菜をきれいに洗って、それから切ります。"
+        }
+      }
+    ],
+    "semantic_anomaly": [
+      {
+        "text": "我渴了，想喝点儿水。",
+        "mark": "喝点儿水",
+        "not": "我渴了，想吃点儿水。",
+        "gloss": {
+          "en": "I'm thirsty, I'd like some water.",
+          "ja": "喉が渇いたので、水を少し飲みたいです。"
+        }
+      },
+      {
+        "text": "他每天坐地铁上班。",
+        "mark": "坐地铁",
+        "not": "他每天坐电话上班。",
+        "gloss": {
+          "en": "He takes the subway to work every day.",
+          "ja": "彼は毎日地下鉄で通勤しています。"
+        }
+      }
+    ],
+    "contradiction": [
+      {
+        "text": "会议三点开始，五点结束。",
+        "mark": "三点开始",
+        "not": "会议五点开始，三点结束。",
+        "gloss": {
+          "en": "The meeting starts at three and ends at five.",
+          "ja": "会議は三時に始まり、五時に終わります。"
+        }
+      },
+      {
+        "text": "哥哥比我大两岁。",
+        "mark": "比我大",
+        "not": "哥哥比我小两岁。",
+        "gloss": {
+          "en": "My older brother is two years older than me.",
+          "ja": "兄は私より二歳年上です。"
+        }
+      }
+    ],
+    "meaning_inversion": [
+      {
+        "text": "这里不能抽烟。",
+        "mark": "不能",
+        "not": "这里可以抽烟。",
+        "gloss": {
+          "en": "You can't smoke here.",
+          "ja": "ここでたばこを吸ってはいけません。"
+        }
+      },
+      {
+        "text": "没有手机，你可以做很多事情。",
+        "mark": "没有手机",
+        "not": "有手机，你可以做很多事情。",
+        "gloss": {
+          "en": "Without a phone, you can do lots of things.",
+          "ja": "スマホがなくても、いろいろなことができます。"
+        }
+      }
+    ],
+    "measure_word": [
+      {
+        "text": "桌子上有一本书和两张纸。",
+        "mark": "一本书和两张纸",
+        "not": "桌子上有一个书和两个纸。",
+        "gloss": {
+          "en": "There's a book and two sheets of paper on the table.",
+          "ja": "机の上に本が一冊と紙が二枚あります。"
+        }
+      },
+      {
+        "text": "我家养了一只猫。",
+        "mark": "一只猫",
+        "not": "我家养了一个猫。",
+        "gloss": {
+          "en": "We have a cat at home.",
+          "ja": "家で猫を一匹飼っています。"
+        }
+      }
+    ],
+    "aspect_negation": [
+      {
+        "text": "我昨天没去上班。",
+        "mark": "没去",
+        "not": "我昨天不去上班。",
+        "gloss": {
+          "en": "I didn't go to work yesterday.",
+          "ja": "昨日は仕事に行きませんでした。"
+        }
+      },
+      {
+        "text": "你去过北京吗？",
+        "mark": "去过",
+        "not": "你去了北京吗过？",
+        "gloss": {
+          "en": "Have you ever been to Beijing?",
+          "ja": "北京に行ったことがありますか。"
+        }
+      }
+    ],
+    "de_particle": [
+      {
+        "text": "她高兴地说：“我考上了！”",
+        "mark": "高兴地说",
+        "not": "她高兴的说：“我考上了！”",
+        "gloss": {
+          "en": "She said happily, \"I passed!\"",
+          "ja": "彼女はうれしそうに「合格した！」と言いました。"
+        }
+      },
+      {
+        "text": "他跑得很快。",
+        "mark": "跑得很快",
+        "not": "他跑的很快。",
+        "gloss": {
+          "en": "He runs very fast.",
+          "ja": "彼は走るのがとても速いです。"
+        }
+      }
+    ],
+    "complement": [
+      {
+        "text": "这本书我已经看完了。",
+        "mark": "看完了",
+        "not": "这本书我已经看了完。",
+        "gloss": {
+          "en": "I've already finished reading this book.",
+          "ja": "この本はもう読み終わりました。"
+        }
+      },
+      {
+        "text": "你找到钥匙了吗？",
+        "mark": "找到",
+        "not": "你找钥匙了吗？",
+        "gloss": {
+          "en": "Did you find the keys?",
+          "ja": "鍵は見つかりましたか。"
+        }
+      }
+    ],
+    "ba_bei": [
+      {
+        "text": "请把书放在桌子上。",
+        "mark": "把书放在桌子上",
+        "not": "请把书放。",
+        "gloss": {
+          "en": "Please put the book on the table.",
+          "ja": "本を机の上に置いてください。"
+        }
+      },
+      {
+        "text": "我的自行车被人偷走了。",
+        "mark": "被人偷走了",
+        "not": "我的自行车被偷。",
+        "gloss": {
+          "en": "My bike was stolen.",
+          "ja": "自転車を盗まれてしまいました。"
+        }
+      }
+    ],
+    "separable_verb": [
+      {
+        "text": "我明天跟朋友见面。",
+        "mark": "跟朋友见面",
+        "not": "我明天见面朋友。",
+        "gloss": {
+          "en": "I'm meeting a friend tomorrow.",
+          "ja": "明日、友達と会います。"
+        }
+      },
+      {
+        "text": "你能帮我一个忙吗？",
+        "mark": "帮我一个忙",
+        "not": "你能帮忙我吗？",
+        "gloss": {
+          "en": "Can you do me a favour?",
+          "ja": "ちょっと手伝ってもらえますか。"
+        }
+      }
+    ],
+    "coverb": [
+      {
+        "text": "我晚上给你打电话。",
+        "mark": "给你打电话",
+        "not": "我晚上打电话给你的。",
+        "gloss": {
+          "en": "I'll call you this evening.",
+          "ja": "夜、電話します。"
+        }
+      },
+      {
+        "text": "他对历史很感兴趣。",
+        "mark": "对历史",
+        "not": "他很感兴趣历史。",
+        "gloss": {
+          "en": "He is very interested in history.",
+          "ja": "彼は歴史にとても興味があります。"
+        }
+      }
+    ],
+    "connective": [
+      {
+        "text": "虽然天气不好，但是我们还是出去了。",
+        "mark": [
+          "虽然",
+          "但是"
+        ],
+        "not": "虽然天气不好，所以我们还是出去了。",
+        "gloss": {
+          "en": "Although the weather was bad, we still went out.",
+          "ja": "天気は悪かったけれど、それでも出かけました。"
+        }
+      },
+      {
+        "text": "因为下雨，所以比赛推迟了。",
+        "mark": [
+          "因为",
+          "所以"
+        ],
+        "not": "因为下雨，但是比赛推迟了。",
+        "gloss": {
+          "en": "Because it rained, the match was postponed.",
+          "ja": "雨が降ったので、試合は延期されました。"
+        }
+      }
+    ],
+    "topic_comment": [
+      {
+        "text": "这本书，我已经看过三遍了。",
+        "mark": "这本书",
+        "gloss": {
+          "en": "This book, I've already read it three times.",
+          "ja": "この本は、もう三回読みました。"
+        }
+      },
+      {
+        "text": "北京的冬天，又冷又干。",
+        "mark": "北京的冬天",
+        "gloss": {
+          "en": "Winter in Beijing is both cold and dry.",
+          "ja": "北京の冬は、寒くて乾燥しています。"
+        }
+      }
+    ]
+  }
+}

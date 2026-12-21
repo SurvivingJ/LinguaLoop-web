@@ -164,6 +164,8 @@ class TestSessionModuleGraph:
             'js/session/tail.js',
             # The Today card's run-sheet: pure, no imports of its own, painted on first load.
             'js/session/runsheet.js',
+            # "How much is left" wording for the session strip: pure, imports only dom.js.
+            'js/session/progress.js',
         }
 
     def test_every_relative_import_resolves_to_a_mapped_module(self, repo_app):
@@ -184,7 +186,12 @@ class TestSessionModuleGraph:
         assert "module_assets('js/session', 'controller.js')" in html
         assert html.index('type="importmap"') < html.index('rel="modulepreload"')
         assert html.index('rel="modulepreload"') < html.index('type="module"')
-        # The session request starts in the head, before the module graph.
-        assert html.index('__ldSessionEarly') < html.index('type="module"')
+        # The session request starts in the head, before the module graph
+        # (an external script: the CSP allows no inline script).
+        early = "js/pages/session-early-request.js"
+        assert html.index(early) < html.index('type="module"')
         head, _, _ = html.partition('{% block content %}')
-        assert 'type="importmap"' in head and "fetch(early.url" in head
+        assert 'type="importmap"' in head and early in head
+        with open(os.path.join(REPO, 'static', early), encoding='utf-8') as fh:
+            src = fh.read()
+        assert '__ldSessionEarly' in src and 'fetch(early.url' in src

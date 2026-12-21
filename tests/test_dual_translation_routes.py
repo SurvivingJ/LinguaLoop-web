@@ -468,7 +468,6 @@ def _stub_next_inputs(monkeypatch, l1=2, l2=3, history=None):
 class TestGetNext:
 
     def test_404_when_no_passage_available(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_should_serve_error_card', lambda: False)
         monkeypatch.setattr(dt_routes, '_resolve_l1_language_id', lambda db, uid: 2)
         monkeypatch.setattr(dt_routes, '_attempted_tests', lambda db, uid: [
             {'test_id': 't1', 'language_id': 3, 'created_at': '2026-11-01T00:00:00Z'},
@@ -756,7 +755,18 @@ class TestFetchProfileEntries:
             'severity_rank': 8.0,
             'remediation_status': 'queued',
             'trend': {'window_days': 30, 'current_count': 5, 'previous_count': 8, 'delta_pct': -37.5},
+            # an unknown (retired) type keeps its bare name; a known one gets its plain name
+            'title': 'Article omission', 'what': None, 'text_lang': 'en', 'word_level': False,
         }]
+
+    def test_plain_name_in_the_learners_language(self, monkeypatch):
+        db = _FakeDB({'dt_error_profile_entry': [{
+            'l1_language_id': 1, 'l2_language_id': 3, 'subtype': 'wa_ga', 'count': 2,
+            'severity_rank': 2.0, 'trend': None, 'remediation_status': 'watching'}]})
+        monkeypatch.setattr(DimensionService, 'get_language_code',
+                            classmethod(lambda cls, lid: {1: 'zh', 3: 'ja'}[lid]))
+        row = dt_routes._fetch_profile_entries(db, 'u1')[0]
+        assert row['title'] == 'は 还是 が' and row['text_lang'] == 'zh' and row['what']
 
     def test_empty_when_no_rows(self):
         db = _FakeDB({'dt_error_profile_entry': []})
@@ -807,216 +817,14 @@ class TestGetProfile:
 
 
 # ---------------------------------------------------------------------------
-# _fetch_due_cards / _get_card / _apply_card_review (TASK-614)
+# GET /next serves a passage (the error-card queue was retired, ADR-062)
 # ---------------------------------------------------------------------------
 
-class TestFetchDueCards:
+class TestNextServesPassages:
 
-    def test_maps_rows_into_card_dicts(self):
-        db = _FakeDB({
-            'dt_card': [{
-                'id': 11, 'card_type': 'cloze', 'subtype': 'article',
-                'prompt_payload': {'prompt': '____ cat', 'answer': 'the'},
-                'state': 'new', 'due_date': None,
-            }],
-        })
-
-        result = dt_routes._fetch_due_cards(db, 'u1')
-
-        assert result == [{
-            'card_id': 11, 'card_type': 'cloze', 'subtype': 'article',
-            'prompt_payload': {'prompt': '____ cat', 'answer': 'the'},
-            'state': 'new', 'due_date': None,
-        }]
-
-    def test_empty_when_no_due_cards(self):
-        db = _FakeDB({'dt_card': []})
-        assert dt_routes._fetch_due_cards(db, 'u1') == []
-
-
-class TestGetCard:
-
-    def test_returns_row_when_found(self):
-        db = _FakeDB({'dt_card': [{'id': 11, 'user_id': 'u1', 'state': 'new'}]})
-        assert dt_routes._get_card(db, 11) == {'id': 11, 'user_id': 'u1', 'state': 'new'}
-
-    def test_none_when_not_found(self):
-        db = _FakeDB({'dt_card': []})
-        assert dt_routes._get_card(db, 11) is None
-
-
-class TestApplyCardReview:
-
-    def test_new_card_good_rating_graduates_to_review_state(self):
-        row = {
-            'stability': None, 'difficulty': None, 'due_date': None,
-            'last_review': None, 'reps': 0, 'lapses': 0, 'state': 'new',
-        }
-
-        new_card = dt_routes._apply_card_review(row, 3)  # GOOD
-
-        assert new_card.state == 'review'
-        assert new_card.reps == 1
-        assert new_card.due_date is not None
-
-    def test_again_rating_increments_lapses(self):
-        row = {
-            'stability': 5.0, 'difficulty': 4.0, 'due_date': '2026-07-10',
-            'last_review': '2026-07-01T00:00:00+00:00', 'reps': 3, 'lapses': 0,
-            'state': 'review',
-        }
-
-        new_card = dt_routes._apply_card_review(row, 1)  # AGAIN
-
-        assert new_card.state == 'relearning'
-        assert new_card.lapses == 1
-
-
-# ---------------------------------------------------------------------------
-# POST /api/dual-translation/cards/<id>/review
-# ---------------------------------------------------------------------------
-
-class TestSubmitCardReview:
-
-    _OWNER_ID = 'test-user-id-123'  # matches conftest's mocked auth identity
-
-    def _card_row(self, user_id=_OWNER_ID):
-        return {
-            'id': 11, 'user_id': user_id, 'stability': None, 'difficulty': None,
-            'due_date': None, 'last_review': None, 'reps': 0, 'lapses': 0, 'state': 'new',
-        }
-
-    def test_400_when_rating_missing_or_invalid(self, client, auth_headers):
-        resp = client.post(
-            '/api/dual-translation/cards/11/review', headers=auth_headers, json={'rating': 9},
-        )
-        assert resp.status_code == 400
-
-    def test_404_when_card_not_found(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_get_card', lambda db, cid: None)
-
-        resp = client.post(
-            '/api/dual-translation/cards/11/review', headers=auth_headers, json={'rating': 3},
-        )
-        assert resp.status_code == 404
-
-    def test_403_when_not_owner(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_get_card', lambda db, cid: self._card_row(user_id='someone-else'))
-
-        resp = client.post(
-            '/api/dual-translation/cards/11/review', headers=auth_headers, json={'rating': 3},
-        )
-        assert resp.status_code == 403
-
-    def test_200_updates_fsrs_state_and_logs_review(self, client, app, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_get_card', lambda db, cid: self._card_row())
-
-        resp = client.post(
-            '/api/dual-translation/cards/11/review', headers=auth_headers, json={'rating': 3},
-        )
-
-        assert resp.status_code == 200
-        data = resp_json(resp)
-        assert data['new_state'] == 'review'
-        assert data['next_due'] is not None
-
-        calls = app.mock_supabase.table.return_value
-        card_update = calls.update.call_args_list
-        # last update() call on the shared mock chain is dt_card's FSRS state write
-        assert any(c.args[0].get('state') == 'review' for c in card_update)
-
-        review_insert = calls.insert.call_args[0][0]
-        assert review_insert == {'card_id': 11, 'rating': 3, 'was_correct': True}
-
-    def test_was_correct_inferred_false_on_again_rating(self, client, app, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_get_card', lambda db, cid: self._card_row())
-
-        resp = client.post(
-            '/api/dual-translation/cards/11/review', headers=auth_headers, json={'rating': 1},
-        )
-
-        assert resp.status_code == 200
-        review_insert = app.mock_supabase.table.return_value.insert.call_args[0][0]
-        assert review_insert['was_correct'] is False
-
-    def test_explicit_was_correct_overrides_inference(self, client, app, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_get_card', lambda db, cid: self._card_row())
-
-        resp = client.post(
-            '/api/dual-translation/cards/11/review', headers=auth_headers,
-            json={'rating': 3, 'was_correct': False},
-        )
-
-        assert resp.status_code == 200
-        review_insert = app.mock_supabase.table.return_value.insert.call_args[0][0]
-        assert review_insert['was_correct'] is False
-
-
-# ---------------------------------------------------------------------------
-# GET /next error-card interleaving (TASK-614)
-# ---------------------------------------------------------------------------
-
-class TestNextInterleavesErrorCards:
-
-    def test_serves_error_card_when_selected_and_due(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_should_serve_error_card', lambda: True)
-        seen = []
-
-        def _card(db, uid, l2=None):
-            seen.append(l2)
-            return {
-                'card_id': 11, 'card_type': 'cloze', 'subtype': 'article',
-                'prompt_payload': {'prompt': '____ cat', 'answer': 'the'},
-                'state': 'new', 'due_date': None,
-            }
-        monkeypatch.setattr(dt_routes, '_next_due_error_card', _card)
-
-        def _no_reads(*a, **k):
-            raise AssertionError("a card for a known language needs no passage reads")
-        monkeypatch.setattr(dt_routes, '_next_inputs', _no_reads)
-
-        resp = client.get('/api/dual-translation/next?language_id=3', headers=auth_headers)
-
-        assert resp.status_code == 200
-        data = resp_json(resp)
-        assert data['type'] == 'error_card'
-        assert data['card_id'] == 11
-        assert seen == [3]
-
-    def test_language_from_the_latest_attempt_filters_the_card(self, client, auth_headers, monkeypatch):
-        """No language_id (an older client): the card is chosen only after the
-        language is resolved, and only for that language (TASK-991)."""
-        monkeypatch.setattr(dt_routes, '_should_serve_error_card', lambda: True)
-        seen = []
-        monkeypatch.setattr(dt_routes, '_next_due_error_card',
-                            lambda db, uid, l2=None: seen.append(l2) or {'card_id': 11, 'subtype': 'a'})
-        _stub_next_inputs(monkeypatch, l2=1)
-
-        resp = client.get('/api/dual-translation/next', headers=auth_headers)
-
-        assert resp.status_code == 200 and resp_json(resp)['card_id'] == 11
-        assert seen == [1]
-
-    def test_no_card_when_no_language_is_known(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_should_serve_error_card', lambda: True)
-
-        def _boom(db, uid, l2=None):
-            raise AssertionError("no card may be served without a known study language")
-        monkeypatch.setattr(dt_routes, '_next_due_error_card', _boom)
-        _stub_next_inputs(monkeypatch, l2=None)
-
-        resp = client.get('/api/dual-translation/next', headers=auth_headers)
-
-        assert resp.status_code == 404
-        assert resp_json(resp)['error_code'] == dt_routes.NO_PASSAGES
-
-    def test_falls_through_to_passage_when_selected_but_none_due(
-        self, client, app, auth_headers, monkeypatch,
-    ):
+    def test_serves_a_passage(self, client, app, auth_headers, monkeypatch):
         from unittest.mock import MagicMock
 
-        monkeypatch.setattr(dt_routes, '_should_serve_error_card', lambda: True)
-        monkeypatch.setattr(dt_routes, '_next_due_error_card', lambda db, uid, l2=None: None)
         monkeypatch.setattr(dt_routes, '_resolve_l1_language_id', lambda db, uid: 2)
         monkeypatch.setattr(dt_routes, '_attempted_tests', lambda db, uid: [
             {'test_id': 't1', 'language_id': 3, 'created_at': '2026-11-01T00:00:00Z'},
@@ -1041,33 +849,10 @@ class TestNextInterleavesErrorCards:
         assert data['type'] == 'passage'
         assert data['submission_id'] == 42
 
-    def test_serves_passage_when_not_selected(self, client, app, auth_headers, monkeypatch):
-        from unittest.mock import MagicMock
-
-        monkeypatch.setattr(dt_routes, '_should_serve_error_card', lambda: False)
-
-        def _boom(db, uid, l2=None):
-            raise AssertionError("should not check for due cards when not interleaving this call")
-        monkeypatch.setattr(dt_routes, '_next_due_error_card', _boom)
-
-        monkeypatch.setattr(dt_routes, '_resolve_l1_language_id', lambda db, uid: 2)
-        monkeypatch.setattr(dt_routes, '_attempted_tests', lambda db, uid: [
-            {'test_id': 't1', 'language_id': 3, 'created_at': '2026-11-01T00:00:00Z'},
-        ])
-        _stub_next_inputs(monkeypatch)
-        monkeypatch.setattr(dt_routes, '_choose_next',
-                            lambda db, uid, l1, l2, attempts, **kw: dict(_WINDOW_CHOICE))
-        monkeypatch.setattr(DimensionService, 'get_language_code', classmethod(lambda cls, lid: 'ja'))
-
-        def _no_active_rubric(db):
-            raise RuntimeError("no active dt_rubric_version row")
-        monkeypatch.setattr(dt_routes, 'get_active_rubric', _no_active_rubric)
-
-        app.mock_supabase.table.return_value.insert.return_value.execute.return_value = (
-            MagicMock(data=[{'id': 42}])
-        )
+    def test_404_when_no_study_language_is_known(self, client, auth_headers, monkeypatch):
+        _stub_next_inputs(monkeypatch, l2=None)
 
         resp = client.get('/api/dual-translation/next', headers=auth_headers)
 
-        assert resp.status_code == 200
-        assert resp_json(resp)['type'] == 'passage'
+        assert resp.status_code == 404
+        assert resp_json(resp)['error_code'] == dt_routes.NO_PASSAGES

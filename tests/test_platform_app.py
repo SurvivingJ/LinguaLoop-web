@@ -9,7 +9,9 @@ import pytest
 from flask import url_for
 
 from web.pages import LOGIN_REDIRECTS, PAGES
-from web.security import CSP_REPORT_ONLY
+import re
+
+from web.security import csp_policy
 
 
 def _json(resp):
@@ -64,6 +66,7 @@ EXPECTED_PAGE_URLS = {
     'pinyin_test_page': '/test/abc/pinyin',
     'pitch_accent_test_page': '/test/abc/pitch-accent',
     'dictation_test_page': '/test/abc/dictation',
+    'shadowing_test_page': '/test/abc/shadowing',
     'flashcards': '/flashcards',
     'word_list_page': '/word-list',
     'calibration_page': '/calibration',
@@ -82,6 +85,7 @@ EXPECTED_PAGE_URLS = {
     'dual_translation_page': '/dual-translation',
     'dual_translation_profile_page': '/dual-translation/profile',
     'knowledge_page': '/knowledge',
+    'root_garden_page': '/root-garden',
     'admin_vocab_preview': '/admin/vocab-preview',
     'logout': '/logout',
 }
@@ -133,10 +137,63 @@ def test_hsts_only_when_the_request_is_secure(client):
     assert resp.headers['Strict-Transport-Security'].startswith('max-age=')
 
 
-def test_csp_stays_report_only(client):
+def _nonce(policy):
+    return re.search(r"'nonce-([A-Za-z0-9_-]+)'", policy).group(1)
+
+
+def test_csp_is_enforced_without_unsafe_inline_scripts(client):
     resp = client.get('/login')
-    assert resp.headers['Content-Security-Policy-Report-Only'] == CSP_REPORT_ONLY
+    policy = resp.headers['Content-Security-Policy']
+    assert 'Content-Security-Policy-Report-Only' not in resp.headers
+    script_src = next(d for d in policy.split('; ') if d.startswith('script-src '))
+    assert "'unsafe-inline'" not in script_src and "'unsafe-eval'" not in script_src
+    assert "script-src-attr 'none'" in policy and "object-src 'none'" in policy
+    assert policy == csp_policy(_nonce(policy))
+
+
+def test_csp_nonce_is_fresh_per_request(client):
+    a = _nonce(client.get('/login').headers['Content-Security-Policy'])
+    b = _nonce(client.get('/login').headers['Content-Security-Policy'])
+    assert a != b and len(a) >= 22
+
+
+def test_csp_is_not_sent_on_json(client):
+    resp = client.get('/api/health')
     assert 'Content-Security-Policy' not in resp.headers
+
+
+_INLINE_SCRIPT = re.compile(r'<script\b(?![^>]*\bsrc=)([^>]*)>', re.I)
+_HANDLER_ATTR = re.compile(r'<[a-z][^>]*\son[a-z]+\s*=', re.I)
+
+
+@pytest.mark.parametrize('rule,endpoint,template', PAGES)
+def test_every_page_passes_its_own_csp(client, rule, endpoint, template):
+    """Every inline script on a rendered page carries this response's nonce
+    (JSON data blocks are not executed and need none), and no element has an
+    inline event handler (script-src-attr 'none')."""
+    url = re.sub(r'<(?:\w+:)?(\w+)>', lambda m: '1' if 'id' in m.group(1) else 'x', rule)
+    resp = client.get(url)
+    if resp.status_code != 200 or not resp.content_type.startswith('text/html'):
+        pytest.skip(f'{url} -> {resp.status_code}')
+    html = resp.get_data(as_text=True)
+    nonce = _nonce(resp.headers['Content-Security-Policy'])
+    for attrs in _INLINE_SCRIPT.findall(html):
+        if 'application/json' in attrs:
+            continue
+        assert f'nonce="{nonce}"' in attrs, f'{url}: inline <script{attrs}> without the nonce'
+    assert not _HANDLER_ATTR.search(html), f'{url}: inline event handler'
+
+
+def test_no_template_has_inline_handlers_or_unnonced_scripts():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / 'templates'
+    for path in root.rglob('*.html'):
+        text = path.read_text(encoding='utf-8')
+        assert not _HANDLER_ATTR.search(text), f'{path.name}: inline event handler'
+        for attrs in _INLINE_SCRIPT.findall(text):
+            if 'application/json' in attrs:
+                continue
+            assert 'nonce="{{ csp_nonce() }}"' in attrs, f'{path.name}: inline <script{attrs}>'
 
 
 # ---------------------------------------------------------------------------

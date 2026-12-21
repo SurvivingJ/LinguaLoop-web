@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from services.dual_translation import atomic_save
 from services.dual_translation.repair import budget, hooks, recheck, service, settings, store
 from services.dual_translation.repair import sentences as repair_sentences
 from services.dual_translation.sentence_refs import LANG_CODE
@@ -80,18 +81,21 @@ class FakeStore:
         self.ids = itertools.count(1)
         self.lock_held = set()
         self.fail_insert_session = False
+        self.leave_session_without_items = 0
         # the kind CHECK of dt_repair_event: drill_finished needs migrations/dt_repair_drill_event.sql
         self.allowed_kinds = {"step_opened", "hint_shown", "revision_checked", "answer_shown", "disputed",
                               "kept", "skipped", "episode_closed", "drill_finished"}
 
     def install(self, mp):
         for name in ("get_submission", "get_passage", "get_error_rows",
-                     "insert_session", "get_session", "get_session_by_submission", "update_session",
-                     "open_sessions", "insert_items", "get_item", "get_items", "update_item",
+                     "get_session", "get_session_by_submission", "update_session",
+                     "open_sessions", "get_item", "get_items", "update_item",
                      "due_candidates", "expire_items", "acquire_check_lock", "release_check_lock",
-                     "insert_event", "get_check_event", "get_drill_event", "last_episode_event"):
+                     "insert_event", "get_check_event", "get_drill_event", "last_episode_event",
+                     "check_events"):
             mp.setattr(store, name, getattr(self, name))
         mp.setattr(repair_sentences, "_range_l1_texts", self.range_l1_texts)
+        mp.setattr(atomic_save, "save_repair_session", self.save_repair_session)
 
     # existing tables
     def get_submission(self, db, sid):
@@ -119,6 +123,20 @@ class FakeStore:
         self.sessions[sid] = {"id": sid, "created_at": NOW.isoformat(), "closed_early": None,
                               "finished_at": None, "total_ms": None, **copy.deepcopy(row)}
         return copy.deepcopy(self.sessions[sid])
+
+    def save_repair_session(self, db, session_row, item_rows):
+        """dt_save_repair_session (ADR-061): the session and its items in one transaction; an
+        existing session for the submission is returned as it is and gets items only while it has
+        none. ``leave_session_without_items`` models a session as an older version of the code
+        could leave it (the session row stored, the items insert failed)."""
+        if self.leave_session_without_items:
+            self.leave_session_without_items -= 1
+            self.insert_session(db, session_row)
+            raise RuntimeError("items insert failed")
+        session = self.insert_session(db, session_row)
+        if item_rows and not self.get_items(db, session["id"]):
+            self.insert_items(db, [{**row, "session_id": session["id"]} for row in item_rows])
+        return session
 
     def get_session(self, db, sid):
         return copy.deepcopy(self.sessions.get(sid))
@@ -200,6 +218,10 @@ class FakeStore:
         return next((copy.deepcopy(e) for e in self.events
                      if e["item_id"] == iid and e["kind"] == "drill_finished"
                      and e.get("sitting") == sitting), None)
+
+    def check_events(self, db, iid, sitting):
+        return [copy.deepcopy(e) for e in self.events
+                if e["item_id"] == iid and e["kind"] == "revision_checked" and e.get("sitting") == sitting]
 
     def last_episode_event(self, db, iid):
         evs = [e for e in self.events if e["item_id"] == iid and e["kind"] == "episode_closed"]
@@ -362,21 +384,14 @@ class TestStart:
 
 
 class TestCachedSessionWithoutItems:
-    """B-05: the session row and its items are two inserts. When the items
-    insert fails, the open session is left with no items; the cached re-submit
-    path used to serve it as a redacted grade with zero steps for 24 h."""
+    """B-05: before ADR-061 the session row and its items were two inserts, and a failed items
+    insert left an open session with no items (the cached re-submit path used to serve it as a
+    redacted grade with zero steps for 24 h). New sessions are written in one transaction, but
+    sessions already stored this way are still healed on the cached path."""
 
     @staticmethod
     def _fail_items_once(scenario, monkeypatch, times=1):
-        real = scenario.store.insert_items
-        left = {"n": times}
-
-        def flaky(db, rows):
-            if left["n"]:
-                left["n"] -= 1
-                raise RuntimeError("items insert failed")
-            return real(db, rows)
-        monkeypatch.setattr(store, "insert_items", flaky)
+        scenario.store.leave_session_without_items = times
 
     def test_items_are_recreated_on_the_cached_path(self, scenario, monkeypatch):
         self._fail_items_once(scenario, monkeypatch)
@@ -416,9 +431,9 @@ class TestCachedSessionWithoutItems:
         assert session["status"] == "finished" and scenario.store.items == {}
         before = copy.deepcopy(scenario.store.sessions)
 
-        def no_insert(db, rows):
+        def no_insert(db, session_row, rows):
             raise AssertionError("a finished session must not be re-planned")
-        monkeypatch.setattr(store, "insert_items", no_insert)
+        monkeypatch.setattr(atomic_save, "save_repair_session", no_insert)
         resp = hooks.for_cached(None, USER, 9001, contract_for([]))
         assert resp["repair"]["clean"] is True and "redacted" not in resp
         assert scenario.store.sessions == before
@@ -427,9 +442,9 @@ class TestCachedSessionWithoutItems:
         submit(scenario)
         n_items = len(scenario.store.items)
 
-        def no_insert(db, rows):
+        def no_insert(db, session_row, rows):
             raise AssertionError("no re-plan for a healthy session")
-        monkeypatch.setattr(store, "insert_items", no_insert)
+        monkeypatch.setattr(atomic_save, "save_repair_session", no_insert)
         resp = hooks.for_cached(None, USER, 9001, contract_for(error_rows()))
         assert resp["redacted"] is True and len(resp["repair"]["steps"]) == 2
         assert len(scenario.store.items) == n_items
@@ -625,6 +640,88 @@ class TestHintsAndChecks:
         assert e.value.code == "BAD_REQUEST"
 
 
+class TestLastTryAndAttempts:
+    """The issue in the text just checked (from the second failed check), the answer screen
+    built on the last try, and the attempts review sent when the step closes."""
+
+    def _still(self, scenario, iid, n, word):
+        scenario.rc.ok(rc_err("register", "major", [7, 7 + len(word)], word, "great"))
+        return service.check(None, USER, iid, body(text=f"It's a {word} way to learn by doing.",
+                                                   client_check_id=CID.format(n)))
+
+    def test_issue_is_shown_from_the_second_failed_check_without_a_hint(self, scenario):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        first = self._still(scenario, iid, 1, "cool")
+        assert first["where"] is None and first["kind"] is None
+        second = self._still(scenario, iid, 2, "neat")
+        assert second["where"] == {"start": 7, "end": 11, "text": "neat", "point": False}
+        assert second["kind"] == {"text": "语体不符", "lang": "zh"}
+        assert scenario.store.items[iid]["hint_level"] == 0       # not counted as a hint
+        assert second["hints_used"] == 0 and second["attempts"] is None
+
+    def test_reveal_shows_the_last_try_and_its_correction(self, scenario):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        self._still(scenario, iid, 1, "cool")
+        r = service.reveal(None, USER, iid, body(reason="asked"))
+        a = r["answer"]
+        assert a["learner_sentence"] == "It's a sick way to learn by doing."     # unchanged
+        assert a["last_sentence"] == "It's a cool way to learn by doing."
+        assert a["last_marks"] == [[7, 11]]
+        assert a["corrected_sentence"] == "It's a great way to learn by doing."
+        assert a["corrected_marks"] == [[7, 12]]
+        assert r["drill"]["copy_text"] == a["answer_sentence"]                   # the drill is unchanged
+        again = service.reveal(None, USER, iid, body(reason="asked"))            # closed: same answer
+        assert again["answer"] == a and again["attempts"] == r["attempts"]
+
+    def test_reveal_without_a_check_has_no_last_try(self, scenario):
+        submit(scenario)
+        r = service.reveal(None, USER, _items(scenario)[1]["id"], body(reason="asked"))
+        a = r["answer"]
+        assert a["last_sentence"] is None and a["corrected_sentence"] is None
+        assert r["attempts"] is None
+
+    def test_fixed_sends_every_attempt_and_what_kept_coming_up(self, scenario):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        self._still(scenario, iid, 1, "cool")
+        scenario.rc.fail("timeout")                                               # errors are not attempts
+        service.check(None, USER, iid, body(text="It's a rad way to learn by doing.",
+                                            client_check_id=CID.format(2)))
+        self._still(scenario, iid, 3, "neat")
+        scenario.rc.ok()
+        r = service.check(None, USER, iid, body(text="It's a great way to learn by doing!",
+                                                client_check_id=CID.format(4)))
+        assert r["result"] == "fixed"
+        att = r["attempts"]["attempts"]
+        assert [x["result"] for x in att] == ["original", "still_flagged", "still_flagged", "fixed"]
+        assert att[0]["text"] == "It's a sick way to learn by doing." and att[0]["marks"] == [[7, 11]]
+        assert att[2]["text"] == "It's a neat way to learn by doing." and att[2]["marks"] == [[7, 11]]
+        assert att[3]["marks"] == [] and att[3]["kinds"] == []
+        assert att[1]["kinds"] == [{"slug": "register", "text": "语体不符", "lang": "zh"}]
+        assert r["attempts"]["common"] == [{"slug": "register", "text": "语体不符", "lang": "zh", "count": 3}]
+        # the replay of the same check returns the same review
+        replay = service.check(None, USER, iid, body(text="It's a great way to learn by doing!",
+                                                     client_check_id=CID.format(4)))
+        assert replay["attempts"] == r["attempts"]
+        # a fixed step's answer never shows its (accepted) last try as a mistake
+        shown = service.reveal(None, USER, iid, body(reason="asked"))
+        assert shown["answer"]["last_sentence"] is None
+
+    def test_whole_sentence_correction_has_no_corrected_try(self, scenario):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+        err = rc_err("register", "major", [7, 11], "cool", "great")
+        err["correction_source"] = "reference_sentence"
+        scenario.rc.ok(err)
+        service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
+                                            client_check_id=CID.format(1)))
+        a = service.reveal(None, USER, iid, body(reason="asked"))["answer"]
+        assert a["last_sentence"] == "It's a cool way to learn by doing." and a["last_marks"] == [[7, 11]]
+        assert a["corrected_sentence"] is None
+
+
 class TestRevealDisputeFinish:
     def test_reveal_answer_object(self, scenario):
         submit(scenario)
@@ -671,7 +768,7 @@ class TestRevealDisputeFinish:
         assert scenario.store.items[iid]["step_kind"] == "unsure"
         r = service.dispute(None, USER, iid, body())
         assert r == {"item_id": iid, "closed": True, "outcome": "unsure_dismissed", "answer": None,
-                     "back_later": None}
+                     "back_later": None, "attempts": None}
         assert "kept" in scenario.store.kinds(iid)
 
     def test_finish_and_summary_and_result(self, scenario, monkeypatch):
@@ -1020,7 +1117,7 @@ class TestDrillPayload:
             for gaps in (rd["gaps"], rd["retry_gaps"]):
                 assert gaps and all(0 <= a < b <= len(d["copy_text"]) for a, b in gaps)
                 assert any(a < 12 and 7 < b for a, b in gaps)          # the changed phrase is always practised
-        assert set(r) == {"item_id", "closed", "outcome", "answer", "back_later", "drill"}
+        assert set(r) == {"item_id", "closed", "outcome", "answer", "back_later", "drill", "attempts"}
 
     def test_the_same_reveal_again_is_idempotent_and_carries_the_same_drill(self, scenario, weights):
         iid, first = self.reveal(scenario)

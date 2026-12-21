@@ -1,22 +1,41 @@
 """Response security headers."""
 
-from flask import abort, request
+import secrets
 
-# Content-Security-Policy in REPORT-ONLY mode: the browser reports violations
-# and blocks nothing, so it is safe while inline <script>/<style> remain.
-# 'unsafe-inline' is intentional until that inline code is gone. Bootstrap,
-# Font Awesome and Bootstrap Icons are self-hosted under static/vendor/; the
-# only third party left is Google Fonts.
-CSP_REPORT_ONLY = "; ".join([
-    "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' data: https://fonts.gstatic.com",
-    "img-src 'self' data: https:",
-    "connect-src 'self'",
-    "base-uri 'self'",
-    "frame-ancestors 'self'",
-])
+from flask import abort, g, request
+
+# Content-Security-Policy. Scripts run only from this origin or, for the inline
+# import maps (browsers cannot load an import map from a file), with this
+# request's nonce: no 'unsafe-inline' for scripts. Styles keep 'unsafe-inline'
+# (style attributes are everywhere; a later step). Bootstrap, Font Awesome and
+# Bootstrap Icons are self-hosted under static/vendor/; the only third party
+# left is Google Fonts.
+#
+# The policy is always enforced on HTML responses: there is no switch to report-only or off.
+
+
+def csp_policy(nonce: str) -> str:
+    return "; ".join([
+        "default-src 'self'",
+        f"script-src 'self' 'nonce-{nonce}'",
+        "script-src-attr 'none'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        "img-src 'self' data: https:",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "frame-ancestors 'self'",
+    ])
+
+
+def csp_nonce() -> str:
+    """This request's script nonce (templates: ``nonce="{{ csp_nonce() }}"``)."""
+    nonce = getattr(g, '_csp_nonce', None)
+    if nonce is None:
+        nonce = g._csp_nonce = secrets.token_urlsafe(18)
+    return nonce
+
 
 HSTS = 'max-age=31536000'
 
@@ -36,8 +55,10 @@ def init_security_headers(app):
         if request.is_secure:
             response.headers.setdefault('Strict-Transport-Security', HSTS)
         if response.headers.get('Content-Type', '').startswith('text/html'):
-            response.headers.setdefault('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY)
+            response.headers.setdefault('Content-Security-Policy', csp_policy(csp_nonce()))
         return response
+
+    app.jinja_env.globals['csp_nonce'] = csp_nonce
 
 
 def init_request_size_limit(app):

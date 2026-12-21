@@ -22,34 +22,10 @@
    year cache, no revalidation) and the entry module's static imports are
    fetched in parallel. Both must come before any module is requested. #}
 {% set session_js = module_assets('js/session', 'controller.js') %}
-<script type="importmap">{{ session_js.import_map|tojson }}</script>
+<script type="importmap" nonce="{{ csp_nonce() }}">{{ session_js.import_map|tojson }}</script>
 {% for href in session_js.preload %}<link rel="modulepreload" href="{{ href }}">
 {% endfor %}
-<script>
-    // Ask for today's session now, in parallel with the scripts and modules
-    // the page still has to load; controller.js takes the response from
-    // window.__ldSessionEarly. A token that is missing or being renewed is
-    // left to authFetch (see the script in extra_js); a 401 here is simply
-    // discarded and the controller asks again through authFetch.
-    (function () {
-        try {
-            var lang = parseInt(localStorage.getItem('selectedLanguageId') || '0', 10);
-            if (!lang) return;
-            var practice = new URLSearchParams(window.location.search).get('mode') === 'practice';
-            var early = {
-                url: '/api/study-session?language_id=' + lang + (practice ? '&scope=practice' : ''),
-                promise: null
-            };
-            window.__ldSessionEarly = early;
-            var token = sessionStorage.getItem('jwt_token') || localStorage.getItem('jwt_token');
-            if (!token || window.__ldAuthRenewal) return;
-            early.promise = fetch(early.url, {
-                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }
-            });
-            early.promise.catch(function () {});
-        } catch (e) { /* storage unavailable: the controller loads the session itself */ }
-    })();
-</script>
+<script src="{{ url_for('static', filename='js/pages/session-early-request.js') }}"></script>
 {# Page styles: static/css/redesign/session.css (.study-session-page). #}
 {% endblock %}
 
@@ -91,6 +67,106 @@
         </div>
     </div>
 
+    {% if request.args.get('mode') != 'practice' %}
+    {# Seal calendar (ADR-081): a seal for each day studied this month, gold or
+       its language's own full colour for a whole session; js/seals/seal-calendar.js. #}
+    {# The slot moves (seal-calendar.js placeCalendar) with what the page shows:
+       here on Today, under the session seal on "Session complete". Wide screens
+       put it beside the session (session.css). #}
+    <div class="seal-slot" data-seal-slot="start">
+    <section class="ld-card seal-cal" id="sealCalendar" aria-labelledby="sealCalendarTitle" hidden>
+        <div class="ld-sech seal-cal__head">
+            <h2 class="ld-h2" id="sealCalendarTitle" data-seal-title></h2>
+            <span class="ld-small ld-muted" data-i18n="seals.subtitle">Your seals this month</span>
+        </div>
+        <div data-seal-grid></div>
+        <p class="ld-small seal-cal__detail" data-seal-detail role="status" aria-live="polite"></p>
+        <div data-seal-legend></div>
+    </section>
+    </div>
+    {% endif %}
+
+    {% if request.args.get('mode') == 'practice' %}
+    {# Practice: an icon launcher with everything showing (ADR-081), grouped
+       Review / Drills / Trainer. Language-only tools are gated (base.js
+       applyLanguageGating); a group with nothing for the language hides
+       itself (.ld-lgroup:not(:has(.ld-lapp:not(.d-none)))). #}
+    <nav class="ld-launcher" aria-labelledby="practiceLauncherTitle">
+        <h2 class="visually-hidden" id="practiceLauncherTitle" data-i18n="practice.launcher">All practice</h2>
+        <section class="ld-lgroup" aria-labelledby="practiceReviewTitle">
+            <h3 class="ld-eyebrow ld-lgroup__h" id="practiceReviewTitle" data-i18n="practice.group_review">Review</h3>
+            <div class="ld-lgrid">
+            <a class="ld-lapp" href="{{ url_for('flashcards') }}">
+                <span class="ld-lapp__ic" aria-hidden="true">卡</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.flashcards">Flashcards</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="zh" href="{{ url_for('classifier_drill_page') }}">
+                <span class="ld-lapp__ic" lang="zh" aria-hidden="true">量</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.classifier_drill">Measure Words</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="ja" href="{{ url_for('counter_drill_page') }}">
+                <span class="ld-lapp__ic" lang="ja" aria-hidden="true">個</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.counter_drill">Counters</span>
+            </a>
+            <a class="ld-lapp" href="{{ url_for('dual_translation_page') }}">
+                <span class="ld-lapp__ic" aria-hidden="true">訳</span>
+                <span class="ld-lapp__lb" data-i18n="session.dt_heading">Dual Translation</span>
+            </a>
+            </div>
+        </section>
+        <section class="ld-lgroup" aria-labelledby="practiceDrillsTitle">
+            <h3 class="ld-eyebrow ld-lgroup__h" id="practiceDrillsTitle" data-i18n="practice.group_drills">Drills</h3>
+            <div class="ld-lgrid">
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="zh" href="{{ url_for('grammar_drill_zh_page') }}">
+                <span class="ld-lapp__ic" lang="zh" aria-hidden="true">法</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.grammar_drill">Grammar</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="ja" href="{{ url_for('grammar_drill_ja_page') }}">
+                <span class="ld-lapp__ic" lang="ja" aria-hidden="true">文</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.grammar_drill">Grammar</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="ja" href="{{ url_for('particle_drill_page') }}">
+                <span class="ld-lapp__ic" lang="ja" aria-hidden="true">は</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.particle_drill">Particles</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="ja" href="{{ url_for('conjugation_drill_page') }}">
+                <span class="ld-lapp__ic" lang="ja" aria-hidden="true">活</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.conjugation_drill">Conjugation</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="zh" href="{{ url_for('idiom_trainer_zh_page') }}">
+                <span class="ld-lapp__ic" lang="zh" aria-hidden="true">成</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.idiom_trainer">Idioms</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="ja" href="{{ url_for('idiom_trainer_ja_page') }}">
+                <span class="ld-lapp__ic" lang="ja" aria-hidden="true">諺</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.idiom_trainer">Idioms</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="ja" href="{{ url_for('reading_drill_page') }}">
+                <span class="ld-lapp__ic" lang="ja" aria-hidden="true">数</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.reading_drill">Numbers &amp; kana</span>
+            </a>
+            <a class="ld-lapp" href="{{ url_for('calibration_page') }}">
+                <span class="ld-lapp__ic" aria-hidden="true">測</span>
+                <span class="ld-lapp__lb" data-i18n="common.nav.calibration">Calibration</span>
+            </a>
+            </div>
+        </section>
+        <section class="ld-lgroup" aria-labelledby="practiceTrainerTitle">
+            <h3 class="ld-eyebrow ld-lgroup__h" id="practiceTrainerTitle" data-i18n="practice.group_trainer">Trainer</h3>
+            <div class="ld-lgrid">
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="zh" href="{{ url_for('tests') }}">
+                <span class="ld-lapp__ic" lang="zh" aria-hidden="true">声</span>
+                <span class="ld-lapp__lb" data-i18n="me.pinyin_trainer">Pinyin tone trainer</span>
+            </a>
+            <a class="ld-lapp lang-gate d-none" data-lang-gate="ja" href="{{ url_for('tests') }}">
+                <span class="ld-lapp__ic" lang="ja" aria-hidden="true">音</span>
+                <span class="ld-lapp__lb" data-i18n="me.pitch_trainer">Pitch accent trainer</span>
+            </a>
+            </div>
+            <p class="ld-small ld-muted ld-lgroup__note" data-i18n="me.trainer_sub">Runs on a test passage: pick a test, then choose this mode</p>
+        </section>
+    </nav>
+    {% else %}
     <nav class="session-quick" aria-labelledby="sessionQuickTitle">
         <div class="ld-sech"><h2 class="ld-h2" id="sessionQuickTitle" data-ld-i18n="session.quick_access">Quick access</h2></div>
         <div class="ld-chips">
@@ -106,6 +182,7 @@
             <a class="ld-chip" href="{{ url_for('calibration_page') }}"><i class="fas fa-gauge-high" aria-hidden="true"></i><span data-i18n="common.nav.calibration">Calibration</span></a>
         </div>
     </nav>
+    {% endif %}
 </section>
 
 <!-- Progress strip (during the session, under the task header) -->
@@ -133,6 +210,14 @@
     <span class="session-summary__wm" id="sessionDoneWm" aria-hidden="true"></span>
     <h1 class="ld-eyebrow" id="sessionDoneHeading"><span aria-hidden="true">🎉 </span><span id="sessionDoneTitle" data-i18n="session.done_title">Session complete!</span></h1>
     <div id="sessionSummaryBody" class="session-summary__body"></div>
+    <!-- Today's seal, pressed when the whole session is done (js/seals/seal-calendar.js) -->
+    <div id="sessionSeal" class="session-seal d-none" role="status" aria-live="polite">
+        <span class="session-seal__art" data-seal-art aria-hidden="true"></span>
+        <p class="ld-small mb-0" data-seal-caption></p>
+    </div>
+    {% if request.args.get('mode') != 'practice' %}
+    <div class="seal-slot" data-seal-slot="done"></div>
+    {% endif %}
     <!-- Optional tail: shown by controller.js when reviews / new words are left today -->
     <div id="sessionTailPrompt" class="ld-note ld-col session-prompt d-none" role="status">
         <p class="mb-0 fw-bold" id="sessionTailMessage"></p>
@@ -142,6 +227,18 @@
             <button type="button" class="ld-btn ld-btn--sm ld-btn--ghost ld-grow" id="sessionTailDone" data-i18n="session.tail.done">Done for today</button>
         </div>
     </div>
+    {% if request.args.get('mode') != 'practice' %}
+    <!-- Want more today? (ADR-081): today's session is done; more waits in Practice.
+         Shown by controller.js; hidden while the tail prompt above is showing (session.css). -->
+    <section id="sessionWantMore" class="ld-card want-more d-none" aria-labelledby="sessionWantMoreTitle">
+        <h2 class="ld-h2" id="sessionWantMoreTitle" data-i18n="session.want_more.title">Want more today?</h2>
+        <p class="ld-small ld-muted mb-0" data-i18n="session.want_more.body">Today's session is done. You can keep going in Practice.</p>
+        <div class="ld-row">
+            <a class="ld-btn ld-btn--sm ld-grow" id="sessionWantMoreNew" href="{{ url_for('study_session_page', mode='practice', extra='new_words') }}" data-i18n="session.want_more.new_words">Learn new words</a>
+            <a class="ld-btn ld-btn--sm ld-btn--ghost ld-grow" id="sessionWantMoreKeep" href="{{ url_for('study_session_page', mode='practice', extra='reviews') }}" data-i18n="session.want_more.keep">Keep practising</a>
+        </div>
+    </section>
+    {% endif %}
     <!-- Learn new words (practice mode only): today's new-word chunks, offered once the exercises are done -->
     <div id="sessionNewWordsPrompt" class="ld-note ld-col session-prompt d-none" role="status">
         <p class="mb-0 fw-bold" data-i18n="session.new_words.prompt">Exercises done — want to learn some new words?</p>
@@ -181,26 +278,37 @@
     </div>
 </section>
 
+
+<!-- Month-end scroll: opens by itself the first time Today is seen in a new month -->
+<div class="modal fade seal-scroll" id="sealScroll" tabindex="-1" aria-hidden="true" aria-labelledby="sealScrollTitle">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content ld-paper seal-scroll__paper">
+            <div class="modal-header border-0">
+                <h2 class="modal-title ld-h2" id="sealScrollTitle" data-seal-scroll-title></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-aria="common.close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="ld-eyebrow" data-i18n="seals.scroll_eyebrow">Month complete</p>
+                <p class="ld-muted" data-seal-scroll-summary></p>
+                <div data-seal-scroll-grid></div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="ld-btn ld-btn--ghost" data-seal-scroll-save data-i18n="seals.save_picture">Save as picture</button>
+                <button type="button" class="ld-btn" data-bs-dismiss="modal" data-i18n="seals.scroll_close">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-    // The head could not send the session request (token being renewed):
-    // send it through authFetch as soon as that exists.
-    (function () {
-        var early = window.__ldSessionEarly;
-        if (early && !early.promise && typeof window.authFetch === 'function') {
-            early.promise = window.authFetch(early.url);
-            early.promise.catch(function () {});
-        }
-    })();
-</script>
+<script src="{{ url_for('static', filename='js/pages/session-early-request-retry.js') }}"></script>
 <!-- Shared exercise renderers (global window.ExRenderers) used by the practice player -->
 <script defer src="{{ url_for('static', filename='js/active-timer.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/prestudy/prestudy-links.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/prestudy/prestudy.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/exercise-renderers.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/dt-error-card.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/dt-repair-sheet.js') }}"></script>
 <script type="module" src="{{ url_for('static', filename='js/session/controller.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/seals/seal-calendar.js') }}"></script>
 {% endblock %}

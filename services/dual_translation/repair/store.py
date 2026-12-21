@@ -136,23 +136,6 @@ def get_error_rows(db, submission_id: int) -> list:
 
 # ── dt_repair_session ───────────────────────────────────────────────────────
 
-def insert_session(db, row: dict) -> dict:
-    """Insert; on a UNIQUE(submission_id) conflict return the existing row."""
-    try:
-        created = _one(db.table("dt_repair_session").insert(row).execute())
-        if created:
-            return created
-    except Exception:
-        existing = get_session_by_submission(db, row["submission_id"])
-        if existing:
-            return existing
-        raise
-    existing = get_session_by_submission(db, row["submission_id"])
-    if existing is None:
-        raise RuntimeError("dt_repair_session insert returned no row")
-    return existing
-
-
 def get_session(db, session_id: int) -> Optional[dict]:
     return _one(db.table("dt_repair_session").select(SESSION_COLUMNS)
                 .eq("id", session_id).limit(1).execute())
@@ -174,12 +157,6 @@ def open_sessions(db, user_id: str, limit: int = 20) -> list:
 
 
 # ── dt_repair_item ──────────────────────────────────────────────────────────
-
-def insert_items(db, rows: list) -> list:
-    if not rows:
-        return []
-    return db.table("dt_repair_item").insert(rows).execute().data or []
-
 
 def get_item(db, item_id: int) -> Optional[dict]:
     return _one(db.table("dt_repair_item").select(ITEM_COLUMNS).eq("id", item_id).limit(1).execute())
@@ -244,6 +221,14 @@ def get_drill_event(db, item_id: int, sitting: int) -> Optional[dict]:
     return _one(db.table("dt_repair_event").select("*")
                 .eq("item_id", item_id).eq("kind", "drill_finished").eq("sitting", sitting)
                 .limit(1).execute())
+
+
+def check_events(db, item_id: int, sitting: int) -> list:
+    """This sitting's ``revision_checked`` events of an item, oldest first: the
+    learner's checked attempts (text, result, result_detail)."""
+    return (db.table("dt_repair_event").select("text, result, result_detail")
+            .eq("item_id", item_id).eq("kind", "revision_checked").eq("sitting", sitting)
+            .order("id").execute()).data or []
 
 
 def last_episode_event(db, item_id: int) -> Optional[dict]:

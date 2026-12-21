@@ -192,6 +192,100 @@ def _verify_locally(token, secret):
     }
 
 
+# ============================================================================
+# Asymmetric (ES256 / RS256) tokens: verified against the project JWKS (TASK-1239)
+# ============================================================================
+# Supabase signs user access tokens with the project's asymmetric key (ES256).
+# The public keys are published at <SUPABASE_URL>/auth/v1/.well-known/jwks.json;
+# PyJWKClient keeps the set for JWKS_CACHE_SECONDS (default 3600) and refetches
+# once when a token names a key id it has not seen (key rotation). Checked:
+# signature, exp, aud=authenticated, iss=<SUPABASE_URL>/auth/v1, role.
+#
+# Trade-off (owner's decision, 2026-12-11): a session signed out server-side
+# keeps verifying until its token expires (Supabase default: one hour). Tokens
+# revoked through this app's own logout are still refused (_revoked_tokens).
+#
+# When the key set cannot be fetched, the token goes to GoTrue (the same call that
+# verifies every other kind of token), so an outage of the JWKS endpoint never
+# locks anyone out. There is no switch: local verification is how these tokens
+# are checked.
+_ASYMMETRIC_ALGS = ('ES256', 'RS256')
+_jwks_client = None
+_jwks_lock = threading.Lock()
+
+
+class JwksUnavailable(Exception):
+    """The key set could not be fetched; the caller falls back to GoTrue."""
+
+
+def _supabase_auth_base():
+    url = (os.getenv('SUPABASE_URL') or '').rstrip('/')
+    return f'{url}/auth/v1' if url else None
+
+
+def _get_jwks_client():
+    global _jwks_client
+    with _jwks_lock:
+        if _jwks_client is None:
+            import jwt
+            base = _supabase_auth_base()
+            if not base:
+                return None
+            _jwks_client = jwt.PyJWKClient(
+                f'{base}/.well-known/jwks.json',
+                cache_jwk_set=True,
+                lifespan=int(os.getenv('JWKS_CACHE_SECONDS', '3600')),
+                timeout=5,
+            )
+        return _jwks_client
+
+
+def reset_jwks_client():
+    """Forget the cached key set (tests)."""
+    global _jwks_client
+    with _jwks_lock:
+        _jwks_client = None
+
+
+def _verify_with_jwks(token):
+    """Verify an ES256/RS256 Supabase access token against the project JWKS.
+
+    Returns claims, or None when the token is invalid or expired. Raises
+    ``JwksUnavailable`` when the key set cannot be fetched or names no key for
+    the token (the caller then asks GoTrue).
+    """
+    import jwt
+    client = _get_jwks_client()
+    if client is None:
+        raise JwksUnavailable('SUPABASE_URL not set')
+    try:
+        signing_key = client.get_signing_key_from_jwt(token)
+    except jwt.PyJWKClientError as e:
+        # Connection errors and "no matching kid" both land here.
+        raise JwksUnavailable(str(e)) from e
+    except jwt.PyJWTError as e:  # malformed header
+        logger.warning('Local JWT verification failed: %s', type(e).__name__)
+        return None
+    try:
+        payload = jwt.decode(
+            token, signing_key.key, algorithms=list(_ASYMMETRIC_ALGS),
+            audience='authenticated', issuer=_supabase_auth_base(),
+            options={'require': ['exp', 'sub', 'iss']},
+        )
+    except jwt.PyJWTError as e:
+        logger.warning('Local JWT verification failed: %s', type(e).__name__)
+        return None
+    if not payload.get('sub') or payload.get('role') != 'authenticated':
+        return None
+    return {
+        'sub': payload['sub'],
+        'email': payload.get('email'),
+        'role': 'authenticated',
+        'aud': 'authenticated',
+        'user': None,
+    }
+
+
 def _extract_token(req):
     """Extract JWT token from Authorization header."""
     auth_header = req.headers.get('Authorization')
@@ -250,16 +344,26 @@ def _authenticate(token):
     if cached is not None:
         return cached, None
 
-    # Optional local verification. Only HS256 tokens can be checked against the
-    # shared secret; anything else (e.g. a project on asymmetric signing keys)
-    # still goes to GoTrue.
+    # Local verification: HS256 against the shared secret (when configured),
+    # ES256 / RS256 against the project JWKS. Anything else goes to GoTrue.
+    alg = _token_alg(token)
     jwt_secret = os.getenv('SUPABASE_JWT_SECRET')
-    if jwt_secret and _token_alg(token) == 'HS256':
+    if jwt_secret and alg == 'HS256':
         claims = _verify_locally(token, jwt_secret)
         if claims is None:
             return None, (jsonify({'error': 'Invalid or expired token'}), 401)
         _auth_cache_put(cache_key, claims, token)
         return claims, None
+    if alg in _ASYMMETRIC_ALGS:
+        try:
+            claims = _verify_with_jwks(token)
+        except JwksUnavailable as e:
+            logger.warning('JWKS unavailable, asking GoTrue: %s', e)
+        else:
+            if claims is None:
+                return None, (jsonify({'error': 'Invalid or expired token'}), 401)
+            _auth_cache_put(cache_key, claims, token)
+            return claims, None
 
     try:
         user_response = _get_supabase_client().auth.get_user(token)

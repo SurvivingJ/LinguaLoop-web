@@ -4,6 +4,8 @@ gate and ladder subscription."""
 from __future__ import annotations
 
 import logging
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
@@ -31,6 +33,51 @@ from services.practice.constants import (
 )
 
 logger = logging.getLogger(__name__)
+
+# An intake that admitted nothing is remembered for INTAKE_EMPTY_TTL_S, keyed
+# by everything that decides it (learner, language, day, E and the number
+# wanted). Without this, while a learner's quota was unmet and no candidate
+# was left, every session and practice load re-ran the whole intake: ladder
+# counts, supply checks, five ledger reads, generation requests and the
+# shortfall write, about 12 to 30 database calls (efficiency review
+# 2026-12-19). A test submission forgets the learner's entries
+# (forget_empty_intake), since its wrong answers are new candidates.
+INTAKE_EMPTY_TTL_S = 15 * 60
+_empty_intakes: Dict[tuple, float] = {}
+_empty_intakes_lock = threading.Lock()
+
+
+def _intake_was_empty(key: tuple) -> bool:
+    now = time.monotonic()
+    with _empty_intakes_lock:
+        at = _empty_intakes.get(key)
+        if at is None:
+            return False
+        if now - at > INTAKE_EMPTY_TTL_S:
+            _empty_intakes.pop(key, None)
+            return False
+        return True
+
+
+def _remember_empty_intake(key: tuple) -> None:
+    now = time.monotonic()
+    with _empty_intakes_lock:
+        if len(_empty_intakes) > 5000:  # bound it: drop the expired, then the oldest
+            for k, at in list(_empty_intakes.items()):
+                if now - at > INTAKE_EMPTY_TTL_S:
+                    _empty_intakes.pop(k, None)
+            while len(_empty_intakes) > 5000:
+                _empty_intakes.pop(next(iter(_empty_intakes)))
+        _empty_intakes[key] = now
+
+
+def forget_empty_intake(user_id: str) -> None:
+    """New evidence for this learner (a test was submitted): intake runs again."""
+    uid = str(user_id)
+    with _empty_intakes_lock:
+        for k in [k for k in _empty_intakes if k[0] == uid]:
+            _empty_intakes.pop(k, None)
+
 
 
 class NewWordAdmissionMixin:
@@ -342,6 +389,9 @@ class NewWordAdmissionMixin:
         from services import request_cache
         from services.test_service import daily_load_row_key
         today_iso = plan_today_iso(self.db, user_id, language_id)
+        memo_key = (str(user_id), int(language_id), today_iso, new_today, want_raw)
+        if _intake_was_empty(memo_key):
+            return empty
         row_key = daily_load_row_key(user_id, language_id, today_iso)
         cached_row = request_cache.peek(row_key)
         if cached_row is request_cache.MISSING:
@@ -409,6 +459,8 @@ class NewWordAdmissionMixin:
             and planned_in_budget is not None
             and planned_in_budget > servable
         )
+        if not admitted and not needs_rebuild:
+            _remember_empty_intake(memo_key)
         return {'admitted': admitted, 'needs_rebuild': needs_rebuild}
 
     def _today_supply_flags(

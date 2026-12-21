@@ -22,7 +22,7 @@ def get(table, cols, flt, key):
         if len(b)<1000: return out
         last=b[-1][key]
 def save(table, rows, lid):
-    key=ns.TABLES[table][0]; p=os.path.join(SNAP, table+'.json')
+    rows=ns.hydrate_rows(table, rows); key=ns.TABLES[table][0]; p=os.path.join(SNAP, table+'.json')
     old=json.load(open(p,encoding='utf-8')) if os.path.exists(p) else []
     m={r[key]:r for r in old}; m.update({r[key]:r for r in rows})
     json.dump(list(m.values()), open(p,'w',encoding='utf-8'), ensure_ascii=False)

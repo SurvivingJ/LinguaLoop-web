@@ -43,7 +43,7 @@ from lab.embeddings import HashedCharNgramTfidf, pack_embedding  # noqa: E402
 DB_PATH = THIS_DIR / "lab.sqlite"
 SCHEMA_PATH = THIS_DIR / "schema.sql"
 
-# Language ids, taken verbatim from dim_languages_rows.csv at the repo root
+# Language ids, taken verbatim from wiki/archive/root-files-2026-12/dim_languages_rows.csv
 # (NOT 'zh'/'ja' - the live language_code values are 'cn'/'en'/'jp').
 LANG_ZH = 1
 LANG_EN = 2
@@ -82,7 +82,7 @@ def zipf_or_none(word: str, lang: str, wordfreq_zipf) -> float | None:
 # dim_languages
 # ---------------------------------------------------------------------------
 def load_dim_languages(conn: sqlite3.Connection) -> int:
-    path = REPO_ROOT / "dim_languages_rows.csv"
+    path = REPO_ROOT / "wiki" / "archive" / "root-files-2026-12" / "dim_languages_rows.csv"
     n = 0
     with path.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):

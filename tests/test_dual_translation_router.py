@@ -112,19 +112,29 @@ def test_resolve_tier_skip_verification_short_circuits(monkeypatch):
 
 
 def test_resolve_tier_caches_prompt_template_lookup(monkeypatch):
+    """The row is cached by prompt_service.get_template_config (for its TTL),
+    not for the life of the process as router._cfg_cache used to."""
+    from services import prompt_service
     calls = {'n': 0}
 
-    def _get(db, task_name, language_id):
+    def _fetch(db, task_name, language_id):
         calls['n'] += 1
         return {'model': 'qwen/qwen3.7-plus', 'provider': 'openrouter', 'template': 'x', 'version': 1}
 
-    monkeypatch.setattr(router, 'get_template_config', _get)
+    class _DB:
+        pass
+
+    db = _DB()
+    monkeypatch.setattr(prompt_service, '_fetch_template_config', _fetch)
     monkeypatch.setattr(router, 'fetch_model_list', _listed('qwen/qwen3.7-plus'))
 
-    router.resolve_tier(db=None, tier='tier2', language_id=1)
-    router.resolve_tier(db=None, tier='tier2', language_id=1)
-
+    router.resolve_tier(db=db, tier='tier2', language_id=1)
+    router.resolve_tier(db=db, tier='tier2', language_id=1)
     assert calls['n'] == 1
+
+    router.clear_caches()                     # an operator edit: re-read at once
+    router.resolve_tier(db=db, tier='tier2', language_id=1)
+    assert calls['n'] == 2
 
 
 # ---------------------------------------------------------------------------

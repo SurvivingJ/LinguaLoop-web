@@ -3,7 +3,7 @@ title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-12-04
+last_updated: 2026-12-13
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -917,7 +917,8 @@ Mechanism: the existing block pattern (`intro_reviews`, ADR-040), not a parallel
 
 Coexistence with `dt_card`: kept as is. `dt_card` drills subtype clusters promoted by the nightly
 synthesis; repair items re-fix one specific sentence. No dedupe between them in this build (open
-for TASK-940's measurement of transfer).
+for TASK-940's measurement of transfer). **Update 2026-12-18:** the `dt_card` system was retired
+([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1); guided repair is now the only remediation.
 
 ## 8. Frontend specification (WP-FE)
 
@@ -1644,13 +1645,13 @@ These concern grading logic that is validated and was deliberately not changed. 
 - [[tasklist/dt-guided-self-repair.tasks]] — tasks
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]] — design (Revision 2)
 - [[features/dual-translation.tech]] — grading, single-call grader section
-- [[features/dual-translation-remediation.tech]] — `dt_card` (coexists)
+- [[features/dual-translation-remediation.tech]] — `dt_card` (retired 2026-12-18)
 - [[decisions/ADR-044-dt-single-call-generative-grader]]
 - [[evaluations/dt-decision-grading-2026-11-14]]
 - [[features/study-plans.tech]] — session queue
 - [[database/schema.tech]] · [[api/rpcs.tech]]
-- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — proposed: atomic write of grade, errors, session and items
-- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposed: retire `dt_card`
+- [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — accepted and built: atomic write of grade, errors, session and items
+- [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — part 1 built: `dt_card` retired; part 2 parked
 - [[decisions/ADR-073-dt-entry-choice-and-review-ahead]] — §16, the page's entry choice
 - [[decisions/ADR-076-dt-review-is-a-retranslation]] — §17, daily review is a re-translation
 - [[tasklist/dt-review-retranslate.tasks]] — TASK-1307 (TASK-1306, a grader change, was withdrawn)
@@ -1942,3 +1943,61 @@ the reveal) besides the `abandoned` drill event. Reduced motion: no shake, no au
 ### 18.10 Open questions
 See the frontmatter of [[features/dt-guided-self-repair]]: study-time clamp and the unreviewed zh / ja / es strings. Decided: a
 passed drill never changes the schedule; there is no cap.
+
+## 19. Last try on the answer screen and the attempts review (built in the repo 2026-12-12; not deployed)
+
+Owner request: when retrying, show the correction of the answer just submitted, not only the original sentence; once
+right, show an analysis of every submission for that sentence and the issues that kept coming up. **No schema change**:
+everything below is read from `dt_repair_item.last_text` / `active` and the `revision_checked` rows of `dt_repair_event`.
+
+### 19.1 The issue in the text just checked (from the second failed check)
+- `_where` (service) is also entitled when `_issue_shown(item)`: `last_text` is set and `checks_used` (failed checks this
+  sitting) `>= DT_REPAIR_FREE_WHERE_AFTER_FAILS` (default 2). Owner decision: from the **second** failed check, not the
+  first, and it is **not** counted as a hint (`hint_level` and `hints_used` unchanged).
+- The check response (§4.6) gains `kind: {text, lang} | null`: the kind label (`hints.render_kind`) of the active error,
+  under the same rule; null otherwise. The corrected form stays behind the hint ladder.
+- Sheet: the "still" slot reads "Still not quite. Look at the marked part: **{kind}**" and the field marks the part.
+
+### 19.2 Answer object (§4.7) gains the last try
+New keys on every answer object (null / `[]` when not applicable): `last_sentence`, `last_marks`, `corrected_sentence`,
+`corrected_marks`. Filled (`_last_attempt`) only on answer screens (`reveal`, `dispute`, budget / auto-cap close, their
+replays) when the sitting has a checked text and the episode did not end with that text accepted (`_attempt_shown`:
+not `self_repaired`, `repaired_alternative`, `unsure_revised`, `unsure_dismissed`); never on `no_issue` and never on the
+drill's own answers. The flagged part is found with `classify.locate(last_text, active.form, l2, active.start)` (a
+zero-width active span is kept as an omission mark); `corrected_sentence` is `last_text` with that part replaced by
+`active.corrected_form`, left null when the span source is not locatable, the corrected form is empty or the correction
+is the whole reference sentence (`correction_source = reference_sentence`). `learner_sentence` / `learner_marks` and the
+drill (`answer_sentence`) are unchanged. Sheet: "Your last try" (struck) → "Corrected" → "Model answer"; with no check
+it is today's "You wrote" → "Answer".
+
+### 19.3 `attempts` (the review)
+`attempts: {attempts: [{text, result, marks, kinds:[{slug,text,lang}]}], common: [{slug,text,lang,count}]} | null` on
+every closing response: check when `closed` (and its replay), `reveal`, `dispute`. First entry is the original sentence
+(`result: "original"`, marks from `_mistake_marks`, kind = the item's subtype); then each `revision_checked` event of the
+current sitting (`store.check_events`), oldest first, skipping `error` results. A `still_flagged` attempt carries the
+spans and subtypes of `result_detail.e` (up to 5); a `fixed` / `no_issue_found` one carries none. `common` = subtypes
+seen in two or more attempts, most frequent first. Null when nothing was checked this sitting. Daily practice: the
+current sitting only (owner decision), plus the original mistake.
+
+Sheet: a check that comes back `fixed` after at least one failed try opens the new `review` view ("Fixed", the hints
+line, "Keeps coming up", every try with ✓/✗, the flagged parts struck and kinds listed; Next) instead of `ok`. An answer
+screen with at least one checked try has a "See your attempts" link to the same view, whose button returns to the
+answer (owner decision: offered after a reveal too). The list scrolls inside the stage.
+
+### 19.4 Files and tests
+`services/dual_translation/repair/{service,store,settings}.py`; `static/js/dt-repair-sheet.js`; `static/css/dt-repair.css`;
+`static/i18n/{en,es,ja,zh}.json` (12 keys, es/ja/zh unreviewed); stand-in API `tests/e2e/dt-repair/mock-api.js`; real
+fixtures regenerated (`DT_REPAIR_WRITE_FIXTURES=1`). Tests: `TestLastTryAndAttempts` (5) in
+`tests/test_dt_repair_service.py`; sheet tests for the free issue, the review after fixed, the last-try answer screen
+and the review link; the contract walkthroughs now expect `review` after a fix that followed a wrong try.
+
+### 19.1 "Did you know this word?" (added 2026-12-13)
+Every answer payload has `ask_words: [{error_id, word, wrote}]`: the sentence's `word_choice` mistakes with a local
+correction (not a whole-sentence one), deduplicated by word, at most 3; `[]` for `no_issue`. The answer screen shows
+"Did you know this word? **word**" with **New to me** / **Knew it, mixed them up** under the explanation. Optional,
+not a hint, Next works without it; the reply is kept on the step (`s.asked`) across the attempts review. A tap posts
+`POST /api/dual-translation/word-known` (`{error_ids: [error_id], answer}`) and replaces the buttons with "Noted: …";
+a failure keeps the buttons with "Couldn't save that". See [[features/dual-translation-remediation.tech]] and
+[[decisions/ADR-085-dt-wrong-word-split-by-asking]]. Tests: `tests/unit/dt-repair-sheet.test.js` ("asks did you know
+this word"); the stand-in API's `sick` item carries `wordChoice: 101`.
+

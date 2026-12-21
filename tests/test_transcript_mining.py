@@ -376,29 +376,13 @@ def test_labelling_survives_malformed_content():
 
 
 # ---------------------------------------------------------------------------
-# Provenance — echoed into exercise tags
+# Provenance stays on the asset (DB review fix 4, 2026-12-21)
 # ---------------------------------------------------------------------------
 
-def test_provenance_summarises_the_asset():
-    prov = rendermod.LadderExerciseRenderer._sentence_provenance({'sentences': [
-        {'text': 'a', 'sentence_source': 'mined'},
-        {'text': 'b', 'sentence_source': 'generated'},
-        {'text': 'c', 'sentence_source': 'generated'},
-    ]})
-
-    # The per-sentence list stays on the asset only (not copied per exercise).
-    assert 'sentence_sources' not in prov
-    assert prov['mined_count'] == 1
-    assert prov['generated_count'] == 2
-
-
-def test_provenance_is_absent_for_pre_task_513_assets():
-    assert rendermod.LadderExerciseRenderer._sentence_provenance(
-        {'sentences': [{'text': 'a'}]}) is None
-    assert rendermod.LadderExerciseRenderer._sentence_provenance({}) is None
-
-
-def test_rendered_rows_carry_the_provenance_block(monkeypatch):
+def test_rendered_rows_do_not_copy_word_level_data_into_tags(monkeypatch):
+    """Sentence provenance lives on the word asset (reached through
+    word_asset_id), semantic_class on dim_vocabulary and ladder_level in its own
+    column, so none of them is repeated in every exercise's tags."""
     core = {
         'semantic_class': 'action',
         'definition': 'to move at speed',
@@ -420,4 +404,7 @@ def test_rendered_rows_carry_the_provenance_block(monkeypatch):
 
     assert rows
     for row in rows:
-        assert row['tags']['provenance']['mined_count'] == 1
+        assert row['word_asset_id'] == 'a-1'
+        assert row['tags']['variant'] in ('A', 'B')
+        for key in ('provenance', 'semantic_class', 'ladder_level'):
+            assert key not in row['tags'], (key, row['exercise_type'])
