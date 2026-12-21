@@ -63,7 +63,6 @@ spacy==3.8.14
 lemminflect==0.2.3    # imported by services/vocabulary/processors/english.py (patches spaCy lemmas)
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl  # spacy.load('en_core_web_sm') in english.py; matches spaCy 3.8
 beautifulsoup4==4.15.0
-bs4==0.0.2
 langdetect==1.0.9
 numpy==2.5.4
 pypinyin==0.55.0
