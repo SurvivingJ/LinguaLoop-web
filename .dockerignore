@@ -1,8 +1,7 @@
 # Build context for Railway's image builders (they build a Docker image).
 # Mirrors .slugignore — keep the two in step (tests/test_deploy_ignore.py) —
 # plus local and VCS clutter. Runtime reads only app code, static/, templates/,
-# and data/collocations, data/classifier_curation, data/counter_curation,
-# data/lexicon, data/fsrs.
+# and data/collocations, data/lexicon, data/fsrs, data/particle_drill.
 
 # --- .slugignore ---
 data/eval
@@ -11,6 +10,23 @@ data/sense_seeding
 data/sentence_refs
 data/calibration
 data/arena_runs
+data/grammar_drills
+data/idioms
+data/offline_tests
+data/language_packs
+data/topics
+data/zh_segmentation
+data/fixtures
+data/backups
+data/transcript_cleanup
+data/token_map_repair
+data/sense_linking_fixes
+data/transcript_fixes
+data/sentence_resegment
+data/question_audit
+data/classifier_curation
+data/counter_curation
+migrations
 tests
 wiki
 sandbox
@@ -29,7 +45,6 @@ playwright
 # --- not needed in the image ---
 .git
 .gitignore
-migrations
 logs
 **/__pycache__
 **/*.py[cod]
