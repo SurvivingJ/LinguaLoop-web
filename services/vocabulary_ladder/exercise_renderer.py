@@ -511,6 +511,17 @@ class LadderExerciseRenderer:
         return self._vocab_lemma(sense_id) or self._lemma(core, sense_id)
 
     def _vocab_lemma(self, sense_id: int) -> str:
+        # One render asks for the headword several times (lemma fallback,
+        # headword, phonetic L1); read it once per sense (DB review fix 12).
+        memo = getattr(self, '_vocab_lemma_memo', None)
+        if memo and sense_id in memo:
+            return memo[sense_id]
+        lemma = self._read_vocab_lemma(sense_id)
+        if lemma:
+            self._vocab_lemma_memo = {sense_id: lemma}
+        return lemma
+
+    def _read_vocab_lemma(self, sense_id: int) -> str:
         try:
             resp = (
                 self.db.table('dim_word_senses')
@@ -1128,16 +1139,31 @@ class LadderExerciseRenderer:
             logger.warning("hant mirror failed (sense content): %s", exc)
 
     def _load_assets(self, sense_id: int) -> dict:
-        """Load all valid word_assets for a sense, keyed by asset_type."""
+        """Load all valid word_assets for a sense, keyed by asset_type.
+
+        The same query also picks up each asset's id, kept for
+        ``_load_asset_ids`` so a render reads ``word_assets`` once, not twice
+        (DB review fix 12, 2026-12-21).
+        """
         try:
             resp = (
                 self.db.table('word_assets')
-                .select(word_asset_content.columns('sense_id, asset_type, content'))
+                .select(word_asset_content.columns('id, sense_id, asset_type, content'))
                 .eq('sense_id', sense_id)
                 .eq('is_valid', True)
                 .execute()
             )
-            rows = word_asset_content.hydrate(resp.data or [])
+            data = resp.data or []
+            # Keep the ids only when every row carried one (a test double or
+            # shadow reader may not), so _load_asset_ids falls back to its own
+            # query rather than return a partial map.
+            if all(row.get('id') is not None for row in data):
+                self._asset_ids_by_sense = {
+                    sense_id: {row['asset_type']: row['id'] for row in data}
+                }
+            else:
+                self._asset_ids_by_sense = {}
+            rows = word_asset_content.hydrate(data)
             # A row whose stored file could not be read is left out, as a
             # missing asset is, rather than handed to the renderer as None.
             return {row['asset_type']: row['content'] for row in rows
@@ -1147,7 +1173,14 @@ class LadderExerciseRenderer:
             return {}
 
     def _load_asset_ids(self, sense_id: int) -> dict:
-        """Load word_asset IDs for FK reference."""
+        """Load word_asset IDs for FK reference.
+
+        Uses the ids ``_load_assets`` just read for this sense, and queries
+        only when they are not there.
+        """
+        cached = (getattr(self, '_asset_ids_by_sense', None) or {}).get(sense_id)
+        if cached is not None:
+            return dict(cached)
         try:
             resp = (
                 self.db.table('word_assets')

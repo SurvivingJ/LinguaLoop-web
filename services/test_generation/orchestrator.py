@@ -1552,13 +1552,16 @@ class TestGenerationOrchestrator:
                 return sense_lookup[piece]
             if piece not in cache:
                 cache[piece] = 0
-                vocab = (db.table('dim_vocabulary').select('id').eq('lemma', piece)
-                         .eq('language_id', language_id).limit(1).execute().data or [])
-                if vocab:
-                    senses = (db.table('dim_word_senses').select('id').eq('vocab_id', vocab[0]['id'])
-                              .eq('definition_language_id', language_id).eq('definition_level', 'standard')
-                              .order('sense_rank').limit(1).execute().data or [])
-                    cache[piece] = senses[0]['id'] if senses else 0
+                # One query, not two: the word's top standard sense through an
+                # inner join on its vocabulary row ((language_id, lemma) is
+                # unique, so this is the same row the old two-step lookup found).
+                # DB review fix 12, 2026-12-21.
+                senses = (db.table('dim_word_senses').select('id, dim_vocabulary!inner(id)')
+                          .eq('dim_vocabulary.lemma', piece)
+                          .eq('dim_vocabulary.language_id', language_id)
+                          .eq('definition_language_id', language_id).eq('definition_level', 'standard')
+                          .order('sense_rank').limit(1).execute().data or [])
+                cache[piece] = senses[0]['id'] if senses else 0
             return cache[piece]
 
         try:
