@@ -1058,12 +1058,27 @@
     }
 
     // The mirror layer under the textarea draws the "where" underline.
-    function paint() {
+    // paint() runs on every keystroke, so it caches the field elements
+    // (re-queried only when the view re-renders them) and skips the mirror
+    // rewrite + type-size steps when the underline HTML is unchanged.
+    // A viewport change can change what fits without changing the HTML,
+    // so vv() forces a repaint.
+    let paintEls = null;
+    let paintHtml = null;
+    let paintPrompt = null;
+    function paint(force) {
       const s = cur();
-      const ta = $('#dtr-ta');
-      const m = $('#dtr-mirror');
-      const f = $('#dtr-field');
-      if (!s || !ta || !m || !f) return;
+      if (!s) return;
+      if (!paintEls || !paintEls.ta.isConnected) {
+        const ta = $('#dtr-ta');
+        const m = $('#dtr-mirror');
+        const f = $('#dtr-field');
+        if (!ta || !m || !f) return;
+        paintEls = { ta, m, f, pr: $('#dtr-prompt') };
+        paintHtml = null;
+        paintPrompt = null;
+      }
+      const { ta, m, f, pr } = paintEls;
       const v = ta.value;
       const w = s.where;
       let html = null;
@@ -1078,20 +1093,30 @@
           html = `${esc(v.slice(0, k))}<mark${s.unsure ? ' class="dtr-maybe"' : ''}>${esc(w.text)}</mark>${esc(v.slice(k + w.text.length))}`;
         }
       }
-      m.innerHTML = (html == null ? esc(v) : html) + '​';
-      // Long sentence: step the type down until it fits; past the last step the field scrolls itself.
-      f.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3');
-      for (const c of ['dtr-f1', 'dtr-f2', 'dtr-f3']) {
-        if (m.scrollHeight <= m.clientHeight + 1) break;
-        f.classList.add(c);
+      const mirrorHtml = (html == null ? esc(v) : html) + '\u200b';
+      // Prompt overflow is a layout read: take it before the writes below,
+      // and only when the prompt text changed (or a repaint is forced).
+      const sp = pr && pr.firstElementChild;
+      const promptText = sp ? sp.textContent : null;
+      const promptMore =
+        sp && (force || promptText !== paintPrompt)
+          ? sp.scrollHeight > sp.clientHeight + 1
+          : null;
+      if (force || mirrorHtml !== paintHtml) {
+        paintHtml = mirrorHtml;
+        m.innerHTML = mirrorHtml;
+        // Long sentence: step the type down until it fits; past the last step the field scrolls itself.
+        f.classList.remove('dtr-f1', 'dtr-f2', 'dtr-f3');
+        for (const c of ['dtr-f1', 'dtr-f2', 'dtr-f3']) {
+          if (m.scrollHeight <= m.clientHeight + 1) break;
+          f.classList.add(c);
+        }
       }
       m.scrollTop = ta.scrollTop;
-      const pr = $('#dtr-prompt');
-      if (pr) {
-        const sp = pr.firstElementChild;
-        const more = sp.scrollHeight > sp.clientHeight + 1;
-        pr.classList.toggle('dtr-more', more);
-        pr.tabIndex = more ? 0 : -1;
+      if (pr && promptMore !== null) {
+        paintPrompt = promptText;
+        pr.classList.toggle('dtr-more', promptMore);
+        pr.tabIndex = promptMore ? 0 : -1;
       }
     }
 
@@ -2582,7 +2607,7 @@
       }
       sheet.classList.toggle('dtr-kb', window.innerWidth < 600 && h < 560);
       sheet.classList.toggle('dtr-tight', h < 400);
-      if (S.view === 'fix') paint();
+      if (S.view === 'fix') paint(true);
       else if (DRILL_VIEWS.includes(S.view)) fitDrillView();
       else if (S.view === 'reveal' || S.view === 'alt' || S.view === 'mistake') {
         const o = $('#dtr-orig');
