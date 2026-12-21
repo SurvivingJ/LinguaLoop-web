@@ -38,7 +38,10 @@ gated by ``Config.DT_SINGLE_CALL_GRADER``, default ON since 2026-11-14):
 the submission with the configured v2/v1 flow, stamping why on
 ``grader_trace.single_call`` (``mark_fallback``). A single-call failure therefore
 never awards silent full marks. Any unexpected exception in here is treated the
-same way - this module must not be able to break grading.
+same way - this module must not be able to break grading. One exception to the
+chain: a provider refusal that dooms the remaining models (revoked key, key
+limit, no credits with only paid models left — ``provider_errors.dooms_chain``)
+stops it early, with the same no-grade outcome the full chain would produce.
 
 Naturalness and range - scored, but NOT validated to the same standard
 ----------------------------------------------------------------------
@@ -384,7 +387,12 @@ def mark_fallback(contract: dict, failure: dict) -> dict:
     fallback_flow = "v2" if trace.get("framework_version") == 2 else "v1"
     trace["single_call"] = {
         "used": False,
-        "path": f"fallback_flow:{fallback_flow}",
+        # circuit_breaker: the configured flow was not run at all — a
+        # provider refusal doomed it (see provider_errors.dooms_chain) and
+        # the contract is the no-grade outcome the full chain would have
+        # produced.
+        "path": "circuit_breaker" if failure.get("circuit_breaker")
+                else f"fallback_flow:{fallback_flow}",
         "reason": failure.get("reason"),
         "prompt_version": sc_prompts.PROMPT_VERSION,
         "attempts": failure.get("attempts") or [],
@@ -445,7 +453,7 @@ def _grade(
     used: Optional[dict] = None
     decoded: Optional[tuple] = None
     variant = sc_prompts.prompt_variant(free_translation)
-    for role, slug in slugs:
+    for index, (role, slug) in enumerate(slugs):
         guard = slug not in VALIDATED_MODELS
         variant = sc_prompts.prompt_variant(free_translation, guard=guard)
         system_prompt = sc_prompts.build_system_prompt(
@@ -453,7 +461,7 @@ def _grade(
         )
         user_prompt = sc_prompts.build_user_prompt(pairs, l1_code, l2_code, guard=guard)
         prompt_hash = hashlib.sha256((system_prompt + "\n\x00\n" + user_prompt).encode("utf-8")).digest()
-        attempt, raw_text, parsed = _attempt(role, slug, system_prompt, user_prompt, schema)
+        attempt, raw_text, parsed, refusal = _attempt(role, slug, system_prompt, user_prompt, schema)
         attempts.append(attempt)
         if attempt["status"] == STATUS_OK:
             # Decode inside the loop: an answer that parses but is mostly not
@@ -488,6 +496,22 @@ def _grade(
                   raw_response=asset.get("raw_response"))
         if attempt["status"] == STATUS_OK:
             payload, used = parsed, attempt
+            break
+        # Circuit breaker: a provider refusal that dooms the remaining
+        # model(s) (provider_errors.dooms_chain — e.g. a revoked key, or no
+        # credits with only paid models left) ends this flow here instead
+        # of paying for a fallback call that will be refused the same way.
+        # Only while nothing has answered: a malformed answer is an answer,
+        # and the ordinary fall-through stands. The cascade applies the
+        # same check before the configured flow.
+        answered = any(a["status"] != STATUS_CALL_FAILED for a in attempts)
+        remaining = [s for _r, s in slugs[index + 1:]]
+        if refusal is not None and not answered and remaining \
+                and provider_errors.dooms_chain(refusal, remaining):
+            logger.warning(
+                "dual_translation.single_call_grader: %s refusal from %r dooms the "
+                "remaining model(s) %r; not calling them", refusal.kind, slug, remaining,
+            )
             break
 
     if payload is None or decoded is None:
@@ -659,7 +683,8 @@ def _band_descriptors(rubric_cfg: dict, age_tier, l2_code: str) -> str:
 
 
 def _attempt(role: str, slug: str, system_prompt: str, user_prompt: str, schema: dict):
-    """Run one model attempt -> (attempt_record, raw_text, parsed_payload_or_None)."""
+    """Run one model attempt -> (attempt_record, raw_text, parsed_payload_or_None,
+    provider_refusal_or_None). The refusal is the circuit breaker's input."""
     attempt = {
         "role": role, "slug": slug, "status": STATUS_CALL_FAILED, "provider": None,
         "tokens": {"in": 0, "out": 0, "cached": None, "reasoning": None},
@@ -673,8 +698,8 @@ def _attempt(role: str, slug: str, system_prompt: str, user_prompt: str, schema:
     except Exception as exc:  # noqa: BLE001 — network/API errors fail this attempt
         logger.warning("dual_translation.single_call_grader: call to %r failed: %s", slug, exc)
         attempt["error"] = provider_errors.failure_text(exc)[:ERROR_TEXT_CAP]
-        provider_errors.note_failure(exc, slug=slug, role=role)
-        return attempt, None, None
+        refusal = provider_errors.note_failure(exc, slug=slug, role=role)
+        return attempt, None, None, refusal
     provider_errors.note_answer(slug=slug, role=role)
 
     latency = result.get("latency_s")
@@ -700,16 +725,16 @@ def _attempt(role: str, slug: str, system_prompt: str, user_prompt: str, schema:
         )
         attempt["status"] = STATUS_MALFORMED_JSON
         attempt["error"] = f"{type(exc).__name__}: {exc}"[:ERROR_TEXT_CAP]
-        return attempt, raw_text, None
+        return attempt, raw_text, None, None
     if not isinstance(payload, dict) or not isinstance(payload.get("errors"), list):
         logger.warning(
             "dual_translation.single_call_grader: response from %r failed shape validation: %.200r",
             slug, payload,
         )
         attempt["status"] = STATUS_MALFORMED_SHAPE
-        return attempt, raw_text, None
+        return attempt, raw_text, None, None
     attempt["status"] = STATUS_OK
-    return attempt, raw_text, payload
+    return attempt, raw_text, payload, None
 
 
 def _asset_record(
