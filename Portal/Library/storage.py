@@ -20,7 +20,7 @@ from isbn_utils import normalize_isbn
 KINDS = ("book", "movie", "tv", "music")
 STATUSES = ("owned", "wishlist", "loaned")
 PROGRESS_VALUES = ("", "in_progress", "read", "watched", "listened")
-SOURCES = ("manual", "jellyfin", "import")
+SOURCES = ("manual", "jellyfin", "import", "photo-intake")
 
 ITEM_FIELDS = (
     "id", "kind", "format", "title", "creator", "year", "genre", "location",
@@ -69,6 +69,48 @@ CREATE INDEX IF NOT EXISTS idx_items_isbn ON items(isbn);
 CREATE INDEX IF NOT EXISTS idx_items_barcode ON items(barcode);
 CREATE INDEX IF NOT EXISTS idx_items_jellyfin ON items(jellyfin_id);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS intake_photos (
+    id TEXT PRIMARY KEY,
+    stored_filename TEXT NOT NULL,
+    original_filename TEXT NOT NULL DEFAULT '',
+    mime TEXT NOT NULL DEFAULT 'image/jpeg',
+    bytes INTEGER NOT NULL DEFAULT 0,
+    width INTEGER,
+    height INTEGER,
+    sha256 TEXT NOT NULL DEFAULT '',
+    hint TEXT NOT NULL DEFAULT '',
+    default_kind TEXT NOT NULL DEFAULT '',
+    default_location TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'pending',
+    agent_note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    processed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_intake_photos_sha ON intake_photos(sha256);
+CREATE INDEX IF NOT EXISTS idx_intake_photos_status ON intake_photos(status);
+CREATE TABLE IF NOT EXISTS intake_proposals (
+    id TEXT PRIMARY KEY,
+    photo_id TEXT NOT NULL REFERENCES intake_photos(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL DEFAULT 'book',
+    title TEXT NOT NULL,
+    creator TEXT NOT NULL DEFAULT '',
+    year INTEGER,
+    format TEXT NOT NULL DEFAULT '',
+    genre TEXT NOT NULL DEFAULT '',
+    location TEXT NOT NULL DEFAULT '',
+    isbn TEXT NOT NULL DEFAULT '',
+    barcode TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT '',
+    confidence TEXT NOT NULL DEFAULT 'medium',
+    evidence TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_item_id TEXT,
+    duplicate_of_item_id TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_intake_proposals_photo
+    ON intake_proposals(photo_id, status);
 """
 
 _lock = threading.Lock()
@@ -324,6 +366,9 @@ class LibraryStore:
             "version": 1,
             "exported_at": _now(),
             "items": items,
+            # Intake metadata + proposals (photo bytes travel separately
+            # via GET /api/intake/export.zip).
+            "intake": self.intake_backup(),
         }
 
     def import_backup(self, items, mode="merge"):
@@ -360,6 +405,417 @@ class LibraryStore:
                 imported += 1
             conn.commit()
         return {"imported": imported, "skipped": skipped, "mode": mode}
+
+    # -- photo intake -------------------------------------------------------
+    #
+    # James photographs shelves/racks; photos queue here until an agent
+    # posts structured proposals for what it can see. Proposals only become
+    # catalogue items when James approves them in the UI. Photo files live
+    # under DATA_DIR/photos/ (EXIF already stripped by the upload handler);
+    # the DB holds metadata + proposals only.
+
+    @property
+    def photos_dir(self):
+        path = os.path.join(self.data_dir, "photos")
+        os.makedirs(path, exist_ok=True)
+        return path
+
+    def _photo_row(self, conn, photo_id):
+        row = conn.execute(
+            "SELECT * FROM intake_photos WHERE id=?", (photo_id,)).fetchone()
+        return dict(row) if row else None
+
+    def _with_proposal_counts(self, conn, photo):
+        rows = conn.execute(
+            "SELECT status, COUNT(*) AS c FROM intake_proposals "
+            "WHERE photo_id=? GROUP BY status", (photo["id"],)).fetchall()
+        counts = {"pending": 0, "approved": 0, "rejected": 0}
+        for row in rows:
+            counts[row["status"]] = row["c"]
+        photo["proposal_counts"] = counts
+        photo["proposal_total"] = sum(counts.values())
+        return photo
+
+    def create_intake_photo(self, fields):
+        photo = {
+            "id": str(uuid.uuid4()),
+            "stored_filename": "",
+            "original_filename": "",
+            "mime": "image/jpeg",
+            "bytes": 0,
+            "width": None,
+            "height": None,
+            "sha256": "",
+            "hint": "",
+            "default_kind": "",
+            "default_location": "",
+            "status": "pending",
+            "agent_note": "",
+            "created_at": _now(),
+            "processed_at": None,
+        }
+        photo.update({k: v for k, v in fields.items() if k in photo})
+        columns = list(photo)
+        with _lock, self._connect() as conn:
+            conn.execute(
+                f"INSERT INTO intake_photos ({', '.join(columns)}) "
+                f"VALUES ({', '.join('?' for _ in columns)})",
+                [photo[c] for c in columns])
+            conn.commit()
+            return self._with_proposal_counts(conn, photo)
+
+    def find_photo_by_sha256(self, sha256):
+        if not sha256:
+            return None
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM intake_photos WHERE sha256=? LIMIT 1",
+                (sha256,)).fetchone()
+            if row is None:
+                return None
+            return self._with_proposal_counts(conn, dict(row))
+
+    def get_intake_photo(self, photo_id):
+        with self._connect() as conn:
+            photo = self._photo_row(conn, photo_id)
+            if photo is None:
+                return None
+            return self._with_proposal_counts(conn, photo)
+
+    def list_intake_photos(self, status=None):
+        with self._connect() as conn:
+            if status:
+                rows = conn.execute(
+                    "SELECT * FROM intake_photos WHERE status=? "
+                    "ORDER BY created_at", (status,)).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM intake_photos ORDER BY created_at DESC"
+                ).fetchall()
+            return [self._with_proposal_counts(conn, dict(r)) for r in rows]
+
+    def intake_counts(self):
+        with self._connect() as conn:
+            photos = conn.execute(
+                "SELECT status, COUNT(*) AS c FROM intake_photos "
+                "GROUP BY status").fetchall()
+            pending = conn.execute(
+                "SELECT COUNT(*) AS c FROM intake_proposals "
+                "WHERE status='pending'").fetchone()["c"]
+        counts = {"pending": 0, "proposed": 0, "done": 0}
+        for row in photos:
+            counts[row["status"]] = row["c"]
+        counts["pending_proposals"] = pending
+        counts["total_photos"] = sum(
+            counts[k] for k in ("pending", "proposed", "done"))
+        return counts
+
+    def delete_intake_photo(self, photo_id):
+        """Delete photo + its proposals. Approved items stay in catalogue."""
+        with _lock, self._connect() as conn:
+            photo = self._photo_row(conn, photo_id)
+            if photo is None:
+                return None
+            conn.execute(
+                "DELETE FROM intake_proposals WHERE photo_id=?", (photo_id,))
+            conn.execute("DELETE FROM intake_photos WHERE id=?", (photo_id,))
+            conn.commit()
+            return photo
+
+    def _refresh_photo_status(self, conn, photo_id):
+        photo = self._photo_row(conn, photo_id)
+        if photo is None:
+            return None
+        pending = conn.execute(
+            "SELECT COUNT(*) AS c FROM intake_proposals "
+            "WHERE photo_id=? AND status='pending'", (photo_id,)).fetchone()["c"]
+        if pending:
+            status = "proposed"
+        elif photo["processed_at"]:
+            status = "done"
+        else:
+            status = "pending"
+        conn.execute(
+            "UPDATE intake_photos SET status=? WHERE id=?", (status, photo_id))
+        photo["status"] = status
+        return self._with_proposal_counts(conn, photo)
+
+    def _find_duplicate(self, conn, proposal):
+        """Likely-duplicate catalogue item for a proposal, or None."""
+        if proposal.get("isbn"):
+            row = conn.execute(
+                "SELECT id FROM items WHERE isbn=? LIMIT 1",
+                (proposal["isbn"],)).fetchone()
+            if row:
+                return row["id"]
+        if proposal.get("barcode"):
+            row = conn.execute(
+                "SELECT id FROM items WHERE barcode=? LIMIT 1",
+                (proposal["barcode"],)).fetchone()
+            if row:
+                return row["id"]
+        title_key = _match_key(proposal.get("title") or "", None)[0]
+        creator_key = _match_key(proposal.get("creator") or "", None)[0]
+        if not title_key:
+            return None
+        rows = conn.execute(
+            "SELECT id, kind, title, creator FROM items WHERE kind=?",
+            (proposal.get("kind") or "book",)).fetchall()
+        for row in rows:
+            if _match_key(row["title"], None)[0] != title_key:
+                continue
+            existing_creator = _match_key(row["creator"], None)[0]
+            if (not creator_key or not existing_creator
+                    or creator_key == existing_creator):
+                return row["id"]
+        return None
+
+    def replace_pending_proposals(self, photo_id, proposals, agent_note=""):
+        """Agent (re-)run: swap still-pending proposals, keep decided ones."""
+        with _lock, self._connect() as conn:
+            if self._photo_row(conn, photo_id) is None:
+                return None
+            conn.execute(
+                "DELETE FROM intake_proposals "
+                "WHERE photo_id=? AND status='pending'", (photo_id,))
+            now = _now()
+            inserted = []
+            for proposal in proposals:
+                row = {
+                    "id": str(uuid.uuid4()),
+                    "photo_id": photo_id,
+                    "kind": proposal.get("kind") or "book",
+                    "title": proposal.get("title") or "",
+                    "creator": proposal.get("creator") or "",
+                    "year": proposal.get("year"),
+                    "format": proposal.get("format") or "",
+                    "genre": proposal.get("genre") or "",
+                    "location": proposal.get("location") or "",
+                    "isbn": proposal.get("isbn") or "",
+                    "barcode": proposal.get("barcode") or "",
+                    "notes": proposal.get("notes") or "",
+                    "confidence": proposal.get("confidence") or "medium",
+                    "evidence": proposal.get("evidence") or "",
+                    "status": "pending",
+                    "created_item_id": None,
+                    "duplicate_of_item_id": self._find_duplicate(conn, proposal),
+                    "created_at": now,
+                    "updated_at": now,
+                }
+                columns = list(row)
+                conn.execute(
+                    f"INSERT INTO intake_proposals ({', '.join(columns)}) "
+                    f"VALUES ({', '.join('?' for _ in columns)})",
+                    [row[c] for c in columns])
+                inserted.append(row)
+            conn.execute(
+                "UPDATE intake_photos SET agent_note=?, processed_at=? "
+                "WHERE id=?", (agent_note or "", now, photo_id))
+            photo = self._refresh_photo_status(conn, photo_id)
+            conn.commit()
+            return {"photo": photo, "proposals": inserted}
+
+    def list_proposals(self, photo_id=None, status=None):
+        query = "SELECT * FROM intake_proposals"
+        clauses, params = [], []
+        if photo_id:
+            clauses.append("photo_id=?")
+            params.append(photo_id)
+        if status:
+            clauses.append("status=?")
+            params.append(status)
+        if clauses:
+            query += " WHERE " + " AND ".join(clauses)
+        query += " ORDER BY created_at, title"
+        with self._connect() as conn:
+            rows = conn.execute(query, params).fetchall()
+            proposals = []
+            for row in rows:
+                proposal = dict(row)
+                if proposal["duplicate_of_item_id"]:
+                    item = conn.execute(
+                        "SELECT id, kind, title, creator, year, format, "
+                        "location FROM items WHERE id=?",
+                        (proposal["duplicate_of_item_id"],)).fetchone()
+                    proposal["duplicate_of"] = dict(item) if item else None
+                else:
+                    proposal["duplicate_of"] = None
+                proposals.append(proposal)
+            return proposals
+
+    def get_proposal(self, proposal_id):
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM intake_proposals WHERE id=?",
+                (proposal_id,)).fetchone()
+        return dict(row) if row else None
+
+    def approve_proposal(self, proposal_id, edited=None, force=False):
+        """Approve one proposal -> catalogue item.
+
+        Returns (outcome, payload): outcome is 'approved', 'duplicate'
+        (payload = existing item, nothing created), 'already' (payload =
+        proposal, previously approved) or 'not_found'.
+        """
+        edited = edited or {}
+        with _lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM intake_proposals WHERE id=?",
+                (proposal_id,)).fetchone()
+            if row is None:
+                return "not_found", None
+            proposal = dict(row)
+            if proposal["status"] == "approved":
+                return "already", proposal
+            merged = {**proposal, **edited}
+            duplicate_id = proposal["duplicate_of_item_id"]
+            # Re-check duplicates at approval time (catalogue may have
+            # changed since the agent ran), unless James forces it.
+            if not force:
+                duplicate_id = self._find_duplicate(conn, merged) or duplicate_id
+                if duplicate_id:
+                    item = conn.execute(
+                        "SELECT * FROM items WHERE id=?",
+                        (duplicate_id,)).fetchone()
+                    if item is not None:
+                        conn.execute(
+                            "UPDATE intake_proposals "
+                            "SET duplicate_of_item_id=?, updated_at=? "
+                            "WHERE id=?", (duplicate_id, _now(), proposal_id))
+                        conn.commit()
+                        return "duplicate", _row_to_item(item)
+            photo = self._photo_row(conn, proposal["photo_id"]) or {}
+            notes = (merged.get("notes") or "").strip()
+            photo_ref = "Added from intake photo"
+            if photo.get("hint"):
+                photo_ref += f" ({photo['hint']})"
+            notes = f"{notes}\n{photo_ref}".strip() if notes else photo_ref
+            item = default_item(
+                kind=merged.get("kind") or "book",
+                format=merged.get("format") or "",
+                title=merged.get("title") or "",
+                creator=merged.get("creator") or "",
+                year=merged.get("year"),
+                genre=merged.get("genre") or "",
+                location=merged.get("location") or "",
+                source="photo-intake",
+                isbn=merged.get("isbn") or "",
+                barcode=merged.get("barcode") or "",
+                notes=notes,
+            )
+            self._insert(conn, item)
+            now = _now()
+            conn.execute(
+                "UPDATE intake_proposals SET status='approved', "
+                "created_item_id=?, duplicate_of_item_id=?, kind=?, title=?, "
+                "creator=?, year=?, format=?, genre=?, location=?, isbn=?, "
+                "barcode=?, notes=?, updated_at=? WHERE id=?",
+                (item["id"], duplicate_id if force else None,
+                 item["kind"], item["title"], item["creator"], item["year"],
+                 item["format"], item["genre"], item["location"],
+                 item["isbn"], item["barcode"], merged.get("notes") or "",
+                 now, proposal_id))
+            self._refresh_photo_status(conn, proposal["photo_id"])
+            conn.commit()
+            return "approved", self.get_item(item["id"])
+
+    def reject_proposal(self, proposal_id):
+        with _lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM intake_proposals WHERE id=?",
+                (proposal_id,)).fetchone()
+            if row is None:
+                return None
+            conn.execute(
+                "UPDATE intake_proposals SET status='rejected', updated_at=? "
+                "WHERE id=?", (_now(), proposal_id))
+            self._refresh_photo_status(conn, row["photo_id"])
+            conn.commit()
+            return self.get_proposal(proposal_id)
+
+    def approve_all_proposals(self, photo_id):
+        """Approve pending non-duplicate proposals for one photo."""
+        with self._connect() as conn:
+            if self._photo_row(conn, photo_id) is None:
+                return None
+            rows = conn.execute(
+                "SELECT id, duplicate_of_item_id FROM intake_proposals "
+                "WHERE photo_id=? AND status='pending'", (photo_id,)).fetchall()
+        approved = skipped_duplicates = 0
+        for row in rows:
+            if row["duplicate_of_item_id"]:
+                skipped_duplicates += 1
+                continue
+            outcome, _ = self.approve_proposal(row["id"])
+            if outcome == "approved":
+                approved += 1
+            elif outcome == "duplicate":
+                skipped_duplicates += 1
+        photo = self.get_intake_photo(photo_id)
+        return {"approved": approved,
+                "skipped_duplicates": skipped_duplicates,
+                "photo": photo}
+
+    def intake_backup(self):
+        with self._connect() as conn:
+            photos = [dict(r) for r in conn.execute(
+                "SELECT * FROM intake_photos ORDER BY created_at").fetchall()]
+            proposals = [dict(r) for r in conn.execute(
+                "SELECT * FROM intake_proposals ORDER BY created_at").fetchall()]
+        return {"photos": photos, "proposals": proposals}
+
+    def import_intake(self, intake, mode="merge"):
+        """Restore intake metadata/proposals from a backup (not photo bytes;
+        use the export.zip manifest + files for those)."""
+        if not isinstance(intake, dict):
+            return {"photos": 0, "proposals": 0}
+        photo_fields = (
+            "id", "stored_filename", "original_filename", "mime", "bytes",
+            "width", "height", "sha256", "hint", "default_kind",
+            "default_location", "status", "agent_note", "created_at",
+            "processed_at")
+        proposal_fields = (
+            "id", "photo_id", "kind", "title", "creator", "year", "format",
+            "genre", "location", "isbn", "barcode", "notes", "confidence",
+            "evidence", "status", "created_item_id", "duplicate_of_item_id",
+            "created_at", "updated_at")
+        imported_photos = imported_proposals = 0
+        with _lock, self._connect() as conn:
+            if mode == "replace":
+                conn.execute("DELETE FROM intake_proposals")
+                conn.execute("DELETE FROM intake_photos")
+            for entry in intake.get("photos") or []:
+                if not isinstance(entry, dict) or not entry.get("id"):
+                    continue
+                if conn.execute(
+                        "SELECT 1 FROM intake_photos WHERE id=?",
+                        (entry["id"],)).fetchone():
+                    continue
+                values = [entry.get(f) for f in photo_fields]
+                conn.execute(
+                    f"INSERT INTO intake_photos ({', '.join(photo_fields)}) "
+                    f"VALUES ({', '.join('?' for _ in photo_fields)})", values)
+                imported_photos += 1
+            for entry in intake.get("proposals") or []:
+                if not isinstance(entry, dict) or not entry.get("id"):
+                    continue
+                if conn.execute(
+                        "SELECT 1 FROM intake_proposals WHERE id=?",
+                        (entry["id"],)).fetchone():
+                    continue
+                if not conn.execute(
+                        "SELECT 1 FROM intake_photos WHERE id=?",
+                        (entry.get("photo_id"),)).fetchone():
+                    continue
+                values = [entry.get(f) for f in proposal_fields]
+                conn.execute(
+                    f"INSERT INTO intake_proposals "
+                    f"({', '.join(proposal_fields)}) "
+                    f"VALUES ({', '.join('?' for _ in proposal_fields)})",
+                    values)
+                imported_proposals += 1
+            conn.commit()
+        return {"photos": imported_photos, "proposals": imported_proposals}
 
     # -- legacy JSON migration --------------------------------------------
 
