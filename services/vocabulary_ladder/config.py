@@ -184,13 +184,6 @@ MOMENTUM_BANDS: list[dict] = [
     {'name': 'high',   'max_p_known': 1.01, 'interval_days': 2},
 ]
 
-# Family BKT update rates (learn_rate on correct, slip_rate on incorrect)
-FAMILY_BKT_RATES: dict[str, dict[str, float]] = {
-    'standard':    {'learn': 0.15, 'slip': 0.12},
-    'gate':        {'learn': 0.18, 'slip': 0.10},  # gentler on failure
-    'stress_test': {'learn': 0.20, 'slip': 0.12},  # bonus on success
-}
-
 # Session limits
 MAX_WORD_APPEARANCES_PER_SESSION = 2  # unless new or gate-failed
 

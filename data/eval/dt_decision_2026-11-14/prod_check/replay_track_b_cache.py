@@ -41,7 +41,7 @@ for l in ('en', 'zh', 'ja'):
         tier0.clear_cache()
         c = gc.grade_submission(NoDB(), passage_id=it['source_passage_id'], gold_l2=it['reference'], reproduction=it['reproduction'],
                                 l2_language_id=LID[l], l1_language_id=LID['zh' if l == 'en' else 'en'], age_tier=3,
-                                framework_v2=True, single_call=True)
+                                single_call=True)
         sc = c['grader_trace'].get('single_call', {})
         if not sc.get('used') and not c['grader_trace'].get('deterministic_prefilter'):
             print('NOT USED', it['id'], sc.get('reason'))

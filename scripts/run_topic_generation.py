@@ -2,20 +2,24 @@
 """
 Topic Generation Cron Job Entry Point
 
-Run with: python -m scripts.run_topic_generation
+Run with: python -m scripts.run_topic_generation [--dry-run]
+
+Arguments:
+    --dry-run: Generate without persisting (skip all database writes).
+        Default is a real, writing run -- this is a cron entry point, so
+        writing is the run itself.
 
 Environment variables:
     TOPIC_DAILY_QUOTA: Number of topics to generate per run (default: 5)
     TOPIC_SIMILARITY_THRESHOLD: Cosine similarity threshold (default: 0.85)
-    TOPIC_DRY_RUN: Set to 'true' to test without saving (default: false)
     TOPIC_LOG_LEVEL: Logging level (default: INFO)
     LLM_DEFAULT_PROVIDER: 'openrouter' (default, pay-per-token) or 'claude_cli'
         to route generation through Claude Code headless mode under a Claude
-        subscription. This entry point is a cron job with no argparse surface,
-        so the switch is an env var rather than the --provider flag the
-        interactive backfills carry. Note that under 'claude_cli' the model in
-        prompt_templates is ignored and llm_calls.model records
-        'claude-cli:<model>'.
+        subscription. This entry point is a cron job whose only flag is
+        --dry-run, so the provider switch is an env var rather than the
+        --provider flag the interactive backfills carry. Note that under
+        'claude_cli' the model in prompt_templates is ignored and
+        llm_calls.model records 'claude-cli:<model>'.
 
 Exit codes:
     0: Success - all topics generated
@@ -23,6 +27,7 @@ Exit codes:
     2: Failure - error during execution
 """
 
+import argparse
 import sys
 import os
 import logging
@@ -62,8 +67,19 @@ def setup_logging():
     logging.getLogger('httpcore').setLevel(logging.WARNING)
 
 
-def main():
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description='Generate new topics via LLM with embedding-based dedup.')
+    parser.add_argument(
+        '--dry-run', action='store_true',
+        help='generate without persisting: skip all database writes '
+             '(default: a real, writing run)')
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
     """Run daily topic generation."""
+    args = parse_args(argv)
     setup_logging()
     logger = logging.getLogger(__name__)
 
@@ -84,6 +100,10 @@ def main():
         # Initialize Supabase
         logger.info("Initializing Supabase connection...")
         SupabaseFactory.initialize()
+
+        # --dry-run is the only way to set dry_run; the orchestrator reads
+        # it off this same config object in run().
+        topic_gen_config.dry_run = args.dry_run
 
         # Log configuration
         logger.info("Configuration:")

@@ -27,6 +27,10 @@ ALLOWED = {
         'ladder generation runner (LLM spend, resumable chunks); writing is the run itself',
     'scripts/run_test_generation_cli.py':
         'test generation runner; writing the generated tests is the run itself',
+    'scripts/run_test_generation.py':
+        'cron test generation runner; writing is the run itself, --dry-run is the opt-out',
+    'scripts/run_topic_generation.py':
+        'cron topic generation runner; writing is the run itself, --dry-run is the opt-out',
     'scripts/run_ladder_from_existing.py':
         'ladder runner over existing tests; also gated by an interactive --yes confirmation',
     'scripts/dt_rewrite_history_v6.py':

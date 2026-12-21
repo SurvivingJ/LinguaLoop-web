@@ -6,11 +6,9 @@ through `services.dual_translation.grader_cascade.grade_submission` (real OpenRo
 then computes the full §10 metric set via the pure functions in
 `services.dual_translation.eval_metrics` and writes a per-L2 markdown report.
 
-Framework selection is EXPLICIT (TASK-632): the default grades the v1 tier1/tier2 cascade;
-`--framework-v2` grades the TASK-628 Detector/Verifier flow. The chosen framework is passed
-as `grade_submission(..., framework_v2=...)` — never inherited from the ambient
-`DT_FRAMEWORK_V2` env var — so a run's report is self-documenting and reproducible
-regardless of process environment.
+Framework: the TASK-628 Detector/Verifier v2 flow is the only cascade flow
+(v1 tier1/tier2 deleted, flag-removal phase 2); `--single-call` grades through
+the production single-call grader with v2 as its fallback.
 
 This is the regression gate every later Evidence-First task (623..632) re-runs. It measures
 the grader; it never modifies grading code.
@@ -571,10 +569,8 @@ def _render_v6_section(v6: dict, log_counts: dict) -> list[str]:
 
 
 def _render_report(l2: str, metrics: dict, meta: dict) -> str:
-    fw_label = ("v2 Detector/Verifier cascade (`grade_submission(framework_v2=True)`)"
-                if meta.get("framework_v2")
-                else "v1 tier1/tier2 cascade (`grade_submission(framework_v2=False)`)")
-    fw_short = "v2" if meta.get("framework_v2") else "v1"
+    fw_label = "v2 Detector/Verifier cascade"
+    fw_short = "v2"
     if meta.get("single_call"):
         fw_label = ("single-call generative grader (`grade_submission(single_call=True)`, ADR-044); "
                     f"fallback flow {fw_short}; paths: {json.dumps(meta.get('single_call_paths') or {})}")
@@ -670,10 +666,6 @@ def main() -> int:
                     help="Resume checkpoint path (sidecar JSON). Already-graded items are "
                          "reused (not re-paid); progress is saved after every item so a "
                          "mid-run teardown continues instead of restarting.")
-    ap.add_argument("--framework-v2", action="store_true",
-                    help="Grade through the TASK-628 Detector/Verifier v2 flow instead of the "
-                         "v1 tier1/tier2 cascade. Passed explicitly to grade_submission — the "
-                         "ambient DT_FRAMEWORK_V2 env var is ignored either way.")
     ap.add_argument("--single-call", action="store_true",
                     help="Grade with the ADR-044 single-call generative grader (production code "
                          "path, passed explicitly as single_call=True). Needs taxonomy v6.")
@@ -720,7 +712,7 @@ def main() -> int:
         kinds[it["kind"]] = kinds.get(it["kind"], 0) + 1
     print(f"[plan] L2={l2} L1={l1} fixture-set={args.fixture_set} items={len(items)} "
           f"(clean {kinds['clean']} / single {kinds['single']} / multi {kinds['multi']}) "
-          f"framework={'v2' if args.framework_v2 else 'v1'}"
+          f"framework=v2"
           f"{' single-call=on' if args.single_call else ''}")
 
     cand_tax = None
@@ -822,7 +814,6 @@ def main() -> int:
                     l1_language_id=l1_language_id,
                     age_tier=_age,
                     max_tier="tier2",
-                    framework_v2=args.framework_v2,
                     single_call=args.single_call,
                 )),
                 it["id"],
@@ -890,7 +881,7 @@ def main() -> int:
         "single_call_paths": sc_stats["paths"],
         "resumed": resumed_count,
         "skipped": [s["id"] for s in skipped],
-        "framework_v2": args.framework_v2,
+        "framework_v2": True,
         "rubric_file": args.rubric_file,
         "fixture_set": args.fixture_set,
         "taxonomy_file": args.taxonomy_file,

@@ -14,10 +14,15 @@ Generates new topics by invoking an LLM, performs embedding-based similarity ded
 |---|---|---|
 | `TOPIC_DAILY_QUOTA` | `5` | Number of topics to generate per run |
 | `TOPIC_SIMILARITY_THRESHOLD` | `0.85` | Cosine-similarity threshold for dedup |
-| `TOPIC_DRY_RUN` | `false` | Set `true` to test without saving |
 | `TOPIC_LOG_LEVEL` | `INFO` | Logging level |
 
 Source: lines 7-11.
+
+## Arguments
+
+| Argument | Default | Description |
+|---|---|---|
+| `--dry-run` | off (writing run) | Generate without persisting: skip all database writes |
 
 ## Key Functions
 

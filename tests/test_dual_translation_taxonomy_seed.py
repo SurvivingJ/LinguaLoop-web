@@ -2,7 +2,7 @@
 
 The taxonomy twin of tests/test_dual_translation_rubric_seed.py. These feed the
 *real* seeded taxonomy — extracted straight out of
-``migrations/dt_taxonomy_v1_seed.sql`` (the exact artifact applied live) — through
+``migrations/archive/dt_taxonomy_v1_seed.sql`` (the exact artifact applied live) — through
 every production consumer access path, with no live DB:
 
   * ``grader_cascade.get_active_taxonomy``       (load: is_active row's taxonomy)
@@ -27,7 +27,7 @@ import pytest
 
 from services.dual_translation import grader_cascade, prompts
 
-SEED_PATH = pathlib.Path(__file__).resolve().parents[1] / "migrations" / "dt_taxonomy_v1_seed.sql"
+SEED_PATH = pathlib.Path(__file__).resolve().parents[1] / "migrations" / "archive" / "dt_taxonomy_v1_seed.sql"
 # The languages live in dim_languages today (no 'es' row): every L1 and every L2
 # the cascade can actually receive is one of these three.
 L2_CODES = ("zh", "en", "ja")

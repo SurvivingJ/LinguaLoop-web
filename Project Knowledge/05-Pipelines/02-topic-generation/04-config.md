@@ -49,7 +49,7 @@
 
 | Field | Type | Default | Env Var | Description |
 |-------|------|---------|---------|-------------|
-| `dry_run` | `bool` | `False` | `TOPIC_DRY_RUN` | Skip all database writes when `"true"` |
+| `dry_run` | `bool` | `False` | -- (set by `scripts/run_topic_generation.py --dry-run`) | Skip all database writes |
 | `log_level` | `str` | `INFO` | `TOPIC_LOG_LEVEL` | Logging level for `services.topic_generation` logger |
 
 #### API Keys
