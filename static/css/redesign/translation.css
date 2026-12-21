@@ -1,5 +1,6 @@
 /* Redesign 2026-11 — translation area.
-   Loaded on every page by templates/base.html, after styles.css.
+   Loaded by templates/base.html (after styles.css) on the pages
+   that render this area; see the endpoint map there.
    Use the design tokens (--bg, --surface, --ink, --brand, ...) and the shared
    .ld-* components documented in FOUNDATION.md; scope rules to this area's
    page or player root so they cannot leak into other pages.
