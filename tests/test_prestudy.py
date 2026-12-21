@@ -154,7 +154,7 @@ class TestBuildPayload:
 class TestPrestudyRoutes:
 
     def _wire(self, monkeypatch, test=TEST_ROW):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, ident: test)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, ident, **_kw: test)
 
     def test_get_requires_auth(self, client):
         assert client.get('/api/tests/cats/prestudy').status_code == 401
@@ -172,6 +172,65 @@ class TestPrestudyRoutes:
         assert resp.status_code == 200
         data = resp_json(resp)
         assert data['status'] == 'success' and data['test'] == {'id': 't1'} and data['gloss_language_id'] == 2
+
+    def test_followup_400_before_payload_gloss_or_prime(self, client, auth_headers, monkeypatch):
+        """mode=followup with no attempt: the 400 comes from the attempt
+        check alone -- no payload build, gloss lookup or prime read."""
+        self._wire(monkeypatch)
+        monkeypatch.setattr('services.prestudy.wrong_question_senses', lambda db, u, t: (None, []))
+
+        def _boom(*a, **k):
+            raise AssertionError('must not be called before the attempt check passes')
+
+        monkeypatch.setattr('services.prestudy.build_prestudy_payload', _boom)
+        monkeypatch.setattr('services.prestudy.latest_prime_session', _boom)
+        monkeypatch.setattr('services.vocabulary.gloss_lookup.get_user_definition_language_id', _boom)
+        resp = client.get('/api/tests/cats/prestudy?mode=followup', headers=auth_headers)
+        assert resp.status_code == 400
+        assert 'Take the test before its follow-up' in resp.data.decode()
+
+    def test_each_handler_selects_only_the_columns_it_reads(self, client, auth_headers, monkeypatch):
+        """Light column sets: only GET prestudy selects the transcript /
+        token map / furigana-pinyin payloads; the other handlers never do
+        (produce keeps the token map + hash choose_produce_window reads)."""
+        seen = []
+
+        def _find(db, ident, columns=test_routes._PRESTUDY_TEST_COLUMNS):
+            seen.append(columns)
+            return dict(TEST_ROW)
+
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', _find)
+        monkeypatch.setattr('services.vocabulary.gloss_lookup.get_user_definition_language_id',
+                            lambda db, u: 2)
+        monkeypatch.setattr('services.prestudy.build_prestudy_payload', lambda *a: {'test': {}})
+        monkeypatch.setattr('services.prestudy.on_demand_exercises', lambda *a, **k: ([11], {}))
+        monkeypatch.setattr('services.prestudy.start_session', lambda *a, **k: 'ps1')
+        monkeypatch.setattr('services.prestudy.wrong_question_senses', lambda db, u, t: (None, []))
+        monkeypatch.setattr('services.prestudy.produce_available', lambda db, t, l1: True)
+
+        client.get('/api/tests/cats/prestudy', headers=auth_headers)
+        client.get('/api/tests/cats/prestudy/exercises?sense_ids=11', headers=auth_headers)
+        client.post('/api/tests/cats/prestudy/session', headers=auth_headers, json={})
+        client.post('/api/tests/cats/prestudy/known', headers=auth_headers, json={})        # 400 after the find
+        client.post('/api/tests/cats/prestudy/evidence', headers=auth_headers, json={})     # 400 after the find
+        client.post('/api/tests/cats/prestudy/admit-overflow', headers=auth_headers, json={})  # 400 after the find
+        client.post('/api/tests/cats/prestudy/produce', headers=auth_headers, json={})      # 403, no attempt
+        client.get('/api/tests/cats/prestudy/produce-available', headers=auth_headers)
+
+        sense = 'id, language_id, vocab_sense_ids'
+        assert seen == [
+            test_routes._PRESTUDY_TEST_COLUMNS,
+            sense,                       # exercises
+            'id, language_id',           # session
+            sense,                       # known
+            sense,                       # evidence
+            sense,                       # admit-overflow
+            'id, language_id, vocab_sense_ids, vocab_token_map, transcript_hash',  # produce
+            'id, language_id, vocab_token_map, transcript_hash',                   # produce-available
+        ]
+        for columns in seen[1:]:
+            for heavy in ('transcript,', 'furigana_payload', 'pinyin_payload', 'slug', 'title'):
+                assert heavy not in columns
 
     def test_evidence_requires_auth(self, client):
         assert client.post('/api/tests/cats/prestudy/evidence', json={'answers': []}).status_code == 401

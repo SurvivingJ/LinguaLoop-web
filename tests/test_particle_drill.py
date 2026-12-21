@@ -504,3 +504,54 @@ def test_conjugation_words_route(client, auth_headers):
     assert known.call_args.args[2] == 3 and known.call_args.kwargs == {'gloss_language_id': 2}
     assert client.get('/api/particle-drill/conjugation/words?language_id=1', headers=auth_headers).status_code == 400
     assert client.get('/api/particle-drill/conjugation/words?language_id=3').status_code == 401
+
+
+# ------------------------------------------------------- gloss language id
+
+class _UsersDb:
+    """users.native_language_id only; counts reads, can fail."""
+
+    def __init__(self, native, fail=False):
+        self._native, self._fail, self.reads = native, fail, 0
+
+    def table(self, name):
+        assert name == 'users'
+        self.reads += 1
+        db = self
+
+        class _Q:
+            def __getattr__(self, n):
+                return lambda *a, **k: self
+
+            def execute(self):
+                if db._fail:
+                    raise RuntimeError('users down')
+                from types import SimpleNamespace
+                rows = [] if db._native is ... else [{'native_language_id': db._native}]
+                return SimpleNamespace(data=rows)
+        return _Q()
+
+
+@pytest.mark.parametrize('native,expected', [
+    (1, 1),      # zh reader -> zh glosses
+    (3, 2),      # Japanese native -> English (the drill itself is Japanese)
+    (None, 2),   # unset -> English
+    (..., 2),    # no users row -> English
+    ('1', 2),    # non-int stored value -> English, as before
+])
+def test_gloss_language_id_mapping(native, expected):
+    from routes.particle_drill import _gloss_language_id
+    assert _gloss_language_id(_UsersDb(native), 'u-gloss') == expected
+
+
+def test_gloss_language_id_read_failure_is_english():
+    from routes.particle_drill import _gloss_language_id
+    assert _gloss_language_id(_UsersDb(1, fail=True), 'u-gloss-fail') == 2
+
+
+def test_gloss_language_id_second_call_uses_the_cache():
+    from routes.particle_drill import _gloss_language_id
+    db = _UsersDb(1)
+    assert _gloss_language_id(db, 'u-gloss-cache') == 1
+    assert _gloss_language_id(db, 'u-gloss-cache') == 1
+    assert db.reads == 1

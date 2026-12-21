@@ -173,7 +173,7 @@ class TestProduceRoutes:
     ROW = {'id': T1, 'slug': 'cats', 'language_id': 3, 'vocab_sense_ids': [11], 'transcript_hash': 'h1'}
 
     def test_produce_available_route(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: self.ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: self.ROW)
         monkeypatch.setattr('services.vocabulary.gloss_lookup.get_user_definition_language_id', lambda db, u: 3)
         seen = {}
         monkeypatch.setattr(prestudy, 'choose_produce_window',
@@ -187,12 +187,12 @@ class TestProduceRoutes:
 
     def test_produce_available_route_auth_and_404(self, client, auth_headers, monkeypatch):
         assert client.get('/api/tests/cats/prestudy/produce-available').status_code == 401
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: None)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: None)
         assert client.get('/api/tests/x/prestudy/produce-available', headers=auth_headers).status_code == 404
 
     def test_produce_route_uses_the_shared_l1_rule(self, client, auth_headers, monkeypatch):
         monkeypatch.setattr(test_routes, '_find_test_for_prestudy',
-                            lambda db, i: {**self.ROW, 'language_id': 2})
+                            lambda db, i, **_kw: {**self.ROW, 'language_id': 2})
         monkeypatch.setattr('services.vocabulary.gloss_lookup.get_user_definition_language_id', lambda db, u: 2)
         resp = client.post('/api/tests/cats/prestudy/produce', headers=auth_headers, json={})
         assert resp.status_code == 422 and resp_json(resp)['error_code'] == 'NO_WINDOW'
