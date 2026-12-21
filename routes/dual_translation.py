@@ -33,6 +33,7 @@ import logging
 import time
 import os
 import threading
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
@@ -98,13 +99,36 @@ _NATURALNESS_HIDDEN_AGE_TIERS = (1, 2)
 
 # Review A-01: a second submit of a submission that is being graded in this
 # process waits (at most this long) for the first to finish, then normally finds
-# its grade through _cached_grade instead of paying the grader again. Only a
-# same-process guard: a double submit that lands on another gunicorn worker
-# still grades twice, and the loser's grade insert is then handled in submit().
-# Past the wait the request proceeds exactly as it would have without the lock.
+# its grade through _cached_grade instead of paying the grader again. Past the
+# wait the request proceeds exactly as it would have without the lock.
 _SUBMIT_LOCK_WAIT_S = 90
 _submit_locks: dict = {}  # submission_id -> [threading.Lock, holders + waiters]
 _submit_locks_guard = threading.Lock()
+
+# Cross-worker claim-before-grade: the in-process lock above cannot see a
+# duplicate submit on another gunicorn worker, which used to pay the grader
+# a second time (the stored grade still won at save). A submit now claims
+# the submission row first (dt_submission.grading_claimed_at/token,
+# migrations/dt_grading_claim.sql) with a conditional update only one
+# worker can win; the loser waits like a same-process duplicate — for the
+# stored grade, or for the claim to clear — up to _SUBMIT_LOCK_WAIT_S, then
+# proceeds exactly as it would have without the claim. The claim is a
+# lease: older than _CLAIM_LEASE_S it may be taken over, so a worker that
+# dies mid-grade cannot stick the submission. The lease is longer than a
+# whole grading chain's model timeouts (single-call 2x30 s + v2 2x120 s +
+# explainer/DB reads), so a live grader is not taken over in practice; if
+# it ever is, correctness still holds (dt_grade.submission_id UNIQUE +
+# the transactional save), only the double-pay returns for that submit.
+# The in-process lock stays: it wakes a same-process waiter the moment the
+# holder finishes (no polling), and it is the only guard while the claim
+# columns are unavailable (migration not yet applied — see _try_claim).
+_CLAIM_LEASE_S = 600
+_CLAIM_POLL_S = 1.0
+# While the claim columns are missing they are treated as unavailable for
+# this long (logged once per process), mirroring _ASSET_COLUMN_RETRY_S, so
+# applying the migration needs no restart.
+_CLAIM_COLUMN_RETRY_S = 600
+_claim_columns_state = {'unavailable_until': 0.0, 'logged': False}
 
 
 # ============================================================================
@@ -279,6 +303,7 @@ def submit(submission_id: int) -> ApiResponse:
     is UNIQUE — a submission can only ever be graded once).
     """
     lock = None
+    claim_token = None
     try:
         db = current_app.supabase_service
         if not db:
@@ -321,6 +346,16 @@ def submit(submission_id: int) -> ApiResponse:
         cached = _cached_grade(db, submission_id)
         if cached is not None:
             return _cached_response(db, g.current_user_id, submission_id, cached)
+
+        # Claim-before-grade across workers: win the submission's grading
+        # claim, or wait for the worker that holds it (its stored grade is
+        # then served like a cached re-submit). claim_token is None when
+        # the claim is unavailable (columns missing / disabled) or the
+        # wait ran out — grading then proceeds as it did before the claim
+        # existed, guarded by the in-process lock and the save transaction.
+        claim_token, claim_cached = _claim_or_wait(db, submission_id)
+        if claim_cached is not None:
+            return _cached_response(db, g.current_user_id, submission_id, claim_cached)
 
         # A-28: the reads grading needs depend only on submission_row, so they
         # run as one concurrent wave (outside the request context: ids captured
@@ -521,6 +556,13 @@ def submit(submission_id: int) -> ApiResponse:
         logger.error("Error submitting dual-translation reproduction %s: %s", submission_id, e)
         return server_error("Failed to submit reproduction")
     finally:
+        # Release before the lock: a same-process waiter then finds the
+        # claim already clear (or the grade stored) instead of polling.
+        # Every exit releases — graded, provisional, refused, or error —
+        # so an immediate retry can claim and grade; only a dead worker
+        # leaves a claim behind, and the lease expires it.
+        if claim_token is not None:
+            _release_claim(db, submission_id, claim_token)
         if lock is not None:
             lock.release()
 
@@ -583,6 +625,134 @@ def _submit_lock_waiters(submission_id: int) -> int:
     with _submit_locks_guard:
         entry = _submit_locks.get(submission_id)
         return entry[1] if entry else 0
+
+
+def _claim_usable() -> bool:
+    return (Config.DT_GRADING_CLAIM
+            and time.monotonic() >= _claim_columns_state['unavailable_until'])
+
+
+def _claim_columns_failed(error: Exception) -> None:
+    """Record that a statement naming the claim columns failed because they
+    do not exist yet (migration not applied): claim attempts pause for
+    _CLAIM_COLUMN_RETRY_S and the problem is logged once per process,
+    mirroring _asset_columns_failed. Submits meanwhile fall back to the
+    in-process lock alone — the pre-claim behaviour."""
+    _claim_columns_state['unavailable_until'] = time.monotonic() + _CLAIM_COLUMN_RETRY_S
+    if not _claim_columns_state['logged']:
+        _claim_columns_state['logged'] = True
+        logger.error(
+            "DT grading-claim columns unavailable (%s). Is "
+            "migrations/dt_grading_claim.sql applied? Submits still grade, "
+            "guarded by the in-process lock only; retrying every %d s. "
+            "Logged once per process.", error, _CLAIM_COLUMN_RETRY_S,
+        )
+
+
+def _try_claim(db, submission_id: int, token: str) -> str:
+    """One atomic claim attempt -> 'claimed' | 'held' | 'unavailable'.
+
+    The claim is a conditional update on the submission row — set the
+    claim only while it is empty, or while it is stale (older than the
+    lease) — so exactly one worker wins however many race. 'held' means
+    another worker's fresh claim is in place. 'unavailable' means the
+    claim cannot be used right now (disabled, columns missing, or the
+    update/read did not produce a usable answer): the caller grades
+    without it, as submits did before the claim existed. A claim failure
+    must never fail the submit itself — correctness never depended on it
+    (dt_grade.submission_id is UNIQUE and the save is one transaction)."""
+    if not _claim_usable():
+        return 'unavailable'
+    now = datetime.now(timezone.utc)
+    values = {'grading_claimed_at': now.isoformat(), 'grading_claim_token': token}
+    cutoff = (now - timedelta(seconds=_CLAIM_LEASE_S)).isoformat()
+    for _attempt in range(2):  # second pass: the claim cleared under us
+        try:
+            claimed = (db.table('dt_submission').update(values)
+                       .eq('id', submission_id)
+                       .is_('grading_claimed_at', 'null')
+                       .execute().data)
+            if not claimed:
+                claimed = (db.table('dt_submission').update(values)
+                           .eq('id', submission_id)
+                           .lt('grading_claimed_at', cutoff)
+                           .execute().data)
+        except Exception as e:
+            if _looks_like_missing_relation(e):
+                _claim_columns_failed(e)
+            else:
+                logger.warning("DT grading claim for submission %s failed, "
+                               "grading without it: %s", submission_id, e)
+            return 'unavailable'
+        if claimed:
+            return 'claimed' if isinstance(claimed, list) else 'unavailable'
+        # Neither update landed: another claim is in place, or it cleared
+        # between the two updates. Read it to tell held from retryable.
+        try:
+            rows = (db.table('dt_submission')
+                    .select('grading_claimed_at, grading_claim_token')
+                    .eq('id', submission_id).limit(1).execute().data)
+        except Exception as e:
+            if _looks_like_missing_relation(e):
+                _claim_columns_failed(e)
+            else:
+                logger.warning("DT grading claim read for submission %s failed, "
+                               "grading without it: %s", submission_id, e)
+            return 'unavailable'
+        if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict):
+            # The submission row was read moments ago; no usable row here
+            # means the claim cannot be reasoned about — grade without it.
+            return 'unavailable'
+        row = rows[0]
+        if row.get('grading_claim_token') == token:
+            return 'claimed'
+        claimed_at = _parse_iso(row.get('grading_claimed_at'))
+        if claimed_at is not None and claimed_at > now - timedelta(seconds=_CLAIM_LEASE_S):
+            return 'held'
+        # Empty or stale after all: loop and claim it.
+    return 'held'
+
+
+def _claim_or_wait(db, submission_id: int):
+    """Claim the submission for grading, waiting out another worker's claim.
+
+    Returns (token, None) when this request holds the claim, (None, cached)
+    when the holder's stored grade appeared while waiting (serve it like a
+    cached re-submit), and (None, None) when grading should proceed
+    without a claim: the claim is unavailable, or the wait ran out with
+    the holder still grading (the in-process lock's past-the-wait
+    behaviour — grade anyway; the save transaction keeps it correct)."""
+    token = uuid.uuid4().hex
+    deadline = time.monotonic() + _SUBMIT_LOCK_WAIT_S
+    while True:
+        outcome = _try_claim(db, submission_id, token)
+        if outcome == 'claimed':
+            return token, None
+        if outcome == 'unavailable':
+            return None, None
+        cached = _cached_grade(db, submission_id)
+        if cached is not None:
+            return None, cached
+        if time.monotonic() >= deadline:
+            logger.warning("DT submit %s: another worker still holds the grading "
+                           "claim after %d s; grading anyway",
+                           submission_id, _SUBMIT_LOCK_WAIT_S)
+            return None, None
+        time.sleep(_CLAIM_POLL_S)
+
+
+def _release_claim(db, submission_id: int, token: str) -> None:
+    """Clear this request's claim. Matched on the token, so a grader whose
+    lease was taken over cannot clear the new holder's claim. Best-effort:
+    a failed release leaves a claim the lease expires."""
+    try:
+        (db.table('dt_submission')
+         .update({'grading_claimed_at': None, 'grading_claim_token': None})
+         .eq('id', submission_id).eq('grading_claim_token', token)
+         .execute())
+    except Exception as e:
+        logger.warning("DT grading claim release for submission %s failed "
+                       "(lease will expire it): %s", submission_id, e)
 
 
 @dual_translation_bp.route('/<int:submission_id>/skip', methods=['POST'])
