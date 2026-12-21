@@ -24,7 +24,6 @@ from services.vocabulary_ladder.config import (
     SENTENCE_ASSIGNMENTS_A, SENTENCE_ASSIGNMENTS_B,
     PROMPT3_TYPE_FOR_LEVEL, normalize_semantic_class, type_is_available,
     capability_context_from_core,
-    SENTENCE_SOURCE_GENERATED, SENTENCE_SOURCE_MINED,
     get_sentence_target, blank_target,
 )
 
@@ -176,7 +175,6 @@ class LadderExerciseRenderer:
                 'sentence_assignments': SENTENCE_ASSIGNMENTS_A,
             })
 
-        provenance = self._sentence_provenance(core)
         # TASK-523. Absent on assets generated before grounding existed, in
         # which case the collocation levels simply carry no grounding tag —
         # distinguishable in the report from "checked and unattested".
@@ -255,13 +253,10 @@ class LadderExerciseRenderer:
                             continue
                         seen_context_free_types.add(exercise_type)
 
-                    tags = {
-                        'ladder_level': level,
-                        'semantic_class': semantic_class,
-                        'variant': variant['key'],
-                    }
-                    if provenance:
-                        tags['provenance'] = provenance
+                    # DB review fix 4 (2026-12-21): ladder_level is its own
+                    # column, semantic_class lives on dim_vocabulary and sentence
+                    # provenance on the word asset, so none is copied into tags.
+                    tags = {'variant': variant['key']}
                     # TASK-523: L5 and L8 are the only levels built on the
                     # asserted collocate, so they are the only ones whose
                     # provenance needs to say how well attested it is. Tagging
@@ -305,10 +300,8 @@ class LadderExerciseRenderer:
                 variant=variant,
                 gate_class=gate_class,
                 gate_context=gate_context,
-                semantic_class=semantic_class,
                 tier=tier,
                 asset_ids=asset_ids,
-                provenance=provenance,
                 skips=deterministic_skips,
             )
             # TASK-811: deterministic generation is free (no LLM call), so
@@ -336,10 +329,8 @@ class LadderExerciseRenderer:
                 variant=variant,
                 gate_class=gate_class,
                 gate_context=gate_context,
-                semantic_class=semantic_class,
                 tier=tier,
                 asset_ids=asset_ids,
-                provenance=provenance,
                 skips=deterministic_skips,
                 levels=levels,
             ))
@@ -368,7 +359,7 @@ class LadderExerciseRenderer:
 
     def _render_deterministic(
         self, core, sense_id, language_id, variant, gate_class, gate_context,
-        semantic_class, tier, asset_ids, provenance, skips,
+        tier, asset_ids, skips,
     ) -> list[dict]:
         """Build exercise rows for every applicable deterministic type."""
         from config import Config
@@ -397,14 +388,7 @@ class LadderExerciseRenderer:
         for item in items:
             content = dict(item.content)
             self._render_hant_mirror(content, language_id)
-            tags = {
-                'ladder_level': item.ladder_level,
-                'semantic_class': semantic_class,
-                'variant': variant['key'],
-                'generator': 'deterministic',
-            }
-            if provenance:
-                tags['provenance'] = provenance
+            tags = {'variant': variant['key'], 'generator': 'deterministic'}
             rows.append({
                 'id': str(uuid4()),
                 'language_id': language_id,
@@ -422,7 +406,7 @@ class LadderExerciseRenderer:
 
     def _render_llm_types(
         self, core, sense_id, language_id, variant, gate_class, gate_context,
-        semantic_class, tier, asset_ids, provenance, skips,
+        tier, asset_ids, skips,
         levels: set[int] | None = None,
     ) -> list[dict]:
         """Build rows for every type-registered LLM generator with an asset.
@@ -478,14 +462,7 @@ class LadderExerciseRenderer:
             judge_metas = content.pop('__judge_metas', None) or {}
             self._render_hant_mirror(content, language_id)
 
-            tags = {
-                'ladder_level': cap['ladder_level'],
-                'semantic_class': semantic_class,
-                'variant': variant['key'],
-                'generator': 'llm_typed',
-            }
-            if provenance:
-                tags['provenance'] = provenance
+            tags = {'variant': variant['key'], 'generator': 'llm_typed'}
             for judge_key, meta in judge_metas.items():
                 if meta is not None:
                     tags[f'{judge_key}_judge'] = meta
@@ -545,32 +522,6 @@ class LadderExerciseRenderer:
             return ((resp.data or {}).get('dim_vocabulary') or {}).get('lemma') or ''
         except Exception:
             return ''
-
-    @staticmethod
-    def _sentence_provenance(core: dict) -> dict | None:
-        """Echo the asset's sentence provenance into every exercise's tags.
-
-        Recorded at asset level rather than per exercise: several renderers
-        pick their own sentence index at render time (L8 scans for one holding
-        the collocate), so a per-row "this item came from a mined sentence"
-        claim would sometimes be wrong. Only the counts are stored: the
-        index-aligned per-sentence list is already on the asset
-        (``word_assets.content.sentences[i].sentence_source``, reached through
-        ``exercises.word_asset_id``), and copying it onto every exercise row
-        cost ~30 MB at 140k rows (removed from the live table 2026-11-17).
-
-        Returns None for pre-TASK-513 assets, so their tags are unchanged.
-        """
-        sentences = (core or {}).get('sentences') or []
-        sources = [
-            s.get('sentence_source') for s in sentences if isinstance(s, dict)
-        ]
-        if not any(sources):
-            return None
-        return {
-            'mined_count': sources.count(SENTENCE_SOURCE_MINED),
-            'generated_count': sources.count(SENTENCE_SOURCE_GENERATED),
-        }
 
     # ------------------------------------------------------------------
     # Per-level renderers
