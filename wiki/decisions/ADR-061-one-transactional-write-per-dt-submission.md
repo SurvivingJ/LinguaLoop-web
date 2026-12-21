@@ -6,7 +6,7 @@ date: 2026-11-23
 
 # ADR-061: One transactional write per Dual Translation submission
 
-**Accepted 2026-12-18** (owner: "Yes" to building it). Built in the repository the same day; the migration `migrations/dt_transactional_save.sql` is **not applied** to the live database and waits for the owner's go-ahead (TASK-1353). The section "Decision (proposed)" below is the original proposal; "Amendment: as built" says where the build differs from it.
+**Accepted 2026-12-18** (owner: "Yes" to building it). Built in the repository the same day; the migration `migrations/dt_transactional_save.sql` was **applied to the live database 2026-12-19** with the owner's go-ahead (TASK-1353). The section "Decision (proposed)" below is the original proposal; "Amendment: as built" says where the build differs from it.
 
 ## Context
 
