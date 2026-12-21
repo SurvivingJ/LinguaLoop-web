@@ -970,11 +970,14 @@ def post_word_known() -> ApiResponse:
 
 def _resolve_l1_language_id(db, user_id: str) -> int:
     """The learner's L1, from users.native_language_id. Falls back to
-    English: no onboarding UI sets this column yet, so most rows are NULL."""
-    resp = db.table('users').select('native_language_id').eq('id', user_id).limit(1).execute()
-    if resp.data and resp.data[0].get('native_language_id'):
-        return resp.data[0]['native_language_id']
-    return DEFAULT_L1_LANGUAGE_ID
+    English: no onboarding UI sets this column yet, so most rows are NULL.
+
+    Reads through the shared cached resolver (per-process + request memo);
+    ``raise_on_error`` keeps this route's old contract that a database
+    error propagates instead of silently serving English passages."""
+    from services.vocabulary.gloss_lookup import get_cached_native_language_id
+    native = get_cached_native_language_id(db, user_id, raise_on_error=True)
+    return native if native else DEFAULT_L1_LANGUAGE_ID
 
 
 def _read_all_pages(make_query) -> list:

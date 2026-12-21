@@ -128,6 +128,25 @@ def test_watchlist_includes_open_queue_rows(client, db):
     assert [r['raw_word'] for r in body['queue']] == ['走る']
 
 
+def test_watchlist_newest_first_capped_alongside_queue(client, db):
+    _submit(client, ['走る'])
+    db.tables['user_word_watchlist'] = [
+        {'id': i, 'user_id': USER, 'sense_id': 10 + i, 'language_id': 3,
+         'upload_batch_id': 'batch-a',
+         'created_at': f'2026-09-0{i}T00:00:00Z',
+         'ladder_exercises_generated': True, 'last_matched_test_id': None,
+         'last_matched_at': None, 'active': True}
+        for i in (1, 2, 3)
+    ]
+    body = client.get('/api/word-list/watchlist?limit=2',
+                      headers=AUTH_HEADERS).get_json()
+    assert [r['id'] for r in body['watchlist']] == [3, 2]
+    assert body['truncated'] is True and body['limit'] == 2
+    # No embedded sense in the fake rows -> lemma None, as unresolvable.
+    assert all(r['lemma'] is None for r in body['watchlist'])
+    assert [r['raw_word'] for r in body['queue']] == ['走る']
+
+
 def test_watchlist_survives_a_missing_queue_table(client, db):
     db.tables['user_word_watchlist'] = []
     db.fail_tables.add('word_upload_queue')

@@ -19,6 +19,7 @@ middleware.auth._authenticate), not a custom shape invented here.
 factory are all mocked — no real database, no real LLM calls, no network.
 """
 
+import copy
 import threading
 import time
 
@@ -41,47 +42,64 @@ class _Resp:
 
 
 class _FakeWatchlistQuery:
-    def __init__(self, rows):
-        self._rows = rows
-        self._filters = []
+    """Fake for the watchlist query, including the embedded
+    `dim_word_senses(dim_vocabulary(lemma))` join: seeded sense/vocab rows
+    are folded into each returned row the way PostgREST embeds them (None
+    when the sense -- or its vocab row -- can't resolve), so route tests
+    exercise the real flattening instead of a second lookup query."""
 
-    def select(self, *_a, **_kw):
+    def __init__(self, rows, sense_rows=None, vocab_rows=None):
+        self._rows = rows
+        self._sense_rows = sense_rows or []
+        self._vocab_rows = vocab_rows or []
+        self._filters = []
+        self.select_columns = None
+        self.order_by = None
+        self.limit_value = None
+
+    def select(self, columns=None, *_a, **_kw):
+        self.select_columns = columns
         return self
 
     def eq(self, col, val):
         self._filters.append((col, val))
         return self
 
+    def order(self, col, desc=False):
+        self.order_by = (col, desc)
+        return self
+
+    def limit(self, n):
+        self.limit_value = n
+        return self
+
     def execute(self):
         matched = [
-            r for r in self._rows
+            copy.deepcopy(r) for r in self._rows
             if all(r.get(c) == v for c, v in self._filters)
         ]
+        if self.order_by:
+            col, desc = self.order_by
+            matched.sort(
+                key=lambda r: (r.get(col) is None, r.get(col)),
+                reverse=desc,
+            )
+        if self.limit_value is not None:
+            matched = matched[:self.limit_value]
+        vocab_by_id = {r['id']: r for r in self._vocab_rows}
+        sense_by_id = {r['id']: r for r in self._sense_rows}
+        for row in matched:
+            sense = sense_by_id.get(row.get('sense_id'))
+            if sense is None:
+                row['dim_word_senses'] = None
+                continue
+            vocab = vocab_by_id.get(sense.get('vocab_id'))
+            row['dim_word_senses'] = {
+                'dim_vocabulary': (
+                    {'lemma': vocab['lemma']} if vocab else None
+                ),
+            }
         return _Resp(matched)
-
-
-class _FakeLookupQuery:
-    """Minimal fake for the `dim_word_senses`/`dim_vocabulary` reverse-lookup
-    queries `_resolve_lemmas()` issues — supports only the `.select().in_()
-    .execute()` chain those queries actually use, matching the shape
-    established by `_FakeWatchlistQuery` above."""
-
-    def __init__(self, rows):
-        self._rows = rows
-        self._in_filter = None
-
-    def select(self, *_a, **_kw):
-        return self
-
-    def in_(self, col, values):
-        self._in_filter = (col, set(values))
-        return self
-
-    def execute(self):
-        if self._in_filter is None:
-            return _Resp(self._rows)
-        col, values = self._in_filter
-        return _Resp([r for r in self._rows if r.get(col) in values])
 
 
 class _FakeSupabase:
@@ -89,14 +107,17 @@ class _FakeSupabase:
         self._watchlist_rows = watchlist_rows or []
         self._sense_rows = sense_rows or []
         self._vocab_rows = vocab_rows or []
+        self.table_calls = []
+        self.watchlist_queries = []
 
     def table(self, name):
+        self.table_calls.append(name)
         if name == 'user_word_watchlist':
-            return _FakeWatchlistQuery(self._watchlist_rows)
-        if name == 'dim_word_senses':
-            return _FakeLookupQuery(self._sense_rows)
-        if name == 'dim_vocabulary':
-            return _FakeLookupQuery(self._vocab_rows)
+            query = _FakeWatchlistQuery(
+                self._watchlist_rows, self._sense_rows, self._vocab_rows,
+            )
+            self.watchlist_queries.append(query)
+            return query
         raise AssertionError(f'unexpected table: {name}')
 
 
@@ -330,10 +351,10 @@ def test_watchlist_returns_only_current_users_rows(client, monkeypatch):
 
 
 def test_watchlist_rows_include_resolved_lemma_text(client, monkeypatch):
-    """Each row must carry the actual word text (e.g. '拖延'), resolved via
-    sense_id -> dim_word_senses.vocab_id -> dim_vocabulary.lemma, batched in
-    one query per table rather than per row -- not just a bare sense_id the
-    frontend can't render anything meaningful from."""
+    """Each row must carry the actual word text (e.g. '拖延'), embedded via
+    sense_id -> dim_word_senses.vocab_id -> dim_vocabulary.lemma in the
+    watchlist query itself -- not just a bare sense_id the frontend can't
+    render anything meaningful from, and not extra lookup queries."""
     rows = [
         {
             'id': 1, 'user_id': 'test-user-id-123', 'sense_id': 10,
@@ -372,6 +393,17 @@ def test_watchlist_rows_include_resolved_lemma_text(client, monkeypatch):
     by_sense_id = {row['sense_id']: row for row in body['watchlist']}
     assert by_sense_id[10]['lemma'] == '拖延'
     assert by_sense_id[20]['lemma'] == 'procrastinate'
+    # The embedded join is flattened away: no nested key leaks to clients.
+    assert all('dim_word_senses' not in row for row in body['watchlist'])
+    query = fake_db.client.watchlist_queries[0]
+    assert 'dim_word_senses(dim_vocabulary(lemma))' in query.select_columns
+    # Lemma came from the embed: no dim_word_senses/dim_vocabulary queries.
+    assert 'dim_word_senses' not in fake_db.client.table_calls
+    assert 'dim_vocabulary' not in fake_db.client.table_calls
+    assert body['truncated'] is False
+    assert body['limit'] == 500
+    # This fake has no queue table: the fail-soft queue read yields [].
+    assert body['queue'] == []
 
 
 def test_watchlist_row_lemma_is_none_when_join_unresolvable(client, monkeypatch):
@@ -417,6 +449,62 @@ def test_watchlist_empty_for_user_with_no_rows(client, monkeypatch):
 
     assert resp.status_code == 200
     assert resp.get_json()['watchlist'] == []
+
+
+def _watchlist_row(i, created_at):
+    return {
+        'id': i, 'user_id': 'test-user-id-123', 'sense_id': 10 + i,
+        'language_id': 2, 'upload_batch_id': 'batch-a',
+        'created_at': created_at,
+        'ladder_exercises_generated': True,
+        'last_matched_test_id': None, 'last_matched_at': None,
+        'active': True,
+    }
+
+
+def test_watchlist_newest_first_capped_with_truncated_flag(
+        client, monkeypatch):
+    rows = [
+        _watchlist_row(1, '2026-09-01T00:00:00Z'),
+        _watchlist_row(2, '2026-09-03T00:00:00Z'),
+        _watchlist_row(3, '2026-09-02T00:00:00Z'),
+    ]
+    fake_db = FakeDBClient(watchlist_rows=rows)
+    monkeypatch.setattr(wli, '_get_db_client', lambda: fake_db)
+
+    resp = client.get('/api/word-list/watchlist?limit=2',
+                      headers=AUTH_HEADERS)
+
+    assert resp.status_code == 200
+    body = resp.get_json()
+    assert [row['id'] for row in body['watchlist']] == [2, 3]
+    assert body['truncated'] is True
+    assert body['limit'] == 2
+    query = fake_db.client.watchlist_queries[0]
+    assert query.order_by == ('created_at', True)
+    # One extra row fetched purely to detect truncation.
+    assert query.limit_value == 3
+
+
+def test_watchlist_limit_clamping_matches_catalog_convention(
+        client, monkeypatch):
+    # Missing/invalid/0 -> default 500; otherwise clamped to [1, 1000].
+    cases = [
+        ('', 500), ('?limit=abc', 500), ('?limit=0', 500),
+        ('?limit=-3', 1), ('?limit=99999', 1000), ('?limit=15', 15),
+    ]
+    for query_string, expected in cases:
+        fake_db = FakeDBClient(
+            watchlist_rows=[_watchlist_row(1, '2026-09-01T00:00:00Z')],
+        )
+        monkeypatch.setattr(wli, '_get_db_client', lambda: fake_db)
+        resp = client.get(f'/api/word-list/watchlist{query_string}',
+                          headers=AUTH_HEADERS)
+        assert resp.status_code == 200, query_string
+        body = resp.get_json()
+        assert body['limit'] == expected, query_string
+        assert body['truncated'] is False, query_string
+        assert fake_db.client.watchlist_queries[0].limit_value == expected + 1
 
 
 def test_watchlist_rejects_missing_auth(client):
