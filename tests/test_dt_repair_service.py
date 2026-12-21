@@ -285,7 +285,6 @@ def scenario(monkeypatch):
     monkeypatch.setattr(service, "_credit", lambda db, *a: credits.append(a))
     monkeypatch.setattr(budget, "recheck_allowed", lambda db, u: True)
     monkeypatch.setattr(recheck, "recheck_sentence", rc)
-    monkeypatch.setattr(settings, "DT_GUIDED_REPAIR", True)
 
     class S:
         pass
@@ -353,11 +352,10 @@ class TestStart:
                                  contract=c, reproduction=REPRO)
         assert resp["repair"]["status"] == "open" and resp["repair"]["steps"]
 
-    def test_bypass_band_one(self, scenario, monkeypatch):
-        monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
+    def test_bypass_by_flagged_count(self, scenario, monkeypatch):
+        monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_FLAGGED", 1)
         rows = error_rows()
         c = contract_for(rows)
-        c["scores"]["accuracy"] = 1
         scenario.store.errors[9001] = rows
         sub = scenario.store.submissions[9001]
         resp = hooks.after_grade(None, user_id=USER, submission_row=sub, passage=scenario.store.passages[9],
@@ -1240,14 +1238,6 @@ class TestDrillPayload:
         iid = _items(scenario)[0]["id"]
         assert service.reveal(None, USER, iid, body(reason="direct"))["drill"] is None
 
-    def test_the_flag_off_means_null_everywhere(self, scenario, weights, monkeypatch):
-        monkeypatch.setattr(settings, "DT_REPAIR_DRILL", False)
-        iid, r = self.reveal(scenario)
-        assert r["drill"] is None
-        assert service.reveal(None, USER, iid, body(reason="asked"))["drill"] is None
-
-    # -- direct: low grade ---------------------------------------------------
-
     def test_a_direct_answer_with_one_major_is_low_graded(self, scenario, weights):
         _, r = self.reveal(scenario, reason="direct")
         assert r["outcome"] == "shown_directly" and r["drill"]["trigger"] == "low_grade"
@@ -1401,20 +1391,19 @@ class TestDrillPayload:
         events = [(e["item_id"], e["kind"], e.get("result_detail")) for e in sc.store.events]
         return out, state, events
 
-    def test_outcome_queue_and_due_are_identical_with_the_drill_on_and_off(self, scenario, weights, monkeypatch):
-        on, state_on, events_on = self._run_flow(scenario)
-        assert all(r["drill"] for r in on)
-        monkeypatch.setattr(settings, "DT_REPAIR_DRILL", False)
+    def test_outcome_queue_and_due_are_deterministic_with_the_drill(self, scenario, weights, monkeypatch):
+        # Building the drill is read-only: the same flow on a fresh store lands
+        # on identical item state, events and responses.
+        first, state_first, events_first = self._run_flow(scenario)
+        assert all(r["drill"] for r in first)
         fresh = FakeStore()
         fresh.install(monkeypatch)
         scenario.store = fresh
         scenario.clock.now = NOW
-        off, state_off, events_off = self._run_flow(scenario)
-        assert all(r["drill"] is None for r in off)
-        assert state_on == state_off and events_on == events_off
-        strip = lambda rs: [{k: v for k, v in r.items() if k != "drill"} for r in rs]  # noqa: E731
-        assert strip(on) == strip(off)
-        assert any(s["queue_status"] == "due" for s in state_on)
+        second, state_second, events_second = self._run_flow(scenario)
+        assert state_first == state_second and events_first == events_second
+        assert first == second
+        assert any(s["queue_status"] == "due" for s in state_first)
 
     def test_building_the_drill_writes_nothing(self, scenario, weights):
         submit(scenario)
@@ -1432,7 +1421,6 @@ class TestDrillPayload:
 
 class TestDrillSettings:
     def test_defaults(self):
-        assert settings.DT_REPAIR_DRILL is True
         assert settings.DT_REPAIR_DRILL_COPIES == 5
         assert settings.DT_REPAIR_DRILL_GAP_SHARES == (0.3, 0.5, 0.7)
         assert settings.DT_REPAIR_DRILL_GAP_MISSES == 2
@@ -1441,21 +1429,21 @@ class TestDrillSettings:
 
     def test_read_like_the_other_settings(self, monkeypatch):
         import importlib
-        env = {"DT_REPAIR_DRILL": "false", "DT_REPAIR_DRILL_COPIES": "3", "DT_REPAIR_DRILL_GAP_SHARES": "0.2, 0.9",
+        env = {"DT_REPAIR_DRILL_COPIES": "3", "DT_REPAIR_DRILL_GAP_SHARES": "0.2, 0.9",
                "DT_REPAIR_DRILL_GAP_MISSES": "4", "DT_REPAIR_DRILL_FULL_CHECKS": "1",
                "DT_REPAIR_DRILL_LOW_PENALTY": "25"}
         for k, v in env.items():
             monkeypatch.setenv(k, v)
         try:
             importlib.reload(settings)
-            assert settings.DT_REPAIR_DRILL is False and settings.DT_REPAIR_DRILL_COPIES == 3
+            assert settings.DT_REPAIR_DRILL_COPIES == 3
             assert settings.DT_REPAIR_DRILL_GAP_SHARES == (0.2, 0.9)
             assert (settings.DT_REPAIR_DRILL_GAP_MISSES, settings.DT_REPAIR_DRILL_FULL_CHECKS,
                     settings.DT_REPAIR_DRILL_LOW_PENALTY) == (4, 1, 25)
         finally:
             monkeypatch.undo()
             importlib.reload(settings)
-        assert settings.DT_REPAIR_DRILL is True
+        assert settings.DT_REPAIR_DRILL_COPIES == 5
 
     @pytest.mark.parametrize("raw", ["", "a,b", "0.5,x", "0,0.5", "1.5", "-0.2", "0.3;0.5"])
     def test_invalid_shares_fall_back_to_the_default(self, monkeypatch, raw):
@@ -1656,7 +1644,7 @@ class TestDrillCheck:
             service.drill_check(None, USER, _items(scenario)[0]["id"], drill_body("It's a fine way."))
         assert e.value.status == 409 and e.value.code == "NO_DRILL"
 
-    @pytest.mark.parametrize("how", ["self_repaired", "disputed", "grader_failed", "flag_off", "direct_minor"])
+    @pytest.mark.parametrize("how", ["self_repaired", "disputed", "grader_failed", "direct_minor"])
     def test_no_drill_for_an_item_that_would_not_have_one(self, scenario, weights, monkeypatch, how):
         rows = minor_rows(1) if how == "direct_minor" else None
         submit(scenario, rows)
@@ -1669,9 +1657,6 @@ class TestDrillCheck:
             service.reveal(None, USER, iid, body(reason="grader_failed"))
         elif how == "direct_minor":
             service.reveal(None, USER, iid, body(reason="direct"))
-        else:
-            service.reveal(None, USER, iid, body(reason="asked"))
-            monkeypatch.setattr(settings, "DT_REPAIR_DRILL", False)
         with pytest.raises(service.RepairError) as e:
             service.drill_check(None, USER, iid, drill_body("It's a fine way to learn by doing."))
         assert e.value.status == 409 and e.value.code == "NO_DRILL" and scenario.rc.calls == []

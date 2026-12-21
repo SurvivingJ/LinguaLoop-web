@@ -180,7 +180,13 @@ def serve_env(monkeypatch):
     monkeypatch.setattr(session_assembly, 'plan_today_iso', lambda db, u, lang: '2026-11-17')
     monkeypatch.setattr(prestudy, 'due_followup_senses', lambda *a, **k: [FOLLOWUP_SENSE])
     monkeypatch.setattr(prestudy, 'mark_followups', lambda *a, **k: None)
-    monkeypatch.setattr(intro_drill, 'ENABLED', False)
+    monkeypatch.setattr(intro_drill, 'intro_sense_ids', lambda db, u: set())
+    monkeypatch.setattr(intro_drill, 'route_untaught',
+                        lambda *a, **k: {'admitted': [], 'deferred': []})
+    monkeypatch.setattr(intro_drill, 'block_for_session', lambda *a, **k: None)
+    monkeypatch.setattr(intro_drill, 'due_rows', lambda *a, **k: [])
+    monkeypatch.setattr(intro_drill, 'admit_prestudy',
+                        lambda *a, **k: {'admitted': [], 'queued': [], 'overflow': None})
     # prestudy: 101 (p 0.2) and 103 (no row, no frequency -> prior 0.3) are drilled;
     # 102 (p 0.9) and 104 (p 0.8) are not.
     knowledge = {'101': {'p': 0.2, 'status': 'learning', 'n': 2},

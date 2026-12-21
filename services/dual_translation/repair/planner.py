@@ -31,8 +31,6 @@ def _confidence(err: dict) -> float:
 
 def is_eligible_trace(grade: dict, errors: list) -> tuple[bool, str]:
     """The grade-level part of eligibility (no sentence model needed)."""
-    if not settings.DT_GUIDED_REPAIR:
-        return False, "flag_off"
     if not hints.available():
         return False, "hint_templates_unavailable"
     if grade.get("overall_band") is None:
@@ -123,10 +121,8 @@ def plan(grade: dict, errors: list, model: list[PairModel], age_tier: Optional[i
         return min(by_sentence[idx], key=lambda e: error_sort_key(
             e, (local_span(e.get("span_reproduction"), pm.repro_start, pm.repro_end) or (None,))[0]))
 
-    scores = grade.get("scores") or {}
     bypass_at = settings.DT_REPAIR_BYPASS_FLAGGED
-    if ((bypass_at > 0 and len(flagged) >= bypass_at)
-            or (settings.DT_REPAIR_BYPASS_ON_BAND_ONE and any(v == 1 for v in scores.values()))):
+    if bypass_at > 0 and len(flagged) >= bypass_at:
         items = []
         for idx in flagged:
             err = primary(idx)

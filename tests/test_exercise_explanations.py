@@ -51,7 +51,6 @@ def model_answer(correction='人間は言葉を使う。', **override):
 @pytest.fixture(autouse=True)
 def _clean(monkeypatch):
     xe.reset_state()
-    monkeypatch.setattr(Config, 'EXERCISE_EXPLANATIONS_ENABLED', True)
     monkeypatch.setattr(Config, 'EXERCISE_EXPLANATION_MODEL', 'primary/model')
     monkeypatch.setattr(Config, 'EXERCISE_EXPLANATION_FALLBACK_MODEL', 'fallback/model')
     yield
@@ -256,11 +255,9 @@ def test_without_the_table_explanations_live_in_memory(monkeypatch):
     assert db.calls == []                                     # table not asked again
 
 
-def test_nothing_happens_when_disabled_or_without_a_learner_language(monkeypatch):
+def test_nothing_happens_without_a_learner_language():
     db = FakeDB()
     xe.prepare_items(db, [_item()], language_id=JA, nl_language_id=None)
-    monkeypatch.setattr(Config, 'EXERCISE_EXPLANATIONS_ENABLED', False)
-    xe.prepare_items(db, [_item()], language_id=JA, nl_language_id=EN)
     assert db.calls == []
 
 

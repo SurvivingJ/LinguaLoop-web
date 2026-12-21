@@ -948,22 +948,10 @@ def test_v2_happy_path_detector_verifier_derived_scoring(monkeypatch):
 
 
 # ---------------------------------------------------------------------------
-# TASK-842: taxonomy_version stamping (gated on Config.DT_TAXONOMY_COLUMNS)
+# TASK-842: taxonomy_version stamping
 # ---------------------------------------------------------------------------
 
-def test_v2_no_taxonomy_version_stamp_when_columns_flag_off(monkeypatch):
-    """Default OFF: the error dicts are exactly as before the migration existed,
-    so nothing names a column the live DB may not have yet."""
-    monkeypatch.setattr(grader_cascade.Config, 'DT_TAXONOMY_COLUMNS', False)
-    result = _run_v2(monkeypatch, {'tier1-slug': DETECTOR_OK, 'tier2-slug': VERIFIER_OK})
-
-    assert result['errors']
-    assert all('taxonomy_version' not in e for e in result['errors'])
-    assert result['grader_trace']['prompt_version']['taxonomy'] == 5
-
-
-def test_v2_stamps_taxonomy_version_on_every_final_error_when_flag_on(monkeypatch):
-    monkeypatch.setattr(grader_cascade.Config, 'DT_TAXONOMY_COLUMNS', True)
+def test_v2_stamps_taxonomy_version_on_every_final_error(monkeypatch):
     _v2_setup(monkeypatch, {'tier1-slug': DETECTOR_OK, 'tier2-slug': VERIFIER_OK})
     monkeypatch.setattr(grader_cascade, 'get_active_taxonomy_version', lambda db: 6)
     result = grader_cascade.grade_submission(
@@ -1329,12 +1317,12 @@ def test_v2_highlights_capped_at_three(monkeypatch):
 
 
 # ---------------------------------------------------------------------------
-# Tier-3 arbiter (config-gated, default OFF)
+# No tier-3 arbiter: a rejecting, low-confidence Verifier stands
 # ---------------------------------------------------------------------------
 
-def test_v2_arbiter_off_by_default_never_calls_tier3(monkeypatch):
-    # Verifier rejects the only error at low confidence — both arbiter triggers —
-    # but the flag is off, so tier3 is never resolved/called.
+def test_v2_never_calls_tier3(monkeypatch):
+    # Verifier rejects the only error at low confidence; there is no arbiter
+    # re-adjudication, so tier3 is never resolved/called.
     verifier = {
         'confidence': 0.2, 'verdicts': [{'error_index': 0, 'verdict': 1}],
         'added_errors': [], 'judgments': VERIFIER_OK['judgments'],
@@ -1347,25 +1335,3 @@ def test_v2_arbiter_off_by_default_never_calls_tier3(monkeypatch):
     assert result['errors'] == []                  # verifier's rejection stands
 
 
-def test_v2_arbiter_fires_when_enabled_and_triggered(monkeypatch):
-    monkeypatch.setattr(grader_cascade.Config, 'DT_TIER3_ARBITER_ENABLED', True)
-    verifier = {
-        'confidence': 0.2, 'verdicts': [{'error_index': 0, 'verdict': 1}],  # reject_rate 1.0
-        'added_errors': [], 'judgments': VERIFIER_OK['judgments'],
-    }
-    arbiter = {  # re-adjudicates: confirm the error the verifier rejected
-        'confidence': 0.9, 'verdicts': [{'error_index': 0, 'verdict': 0}],
-        'added_errors': [], 'judgments': VERIFIER_OK['judgments'],
-    }
-    captured = []
-    result = _run_v2(monkeypatch, {
-        'tier1-slug': DETECTOR_OK, 'tier2-slug': verifier, 'tier3-slug': arbiter,
-    }, captured=captured)
-
-    assert any(c['model'] == 'tier3-slug' for c in captured)
-    trace = result['grader_trace']
-    assert trace['arbiter']['triggered'] is True
-    assert trace['arbiter']['used'] is True
-    assert trace['tier'] == 'tier3'
-    assert len(result['errors']) == 1              # arbiter re-confirmed it
-    assert trace['rejected_count'] == 0

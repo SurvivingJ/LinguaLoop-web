@@ -1,7 +1,6 @@
-"""routes/word_list_import.py in queue mode (the default, ADR-082):
+"""routes/word_list_import.py queue mode (ADR-082):
 POST /api/word-list/submit stores the words in word_upload_queue and calls no
-LLM; GET /api/word-list/watchlist also returns the learner's open queue rows.
-The inline path is covered by tests/test_word_list_import_routes.py."""
+LLM; GET /api/word-list/watchlist also returns the learner's open queue rows."""
 
 import pytest
 
@@ -37,13 +36,9 @@ class _Pool:
 
 @pytest.fixture(autouse=True)
 def _queue_mode(monkeypatch):
-    from config import Config
-    monkeypatch.setattr(Config, 'WORD_LIST_INLINE_GENERATION', False)
     monkeypatch.setattr(wli, '_limiter', batch_limits.BatchLimiter())
     pool = _Pool()
     monkeypatch.setattr(wli, '_pool', pool)
-    monkeypatch.setattr(wli, 'process_word_list_upload',
-                        lambda *a, **k: pytest.fail('inline pipeline ran in queue mode'))
     return pool
 
 

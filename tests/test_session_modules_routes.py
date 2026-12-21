@@ -120,13 +120,6 @@ class TestPutRebuild:
         assert r.get_json()['session_rebuilt'] is False
         assert service.calls.compute == [] and service.calls.rebuild == []
 
-    def test_flag_off_recomputes_but_does_not_rebuild(self, monkeypatch):
-        db = FakeDB(plan_tables())
-        client, service = install(monkeypatch, db, study_plan_enabled=False)
-        r = put(client, excluded_modules=['listening'])
-        assert r.get_json()['session_rebuilt'] is False
-        assert len(service.calls.compute) == 1 and service.calls.rebuild == []
-
     def test_rebuild_returning_false_is_reported(self, monkeypatch):
         from tests.study_plan_route_harness import make_fake_service_module
         db = FakeDB(plan_tables())

@@ -39,7 +39,6 @@ import logging
 
 from flask import Blueprint, g
 
-from config import Config
 from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
 from models.study_plan import (
@@ -147,11 +146,6 @@ def recompute_weekly_plan() -> ApiResponse:
     language_id = data.get('language_id')
     if not isinstance(language_id, int):
         return bad_request("language_id (int) required")
-
-    if not Config.STUDY_PLAN_ENABLED:
-        return bad_request(
-            "STUDY_PLAN_ENABLED is False; recompute is disabled."
-        )
 
     user_id = g.current_user_id
     try:

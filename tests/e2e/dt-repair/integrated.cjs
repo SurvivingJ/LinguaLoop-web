@@ -350,10 +350,9 @@ async function resumeAndClean(browser, vp) {
 
 async function fallbacks(browser, vp) {
   const cases = [
-    ['flag off', `${BASE}/__dev/mode?flag=0`],
     ['grade not from the single-call grader', `${BASE}/__dev/mode?tier=tier2`],
     ['repair tables missing', `${BASE}/__dev/fail-tables?on=1`],
-    ['bypassed (a score of 1)', `${BASE}/__dev/mode?band1=1`],
+    ['bypassed (flagged-count bypass)', `${BASE}/__dev/mode?bypass=1`],
   ];
   for (const [label, url] of cases) {
     const { ctx, page, log } = await newPage(browser, vp);

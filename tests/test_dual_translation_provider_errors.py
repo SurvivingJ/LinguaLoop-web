@@ -174,8 +174,6 @@ def v6(monkeypatch):
     monkeypatch.setattr(grader_cascade, 'get_active_taxonomy_version', lambda db: 6)
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_MODEL', 'primary/model:free')
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model:free')
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FREE_TRANSLATION', False)
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_EXPLAINER', False)
     monkeypatch.setattr(scg, '_log_call', lambda attempt, **kw: None)
     monkeypatch.setattr(
         grader_cascade, 'resolve_tier',

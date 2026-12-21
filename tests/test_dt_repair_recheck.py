@@ -67,7 +67,7 @@ def test_one_call_one_pair_grading_prompt(monkeypatch, logged):
     assert call["timeout"] == settings.DT_REPAIR_RECHECK_TIMEOUT_S
     assert call["max_tokens"] == sc_prompts.MAX_TOKENS
     assert call["extra"] == scg.REQUEST_EXTRAS.get(Config.DT_SINGLE_CALL_MODEL)
-    assert call["system"] == sc_prompts.build_system_prompt("en", free_translation=False, band_descriptors="")
+    assert call["system"] == sc_prompts.build_system_prompt("en", band_descriptors="")
     assert "S1 REF: " + REF in call["user"] and "S1 LRN: " + REV in call["user"] and "S2" not in call["user"]
     assert res["status"] == "ok" and res["prompt_version"] == sc_prompts.PROMPT_VERSION
     (err,) = res["errors"]
@@ -96,10 +96,7 @@ def test_malformed(monkeypatch, logged):
 
 
 def test_low_confidence_withheld(monkeypatch, logged):
-    monkeypatch.setattr(Config, "DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE", False)
     assert _run(monkeypatch, FakeModel(_payload(_entry(conf="low"))))["errors"] == []
-    monkeypatch.setattr(Config, "DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE", True)
-    assert len(_run(monkeypatch, FakeModel(_payload(_entry(conf="low"))))["errors"]) == 1
 
 
 def test_clean_revision(monkeypatch, logged):

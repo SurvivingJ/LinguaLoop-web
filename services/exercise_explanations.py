@@ -119,10 +119,6 @@ _executor: Optional[ThreadPoolExecutor] = None
 _read_executor: Optional[ThreadPoolExecutor] = None
 
 
-def enabled() -> bool:
-    return bool(getattr(Config, 'EXERCISE_EXPLANATIONS_ENABLED', True))
-
-
 def supported(exercise_type: Optional[str]) -> bool:
     return exercise_type in TYPES
 
@@ -814,7 +810,7 @@ def _start(db, exercise_id: str, content: dict, version: int, tl_language_id: in
 # ---------------------------------------------------------------------------
 
 def _wanted(language_id: Optional[int], nl_language_id: Optional[int]) -> bool:
-    return bool(enabled() and language_id and nl_language_id)
+    return bool(language_id and nl_language_id)
 
 
 def prefetch(db, items: list[dict], *, language_id: Optional[int],
@@ -911,10 +907,8 @@ def get_or_generate(db, exercise_id: str, nl_language_id: int,
 
     Returns (status, payload): 'ready' with the payload, 'pending' (still
     being written: ask again shortly), 'unsupported' (not an explainable
-    item) or 'unavailable' (no model gave a usable answer, or disabled).
+    item) or 'unavailable' (no model gave a usable answer).
     """
-    if not enabled():
-        return 'unavailable', None
     row = _exercise_row(db, exercise_id)
     if row is None or not supported(row.get('exercise_type')):
         return 'unsupported', None

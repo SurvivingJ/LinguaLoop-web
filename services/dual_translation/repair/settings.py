@@ -9,10 +9,6 @@ from __future__ import annotations
 import os
 
 
-def _bool(name: str, default: str) -> bool:
-    return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
-
-
 def _int(name: str, default: int, minimum: int = 0) -> int:
     try:
         return max(minimum, int(os.environ.get(name, str(default))))
@@ -48,22 +44,17 @@ def _share_list(name: str, default: str) -> tuple:
     return values
 
 
-# Feature flag. Off -> no session, submit is exactly today's response, every
-# /repair/* endpoint answers 503 REPAIR_DISABLED, no daily block.
-DT_GUIDED_REPAIR = _bool("DT_GUIDED_REPAIR", "true")
-
 DT_REPAIR_MAX_TARGETS = _int("DT_REPAIR_MAX_TARGETS", 3, 0)
 # Bypass (the learner is shown every answer at once instead of the repair pass) is
 # OFF by default since 2026-11-30 (owner decision: the pass must not be skipped).
 # DT_REPAIR_BYPASS_FLAGGED = N > 0 bypasses a grade with N or more flagged
-# sentences (it was 5); 0 never does. DT_REPAIR_BYPASS_ON_BAND_ONE bypasses a grade
-# with any dimension scored 1 (it used to, always). With bypass off, a grade with
-# many flagged sentences still gets at most DT_REPAIR_MAX_TARGETS repair steps;
-# the other flagged sentences are shown directly and queued for daily practice.
+# sentences (it was 5); 0 never does. With bypass off, a grade with many flagged
+# sentences still gets at most DT_REPAIR_MAX_TARGETS repair steps; the other
+# flagged sentences are shown directly and queued for daily practice.
 DT_REPAIR_BYPASS_FLAGGED = _int("DT_REPAIR_BYPASS_FLAGGED", 0, 0)
-DT_REPAIR_BYPASS_ON_BAND_ONE = _bool("DT_REPAIR_BYPASS_ON_BAND_ONE", "false")
 # Provisional, untuned: with the grader's 0.9/0.6/0.3 mapping only `low`
-# qualifies, and low entries exist only with DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE.
+# qualifies, and low-confidence entries are withheld by the grader, so in
+# practice no error qualifies.
 DT_REPAIR_UNSURE_CONFIDENCE_MAX = _float("DT_REPAIR_UNSURE_CONFIDENCE_MAX", 0.45)
 DT_REPAIR_CHECK_CAP_PASS = _int("DT_REPAIR_CHECK_CAP_PASS", 4, 1)
 DT_REPAIR_CHECK_CAP_DAILY = _int("DT_REPAIR_CHECK_CAP_DAILY", 3, 1)
@@ -94,9 +85,6 @@ DT_REPAIR_SESSION_STALE_HOURS = _int("DT_REPAIR_SESSION_STALE_HOURS", 24, 1)
 DT_REPAIR_AUTO_ADVANCE_MS = _int("DT_REPAIR_AUTO_ADVANCE_MS", 1600, 0)
 
 # Lock-in drill after "Show answer" (tech 18.6). Design defaults, not tuned values.
-# DT_REPAIR_DRILL off -> `drill: null` on every answer response and the two drill
-# endpoints refuse (503 DRILL_DISABLED).
-DT_REPAIR_DRILL = _bool("DT_REPAIR_DRILL", "true")
 DT_REPAIR_DRILL_COPIES = _int("DT_REPAIR_DRILL_COPIES", 5, 1)
 DT_REPAIR_DRILL_GAP_SHARES = _share_list("DT_REPAIR_DRILL_GAP_SHARES", "0.3,0.5,0.7")
 DT_REPAIR_DRILL_GAP_MISSES = _int("DT_REPAIR_DRILL_GAP_MISSES", 2, 1)
@@ -117,7 +105,6 @@ def snapshot() -> dict:
     return {
         "max_targets": DT_REPAIR_MAX_TARGETS,
         "bypass": DT_REPAIR_BYPASS_FLAGGED,
-        "bypass_band_one": DT_REPAIR_BYPASS_ON_BAND_ONE,
         "unsure_max": DT_REPAIR_UNSURE_CONFIDENCE_MAX,
         "cap_pass": DT_REPAIR_CHECK_CAP_PASS,
         "loc_share": DT_REPAIR_LOCATION_MAX_SHARE,

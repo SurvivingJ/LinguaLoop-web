@@ -40,30 +40,6 @@ _VERDICT_ORDER = {'reject': 0, 'flag': 1, 'accept': 2}
 logger = logging.getLogger(__name__)
 
 
-def _format_subject(
-    topic_concept: Optional[str],
-    keywords: Optional[Sequence[str]],
-) -> str:
-    """Render the distractor judge's subject/domain slot from the topic data.
-
-    The judge's band 2 ("off-topic") is a domain-MEMBERSHIP test, so the judge
-    has to know what the domain is. Until v5 nothing was ever passed and the
-    slot rendered "(infer the subject from the passage above)", leaving each
-    model to invent the boundary — a narrow inference rejects, a broad one
-    accepts, which is most of the measured zh/en judge divergence
-    (see wiki/evaluations/distractor-judge-language-divergence-2026-08-16 §4).
-
-    Source is the same topic concept + keyword list the prose writer was given,
-    already translated into the target language, so the slot never reintroduces
-    English into a zh/ja prompt. Returns '' when there is nothing to say, which
-    restores the infer-from-passage fallback rather than asserting a bogus
-    domain.
-    """
-    parts = [k.strip() for k in (keywords or []) if k and k.strip()]
-    concept = (topic_concept or '').strip()
-    if concept and parts:
-        return f"{concept}: {', '.join(parts)}"
-    return concept or ', '.join(parts)
 
 
 # The validator rejects a question whose right answer is clearly the longest
@@ -169,8 +145,6 @@ class QuestionGenerator:
         language_id: Optional[int] = None,
         template_version: Optional[int] = None,
         db=None,
-        topic_concept: Optional[str] = None,
-        keywords: Optional[Sequence[str]] = None,
         language_code: Optional[str] = None,
         rotation_key: Optional[str] = None,
         recent_stems_by_type: Optional[Dict[str, Sequence[str]]] = None,
@@ -180,12 +154,9 @@ class QuestionGenerator:
         Returns a list of dicts with keys: question, choices, answer,
         correct_answer_index, type_code, distractor_types (optional).
 
-        ``topic_concept`` and ``keywords`` are the (already translated) topic
-        data the prose writer was given. They are joined by ``_format_subject``
-        and handed to the distractor-plausibility judge as its subject/domain
-        slot, so its off-topic band tests membership of a KNOWN domain instead
-        of one the judge has to guess. Both optional — omitted, the judge falls
-        back to inferring the subject from the passage.
+        The distractor-plausibility judge's subject/domain slot is left to
+        infer from the passage (supplying the topic tightened its off-topic
+        band; measured 2026-08-16).
 
         ``language_code`` (ISO code, e.g. 'zh') is an llm_calls observability
         tag, threaded straight to ``_generate_single_question``. Distinct from
@@ -207,8 +178,6 @@ class QuestionGenerator:
         logger.info(f"Generating {len(question_type_codes)} questions for {language_name} (diff={difficulty})")
 
         max_attempts = max(1, get_test_gen_config().question_regen_attempts)
-        subject_keywords = _format_subject(topic_concept, keywords)
-
         questions: List[Dict] = []
         # Texts of the questions we have KEPT so far — the "what we already have"
         # signal fed to the next type so it avoids overlap.
@@ -276,7 +245,6 @@ class QuestionGenerator:
                         language_id=language_id,
                         db=db,
                         max_attempts=max_attempts,
-                        subject_keywords=subject_keywords,
                         language_code=language_code,
                         stem_directive=stem_directives.get(type_code, ''),
                     ): idx
@@ -326,7 +294,6 @@ class QuestionGenerator:
         language_id: Optional[int] = None,
         db=None,
         max_attempts: int = 2,
-        subject_keywords: str = '',
         language_code: Optional[str] = None,
         stem_directive: str = '',
     ) -> Tuple[Optional[Dict], List[Dict]]:
@@ -403,7 +370,6 @@ class QuestionGenerator:
                     db=db,
                     language_id=language_id,
                     type_code=question_type_code,
-                    subject_keywords=subject_keywords,
                 )
                 if judged_entry is None:
                     if rejection:
@@ -668,7 +634,6 @@ The `distractor_types` array uses null for the correct choice's slot.
         db,
         language_id: int,
         type_code: str,
-        subject_keywords: str = '',
     ) -> Tuple[Optional[Dict], Optional[Dict]]:
         """Run answer-entailment and distractor-plausibility judges on a question.
 
@@ -747,7 +712,6 @@ The `distractor_types` array uses null for the correct choice's slot.
             distractors=distractors,
             language_id=language_id,
             type_code=type_code,
-            keywords=subject_keywords,
         )
         worst_dp = min(
             dp_outcomes,

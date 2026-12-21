@@ -150,7 +150,11 @@ def quiet_session(monkeypatch):
     monkeypatch.setattr(session_assembly, 'local_today_iso', lambda tz, now=None: '2026-11-17')
     monkeypatch.setattr(prestudy, 'due_followup_senses', lambda *a, **k: [])
     monkeypatch.setattr(prestudy, 'mark_followups', lambda *a, **k: None)
-    monkeypatch.setattr(intro_drill, 'ENABLED', False)
+    monkeypatch.setattr(intro_drill, 'intro_sense_ids', lambda db, u: set())
+    monkeypatch.setattr(intro_drill, 'route_untaught',
+                        lambda *a, **k: {'admitted': [], 'deferred': []})
+    monkeypatch.setattr(intro_drill, 'block_for_session', lambda *a, **k: None)
+    monkeypatch.setattr(intro_drill, 'due_rows', lambda *a, **k: [])
 
 
 # ---------------------------------------------------------------------------
@@ -391,7 +395,11 @@ def test_followups_are_hydrated_with_the_session_items(quiet_session, monkeypatc
 # ---------------------------------------------------------------------------
 
 def test_extra_round_asks_without_content_and_hydrates_once(monkeypatch):
-    monkeypatch.setattr(intro_drill, 'ENABLED', False)
+    monkeypatch.setattr(intro_drill, 'intro_sense_ids', lambda db, u: set())
+    monkeypatch.setattr(intro_drill, 'route_untaught',
+                        lambda *a, **k: {'admitted': [], 'deferred': []})
+    monkeypatch.setattr(intro_drill, 'block_for_session', lambda *a, **k: None)
+    monkeypatch.setattr(intro_drill, 'due_rows', lambda *a, **k: [])
     monkeypatch.setattr(session_assembly, 'plan_today_iso', lambda db, u, lang: '2026-11-17')
     monkeypatch.setattr(session_assembly, 'local_today_iso', lambda tz, now=None: '2026-11-17')
     monkeypatch.setattr(prestudy, 'due_followup_senses', lambda *a, **k: [5])
@@ -425,7 +433,11 @@ def test_extra_round_asks_without_content_and_hydrates_once(monkeypatch):
 
 
 def test_extra_round_with_every_item_dropped_says_so(monkeypatch):
-    monkeypatch.setattr(intro_drill, 'ENABLED', False)
+    monkeypatch.setattr(intro_drill, 'intro_sense_ids', lambda db, u: set())
+    monkeypatch.setattr(intro_drill, 'route_untaught',
+                        lambda *a, **k: {'admitted': [], 'deferred': []})
+    monkeypatch.setattr(intro_drill, 'block_for_session', lambda *a, **k: None)
+    monkeypatch.setattr(intro_drill, 'due_rows', lambda *a, **k: [])
     monkeypatch.setattr(store, 'hydrate', FakeHydrate({}))
     db = FakeDB(rpc_data={'get_practice_session': {'items': [_item('m1', 7)]},
                           'get_review_ahead_items': []})
@@ -514,7 +526,6 @@ def test_a_session_request_makes_at_most_two_hydrate_calls(monkeypatch):
     monkeypatch.setattr(session_assembly, 'plan_today_iso', lambda db, u, lang: '2026-11-17')
     monkeypatch.setattr(session_assembly, 'local_today_iso', lambda tz, now=None: '2026-11-17')
     monkeypatch.setattr(prestudy, 'due_followup_senses', lambda *a, **k: [])
-    monkeypatch.setattr(intro_drill, 'ENABLED', True)
     monkeypatch.setattr(intro_drill, 'intro_sense_ids', lambda db, u: {41})
     monkeypatch.setattr(intro_drill, 'route_untaught',
                         lambda *a, **k: {'admitted': [], 'deferred': []})

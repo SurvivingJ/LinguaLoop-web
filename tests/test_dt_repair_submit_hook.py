@@ -5,7 +5,7 @@ import json
 import pytest
 
 import routes.dual_translation as dt_routes
-from services.dual_translation.repair import hooks, settings
+from services.dual_translation.repair import hooks
 from tests.test_dt_repair_service import (  # noqa: F401
     GOLD, REPRO, SECRETS, USER, contract_for, error_rows, scenario,
 )
@@ -36,14 +36,6 @@ def post(client, headers):
     return client.post("/api/dual-translation/9001/submit", headers=headers, json={"reproduction": REPRO})
 
 
-def test_flag_off_is_byte_identical(client, auth_headers, route, monkeypatch):
-    monkeypatch.setattr(settings, "DT_GUIDED_REPAIR", False)
-    r = post(client, auth_headers)
-    assert r.status_code == 200
-    assert j(r) == {"status": "success", **route["contract"]}
-    assert route["scenario"].store.sessions == {}
-
-
 def test_ineligible_grade_is_byte_identical(client, auth_headers, route):
     route["contract"]["grader_trace"] = {"tier": "tier2", "tokens": {"in": 1, "out": 1}}
     r = post(client, auth_headers)
@@ -68,7 +60,7 @@ def test_clean_and_bypass(client, auth_headers, route):
     assert body["repair"]["clean"] is True and "redacted" not in body
 
 
-def test_band_one_is_not_bypassed_by_default(client, auth_headers, route):
+def test_band_one_is_not_bypassed(client, auth_headers, route):
     route["contract"]["scores"]["accuracy"] = 1
     body = j(post(client, auth_headers))
     assert body["repair"]["status"] == "open"
@@ -76,8 +68,7 @@ def test_band_one_is_not_bypassed_by_default(client, auth_headers, route):
 
 def test_bypass(client, auth_headers, route, monkeypatch):
     from services.dual_translation.repair import settings as repair_settings
-    monkeypatch.setattr(repair_settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
-    route["contract"]["scores"]["accuracy"] = 1
+    monkeypatch.setattr(repair_settings, "DT_REPAIR_BYPASS_FLAGGED", 1)
     body = j(post(client, auth_headers))
     assert body["repair"]["status"] == "bypassed" and body["errors"] == route["contract"]["errors"]
 

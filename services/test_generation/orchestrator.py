@@ -11,7 +11,6 @@ Coordinates the test generation workflow:
 5. Extract vocabulary and generate word sense definitions
 """
 
-import os
 import time
 import logging
 import threading
@@ -165,33 +164,6 @@ class BatchConfig:
 class NoQueueItemsError(Exception):
     """Raised when no pending queue items are available."""
     pass
-
-
-def _subject_kwargs(topic_concept: str, keywords) -> dict:
-    """Topic data for the distractor judge's subject/domain slot — OFF by default.
-
-    Returns ``{}`` unless ``JUDGE_SUBJECT_KEYWORDS`` is truthy, so the judge
-    keeps inferring the subject from the passage as it always has.
-
-    The off-state is a MEASURED decision, not the TASK-717 bug reappearing.
-    That bug was the argument going missing silently; this is a documented
-    default with a test pinning both branches.
-
-    Supplying an authoritative domain line was expected to LOOSEN the judge's
-    off-topic band (it is a domain-membership test, and the judge had been
-    inventing the boundary). On the frozen 150-question sample it TIGHTENED it:
-    "concept + five keywords" is a narrower membership test than one inferred
-    from a whole passage. ja rejects rose in both arms that included the line —
-    on the v4 rubric 6→8 questions and 7→11 band-2 distractors, on v5 4→11 and
-    4→13 — while zh and en did not move. Re-enable once TASK-718 has settled the
-    judge model and TASK-719 has a rubric that consumes the line correctly.
-
-    See wiki/evaluations/distractor-judge-language-divergence-2026-08-16 §10.
-    """
-    enabled = os.environ.get('JUDGE_SUBJECT_KEYWORDS', '').strip().lower()
-    if enabled not in ('1', 'true', 'yes', 'on'):
-        return {}
-    return {'topic_concept': topic_concept, 'keywords': keywords}
 
 
 class TestGenerationOrchestrator:
@@ -764,10 +736,10 @@ class TestGenerationOrchestrator:
                 model_override=lang_config.question_model,
                 language_id=lang_config.id if run_judges else None,
                 db=self.db.client if run_judges else None,
-                # Feeds the distractor judge's subject/domain slot (prompt {5}).
-                # The TRANSLATED pair, so a zh/ja judge prompt never gets an
-                # English subject line. See _subject_kwargs for why it is off.
-                **_subject_kwargs(translated_topic, translated_keywords),
+                # The distractor judge's subject/domain slot (prompt {5}) is
+                # deliberately left to infer from the passage: supplying the
+                # topic concept + keywords tightened its off-topic band and
+                # raised ja rejects (measured 2026-08-16).
                 language_code=lang_config.language_code,
                 # T1.1 — deterministic stem rotation for the topic-independent
                 # question types. The test row does not exist yet, so the
