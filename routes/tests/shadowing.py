@@ -10,11 +10,13 @@ from flask import g
 
 from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
+from services.concurrency import run_parallel
 from services.shadowing import (
     attach_clips, build_lines, client_split_sentences, normalize_language_code,
     reading_annotations, reading_for_span,
 )
 from services.test_service import get_test_content
+from services.vocabulary.gloss_lookup import remember_user_definition_language_id
 from utils.responses import api_errors, api_error, api_success, not_found
 
 from .blueprint import tests_bp
@@ -46,24 +48,33 @@ def _load_clip_rows(db, sentence_ids):
 
 
 def _load_test(db, identifier):
-    """The open-test row (cached content: transcript, reading payloads, audio)
-    plus its ``transcript_hash`` for the stale check, or None."""
+    """The open-test row (cached content: transcript, reading payloads, audio),
+    or None. A copy: the cached content dict is shared between requests.
+
+    ``transcript_hash`` is not among ``get_test_content``'s columns (and that
+    cached row must not be mutated to add it), so it is read separately by
+    ``_transcript_hash`` — in the route's first parallel batch, where it
+    overlaps the withheld check, the sentence rows and the L1 lookup."""
     found = get_test_content(db, identifier)
     if not found:
         return None
-    test = dict(found[0]['test'])
+    return dict(found[0]['test'])
+
+
+def _transcript_hash(db, test_id):
+    """The test's stored ``transcript_hash`` for the stale check, or None
+    when unreadable (no stale check: the rows are used as they are)."""
     try:
-        h = db.table('tests').select('transcript_hash').eq('id', test['id']).limit(1).execute()
-        test['transcript_hash'] = (h.data or [{}])[0].get('transcript_hash')
-    except Exception as e:  # no stale check: the rows are used as they are
-        logger.warning("transcript_hash lookup failed for %s: %s", test['id'], e)
-    return test
+        h = db.table('tests').select('transcript_hash').eq('id', test_id).limit(1).execute()
+        return (h.data or [{}])[0].get('transcript_hash')
+    except Exception as e:
+        logger.warning("transcript_hash lookup failed for %s: %s", test_id, e)
+        return None
 
 
-def _sentence_rows(db, test):
+def _usable_sentence_rows(test, rows):
     """The test's ``test_sentences`` rows, or a split of the transcript when
     it has none or they were cut from an older transcript (stale)."""
-    rows = _load_sentence_rows(db, test['id'])
     stored_hash = test.get('transcript_hash')
     stale = rows and stored_hash and any(r.get('transcript_hash') != stored_hash for r in rows)
     if rows and not stale:
@@ -115,19 +126,39 @@ def get_test_shadowing(identifier):
     if not test:
         return not_found("Test not found")
     user_id = g.current_user_id
+    test_id = test['id']
 
-    if _transcript_withheld_for(db, user_id, test):
+    # Independent reads, one batch: the dictation-withheld check, the
+    # sentence rows, the L1 lookup and the transcript hash (the stale check
+    # needs rows + hash together, but neither read needs the other). The
+    # withheld result still gates the response below — rows read alongside
+    # it are discarded on a 409, never serialised. Captured ids only inside
+    # the callables: they run outside the request context.
+    withheld, rows, l1_language_id, transcript_hash = run_parallel(
+        lambda: _transcript_withheld_for(db, user_id, test),
+        lambda: _load_sentence_rows(db, test_id),
+        lambda: _resolve_sentence_l1(db, user_id, None),
+        lambda: _transcript_hash(db, test_id),
+    )
+    # The pool thread could not reach the request memo; seed it here so
+    # later reads in this GET reuse the L1 value.
+    remember_user_definition_language_id(user_id, l1_language_id)
+    if withheld:
         return api_error(
             "Finish today's dictation of this test first", 409,
             error_code="DICTATION_PENDING",
         )
+    test['transcript_hash'] = transcript_hash
 
     lang = normalize_language_code((test.get('dim_languages') or {}).get('language_code'))
-    rows, source = _sentence_rows(db, test)
+    rows, source = _usable_sentence_rows(test, rows)
     sentence_ids = [r.get('id') for r in rows if r.get('id') is not None]
-    l1_language_id = _resolve_sentence_l1(db, user_id, None)
-    references = _load_active_references(db, sentence_ids, l1_language_id) if sentence_ids else {}
-    clip_rows = _load_clip_rows(db, sentence_ids)
+    # References (need sentence ids + L1) and clips (need sentence ids) are
+    # independent of each other; clips stay fail-soft inside _load_clip_rows.
+    references, clip_rows = run_parallel(
+        lambda: _load_active_references(db, sentence_ids, l1_language_id) if sentence_ids else {},
+        lambda: _load_clip_rows(db, sentence_ids),
+    )
 
     lines, with_clips = build_shadowing_payload(test, lang, rows, references, clip_rows)
     normalize_audio_url(test)

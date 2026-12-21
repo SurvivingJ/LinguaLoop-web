@@ -128,7 +128,8 @@ def test_cache_entries_expire_and_forget_by_user(monkeypatch):
 def test_native_language_cached_per_process(monkeypatch):
     from services.vocabulary import gloss_lookup
     reads = []
-    monkeypatch.setattr(gloss_lookup, '_read_native_language_id', lambda db, u: reads.append(u) or 2)
+    monkeypatch.setattr(gloss_lookup, '_read_native_language_id',
+                        lambda db, u, **_kw: reads.append(u) or 2)
     assert gloss_lookup.get_user_definition_language_id(None, 'u1') == 2
     assert gloss_lookup.get_user_definition_language_id(None, 'u1') == 2
     assert reads == ['u1']

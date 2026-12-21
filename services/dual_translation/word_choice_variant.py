@@ -142,6 +142,11 @@ def _resolve_ids(form: str, l2_code: str, lemma_ids: dict[str, set[int]]) -> Opt
 # ---------------------------------------------------------------------------
 
 def _fetch_lemma_ids(db, l2_language_id: int, candidates: list[str]) -> dict[str, set[int]]:
+    # postgrest-py does not escape embedded quotes in in_() values; a candidate
+    # carrying filter grammar could widen the lookup. Real lemmas never do.
+    candidates = [c for c in candidates if not any(ch in c for ch in '",()\\')]
+    if not candidates:
+        return {}
     resp = (
         db.table("dim_vocabulary")
         .select("id, lemma")

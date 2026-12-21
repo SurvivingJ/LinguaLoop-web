@@ -1,7 +1,7 @@
 // static/js/session/players/practice.js
 // Practice (vocab/exercises) player for the daily-session runner. Reuses the
-// shared global ExRenderers module (static/js/exercise-renderers.js, loaded by
-// study_session.html) exactly as templates/vocab_dojo.html does, but sources
+// shared global ExRenderers module (static/js/exercise-renderers.js, loaded
+// on demand by player_registry.js) exactly as templates/vocab_dojo.html does, but sources
 // items from the Study-Plan practice surface (/api/practice/session) and
 // records attempts via /api/practice/attempt with session_mode so the weekly
 // counters advance. Gate / stress-test marker items are skipped in this v1
@@ -11,6 +11,7 @@
 // rendered here; that queue was retired 2026-12-18, ADR-062 part 1.)
 
 import { extraRequestUrl } from '../tail.js';
+import { ensureClassicAsset } from '../classic_assets.js';
 import { runIntroDrill, INTRO_STYLES } from './intro_drill.js';
 import { T, escapeHtml, nowMs, toastSaveFailed } from '../dom.js';
 import { pendingProgress, wordsLeftText } from '../progress.js';
@@ -257,6 +258,10 @@ export function mount(container, ctx) {
       // New-word drill (ADR-040): due intro words run first, then the items.
       const intro = data.intro_drill;
       if (res.ok && intro && Array.isArray(intro.words) && intro.words.length) {
+        // The drill grades readings with prestudy.js's graders; load that
+        // script now (only rounds with new words pay for it) and wait, so
+        // grading never silently falls back to exact-match.
+        await ensureClassicAsset('prestudy');
         const headEl = container.querySelector('[data-i18n="session.practice_heading"]');
         // With only a few drill words, up to 3 ordinary items go between their
         // repeats (recorded as normal practice attempts) and are then not

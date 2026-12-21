@@ -99,14 +99,12 @@ def _chunks(values: list, size: int = _CHUNK):
 def gloss_language_for(db, user_id: str, language_id: int) -> Optional[int]:
     """Language the word's gloss is written in: the learner's native language,
     English when it is unset, ``None`` when that is the word's own language."""
-    native = None
-    try:
-        rows = (db.table('users').select('native_language_id')
-                .eq('id', user_id).limit(1).execute().data or [])
-        if rows:
-            native = rows[0].get('native_language_id')
-    except Exception as exc:
-        logger.debug('native language lookup failed for %s: %s', user_id, exc)
+    # Shared cached resolver (per-process + request memo); it swallows and
+    # logs a read failure, leaving native None -> English below, as before.
+    # Imported lazily: this module is otherwise stdlib-only and is loaded by
+    # offline scripts, while services.vocabulary's package init is not.
+    from services.vocabulary.gloss_lookup import get_cached_native_language_id
+    native = get_cached_native_language_id(db, user_id)
     target = native or ENGLISH_ID
     return None if target == language_id else int(target)
 

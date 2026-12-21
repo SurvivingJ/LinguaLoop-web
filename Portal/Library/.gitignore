@@ -2,3 +2,8 @@ data/
 __pycache__/
 *.pyc
 .env*
+*.db
+*.db-wal
+*.db-shm
+library.html
+library-backup.json
