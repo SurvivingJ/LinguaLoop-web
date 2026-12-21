@@ -11,7 +11,6 @@ Coordinates the test generation workflow:
 5. Extract vocabulary and generate word sense definitions
 """
 
-import os
 import time
 import logging
 import threading
@@ -165,8 +164,6 @@ class BatchConfig:
 class NoQueueItemsError(Exception):
     """Raised when no pending queue items are available."""
     pass
-
-
 
 
 class TestGenerationOrchestrator:

@@ -19,7 +19,6 @@ from datetime import date
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
-import services.test_service as test_service
 import services.study_plan_service as study_plan_service
 from services.test_service import TestService
 
