@@ -106,7 +106,7 @@ class TestKnownRoute:
 
     @pytest.fixture(autouse=True)
     def _test_row(self, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: TEST_ROW)
         monkeypatch.setattr(prestudy, 'test_sense_ids', lambda db, t: {11, 12})
 
     def test_saves_and_returns_the_written_ids(self, client, auth_headers, monkeypatch):
@@ -131,7 +131,7 @@ class TestKnownRoute:
         assert resp.status_code == 400
 
     def test_unknown_test_is_404(self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: None)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: None)
         resp = client.post('/api/tests/nope/prestudy/known', headers=auth_headers, json={'sense_ids': [11]})
         assert resp.status_code == 404
 
@@ -147,7 +147,7 @@ class TestEvidenceSkipsMarkedWords:
 
     def test_marked_words_get_no_evidence_exercises_followup_generation_or_intro_admission(
             self, client, auth_headers, monkeypatch):
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda db, i, **_kw: TEST_ROW)
         monkeypatch.setattr(prestudy, 'test_sense_ids', lambda db, t: {11, 12})
         monkeypatch.setattr(prestudy, 'get_session', lambda db, u, sid: {
             'id': sid, 'test_id': T1, 'status': 'open', 'mode': 'prime', 'language_id': 3})

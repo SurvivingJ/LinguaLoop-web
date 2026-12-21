@@ -310,6 +310,12 @@ class CollocationGrounder:
         """
         if self.db is None:
             return None
+        # lemma/collocate are interpolated into a PostgREST or=(...) filter
+        # below, which postgrest-py does not quote. A value carrying filter
+        # grammar characters could widen the predicate; such a value is not a
+        # real collocation word, so skip the lookup (grounding is fail-soft).
+        if any(ch in lemma or ch in collocate for ch in ',().":\\'):
+            return None
         try:
             resp = (
                 self.db.table('corpus_collocations')

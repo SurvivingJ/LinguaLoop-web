@@ -44,29 +44,47 @@ def get_user_definition_language_id(db, user_id: str) -> int | None:
     client also asks once for the native language (base.html), falling back to
     the browser language, then English.
     """
+    return get_cached_native_language_id(db, user_id) or _default_definition_language_id()
+
+
+def get_cached_native_language_id(db, user_id: str, *, raise_on_error: bool = False) -> int | None:
+    """The learner's ``users.native_language_id`` as stored, or None when
+    unset (or, unless ``raise_on_error``, unreadable) -- no default applied.
+
+    This is the one cached read behind every native-language caller:
+    ``get_user_definition_language_id`` above adds the configured default,
+    while callers with their own fallback rule (dual translation's English
+    L1, the particle drill's never-Japanese gloss, the word-upload queue's
+    no-gloss-when-native) map None themselves, so routing them through here
+    changes neither their fallback value nor -- with ``raise_on_error`` --
+    whether a database error propagates. A missing users row is None, not
+    an error (the read is ``limit(1)``, not ``single()``).
+    """
     from services import user_settings_cache
     from services.request_cache import memo
     native = user_settings_cache.native_language(user_id)
     if native:
         return native
-    native = memo(_request_key(user_id), lambda: _read_native_language_id(db, user_id),
+    native = memo(_request_key(user_id),
+                  lambda: _read_native_language_id(db, user_id, raise_on_error=raise_on_error),
                   cache_none=False)
     if native:
         # Per process too (PATCH /api/users/native-language forgets it).
         user_settings_cache.remember_native_language(user_id, native)
-        return native
-    return _default_definition_language_id()
+    return native or None
 
 
 def _request_key(user_id) -> tuple:
     return ('native_language_id', str(user_id))
 
 
-def _read_native_language_id(db, user_id: str) -> int | None:
+def _read_native_language_id(db, user_id: str, *, raise_on_error: bool = False) -> int | None:
     try:
-        resp = db.table('users').select('native_language_id').eq('id', user_id).single().execute()
-        return (resp.data or {}).get('native_language_id')
+        rows = db.table('users').select('native_language_id').eq('id', user_id).limit(1).execute().data or []
+        return rows[0].get('native_language_id') if rows else None
     except Exception as e:
+        if raise_on_error:
+            raise
         logger.warning("Could not resolve definition language for user %s: %s", user_id, e)
         return None
 
