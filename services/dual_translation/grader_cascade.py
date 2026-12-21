@@ -8,14 +8,13 @@ INSERTs; this module is a pure function of (gold, reproduction, config) -> contr
 Flow:
   1. services.dual_translation.tier0.grade_tier0 — reused unmodified. If it resolves
      (exact/near-exact), short-circuit straight to the contract; no model call.
-  2. Single-call generative grader (ADR-044, Config.DT_SINGLE_CALL_GRADER):
-     one structured-output call; on failure its fallback model, then step 3.
-  3. Evidence-First v2 (TASK-628): Detector (errors + highlights, no scores)
-     then Verifier (verdicts + added errors + naturalness/range judgments with
-     mandatory evidence spans), Python merge, derived severity-weighted scoring.
-     Failure never silent-full-marks: a failed role marks the grade provisional;
-     both failing yields no scores and nothing is persisted.
-  4. Eager explanation rendering: every decoded error's `explanation` is rendered from
+  2. Single-call generative grader (ADR-044), the only model-call flow: one
+     structured-output call, then its fallback model. When neither produces a
+     usable grade the contract has no scores (overall_band None, provisional):
+     never a silent full-marks default, and the route persists nothing so the
+     learner's retry grades again. (The v1 tier1/tier2 and v2 Detector/Verifier
+     flows were removed in the flag-removal work, 2026-12-21.)
+  3. Eager explanation rendering: every decoded error's `explanation` is rendered from
      the active dt_taxonomy_version's per-subtype × per-L1 template table — never model
      prose, per ADR-015.
 
@@ -23,28 +22,18 @@ Flow:
 
 from __future__ import annotations
 
-import json
 import logging
 import os
 from typing import Optional
 
-from config import Config
 from services import language_registry
 from services.dictation.tokenizer import normalize as _dictation_normalize
 from services.dimension_service import DimensionService
-from services.dual_translation import output_sanitizer
-from services.model_arena.llm_runner import call_model_with_usage
-from services.dual_translation import prompts, provider_errors, scoring, explainer, word_choice_variant
-from services.dual_translation.router import resolve_tier, TIER_ORDER
+from services.dual_translation import prompts, explainer
 from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS, grade_tier0, _normalize_l2
 
 logger = logging.getLogger(__name__)
 
-# Cap on the number of tier-0 non-equal diff opcodes passed to the model as
-# candidate regions (TASK-624 §7b): hints, not boundaries — enough to focus
-# attention without bloating the (uncached) user suffix on a badly-mangled
-# reproduction.
-DIFF_REGION_CAP = 20
 
 _GENERIC_EXPLANATION_TEMPLATE = "corrected: {corrected_form}"
 
@@ -55,16 +44,14 @@ _GENERIC_ADDITION_EXPLANATION_TEMPLATE = "remove: {learner_form}"
 
 # 'rubric' | 'taxonomy' -> the active version row's JSONB. Both only change when
 # an operator activates a new version, so they're read once per process rather
-# than twice per escalated submission (mirrors router._cfg_cache). Entries are
-# handed out by reference; every consumer reads them via .get() and none mutate,
+# than once per submission. Entries are handed out by reference; every consumer reads them via .get() and none mutate,
 # so nothing is copied on the hot path.
 _cfg_cache: dict[str, dict] = {}
 
 
 def clear_caches() -> None:
     """Test/ops hook: drop the cached rubric/taxonomy so the next load re-reads
-    the DB (e.g. after an operator activates a new version). Mirrors
-    services.dual_translation.router.clear_caches."""
+    the DB (e.g. after an operator activates a new version)."""
     _cfg_cache.clear()
 
 
@@ -78,7 +65,6 @@ def grade_submission(
     l1_language_id: int,
     age_tier: int,
     max_tier: str = "tier2",
-    single_call: Optional[bool] = None,
     target_sense_ids: Optional[list[int]] = None,
     target_token_map: Optional[list] = None,
     target_lemmas: Optional[dict] = None,
@@ -110,7 +96,6 @@ def grade_submission(
         l1_language_id=l1_language_id,
         age_tier=age_tier,
         max_tier=max_tier,
-        single_call=single_call,
     )
     if target_sense_ids:
         l2_code = DimensionService.get_language_code(l2_language_id) or ""
@@ -293,12 +278,11 @@ def _grade_cascade(
     l1_language_id: int,
     age_tier: int,
     max_tier: str = "tier2",
-    single_call: Optional[bool] = None,
 ) -> dict:
     """Grade one submission end-to-end and return the §2.2 contract dict.
 
     Args:
-        db: Supabase client, threaded through to the rubric/taxonomy/router reads.
+        db: Supabase client, threaded through to the rubric/taxonomy reads.
         passage_id: dt_passage.id (Tier 0's cache key).
         gold_l2: dt_passage.l2_text (raw, NOT tier0-normalized — spans reported by
             the model are character offsets into this exact string).
@@ -308,13 +292,8 @@ def _grade_cascade(
             language explanations are rendered in).
         age_tier: 1-6 (ADR-003) — selects rubric band descriptors; naturalness
             visibility at tiers 1-2 is a UI concern (TASK-608), not handled here.
-        max_tier: budget-gate hook for TASK-601 — pass 'tier1' to skip Tier 2
-            entirely (those dimensions then fail open to MAX_BAND).
-        single_call: ADR-044 dispatch override. None (default) reads
-            Config.DT_SINGLE_CALL_GRADER; pass True/False to force or skip the
-            single-call generative grader explicitly (tests, the eval harness).
-            When it runs and cannot produce a grade, the v2 Detector/Verifier
-            flow grades instead and the trace records why.
+        max_tier: budget-gate hook for TASK-601: 'tier1' when the learner is
+            at/over the daily token budget, else 'tier2'.
     """
     l2_code = DimensionService.get_language_code(l2_language_id)
     if not l2_code:
@@ -336,86 +315,35 @@ def _grade_cascade(
     rubric_cfg = get_active_rubric(db)
     taxonomy_cfg = get_active_taxonomy(db)
     subtypes = _resolve_subtypes(taxonomy_cfg, l1_code, l2_code)
-    subtype_labels = _resolve_subtype_labels(taxonomy_cfg, subtypes, l2_code)
     # TASK-841: v5-slugged rubric exemplars → v6 slugs (no-op unless the loaded
     # taxonomy carries legacy_aliases, i.e. v6).
     rubric_cfg = alias_rubric_exemplars(rubric_cfg, taxonomy_cfg, subtypes)
 
-    # TASK-624: the tier-0 diff's non-equal opcodes become candidate regions the
-    # model must account for (§7b). Tier 0 already computed the diff; we never
-    # re-diff. Empty for a pure-normalization diff (but such a submission would
-    # have resolved at Tier 0 and never reached here).
-    # TASK-634 (3): the diff tokens are doubly-normalized (dictation-normalize on
-    # top of tier0 NFKC/kata2hira), so they often don't occur literally in the raw
-    # gold/reproduction — passing them straight through steers the model toward
-    # forms it then can't verify against the raw texts. Map each token back to the
-    # raw substring it came from before handing it over as a hint.
-    regions = _diff_regions(tier0_result.diff, gold_l2, reproduction, l2_code)
-
-    # ADR-044: single-call generative grader. Gated by Config.DT_SINGLE_CALL_GRADER
-    # (default ON since 2026-11-14); `single_call` overrides for tests / the eval harness. Runs
-    # after the Tier 0 short-circuit and shares the rubric/taxonomy context above.
+    # ADR-044: the single-call generative grader is the only model-call flow.
     # On success its contract is returned as-is. If neither its primary nor its
-    # fallback model produced usable JSON (or the loaded taxonomy's type list is not
-    # the one hardcoded in its prompt), the v2 flow below grades
-    # the submission — re-entered with single_call=False so it cannot loop — and
-    # `mark_fallback` stamps the reason on grader_trace.single_call. Never a
-    # silent full-marks default.
-    use_single_call = Config.DT_SINGLE_CALL_GRADER if single_call is None else single_call
-    if use_single_call:
-        from services.dual_translation import single_call_grader  # lazy: it imports this module
+    # fallback model produced a usable grade (or the loaded taxonomy's type list
+    # is not the one hardcoded in its prompt), the contract carries no scores:
+    # never a silent full-marks default. The route then persists nothing and
+    # the learner is asked to try again.
+    from services.dual_translation import single_call_grader  # lazy: it imports this module
 
-        contract, failure = single_call_grader.grade(
-            db,
-            tier0_result=tier0_result,
-            rubric_cfg=rubric_cfg,
-            taxonomy_cfg=taxonomy_cfg,
-            subtypes=subtypes,
-            gold_l2=gold_l2,
-            reproduction=reproduction,
-            l2_code=l2_code,
-            l1_code=l1_code,
-            l2_language_id=l2_language_id,
-            l1_language_id=l1_language_id,
-            age_tier=age_tier,
-        )
-        if contract is not None:
-            return contract
-        return single_call_grader.mark_fallback(
-            _grade_cascade(
-                db,
-                passage_id=passage_id,
-                gold_l2=gold_l2,
-                reproduction=reproduction,
-                l2_language_id=l2_language_id,
-                l1_language_id=l1_language_id,
-                age_tier=age_tier,
-                max_tier=max_tier,
-                        single_call=False,
-            ),
-            failure,
-        )
-
-    # TASK-628: Evidence-First Grading v2 (Detector/Verifier) — the only
-    # model-call flow besides single-call (v1 tier1/tier2 deleted, flag-removal
-    # phase 2). Tier 0 short-circuit + shared rubric/taxonomy context above.
-    return _grade_v2(
+    contract, failure = single_call_grader.grade(
         db,
         tier0_result=tier0_result,
         rubric_cfg=rubric_cfg,
         taxonomy_cfg=taxonomy_cfg,
         subtypes=subtypes,
-        subtype_labels=subtype_labels,
-        regions=regions,
         gold_l2=gold_l2,
         reproduction=reproduction,
         l2_code=l2_code,
         l1_code=l1_code,
         l2_language_id=l2_language_id,
-        age_tier=age_tier,
-        max_tier=max_tier,
         l1_language_id=l1_language_id,
+        age_tier=age_tier,
     )
+    if contract is not None:
+        return contract
+    return single_call_grader.no_grade_contract(db, tier0_result, failure)
 
 
 def compute_overall_band(scores: dict[str, int], rubric_cfg: dict, l2_code: str) -> int:
@@ -713,9 +641,6 @@ def rerender_variant_explanations(errors: list[dict], taxonomy_cfg: dict, l1_cod
 # Internals
 # ---------------------------------------------------------------------------
 
-def _tier_allowed(tier: str, max_tier: str) -> bool:
-    return TIER_ORDER.index(tier) <= TIER_ORDER.index(max_tier)
-
 
 def _safe_float(value, *, default: float) -> float:
     try:
@@ -764,88 +689,6 @@ def _resolve_subtype_labels(taxonomy_cfg: dict, subtypes: list[str], l2_code: st
             gloss = subtype
         labels.append(gloss)
     return labels
-
-
-def _diff_regions(
-    diff: list,
-    gold_l2: str = "",
-    reproduction: str = "",
-    language_code: str = "",
-) -> list[dict]:
-    """Turn the tier-0 WordDiff opcode list into candidate regions for the model
-    (TASK-624 §7b): every non-'equal' opcode as ``{"op","ref","repro"}`` (the
-    reference-side and learner-side token text), capped at ``DIFF_REGION_CAP``.
-
-    Kept deliberately text-shaped, not character-offset-shaped: the tier-0 diff
-    is token-level (services.dictation.grader), so its exact character spans are
-    not available here — but the differing token text is a faithful, usable hint
-    that the model then locates against the full REFERENCE/LEARNER texts it also
-    receives. Regions are hints, not boundaries (the accounted-for rule).
-
-    TASK-634 (3): the tier-0 diff was computed on doubly-normalized text
-    (dictation-normalize on top of tier0 _normalize_l2 — lower/diacritic/punct
-    stripping plus NFKC/kata2hira), so a raw token such as "The dog." surfaces in
-    the diff as "the" / "dog". Feeding those normalized tokens straight to the
-    model as region hints steers it toward forms that don't occur literally in the
-    raw REFERENCE/LEARNER text it must quote back (the §7a span-discipline rule),
-    which is exactly what drops the error at decode time. So each token is mapped
-    back to the raw substring it was normalized from, per side, in order (a cursor
-    keeps repeated tokens matching successive occurrences). A token that can't be
-    relocated (empty, or absent when no raw text is supplied) degrades to the
-    normalized token itself — unchanged from the pre-TASK-634 behaviour."""
-    ref_lookup = _RawTokenLocator(gold_l2, language_code)
-    repro_lookup = _RawTokenLocator(reproduction, language_code)
-    regions: list[dict] = []
-    for entry in diff or []:
-        if not isinstance(entry, dict) or entry.get("op") == "equal":
-            continue
-        regions.append({
-            "op": entry.get("op"),
-            "ref": ref_lookup.locate(entry.get("correct") or ""),
-            "repro": repro_lookup.locate(entry.get("user") or ""),
-        })
-        if len(regions) >= DIFF_REGION_CAP:
-            break
-    return regions
-
-
-class _RawTokenLocator:
-    """Maps fully-normalized diff tokens back to raw substrings of one text side
-    (TASK-634 (3)).
-
-    Folds the raw text once, char-by-char, through the same pipeline that produced
-    the diff tokens (``_char_fold_diff`` = tier0 width/kana + dictation normalize),
-    recording a folded→raw character index map. A diff token — already in that
-    folded form — is then found as a substring of the folded text and its span
-    mapped back to the raw string, yielding a substring that genuinely occurs in
-    the raw text. A per-instance cursor advances past each match so a token that
-    repeats in the diff resolves to successive raw occurrences rather than always
-    the first."""
-
-    def __init__(self, text: str, language_code: str):
-        self._text = text or ""
-        self._language_code = language_code
-        self._folded, self._index_map = _fold_map(
-            self._text, lambda ch: _char_fold_diff(ch, language_code)
-        )
-        self._cursor = 0
-
-    def locate(self, token: str) -> str:
-        if not token or not self._folded:
-            return token
-        pos = self._folded.find(token, self._cursor)
-        if pos == -1:
-            # Fall back to a from-the-top scan: the diff's opcode order is a good
-            # heuristic for the cursor but not a guarantee (merged/reordered
-            # regions), so a monotonic miss shouldn't strand the token.
-            pos = self._folded.find(token)
-            if pos == -1:
-                return token
-        end = pos + len(token)
-        raw_start = self._index_map[pos]
-        raw_end = self._index_map[end - 1] + 1
-        self._cursor = end
-        return self._text[raw_start:raw_end]
 
 
 def _decode_errors(
@@ -1164,204 +1007,6 @@ def _enum_lookup(enum_values, index) -> Optional[str]:
 #     TASK-633/ADR-019).
 # ===========================================================================
 
-# Cap on positive-evidence highlights returned to the client (tech spec §6a).
-HIGHLIGHT_CAP = 3
-
-
-def _grade_v2(
-    db,
-    *,
-    tier0_result,
-    rubric_cfg: dict,
-    taxonomy_cfg: dict,
-    subtypes: list[str],
-    subtype_labels: list[str],
-    regions: list[dict],
-    gold_l2: str,
-    reproduction: str,
-    l2_code: str,
-    l1_code: str,
-    l2_language_id: int,
-    age_tier: int,
-    max_tier: str,
-    l1_language_id: Optional[int] = None,
-) -> dict:
-    """The v2 Detector/Verifier grading flow (TASK-628). Pure w.r.t. persistence —
-    returns the contract dict; the route decides whether to persist it.
-
-    `l1_language_id` feeds only the TASK-845 word_choice variant resolver (the
-    learner-L1 gloss lookup); it is unused under a pre-v6 taxonomy."""
-    diff = tier0_result.diff
-    slugs_trace: list[dict] = []
-    fail_reasons: list[str] = []
-    tokens_in = tokens_out = 0
-    highest_tier = "tier0"
-
-    # ── DETECTOR (tier1 slug): errors + highlights, no scores ───────────
-    detector_errors: list[dict] = []
-    highlights: list[dict] = []
-    detector_ok = False
-    det_sys = prompts.build_detector_system_prompt(
-        l2_code, rubric_cfg, subtypes, subtype_labels=subtype_labels, l1_code=l1_code,
-    )
-    det_usr = prompts.build_user_prompt(l2_code, gold_l2, reproduction, regions=regions)
-    payload, t_in, t_out, reason, tier = _run_role(
-        db, "tier1", "detector", l2_language_id, max_tier, det_sys, det_usr,
-        slugs_trace, prompts.validate_detector_response,
-    )
-    tokens_in += t_in
-    tokens_out += t_out
-    if tier is not None:
-        highest_tier = tier
-    if reason is not None:
-        fail_reasons.append(reason)
-    if payload is not None:
-        detector_ok = True
-        detector_errors = _decode_errors(
-            payload.get("errors", []), subtypes, taxonomy_cfg, l1_code,
-            reproduction, gold_l2, l2_code,
-        )
-        highlights = _decode_highlights(payload.get("highlights", []), reproduction)
-
-    proposed = [_proposed_entry(e, i, subtypes) for i, e in enumerate(detector_errors)]
-
-    # ── VERIFIER (tier2 slug): verdicts + added_errors + judgments ──────
-    verifier_ok = False
-    verifier_payload: Optional[dict] = None
-    ver_sys = prompts.build_verifier_system_prompt(
-        l2_code, rubric_cfg, age_tier, subtypes, subtype_labels=subtype_labels, l1_code=l1_code,
-    )
-    ver_usr = prompts.build_verifier_user_prompt(l2_code, gold_l2, reproduction, proposed)
-    payload, t_in, t_out, reason, tier = _run_role(
-        db, "tier2", "verifier", l2_language_id, max_tier, ver_sys, ver_usr,
-        slugs_trace, prompts.validate_verifier_response,
-    )
-    tokens_in += t_in
-    tokens_out += t_out
-    if tier is not None:
-        highest_tier = tier
-    if reason is not None:
-        fail_reasons.append(reason)
-    if payload is not None:
-        verifier_ok = True
-        verifier_payload = payload
-
-    # ── MERGE ───────────────────────────────────────────────────────────
-    rejected_count = 0
-    judgments: dict = {}
-    if verifier_ok:
-        kept, added, rejected_count = _apply_verdicts(
-            detector_errors,
-            verifier_payload.get("verdicts", []),
-            verifier_payload.get("added_errors", []),
-            subtypes, taxonomy_cfg, l1_code, reproduction, gold_l2, l2_code,
-        )
-        judgments = verifier_payload.get("judgments", {})
-    else:
-        # Verifier failed → detector errors are shown unverified (no verdicts).
-        kept, added = list(detector_errors), []
-
-    final_errors = kept + added
-
-    provisional = not (detector_ok and verifier_ok)
-
-    # ── WORD_CHOICE VARIANT (TASK-845, v6 only) ─────────────────────────
-    # After the merge and before the explainer:
-    # fixes each word_choice error's explanation_variant from the sense
-    # dictionary (same lemma → wrong_sense; shared L1 gloss → false_synonym),
-    # falling back to the model's call; nulls it on every other subtype (a
-    # re-typed error must not trip the dt_error_instance CHECK). ≤2 DB round
-    # trips per submission; DB failure → basis `default`, grading continues.
-    variant_basis = None
-    if prompts.variants_enabled(subtypes):
-        variant_basis = word_choice_variant.resolve_variants(
-            db, final_errors,
-            l2_code=l2_code, l2_language_id=l2_language_id, l1_language_id=l1_language_id,
-        )
-        # TASK-846: the variant is now fixed — re-render each word_choice Rule
-        # layer from its variant template (falls back to templates["word_choice"]
-        # when the taxonomy row carries no variant template for it). ADR-015:
-        # every error still carries a rendered explanation before it is written.
-        rerender_variant_explanations(final_errors, taxonomy_cfg, l1_code)
-
-    # ── EXPLAINER (cheap slug, L1 prose; error-bearing submissions only) ─
-    # TASK-630 §6c/§7e: one batched L1 call adds a per-error instance-specific
-    # Application layer atop the Rule template, and attaches explanation_parts
-    # {rule, application|null} to every error. Fail-silent by contract — it never
-    # blocks, delays past its own call, or flips the grade provisional; on any
-    # failure each error keeps its Rule-only explanation. Skipped when there are no
-    # final errors (nothing to explain), which includes the both-tiers-failed
-    # no-scores case (final_errors is empty there). Its tokens are still counted.
-    if final_errors:
-        final_errors, exp_in, exp_out, _exp_reason = explainer.attach_explanations(
-            db,
-            errors=final_errors,
-            reference=gold_l2,
-            reproduction=reproduction,
-            l1_code=l1_code,
-            l2_language_id=l2_language_id,
-            taxonomy_cfg=taxonomy_cfg,
-        )
-        tokens_in += exp_in
-        tokens_out += exp_out
-
-    # TASK-842: stamp each final error with the taxonomy version whose slug
-    # vocabulary its subtype is in — the version this grade ran under (same value
-    # as grader_trace.prompt_version.taxonomy).
-    taxonomy_version = get_active_taxonomy_version(db)
-    for err in final_errors:
-        err["taxonomy_version"] = taxonomy_version
-
-    # ── DERIVED SCORING ─────────────────────────────────────────────────
-    subtype_meta = (taxonomy_cfg or {}).get("subtype_meta", {})
-    if detector_ok or verifier_ok:
-        bands = dict(scoring.compute_dimension_bands(final_errors, subtype_meta, rubric_cfg))
-        present_dims = list(scoring.DERIVED_DIMENSIONS)
-        if verifier_ok:
-            for dim in prompts.JUDGE_DIMENSIONS:
-                band = _judgment_band(judgments, dim, reproduction)
-                if band is not None:
-                    bands[dim] = band
-                    present_dims.append(dim)
-        weights = scoring.resolve_weights(rubric_cfg, l2_code)
-        overall_band = scoring.compute_overall(bands, weights, present_dims)
-        scores_out = {dim: bands[dim] for dim in present_dims}
-    else:
-        # Both tiers failed → NO scores. Never a silent full-marks default; the
-        # route declines to persist (overall_band is None) and invites a retry.
-        scores_out = {}
-        overall_band = None
-        highlights = []
-
-    grader_trace = {
-        "tier": highest_tier,
-        "deterministic_prefilter": False,
-        "cache_hit": False,
-        "tokens": {"in": tokens_in, "out": tokens_out},
-        "slugs": slugs_trace,
-        "framework_version": 2,
-        "provisional": provisional,
-        "rejected_count": rejected_count,
-        "prompt_version": {
-            "rubric": get_active_rubric_version(db),
-            "taxonomy": taxonomy_version,
-        },
-        "fell_open": provisional,
-        "reason": "; ".join(fail_reasons) or None,
-    }
-    if variant_basis is not None:
-        grader_trace["variant_basis"] = variant_basis
-
-    return {
-        "scores": scores_out,
-        "overall_band": overall_band,
-        "diff": diff,
-        "errors": final_errors,
-        "highlights": highlights,
-        "grader_trace": grader_trace,
-        "provisional": provisional,
-    }
-
 
 def get_active_rubric_version(db) -> Optional[int]:
     """The active dt_rubric_version.version, for grader_trace.prompt_version
@@ -1405,82 +1050,6 @@ def _fetch_active_scalar(db, *, table: str, column: str):
     return resp.data[0].get(column)
 
 
-def _run_role(
-    db, tier: str, role: str, l2_language_id: int, max_tier: str,
-    system_prompt: str, user_prompt: str, slugs_trace: list[dict], validator,
-) -> tuple[Optional[dict], int, int, Optional[str], Optional[str]]:
-    """Resolve `tier`'s slug, call the model with the given prompts, and return
-    (payload_or_None, tokens_in, tokens_out, fail_reason, attempted_tier).
-
-    attempted_tier is the tier name when a slug was actually called (so the caller
-    can advance grader_trace.tier), else None. fail_reason is None on success, else
-    a `"{role} …"` phrase for grader_trace.reason. A tier that is budget-gated out
-    or has no usable slug reports `"{role} unavailable"` and no attempted_tier."""
-    if not _tier_allowed(tier, max_tier):
-        return None, 0, 0, f"{role} unavailable", None
-    route = resolve_tier(db, tier, l2_language_id)
-    slugs_trace.append(route.as_trace_entry())
-    if route.slug is None:
-        return None, 0, 0, f"{role} unavailable", None
-    payload, t_in, t_out, reason = _invoke_model(route.slug, role, system_prompt, user_prompt, validator)
-    fail_reason = f"{role} {reason}" if reason else None
-    return payload, t_in, t_out, fail_reason, tier
-
-
-def _invoke_model(
-    slug: str, role: str, system_prompt: str, user_prompt: str, validator,
-) -> tuple[Optional[dict], int, int, Optional[str]]:
-    """Call one v2 model role and return (payload_or_None, t_in, t_out, reason).
-
-    None payload = fail-open for this role: the call raised, the response was not
-    JSON, or it failed the role's shape validator. Every failure collapses to the
-    same "this role contributed nothing" signal, which flags the grade provisional
-    upstream (never a silent full-marks default — the whole point of v2)."""
-    try:
-        content, t_in, t_out, _latency = call_model_with_usage(
-            slug, user_prompt, system_prompt=system_prompt, temperature=0.0,
-        )
-    except Exception as exc:  # noqa: BLE001 — network/API errors fail the role open
-        logger.warning("dual_translation.grader_cascade: %s call to %r failed: %s", role, slug, exc)
-        provider_errors.note_failure(exc, slug=slug, role=role)
-        return None, 0, 0, "call failed"
-    provider_errors.note_answer(slug=slug, role=role)
-
-    try:
-        payload = output_sanitizer.parse_model_json(content)
-    except (ValueError, json.JSONDecodeError) as exc:
-        logger.warning(
-            "dual_translation.grader_cascade: %s response from %r was not valid JSON (%s): %.200r",
-            role, slug, exc, content,
-        )
-        return None, t_in, t_out, "malformed JSON"
-
-    if not validator(payload):
-        logger.warning(
-            "dual_translation.grader_cascade: %s response from %r failed shape validation: %.200r",
-            role, slug, payload,
-        )
-        return None, t_in, t_out, "malformed shape"
-
-    return payload, t_in, t_out, None
-
-
-def _proposed_entry(decoded: dict, index: int, subtypes: list[str]) -> dict:
-    """Map a decoded detector error (slug form, reconciled spans) back to the
-    compact numbered index-form the Verifier reads (§7d)."""
-    return {
-        "i": index,
-        "span_repro": decoded["span_reproduction"],
-        "span_ref": decoded["span_reference"],
-        "category": _enum_index(prompts.CATEGORY_ENUM, decoded["category"]),
-        "source": _enum_index(prompts.SOURCE_ENUM, decoded["source"]),
-        "severity": _enum_index(prompts.SEVERITY_ENUM, decoded["severity"]),
-        "subtype": _enum_index(subtypes, decoded["subtype"]),
-        "learner_form": decoded["learner_form"],
-        "corrected_form": decoded["corrected_form"],
-    }
-
-
 def _enum_index(enum_values, slug) -> int:
     """Inverse of _enum_lookup for a slug known to be present (decoded errors are
     already validated). -1 for the impossible miss rather than raising."""
@@ -1488,119 +1057,6 @@ def _enum_index(enum_values, slug) -> int:
         return list(enum_values).index(slug)
     except ValueError:
         return -1
-
-
-def _decode_highlights(raw_highlights, reproduction: str, cap: int = HIGHLIGHT_CAP) -> list[dict]:
-    """Validate + cap the detector's positive-evidence highlights (§6a: ≤3
-    enforced in code). Each item is ``{span_repro:[a,b], reason:index}``; drop any
-    whose span is malformed / out of bounds or whose reason index is out of range."""
-    out: list[dict] = []
-    n = len(reproduction or "")
-    for h in raw_highlights or []:
-        if not isinstance(h, dict):
-            continue
-        span = _valid_span(h.get("span_repro"))
-        reason = _enum_lookup(prompts.HIGHLIGHT_REASON_ENUM, h.get("reason"))
-        if span is None or span[1] > n or reason is None:
-            continue
-        out.append({"span_reproduction": span, "reason": reason})
-        if len(out) >= cap:
-            break
-    return out
-
-
-def _apply_verdicts(
-    detector_errors: list[dict], raw_verdicts, raw_added,
-    subtypes: list[str], taxonomy_cfg: dict, l1_code: str,
-    reproduction: str, reference: str, l2_code: str,
-) -> tuple[list[dict], list[dict], int]:
-    """Merge the Verifier's verdicts into the detector's proposed errors and decode
-    its added_errors. Returns (kept_errors, added_errors, rejected_count).
-
-    Verdict rules (§6b):
-      * a verdict for an unknown/out-of-range error_index is dropped;
-      * duplicate verdicts for one index → the first wins;
-      * a proposed error with NO verdict defaults to CONFIRM (the detector already
-        passed validation — fail-safe toward showing the error);
-      * reject (1) drops the error and increments rejected_count (logged, never
-        persisted or shown);
-      * adjust (2) patches severity/subtype/spans and re-renders the explanation.
-    """
-    verdict_by_index: dict[int, dict] = {}
-    for v in raw_verdicts or []:
-        if not isinstance(v, dict):
-            continue
-        try:
-            idx = int(v.get("error_index"))
-        except (TypeError, ValueError):
-            continue
-        if 0 <= idx < len(detector_errors):
-            verdict_by_index.setdefault(idx, v)  # first verdict wins
-
-    kept: list[dict] = []
-    rejected_count = 0
-    for i, error in enumerate(detector_errors):
-        code = _verdict_code(verdict_by_index.get(i))
-        if code == 1:  # reject
-            rejected_count += 1
-            logger.info(
-                "dual_translation.grader_cascade: verifier rejected detector error #%d (%s): %r",
-                i, error.get("subtype"), error.get("learner_form"),
-            )
-            continue
-        if code == 2:  # adjust
-            error = _apply_verdict_adjustment(
-                error, verdict_by_index[i], subtypes, taxonomy_cfg, l1_code, reproduction, reference, l2_code,
-            )
-        kept.append(error)
-
-    added = _decode_errors(raw_added, subtypes, taxonomy_cfg, l1_code, reproduction, reference, l2_code)
-    return kept, added, rejected_count
-
-
-def _verdict_code(verdict) -> int:
-    """The verdict integer (0 confirm / 1 reject / 2 adjust). A missing or
-    malformed verdict fail-safes to 0 (confirm) — never silently drop a validated
-    detector error on a garbled verdict."""
-    if not isinstance(verdict, dict):
-        return 0
-    try:
-        code = int(verdict.get("verdict"))
-    except (TypeError, ValueError):
-        return 0
-    return code if code in (0, 1, 2) else 0
-
-
-def _apply_verdict_adjustment(
-    error: dict, verdict: dict, subtypes: list[str], taxonomy_cfg: dict, l1_code: str,
-    reproduction: str, reference: str, l2_code: str,
-) -> dict:
-    """Apply an `adjust` verdict's optional corrected fields to a decoded error
-    (§6b: severity/subtype/spans). Only fields the verdict actually supplies (and
-    that resolve/reconcile) change; the explanation is re-rendered because the
-    subtype and/or forms may have moved."""
-    adj = dict(error)
-    if "severity" in verdict:
-        sev = _enum_lookup(prompts.SEVERITY_ENUM, verdict.get("severity"))
-        if sev is not None:
-            adj["severity"] = sev
-    if "subtype" in verdict:
-        sub = _enum_lookup(subtypes, verdict.get("subtype"))
-        if sub is not None:
-            adj["subtype"] = sub
-    if "span_repro" in verdict:
-        span, form = _reconcile_span_form(reproduction, verdict.get("span_repro"), adj["learner_form"], l2_code)
-        if span is not None:
-            adj["span_reproduction"], adj["learner_form"] = span, form
-    if "span_ref" in verdict:
-        span, form = _reconcile_span_form(reference, verdict.get("span_ref"), adj["corrected_form"], l2_code)
-        if span is not None:
-            adj["span_reference"], adj["corrected_form"] = span, form
-    explanation, _ = render_explanation(
-        taxonomy_cfg, adj["subtype"], l1_code, adj["learner_form"], adj["corrected_form"],
-    )
-    adj["explanation"] = explanation
-    return adj
 
 
 def _judgment_band(judgments, dim: str, reproduction: str) -> Optional[int]:
