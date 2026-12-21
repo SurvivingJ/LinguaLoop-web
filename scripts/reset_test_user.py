@@ -30,8 +30,7 @@ ACTIVITY_TABLES = [
     'calibration_responses',
     'calibration_sessions',
     'user_calibration_state',
-    'exercise_attempts',
-    'user_exercise_history',
+    'exercise_attempts',          # user_exercise_history is a view over this table (DB review fix 8)
     'user_exercise_sessions',
     'test_attempts',
     'word_quiz_results',
