@@ -388,7 +388,9 @@ def test_starved_nominations_reach_generation(governor, monkeypatch):
             queued.append(sense_id) or True),
     )
     db = QuotaDB(npd=5, evidence=_missed([1, 2]), supply={1: 0, 2: 0})
-    assert _admit(db)['admitted'] == []
+    # Intro session 1 needs no exercises: starved words are admitted and
+    # still reach generation.
+    assert _admit(db)['admitted'] == [1, 2]
     assert set(queued) == {1, 2}
 
 
@@ -426,11 +428,4 @@ def test_no_rebuild_when_the_plan_can_be_served(governor):
     assert _admit(db)['needs_rebuild'] is False
 
 
-@pytest.fixture(autouse=True)
-def _legacy_supply_gate(monkeypatch):
-    """These tests pin the pre-drill supply gate (a word needs 3+ exercises to
-    be admitted). With the new-word drill on, admission no longer waits for
-    exercises; see test_drill_admits_starved_words_and_still_queues_generation."""
-    from services import intro_drill
-    monkeypatch.setattr(intro_drill, 'ENABLED', False)
 

@@ -94,7 +94,6 @@ class Harness:
             patch.object(orch, 'get_test_gen_config', lambda: cfg),
             patch.object(orch, 'log_stage_seconds', lambda *a, **k: None),
             patch.object(orch, '_write_review_queue_rows', lambda **k: None),
-            patch.object(orch, '_subject_kwargs', lambda *a, **k: {}),
             patch.object(
                 orch, 'report_question_mix',
                 lambda **k: harness.mix_calls.append(k)),

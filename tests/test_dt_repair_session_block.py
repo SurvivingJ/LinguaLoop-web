@@ -5,7 +5,6 @@ from types import SimpleNamespace
 from flask import Flask
 
 from services.dual_translation.repair import service as repair_service
-from services.dual_translation.repair import settings as repair_settings
 from services.study_session import queue as q
 from services.study_session import session
 
@@ -14,7 +13,6 @@ def test_status():
     assert q.dt_repair_status({}, []) == "check"
     assert q.dt_repair_status({}, ["dt_repair"]) == "done"
     assert q.dt_repair_status({"excluded_modules": ["dual_translation"]}, []) == "off"
-    assert q.dt_repair_status({}, [], enabled=False) == "off"
 
 
 def test_placement():
@@ -42,7 +40,7 @@ def test_with_dt_repair():
 def _build(monkeypatch, targets, completed=(), count=2):
     from services import intro_drill
     import services.vocabulary_ladder.speed_round as sr
-    monkeypatch.setattr(intro_drill, "ENABLED", False)
+    monkeypatch.setattr(intro_drill, "due_review_count", lambda *a, **k: 0)
     monkeypatch.setattr(sr, "get_speed_round_composer",
                         lambda: SimpleNamespace(has_enough_mastered=lambda u, l: False))
     calls = []
@@ -81,11 +79,8 @@ def test_no_block_without_due_items(monkeypatch):
     assert "dt_repair" not in _ids(_build(monkeypatch, {}, count=0)[0])
 
 
-def test_no_block_when_dt_excluded_or_flag_off(monkeypatch):
+def test_no_block_when_dt_excluded(monkeypatch):
     body, calls = _build(monkeypatch, {"excluded_modules": ["dual_translation"]})
-    assert "dt_repair" not in _ids(body) and calls == []
-    monkeypatch.setattr(repair_settings, "DT_GUIDED_REPAIR", False)
-    body, calls = _build(monkeypatch, {})
     assert "dt_repair" not in _ids(body) and calls == []
 
 

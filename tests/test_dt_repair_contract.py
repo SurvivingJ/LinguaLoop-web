@@ -280,11 +280,11 @@ def test_submit_variants(client, auth_headers, wired, rec, monkeypatch):
     sc.store.items.clear()
     sc.state["persisted"] = None
     bypass = contract_for(error_rows())
-    bypass["scores"]["accuracy"] = 1
-    # Bypass is opt-in since 2026-11-30; the bypassed response shape stays part of the contract.
-    monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
+    # Bypass is opt-in since 2026-11-30 (by flagged-sentence count); the
+    # bypassed response shape stays part of the contract.
+    monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_FLAGGED", 1)
     rec("submit_bypassed", _submit(client, auth_headers, sc, contract=bypass))
-    monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", False)
+    monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_FLAGGED", 0)
     sc.store.sessions.clear()
     sc.store.items.clear()
     sc.state["persisted"] = None
@@ -296,10 +296,6 @@ def test_submit_variants(client, auth_headers, wired, rec, monkeypatch):
     rec("submit_tables_missing", _submit(client, auth_headers, sc))
     sc.store.fail_insert_session = False
     store.reset_availability()
-    sc.state["persisted"] = None
-    monkeypatch.setattr(settings, "DT_GUIDED_REPAIR", False)
-    rec("submit_flag_off", _submit(client, auth_headers, sc))
-    rec("flag_off_503", client.get(f"{BASE}/practice/due?language_id=2", headers=auth_headers))
 
 
 def test_daily_practice(client, auth_headers, wired, rec):

@@ -2237,10 +2237,7 @@
     function onDrillCheck(s, dr, text, r) {
       const d = r.data || {};
       const f = dr.full;
-      if (
-        (r.status === 409 && d.error_code === 'NO_DRILL') ||
-        (r.status === 503 && d.error_code === 'DRILL_DISABLED')
-      ) {
+      if (r.status === 409 && d.error_code === 'NO_DRILL') {
         endDrill(s, 'full_unchecked');
         return;
       }

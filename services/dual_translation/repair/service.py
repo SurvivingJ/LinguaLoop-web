@@ -1151,8 +1151,6 @@ def _drill_trigger(db, item: dict, outcome: Optional[str], reason: Optional[str]
     """18.1: why this closed item gets a drill (``asked`` | ``auto_cap`` | ``low_grade``), or
     None. Pure decision from the closed state; reads the sentence's error rows only for the
     low-grade rule."""
-    if not settings.DT_REPAIR_DRILL:
-        return None
     if outcome not in ("answer_shown", "shown_directly") or item.get("step_kind") == "unsure":
         return None
     if reason in ("asked", "auto_cap"):
@@ -1559,7 +1557,7 @@ def practice_summary(db, user_id: str, language_id: int) -> dict:
 
 def count_due(db, user_id: str, language_id: int, today: Optional[str] = None) -> int:
     """Due items for the daily-session block (read-only)."""
-    if not settings.DT_GUIDED_REPAIR or not store.tables_available():
+    if not store.tables_available():
         return 0
     try:
         return len(_due_items(db, user_id, language_id, write=False, today=today))

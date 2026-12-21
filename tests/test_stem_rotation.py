@@ -13,7 +13,6 @@ a pool.
 
 import pytest
 
-from services.test_generation import stem_rotation
 from services.test_generation.stem_rotation import (
     ROTATED_QUESTION_TYPES,
     build_directive,
@@ -120,23 +119,6 @@ def test_the_same_topic_at_two_tiers_can_differ():
         for i in range(40) for tier in (3, 6)
     }
     assert len(chosen) > 1
-
-
-# ----------------------------------------------------------------------
-# The kill switch
-# ----------------------------------------------------------------------
-
-def test_rotation_can_be_switched_off(monkeypatch):
-    monkeypatch.setenv('TEST_GEN_STEM_ROTATION', '0')
-    assert select_stem('ja', 'author_purpose', 'topic-abc:4') is None
-    assert 'QUESTION STEM' not in build_directive(
-        'ja', 'author_purpose', 'topic-abc:4'
-    )
-
-
-def test_rotation_is_on_by_default(monkeypatch):
-    monkeypatch.delenv('TEST_GEN_STEM_ROTATION', raising=False)
-    assert stem_rotation.is_enabled()
 
 
 # ----------------------------------------------------------------------

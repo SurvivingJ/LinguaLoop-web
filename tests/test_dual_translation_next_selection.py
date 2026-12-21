@@ -263,11 +263,12 @@ def _choose(db, l2, l1=EN):
 
 
 @pytest.fixture(autouse=True)
-def _retries_off_unless_asked(monkeypatch):
-    """The fake DB stamps every grade 2026-11-16, i.e. long ago, so with retries
-    on each graded test passage would be due again. These tests are about which
-    passages are new; ``TestRetries`` switches retries on itself."""
-    monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', False)
+def _retries_not_due_unless_asked(monkeypatch):
+    """The fake DB stamps every grade 2026-11-16, i.e. long ago, so each graded
+    test passage would be due for a retry again. These tests are about which
+    passages are new, so the retry wait is stretched until nothing is due;
+    ``TestRetries`` restores the production wait itself."""
+    monkeypatch.setattr(dt_routes, 'DT_RETRY_AFTER_HOURS', 10 ** 7)
 
 
 # ---------------------------------------------------------------------------
@@ -538,7 +539,6 @@ class TestRetries:
 
     @pytest.fixture(autouse=True)
     def _retries_on(self, monkeypatch):
-        monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', True)
         monkeypatch.setattr(dt_routes, 'DT_RETRY_BAND_MAX', 3)
         monkeypatch.setattr(dt_routes, 'DT_RETRY_AFTER_HOURS', 20)
         monkeypatch.setattr(dt_routes, 'DT_RETRY_MAX_GRADES', 3)
@@ -631,14 +631,6 @@ class TestRetries:
         _graded(db, first, 2, OLD)
         out = dt_routes._choose_next(db, USER, EN, ZH, dt_routes._attempted_tests(db, USER), reserve=True)
         assert 'retry' not in out
-
-    def test_switch_off(self, monkeypatch):
-        monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', False)
-        db = _TableDB(_tables())
-        first = _choose(db, ZH)
-        _graded(db, first, 1, OLD)
-        nxt = _choose(db, ZH)
-        assert 'retry' not in nxt and _span(nxt) != _span(first)
 
     def test_unusable_timestamp_is_not_due(self):
         db = _TableDB(_tables())

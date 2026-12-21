@@ -15,7 +15,6 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from config import Config
 from services.practice_session_service import PracticeSessionService
 from tests.exercise_content_fakes import seed_content_files
 
@@ -62,7 +61,6 @@ class _DB:
 
 @pytest.fixture
 def svc(monkeypatch):
-    monkeypatch.setattr(Config, 'STUDY_PLAN_ENABLED', True)
     db = _DB({'id': 'ex-1', 'exercise_type': 'definition_match', 'word_sense_id': 42,
               'attempt_count': 0, 'correct_count': 0, 'language_id': 1})
     s = PracticeSessionService.__new__(PracticeSessionService)

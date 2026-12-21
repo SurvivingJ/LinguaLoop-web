@@ -73,8 +73,7 @@ counted in ``defaulted``.
 An entry the model marks ``low`` ("it could well be acceptable") is WITHHELD: not
 in ``errors``, not scored, counted in ``dropped.low_confidence`` and listed in
 ``withheld_low_confidence``. On the gold set all low-confidence entries were
-false alarms on correct sentences. ``Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE``
-(default off) keeps them, for a UI that has an "unsure" state.
+false alarms on correct sentences, and the UI has no "unsure" state.
 
 Explanations
 ------------
@@ -85,10 +84,8 @@ one paragraph, no score-like digits, mentions the learner or corrected form) plu
 a cheap wrong-language check, is SHOWN to the learner as
 ``explanation_parts.application`` - the field the results UI already renders under
 the Rule text. When a guard rejects it, the template stands alone. Each error
-records which it was in ``explanation_source`` (model | template | explainer) and
+records which it was in ``explanation_source`` (model | template) and
 the accepted text in ``model_note``; the reject reason is in the per-error trace.
-``Config.DT_SINGLE_CALL_EXPLAINER`` (default off) runs the v2 Explainer as a
-second call; its Application layer then takes precedence.
 
 Unknown error types
 -------------------
@@ -111,8 +108,7 @@ Pure with respect to grade persistence, like the rest of the cascade: the
 contract carries a response-only ``grading_assets`` list (one record per model
 attempt) that the route pops, stores in ``dt_grading_call`` and never returns to
 the client. The one side effect is observability: each attempt is logged to
-``llm_calls`` through ``services.llm_service._log_llm_call`` (fail-soft,
-``Config.DT_SINGLE_CALL_LOG_LLM_CALLS``).
+``llm_calls`` through ``services.llm_service._log_llm_call`` (fail-soft).
 
 ``call_structured`` and ``_log_call`` are module-level so tests can monkeypatch
 them as the model / observability boundaries.
@@ -174,8 +170,7 @@ CALL_TIMEOUT_S = 30
 DEFAULT_SOURCE = "intralingual"
 DEFAULT_CONFIDENCE = 0.5
 
-# Entries the model marks with this confidence are withheld from the grade unless
-# Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE is on.
+# Entries the model marks with this confidence are withheld from the grade.
 WITHHELD_CONFIDENCE = "low"
 
 # Below this token-level similarity a learner sentence is treated as a free
@@ -214,7 +209,6 @@ CORRECTION_SOURCES = (CORRECTION_MODEL_QUOTE, CORRECTION_ALIGNED, CORRECTION_SEN
 
 EXPLANATION_FROM_MODEL = "model"
 EXPLANATION_FROM_TEMPLATE = "template"
-EXPLANATION_FROM_EXPLAINER = "explainer"
 
 JUDGMENT_OK = "ok"
 JUDGMENT_MISSING = "missing"
@@ -287,8 +281,6 @@ def call_structured(
 def _log_call(attempt: dict, *, l2_code: str, prompt_hash: bytes, raw_response: Optional[str]) -> None:
     """Record one attempt in ``llm_calls`` via the shared helper (fail-soft there;
     guarded here too so observability can never break grading)."""
-    if not Config.DT_SINGLE_CALL_LOG_LLM_CALLS:
-        return
     try:
         from services import llm_service
 
@@ -426,7 +418,6 @@ def _grade(
     if fallback and fallback != primary:
         slugs.append(("fallback", fallback))
 
-    free_translation = bool(Config.DT_SINGLE_CALL_FREE_TRANSLATION)
     alignment = build_sentence_pairs(gold_l2, reproduction)
     pairs = alignment.pairs
     descriptors = _band_descriptors(rubric_cfg, age_tier, l2_code)
@@ -444,12 +435,12 @@ def _grade(
     payload: Optional[dict] = None
     used: Optional[dict] = None
     decoded: Optional[tuple] = None
-    variant = sc_prompts.prompt_variant(free_translation)
+    variant = sc_prompts.prompt_variant()
     for role, slug in slugs:
         guard = slug not in VALIDATED_MODELS
-        variant = sc_prompts.prompt_variant(free_translation, guard=guard)
+        variant = sc_prompts.prompt_variant(guard=guard)
         system_prompt = sc_prompts.build_system_prompt(
-            l2_code, free_translation=free_translation, band_descriptors=descriptors, guard=guard,
+            l2_code, band_descriptors=descriptors, guard=guard,
         )
         user_prompt = sc_prompts.build_user_prompt(pairs, l1_code, l2_code, guard=guard)
         prompt_hash = hashlib.sha256((system_prompt + "\n\x00\n" + user_prompt).encode("utf-8")).digest()
@@ -523,24 +514,13 @@ def _grade(
     # explanation, when it passed the guards in _decode, is what the UI shows as
     # the Application layer; a rejected one leaves the template on its own.
     tokens_in, tokens_out = _sum_tokens(attempts)
-    explainer_trace = None
-    if errors and Config.DT_SINGLE_CALL_EXPLAINER:
-        errors, exp_in, exp_out, exp_reason = explainer.attach_explanations(
-            db, errors=errors, reference=gold_l2, reproduction=reproduction,
-            l1_code=l1_code, l2_language_id=l2_language_id, taxonomy_cfg=taxonomy_cfg,
-        )
-        tokens_in += exp_in
-        tokens_out += exp_out
-        explainer_trace = {"tokens": {"in": exp_in, "out": exp_out}, "reason": exp_reason}
     explanation_sources = {EXPLANATION_FROM_MODEL: 0, EXPLANATION_FROM_TEMPLATE: 0}
     for err, row in zip(errors, per_error):
         parts = err.get("explanation_parts")
         if not isinstance(parts, dict):
             parts = {"rule": err.get("explanation", ""), "application": None}
             err["explanation_parts"] = parts
-        if parts.get("application"):  # the opt-in second Explainer call won
-            err["explanation_source"] = EXPLANATION_FROM_EXPLAINER
-        elif err.get("model_note"):
+        if err.get("model_note"):
             parts["application"] = err["model_note"]
             err["explanation_source"] = EXPLANATION_FROM_MODEL
         else:
@@ -549,9 +529,8 @@ def _grade(
         explanation_sources[err["explanation_source"]] = (
             explanation_sources.get(err["explanation_source"], 0) + 1)
 
-    if Config.DT_TAXONOMY_COLUMNS:
-        for err in errors:
-            err["taxonomy_version"] = taxonomy_version
+    for err in errors:
+        err["taxonomy_version"] = taxonomy_version
 
     # ── Scoring: three derived dimensions + the two judged ones ──────────
     bands = dict(scoring.compute_dimension_bands(errors, subtype_meta, rubric_cfg))
@@ -604,9 +583,6 @@ def _grade(
         "confidence_scale": dict(sc_prompts.CONFIDENCE_VALUES),
         "per_error": per_error,
     }
-    if explainer_trace is not None:
-        single_trace["explainer"] = explainer_trace
-
     grader_trace = {
         "tier": FLOW,
         "deterministic_prefilter": False,
@@ -807,8 +783,7 @@ def _decode(
     nor a legacy alias of one (``unknown_type``), when its learner quote cannot be
     located AND it names no usable sentence (``span_unlocatable``), or when the
     shared ``_decode_error`` validation rejects it (``decode_rejected``). An entry
-    the model itself marked confidence = low is withheld (``low_confidence``;
-    ``Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE`` keeps it)."""
+    the model itself marked confidence = low is withheld (``low_confidence``)."""
     errors: list[dict] = []
     per_error: list[dict] = []
     counts = {
@@ -853,7 +828,7 @@ def _decode(
         if confidence is None:
             confidence, confidence_label = DEFAULT_CONFIDENCE, None
             counts["defaulted"]["confidence"] += 1
-        if confidence_label == WITHHELD_CONFIDENCE and not Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE:
+        if confidence_label == WITHHELD_CONFIDENCE:
             # The model's own "this could well be acceptable". On gold every such
             # entry was a false alarm on a correct sentence, so it is neither shown
             # nor scored - but it is counted and kept in the trace for review.

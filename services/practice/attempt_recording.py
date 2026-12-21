@@ -16,7 +16,6 @@ import logging
 from datetime import date, datetime, timezone
 from typing import Any, Dict, Optional
 
-from config import Config
 from services.day_boundary import review_today
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
 from services.vocabulary.fsrs import CardState, schedule_review, AGAIN, GOOD, EASY
@@ -54,7 +53,7 @@ class AttemptRecordingMixin:
         with THREE new optional fields:
 
           session_mode  : 'acquisition' | 'maintenance' | None
-              If provided (and STUDY_PLAN_ENABLED), the RPC calls
+              If provided, the RPC calls
               record_session_progress with kind 'practice_acq' /
               'practice_maint' so weekly_plan_states counters stay live. None means "don't increment Study Plan counters"
               (e.g., admin tooling / virtual items).
@@ -73,7 +72,7 @@ class AttemptRecordingMixin:
         the route's ``api_errors`` turns it into its failure response.
         """
         plan_kind = None
-        if Config.STUDY_PLAN_ENABLED and session_mode in ('acquisition', 'maintenance'):
+        if session_mode in ('acquisition', 'maintenance'):
             plan_kind = 'practice_acq' if session_mode == 'acquisition' else 'practice_maint'
         # Any error here (network, timeout, a failed insert or counter update)
         # propagates: the transaction rolled back, nothing was recorded, and

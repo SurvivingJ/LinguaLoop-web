@@ -41,9 +41,9 @@ Slot conventions, both of which cost a previous measurement its comparability:
   the literal code, and an integer matches no bullet. The sample stores the integer;
   this script maps it.
 * Slot {5} is the subject/domain line. It renders the "infer it yourself" fallback
-  unless `--subject-lines` supplies a precomputed cache, because production leaves
-  `JUDGE_SUBJECT_KEYWORDS` off by default. Passing a subject is a *different*
-  intervention and must be an explicit choice.
+  unless `--subject-lines` supplies a precomputed cache, because production never
+  passes a subject (measured to tighten the judge's off-topic band). Passing a
+  subject is a *different* intervention and must be an explicit choice.
 
 Every call is logged to `llm_calls` under `pipeline='diag'` so diagnostic spend never
 contaminates per-pipeline production cost reporting; the run reports its own cost by
