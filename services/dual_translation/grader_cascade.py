@@ -125,18 +125,22 @@ def grade_submission(
             sentence token spans), used to locate each sense's surface in the gold.
         target_lemmas: ``{sense_id: lemma}`` for the variant (lemma-present) rule.
     """
-    contract = _grade_cascade(
-        db,
-        passage_id=passage_id,
-        gold_l2=gold_l2,
-        reproduction=reproduction,
-        l2_language_id=l2_language_id,
-        l1_language_id=l1_language_id,
-        age_tier=age_tier,
-        max_tier=max_tier,
-        framework_v2=framework_v2,
-        single_call=single_call,
-    )
+    # The circuit breaker between grading stages reads the provider_errors
+    # recorder; ensure one exists without shadowing a caller's (the submit
+    # route's capture is how it learns to answer GRADING_UNAVAILABLE).
+    with provider_errors.capture_if_absent():
+        contract = _grade_cascade(
+            db,
+            passage_id=passage_id,
+            gold_l2=gold_l2,
+            reproduction=reproduction,
+            l2_language_id=l2_language_id,
+            l1_language_id=l1_language_id,
+            age_tier=age_tier,
+            max_tier=max_tier,
+            framework_v2=framework_v2,
+            single_call=single_call,
+        )
     if target_sense_ids:
         l2_code = DimensionService.get_language_code(l2_language_id) or ""
         contract["target_words"] = classify_target_words(
@@ -411,6 +415,26 @@ def _grade_cascade(
         )
         if contract is not None:
             return contract
+        # Circuit breaker: a provider refusal that dooms the configured
+        # flow's models too (provider_errors.dooms_chain), with nothing
+        # answered yet, stops here. The contract is the no-grade outcome
+        # the full chain would have produced — v2 both-fail (overall_band
+        # None, provisional, nothing persisted, retry re-grades) or the v1
+        # both-fail fail-open shape — and the route's
+        # refused_without_answer check still answers GRADING_UNAVAILABLE.
+        # Ordinary failures and ambiguous refusals fall through as before.
+        if provider_errors.refused_without_answer() and provider_errors.circuit_open(
+                _flow_slugs(db, l2_language_id, max_tier)):
+            logger.warning(
+                "dual_translation.grader_cascade: provider refusal dooms the "
+                "configured flow; not calling it (single-call failure: %s)",
+                failure.get("reason"),
+            )
+            use_v2 = Config.DT_FRAMEWORK_V2 if framework_v2 is None else framework_v2
+            return single_call_grader.mark_fallback(
+                _refusal_no_grade_contract(db, tier0_result, use_v2, rubric_cfg, l2_code),
+                {**failure, "circuit_breaker": True},
+            )
         return single_call_grader.mark_fallback(
             _grade_cascade(
                 db,
@@ -536,7 +560,18 @@ def _grade_cascade(
             if tier2_route is None:
                 tier2_route = resolve_tier(db, "tier2", l2_language_id)
             slugs_trace.append(tier2_route.as_trace_entry())
-            if tier2_route.slug is not None:
+            # Circuit breaker (sequential path only — a concurrent Tier-2
+            # call is already issued and cannot be un-called): Tier 1 was
+            # refused in a way that dooms Tier 2's model too and nothing
+            # has answered, so Tier 2 is not called. Its dimensions fail
+            # open to MAX_BAND below, exactly as a refused Tier 2 would.
+            if tier2_future is None and tier2_route.slug is not None \
+                    and provider_errors.refused_without_answer() \
+                    and provider_errors.circuit_open([tier2_route.slug]):
+                logger.warning("dual_translation.grader_cascade: provider refusal "
+                               "dooms tier2; not calling it")
+                fail_reasons.append("tier2 not called (provider refusal)")
+            elif tier2_route.slug is not None:
                 highest_tier = "tier2"
                 if tier2_future is not None:
                     raw2, t_in, t_out, reason2 = tier2_future.result()
@@ -881,6 +916,81 @@ def rerender_variant_explanations(errors: list[dict], taxonomy_cfg: dict, l1_cod
 
 def _tier_allowed(tier: str, max_tier: str) -> bool:
     return TIER_ORDER.index(tier) <= TIER_ORDER.index(max_tier)
+
+
+def _resolved_slug(db, tier: str, l2_language_id: int) -> Optional[str]:
+    """The slug a tier would call, for the circuit breaker's remaining-model
+    check. None when it cannot be resolved — an unknown slug blocks the
+    slug-dependent short-circuits (credits / free quota) and never the
+    key-level ones. Only called on the refusal path, where the extra
+    (cached) router read is cheaper than a doomed model call."""
+    try:
+        return resolve_tier(db, tier, l2_language_id).slug
+    except Exception as exc:  # noqa: BLE001 — unknown slug, do not short-circuit on it
+        logger.warning("dual_translation.grader_cascade: could not resolve %s slug "
+                       "for the circuit breaker: %s", tier, exc)
+        return None
+
+
+def _flow_slugs(db, l2_language_id: int, max_tier: str) -> list:
+    """Slugs the configured v1/v2 flow would still call (tier1, plus tier2
+    when the budget gate allows it)."""
+    slugs = [_resolved_slug(db, "tier1", l2_language_id)]
+    if _tier_allowed("tier2", max_tier):
+        slugs.append(_resolved_slug(db, "tier2", l2_language_id))
+    return slugs
+
+
+def _refusal_no_grade_contract(db, tier0_result, framework_v2: bool, rubric_cfg: dict,
+                               l2_code: str) -> dict:
+    """The contract the configured flow produces when every call fails,
+    built without calling it (circuit breaker). v2: no scores,
+    overall_band None, provisional — the route persists nothing and the
+    retry re-grades. v1: its fail-open both-tiers-failed shape (every
+    dimension at MAX_BAND), which the route likewise discards on a
+    refusal. grader_trace.framework_version is set so the route names the
+    flow correctly in dt_grading_call rows."""
+    if framework_v2:
+        return {
+            "scores": {},
+            "overall_band": None,
+            "diff": tier0_result.diff,
+            "errors": [],
+            "highlights": [],
+            "grader_trace": {
+                "tier": "tier0",
+                "deterministic_prefilter": False,
+                "cache_hit": False,
+                "tokens": {"in": 0, "out": 0},
+                "slugs": [],
+                "framework_version": 2,
+                "provisional": True,
+                "rejected_count": 0,
+                "prompt_version": {
+                    "rubric": get_active_rubric_version(db),
+                    "taxonomy": get_active_taxonomy_version(db),
+                },
+                "fell_open": True,
+                "reason": "provider refusal: configured flow not called (circuit breaker)",
+            },
+            "provisional": True,
+        }
+    scores = {dim: MAX_BAND for dim in RUBRIC_DIMENSIONS}
+    return {
+        "scores": scores,
+        "overall_band": compute_overall_band(scores, rubric_cfg, l2_code),
+        "diff": tier0_result.diff,
+        "errors": [],
+        "grader_trace": {
+            "tier": "tier0",
+            "deterministic_prefilter": False,
+            "cache_hit": False,
+            "tokens": {"in": 0, "out": 0},
+            "slugs": [],
+            "fell_open": True,
+            "reason": "provider refusal: configured flow not called (circuit breaker)",
+        },
+    }
 
 
 def _call_tier(
@@ -1486,16 +1596,28 @@ def _grade_v2(
         l2_code, rubric_cfg, age_tier, subtypes, subtype_labels=subtype_labels, l1_code=l1_code,
     )
     ver_usr = prompts.build_verifier_user_prompt(l2_code, gold_l2, reproduction, proposed)
-    payload, t_in, t_out, reason, tier = _run_role(
-        db, "tier2", "verifier", l2_language_id, max_tier, ver_sys, ver_usr,
-        slugs_trace, prompts.validate_verifier_response,
-    )
-    tokens_in += t_in
-    tokens_out += t_out
-    if tier is not None:
-        highest_tier = tier
-    if reason is not None:
-        fail_reasons.append(reason)
+    # Circuit breaker: the Detector was refused in a way that dooms the
+    # Verifier's model too and nothing has answered — skip the Verifier
+    # call. The result is the both-tiers-failed contract below (no scores,
+    # provisional), exactly as if the Verifier had been refused as well.
+    if _tier_allowed("tier2", max_tier) \
+            and provider_errors.refused_without_answer() \
+            and provider_errors.circuit_open([_resolved_slug(db, "tier2", l2_language_id)]):
+        logger.warning("dual_translation.grader_cascade: provider refusal dooms the "
+                       "verifier; not calling it")
+        fail_reasons.append("verifier not called (provider refusal)")
+        payload = None
+    else:
+        payload, t_in, t_out, reason, tier = _run_role(
+            db, "tier2", "verifier", l2_language_id, max_tier, ver_sys, ver_usr,
+            slugs_trace, prompts.validate_verifier_response,
+        )
+        tokens_in += t_in
+        tokens_out += t_out
+        if tier is not None:
+            highest_tier = tier
+        if reason is not None:
+            fail_reasons.append(reason)
     if payload is not None:
         verifier_ok = True
         verifier_payload = payload
