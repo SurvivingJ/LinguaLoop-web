@@ -16,7 +16,7 @@ changing the grader functions' return contracts:
     if calls.refused_without_answer():
         ...  # GRADING_UNAVAILABLE, nothing saved
 
-The grader call sites (``grader_cascade._call_tier`` / ``_invoke_model`` and
+The grader call sites (``grader_cascade._invoke_model`` and
 ``single_call_grader._attempt``) call ``note_answer`` when the provider returned
 a response (even an unusable one) and ``note_failure`` when the call raised.
 Outside ``capture()`` both are no-ops. The recorder lives in a ``ContextVar``;

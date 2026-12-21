@@ -36,7 +36,7 @@ from services.dual_translation import explainer, grader_cascade, prompts
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 V6_PATH = ROOT / "migrations" / "dt_taxonomy_v6_seed.sql"
-V5_PATH = ROOT / "migrations" / "dt_taxonomy_v5_seed.sql"
+V5_PATH = ROOT / "migrations" / "archive" / "dt_taxonomy_v5_seed.sql"
 DATA_DIR = ROOT / "data" / "eval" / "taxonomy_merge_2026-09-27"
 
 L2S = ("en", "ja", "zh")

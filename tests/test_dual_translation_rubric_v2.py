@@ -4,7 +4,7 @@ The taxonomy carries no weights; compute_overall_band reads them only from
 dt_rubric_version. So the "JA keigo -> fidelity up-weighted" and "ZH classifier/
 aspect -> accuracy up-weighted" acceptance criteria are met by *this* seed, not by
 the taxonomy. These tests extract the real config out of
-migrations/dt_rubric_v2_seed.sql and prove:
+migrations/archive/dt_rubric_v2_seed.sql and prove:
 
   * ja.fidelity and zh.accuracy are raised above the v1 baseline (and above the
     default), the default weights are untouched, and the band descriptors are
@@ -24,10 +24,10 @@ from services.dual_translation import grader_cascade, prompts
 from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS
 
 MIGRATIONS = pathlib.Path(__file__).resolve().parents[1] / "migrations"
-V1_PATH = MIGRATIONS / "dt_rubric_v1_seed.sql"
-V2_PATH = MIGRATIONS / "dt_rubric_v2_seed.sql"
-V4_PATH = MIGRATIONS / "dt_rubric_v4_seed.sql"
-TAXONOMY_V5_PATH = MIGRATIONS / "dt_taxonomy_v5_seed.sql"
+V1_PATH = MIGRATIONS / "archive" / "dt_rubric_v1_seed.sql"
+V2_PATH = MIGRATIONS / "archive" / "dt_rubric_v2_seed.sql"
+V4_PATH = MIGRATIONS / "archive" / "dt_rubric_v4_seed.sql"
+TAXONOMY_V5_PATH = MIGRATIONS / "archive" / "dt_taxonomy_v5_seed.sql"
 
 
 def _extract_config(path: pathlib.Path) -> dict:
@@ -246,7 +246,7 @@ def test_v4_exemplar_severities_encode_the_triad_meaning(v4_additions):
 def test_v4_exemplar_slugs_resolve_via_the_real_runtime_resolver(v4_additions, taxonomy_v5):
     """TASK-637 criterion 4: EVERY seeded slug — subtype and severity — resolves.
 
-    Deliberately calls prompts._slug_index, the same function _exemplar_text uses, rather
+    Deliberately calls prompts._slug_index, the same function the exemplar builders use, rather
     than re-checking membership with `in`. A test that reimplements the resolution it is
     guarding passes when the real resolver is broken; this one cannot.
     """
@@ -257,7 +257,7 @@ def test_v4_exemplar_slugs_resolve_via_the_real_runtime_resolver(v4_additions, t
         severity_index = prompts._slug_index(prompts.SEVERITY_ENUM, err["severity_slug"])
         assert subtype_index is not None, (
             f"{l2} exemplar subtype_slug={err['subtype_slug']!r} does not resolve against the "
-            f"active taxonomy's pairs/{l2} subtypes — _exemplar_text would drop this exemplar "
+            f"active taxonomy's pairs/{l2} subtypes — the exemplar builder would drop this exemplar "
             f"and the prompt would lose its worked example. Available: {subtypes}"
         )
         assert severity_index is not None, (
@@ -275,7 +275,7 @@ def test_v4_exemplar_subtype_slugs_resolve_in_the_active_taxonomy(v4_additions, 
 
     It fails on the pre-fix seed: taxonomy v5 split JA `particle` into particle_wa_ga /
     particle_case / particle_other and dropped `particle` from every pairs list, while the
-    v4 seed still said `particle`. prompts._exemplar_text resolved the miss to index 0
+    v4 seed still said `particle`. the exemplar builder resolved the miss to index 0
     (= `omission`), so every JA prompt taught that a は/が swap is an omission — silently.
     """
     for l2, ex in v4_additions["exemplars"].items():

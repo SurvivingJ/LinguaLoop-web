@@ -13,7 +13,7 @@ Inputs:
   * v6_strings.json       - OPTIONAL (TASK-838): subtype_glosses / templates /
                             variant_templates. Absent -> those keys are emitted empty
                             and the seed header says it must not be activated.
-  * migrations/dt_taxonomy_v5_seed.sql - v5 subtype_meta, copied verbatim for every
+  * migrations/archive/dt_taxonomy_v5_seed.sql - v5 subtype_meta, copied verbatim for every
                             v5 slug that v6 drops/renames (historical aliases).
 
 What the seed does: INSERT version 6 with is_active = false. It never deactivates
@@ -40,7 +40,7 @@ DATA_DIR = ROOT / "data" / "eval" / "taxonomy_merge_2026-09-27"
 MERGED_PATH = DATA_DIR / "merged_taxonomy.json"
 MAPPING_PATH = DATA_DIR / "v5_to_merged.csv"
 STRINGS_PATH = DATA_DIR / "v6_strings.json"
-V5_SEED_PATH = ROOT / "migrations" / "dt_taxonomy_v5_seed.sql"
+V5_SEED_PATH = ROOT / "migrations" / "archive" / "dt_taxonomy_v5_seed.sql"
 OUT_PATH = ROOT / "migrations" / "dt_taxonomy_v6_seed.sql"
 
 VERSION = 6

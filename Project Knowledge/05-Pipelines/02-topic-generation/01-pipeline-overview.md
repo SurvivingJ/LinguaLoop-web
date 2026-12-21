@@ -117,7 +117,7 @@ flowchart TD
 
 ## Dry Run Mode
 
-Setting `TOPIC_DRY_RUN=true` (or `topic_gen_config.dry_run = True`) causes the pipeline to execute all logic -- including LLM calls and embedding generation -- but skip all database writes. Topics are assigned a nil UUID and metrics are not persisted. This is useful for cost estimation and prompt testing.
+Running with `--dry-run` (`python -m scripts.run_topic_generation --dry-run`, or `topic_gen_config.dry_run = True` for library callers) causes the pipeline to execute all logic -- including LLM calls and embedding generation -- but skip all database writes. Topics are assigned a nil UUID and metrics are not persisted. This is useful for cost estimation and prompt testing.
 
 ## Cost Estimation
 

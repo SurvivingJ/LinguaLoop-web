@@ -5,16 +5,21 @@ Test Generation Cron Job Entry Point
 Processes items from production_queue and generates complete tests
 with prose, questions, and audio.
 
-Run with: python -m scripts.run_test_generation
+Run with: python -m scripts.run_test_generation [--dry-run]
+
+Arguments:
+    --dry-run: Generate without persisting (skip database writes and audio
+        generation). Default is a real, writing run -- this is a cron entry
+        point, so writing is the run itself.
 
 Environment Variables:
     TEST_GEN_BATCH_SIZE: Max queue items per run (default: 50)
     TEST_GEN_TARGET_DIFFICULTIES: JSON array of difficulties (default: [4, 6, 9])
-    TEST_GEN_DRY_RUN: Set to 'true' for dry run mode
     TEST_GEN_LOG_LEVEL: Logging level (default: INFO)
     TEST_GEN_DEBUG: Set to 'true' for verbose debugging
 """
 
+import argparse
 import sys
 import os
 import logging
@@ -275,8 +280,19 @@ def run_with_debug_wrapper(orchestrator, logger):
     return orchestrator.run()
 
 
-def main():
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description='Process production_queue items and generate complete tests.')
+    parser.add_argument(
+        '--dry-run', action='store_true',
+        help='generate without persisting: skip database writes and audio '
+             'generation (default: a real, writing run)')
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
     """Run test generation workflow."""
+    args = parse_args(argv)
     setup_logging()
     logger = logging.getLogger(__name__)
 
@@ -299,8 +315,10 @@ def main():
         logger.info("Initializing Supabase connection...")
         SupabaseFactory.initialize()
 
-        # Log configuration
+        # Log configuration. --dry-run is the only way to set dry_run; the
+        # orchestrator reads it off this same config singleton in run().
         cfg = get_test_gen_config()
+        cfg.dry_run = args.dry_run
         logger.info("Configuration:")
         logger.info(f"  Batch Size: {cfg.batch_size}")
         logger.info(f"  Target Difficulties: {cfg.target_difficulties}")

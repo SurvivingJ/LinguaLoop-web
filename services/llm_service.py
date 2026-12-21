@@ -1101,18 +1101,8 @@ def call_llm(
     if (
         effective_provider_routing is None
         and log_pipeline in _PRICE_ROUTED_PIPELINES
-        # Diagnostic-only A/B kill switch for the ADR-028 Phase 1 rollout
-        # investigation (empty-content reports on qwen/qwen3.7-plus for EN
-        # L4/word_family). Not read anywhere else; unset in every normal
-        # deployment. Remove once TASK-813's routing default is confirmed
-        # safe or replaced by a permanent per-model rule.
-        and os.environ.get('LLM_AB_NO_PRICE_ROUTING') != '1'
     ):
         effective_provider_routing = {'sort': 'price'}
-
-    effective_disable_reasoning = (
-        disable_reasoning and os.environ.get('LLM_AB_NO_DISABLE_REASONING') != '1'
-    )
 
     logger.debug(
         "LLM call: provider=%s model=%s temp=%.2f fmt=%s pipeline=%s task=%s",
@@ -1131,7 +1121,7 @@ def call_llm(
             seed=seed,
             timeout=timeout,
             provider_routing=effective_provider_routing,
-            disable_reasoning=effective_disable_reasoning,
+            disable_reasoning=disable_reasoning,
             language_code=language_code,
             pipeline=log_pipeline,
             schema=schema,
@@ -1180,7 +1170,7 @@ def call_llm(
             sense_id=sense_id,
             generation_batch_id=generation_batch_id,
             provider_routing=effective_provider_routing,
-            disable_reasoning=effective_disable_reasoning,
+            disable_reasoning=disable_reasoning,
         )
 
     # Prefer the model the provider actually served (relevant for aliased
@@ -1271,7 +1261,7 @@ def call_llm(
                 sense_id=sense_id,
                 generation_batch_id=generation_batch_id,
                 provider_routing=effective_provider_routing,
-                disable_reasoning=effective_disable_reasoning,
+                disable_reasoning=disable_reasoning,
             )
 
     # JSON path, no schema — log and return.

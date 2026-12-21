@@ -79,7 +79,6 @@ This is the canonical list of all environment variables used across the LinguaLo
 | `TEST_GEN_TTS_SPEED` | No | `1.0` | TTS playback speed multiplier |
 | `TEST_GEN_MAX_RETRIES` | No | `3` | Max retry attempts per agent operation |
 | `TEST_GEN_RETRY_DELAY` | No | `2.0` | Seconds between retries |
-| `TEST_GEN_DRY_RUN` | No | `false` | Run without DB writes (`true`/`false`) |
 | `TEST_GEN_LOG_LEVEL` | No | `INFO` | Logging level for test generation |
 | `TEST_GEN_SYSTEM_USER_ID` | No | `de6fd05b-0871-45d4-a2d8-0195fdf5355e` | UUID credited as test creator |
 | `TEST_GEN_TARGET_DIFFICULTIES` | No | `[1, 3, 6, 9]` | JSON array of difficulty levels to generate |
@@ -96,7 +95,6 @@ This is the canonical list of all environment variables used across the LinguaLo
 | `TOPIC_EMBEDDING_MODEL` | No | `text-embedding-3-small` | OpenAI embedding model |
 | `TOPIC_GATEKEEPER_TEMPERATURE` | No | `0.3` | Temperature for cultural validation (low = more conservative) |
 | `TOPIC_GATEKEEPER_SHORT_CIRCUIT` | No | `3` | Max consecutive rejections before skipping |
-| `TOPIC_DRY_RUN` | No | `false` | Run without DB writes |
 | `TOPIC_LOG_LEVEL` | No | `INFO` | Logging level for topic generation |
 
 ## Server (`wsgi.py`)

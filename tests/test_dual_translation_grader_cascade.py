@@ -9,9 +9,6 @@ otherwise needs a populated class-level cache this test process never loads.
 """
 
 import json
-import threading
-import time
-
 import pytest
 
 from services.dimension_service import DimensionService
@@ -62,37 +59,9 @@ def _ten_word_repro_one_wrong():
     return ' '.join(tokens)
 
 
-def _ten_word_repro_five_wrong():
-    # 5/10 tokens replaced -> tier-0 mismatch_ratio 0.5 > LARGE_DIFF_RATIO (0.3),
-    # so the Tier-2 re-check is FORCED (independent of Tier-1 confidence) — the
-    # TASK-643 concurrent branch.
-    tokens = [f'word{i}' for i in range(10)]
-    for i in range(5, 10):
-        tokens[i] = f'diff{i}'
-    return ' '.join(tokens)
 
 
-# The error points at the ACTUAL diff between _ten_word_gold ("word0 .. word9")
-# and _ten_word_repro_one_wrong ("word0 .. word8 totallydifferent"): word9 was
-# replaced. 'totallydifferent' begins at char 54 in the reproduction; 'word9' is
-# [54,59] in the gold. TASK-624 span discipline validates these forms against the
-# real texts, so they must actually sit at their spans.
-TIER1_OK = {
-    'confidence': 0.9,
-    'scores': {'accuracy': 3, 'range': 3},
-    'errors': [{
-        'span_repro': [54, 70], 'span_ref': [54, 59],
-        'category': 1, 'source': 0, 'severity': 1, 'subtype': 0,
-        'learner_form': 'totallydifferent', 'corrected_form': 'word9',
-        'confidence': 0.8, 'is_mistake': False,
-    }],
-}
 
-TIER2_OK = {
-    'confidence': 0.85,
-    'scores': {'understandability': 4, 'fidelity': 3, 'naturalness': 2},
-    'errors': [],
-}
 
 
 def _make_call_model(responses: dict, captured: list = None):
@@ -124,7 +93,7 @@ def test_grade_submission_tier0_resolved_short_circuits_no_model_call(monkeypatc
     gold = 'The quick brown fox jumps over the lazy dog'
     result = grader_cascade.grade_submission(
         db=None, passage_id=1, gold_l2=gold, reproduction=gold,
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
+        l2_language_id=2, l1_language_id=1, age_tier=3,
     )
 
     assert result['scores'] == {dim: 4 for dim in tier0.RUBRIC_DIMENSIONS}
@@ -132,394 +101,6 @@ def test_grade_submission_tier0_resolved_short_circuits_no_model_call(monkeypatc
     assert result['errors'] == []
     assert result['grader_trace']['tier'] == 'tier0'
     assert result['grader_trace']['deterministic_prefilter'] is True
-
-
-# ---------------------------------------------------------------------------
-# Happy path: tier1 + tier2, no recheck
-# ---------------------------------------------------------------------------
-
-def test_grade_submission_merges_tier1_and_tier2_no_recheck(monkeypatch):
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _make_call_model({
-        'tier1-slug': TIER1_OK, 'tier2-slug': TIER2_OK,
-    }))
-
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=2, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    assert result['scores'] == {
-        'accuracy': 3, 'range': 3, 'understandability': 4, 'fidelity': 3, 'naturalness': 2,
-    }
-    assert result['overall_band'] == 3  # weighted mean per RUBRIC_CFG = 3.2 -> round -> 3
-
-    assert len(result['errors']) == 1
-    err = result['errors'][0]
-    assert err['span_reproduction'] == [54, 70]
-    assert err['span_reference'] == [54, 59]
-    assert err['category'] == 'lexical'
-    assert err['source'] == 'interlingual'
-    # TASK-625: severity index 1 now decodes to the MQM triad's 'major'
-    # (SEVERITY_ENUM = minor/major/critical), not the old 'local'.
-    assert err['severity'] == 'major'
-    assert err['subtype'] == 'article_omission'
-    assert err['learner_form'] == 'totallydifferent'
-    assert err['corrected_form'] == 'word9'
-    assert err['explanation'] == '你写的是totallydifferent，应改为word9。'
-    assert err['is_mistake'] is False
-
-    trace = result['grader_trace']
-    assert trace['tier'] == 'tier2'
-    assert trace['deterministic_prefilter'] is False
-    assert trace['cache_hit'] is False
-    assert trace['tokens'] == {'in': 20, 'out': 10}
-    assert len(trace['slugs']) == 2
-    assert trace['fell_open'] is False
-    assert trace['reason'] is None
-
-
-# ---------------------------------------------------------------------------
-# Fail-open: malformed tier1 JSON
-# ---------------------------------------------------------------------------
-
-def test_grade_submission_fails_open_on_malformed_tier1_json(monkeypatch):
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _make_call_model({
-        'tier1-slug': 'this is not json at all',
-        'tier2-slug': TIER2_OK,
-    }))
-
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=3, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    assert result['scores']['accuracy'] == 4  # fail-open default
-    assert result['scores']['range'] == 4
-    assert result['scores']['understandability'] == 4  # real tier2 data
-    assert result['errors'] == []  # tier1's would-be error was never decoded
-    assert result['grader_trace']['fell_open'] is True
-    assert 'tier1 malformed JSON' in result['grader_trace']['reason']
-
-
-# ---------------------------------------------------------------------------
-# Fail-open: no usable slug at all (router exhausted)
-# ---------------------------------------------------------------------------
-
-def test_grade_submission_fails_open_when_no_slug_available(monkeypatch):
-    def _boom(*a, **k):
-        raise AssertionError('call_model_with_usage must not be called when no slug is usable')
-
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, None))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _boom)
-
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=4, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    assert result['scores'] == {dim: 4 for dim in tier0.RUBRIC_DIMENSIONS}
-    assert result['overall_band'] == 4
-    assert result['errors'] == []
-    trace = result['grader_trace']
-    assert trace['tier'] == 'tier0'
-    assert trace['tokens'] == {'in': 0, 'out': 0}
-    assert trace['fell_open'] is True
-    assert 'tier1 unavailable' in trace['reason']
-    assert 'tier2 unavailable' in trace['reason']
-
-
-# ---------------------------------------------------------------------------
-# Escalation: low Tier 1 confidence -> Tier 2 also rechecks accuracy/range
-# ---------------------------------------------------------------------------
-
-def test_grade_submission_low_tier1_confidence_triggers_recheck(monkeypatch):
-    tier1_low_confidence = {**TIER1_OK, 'confidence': 0.2, 'errors': []}
-    tier2_with_recheck = {
-        'confidence': 0.85,
-        'scores': {'understandability': 4, 'fidelity': 3, 'naturalness': 2, 'accuracy': 2, 'range': 2},
-        'errors': [],
-    }
-    captured = []
-
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _make_call_model({
-        'tier1-slug': tier1_low_confidence, 'tier2-slug': tier2_with_recheck,
-    }, captured=captured))
-
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=5, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    # Tier 2's recheck values win over Tier 1's original 3/3.
-    assert result['scores']['accuracy'] == 2
-    assert result['scores']['range'] == 2
-
-    tier2_call = next(c for c in captured if c['model'] == 'tier2-slug')
-    assert 'accuracy' in tier2_call['system_prompt'].lower() or 'grammatical' in tier2_call['system_prompt'].lower()
-
-
-def test_grade_submission_missing_tier1_confidence_triggers_recheck(monkeypatch):
-    """TASK-623: a Tier-1 response that OMITS `confidence` must escalate the
-    Tier-2 accuracy/range re-check (default 0.0 < CONFIDENCE_ESCALATION_
-    THRESHOLD), not sail through as fully-confident (the old default=1.0 that
-    silently skipped the re-check)."""
-    tier1_no_confidence = {  # note: no 'confidence' key
-        'scores': {'accuracy': 3, 'range': 3},
-        'errors': [],
-    }
-    tier2_with_recheck = {
-        'confidence': 0.85,
-        'scores': {'understandability': 4, 'fidelity': 3, 'naturalness': 2, 'accuracy': 2, 'range': 2},
-        'errors': [],
-    }
-    captured = []
-
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _make_call_model({
-        'tier1-slug': tier1_no_confidence, 'tier2-slug': tier2_with_recheck,
-    }, captured=captured))
-
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=7, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    # Tier 2's recheck values win — proving the re-check fired despite no confidence.
-    assert result['scores']['accuracy'] == 2
-    assert result['scores']['range'] == 2
-
-    tier2_call = next(c for c in captured if c['model'] == 'tier2-slug')
-    assert 'accuracy' in tier2_call['system_prompt'].lower() or 'grammatical' in tier2_call['system_prompt'].lower()
-
-
-# ---------------------------------------------------------------------------
-# TASK-643: forced (large-diff) re-check runs Tier 1 + Tier 2 concurrently
-# ---------------------------------------------------------------------------
-
-# High Tier-1 confidence (0.9) on purpose: with the small-diff confidence gate
-# NOT tripped, the ONLY thing that can trigger the Tier-2 re-check is the large
-# diff — so these prove the forced path specifically.
-_FORCED_TIER1 = {'confidence': 0.9, 'scores': {'accuracy': 3, 'range': 3}, 'errors': []}
-_FORCED_TIER2_RECHECK = {
-    'confidence': 0.85,
-    'scores': {'understandability': 4, 'fidelity': 3, 'naturalness': 2, 'accuracy': 2, 'range': 2},
-    'errors': [],
-}
-
-
-def test_forced_recheck_runs_tier1_and_tier2_concurrently(monkeypatch):
-    """The two multi-second model calls are issued concurrently in the large-diff
-    branch. A 2-party barrier proves the overlap: both tiers must arrive together
-    to release it. If the calls ran sequentially, the first would wait alone, time
-    out into a fail-open, and the Tier-2 re-check bands would never land."""
-    barrier = threading.Barrier(2, timeout=5)
-    captured = []
-    clock = threading.Lock()
-    responses = {'tier1-slug': _FORCED_TIER1, 'tier2-slug': _FORCED_TIER2_RECHECK}
-
-    def _fake(model, prompt, *, system_prompt=None, temperature=0.0, **kwargs):
-        barrier.wait()  # deadlocks-then-times-out unless both tiers are in flight
-        with clock:
-            captured.append({'model': model, 'system_prompt': system_prompt, 'prompt': prompt})
-        return json.dumps(responses[model]), 10, 5, 0.05
-
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _fake)
-
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=643, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_five_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    # Merged identically to the sequential path: Tier 2's re-check bands override
-    # Tier 1's 3/3; Tier-2-exclusive dims land; tokens sum BOTH calls.
-    assert result['scores'] == {
-        'accuracy': 2, 'range': 2, 'understandability': 4, 'fidelity': 3, 'naturalness': 2,
-    }
-    assert {c['model'] for c in captured} == {'tier1-slug', 'tier2-slug'}
-    assert result['grader_trace']['tokens'] == {'in': 20, 'out': 10}
-    assert result['grader_trace']['tier'] == 'tier2'
-    assert result['grader_trace']['fell_open'] is False
-    assert len(result['grader_trace']['slugs']) == 2
-    # The concurrently-issued Tier-2 call still carried the accuracy/range re-check
-    # (extra_dims), exactly as the sequential forced path would have.
-    tier2_call = next(c for c in captured if c['model'] == 'tier2-slug')
-    assert 'accuracy' in tier2_call['system_prompt'].lower() or 'grammatical' in tier2_call['system_prompt'].lower()
-
-
-def test_confidence_gated_recheck_stays_sequential(monkeypatch):
-    """The small-diff / low-confidence re-check must NOT parallelize — Tier 2's
-    extra_dims depend on tier1_confidence, which doesn't exist until Tier 1
-    returns. A max-in-flight tracker proves the two calls never overlap."""
-    lock = threading.Lock()
-    state = {'inflight': 0, 'max': 0}
-    tier1_low = {'confidence': 0.2, 'scores': {'accuracy': 3, 'range': 3}, 'errors': []}
-    responses = {'tier1-slug': tier1_low, 'tier2-slug': _FORCED_TIER2_RECHECK}
-
-    def _fake(model, prompt, *, system_prompt=None, temperature=0.0, **kwargs):
-        with lock:
-            state['inflight'] += 1
-            state['max'] = max(state['max'], state['inflight'])
-        time.sleep(0.05)  # long enough that any real overlap would be observed
-        with lock:
-            state['inflight'] -= 1
-        return json.dumps(responses[model]), 10, 5, 0.05
-
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _fake)
-
-    # Small diff (1/10 < LARGE_DIFF_RATIO): the re-check is confidence-gated, not forced.
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=644, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    assert state['max'] == 1  # the two model calls never ran at the same time
-    # The re-check still fired (low confidence): Tier 2's accuracy/range override.
-    assert result['scores']['accuracy'] == 2
-    assert result['scores']['range'] == 2
-
-
-# ---------------------------------------------------------------------------
-# TASK-635: incomplete Tier-1 scores must fall open, not sail through
-# ---------------------------------------------------------------------------
-
-# The leniency hole this task closes: well-formed JSON, high self-reported
-# confidence, but no scores at all. It used to pass validation, skip the Tier-2
-# re-check, and default accuracy/range to a perfect band with fell_open=False.
-TIER1_EMPTY_SCORES = {'confidence': 0.9, 'scores': {}, 'errors': []}
-# Same, but missing exactly one asked-for dimension ('range').
-TIER1_MISSING_ONE_DIM = {'confidence': 0.9, 'scores': {'accuracy': 3}, 'errors': []}
-
-TIER2_RECHECK = {
-    'confidence': 0.85,
-    'scores': {'understandability': 4, 'fidelity': 3, 'naturalness': 2, 'accuracy': 2, 'range': 2},
-    'errors': [],
-}
-
-
-def _grade_with_tier1(monkeypatch, tier1_payload, passage_id, **kwargs):
-    captured = []
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _make_call_model({
-        'tier1-slug': tier1_payload, 'tier2-slug': TIER2_RECHECK,
-    }, captured=captured))
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=passage_id, gold_l2=_ten_word_gold(),
-        reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False, **kwargs,
-    )
-    return result, captured
-
-
-def test_grade_submission_incomplete_tier1_scores_falls_open_and_forces_recheck(monkeypatch):
-    """scores={} + confidence=0.9 must not produce band-4 dimensions or skip the
-    re-check: the response is discarded, the 0.0 confidence default escalates
-    Tier 2's accuracy/range re-check, and the trace records why."""
-    result, captured = _grade_with_tier1(monkeypatch, TIER1_EMPTY_SCORES, passage_id=8)
-
-    # Tier 2's re-check supplied the real bands — NOT the fail-open 4.
-    assert result['scores']['accuracy'] == 2
-    assert result['scores']['range'] == 2
-
-    trace = result['grader_trace']
-    assert trace['fell_open'] is True
-    assert 'tier1 incomplete scores' in trace['reason']
-    assert 'accuracy' in trace['reason'] and 'range' in trace['reason']
-
-    # The re-check genuinely fired: Tier 2's prompt was asked for accuracy too.
-    tier2_call = next(c for c in captured if c['model'] == 'tier2-slug')
-    assert 'accuracy' in tier2_call['system_prompt'].lower()
-
-
-def test_grade_submission_tier1_missing_one_dimension_is_incomplete(monkeypatch):
-    """A response covering accuracy but omitting range is incomplete too — the
-    whole response is discarded rather than letting range default to MAX_BAND."""
-    result, _captured = _grade_with_tier1(monkeypatch, TIER1_MISSING_ONE_DIM, passage_id=9)
-
-    assert result['scores']['range'] == 2      # from the tier2 re-check, not 4
-    assert result['scores']['accuracy'] == 2   # tier1's 3 went with the discarded response
-
-    trace = result['grader_trace']
-    assert trace['fell_open'] is True
-    assert 'tier1 incomplete scores: range' in trace['reason']
-
-
-def test_grade_submission_incomplete_tier1_scores_still_traced_when_tier2_is_capped(monkeypatch):
-    """With no Tier 2 to re-check, the dimensions do fall open to MAX_BAND — but
-    never silently: fell_open and the reason make the inflated grade auditable,
-    which is what the old code lacked."""
-    result, _captured = _grade_with_tier1(
-        monkeypatch, TIER1_EMPTY_SCORES, passage_id=10, max_tier='tier1',
-    )
-
-    assert result['scores']['accuracy'] == 4   # honest fail-open...
-    trace = result['grader_trace']
-    assert trace['fell_open'] is True          # ...but declared, not silent
-    assert 'tier1 incomplete scores' in trace['reason']
-
-
-def test_prompts_band_scale_matches_tier0():
-    # prompts.MAX_BAND is a deliberate mirror of tier0.MAX_BAND (prompts stays a
-    # dependency-free string builder); this is the drift guard for that copy.
-    assert prompts.MAX_BAND == tier0.MAX_BAND
-    assert prompts.MIN_BAND == 1
-
-
-def test_asked_dimensions_are_all_rubric_dimensions():
-    # Validation requires a band for every asked dimension, and each of those must
-    # be a real rubric dimension — else a dimension outside the rubric could gate
-    # a response, or a rubric dimension could go unscored.
-    for tier in ('tier1', 'tier2'):
-        for dim in prompts.asked_dimensions(tier):
-            assert dim in tier0.RUBRIC_DIMENSIONS
-    # Together the two tiers cover the rubric exactly.
-    covered = set(prompts.asked_dimensions('tier1')) | set(prompts.asked_dimensions('tier2'))
-    assert covered == set(tier0.RUBRIC_DIMENSIONS)
-
-
-# ---------------------------------------------------------------------------
-# Budget-gate hook: max_tier caps the cascade
-# ---------------------------------------------------------------------------
-
-def test_grade_submission_max_tier_skips_tier2(monkeypatch):
-    def _boom_if_tier2(db, tier, lid, **k):
-        if tier == 'tier2':
-            raise AssertionError('tier2 must not be resolved when max_tier=tier1')
-        return _route(tier, f'{tier}-slug')
-
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', _boom_if_tier2)
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _make_call_model({'tier1-slug': TIER1_OK}))
-
-    result = grader_cascade.grade_submission(
-        db=None, passage_id=6, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, max_tier='tier1', framework_v2=False,
-    )
-
-    assert result['scores']['accuracy'] == 3  # real tier1 data
-    assert result['scores']['understandability'] == 4  # fail-open default (tier2 never ran)
-    assert result['grader_trace']['tier'] == 'tier1'
 
 
 # ---------------------------------------------------------------------------
@@ -605,24 +186,6 @@ def test_diff_regions_caps_at_20():
     assert len(regions) == grader_cascade.DIFF_REGION_CAP == 20
 
 
-def test_grade_submission_passes_candidate_regions_to_the_tier_calls(monkeypatch):
-    captured = []
-    monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-    monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-    monkeypatch.setattr(grader_cascade, 'resolve_tier', lambda db, tier, lid, **k: _route(tier, f'{tier}-slug'))
-    monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _make_call_model({
-        'tier1-slug': TIER1_OK, 'tier2-slug': TIER2_OK,
-    }, captured=captured))
-
-    grader_cascade.grade_submission(
-        db=None, passage_id=42, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False,
-    )
-
-    # The single replaced token surfaces as a candidate region in BOTH tier user prompts.
-    for c in captured:
-        assert 'CANDIDATE REGIONS' in c['prompt']
-        assert 'totallydifferent' in c['prompt']
 
 
 # ---------------------------------------------------------------------------
@@ -831,11 +394,7 @@ def test_diff_regions_repeated_token_maps_successive_occurrences():
 # ===========================================================================
 # TASK-628 — Evidence-First Grading v2 (Detector / Verifier cascade).
 #
-# Both sections pin the framework explicitly (v1 tests pass framework_v2=False —
-# they exercise the rollback path now that Config.DT_FRAMEWORK_V2 defaults ON
-# since TASK-632; v2 tests pass framework_v2=True), so neither depends on the
-# process-wide default. The v1 body remains the shipped
-# flow unchanged. The rubric fixture carries the TASK-627 v5 scoring keys the
+# The rubric fixture carries the TASK-627 v5 scoring keys the
 # derived-scoring module requires; the taxonomy fixture carries subtype_meta.
 # ===========================================================================
 
@@ -912,7 +471,7 @@ def _run_v2(monkeypatch, responses, *, gold=None, repro=None, captured=None):
     return grader_cascade.grade_submission(
         db=None, passage_id=99, gold_l2=gold or _ten_word_gold(),
         reproduction=repro or _ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=True,
+        l2_language_id=2, l1_language_id=1, age_tier=3,
     )
 
 
@@ -947,6 +506,33 @@ def test_v2_happy_path_detector_verifier_derived_scoring(monkeypatch):
     assert trace['tier'] == 'tier2'
 
 
+def test_v2_max_tier_tier1_skips_verifier(monkeypatch):
+    # Budget-gate hook (retargeted from the deleted v1 test): max_tier='tier1'
+    # runs the Detector only; grade is provisional, judged dims absent.
+    captured = []
+    _v2_setup(monkeypatch, {'tier1-slug': DETECTOR_OK}, captured=captured)
+    result = grader_cascade.grade_submission(
+        db=None, passage_id=99, gold_l2=_ten_word_gold(),
+        reproduction=_ten_word_repro_one_wrong(),
+        l2_language_id=2, l1_language_id=1, age_tier=3, max_tier='tier1',
+    )
+    assert [c['model'] for c in captured] == ['tier1-slug']
+    assert result['provisional'] is True
+    assert 'naturalness' not in result['scores']
+    assert result['grader_trace']['tier'] == 'tier1'
+
+
+def test_v2_detector_prompt_carries_candidate_regions(monkeypatch):
+    # Retargeted from the deleted v1 tier-calls test: tier-0 candidate regions
+    # surface in the Detector user prompt.
+    captured = []
+    _run_v2(monkeypatch, {'tier1-slug': DETECTOR_OK, 'tier2-slug': VERIFIER_OK},
+            captured=captured)
+    detector = [c for c in captured if c['model'] == 'tier1-slug']
+    assert detector and 'CANDIDATE REGIONS' in detector[0]['prompt']
+    assert 'totallydifferent' in detector[0]['prompt']
+
+
 # ---------------------------------------------------------------------------
 # TASK-842: taxonomy_version stamping
 # ---------------------------------------------------------------------------
@@ -957,7 +543,7 @@ def test_v2_stamps_taxonomy_version_on_every_final_error(monkeypatch):
     result = grader_cascade.grade_submission(
         db=None, passage_id=99, gold_l2=_ten_word_gold(),
         reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=True,
+        l2_language_id=2, l1_language_id=1, age_tier=3,
     )
 
     assert result['errors']
@@ -991,7 +577,7 @@ def _run_v6(monkeypatch, responses, *, resolver=None, explainer_seen=None):
     return grader_cascade.grade_submission(
         db=None, passage_id=99, gold_l2=_ten_word_gold(),
         reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=True,
+        l2_language_id=2, l1_language_id=1, age_tier=3,
     )
 
 
@@ -1173,7 +759,7 @@ def test_v6_grade_renders_variant_template_before_explainer(monkeypatch):
 
     result = grader_cascade.grade_submission(
         db=None, passage_id=99, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=True,
+        l2_language_id=2, l1_language_id=1, age_tier=3,
     )
     assert seen[0]['explanation'] == '近义：totallydifferent ≠ word9。'
     assert result['errors'][0]['explanation'] == '近义：totallydifferent ≠ word9。'
@@ -1189,7 +775,7 @@ def test_v5_grade_ignores_variant_templates(monkeypatch):
     monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: cfg)
     result = grader_cascade.grade_submission(
         db=None, passage_id=99, gold_l2=_ten_word_gold(), reproduction=_ten_word_repro_one_wrong(),
-        l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=True,
+        l2_language_id=2, l1_language_id=1, age_tier=3,
     )
     assert result['errors'][0]['explanation'].startswith('用词：totallydifferent → word9。')
 
