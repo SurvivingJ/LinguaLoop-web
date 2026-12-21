@@ -1,7 +1,9 @@
 """The four locale files carry the same keys, and each key the same {placeholders}.
 
-`i18n-manager.js` falls back to English for a key missing from the current locale, and it leaves a
-`{param}` the translation dropped (or misspelled) as literal text in the UI. Both have been easy to
+`i18n-manager.js` no longer downloads en.json as a fallback for a non-English UI (it loads English
+only for an English UI, a failed locale fetch, or a switch to English), so a key missing from the
+current locale would render as the key itself; it also leaves a `{param}` the translation dropped
+(or misspelled) as literal text in the UI. Both have been easy to
 ship when a feature adds keys to en.json first; Knowledge Report (TASK-1040) adds ~100 at once.
 Plural strings ("1 word|{count} words") are compared as one string: every form must use the same
 placeholders as English overall.

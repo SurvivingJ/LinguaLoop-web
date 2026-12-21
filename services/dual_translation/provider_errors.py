@@ -16,6 +16,16 @@ changing the grader functions' return contracts:
     if calls.refused_without_answer():
         ...  # GRADING_UNAVAILABLE, nothing saved
 
+It also decides when a refusal makes the rest of the grading chain pointless
+(the circuit breaker, ``dooms_chain`` / ``circuit_open``): every grader call
+goes through the same OpenRouter key (``llm_service.get_client(provider=
+'openrouter')`` at every call site), so a key/account-level refusal dooms
+every later call in the chain, while a per-model limit may not doom a
+fallback on another model. The cascade checks ``circuit_open`` between
+stages and stops instead of paying for calls that will be refused the same
+way; the outcome is the one the full chain would have produced (no grade,
+nothing saved, the route's GRADING_UNAVAILABLE).
+
 The grader call sites (``grader_cascade._call_tier`` / ``_invoke_model`` and
 ``single_call_grader._attempt``) call ``note_answer`` when the provider returned
 a response (even an unusable one) and ``note_failure`` when the call raised.
@@ -53,6 +63,19 @@ _QUOTA_MARKERS = (
 )
 # A 403 that is a content-moderation verdict is not a key/limit problem.
 _MODERATION_MARKERS = ("moderation", "flagged")
+
+# Circuit-breaker markers (see dooms_chain). A refusal whose message names
+# the *key* is key-level: the same key signs every grader call, so no later
+# call in the chain can succeed. Other 403s (a model's access rules, an
+# upstream provider's guardrail) and other quota 429s (an upstream
+# provider's per-model quota) may be specific to the model just called, so
+# they never short-circuit.
+_KEY_LIMIT_MARKERS = (
+    "key limit", "limit exceeded for key", "key disabled", "key is disabled",
+)
+# The free-model daily quota dooms only free models; a paid fallback is
+# exactly the way out of it (the refusal message itself says so).
+_FREE_QUOTA_MARKERS = ("free-models-per-day", "free models per day", "free-model", "free models")
 
 _MESSAGE_CAP = 300
 
@@ -93,6 +116,58 @@ class CallRecorder:
     def summary(self) -> list[dict]:
         return [r.as_log_dict() for r in self.refusals]
 
+    def circuit_open(self, remaining_slugs=()) -> bool:
+        """True when the chain should stop: a refusal that dooms every
+        remaining call (``dooms_chain``) and no call has answered yet. Once
+        any model has answered — even with malformed JSON — the existing
+        fall-through/provisional semantics stand and this stays False."""
+        return self.answered == 0 and any(
+            dooms_chain(r, remaining_slugs) for r in self.refusals)
+
+
+def _is_free_slug(slug) -> bool:
+    return isinstance(slug, str) and slug.endswith(":free")
+
+
+def dooms_chain(refusal: Refusal, remaining_slugs=()) -> bool:
+    """True when ``refusal`` guarantees every remaining grader call fails
+    the same way, so the chain may stop instead of paying for them.
+
+    ``remaining_slugs`` names the models not yet called (``None``/empty for
+    a slug the caller could not resolve). The rule is deliberately narrow —
+    an ambiguous refusal never short-circuits:
+
+    * auth (401): the key is missing/invalid/revoked. Every grader call
+      signs with the same OpenRouter key, free models included. Dooms all.
+    * forbidden (403): only when the message names the key (key limit
+      reached, key disabled). Any other 403 may be specific to the model
+      just called. Dooms all only in the key case.
+    * credits (402): the account has no credits, so every *paid* model is
+      refused — but a ``:free`` model needs no credits. Dooms only when
+      every remaining slug is known and none is free; an unresolved slug
+      might be free, so it blocks the short-circuit.
+    * quota (429): only a key-limit message (dooms all, as above) or the
+      free-models-per-day quota when every remaining slug is known to be
+      free. A generic quota/daily/credit 429 may be an upstream provider's
+      per-model limit that another model would not hit. Never otherwise.
+    """
+    remaining = list(remaining_slugs or ())
+    message = (refusal.message or "").lower()
+    if refusal.kind == KIND_AUTH:
+        return True
+    if refusal.kind == KIND_FORBIDDEN:
+        return any(m in message for m in _KEY_LIMIT_MARKERS)
+    if refusal.kind == KIND_CREDITS:
+        return bool(remaining) and all(
+            isinstance(s, str) and s and not _is_free_slug(s) for s in remaining)
+    if refusal.kind == KIND_QUOTA:
+        if any(m in message for m in _KEY_LIMIT_MARKERS):
+            return True
+        if any(m in message for m in _FREE_QUOTA_MARKERS):
+            return bool(remaining) and all(_is_free_slug(s) for s in remaining)
+        return False
+    return False
+
 
 _recorder: contextvars.ContextVar[Optional[CallRecorder]] = contextvars.ContextVar(
     "dt_grading_call_recorder", default=None,
@@ -108,6 +183,36 @@ def capture() -> Iterator[CallRecorder]:
         yield recorder
     finally:
         _recorder.reset(token)
+
+
+@contextlib.contextmanager
+def capture_if_absent() -> Iterator[CallRecorder]:
+    """``capture()`` when no recorder is active, else the active one.
+
+    The submit route captures so it can answer GRADING_UNAVAILABLE; other
+    callers of ``grade_submission`` (eval harness, scripts) do not. The
+    circuit breaker reads the recorder between grading stages, so the
+    cascade ensures one exists for its own duration without ever shadowing
+    a caller's recorder (a nested ``capture()`` would hide refusals from
+    the route)."""
+    existing = _recorder.get()
+    if existing is not None:
+        yield existing
+    else:
+        with capture() as recorder:
+            yield recorder
+
+
+def refused_without_answer() -> bool:
+    """The active recorder's ``refused_without_answer``, False outside one."""
+    rec = _recorder.get()
+    return bool(rec is not None and rec.refused_without_answer())
+
+
+def circuit_open(remaining_slugs=()) -> bool:
+    """The active recorder's ``circuit_open``, False outside a capture."""
+    rec = _recorder.get()
+    return bool(rec is not None and rec.circuit_open(remaining_slugs))
 
 
 def note_answer(slug: str = "", role: str = "") -> None:

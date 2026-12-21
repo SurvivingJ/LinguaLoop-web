@@ -273,3 +273,16 @@ def test_l5_gate_grades_a_legacy_untagged_asset_on_the_spot():
         'sentences': [{'text': 'We personalize advertising.', 'target_word': 'personalize'}],
     }
     assert _pipeline()._collocation_is_fixed(core, LANG_EN) is False
+
+
+def test_corpus_lookup_skips_filter_grammar_in_words():
+    """LLM-generated words are interpolated into an or=(...) PostgREST filter;
+    filter-grammar characters must skip the lookup, not widen it."""
+    class _ExplodingDB:
+        def table(self, *_a, **_k):
+            raise AssertionError('DB must not be queried with unsafe words')
+
+    grounder = CollocationGrounder(db=_ExplodingDB())
+    assert grounder._check_corpus('word,head_word.eq.x', 'collocate', LANG_EN) is None
+    assert grounder._check_corpus('word', 'a)b', LANG_EN) is None
+    assert grounder._check_corpus('wo"rd', 'collocate', LANG_EN) is None

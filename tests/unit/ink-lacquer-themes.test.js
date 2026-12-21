@@ -30,11 +30,11 @@ const region = CSS.slice(
 
 function selectorFor(theme, mode) {
   if (theme === 'default') {
-    return mode === 'light' ? ':root' : ":root[data-mode='dark']:not([data-theme])";
+    return mode === 'light' ? ':root' : ":root[data-scheme='dark']:not([data-theme])";
   }
   return mode === 'light'
     ? `:root[data-theme='${theme}']`
-    : `:root[data-theme='${theme}'][data-mode='dark']`;
+    : `:root[data-theme='${theme}'][data-scheme='dark']`;
 }
 
 function block(theme, mode) {
@@ -113,8 +113,8 @@ describe('Ink and Lacquer token blocks', () => {
     for (const theme of THEMES) {
       const sel =
         theme === 'default'
-          ? ":root[data-mode='dark']:not([data-theme]) .ld-paper {"
-          : `:root[data-theme='${theme}'][data-mode='dark'] .ld-paper {`;
+          ? ":root[data-scheme='dark']:not([data-theme]) .ld-paper {"
+          : `:root[data-theme='${theme}'][data-scheme='dark'] .ld-paper {`;
       const at = region.indexOf(sel);
       expect(at, theme).toBeGreaterThan(-1);
       const body = region.slice(at, region.indexOf('}', at));
@@ -140,17 +140,16 @@ describe('Ink and Lacquer token blocks', () => {
     }
   });
 
-  it('the system-dark blocks repeat the forced-dark values', () => {
+  it('dark blocks are emitted once, keyed off the resolved scheme', () => {
+    // data-scheme is set before first paint (base-head.js) and kept in sync
+    // by theme-manager.js, so there is no second, system-media copy of each
+    // dark block to drift from the forced-mode one.
+    expect(region).not.toContain('@media (prefers-color-scheme: dark)');
+    expect(region).not.toContain("[data-mode='dark']");
+    expect(region).not.toContain("[data-mode='light']");
     for (const theme of THEMES) {
-      const forced = region.slice(region.indexOf(selectorFor(theme, 'dark') + ' {'));
-      const sys =
-        theme === 'default'
-          ? ":root:not([data-theme], [data-mode='light']) {"
-          : `:root[data-theme='${theme}']:not([data-mode='light']) {`;
-      const at = region.indexOf(sys);
-      expect(at, theme).toBeGreaterThan(-1);
-      const body = (s) => s.slice(s.indexOf('{') + 1, s.indexOf('}')).replace(/\s+/g, ' ');
-      expect(body(region.slice(at))).toBe(body(forced));
+      const sel = selectorFor(theme, 'dark') + ' {';
+      expect(region.split(sel).length - 1, theme).toBe(1);
     }
   });
 
@@ -190,7 +189,13 @@ function boot(metadata) {
 describe('theme and study language on <html>', () => {
   beforeEach(() => {
     localStorage.clear();
-    for (const a of ['data-theme', 'data-mode', 'data-bs-theme', 'data-study-lang']) {
+    for (const a of [
+      'data-theme',
+      'data-mode',
+      'data-scheme',
+      'data-bs-theme',
+      'data-study-lang',
+    ]) {
       document.documentElement.removeAttribute(a);
     }
     boot({
@@ -208,6 +213,7 @@ describe('theme and study language on <html>', () => {
     const html = document.documentElement;
     expect(html.getAttribute('data-theme')).toBe('sakura');
     expect(html.getAttribute('data-mode')).toBe('dark');
+    expect(html.getAttribute('data-scheme')).toBe('dark');
     expect(html.getAttribute('data-bs-theme')).toBe('dark');
   });
 
@@ -235,10 +241,12 @@ describe('theme and study language on <html>', () => {
     expect(T.current()).toBe('forest');
     expect(document.documentElement.getAttribute('data-theme')).toBe('forest');
     expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
+    expect(document.documentElement.getAttribute('data-scheme')).toBe('dark');
     expect(T.scheme()).toBe('dark');
     T.toggleScheme();
     expect(T.current()).toBe('forest');
     expect(T.scheme()).toBe('light');
+    expect(document.documentElement.getAttribute('data-scheme')).toBe('light');
     expect(localStorage.getItem('linguadojo-theme-mode')).toBe('light');
   });
 

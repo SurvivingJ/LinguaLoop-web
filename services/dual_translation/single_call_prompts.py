@@ -249,10 +249,13 @@ def build_user_prompt(pairs, l1_code: str = "", l2_code: str = "", guard: bool =
     l2 = LANG_NAME.get(l2_code, "target-language")
     out = [f"Learner's L1: {l1}."]
     for n, pair in enumerate(pairs, 1):
-        ref, lrn = pair.ref.text.strip(), pair.repro.text.strip()
-        if guard:
-            # A line break inside the learner text could forge an "S<n> REF:" line.
-            lrn = " ".join(lrn.split())
+        # Flatten whitespace unconditionally: a line break inside either text
+        # could forge an "S<n> REF:"/"S<n> LRN:" line and present fake pairs to
+        # the grader. Sentence pairs are single sentences, so honest text is
+        # unaffected. (The data-boundary guard paragraph stays guard-only:
+        # enabling it for the validated models needs a prompt re-validation.)
+        ref = " ".join(pair.ref.text.split())
+        lrn = " ".join(pair.repro.text.split())
         if ref == lrn:
             out.append(f"S{n} SAME: {ref}")
         else:

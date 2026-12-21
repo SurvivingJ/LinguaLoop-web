@@ -268,3 +268,21 @@ class TestHelpers:
     ])
     def test_contract_problems(self, contract, problem):
         assert any(problem in p for p in osan.contract_problems(contract))
+
+
+class TestModelOutputSizeBackstop:
+    def test_unclosed_think_tags_are_fast(self):
+        import time
+        nasty = '<think>' * 10000 + '{"errors": []}'  # 70 KB, was ~2 s quadratic
+        start = time.monotonic()
+        assert osan.extract_json_object(nasty) == {'errors': []}
+        assert time.monotonic() - start < 2.0
+
+    def test_think_block_still_stripped(self):
+        assert osan.extract_json_object('<think>plan {"x": 1}</think>{"errors": []}') == {'errors': []}
+        assert osan.clean_model_text('<thinking>secret</thinking>hello', 100) == 'hello'
+        assert osan.clean_model_text('<script>alert(1)</script>hi', 100) == 'hi'
+
+    def test_oversized_model_text_is_truncated_before_cleaning(self):
+        out = osan.clean_model_text('word ' * 20000, 600)
+        assert out is not None and len(out) <= 600

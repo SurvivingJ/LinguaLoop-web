@@ -68,8 +68,31 @@
     });
   }
 
+  // English is the fallback bundle, loaded only when it is actually needed:
+  // an English UI, a locale file that failed to load, or a switch to English.
+  // Every locale carries exactly the English keys (tests/
+  // test_i18n_locale_parity.py), so a non-English UI never needs en.json
+  // up front — it used to download both files on every first visit.
+  let englishPromise = null;
+  function loadEnglish() {
+    if (!englishPromise) {
+      englishPromise = loadTranslationFile('en').then(
+        function (data) {
+          fallbackTranslations = data;
+          return data;
+        },
+        function (err) {
+          englishPromise = null; // let a later call retry
+          throw err;
+        }
+      );
+    }
+    return englishPromise;
+  }
+
   /**
-   * Initialize: load English fallback + current language.
+   * Initialize: load the current language (English only if that is the UI
+   * language, or as the fallback when its file fails to load).
    * Returns a Promise that resolves when translations are ready.
    */
   function init() {
@@ -77,20 +100,16 @@
 
     currentLang = detectLanguage();
 
-    // English (the fallback) and the UI language load in parallel, not one
-    // after the other.
-    const enP = loadTranslationFile('en');
-    const curP = currentLang !== 'en' ? loadTranslationFile(currentLang) : enP;
-    loadPromise = Promise.all([
-      enP,
-      curP.catch(function (err) {
-        return err;
-      }),
-    ])
-      .then(function (res) {
-        fallbackTranslations = res[0];
-        if (res[1] instanceof Error) throw res[1];
-        translations = res[1];
+    const bundle =
+      currentLang === 'en'
+        ? loadEnglish()
+        : loadTranslationFile(currentLang).catch(function (err) {
+            console.error('[i18n] Init error:', err);
+            return loadEnglish();
+          });
+    loadPromise = bundle
+      .then(function (data) {
+        translations = data;
         return domReady();
       })
       .then(function () {
@@ -177,35 +196,28 @@
     if (!isLoaded) return;
     const scope = root || document;
 
-    // data-i18n → textContent
-    const els = scope.querySelectorAll('[data-i18n]');
+    // One scan for every translatable attribute (this used to be four
+    // full-document querySelectorAll passes). Per element the order is the
+    // same as before: text, then HTML, then placeholder, then aria-label.
+    const els = scope.querySelectorAll(
+      '[data-i18n],[data-i18n-html],[data-i18n-placeholder],[data-i18n-aria]'
+    );
     for (let i = 0; i < els.length; i++) {
       const el = els[i];
-      const key = el.getAttribute('data-i18n');
       const paramsAttr = el.getAttribute('data-i18n-params');
       const params = paramsAttr ? JSON.parse(paramsAttr) : undefined;
-      el.textContent = t(key, params);
-    }
-
-    // data-i18n-html → innerHTML (for strings with markup)
-    const htmlEls = scope.querySelectorAll('[data-i18n-html]');
-    for (let j = 0; j < htmlEls.length; j++) {
-      const hel = htmlEls[j];
-      const hkey = hel.getAttribute('data-i18n-html');
-      const hparams = hel.getAttribute('data-i18n-params');
-      hel.innerHTML = t(hkey, hparams ? JSON.parse(hparams) : undefined);
-    }
-
-    // data-i18n-placeholder → placeholder attribute
-    const phEls = scope.querySelectorAll('[data-i18n-placeholder]');
-    for (let k = 0; k < phEls.length; k++) {
-      phEls[k].placeholder = t(phEls[k].getAttribute('data-i18n-placeholder'));
-    }
-
-    // data-i18n-aria → aria-label attribute
-    const ariaEls = scope.querySelectorAll('[data-i18n-aria]');
-    for (let l = 0; l < ariaEls.length; l++) {
-      ariaEls[l].setAttribute('aria-label', t(ariaEls[l].getAttribute('data-i18n-aria')));
+      if (el.hasAttribute('data-i18n')) {
+        el.textContent = t(el.getAttribute('data-i18n'), params);
+      }
+      if (el.hasAttribute('data-i18n-html')) {
+        el.innerHTML = t(el.getAttribute('data-i18n-html'), params);
+      }
+      if (el.hasAttribute('data-i18n-placeholder')) {
+        el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+      }
+      if (el.hasAttribute('data-i18n-aria')) {
+        el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+      }
     }
 
     // Update document lang attribute
@@ -229,8 +241,10 @@
 
     let promise;
     if (lang === 'en') {
-      translations = fallbackTranslations;
-      promise = Promise.resolve();
+      // English may not be loaded yet (a non-English UI never fetched it).
+      promise = loadEnglish().then(function (data) {
+        translations = data;
+      });
     } else {
       promise = loadTranslationFile(lang).then(function (data) {
         translations = data;

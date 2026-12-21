@@ -17,7 +17,15 @@
    See plan we-now-have-the-swirling-haven.md. #}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/dt-repair.css') }}">
+{# Classic scripts the session loads only when a queue item needs them
+   (js/session/classic_assets.js): prestudy graders, exercise renderers and
+   the repair sheet + its CSS. Versioned URLs, fetched on first use. #}
+<script type="application/json" id="session-asset-urls">{{ {
+    'prestudy': url_for('static', filename='js/prestudy/prestudy.js'),
+    'exerciseRenderers': url_for('static', filename='js/exercise-renderers.js'),
+    'dtRepairSheet': url_for('static', filename='js/dt-repair-sheet.js'),
+    'dtRepairCss': url_for('static', filename='css/dt-repair.css'),
+}|tojson }}</script>
 {# Session modules: an import map gives every relative import its ?v= URL (one
    year cache, no revalidation) and the entry module's static imports are
    fetched in parallel. Both must come before any module is requested. #}
@@ -303,12 +311,10 @@
 
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/pages/session-early-request-retry.js') }}"></script>
-<!-- Shared exercise renderers (global window.ExRenderers) used by the practice player -->
 <script defer src="{{ url_for('static', filename='js/active-timer.js') }}"></script>
 <script defer src="{{ url_for('static', filename='js/prestudy/prestudy-links.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/prestudy/prestudy.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/exercise-renderers.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/dt-repair-sheet.js') }}"></script>
+{# prestudy.js / exercise-renderers.js / dt-repair-sheet.js load on demand
+   via js/session/classic_assets.js (URLs in #session-asset-urls above). #}
 <script type="module" src="{{ url_for('static', filename='js/session/controller.js') }}"></script>
 <script type="module" src="{{ url_for('static', filename='js/seals/seal-calendar.js') }}"></script>
 {% endblock %}

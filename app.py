@@ -104,11 +104,29 @@ def create_app(config_class=Config):
     return app
 
 
+def _cors_origins():
+    """Configured CORS origins with '*' removed.
+
+    Credentials are supported, so reflecting an arbitrary Origin would let any
+    site make credentialed cross-origin calls. A '*' in CORS_ORIGINS is
+    therefore ignored (with a warning) rather than honoured; explicit origins
+    — the localhost defaults included — pass through unchanged.
+    """
+    origins = list(Config.CORS_ORIGINS or [])
+    if "*" in origins:
+        logging.getLogger(__name__).warning(
+            "CORS_ORIGINS contains '*', which is ignored because credentials "
+            "are supported; list explicit origins instead")
+        origins = [o for o in origins if o != "*"]
+    return origins
+
+
 def _setup_cors(app):
     """Configure CORS with proper settings"""
+    origins = _cors_origins()
     CORS(app, resources={
         r"/api/*": {
-            "origins": Config.CORS_ORIGINS,
+            "origins": origins,
             "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
             "allow_headers": ["Content-Type", "Authorization", "Accept"],
             "supports_credentials": True,
@@ -123,10 +141,10 @@ def _setup_cors(app):
             origin = request.headers.get('Origin', '')
             response = make_response()
             
-            if origin in Config.CORS_ORIGINS or "*" in Config.CORS_ORIGINS:
+            if origin and origin in origins:
                 response.headers['Access-Control-Allow-Origin'] = origin
-            elif Config.CORS_ORIGINS:
-                response.headers['Access-Control-Allow-Origin'] = Config.CORS_ORIGINS[0]
+            elif origins:
+                response.headers['Access-Control-Allow-Origin'] = origins[0]
             
             response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
             response.headers['Access-Control-Allow-Headers'] = 'Authorization, Content-Type, Accept'

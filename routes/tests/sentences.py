@@ -5,9 +5,13 @@ import logging
 
 from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
+from services.concurrency import run_parallel
 from services.day_boundary import local_day_start_utc, plan_timezone
 from services.dual_translation.sentence_refs import LANG_ID as SENTENCE_L1_IDS
 from services.test_service import find_active_test
+from services.vocabulary.gloss_lookup import (
+    get_cached_native_language_id, remember_user_definition_language_id,
+)
 from utils.responses import (
     api_errors, api_success, api_error, bad_request, not_found,
 )
@@ -35,13 +39,21 @@ def _find_test_for_sentences(db, identifier):
 
 def _resolve_sentence_l1(db, user_id, l1_code):
     """``?l1=<code>`` -> dim_languages id; absent -> users.native_language_id,
-    else English. Unknown codes return None (400 at the route)."""
+    else English. Unknown codes return None (400 at the route).
+
+    The native lookup goes through ``get_cached_native_language_id``: the
+    same question (users.native_language_id), but shared with every other
+    native-language reader and cached per process / per GET request. The
+    English fallback stays this module's own (not the definition-language
+    Config default), and read errors fall back to it as before. Safe on a
+    pool thread: the request memo is context-guarded (a pool thread just
+    reads through), and the route seeds the memo back on the request thread."""
     if l1_code:
         return SENTENCE_L1_IDS.get(str(l1_code).lower())
     try:
-        resp = db.table('users').select('native_language_id').eq('id', user_id).limit(1).execute()
-        if resp.data and resp.data[0].get('native_language_id'):
-            return int(resp.data[0]['native_language_id'])
+        native = get_cached_native_language_id(db, user_id)
+        if native:
+            return int(native)
     except Exception as e:  # best-effort; the default is always usable
         logger.warning("native_language_id lookup failed for %s: %s", user_id, e)
     return _DEFAULT_L1_LANGUAGE_ID
@@ -124,26 +136,51 @@ def get_test_sentences(identifier):
     test has no rows yet (the client falls back to its own split).
     """
     db = get_db()
+    user_id = g.current_user_id
+    l1_code = request.args.get('l1')
+    mode = (request.args.get('mode') or '').lower()
 
     test = _find_test_for_sentences(db, identifier)
     if not test:
         return not_found("Test not found")
+    test_id, language_id = test['id'], test.get('language_id')
 
-    l1_language_id = _resolve_sentence_l1(db, g.current_user_id, request.args.get('l1'))
-    if l1_language_id is None:
+    # An explicit ?l1 code resolves from a dict (no round trip), so an
+    # unknown code still 400s before any other read. Without one, the native
+    # lookup is a read like the others and joins the parallel batch.
+    l1_language_id = _resolve_sentence_l1(db, user_id, l1_code) if l1_code else None
+    if l1_code and l1_language_id is None:
         return bad_request("Unknown l1 language code")
 
-    rows = _load_sentence_rows(db, test['id'])
+    # Independent reads, one batch: L1 (when not given), the sentence rows,
+    # and — produce mode only — today's-attempt check (its plan-timezone read
+    # is process-cached and fail-soft, so it is pool-safe). References need
+    # the rows and the L1, so they stay after. Captured ids only inside the
+    # callables: they run outside the request context.
+    reads = {}
+    if not l1_code:
+        reads['l1'] = lambda: _resolve_sentence_l1(db, user_id, None)
+    reads['rows'] = lambda: _load_sentence_rows(db, test_id)
+    if mode == 'produce':
+        reads['attempted'] = lambda: _has_attempt_today(db, user_id, test_id, language_id)
+    fetched = dict(zip(reads, run_parallel(*reads.values())))
+    if not l1_code:
+        l1_language_id = fetched['l1']
+        # The pool thread could not reach the request memo; seed it here so
+        # later reads in this GET reuse the value. Only a stored native
+        # language is seeded — the English fallback is not a stored value,
+        # and seeding it would mask the definition-language default.
+        if l1_language_id != _DEFAULT_L1_LANGUAGE_ID:
+            remember_user_definition_language_id(user_id, l1_language_id)
+    rows = fetched['rows']
+
     stored_hash = test.get('transcript_hash')
     if rows and stored_hash and any(r.get('transcript_hash') != stored_hash for r in rows):
         return api_error(
             "Sentence rows are stale for this transcript", 409, error_code="SENTENCES_STALE",
         )
 
-    mode = (request.args.get('mode') or '').lower()
-    withhold = mode == 'produce' and not _has_attempt_today(
-        db, g.current_user_id, test['id'], test.get('language_id'),
-    )
+    withhold = mode == 'produce' and not fetched['attempted']
 
     references = _load_active_references(db, [r['id'] for r in rows], l1_language_id)
     return api_success(data={
