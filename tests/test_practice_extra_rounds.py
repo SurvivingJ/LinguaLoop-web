@@ -284,7 +284,6 @@ def test_freshly_admitted_words_are_not_re_promoted():
 
 
 def test_promotion_updates_only_never_started_new_rows(monkeypatch):
-    from services import intro_drill as idr
     monkeypatch.setattr(new_word_admission, 'plan_today_iso', lambda *a: '2026-11-13')
     s = PracticeSessionService.__new__(PracticeSessionService)
     s.db = MagicMock()
