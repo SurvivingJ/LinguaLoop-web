@@ -238,12 +238,13 @@ PREVIEW_URL = f'/api/admin/vocab/word/5/preview?language_id={LANG_EN}'
 
 class TestAdminPreview:
 
-    def _wire(self, monkeypatch):
+    def _wire(self, monkeypatch, sense_rows=None):
         db = FakeDB({
-            'dim_word_senses': [{'id': 5, 'definition': 'a cat', 'pronunciation': None, 'ipa_pronunciation': None,
-                                 'morphological_forms': None,
-                                 'dim_vocabulary': {'lemma': 'cat', 'semantic_class': '', 'part_of_speech': 'noun',
-                                                    'level_tag': 'T2'}}],
+            'dim_word_senses': sense_rows if sense_rows is not None else [
+                {'id': 5, 'definition': 'a cat', 'pronunciation': None, 'ipa_pronunciation': None,
+                 'morphological_forms': None,
+                 'dim_vocabulary': {'lemma': 'cat', 'semantic_class': '', 'part_of_speech': 'noun',
+                                    'level_tag': 'T2'}}],
             'word_assets': [],
             'exercises': PREVIEW_ROWS,
         })
@@ -297,6 +298,40 @@ class TestAdminPreview:
         monkeypatch.setattr(store, 'hydrate', FakeHydrate({'pv-1': PREVIEW_CONTENT['pv-1']}))
         exercises = client.get(PREVIEW_URL, headers=auth_headers).get_json()['exercises']
         assert [e['id'] for e in exercises] == ['pv-1']
+
+    def test_sense_assets_exercises_read_in_one_parallel_batch(
+            self, client, auth_headers, monkeypatch):
+        from services.concurrency import run_parallel as real_run_parallel
+        self._wire(monkeypatch)
+        monkeypatch.setattr(store, 'hydrate', FakeHydrate(PREVIEW_CONTENT))
+        batches = []
+
+        def counting(*calls):
+            batches.append(len(calls))
+            return real_run_parallel(*calls)
+
+        monkeypatch.setattr(vocab_admin_routes, 'run_parallel', counting)
+        resp = client.get(PREVIEW_URL, headers=auth_headers)
+        assert resp.status_code == 200
+        assert batches == [3]
+        body = resp.get_json()
+        assert body['word']['lemma'] == 'cat'
+        assert body['word']['definition'] == 'a cat'
+        assert body['assets'] == {}
+        assert [e['id'] for e in body['exercises']] == ['pv-1', 'pv-2']
+
+    def test_missing_sense_serves_defaults_with_assets_and_exercises(
+            self, client, auth_headers, monkeypatch):
+        self._wire(monkeypatch, sense_rows=[])
+        monkeypatch.setattr(store, 'hydrate', FakeHydrate(PREVIEW_CONTENT))
+        resp = client.get(PREVIEW_URL, headers=auth_headers)
+        assert resp.status_code == 200
+        body = resp.get_json()
+        assert body['word']['sense_id'] == 5
+        assert body['word']['lemma'] == '' and body['word']['definition'] == ''
+        assert body['word']['complexity_tier'] == 'T3'
+        assert body['assets'] == {}
+        assert [e['id'] for e in body['exercises']] == ['pv-1', 'pv-2']
 
 
 # ---------------------------------------------------------------------------

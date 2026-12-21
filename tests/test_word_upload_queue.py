@@ -97,10 +97,28 @@ def test_same_word_from_two_learners_is_two_rows():
     (None, JA, EN),    # unset -> English
     (None, EN, None),  # unset, studying English -> no gloss
     (EN, EN, None),    # native == word language -> no gloss
+    (1, 1, None),      # zh reader, zh word -> no gloss
 ])
 def test_gloss_language_follows_the_learners_native_language(native, language_id, expected):
     db = FakeDB(users=[{'id': USER, 'native_language_id': native}])
     assert q.gloss_language_for(db, USER, language_id) == expected
+
+
+def test_gloss_language_read_failure_falls_back_to_english():
+    db = FakeDB(users=[{'id': USER, 'native_language_id': 1}])
+    db.fail_tables = {'users'}
+    assert q.gloss_language_for(db, USER, JA) == EN
+    assert q.gloss_language_for(db, USER, EN) is None
+
+
+def test_gloss_language_second_call_uses_the_native_language_cache():
+    db = FakeDB(users=[{'id': USER, 'native_language_id': 1}])
+    reads = []
+    real_table = db.table
+    db.table = lambda name: reads.append(name) or real_table(name)
+    assert q.gloss_language_for(db, USER, JA) == 1
+    assert q.gloss_language_for(db, USER, JA) == 1
+    assert reads == ['users']   # one users read for both calls
 
 
 def test_recent_queue_batches_are_counted_per_batch():

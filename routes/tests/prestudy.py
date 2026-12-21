@@ -21,17 +21,33 @@ logger = logging.getLogger("routes.tests")
 # Test prestudy (wiki/features/test-prestudy.md)
 # ============================================================================
 
+# Full row for GET prestudy only: build_prestudy_payload serves the passage,
+# token map and furigana/pinyin payloads, and its produce_available check
+# reads vocab_token_map + transcript_hash. Every other handler takes a light
+# set below -- the transcript/token-map/payload columns are the bulk of the
+# row and none of them reads slug/title/audio/difficulty either (the slug
+# lookup filters on slug without selecting it).
 _PRESTUDY_TEST_COLUMNS = (
     'id, slug, title, language_id, transcript, audio_url, difficulty, target_age_tier, '
     'vocab_sense_ids, vocab_token_map, furigana_payload, pinyin_payload, transcript_hash'
 )
+# exercises / known / evidence / admit-overflow: the test's linked senses
+# (on_demand_exercises, test_sense_ids -- which also keys its questions read
+# on id) and its language.
+_PRESTUDY_SENSE_COLUMNS = 'id, language_id, vocab_sense_ids'
+# session: start_session (and the plan-date lookup) read id + language_id.
+_PRESTUDY_SESSION_COLUMNS = 'id, language_id'
+# produce: test_sense_ids plus choose_produce_window's token map + hash.
+_PRESTUDY_PRODUCE_COLUMNS = 'id, language_id, vocab_sense_ids, vocab_token_map, transcript_hash'
+# produce-available: choose_produce_window only, no sense list.
+_PRESTUDY_PRODUCE_AVAILABLE_COLUMNS = 'id, language_id, vocab_token_map, transcript_hash'
 _PRESTUDY_MAX_ANSWERS = 400
 _PRESTUDY_MAX_EXERCISE_ANSWERS = 40
 
 
-def _find_test_for_prestudy(db, identifier):
-    """Active test by slug, then by uuid, with the columns prestudy needs."""
-    return find_active_test(db, identifier, _PRESTUDY_TEST_COLUMNS)
+def _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_TEST_COLUMNS):
+    """Active test by slug, then by uuid, with the columns the handler needs."""
+    return find_active_test(db, identifier, columns)
 
 
 @tests_bp.route('/<identifier>/prestudy', methods=['GET'])
@@ -52,13 +68,19 @@ def get_test_prestudy(identifier):
     if not test:
         return not_found("Test not found")
     from services import prestudy
-    from services.vocabulary.gloss_lookup import get_user_definition_language_id
-    gloss_lang = get_user_definition_language_id(db, g.current_user_id)
-    payload = prestudy.build_prestudy_payload(db, test, g.current_user_id, gloss_lang)
+    followup = None
     if request.args.get('mode') == 'followup':
+        # The attempt gate first: a learner who has not taken the test gets
+        # the 400 without the gloss lookup or the whole payload build.
         attempt_id, senses = prestudy.wrong_question_senses(db, g.current_user_id, test['id'])
         if not attempt_id:
             return bad_request("Take the test before its follow-up")
+        followup = (attempt_id, senses)
+    from services.vocabulary.gloss_lookup import get_user_definition_language_id
+    gloss_lang = get_user_definition_language_id(db, g.current_user_id)
+    payload = prestudy.build_prestudy_payload(db, test, g.current_user_id, gloss_lang)
+    if followup:
+        attempt_id, senses = followup
         prime = prestudy.latest_prime_session(db, g.current_user_id, test['id'])
         payload['followup_sense_ids'] = senses
         payload['attempt_id'] = attempt_id
@@ -85,7 +107,7 @@ def get_test_prestudy_exercises(identifier):
     if not tokens or len(tokens) > prestudy.MAX_ON_DEMAND_SENSES:
         return bad_request(f"sense_ids must list 1-{prestudy.MAX_ON_DEMAND_SENSES} sense ids")
     db = get_db()
-    test = _find_test_for_prestudy(db, identifier)
+    test = _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_SENSE_COLUMNS)
     if not test:
         return not_found("Test not found")
     requested = [int(t) for t in tokens if t.isascii() and t.isdigit()]
@@ -107,7 +129,7 @@ def start_test_prestudy_session(identifier):
     Returns {session_id} (null until migrations/prestudy_workflow.sql is applied).
     """
     db = get_db()
-    test = _find_test_for_prestudy(db, identifier)
+    test = _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_SESSION_COLUMNS)
     if not test:
         return not_found("Test not found")
     body = json_body(silent=True)
@@ -170,7 +192,7 @@ def mark_prestudy_known(identifier):
     page then keeps the marks and sends them again.
     """
     db = get_db()
-    test = _find_test_for_prestudy(db, identifier)
+    test = _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_SENSE_COLUMNS)
     if not test:
         return not_found("Test not found")
     body = json_body(silent=True)
@@ -207,7 +229,7 @@ def submit_test_prestudy_evidence(identifier):
     Only senses of this test are accepted.
     """
     db = get_db()
-    test = _find_test_for_prestudy(db, identifier)
+    test = _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_SENSE_COLUMNS)
     if not test:
         return not_found("Test not found")
     body = json_body(silent=True)
@@ -286,7 +308,7 @@ def admit_prestudy_overflow(identifier):
     the last 6 hours qualify (services.intro_drill.overload).
     """
     db = get_db()
-    test = _find_test_for_prestudy(db, identifier)
+    test = _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_SENSE_COLUMNS)
     if not test:
         return not_found("Test not found")
     body = json_body(silent=True)
@@ -313,7 +335,7 @@ def start_test_prestudy_produce(identifier):
     sentence window has usable references in the learner's language.
     """
     db = get_db()
-    test = _find_test_for_prestudy(db, identifier)
+    test = _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_PRODUCE_COLUMNS)
     if not test:
         return not_found("Test not found")
     from services import prestudy
@@ -361,7 +383,7 @@ def get_test_prestudy_produce_available(identifier):
     (prestudy.produce_available -> choose_produce_window); two reads.
     """
     db = get_db()
-    test = _find_test_for_prestudy(db, identifier)
+    test = _find_test_for_prestudy(db, identifier, columns=_PRESTUDY_PRODUCE_AVAILABLE_COLUMNS)
     if not test:
         return not_found("Test not found")
     from services import prestudy

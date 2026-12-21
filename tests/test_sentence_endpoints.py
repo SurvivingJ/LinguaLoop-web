@@ -13,6 +13,7 @@ import pytest
 
 import routes.dual_translation as dt_routes
 import routes.tests.sentences as test_routes
+from services.concurrency import run_parallel as _real_run_parallel
 from services.dual_translation import primed_token
 
 
@@ -101,8 +102,29 @@ class TestSentenceHelpers:
         assert test_routes._resolve_sentence_l1(_FakeDB({}), 'u1', 'xx') is None
 
     def test_resolve_l1_defaults_to_native_then_english(self):
-        assert test_routes._resolve_sentence_l1(_FakeDB({'users': [{'native_language_id': 1}]}), 'u1', None) == 1
-        assert test_routes._resolve_sentence_l1(_FakeDB({'users': []}), 'u1', None) == 2
+        # The native lookup goes through get_cached_native_language_id,
+        # which caches per process — hence distinct user ids per case.
+        assert test_routes._resolve_sentence_l1(
+            _FakeDB({'users': [{'native_language_id': 1}]}), 'u-native-zh', None) == 1
+        assert test_routes._resolve_sentence_l1(
+            _FakeDB({'users': [{'native_language_id': None}]}), 'u-native-unset', None) == 2
+        assert test_routes._resolve_sentence_l1(_FakeDB({'users': []}), 'u-native-missing', None) == 2
+
+    def test_resolve_l1_native_lookup_uses_cached_gloss_lookup(self, monkeypatch):
+        calls = []
+        monkeypatch.setattr(test_routes, 'get_cached_native_language_id',
+                            lambda db, uid: calls.append(uid) or 3)
+        assert test_routes._resolve_sentence_l1(_FakeDB({}), 'u1', None) == 3
+        assert calls == ['u1']
+        # An explicit code never touches the native lookup.
+        assert test_routes._resolve_sentence_l1(_FakeDB({}), 'u1', 'en') == 2
+        assert calls == ['u1']
+
+    def test_resolve_l1_native_lookup_error_defaults_to_english(self, monkeypatch):
+        def boom(db, uid):
+            raise RuntimeError('connection reset')
+        monkeypatch.setattr(test_routes, 'get_cached_native_language_id', boom)
+        assert test_routes._resolve_sentence_l1(_FakeDB({}), 'u1', None) == 2
 
     def test_has_attempt_today(self):
         assert test_routes._has_attempt_today(_FakeDB({'test_attempts': [{'id': 'a'}]}), 'u1', 't1', 3) is True
@@ -181,6 +203,49 @@ class TestGetSentencesRoute:
         self._wire(monkeypatch)
         monkeypatch.setattr(test_routes, '_resolve_sentence_l1', lambda db, uid, code: None)
         assert client.get('/api/tests/cats/sentences?l1=xx', headers=auth_headers).status_code == 400
+
+    def _count_batches(self, monkeypatch):
+        batches = []
+
+        def counting(*calls):
+            batches.append(len(calls))
+            return _real_run_parallel(*calls)
+
+        monkeypatch.setattr(test_routes, 'run_parallel', counting)
+        return batches
+
+    def test_produce_reads_run_in_one_parallel_batch(self, client, auth_headers, monkeypatch):
+        self._wire(monkeypatch, attempted=False,
+                   refs={101: {'l1_text': 'There is a cat.', 'tightness': 0.9}})
+        batches = self._count_batches(monkeypatch)
+        resp = client.get('/api/tests/cats/sentences?mode=produce', headers=auth_headers)
+        assert resp.status_code == 200
+        # L1 + rows + attempt check together; references after (need rows+L1).
+        assert batches == [3]
+        data = resp_json(resp)
+        assert data['l1_language_id'] == 2 and data['l2_withheld'] is True
+        assert [s['idx'] for s in data['sentences']] == [0, 1]
+        assert data['sentences'][0]['reference']['l1_text'] == 'There is a cat.'
+
+    def test_explicit_l1_and_no_produce_batch_is_rows_only(self, client, auth_headers, monkeypatch):
+        self._wire(monkeypatch)
+        batches = self._count_batches(monkeypatch)
+        resp = client.get('/api/tests/cats/sentences?l1=en', headers=auth_headers)
+        assert resp.status_code == 200
+        # ?l1 resolves from a dict and the attempt check is produce-only,
+        # so the batch is the rows read alone; payload unchanged.
+        assert batches == [1]
+        assert [s['l2_text'] for s in resp_json(resp)['sentences']] == ['猫がいる。', '犬もいる。']
+
+    def test_unknown_l1_400s_before_row_reads(self, client, auth_headers, monkeypatch):
+        self._wire(monkeypatch)
+        monkeypatch.setattr(test_routes, '_resolve_sentence_l1', lambda db, uid, code: None)
+        row_reads = []
+        monkeypatch.setattr(test_routes, '_load_sentence_rows',
+                            lambda db, tid: row_reads.append(tid) or SENTENCES)
+        resp = client.get('/api/tests/cats/sentences?l1=xx&mode=produce', headers=auth_headers)
+        assert resp.status_code == 400
+        assert row_reads == []
 
 
 # ---------------------------------------------------------------------------
