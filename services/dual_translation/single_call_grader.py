@@ -99,11 +99,13 @@ dropped and counted (``dropped.unknown_type``) with a warning. Never silent.
 
 Budget gate
 -----------
-The route's daily token budget (TASK-601) degrades the v1/v2 flows by capping
-``max_tier``. The single call is cheaper than a tier-1-only grade, so it runs
-regardless of ``max_tier``; its tokens are still reported in
-``grader_trace.tokens`` (what the budget sums), and a fall-back to the configured
-flow honours ``max_tier`` as before.
+The route's daily token budget (TASK-601) degrades rather than hard-fails:
+at/over budget the cascade caps ``max_tier='tier1'``. The single call is
+cheaper than a tier-1-only grade, so it still runs, but capped to that one
+call — no fallback model, no Explainer second call (``budget_capped``) — so an
+over-budget submit costs at most the primary call plus, on its failure, the
+tier-1-only configured flow. Its tokens are still reported in
+``grader_trace.tokens`` (what the budget sums).
 
 Persistence
 -----------
@@ -345,11 +347,18 @@ def grade(
     l2_language_id: int,
     l1_language_id: Optional[int] = None,
     age_tier: Optional[int] = None,
+    budget_capped: bool = False,
 ) -> tuple[Optional[dict], Optional[dict]]:
     """Grade one Tier-0-unresolved submission with the single-call flow.
 
     ``age_tier`` selects the rubric's naturalness/range band descriptors quoted in
     the prompt (as the v2 Verifier does); None quotes none.
+
+    ``budget_capped``: the user is at/over the daily token budget (TASK-601
+    degrade, never hard-fail). The single call still runs — it is cheaper than
+    a tier-1-only grade — but as the ONLY model call: no fallback model and no
+    Explainer second call. On failure the caller falls back to the configured
+    flow under its ``max_tier='tier1'`` cap, as before.
 
     Returns ``(contract, None)`` on success, or ``(None, failure)`` when the flow
     could not produce a grade — the caller then runs the configured flow and
@@ -361,7 +370,7 @@ def grade(
             db, tier0_result=tier0_result, rubric_cfg=rubric_cfg, taxonomy_cfg=taxonomy_cfg,
             subtypes=subtypes, gold_l2=gold_l2, reproduction=reproduction, l2_code=l2_code,
             l1_code=l1_code, l2_language_id=l2_language_id, l1_language_id=l1_language_id,
-            age_tier=age_tier,
+            age_tier=age_tier, budget_capped=budget_capped,
         )
     except Exception as exc:  # noqa: BLE001 — never let this flow break grading
         logger.warning(
@@ -400,7 +409,7 @@ def mark_fallback(contract: dict, failure: dict) -> dict:
 
 def _grade(
     db, *, tier0_result, rubric_cfg, taxonomy_cfg, subtypes, gold_l2, reproduction,
-    l2_code, l1_code, l2_language_id, l1_language_id, age_tier,
+    l2_code, l1_code, l2_language_id, l1_language_id, age_tier, budget_capped=False,
 ) -> tuple[Optional[dict], Optional[dict]]:
     from services.dual_translation import grader_cascade as gc  # lazy: gc imports this module's caller
 
@@ -423,7 +432,7 @@ def _grade(
     if not primary:
         return None, _failure("no single-call model configured", [], [])
     slugs = [("primary", primary)]
-    if fallback and fallback != primary:
+    if fallback and fallback != primary and not budget_capped:
         slugs.append(("fallback", fallback))
 
     free_translation = bool(Config.DT_SINGLE_CALL_FREE_TRANSLATION)
@@ -524,7 +533,7 @@ def _grade(
     # the Application layer; a rejected one leaves the template on its own.
     tokens_in, tokens_out = _sum_tokens(attempts)
     explainer_trace = None
-    if errors and Config.DT_SINGLE_CALL_EXPLAINER:
+    if errors and Config.DT_SINGLE_CALL_EXPLAINER and not budget_capped:
         errors, exp_in, exp_out, exp_reason = explainer.attach_explanations(
             db, errors=errors, reference=gold_l2, reproduction=reproduction,
             l1_code=l1_code, l2_language_id=l2_language_id, taxonomy_cfg=taxonomy_cfg,

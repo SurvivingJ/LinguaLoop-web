@@ -74,7 +74,7 @@
 
     // Active levels
     const activeLevels = w.active_levels || [1, 2, 3, 4, 5, 6, 7, 8, 9];
-    h += `<p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Active levels: ${activeLevels.join(', ')}</p>`;
+    h += `<p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Active levels: ${esc(activeLevels.join(', '))}</p>`;
 
     // Exercises by level
     const byLevel = {};
@@ -86,7 +86,7 @@
       const ex = byLevel[lv];
       h += `<div class="level-section">
                 <div class="level-header">
-                    <div class="level-num">${lv}</div>
+                    <div class="level-num">${esc(lv)}</div>
                     <div class="level-name">${LADDER_NAMES[lv] || 'Level ' + lv}</div>
                     ${ex ? '<span class="asset-status valid" style="margin-left:auto"><i class="fas fa-check"></i> Generated</span>' : '<span class="asset-status missing" style="margin-left:auto"><i class="fas fa-minus"></i> Missing</span>'}
                 </div>`;
@@ -104,7 +104,7 @@
     h += '<h2 style="margin-top:24px;font-size:16px;font-weight:600">Raw Assets</h2>';
     Object.entries(assets).forEach(([type, asset]) => {
       h += `<div class="level-section">
-                <div class="json-toggle" style="margin-bottom:8px">${esc(type)} (${asset.model_used}) — click to expand</div>
+                <div class="json-toggle" style="margin-bottom:8px">${esc(type)} (${esc(asset.model_used)}) — click to expand</div>
                 <div class="json-block"><pre>${esc(JSON.stringify(asset.content, null, 2))}</pre></div>
             </div>`;
     });
@@ -142,7 +142,7 @@
     } else if (c.original_sentence) {
       h += `<p style="font-size:15px">${esc(c.original_sentence)}</p>`;
       if (c.chunks)
-        h += `<p style="font-size:13px;color:var(--text-secondary)">Chunks: ${c.chunks.join(' | ')}</p>`;
+        h += `<p style="font-size:13px;color:var(--text-secondary)">Chunks: ${c.chunks.map((chunk) => esc(chunk)).join(' | ')}</p>`;
     } else {
       h += `<p style="font-size:13px;color:var(--text-muted)">Preview not available for this type</p>`;
     }
