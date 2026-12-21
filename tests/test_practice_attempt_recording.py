@@ -16,7 +16,6 @@ from types import SimpleNamespace
 import pytest
 from flask import Flask
 
-from config import Config
 from services import intro_drill
 from services.practice_session_service import PracticeSessionService
 
@@ -86,7 +85,6 @@ class _DB:
 
 @pytest.fixture(autouse=True)
 def _env(monkeypatch):
-    monkeypatch.setattr(Config, 'STUDY_PLAN_ENABLED', True)
     monkeypatch.setattr(intro_drill, 'restart_if_demoted', lambda *a: False)
 
 
@@ -146,13 +144,6 @@ def test_plan_kind_follows_the_session_mode(mode, kind):
     db = _DB()
     _record(db, True, session_mode=mode)
     assert db.rpcs('record_exercise_attempt')[0]['p_plan_kind'] == kind
-
-
-def test_no_plan_progress_when_study_plan_is_disabled(monkeypatch):
-    monkeypatch.setattr(Config, 'STUDY_PLAN_ENABLED', False)
-    db = _DB()
-    _record(db, True, session_mode='acquisition')
-    assert db.rpcs('record_exercise_attempt')[0]['p_plan_kind'] is None
 
 
 @pytest.mark.parametrize('ms, expected, secs', [

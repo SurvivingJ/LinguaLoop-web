@@ -356,8 +356,6 @@ class LadderService:
     def _intro_fields(self, user_id: str, language_id: int) -> dict:
         """New-word drill (ADR-040): new words start in intro session 1."""
         from services import intro_drill
-        if not intro_drill.ENABLED:
-            return {}
         from services.day_boundary import plan_today_iso
         return intro_drill.new_intro_fields(plan_today_iso(self.db, user_id, language_id))
 

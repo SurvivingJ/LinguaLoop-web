@@ -70,8 +70,7 @@ dual_translation_bp = Blueprint("dual_translation", __name__)
 # DT_RETRY_AFTER_HOURS since that grade; a passage stops coming back after
 # DT_RETRY_MAX_GRADES graded tries in all (the first one plus the retries) or
 # as soon as a try reaches a band above the cutoff. A skipped passage is never
-# re-served. DT_RETRY_WRONG=false turns retries off.
-DT_RETRY_WRONG = os.environ.get('DT_RETRY_WRONG', 'true').strip().lower() in ('1', 'true', 'yes', 'on')
+# re-served.
 DT_RETRY_BAND_MAX = max(1, int(os.environ.get('DT_RETRY_BAND_MAX', '3')))
 DT_RETRY_AFTER_HOURS = max(0, int(os.environ.get('DT_RETRY_AFTER_HOURS', '20')))
 DT_RETRY_MAX_GRADES = max(2, int(os.environ.get('DT_RETRY_MAX_GRADES', '3')))
@@ -1194,8 +1193,6 @@ def _retry_hit(db, user_id: str, inputs: '_NextInputs', l2: int, in_scope,
     due), no skipped open submission (the learner skipped the retry), and fewer
     than ``DT_RETRY_MAX_GRADES`` graded tries. Oldest grade first. Any failure
     reading the try counts means no retry this call, never a failed /next."""
-    if not DT_RETRY_WRONG:
-        return None
     cutoff = (now or datetime.now(timezone.utc)) - timedelta(hours=DT_RETRY_AFTER_HOURS)
     due = []
     for pid, h in inputs.history.items():
@@ -2025,25 +2022,18 @@ _ERROR_INSERT_COLUMNS = (
     'confidence_label', 'explanation_source',
 )
 
-# TASK-842: columns added by migrations/dt_taxonomy_v6_columns.sql. Read and
-# written only while Config.DT_TAXONOMY_COLUMNS is on — before that migration is
-# applied, PostgREST rejects any insert/select naming them.
-_TAXONOMY_ERROR_COLUMNS = ('taxonomy_version', 'explanation_variant')
-
-
 # ADR-044: columns added by migrations/dt_grading_assets.sql (per-error grader
-# fields the single-call flow emits). Read and written only while
-# Config.DT_GRADING_ASSET_COLUMNS is on (the default since 2026-11-14) AND they
-# have not just been found missing (`_asset_columns_usable`). Errors from the
-# v1/v2 flows simply do not carry these keys (`_error_row` copies only what is
-# present), so their rows keep NULLs.
+# fields the single-call flow emits), read and written unless they have just
+# been found missing (`_asset_columns_usable`). Errors from the v1/v2 flows
+# simply do not carry these keys (`_error_row` copies only what is present),
+# so their rows keep NULLs.
 _GRADING_ASSET_ERROR_COLUMNS = (
     'sentence_index', 'model_severity', 'model_note', 'span_source', 'correction_source',
     'confidence_label', 'explanation_source',
 )
 
-# Graceful degradation for DT_GRADING_ASSET_COLUMNS=True on a database where
-# migrations/dt_grading_assets.sql is missing (or half-applied): PostgREST
+# Graceful degradation on a database where migrations/dt_grading_assets.sql
+# is missing (or half-applied): PostgREST
 # rejects an insert/select naming a column that does not exist, and that must
 # never cost a learner their grade. When a statement that names the asset
 # columns fails, it is retried once WITHOUT them; if that works the columns are
@@ -2056,8 +2046,7 @@ _asset_columns_state = {'unavailable_until': 0.0, 'logged': False}
 
 
 def _asset_columns_usable() -> bool:
-    return (Config.DT_GRADING_ASSET_COLUMNS
-            and time.monotonic() >= _asset_columns_state['unavailable_until'])
+    return time.monotonic() >= _asset_columns_state['unavailable_until']
 
 
 def _asset_columns_failed(what: str, error: Exception) -> None:
@@ -2128,14 +2117,11 @@ def _grading_call_records(contract: dict, grading_assets: Optional[list],
 
 def _error_columns(with_assets: bool = True) -> tuple:
     """The dt_error_instance columns to insert and to read back right now.
-    `with_assets=False` leaves the grading-asset columns out regardless of the
-    flag (the degraded retry)."""
-    skip: tuple = ()
-    if not Config.DT_TAXONOMY_COLUMNS:
-        skip += _TAXONOMY_ERROR_COLUMNS
-    if not (with_assets and _asset_columns_usable()):
-        skip += _GRADING_ASSET_ERROR_COLUMNS
-    return tuple(c for c in _ERROR_INSERT_COLUMNS if c not in skip)
+    `with_assets=False` leaves the grading-asset columns out (the degraded
+    retry)."""
+    if with_assets and _asset_columns_usable():
+        return _ERROR_INSERT_COLUMNS
+    return tuple(c for c in _ERROR_INSERT_COLUMNS if c not in _GRADING_ASSET_ERROR_COLUMNS)
 
 
 def _error_row(error: dict, submission_id: int, columns: tuple) -> dict:
@@ -2239,10 +2225,9 @@ def _persist_grading_assets(db, submission_id: int, assets: Optional[list]) -> N
     so the failed calls and their error text are still recorded — a submission
     retried after such a failure can therefore carry rows from several attempts.
     A no-op when there are no records (a tier-0 grade, or a v1/v2 grade whose
-    calls all succeeded), while Config.DT_GRADING_ASSET_COLUMNS is off, or
-    while the asset columns were just found missing (`_asset_columns_usable`) —
-    the grader_trace stored on dt_grade still names the model, prompt version,
-    usage and cost."""
+    calls all succeeded) or while the asset columns were just found missing
+    (`_asset_columns_usable`) — the grader_trace stored on dt_grade still names
+    the model, prompt version, usage and cost."""
     if not assets or not _asset_columns_usable():
         return
     try:

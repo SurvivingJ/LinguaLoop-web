@@ -1,8 +1,8 @@
 """Admission control for word-list uploads.
 
-Each accepted batch drives minutes of LLM generation per new word, so uploads
-are bounded three ways: one in-flight batch per user, a per-user daily batch
-cap, and a fixed worker pool with a bounded queue.
+Uploads are bounded three ways: one in-flight batch per user, a per-user
+daily batch cap, and a fixed worker pool with a bounded queue (the pool runs
+the queue's lookup-only advance jobs).
 
 State is in-process and lock-protected. No table records a batch as such
 (``user_word_watchlist`` only gains rows for words that resolved, and nothing
@@ -37,7 +37,6 @@ MAX_QUEUED_BATCHES = _env_int('WORD_LIST_MAX_QUEUED_BATCHES', 20)
 
 REJECT_IN_FLIGHT = 'in_flight'
 REJECT_DAILY_CAP = 'daily_cap'
-REJECT_BUSY = 'busy'
 
 
 class BatchLimiter:

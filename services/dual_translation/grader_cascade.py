@@ -368,7 +368,7 @@ def _grade_cascade(
     subtypes = _resolve_subtypes(taxonomy_cfg, l1_code, l2_code)
     subtype_labels = _resolve_subtype_labels(taxonomy_cfg, subtypes, l2_code)
     # TASK-841: v5-slugged rubric exemplars → v6 slugs (no-op unless the loaded
-    # taxonomy carries legacy_aliases, i.e. v6). Feeds v1, v2 and the arbiter alike.
+    # taxonomy carries legacy_aliases, i.e. v6). Feeds v1 and v2 alike.
     rubric_cfg = alias_rubric_exemplars(rubric_cfg, taxonomy_cfg, subtypes)
 
     # TASK-624: the tier-0 diff's non-equal opcodes become candidate regions the
@@ -1408,15 +1408,6 @@ def _enum_lookup(enum_values, index) -> Optional[str]:
 #     TASK-633/ADR-019).
 # ===========================================================================
 
-# Arbiter escalation trigger (tech spec §2), config-gated by
-# Config.DT_TIER3_ARBITER_ENABLED (default OFF). The Verifier rejecting at least
-# this fraction of the proposed errors, OR reporting confidence below this floor,
-# escalates to a Tier-3 arbiter re-adjudication. Replaces the v1 escalation
-# constants (CONFIDENCE_ESCALATION_THRESHOLD / LARGE_DIFF_RATIO), which have no
-# meaning in the two-role flow.
-ARBITER_REJECT_RATE = 0.5
-ARBITER_CONFIDENCE_FLOOR = 0.5
-
 # Cap on positive-evidence highlights returned to the client (tech spec §6a).
 HIGHLIGHT_CAP = 3
 
@@ -1481,7 +1472,6 @@ def _grade_v2(
     # ── VERIFIER (tier2 slug): verdicts + added_errors + judgments ──────
     verifier_ok = False
     verifier_payload: Optional[dict] = None
-    verifier_confidence = 0.0
     ver_sys = prompts.build_verifier_system_prompt(
         l2_code, rubric_cfg, age_tier, subtypes, subtype_labels=subtype_labels, l1_code=l1_code,
     )
@@ -1499,7 +1489,6 @@ def _grade_v2(
     if payload is not None:
         verifier_ok = True
         verifier_payload = payload
-        verifier_confidence = _safe_float(payload.get("confidence"), default=0.0)
 
     # ── MERGE ───────────────────────────────────────────────────────────
     rejected_count = 0
@@ -1518,40 +1507,10 @@ def _grade_v2(
 
     final_errors = kept + added
 
-    # ── ARBITER (tier3, config-gated, default OFF) ──────────────────────
-    arbiter_trace = None
-    if verifier_ok and Config.DT_TIER3_ARBITER_ENABLED:
-        (final_errors, rejected_count, judgments, arb_tier,
-         t_in, t_out, arbiter_trace) = _maybe_arbitrate(
-            db,
-            detector_errors=detector_errors,
-            proposed=proposed,
-            verifier_confidence=verifier_confidence,
-            rejected_count=rejected_count,
-            kept=kept,
-            added=added,
-            judgments=judgments,
-            subtypes=subtypes,
-            subtype_labels=subtype_labels,
-            taxonomy_cfg=taxonomy_cfg,
-            rubric_cfg=rubric_cfg,
-            l1_code=l1_code,
-            l2_code=l2_code,
-            l2_language_id=l2_language_id,
-            gold_l2=gold_l2,
-            reproduction=reproduction,
-            age_tier=age_tier,
-            slugs_trace=slugs_trace,
-        )
-        tokens_in += t_in
-        tokens_out += t_out
-        if arb_tier is not None:
-            highest_tier = arb_tier
-
     provisional = not (detector_ok and verifier_ok)
 
     # ── WORD_CHOICE VARIANT (TASK-845, v6 only) ─────────────────────────
-    # After every merge (verdicts + optional arbiter) and before the explainer:
+    # After the merge and before the explainer:
     # fixes each word_choice error's explanation_variant from the sense
     # dictionary (same lemma → wrong_sense; shared L1 gloss → false_synonym),
     # falling back to the model's call; nulls it on every other subtype (a
@@ -1592,12 +1551,10 @@ def _grade_v2(
 
     # TASK-842: stamp each final error with the taxonomy version whose slug
     # vocabulary its subtype is in — the version this grade ran under (same value
-    # as grader_trace.prompt_version.taxonomy). Gated: the column exists only once
-    # migrations/dt_taxonomy_v6_columns.sql is applied (Config.DT_TAXONOMY_COLUMNS).
+    # as grader_trace.prompt_version.taxonomy).
     taxonomy_version = get_active_taxonomy_version(db)
-    if Config.DT_TAXONOMY_COLUMNS:
-        for err in final_errors:
-            err["taxonomy_version"] = taxonomy_version
+    for err in final_errors:
+        err["taxonomy_version"] = taxonomy_version
 
     # ── DERIVED SCORING ─────────────────────────────────────────────────
     subtype_meta = (taxonomy_cfg or {}).get("subtype_meta", {})
@@ -1636,8 +1593,6 @@ def _grade_v2(
         "fell_open": provisional,
         "reason": "; ".join(fail_reasons) or None,
     }
-    if arbiter_trace is not None:
-        grader_trace["arbiter"] = arbiter_trace
     if variant_basis is not None:
         grader_trace["variant_basis"] = variant_basis
 
@@ -1927,56 +1882,3 @@ def _has_valid_evidence(spans, reproduction: str) -> bool:
     return False
 
 
-def _maybe_arbitrate(
-    db, *, detector_errors, proposed, verifier_confidence, rejected_count,
-    kept, added, judgments, subtypes, subtype_labels, taxonomy_cfg, rubric_cfg,
-    l1_code, l2_code, l2_language_id, gold_l2, reproduction, age_tier, slugs_trace,
-):
-    """Config-gated Tier-3 arbiter (default OFF). Fires when the Verifier rejected
-    ≥ ARBITER_REJECT_RATE of the proposals OR its confidence < ARBITER_CONFIDENCE_
-    FLOOR. Re-adjudicates by re-running the Verifier role on the Tier-3 slug over
-    the full proposed list; on success its merge REPLACES the Tier-2 result.
-
-    (Re-runs the full proposed list rather than only the contested subset — a
-    deliberate simplification of §2's "contested errors only": the arbiter's
-    verdict on an uncontested error is a no-op confirm, and re-indexing a subset
-    would fork the merge logic. Cost only matters on this OFF-by-default path.)
-
-    Returns (final_errors, rejected_count, judgments, attempted_tier, t_in, t_out,
-    trace). attempted_tier is 'tier3' only when the arbiter actually re-adjudicated."""
-    num_proposed = len(proposed)
-    reject_rate = (rejected_count / num_proposed) if num_proposed else 0.0
-    fires = reject_rate >= ARBITER_REJECT_RATE or verifier_confidence < ARBITER_CONFIDENCE_FLOOR
-    trace = {
-        "triggered": fires,
-        "reject_rate": round(reject_rate, 3),
-        "verifier_confidence": verifier_confidence,
-        "used": False,
-    }
-    # Not gated on max_tier: the budget cap governs the normal cascade depth,
-    # while the arbiter is a separate config-gated opt-in already fenced by
-    # verifier_ok (which required tier2 to run) and the trigger above.
-    if not fires:
-        return kept + added, rejected_count, judgments, None, 0, 0, trace
-
-    route = resolve_tier(db, "tier3", l2_language_id)
-    slugs_trace.append(route.as_trace_entry())
-    if route.slug is None:
-        return kept + added, rejected_count, judgments, None, 0, 0, trace
-
-    sys_prompt = prompts.build_verifier_system_prompt(
-        l2_code, rubric_cfg, age_tier, subtypes, subtype_labels=subtype_labels, l1_code=l1_code,
-    )
-    usr_prompt = prompts.build_verifier_user_prompt(l2_code, gold_l2, reproduction, proposed)
-    payload, t_in, t_out, _reason = _invoke_model(
-        route.slug, "arbiter", sys_prompt, usr_prompt, prompts.validate_verifier_response,
-    )
-    if payload is None:
-        return kept + added, rejected_count, judgments, None, t_in, t_out, trace
-
-    a_kept, a_added, a_rejected = _apply_verdicts(
-        detector_errors, payload.get("verdicts", []), payload.get("added_errors", []),
-        subtypes, taxonomy_cfg, l1_code, reproduction, gold_l2, l2_code,
-    )
-    trace["used"] = True
-    return a_kept + a_added, a_rejected, payload.get("judgments", {}), "tier3", t_in, t_out, trace

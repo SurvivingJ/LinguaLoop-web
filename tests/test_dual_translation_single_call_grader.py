@@ -81,11 +81,6 @@ def _isolate(monkeypatch):
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_GRADER', False)
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_MODEL', PRIMARY)
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', FALLBACK)
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FREE_TRANSLATION', False)
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_EXPLAINER', False)
-    monkeypatch.setattr(Config, 'DT_TAXONOMY_COLUMNS', False)
-    monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', False)
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE', False)
     monkeypatch.setitem(dt_routes._asset_columns_state, 'unavailable_until', 0.0)
     monkeypatch.setitem(dt_routes._asset_columns_state, 'logged', False)
     tier0.clear_cache()
@@ -160,6 +155,7 @@ REQUIRED_ERROR_FIELDS = {
     'learner_form', 'corrected_form', 'explanation', 'confidence', 'is_mistake',
     'explanation_parts', 'explanation_source', 'confidence_label', 'span_source',
     'correction_source', 'sentence_index', 'model_severity', 'model_note',
+    'taxonomy_version',
 }
 
 
@@ -388,16 +384,6 @@ class TestConfidenceAndSource:
             'type': 'word_choice', 'severity': 'minor',
         }]
 
-    def test_low_confidence_entries_can_be_kept_by_config(self, monkeypatch, logged):
-        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE', True)
-        _use_model(monkeypatch, {PRIMARY: {'errors': [
-            _entry(2, 'little', 'word_choice', 'minor', ref='small', confidence='low'),
-        ]}})
-
-        (err,) = _grade(EN_GOLD, EN_SYNONYM, 'en')['errors']
-
-        assert err['confidence'] == 0.3 and err['confidence_label'] == 'low'
-
     def test_numeric_confidence_from_a_model_that_ignored_the_enum_is_bucketed(self, monkeypatch, logged):
         _use_model(monkeypatch, {PRIMARY: {'errors': [
             _entry(2, 'was', 'verb_form_tense', 'major', ref='is', confidence=0.8),
@@ -504,24 +490,6 @@ class TestShownExplanation:
         assert user.splitlines()[0] == "Learner's L1: Chinese (Mandarin, simplified)."
         assert user.splitlines()[-1].startswith('Write every explanation in Chinese (Mandarin, simplified)')
         assert "WRITTEN IN THE LEARNER'S L1" in model.calls[0]['system']
-
-    def test_opt_in_explainer_call_takes_precedence(self, monkeypatch, logged):
-        from services.dual_translation import explainer
-        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_EXPLAINER', True)
-
-        def _fake_explainer(db, *, errors, **kwargs):
-            for e in errors:
-                e['explanation_parts'] = {'rule': e['explanation'], 'application': 'from the explainer: was'}
-            return errors, 10, 5, None
-        monkeypatch.setattr(explainer, 'attach_explanations', _fake_explainer)
-        note = '应该用“is”，不是“was”。'
-        _use_model(monkeypatch, {PRIMARY: {'errors': [_entry(2, 'was', 'verb_form_tense', 'major', note, ref='is')]}})
-
-        (err,) = _grade(EN_GOLD, EN_TENSE, 'en', l1='zh')['errors']
-
-        assert err['explanation_source'] == 'explainer'
-        assert err['explanation_parts']['application'] == 'from the explainer: was'
-
 
 class TestMeaningInversion:
 
@@ -1284,10 +1252,6 @@ class TestTraceAndAssets:
         monkeypatch.setattr(llm_service, '_log_llm_call', _raise)
         scg._log_call(attempt, l2_code='ja', prompt_hash=b'h' * 32, raw_response=None)  # no raise
 
-        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_LOG_LLM_CALLS', False)
-        monkeypatch.setattr(llm_service, '_log_llm_call', lambda **kw: rows.append(kw))
-        scg._log_call(attempt, l2_code='ja', prompt_hash=b'h' * 32, raw_response=None)
-        assert len(rows) == 1
 
 
 # ---------------------------------------------------------------------------
@@ -1346,19 +1310,6 @@ class TestPrompt:
             assert system.endswith('Band descriptors:\n- naturalness: 4=x')
             for field in ('learner_quote', 'reference_quote', 'confidence', 'source', 'explanation'):
                 assert f'- {field}:' in system
-
-    def test_free_translation_paragraph_is_opt_in_and_recorded(self, monkeypatch, logged):
-        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FREE_TRANSLATION', True)
-        model = _use_model(monkeypatch, {PRIMARY: {'errors': []}})
-
-        contract = _grade(EN_GOLD, EN_TENSE, 'en')
-
-        system = model.calls[0]['system']
-        assert 'IMPORTANT - free translations.' in system and 'natural English?' in system
-        assert system.index('IMPORTANT - free translations.') < system.index('After the error list, judge')
-        assert contract['grader_trace']['single_call']['prompt_variant'] == 'v2_mit'
-        assert contract['grading_assets'][0]['prompt_variant'] == 'v2_mit'
-
 
 # ---------------------------------------------------------------------------
 # Persistence (routes)
@@ -1439,7 +1390,10 @@ class TestPersistence:
             naturalness=(4, 'many things with it'), range_=(4, 'Arduino board'))})
         return _grade(EN_GOLD, EN_TENSE, 'en')
 
-    def test_flag_off_writes_no_new_column_and_no_call_row(self, monkeypatch, logged):
+    def test_columns_found_missing_writes_no_asset_column_and_no_call_row(self, monkeypatch, logged):
+        # The degrade path: the asset columns were just found missing, so the
+        # grade is saved without them and no dt_grading_call row is attempted.
+        monkeypatch.setitem(dt_routes._asset_columns_state, 'unavailable_until', float('inf'))
         contract = self._contract(monkeypatch)
         assets = contract.pop('grading_assets')
         db = _DB()
@@ -1457,8 +1411,7 @@ class TestPersistence:
         assert grade['scores'] == {
             'accuracy': 3, 'fidelity': 4, 'understandability': 4, 'naturalness': 4, 'range': 4}
 
-    def test_flag_on_writes_the_per_error_fields_and_the_call_row(self, monkeypatch, logged):
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
+    def test_writes_the_per_error_fields_and_the_call_row(self, monkeypatch, logged):
         contract = self._contract(monkeypatch)
         assets = contract.pop('grading_assets')
         db = _DB()
@@ -1474,7 +1427,7 @@ class TestPersistence:
         assert _NOTE not in row['explanation']  # the stored explanation is the template
         assert row['confidence'] == 0.6 and row['confidence_label'] == 'medium'
         assert row['span_source'] == 'exact' and row['correction_source'] == 'model_quote'
-        assert 'explanation_parts' not in row and 'taxonomy_version' not in row
+        assert 'explanation_parts' not in row and row['taxonomy_version'] == 6
         (call_rows,) = db.inserts('dt_grading_call')
         (call_row,) = call_rows
         assert call_row['submission_id'] == 5
@@ -1495,8 +1448,10 @@ class TestPersistence:
         assert allowed('span_source') == set(scg.SPAN_SOURCES)
         assert allowed('correction_source') == set(scg.CORRECTION_SOURCES)
         assert allowed('confidence_label') == set(sc_prompts.CONFIDENCE_LABELS)
+        # 'explainer' stays in the CHECK for rows written while the opt-in
+        # Explainer call existed; the grader now writes only model/template.
         assert allowed('explanation_source') == {
-            scg.EXPLANATION_FROM_MODEL, scg.EXPLANATION_FROM_TEMPLATE, scg.EXPLANATION_FROM_EXPLAINER}
+            scg.EXPLANATION_FROM_MODEL, scg.EXPLANATION_FROM_TEMPLATE, 'explainer'}
         for column in _ASSET_ERROR_COLUMNS:
             assert re.search(rf"ADD COLUMN IF NOT EXISTS {column}\s", sql), column
         from services.dual_translation import explainer
@@ -1515,9 +1470,8 @@ class TestPersistence:
         # every CHECK on the existing table is added only when absent
         assert statements.count('ADD CONSTRAINT') == statements.count('IF NOT EXISTS (SELECT 1 FROM pg_constraint')
 
-    def test_flag_on_tolerates_errors_from_the_old_flows(self, monkeypatch):
+    def test_tolerates_errors_from_the_old_flows(self, monkeypatch):
         """v1/v2 errors carry none of the new keys: the insert simply omits them."""
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         old_error = {
             'span_reproduction': [0, 1], 'span_reference': [0, 1], 'category': 'lexical',
             'subtype': 'x', 'source': 'interlingual', 'severity': 'minor',
@@ -1535,24 +1489,23 @@ class TestPersistence:
         assert not set(rows[0]) & set(_ASSET_ERROR_COLUMNS)
         assert db.inserts('dt_grading_call') == []
 
-    def test_cached_select_names_the_new_columns_only_when_the_flag_is_on(self, monkeypatch):
+    def test_cached_select_names_the_new_columns_unless_found_missing(self, monkeypatch):
         data = {'dt_grade': [{'scores': {}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}]}
 
-        db = _DB(data)
-        dt_routes._cached_grade(db, 5)
-        (off,) = db.selects('dt_error_instance')
-        assert 'sentence_index' not in off
-
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         db = _DB(data)
         dt_routes._cached_grade(db, 5)
         (on,) = db.selects('dt_error_instance')
         assert all(col in on for col in _ASSET_ERROR_COLUMNS)
 
+        monkeypatch.setitem(dt_routes._asset_columns_state, 'unavailable_until', float('inf'))
+        db = _DB(data)
+        dt_routes._cached_grade(db, 5)
+        (off,) = db.selects('dt_error_instance')
+        assert 'sentence_index' not in off
+
     def test_reloaded_grade_shows_the_model_explanation_again(self, monkeypatch):
         """explanation_parts is not a column; a cached grade rebuilds it from
         model_note + explanation_source so the learner sees the same two layers."""
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         data = {
             'dt_grade': [{'scores': {}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
             'dt_error_instance': [
@@ -1570,7 +1523,6 @@ class TestPersistence:
     def test_call_row_failure_is_swallowed(self, monkeypatch, logged):
         """A missing dt_grading_call must not fail the request: the grade is
         already stored."""
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         assets = self._contract(monkeypatch)['grading_assets']
         db = _DB(fail_table='dt_grading_call')
 
@@ -1608,7 +1560,7 @@ class TestPersistence:
 
 
 # ---------------------------------------------------------------------------
-# Item 6 — defaults are ON, and a missing migration cannot cost a grade
+# Item 6 — the grader default is ON, and a missing migration cannot cost a grade
 # ---------------------------------------------------------------------------
 
 class TestDefaultsOnAndMissingMigration:
@@ -1618,9 +1570,7 @@ class TestDefaultsOnAndMissingMigration:
         (reloading config in-process would swap the Config class under other tests)."""
         out = self._config_values({})
         assert out == {
-            'DT_SINGLE_CALL_GRADER': True, 'DT_GRADING_ASSET_COLUMNS': True,
-            'DT_SINGLE_CALL_FREE_TRANSLATION': False, 'DT_SINGLE_CALL_EXPLAINER': False,
-            'DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE': False,
+            'DT_SINGLE_CALL_GRADER': True,
             # The ADR-044 validated pair (config.py); the free models that were the
             # temporary defaults failed the gold set on 2026-11-23.
             'DT_SINGLE_CALL_MODEL': PRIMARY,
@@ -1628,15 +1578,13 @@ class TestDefaultsOnAndMissingMigration:
         }
 
     def test_env_vars_still_override_the_defaults(self):
-        out = self._config_values({'DT_SINGLE_CALL_GRADER': 'false', 'DT_GRADING_ASSET_COLUMNS': 'False'})
-        assert out['DT_SINGLE_CALL_GRADER'] is False and out['DT_GRADING_ASSET_COLUMNS'] is False
+        out = self._config_values({'DT_SINGLE_CALL_GRADER': 'false'})
+        assert out['DT_SINGLE_CALL_GRADER'] is False
 
     @staticmethod
     def _config_values(overrides):
         import subprocess
-        names = ['DT_SINGLE_CALL_GRADER', 'DT_GRADING_ASSET_COLUMNS', 'DT_SINGLE_CALL_FREE_TRANSLATION',
-                 'DT_SINGLE_CALL_EXPLAINER', 'DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE',
-                 'DT_SINGLE_CALL_MODEL', 'DT_SINGLE_CALL_FALLBACK_MODEL']
+        names = ['DT_SINGLE_CALL_GRADER', 'DT_SINGLE_CALL_MODEL', 'DT_SINGLE_CALL_FALLBACK_MODEL']
         env = {k: v for k, v in os.environ.items() if not k.startswith('DT_')}
         env.update(overrides)
         code = ("from config import Config as C; import json; "
@@ -1657,7 +1605,6 @@ class TestDefaultsOnAndMissingMigration:
         table has and ignores the rest (tested in test_dt_transactional_save_sql.py), so a
         database without the grading-asset columns still gets its grade. The call row is the
         optional part: its failure is logged and swallowed."""
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         contract = self._contract(monkeypatch)
         assets = contract.pop('grading_assets')
         db = _DB(fail_table='dt_grading_call')
@@ -1674,7 +1621,6 @@ class TestDefaultsOnAndMissingMigration:
 
     def test_missing_column_is_logged_once_and_later_reads_skip_the_doomed_attempt(
             self, monkeypatch, caplog):
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         data = {
             'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
             'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],
@@ -1691,7 +1637,6 @@ class TestDefaultsOnAndMissingMigration:
 
     def test_columns_are_probed_again_after_the_pause(self, monkeypatch):
         """Applying the migration later needs no restart."""
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         data = {
             'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
             'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],
@@ -1707,7 +1652,6 @@ class TestDefaultsOnAndMissingMigration:
         assert 'confidence_label' in read
 
     def test_missing_column_on_read_still_serves_the_cached_grade(self, monkeypatch, caplog):
-        monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', True)
         data = {
             'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
             'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],

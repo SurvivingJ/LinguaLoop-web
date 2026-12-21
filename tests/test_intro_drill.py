@@ -256,7 +256,7 @@ def test_restart_if_demoted_only_for_drill_words(db):
 def _intro_reviews(queue, targets, completed, n_intro=0, n_followups=0):
     """The intro-review step of the daily queue, with the two due counts given."""
     from services.study_session import queue as sq, session
-    status = sq.intro_reviews_status(queue, targets, completed, enabled=idr.ENABLED)
+    status = sq.intro_reviews_status(queue, targets, completed)
     reads = {'intro_due': (n_intro, None), 'followups_due': (n_followups, None)}
     return session.with_intro_reviews(queue, status, reads)
 

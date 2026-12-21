@@ -431,17 +431,12 @@ def reviews_per_new_word_30d() -> int:
     """Review items one new word costs in its first 30 days.
 
     Config.REVIEWS_PER_NEW_WORD_30D ladder/FSRS reviews, plus the new-word
-    drill's review sessions 2-4 when the drill is on (ADR-040, about 4 + 3 + 3
-    items; session 1 is new-word time, not review time).
+    drill's review sessions 2-4 (ADR-040, about 4 + 3 + 3 items; session 1
+    is new-word time, not review time).
     """
-    n = int(Config.REVIEWS_PER_NEW_WORD_30D)
-    try:
-        from services import intro_drill
-        if intro_drill.ENABLED:
-            n += sum(intro_drill.INTRO_STAGE_ITEMS_EST[s] for s in (2, 3, 4))
-    except Exception:  # pragma: no cover - import guard only
-        pass
-    return n
+    from services import intro_drill
+    return int(Config.REVIEWS_PER_NEW_WORD_30D) + sum(
+        intro_drill.INTRO_STAGE_ITEMS_EST[s] for s in (2, 3, 4))
 
 
 def review_forecast_min_per_day(
@@ -939,9 +934,6 @@ class StudyPlanService:
         same target_counts thanks to deterministic Beta seeding.
         """
         self.last_failure = None
-        if not Config.STUDY_PLAN_ENABLED:
-            self.last_failure = 'disabled'
-            return None
 
         week_start = week_start or _monday_of(date.today())
         inputs = self._load_week_inputs(user_id, language_id, week_start)

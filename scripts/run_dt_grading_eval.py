@@ -785,8 +785,9 @@ def main() -> int:
 
     if args.single_call:
         # An eval run is not production traffic: keep it out of llm_calls.
-        from config import Config as _Config
-        _Config.DT_SINGLE_CALL_LOG_LLM_CALLS = False
+        # _log_call is the grader's documented observability boundary.
+        from services.dual_translation import single_call_grader as _scg
+        _scg._log_call = lambda *a, **k: None
     sc_stats = {"cost": 0.0, "tokens_in": 0, "tokens_out": 0, "calls": 0, "slugs": set(), "paths": {}}
 
     # Resume: reuse already-graded records/skips (never re-paid), then grade the rest.

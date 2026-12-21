@@ -24,13 +24,11 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-from config import Config
 from services import language_registry, placement_tones
 from services.exercise_content import store
 
 logger = logging.getLogger(__name__)
 
-ENABLED = bool(getattr(Config, 'NEW_WORD_DRILL_ENABLED', True))
 
 INTRO_TARGETS = {1: 5, 2: 3, 3: 2, 4: 2}
 INTRO_COLD_MISS_BUMP = 1
@@ -568,7 +566,7 @@ def _request_generation_if_short(db, sid: int, language_id: int) -> None:
 def restart_if_demoted(db, user_id: str, sense_id: int, language_id: Optional[int], result: dict) -> bool:
     """A word demoted from ring 2 that came through the intro restarts at
     session 1 (decided 2026-11-09). Legacy words keep the ring-1 path."""
-    if not ENABLED or not isinstance(result, dict) or not result.get('demoted'):
+    if not isinstance(result, dict) or not result.get('demoted'):
         return False
     if int(result.get('current_ring') or 0) != 1:
         return False
@@ -602,7 +600,7 @@ def admit_prestudy(service, user_id: str, language_id: int, drilled: List[int], 
     ``overflow`` so the page can offer to add them all now.
     """
     out = {'admitted': [], 'queued': [], 'overflow': None}
-    if not ENABLED or not drilled:
+    if not drilled:
         return out
     db = service.db
     drilled = list(dict.fromkeys(int(s) for s in drilled))

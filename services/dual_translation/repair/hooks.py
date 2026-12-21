@@ -11,7 +11,7 @@ import json
 import logging
 from typing import Optional
 
-from services.dual_translation.repair import planner, service, settings, store
+from services.dual_translation.repair import planner, service, store
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +35,7 @@ def after_grade(db, *, user_id: str, submission_row: dict, passage: dict, contra
     """Create the repair session for a freshly persisted grade and return the
     dict to send (tech 4.1 table)."""
     try:
-        if not settings.DT_GUIDED_REPAIR or not store.tables_available():
+        if not store.tables_available():
             return contract
         ok, _ = planner.is_eligible_trace(contract, contract.get("errors") or [])
         if not ok:
@@ -89,7 +89,7 @@ def for_cached(db, user_id: str, submission_id: int, contract: dict) -> dict:
     An open session with no items (B-05: the items insert failed) gets its items
     re-created; if that yields none, the full grade is served."""
     try:
-        if not settings.DT_GUIDED_REPAIR or not store.tables_available():
+        if not store.tables_available():
             return contract
         ok, _ = planner.is_eligible_trace(contract, contract.get("errors") or [])
         if not ok:
