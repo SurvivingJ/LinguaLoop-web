@@ -8,8 +8,11 @@ def test_app_pages_carry_tabs_and_viewport_fit(client):
     assert 'ld-has-tabs' in html
     # the Tests tab is the current one on /tests
     assert 'class="ld-tab is-active" href="/tests' in html
-    for area in ('auth', 'session', 'tests', 'prestudy', 'translation', 'trainers', 'settings'):
-        assert f'/static/css/redesign/{area}.css' in html
+    # only the area this page renders (see the endpoint map in base.html)
+    assert '/static/css/redesign/tests.css' in html
+    for area in ('auth', 'session', 'prestudy', 'translation', 'trainers', 'settings'):
+        assert f'/static/css/redesign/{area}.css' not in html, area
+    assert 'bootstrap-icons' not in html
     # everything the old navbar offered stays reachable
     for hook in ('id="logout-btn"', 'id="themeSwitcherMenu"', 'id="langSwitcherMenu"',
                  'data-lang-gate="zh"', 'data-lang-gate="ja"', 'data-bs-target="#reportModal"',
@@ -18,17 +21,65 @@ def test_app_pages_carry_tabs_and_viewport_fit(client):
 
 
 def test_redesign_stylesheets_are_versioned_and_long_cached(client):
-    """The seven area stylesheets go through url_for('static'), so they carry a
+    """The area stylesheets go through url_for('static'), so they carry a
     content hash (?v=) and are served with the one-year Cache-Control like every
-    other static asset (services/static_assets.py)."""
+    other static asset (services/static_assets.py). Gathered across the pages
+    that load each area: /session (five), /login (auth), /profile (settings)."""
     import re
-    html = client.get('/tests').get_data(as_text=True)
+    html = ''.join(client.get(path).get_data(as_text=True)
+                   for path in ('/session', '/login', '/profile'))
     for area in ('auth', 'session', 'tests', 'prestudy', 'translation', 'trainers', 'settings'):
         m = re.search(rf'/static/css/redesign/{area}\.css\?v=([0-9a-f]{{10}})', html)
         assert m, area
         resp = client.get(f'/static/css/redesign/{area}.css?v={m.group(1)}')
         assert resp.status_code == 200
         assert 'max-age=31536000' in resp.headers.get('Cache-Control', ''), area
+
+
+def test_area_stylesheets_and_icons_follow_the_page(client):
+    """Each page loads only the redesign areas it renders, and Bootstrap Icons
+    only where bi-* icons can appear (base.html endpoint map)."""
+    def areas(path):
+        html = client.get(path).get_data(as_text=True)
+        loaded = {a for a in ('auth', 'session', 'tests', 'prestudy', 'translation',
+                              'trainers', 'settings')
+                  if f'/static/css/redesign/{a}.css' in html}
+        return loaded, 'bootstrap-icons' in html
+
+    assert areas('/login') == ({'auth'}, False)
+    assert areas('/session') == (
+        {'session', 'tests', 'prestudy', 'translation', 'trainers'}, True)
+    assert areas('/profile') == ({'settings'}, False)
+    assert areas('/dual-translation') == ({'translation'}, True)
+    assert areas('/classifier-drill') == ({'trainers'}, False)
+    assert areas('/calibration') == ({'trainers', 'settings'}, False)
+    assert areas('/test/market-day/preview') == (set(), True)
+    assert areas('/language-selection') == ({'auth', 'settings'}, True)
+
+
+def test_unmapped_endpoint_loads_everything(app):
+    """A page base.html does not know about keeps the old behaviour: every
+    area sheet plus Bootstrap Icons, so a new page cannot render unstyled."""
+    from flask import render_template_string
+    with app.test_request_context('/'):
+        html = render_template_string(
+            '{% extends "base.html" %}{% block content %}x{% endblock %}')
+    for area in ('auth', 'session', 'tests', 'prestudy', 'translation', 'trainers', 'settings'):
+        assert f'/static/css/redesign/{area}.css' in html, area
+    assert 'bootstrap-icons' in html
+
+
+def test_session_classic_scripts_load_on_demand(client):
+    """prestudy.js / exercise-renderers.js / dt-repair-sheet.js (+ its CSS)
+    are not eager <script>/<link> tags on /session any more; their versioned
+    URLs ride in #session-asset-urls for js/session/classic_assets.js."""
+    html = client.get('/session').get_data(as_text=True)
+    assert 'id="session-asset-urls"' in html
+    for name in ('prestudy/prestudy.js', 'exercise-renderers.js', 'dt-repair-sheet.js'):
+        assert f'<script defer src="/static/js/{name}' not in html, name
+        assert f'/static/js/{name}?v=' in html, name  # the lazy-load URL
+    assert '<link rel="stylesheet" href="/static/css/dt-repair.css' not in html
+    assert '/static/css/dt-repair.css?v=' in html
 
 
 def test_bare_pages_have_no_tabs(client):
