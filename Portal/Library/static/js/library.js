@@ -21,6 +21,9 @@
         coverPickerItem: null,
         bulkCoverRows: [],
         editingId: null,
+        intakePhotos: [],
+        intakeCounts: null,
+        intakeReview: null,   // {photo, proposals} currently open
     };
 
     const $ = (id) => document.getElementById(id);
@@ -68,6 +71,9 @@
     const bulkCoverResults = $("bulk-cover-results");
     const bulkCoverSummary = $("bulk-cover-summary");
     const bulkCoverSaveBtn = $("bulk-cover-save-btn");
+    const intakeSection = $("intake-section");
+    const intakeGrid = $("intake-grid");
+    const intakeEmpty = $("intake-empty");
 
     const KIND_ICONS = {
         book: "fa-book", movie: "fa-film", tv: "fa-tv", music: "fa-compact-disc",
@@ -81,6 +87,7 @@
                 (i) => (i.kind === "movie" || i.kind === "tv") && i.is_owned);
         }
         if (tab === "music") return state.items.filter((i) => i.kind === "music");
+        if (tab === "intake") return [];
         return state.items.filter((i) => i.progress === "watched");
     }
 
@@ -128,6 +135,12 @@
     }
 
     function updateCounts() {
+        const intakePending = state.intakeCounts
+            ? state.intakeCounts.pending_proposals : 0;
+        const intakePhotos = state.intakeCounts
+            ? state.intakeCounts.total_photos : state.intakePhotos.length;
+        $("intake-count").textContent = intakePending
+            ? `(${intakePending} to review)` : `(${intakePhotos})`;
         $("books-count").textContent = `(${tabItems("books").length})`;
         $("videos-count").textContent = `(${tabItems("videos").length})`;
         $("music-count").textContent = `(${tabItems("music").length})`;
@@ -189,10 +202,15 @@
             videos: "No videos yet. Run the Jellyfin sync, or add a disc manually with +.",
             music: "No music yet. Scan a CD barcode, or add one manually with +.",
             watched: "Nothing marked watched yet.",
+            intake: "No intake photos yet. Photograph a shelf to start.",
         }[state.activeTab];
     }
 
     function renderView() {
+        if (state.activeTab === "intake") {
+            renderIntake();
+            return;
+        }
         if (state.activeTab === "books" && state.viewMode === "tower") {
             cardGrid.style.display = "none";
             renderTower(tabItems("books"), searchInput.value);
@@ -284,6 +302,16 @@
             t.classList.toggle("active", t.dataset.tab === tab);
         });
         if (tab !== "books" && state.selectMode) exitSelectMode();
+        const isIntake = tab === "intake";
+        intakeSection.style.display = isIntake ? "block" : "none";
+        $("search-bar").style.display = isIntake ? "none" : "";
+        $("filter-bar").style.display = isIntake ? "none" : "";
+        addFab.style.display = isIntake ? "none" : "flex";
+        if (isIntake) {
+            cardGrid.style.display = "none";
+            towerContainer.style.display = "none";
+            emptyState.style.display = "none";
+        }
         scanFab.style.display = (tab === "books" || tab === "music") ? "flex" : "none";
         viewToggle.style.display = tab === "books" ? "flex" : "none";
         selectFab.style.display =
@@ -300,9 +328,10 @@
         } else {
             document.body.classList.remove("tower-mode");
             towerContainer.style.display = "none";
-            cardGrid.style.display = "";
+            if (!isIntake) cardGrid.style.display = "";
             stopParticles();
-            renderView();
+            if (isIntake) loadIntake();
+            else renderView();
         }
     }
 
@@ -1527,6 +1556,383 @@
         else showToast(`Updated ${saved}, ${failed} failed`, "error");
     }
 
+    // ── Photo intake ─────────────────────────────────────────────────
+    // Photograph shelves -> queue -> agent proposes -> review here.
+    // Nothing becomes a catalogue item until approved below.
+
+    async function loadIntake() {
+        try {
+            const res = await fetch("/api/intake/photos");
+            if (!res.ok) throw new Error(res.statusText);
+            const data = await res.json();
+            state.intakePhotos = data.photos;
+            state.intakeCounts = data.counts;
+            updateCounts();
+            if (state.activeTab === "intake") renderIntake();
+        } catch (err) {
+            if (state.activeTab === "intake") {
+                showToast("Failed to load intake photos", "error");
+            }
+        }
+    }
+
+    function intakeStatusLabel(photo) {
+        const pending = photo.proposal_counts
+            ? photo.proposal_counts.pending : 0;
+        if (photo.status === "pending") return "Waiting for agent";
+        if (pending) return `${pending} to review`;
+        return "Done";
+    }
+
+    function renderIntake() {
+        intakeGrid.innerHTML = "";
+        intakeEmpty.style.display = state.intakePhotos.length ? "none" : "block";
+        state.intakePhotos.forEach((photo) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "intake-card";
+            const img = document.createElement("img");
+            img.className = "intake-thumb";
+            img.src = photo.file_url;
+            img.alt = photo.hint || "Intake photo";
+            img.loading = "lazy";
+            card.appendChild(img);
+            const badge = document.createElement("span");
+            badge.className = "intake-badge intake-badge-" + photo.status;
+            badge.textContent = intakeStatusLabel(photo);
+            card.appendChild(badge);
+            if (photo.hint) {
+                const hint = document.createElement("span");
+                hint.className = "intake-hint";
+                hint.textContent = photo.hint;
+                card.appendChild(hint);
+            }
+            card.addEventListener("click", () => openIntakeReview(photo.id));
+            intakeGrid.appendChild(card);
+        });
+    }
+
+    function uploadIntakePhotos(fileList) {
+        const files = [...(fileList || [])];
+        if (!files.length) return;
+        const form = new FormData();
+        files.forEach((file) => form.append("photos", file));
+        const hint = $("intake-hint").value.trim();
+        if (hint) form.append("hint", hint);
+        if ($("intake-kind").value) form.append("default_kind", $("intake-kind").value);
+        const location = $("intake-location").value.trim();
+        if (location) form.append("default_location", location);
+
+        const progress = $("intake-progress");
+        const bar = $("intake-progress-bar");
+        progress.style.display = "block";
+        bar.style.width = "0%";
+
+        // XHR (not fetch) so the phone shows real upload progress.
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/intake/photos");
+        xhr.upload.addEventListener("progress", (e) => {
+            if (e.lengthComputable) {
+                bar.style.width = Math.round((e.loaded / e.total) * 100) + "%";
+            }
+        });
+        xhr.addEventListener("load", () => {
+            progress.style.display = "none";
+            let data = {};
+            try { data = JSON.parse(xhr.responseText); } catch (e) { /* ignore */ }
+            const created = (data.photos || []).length;
+            const dupes = (data.duplicates || []).length;
+            const errors = data.errors || [];
+            if (created) {
+                showToast(`Uploaded ${created} photo${created === 1 ? "" : "s"} — waiting for the agent`);
+            }
+            if (dupes) showToast(`${dupes} already uploaded — skipped`, "error");
+            errors.forEach((err) => showToast(
+                `${err.filename || "Photo"}: ${err.error}`, "error"));
+            if (!created && !dupes && !errors.length) {
+                showToast(data.error || "Upload failed", "error");
+            }
+            loadIntake();
+        });
+        xhr.addEventListener("error", () => {
+            progress.style.display = "none";
+            showToast("Upload failed — check your connection", "error");
+        });
+        xhr.send(form);
+    }
+
+    async function openIntakeReview(photoId) {
+        try {
+            const res = await fetch(`/api/intake/photos/${photoId}`);
+            if (!res.ok) throw new Error(res.statusText);
+            state.intakeReview = await res.json();
+            renderIntakeReview();
+            $("intake-review-modal").style.display = "flex";
+        } catch (err) {
+            showToast("Failed to load photo", "error");
+        }
+    }
+
+    function renderIntakeReview() {
+        const { photo, proposals } = state.intakeReview;
+        $("intake-review-img").src = photo.file_url;
+        const hintBits = [photo.hint, photo.default_location,
+            intakeStatusLabel(photo)].filter(Boolean);
+        $("intake-review-hint").textContent = hintBits.join(" · ");
+        const note = $("intake-review-note");
+        if (photo.agent_note) {
+            note.textContent = "Agent: " + photo.agent_note;
+            note.style.display = "block";
+        } else {
+            note.style.display = "none";
+        }
+        const pending = proposals.filter((p) => p.status === "pending");
+        $("intake-approve-all-btn").disabled =
+            !pending.some((p) => !p.duplicate_of_item_id);
+        $("intake-approve-all-btn").textContent =
+            `Approve all (${pending.filter((p) => !p.duplicate_of_item_id).length})`;
+
+        const list = $("intake-proposals");
+        list.innerHTML = "";
+        if (!proposals.length) {
+            const empty = document.createElement("p");
+            empty.className = "bulk-hint";
+            empty.textContent = photo.status === "pending"
+                ? "Waiting for an agent run — proposals will appear here."
+                : "The agent found nothing to propose in this photo.";
+            list.appendChild(empty);
+            return;
+        }
+        proposals.forEach((proposal) => {
+            list.appendChild(renderProposal(proposal));
+        });
+    }
+
+    function renderProposal(proposal) {
+        const el = document.createElement("div");
+        el.className = "intake-proposal intake-proposal-" + proposal.status;
+
+        const title = document.createElement("div");
+        title.className = "intake-proposal-title";
+        title.textContent = proposal.title;
+        el.appendChild(title);
+
+        const meta = document.createElement("div");
+        meta.className = "intake-proposal-meta";
+        meta.textContent = [proposal.kind, proposal.creator, proposal.year,
+            proposal.format, proposal.genre, proposal.location]
+            .filter(Boolean).join(" · ");
+        el.appendChild(meta);
+
+        const badges = document.createElement("div");
+        badges.className = "intake-proposal-badges";
+        const confidence = document.createElement("span");
+        confidence.className = "card-badge intake-confidence-" + proposal.confidence;
+        confidence.textContent = proposal.confidence + " confidence";
+        badges.appendChild(confidence);
+        if (proposal.duplicate_of) {
+            const dupe = document.createElement("span");
+            dupe.className = "card-badge intake-duplicate";
+            dupe.textContent = "Already in library: " + proposal.duplicate_of.title;
+            badges.appendChild(dupe);
+        }
+        if (proposal.status !== "pending") {
+            const status = document.createElement("span");
+            status.className = "card-badge";
+            status.textContent = proposal.status;
+            badges.appendChild(status);
+        }
+        el.appendChild(badges);
+
+        if (proposal.evidence) {
+            const evidence = document.createElement("div");
+            evidence.className = "intake-evidence";
+            evidence.textContent = "Saw: " + proposal.evidence;
+            el.appendChild(evidence);
+        }
+        if (proposal.notes) {
+            const notes = document.createElement("div");
+            notes.className = "intake-evidence";
+            notes.textContent = proposal.notes;
+            el.appendChild(notes);
+        }
+
+        if (proposal.status === "pending") {
+            const actions = document.createElement("div");
+            actions.className = "intake-proposal-actions";
+            const approveBtn = document.createElement("button");
+            approveBtn.className = "btn btn-primary";
+            approveBtn.textContent = "Approve";
+            approveBtn.addEventListener("click", () =>
+                approveProposal(proposal, null, false));
+            const editBtn = document.createElement("button");
+            editBtn.className = "btn btn-secondary";
+            editBtn.textContent = "Edit";
+            editBtn.addEventListener("click", () =>
+                toggleProposalEditor(el, proposal));
+            const rejectBtn = document.createElement("button");
+            rejectBtn.className = "btn btn-danger";
+            rejectBtn.textContent = "Reject";
+            rejectBtn.addEventListener("click", () => rejectProposal(proposal));
+            actions.append(approveBtn, editBtn, rejectBtn);
+            el.appendChild(actions);
+        }
+        return el;
+    }
+
+    function toggleProposalEditor(el, proposal) {
+        const existing = el.querySelector(".intake-editor");
+        if (existing) {
+            existing.remove();
+            return;
+        }
+        const editor = document.createElement("div");
+        editor.className = "intake-editor";
+        const fields = [
+            ["title", "Title"], ["creator", "Creator"], ["year", "Year"],
+            ["format", "Format"], ["genre", "Genre"],
+            ["location", "Location"], ["isbn", "ISBN"],
+            ["barcode", "Barcode"],
+        ];
+        const inputs = {};
+        const kindSelect = document.createElement("select");
+        kindSelect.className = "form-select";
+        ["book", "movie", "tv", "music"].forEach((kind) => {
+            const opt = document.createElement("option");
+            opt.value = kind;
+            opt.textContent = kind;
+            kindSelect.appendChild(opt);
+        });
+        kindSelect.value = proposal.kind;
+        editor.appendChild(kindSelect);
+        fields.forEach(([field, label]) => {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "intake-input";
+            input.placeholder = label;
+            input.value = proposal[field] ?? "";
+            inputs[field] = input;
+            editor.appendChild(input);
+        });
+        const saveBtn = document.createElement("button");
+        saveBtn.className = "btn btn-primary";
+        saveBtn.textContent = "Save & approve";
+        saveBtn.addEventListener("click", () => {
+            const edited = { kind: kindSelect.value };
+            fields.forEach(([field]) => {
+                edited[field] = inputs[field].value.trim();
+            });
+            if (edited.year) edited.year = Number(edited.year) || edited.year;
+            approveProposal(proposal, edited, false);
+        });
+        editor.appendChild(saveBtn);
+        el.appendChild(editor);
+    }
+
+    async function refreshAfterIntakeAction() {
+        const photoId = state.intakeReview && state.intakeReview.photo.id;
+        await loadIntake();
+        await loadItems();
+        if (photoId && $("intake-review-modal").style.display !== "none") {
+            const res = await fetch(`/api/intake/photos/${photoId}`);
+            if (res.ok) {
+                state.intakeReview = await res.json();
+                renderIntakeReview();
+            }
+        }
+    }
+
+    async function approveProposal(proposal, edited, force) {
+        try {
+            const res = await fetch(
+                `/api/intake/proposals/${proposal.id}/approve`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ...(edited || {}), force }),
+                });
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 409 && data.duplicate_of) {
+                const dupe = data.duplicate_of;
+                if (window.confirm(
+                        `"${dupe.title}" is already in your library. ` +
+                        "Add this as another copy anyway?")) {
+                    return approveProposal(proposal, edited, true);
+                }
+                return;
+            }
+            if (!res.ok) {
+                showToast(data.error || "Approve failed", "error");
+                return;
+            }
+            showToast(`Added "${data.item.title}" to your library`);
+            await refreshAfterIntakeAction();
+        } catch (err) {
+            showToast("Network error — try again", "error");
+        }
+    }
+
+    async function rejectProposal(proposal) {
+        try {
+            const res = await fetch(
+                `/api/intake/proposals/${proposal.id}/reject`,
+                { method: "POST" });
+            if (!res.ok) {
+                showToast("Reject failed", "error");
+                return;
+            }
+            await refreshAfterIntakeAction();
+        } catch (err) {
+            showToast("Network error — try again", "error");
+        }
+    }
+
+    async function approveAllIntake() {
+        if (!state.intakeReview) return;
+        const photoId = state.intakeReview.photo.id;
+        try {
+            const res = await fetch(
+                `/api/intake/photos/${photoId}/approve-all`, { method: "POST" });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                showToast(data.error || "Approve all failed", "error");
+                return;
+            }
+            let msg = `Approved ${data.approved}`;
+            if (data.skipped_duplicates) {
+                msg += `, skipped ${data.skipped_duplicates} possible duplicate` +
+                    (data.skipped_duplicates === 1 ? "" : "s");
+            }
+            showToast(msg);
+            await refreshAfterIntakeAction();
+        } catch (err) {
+            showToast("Network error — try again", "error");
+        }
+    }
+
+    async function deleteIntakePhoto() {
+        if (!state.intakeReview) return;
+        const photoId = state.intakeReview.photo.id;
+        if (!window.confirm(
+                "Delete this photo and its proposals? Items you already " +
+                "approved stay in your library.")) {
+            return;
+        }
+        try {
+            const res = await fetch(`/api/intake/photos/${photoId}`,
+                { method: "DELETE" });
+            if (!res.ok) {
+                showToast("Delete failed", "error");
+                return;
+            }
+            closeModal("intake-review-modal");
+            state.intakeReview = null;
+            showToast("Photo deleted");
+            await loadIntake();
+        } catch (err) {
+            showToast("Network error — try again", "error");
+        }
+    }
+
     // ── Init ─────────────────────────────────────────────────────────
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1534,6 +1940,7 @@
             state.colorThief = new ColorThief();
         }
         loadItems();
+        loadIntake();
 
         let searchTimer = null;
         searchInput.addEventListener("input", () => {
@@ -1610,6 +2017,13 @@
         });
         viewToggle.style.display = "flex";
         if (state.viewMode === "tower") setViewMode("tower");
+
+        $("intake-file-input").addEventListener("change", (e) => {
+            uploadIntakePhotos(e.target.files);
+            e.target.value = "";
+        });
+        $("intake-approve-all-btn").addEventListener("click", approveAllIntake);
+        $("intake-delete-photo-btn").addEventListener("click", deleteIntakePhoto);
 
         window.addEventListener("resize", () => {
             if (state.viewMode === "tower") {

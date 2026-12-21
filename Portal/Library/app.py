@@ -5,17 +5,27 @@ store and a standalone library.html export for offline browsing.
 
 Auth (deploy-safe): if LIBRARY_PASSWORD is set, the UI and API require a
 session login; if LIBRARY_SYNC_TOKEN is set, the Jellyfin sync endpoints
-accept it as a bearer token (a logged-in session also works). If neither is
-set the app runs open for local development — set both before deploying.
+accept it as a bearer token (a logged-in session also works). Photo-intake
+agent endpoints accept LIBRARY_AGENT_TOKEN (falling back to the sync token)
+or a session. If none are set the app runs open for local development —
+set them before deploying.
+
+Photo intake: James uploads shelf/rack photos; an agent he runs later
+fetches pending photos, posts structured proposals, and James approves /
+edits / rejects them in the UI. The app itself calls no LLM/vision API.
+See AGENT_INTAKE.md for the agent brief.
 """
 
 import base64
 import hashlib
 import hmac
 import io
+import json
 import os
 import re
-from datetime import timedelta
+import uuid
+import zipfile
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urlparse
 
 import requests as http_requests
@@ -274,6 +284,101 @@ def _cover_data_uri(image_bytes):
         return ""
 
 
+# -- photo intake -------------------------------------------------------------
+#
+# Upload -> queue -> agent proposals -> James reviews -> catalogue items.
+# The app never calls an LLM/vision API; the "agent" is external (see
+# AGENT_INTAKE.md) and authenticates with LIBRARY_AGENT_TOKEN.
+
+MAX_PHOTO_BYTES = 15 * 1024 * 1024
+MAX_PHOTOS_PER_REQUEST = 10
+MAX_PHOTO_DIMENSION = 2048
+MAX_PROPOSALS_PER_PHOTO = 500
+PROPOSAL_FIELDS = ("kind", "title", "creator", "year", "format", "genre",
+                   "location", "isbn", "barcode", "notes")
+CONFIDENCE_VALUES = ("high", "medium", "low")
+
+_HEIC_ERROR = (
+    "HEIC photo — the server can't decode it. On iPhone, set "
+    "Settings → Camera → Formats → Most Compatible, or share/export the "
+    "photo as JPEG, then upload again.")
+
+
+def _process_photo_bytes(raw, original_filename, content_type):
+    """Validate + normalise an uploaded photo.
+
+    Returns (jpeg_bytes, width, height). Raises ValidationError with a
+    user-facing message. Re-encoding strips EXIF (including GPS) and
+    auto-orients; the long edge is capped so shelf photos stay legible
+    for an agent without storing 12 MP originals.
+    """
+    name = (original_filename or "").lower()
+    if name.endswith((".heic", ".heif")) or content_type in (
+            "image/heic", "image/heif"):
+        raise ValidationError(_HEIC_ERROR)
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        raise ValidationError("Pillow is not installed on the server")
+    try:
+        img = Image.open(io.BytesIO(raw))
+        img.load()
+    except Exception:
+        # A HEIC file with a .jpg name lands here too; mention both.
+        raise ValidationError(
+            "Not a readable image. If this is an iPhone HEIC photo, set "
+            "Settings → Camera → Formats → Most Compatible, or share it "
+            "as JPEG, then upload again.")
+    img = ImageOps.exif_transpose(img)
+    if img.mode in ("RGBA", "LA", "P"):
+        background = Image.new("RGB", img.size, (255, 255, 255))
+        img = img.convert("RGBA")
+        background.paste(img, mask=img.split()[-1])
+        img = background
+    else:
+        img = img.convert("RGB")
+    img.thumbnail((MAX_PHOTO_DIMENSION, MAX_PHOTO_DIMENSION))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=85)
+    return buf.getvalue(), img.width, img.height
+
+
+def _validate_proposal(entry, photo):
+    """Whitelist one agent proposal; apply the photo's defaults."""
+    if not isinstance(entry, dict):
+        raise ValidationError("Each proposal must be an object")
+    unknown = set(entry) - set(PROPOSAL_FIELDS) - {"confidence", "evidence"}
+    if unknown:
+        raise ValidationError(
+            f"Unknown proposal field(s): {', '.join(sorted(unknown))}")
+    payload = {k: entry[k] for k in PROPOSAL_FIELDS if k in entry}
+    if not payload.get("kind") and photo.get("default_kind"):
+        payload["kind"] = photo["default_kind"]
+    if not payload.get("location") and photo.get("default_location"):
+        payload["location"] = photo["default_location"]
+    cleaned = validate_item_payload(payload)
+    cleaned.pop("id", None)
+    confidence = str(entry.get("confidence") or "medium").lower()
+    if confidence not in CONFIDENCE_VALUES:
+        raise ValidationError("confidence must be high, medium or low")
+    evidence = entry.get("evidence") or ""
+    if not isinstance(evidence, str) or len(evidence) > 1000:
+        raise ValidationError("evidence must be a short string")
+    return {**{k: cleaned.get(k, "" if k != "year" else None)
+               for k in PROPOSAL_FIELDS},
+            "confidence": confidence, "evidence": evidence.strip()}
+
+
+def _photo_public(photo):
+    """Photo dict safe to return (no server filesystem details)."""
+    public = {k: photo.get(k) for k in (
+        "id", "original_filename", "mime", "bytes", "width", "height",
+        "hint", "default_kind", "default_location", "status", "agent_note",
+        "created_at", "processed_at", "proposal_counts", "proposal_total")}
+    public["file_url"] = f"/api/intake/photos/{photo['id']}/file"
+    return public
+
+
 def create_app(config=None):
     app = Flask(__name__)
     config = config or {}
@@ -285,6 +390,9 @@ def create_app(config=None):
                           os.environ.get("LIBRARY_PASSWORD", ""))
     sync_token = config.get("LIBRARY_SYNC_TOKEN",
                             os.environ.get("LIBRARY_SYNC_TOKEN", ""))
+    agent_token = config.get(
+        "LIBRARY_AGENT_TOKEN",
+        os.environ.get("LIBRARY_AGENT_TOKEN", "")) or sync_token
     secret = config.get("LIBRARY_SECRET_KEY",
                         os.environ.get("LIBRARY_SECRET_KEY", ""))
     if not secret:
@@ -294,7 +402,7 @@ def create_app(config=None):
             f"library:{password}:{sync_token}".encode()).hexdigest()
     app.config.update(
         SECRET_KEY=secret,
-        MAX_CONTENT_LENGTH=32 * 1024 * 1024,
+        MAX_CONTENT_LENGTH=128 * 1024 * 1024,  # multi-photo intake uploads
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=os.environ.get(
@@ -302,6 +410,7 @@ def create_app(config=None):
         PERMANENT_SESSION_LIFETIME=timedelta(days=30),
         LIBRARY_PASSWORD=password,
         LIBRARY_SYNC_TOKEN=sync_token,
+        LIBRARY_AGENT_TOKEN=agent_token,
         TESTING=bool(config.get("TESTING")),
     )
     store = storage.LibraryStore(data_dir)
@@ -316,11 +425,12 @@ def create_app(config=None):
     def logged_in():
         return bool(session.get("library_auth"))
 
-    def bearer_ok():
-        if not sync_token:
+    def bearer_ok(token=None):
+        token = sync_token if token is None else token
+        if not token:
             return False
         header = request.headers.get("Authorization", "")
-        return hmac.compare_digest(header, f"Bearer {sync_token}")
+        return hmac.compare_digest(header, f"Bearer {token}")
 
     @app.before_request
     def require_auth():
@@ -329,6 +439,15 @@ def create_app(config=None):
         # Sync endpoints accept the bearer token instead of a session.
         if request.endpoint in ("sync_videos", "sync_state"):
             if bearer_ok() or logged_in() or (not sync_token and not password):
+                return None
+            return jsonify({"error": "Authentication required"}), 401
+        # Photo-intake agent endpoints accept the agent token (falling back
+        # to the sync token) or a logged-in session. Photo files are never
+        # public: they need one of the two.
+        if request.endpoint in ("intake_pending", "intake_post_proposals",
+                                "intake_photo_file", "intake_export_zip"):
+            if (bearer_ok(agent_token) or logged_in()
+                    or (not agent_token and not password)):
                 return None
             return jsonify({"error": "Authentication required"}), 401
         if not password or logged_in():
@@ -647,7 +766,10 @@ def create_app(config=None):
                 if isinstance(entry, dict) and isinstance(entry.get(stamp), str):
                     fields[stamp] = entry[stamp][:64]
             validated.append(fields)
-        return jsonify(store.import_backup(validated, mode=mode))
+        result = store.import_backup(validated, mode=mode)
+        if isinstance(data, dict) and isinstance(data.get("intake"), dict):
+            result["intake"] = store.import_intake(data["intake"], mode=mode)
+        return jsonify(result)
 
     @app.route("/export/library.html")
     def export_library_html():
@@ -668,6 +790,264 @@ def create_app(config=None):
         html = build_library_html(items, include_covers=include_covers)
         return Response(html, mimetype="text/html", headers={
             "Content-Disposition": "attachment; filename=library.html"})
+
+    # -- photo intake ---------------------------------------------------------
+    # Upload/review are session-authenticated (the global before_request);
+    # agent endpoints + photo files accept the agent token (see require_auth).
+
+    @app.route("/api/intake/photos", methods=["POST"])
+    def intake_upload():
+        files = []
+        for field in ("photos", "photo", "file"):
+            files.extend(f for f in request.files.getlist(field) if f.filename)
+        if not files:
+            return jsonify({"error": "No photo files in upload"}), 400
+        if len(files) > MAX_PHOTOS_PER_REQUEST:
+            return jsonify({
+                "error": f"Too many photos: max {MAX_PHOTOS_PER_REQUEST} "
+                         "per upload"}), 413
+        hint = (request.form.get("hint") or "").strip()[:500]
+        default_kind = (request.form.get("default_kind") or "").strip().lower()
+        if default_kind and default_kind not in storage.KINDS:
+            return jsonify({"error": "default_kind is not a recognised kind"}), 400
+        default_location = (request.form.get("default_location") or "").strip()[:200]
+
+        created, duplicates, errors = [], [], []
+        for upload in files:
+            raw = upload.read(MAX_PHOTO_BYTES + 1)
+            if len(raw) > MAX_PHOTO_BYTES:
+                errors.append({"filename": upload.filename,
+                               "error": "Photo is larger than 15 MB"})
+                continue
+            sha256 = hashlib.sha256(raw).hexdigest()
+            existing = store.find_photo_by_sha256(sha256)
+            if existing is not None:
+                duplicates.append({**_photo_public(existing),
+                                   "duplicate": True})
+                continue
+            try:
+                jpeg, width, height = _process_photo_bytes(
+                    raw, upload.filename, upload.content_type or "")
+            except ValidationError as exc:
+                errors.append({"filename": upload.filename,
+                               "error": str(exc)})
+                continue
+            stored_filename = f"{uuid.uuid4()}.jpg"
+            path = os.path.join(store.photos_dir, stored_filename)
+            tmp_path = path + ".tmp"
+            with open(tmp_path, "wb") as fh:
+                fh.write(jpeg)
+            os.replace(tmp_path, path)
+            photo = store.create_intake_photo({
+                "stored_filename": stored_filename,
+                "original_filename": os.path.basename(upload.filename)[:255],
+                "mime": "image/jpeg",
+                "bytes": len(jpeg),
+                "width": width,
+                "height": height,
+                "sha256": sha256,
+                "hint": hint,
+                "default_kind": default_kind,
+                "default_location": default_location,
+            })
+            created.append(_photo_public(photo))
+        status = 201 if created else (200 if duplicates else 400)
+        return jsonify({"photos": created, "duplicates": duplicates,
+                        "errors": errors}), status
+
+    @app.route("/api/intake/photos", methods=["GET"])
+    def intake_list_photos():
+        status = request.args.get("status")
+        if status and status not in ("pending", "proposed", "done"):
+            return jsonify({"error": "Unknown status"}), 400
+        return jsonify({
+            "photos": [_photo_public(p)
+                       for p in store.list_intake_photos(status)],
+            "counts": store.intake_counts(),
+        })
+
+    @app.route("/api/intake/photos/<photo_id>", methods=["GET"])
+    def intake_get_photo(photo_id):
+        photo = store.get_intake_photo(photo_id)
+        if photo is None:
+            return jsonify({"error": "Photo not found"}), 404
+        return jsonify({
+            "photo": _photo_public(photo),
+            "proposals": store.list_proposals(photo_id=photo_id),
+        })
+
+    @app.route("/api/intake/photos/<photo_id>/file", methods=["GET"])
+    def intake_photo_file(photo_id):
+        photo = store.get_intake_photo(photo_id)
+        if photo is None:
+            return jsonify({"error": "Photo not found"}), 404
+        # Stored filenames are server-generated UUIDs; basename + containment
+        # check anyway so a tampered DB row can't escape the photos dir.
+        filename = os.path.basename(photo["stored_filename"])
+        path = os.path.join(store.photos_dir, filename)
+        if os.path.dirname(os.path.abspath(path)) != os.path.abspath(
+                store.photos_dir) or not os.path.isfile(path):
+            return jsonify({"error": "Photo file missing"}), 404
+        with open(path, "rb") as fh:
+            data = fh.read()
+        return Response(data, mimetype="image/jpeg", headers={
+            "Cache-Control": "private, max-age=3600",
+            "Content-Disposition": f'inline; filename="{filename}"',
+        })
+
+    @app.route("/api/intake/photos/<photo_id>", methods=["DELETE"])
+    def intake_delete_photo(photo_id):
+        photo = store.delete_intake_photo(photo_id)
+        if photo is None:
+            return jsonify({"error": "Photo not found"}), 404
+        path = os.path.join(store.photos_dir,
+                            os.path.basename(photo["stored_filename"]))
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+        return jsonify({"deleted": photo_id})
+
+    @app.route("/api/intake/pending", methods=["GET"])
+    def intake_pending():
+        """Agent manifest: pending photos + catalogue context for dedupe."""
+        photos = store.list_intake_photos(status="pending")
+        catalogue = [{
+            "id": item["id"], "kind": item["kind"], "title": item["title"],
+            "creator": item["creator"], "year": item["year"],
+            "format": item["format"], "isbn": item["isbn"],
+            "barcode": item["barcode"],
+        } for item in store.list_items()]
+        cap = 2000
+        return jsonify({
+            "photos": [_photo_public(p) for p in photos],
+            "catalogue": catalogue[:cap],
+            "catalogue_total": len(catalogue),
+            "catalogue_truncated": len(catalogue) > cap,
+            "counts": store.intake_counts(),
+            "instructions": "See AGENT_INTAKE.md in Portal/Library. Fetch "
+                            "each photo from its file_url with the same "
+                            "bearer token, then POST proposals to "
+                            "/api/intake/photos/<id>/proposals.",
+        })
+
+    @app.route("/api/intake/photos/<photo_id>/proposals", methods=["POST"])
+    def intake_post_proposals(photo_id):
+        photo = store.get_intake_photo(photo_id)
+        if photo is None:
+            return jsonify({"error": "Photo not found"}), 404
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or not isinstance(
+                data.get("proposals"), list):
+            return jsonify(
+                {"error": "Expected {agent_note, proposals: [...]}"}), 400
+        if len(data["proposals"]) > MAX_PROPOSALS_PER_PHOTO:
+            return jsonify({"error": "Too many proposals for one photo"}), 413
+        agent_note = data.get("agent_note") or ""
+        if not isinstance(agent_note, str) or len(agent_note) > 5000:
+            return jsonify({"error": "agent_note must be a short string"}), 400
+        try:
+            proposals = [_validate_proposal(entry, photo)
+                         for entry in data["proposals"]]
+        except ValidationError as exc:
+            return jsonify({"error": str(exc)}), 400
+        result = store.replace_pending_proposals(
+            photo_id, proposals, agent_note=agent_note.strip())
+        return jsonify({
+            "photo": _photo_public(result["photo"]),
+            "proposals": store.list_proposals(photo_id=photo_id),
+            "duplicates_flagged": sum(
+                1 for p in result["proposals"] if p["duplicate_of_item_id"]),
+        })
+
+    @app.route("/api/intake/proposals", methods=["GET"])
+    def intake_list_proposals():
+        status = request.args.get("status")
+        if status and status not in ("pending", "approved", "rejected"):
+            return jsonify({"error": "Unknown status"}), 400
+        return jsonify(store.list_proposals(
+            photo_id=request.args.get("photo_id") or None, status=status))
+
+    @app.route("/api/intake/proposals/<proposal_id>/approve",
+               methods=["POST"])
+    def intake_approve_proposal(proposal_id):
+        data = request.get_json(silent=True) or {}
+        if not isinstance(data, dict):
+            return jsonify({"error": "Expected a JSON object"}), 400
+        force = bool(data.pop("force", False))
+        unknown = set(data) - set(PROPOSAL_FIELDS)
+        if unknown:
+            return jsonify({
+                "error": f"Unknown field(s): {', '.join(sorted(unknown))}"}), 400
+        try:
+            edited = validate_item_payload(data, partial=True) if data else {}
+        except ValidationError as exc:
+            return jsonify({"error": str(exc)}), 400
+        edited.pop("id", None)
+        outcome, payload = store.approve_proposal(
+            proposal_id, edited=edited, force=force)
+        if outcome == "not_found":
+            return jsonify({"error": "Proposal not found"}), 404
+        if outcome == "duplicate":
+            return jsonify({
+                "error": "This looks like an item already in your library",
+                "duplicate_of": payload,
+            }), 409
+        if outcome == "already":
+            return jsonify({"error": "Proposal already approved",
+                            "proposal": payload}), 409
+        return jsonify({"item": payload}), 201
+
+    @app.route("/api/intake/proposals/<proposal_id>/reject",
+               methods=["POST"])
+    def intake_reject_proposal(proposal_id):
+        proposal = store.reject_proposal(proposal_id)
+        if proposal is None:
+            return jsonify({"error": "Proposal not found"}), 404
+        return jsonify({"proposal": proposal})
+
+    @app.route("/api/intake/photos/<photo_id>/approve-all",
+               methods=["POST"])
+    def intake_approve_all(photo_id):
+        result = store.approve_all_proposals(photo_id)
+        if result is None:
+            return jsonify({"error": "Photo not found"}), 404
+        result["photo"] = _photo_public(result["photo"])
+        return jsonify(result)
+
+    @app.route("/api/intake/export.zip", methods=["GET"])
+    def intake_export_zip():
+        """Photos + manifest for backup or offline agent processing."""
+        intake = store.intake_backup()
+        proposals_by_photo = {}
+        for proposal in intake["proposals"]:
+            proposals_by_photo.setdefault(
+                proposal["photo_id"], []).append(proposal)
+        manifest = {
+            "exported_at": datetime.now(timezone.utc).isoformat(),
+            "photos": [],
+        }
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as archive:
+            for photo in intake["photos"]:
+                filename = os.path.basename(photo["stored_filename"])
+                path = os.path.join(store.photos_dir, filename)
+                entry = {k: photo.get(k) for k in (
+                    "id", "original_filename", "mime", "bytes", "width",
+                    "height", "sha256", "hint", "default_kind",
+                    "default_location", "status", "agent_note",
+                    "created_at", "processed_at")}
+                entry["file"] = f"photos/{filename}"
+                entry["proposals"] = proposals_by_photo.get(photo["id"], [])
+                if os.path.isfile(path):
+                    archive.write(path, entry["file"])
+                else:
+                    entry["missing_file"] = True
+                manifest["photos"].append(entry)
+            archive.writestr("manifest.json",
+                             json.dumps(manifest, indent=2))
+        return Response(buf.getvalue(), mimetype="application/zip", headers={
+            "Content-Disposition": "attachment; filename=intake-export.zip"})
 
     return app
 
