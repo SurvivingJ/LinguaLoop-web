@@ -4,8 +4,10 @@
 -- Date: 2026-12-18   Task: TASK-1206 (code review 2026-11-22; owner decision 2026-12-18: yes)
 -- Spec: wiki/decisions/ADR-061-one-transactional-write-per-dt-submission.md
 --
--- STATUS: NOT APPLIED. Written for review; apply only with the owner's go-ahead.
--- APPLY THIS BEFORE deploying the Python that calls it. There is no switch and no old write
+-- STATUS: APPLIED to the live project (kpfqrjtfxmujzolwsvdq) 2026-12-19 with the owner's go-ahead; verified:
+-- three functions, ACL {postgres=X/postgres,service_role=X/postgres}, search_path pinned, and a rolled-back
+-- smoke test on live (two attempts on one passage both saved, a repeat of the first refused, nothing left).
+-- This had to be applied BEFORE deploying the Python that calls it. There is no switch and no old write
 -- path: with the functions absent, every submit fails with an error that names this file (the
 -- grade is not stored; the learner's retry grades again). The functions are new, so applying them
 -- first changes nothing for the code that is live now.
