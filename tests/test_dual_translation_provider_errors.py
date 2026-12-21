@@ -203,6 +203,8 @@ class TestGraderPaths:
         assert contract['grader_trace']['single_call']['path'] == 'no_grade'
 
     def test_one_model_answering_is_not_unavailable(self, v6, monkeypatch):
+        # A paid fallback: the free-models quota refusal does not doom it.
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model')
         refused = {'n': 0}
 
         def _primary_refused_fallback_answers(*a, **k):
