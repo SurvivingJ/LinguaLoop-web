@@ -1,5 +1,6 @@
 /* Redesign 2026-11 — settings area: the Me tab (/profile), Study Plan and
-   Word List. Loaded on every page by templates/base.html, after styles.css.
+   Word List. Loaded by templates/base.html (after styles.css) on the pages
+   that render this area; see the endpoint map there.
    Every rule is scoped to .me-page, .sp-page or .wl-page (the body class each
    template sets), so nothing leaks into other pages. Tokens only.
    Mockup: wiki/demos/mobile-redesign-mockup.html screens.me, Profile(),

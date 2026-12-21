@@ -30,7 +30,8 @@
 
   // ---- Theme: applied before first paint to avoid a flash of the default.
   // Mirrors theme-manager.js (which owns these keys): data-theme for a named
-  // theme ('default' = no attribute), data-mode for a forced light/dark, and
+  // theme ('default' = no attribute), data-mode for a forced light/dark,
+  // data-scheme for the resolved light/dark the token blocks key off, and
   // data-bs-theme for Bootstrap's own dark styles.
   // Every theme has light and dark variants (ADR-081): the mode applies to
   // all. Before that, a named theme was fixed light or dark; until
@@ -57,6 +58,7 @@
       : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark'
         : 'light';
+  html.setAttribute('data-scheme', scheme);
   html.setAttribute('data-bs-theme', scheme);
   // Paper and lacquer grain (ADR-081): on unless Me > Settings turned it off.
   html.setAttribute('data-grain', stored('ld-grain') === 'off' ? 'off' : 'on');
@@ -131,13 +133,15 @@
   window.LinguaStudyLang.set(stored('selectedLanguageId'));
   ensureFont(stored('linguadojo-ui-lang'));
 
-  // ---- i18n preload: base.html preloads en.json (always needed as the
-  // fallback); the UI language is only known here. Mirrors detectLanguage()
-  // and the URL built in i18n-manager.js.
+  // ---- i18n preload: only the UI language's file (English included when
+  // that is the UI language; a non-English UI no longer downloads en.json as
+  // a fallback — see i18n-manager.js). Mirrors detectLanguage() and the URL
+  // built in i18n-manager.js.
   const versions = window.LINGUA_I18N_VERSIONS;
   let uiLang = stored('linguadojo-ui-lang');
   if (!uiLang || !versions[uiLang]) uiLang = (navigator.language || '').substring(0, 2);
-  if (uiLang !== 'en' && versions[uiLang]) {
+  if (!versions[uiLang]) uiLang = 'en';
+  if (versions[uiLang]) {
     const preload = document.createElement('link');
     preload.rel = 'preload';
     preload.as = 'fetch';

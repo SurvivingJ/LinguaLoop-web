@@ -177,23 +177,19 @@ def emit(sel, lines, indent='  '):
 
 out=[]
 out.append(START)
+# Dark blocks key off html[data-scheme='dark'] — the RESOLVED scheme, set
+# before first paint by js/pages/base-head.js and kept in sync by
+# theme-manager.js (forced mode, or the system setting in system mode).
+# That is one selector per block; keying off the system media query plus
+# data-mode instead would emit every dark block twice, verbatim.
 for name in T:
     for mode in ('light','dark'):
         p=T[name][mode]; L=block(name,mode,p)
         if name=='default':
-            if mode=='light':
-                out.append(emit(':root', L))
-            else:
-                inner=emit('  :root:not([data-theme], [data-mode=\'light\'])', L, '    ').replace('\n}', '\n  }')
-                out.append('@media (prefers-color-scheme: dark) {\n'+inner+'}\n\n')
-                out.append(emit(":root[data-mode='dark']:not([data-theme])", L))
+            sel = ':root' if mode=='light' else ":root[data-scheme='dark']:not([data-theme])"
         else:
-            if mode=='light':
-                out.append(emit(f":root[data-theme='{name}']", L))
-            else:
-                inner=emit(f"  :root[data-theme='{name}']:not([data-mode='light'])", L, '    ').replace('\n}', '\n  }')
-                out.append('@media (prefers-color-scheme: dark) {\n'+inner+'}\n\n')
-                out.append(emit(f":root[data-theme='{name}'][data-mode='dark']", L))
+            sel = f":root[data-theme='{name}']" if mode=='light' else f":root[data-theme='{name}'][data-scheme='dark']"
+        out.append(emit(sel, L))
         out.append('\n')
     # .ld-paper in dark mode: a light island (test selection keeps paper cards,
     # ADR-081). The theme's light tokens on a paper ground, with a deeper shadow
@@ -203,14 +199,11 @@ for name in T:
     L.insert(L.index(next(l for l in L if l.startswith('--brand:'))),
              '--card-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), 0 16px 30px -12px rgb(0 0 0 / 80%);')
     if name=='default':
-        sys_sel="  :root:not([data-theme], [data-mode='light']) .ld-paper"; forced=":root[data-mode='dark']:not([data-theme]) .ld-paper"
+        sel = ":root[data-scheme='dark']:not([data-theme]) .ld-paper"
     else:
-        sys_sel=f"  :root[data-theme='{name}']:not([data-mode='light']) .ld-paper"; forced=f":root[data-theme='{name}'][data-mode='dark'] .ld-paper"
-    inner=emit(sys_sel, L, '    ').replace('\n}', '\n  }')
-    out.append('@media (prefers-color-scheme: dark) {\n'+inner+'}\n\n')
-    out.append(emit(forced, L))
+        sel = f":root[data-theme='{name}'][data-scheme='dark'] .ld-paper"
+    out.append(emit(sel, L))
     out.append('\n')
-
 
 def main():
     if warn:

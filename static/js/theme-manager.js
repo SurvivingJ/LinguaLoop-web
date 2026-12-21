@@ -8,6 +8,9 @@
  *   mode   'system' | 'light' | 'dark'           -> html[data-mode]
  *          (no attribute for 'system'). Every theme has a light and a dark
  *          variant (Ink and Lacquer, ADR-081), so the mode applies to all.
+ *          The resolved variant is html[data-scheme='light'|'dark'], which
+ *          the CSS token blocks key off (one dark block per theme, not one
+ *          for the system setting and one for a forced mode).
  *
  * pages/base-head.js applies both before first paint (no flash); this file
  * keeps them in sync afterwards, renders the switchers and exposes the API
@@ -146,6 +149,7 @@
     else root.setAttribute('data-theme', currentTheme);
     if (currentMode === 'system') root.removeAttribute('data-mode');
     else root.setAttribute('data-mode', currentMode);
+    root.setAttribute('data-scheme', resolvedScheme());
     // Bootstrap's own dark styles (close icons, form-control chrome).
     root.setAttribute('data-bs-theme', resolvedScheme());
 
