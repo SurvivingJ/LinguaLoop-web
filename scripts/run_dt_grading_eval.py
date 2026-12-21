@@ -6,9 +6,9 @@ through `services.dual_translation.grader_cascade.grade_submission` (real OpenRo
 then computes the full §10 metric set via the pure functions in
 `services.dual_translation.eval_metrics` and writes a per-L2 markdown report.
 
-Framework: the TASK-628 Detector/Verifier v2 flow is the only cascade flow
-(v1 tier1/tier2 deleted, flag-removal phase 2); `--single-call` grades through
-the production single-call grader with v2 as its fallback.
+Grader: the production single-call grader (ADR-044), the only model-call
+flow since the v1 and v2 graders were removed (2026-12-21). An item neither
+single-call model could grade comes back with no scores.
 
 This is the regression gate every later Evidence-First task (623..632) re-runs. It measures
 the grader; it never modifies grading code.
@@ -18,12 +18,10 @@ Cost/paid discipline:
     ids, prints the plan, and exits WITHOUT spending anything.
   * One pass per L2 per invocation (grade each item exactly once). Tier-0-resolved items cost
     zero tokens (tier0's own result cache + full-marks short-circuit).
-  * Per-call (model, tokens) are recorded by wrapping grader_cascade.call_model_with_usage;
-    USD cost is computed from the OpenRouter pricing map (services.model_arena.pricing).
+  * Cost is what OpenRouter itself reported on each call (grader_trace.single_call.cost_usd).
 
-Single-call grader (ADR-044): `--single-call` grades through the PRODUCTION single-call
-flow (`grade_submission(..., single_call=True)` -> services.dual_translation.single_call_grader),
-needs taxonomy v6 (`--taxonomy-file migrations/dt_taxonomy_v6_seed.sql --fixture-set v6`),
+Single-call grader (ADR-044): grades through the PRODUCTION single-call flow
+(`grade_submission` -> services.dual_translation.single_call_grader), needs taxonomy v6 (`--taxonomy-file migrations/dt_taxonomy_v6_seed.sql --fixture-set v6`),
 reports the cost OpenRouter itself returned (grader_trace.single_call.cost_usd), never writes
 llm_calls rows, and honours `--max-cost-usd` (stop grading once the reported spend reaches it).
 `--dump-jsonl PATH` appends one line per graded item (errors, scores, grader_trace).
@@ -34,7 +32,7 @@ Usage:
     python scripts/run_dt_grading_eval.py --l2 zh --out report.md --live --limit 2   # cheap smoke
 
 Taxonomy candidate (TASK-849, evaluate-before-activate, mirrors --rubric-file):
-    python scripts/run_dt_grading_eval.py --l2 en --out r.md --framework-v2 \\
+    python scripts/run_dt_grading_eval.py --l2 en --out r.md \\
         --taxonomy-file migrations/dt_taxonomy_v6_seed.sql --fixture-set v6      # dry plan
   `--taxonomy-file` parses the seed's $taxonomy$ literal OFFLINE and pre-seeds
   grader_cascade._cfg_cache (taxonomy + taxonomy_version), so grading uses it without
@@ -49,7 +47,6 @@ import logging
 import math
 import os
 import sys
-import threading
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -79,7 +76,6 @@ from services.supabase_factory import SupabaseFactory, get_supabase_admin
 from services.dimension_service import DimensionService
 from services.dual_translation import eval_metrics as em
 from services.dual_translation import grader_cascade as gc
-from services.model_arena import pricing as arena_pricing
 
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("run_dt_grading_eval")
@@ -366,53 +362,6 @@ def _build_record(it: dict, contract: dict, rubric_cfg: dict, l2: str) -> dict:
 # Cost recording (wrap the model boundary grade_submission calls through)
 # ---------------------------------------------------------------------------
 
-class _CallRecorder:
-    """Wraps grader_cascade.call_model_with_usage to log (model, tokens) per LLM call."""
-
-    def __init__(self):
-        self.calls: list[dict] = []
-        self._orig = None
-        # TASK-643: the cascade now issues Tier 1 and Tier 2 concurrently in the
-        # forced-recheck branch, so _recording runs on two threads at once. Guard
-        # the append with a lock (list.append is atomic under CPython's GIL, but
-        # the explicit lock makes the contract hold regardless of interpreter).
-        self._lock = threading.Lock()
-
-    def __enter__(self):
-        self._orig = gc.call_model_with_usage
-
-        def _recording(model, prompt, **kwargs):
-            content, tin, tout, latency = self._orig(model, prompt, **kwargs)
-            with self._lock:
-                self.calls.append({"model": model, "in": int(tin or 0), "out": int(tout or 0)})
-            return content, tin, tout, latency
-
-        gc.call_model_with_usage = _recording
-        return self
-
-    def __exit__(self, *exc):
-        gc.call_model_with_usage = self._orig
-        return False
-
-    def total_cost(self, pricing_map: dict) -> float:
-        total = 0.0
-        for c in self.calls:
-            total += arena_pricing.compute_cost(c["in"], c["out"], pricing_map.get(c["model"], {}))
-        return total
-
-    @property
-    def slugs(self) -> list[str]:
-        return sorted({c["model"] for c in self.calls})
-
-    @property
-    def tokens_in(self) -> int:
-        return sum(c["in"] for c in self.calls)
-
-    @property
-    def tokens_out(self) -> int:
-        return sum(c["out"] for c in self.calls)
-
-
 def _tally_single_call(stats: dict, grader_trace: dict) -> None:
     """Accumulate the single-call flow's own usage from one grader_trace (ADR-044):
     every attempt's tokens and OpenRouter-reported cost, and which path graded."""
@@ -569,12 +518,9 @@ def _render_v6_section(v6: dict, log_counts: dict) -> list[str]:
 
 
 def _render_report(l2: str, metrics: dict, meta: dict) -> str:
-    fw_label = "v2 Detector/Verifier cascade"
-    fw_short = "v2"
-    if meta.get("single_call"):
-        fw_label = ("single-call generative grader (`grade_submission(single_call=True)`, ADR-044); "
-                    f"fallback flow {fw_short}; paths: {json.dumps(meta.get('single_call_paths') or {})}")
-        fw_short = "single-call"
+    fw_label = ("single-call generative grader (`grade_submission`, ADR-044); "
+                f"paths: {json.dumps(meta.get('single_call_paths') or {})}")
+    fw_short = "single-call"
     lines: list[str] = []
     lines.append(f"# DT Grading Eval — {fw_short} ({l2.upper()})")
     lines.append("")
@@ -598,10 +544,7 @@ def _render_report(l2: str, metrics: dict, meta: dict) -> str:
         lines.append("- **Taxonomy:** live (active DB row, or the DT_TAXONOMY_VERSION pin)")
     lines.append(f"- **Tokens:** {meta['tokens_in']:,} in / {meta['tokens_out']:,} out — "
                  f"model calls: {meta['n_calls']}")
-    if meta.get("single_call"):
-        lines.append(f"- **Cost:** ${meta['cost']:.6f} USD (as reported by OpenRouter on usage.cost)")
-    else:
-        lines.append(f"- **Est. cost:** ${meta['cost']:.4f} USD (model-arena pricing)")
+    lines.append(f"- **Cost:** ${meta['cost']:.6f} USD (as reported by OpenRouter on usage.cost)")
     lines.append("")
 
     span = metrics["span"]
@@ -666,13 +609,10 @@ def main() -> int:
                     help="Resume checkpoint path (sidecar JSON). Already-graded items are "
                          "reused (not re-paid); progress is saved after every item so a "
                          "mid-run teardown continues instead of restarting.")
-    ap.add_argument("--single-call", action="store_true",
-                    help="Grade with the ADR-044 single-call generative grader (production code "
-                         "path, passed explicitly as single_call=True). Needs taxonomy v6.")
     ap.add_argument("--dump-jsonl", default=None,
                     help="Append one JSON line per graded item (errors, scores, grader_trace).")
     ap.add_argument("--max-cost-usd", type=float, default=None,
-                    help="--single-call only: stop grading once the OpenRouter-reported spend "
+                    help="Stop grading once the OpenRouter-reported spend "
                          "of this run reaches this many USD.")
     ap.add_argument("--rubric-file", default=None,
                     help="Evaluate a CANDIDATE rubric config without activating it live: path to "
@@ -712,8 +652,7 @@ def main() -> int:
         kinds[it["kind"]] = kinds.get(it["kind"], 0) + 1
     print(f"[plan] L2={l2} L1={l1} fixture-set={args.fixture_set} items={len(items)} "
           f"(clean {kinds['clean']} / single {kinds['single']} / multi {kinds['multi']}) "
-          f"framework=v2"
-          f"{' single-call=on' if args.single_call else ''}")
+          f"grader=single-call")
 
     cand_tax = None
     if args.taxonomy_file:
@@ -775,11 +714,10 @@ def main() -> int:
 
     rubric_cfg = gc.get_active_rubric(db)
 
-    if args.single_call:
-        # An eval run is not production traffic: keep it out of llm_calls.
-        # _log_call is the grader's documented observability boundary.
-        from services.dual_translation import single_call_grader as _scg
-        _scg._log_call = lambda *a, **k: None
+    # An eval run is not production traffic: keep it out of llm_calls.
+    # _log_call is the grader's documented observability boundary.
+    from services.dual_translation import single_call_grader as _scg
+    _scg._log_call = lambda *a, **k: None
     sc_stats = {"cost": 0.0, "tokens_in": 0, "tokens_out": 0, "calls": 0, "slugs": set(), "paths": {}}
 
     # Resume: reuse already-graded records/skips (never re-paid), then grade the rest.
@@ -791,13 +729,12 @@ def main() -> int:
     if args.resume:
         print(f"[resume] loaded {resumed_count} graded + {len(skipped)} skipped from {args.resume}")
 
-    with _CallRecorder() as rec, _LogCounter() as log_counter:
+    with _LogCounter() as log_counter:
         for idx, it in enumerate(items, 1):
             if it["id"] in done_ids:
                 print(f"[{idx}/{len(items)}] {it['id']} — reused from checkpoint")
                 continue
-            if (args.single_call and args.max_cost_usd is not None
-                    and sc_stats["cost"] >= args.max_cost_usd):
+            if args.max_cost_usd is not None and sc_stats["cost"] >= args.max_cost_usd:
                 print(f"[budget] reported spend ${sc_stats['cost']:.6f} reached --max-cost-usd "
                       f"{args.max_cost_usd}; stopping before {it['id']}")
                 break
@@ -814,7 +751,6 @@ def main() -> int:
                     l1_language_id=l1_language_id,
                     age_tier=_age,
                     max_tier="tier2",
-                    single_call=args.single_call,
                 )),
                 it["id"],
             )
@@ -852,22 +788,9 @@ def main() -> int:
     metrics = em.aggregate_metrics(records, severity_order=em.SEVERITY_TRIAD_ORDER)
     metrics["v6"] = em.taxonomy_v6_metrics(records)  # TASK-849; additive, QWK untouched
 
-    # Cost from recorded per-call tokens x OpenRouter pricing.
-    try:
-        pricing_map = arena_pricing.get_pricing_map()
-    except Exception as exc:
-        logger.warning("could not fetch pricing map (%s); cost will show 0", exc)
-        pricing_map = {}
-    cost = rec.total_cost(pricing_map)
-    slugs, tokens_in, tokens_out, n_calls = rec.slugs, rec.tokens_in, rec.tokens_out, len(rec.calls)
-    if args.single_call:
-        # The single call does not go through call_model_with_usage; add what its
-        # traces reported (any v2/v1 fallback calls are already in `rec`).
-        cost += sc_stats["cost"]
-        slugs = sorted(set(slugs) | sc_stats["slugs"])
-        tokens_in += sc_stats["tokens_in"]
-        tokens_out += sc_stats["tokens_out"]
-        n_calls += sc_stats["calls"]
+    cost = sc_stats["cost"]
+    slugs = sorted(sc_stats["slugs"])
+    tokens_in, tokens_out, n_calls = sc_stats["tokens_in"], sc_stats["tokens_out"], sc_stats["calls"]
 
     meta = {
         "date": _dt.date.today().isoformat(),
@@ -877,11 +800,9 @@ def main() -> int:
         "tokens_out": tokens_out,
         "n_calls": n_calls,
         "cost": cost,
-        "single_call": args.single_call,
         "single_call_paths": sc_stats["paths"],
         "resumed": resumed_count,
         "skipped": [s["id"] for s in skipped],
-        "framework_v2": True,
         "rubric_file": args.rubric_file,
         "fixture_set": args.fixture_set,
         "taxonomy_file": args.taxonomy_file,

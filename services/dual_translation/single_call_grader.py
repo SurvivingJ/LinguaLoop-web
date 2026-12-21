@@ -21,33 +21,34 @@ Everything else is done in Python:
     becomes ``span_reference`` / ``corrected_form`` (``correction_source =
     model_quote``); a missing/unlocatable quote falls back to aligning the two
     sentences (``aligned_diff``) and finally to the whole reference sentence;
-  * each error goes through the same ``grader_cascade._decode_error`` validation
-    as the v1/v2 flows, so it comes out in the identical ``dt_error_instance``
-    shape with the template-rendered ``explanation`` (ADR-015);
+  * each error goes through ``grader_cascade._decode_error`` validation, so it
+    comes out in the ``dt_error_instance`` shape with the template-rendered ``explanation`` (ADR-015);
   * accuracy / fidelity / understandability are derived by the unchanged
     ``scoring.compute_dimension_bands``; naturalness / range are the model's
     judgments; ``scoring.compute_overall`` weighs all five.
 
-Dispatch (``grader_cascade._grade_cascade``, after the Tier 0 short-circuit,
-gated by ``Config.DT_SINGLE_CALL_GRADER``, default ON since 2026-11-14):
+Dispatch (``grader_cascade._grade_cascade``, after the Tier 0 short-circuit;
+the only model-call flow since the v1/v2 graders were removed, 2026-12-21):
 
-    primary model  --fails-->  fallback model (once)  --fails-->  configured flow
+    primary model  --fails-->  fallback model (once)  --fails-->  no grade
 
 "Fails" = the call raised, or the response was not a JSON object with an
-``errors`` list. ``grade`` then returns ``(None, failure)`` and the cascade grades
-the submission with the configured v2/v1 flow, stamping why on
-``grader_trace.single_call`` (``mark_fallback``). A single-call failure therefore
-never awards silent full marks. Any unexpected exception in here is treated the
-same way - this module must not be able to break grading. One exception to the
-chain: a provider refusal that dooms the remaining models (revoked key, key
-limit, no credits with only paid models left — ``provider_errors.dooms_chain``)
-stops it early, with the same no-grade outcome the full chain would produce.
+``errors`` list. ``grade`` then returns ``(None, failure)`` and the cascade
+answers ``no_grade_contract``: no scores, ``overall_band`` None, provisional,
+the reason on ``grader_trace.single_call``. The route persists nothing and the
+learner is asked to try again, so a single-call failure never awards silent
+full marks. Any unexpected exception in here is treated the
+same way - this module must not be able to break grading.
+One exception to the chain: a provider refusal of the primary model that dooms
+the fallback too (revoked key, key limit, no credits with only paid models
+left — ``provider_errors.dooms_chain``) stops it early, with the same no-grade
+outcome.
 
 Naturalness and range - scored, but NOT validated to the same standard
 ----------------------------------------------------------------------
-All five rubric dimensions are scored, as the grading contract expects. The two
-judged dimensions mirror the v2 Verifier: the same rubric band descriptors for
-the passage's age tier go in the prompt, and a judgment counts only when its
+All five rubric dimensions are scored, as the grading contract expects. For the two
+judged dimensions the rubric band descriptors for the passage's age tier go in
+the prompt, and a judgment counts only when its
 band is 1-4 AND its evidence quote is found in the learner text
 (``_decode_judgments``, the equivalent of ``grader_cascade._judgment_band`` /
 ``_has_valid_evidence``). In addition a naturalness band below 4 is discarded
@@ -100,11 +101,9 @@ dropped and counted (``dropped.unknown_type``) with a warning. Never silent.
 Budget gate
 -----------
 The route's daily token budget (TASK-601) degrades rather than hard-fails:
-at/over budget the cascade caps ``max_tier='tier1'``. The single call is
-cheaper than a tier-1-only grade, so it still runs, but capped to that one
-call — no fallback model, no Explainer second call (``budget_capped``) — so an
-over-budget submit costs at most the primary call plus, on its failure, the
-tier-1-only configured flow. Its tokens are still reported in
+at/over budget the cascade passes ``max_tier='tier1'`` and the single call runs
+capped to its primary model (``budget_capped``: no fallback model), so an
+over-budget submit costs at most one call. Its tokens are reported in
 ``grader_trace.tokens`` (what the budget sums).
 
 Persistence
@@ -347,17 +346,16 @@ def grade(
     """Grade one Tier-0-unresolved submission with the single-call flow.
 
     ``age_tier`` selects the rubric's naturalness/range band descriptors quoted in
-    the prompt (as the v2 Verifier does); None quotes none.
+    the prompt; None quotes none.
 
     ``budget_capped``: the user is at/over the daily token budget (TASK-601
-    degrade, never hard-fail). The single call still runs — it is cheaper than
-    a tier-1-only grade — but as the ONLY model call: no fallback model and no
-    Explainer second call. On failure the caller falls back to the configured
-    flow under its ``max_tier='tier1'`` cap, as before.
+    degrade, never hard-fail). The single call still runs, but as the ONLY
+    model call: no fallback model. On failure there is no grade, as for any
+    other failure.
 
     Returns ``(contract, None)`` on success, or ``(None, failure)`` when the flow
-    could not produce a grade — the caller then runs the configured flow and
-    passes its contract and ``failure`` to ``mark_fallback``. ``failure`` is
+    could not produce a grade — the caller then answers ``no_grade_contract``
+    with that ``failure``, which is
     ``{reason, attempts, assets, tokens}``.
     """
     try:
@@ -369,34 +367,53 @@ def grade(
         )
     except Exception as exc:  # noqa: BLE001 — never let this flow break grading
         logger.warning(
-            "dual_translation.single_call_grader: unexpected failure, using the configured flow: %s",
+            "dual_translation.single_call_grader: unexpected failure, no grade: %s",
             exc, exc_info=True,
         )
         return None, _failure(f"single-call error: {type(exc).__name__}: {str(exc)[:200]}", [], [])
 
 
-def mark_fallback(contract: dict, failure: dict) -> dict:
-    """Stamp a contract produced by the configured (v2/v1) flow with the fact that
-    the single-call flow was tried first and why it did not grade. The failed
-    attempts' tokens are added to ``grader_trace.tokens`` (they were spent, and
-    the daily budget sums that field) and their asset records ride along."""
-    trace = contract.setdefault("grader_trace", {})
-    tokens = trace.setdefault("tokens", {"in": 0, "out": 0})
+def no_grade_contract(db, tier0_result, failure: dict) -> dict:
+    """The contract when neither single-call model produced a grade: no
+    scores, ``overall_band`` None, provisional. Never a silent full-marks
+    default: the route persists nothing (a grade with no evidence would poison
+    the idempotency cache, TASK-633/ADR-019) and the learner is asked to try
+    again. The failed attempts' tokens are reported in ``grader_trace.tokens``
+    (they were spent, and the daily budget sums that field) and their asset
+    records ride along for ``dt_grading_call``."""
+    from services.dual_translation import grader_cascade as gc  # lazy: gc imports this module's caller
+
     spent = failure.get("tokens") or {}
-    tokens["in"] = int(tokens.get("in") or 0) + int(spent.get("in") or 0)
-    tokens["out"] = int(tokens.get("out") or 0) + int(spent.get("out") or 0)
-    fallback_flow = "v2" if trace.get("framework_version") == 2 else "v1"
-    trace["single_call"] = {
-        "used": False,
-        # circuit_breaker: the configured flow was not run at all — a
-        # provider refusal doomed it (see provider_errors.dooms_chain) and
-        # the contract is the no-grade outcome the full chain would have
-        # produced.
-        "path": "circuit_breaker" if failure.get("circuit_breaker")
-                else f"fallback_flow:{fallback_flow}",
-        "reason": failure.get("reason"),
-        "prompt_version": sc_prompts.PROMPT_VERSION,
-        "attempts": failure.get("attempts") or [],
+    contract = {
+        "scores": {},
+        "overall_band": None,
+        "diff": tier0_result.diff,
+        "errors": [],
+        "highlights": [],
+        "grader_trace": {
+            "tier": FLOW,
+            "deterministic_prefilter": False,
+            "cache_hit": False,
+            "tokens": {"in": int(spent.get("in") or 0), "out": int(spent.get("out") or 0)},
+            "slugs": [],
+            "framework_version": FLOW,
+            "provisional": True,
+            "rejected_count": 0,
+            "prompt_version": {
+                "rubric": gc.get_active_rubric_version(db),
+                "taxonomy": gc.get_active_taxonomy_version(db),
+            },
+            "fell_open": True,
+            "reason": failure.get("reason"),
+            "single_call": {
+                "used": False,
+                "path": "no_grade",
+                "reason": failure.get("reason"),
+                "prompt_version": sc_prompts.PROMPT_VERSION,
+                "attempts": failure.get("attempts") or [],
+            },
+        },
+        "provisional": True,
     }
     if failure.get("assets"):
         contract["grading_assets"] = failure["assets"]
@@ -466,7 +483,7 @@ def _grade(
         if attempt["status"] == STATUS_OK:
             # Decode inside the loop: an answer that parses but is mostly not
             # valid entries is malformed, and the next model gets its turn (then
-            # the configured flow) instead of storing a half-valid grade.
+            # no grade) instead of storing a half-valid grade.
             severity_rule = SEVERITY_RULES.get(slug, {}).get(l2_code, DEFAULT_SEVERITY_RULE)
             result = _decode(
                 gc, parsed["errors"], pairs=pairs, type_ids=type_ids, subtypes=subtypes,
@@ -502,8 +519,7 @@ def _grade(
         # credits with only paid models left) ends this flow here instead
         # of paying for a fallback call that will be refused the same way.
         # Only while nothing has answered: a malformed answer is an answer,
-        # and the ordinary fall-through stands. The cascade applies the
-        # same check before the configured flow.
+        # and the ordinary fall-through stands.
         answered = any(a["status"] != STATUS_CALL_FAILED for a in attempts)
         remaining = [s for _r, s in slugs[index + 1:]]
         if refusal is not None and not answered and remaining \
@@ -533,7 +549,7 @@ def _grade(
     assets[-1]["errors_kept"] = len(errors)
     assets[-1]["dropped"] = dict(dropped)
 
-    # ── word_choice variant (v6), exactly as the v2 flow does it ─────────
+    # ── word_choice variant (v6) ─────────────────────────────────────────
     variant_basis = None
     if prompts.variants_enabled(subtypes):
         variant_basis = word_choice_variant.resolve_variants(
@@ -656,7 +672,7 @@ def _grade(
 
 def _band_descriptors(rubric_cfg: dict, age_tier, l2_code: str) -> str:
     """The active rubric's naturalness/range band descriptors for this age tier
-    (the same text the v2 Verifier quotes), or "" when there are none."""
+    or "" when there are none."""
     if age_tier is None:
         return ""
     try:
@@ -1076,7 +1092,7 @@ def _decode_judgments(
 ) -> tuple[dict, dict]:
     """The model's naturalness / range judgments -> ({dim: band}, trace).
 
-    Mirrors the v2 Verifier's gate (``grader_cascade._judgment_band``): a judgment
+    Uses ``grader_cascade._judgment_band``'s gate: a judgment
     counts only with a band in 1..4 AND evidence that is really in the learner
     text. Here the evidence is a quote, so "valid" means it is found in the
     reproduction verbatim or after normalisation.

@@ -228,27 +228,23 @@ class Config:
     # of dt_grade.grader_trace token counts (in+out) for a user's submissions
     # since UTC midnight is compared against this each submit; at/over budget
     # degrades rather than hard-failing: the single-call grader is capped to
-    # its primary model only (no fallback call) and the v2 flow to
-    # max_tier='tier1' (Verifier skipped; judged dimensions drop out). Operator-adjustable
+    # its primary model only (no fallback call). Operator-adjustable
     # so a cost incident can be throttled without a code deploy.
     DT_DAILY_TOKEN_BUDGET = int(os.environ.get('DT_DAILY_TOKEN_BUDGET', '20000'))
 
-    # Dual Translation — single-call generative grader (ADR-044). Global config
-    # flag (ADR-013 rollout pattern), default ON since 2026-11-14 (owner approval
-    # after the prompt-v2 re-validation); export DT_SINGLE_CALL_GRADER=false to go
-    # back to the v2 flow. When on, a submission that Tier 0 does not
-    # resolve is graded by ONE structured-output call
+    # Dual Translation — single-call generative grader (ADR-044), the only
+    # model-call grader since 2026-12-21 (the v1 and v2 flows and the
+    # DT_SINGLE_CALL_GRADER switch were removed). A submission that Tier 0 does
+    # not resolve is graded by ONE structured-output call
     # (services.dual_translation.single_call_grader, prompt v2) that returns an
     # error list plus naturalness/range judgments; accuracy / fidelity /
-    # understandability are derived in Python by services.dual_translation.scoring,
-    # exactly as in the v2 flow. If the primary model errors or returns unusable
-    # JSON the fallback model is tried once; if that fails too the submission is
-    # graded by the v2 Detector/Verifier flow — never
-    # silently full-marked.
+    # understandability are derived in Python by services.dual_translation.scoring.
+    # If the primary model errors or returns unusable JSON the fallback model is
+    # tried once; if that fails too the submission gets no grade (nothing is
+    # stored, the learner is asked to try again) — never silently full-marked.
     # Requires taxonomy v6 and the rubric v5+ scoring keys to be the loaded
-    # config; under any other taxonomy the single call is skipped and the
-    # v2 flow grades (grader_trace.single_call.reason says why).
-    DT_SINGLE_CALL_GRADER = os.environ.get('DT_SINGLE_CALL_GRADER', 'True').lower() == 'true'
+    # config; under any other taxonomy no grade is given
+    # (grader_trace.single_call.reason says why).
     # The ADR-044 validated pair (primary + fallback). The free models that were the
     # temporary defaults from 2026-11-16 (particle-ai/particle-1:free,
     # nvidia/nemotron-3.5-super-vl:free) failed the gold set on 2026-11-23 — see
