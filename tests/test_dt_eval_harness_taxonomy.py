@@ -170,7 +170,7 @@ def test_stubbed_v6_run_scores_perfectly_and_renders_v6_section():
     assert ev["variant_basis"]["model"] >= ev["total"]
 
     meta = {"date": "2026-10-04", "l1": "zh", "slugs": [], "tokens_in": 0, "tokens_out": 0,
-            "n_calls": 0, "cost": 0.0, "framework_v2": True, "fixture_set": "v6",
+            "n_calls": 0, "cost": 0.0, "fixture_set": "v6",
             "taxonomy_file": str(V6_SEED), "taxonomy_version": version,
             "log_counts": {"exemplar_drop": 0, "no_explanation_template": 0}}
     report = runner._render_report("en", metrics, meta)

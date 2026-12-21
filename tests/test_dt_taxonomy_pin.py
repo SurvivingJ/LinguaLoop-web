@@ -13,7 +13,7 @@ import re
 import pytest
 
 from services.dimension_service import DimensionService
-from services.dual_translation import grader_cascade, prompts, tier0
+from services.dual_translation import grader_cascade, tier0
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MIG = ROOT / "migrations"
@@ -180,45 +180,6 @@ def test_v5_taxonomy_leaves_rubric_untouched(l2):
     assert grader_cascade.alias_rubric_exemplars(RUBRIC, TAX_V5, subtypes) is RUBRIC
 
 
-@pytest.mark.parametrize("l2", ["en", "zh", "ja"])
-def test_v5_prompts_byte_identical(l2):
-    subtypes = _subtypes(TAX_V5, l2)
-    aliased = grader_cascade.alias_rubric_exemplars(RUBRIC, TAX_V5, subtypes)
-    assert (prompts.build_detector_system_prompt(l2, aliased, subtypes)
-            == prompts.build_detector_system_prompt(l2, RUBRIC, subtypes))
-    assert (prompts.build_verifier_system_prompt(l2, aliased, 3, subtypes)
-            == prompts.build_verifier_system_prompt(l2, RUBRIC, 3, subtypes))
-
-
-@pytest.mark.parametrize("l2, v5_slug, v6_slug", [
-    ("en", "tense_aspect", "verb_form_tense"),
-    ("zh", "aspect_marker", "aspect_negation"),
-])
-def test_v6_maps_en_and_zh_exemplars(l2, v5_slug, v6_slug):
-    subtypes = _subtypes(TAX_V6, l2)
-    assert RUBRIC["exemplars"][l2]["error"]["subtype_slug"] == v5_slug
-    assert v5_slug not in subtypes and v6_slug in subtypes
-
-    # Without the alias the v6 Detector prompt has no worked exemplar at all.
-    assert prompts._detector_exemplar_text(RUBRIC, l2, subtypes) == ""
-
-    aliased = grader_cascade.alias_rubric_exemplars(RUBRIC, TAX_V6, subtypes)
-    assert aliased["exemplars"][l2]["error"]["subtype_slug"] == v6_slug
-    block = prompts._detector_exemplar_text(aliased, l2, subtypes)
-    assert block, "exemplar should render under v6 once aliased"
-    assert f'"subtype": {subtypes.index(v6_slug)}' in block
-
-
-def test_v6_ja_split_exemplar_is_still_dropped(caplog):
-    subtypes = _subtypes(TAX_V6, "ja")
-    assert TAX_V6["legacy_aliases"]["particle_wa_ga"]["kind"] == "split"
-    aliased = grader_cascade.alias_rubric_exemplars(RUBRIC, TAX_V6, subtypes)
-    assert aliased["exemplars"]["ja"] is RUBRIC["exemplars"]["ja"]
-    with caplog.at_level("WARNING"):
-        assert prompts._detector_exemplar_text(aliased, "ja", subtypes) == ""
-    assert "dropping the ja Detector exemplar" in caplog.text
-
-
 def test_alias_never_mutates_the_cached_rubric():
     before = json.dumps(RUBRIC, sort_keys=True, ensure_ascii=False)
     grader_cascade.alias_rubric_exemplars(RUBRIC, TAX_V6, _subtypes(TAX_V6, "en"))
@@ -252,7 +213,7 @@ def test_alias_covers_detector_map_and_skips_split_and_dropped():
 
 
 # ---------------------------------------------------------------------------
-# Wiring: grade_submission hands the aliased rubric to the grading flow
+# Wiring: grade_submission hands the aliased rubric to the single-call grader
 # ---------------------------------------------------------------------------
 
 def test_grade_submission_passes_aliased_rubric_under_pin(monkeypatch):
@@ -263,11 +224,13 @@ def test_grade_submission_passes_aliased_rubric_under_pin(monkeypatch):
     tier0.clear_cache()
     captured = {}
 
-    def _fake_v2(db, **kw):
-        captured.update(kw)
-        return {"captured": True}
+    from services.dual_translation import single_call_grader
 
-    monkeypatch.setattr(grader_cascade, "_grade_v2", _fake_v2)
+    def _fake_single_call(db, **kw):
+        captured.update(kw)
+        return {"captured": True}, None
+
+    monkeypatch.setattr(single_call_grader, "grade", _fake_single_call)
     out = grader_cascade.grade_submission(
         _db(), passage_id=-841, gold_l2="She has lived in Osaka since 2019.",
         reproduction="She lives in Osaka since 2019.", l2_language_id=2,

@@ -409,15 +409,14 @@ def submit(submission_id: int) -> ApiResponse:
                 **(target_ctx or {}),
             )
 
-        # ADR-044: the single-call grader's per-model-call records are storage
-        # material, not part of the response contract — take them off before the
-        # contract is returned or persisted. With the configured flow's failed
-        # calls they become dt_grading_call rows on every exit below, including
-        # those that store no grade (the only record of why grading failed).
-        call_records = output_sanitizer.sanitize_assets(_grading_call_records(
-            contract, contract.pop('grading_assets', None), grading_calls,
-            passage['l2_language_id'],
-        ))
+        # ADR-044: the single-call grader's per-model-call records (one per
+        # attempt, failed ones included) are storage material, not part of the
+        # response contract — take them off before the contract is returned or
+        # persisted. They become dt_grading_call rows on every exit below,
+        # including those that store no grade (the only record of why grading
+        # failed).
+        call_records = output_sanitizer.sanitize_assets(
+            list(contract.pop('grading_assets', None) or []))
 
         # The grading provider refused every call (key limit / no credits /
         # bad key / daily quota) and no model answered: nothing graded this
@@ -439,8 +438,9 @@ def submit(submission_id: int) -> ApiResponse:
                 503, error_code=provider_errors.ERROR_CODE,
             )
 
-        # TASK-628: a v2 grade with no scores (both the Detector and the Verifier
-        # failed) is provisional and carries no evidence. Persisting it would poison
+        # A grade with no scores (neither single-call model produced one,
+        # single_call_grader.no_grade_contract) is provisional and carries no
+        # evidence. Persisting it would poison
         # the idempotency cache — dt_grade.submission_id is UNIQUE, so _cached_grade
         # would then serve that empty grade forever (the TASK-633/ADR-019 hazard).
         # Skip persistence so the learner's retry re-grades; the provisional contract
@@ -2136,9 +2136,10 @@ def _cached_grade(db, submission_id: int) -> Optional[dict]:
         'errors': errors,
         'grader_trace': ({k: v for k, v in grade['grader_trace'].items() if k != 'repeat'}
                          if isinstance(repeat, dict) else grade['grader_trace']),
-        # TASK-628: surface the persisted provisional flag so a cached provisional
-        # grade (a single-tier failure that still had evidence) keeps showing the
-        # retry notice. Absent on v1/tier0 grader_trace -> defaults False.
+        # TASK-628: surface the persisted provisional flag (stored on grades from
+        # the removed v2 grader when one of its two calls failed) so such a cached
+        # grade keeps showing the retry notice. Absent on single-call/tier0
+        # grader_trace -> defaults False.
         'provisional': (grade['grader_trace'] or {}).get('provisional', False),
     }
     if isinstance(repeat, dict):
@@ -2182,8 +2183,8 @@ def _read_error_rows(db, submission_id: int) -> list:
 
 
 # The dt_error_instance columns a cascade error dict may carry into the insert.
-# The insert is column-whitelisted (not `{**error}`) because the v2 contract's
-# errors now also carry response-only fields that are NOT columns — e.g.
+# The insert is column-whitelisted (not `{**error}`) because the contract's
+# errors also carry response-only fields that are NOT columns — e.g.
 # `explanation_parts` (TASK-630 §6c: the concatenated `explanation` string is
 # persisted, its {rule, application} breakdown is returned but not stored). Mirrors
 # the select list `_cached_grade` reads back.
@@ -2197,9 +2198,8 @@ _ERROR_INSERT_COLUMNS = (
 
 # ADR-044: columns added by migrations/dt_grading_assets.sql (per-error grader
 # fields the single-call flow emits), read and written unless they have just
-# been found missing (`_asset_columns_usable`). Errors from the v1/v2 flows
-# simply do not carry these keys (`_error_row` copies only what is present),
-# so their rows keep NULLs.
+# been found missing (`_asset_columns_usable`). Errors stored by the removed v1/v2
+# flows did not carry these keys, so their rows keep NULLs.
 _GRADING_ASSET_ERROR_COLUMNS = (
     'sentence_index', 'model_severity', 'model_note', 'span_source', 'correction_source',
     'confidence_label', 'explanation_source',
@@ -2248,45 +2248,6 @@ _GRADING_CALL_COLUMNS = (
     'taxonomy_version', 'rubric_version', 'response', 'errors_raw', 'errors_kept',
     'dropped', 'result', 'raw_response', 'raw_truncated',
 )
-
-# Single-call attempts are recorded by the grader itself (its asset records);
-# a failure noted under any other role came from the configured v1/v2 flow.
-_SINGLE_CALL_ROLES = ('primary', 'fallback')
-# dt_grading_call.prompt_version for a configured-flow call: that flow's prompts
-# are built per request and carry no version string of their own.
-_CONFIGURED_FLOW_PROMPT_VERSION = 'configured-flow'
-
-
-def _grading_call_records(contract: dict, grading_assets: Optional[list],
-                          grading_calls, l2_language_id) -> list:
-    """Every grading model call worth a dt_grading_call row for this submit:
-    the single-call grader's own attempt records, plus one ``call_failed`` row
-    per configured-flow (v1/v2) call that raised, with the provider's error
-    text. Written whether or not a grade is saved, so a submit that stored no
-    grade still says, in the database, which model failed and why."""
-    records = list(grading_assets or [])
-    trace = contract.get('grader_trace') or {}
-    flow = 'v2' if trace.get('framework_version') == 2 else 'v1'
-    after_single_call = isinstance(trace.get('single_call'), dict)
-    l2_code = DimensionService.get_language_code(l2_language_id)
-    for failure in getattr(grading_calls, 'failures', None) or []:
-        if failure.get('role') in _SINGLE_CALL_ROLES:
-            continue
-        records.append({
-            'flow': flow,
-            'role': 'fallback' if after_single_call else 'primary',
-            'model_slug': failure.get('slug') or 'unknown',
-            'prompt_version': _CONFIGURED_FLOW_PROMPT_VERSION,
-            'prompt_variant': failure.get('role') or None,
-            'l2_code': l2_code,
-            'status': 'call_failed',
-            'error': failure.get('error'),
-            'tokens_in': 0,
-            'tokens_out': 0,
-            'raw_truncated': False,
-        })
-    return records
-
 
 def _error_columns(with_assets: bool = True) -> tuple:
     """The dt_error_instance columns to insert and to read back right now.
@@ -2397,8 +2358,7 @@ def _persist_grading_assets(db, submission_id: int, assets: Optional[list]) -> N
     no grade (provider refusal, provisional or malformed grade) it runs alone,
     so the failed calls and their error text are still recorded — a submission
     retried after such a failure can therefore carry rows from several attempts.
-    A no-op when there are no records (a tier-0 grade, or a v1/v2 grade whose
-    calls all succeeded) or while the asset columns were just found missing
+    A no-op when there are no records (a tier-0 grade) or while the asset columns were just found missing
     (`_asset_columns_usable`) — the grader_trace stored on dt_grade still names
     the model, prompt version, usage and cost."""
     if not assets or not _asset_columns_usable():
