@@ -155,6 +155,13 @@ def _entailment_backend_llm(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_gloss_pool_files(monkeypatch, tmp_path_factory):
+    """Gloss pools load from each test's fake database, not from the committed
+    snapshots in data/lexicon (a test that wants a file sets its own folder)."""
+    monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path_factory.getbasetemp() / 'no-gloss-pool-files'))
+
+
+@pytest.fixture(autouse=True)
 def _dt_no_model_calls(monkeypatch):
     """No test makes a real Dual Translation grading call.
 

@@ -1046,7 +1046,7 @@ class TestGenerationOrchestrator:
         }
         if payload_update:
             try:
-                self.db.client.table('tests').update(payload_update) \
+                self.db.client.table('tests').update(payload_update, returning='minimal') \
                     .eq('id', str(test_id)).execute()
                 logger.info(f"Script payloads saved for {slug}: {sorted(payload_update)}")
             except Exception as e:
@@ -1272,7 +1272,7 @@ class TestGenerationOrchestrator:
                 db.table('tests').update({
                     'vocab_sense_ids': sense_ids,
                     'vocab_token_map': token_map,
-                }).eq('id', str(test_id)).execute()
+                }, returning='minimal').eq('id', str(test_id)).execute()
 
                 # Assign per-question sense_ids: match vocab lemmas against
                 # each question's text + choices (not all transcript senses)
@@ -1287,7 +1287,7 @@ class TestGenerationOrchestrator:
                         q, lemma_to_sense, sense_ids
                     )
                     db.table('questions') \
-                        .update({'sense_ids': q_senses}) \
+                        .update({'sense_ids': q_senses}, returning='minimal') \
                         .eq('id', q['id']) \
                         .execute()
 
@@ -1358,7 +1358,7 @@ class TestGenerationOrchestrator:
         try:
             self.db.client.table('tests').update({
                 'vocab_sense_stats': stats,
-            }).eq('id', str(test_id)).execute()
+            }, returning='minimal').eq('id', str(test_id)).execute()
         except Exception as e:
             # Last line of defence: if even the shortfall record cannot be
             # written, say so loudly rather than returning quietly.

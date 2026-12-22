@@ -62,9 +62,9 @@ import argparse
 import logging
 
 try:
-    from _common import base_parser, bootstrap
+    from _common import base_parser, bootstrap, bulk_update
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import base_parser, bootstrap
+    from scripts._common import base_parser, bootstrap, bulk_update
 
 bootstrap()
 
@@ -351,7 +351,7 @@ def apply_decisions(db, sheet: dict, args) -> dict:
             'vocab_sense_ids': sense_ids,
             'vocab_sense_stats': vocab_stats,
             'vocab_token_map': token_map,
-        }).eq('id', test_id).execute()
+        }, returning='minimal').eq('id', test_id).execute()
         logger.info(
             "test %s: linked %d senses (%d selected, %d created), %d/%d tokens linked",
             test_id, len(sense_ids), stats['selected'], stats['created'],
@@ -422,7 +422,7 @@ def rebuild_from_token_map(db, args) -> int:
             break
         offset += PAGE
 
-    updated = 0
+    updates = []
     for test in rows:
         if (test.get('vocab_sense_ids') or []) and not args.force:
             continue
@@ -440,17 +440,16 @@ def rebuild_from_token_map(db, args) -> int:
             logger.info("[DRY RUN] test %s (%s): would link %d senses from token map",
                         test['id'], test.get('slug'), len(sense_ids))
         else:
-            db.table('tests').update({
-                'vocab_sense_ids': sense_ids,
-                'vocab_sense_stats': {'unique_senses': len(sense_ids),
-                                      'source': 'token_map_rebuild'},
-            }).eq('id', test['id']).execute()
-            logger.info("test %s (%s): linked %d senses from token map",
+            logger.info("test %s (%s): linking %d senses from token map",
                         test['id'], test.get('slug'), len(sense_ids))
-        updated += 1
+        updates.append({'id': test['id'], 'vocab_sense_ids': sense_ids,
+                        'vocab_sense_stats': {'unique_senses': len(sense_ids),
+                                              'source': 'token_map_rebuild'}})
 
+    if not args.dry_run:
+        bulk_update(db, 'tests', updates, strict=True)
     logger.info("%s %d test(s) from existing token maps",
-                'Would update' if args.dry_run else 'Updated', updated)
+                'Would update' if args.dry_run else 'Updated', len(updates))
     return 0
 
 

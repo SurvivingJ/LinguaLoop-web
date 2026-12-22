@@ -21,7 +21,7 @@ open_questions:
   - "PQ14 OPEN: Chinese launches on today's word pool (3,623 words) before the Chinese pool refresh. Default: yes."
   - "PQ15 OPEN: Proceed although the database is at its size limit (about 20–25 KB per placement)? Default: yes."
   - "PQ16 OPEN: Exclude account 110fb390 (looks automated) from every validation. Default: yes."
-  - "PQ17 OPEN, direction given (owner, 2026-12-22): new learners pick a level on the official scale and the placement starts there. Prototyped in wiki/demos/welcome-*.html; still to specify: how a stated level sets the warm-up words, which today always cover all seven frequency levels."
+  - "PQ17 ANSWERED (owner, 2026-12-22): the stated level sets only the order of the opening words, from that level outwards; same words per level, same scoring (ADR-087, TASK-1363)."
   - "PQ18 OPEN: Does the placement replace the open-ended check in navigation? Default: no."
   - "PQ19 OPEN: May a placement move the learner's test level? Default: not until the report's OQ33 (how 'I don't know' is scored there) is answered."
   - "PQ20 OPEN: 'Practise these readings' for every tier in v1? Default: yes."

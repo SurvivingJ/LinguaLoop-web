@@ -41,3 +41,13 @@ place where authorisation and input validation can live (hence TASK-882).
 
 ## Residual (recorded 2026-10-14)
 Vocab-dojo gate and stress-test results use a signed battery token that closes forging a bare `passed` flag, but per-item `is_correct` stays client-reported and the token is replayable for 1 hour. Not closed: needs server-side grading per exercise type (and optionally single-use tokens).
+
+## Amendment 2026-12-22: no direct client reads either
+Owner approved closing public read access after [[evaluations/database-audit-2026-12-22]] (I1) showed that anyone could download the
+dictionary without signing in. `anon` and `authenticated` now hold no privilege on any table or view in `public`
+(`migrations/security_close_client_reads.sql`, applied live). This replaces "at most own-row SELECT" in Decision 2.
+
+**Future mobile app:** it should call the Flask API like the website, which needs no database access. If a table must be read
+directly (for example offline word lists), `GRANT SELECT` on that table to `authenticated` only, check its RLS policy first, and
+record it here. The RLS policies were kept for this. `dim_vocabulary` and `dim_word_senses` policies let every caller read every
+row, internal notes included, so grant named columns there, not the whole table.

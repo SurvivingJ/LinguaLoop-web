@@ -60,7 +60,7 @@ taken later from My vocabulary also starts there. A resumed session keeps its st
 Today `warmup_order` asks two words from each of seven frequency bands: band 7 (commonest) down to 1, then a random second pass.
 `next_band` then chooses by variance.
 
-**Default for WQ1:** `warmup_order(rng, start_band)` keeps two words per band but orders each pass by distance from
+**Decided ([[decisions/ADR-087-stated-level-orders-placement-opening]]):** `warmup_order(rng, start_band)` keeps two words per band but orders each pass by distance from
 `start_band`, the commoner band first on ties. `start_band = NULL` keeps today's order. Quotas, scoring and stopping do not change.
 
 **Level to band** must be measured, not guessed: for each HSK and JLPT level, the band holding the median of that level's words
