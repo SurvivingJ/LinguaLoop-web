@@ -40,9 +40,9 @@ import time
 from datetime import datetime, timezone
 
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -101,9 +101,9 @@ def main() -> int:
             'selected': [], 'done': {}, 'failed': {},
         }
 
-        test_ids = [r['id'] for r in (
-            db.table('tests').select('id').eq('language_id', lid)
-              .eq('is_active', True).limit(2000).execute().data or []
+        test_ids = [r['id'] for r in paginate(
+            lambda: db.table('tests').select('id').eq('language_id', lid)
+            .eq('is_active', True).order('id')
         )]
         counts = rcb.sense_ids_for_tests(db, test_ids)
         free = set(rcb.senses_without_assets(db, [s for s, _ in counts.most_common()]))

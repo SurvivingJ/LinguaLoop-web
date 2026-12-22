@@ -67,9 +67,9 @@ from collections import Counter
 from datetime import datetime, timezone
 
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -162,9 +162,9 @@ def senses_without_assets(db, sense_ids: list[int]) -> list[int]:
     have: set[int] = set()
     for i in range(0, len(sense_ids), 300):
         chunk = sense_ids[i:i + 300]
-        rows = (db.table('word_assets').select('sense_id')
-                  .in_('sense_id', chunk).execute().data or [])
-        have.update(r['sense_id'] for r in rows)
+        have.update(r['sense_id'] for r in paginate(
+            lambda: db.table('word_assets').select('sense_id')
+            .in_('sense_id', chunk).order('id')))
     return [s for s in sense_ids if s not in have]
 
 
@@ -184,8 +184,8 @@ def sense_ids_for_tests(db, test_ids: list[str]) -> Counter:
 def spend_since(db, since_iso: str) -> tuple[int, float, int]:
     """(calls, usd, rows_with_null_cost) logged since a timestamp."""
     try:
-        rows = (db.table('llm_calls').select('cost_usd')
-                  .gte('created_at', since_iso).limit(50000).execute().data or [])
+        rows = list(paginate(lambda: db.table('llm_calls').select('cost_usd')
+                             .gte('created_at', since_iso).order('id')))
     except Exception as exc:                                  # table/col drift
         logger.debug('spend query failed: %s', exc)
         return (0, 0.0, 0)
@@ -270,13 +270,13 @@ def phase_preflight(db, state: dict) -> list[str]:
         # vocabulary dimension directly.
         vocab_ids = [r['id'] for r in (
             db.table('dim_vocabulary').select('id')
-              .eq('language_id', lid).limit(2000).execute().data or [])]
+              .eq('language_id', lid).order('id').limit(1000).execute().data or [])]
         sense_ids: list[int] = []
         for i in range(0, len(vocab_ids), 300):
             chunk = vocab_ids[i:i + 300]
-            rows = (db.table('dim_word_senses').select('id')
-                      .in_('vocab_id', chunk).execute().data or [])
-            sense_ids.extend(r['id'] for r in rows)
+            sense_ids.extend(r['id'] for r in paginate(
+                lambda: db.table('dim_word_senses').select('id')
+                .in_('vocab_id', chunk).order('id')))
         if not sense_ids:
             problems.append(f'no existing {lang} test carries vocab_sense_ids, '
                             f'and dim_vocabulary/dim_word_senses has no {lang} '
@@ -388,6 +388,11 @@ def phase_canary(db, state: dict) -> bool:
     return True
 
 
+def _test_ids(db, language_id: int) -> set:
+    return {r['id'] for r in paginate(lambda: db.table('tests').select('id')
+                                      .eq('language_id', language_id).order('id'))}
+
+
 def phase_tests(db, state: dict) -> None:
     from services.test_generation.orchestrator import (
         TestGenerationOrchestrator, BatchConfig,
@@ -397,9 +402,7 @@ def phase_tests(db, state: dict) -> None:
     print(f'\n── tests: {cfg["tests"]} × {LANG_NAME[lang]} {cfg["test_type"]} '
           + '─' * 20)
 
-    before = {r['id'] for r in (db.table('tests').select('id')
-                                 .eq('language_id', lid).limit(10000)
-                                 .execute().data or [])}
+    before = _test_ids(db, lid)
     since = datetime.now(timezone.utc).isoformat()
     t0 = time.time()
 
@@ -411,9 +414,7 @@ def phase_tests(db, state: dict) -> None:
         tier_id=cfg['tier_id'],
     ))
 
-    after = {r['id'] for r in (db.table('tests').select('id')
-                                .eq('language_id', lid).limit(10000)
-                                .execute().data or [])}
+    after = _test_ids(db, lid)
     new_ids = sorted(after - before)
     calls, usd, nulls = spend_since(db, since)
 

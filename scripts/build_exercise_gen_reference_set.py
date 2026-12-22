@@ -142,7 +142,7 @@ def fetch_tier_difficulty(db) -> dict[str, tuple[int, int]]:
 
 def fetch_blocklisted_sense_ids(db) -> set[int]:
     ids: set[int] = set()
-    for row in _paginate(lambda: db.table(BLOCKLIST_TABLE).select('sense_id')):
+    for row in _paginate(lambda: db.table(BLOCKLIST_TABLE).select('sense_id').order('sense_id')):
         ids.add(row['sense_id'])
     return ids
 
@@ -155,6 +155,7 @@ def fetch_benchmark_sense_ids(db, language_id: int) -> set[int]:
         .eq('model_used', BENCHMARK_MODEL)
         .eq('is_valid', True)
         .eq('language_id', language_id)
+        .order('id')
     ):
         ids.add(row['sense_id'])
     return ids
@@ -169,6 +170,7 @@ def fetch_exercise_tiers_by_sense(db, sense_ids: list[int]) -> dict[int, list[st
             lambda chunk=chunk: db.table('exercises')
             .select('word_sense_id,complexity_tier')
             .in_('word_sense_id', chunk)
+            .order('id')
         ):
             tiers[row['word_sense_id']].append(row['complexity_tier'])
     return tiers
@@ -204,7 +206,7 @@ def fetch_native_sense_rows(db, language_id: int, sense_ids: list[int] | None = 
 
     have_exercises: set[int] = set()
     if require_no_exercises:
-        for row in _paginate(lambda: db.table('exercises').select('word_sense_id')):
+        for row in _paginate(lambda: db.table('exercises').select('word_sense_id').order('id')):
             wsid = row.get('word_sense_id')
             if wsid is not None:
                 have_exercises.add(wsid)
@@ -237,6 +239,7 @@ def fetch_native_sense_rows(db, language_id: int, sense_ids: list[int] | None = 
             lambda: db.table('dim_word_senses')
             .select(select_cols)
             .eq('word_language_id', language_id)
+            .order('id')
         ):
             _handle_batch([row])
 

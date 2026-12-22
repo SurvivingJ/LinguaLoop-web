@@ -28,9 +28,9 @@ import random
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -57,12 +57,11 @@ def main() -> None:
     args = ap.parse_args()
 
     db = admin_db()
-    rows = (
-        db.table('tests')
+    rows = list(paginate(
+        lambda: db.table('tests')
         .select('id, transcript, age_tier_score, age_tier_confidence')
         .eq('is_active', True).eq('language_id', LANG_IDS[args.lang])
-        .not_.is_('age_tier_score', 'null').limit(2000).execute()
-    ).data
+        .not_.is_('age_tier_score', 'null').order('id')))
     rows.sort(key=lambda r: r['age_tier_score'])
     n = min(args.n, len(rows))
     picked = [rows[round(k * (len(rows) - 1) / max(n - 1, 1))] for k in range(n)]

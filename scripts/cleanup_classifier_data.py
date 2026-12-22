@@ -28,9 +28,9 @@ import re
 import logging
 
 try:
-    from _common import base_parser, bootstrap
+    from _common import base_parser, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import base_parser, bootstrap
+    from scripts._common import base_parser, bootstrap, paginate
 
 bootstrap()
 
@@ -138,7 +138,7 @@ def _fetch_all(db, table, columns, language_id=None, chunk=1000):
     rows = []
     offset = 0
     while True:
-        q = db.table(table).select(columns)
+        q = db.table(table).select(columns).order('id')
         if language_id is not None:
             q = q.eq('language_id', language_id)
         resp = q.range(offset, offset + chunk - 1).execute()
@@ -212,20 +212,20 @@ def fix_classifiers(db, dry_run: bool) -> int:
 def _merge_classifier(db, src_id, dst_id):
     """Move all noun pairs from src classifier to dst; delete src."""
     # Insert pairs that don't already exist under dst
-    src_pairs = (
-        db.table('dim_classifier_noun_pairs')
-          .select('id, lemma_text, classifier_id, is_primary, frequency_score, source, noun_sense_id, language_id')
-          .eq('classifier_id', src_id)
-          .execute()
-    ).data or []
+    # Paged: the source pairs are deleted below, so a read cut off at 1000 rows
+    # would lose the rest.
+    src_pairs = list(paginate(
+        lambda: db.table('dim_classifier_noun_pairs')
+        .select('id, lemma_text, classifier_id, is_primary, frequency_score, source, noun_sense_id, language_id')
+        .eq('classifier_id', src_id).order('id')
+    ))
 
     dst_existing = {
-        r['lemma_text'] for r in (
-            db.table('dim_classifier_noun_pairs')
-              .select('lemma_text')
-              .eq('classifier_id', dst_id)
-              .execute()
-        ).data or []
+        r['lemma_text'] for r in paginate(
+            lambda: db.table('dim_classifier_noun_pairs')
+            .select('lemma_text')
+            .eq('classifier_id', dst_id).order('id')
+        )
     }
     for p in src_pairs:
         if p['lemma_text'] in dst_existing:
