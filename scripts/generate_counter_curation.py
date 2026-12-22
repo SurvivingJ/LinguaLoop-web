@@ -19,7 +19,7 @@ Flags:
   --count N                    nouns to request per counter (default config)
   --limit N                    cap number of counters processed
   --ceiling USD                abort before the next counter once spend since
-                               the run started exceeds this
+                               the run started exceeds this, or cannot be read
   --report                     print the sign-off report over existing JSON and
                                exit without calling any model
 
@@ -39,17 +39,11 @@ import sys
 from datetime import datetime, timezone
 
 try:
-    from _common import bootstrap, paginate
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import bootstrap, paginate
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap()
-
-
-from services.supabase_factory import SupabaseFactory, get_supabase_admin
-
-if not SupabaseFactory.is_initialized():
-    SupabaseFactory.initialize()
 
 from services.counter_curation.config import (
     APPROVED_FILE, JUDGE_ACCEPT_THRESHOLD, LANGUAGE_ID_JA, OUTPUT_DIR,
@@ -113,8 +107,8 @@ def _existing_vocab(db, nouns: list[str]) -> set[str]:
     return found
 
 
-def _spend_since(db, since_iso: str) -> float:
-    """Actual USD spent since a timestamp, from llm_calls.cost_usd."""
+def _spend_since(db, since_iso: str) -> float | None:
+    """Actual USD spent since a timestamp, from llm_calls.cost_usd; None when it cannot be read."""
     try:
         rows = paginate(
             lambda: db.table('llm_calls')
@@ -126,7 +120,7 @@ def _spend_since(db, since_iso: str) -> float:
         return round(sum(float(r['cost_usd'] or 0) for r in rows), 4)
     except Exception as exc:
         logger.warning("cost query failed: %s", exc)
-        return 0.0
+        return None
 
 
 def process_counter(db, counter: str, semantic_label: str,
@@ -197,7 +191,7 @@ def process_counter(db, counter: str, semantic_label: str,
 
 def run(targets, do_classify: bool, count: int, limit: int,
         ceiling: float | None) -> None:
-    db = get_supabase_admin()
+    db = admin_db()
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     if limit:
         targets = targets[:limit]
@@ -209,6 +203,12 @@ def run(targets, do_classify: bool, count: int, limit: int,
         # the next spend instead of reporting an overrun already incurred.
         if ceiling and index:
             spent = _spend_since(db, started)
+            if spent is None:
+                logger.error(
+                    "ABORT: could not read the spend so far, so the $%.2f ceiling cannot "
+                    "be enforced after %d counter(s); stopping before %s",
+                    ceiling, index, counter)
+                break
             if spent >= ceiling:
                 logger.error(
                     "ABORT: spent $%.4f of the $%.2f ceiling after %d counter(s); "
@@ -226,7 +226,8 @@ def run(targets, do_classify: bool, count: int, limit: int,
             json.dump(result, fh, ensure_ascii=False, indent=2)
         logger.info("Wrote %s", path)
 
-    logger.info("run spend: $%.4f", _spend_since(db, started))
+    total = _spend_since(db, started)
+    logger.info("run spend: %s", 'unknown' if total is None else f'${total:.4f}')
 
 
 # ---------------------------------------------------------------------------
@@ -350,7 +351,7 @@ if __name__ == '__main__':
                         help=f'Nouns to request per counter (default {TARGET_NOUNS})')
     parser.add_argument('--limit', type=int, default=0, help='Cap counters processed')
     parser.add_argument('--ceiling', type=float, default=None,
-                        help='Abort once spend since run start exceeds this USD')
+                        help='Abort once spend since run start exceeds this USD or cannot be read')
     parser.add_argument('--report', action='store_true',
                         help='Print the sign-off report and exit (no model calls)')
     args = parser.parse_args()
@@ -362,7 +363,7 @@ if __name__ == '__main__':
     if not (args.counters or args.underserved or args.smoke):
         parser.error('pass --counters, --underserved, --smoke or --report')
 
-    _db = get_supabase_admin()
+    _db = admin_db()
     if args.smoke:
         _targets = [('皿', 'plates of food')]
     elif args.counters:

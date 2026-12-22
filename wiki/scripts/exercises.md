@@ -253,7 +253,7 @@ python scripts/build_counter_dictionary.py
 
 ## `generate_counter_curation.py`
 
-Asks a model for nouns that take a given counter, for review. `--ceiling` limits spend, `--report` only counts.
+Asks a model for nouns that take a given counter, for review. `--ceiling` limits spend, and also stops the run if the spend cannot be read; `--report` only counts.
 
 - **Writes:** `data/counter_curation/`
 - **Cost:** LLM
