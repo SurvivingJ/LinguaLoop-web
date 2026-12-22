@@ -481,7 +481,7 @@ def _save_plan(db, user_id: str, language_id: int, update: Dict[str, Any]) -> An
     )
 
 
-def _recompute_and_rebuild(db, user_id: str, language_id: int, local_today: LocalToday) -> bool:
+def recompute_and_rebuild(db, user_id: str, language_id: int, local_today: LocalToday) -> bool:
     """Apply a session-settings change immediately (best-effort).
 
     Recompute the learner-LOCAL current week, then re-resolve today's
@@ -544,7 +544,7 @@ def update_plan(
     session_changed = _apply_session_settings(db, language_id, provided, existing.data[0], update)
     resp = _save_plan(db, user_id, language_id, update)
     session_rebuilt = (
-        _recompute_and_rebuild(db, user_id, language_id, local_today) if session_changed else False
+        recompute_and_rebuild(db, user_id, language_id, local_today) if session_changed else False
     )
     return {
         'plan': (resp.data or [{}])[0],

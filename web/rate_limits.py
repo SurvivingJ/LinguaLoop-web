@@ -78,6 +78,8 @@ ENDPOINT_LIMITS = {
     # Vocabulary placement (vocab-placement tech §14). The per-language cap of
     # 3 starts a day is enforced in services/calibration_placement.start().
     'calibration.placement_start': (('10 per day', user_or_ip),),
+    # Welcome steps: one save per new learner; retries allowed.
+    'welcome_api.save_welcome': (('10 per minute; 60 per hour', user_or_ip),),
     'calibration.placement_answer': (('120 per minute', user_or_ip),),
     # Grammar-drill tracking (ADR-066): one small write per finished round.
     'grammar_drill.record_round': (('30 per minute; 600 per hour', user_or_ip),),

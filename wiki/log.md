@@ -7807,3 +7807,10 @@ Owner: "Agree with option 1". WQ1 and PQ17 answered: [[decisions/ADR-087-stated-
 [[tasklist/welcome-flow.tasks]] (TASK-1361 to 1367, none started) and updated [[tasklist/master]]. The prototype
 `wiki/demos/welcome-a-guided.html` now opens at the chosen level and works outwards. **No app code or database changed.**
 Merged main into the branch.
+
+## [2026-12-22] update | Welcome flow built in the repo (TASK-1361 to 1365)
+Owner approved building without touching the live database or deploying. New: `migrations/welcome_flow.sql`, `services/welcome.py`,
+`routes/welcome.py`, the five-step `/welcome` page, placement opening at the stated level, `scripts/measure_level_bands.py`. Removed:
+the "studied before" gate and `POST /api/auth/mark-welcome-seen`. Measured (live, read-only): HSK 1 to 4 share a start band, as do
+HSK 6 and 7–9, N4 and N3, N2 and N1. Simulation: range coverage and width unchanged. Checked in Chromium with faked API answers. Left: a native
+speaker for the es, ja and zh text (TASK-1366); live migration, deploy and live test (TASK-1367).

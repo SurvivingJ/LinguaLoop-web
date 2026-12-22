@@ -4,7 +4,7 @@ feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
 total_tasks: 7
-done: 0
+done: 1
 ---
 
 # Welcome flow — Task Breakdown
@@ -15,7 +15,7 @@ Order: 1361 and 1362 first (independent), then 1363 and 1364, then 1365, 1366 an
 
 ## TASK-1361: Migration: stated level and start band
 
-**Status:** [ ] Not Started
+**Status:** [?] Done (repo) 2026-12-22, awaiting live apply
 **Feature:** welcome-flow
 **Type:** infra
 **Complexity:** S
@@ -25,9 +25,9 @@ Order: 1361 and 1362 first (independent), then 1363 and 1364, then 1365, 1366 an
 Add `user_study_plans.stated_level text NULL` and `calibration_sessions.start_band smallint NULL CHECK (start_band BETWEEN 1 AND 7)`. The first remembers the learner's answer, so a placement taken later can use it. The second lets the opening order be rebuilt on every answer and on resume.
 
 **Acceptance Criteria:**
-- [ ] `migrations/welcome_flow.sql` is idempotent and carries pre-checks, post-checks and an undo block
-- [ ] Existing rows keep NULL in both columns
-- [ ] Written and tested in the repo; **applied live only after the owner approves, and before the code is deployed**
+- [x] `migrations/welcome_flow.sql` is idempotent and carries pre-checks, post-checks and an undo block
+- [x] Existing rows keep NULL in both columns
+- [ ] Written and tested in the repo (done); **applied live only after the owner approves, and before the code is deployed**
 
 **Technical Notes:**
 Follow the layout of `migrations/calibration_placement.sql`. Grant nothing to `anon` or `authenticated` ([[decisions/ADR-034-no-client-db-writes]]).
@@ -43,7 +43,7 @@ Run the pre-checks, the migration twice and the post-checks on a local Postgres.
 
 ## TASK-1362: Measure the frequency band of each exam level
 
-**Status:** [ ] Not Started
+**Status:** [x] Done 2026-12-22
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** S
@@ -53,9 +53,9 @@ Run the pre-checks, the migration twice and the post-checks on a local Postgres.
 For each HSK (2025) and JLPT level, find which of the seven placement frequency bands holds the median of that level's words that are in the placement pool. Store the result as a constant.
 
 **Acceptance Criteria:**
-- [ ] A read-only script prints, per level: words in the list, words in the pool, count per band, median band
-- [ ] `START_BAND` holds a band for every level of the three scales, with the measurement date for HSK and JLPT and a comment that CEFR is assumed (A1 7, A2 6, B1 5, B2 4, C1 3, C2 2)
-- [ ] A test checks that no harder level has a commoner band than an easier one, and that every value is 1 to 7
+- [x] A read-only script prints, per level: words in the list, words in the pool, count per band, median band
+- [x] `START_BAND` holds a band for every level of the three scales, with the measurement date for HSK and JLPT and a comment that CEFR is assumed (A1 7, A2 6, B1 5, B2 4, C1 3, C2 2)
+- [x] A test checks that no harder level has a commoner band than an easier one, and that every value is 1 to 7
 
 **Technical Notes:**
 Band 7 is the commonest. Read the lists through `services/vocabulary/word_lists.py`; bands come from `calibration_zipf_band`. Exam lists exist only for zh and ja. If the measured bands are not in order, stop and report it instead of adjusting them by hand.
@@ -72,7 +72,7 @@ Run the script against the live data (read-only) and compare its output with the
 
 ## TASK-1363: Open the placement at the stated level
 
-**Status:** [ ] Not Started
+**Status:** [?] Done (repo) 2026-12-22, awaiting TASK-1361 live and the deploy
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** M
@@ -82,10 +82,10 @@ Run the script against the live data (read-only) and compare its output with the
 Give `warmup_order` a `start_band` and have the placement read the learner's `stated_level` when a session starts. Two words per band stay; only the order changes ([[decisions/ADR-087-stated-level-orders-placement-opening]]).
 
 **Acceptance Criteria:**
-- [ ] `warmup_order(rng, None)` returns exactly today's order
-- [ ] For every `start_band`, the order has 14 entries, two per band; each pass is sorted by distance, commoner first on ties
-- [ ] `start()` stores `start_band`; a resumed session uses the stored value even if the plan's level has since changed
-- [ ] Simulation with the new order: 95% coverage and mean range width no worse than today's beyond simulation noise, for a right level and for one two levels off; figures filed in the tech page
+- [x] `warmup_order(rng, None)` returns exactly today's order
+- [x] For every `start_band`, the order has 14 entries, two per band; each pass is sorted by distance, commoner first on ties
+- [x] `start()` stores `start_band`; a resumed session uses the stored value even if the plan's level has since changed
+- [x] Simulation with the new order: 95% coverage and mean range width no worse than today's beyond simulation noise, for a right level and for one two levels off; figures filed in the tech page
 
 **Technical Notes:**
 `_warmup_order` in `services/calibration_placement.py` is called from `start`, `_resume_item` and `answer` (twice); pass the session's `start_band` to all of them. A learner with no plan row gets NULL. Learners may stop only after the 14 opening words, so ending early is not affected.
@@ -102,7 +102,7 @@ Give `warmup_order` a `start_band` and have the placement read the learner's `st
 
 ## TASK-1364: Welcome API: options and save
 
-**Status:** [ ] Not Started
+**Status:** [?] Done (repo) 2026-12-22, awaiting TASK-1361 live and the deploy
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** M
@@ -112,12 +112,12 @@ Give `warmup_order` a `start_band` and have the placement read the learner's `st
 Add `GET /api/welcome/options` and `POST /api/welcome` as specified in [[features/welcome-flow.tech]]. The save creates the study plan, records the stated level and native language, and marks the welcome as seen in one request.
 
 **Acceptance Criteria:**
-- [ ] Template choice at 10, 30, 44, 45 and 120 minutes gives the 30, 30, 30, 45 and 60 templates
-- [ ] New words a day is `max(10, minutes // 6)` from the chosen minutes
-- [ ] Repeating the request gives the same stored state
-- [ ] A failure at any point leaves `has_seen_welcome` false
-- [ ] 400 for an unknown language, level or module, minutes outside 10 to 120, or every module excluded
-- [ ] `next` is `session` for `new` or when the placement is not ready for the language, otherwise `placement`
+- [x] Template choice at 10, 30, 44, 45 and 120 minutes gives the 30, 30, 30, 45 and 60 templates
+- [x] New words a day is `max(10, minutes // 6)` from the chosen minutes
+- [x] Repeating the request gives the same stored state
+- [x] A failure at any point leaves `has_seen_welcome` false
+- [x] 400 for an unknown language, level or module, minutes outside 10 to 120, or every module excluded
+- [x] `next` is `session` for `new` or when the placement is not ready for the language, otherwise `placement`
 
 **Technical Notes:**
 Reuse `apply_template`, `update_plan` and `available_modules` in `services/study_plan_settings.py`. If the learner already has a plan for the language, the save overwrites its time and skills, as they have just chosen them. Rate-limit it like the study-plan writes (`web/rate_limits.py`).
@@ -135,7 +135,7 @@ Reuse `apply_template`, `update_plan` and `available_modules` in `services/study
 
 ## TASK-1365: Welcome page: the guided steps
 
-**Status:** [ ] Not Started
+**Status:** [?] Done (repo) 2026-12-22, awaiting TASK-1361 live and the deploy
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** L
@@ -145,13 +145,13 @@ Reuse `apply_template`, `update_plan` and `available_modules` in `services/study
 Rebuild `/welcome` as the stepper in `wiki/demos/welcome-a-guided.html`: languages, level, daily time, skills as a four-across grid of stamps, ready. Then hand over to the existing placement or session page. Remove what it replaces in the same change.
 
 **Acceptance Criteria:**
-- [ ] Matches the prototype at 360, 390 and 1280 px, in light and dark, without sideways scrolling
-- [ ] Each stamp is a switch with a visible name and minutes; off shows a dashed outline and the word "Off"; the last one on cannot be turned off
-- [ ] Minutes on the stamps add up to the chosen daily time
-- [ ] Works by keyboard; focus moves to the heading on each step
-- [ ] A failed save keeps the learner and their answers on the last step with a retry
-- [ ] Skip and "brand new" both end at the daily session with the plan saved
-- [ ] Gone: the old welcome content, the "studied before" gate, `ld_onboarding`, and their styles, strings and tests
+- [x] Matches the prototype at 360, 390 and 1280 px, in light and dark, without sideways scrolling
+- [x] Each stamp is a switch with a visible name and minutes; off shows a dashed outline and the word "Off"; the last one on cannot be turned off
+- [x] Minutes on the stamps add up to the chosen daily time
+- [x] Works by keyboard; focus moves to the heading on each step
+- [x] A failed save keeps the learner and their answers on the last step with a retry
+- [x] Skip and "brand new" both end at the daily session with the plan saved
+- [x] Gone: the old welcome content, the "studied before" gate, `ld_onboarding`, and their styles, strings and tests
 
 **Technical Notes:**
 No switch between old and new. `static/js/pages/base.js` also uses the name `langGate`; check whether that is related before touching it. No inline script ([[decisions/ADR-084-csp-enforced-and-access-token-storage]]). Use the app's `ld-*` components and theme tokens. The older-HSK conversion is included (WQ4 default).
@@ -170,7 +170,7 @@ Vitest and eslint, then the five paths (brand new, stated level, not sure, skip,
 
 ## TASK-1366: Translate and review the welcome text
 
-**Status:** [ ] Not Started
+**Status:** [~] In Progress — drafts written in all four languages; a native speaker has not read them
 **Feature:** welcome-flow
 **Type:** docs
 **Complexity:** S
@@ -180,7 +180,7 @@ Vitest and eslint, then the five paths (brand new, stated level, not sure, skip,
 Translate the `welcome.*` strings into Spanish, Japanese and Chinese, and have native speakers check them with the level descriptions.
 
 **Acceptance Criteria:**
-- [ ] No missing `welcome.*` key in `en`, `es`, `ja` or `zh`
+- [x] No missing `welcome.*` key in `en`, `es`, `ja` or `zh`
 - [ ] Level descriptions checked against the published HSK, JLPT and CEFR descriptions
 - [ ] A native speaker has read the Japanese and Chinese text
 

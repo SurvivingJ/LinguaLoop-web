@@ -46,9 +46,9 @@ end.
 > want an app telling me I know 3,000 words because I can read kanji.
 
 ## How It Works
-1. **Before it starts.** When the placement is offered during onboarding, the learner is first
-   asked "Have you studied {language} before?". If they answer "No" or "Only a few words", there
-   is no test. The placement stays on offer in My vocabulary for whenever they want it later.
+1. **Before it starts.** New learners reach it from the welcome steps ([[features/welcome-flow]]), where they state a
+   level; the first words are then around that level. "I'm brand new" skips it. The placement stays on offer in
+   My vocabulary for whenever they want it later.
    Otherwise the first screen says how long it takes (about 7 minutes
    for Chinese and Japanese, about 5 for English) and how to answer: "If you have no idea,
    choose I don't know. If you think you know it, answer."
