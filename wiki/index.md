@@ -1,5 +1,5 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (**BULK UPDATES** — repo, migration not applied: maintenance scripts send 500 changes per request. See [[evaluations/database-audit-2026-12-22]].)
+Last updated: 2026-12-22 (**BULK UPDATES** — live: maintenance scripts send up to 500 changes per request. See [[evaluations/database-audit-2026-12-22]].)
 
 Prior: 2026-12-22 (**SLOW QUERIES** — live: stored word frequencies on tests, quicker quiz wrong options. See [[evaluations/database-audit-2026-12-22]].)
 

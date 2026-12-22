@@ -7758,3 +7758,6 @@ Owner: "Yes". Checked after: `recommended_tests_ranked` returns the same 15,382 
 
 ## [2026-12-22] update | Bulk updates: one function, 13 scripts converted (migration not applied)
 Owner: "Do the bulk updates" (audit S6). `migrations/bulk_update_rpc.sql` and `bulk_update()` in `scripts/_common.py`; the pronunciation backfill sent 98 % of the day's updates. Two scripts also got a fixed page order (`id`), so a row cannot be read twice. Checked: SQL test on local PostgreSQL 16, live column types (vector, word map, arrays) round-trip in a read-only query, full suite. Applying needs the owner's approval; the converted scripts cannot write until then. Pages updated: [[evaluations/database-audit-2026-12-22]], [[database/rpcs.tech]], index.
+
+## [2026-12-22] update | Applied live (owner go-ahead): bulk_update
+Owner: "Yes". Migration 20261222125925. Checked after: live body equals the file; only `service_role` can execute; as `service_role`, unchanged values sent for rows of `dim_word_senses`, `dim_vocabulary`, `tests`, `test_sentences` and `questions` were accepted and rewrote nothing. No converted script has been run with real changes yet. Pages updated: [[evaluations/database-audit-2026-12-22]], [[database/rpcs.tech]], index.
