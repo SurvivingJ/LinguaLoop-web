@@ -1,5 +1,6 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (old daily load removed; a study plan is now required, [[decisions/ADR-086-study-plan-required]].)
+Last updated: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
+Prior: 2026-12-22 (old daily load removed; a study plan is now required, [[decisions/ADR-086-study-plan-required]].)
 Prior: 2026-12-22 (old fallbacks and unused code deleted, code only; see [[log]].)
 
 Prior: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)

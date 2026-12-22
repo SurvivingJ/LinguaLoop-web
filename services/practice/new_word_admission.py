@@ -1220,7 +1220,7 @@ class NewWordAdmissionMixin:
 
     # -- subscription --------------------------------------------------
 
-    def _insert_ladder_rows(self, user_id: str, sense_ids: List[int], language_id: Optional[int] = None) -> bool:
+    def _insert_ladder_rows(self, user_id: str, sense_ids: List[int], language_id: int) -> bool:
         """Seed ladder rows for ``sense_ids``. True if the insert landed.
 
         ``user_word_ladder`` has no language_id column (see
@@ -1249,10 +1249,12 @@ class NewWordAdmissionMixin:
         ]
         from services import intro_drill
         if rows:
-            from services.day_boundary import plan_today_iso, utc_today_iso
-            today = plan_today_iso(self.db, user_id, language_id) if language_id else utc_today_iso()
+            from services.day_boundary import plan_today_iso
+            today = plan_today_iso(self.db, user_id, language_id)
+            levels = intro_drill.word_levels(self.db, sense_ids, language_id)
             for r in rows:
                 r.update(intro_drill.new_intro_fields(today))
+                r['active_levels'] = levels[r['sense_id']]
         try:
             self.db.table('user_word_ladder').insert(rows).execute()
         except Exception as e:

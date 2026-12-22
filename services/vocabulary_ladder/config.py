@@ -490,7 +490,7 @@ def _fallback_active_levels(semantic_class: str | None) -> list[int]:
 
 def compute_active_levels(
     semantic_class: str | None,
-    language_id: int = 2,
+    language_id: int,
 ) -> list[int]:
     """Return the active ladder levels for a word, derived from the capability
     matrix (TASK-504, plan §6.2).
@@ -503,17 +503,27 @@ def compute_active_levels(
     `function` -> [1,2,3,6,7] (no productive/collocation levels), `concrete` ->
     [1,2,3,4,6,7,9] (collocation L5/L8 dropped), everything else -> full 9.
 
+    ``language_id`` is required: zh and ja have no L5/L8, and a word given them
+    can never clear the ring that asks for that level.
+
     Unclassified / unrecognised semantic_class (NULL or a legacy value not in the
-    ratified enum) returns the permissive full ladder — the pre-backfill default.
+    ratified enum) is permissive: every level the language has enabled.
     If the matrix has no rows for the language at all, falls back to the legacy
     semantic_class-only routing.
     """
-    if semantic_class not in SEMANTIC_CLASSES:
-        # Pre-backfill / unrecognised: permissive full ladder.
-        return list(ALL_LEVELS)
-
     if not any(cap['language_id'] == language_id for cap in CAPABILITY_MATRIX):
+        if semantic_class not in SEMANTIC_CLASSES:
+            return list(ALL_LEVELS)
         return _fallback_active_levels(semantic_class)
+
+    if semantic_class not in SEMANTIC_CLASSES:
+        # Pre-backfill / unrecognised: every level this language has.
+        return sorted({
+            cap['ladder_level']
+            for cap in CAPABILITY_MATRIX
+            if cap['language_id'] == language_id and cap['is_enabled']
+            and cap['ladder_level'] is not None
+        })
 
     levels = {
         cap['ladder_level']
