@@ -6,7 +6,7 @@ date: 2026-12-12
 
 # ADR-083: word_assets.content moves to Storage, one file per sense
 
-Status: **accepted** (owner go-ahead 2026-12-13; code review 2026-12-11, item 8; TASK-1217). **Migration applied live 2026-12-13** (columns, move/restore functions, view, private bucket). **The backfill has not been run** (0 of 96,930 rows have a `content_path` on 2026-12-19): it needs the reader code deployed first, otherwise the live site would read rows whose content is NULL. Pattern: [[decisions/ADR-049-exercise-content-in-storage]].
+Status: **accepted** (owner go-ahead 2026-12-13; code review 2026-12-11, item 8; TASK-1217). **Migration applied live 2026-12-13** (columns, move/restore functions, view, private bucket). **Backfill run 2026-12-21 to 2026-12-22** (owner go-ahead): all 96,930 rows (13,876 senses) have a `content_path` and `content` is NULL; `--verify` checked every row (see Rollout). `VACUUM FULL` is still to do, not before 2026-12-29. Pattern: [[decisions/ADR-049-exercise-content-in-storage]].
 
 ## Context
 The database is at 439 of 500 MB. `word_assets` is 112 MB, of which `content` (jsonb) is about 81 MB across 96,930 rows and 13,876 senses. Content is read per sense (renderer, explanation writer, admin) and written by the asset pipeline once per (sense, asset_type).
@@ -19,13 +19,13 @@ The database is at 439 of 500 MB. `word_assets` is 112 MB, of which `content` (j
 5. The backfill (`scripts/backfill_word_asset_content.py`) is dry-run by default, moves a sense only after reading its file back and comparing, and the move RPC only nulls a row whose content still equals what was written. `--verify` checks every pointer; `--restore` puts content back inline.
 
 ## Rollout
-1. ~~Apply `migrations/word_assets_content_storage.sql`~~ (done 2026-12-13); merge PR #69 (done) and deploy; there is no mode to set any more (see decision 4).
-2. Dry run, then `--apply --max-senses 500`, `--verify`, `VACUUM public.word_assets;` — repeat in chunks.
-3. (The `write` switch no longer exists: new assets already go to files.) After a week, `VACUUM FULL public.word_assets;` to return the space.
-4. Rollback: `--restore --apply`, mode `off`, then `migrations/word_assets_content_storage_rollback.sql`.
+1. **Done.** `migrations/word_assets_content_storage.sql` applied 2026-12-13. PR #69 merged; the reader code with no environment switch was on `main` and deployed by 2026-12-21 20:21 UTC (Railway status on GitHub).
+2. **Done 2026-12-21 to 2026-12-22.** Dry run: 13,876 senses, 96,930 rows, 117.2 MB of JSON (the "about 81 MB" below was the compressed size in the database). Moved in chunks of up to 2,000 senses, each followed by `--verify` and `VACUUM public.word_assets;`. The last verify checked 96,930 rows; one file (sense 117928) could not be read at first and passed on a second read. 13,876 files (112 MB) in the bucket, all referenced. `v_ladder_judge_reject_rates` returns the same numbers as before.
+3. **To do, on or after 2026-12-29:** `VACUUM FULL public.word_assets;` (brief exclusive lock). New and regenerated assets already go to files.
+4. Rollback: `--restore --apply`, deploy code that no longer writes files, then `migrations/word_assets_content_storage_rollback.sql`.
 
 ## Consequences
-- About 80 MB returned to the database after VACUUM FULL; Storage grows by roughly the same (compressible JSON).
+- About 80 MB is expected back from the database after VACUUM FULL (not yet run); Storage grew by 112 MB (uncompressed JSON). Until then the database is larger than before the move (418 MB before, 459 MB after): each moved row leaves a dead copy that plain `VACUUM` only makes reusable.
 - A render or explanation of a sense costs one Storage GET on a cold cache (LRU of 512 bundles per process).
 - SQL can no longer read word asset content directly; anything new that needs it must go through the Python reader. The offline snapshot tool (`scratch_offline/nt_snapshot.py`, and `staging/rest_snapshot.py` through it) selects `content_path` and fills `content` from Storage in `add`, so the fat-seed scripts' snapshots keep the old shape (2026-12-20).
 
