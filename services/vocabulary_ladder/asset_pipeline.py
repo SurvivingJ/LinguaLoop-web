@@ -609,54 +609,6 @@ class VocabAssetPipeline:
         """
         return capability_context_from_core(core_asset)
 
-    def generate_batch(
-        self,
-        sense_ids: list[int],
-        language_id: int,
-        force: bool = False,
-    ) -> dict:
-        """Generate assets for multiple word senses.
-
-        Returns:
-            {'batch_id': str, 'total': int, 'success': int, 'partial': int,
-             'failed': int, 'skipped': int, 'results': [...]}
-        """
-        batch_id = str(uuid4())
-        results = []
-        counts = {'success': 0, 'partial': 0, 'failed': 0, 'skipped': 0}
-
-        for sense_id in sense_ids:
-            try:
-                result = self.generate_for_sense(
-                    sense_id, language_id, force=force, batch_id=batch_id,
-                )
-                results.append(result)
-                counts[result['status']] = counts.get(result['status'], 0) + 1
-            except JudgeUnavailable:
-                # Abort the whole batch rather than marking this one sense
-                # failed and generating the remaining senses unjudged.
-                raise
-            except Exception as e:
-                logger.error("Pipeline failed for sense %s: %s", sense_id, e)
-                results.append({
-                    'sense_id': sense_id, 'status': 'failed',
-                    'errors': [str(e)],
-                })
-                counts['failed'] += 1
-
-        logger.info(
-            "Batch %s complete: %d total, %d success, %d partial, %d failed, %d skipped",
-            batch_id, len(sense_ids), counts['success'], counts['partial'],
-            counts['failed'], counts['skipped'],
-        )
-
-        return {
-            'batch_id': batch_id,
-            'total': len(sense_ids),
-            **counts,
-            'results': results,
-        }
-
     # ------------------------------------------------------------------
     # Sentence-tier hard gate (TASK-524)
     # ------------------------------------------------------------------

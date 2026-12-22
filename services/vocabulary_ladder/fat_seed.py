@@ -43,7 +43,6 @@ _MORPH = {v: k for k, v in MORPH_FORM_KEY_MAP.items()}
 _P2_OPT = {v: k for k, v in OPTION_KEY_MAP.items()}          # 1-based (P2/P3)
 _SPLIT_OPT = {v: k for k, v in OPTION_KEY_LEGEND.items()}    # 0-based (L4/L8/typed)
 
-P2_OPTION_LEVELS = (1, 3, 5)
 DECLINED = 'declined'
 
 # The escape token each declinable block uses (key 9 in its live contract).

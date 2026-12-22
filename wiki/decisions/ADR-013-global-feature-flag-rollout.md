@@ -7,6 +7,8 @@ amended: 2026-05-22 — rollout step 4–5 changed from "Backfill staging / prod
 
 # ADR-013: Global Config Flag for Study Plan Rollout (Immediate Flip + Rollback)
 
+> **2026-12-22:** the non-plan daily load (`_compute_daily_load`) and its fallback role are gone; see [[decisions/ADR-086-study-plan-required]].
+
 ## Context
 
 The Study Plan orchestrator ([[decisions/ADR-008-study-plan-orchestration-layer]]) replaces the current `_compute_daily_load` algorithm. Several rollout strategies were evaluated:

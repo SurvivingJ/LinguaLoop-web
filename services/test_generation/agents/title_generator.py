@@ -39,7 +39,7 @@ class TitleGenerator:
         complexity_tier: str,
         language_name: str,
         language_code: str,
-        prompt_template: Optional[str] = None,
+        prompt_template: str,
         model_override: Optional[str] = None,
         seed: Optional[int] = None,
         template_version: Optional[int] = None,
@@ -51,26 +51,17 @@ class TitleGenerator:
         """
         model = model_override or self.model
 
-        if prompt_template:
-            # Placeholder names match active DB templates:
-            # {prose}, {topic_concept}, {difficulty}, {complexity_tier},
-            # {language}, {language_code}
-            prompt = prompt_template.format(
-                prose=prose,
-                topic_concept=topic_concept,
-                difficulty=difficulty,
-                complexity_tier=complexity_tier,
-                language=language_name,
-                language_code=language_code,
-            )
-        else:
-            prompt = self._build_default_prompt(
-                prose,
-                topic_concept,
-                difficulty,
-                complexity_tier,
-                language_name,
-            )
+        # Placeholder names match active DB templates:
+        # {prose}, {topic_concept}, {difficulty}, {complexity_tier},
+        # {language}, {language_code}
+        prompt = prompt_template.format(
+            prose=prose,
+            topic_concept=topic_concept,
+            difficulty=difficulty,
+            complexity_tier=complexity_tier,
+            language=language_name,
+            language_code=language_code,
+        )
 
         try:
             content = call_llm(
@@ -93,54 +84,6 @@ class TitleGenerator:
         title = clean_text(content.strip()).cleaned
         logger.info(f"Generated title: {title[:50]}...")
         return title
-
-    def _build_default_prompt(
-        self,
-        prose: str,
-        topic_concept: str,
-        difficulty: int,
-        complexity_tier: str,
-        language_name: str,
-    ) -> str:
-        """Build default title generation prompt (legacy fallback).
-
-        Only used when no DB template is supplied. The active code path passes
-        a template from prompt_templates via the orchestrator.
-        """
-        if difficulty <= 2:
-            style_guidance = "very simple and short (3-6 words)"
-        elif difficulty <= 4:
-            style_guidance = "simple and concise (4-8 words)"
-        elif difficulty <= 5:
-            style_guidance = "clear and straightforward (5-10 words)"
-        elif difficulty <= 6:
-            style_guidance = "moderately descriptive (6-12 words)"
-        elif difficulty <= 7:
-            style_guidance = "sophisticated and nuanced (8-15 words)"
-        else:
-            style_guidance = "complex and detailed (10-18 words)"
-
-        return f"""Generate a title for this listening comprehension passage in {language_name}.
-
-PASSAGE:
-{prose}
-
-TOPIC: {topic_concept}
-DIFFICULTY: {difficulty}/9 (tier {complexity_tier})
-
-Requirements:
-- Write the title ONLY in {language_name}
-- Make the title {style_guidance}
-- The title should capture the main theme or subject of the passage
-- Match the complexity to tier {complexity_tier}:
-  * T1-T2 (lower): Use simple vocabulary, basic sentence structure
-  * T3-T4 (mid): Use clear but more varied vocabulary
-  * T5-T6 (higher): Use sophisticated vocabulary and nuanced phrasing
-- Make the title engaging and informative
-- Do NOT include quotation marks, markdown, or additional formatting
-
-Return ONLY the title text, nothing else.
-"""
 
     def reset_call_count(self) -> None:
         """Reset the API call counter."""

@@ -128,6 +128,8 @@ measured.
 Built (repo, 2026-11-11); each merged read keeps its old per-table path as the fallback, so the
 app behaves the same before and after `migrations/latency_2026_11_session_merges.sql`:
 
+*Update 2026-12-22: the per-table fallbacks and `scripts/check_session_merges_parity.py` were deleted. The two bundle functions are now the only read path.*
+
 | # | Merge | Where | Needs migration |
 |---|-------|-------|-----------------|
 | #2→#7 | targets row reuses the daily-load row read earlier in the request (per-request cache, invalidated on rebuild and on `set_new_words_shortfall`) | `services/test_service.py` `daily_load_row_key`, `routes/study_session.py` | no |

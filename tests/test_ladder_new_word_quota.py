@@ -12,7 +12,7 @@ Covers ``admit_daily_new_words`` / ``_maybe_top_up_ladder``:
 
 Same stub-client approach as tests/test_ladder_topup.py: the decisions are
 asserted, not the query syntax. SQL RPCs (``ladder_new_word_state``,
-``review_governor_state``, ``set_new_words_shortfall``) are stubbed.
+``new_word_state_inputs``, ``set_new_words_shortfall``) are stubbed.
 """
 
 from datetime import datetime, timezone
@@ -97,7 +97,7 @@ class QuotaDB(_StubDB):
         return q
 
     def rpc(self, name, args):
-        if name == 'ladder_new_word_state':
+        if name == 'new_word_state_inputs':
             self.state_calls.append(args)
         return super().rpc(name, args)
 
@@ -135,8 +135,8 @@ def governor(monkeypatch):
     """Control the governor level the intake sees."""
     box = {'level': 'normal'}
     monkeypatch.setattr(
-        plan, 'get_review_governor',
-        lambda db, u, l, d: {'level': box['level'], 'overdue_items': 0},
+        plan, 'parse_review_governor',
+        lambda data: {'level': box['level'], 'overdue_items': 0},
     )
     return box
 

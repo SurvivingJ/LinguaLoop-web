@@ -211,19 +211,6 @@ def extract_json_object(text: Any, prefer_key: Optional[str] = None) -> dict:
     raise ValueError("no JSON object in model response")
 
 
-def parse_model_json(content: Any) -> Any:
-    """The v1/v2 cascade's and the explainer's parse: the shared cleaner's
-    result when it parses (unchanged behaviour for well-behaved models), else
-    the tolerant ``extract_json_object``. Raises ValueError when neither works."""
-    from services.llm_output_cleaner import clean_json_response
-    if isinstance(content, str):
-        content = content[:MAX_MODEL_JSON_CHARS]
-    try:
-        return json.loads(clean_json_response(content))
-    except (ValueError, TypeError):
-        return extract_json_object(content)
-
-
 # ---------------------------------------------------------------------------
 # 2. Learner-facing model text
 # ---------------------------------------------------------------------------
@@ -254,11 +241,6 @@ def clean_model_text(text: Any, cap: int) -> Optional[str]:
     if len(out) > cap:
         out = out[:max(1, cap - 1)].rstrip() + '…'
     return out
-
-
-def has_markup(text: str) -> bool:
-    """True when ``text`` carries HTML or markdown that clean_model_text removes."""
-    return isinstance(text, str) and clean_model_text(text, 10 ** 6) != _WS_RE.sub(' ', strip_invisible(text)).strip()
 
 
 # ---------------------------------------------------------------------------

@@ -13,7 +13,6 @@ import pytest
 import routes.knowledge as knowledge_routes
 from middleware.auth import clear_auth_cache
 from scripts import build_word_lists as builder
-from services import optional_rpc
 from services.exercise_content.backends import InMemoryBackend
 from services.exercise_content.store import ContentStorageError
 from services.vocabulary import knowledge_path, knowledge_report as kr, word_lists
@@ -211,10 +210,8 @@ def _db(rows=(), **rpc):
 def jlpt():
     store, backend, _ = _store(_doc())
     word_lists.set_default_store(store)
-    optional_rpc.reset()
     kr.reset_frame_cache()
     yield backend
-    optional_rpc.reset()
     kr.reset_frame_cache()
 
 

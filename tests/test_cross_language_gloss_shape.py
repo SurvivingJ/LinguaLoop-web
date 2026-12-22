@@ -2,42 +2,22 @@
 Cross-language glosses must be equivalents, not prose (TASK: cross-language
 gloss format fix).
 
-Why this file exists: services/vocabulary/gloss_generator.py's hosted prompt
+Why this file exists: the old hosted translate-a-definition prompt
 asked for "a natural {target} definition ... about the same length as the
 source definition" and got exactly that literally -- a 145-character English
 paragraph for 緊張 instead of "tension; nervousness". Nothing errored; the
 column just quietly grew two formats (ja->ja short definitions, ja->en prose
 "definitions" of the same word). No test caught it because no test existed.
 
-Two things guard against that recurring silently:
-
-1. The hosted prompt path is retired outright (build_gloss_prompt /
-   translate_definition raise). If a future change reintroduces that prompt
-   without reading why it was removed, these tests fail loudly.
-2. scripts/upload_glosses.py's `check_gloss_shape` is the fail-closed gate on
-   the replacement (in-session) path: `simple` must be short, `standard` must
-   be longer but still not a paragraph. These tests pin real examples from the
-   investigation (both good and bad) against that gate.
+The hosted prompt is gone; scripts/upload_glosses.py's `check_gloss_shape` is
+the fail-closed gate on the in-session replacement: `simple` must be short,
+`standard` must be longer but still not a paragraph. These tests pin real
+examples from the investigation (both good and bad) against that gate.
 """
 
 import pytest
 
-from services.vocabulary import gloss_generator
 from scripts.upload_glosses import check_gloss_shape, validate
-
-
-# ---------------------------------------------------------------------------
-# The hosted path stays disabled
-# ---------------------------------------------------------------------------
-
-def test_build_gloss_prompt_is_retired():
-    with pytest.raises(NotImplementedError):
-        gloss_generator.build_gloss_prompt('緊張', 'ja', 'en', 'some definition')
-
-
-def test_translate_definition_is_retired():
-    with pytest.raises(NotImplementedError):
-        gloss_generator.translate_definition('緊張', 'ja', 'en', 'some definition', None, 'any-model')
 
 
 # ---------------------------------------------------------------------------

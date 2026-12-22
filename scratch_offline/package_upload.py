@@ -2,10 +2,14 @@
 
     python3 scratch_offline/package_upload.py WRITES.jsonl OUT_DIR [--exclude-csv PREVIOUS/word_assets.csv]
 
-Writes OUT_DIR/apply_all.sql (one transaction), OUT_DIR/chunks/part_NN.sql
+Writes OUT_DIR/word-asset-content/ (the content files, one per sense; ADR-083),
+OUT_DIR/apply_all.sql (one transaction), OUT_DIR/chunks/part_NN.sql
 (~0.9 MB each, own BEGIN/COMMIT, UPDATEs in the last part), word_assets.csv,
 verify.sql and README.md. With --exclude-csv, senses already present in an
 earlier package are left out (a delta package).
+
+Upload the files (scratch_offline/upload_asset_files.py OUT_DIR) BEFORE the SQL:
+the rows hold only a path, and each transaction refuses to run without them.
 """
 import argparse
 import csv
@@ -13,12 +17,17 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import nt_lang  # noqa: E402
+from config import Config  # noqa: E402
+from services import word_asset_content  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
-WA = ['sense_id', 'language_id', 'asset_type', 'content', 'model_used', 'prompt_version',
-      'is_valid', 'validation_errors', 'validation_warnings', 'generation_batch_id']
+WA = ['sense_id', 'language_id', 'asset_type', 'content', 'content_path', 'sentence_n',
+      'model_used', 'prompt_version', 'is_valid', 'validation_errors', 'validation_warnings',
+      'generation_batch_id']
+FILES = 'word-asset-content'  # folder in the package, laid out like the bucket
 CHUNK = 900_000
 
 
@@ -65,6 +74,47 @@ def load_writes(path, exclude):
     return assets, updates
 
 
+def externalise(assets, out):
+    """Write each sense's content file under ``out`` and point its rows at it."""
+    by_sense = {}
+    for (sid, asset_type), row in assets.items():
+        if row.get('content') is None:
+            raise SystemExit(f'sense {sid} {asset_type}: captured row has no content; '
+                             're-capture this run (delete its upload_writes.jsonl)')
+        by_sense.setdefault(sid, {})[asset_type] = row
+    paths = {}
+    for sid, rows in sorted(by_sense.items()):
+        data = word_asset_content.encode({t: r['content'] for t, r in rows.items()})
+        path = word_asset_content.path_for(next(iter(rows.values()))['language_id'], sid, data)
+        target = os.path.join(out, FILES, path)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, 'wb') as fh:
+            fh.write(data)
+        paths[sid] = path
+        for asset_type, row in rows.items():
+            row['sentence_n'] = word_asset_content.sentence_count(asset_type, row['content'])
+            row['content'], row['content_path'] = None, path
+    return paths
+
+
+def guard(paths):
+    """SQL that aborts the transaction unless the content files are uploaded."""
+    bucket = getattr(Config, 'WORD_ASSET_CONTENT_BUCKET', None) or 'word-asset-content'
+    return ('DO $$ BEGIN\n  IF EXISTS (SELECT 1 FROM unnest(ARRAY[' +
+            ','.join(lit(p) for p in paths) + ']::text[]) AS p\n'
+            '             WHERE NOT EXISTS (SELECT 1 FROM storage.objects o\n'
+            f'                               WHERE o.bucket_id = {lit(bucket)} AND o.name = p)) THEN\n'
+            "    RAISE EXCEPTION 'content files missing: run scratch_offline/upload_asset_files.py first';\n"
+            '  END IF;\nEND $$;')
+
+
+def transaction(items):
+    """One BEGIN..COMMIT of (content path or None, statement) pairs."""
+    paths = sorted({p for p, _ in items if p})
+    body = ([guard(paths)] if paths else []) + [s for _, s in items]
+    return 'BEGIN;\n' + '\n'.join(body) + '\nCOMMIT;\n'
+
+
 def insert_stmt(r):
     vals = ', '.join(lit(r.get(c)) for c in WA)
     return (f"INSERT INTO word_assets ({', '.join(WA)}) VALUES ({vals}) "
@@ -87,20 +137,22 @@ def main():
         exclude = {int(r['sense_id']) for r in csv.DictReader(open(args.exclude_csv, encoding='utf-8'))}
     assets, updates = load_writes(args.writes, exclude)
     senses = sorted({sid for sid, _ in assets})
-    stmts = [insert_stmt(r) for _, r in sorted(assets.items())] + [u[2] for u in updates]
+    paths = externalise(assets, args.out)
+    stmts = [(paths[sid], insert_stmt(r)) for (sid, _), r in sorted(assets.items())]
+    stmts += [(None, u[2]) for u in updates]
     os.makedirs(os.path.join(args.out, 'chunks'), exist_ok=True)
     with open(os.path.join(args.out, 'apply_all.sql'), 'w', encoding='utf-8') as fh:
-        fh.write('BEGIN;\n' + '\n'.join(stmts) + '\nCOMMIT;\n')
+        fh.write(transaction(stmts))
     parts, cur, size = [], [], 0
     for s in stmts:
-        if cur and size + len(s) > CHUNK:
+        if cur and size + len(s[1]) > CHUNK:
             parts.append(cur); cur, size = [], 0
-        cur.append(s); size += len(s) + 1
+        cur.append(s); size += len(s[1]) + 1
     if cur:
         parts.append(cur)
     for i, p in enumerate(parts, 1):
         with open(os.path.join(args.out, 'chunks', f'part_{i:02d}.sql'), 'w', encoding='utf-8') as fh:
-            fh.write('BEGIN;\n' + '\n'.join(p) + '\nCOMMIT;\n')
+            fh.write(transaction(p))
     with open(os.path.join(args.out, 'word_assets.csv'), 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh); w.writerow(WA)
         for _, r in sorted(assets.items()):
@@ -129,8 +181,15 @@ Reviewed fat-seed output for **{len(senses)} {lang_name} senses** (all passed
 | language_id | {lang_id} ({args.lang}) |
 | source | tool-free fat-seed pipeline (scratch_offline/nt_pipeline.py); see the run directories for models |
 
+## Apply in this order
+
+1. Upload the content files (needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`):
+   `python3 scratch_offline/upload_asset_files.py {args.out}`
+2. Run the SQL. It refuses to run while any file is missing.
+
 ## Files
 
+- `{FILES}/` — {len(paths):,} content files, one per sense; the rows hold only their path.
 - `apply_all.sql` — everything in one transaction ({os.path.getsize(os.path.join(args.out, 'apply_all.sql')) / 1e6:.1f} MB). Use with `psql`.
 - `chunks/part_01.sql … part_{len(parts):02d}.sql` — the same statements in ~0.9 MB files, each its
   own `BEGIN … COMMIT`, UPDATEs at the end. For the Supabase SQL editor, run them in order.

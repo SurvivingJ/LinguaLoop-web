@@ -11,15 +11,11 @@ mastery table); counter progress is carried by the sentinel test's ELO alone.
 The classifier drill reads get_classifier_drill_session_v2 (TASK-998), which
 stamps each item with the level to draw it at (1 Choose, 2 Type, 3 Reverse,
 4 Fill in) from the learner's per-classifier mastery, the answer classifier,
-the Reverse options and the cloze sentence. Where v2 is not installed the
-service falls back to the original get_classifier_drill_session (no levels)
-and still names the answer classifier, so answers keep reaching
-update_classifier_mastery.
+the Reverse options and the cloze sentence.
 """
 
 import logging
 import re
-import time
 from typing import Callable, Optional
 from uuid import uuid4
 
@@ -35,9 +31,6 @@ JA_LANGUAGE_ID = 3
 # The most answers one submission may record mastery for (the session route
 # caps a batch at 40 items).
 MAX_ITEM_RESULTS = 40
-
-# How long to skip a session RPC the database reported missing before trying it again.
-_MISSING_RPC_RETRY_SECONDS = 300
 
 # A placeholder some imported classifiers carry instead of a meaning label.
 _PLACEHOLDER_LABELS = {'(imported)', 'imported', ''}
@@ -102,10 +95,6 @@ def _classifier_item(r: dict) -> dict:
     # ("biàn dé (bian4 de2)"); the learner sees tone marks only.
     correct_ids = r.get('out_correct_classifier_ids') or []
     primary = r.get('out_classifier_id_primary')
-    if primary is None and correct_ids:
-        # v1 RPC: the first acceptable classifier is the one the Choose and
-        # Type answers are judged on, so mastery is recorded against it.
-        primary = correct_ids[0]
     level = _level(r.get('out_level'))
     cloze_blanked = r.get('out_cloze_blanked') or None
     reverse = [n for n in (r.get('out_reverse_noun_options') or []) if n]
@@ -160,15 +149,6 @@ def _counter_item(r: dict) -> dict:
     }
 
 
-def _is_missing_function(exc: Exception) -> bool:
-    """Whether PostgREST / Postgres reported the called function as missing."""
-    code = getattr(exc, 'code', None)
-    text = str(exc)
-    return (code in ('PGRST202', '42883')
-            or 'PGRST202' in text or '42883' in text
-            or 'Could not find the function' in text)
-
-
 class DrillService:
     """One drill: its language, sentinel test, session RPC and item shape."""
 
@@ -176,7 +156,6 @@ class DrillService:
                  session_rpc: str, to_item: Callable[[dict], dict],
                  finish_items: Optional[Callable] = None,
                  mastery_rpc: Optional[str] = None,
-                 fallback_session_rpc: Optional[str] = None,
                  mastery_batch_rpc: Optional[str] = None):
         self.name = name
         self.language_id = language_id
@@ -189,9 +168,7 @@ class DrillService:
         # until that migration is applied the per-answer calls are used.
         self.mastery_batch_rpc = mastery_batch_rpc
         self._mastery_batch_missing = False
-        self.fallback_session_rpc = fallback_session_rpc
         self._sentinel_test_id: Optional[str] = None
-        self._session_rpc_missing_until = 0.0
 
     def _fetch_sentinel_test_id(self, language_id: int) -> Optional[str]:
         """Look up (and cache) the sentinel test UUID."""
@@ -220,22 +197,11 @@ class DrillService:
             'p_language_id': language_id,
             'p_count': count,
         }
-        rpc = self.session_rpc
-        if self.fallback_session_rpc and time.monotonic() < self._session_rpc_missing_until:
-            rpc = self.fallback_session_rpc
         try:
-            rows = db.rpc(rpc, params).execute().data or []
+            rows = db.rpc(self.session_rpc, params).execute().data or []
         except Exception as e:
-            if not (self.fallback_session_rpc and rpc == self.session_rpc and _is_missing_function(e)):
-                logger.error("%s RPC failed: %s", rpc, e)
-                return []
-            logger.warning("%s is not installed; using %s", rpc, self.fallback_session_rpc)
-            self._session_rpc_missing_until = time.monotonic() + _MISSING_RPC_RETRY_SECONDS
-            try:
-                rows = db.rpc(self.fallback_session_rpc, params).execute().data or []
-            except Exception as e2:
-                logger.error("%s RPC failed: %s", self.fallback_session_rpc, e2)
-                return []
+            logger.error("%s RPC failed: %s", self.session_rpc, e)
+            return []
 
         items = [self.to_item(r) for r in rows]
         if self.finish_items:
@@ -380,7 +346,6 @@ CLASSIFIER_DRILL = DrillService(
     language_id=ZH_LANGUAGE_ID,
     sentinel_slug='__classifier_drill_zh',
     session_rpc='get_classifier_drill_session_v2',
-    fallback_session_rpc='get_classifier_drill_session',
     to_item=_classifier_item,
     finish_items=_attach_correct_pinyin,
     mastery_rpc='update_classifier_mastery',

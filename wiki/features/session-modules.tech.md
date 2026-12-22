@@ -271,7 +271,7 @@ NON_SCALABLE_MODULES = ('flashcards',)
   1. `StudyPlanService(db).compute_weekly_plan(user, lang, _monday_of(plan_today(db, user, lang)))`.
      Use the learner-local week, not the server-date `_monday_of(date.today())` that the
      template-only branch uses today. That branch is left as-is (out of scope).
-  2. If `Config.STUDY_PLAN_ENABLED`, call `StudyPlanService(db).rebuild_today(user, lang)`.
+  2. Call `StudyPlanService(db).rebuild_today(user, lang)`.
   - A failure in either step logs a WARNING and does not fail the PUT. The settings are saved,
     and the lazy paths recover tomorrow.
 - **Response adds:** `session_rebuilt: bool`.
@@ -283,11 +283,7 @@ NON_SCALABLE_MODULES = ('flashcards',)
   `targets` is today's `daily_session_targets`, which the session route already reads. This
   needs no extra query.
 
-### Legacy fallback `TestService._compute_daily_load` (modified)
-
-- When a `user_study_plans` row exists for `(user, lang)`, read its `excluded_modules` and drop
-  candidates (poor-performance retries and recommended tests) whose `test_type` is in it.
-  When no row exists there are no exclusions.
+*(The non-plan daily load, which also filtered by `excluded_modules`, was removed 2026-12-22: [[decisions/ADR-086-study-plan-required]].)*
 
 ## Component Specification (UI)
 

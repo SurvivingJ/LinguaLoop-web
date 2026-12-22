@@ -4,10 +4,7 @@ The live get_classifier_drill_session returned no level / answer classifier,
 so Auto mode never left level 1 and the player never sent an answer to
 update_classifier_mastery. These tests pin, without a database:
 
-* the item shape built from a get_classifier_drill_session_v2 row and from an
-  old (v1) row, including the answer classifier fallback that keeps mastery
-  recording working before the migration is applied;
-* the service's fallback to the v1 function when v2 is missing;
+* the item shape built from a get_classifier_drill_session_v2 row;
 * which item_results reach update_classifier_mastery (validated, capped);
 * the migration files: v2 is a new function with the v1 arguments, the
   mastery function keeps its signature and grants, the rollback restores the
@@ -67,17 +64,11 @@ def test_v2_row_carries_level_primary_reverse_and_cloze():
     assert item['noun_pronunciation'] == 'shū'
 
 
-def test_v1_row_names_the_first_correct_classifier_for_mastery():
-    """Before the migration: no level, but answers still reach mastery."""
+def test_a_row_without_level_columns_has_no_level():
     item = ds._classifier_item(_v1_row())
     assert item['level'] is None
-    assert item['classifier_id_primary'] == 379
     assert item['reverse_noun_options'] == []
     assert item['cloze_blanked'] is None
-
-
-def test_v1_row_without_correct_ids_has_no_primary():
-    assert ds._classifier_item(_v1_row(out_correct_classifier_ids=None))['classifier_id_primary'] is None
 
 
 @pytest.mark.parametrize('over, level', [
@@ -109,12 +100,8 @@ def test_gloss_does_not_give_the_answer_away(gloss, answers, expected):
 
 
 # ---------------------------------------------------------------------------
-# Session RPC fallback
+# Session RPC
 # ---------------------------------------------------------------------------
-
-class _MissingFunction(Exception):
-    code = 'PGRST202'
-
 
 def _db_with_rpcs(handlers):
     db = MagicMock()
@@ -139,7 +126,6 @@ def _drill():
     return ds.DrillService(
         name='classifier_drill', language_id=1, sentinel_slug='__classifier_drill_zh',
         session_rpc='get_classifier_drill_session_v2',
-        fallback_session_rpc='get_classifier_drill_session',
         to_item=ds._classifier_item, mastery_rpc='update_classifier_mastery',
     )
 
@@ -152,35 +138,18 @@ def test_session_reads_v2():
     assert items[0]['level'] == 4
 
 
-def test_session_falls_back_to_v1_when_v2_is_missing_and_remembers():
-    db = _db_with_rpcs({
-        'get_classifier_drill_session_v2': _MissingFunction('Could not find the function'),
-        'get_classifier_drill_session': [_v1_row()],
-    })
-    drill = _drill()
-    with patch.object(ds, 'get_supabase_admin', return_value=db):
-        first = drill.get_session('u', 1, 20)
-        second = drill.get_session('u', 1, 20)
-    assert db.called == ['get_classifier_drill_session_v2', 'get_classifier_drill_session',
-                         'get_classifier_drill_session']
-    assert first[0]['classifier_id_primary'] == 379
-    assert second[0]['noun_lemma'] == '书'
-
-
-def test_session_other_errors_do_not_fall_back():
+def test_session_rpc_failure_gives_an_empty_round():
     db = _db_with_rpcs({'get_classifier_drill_session_v2': RuntimeError('timeout')})
     with patch.object(ds, 'get_supabase_admin', return_value=db):
         assert _drill().get_session('u', 1, 20) == []
     assert db.called == ['get_classifier_drill_session_v2']
 
 
-def test_registered_classifier_drill_uses_v2_with_v1_fallback():
+def test_registered_drills():
     assert ds.CLASSIFIER_DRILL.session_rpc == 'get_classifier_drill_session_v2'
-    assert ds.CLASSIFIER_DRILL.fallback_session_rpc == 'get_classifier_drill_session'
     assert ds.CLASSIFIER_DRILL.mastery_rpc == 'update_classifier_mastery'
     # The counter drill has no levels or mastery (no per-counter table).
     assert ds.COUNTER_DRILL.mastery_rpc is None
-    assert ds.COUNTER_DRILL.fallback_session_rpc is None
 
 
 # ---------------------------------------------------------------------------

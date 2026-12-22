@@ -62,7 +62,7 @@ There is one write path. `_persist_grade` and `repair.service.start_session` onl
 - [x] `wiki/features/dual-translation.tech.md` "Submit flow" lists no fallback
 
 **Technical Notes:**
-The grading-asset columns are no longer retried without when missing: the SQL function writes only the columns the table has. The read side and the `dt_grading_call` write keep their own degradation (`_asset_columns_usable`).
+The grading-asset columns are no longer retried without when missing: the SQL function writes only the columns the table has. The read side's retry without those columns (`_asset_columns_usable`) was removed 2026-12-22. The `dt_grading_call` write is still best-effort.
 
 **Files to Create / Modify:**
 - `routes/dual_translation.py`, `services/dual_translation/atomic_save.py`, `services/dual_translation/repair/service.py`, `services/dual_translation/repair/store.py`

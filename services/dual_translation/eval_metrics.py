@@ -167,12 +167,6 @@ def prf1(tp: int, fp: int, fn: int) -> dict:
     return {"precision": precision, "recall": recall, "f1": f1, "tp": tp, "fp": fp, "fn": fn}
 
 
-def span_detection_f1(pred_spans: list[Span], exp_spans: list[Span], threshold: float = 0.5) -> dict:
-    """Relaxed span-detection P/R/F1 for a single item's predicted vs expected spans."""
-    al = align_errors(pred_spans, exp_spans, threshold)
-    return prf1(al.tp, al.fp, al.fn)
-
-
 def false_positive_rate(clean_error_counts: list[int]) -> dict:
     """Clean-passage false-positive rate from per-clean-item predicted-error counts.
 
