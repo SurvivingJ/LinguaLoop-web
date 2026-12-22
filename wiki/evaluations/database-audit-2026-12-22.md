@@ -159,7 +159,7 @@ ids and content versions, all 8 indexes valid. **Database now 344 MB of 500.**
 | D2 | `exercises`: `VACUUM FULL` | 77 MB heap holds 45 MB of live data | **~30 MB** |
 | D3 | `exercises.tags` judge metadata | 11.4 MB on 90,131 rows; `sentence_validity_judge` has 7 distinct values over 52,081 rows | ~11 MB |
 | D4 | Orphaned `exercise-content` files | **Corrected 2026-12-22:** 656 Japanese files (4.7 MB) have no row pointing at them. The first count (12,045 files, 51 MB) wrongly included 11,389 learner explanation files under `explanations/` (in use, 47 MB) | **Done 2026-12-22** by another session: the 656 files are deleted, nothing live is missing |
-| D5 | `storage.objects` indexes | 36.6 MB of indexes for 18 MB of rows; one unique index is 15.6 MB against 4.7 MB for a similar one | ~10–25 MB, untested |
+| D5 | `storage.objects` indexes | 36.6 MB of indexes for 18 MB of rows; one unique index is 15.6 MB against 4.7 MB for a similar one | **Done 2026-12-22 (owner approved): 21.7 MB.** Seven indexes rebuilt, 40.4 to 18.7 MB |
 | D6 | `tests.passage_embedding`, `topics.embedding` as `vector(1536)` | 5.7 + 2.1 MB; used only for duplicate checks when generating | ~6 MB as `halfvec(512)` |
 | D7 | `dim_word_senses` `VACUUM FULL` | 11 % dead space | ~6 MB |
 | D8 | `corpus_sources.raw_text` | 2.9 MB for 8 rows | ~3 MB if moved to a file |
@@ -175,7 +175,9 @@ Notes:
 - D3: `v_ladder_judge_reject_rates` reads these keys. Archive or summarise before removing.
 - D4: `scripts/sweep_exercise_content.py` removes only these; it never lists `explanations/` or `_archive/`. **Never delete the bucket's
   unreferenced files by comparing with `exercises` alone.** In the 2026-12-22 dry run en and zh had none and ja timed out while listing (2 s limit).
-- D5: a Supabase-owned table. The `postgres` role holds `MAINTAIN`, so `REINDEX` should be permitted; not attempted.
+- D5: a Supabase-owned table; `postgres` holds `MAINTAIN`, so `REINDEX INDEX` works. Use the plain form, one index per transaction with
+  `lock_timeout`: 0.05–0.9 s each and it rolls back cleanly. A failed `CONCURRENTLY` leaves an index `postgres` may not drop. Expect it to
+  grow back after another large file move.
 - D6: truncating to 512 dimensions shifts similarity scores, so the match thresholds need re-checking.
 
 ## Recommended order
@@ -186,7 +188,7 @@ Notes:
 4. **S2** gloss pools as files (repo, awaiting deploy); find out why the app restarts so often.
 5. **I2** minimal returns (repo, awaiting deploy) and **S6** batched bulk writes (done 2026-12-22; the converted scripts are in the repo).
 6. **S4** and **S3** (done 2026-12-22).
-7. **D4** (done), then D5; **D3**, D6, D8–D10.
+7. **D4** and **D5** (done 2026-12-22); **D3**, D6–D10 can wait until the database nears about 430 MB (326 MB after D5).
 8. **S5** embedding table; later, one `word_assets` row per sense instead of seven (`exercises.word_asset_id` depends on it).
 
 ## Looked at and not recommended
