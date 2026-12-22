@@ -7719,3 +7719,6 @@ New `services/pinyin_reading_rules.py`: picks readings for common polyphones fro
 
 ## [2026-12-22] update | LLM check for unreliable Chinese readings (branch only, not merged)
 Only 为, 得 and 长 outside settled words are flagged (replaces the old watch list). Test generation now calls `resolve_polyphones_llm`: one call per passage, a reading is taken only if pypinyin lists it, sandhi is redone. Accuracy against the rules is **not yet measured**: the OpenRouter key in the cloud environment had expired.
+
+## [2026-12-22] update | Claude check of 为, 得, 长 readings (no stored data changed)
+Headless Claude (Sonnet, no tools, sentences only) read all 944 flagged characters: differs from the rules in 80, right in 79 of those on manual reading (the other is acceptable either way); 80 random agreements all looked right. It differs from stored pinyin in 164 places (109 tests). Results in `data/reading_fixes/2026-12-22_claude_review.json`. The OpenRouter model that test generation would actually call is still untested.
