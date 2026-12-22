@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill stamp ideas</title>
+<meta name="claude:search" content="Side-by-side mock-ups of skill stamps for a language app's sign-up: three designs for Japanese (purple round seal, indigo cloth, railway station stamp) and three for English (postage stamps, wax seals, library stamps). Tap a stamp to switch a skill off and see its off state. Design comparison, icon set, sample data.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Manrope:wght@400..700&family=Shippori+Mincho:wght@700;800&display=swap"><style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5eee2,#14110f);--surface:light-dark(#fffaf1,#1f1a16);--ink:light-dark(#231d18,#ede6da);--ink-2:light-dark(#655b51,#b0a699);
+--line:light-dark(#e0d3bc,#3a322c);--off:light-dark(#8f7c5c,#8a7b6b);--paper:light-dark(#fffdf6,#efe6d3);
+--mura:light-dark(#5b2c6f,#a873bd);--mura-ink:light-dark(#fbf1e2,#17101a);
+--ai:light-dark(#1f3a5f,#6f97c6);--ai-ink:light-dark(#f7f0e0,#0f1721);
+--shu:light-dark(#c4331a,#f0745a);
+--wax:light-dark(#7a1f2b,#b5414f);--wax-lo:light-dark(#54121b,#7d2632);--wax-hi:light-dark(#b0505b,#e0808a);--wax-ink:light-dark(#fbe3dc,#fff1ec);
+--navy:light-dark(#1f3a6e,#8fb0e6);
+--display:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--ja:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header,section{max-width:1240px;margin:auto;padding:clamp(24px,4vw,44px) max(16px,3vw) 0}
+section:last-of-type{padding-bottom:56px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.08}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:32px;margin-bottom:16px}h3{font-size:25px}
+header p,article p{color:var(--ink-2)}article p{font-size:15px;margin:4px 0 18px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,328px),1fr));gap:18px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 16px 22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.stamp{display:grid;gap:7px;align-content:start;justify-items:center;border:0;padding:0;background:none;font-size:13px;font-weight:700;line-height:1.2;text-align:center}
+.stamp svg{width:100%;max-width:92px;display:block;overflow:visible;transition:transform .15s}
+.stamp:hover svg{transform:scale(1.05)}
+.stamp small{display:block;font-size:13px;font-weight:500;color:var(--ink-2)}
+.pick{display:flex;gap:8px;margin:-4px 0 18px}
+.pick button{min-height:44px;padding:0 16px;border:1.5px solid var(--off);border-radius:99px;background:none;font-size:15px;font-weight:700}
+.pick [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--shu);outline-offset:3px;border-radius:8px}
+svg text{font-weight:800;text-anchor:middle}.j{font-family:var(--ja)}
+@media(prefers-reduced-motion:reduce){.stamp svg{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".25" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 4.7" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
+<pattern id="asa" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16a8 8 0 0 1 16 0M3 16a5 5 0 0 1 10 0M-8 8a8 8 0 0 1 16 0M8 8a8 8 0 0 1 16 0M-5 8a5 5 0 0 1 10 0M11 8a5 5 0 0 1 10 0" fill="none" stroke="var(--ai-ink)" stroke-width=".9"/></pattern>
+</defs></svg>
+<header><h1>Skill stamp ideas</h1><p>Shown as on the skills step, 45 minutes a day. Tap a stamp to see it switched off. Minutes are samples.</p></header>
+<section><h2>Japanese</h2><div class="trio" id="ja"></div></section>
+<section><h2>English</h2><div class="trio" id="en"></div></section>
+<script>{
+// Line pictures, drawn around 0,0 at about 40 units wide.
+const pic={
+reading:'<path d="M0-12C-7-17-16-17-21-14V13C-16 10-7 10 0 15C7 10 16 10 21 13V-14C16-17 7-17 0-12ZV15"/>',
+listening:'<path d="M-11-3C-11-23 15-22 14-3C14 6 5 8 4 14C2 22-9 20-9 12M-3-3C-3-11 7-11 7-3C7 2 0 1 1 7"/>',
+dictation:'<path d="M-17 18L-13 5L10-18L18-10L-5 13ZM-13 5L-5 13M4-12L12-4"/>',
+pitch_accent:'<path d="M-20 11H-11L-5-9H6L12 11H20"/><g fill="currentColor"><circle cx="-16" cy="11" r="3.4"/><circle cx="0" cy="-9" r="3.4"/><circle cx="16" cy="11" r="3.4"/></g>',
+flashcards:'<path d="M-8-13L12-18L19 9L14 10"/><rect x="-18" y="-11" width="26" height="29" rx="3"/><path d="M-11-2H1M-11 5H-3"/>',
+dual_translation:'<path d="M-19-7H17L8-16M19 8H-17L-8 17"/>',
+practice:'<path d="M15-9A17 17 0 1 0 17 5M17-19V-8H6"/>'};
+const icon=(m,x,y,s,w=3.4)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${pic[m]}</g>`;
+const K={reading:'読',listening:'聴',dictation:'書',pitch_accent:'調',flashcards:'札',dual_translation:'訳',practice:'復'};
+const N={reading:'Reading',listening:'Listening',dictation:'Dictation',pitch_accent:'Pitch accent',flashcards:'Flashcard review',dual_translation:'Dual translation',practice:'Vocabulary review'};
+const JA={reading:8,listening:6,dictation:3,pitch_accent:1,flashcards:1,dual_translation:1,practice:25};
+const EN={reading:9,listening:7,dictation:3,flashcards:1,dual_translation:1,practice:24};
+const kan=(m,y,s,f)=>`<text class="j" x="50" y="${y}" font-size="${s}" fill="${f}">${K[m]}</text>`;
+const col=(c,b)=>`<g style="color:${c}">${b}</g>`;
+// Perforated edge: a row of half-round bites on every side of 10,2 - 90,98.
+const perf=(()=>{const r=3.2,nx=8,ny=10,dx=80/nx,dy=96/ny,a=(x,y)=>`A${r} ${r} 0 0 0 ${x} ${y}`;let d='M10 2';
+for(let i=0;i<nx;i++){const x=10+dx*(i+.5);d+=`H${x-r}${a(x+r,2)}`}d+='H90';for(let i=0;i<ny;i++){const y=2+dy*(i+.5);d+=`V${y-r}${a(90,y+r)}`}d+='V98';
+for(let i=nx-1;i>=0;i--){const x=10+dx*(i+.5);d+=`H${x+r}${a(x-r,98)}`}d+='H10';for(let i=ny-1;i>=0;i--){const y=2+dy*(i+.5);d+=`V${y+r}${a(10,y-r)}`}return d+'Z'})();
+const blob=['M50 5C63 3 74 9 82 17C92 26 97 38 95 51C96 65 89 77 79 85C69 95 55 97 42 94C28 93 15 85 9 73C2 61 4 46 9 34C15 20 32 7 50 5Z','M46 6C59 2 76 7 85 19C95 29 95 44 94 56C93 71 84 84 71 90C58 97 41 96 28 90C15 84 6 71 5 57C4 42 7 28 18 18C26 10 35 9 46 6Z','M53 4C68 5 81 13 88 26C96 39 96 55 91 67C85 82 71 92 56 95C41 97 25 92 15 81C6 70 3 55 6 41C9 27 19 14 33 8C40 5 46 4 53 4Z'];
+let set=true;
+const penny={reading:'#1f4e79',listening:'#2f6b4f',dictation:'#8e2a2a',flashcards:'#a85a12',dual_translation:'#5b3a78',practice:'#1d6a72'};
+const art={
+mura:(m,on)=>on?`<circle cx="50" cy="50" r="46" fill="var(--mura)"/><circle cx="50" cy="50" r="40.5" fill="none" stroke="var(--mura-ink)" stroke-width="1.8"/>${kan(m,67.5,49,'var(--mura-ink)')}`
+ :`<circle cx="50" cy="50" r="45" fill="none" stroke="var(--off)" stroke-width="2"/>${kan(m,67.5,49,'var(--ink-2)')}`,
+ai:(m,on)=>on?`<rect x="5" y="5" width="90" height="90" rx="12" fill="var(--ai)"/><rect x="5" y="5" width="90" height="90" rx="12" fill="url(#asa)" opacity=".32"/><circle cx="50" cy="50" r="33" fill="var(--ai)"/>${kan(m,67.5,49,'var(--ai-ink)')}`
+ :`<rect x="6" y="6" width="88" height="88" rx="12" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-dasharray="8 5"/>${kan(m,67.5,49,'var(--ink-2)')}`,
+eki:(m,on,i)=>{const c=on?(i%2?'var(--ai)':'var(--shu)'):'var(--off)',b=`<circle cx="50" cy="50" r="46" fill="none" stroke="${c}" stroke-width="${on?4:2}"${on?'':' stroke-dasharray="6 5"'}/>`;
+ return on?`<g filter="url(#ink)" transform="rotate(${[-6,4,-3,7,-5,3,-7][i]} 50 50)">${b}<circle cx="50" cy="50" r="40.5" fill="none" stroke="${c}" stroke-width="1.6"/>${kan(m,52,37,c)}${col(c,icon(m,50,71,.62,4.6))}</g>`:b+kan(m,52,37,'var(--ink-2)')+col('var(--ink-2)',icon(m,50,71,.62,4))},
+post:(m,on,i,t)=>{const c=set?penny[m]:'#8e2a2a';return on?`<g transform="rotate(${i%2?1.5:-1.5} 50 50)"><path d="${perf}" fill="#0003" transform="translate(1.5 2.5)"/><path d="${perf}" fill="var(--paper)" stroke="#a8946f" stroke-width="1.1"/><rect x="18" y="10" width="64" height="80" fill="${c}"/><rect x="21.5" y="13.5" width="57" height="73" fill="none" stroke="#fff6e6" stroke-width="1"/>${col('#fff6e6',icon(m,50,45,1.08,3))}<text x="50" y="81" font-size="17" fill="#fff6e6" font-family="Cormorant Garamond,Georgia,serif">${t||'½'}</text></g>`
+ :`<path d="${perf}" fill="none" stroke="var(--off)" stroke-width="1.8"/>${col('var(--ink-2)',icon(m,50,50,1.08,2.8))}`},
+wax:(m,on,i)=>{const d=blob[i%3];return on?`<path d="${d}" fill="#0004" transform="translate(2 3.5)"/><path d="${d}" fill="var(--wax)"/><path d="M14 42C18 24 32 13 50 12" fill="none" stroke="var(--wax-hi)" stroke-width="4" stroke-linecap="round" opacity=".75"/><circle cx="50" cy="51" r="33" fill="var(--wax-lo)" opacity=".55"/><circle cx="50" cy="51" r="33" fill="none" stroke="var(--wax-hi)" stroke-width="1.4" opacity=".7"/>${col('var(--wax-ink)',icon(m,50,51,1,3.6))}`
+ :`<path d="${d}" fill="none" stroke="var(--off)" stroke-width="2" stroke-dasharray="6 5"/>${col('var(--ink-2)',icon(m,50,51,1,3))}`},
+lib:(m,on,i)=>{const c=on?'var(--navy)':'var(--off)',r=`<ellipse cx="50" cy="50" rx="47" ry="37" fill="none" stroke="${c}" stroke-width="${on?3.6:2}"${on?'':' stroke-dasharray="6 5"'}/>`;
+ return on?`<g filter="url(#ink)" transform="rotate(${[-7,4,-4,6,-3,5][i]} 50 50)">${r}<ellipse cx="50" cy="50" rx="41" ry="31" fill="none" stroke="${c}" stroke-width="1.5"/>${col(c,icon(m,50,50,1,3.8))}</g>`:r+col('var(--ink-2)',icon(m,50,50,1,3))}};
+const sets=[['ja','mura','Round purple seal','Murasaki, the colour of the highest court rank, on a round personal seal. Matches your seal calendar.',JA],
+['ja','ai','Indigo-dyed cloth','Aizome indigo with a wave pattern, like a noren shop curtain. Off is plain cloth with a stitched edge.',JA],
+['ja','eki','Station stamp','Like the ink stamps people collect at railway stations. Each skill has its own picture.',JA],
+['en','post','Postage stamps','Perforated edges and a picture for each skill. The value on the stamp is its minutes a day.',EN],
+['en','wax','Wax seals','Burgundy wax with the picture pressed in. The closest match to an East Asian seal.',EN],
+['en','lib','Library stamps','Navy ink in a double oval, slightly faded, like the stamp in an old library book.',EN]].map(s=>({p:s[0],k:s[1],t:s[2],d:s[3],mins:s[4],off:[]}));
+for(const s of sets)document.getElementById(s.p).insertAdjacentHTML('beforeend',`<article><h3>${s.t}</h3><p>${s.d}</p>${s.k=='post'?'<div class="pick"><button type="button" id="many" aria-pressed="true">A colour each</button><button type="button" id="one" aria-pressed="false">All Penny Red</button></div>':''}<div class="grid" id="${s.k}"></div></article>`);
+// Freed minutes go to the skills still on, in proportion, as whole minutes.
+const share=s=>{const on=Object.keys(s.mins).filter(m=>!s.off.includes(m)),sum=on.reduce((a,m)=>a+s.mins[m],0),x=on.map(m=>[m,45*s.mins[m]/sum]),o={};let left=45;for(const[m,v]of x){o[m]=Math.floor(v);left-=o[m]}x.sort((a,b)=>b[1]%1-a[1]%1).slice(0,left).forEach(([m])=>o[m]++);return o};
+const draw=s=>{const o=share(s),f=document.activeElement?.id;document.getElementById(s.k).innerHTML=Object.keys(s.mins).map((m,i)=>{const on=!s.off.includes(m);return`<button type="button" class="stamp" id="${s.k}-${m}" role="switch" aria-checked="${on}"><svg viewBox="0 0 100 100" aria-hidden="true">${art[s.k](m,on,i,o[m])}</svg><span>${N[m]}<small>${on?(o[m]?o[m]+' min':'under 1 min'):'Off'}</small></span></button>`}).join('');if(f)document.getElementById(f)?.focus()};
+for(const s of sets){s.off=['dictation'];draw(s);document.getElementById(s.k).onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=b.id.slice(s.k.length+1);if(s.off.includes(m))s.off=s.off.filter(x=>x!=m);else if(s.off.length<Object.keys(s.mins).length-1)s.off.push(m);draw(s)}}
+for(const id of['many','one'])document.getElementById(id).onclick=()=>{set=id=='many';many.ariaPressed=set;one.ariaPressed=!set;draw(sets[3])};
+}</script></body></html>
