@@ -145,7 +145,7 @@ def test_retake_comparison_and_daily_cap(fake):
 
 def test_always_on_for_zh_en_ja(fake):
     # No feature switch (owner, 2026-11-23): zh, en and ja are always on; others are rejected.
-    assert cp.enabled_languages() == {1, 2, 3}
+    assert cp.PLACEMENT_LANGUAGES == {1, 2, 3}
     for lang in (1, 2, 3):
         cp.require_enabled(lang)
     with pytest.raises(cp.PlacementError) as e:

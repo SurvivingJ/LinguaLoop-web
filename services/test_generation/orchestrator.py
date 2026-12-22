@@ -710,7 +710,7 @@ class TestGenerationOrchestrator:
             title = None
 
         # Step 2: Generate questions. get_prompt_template raises if a question
-        # template is missing — no silent fallback to legacy inline prompts.
+        # template is missing.
         question_templates = {}
         for type_code in set(question_types):
             question_templates[type_code] = self.db.get_prompt_template(

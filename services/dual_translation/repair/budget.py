@@ -74,12 +74,6 @@ def recheck_tokens_today(db, user_id: str) -> int:
         return 0
 
 
-def checks_today(db, user_id: str) -> int:
-    """Grader calls made by re-checks today (rows with a model; tier-0 and
-    unchanged checks make no call)."""
-    return sum(1 for r in _recheck_rows_today(db, user_id) if r.get('model_slug'))
-
-
 def recheck_allowed(db, user_id: str) -> bool:
     """Within the per-user daily count and token caps. Fails closed (False) when
     the usage cannot be read: the item then shows its answer, never a dead end."""

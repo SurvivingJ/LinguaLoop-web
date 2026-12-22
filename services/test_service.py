@@ -36,7 +36,6 @@ def daily_load_row_key(user_id, language_id, load_date) -> tuple:
 # Re-export from dimension_service for backwards compatibility
 from services.dimension_service import (
     DimensionService,
-    parse_language_id,
     LANGUAGE_ID_TO_NAME,
 )
 
@@ -298,58 +297,6 @@ class TestService:
     # TEST RETRIEVAL
     # -------------------------------------------------------------------------
 
-    def get_tests(self, language_id: int = None, difficulty: int = None,
-                  test_type: str = 'reading', limit: int = 50) -> List[Dict]:
-        """
-        Fetch tests list with optional filters.
-
-        Args:
-            language_id: Filter by language
-            difficulty: Filter by difficulty level
-            test_type: Order by this test type's ELO rating
-            limit: Maximum number of tests to return
-        """
-        if not self.admin:
-            return []
-
-        try:
-            query = self.admin.table('tests').select(
-                'id, slug, language_id, topic, difficulty, '
-                'listening_rating, reading_rating, dictation_rating, created_at'
-            )
-
-            if language_id:
-                lang_id = parse_language_id(language_id)
-                if lang_id:
-                    query = query.eq('language_id', lang_id)
-
-            if difficulty is not None:
-                query = query.eq('difficulty', str(int(difficulty)))
-
-            # Order by the appropriate rating column
-            type_key = (test_type or 'reading').lower()
-            order_col = 'reading_rating'
-            if type_key in ('listening', 'reading', 'dictation'):
-                order_col = f'{type_key}_rating'
-
-            query = query.order(order_col, desc=True).limit(limit)
-            result = query.execute()
-            data = result.data or []
-
-            # Ensure difficulty is int
-            for t in data:
-                if t.get('difficulty') is not None:
-                    try:
-                        t['difficulty'] = int(t['difficulty'])
-                    except (ValueError, TypeError):
-                        pass
-
-            return data
-
-        except Exception as e:
-            logger.error(f"Error fetching tests: {e}")
-            return []
-
     def get_test_by_slug(self, slug: str) -> Optional[Dict]:
         """
         Get a single test by slug with its questions.
@@ -434,17 +381,6 @@ class TestService:
             except json.JSONDecodeError:
                 return [raw]
         return []
-
-    def update_audio(self, test_id: int, audio_url: str) -> None:
-        """Update test with generated audio URL."""
-        if not self.admin:
-            return
-
-        self.admin.table('tests').update({
-            'audio_generated': True,
-            'audio_url': audio_url,
-            'updated_at': datetime.now(timezone.utc).isoformat()
-        }).eq('id', test_id).execute()
 
     # -------------------------------------------------------------------------
     # TEST ATTEMPTS

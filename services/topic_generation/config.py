@@ -123,7 +123,7 @@ class TopicGenConfig:
     # and gatekeeper_check carry prompt *text* only (model IS NULL), so the
     # nightly slug-health probe cannot see it. Re-check it by hand when a slug
     # rotates — see services/model_health.py — and verify the new slug against
-    # services.model_arena.pricing.fetch_model_list() before changing it.
+    # OpenRouter's /api/v1/models list before changing it.
     llm_model: str = field(
         default_factory=lambda: os.getenv('TOPIC_LLM_MODEL', 'google/gemini-3.5-flash-lite')
     )
