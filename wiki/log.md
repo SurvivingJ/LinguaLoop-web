@@ -340,6 +340,6 @@ Owner request: "Audit our wiki and ensure it aligns with our current codebase, c
 - **Moved to `archive/`:** 7 retired features, the old translation grader, dropped tables and functions, log entries before December, 9 finished task files, the old task board. Nothing was deleted.
 - **Renumbered:** second ADR-014 → [[decisions/ADR-088-reference-first-grading]]; second ADR-047 → [[decisions/ADR-089-credits-and-subscription-model]].
 - **New pages:** [[features/root-garden]], [[features/seal-calendar]], [[pages/onboarding]]; [[database/schema]], [[index]] and [[tasklist/master]] rewritten.
-- **Found, not changed** ([[tasklist/fixes-2026-12-22.tasks]]): TASK-1368, no word can reach "mastered"; TASK-1369, two forgetting curves in FSRS; TASK-1370, out-of-date migration notes. The live database also has columns from the unmerged branch `claude/youthful-euler-k3gznj` ([[database/schema.tech]] §14).
+- **Found, not changed** ([[tasklist/fixes-2026-12-22.tasks]]): TASK-1368, no word can reach "mastered"; TASK-1371, flashcard intervals hardly grow because the FSRS weights are read two places off (live); TASK-1369, two forgetting curves in FSRS; TASK-1370, out-of-date migration notes. The live database also has columns from the unmerged branch `claude/youthful-euler-k3gznj` ([[database/schema.tech]] §14).
 - **New:** [[blog/README]], a set of interactive articles.
 

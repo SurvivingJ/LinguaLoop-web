@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Making it fast</title>
+<meta name="claude:search" content="Making it fast: an article on how the LinguaDojo language app works, with interactive figures. The server runs in California, the database in Sydney. Nearly every slow page comes down to that one sentence.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">How it is built</p><h1>Making it fast</h1><p>The server runs in California, the database in Sydney. Nearly every slow page comes down to that one sentence.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">快</span></div></div>
+<div class="wrap">
+<div class="lab first" id="speed-lab"><h3>Count the trips</h3><p class="say">Drag the first slider down to 2 ms to see what moving the server would do.</p></div>
+<h2>It was not the database</h2>
+<p>A question takes Postgres a few thousandths of a second. The trip took around 200, measured in November 2026. A page that asked twenty questions one after another spent four seconds waiting and almost no time working. Faster queries would have changed nothing.</p>
+<div class="scroll"><table><thead><tr><th>Daily session page</th><th class="n">Before</th><th class="n">After</th></tr></thead><tbody><tr><td>Trips to the database</td><td class="n">20</td><td class="n">6</td></tr><tr><td>Ready on a slow phone network</td><td class="n">11.3 s</td><td class="n">6.5 s*</td></tr><tr><td>First text on screen</td><td class="n">2.2 s</td><td class="n">0.9 s</td></tr></tbody></table></div>
+<p>* Measured at 14 trips, before the last cut to 6.</p>
+<h2>Four ways to travel less</h2>
+<ol><li><b>Do not ask twice.</b> The study plan was read six times for one page. Now it is read once and remembered until the page is done.</li><li><b>Ask together.</b> Reads that belong together became one database function.</li><li><b>Ask at the same time.</b> What does not depend on anything else goes in parallel.</li><li><b>Do not ask.</b> Exercise texts, language lists and the like stay in the server’s memory.</li></ol>
+<h2>One odd culprit</h2>
+<p>Every “what day is it for this learner?” checked the time zone name against a list that Postgres reads from disk each time: 55 thousandths of a second, several times per request. A small table with the same names takes 0.1.</p>
+<h2>The first second</h2>
+<p>Pages used to wait for style sheets from three foreign servers. One described Chinese and Japanese fonts: 186 KB, for everyone, before a single word appeared. Now all styles come from our own address, and the fonts load afterwards, only for the language you study.</p>
+<p>Files carry a fingerprint of their content in the address, so browsers may keep them for a year. Change the file and the address changes with it.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Short memory for data, long for files</h3><p><b>What it gives</b>Never stale: page data is forgotten when the request ends.</p><p><b>What it costs</b>Some work is repeated on every page.</p></div><div><h3>Fewer, larger database functions</h3><p><b>What it gives</b>Much less waiting.</p><p><b>What it costs</b>They are tailored to one page. Change the page and you change SQL.</p></div><div><h3>Not moved closer, yet</h3><p><b>What it gives</b>No risk, no downtime.</p><p><b>What it costs</b>The largest gain of all is still waiting: a server near Sydney would make every trip shorter without new code. It is the owner’s decision.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>services/request_cache.py</code>, <code>services/static_assets.py</code></li><li>Decisions ADR-042, ADR-043</li><li>Wiki: <code>evaluations/latency-2026-11-11.md</code>, <code>latency-2026-11-26.md</code>, <code>first-paint-2026-11-11.md</code></li></ul>
+<nav class="pn" aria-label="More articles"><a href="half-a-gigabyte.html"><small>Before</small>Half a gigabyte</a><a href="who-may-do-what.html"><small>Next</small>Who may do what</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

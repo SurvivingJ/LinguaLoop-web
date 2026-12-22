@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choosing the next test</title>
+<meta name="claude:search" content="Choosing the next test: an article on how the LinguaDojo language app works, with interactive figures. A test can match your level and still be full of words you have never seen. So the app asks two questions about each candidate.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">Learning algorithms</p><h1>Choosing the next test</h1><p>A test can match your level and still be full of words you have never seen. So the app asks two questions about each candidate.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">择</span></div></div>
+<div class="wrap">
+<div class="lab first" id="pick-lab"><h3>Rank six tests</h3><p class="say">Raise your rating, then shrink your vocabulary, and watch the winner change.</p></div>
+<h2>Question one: is it a fair match?</h2>
+<p>The gap between your rating and the test’s, divided by 400. This is the matchmaking from <a href="fair-matches.html">Fair matches</a>.</p>
+<h2>Question two: how many words are new?</h2>
+<p>Too few unknown words and you learn little. Too many and you are decoding. The app aims at <b>15%</b> of the words it tracks in a passage, meaning words worth teaching, not every “the” and “of”.</p>
+<div class="math">score = |test rating − yours| / 400  +  |share unknown − 15%| / 10%</div>
+<p>For words you have answered questions about, it uses <a href="do-you-know-this-word.html">what it knows</a>. For the rest it estimates from how common they are and how far down the frequency list your vocabulary seems to reach.</p>
+<h2>Limits</h2>
+<p>Candidates more than two levels above you are held back, even if the words fit. Topics you met recently are left out for a while. And before a test starts you can learn its key words in <b>pre-study</b>. That halves how much the result moves your rating, because the test has become easier.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Words rank, ratings rule</h3><p><b>What it gives</b>Vocabulary only orders the candidates. Difficulty stays one number that results can correct.</p><p><b>What it costs</b>Two signals can disagree, and the weights between them (400 points against 10%) were chosen by hand.</p></div><div><h3>Aim at 15% for now</h3><p><b>What it gives</b>A target the library can reach.</p><p><b>What it costs</b>The first design aimed at 3 to 7%, closer to comfortable reading. The easiest Japanese tests had about 27% unknown words for a beginner, so the target was set to what exists. It should come down as the library grows.</p></div><div><h3>Choose from finished tests</h3><p><b>What it gives</b>Instant, checked, free to serve.</p><p><b>What it costs</b>At the edges of the scale the library may have nothing perfect.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li>SQL functions <code>get_recommended_test</code> and <code>get_recommended_tests</code></li><li><code>services/prestudy.py</code></li><li>Decisions ADR-003, ADR-023, ADR-024, ADR-078</li></ul>
+<nav class="pn" aria-label="More articles"><a href="when-to-see-it-again.html"><small>Before</small>When to see a word again</a><a href="planning-the-week.html"><small>Next</small>Planning the week</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

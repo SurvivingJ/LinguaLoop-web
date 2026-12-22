@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Do you know this word?</title>
+<meta name="claude:search" content="Do you know this word?: an article on how the LinguaDojo language app works, with interactive figures. The app never knows. It holds a probability for every meaning you have met, and changes its mind with each answer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">Learning algorithms</p><h1>Do you know this word?</h1><p>The app never knows. It holds a probability for every meaning you have met, and changes its mind with each answer.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">忆</span></div></div>
+<div class="wrap">
+<div class="lab first" id="bkt-lab"><h3>Watch the app change its mind</h3><p class="say">Answer, then let some days pass. The word starts with a guess based on how common it is.</p></div>
+<h2>A right answer is not proof</h2>
+<p>Pick one of four meanings at random and you are right one time in four. Know the word well and you still slip now and then. So each kind of exercise has two numbers: how often people <b>slip</b> and how often they <b>guess</b>. Bayes’ rule uses them to weigh your answer. A third number adds a little learning, because answering is practice too.</p>
+<table class="stack"><thead><tr><th>Evidence</th><th class="n">Slip</th><th class="n">Guess</th><th class="n">Learn</th></tr></thead><tbody>
+<tr><td>Comprehension question</td><td class="n">10%</td><td class="n">25%</td><td class="n">2%</td></tr><tr><td>Word quiz</td><td class="n">5%</td><td class="n">25%</td><td class="n">5%</td></tr><tr><td>Recall</td><td class="n">10%</td><td class="n">10%</td><td class="n">8%</td></tr><tr><td>Typed answer</td><td class="n">20%</td><td class="n">5%</td><td class="n">10%</td></tr></tbody></table>
+<p>Try it above. A typed answer is hard to guess, so one right answer moves the line further than a multiple choice.</p>
+<h2>Meanings, not words</h2>
+<p>打 can be to hit, to phone, or to play a ball game. Knowing one says little about the next. So the app tracks <b>senses</b>: 29,000 words, 99,000 meanings and glosses. That needs a dictionary in which every word of every test is linked to the right meaning, one of the most laborious parts of the whole project.</p>
+<h2>The first guess, and forgetting</h2>
+<p>Before any evidence the app looks at how common a word is. Very common words start at 85%, rare ones at 5%. After a day without contact the number starts to fall towards 10%. The more evidence there was, the slower it falls.</p>
+<p>Two shortcuts save questions. Do well on a text, and the words in it that were never asked about get a little credit. And when a rare word becomes known, much more common ones with little evidence get a nudge.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Four numbers per kind of evidence, not a neural network</h3><p><b>What it gives</b>You can read why the app believes something. It works from the first answer.</p><p><b>What it costs</b>The numbers were set by judgement. They are not yet fitted to real answers.</p></div><div><h3>Track meanings</h3><p><b>What it gives</b>Practice can target the meaning you lack.</p><p><b>What it costs</b>Every text needs its words linked to meanings, and a wrong link teaches the wrong thing.</p></div><div><h3>Let knowledge fade</h3><p><b>What it gives</b>Old words come back for a check.</p><p><b>What it costs</b>It looks like losing progress. So the vocabulary report leads with what was measured and shows fading separately.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li>SQL functions named <code>bkt_…</code></li><li><code>services/vocabulary/</code></li><li>Decisions ADR-002, ADR-047, ADR-052</li></ul>
+<nav class="pn" aria-label="More articles"><a href="fair-matches.html"><small>Before</small>Fair matches</a><a href="the-word-ladder.html"><small>Next</small>The word ladder</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

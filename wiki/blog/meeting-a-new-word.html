@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meeting a new word</title>
+<meta name="claude:search" content="Meeting a new word: an article on how the LinguaDojo language app works, with interactive figures. New words used to get one exercise a day. That was too little to hold on to. Now each one gets a short, dense start.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">Learning algorithms</p><h1>Meeting a new word</h1><p>New words used to get one exercise a day. That was too little to hold on to. Now each one gets a short, dense start.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">新</span></div></div>
+<div class="wrap">
+<div class="lab first" id="drill-lab"><h3>Run a drill</h3><p class="say">Words take turns, so each comes back after others have pushed it out of mind.</p></div>
+<h2>Five, three, two, two</h2>
+<p>On its first day a word stays until you have got it right five times. The next day it needs three, on day two and day four just two. A miss sends it round again; a limit on tries stops one stubborn word from eating the session.</p>
+<p>The first design was simpler: ask each word ten times, ten times, seven, five. Counting <i>right answers</i> instead of questions does the same for hard words and wastes no time on easy ones.</p>
+<h2>Two rules that make it work</h2>
+<ul><li><b>Space.</b> At least four other items come between two meetings with the same word, and the exercise type changes. Repeating a word at once only shows that you can still hear it.</li><li><b>A cold start.</b> From the second day, the first question about a word asks you to recall it before you are shown anything. If you miss, the word needs one more right answer.</li></ul>
+<p>With three or four words, or near the end when most words are done, the space rule cannot always be kept. Set the slider to three to see the share fall.</p>
+<p>A word that finishes the fourth session has earned the first ring of <a href="the-word-ladder.html">the ladder</a> and starts in the second.</p>
+<h2>Where the numbers come from</h2>
+<p>Studies of reading suggest about ten or more meetings with a word before it stays, with large differences between words and people. Within one sitting, five to seven recalls beat one or three, but most of that extra gain fades unless later days follow. Hence a heavy first day and light later ones. The exact counts are a judgement, not a result.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Stop on success, not on a count</h3><p><b>What it gives</b>Easy words are quick; hard words get the time.</p><p><b>What it costs</b>You cannot know exactly how long a session will be. The app shows “at least 5 exercises left”.</p></div><div><h3>Four fixed days</h3><p><b>What it gives</b>Easy to plan and explain.</p><p><b>What it costs</b>A schedule that follows your answer speed has better evidence behind it. It needs reliable timings, so it waits.</p></div><div><h3>Fewer new words</h3><p><b>What it gives</b>Words stick, and reviews stay under control.</p><p><b>What it costs</b>Progress looks slower in the first week.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>services/intro_drill.py</code> and <code>services/practice/</code></li><li>Decisions ADR-040, ADR-046</li><li>Wiki: <code>features/new-word-drill.md</code>, with the studies</li></ul>
+<nav class="pn" aria-label="More articles"><a href="the-word-ladder.html"><small>Before</small>The word ladder</a><a href="when-to-see-it-again.html"><small>Next</small>When to see a word again</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

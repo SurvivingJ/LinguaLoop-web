@@ -13,7 +13,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 |--------|-------|
 | `[ ]` To do | 105 |
 | `[~]` Started | 18 |
-| `[?]` Waiting for a decision, a device, data or money | 74 |
+| `[?]` Waiting for a decision, a device, data or money | 75 |
 | `[x]` Done, in files that still have open work | 294 |
 | Won't do or replaced | 6 |
 
@@ -22,14 +22,15 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1368 | No word can reach "mastered" on the ladder. |
-| TASK-1369 | Flashcards use two different forgetting curves. |
+| TASK-1371 | Flashcard intervals hardly grow: the FSRS weights are read two places off. Live now, for everyone who reviews. |
+| TASK-1369 | Flashcards use two different forgetting curves. Fix with TASK-1371. |
 | TASK-1237 | One written migration is not live, so model-written explanations are lost at every restart. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1371** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1372** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -177,6 +178,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1368 | No word can reach "mastered" on the ladder | [?] Waiting | S | owner decision (how to fix) |
 | TASK-1369 | FSRS uses two different forgetting curves | [?] Waiting | S | owner decision |
 | TASK-1370 | Migration notes say "pending" for migrations that are live | [ ] To do | XS |  |
+| TASK-1371 | Flashcard intervals hardly grow (FSRS weights read two places off) | [?] Waiting | S | owner decision; do with TASK-1369 |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

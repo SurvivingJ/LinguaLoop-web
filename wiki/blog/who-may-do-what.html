@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who may do what</title>
+<meta name="claude:search" content="Who may do what: an article on how the LinguaDojo language app works, with interactive figures. The safest door is the one that does not exist. The browser used to have a door to the database. Now it has none.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">How it is built</p><h1>Who may do what</h1><p>The safest door is the one that does not exist. The browser used to have a door to the database. Now it has none.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">守</span></div></div>
+<div class="wrap">
+<div class="lab first" id="attack-lab"><h3>Try to break in</h3><p class="say">Six attempts, and what happens to each. Not all of them fail.</p></div>
+<h2>The door nobody used</h2>
+<p>Supabase gives every table an address on the internet and leaves it to you to lock it. A check in October 2026 found that many were open. Any learner with an account could edit their own row, including the field that says what they have paid for, or read other people’s bug reports.</p>
+<p>Two repairs were possible: write a careful rule for each table, or remove the door. Our own pages never used it, because everything goes through the server. So it was removed. In December reading was closed as well.</p>
+<h2>Four layers</h2>
+<ol><li><b>Browser.</b> Runs only scripts from our address, or stamped for this request.</li><li><b>Server.</b> Checks the login, the input and the pace. The user’s identity always comes from the login, never from the request.</li><li><b>Database.</b> Every table is locked for outsiders, and a test fails if a new one is not.</li><li><b>Functions.</b> Only the server may call them, with two harmless exceptions that only answer “is this person an admin?”.</li></ol>
+<h2>Trust, but only so far</h2>
+<p>Tests are marked on the server: the page never learns the right answers in advance. In drills the browser marks, because instant feedback matters there. A cheat there cheats only themselves. Before a rating or a leaderboard depends on it, that has to change.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Close the door instead of guarding it</h3><p><b>What it gives</b>One rule instead of a hundred. Nothing to get subtly wrong.</p><p><b>What it costs</b>A future phone app must go through our server too.</p></div><div><h3>Enforce the script rule at once</h3><p><b>What it gives</b>Real protection from day one.</p><p><b>What it costs</b>A forgotten inline script would break a page, so every page was loaded in a real browser first.</p></div><div><h3>Short login in browser storage, for now</h3><p><b>What it gives</b>Simple requests, safe against forged forms.</p><p><b>What it costs</b>A hostile script could use it for up to an hour. The script rule makes that unlikely.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>web/security.py</code>, <code>web/rate_limits.py</code>, <code>middleware/</code></li><li>Decisions ADR-034, ADR-084</li><li>Wiki: <code>features/security-hardening.md</code></li></ul>
+<nav class="pn" aria-label="More articles"><a href="making-it-fast.html"><small>Before</small>Making it fast</a><a href="while-you-sleep.html"><small>Next</small>While you sleep</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>
