@@ -78,8 +78,8 @@ LEVELS = ('simple', 'standard')
 # gloss is a short equivalent set plus a clarifier only where the mapping is
 # lossy (緊張 -> "tension; nervousness; strain -- being keyed up or on edge").
 # Neither is a sentence-length definition -- that prose-instead-of-equivalent
-# shape is exactly what made the old hosted prompt unusable (see
-# services/vocabulary/gloss_generator.py). MAX_STANDARD_CHARS sits between the
+# shape is exactly what made the old hosted prompt unusable.
+# MAX_STANDARD_CHARS sits between the
 # longest legitimate clarifier measured in that investigation (気's "no single
 # English equivalent; covers mood, attention and intention", 90 chars) and the
 # actual bloated-prose regression it needs to catch (the real ja->en output
@@ -289,7 +289,7 @@ def apply(db, batch: dict, writable: list[dict], args) -> dict:
 
         try:
             db.table('dim_word_senses') \
-                .upsert(rows, on_conflict='vocab_id,definition_language_id,definition_level,sense_rank') \
+                .upsert(rows, on_conflict='vocab_id,definition_language_id,definition_level,sense_rank', returning='minimal') \
                 .execute()
             stats['written'] += 1
             stats['rows_written'] += len(rows)

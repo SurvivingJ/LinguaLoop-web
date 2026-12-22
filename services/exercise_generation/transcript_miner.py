@@ -1,7 +1,6 @@
 # services/exercise_generation/transcript_miner.py
 
 import logging
-from services.exercise_generation.config import LLM_BATCH_SIZE
 from services.exercise_generation.language_processor import LanguageProcessor
 
 logger = logging.getLogger(__name__)
@@ -142,91 +141,3 @@ class SentenceFilter:
                 seen.add(key)
                 result.append(s)
         return result
-
-    @staticmethod
-    def filter_quality(sentences: list[dict], language_id: int) -> list[dict]:
-        from services.exercise_generation.config import LANG_CHINESE, LANG_JAPANESE
-        valid = []
-        for s in sentences:
-            text = s.get('sentence', '').strip()
-            if not text:
-                continue
-            if language_id == LANG_CHINESE:
-                length = len(text)
-                lo, hi = 5, 80
-            elif language_id == LANG_JAPANESE:
-                length = len(text)
-                lo, hi = 5, 100
-            else:
-                length = len(text.split())
-                lo, hi = 5, 80
-            if lo <= length <= hi:
-                valid.append(s)
-        return valid
-
-
-class LLMSentenceGenerator:
-    """
-    LLM fallback for sentence generation when transcript mining yields too few.
-    """
-
-    def __init__(self, db, llm_client, model: str):
-        self.db         = db
-        self.llm_client = llm_client
-        self.model      = model
-
-    # Map source_type to its dedicated prompt template
-    _TEMPLATE_BY_SOURCE: dict[str, str] = {
-        'vocabulary':  'vocab_sentence_generation',
-        'collocation': 'collocation_sentence_generation',
-    }
-
-    def generate(
-        self, source_type: str, source_id: int, language_id: int, count: int,
-    ) -> list[dict]:
-        source_data   = self._load_source_data(source_type, source_id)
-        template_name = self._TEMPLATE_BY_SOURCE.get(source_type, 'exercise_sentence_generation')
-        template      = self._load_prompt_template(template_name, language_id)
-        all_sentences: list[dict] = []
-
-        for offset in range(0, count, LLM_BATCH_SIZE):
-            batch_count = min(LLM_BATCH_SIZE, count - offset)
-            prompt = template.format(count=batch_count, **source_data)
-            try:
-                result = self.llm_client(prompt, model=self.model, response_format='json')
-                all_sentences.extend(result if isinstance(result, list) else [])
-            except Exception as exc:
-                logger.warning("LLM sentence generation batch failed: %s", exc)
-
-        filtered = SentenceFilter.filter_quality(all_sentences, language_id)
-        return SentenceFilter.deduplicate(filtered)
-
-    def _load_source_data(self, source_type: str, source_id: int) -> dict:
-        if source_type == 'vocabulary':
-            row = self.db.table('dim_word_senses') \
-                .select('definition, dim_vocabulary(lemma)') \
-                .eq('id', source_id).single().execute().data
-            if not row:
-                return {}
-            vocab = row.get('dim_vocabulary') or {}
-            return {
-                'word': vocab.get('lemma', ''),
-                'definition': row.get('definition', ''),
-                'complexity_tier': 'T3',
-            }
-        elif source_type == 'collocation':
-            row = self.db.table('corpus_collocations') \
-                .select('collocation_text, pos_pattern') \
-                .eq('id', source_id).single().execute().data
-            return row or {}
-        return {}
-
-    def _load_prompt_template(self, task_name: str, language_id: int) -> str:
-        """Language-aware prompt lookup (filters language_id + is_active).
-
-        Was language-blind (task_name + version only), which served e.g. the
-        Chinese sentence prompt for English generation. Routes through
-        ``prompt_service.get_template_text``.
-        """
-        from services.prompt_service import get_template_text
-        return get_template_text(self.db, task_name, language_id)

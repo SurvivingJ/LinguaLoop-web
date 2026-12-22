@@ -6,7 +6,6 @@ from urllib.parse import urljoin, urlsplit
 
 import httpx
 from datetime import datetime, timezone
-from bs4 import BeautifulSoup
 from services import language_registry
 from services.corpus.tokenizers import get_tokenizer
 from services.corpus.analyzer import CorpusAnalyzer
@@ -78,51 +77,6 @@ class CorpusIngestionService:
         """
         self.db = db
 
-    def ingest_url(
-        self,
-        url: str,
-        language_id: int,
-        tags: list[str],
-        analyze_style: bool = False,
-        llm_enhance: bool = False,
-    ) -> int:
-        """
-        Fetch a web page, extract main text, run corpus analysis pipeline.
-        Removes <nav>, <footer>, <aside>, <script>, <style>, <header> before
-        text extraction. Prefers <article> or <main> over full <body>.
-
-        Returns:
-            int: corpus_source_id of the newly created row.
-        Raises:
-            httpx.HTTPStatusError: On non-2xx HTTP response.
-            ValueError: If no extractable text found.
-        """
-        response = self._fetch_public_url(url)
-
-        soup = BeautifulSoup(response.text, 'html.parser')
-        for tag in soup(['nav', 'footer', 'aside', 'script', 'style', 'header']):
-            tag.decompose()
-
-        main = soup.find('article') or soup.find('main') or soup.body
-        raw_text = main.get_text(separator=' ', strip=True) if main else soup.get_text()
-        raw_text = re.sub(r'\s+', ' ', raw_text).strip()
-
-        if not raw_text:
-            raise ValueError(f"No extractable text at URL: {url}")
-
-        title = soup.title.string.strip() if soup.title and soup.title.string else url
-
-        return self._run_pipeline(
-            raw_text=raw_text,
-            source_type='url',
-            source_url=url,
-            source_title=title,
-            language_id=language_id,
-            tags=tags,
-            analyze_style=analyze_style,
-            llm_enhance=llm_enhance,
-        )
-
     def _fetch_public_url(self, url: str) -> httpx.Response:
         """GET ``url``, validating it and every redirect hop before the
         request is made. Hostnames are checked at resolution time; the
@@ -166,42 +120,6 @@ class CorpusIngestionService:
             source_type='text',
             source_url=None,
             source_title=title,
-            language_id=language_id,
-            tags=tags,
-            analyze_style=analyze_style,
-            llm_enhance=llm_enhance,
-        )
-
-    def ingest_author_corpus(
-        self,
-        author_name: str,
-        texts: list[str],
-        language_id: int,
-        extra_tags: list[str] | None = None,
-        analyze_style: bool = False,
-        llm_enhance: bool = False,
-    ) -> int:
-        """
-        Ingest multiple public-domain texts attributed to one author as a
-        single combined corpus source.
-
-        Concatenating before analysis means collocations that appear across
-        multiple works (author's idiolect markers) will cross the threshold.
-
-        Returns:
-            int: corpus_source_id.
-        """
-        combined = '\n\n'.join(texts)
-        author_slug = author_name.lower().replace(' ', '_')
-        tags = [f'author_{author_slug}', 'literature']
-        if extra_tags:
-            tags.extend(extra_tags)
-
-        return self._run_pipeline(
-            raw_text=combined,
-            source_type='author',
-            source_url=None,
-            source_title=author_name,
             language_id=language_id,
             tags=tags,
             analyze_style=analyze_style,
@@ -523,7 +441,7 @@ class CorpusIngestionService:
         # 7. Mark source as processed
         self.db.table('corpus_sources').update({
             'processed_at': datetime.now(timezone.utc).isoformat(),
-        }).eq('id', corpus_source_id).execute()
+        }, returning='minimal').eq('id', corpus_source_id).execute()
 
         # 8. Optional: run style analysis pipeline
         if analyze_style:

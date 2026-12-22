@@ -75,7 +75,7 @@ class _Q:
         self.op = 'select'
         return self
 
-    def update(self, payload):
+    def update(self, payload, returning=None):
         self.op = 'update'
         self.payload = payload
         return self

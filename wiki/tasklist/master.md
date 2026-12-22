@@ -1594,7 +1594,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1214 | codebase-review-2026-11-22 | Audit EXECUTE grants on public functions | [ ] | S | — |
 | TASK-1215 | codebase-review-2026-11-22 | Enforce the Content-Security-Policy and review access-token storage | [x] | XL | TASK-1216 |
 | TASK-1216 | codebase-review-2026-11-22 | Cut /session page weight | [~] | XL | E2E coverage for /session (first sub-step) |
-| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap (2026-12-13: migration, two index drops and llm_calls VACUUM FULL applied; the word_assets backfill waits for the deploy) | [~] | L | — |
+| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap (2026-12-13: migration, two index drops and llm_calls VACUUM FULL applied; 2026-12-22: word_assets backfill done and verified; VACUUM FULL word_assets run the same day, database 374 MB; open: exercises.tags, re-measure) | [~] | L | — |
 | TASK-1218 | codebase-review-2026-11-22 | Pipeline script safety: align write conventions and fix the skill text (convention + skill text done 2026-11-23; transactional classifier rebuild / sentence-reference upload RPCs open) | [~] | L | — |
 | TASK-1219 | codebase-review-2026-11-22 | Test-suite follow-ups | [ ] | L | — |
 | TASK-1220 | codebase-review-2026-11-22 | Unknown test slug on the submit routes probably returns 500 instead of 404 | [ ] | S | — |

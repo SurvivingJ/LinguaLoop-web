@@ -173,7 +173,7 @@ Word-asset files in Storage. The move is finished (no inline content left), so t
 
 - **Writes:** Storage; `word_assets`
 - **Cost:** None
-- **Options:** `[--apply] [--verify] [--restore] [--orphans] [--max-senses MAX_SENSES]`
+- **Options:** `[--apply] [--verify] [--restore] [--orphans] [--max-senses MAX_SENSES] [--after-sense AFTER_SENSE]`
 
 ```bash
 python scripts/backfill_word_asset_content.py --orphans
@@ -301,7 +301,7 @@ python scripts/build_character_components_file.py --check
 
 ## `build_gloss_pool_files.py`
 
-Copies the definition pools to files so the first page load after a restart is quick. Rebuild and commit after a large sense or gloss upload.
+Copies the definition pools to files so the first page load after a restart is quick. Rebuild and commit after editing or deleting glosses in bulk, or adding many.
 
 - **Writes:** `data/lexicon/gloss_pool_*.json.gz`
 - **Cost:** None

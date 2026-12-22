@@ -19,6 +19,8 @@ Nobody has reviewed a `dt_card` yet. The card path also costs code and risk: car
 
 **`/next` has two input paths.** The normal path calls the RPC `dt_next_inputs`; if it fails, a per-table fallback (`_TableInputs`, roughly 15 to 30 round trips) takes over for 10 minutes. The fallback duplicates the RPC path's logic by hand, so the two must be kept in sync. And the RPC returns the sentence rows of **every** candidate test (about 176 KB of JSON for zh, 274 tests, measured 2026-11-23) although `_choose_next` uses only the first eligible window; Python then builds materials for all of them on each call.
 
+*Update 2026-12-22: the per-table fallback (`_TableInputs`) was deleted; `/next` reads only through `dt_next_inputs`. The payload-size point above still stands.*
+
 ## Decision
 
 1. **Retire the `dt_card` review system** (ACCEPTED, built 2026-12-18) in favour of the repair daily practice. Remediation is then one queue keyed by sentence and language. Remove: the error-card branch of `/next` (and with it card generation on a GET), `cards.py` database wiring, the `/cards/due` and `/cards/<id>/review` routes, `metrics.compute_recurrence_metrics` (no caller outside tests), and the interleaving of error cards into practice sessions. Behaviour change for learners: error cards stop appearing in `/next` and in practice sessions. The existing 4 cards and the profile entries are exported or dropped by a migration chosen at implementation time; `dt_error_profile_entry` and the nightly synthesis can stay if the dashboard still uses them.

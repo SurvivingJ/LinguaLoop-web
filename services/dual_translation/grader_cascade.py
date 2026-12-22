@@ -699,23 +699,6 @@ def _resolve_subtype_labels(taxonomy_cfg: dict, subtypes: list[str], l2_code: st
     return labels
 
 
-def _decode_errors(
-    raw_errors: list,
-    subtypes: list[str],
-    taxonomy_cfg: dict,
-    l1_code: str,
-    reproduction: str,
-    reference: str,
-    l2_code: str = "",
-) -> list[dict]:
-    decoded = []
-    for raw in raw_errors:
-        item = _decode_error(raw, subtypes, taxonomy_cfg, l1_code, reproduction, reference, l2_code)
-        if item is not None:
-            decoded.append(item)
-    return decoded
-
-
 def _decode_error(
     raw: dict,
     subtypes: list[str],

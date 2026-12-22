@@ -49,9 +49,10 @@ Every command-line script we keep, what it is for and how to run it. All 142 fil
 ## Writing a new script
 
 1. Start from `scripts/_common.py`: `bootstrap()`, `admin_db()` and `base_parser()`, which gives you `--apply` and `--dry-run`.
-2. Read any table that can pass 1,000 rows with `paginate(query.order('id'))`. The database returns at most 1,000 rows and gives no error when it cuts the rest.
-3. Add an entry to the right page here.
-4. Delete a one-off script once it has been applied. Git keeps it.
+2. Change many rows with `bulk_update()`, not one request per row.
+3. Read any table that can pass 1,000 rows with `paginate(query.order('id'))`. The database returns at most 1,000 rows and gives no error when it cuts the rest.
+4. Add an entry to the right page here.
+5. Delete a one-off script once it has been applied. Git keeps it.
 
 ## Scripts outside `scripts/`
 

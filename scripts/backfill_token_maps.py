@@ -356,7 +356,7 @@ class TokenMapBackfillRunner:
 
                 if self.apply:
                     self.db.table('tests') \
-                        .update({'vocab_token_map': token_map}) \
+                        .update({'vocab_token_map': token_map}, returning='minimal') \
                         .eq('id', test['id']) \
                         .execute()
 

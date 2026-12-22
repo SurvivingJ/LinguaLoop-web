@@ -7,8 +7,9 @@ Stage 1 of the in-session workflow
 (.claude/skills/cross-language-glosses/SKILL.md). A "gloss" here is a
 dim_word_senses row whose definition_language_id differs from the word's own
 dim_vocabulary.language_id -- e.g. an English definition of a Japanese word,
-written for a learner reading their L1. See services/vocabulary/gloss_generator.py
-for why these are no longer written by a hosted translate-a-definition prompt.
+written for a learner reading their L1. These are written in-session, not by a
+hosted translate-a-definition prompt: that prompt produced sentence-length prose
+where a short equivalent set was needed.
 
 Selection is a *complete source pair*: a (vocab_id, sense_rank) that has both a
 `simple` and a `standard` definition in --source-language. A standard-only sense
@@ -93,7 +94,7 @@ def load_complete_source_pairs(db, source_id: int) -> tuple[list[dict], int]:
     an earlier run (definition_language_id = some OTHER language) can never
     be picked up here as a second "source" definition. dim_vocabulary.language_id
     is checked too, as a cheap assertion against the one-native-row-per-word
-    invariant.
+    invariant (one complete pair per sense).
     """
     rows = _paged(lambda o: db.table('dim_word_senses')
                   .select('vocab_id, sense_rank, definition_level, definition, '

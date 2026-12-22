@@ -348,7 +348,7 @@ def _snapshot_rows():
 def test_first_load_reads_the_snapshot_file_then_the_database(tmp_path, monkeypatch):
     ds.reset_cache()
     monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path))
-    ds.write_pool_file(ds.pool_file_path(3, 2), 3, 2, _snapshot_rows())
+    ds.write_pool_file(ds.pool_file_path(3, 2), 3, 2, _snapshot_rows(), 12)
     fetched = []
     monkeypatch.setattr(ds, '_fetch_rows', lambda db, s, g: fetched.append((s, g)) or _snapshot_rows()[:1])
 
@@ -363,10 +363,56 @@ def test_first_load_reads_the_snapshot_file_then_the_database(tmp_path, monkeypa
     ds.reset_cache()
 
 
+class _NewerDb:
+    """One gloss newer than the snapshot; records what was asked for."""
+
+    def __init__(self):
+        self.calls = []
+
+    def table(self, name):
+        self.calls.append([name])
+        return self
+
+    def __getattr__(self, op):
+        def step(*args):
+            self.calls[-1].append((op, *args))
+            return self
+        return step
+
+    def execute(self):
+        name = self.calls[-1][0]
+        data = ([{'id': 13, 'vocab_id': 3, 'sense_rank': 1, 'definition_level': 'standard',
+                  'definition': 'a river'}] if name == 'dim_word_senses'
+                else [{'id': 3, 'lemma': '川', 'frequency_rank': 4.0, 'part_of_speech': 'noun'}])
+        return type('R', (), {'data': data})()
+
+
+def test_glosses_added_after_the_snapshot_are_served(tmp_path, monkeypatch):
+    ds.reset_cache()
+    monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path))
+    ds.write_pool_file(ds.pool_file_path(3, 2), 3, 2, _snapshot_rows(), 12)
+    monkeypatch.setattr(ds, '_fetch_rows', lambda *a: pytest.fail('paged the whole table'))
+    db = _NewerDb()
+    pool = ds._load_pool(db, 3, 2)
+    assert pool.key_gloss(3, 1, 'standard') == ('a river', 'standard')
+    assert pool.key_gloss(1, 1, 'standard') == ('a person', 'standard')
+    assert ('gt', 'id', 12) in db.calls[0]
+    assert len(db.calls) == 2
+    ds.reset_cache()
+
+
+def test_committed_snapshots_match_the_code(monkeypatch):
+    monkeypatch.delenv('GLOSS_POOL_DIR')
+    for study, gloss in ((1, 2), (3, 2)):
+        rows, through_id = ds._read_pool_file(study, gloss)
+        assert len(rows) > 5000 and through_id >= max(r['id'] for r in rows)
+        assert all(r['id'] and r['vocab_id'] and r['definition_level'] for r in rows)
+
+
 def test_mismatched_or_broken_snapshot_falls_back_to_the_database(tmp_path, monkeypatch):
     ds.reset_cache()
     monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path))
-    ds.write_pool_file(ds.pool_file_path(3, 2), 1, 2, _snapshot_rows())   # wrong pair inside
+    ds.write_pool_file(ds.pool_file_path(3, 2), 1, 2, _snapshot_rows(), 12)   # wrong pair inside
     (tmp_path / 'gloss_pool_1_2.json.gz').write_bytes(b'not gzip')
     fetched = []
     monkeypatch.setattr(ds, '_fetch_rows', lambda db, s, g: fetched.append((s, g)) or _snapshot_rows())
@@ -381,6 +427,8 @@ def test_build_script_writes_files(tmp_path, monkeypatch):
     ds.reset_cache()
     monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path))
     monkeypatch.setattr(ds, '_fetch_rows', lambda db, s, g: _snapshot_rows())
+    monkeypatch.setattr(ds, 'newest_sense_id', lambda db: 99)
     assert builder.main(['--pairs', '1:2,3:2'], db=object()) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == ['gloss_pool_1_2.json.gz', 'gloss_pool_3_2.json.gz']
-    assert ds._read_pool_file(1, 2)[0]['dim_vocabulary']['lemma'] == '人'
+    rows, through_id = ds._read_pool_file(1, 2)
+    assert rows[0]['dim_vocabulary']['lemma'] == '人' and through_id == 99

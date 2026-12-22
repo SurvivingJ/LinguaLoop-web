@@ -30,9 +30,9 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 try:
-    from _common import admin_db, base_parser, bootstrap, paginate
+    from _common import admin_db, base_parser, bootstrap, bulk_update, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap, paginate
+    from scripts._common import admin_db, base_parser, bootstrap, bulk_update, paginate
 
 bootstrap(log_format='%(message)s')
 
@@ -89,8 +89,8 @@ def main() -> int:
         json.dump([{'id': t['id'], 'vocab_token_map': t['vocab_token_map'],
                     'vocab_sense_ids': t['vocab_sense_ids']} for t, _, _ in plans], fh, ensure_ascii=False)
     log.info('backup written: %s', path)
-    for t, new, ids in plans:
-        db.table('tests').update({'vocab_token_map': new, 'vocab_sense_ids': ids}).eq('id', t['id']).execute()
+    bulk_update(db, 'tests', [{'id': t['id'], 'vocab_token_map': new, 'vocab_sense_ids': ids}
+                              for t, new, ids in plans], 50, strict=True)
     log.info('applied: %d tests', len(plans))
     return 0
 

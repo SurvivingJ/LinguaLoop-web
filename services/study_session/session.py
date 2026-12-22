@@ -409,7 +409,6 @@ def build_study_session(
     return {
         'load_date':          load_date,
         'language_id':        language_id,
-        'study_plan_enabled': True,
         'queue':              queue,
         'progress':           {
             'completed': sum(1 for q in queue if q['is_completed']),

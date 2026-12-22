@@ -91,7 +91,7 @@ def store_vectors(db, pairs: list[tuple[int, list[float]]], state: dict) -> tupl
                 state['rpc'] = False
         for sid, vec in chunk:
             try:
-                db.table('dim_word_senses').update({'embedding': vec}).eq('id', sid).execute()
+                db.table('dim_word_senses').update({'embedding': vec}, returning='minimal').eq('id', sid).execute()
                 stored += 1
             except Exception as exc:
                 logger.error('failed to store embedding for sense %s: %s', sid, exc)

@@ -29,7 +29,6 @@ from config import Config
 
 logger = logging.getLogger(__name__)
 
-REVOKE_REASON_USER = 'user'
 REVOKE_REASON_LOGOUT = 'logout'
 REVOKE_REASON_REUSE = 'reuse_detected'
 REVOKE_REASON_EXPIRED = 'expired'

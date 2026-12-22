@@ -2,8 +2,8 @@
 Definition-language preference resolution.
 
 Given senses already fetched in their word's own (native) language, swaps in
-a cross-language gloss (written by
-scripts/upload_glosses.py) when a user's preferred definition
+a cross-language gloss (written by .claude/skills/cross-language-glosses)
+when a user's preferred definition
 language differs from the word's own -- e.g. a Japanese word served to a
 learner whose users.native_language_id is English gets its English gloss
 instead of the Japanese definition, when one exists.

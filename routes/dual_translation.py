@@ -55,7 +55,7 @@ from services.dual_translation.repair import hooks as repair_hooks
 from services.dual_translation.passage_builder import (
     SOURCE_KIND, DEFAULT_STATUS, MAX_WINDOW, difficulty_to_age_tier, join_sentences,
 )
-from services.dual_translation.sentence_refs import LANG_CODE as _LANG_CODE, FLOOR_OVERRIDE_REVIEWS
+from services.dual_translation.sentence_refs import LANG_CODE as _LANG_CODE
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
 from services.study_time import clamp_active_ms, credit_study_time
 from utils.responses import (
@@ -75,8 +75,6 @@ dual_translation_bp = Blueprint("dual_translation", __name__)
 DT_RETRY_BAND_MAX = max(1, int(os.environ.get('DT_RETRY_BAND_MAX', '3')))
 DT_RETRY_AFTER_HOURS = max(0, int(os.environ.get('DT_RETRY_AFTER_HOURS', '20')))
 DT_RETRY_MAX_GRADES = max(2, int(os.environ.get('DT_RETRY_MAX_GRADES', '3')))
-# Retry candidates whose grade count is read per call (oldest first).
-_RETRY_CANDIDATE_READ = 8
 
 # Fallback L1 while users.native_language_id is still unset for most rows
 # (no onboarding UI captures it yet) — id 2 = English (config.py LANGUAGES).
@@ -86,11 +84,6 @@ DEFAULT_L1_LANGUAGE_ID = 2
 # language at all (take a test first) vs. has had every eligible passage graded.
 NO_PASSAGES = 'NO_PASSAGES'
 ALL_DONE = 'ALL_DONE'
-
-# GET /next sentence-window fallback: at most this many attempted tests are
-# examined per call (two small reads each), which bounds the call's latency for
-# a learner with many attempted tests whose sentences have no references.
-MAX_WINDOW_TESTS_PER_CALL = 40
 
 # ADR-018: naturalness is de-emphasized everywhere and hidden outright in the
 # rubric "feed-up" at the lowest age tiers, to avoid demotivation.
@@ -124,8 +117,8 @@ _submit_locks_guard = threading.Lock()
 _CLAIM_LEASE_S = 600
 _CLAIM_POLL_S = 1.0
 # While the claim columns are missing they are treated as unavailable for
-# this long (logged once per process), mirroring _ASSET_COLUMN_RETRY_S, so
-# applying the migration needs no restart.
+# this long (logged once per process), so applying the migration needs no
+# restart.
 _CLAIM_COLUMN_RETRY_S = 600
 _claim_columns_state = {'unavailable_until': 0.0, 'logged': False}
 
@@ -174,8 +167,7 @@ def get_next() -> ApiResponse:
     graded in this language (the client then offers ``reserve``);
     ``NO_PASSAGES`` when nothing is eligible at all.
 
-    TASK-990: the reads come from one database call (``dt_next_inputs``) with a
-    per-table fallback. TASK-991: a passage the learner was served and never
+    TASK-990: the reads come from one database call (``dt_next_inputs``). TASK-991: a passage the learner was served and never
     started reuses that open submission instead of inserting a new empty row.
     """
     try:
@@ -217,8 +209,8 @@ def get_next() -> ApiResponse:
                 "No dual-translation passage yet - choose a study language first", 404,
                 error_code=NO_PASSAGES,
             )
-        choice = _choose_next(db, user_id, inputs.l1, l2_language_id, None,
-                              reserve=reserve, test_id=only_test, inputs=inputs)
+        choice = _choose_next(db, user_id, inputs.l1, l2_language_id,
+                              inputs=inputs, reserve=reserve, test_id=only_test)
         if choice['kind'] == 'none':
             if choice.get('all_done'):
                 return api_error(
@@ -635,7 +627,7 @@ def _claim_columns_failed(error: Exception) -> None:
     """Record that a statement naming the claim columns failed because they
     do not exist yet (migration not applied): claim attempts pause for
     _CLAIM_COLUMN_RETRY_S and the problem is logged once per process,
-    mirroring _asset_columns_failed. Submits meanwhile fall back to the
+    Submits meanwhile fall back to the
     in-process lock alone — the pre-claim behaviour."""
     _claim_columns_state['unavailable_until'] = time.monotonic() + _CLAIM_COLUMN_RETRY_S
     if not _claim_columns_state['logged']:
@@ -1164,24 +1156,6 @@ def _read_all_pages(make_query) -> list:
         start += _POSTGREST_ROW_CAP
 
 
-def _attempted_tests(db, user_id: str) -> list:
-    """This user's test attempts as ``[{test_id, language_id, created_at}]``,
-    most recent first (one row per attempt; a test can repeat)."""
-    return _read_all_pages(lambda: (
-        db.table('test_attempts').select('id, test_id, language_id, created_at')
-        .eq('user_id', user_id).order('created_at', desc=True).order('id', desc=True)
-    ))
-
-
-def _latest_attempt_language(attempts: list) -> Optional[int]:
-    """GET /next with no ``language_id``: the study language of the learner's
-    most recent test attempt, or None when they have none."""
-    for row in attempts:
-        if row.get('language_id'):
-            return int(row['language_id'])
-    return None
-
-
 def _rotation_key(user_id: str, item, salt: int) -> str:
     """Deterministic-but-varied order: a stable hash of (user, item, salt). The
     salt is the number of passages this learner has been served, so the order
@@ -1189,52 +1163,8 @@ def _rotation_key(user_id: str, item, salt: int) -> str:
     return hashlib.sha256(f"{user_id}|{item}|{salt}".encode('utf-8')).hexdigest()
 
 
-def _served_history(db, user_id: str, l1_language_id: Optional[int] = None) -> dict:
-    """``{passage_id: {last_served, graded, last_graded_at, band, open_id}}``
-    over all of this user's dt_submission rows (a passage served twice keeps its
-    latest serve). ``open_id``: the newest submission on the passage with no
-    grade and no reproduction yet (in ``l1_language_id`` when given) — GET /next
-    reuses it instead of inserting another empty row (TASK-991).
-    ``open_skipped``: the learner pressed "Skip this passage" on that open
-    submission; an open submission that was not skipped is the passage GET /next
-    resumes."""
-    subs = _read_all_pages(lambda: (
-        db.table('dt_submission').select('id, passage_id, created_at, reproduction, l1_language_id, skipped_at')
-        .eq('user_id', user_id).order('id')
-    ))
-    grades: dict = {}
-    sub_ids = [row['id'] for row in subs]
-    for r in read_chunks(lambda part: (
-        db.table('dt_grade').select('submission_id, created_at, overall_band')
-        .in_('submission_id', part).execute()
-    ).data, sub_ids):
-        grades[r['submission_id']] = r
-    history: dict = {}
-    for row in subs:
-        pid = row['passage_id']
-        entry = history.setdefault(pid, {'last_served': '', 'graded': False, 'last_graded_at': None,
-                                         'band': None, 'open_id': None, 'open_skipped': False})
-        served = str(row.get('created_at') or '')
-        if served > entry['last_served']:
-            entry['last_served'] = served
-        grade = grades.get(row['id'])
-        if grade is not None:
-            entry['graded'] = True
-            at = str(grade.get('created_at') or '')
-            if entry['last_graded_at'] is None or at >= entry['last_graded_at']:
-                entry['last_graded_at'] = at
-                entry['band'] = grade.get('overall_band')
-        elif not (row.get('reproduction') or '') and (
-                l1_language_id is None or row.get('l1_language_id') in (None, l1_language_id)):
-            if entry['open_id'] is None or row['id'] > entry['open_id']:
-                entry['open_id'] = row['id']
-                entry['open_skipped'] = bool(row.get('skipped_at'))
-    return history
-
-
-def _choose_next(db, user_id: str, l1_language_id: int, l2_language_id: int,
-                 attempts: Optional[list], *, reserve: bool = False,
-                 test_id: Optional[str] = None, inputs: Optional['_NextInputs'] = None) -> dict:
+def _choose_next(db, user_id: str, l1_language_id: int, l2_language_id: int, *,
+                 inputs: '_NextInputs', reserve: bool = False, test_id: Optional[str] = None) -> dict:
     """Pick what GET /next serves. Returns one of
 
     * ``{'kind': 'range', 'test_id', 'start', 'end'}`` — a sentence window to
@@ -1247,11 +1177,8 @@ def _choose_next(db, user_id: str, l1_language_id: int, l2_language_id: int,
     ``'untaken': True``; a re-served graded passage (``reserve``) carries
     ``'repeat_of': {'graded_at', 'band'}``. The order is in get_next's docstring.
 
-    ``inputs`` is the read bundle (``_next_inputs``); without it the per-table
-    reads are used, starting from ``attempts`` (test_attempts rows).
+    ``inputs`` is the read bundle (``_next_inputs``).
     """
-    if inputs is None:
-        inputs = _TableInputs(db, user_id, l1_language_id, l2_language_id, attempts)
     if l1_language_id == l2_language_id:
         return {'kind': 'none', 'all_done': False}
     l2 = int(l2_language_id)
@@ -1446,93 +1373,15 @@ def _first_servable(inputs: '_NextInputs', passage_ids: list, l2: int, in_scope)
 # GET /next read bundle (TASK-990)
 # ----------------------------------------------------------------------------
 
-# How long the per-table reads are used without retrying the bundle after it
-# was found missing (migrations/dt_next_inputs.sql not applied) or failing.
-_NEXT_INPUTS_RETRY_S = 600
-_next_inputs_state = {'unavailable_until': 0.0, 'logged': False}
-
 
 class _NextInputs:
-    """Everything ``_choose_next`` reads, behind one interface. Two sources:
-    ``_RpcInputs`` (one call to ``dt_next_inputs``) and ``_TableInputs`` (the
-    per-table reads, used before that migration is applied, when it fails, and
-    by the unit tests' filtering fake DB).
+    """Everything ``_choose_next`` reads, from one ``dt_next_inputs`` answer.
 
     Attributes: ``l1``, ``l2`` (resolved), ``salt`` (passages ever served),
     ``attempted`` (set of attempted test ids, as str), ``history``
     (``{passage_id: {last_served, graded, last_graded_at, band, open_id}}``)
     and ``passages`` (``{passage_id: dt_passage row without text}`` for every
     served passage)."""
-
-    source = 'none'
-    # Tests examined per call (None: all). The per-table path caps it to bound
-    # its reads; the bundle has every candidate's materials already.
-    max_tests: Optional[int] = None
-    l1: int
-    l2: Optional[int]
-    salt: int
-    attempted: set
-    history: dict
-    passages: dict
-
-    # -- overridden ---------------------------------------------------------
-    def candidate_tests(self, attempted: bool) -> list:
-        """Active tests in l2 (``{id, language_id, transcript_hash, difficulty,
-        elo}``) that were (not) attempted, unordered."""
-        raise NotImplementedError
-
-    def materials(self, tests: list) -> dict:
-        raise NotImplementedError
-
-    def range_passage(self, test_id: str, start: int, end: int) -> Optional[dict]:
-        raise NotImplementedError
-
-    def window_texts(self, db, sentence_ids: list) -> dict:
-        """``{sentence_id: (l2_text, l1_text)}``."""
-        return _read_window_texts(db, sentence_ids, self.l1)
-
-    # -- shared -------------------------------------------------------------
-    def taken_tests(self, only: Optional[str] = None) -> list:
-        """Attempted candidate tests (only ``only`` when given), in rotation
-        order, capped at ``max_tests``."""
-        tests = sorted((t for t in self.candidate_tests(True) if only is None or str(t['id']) == only),
-                       key=lambda t: _rotation_key(self.user_id, t['id'], self.salt))
-        return tests[:self.max_tests] if self.max_tests else tests
-
-    def untaken_tests(self, only: Optional[str] = None) -> list:
-        """Not-attempted candidate tests (only ``only`` when given), nearest the
-        learner's level first (ELO distance; unrated last), then rotation
-        order; capped at ``max_tests``."""
-        level = self.level_order()
-        tests = sorted((t for t in self.candidate_tests(False) if only is None or str(t['id']) == only),
-                       key=lambda t: (*level(t['id']), _rotation_key(self.user_id, t['id'], self.salt)))
-        return tests[:self.max_tests] if self.max_tests else tests
-
-    def level_order(self):
-        """``test_id -> (unrated, elo distance)``: a sort key, nearest first."""
-        elo = {str(t['id']): t.get('elo') for t in self.candidate_tests(False)}
-
-        def key(test_id):
-            d = elo.get(str(test_id))
-            return (d is None, float(d) if d is not None else 0.0)
-        return key
-
-    def test_meta(self, test_id) -> Optional[dict]:
-        for t in self.candidate_tests(True) + self.candidate_tests(False):
-            if str(t['id']) == str(test_id):
-                return t
-        return None
-
-    def retired_ranges(self) -> dict:
-        """``{test_id: set(idx)}`` of known range passages that are not active."""
-        return _served_ranges([p for p in self._known_ranges().values() if p.get('status') != 'active'])
-
-    def _known_ranges(self) -> dict:
-        return {}
-
-
-class _RpcInputs(_NextInputs):
-    source = 'rpc'
 
     def __init__(self, user_id: str, data: dict):
         self.user_id = user_id
@@ -1600,18 +1449,47 @@ class _RpcInputs(_NextInputs):
         return self._ranges.get((str(test_id), int(start), int(end)))
 
     def window_texts(self, db, sentence_ids: list) -> dict:
+        """``{sentence_id: (l2_text, l1_text)}``: from the bundle when it
+        carried them all, else one read."""
         if all(int(i) in self._texts for i in sentence_ids):
             return {int(i): self._texts[int(i)] for i in sentence_ids}
-        return super().window_texts(db, sentence_ids)
+        return _read_window_texts(db, sentence_ids, self.l1)
 
-    def _known_ranges(self) -> dict:
-        return self._ranges
+    def taken_tests(self, only: Optional[str] = None) -> list:
+        """Attempted candidate tests (only ``only`` when given), in rotation
+        order."""
+        tests = sorted((t for t in self.candidate_tests(True) if only is None or str(t['id']) == only),
+                       key=lambda t: _rotation_key(self.user_id, t['id'], self.salt))
+        return tests
+
+    def untaken_tests(self, only: Optional[str] = None) -> list:
+        """Not-attempted candidate tests (only ``only`` when given), nearest the
+        learner's level first (ELO distance; unrated last), then rotation
+        order."""
+        level = self.level_order()
+        tests = sorted((t for t in self.candidate_tests(False) if only is None or str(t['id']) == only),
+                       key=lambda t: (*level(t['id']), _rotation_key(self.user_id, t['id'], self.salt)))
+        return tests
+
+    def level_order(self):
+        """``test_id -> (unrated, elo distance)``: a sort key, nearest first."""
+        elo = {str(t['id']): t.get('elo') for t in self.candidate_tests(False)}
+
+        def key(test_id):
+            d = elo.get(str(test_id))
+            return (d is None, float(d) if d is not None else 0.0)
+        return key
+
+    def retired_ranges(self) -> dict:
+        """``{test_id: set(idx)}`` of known range passages that are not active."""
+        return _served_ranges([p for p in self._ranges.values() if p.get('status') != 'active'])
 
 
 def _materials_from_rows(test_id: str, rows: list, agreed=()) -> tuple:
-    """``dt_next_inputs`` sentence rows -> the ``_window_materials`` tuple
+    """``dt_next_inputs`` sentence rows -> the window selector's tuple
     ``(rows, refs_ok, tightness)``. A stale row (``fresh`` false) and a gap
-    in idx stay in the list as window breakers, exactly as there.
+    in idx stay in the list as window breakers but never count as referenced,
+    as open_range_passage would refuse them.
     ``agreed`` (the function's ``ag`` list, ADR-050) are the indices whose
     reference two independent reviews passed; their rows carry ``agreed``."""
     out_rows, refs_ok, tightness = [], set(), {}
@@ -1634,166 +1512,21 @@ def _materials_from_rows(test_id: str, rows: list, agreed=()) -> tuple:
     return out_rows, refs_ok, tightness
 
 
-class _TableInputs(_NextInputs):
-    """The per-table reads (the pre-TASK-990 path), lazily: tests not
-    attempted, their ratings and materials are only read when the attempted
-    tests have nothing left."""
-    source = 'tables'
-    max_tests = MAX_WINDOW_TESTS_PER_CALL
-
-    def __init__(self, db, user_id: str, l1: Optional[int], l2: Optional[int],
-                 attempts: Optional[list] = None):
-        self.db, self.user_id = db, user_id
-        attempts = _attempted_tests(db, user_id) if attempts is None else attempts
-        self.l2 = int(l2) if l2 is not None else _latest_attempt_language(attempts)
-        self.l1 = int(l1) if l1 is not None else _resolve_l1_language_id(db, user_id)
-        self.attempted = {str(r['test_id']) for r in attempts if r.get('test_id')}
-        self.history = _served_history(db, user_id, self.l1)
-        self.salt = len(self.history)
-        self.passages = {p['id']: p for p in _passages_by_id(db, list(self.history))}
-        self._tests: dict = {}
-        self._materials: dict = {}
-        self._ranges: dict = {}
-        self._ranges_read: set = set()
-
-    def candidate_tests(self, attempted: bool) -> list:
-        key = bool(attempted)
-        if key not in self._tests:
-            if key:
-                tests = read_chunks(lambda part: (
-                    self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
-                    .in_('id', part).eq('is_active', True).execute()
-                ).data, sorted(self.attempted), size=100)
-            else:
-                tests = _read_all_pages(lambda: (
-                    self.db.table('tests').select('id, language_id, difficulty, transcript_hash')
-                    .eq('language_id', self.l2).eq('is_active', True).order('id')
-                ))
-                tests = [t for t in tests if str(t['id']) not in self.attempted]
-                with_refs = _tests_with_references(self.db, self.l1)
-                if with_refs is not None:
-                    tests = [t for t in tests if str(t['id']) in with_refs]
-                _attach_elo(self.db, self.user_id, self.l2, tests)
-            self._tests[key] = [
-                {**t, 'id': str(t['id'])} for t in tests
-                if int(t.get('language_id') or 0) == int(self.l2)
-            ]
-        return self._tests[key]
-
-    def materials(self, tests: list) -> dict:
-        missing = [t for t in tests if str(t['id']) not in self._materials]
-        if missing:
-            self._materials.update(_window_materials(self.db, missing, self.l1))
-            for t in missing:
-                self._materials.setdefault(str(t['id']), ([], set(), {}))
-            self._read_ranges([str(t['id']) for t in missing])
-        return {str(t['id']): self._materials[str(t['id'])] for t in tests}
-
-    def _read_ranges(self, test_ids: list) -> None:
-        rows = (
-            self.db.table('dt_passage')
-            .select('id, age_tier, l2_language_id, status, source_ref_id, sentence_start, sentence_end')
-            .in_('source_ref_id', test_ids).execute()
-        ).data or []
-        self._ranges_read.update(test_ids)
-        for p in rows:
-            if p.get('sentence_start') is not None and p.get('sentence_end') is not None:
-                self._ranges[(str(p['source_ref_id']), int(p['sentence_start']), int(p['sentence_end']))] = p
-
-    def range_passage(self, test_id: str, start: int, end: int) -> Optional[dict]:
-        key = (str(test_id), int(start), int(end))
-        if key not in self._ranges and str(test_id) not in self._ranges_read:
-            hit = _select_range_passage(self.db, str(test_id), int(start), int(end))
-            if hit:
-                self._ranges[key] = hit
-        return self._ranges.get(key)
-
-    def _known_ranges(self) -> dict:
-        return self._ranges
-
-
-def _tests_with_references(db, l1: int) -> Optional[set]:
-    """Ids of tests with at least one usable sentence reference in ``l1`` (the
-    per-table path's filter for tests not attempted, which are otherwise every
-    active test of the language). None when the embedded read is unavailable
-    (no filter then)."""
-    try:
-        rows = _read_all_pages(lambda: (
-            db.table('test_sentence_references').select('id, test_sentences(test_id)')
-            .eq('l1_language_id', l1).eq('is_active', True)
-            .in_('review_verdict', list(_USABLE_VERDICTS)).order('id')
-        ))
-    except Exception as e:
-        logger.info("DT reference test lookup unavailable (%s); not filtering", e)
-        return None
-    out = set()
-    for r in rows:
-        emb = r.get('test_sentences')
-        if isinstance(emb, list):
-            emb = emb[0] if emb else None
-        if not isinstance(emb, dict) or not emb.get('test_id'):
-            return None
-        out.add(str(emb['test_id']))
-    return out
-
-
-def _attach_elo(db, user_id: str, l2: int, tests: list) -> None:
-    """``t['elo']`` = the get_recommended_tests distance: min over test types of
-    |test ELO - learner ELO (1200 when unrated)|; None when the test is unrated."""
-    try:
-        ids = [str(t['id']) for t in tests]
-        # The learner's ratings and the tests' ratings are independent reads.
-        mine_rows, test_rows = run_parallel(
-            lambda: (db.table('user_skill_ratings').select('test_type_id, elo_rating')
-                     .eq('user_id', user_id).eq('language_id', l2).execute()).data or [],
-            lambda: read_chunks(lambda part: (
-                db.table('test_skill_ratings').select('test_id, test_type_id, elo_rating')
-                .in_('test_id', part).execute()).data, ids),
-        )
-        mine = {int(r['test_type_id']): r.get('elo_rating') for r in mine_rows}
-        best: dict = {}
-        for r in test_rows:
-            if r.get('elo_rating') is None:
-                continue
-            d = abs(int(r['elo_rating']) - int(mine.get(int(r['test_type_id'])) or 1200))
-            tid = str(r['test_id'])
-            best[tid] = min(best.get(tid, d), d)
-        for t in tests:
-            t['elo'] = best.get(str(t['id']))
-    except Exception as e:  # ordering only: never block serving
-        logger.info("DT level ordering unavailable (%s); rotation order only", e)
-        for t in tests:
-            t.setdefault('elo', None)
-
-
 def _next_inputs(db, user_id: str, l2_language_id: Optional[int]) -> _NextInputs:
-    """The read bundle for GET /next: one ``dt_next_inputs`` call, or the
-    per-table reads while that function is missing or failing (logged once per
-    process, retried after ``_NEXT_INPUTS_RETRY_S``)."""
-    if time.monotonic() >= _next_inputs_state['unavailable_until'] and hasattr(db, 'rpc'):
-        try:
-            data = db.rpc('dt_next_inputs', {
-                'p_user_id': user_id, 'p_l2': l2_language_id, 'p_l1': None,
-            }).execute().data
-            if isinstance(data, list):  # some client versions wrap a scalar
-                data = data[0] if data else None
-            if isinstance(data, dict) and 'history' in data:
-                return _RpcInputs(user_id, data)
-            raise ValueError(f"unexpected dt_next_inputs answer: {type(data).__name__}")
-        except Exception as e:
-            _next_inputs_state['unavailable_until'] = time.monotonic() + _NEXT_INPUTS_RETRY_S
-            if not _next_inputs_state['logged']:
-                _next_inputs_state['logged'] = True
-                logger.warning(
-                    "dt_next_inputs unavailable (%s); GET /next uses the per-table reads. "
-                    "Is migrations/dt_next_inputs.sql applied? Logged once per process.", e)
-    return _TableInputs(db, user_id, None, l2_language_id)
+    """The reads for GET /next: one ``dt_next_inputs`` call (TASK-990)."""
+    data = db.rpc('dt_next_inputs', {
+        'p_user_id': user_id, 'p_l2': l2_language_id, 'p_l1': None,
+    }).execute().data
+    if isinstance(data, list):  # some client versions wrap a scalar
+        data = data[0] if data else None
+    if not (isinstance(data, dict) and 'history' in data):
+        raise ValueError(f"unexpected dt_next_inputs answer: {type(data).__name__}")
+    return _NextInputs(user_id, data)
 
 
 def _read_window_texts(db, sentence_ids: list, l1_language_id: int) -> dict:
     """``{sentence_id: (l2_text, l1_text)}`` for a window's sentences: one read
-    (the reference with its sentence embedded); a second read only when the
-    embedding is unavailable."""
+    (the reference with its sentence embedded)."""
     ids = [int(i) for i in sentence_ids]
     rows = (
         db.table('test_sentence_references')
@@ -1810,13 +1543,6 @@ def _read_window_texts(db, sentence_ids: list, l1_language_id: int) -> dict:
         if isinstance(embedded, list):
             embedded = embedded[0] if embedded else None
         out[int(r['sentence_id'])] = ((embedded or {}).get('l2_text'), r.get('l1_text'))
-    if any(v[0] is None for v in out.values()):
-        l2 = {
-            int(r['id']): r.get('l2_text') for r in (
-                db.table('test_sentences').select('id, l2_text').in_('id', ids).execute()
-            ).data or []
-        }
-        out = {k: (l2.get(k), v[1]) for k, v in out.items()}
     return out
 
 
@@ -1905,15 +1631,6 @@ def _open_or_create_submission(db, user_id: str, inputs: _NextInputs, passage_id
     return resp.data[0]['id'] if resp.data else None
 
 
-def _passages_by_id(db, passage_ids: list) -> list:
-    """dt_passage rows (no text) for these ids, read in chunks."""
-    return read_chunks(lambda part: (
-        db.table('dt_passage')
-        .select('id, age_tier, l2_language_id, status, source_ref_id, sentence_start, sentence_end')
-        .in_('id', part).execute()
-    ).data, passage_ids)
-
-
 def _served_ranges(served_passages: list) -> dict:
     """``{test_id: set(sentence idx)}`` covered by sentence-window passages this
     learner has been served (graded or not): new windows avoid them."""
@@ -1926,85 +1643,9 @@ def _served_ranges(served_passages: list) -> dict:
     return out
 
 
-# Tests per test_sentences read in the sentence-window search. Transcripts are
-# a few dozen sentences, so a batch stays well under PostgREST's 1000-row cap;
-# a batch that comes back with exactly the cap is re-read test by test.
+# Tests whose materials are built at a time in the sentence-window search.
 _WINDOW_TEST_BATCH = 10
 _POSTGREST_ROW_CAP = 1000
-
-
-def _window_materials(db, tests: list, l1_language_id: int) -> dict:
-    """``{test_id: (rows, refs_ok, tightness)}`` for the sentence-window
-    selector, read in batches (a few queries for any number of tests): each
-    test's sentence rows in index order (rows stale for the stored transcript,
-    and placeholders for missing indices, are kept as window breakers but never
-    count as referenced, as open_range_passage would refuse them), the indices
-    with an active ``pass``/``rewritten`` reference in ``l1_language_id`` and
-    their tightness."""
-    batches = [tests[i:i + _WINDOW_TEST_BATCH] for i in range(0, len(tests), _WINDOW_TEST_BATCH)]
-    batch_rows = run_parallel(*[(lambda b=b: _window_sentence_rows(db, b)) for b in batches])
-    out: dict = {}
-    by_id: dict = {}
-    for batch, rows in zip(batches, batch_rows):
-        by_test: dict = {}
-        for r in rows:
-            by_test.setdefault(str(r['test_id']), []).append(r)
-        for t in batch:
-            test_rows = by_test.get(str(t['id']), [])
-            stored_hash = t.get('transcript_hash')
-            # Stale rows (and placeholders for missing indices) stay in the
-            # list but never get a usable reference: select_window_for_primed
-            # walks list positions, so dropping a row would let a window
-            # straddle it and name a range open_range_passage then refuses
-            # (409 SENTENCES_STALE / 422 SENTENCES_MISSING). Same rule as
-            # services.prestudy.choose_produce_window.
-            for r in test_rows:
-                if not stored_hash or r.get('transcript_hash') == stored_hash:
-                    by_id[r['id']] = r
-            present = {int(r['idx']) for r in test_rows}
-            if present:
-                test_rows = test_rows + [
-                    {'id': None, 'test_id': str(t['id']), 'idx': i, 'l2_text': ''}
-                    for i in range(min(present), max(present) + 1) if i not in present
-                ]
-            test_rows.sort(key=lambda r: int(r['idx']))
-            out[str(t['id'])] = (test_rows, set(), {})
-    ids = list(by_id)
-    ref_maps = run_parallel(*[
-        (lambda part=ids[j:j + 200]: _get_usable_references(db, part, l1_language_id))
-        for j in range(0, len(ids), 200)
-    ])
-    for refs in ref_maps:
-        for sentence_id, ref in refs.items():
-            row = by_id.get(sentence_id)
-            if not row:
-                continue
-            _, refs_ok, tightness = out[str(row['test_id'])]
-            refs_ok.add(int(row['idx']))
-            if ref.get('tightness') is not None:
-                tightness[int(row['idx'])] = float(ref['tightness'])
-            if (ref.get('faithful_reviews') or 0) >= FLOOR_OVERRIDE_REVIEWS:
-                row['agreed'] = True
-    return out
-
-
-def _window_sentence_rows(db, batch: list) -> list:
-    """test_sentences rows for a batch of tests, in idx order. A batch whose
-    one read hits PostgREST's row cap is read again test by test."""
-    rows = (
-        db.table('test_sentences')
-        .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
-        .in_('test_id', [str(t['id']) for t in batch]).order('idx').execute()
-    ).data or []
-    if len(rows) >= _POSTGREST_ROW_CAP:
-        rows = []
-        for t in batch:
-            rows += (
-                db.table('test_sentences')
-                .select('id, test_id, idx, l2_text, token_start, token_end, transcript_hash')
-                .eq('test_id', str(t['id'])).order('idx').execute()
-            ).data or []
-    return rows
 
 
 def _tightness_floor(l2_language_id: int) -> float:
@@ -2154,26 +1795,13 @@ def _read_error_rows(db, submission_id: int) -> list:
     Application layer (`explanation_parts.application`), which is stored in
     `model_note` with `explanation_source = 'model'`, while `explanation` stays
     the Rule template. Rebuild `explanation_parts` for those rows so a reloaded
-    grade shows the learner the same two layers as the fresh one. Reading the
-    grading-asset columns degrades like writing them does (see
-    `_asset_columns_usable`): if the select fails with them, it is retried
-    without them and the grade is still served."""
-    def _select(columns):
-        return (
-            db.table('dt_error_instance')
-            .select(', '.join(columns))
-            .eq('submission_id', submission_id)
-            .execute()
-        ).data or []
-
-    columns = _error_columns()
-    if not _names_asset_columns(columns):
-        return _select(columns)
-    try:
-        rows = _select(columns)
-    except Exception as e:
-        _asset_columns_failed('read dt_error_instance', e)
-        return _select(_error_columns(with_assets=False))
+    grade shows the learner the same two layers as the fresh one."""
+    rows = (
+        db.table('dt_error_instance')
+        .select(', '.join(_ERROR_INSERT_COLUMNS))
+        .eq('submission_id', submission_id)
+        .execute()
+    ).data or []
     for row in rows:
         if row.get('explanation_source') == 'model' and row.get('model_note'):
             row['explanation_parts'] = {
@@ -2196,49 +1824,6 @@ _ERROR_INSERT_COLUMNS = (
     'confidence_label', 'explanation_source',
 )
 
-# ADR-044: columns added by migrations/dt_grading_assets.sql (per-error grader
-# fields the single-call flow emits), read and written unless they have just
-# been found missing (`_asset_columns_usable`). Errors stored by the removed v1/v2
-# flows did not carry these keys, so their rows keep NULLs.
-_GRADING_ASSET_ERROR_COLUMNS = (
-    'sentence_index', 'model_severity', 'model_note', 'span_source', 'correction_source',
-    'confidence_label', 'explanation_source',
-)
-
-# Graceful degradation on a database where migrations/dt_grading_assets.sql
-# is missing (or half-applied): PostgREST
-# rejects an insert/select naming a column that does not exist, and that must
-# never cost a learner their grade. When a statement that names the asset
-# columns fails, it is retried once WITHOUT them; if that works the columns are
-# treated as unavailable for _ASSET_COLUMN_RETRY_S (so every later submission
-# skips the doomed first attempt), the problem is logged ONCE per process, and
-# the grade is saved with the columns the table does have. After the pause the
-# columns are probed again, so applying the migration needs no restart.
-_ASSET_COLUMN_RETRY_S = 600
-_asset_columns_state = {'unavailable_until': 0.0, 'logged': False}
-
-
-def _asset_columns_usable() -> bool:
-    return time.monotonic() >= _asset_columns_state['unavailable_until']
-
-
-def _asset_columns_failed(what: str, error: Exception) -> None:
-    """Record that a statement naming the grading-asset columns failed."""
-    _asset_columns_state['unavailable_until'] = time.monotonic() + _ASSET_COLUMN_RETRY_S
-    if not _asset_columns_state['logged']:
-        _asset_columns_state['logged'] = True
-        logger.error(
-            "DT grading-asset columns unavailable (%s failed: %s). Is "
-            "migrations/dt_grading_assets.sql applied? Grades are still saved, without "
-            "the per-error grader fields and without dt_grading_call rows; retrying every "
-            "%d s. Logged once per process.", what, error, _ASSET_COLUMN_RETRY_S,
-        )
-
-
-def _names_asset_columns(columns: tuple) -> bool:
-    return any(c in _GRADING_ASSET_ERROR_COLUMNS for c in columns)
-
-
 # The dt_grading_call columns a grading-asset record may carry into the insert
 # (services.dual_translation.single_call_grader._asset_record).
 _GRADING_CALL_COLUMNS = (
@@ -2249,17 +1834,8 @@ _GRADING_CALL_COLUMNS = (
     'dropped', 'result', 'raw_response', 'raw_truncated',
 )
 
-def _error_columns(with_assets: bool = True) -> tuple:
-    """The dt_error_instance columns to insert and to read back right now.
-    `with_assets=False` leaves the grading-asset columns out (the degraded
-    retry)."""
-    if with_assets and _asset_columns_usable():
-        return _ERROR_INSERT_COLUMNS
-    return tuple(c for c in _ERROR_INSERT_COLUMNS if c not in _GRADING_ASSET_ERROR_COLUMNS)
-
-
-def _error_row(error: dict, submission_id: int, columns: tuple) -> dict:
-    row = {k: error[k] for k in columns if k in error}
+def _error_row(error: dict, submission_id: int) -> dict:
+    row = {k: error[k] for k in _ERROR_INSERT_COLUMNS if k in error}
     # dt_error_instance_explanation_variant_check ties the variant to
     # word_choice. A variant left on a re-typed error would fail the whole
     # insert (and, by design, leave the submission ungraded) — drop it instead.
@@ -2294,10 +1870,9 @@ def _persist_grade(
     shows them."""
     trace = contract['grader_trace']
     if repeat_of:
-        columns = _error_columns(with_assets=True)
         trace = {**(trace or {}), 'repeat': {
             **_public_repeat(repeat_of),
-            'errors': [{k: v for k, v in _error_row(e, submission_id, columns).items()
+            'errors': [{k: v for k, v in _error_row(e, submission_id).items()
                         if k != 'submission_id'} for e in (contract['errors'] or [])],
         }}
 
@@ -2305,8 +1880,7 @@ def _persist_grade(
     # rows and the grade, or nothing. A repeat stores no error rows.
     error_rows = []
     if not repeat_of and contract['errors']:
-        columns = _error_columns()
-        error_rows = [{k: v for k, v in _error_row(error, submission_id, columns).items()
+        error_rows = [{k: v for k, v in _error_row(error, submission_id).items()
                        if k != 'submission_id'} for error in contract['errors']]
     return atomic_save.save_graded_submission(
         db, submission_id=submission_id, reproduction=reproduction,
@@ -2358,10 +1932,8 @@ def _persist_grading_assets(db, submission_id: int, assets: Optional[list]) -> N
     no grade (provider refusal, provisional or malformed grade) it runs alone,
     so the failed calls and their error text are still recorded — a submission
     retried after such a failure can therefore carry rows from several attempts.
-    A no-op when there are no records (a tier-0 grade) or while the asset columns were just found missing
-    (`_asset_columns_usable`) — the grader_trace stored on dt_grade still names
-    the model, prompt version, usage and cost."""
-    if not assets or not _asset_columns_usable():
+    A no-op when there are no records (a tier-0 grade)."""
+    if not assets:
         return
     try:
         rows = []
@@ -2372,8 +1944,6 @@ def _persist_grading_assets(db, submission_id: int, assets: Optional[list]) -> N
         db.table('dt_grading_call').insert(rows).execute()
     except Exception as e:
         logger.warning("Could not store grading assets for submission %s: %s", submission_id, e)
-        if _looks_like_missing_relation(e):
-            _asset_columns_failed('insert into dt_grading_call', e)
 
 
 def _looks_like_missing_relation(error: Exception) -> bool:

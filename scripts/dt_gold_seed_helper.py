@@ -387,14 +387,3 @@ def verify_item(item: dict, language_code: str) -> list[str]:
             problems.append(f"{item['id']}: band {b}={v!r} not in 1..4")
 
     return problems
-
-
-def build_and_verify(specs: list[dict], passages: dict[int, str], language_code: str):
-    """Build every spec; return (items, all_problems)."""
-    items, problems = [], []
-    for spec in specs:
-        ref = passages[spec["source_passage_id"]]
-        item = build_item(spec, ref, language_code)
-        items.append(item)
-        problems.extend(verify_item(item, language_code))
-    return items, problems
