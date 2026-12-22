@@ -31,7 +31,7 @@ GET /api/study-session?language_id=L
       services/study_session/session.py::build_study_session(db, user, language, today,
             test_service=get_test_service(), practice_service=get_practice_session_service(),
             mpnw=lambda: minutes_per_new_word(db, language))
-  → payload {load_date, language_id, study_plan_enabled, queue, progress, next_index,
+  → payload {load_date, language_id, queue, progress, next_index,
              governor, tail, tail_queue}
 
 POST /api/study-session/complete-block  {language_id, block_id}
@@ -76,7 +76,7 @@ Functions: `next_incomplete_index`, `_stable_seed` (sha256 of `user:load_date`, 
 7. `with_intro_reviews`: status `done` keeps the chunk (completed); `check` adds `{kind: practice, id: intro_reviews, mode: maintenance, minutes}` before the first practice item when due drill reviews or follow-ups exist; `covered` / `off` add nothing.
 8. `with_dt_repair`: adds `{kind: dt_repair, id: dt_repair, items: n}` before the first `dual_translation` item, else before the first practice item, else at the end, when `n_due > 0`.
 9. `_governor_and_tail`: `compute_governor_and_tail(state, queue_without_tests, completed_blocks, mpnw)`; `governor = {level, overdue_items, overdue_minutes, threshold_minutes, new_words_quota, new_words_effective}` (null without a plan); `tail` only when every non-bonus item is complete and something remains: `reviews_left_items = governor.due_items` (0 if `practice` excluded), `new_words_left = max(0, min(E - started_today, unstarted))`, minutes via `item_seconds` (default 20) and `mpnw`; `tail_queue` = chunks of at most 10 minutes, at most 20 minutes per round (reviews first), ids `tail_maint_k` / `tail_acq_k` continuing after completed ones, `is_bonus` and `is_tail` true. Tail items never join `queue`, so `progress` and completion are unchanged.
-10. Return `{load_date, language_id, study_plan_enabled: Config.STUDY_PLAN_ENABLED, queue, progress: {completed, total}, next_index, governor, tail, tail_queue}`.
+10. Return `{load_date, language_id, queue, progress: {completed, total}, next_index, governor, tail, tail_queue}`.
 
 ## Completion (`complete_block`)
 Reads today's `daily_test_loads` row (`NoDailyLoad` if absent). Valid ids = `valid_block_ids(daily_session_targets, extra_ids = tail_window_ids(blocks) | today_prestudy_ids(test_ids) | {intro_reviews, dt_repair})`, which also includes practice chunk ids, surface ids and `speed_round_1`. Not valid -> `InvalidBlockId`. If the id is new it is appended and written, then `record_surface_progress` runs (best effort; no-op for practice chunks, prestudy, speed round, intro reviews, DT repair and tail ids, which credit through their own services). Tail ids accepted: the next `ceil(20 / 10) = 2` of each kind after those already completed. Test slots complete through `POST /api/tests/daily-load/complete`, not here.

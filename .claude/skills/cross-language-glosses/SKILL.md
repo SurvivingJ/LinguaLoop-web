@@ -6,7 +6,7 @@ description: Write cross-language gloss definitions for the sense dictionary —
 # Cross-Language Glosses
 
 **You write the glosses.** Not a subprocess, not a hosted model — you, in this
-session. `services/vocabulary/gloss_generator.py`'s old hosted "translate this
+session. The old hosted "translate this
 definition" prompt is retired: it produced sentence-length prose for what
 should be a short equivalent set (緊張 → a 145-character English paragraph
 instead of "tension; nervousness"). Do **not** route this through `claude -p`,
@@ -239,7 +239,7 @@ order by len desc limit 20;
   the same drift the two-level treatment exists to prevent everywhere else.
 - **Target language, not English** (unless English is the actual target).
 - **One batch at a time**, through stage 2 and 3, before opening the next.
-- **Do not edit `gloss_generator.py`'s retired prompt back to life, and do not
+- **Do not bring the old hosted translate-a-definition prompt back, and do not
   edit `upload_glosses.py`'s shape gate to fit a bad batch.** If a real gloss
   keeps getting rejected, look at whether it's actually shaped wrong before
   touching the gate.

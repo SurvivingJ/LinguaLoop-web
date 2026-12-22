@@ -3,9 +3,9 @@ fallback (fix of investigation points 4, 5 and the code half of 8).
 
 Selection runs against ``_TableDB``, a small in-memory stand-in for the
 supabase-py query builder that APPLIES the filters (eq / in_ / gte / lte /
-order / limit), so the tests exercise the real queries of
-``routes.dual_translation._choose_next`` and ``open_range_passage`` rather than
-canned per-table answers.
+order / limit) and answers ``dt_next_inputs`` from a Python mirror of the SQL,
+so the tests exercise ``routes.dual_translation._choose_next`` and the real
+queries of ``open_range_passage`` rather than canned per-table answers.
 """
 
 import json
@@ -15,6 +15,7 @@ import pytest
 import routes.dual_translation as dt_routes
 from config import Config
 from services.dimension_service import DimensionService
+from tests._dt_next_inputs_mirror import rpc_payload
 
 USER = 'test-user-id-123'  # conftest's mocked auth identity
 ZH, EN, JA = 1, 2, 3
@@ -43,6 +44,7 @@ class _Query:
         self.payload = None
 
     def select(self, *a, **k):
+        self.columns = a[0] if a else ''
         return self
 
     def eq(self, col, val):
@@ -115,11 +117,33 @@ class _Query:
         if self.db.row_cap is not None:
             hits = hits[:self.db.row_cap]
         self.db.reads.append(self.table_name)
-        return _Result([dict(r) for r in hits])
+        out = [dict(r) for r in hits]
+        if 'test_sentences(' in getattr(self, 'columns', ''):
+            by_id = {s['id']: s for s in self.db.tables.get('test_sentences', [])}
+            for row in out:
+                row['test_sentences'] = {'l2_text': by_id.get(row['sentence_id'], {}).get('l2_text')}
+        return _Result(out)
+
+
+class _RpcCall:
+    def __init__(self, db, name, params):
+        self.db, self.name, self.params = db, name, params
+
+    def execute(self):
+        if self.name != 'dt_next_inputs':
+            # Every other function (the transactional-save RPCs) is "not deployed" here,
+            # so the routes take their statement-by-statement path.
+            raise RuntimeError(f'PGRST202 Could not find the function public.{self.name}')
+        self.db.reads.append(f'rpc:{self.name}')
+        if self.db.rpc_broken:
+            raise RuntimeError('connection reset')
+        p = self.params
+        return _Result(json.loads(json.dumps(rpc_payload(self.db.tables, p['p_user_id'], p['p_l2'], p['p_l1']))))
 
 
 class _TableDB:
     def __init__(self, tables):
+        self.rpc_broken = False
         self.tables = {k: [dict(r) for r in v] for k, v in tables.items()}
         self.inserts = []
         self.reads = []
@@ -137,6 +161,12 @@ class _TableDB:
 
     def table(self, name):
         return _Query(self, name)
+
+    def rpc(self, name, params):
+        return _RpcCall(self, name, params)
+
+    def round_trips(self):
+        return len(self.reads) + len(self.inserts)
 
 
 # ---------------------------------------------------------------------------
@@ -258,8 +288,9 @@ def _grade(db, submission):
     db.table('dt_grade').insert({'submission_id': submission['id'], 'overall_band': 3}).execute()
 
 
-def _choose(db, l2, l1=EN):
-    return dt_routes._choose_next(db, USER, l1, l2, dt_routes._attempted_tests(db, USER))
+def _choose(db, l2, l1=EN, **kw):
+    data = db.rpc('dt_next_inputs', {'p_user_id': USER, 'p_l2': l2, 'p_l1': l1}).execute().data
+    return dt_routes._choose_next(db, USER, l1, l2, inputs=dt_routes._NextInputs(USER, data), **kw)
 
 
 @pytest.fixture(autouse=True)
@@ -309,7 +340,7 @@ class TestEligibility:
         assert _choose(db, ZH) == {'kind': 'none', 'all_done': False}           # never resumed
         _grade(db, db.table('dt_submission').insert({
             'user_id': USER, 'passage_id': 2, 'l1_language_id': EN, 'reproduction': 'x'}).execute().data[0])
-        reserve = dt_routes._choose_next(db, USER, EN, ZH, dt_routes._attempted_tests(db, USER), reserve=True)
+        reserve = _choose(db, ZH, reserve=True)
         assert reserve['kind'] == 'none'                                        # never re-served
 
     def test_same_l1_as_l2_has_nothing(self):
@@ -381,8 +412,7 @@ class TestNoRepeats:
         assert again['resumed'] is True
         assert _span(again) == _span(first)
         # an explicit re-serve request is not a resume
-        assert 'resumed' not in dt_routes._choose_next(
-            db, USER, EN, ZH, dt_routes._attempted_tests(db, USER), reserve=True)
+        assert 'resumed' not in _choose(db, ZH, reserve=True)
 
     def test_windows_do_not_overlap_served_windows(self):
         db = _TableDB(_tables())
@@ -437,37 +467,6 @@ class TestNoRepeats:
         skipped = (submissions[0][0]['test_id'], submissions[0][0]['start'], submissions[0][0]['end'])
         assert again['kind'] == 'none' or _span(again) != skipped
 
-    def test_history_past_the_row_cap_still_counts_as_graded(self, monkeypatch):
-        """dt_submission gains a row on every serve, so a long-time learner's
-        history outgrows one PostgREST response (max-rows). A graded passage
-        whose submission lies past the first page must still never come back."""
-        # A page of 5 rows: past the 4 sentence rows of one test (read unpaged
-        # per test), well short of the 8 dt_submission rows below.
-        monkeypatch.setattr(dt_routes, '_POSTGREST_ROW_CAP', 5)
-        db = _TableDB(_tables())
-        db.row_cap = 5
-        for _ in range(7):  # the second window served (never started) seven times
-            _serve(db, _zh_window(2, 3))
-        _grade(db, _serve(db, _zh_window(0, 1)))  # 8th row, on the second page
-        choice = _choose(db, ZH)
-        assert choice['kind'] == 'range'
-        assert (choice['start'], choice['end']) == (2, 3)
-
-    def test_attempts_past_the_row_cap_are_all_read(self, monkeypatch):
-        monkeypatch.setattr(dt_routes, '_POSTGREST_ROW_CAP', 2)
-        db = _TableDB(_tables())
-        db.row_cap = 2
-        db.tables['test_attempts'] = [
-            {'id': f'z{i}', 'user_id': USER, 'test_id': ZH_TEST, 'language_id': ZH,
-             'created_at': f'2026-11-1{i}T00:00:00Z'}
-            for i in range(5)
-        ] + [{'id': 'old', 'user_id': USER, 'test_id': JA_TEST, 'language_id': JA,
-              'created_at': '2026-10-01T00:00:00Z'}]
-        attempts = dt_routes._attempted_tests(db, USER)
-        assert len(attempts) == 6
-        assert attempts[0]['created_at'] == '2026-11-14T00:00:00Z'
-        assert {a['test_id'] for a in attempts} == {ZH_TEST, JA_TEST}
-
     def test_graded_work_in_another_language_is_not_all_done_here(self):
         """Every Chinese passage graded, nothing eligible in Japanese: Japanese is
         NO_PASSAGES (nothing to offer), not ALL_DONE (you finished everything)."""
@@ -482,8 +481,8 @@ class TestNoRepeats:
         assert _choose(db, JA) == {'kind': 'none', 'all_done': False}
 
     def test_window_search_stops_at_the_first_batch_with_a_window(self, monkeypatch):
-        """Sentences and references are read a batch of tests at a time and the
-        search stops once a batch yields a window (latency of GET /next)."""
+        """Materials are built a batch of tests at a time and the search stops
+        once a batch yields a window (latency of GET /next)."""
         monkeypatch.setattr(dt_routes, '_WINDOW_TEST_BATCH', 1)
         tables = _tables()
         tables['test_attempts'].append(
@@ -496,9 +495,13 @@ class TestNoRepeats:
             {'sentence_id': 602, 'l1_language_id': EN, 'l1_text': 'Third.', 'tightness': 0.9,
              'review_verdict': 'pass', 'is_active': True})
         db = _TableDB(tables)
+        built = []
+        real = dt_routes._materials_from_rows
+        monkeypatch.setattr(dt_routes, '_materials_from_rows',
+                            lambda test_id, *a: built.append(test_id) or real(test_id, *a))
         choice = _choose(db, JA)
         assert choice['kind'] == 'range'
-        assert db.reads.count('test_sentences') == 1
+        assert built == [choice['test_id']]      # the other attempted test was never built
         # Both tests still get used over successive calls.
         used = {choice['test_id']}
         _grade(db, _serve(db, choice))
@@ -629,7 +632,7 @@ class TestRetries:
         db = _TableDB(_tables())
         first = _choose(db, ZH)
         _graded(db, first, 2, OLD)
-        out = dt_routes._choose_next(db, USER, EN, ZH, dt_routes._attempted_tests(db, USER), reserve=True)
+        out = _choose(db, ZH, reserve=True)
         assert 'retry' not in out
 
     def test_unusable_timestamp_is_not_due(self):
@@ -743,18 +746,6 @@ class TestSentenceWindowQuality:
                 t['is_active'] = False
         db = _TableDB(_taken_only(tests=tests))
         assert _choose(db, JA) == {'kind': 'none', 'all_done': False}
-
-    def test_window_materials_survive_a_capped_batch_read(self, monkeypatch):
-        """A batch read that hits the PostgREST row cap is re-read test by test."""
-        monkeypatch.setattr(dt_routes, '_POSTGREST_ROW_CAP', 3)
-        db = _TableDB(_tables())
-        tests = [{'id': JA_TEST, 'transcript_hash': 'hj'}, {'id': UNTAKEN_JA_TEST, 'transcript_hash': 'hu'}]
-        materials = dt_routes._window_materials(db, tests, EN)
-        rows, refs_ok, tightness = materials[JA_TEST]
-        assert [r['idx'] for r in rows] == list(range(6))
-        assert refs_ok == set(range(6)) and tightness[0] == 0.9
-        assert [r['idx'] for r in materials[UNTAKEN_JA_TEST][0]] == [0, 1]
-
 
 # ---------------------------------------------------------------------------
 # Route: GET /next and the submit of a sentence-window passage

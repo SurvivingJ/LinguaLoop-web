@@ -20,9 +20,6 @@ class CorpusAnalyzer:
     SMALL_CORPUS_MIN_FREQ  = 8
     LARGE_CORPUS_FREQ_DIVISOR = 10_000
 
-    # Legacy constant kept for callers that pass min_frequency explicitly.
-    MIN_FREQUENCY = 5
-
     # PMI alone is biased towards rare words. These thresholds are the
     # MINIMUM PMI; bigrams must ALSO pass the G² or T-Score gate below.
     PMI_THRESHOLD_BIGRAM = 3.0

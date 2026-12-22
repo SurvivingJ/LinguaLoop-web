@@ -183,12 +183,6 @@ def estimate_range_tone_pairs(pairs: Sequence[Sequence[int]], frame: Sequence[in
                      None, min_per_band)
 
 
-def syllable_bands(pairs: Sequence[Sequence[int]]) -> list[list[int]]:
-    """zh pairs ``[n', pc, pkt, pf]`` → per-band (K_syl numerator inputs) for the syllables estimate:
-    y = +1 for K or K′, −1 for F or F′ (guess rate 1/2)."""
-    return [[int(n), int(pc) + int(pkt), int(pf)] for n, pc, pkt, pf in pairs]
-
-
 # ---------------------------------------------------------------- gaps (vocab-placement §5.1)
 
 def gap_range(band_counts: Sequence[tuple[int, Sequence[int]]], xs: Sequence[float], frame: Sequence[int],

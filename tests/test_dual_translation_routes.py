@@ -463,11 +463,8 @@ class TestGetNext:
 
     def test_404_when_no_passage_available(self, client, auth_headers, monkeypatch):
         monkeypatch.setattr(dt_routes, '_resolve_l1_language_id', lambda db, uid: 2)
-        monkeypatch.setattr(dt_routes, '_attempted_tests', lambda db, uid: [
-            {'test_id': 't1', 'language_id': 3, 'created_at': '2026-11-01T00:00:00Z'},
-        ])
         _stub_next_inputs(monkeypatch)
-        monkeypatch.setattr(dt_routes, '_choose_next', lambda db, uid, l1, l2, attempts, **kw: {
+        monkeypatch.setattr(dt_routes, '_choose_next', lambda db, uid, l1, l2, **kw: {
             'kind': 'none', 'all_done': False,
         })
 
@@ -482,12 +479,9 @@ class TestGetNext:
         # Force one arm (TASK-617) so the stamped value is deterministic here.
         monkeypatch.setattr(Config, 'DT_CORRECTION_STYLE', 'flag_only')
         monkeypatch.setattr(dt_routes, '_resolve_l1_language_id', lambda db, uid: 2)
-        monkeypatch.setattr(dt_routes, '_attempted_tests', lambda db, uid: [
-            {'test_id': 't1', 'language_id': 3, 'created_at': '2026-11-01T00:00:00Z'},
-        ])
         _stub_next_inputs(monkeypatch)
         monkeypatch.setattr(dt_routes, '_choose_next',
-                            lambda db, uid, l1, l2, attempts, **kw: dict(_WINDOW_CHOICE))
+                            lambda db, uid, l1, l2, **kw: dict(_WINDOW_CHOICE))
         monkeypatch.setattr(DimensionService, 'get_language_code', classmethod(lambda cls, lid: 'ja'))
 
         def _no_active_rubric(db):
@@ -820,12 +814,9 @@ class TestNextServesPassages:
         from unittest.mock import MagicMock
 
         monkeypatch.setattr(dt_routes, '_resolve_l1_language_id', lambda db, uid: 2)
-        monkeypatch.setattr(dt_routes, '_attempted_tests', lambda db, uid: [
-            {'test_id': 't1', 'language_id': 3, 'created_at': '2026-11-01T00:00:00Z'},
-        ])
         _stub_next_inputs(monkeypatch)
         monkeypatch.setattr(dt_routes, '_choose_next',
-                            lambda db, uid, l1, l2, attempts, **kw: dict(_WINDOW_CHOICE))
+                            lambda db, uid, l1, l2, **kw: dict(_WINDOW_CHOICE))
         monkeypatch.setattr(DimensionService, 'get_language_code', classmethod(lambda cls, lid: 'ja'))
 
         def _no_active_rubric(db):

@@ -38,7 +38,7 @@ The schema lives in Supabase PostgreSQL with Row-Level Security (RLS) policies o
 
 The 2026-10-14 audit plan ([[decisions/ADR-034-no-client-db-writes]], [[features/security-hardening.tech]], [[tasklist/security-hardening.tasks]]) is in effect in the live database. Checked directly:
 
-- **Table privileges:** `authenticated` holds SELECT only (never INSERT, UPDATE, DELETE) and only on its own-data tables, the dimension tables and a few logs; `anon` holds SELECT only on 28 relations (the dimension tables, `app_error_logs`, `calibration_anchor_blocklist`, `token_transactions`, `trusted_devices`, `user_exercise_history`, `user_test_intros_seen`, `user_tokens`, `users`, the two `tests_tier_backup_*` tables), and RLS filters what it sees. `service_role` holds full privileges everywhere.
+- **Table privileges:** `anon` and `authenticated` hold no privilege on any table or view in `public` (changed 2026-12-22, `migrations/security_close_client_reads.sql`; before that both could SELECT the dimension tables and `authenticated` its own rows). `service_role` holds full privileges everywhere. The SELECT policies are kept but inert; opening a table to a future client is one `GRANT SELECT` (undo file: `security_close_client_reads_rollback.sql`).
 - **RLS:** enabled on all 100 tables. `users` has the policies `rls_select`, `rls_insert`, `rls_update`, `rls_delete` (writes service_role only; SELECT own row, admin or service_role); `user_tokens` and `token_transactions` have `rls_select` only; `user_reports` has "Users can view own reports" and no client INSERT grant. The old broad policies (`users_update_own`, `users_admin_all`, `System can update tokens`, `tokens_own_data`, "Admin can view all reports") are gone.
 - **Functions:** `anon` and `authenticated` can execute only `is_admin` and `is_moderator`; every other function is service-role only. SECURITY DEFINER functions all pin `search_path` (see [[database/rpcs.tech]]). New functions still receive EXECUTE for `anon`/`authenticated` through the default ACL of the creating role unless the migration revokes it.
 - **Views:** all eight are `security_invoker = true`; only `service_role` can SELECT them.
@@ -647,6 +647,7 @@ Generated comprehension tests with transcript, audio, and vocabulary annotations
 | `age_tier_calibration` | text | YES | | Which score→tier table: `default`, `ja-2026-09-27`, `zh-2026-09-27` |
 | `age_tier_assessed_at` | timestamptz | YES | | |
 | `transcript_hash` | text | YES | | Hex sha256 of `transcript`, written by `scripts/audit_transcript_preambles.py` for every active test and read by the sentence segmenter to detect transcript changes (TASK-900, `migrations/tests_transcript_hash.sql`, **planned — not yet applied live**). No trigger: transcripts are edited only by admin tooling. See [[features/test-sentence-references.tech]] |
+| `vocab_zipf` | real[] | YES | | Word frequency (`dim_vocabulary.frequency_rank`) of each `vocab_sense_ids` entry, same order. Kept by triggers (`tests_vocab_zipf.sql`, 2026-12-22); never write it from the app. Read by `recommended_tests_ranked` |
 | `created_at` | timestamptz | YES | now() | |
 | `updated_at` | timestamptz | YES | now() | |
 | `furigana_payload` | jsonb | YES |  | Furigana annotations of the transcript (`add_furigana_mode.sql`) |
@@ -2713,6 +2714,9 @@ Live column lists of the three older views: `corpus_statistics` (`language_id`, 
 | `selection_tuning` | BEFORE UPDATE | `selection_tuning_touch` | `selection_tuning_touch()` | Auto-set updated_at |
 | `dim_vocabulary` | AFTER UPDATE | `trg_dim_vocabulary_language_propagate` | `propagate_vocab_language_to_senses()` | Copies a changed language to the vocabulary's senses |
 | `dim_word_senses` | BEFORE INSERT/UPDATE | `trg_dim_word_senses_word_language` | `set_sense_word_language()` | Sets `word_language_id` from the vocabulary row |
+| `tests` | BEFORE INSERT / UPDATE OF vocab_sense_ids | `trg_tests_vocab_zipf` | `set_tests_vocab_zipf()` | Fills `vocab_zipf` |
+| `dim_vocabulary` | AFTER UPDATE (statement) | `trg_dim_vocabulary_tests_zipf` | `refresh_tests_vocab_zipf_on_frequency()` | Refills `tests.vocab_zipf` for words whose `frequency_rank` changed |
+| `dim_word_senses` | AFTER UPDATE OF vocab_id | `trg_dim_word_senses_tests_zipf` | `refresh_tests_vocab_zipf_on_sense_move()` | Refills `tests.vocab_zipf` for tests listing the moved sense |
 | `user_skill_rating_adjustments` | BEFORE UPDATE | `usra_append_only` | `usra_refuse_update()` | Refuses UPDATE (append-only audit) |
 | `exercises` | BEFORE INSERT/UPDATE | `exercises_sense_quarantine` | `trg_exercises_sense_quarantine()` | Blocks active exercises for quarantined senses |
 | `generation_queue` | BEFORE INSERT | `generation_queue_sense_quarantine` | `trg_generation_queue_sense_quarantine()` | Blocks queueing quarantined senses |

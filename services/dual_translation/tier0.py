@@ -29,7 +29,7 @@ pre-pass"). Never calls a model. Pipeline:
   4. Result cache, keyed hash(passage_id, normalized_reproduction) — a plain
      in-process dict matching this repo's existing convention for
      low-cardinality lookup caches (services.dual_translation.router's
-     `_cfg_cache`, services.prompt_service.PromptService._prompt_cache):
+     `_cfg_cache`, services.prompt_service's template cache):
      no DB-backed cache exists for anything this shape, so this doesn't
      invent a new layer.
 

@@ -90,8 +90,10 @@ _LEVEL_ORDER = ('standard', 'simple')
 # Snapshot files written by scripts/build_gloss_pool_files.py. When one is
 # present, a process's first load of that pair reads it instead of paging
 # dim_word_senses and dim_vocabulary (about 22 pages, seconds of database time
-# after every restart); the pool then refreshes from the database after
-# POOL_TTL_S as before. GLOSS_POOL_DIR overrides the folder.
+# after every restart) and adds the glosses written since the file was built
+# (``_newer_rows``: one small request); the pool then refreshes from the
+# database after POOL_TTL_S as before. An edited or deleted gloss shows after
+# that refresh or a rebuild of the file. GLOSS_POOL_DIR overrides the folder.
 POOL_FILE_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
     'data', 'lexicon',
@@ -320,20 +322,31 @@ def rows_to_file_payload(rows: Iterable[dict]) -> list[list]:
     return out
 
 
-def write_pool_file(path: str, language_id: int, gloss_language_id: int, rows: Iterable[dict]) -> int:
+def newest_sense_id(db) -> int:
+    """Highest dim_word_senses id of any language: read it before ``_fetch_rows``
+    and store it in the snapshot, so ``_newer_rows`` starts from there. The
+    pair's own highest id would make that read walk every later row of the
+    other languages (zh -> en: 40,000 rows, 6 s)."""
+    rows = db.table('dim_word_senses').select('id').order('id', desc=True).limit(1).execute().data
+    return int(rows[0]['id']) if rows else 0
+
+
+def write_pool_file(path: str, language_id: int, gloss_language_id: int, rows: Iterable[dict],
+                    through_id: int) -> int:
     payload = rows_to_file_payload(rows)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + '.tmp'
     with gzip.open(tmp, 'wt', encoding='utf-8') as f:
         json.dump({'language_id': int(language_id), 'gloss_language_id': int(gloss_language_id),
-                   'fields': list(_FILE_FIELDS), 'rows': payload},
+                   'through_id': int(through_id), 'fields': list(_FILE_FIELDS), 'rows': payload},
                   f, ensure_ascii=False, separators=(',', ':'))
     os.replace(tmp, path)
     return len(payload)
 
 
-def _read_pool_file(language_id: int, gloss_language_id: int) -> Optional[list[dict]]:
-    """Rows in ``_fetch_rows``' shape from the snapshot file; None when absent or unreadable."""
+def _read_pool_file(language_id: int, gloss_language_id: int) -> Optional[tuple[list[dict], int]]:
+    """``(rows in _fetch_rows' shape, through_id)`` from the snapshot file; None when
+    absent or unreadable."""
     path = pool_file_path(language_id, gloss_language_id)
     if not os.path.exists(path):
         return None
@@ -351,10 +364,51 @@ def _read_pool_file(language_id: int, gloss_language_id: int) -> Optional[list[d
                          'definition': text,
                          'dim_vocabulary': {'lemma': lemma, 'frequency_rank': freq,
                                             'part_of_speech': pos}})
-        return rows or None
+        return (rows, int(raw['through_id'])) if rows else None
     except Exception as exc:
         logger.warning('gloss pool file %s unreadable, using the database: %s', path, exc)
         return None
+
+
+def _newer_rows(db, language_id: int, gloss_language_id: int, after_id: int) -> list[dict]:
+    """Glosses added since a snapshot was built (ids only grow), in ``_fetch_rows``' shape.
+
+    Best effort: on a database error the snapshot is served as it is.
+    """
+    try:
+        rows: list[dict] = []
+        while True:
+            page = (
+                db.table('dim_word_senses')
+                .select('id, vocab_id, sense_rank, definition_level, definition')
+                .eq('word_language_id', language_id)
+                .eq('definition_language_id', gloss_language_id)
+                .gt('id', after_id)
+                .order('id')
+                .limit(_PAGE)
+                .execute()
+            ).data or []
+            rows.extend(page)
+            if len(page) < _PAGE:
+                break
+            after_id = page[-1]['id']
+        vocab: dict[int, dict] = {}
+        vocab_ids = sorted({int(r['vocab_id']) for r in rows if r.get('vocab_id') is not None})
+        for i in range(0, len(vocab_ids), _IN_CHUNK):
+            found = (
+                db.table('dim_vocabulary')
+                .select('id, lemma, frequency_rank, part_of_speech')
+                .in_('id', vocab_ids[i:i + _IN_CHUNK])
+                .execute()
+            ).data or []
+            vocab.update({int(v['id']): v for v in found})
+        for r in rows:
+            r['dim_vocabulary'] = vocab.get(int(r['vocab_id'])) if r.get('vocab_id') is not None else None
+        return rows
+    except Exception as exc:
+        logger.warning('gloss pool lang=%s gloss=%s: glosses newer than the file not read: %s',
+                       language_id, gloss_language_id, exc)
+        return []
 
 
 # Pairs already loaded once in this process: only the first load may come from
@@ -369,9 +423,12 @@ def _load_pool(db, language_id: int, gloss_language_id: int) -> GlossPool:
     try:
         rows = None
         if key not in _loaded_once:
-            rows = _read_pool_file(language_id, gloss_language_id)
-            if rows is not None:
-                source = 'file'
+            snapshot = _read_pool_file(language_id, gloss_language_id)
+            if snapshot is not None:
+                rows, through_id = snapshot
+                newer = _newer_rows(db, language_id, gloss_language_id, through_id)
+                rows.extend(newer)
+                source = f'file + {len(newer)} newer'
         if rows is None:
             rows = _fetch_rows(db, language_id, gloss_language_id)
         pool = _build_pool(language_id, gloss_language_id, rows)

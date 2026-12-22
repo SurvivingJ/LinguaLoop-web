@@ -237,9 +237,8 @@ def call_structured(
     and raises on any transport/API error. ``cost_usd`` is what OpenRouter reports
     on ``usage.cost`` (None when it reports nothing — never an estimate).
 
-    Separate from ``llm_runner.call_model_with_usage`` because that wrapper
-    cannot send ``response_format`` / ``reasoning`` and discards cost and cache
-    usage, all of which this flow needs.
+    Calls the client directly rather than ``llm_service.call_llm``: this flow
+    sends ``response_format`` / ``reasoning`` and keeps cost and cache usage.
     """
     from services import llm_service  # lazy: keeps this module import-light for tests
 

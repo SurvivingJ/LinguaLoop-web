@@ -351,12 +351,15 @@ def device_restore():
 @auth_bp.route('/profile', methods=['GET'])
 @jwt_required
 def get_profile():
-    """Get user profile - requires JWT authentication."""
+    """Confirm the token belongs to an existing user (login page session check).
+
+    Returns the id only: the one caller reads the status code.
+    """
     try:
         result = auth_bp.auth_service.get_user_profile(g.current_user_id)
 
         if result['success']:
-            return jsonify(result), 200
+            return jsonify({'success': True, 'user': {'id': result['user'].get('id')}}), 200
         else:
             return jsonify(result), 404
 

@@ -91,8 +91,3 @@ def get_nlp_metadata(language_code: str) -> NLPMetadata:
             f"Add an entry to _NLP_METADATA in services/vocabulary/config.py"
         )
     return _NLP_METADATA[language_code]
-
-
-def supported_languages() -> list[str]:
-    """Return list of language codes with NLP metadata configured."""
-    return list(_NLP_METADATA.keys())
