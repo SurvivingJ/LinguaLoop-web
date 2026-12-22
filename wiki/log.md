@@ -7758,3 +7758,9 @@ question per screen), `welcome-b-one-page.html` (one page with a live week), `we
 reading sample sentences). **Prototypes only: no app code or database changed.** Rules kept: brand-new learners skip the
 placement, the result is a range and never a level, at least one skill stays on, freed minutes go to the other skills.
 Open: which version to build, and how a stated level changes the placement's warm-up (PQ17 in [[features/vocab-placement]]).
+
+## [2026-12-22] update | Welcome flow: prototype A chosen and specified
+Owner: "Use option A except when picking skills to turn on/off, use the pictured layout" (the stamp grid from C). Updated
+`wiki/demos/welcome-a-guided.html`; also corrected it to the app's rules (own language is one of three or Other; at least 10
+new words a day). Created [[features/welcome-flow]] and [[features/welcome-flow.tech]]. **No app code or database changed.**
+Open: WQ1 (how the placement uses the stated level) to WQ4. No tasks written yet.
