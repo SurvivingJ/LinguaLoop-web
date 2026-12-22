@@ -7716,3 +7716,5 @@ both live sense writers (`SenseGenerator._write_two_levels`, `scripts/upload_glo
 `scripts/backfill_pronunciations.py` uses the same helper, copies a sense's existing value to its other
 rows, and leaves unreadable words empty (zh with Latin letters or digits; ja such as DNA).
 
+## [2026-12-22] update | Flashcards blocks follow the cards due now
+Reported: all due flashcards reviewed, Today still asked for 10. The day's block count was fixed at solve time and reviews outside the block never ticked it off. The session GET now sizes incomplete flashcards blocks to the live due count and records empty ones as done. No migration. Pages updated: [[features/study-session-package.tech]].

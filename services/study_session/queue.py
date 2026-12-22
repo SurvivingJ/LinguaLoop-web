@@ -194,6 +194,26 @@ def build_surface_items(
     return items
 
 
+def size_flashcard_blocks(
+    queue: List[Dict[str, Any]], due_cards: int
+) -> List[Dict[str, Any]]:
+    """Size the incomplete flashcards blocks to the cards due right now.
+
+    The plan fixes the number of blocks when the day is solved, but cards can be
+    reviewed outside them (the /flashcards page). Blocks take the due cards in
+    queue order; a block left with none is marked completed.
+    """
+    remaining = max(0, int(due_cards))
+    sized: List[Dict[str, Any]] = []
+    for item in queue:
+        if item['kind'] == 'flashcards' and not item['is_completed']:
+            cards = min(item['cards'], remaining)
+            remaining -= cards
+            item = {**item, 'cards': cards, 'is_completed': cards == 0}
+        sized.append(item)
+    return sized
+
+
 def valid_block_ids(targets: Dict[str, Any], extra_ids: Optional[set] = None) -> set:
     """Non-test block ids that are legitimately part of today's session.
 
