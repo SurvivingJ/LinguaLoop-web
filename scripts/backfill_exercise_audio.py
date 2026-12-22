@@ -290,6 +290,7 @@ class AudioBackfillRun:
                     .eq('language_id', self.language_id)
                     .eq('is_active', True)
                     .in_('exercise_type', list(self.types))
+                    .order('id')
                     .range(offset, offset + _PAGE - 1)
                     .execute()
                 ).data or []

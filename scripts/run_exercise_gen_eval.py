@@ -36,6 +36,12 @@ Writes are split into two buckets:
     generation_batch_id/sense_id columns (migrations/
     llm_calls_cost_instrumentation.sql) have not been applied yet.
 
+Asset content does not live in a table: since ADR-083 every generated asset is
+uploaded to the `word-asset-content` Storage bucket before its row is written.
+`run_eval` therefore swaps that bucket's backend for a `CapturingAssetStorage`
+for the length of the run: reads fall through to the real bucket, uploads stay
+in memory (where the render stage reads them back), and nothing is deleted.
+
 Any write attempted on a table in neither bucket, or any `.rpc()` call not
 on the read-only allowlist below, raises `UnexpectedWriteError` and aborts
 the run — fail closed rather than silently letting an unanticipated write
@@ -87,9 +93,9 @@ from datetime import datetime, timezone
 from typing import Callable, Iterable
 
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -200,6 +206,38 @@ class _FakeWriteBuilder:
             self._record.setdefault('filters', []).append((name, args, kwargs))
             return self
         return _chain
+
+
+class CapturingAssetStorage:
+    """`word-asset-content` backend that keeps this run's uploads in memory.
+
+    `VocabAssetPipeline._store_asset` uploads the asset file itself (ADR-083)
+    and only then upserts the row, so blocking the table write alone would
+    still leave an orphan file in the live bucket for every generated asset.
+    """
+
+    def __init__(self, real):
+        self._real = real
+        self._lock = threading.Lock()
+        self.captured: dict[str, bytes] = {}
+
+    def get(self, path: str) -> bytes | None:
+        with self._lock:
+            data = self.captured.get(path)
+        return data if data is not None else self._real.get(path)
+
+    def put(self, path: str, data: bytes) -> None:
+        from services.exercise_content.store import AlreadyExists
+        with self._lock:
+            if path in self.captured:
+                raise AlreadyExists(f'{path} already exists')
+            self.captured[path] = bytes(data)
+
+    def delete(self, paths) -> None:
+        raise UnexpectedWriteError(f'delete of {len(paths)} word-asset file(s)')
+
+    def list(self, prefix: str):
+        return self._real.list(prefix)
 
 
 class InterceptingTable:
@@ -604,14 +642,11 @@ def query_batch_cost_from_db(real_client, batch_id: str) -> float | None:
     if real_client is None:
         return None
     try:
-        resp = (
-            real_client.table('llm_calls')
+        return sum((r.get('cost_usd') or 0) for r in paginate(
+            lambda: real_client.table('llm_calls')
             .select('cost_usd')
             .eq('generation_batch_id', batch_id)
-            .execute()
-        )
-        rows = resp.data or []
-        return sum((r.get('cost_usd') or 0) for r in rows)
+            .order('id')))
     except Exception as exc:
         logger.warning(
             "Cost cap DB cross-check failed (%s) -- falling back to the "
@@ -1098,6 +1133,10 @@ def run_eval(
     stopped_due_to_cost_cap = False
     run_t0 = time.monotonic()
 
+    from services import word_asset_content
+    live_asset_storage = word_asset_content.backend()
+    word_asset_content.set_backend(CapturingAssetStorage(live_asset_storage))
+
     try:
         remaining = list(sense_ids)
         while remaining and not stopped_due_to_cost_cap:
@@ -1151,6 +1190,7 @@ def run_eval(
         if extra_summary_fields:
             summary.update(extra_summary_fields)
     finally:
+        word_asset_content.set_backend(live_asset_storage)
         if owns_ledger:
             cost_ledger.stop()
 

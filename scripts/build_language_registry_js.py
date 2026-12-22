@@ -7,6 +7,7 @@
 The source is services/language_registry.py. Run this after changing it;
 tests/test_language_registry.py fails while the file is stale.
 """
+import argparse
 import json
 import os
 import sys
@@ -125,9 +126,12 @@ def render():
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
+    parser = argparse.ArgumentParser(description='Write static/js/language-registry.js from the registry.')
+    parser.add_argument('--check', action='store_true',
+                        help='write nothing; exit 1 if the file is out of date')
+    args = parser.parse_args(argv)
     body = render()
-    if '--check' in argv:
+    if args.check:
         current = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
         if current != body:
             print('static/js/language-registry.js is out of date: run scripts/build_language_registry_js.py')

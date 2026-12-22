@@ -21,8 +21,6 @@ DIRS = ('scripts', 'Corpuses')
 
 ALLOWED = {
     # Long-running runners whose purpose is to write, left unchanged (TASK-1218).
-    'scripts/dt_nightly_synthesis.py':
-        'the in-process scheduler runs run_nightly_synthesis(dry_run=False); the CLI mirrors that job',
     'scripts/run_generation_batch.py':
         'ladder generation runner (LLM spend, resumable chunks); writing is the run itself',
     'scripts/run_test_generation_cli.py':
@@ -33,9 +31,6 @@ ALLOWED = {
         'cron topic generation runner; writing is the run itself, --dry-run is the opt-out',
     'scripts/run_ladder_from_existing.py':
         'ladder runner over existing tests; also gated by an interactive --yes confirmation',
-    'scripts/dt_rewrite_history_v6.py':
-        'four-mode mutually exclusive group (dry run is the default; --rehearse/--apply/--restore); '
-        'argparse already exits 2 on --apply --dry-run',
     # Write only local files; --dry-run skips the file (and model calls).
     'scripts/build_distractor_gold_frame.py': 'writes only data/eval files; reads the database',
     'scripts/build_exercise_gen_reference_set.py': 'writes only the --out JSON; reads the database',

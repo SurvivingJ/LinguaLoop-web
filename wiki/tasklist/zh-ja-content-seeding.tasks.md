@@ -179,7 +179,7 @@ Apply, render and voice a small slice to measure the real cost per sense before 
 
 **Acceptance Criteria:**
 - [ ] Assets applied (`apply_staged_word_assets.py --limit`), then `verify.sql` counts match
-- [ ] Rendered: `python scripts/render_existing_assets.py --language zh --sense-ids …` (live judges via OpenRouter; writes go through `store.write_sense`, file first)
+- [ ] Rendered: `python scripts/render_existing_assets.py --language zh --sense-ids … --apply` (live judges via OpenRouter; writes go through `store.write_sense`, file first)
 - [ ] `exercises`: `count(*) = count(word_asset_id)` for the pilot senses; one Storage file per sense under `exercise-content/{zh,ja}/`
 - [ ] Audio: `python scripts/backfill_exercise_audio.py --language zh --cap …`, then `python scripts/sweep_exercise_content.py --language all` (dry run) and `--apply`
 - [ ] Measured and recorded here: DB bytes per sense, Storage bytes per sense, judge cost per sense, render seconds per sense, judge reject rate

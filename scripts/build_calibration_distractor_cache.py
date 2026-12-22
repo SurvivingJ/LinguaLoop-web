@@ -23,24 +23,24 @@ WHEN TO RE-RUN
     embeddings or the sense inventory — otherwise a corrected definition keeps
     being served as a stale foil. Refresh the anchor pool first:
 
-        python scripts/build_calibration_distractor_cache.py --refresh-pool
+        python scripts/build_calibration_distractor_cache.py --refresh-pool --apply
 
-USAGE
+USAGE (dry run unless --apply: prints the coverage and what would be built)
     PYTHONPATH=. python scripts/build_calibration_distractor_cache.py
+    PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --apply
     PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --coverage
     PYTHONPATH=. python scripts/build_calibration_distractor_cache.py \
-        --word-language 3 --definition-language 2 --mode definition
+        --word-language 3 --definition-language 2 --mode definition --apply
 """
 
 from __future__ import annotations
 
-import argparse
 import time
 
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, base_parser, bootstrap
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, base_parser, bootstrap
 
 bootstrap(log_level=None)
 
@@ -136,7 +136,7 @@ def _build_pair(db, word_lang: int, def_lang: int, mode: str, batch: int) -> Non
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
+    ap = base_parser(description='Fill calibration_distractor_cache, one language pair at a time.')
     ap.add_argument('--coverage', action='store_true',
                     help='report cached-vs-total per pair and exit')
     ap.add_argument('--refresh-pool', action='store_true',
@@ -154,9 +154,12 @@ def main() -> None:
         # TASK-1075: with --word-language, rebuild that language only (needs
         # migrations/calibration_pool_refresh_language_and_katakana.sql applied).
         params = {'p_word_language_id': args.word_language} if args.word_language else {}
-        rows = db.rpc('calibration_refresh_anchor_pool', params).execute().data
         scope = f'language {args.word_language}' if args.word_language else 'all languages'
-        print(f'anchor pool rebuilt for {scope}: {rows} rows')
+        if args.apply:
+            rows = db.rpc('calibration_refresh_anchor_pool', params).execute().data
+            print(f'anchor pool rebuilt for {scope}: {rows} rows')
+        else:
+            print(f'dry run: would rebuild the anchor pool for {scope}')
 
     coverage = _coverage(db)
     if args.coverage:
@@ -181,9 +184,13 @@ def main() -> None:
     # interleaved; biggest-first also surfaces a bad estimate soonest.
     targets.sort(key=lambda r: (r['anchors'] or 0) - (r['cached'] or 0), reverse=True)
 
-    print(f'building {len(targets)} pair/mode combinations, '
+    print(f'{"building" if args.apply else "would build"} {len(targets)} pair/mode combinations, '
           f'{sum((r["anchors"] or 0) - (r["cached"] or 0) for r in targets)} anchors '
           f'remaining\n')
+    if args.dry_run:
+        _print_coverage(targets)
+        print('dry run: nothing written, re-run with --apply')
+        return
     for r in targets:
         _build_pair(db, r['word_language_id'], r['definition_language_id'],
                     r['mode'], args.batch)

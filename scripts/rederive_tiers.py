@@ -19,9 +19,9 @@ from __future__ import annotations
 from collections import Counter
 
 try:
-    from _common import admin_db, base_parser, bootstrap
+    from _common import admin_db, base_parser, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap
+    from scripts._common import admin_db, base_parser, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -39,13 +39,12 @@ def main() -> int:
 
     db = admin_db()
 
-    rows = (
-        db.table('tests')
+    rows = list(paginate(
+        lambda: db.table('tests')
         .select('id, target_age_tier, age_tier_score, age_tier_confidence, '
                 'age_tier_probabilities, age_tier_model')
         .eq('is_active', True).eq('language_id', LANG_IDS[args.lang])
-        .limit(2000).execute()
-    ).data
+        .order('id')))
     missing = [r['id'] for r in rows if r['age_tier_score'] is None]
     if missing:
         print(f'ERROR: {len(missing)} active {args.lang} tests have no stored jev '
@@ -78,10 +77,12 @@ def main() -> int:
 
     updated = db.rpc('apply_jev_retier', {'p_rows': payload}).execute().data
     print(f'apply_jev_retier updated {updated} rows')
-    back = (
-        db.table('tests').select('id, target_age_tier, age_tier_calibration')
-        .in_('id', [p['id'] for p in payload]).execute()
-    ).data
+    ids = [p['id'] for p in payload]
+    back = [
+        row for i in range(0, len(ids), 100)
+        for row in db.table('tests').select('id, target_age_tier, age_tier_calibration')
+        .in_('id', ids[i:i + 100]).execute().data or []
+    ]
     want = {p['id']: p['new_tier'] for p in payload}
     bad = [b['id'] for b in back
            if b['target_age_tier'] != want[b['id']]

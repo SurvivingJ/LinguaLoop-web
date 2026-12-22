@@ -32,6 +32,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+from scripts._common import paginate  # noqa: E402
+
 from services import language_registry  # noqa: E402
 from services.dual_translation import sentence_refs as sr  # noqa: E402
 
@@ -109,11 +111,10 @@ def cmd_export(a) -> int:
             .eq('is_active', True).in_('review_verdict', ['pass', 'rewritten']).execute().data or []
         )
     else:
-        rows = (
-            db.table('test_sentence_references').select(select)
+        rows = list(paginate(
+            lambda: db.table('test_sentence_references').select(select)
             .eq('is_active', True).in_('review_verdict', ['pass', 'rewritten'])
-            .lt('tightness', max(floors.values())).limit(5000).execute().data or []
-        )
+            .lt('tightness', max(floors.values())).order('id')))
     tests = {}
     tids = sorted({r['test_sentences']['test_id'] for r in rows})
     for i in range(0, len(tids), 100):
@@ -125,8 +126,10 @@ def cmd_export(a) -> int:
     if not a.include_rechecked and picked is None:
         sids = sorted({r['sentence_id'] for r in rows})
         for i in range(0, len(sids), 200):
-            for x in db.table('test_sentence_references').select('sentence_id, l1_language_id, run_id') \
-                    .in_('sentence_id', sids[i:i + 200]).like('run_id', 'recheck%').execute().data or []:
+            for x in paginate(lambda: db.table('test_sentence_references')
+                              .select('sentence_id, l1_language_id, run_id')
+                              .in_('sentence_id', sids[i:i + 200])
+                              .like('run_id', 'recheck%').order('id')):
                 rechecked.add((x['sentence_id'], x['l1_language_id']))
     items = []
     context_cache: dict = {}
