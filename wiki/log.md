@@ -7761,3 +7761,6 @@ Owner: "Do the bulk updates" (audit S6). `migrations/bulk_update_rpc.sql` and `b
 
 ## [2026-12-22] update | Applied live (owner go-ahead): bulk_update
 Owner: "Yes". Migration 20261222125925. Checked after: live body equals the file; only `service_role` can execute; as `service_role`, unchanged values sent for rows of `dim_word_senses`, `dim_vocabulary`, `tests`, `test_sentences` and `questions` were accepted and rewrote nothing. No converted script has been run with real changes yet. Pages updated: [[evaluations/database-audit-2026-12-22]], [[database/rpcs.tech]], index.
+
+## [2026-12-22] update | Applied live (owner go-ahead): storage.objects indexes rebuilt
+Owner: "Yes". Plain `REINDEX INDEX` on seven indexes, each its own transaction (0.05 to 0.9 s): indexes 40.4 to 18.7 MB, database 363.4 to 341.7 million bytes (326 MB). Checked after: 10 indexes, all valid, none left over; 39,224 rows; files read from three buckets and one folder listed; no errors in the logs. Also fixed `tests/test_auth_jwks.py`, which failed for about 1 random key in 200 (seen once in CI). Page updated: [[evaluations/database-audit-2026-12-22]], index.
