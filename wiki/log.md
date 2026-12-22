@@ -7819,3 +7819,7 @@ speaker for the es, ja and zh text (TASK-1366); live migration, deploy and live 
 Owner approved. `migrations/welcome_flow.sql`: `user_study_plans.stated_level` and `calibration_sessions.start_band` exist, the 1 to 7
 check is valid, 3 plans and 83 sessions unchanged with both columns empty, no client grants, columns readable through the API. The
 code is not deployed (TASK-1367).
+
+## [2026-12-22] update | Skill stamp mock-ups for Japanese and English
+Owner asked for culturally relevant stamps. `wiki/demos/welcome-stamp-ideas.html` shows three designs per language. Recommended: round
+murasaki seal (as the seal calendar) and postage stamps. No choice made and no app code changed.
