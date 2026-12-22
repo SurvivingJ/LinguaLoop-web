@@ -104,6 +104,13 @@ is a medium change. It speeds scans; it does not save much space.
 20,852 single `PATCH`es to `dim_word_senses` in 24 h from maintenance sessions, sharing one small instance with
 learners. `set_sense_embeddings` already shows the batched form; use the same shape for other bulk columns.
 
+**Written 2026-12-22, not applied:** `migrations/bulk_update_rpc.sql` adds `bulk_update(p_table, p_rows)` (service role only),
+called through `scripts/_common.py` `bulk_update()`, 500 rows a request (50 where a row holds a word map or vector). Nearly all
+20,852 requests came from `scripts/backfill_pronunciations.py` (one per pronunciation value); 500 rows a request makes a similar run
+about 40-200 requests. Twelve other scripts use it too. On a local PostgreSQL 16 table of 99,000 rows: 500 rows in 9 ms, 5,000 in 54 ms.
+**Left one at a time:** jobs that spend seconds per item (model calls, pinyin, token maps), one-off clean-ups of small tables, and the
+five or so `questions` writes per generated test. The scripts fail (writing nothing) until the migration is applied.
+
 ## Findings: information shared
 
 ### I1. Anyone can download the dictionary without signing in
@@ -177,7 +184,7 @@ Notes:
 2. **I1** revoke public reads (done 2026-12-22); **I3** trim the profile response (repo, awaiting deploy).
 3. **S1** region (owner decision, no code).
 4. **S2** gloss pools as files (repo, awaiting deploy); find out why the app restarts so often.
-5. **I2** minimal returns (repo, awaiting deploy) and **S6** batched bulk writes.
+5. **I2** minimal returns (repo, awaiting deploy) and **S6** batched bulk writes (written, migration to apply).
 6. **S4** and **S3** (done 2026-12-22).
 7. **D4** (done), then D5; **D3**, D6, D8–D10.
 8. **S5** embedding table; later, one `word_assets` row per sense instead of seven (`exercises.word_asset_id` depends on it).

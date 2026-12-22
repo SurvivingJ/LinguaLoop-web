@@ -37,9 +37,9 @@ import random
 
 # Add parent directory to path for imports
 try:
-    from _common import admin_db, base_parser, bootstrap
+    from _common import admin_db, base_parser, bootstrap, bulk_update
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap
+    from scripts._common import admin_db, base_parser, bootstrap, bulk_update
 
 bootstrap()
 
@@ -306,19 +306,14 @@ def process_language(db, language_id: int, args) -> dict:
             continue
 
         writes = apply_result(stats, id_map, parsed, args.conf_threshold)
-        for vocab_id, cls, conf in writes:
-            if args.dry_run:
-                stats['updated'] += 1
-                continue
-            try:
-                db.table('dim_vocabulary').update({
-                    'semantic_class': cls,
-                    'semantic_class_confidence': conf,
-                }).eq('id', vocab_id).execute()
-                stats['updated'] += 1
-            except Exception as e:
-                logger.warning("DB update failed for vocab %s: %s", vocab_id, e)
-                stats['failed'] += 1
+        if args.dry_run:
+            stats['updated'] += len(writes)
+        else:
+            changed, failed = bulk_update(db, 'dim_vocabulary', [
+                {'id': vocab_id, 'semantic_class': cls, 'semantic_class_confidence': conf}
+                for vocab_id, cls, conf in writes])
+            stats['updated'] += changed
+            stats['failed'] += failed
 
         logger.info("[%s] batch %d/%d done (updated=%d low_conf=%d failed=%d)",
                     ID_TO_NAME.get(language_id, language_id), stats['batches'],
