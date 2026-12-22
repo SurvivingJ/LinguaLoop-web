@@ -286,6 +286,8 @@ Apply sheet: `migrations/PENDING-2026-11-23.md` (order, pre/post checks, rollbac
 | 7 | `data_fix_dt_cards_cross_language_20261123.sql` | One-off: deletes `dt_card` 11 and 12 and re-queues profile entry 10 | Both cards exist |
 | 8 | `word_quiz_retake_fallback_hardened.sql` | `get_word_quiz_candidates` tier-2 fill (decision required) | Live hash `7670f2d5...` equals the sheet's pre-check |
 | 9 | `word_upload_sweep_advisory_lock_hardened.sql` | Creates `word_upload_sweep_state` and the two sweep advisory-lock functions (decision required: watermark seed) | `to_regclass('public.word_upload_sweep_state')` is NULL; neither lock function exists; `services/word_list_import/sweep_cron.py` therefore errors at its 04:20 UTC run |
+| 10 | `tests_vocab_zipf.sql` | `tests.vocab_zipf real[]` kept by three triggers; `recommended_tests_ranked` reads it (same rows) | Column does not exist (2026-12-22) |
+| 11 | `get_quiz_distractors_shuffle_headwords.sql` | Same options, reads about 530 pages instead of 6,300 | Live body is `get_quiz_distractors_sample_ids_first` (2026-12-22) |
 
 ---
 
