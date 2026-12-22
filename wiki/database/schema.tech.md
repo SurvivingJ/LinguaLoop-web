@@ -647,6 +647,7 @@ Generated comprehension tests with transcript, audio, and vocabulary annotations
 | `age_tier_calibration` | text | YES | | Which score→tier table: `default`, `ja-2026-09-27`, `zh-2026-09-27` |
 | `age_tier_assessed_at` | timestamptz | YES | | |
 | `transcript_hash` | text | YES | | Hex sha256 of `transcript`, written by `scripts/audit_transcript_preambles.py` for every active test and read by the sentence segmenter to detect transcript changes (TASK-900, `migrations/tests_transcript_hash.sql`, **planned — not yet applied live**). No trigger: transcripts are edited only by admin tooling. See [[features/test-sentence-references.tech]] |
+| `vocab_zipf` | real[] | YES | | Word frequency (`dim_vocabulary.frequency_rank`) of each `vocab_sense_ids` entry, same order. Kept by triggers (`tests_vocab_zipf.sql`, 2026-12-22); never write it from the app. Read by `recommended_tests_ranked` |
 | `created_at` | timestamptz | YES | now() | |
 | `updated_at` | timestamptz | YES | now() | |
 | `furigana_payload` | jsonb | YES |  | Furigana annotations of the transcript (`add_furigana_mode.sql`) |
@@ -2713,6 +2714,9 @@ Live column lists of the three older views: `corpus_statistics` (`language_id`, 
 | `selection_tuning` | BEFORE UPDATE | `selection_tuning_touch` | `selection_tuning_touch()` | Auto-set updated_at |
 | `dim_vocabulary` | AFTER UPDATE | `trg_dim_vocabulary_language_propagate` | `propagate_vocab_language_to_senses()` | Copies a changed language to the vocabulary's senses |
 | `dim_word_senses` | BEFORE INSERT/UPDATE | `trg_dim_word_senses_word_language` | `set_sense_word_language()` | Sets `word_language_id` from the vocabulary row |
+| `tests` | BEFORE INSERT / UPDATE OF vocab_sense_ids | `trg_tests_vocab_zipf` | `set_tests_vocab_zipf()` | Fills `vocab_zipf` |
+| `dim_vocabulary` | AFTER UPDATE (statement) | `trg_dim_vocabulary_tests_zipf` | `refresh_tests_vocab_zipf_on_frequency()` | Refills `tests.vocab_zipf` for words whose `frequency_rank` changed |
+| `dim_word_senses` | AFTER UPDATE OF vocab_id | `trg_dim_word_senses_tests_zipf` | `refresh_tests_vocab_zipf_on_sense_move()` | Refills `tests.vocab_zipf` for tests listing the moved sense |
 | `user_skill_rating_adjustments` | BEFORE UPDATE | `usra_append_only` | `usra_refuse_update()` | Refuses UPDATE (append-only audit) |
 | `exercises` | BEFORE INSERT/UPDATE | `exercises_sense_quarantine` | `trg_exercises_sense_quarantine()` | Blocks active exercises for quarantined senses |
 | `generation_queue` | BEFORE INSERT | `generation_queue_sense_quarantine` | `trg_generation_queue_sense_quarantine()` | Blocks queueing quarantined senses |

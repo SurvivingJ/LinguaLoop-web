@@ -20,7 +20,10 @@
 -- tests is locked while this runs (1,192 rows, about a second).
 -- After: SELECT count(*) FROM tests WHERE cardinality(vocab_zipf) IS DISTINCT FROM
 --        cardinality(vocab_sense_ids);  -- 0
--- STATUS: NOT APPLIED. Independent of any app deploy, in either order.
+-- STATUS: APPLIED to the live project 2026-12-22 (20261222123624). Checked after:
+--   recommended_tests_ranked returns the same 15,382 rows (p_as_of fixed); column right on
+--   all 1,192 tests; updated_at unchanged. get_recommended_tests (zh, heaviest learner):
+--   first call on a new connection 1,230 to 272 ms, later calls about 157 to 92 ms.
 -- Test: tests/sql/test_tests_vocab_zipf.sql. Rollback: tests_vocab_zipf_rollback.sql
 -- =============================================================================
 
