@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (**LESS DATA SERVED** — repo, not deployed: start-up dictionary read from committed files, large writes return nothing, profile request returns the id only. See [[evaluations/database-audit-2026-12-22]].)
+Last updated: 2026-12-22 (**`exercises` COMPACTED** — live: database 344 MB of 500; the audit's unused-file count corrected from 12,045 to 656. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**LESS DATA SERVED** — repo, not deployed: start-up dictionary read from committed files, large writes return nothing, profile request returns the id only. See [[evaluations/database-audit-2026-12-22]].)
 
 Prior: 2026-12-22 (**PUBLIC DATABASE READS CLOSED** — owner approved, applied live: `anon` / `authenticated` hold no privilege on any `public` table or view; undo file kept. See [[decisions/ADR-034-no-client-db-writes]].)
 
