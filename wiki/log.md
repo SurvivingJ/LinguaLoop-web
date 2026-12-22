@@ -7814,3 +7814,8 @@ Owner approved building without touching the live database or deploying. New: `m
 the "studied before" gate and `POST /api/auth/mark-welcome-seen`. Measured (live, read-only): HSK 1 to 4 share a start band, as do
 HSK 6 and 7–9, N4 and N3, N2 and N1. Simulation: range coverage and width unchanged. Checked in Chromium with faked API answers. Left: a native
 speaker for the es, ja and zh text (TASK-1366); live migration, deploy and live test (TASK-1367).
+
+## [2026-12-22] update | Welcome flow migration applied live (TASK-1361)
+Owner approved. `migrations/welcome_flow.sql`: `user_study_plans.stated_level` and `calibration_sessions.start_band` exist, the 1 to 7
+check is valid, 3 plans and 83 sessions unchanged with both columns empty, no client grants, columns readable through the API. The
+code is not deployed (TASK-1367).

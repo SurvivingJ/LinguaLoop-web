@@ -1,5 +1,5 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (welcome flow built in the repo, TASK-1361–1365, [[tasklist/welcome-flow.tasks]]; migration not applied, not deployed.)
+Last updated: 2026-12-22 (welcome flow built in the repo, TASK-1361–1365, [[tasklist/welcome-flow.tasks]]; migration live, code not deployed.)
 Prior: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
 Prior: 2026-12-22 (**FILE-LIST INDEXES REBUILT** — live: database 326 MB of 500. See [[evaluations/database-audit-2026-12-22]].)
 
@@ -526,7 +526,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[tasklist/dt-review-retranslate.tasks]] — **NEW 2026-12-02** (TASK-1306–1307): past-mistake review is a re-translation (TASK-1307, done in the repo); the grader skip (TASK-1306) was built and withdrawn
 - [[tasklist/prestudy-known-words.tasks]] — **NEW 2026-12-04** (TASK-1308–1311): mark a word known in prestudy (all four done; the migration is applied to the live database)
 - [[tasklist/planner-surface-fixes.tasks]] — **NEW 2026-12-01** (TASK-1298–1304): carry-over no longer inflates surfaces (done), `build_daily_session` pool cap (applied live 2026-12-01, done), real-data run of the cap (done), measured-minutes prep (done, not wired), tests' carry-over capped (done); ADR-075 decided (done); its wiring is written and tested, awaiting the apply (`[~]`, TASK-1303)
-- [[tasklist/welcome-flow.tasks]] — **NEW 2026-12-22** (TASK-1361–1367): migration, level bands, placement order, API, page, translation, launch; 1361–1365 built in the repo, live apply pending
+- [[tasklist/welcome-flow.tasks]] — **NEW 2026-12-22** (TASK-1361–1367): migration, level bands, placement order, API, page, translation, launch; 1361–1365 built, migration live, deploy pending
 - [[tasklist/particle-drill.tasks]] — **NEW 2026-11-27** (TASK-1276–1242): format and pipeline, content, page and engine done; open: native-speaker spot check, apply the progress table, study-time / session / ELO decision, guide translation, report-a-sentence
 - [[tasklist/content-pipeline-remediation.plan]] — Content pipeline remediation plan
 - [[tasklist/exercise-gen-cost.implementation-plan]] — Exercise generation cost reduction implementation plan (TASK-809..816)

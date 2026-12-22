@@ -2365,7 +2365,7 @@ Introduced by `migrations/calibration_sessions_and_ability.sql` and successors (
 
 #### `calibration_sessions`
 
-- **Pending (in the repo, not applied live):** `start_band smallint NULL CHECK (start_band BETWEEN 1 AND 7)`, the opening band from the stated level (`welcome_flow.sql`, ADR-087).
+- **Live 2026-12-22:** `start_band smallint NULL CHECK (start_band BETWEEN 1 AND 7)`, the opening band from the stated level (`welcome_flow.sql`, ADR-087).
 One row per placement run. Written by `calibration_build_items`, `calibration_record_answer`, `calibration_placement_*` RPCs (see [[database/rpcs.tech]]); read by `services/calibration_service.py` and `knowledge_*` functions.
 
 | Column | Type | Null | Default |
@@ -2576,7 +2576,7 @@ Columns: `id` uuid NN default `gen_random_uuid()`, `device_id` uuid NN, `user_id
 
 #### `user_study_plans`
 
-- **Pending (in the repo, not applied live):** `stated_level text NULL`, the level code given in the welcome, `new` or `unsure` (`welcome_flow.sql`).
+- **Live 2026-12-22:** `stated_level text NULL`, the level code given in the welcome, `new` or `unsure` (`welcome_flow.sql`).
 One study plan per learner per language (daily minutes, weekday shape, excluded modules, new-words-per-day, budget scope, prestudy mode). Written by `services/study_plan_settings.py` (direct updates and the `apply_study_plan_template` RPC) and `services/study_plan_service.py`; read by `services/day_boundary.py`, `services/study_plan_settings.py`, `services/test_service.py` and the functions `build_daily_session`, `plan_local_date`, `plan_local_day_start`, `review_governor_state`.
 
 | Column | Type | Null | Default |

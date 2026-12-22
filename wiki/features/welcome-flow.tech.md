@@ -15,7 +15,7 @@ breaking_change_risk: medium
 # Welcome flow for new learners — Technical Specification
 
 ## Architecture Overview
-> **Built in the repo 2026-12-22, not deployed.** `migrations/welcome_flow.sql` must be applied first (TASK-1367).
+> **Built in the repo 2026-12-22, not deployed.** `migrations/welcome_flow.sql` is applied live (2026-12-22).
 
 `/welcome` (`templates/onboarding.html`, `static/js/pages/onboarding.js`) is a client-side stepper holding the
 answers in memory. Step 5 makes one save call, then goes to `/placement?lang=L&def=D&from=welcome` or `/session`.
@@ -32,7 +32,7 @@ One live path, no switch. Deleted in the same change: `POST /api/auth/mark-welco
 sessionStorage mark, and the "studied before" gate and its placement button in `language_selection.html` / `language-selection.js`.
 
 ## Database Impact
-One migration, applied **before** the deploy with the owner's approval:
+One migration, applied live 2026-12-22 with the owner's approval, before the deploy:
 - `user_study_plans.stated_level text NULL`: a level code for the plan's language, `new`, or `unsure`.
 - `calibration_sessions.start_band smallint NULL CHECK (start_band BETWEEN 1 AND 7)`: needed because the warm-up order is
   rebuilt from the session on every answer and on resume.
