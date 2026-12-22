@@ -52,10 +52,10 @@ NO_COLLOCATION = [lv for lv in ALL_LEVELS if lv not in (5, 8)]
     ('proper', EN, []),
     ('proper', ZH, []),
     ('proper', JA, []),
-    # unclassified (pre-backfill) falls through to the full ladder
+    # unclassified (pre-backfill): every level the language has
     (None, EN, FULL),
-    ('',   ZH, FULL),
-    ('unrecognised_legacy_value', JA, FULL),
+    ('',   ZH, NO_COLLOCATION),
+    ('unrecognised_legacy_value', JA, NO_COLLOCATION),
 ])
 def test_active_levels_routing(semantic_class, language_id, expected):
     assert compute_active_levels(semantic_class, language_id) == expected
