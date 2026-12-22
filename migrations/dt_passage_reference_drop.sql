@@ -5,8 +5,8 @@
 -- dt_passage_reference held one L1 reference per whole dual-translation passage
 -- (migrations/dual_translation_groundwork.sql). Passages are sentence windows
 -- now (ADR-037): their L1 text comes from test_sentence_references. The
--- whole-passage pool was retired and its rows deleted on 2026-11-17 (backup:
--- data/backups/dt_legacy_passages_2026-11-17.json), leaving this table empty.
+-- whole-passage pool was retired and its rows deleted on 2026-11-17 (the
+-- owner holds the backup), leaving this table empty.
 --
 -- Nothing reads it any more:
 --   * build_daily_session counts sentence windows
