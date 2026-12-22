@@ -7728,3 +7728,6 @@ Headless Claude (Sonnet, no tools, sentences only) read all 944 flagged characte
 
 ## [2026-12-22] update | 变得 and 长时间 readings corrected (live data)
 52 readings in 47 tests (49 变得 to neutral de, 3 长时间 to cháng), read back and reviewed in context. Previous values: `data/reading_fixes/2026-12-22_before_round3.json.gz`.
+
+## [2026-12-22] update | LLM reading check left out of test generation
+Test generation uses the rules only until the check has been compared using the app's own model. `resolve_polyphones_llm` stays available to `scripts/batch_generate_pinyin.py`.
