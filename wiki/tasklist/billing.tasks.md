@@ -75,7 +75,7 @@ Correct the stale statements found during planning so later tasks start from acc
 - [ ] `wiki/database/schema.tech.md:460`: the `users` RLS note says TASK-875 was applied 2026-11-11 and the update policies were dropped.
 - [ ] `wiki/business/pricing-plan.tech.md`: the TASK-875 open question and the "Blocker before G0" bullet are marked ANSWERED.
 - [ ] The same page says word-list `batch_limits` are in-code limits (`services/word_list_import/batch_limits.py`), not a table.
-- [ ] `wiki/features/token-economy.tech.md`: the non-existent `POST /api/payments/webhook` is marked "planned (TASK-983)".
+- [ ] `wiki/archive/features/token-economy.tech.md`: the non-existent `POST /api/payments/webhook` is marked "planned (TASK-983)".
 - [ ] `wiki/business-rules/auth-and-access.md`: Free = 1 test/day (production seed).
 
 **Files to Create / Modify:** the four wiki pages above.

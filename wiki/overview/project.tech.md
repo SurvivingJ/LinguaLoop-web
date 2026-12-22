@@ -208,7 +208,7 @@ Loaded from `.env` via `config.py` (skipped when `LINGUADOJO_SKIP_DOTENV` is set
 
 ## Removed: the admin dashboard and Model Arena
 
-Earlier versions of this page described a local-only admin app (an `admin_app` entry point, an admin-local route module, ten pipeline tabs streaming progress over SSE through a task-runner service) and a Model Arena (its own route module, `/admin/arena/*`). None of this exists any more: the files, the blueprints and the dashboard's script and template are gone. Content pipelines are run from `scripts/` and the skills in the repository (batch authoring, fat-seed, sense generation), and the vocabulary admin endpoints that remain are the seven `@admin_required` routes under `/api/admin/vocab` plus the page `/admin/vocab-preview` ([[api/rpcs.tech]]). The history of the removed tools is kept in [[features/model-arena.tech]] and the log.
+Earlier versions of this page described a local-only admin app (an `admin_app` entry point, an admin-local route module, ten pipeline tabs streaming progress over SSE through a task-runner service) and a Model Arena (its own route module, `/admin/arena/*`). None of this exists any more: the files, the blueprints and the dashboard's script and template are gone. Content pipelines are run from `scripts/` and the skills in the repository (batch authoring, fat-seed, sense generation), and the vocabulary admin endpoints that remain are the seven `@admin_required` routes under `/api/admin/vocab` plus the page `/admin/vocab-preview` ([[api/rpcs.tech]]). The history of the removed tools is kept in [[archive/features/model-arena.tech]] and the log.
 
 ## Related Pages
 
@@ -219,6 +219,6 @@ Earlier versions of this page described a local-only admin app (an `admin_app` e
 - [[database/schema]] — Data model overview
 - [[database/schema.tech]] — Full DDL: tables, columns, FKs, indexes, triggers, policies
 - [[database/rpcs.tech]] — All Postgres RPCs with signatures and SQL
-- [[features/vocab-dojo.tech]] — Vocab ladder, gates, stress test
+- [[archive/features/vocab-dojo.tech]] — Vocab ladder, gates, stress test
 - [[features/practice-engine.tech]] — The practice engine
 - [[features/knowledge-report.tech]], [[features/vocab-placement.tech]] — Knowledge report and placement

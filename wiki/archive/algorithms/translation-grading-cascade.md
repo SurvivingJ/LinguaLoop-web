@@ -50,6 +50,6 @@ they are cached once and only the learner's text is billed fresh.
   that explanation is the core learning payload — see [[decisions/ADR-015-eager-error-explanations]].
 
 ## Related Pages
-- [[algorithms/translation-grading-cascade.tech]] — tiers, slugs, caching, budget guardrails
+- [[archive/algorithms/translation-grading-cascade.tech]] — tiers, slugs, caching, budget guardrails
 - [[features/dual-translation]] — the feature this powers
 - [[features/dictation]] — source of the reused diff engine

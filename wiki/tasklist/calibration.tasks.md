@@ -878,7 +878,7 @@ and wait. A correct answer has nothing to study, so it still advances by itself.
 - [x] Timer, button and key all go through one `advance()` guarded by `awaitingAdvance`, so two
       of them firing together cannot consume two items.
 - [x] `calibration.next` and `calibration.next_hint` exist in all four locale files
-      (see [[i18n]] — a missing key renders as the raw key string).
+      (see `i18n` (a working note outside this wiki) — a missing key renders as the raw key string).
 
 **Files to Create / Modify:**
 - `templates/calibration.html`

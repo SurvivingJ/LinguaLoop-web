@@ -341,21 +341,21 @@ Internals: `_get_ladder_row`, `_get_active_levels_for_sense` (reads `dim_vocabul
 
 ## Asset Pipeline (offline)
 
-Unchanged from the original 3-prompt pipeline — see [[features/exercises.tech]] and [[features/exercise-generation-prompts]]. Phase 8 changed two things:
+Unchanged from the original 3-prompt pipeline — see [[archive/features/exercises.tech]] and [[features/exercise-generation-prompts]]. Phase 8 changed two things:
 
 - **Prompt 1 now generates 10 sentences (was 6).** See `prompt_templates` row `vocab_prompt1_core` v2 inserted at the bottom of `phase8_momentum_bands.sql`. The extra sentences feed A/B variants.
 - **A/B variants.** `word_assets.asset_type` CHECK accepts `prompt2_exercises_A`, `prompt2_exercises_B`, `prompt3_transforms_A`, `prompt3_transforms_B` in addition to the originals. Variant A uses sentence indices 0–5 (the legacy default); Variant B uses 6–9 + select reuse. Variant choice on an exercise is recorded in `exercises.tags->>'variant'` and consumed by `get_ladder_session` for alternation.
 
 ## Validation Pipeline
 
-Unchanged — schema → linguistic → pedagogical → content quality. Invalid assets get `is_valid=false` + a `validation_errors` array and never reach the runtime path. See [[features/exercises.tech]] for details.
+Unchanged — schema → linguistic → pedagogical → content quality. Invalid assets get `is_valid=false` + a `validation_errors` array and never reach the runtime path. See [[archive/features/exercises.tech]] for details.
 
 ## Related Pages
 
 - [[algorithms/vocabulary-ladder]] — Prose description
 - [[algorithms/ladder-implementation-analysis.tech]] — 2026-05-11 code audit
-- [[features/exercises.tech]] — Exercise table schema
-- [[features/vocab-dojo.tech]] — Session builder + endpoints
+- [[archive/features/exercises.tech]] — Exercise table schema
+- [[archive/features/vocab-dojo.tech]] — Session builder + endpoints
 - [[features/flashcards.tech]] — FSRS scheduler (Python source for `fsrs_schedule_review`)
 - [[database/schema.tech]] — Full `user_word_ladder` DDL
 - [[database/rpcs.tech]] — Full RPC definitions

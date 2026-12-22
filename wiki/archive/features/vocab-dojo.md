@@ -98,11 +98,11 @@ Two distinct surfaces:
 
 ## Related Pages
 
-- [[features/vocab-dojo.tech]] — Technical specification with RPC details
+- [[archive/features/vocab-dojo.tech]] — Technical specification with RPC details
 - [[algorithms/vocabulary-ladder]] — Ring/family/gate/stress-test progression
 - [[algorithms/vocabulary-ladder.tech]] — Full ladder spec
 - [[algorithms/ladder-implementation-analysis]] — Audit and improvement priorities
-- [[features/exercises]] — Exercise type inventory
+- [[archive/features/exercises]] — Exercise type inventory
 - [[features/vocabulary-knowledge]] — BKT (overall p_known)
 - [[features/flashcards]] — FSRS handoff on graduation
 - [[decisions/ADR-005-momentum-bands]] — Why the dojo schedules this way

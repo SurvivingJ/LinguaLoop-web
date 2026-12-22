@@ -16,7 +16,7 @@ breaking_change_risk: medium
 
 > **Status note 2026-11-23:** since 2026-11-14 the live DT grader is the single-call grader ([[decisions/ADR-044-dt-single-call-generative-grader]], `Config.DT_SINGLE_CALL_GRADER` default true). Tier 0 still runs first. The v2 flow (`DT_FRAMEWORK_V2` default true) now grades only when the single call is switched off, fails (primary and fallback model), or the loaded taxonomy does not match its hardcoded type list; v1 is the rollback path behind that. Production currently runs two free models in the single-call slot ([[evaluations/dt-free-grader-goldset-2026-11-23]]). See [[features/dual-translation.tech]] for the current flow.
 
-> Supersedes-by-design the grading logic in [[algorithms/translation-grading-cascade.tech]]
+> Supersedes-by-design the grading logic in [[archive/algorithms/translation-grading-cascade.tech]]
 > (v1, shipped). Tier 0, the router, prompt caching, budget guardrails, and the L2-only /
 > numerical-index business rule all carry over unchanged unless stated here.
 
@@ -529,7 +529,7 @@ scope.
 
 ## Related Pages
 - [[algorithms/evidence-first-grading]] — prose + research foundations
-- [[algorithms/translation-grading-cascade.tech]] — v1 (shipped) spec this supersedes-by-design
+- [[archive/algorithms/translation-grading-cascade.tech]] — v1 (shipped) spec this supersedes-by-design
 - [[decisions/ADR-019-evidence-first-scoring]] — decision record
 - [[features/dual-translation.tech]] · [[features/dual-translation-remediation.tech]]
 - [[business-rules/translation-error-taxonomy]]

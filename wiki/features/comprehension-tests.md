@@ -78,6 +78,6 @@ The vocabulary matching uses **set-based operations** (not vector embeddings): e
 - [[features/comprehension-tests.tech]] — Technical specification
 - [[algorithms/elo-ranking]] — ELO calculation
 - [[features/vocabulary-knowledge]] — BKT updates from test results
-- [[features/language-packs]] — Pack-associated comprehension tests
+- [[archive/features/language-packs]] — Pack-associated comprehension tests
 - [[features/pinyin-trainer]] — Pinyin tone trainer (Chinese-only test mode)
 - [[database/schema.tech]] — `tests`, `questions`, `test_attempts`, `test_skill_ratings` tables

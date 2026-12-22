@@ -156,11 +156,11 @@ All `@jwt_required`.
 | GET | `/api/users/native-language` | `users.get_native_language` | `users.native_language_id` (null = not set) | yes |
 | PATCH | `/api/users/native-language` | `users.update_native_language` | `{language_id}` ∈ `Config.VALID_LANGUAGE_IDS` | yes |
 
-> **`GET /api/users/tokens` was removed 2026-11-23** (TASK-1210; the token economy is retired, [[features/token-economy.tech]]). It returned 500 (the RPC `grant_daily_free_tokens` never existed live) and had no in-repo client. A request now gets the generic `404 NOT_FOUND` envelope. The first-login row creation in `AuthService._get_user_data` no longer calls any grant function.
+> **`GET /api/users/tokens` was removed 2026-11-23** (TASK-1210; the token economy is retired, [[archive/features/token-economy.tech]]). It returned 500 (the RPC `grant_daily_free_tokens` never existed live) and had no in-repo client. A request now gets the generic `404 NOT_FOUND` envelope. The first-login row creation in `AuthService._get_user_data` no longer calls any grant function.
 
 ## `/api/payments` — removed 2026-11-23
 
-No `/api/payments/*` route exists. `routes/payments.py`, its blueprint registration and `services/payment_service.py` were deleted with the token economy (TASK-1210, owner decision: retired, proposed as a future implementation). `GET /api/payments/token-packages` (static `Config.TOKEN_PACKAGES`, no client) is gone; `POST /api/payments/create-intent` had been removed earlier because no verified Stripe webhook existed. A request to either now gets the generic `404 NOT_FOUND` envelope. The live database functions `process_stripe_payment`, `add_tokens_atomic` and `get_token_balance` still exist but nothing in HTTP or Python reaches them. If rebuilt: [[features/token-economy.tech]] (section 'If rebuilt') and [[decisions/ADR-047-credits-and-subscription-model]].
+No `/api/payments/*` route exists. `routes/payments.py`, its blueprint registration and `services/payment_service.py` were deleted with the token economy (TASK-1210, owner decision: retired, proposed as a future implementation). `GET /api/payments/token-packages` (static `Config.TOKEN_PACKAGES`, no client) is gone; `POST /api/payments/create-intent` had been removed earlier because no verified Stripe webhook existed. A request to either now gets the generic `404 NOT_FOUND` envelope. The live database functions `process_stripe_payment`, `add_tokens_atomic` and `get_token_balance` still exist but nothing in HTTP or Python reaches them. If rebuilt: [[archive/features/token-economy.tech]] (section 'If rebuilt') and [[decisions/ADR-047-credits-and-subscription-model]].
 
 ## `/api/reports` — [routes/reports.py](../../routes/reports.py)
 
@@ -404,4 +404,4 @@ For readers of older pages: the exercises route module (`/api/exercises/*`) and 
 - [[features/practice-engine.tech]] — `/api/practice/*` deep dive
 - [[features/comprehension-tests.tech]] — `/api/tests` deep dive
 - [[features/dual-translation.tech]] — `/api/dual-translation/*` deep dive
-- [[features/vocab-dojo.tech]] — gates and stress test
+- [[archive/features/vocab-dojo.tech]] — gates and stress test

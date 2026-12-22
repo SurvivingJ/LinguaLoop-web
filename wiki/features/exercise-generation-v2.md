@@ -6,7 +6,7 @@ tech_page: ./exercise-generation-prompts.md
 last_updated: 2026-11-23
 open_questions:
   - "STATUS 2026-11-23: still `planned` in frontmatter although the pipeline it designs runs live (10,958 senses have word_assets; tasks are in tasklist/archive/exercise-generation-v2.tasks.md, whose per-task states disagree with tasklist/master.md). Confirm with the owner whether this plan is `complete` before changing the status."
-  - "STRUCTURE 2026-11-23: no .tech.md twin exists; tech_page points at the verbatim prompt reference [[features/exercise-generation-prompts]] and the chain spec is [[features/exercises.tech]]."
+  - "STRUCTURE 2026-11-23: no .tech.md twin exists; tech_page points at the verbatim prompt reference [[features/exercise-generation-prompts]] and the chain spec is [[archive/features/exercises.tech]]."
 ---
 
 # Vocabulary Exercise Generation Pipeline — Design Plan
@@ -500,7 +500,7 @@ Operator answers 2026-06-11 resolved the original blocking set: **single ladder 
 
 - [[features/practice-engine]] / [[features/practice-engine.tech]] — the serving machine this pipeline feeds
 - [[algorithms/vocabulary-ladder]] / [[algorithms/vocabulary-ladder.tech]] — families, rings, gates (preserved verbatim)
-- [[features/exercises.tech]] — legacy generation pipeline (frozen; vocab branch removed in P1.1)
+- [[archive/features/exercises.tech]] — legacy generation pipeline (frozen; vocab branch removed in P1.1)
 - [[evaluations/exercise-pipeline-eval-2026-06-09]] — the quality evidence behind §6's judge doctrine
 - [[reviews/exercise-generation-audit-2026-06-07]] — capability matrix, prompt split, judge layer provenance
 - [[features/exercise-generation-prompts]] — verbatim P1/P2/P3 text

@@ -64,4 +64,4 @@ A small read-modify-write race still exists between the idempotency lookup and t
 ## Related Pages
 
 - [[decisions/ADR-047-credits-and-subscription-model]] — the newer credits and subscription design
-- [[features/token-economy]] — Prose description
+- [[archive/features/token-economy]] — Prose description

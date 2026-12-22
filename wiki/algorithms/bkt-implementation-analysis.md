@@ -124,6 +124,6 @@ All slip/guess/transit values are hand-tuned. With sufficient exercise_attempts 
 - [[algorithms/bkt-implementation-analysis.tech]] — Technical details with code references
 - [[features/vocabulary-knowledge]] — Original BKT feature description
 - [[features/vocabulary-knowledge.tech]] — Original BKT technical specification
-- [[features/vocab-dojo]] — Exercise serving that consumes BKT state
+- [[archive/features/vocab-dojo]] — Exercise serving that consumes BKT state
 - [[features/flashcards]] — FSRS scheduling integration
 - [[decisions/ADR-002-bkt-per-sense]] — Per-sense BKT decision record

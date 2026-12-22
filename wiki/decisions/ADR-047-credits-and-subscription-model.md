@@ -10,7 +10,7 @@ date: 2026-11-17
 
 **What the founder asked for.** LinguaDojo is bootstrapped. The founder asked for two monetisation mechanisms: a pay-as-you-go credits system and a subscription. Deciding what credits pay for was left to us.
 
-**The scaffolding today** ([[features/token-economy]], [[business/pricing-plan.tech]]):
+**The scaffolding today** ([[archive/features/token-economy]], [[business/pricing-plan.tech]]):
 - It is a token economy in which taking a test costs 1 token and generating one costs 5. It is not live: `routes/tests/submit.py` hardcodes `p_was_free_test=True`.
 - There is a Stripe PaymentIntent route but no webhook.
 - The tier seed conflicts with `config.py`.
@@ -145,5 +145,5 @@ Prices, tiers and policies are in [[business/pricing-plan]]. The schema and Stri
 - [[business/pricing-plan]]
 - [[business/pricing-plan.tech]]
 - [[business/market-research]]
-- [[features/token-economy]]
+- [[archive/features/token-economy]]
 - [[decisions/ADR-044-dt-single-call-generative-grader]]

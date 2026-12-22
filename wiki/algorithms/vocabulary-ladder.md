@@ -161,9 +161,9 @@ All exercise assets are still generated once per word and cached permanently in 
 
 - [[algorithms/vocabulary-ladder.tech]] — Full technical specification
 - [[algorithms/ladder-implementation-analysis]] — Code audit (2026-05-11 refresh)
-- [[features/exercises]] — Exercise type inventory
-- [[features/vocab-dojo]] — How the ladder is served
-- [[features/language-packs]] — Pack context for word introduction
+- [[archive/features/exercises]] — Exercise type inventory
+- [[archive/features/vocab-dojo]] — How the ladder is served
+- [[archive/features/language-packs]] — Pack context for word introduction
 - [[features/vocabulary-knowledge]] — BKT integration (overall p_known)
 - [[features/flashcards]] — FSRS handoff after graduation
 - [[decisions/ADR-005-momentum-bands]] — Why the system changed from counter-based to family-BKT × rings × gates

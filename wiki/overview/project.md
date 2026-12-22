@@ -75,12 +75,12 @@ Per [[decisions/ADR-004-brand-name]], the canonical brand text is `LinguaDojo`: 
 - [[api/rpcs]] — The API in plain English
 - [[features/comprehension-tests]] — Test engine details
 - [[features/practice-engine]] — The practice engine
-- [[features/vocab-dojo]] — Vocab ladder, gates, stress test
+- [[archive/features/vocab-dojo]] — Vocab ladder, gates, stress test
 - [[features/dual-translation]], [[features/dt-guided-self-repair]] — Dual translation and guided self-repair
 - [[features/new-word-drill]] — New-word drill
 - [[features/knowledge-report]], [[features/vocab-placement]] — Knowledge report and placement
 - [[pages/app-shell]] — Mobile app shell
-- [[features/mysteries]] — Archived mystery system
+- [[archive/features/mysteries]] — Archived mystery system
 - [[algorithms/elo-ranking]] — ELO algorithm
 - [[algorithms/vocabulary-ladder]] — Phase 8 momentum bands
 - [[decisions/ADR-004-brand-name]] — LinguaDojo brand reconciliation

@@ -13,7 +13,7 @@ of grading can be resolved by string alignment before any LLM call. LinguaDojo a
 Levenshtein diff grader for [[features/dictation]] (`services/dictation/grader.py`).
 
 ## Decision
-Grade through a tier-0-first cascade ([[algorithms/translation-grading-cascade.tech]]):
+Grade through a tier-0-first cascade ([[archive/algorithms/translation-grading-cascade.tech]]):
 a free deterministic pre-pass (normalise → diff via the reused dictation grader → exact/near
 match awards full marks with zero model calls → embedding gate + result cache) runs always and
 first; only genuine divergences escalate to OpenRouter model tiers. The diff/alignment artifact

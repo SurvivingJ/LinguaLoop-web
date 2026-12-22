@@ -255,7 +255,7 @@ If `pricing` is empty or the API returned 0/null pricing, costs are reported as 
 
 ## Related Pages
 
-- [[features/model-arena]] — Prose description
+- [[archive/features/model-arena]] — Prose description
 - [[features/comprehension-tests.tech]] — Downstream prose-generation consumer
 - [[features/exercise-generation-prompts]] — `prompt_templates.model` rows the arena informs
 - [[database/rpcs.tech]] — `prompt_templates` table (the routing destination)

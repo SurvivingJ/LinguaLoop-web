@@ -335,7 +335,7 @@ Smoke-sense run log + `SELECT task_name, is_active FROM prompt_templates WHERE l
   plain|polite|honorific|humble|formal|casual); key `5`=kana reading of the lemma; per-sentence
   furigana as sentence-object key `5`; counter (助数詞) as a `morphological_forms` (key 9) entry
   labeled 助数詞 (JA analogue of ZH rule 18). JA L1 distractor rules + judge enforce **audio**
-  confusability (long/short vowel, dakuten, sokuon/hatsuon, pitch) per [[l1_is_listening]] — never
+  confusability (long/short vowel, dakuten, sokuon/hatsuon, pitch) per `l1_is_listening` (a working note outside this wiki) — never
   visual similarity. JA error taxonomies (particle confusion, conjugation/aspect, 助数詞,
   long/short vowel) baked into P2/P3/judges.
 - **`semantic_class` decision (flagged):** `_LEGACY_SEMANTIC_CLASS_MAP` has ZH/EN labels but **no
@@ -526,12 +526,12 @@ Remove `VOCABULARY_DISTRIBUTION` and the vocabulary source branch from the legac
 - [ ] `run_vocabulary_batch` (admin path) invokes the ladder pipeline; legacy orchestrator rejects `source_type='vocabulary'` with a clear error
 - [ ] Grammar/conversation/style batches still function (smoke run each)
 - [ ] No orphaned imports/config (`VOCABULARY_DISTRIBUTION` deleted from `services/exercise_generation/config.py`)
-- [ ] Wiki: [[features/exercises.tech]] updated to record the freeze
+- [ ] Wiki: [[archive/features/exercises.tech]] updated to record the freeze
 
 **Files to Create / Modify:**
 - `services/exercise_generation/orchestrator.py`, `config.py` — remove vocab branch
 - `routes/admin_local.py` / `run_exercise_generation.py` — reroute vocab batches
-- `wiki/features/exercises.tech.md` — freeze note
+- `wiki/archive/features/exercises.tech.md` — freeze note
 
 **Verification:**
 Admin vocab batch for one EN sense produces ladder-rendered exercises (`word_asset_id IS NOT NULL`); grammar batch unchanged.
@@ -549,7 +549,7 @@ capability matrix in `services/vocabulary_ladder/config.py`, not a flat type→c
 and single-option exercises reach learners. Per-sense result now carries
 `{status, exercise_ids, errors}`.
 
-Freeze recorded in [[features/exercises.tech]] with a source-type ownership table.
+Freeze recorded in [[archive/features/exercises.tech]] with a source-type ownership table.
 Grammar / collocation / conversation / style stay on the legacy orchestrator, frozen.
 
 **Known accepted exemption:** `generators/style.py` still writes `grading_notes` outside the
@@ -634,7 +634,7 @@ failure degradation, provenance labelling and its echo into tags.
 **Depends On:** TASK-504
 
 **Description:**
-Close the three remaining audit bugs before the big batch: **B1** — regeneration renders to a staging list and only delete-and-replaces when the new render is non-empty (today a failed regen wipes a good word's exercises, [admin_local.py:1338](../../routes/admin_local.py#L1338)); **B6** — P1 gets retry + targeted field repair (mirror P2/P3); **B5** — L4 activation comes from the capability matrix, not from hoping the model returns null.
+Close the three remaining audit bugs before the big batch: **B1** — regeneration renders to a staging list and only delete-and-replaces when the new render is non-empty (today a failed regen wipes a good word's exercises, `admin_local.py:1338` (file since removed)); **B6** — P1 gets retry + targeted field repair (mirror P2/P3); **B5** — L4 activation comes from the capability matrix, not from hoping the model returns null.
 
 **Acceptance Criteria:**
 - [ ] Regen of a sense whose new P1 fails leaves the previous exercises untouched (test)
@@ -652,7 +652,7 @@ Three new tests green; regen smoke on a real sense.
 **Resolution (2026-08-08) — partial. Read before picking this up.**
 
 **B1 (non-destructive regen) — already done, not by this task.** The staging-list pattern is
-live at [routes/admin_local.py](../../../routes/admin_local.py) in `_do_vocab_regenerate`:
+live at `routes/admin_local.py` (file since removed) in `_do_vocab_regenerate`:
 `renderer.build_rows()` first, bail out with `retained_existing: True` if it yields 0 rows,
 then insert-before-delete so the sense is never momentarily empty. Worst case is duplicates
 (cleaned by the next regen), never data loss. The task's status was stale.

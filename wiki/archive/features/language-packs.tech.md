@@ -211,10 +211,10 @@ The admin interface serves as the manual trigger for pack generation pipelines. 
 
 ## Related Pages
 
-- [[features/language-packs]] — Prose description
+- [[archive/features/language-packs]] — Prose description
 - [[algorithms/vocabulary-ladder]] — Exercise ladder spec
-- [[features/conversations.tech]] — Conversation generation pipeline
-- [[features/exercises.tech]] — Exercise generation
+- [[archive/features/conversations.tech]] — Conversation generation pipeline
+- [[archive/features/exercises.tech]] — Exercise generation
 - [[features/corpus-analysis.tech]] — Corpus pipeline
 - [[features/vocabulary-knowledge.tech]] — BKT integration
 - [[database/schema.tech]] — Full schema

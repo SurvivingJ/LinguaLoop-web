@@ -88,10 +88,10 @@ A learner browses available packs for their target language and selects "Soccer"
 
 ## Related Pages
 
-- [[features/language-packs.tech]] — Technical specification
-- [[features/exercises]] — Exercise types used within packs
+- [[archive/features/language-packs.tech]] — Technical specification
+- [[archive/features/exercises]] — Exercise types used within packs
 - [[algorithms/vocabulary-ladder]] — 10-level vocabulary acquisition ladder
 - [[features/vocabulary-knowledge]] — BKT tracking for pack words
 - [[features/comprehension-tests]] — Comprehension test format used for pack assessments
-- [[features/conversations]] — Conversation generation pipeline
+- [[archive/features/conversations]] — Conversation generation pipeline
 - [[decisions/ADR-003-age-tiers]] — Age Tier difficulty system

@@ -195,6 +195,6 @@ dim_languages ──→ (central FK hub: ~30 tables reference it)
 - [[algorithms/elo-ranking]] — How ELO is calculated
 - [[algorithms/vocabulary-ladder]] — Phase 8/10 momentum bands
 - [[features/comprehension-tests]] — Test structure and flow
-- [[features/exercises]] — Exercise types and sources
-- [[features/vocab-dojo]] — Adaptive ladder serving
+- [[archive/features/exercises]] — Exercise types and sources
+- [[archive/features/vocab-dojo]] — Adaptive ladder serving
 - [[features/calibration]], [[features/dual-translation]], [[features/dt-guided-self-repair]], [[features/test-sentence-references]], [[features/test-prestudy]] — feature descriptions for the newer areas

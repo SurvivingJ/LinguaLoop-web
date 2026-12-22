@@ -18,7 +18,7 @@ Replace gestalt LLM banding with a grading framework where **every score is comp
 the specific errors found**, every error gets an **instance-specific explanation**, and the
 grader's precision is **measured, not assumed**. This is the v2 framework for
 [[features/dual-translation]] Feature 1; the shipped v1 remains documented in
-[[algorithms/translation-grading-cascade]].
+[[archive/algorithms/translation-grading-cascade]].
 
 ## Why v1 falls short
 
@@ -150,7 +150,7 @@ See frontmatter — five OPEN items, all decision-ready.
 
 ## Related Pages
 - [[algorithms/evidence-first-grading.tech]] — full technical specification + complete prompts
-- [[algorithms/translation-grading-cascade]] — v1 cascade (shipped; superseded by this design when implemented)
+- [[archive/algorithms/translation-grading-cascade]] — v1 cascade (shipped; superseded by this design when implemented)
 - [[decisions/ADR-019-evidence-first-scoring]] — the decision record
 - [[features/dual-translation]] / [[features/dual-translation.tech]]
 - [[business-rules/translation-error-taxonomy]] — taxonomy axes + promotion rule (extended by v5)

@@ -210,5 +210,5 @@ of an occasionally too-generous grade during an outage.
 - [[algorithms/evidence-first-grading.tech]] — **v2 framework (planned, 2026-07-04)**: derived scores from severity-weighted errors, Detector/Verifier split, 3-layer explanations — supersedes this spec's grading logic by design when implemented
 - [[features/dual-translation.tech]] — where the cascade is invoked
 - [[features/dictation.tech]] — Tier 0 diff grader
-- [[features/model-arena.tech]] — OpenRouter pricing fetcher + runner pattern
+- [[archive/features/model-arena.tech]] — OpenRouter pricing fetcher + runner pattern
 - [[decisions/ADR-014-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]]

@@ -219,7 +219,7 @@ See [[tasklist/archive/daily-session-hardening.tasks]] for full spec per task. R
 |----|---------|-------|--------|------------|------------|
 | — | language-packs | (all tasks blocked) | [?] | — | Design resolution needed |
 
-See [[tasklist/archive/language-packs.tasks]] and [[features/language-packs.tech]] `open_questions` for blockers.
+See [[tasklist/archive/language-packs.tasks]] and [[archive/features/language-packs.tech]] `open_questions` for blockers.
 
 ## Notes
 

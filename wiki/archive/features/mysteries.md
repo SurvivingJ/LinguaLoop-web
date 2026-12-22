@@ -49,5 +49,5 @@ A learner browses the mystery list and picks a story. They read the first scene 
 
 ## Related Pages
 
-- [[features/mysteries.tech]] — Technical specification
+- [[archive/features/mysteries.tech]] — Technical specification
 - [[features/comprehension-tests]] — Shared MC question format

@@ -67,7 +67,7 @@ They start the run. The arena fetches diverse topics + difficulties from the pro
 
 ## Related Pages
 
-- [[features/model-arena.tech]] — Technical specification
+- [[archive/features/model-arena.tech]] — Technical specification
 - [[features/comprehension-tests]] — The downstream consumer of the prose + questions models
 - [[features/exercise-generation-prompts]] — The prompt-template registry whose `model` column the arena informs
-- [[features/conversations]] — Adjacent generation pipeline that could be added as a third arena type
+- [[archive/features/conversations]] — Adjacent generation pipeline that could be added as a third arena type

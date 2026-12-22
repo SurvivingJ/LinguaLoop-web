@@ -53,6 +53,6 @@ From the learner perspective: conversations appear within Language Packs as read
 
 ## Related Pages
 
-- [[features/conversations.tech]] — Technical specification
-- [[features/language-packs]] — Packs are built from conversations
-- [[features/exercises]] — Exercises derived from conversation content
+- [[archive/features/conversations.tech]] — Technical specification
+- [[archive/features/language-packs]] — Packs are built from conversations
+- [[archive/features/exercises]] — Exercises derived from conversation content

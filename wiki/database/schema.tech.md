@@ -3,7 +3,7 @@ title: Database Schema — Technical Specification
 type: schema-tech
 status: complete
 prose_page: ../database/schema.md
-last_updated: 2026-12-01
+last_updated: 2026-12-22
 dependencies:
   - "Supabase PostgreSQL"
   - "pgvector extension"
@@ -11,8 +11,6 @@ dependencies:
   - "intarray extension"
 open_questions:
   - "calibration_zh_char_readings and calibration_zh_tone_inventory are filled by calibration_refresh_zh_tone_inventory(); how and how often the refresh is run in production is not recorded in the repo (migrations/calibration_zh_tones.sql defines them)."
-  - "tests_tier_backup_20260926 and tests_tier_backup_20260927_v1 are one-off snapshots with no reader; decide whether to drop them."
-  - "grant_daily_free_tokens is called by the application but does not exist live or in any migration (see rpcs.tech); the users table also lacks the tokens and last_free_token_date columns that routes/users.py selects."
   - "Writers and readers per table come from a grep of routes/, services/, scripts/ and from function bodies; a table touched only through a dynamically built name may be missing a writer."
 breaking_change_risk: medium
 ---
@@ -25,24 +23,24 @@ breaking_change_risk: medium
 
 The schema lives in Supabase PostgreSQL with Row-Level Security (RLS) policies on user-facing tables. It uses a tiered dependency structure (Tier 0 = no FKs, through Tier 5 = deepest dependencies). All tables are in the `public` schema unless otherwise noted. Authentication delegates to Supabase `auth.users` with a mirror `users` table in public.
 
-**Total relations (live, 2026-11-23):** 108 in schema `public`: 100 tables and 8 views (the 2026-05-12 count of 64 is superseded; 28 tables were dropped on 2026-09-22 and about 60 were added since, all listed below). `language_model_config` was dropped by the 2026-05-05 model-routing refactor ([migrations/drop_dim_languages_model_columns.sql](../../migrations/drop_dim_languages_model_columns.sql)).
+**Total relations (live, 2026-12-22):** 114 in schema `public`: 105 tables and 9 views.
 **Enum types:** 1 (`exercise_source_type`, values `grammar, vocabulary, collocation, conversation, style`; only `vocabulary` and `collocation` rows remain meaningful after the archive)
-**Views:** 8, all `security_invoker = true` (see Views)
-*Added after this count (2026-12-01, ADR-075): `time_estimate_excluded_users` and `surface_time_estimates`, both RLS on with no policy.*
-**Triggers:** 23 across 17 tables (see Triggers)
-**RLS coverage:** all 100 tables have RLS enabled; 42 carry at least one policy, the rest are RLS-on with no policy (service role only). No table grants INSERT, UPDATE or DELETE to `anon` or `authenticated`.
-**Application functions:** 214 (85 SECURITY DEFINER), plus extension functions; see [[database/rpcs.tech]]. Extensions installed: `plpgsql`, `pg_stat_statements`, `uuid-ossp`, `pgcrypto`, `intarray`, `supabase_vault`, `vector` 0.8.0, `pg_trgm`, `fuzzystrmatch`.
-**Storage buckets (private):** `exercise-content`, `reference-data`, `llm-logs-archive`. Sequence `exercise_content_version_seq`.
+**Views:** 9, all `security_invoker = true` (see Views)
+**Triggers:** 26 (see Triggers)
+**RLS coverage:** all 105 tables have RLS enabled; 43 carry at least one policy, the rest are RLS-on with no policy (service role only). No table grants INSERT, UPDATE or DELETE to `anon` or `authenticated`.
+**Application functions:** 232 (229 names; 90 SECURITY DEFINER), plus extension functions; see [[database/rpcs.tech]]. Extensions installed: `plpgsql`, `pg_stat_statements`, `uuid-ossp`, `pgcrypto`, `intarray`, `supabase_vault`, `vector` 0.8.0, `pg_trgm`, `fuzzystrmatch`.
+**Storage buckets (private):** `exercise-content`, `word-asset-content`, `reference-data`, `llm-logs-archive`.
+**Size (2026-12-22):** 326 MB of the plan's 500 MB. Sequence `exercise_content_version_seq`.
 
 ### Security posture (hardening applied live; verified 2026-11-23)
 
 The 2026-10-14 audit plan ([[decisions/ADR-034-no-client-db-writes]], [[features/security-hardening.tech]], [[tasklist/security-hardening.tasks]]) is in effect in the live database. Checked directly:
 
 - **Table privileges:** `anon` and `authenticated` hold no privilege on any table or view in `public` (changed 2026-12-22, `migrations/security_close_client_reads.sql`; before that both could SELECT the dimension tables and `authenticated` its own rows). `service_role` holds full privileges everywhere. The SELECT policies are kept but inert; opening a table to a future client is one `GRANT SELECT` (undo file: `security_close_client_reads_rollback.sql`).
-- **RLS:** enabled on all 100 tables. `users` has the policies `rls_select`, `rls_insert`, `rls_update`, `rls_delete` (writes service_role only; SELECT own row, admin or service_role); `user_tokens` and `token_transactions` have `rls_select` only; `user_reports` has "Users can view own reports" and no client INSERT grant. The old broad policies (`users_update_own`, `users_admin_all`, `System can update tokens`, `tokens_own_data`, "Admin can view all reports") are gone.
+- **RLS:** enabled on all 105 tables. `users` has the policies `rls_select`, `rls_insert`, `rls_update`, `rls_delete` (writes service_role only; SELECT own row, admin or service_role); `user_tokens` and `token_transactions` have `rls_select` only; `user_reports` has "Users can view own reports" and no client INSERT grant. The old broad policies (`users_update_own`, `users_admin_all`, `System can update tokens`, `tokens_own_data`, "Admin can view all reports") are gone.
 - **Functions:** `anon` and `authenticated` can execute only `is_admin` and `is_moderator`; every other function is service-role only. SECURITY DEFINER functions all pin `search_path` (see [[database/rpcs.tech]]). New functions still receive EXECUTE for `anon`/`authenticated` through the default ACL of the creating role unless the migration revokes it.
-- **Views:** all eight are `security_invoker = true`; only `service_role` can SELECT them.
-- Open item: the three owner decisions and pending items for the database are listed in section 14 (Pending schema changes).
+- **Views:** all nine are `security_invoker = true`; only `service_role` can SELECT them.
+- Where the live database and `main` differ is listed in section 14.
 
 ### Archive of 2026-09-21
 
@@ -376,43 +374,6 @@ Senses are produced by a **single LLM call per word** ([services/vocabulary/sens
 
 ---
 
-### `dim_grammar_patterns` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/grammar-patterns-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Grammar pattern definitions for exercise generation.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | integer | NO | nextval('dim_grammar_patterns_id_seq') | PK |
-| `pattern_code` | text | NO | | UNIQUE |
-| `pattern_name` | text | NO | | |
-| `description` | text | NO | | |
-| `user_facing_description` | text | NO | | |
-| `example_sentence` | text | NO | | |
-| `example_sentence_en` | text | YES | | |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `complexity_tier` | text | NO | | CHECK: T1-T6 |
-| `category` | text | NO | | CHECK: tense/aspect/voice/particles/word_order/modality/clause_structure/conjugation/honorifics/measure_words/complement |
-| `is_active` | boolean | NO | true | |
-| `created_at` | timestamptz | NO | now() | |
-
-- **Primary Key:** `dim_grammar_patterns_pkey (id)`
-- **Unique:** `dim_grammar_patterns_pattern_code_key (pattern_code)`
-- **Indexes:** `idx_grammar_patterns_active (is_active WHERE is_active=true)`, `idx_grammar_patterns_language (language_id)`, `idx_grammar_patterns_tier (complexity_tier)`
-- **Foreign Keys:** `language_id` -> `dim_languages.id`
-- **RLS:** Enabled (Phase 6). Policies: authenticated read, service_role full access.
-- **Referenced by:** exercises
-
----
-
-### ~~`language_model_config`~~ — **DROPPED 2026-05-05**
-
-This table was scaffolded by Phase 4 (2026-04-15) to normalise per-language LLM model assignments away from the growing `dim_languages.*_model` columns, but no code ever read from it. The 2026-05-05 model-routing refactor took a different approach: **`prompt_templates.model` is now the single source of truth** (one row per `(task_name, language_id, version)`, plus a `model` and `provider` column). Both the legacy `dim_languages.*_model` columns and this entire table were dropped by [`migrations/drop_dim_languages_model_columns.sql`](../../migrations/drop_dim_languages_model_columns.sql) and are confirmed absent in the live schema as of 2026-05-12.
-
-The `get_model_for_task(p_task_key text, p_language_id smallint)` RPC still exists in the live DB but its query path is now via `prompt_templates`; verify the SQL body if relying on it.
-
----
-
 ## 2. User & Auth Tables
 
 ---
@@ -646,7 +607,8 @@ Generated comprehension tests with transcript, audio, and vocabulary annotations
 | `age_tier_model` | text | YES | | Dated jev snapshot that served the answer |
 | `age_tier_calibration` | text | YES | | Which score→tier table: `default`, `ja-2026-09-27`, `zh-2026-09-27` |
 | `age_tier_assessed_at` | timestamptz | YES | | |
-| `transcript_hash` | text | YES | | Hex sha256 of `transcript`, written by `scripts/audit_transcript_preambles.py` for every active test and read by the sentence segmenter to detect transcript changes (TASK-900, `migrations/tests_transcript_hash.sql`, **planned — not yet applied live**). No trigger: transcripts are edited only by admin tooling. See [[features/test-sentence-references.tech]] |
+| `transcript_hash` | text | YES | | Hex sha256 of `transcript`, written by `scripts/audit_transcript_preambles.py` for every active test and read by the sentence segmenter to detect transcript changes (TASK-900, `migrations/tests_transcript_hash.sql`, live). No trigger: transcripts are edited only by admin tooling. See [[features/test-sentence-references.tech]] |
+| `transcript_words` | integer | YES | | Word count of the transcript, used by `recommended_tests_ranked` (`db_review_recommended_tests_word_count.sql`) |
 | `vocab_zipf` | real[] | YES | | Word frequency (`dim_vocabulary.frequency_rank`) of each `vocab_sense_ids` entry, same order. Kept by triggers (`tests_vocab_zipf.sql`, 2026-12-22); never write it from the app. Read by `recommended_tests_ranked` |
 | `created_at` | timestamptz | YES | now() | |
 | `updated_at` | timestamptz | YES | now() | |
@@ -745,7 +707,7 @@ Records each user test completion with ELO snapshots.
 | `idempotency_key` | uuid | YES | | Prevents duplicate submissions |
 | `attempt_number` | integer | YES | 1 | |
 | `is_first_attempt` | boolean | YES | true | |
-| `elo_reduction_factor` | numeric | YES | NULL | 2026-05-15: populated when reduced-volatility ELO fired on a daily-load retry-slot repeat (anti-grind sentinel). 2026-05-17: now also carries the composed dictation replay K-multiplier when `replay_count > 1`. See [migration](../../migrations/process_test_submission_reduced_repeats.sql), [[decisions/ADR-006-retry-slot-reduced-elo]]. |
+| `elo_reduction_factor` | numeric | YES | NULL | 2026-05-15: populated when reduced-volatility ELO fired on a daily-load retry-slot repeat (anti-grind sentinel). 2026-05-17: now also carries the composed dictation replay K-multiplier when `replay_count > 1`. See [migration](../../migrations/archive/process_test_submission_reduced_repeats.sql), [[decisions/ADR-006-retry-slot-reduced-elo]]. |
 | `replay_count` | smallint | YES | NULL | 2026-05-17: dictation-only. NULL for non-dictation rows; ≥ 1 for dictation; `1` = no replay penalty. See [migration](../../migrations/add_dictation_mode.sql). |
 | `dictation_word_correct` | integer | YES | NULL | 2026-05-17: dictation-only. Words marked correct after Levenshtein fuzzy tolerance (mirrors `score` for dictation rows). |
 | `dictation_word_total` | integer | YES | NULL | 2026-05-17: dictation-only. Canonical tokens after punctuation removal (mirrors `total_questions` for dictation rows). |
@@ -788,30 +750,6 @@ Records each user test completion with ELO snapshots.
 - **Foreign Keys:** `user_id` -> `users.id`, `test_id` -> `tests.id`, `question_id` -> `questions.id`, `attempt_id` -> `test_attempts.id`
 - **RLS:** Enabled — own-data (`auth.uid() = user_id`) + service-role + admin-view triple, mirroring `word_quiz_results`. Written by `process_test_submission` (SECURITY DEFINER, bypasses RLS) inside a nested `BEGIN/EXCEPTION` so a logging failure can never fail a learner's submission.
 - **Source:** [migration](../../migrations/partF_question_attempt_results.sql)
-
----
-
-### `question_type_distributions` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/db_backups/stage1-unused-tables-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Defines which question types to generate for each difficulty level (1-9).
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | integer | NO | nextval() | PK |
-| `difficulty` | integer | NO | | UNIQUE. CHECK: 1-9 |
-| `question_type_1` | varchar | NO | | FK -> dim_question_types.type_code |
-| `question_type_2` | varchar | NO | | FK -> dim_question_types.type_code |
-| `question_type_3` | varchar | NO | | FK -> dim_question_types.type_code |
-| `question_type_4` | varchar | NO | | FK -> dim_question_types.type_code |
-| `question_type_5` | varchar | NO | | FK -> dim_question_types.type_code |
-| `created_at` | timestamptz | YES | now() | |
-| `updated_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `question_type_distributions_pkey (id)`
-- **Unique:** `question_type_distributions_difficulty_key (difficulty)`
-- **Foreign Keys:** All five `question_type_N` columns -> `dim_question_types.type_code`
-- **RLS:** Disabled
 
 ---
 
@@ -957,178 +895,9 @@ Junction table for daily_test_loads test IDs with FK integrity (Phase 4). Replac
 
 ---
 
-## 4. Conversation System
+## 4. Conversation system (removed)
 
-Tables for the persona-driven conversation generation pipeline.
-
----
-
-### `conversation_domains` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/conversations-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Conversation topic domains linked to content categories.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | integer | NO | nextval() | PK |
-| `category_id` | integer | YES | | FK -> categories |
-| `domain_name` | text | NO | | |
-| `description` | text | YES | | |
-| `keywords` | text[] | YES | '{}' | |
-| `suitable_registers` | text[] | YES | '{}' | |
-| `suitable_relationship_types` | text[] | YES | '{}' | |
-| `parent_domain` | text | YES | | |
-| `is_active` | boolean | NO | true | |
-| `created_at` | timestamptz | NO | now() | |
-
-- **Primary Key:** `conversation_domains_pkey (id)`
-- **Indexes:** `idx_conv_domains_active (is_active WHERE is_active=true)`
-- **Foreign Keys:** `category_id` -> `categories.id`
-- **RLS:** Disabled
-- **Referenced by:** scenarios
-
----
-
-### `personas` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/conversations-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Character profiles for conversation generation.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | integer | NO | nextval() | PK |
-| `name` | text | NO | | |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `age` | integer | YES | | CHECK: 18-80 |
-| `gender` | text | YES | | |
-| `nationality` | text | YES | | |
-| `occupation` | text | YES | | |
-| `archetype` | text | NO | | |
-| `personality` | jsonb | NO | '{}' | |
-| `register` | text | YES | | CHECK: formal/semi-formal/informal |
-| `expertise_domains` | text[] | YES | '{}' | |
-| `relationship_types` | text[] | YES | '{}' | |
-| `system_prompt` | text | NO | | |
-| `generation_method` | text | NO | | CHECK: llm/template |
-| `is_active` | boolean | NO | true | |
-| `created_at` | timestamptz | NO | now() | |
-
-- **Primary Key:** `personas_pkey (id)`
-- **Indexes:** `idx_personas_active (is_active WHERE is_active=true)`, `idx_personas_archetype (archetype)`, `idx_personas_language (language_id)`, `idx_personas_register (register)`
-- **Foreign Keys:** `language_id` -> `dim_languages.id`
-- **RLS:** Disabled
-- **Referenced by:** persona_pairs (persona_a_id, persona_b_id)
-
----
-
-### `persona_pairs` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/conversations-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Pre-computed compatible pairs of personas for conversations.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | integer | NO | nextval() | PK |
-| `persona_a_id` | integer | NO | | FK -> personas |
-| `persona_b_id` | integer | NO | | FK -> personas |
-| `compatibility_score` | numeric | YES | 0.50 | |
-| `relationship_type` | text | YES | | |
-| `dynamic_label` | text | YES | | |
-| `suitable_domains` | text[] | YES | '{}' | |
-| `created_at` | timestamptz | NO | now() | |
-
-- **Primary Key:** `persona_pairs_pkey (id)`
-- **Unique:** `persona_pairs_persona_a_id_persona_b_id_key (persona_a_id, persona_b_id)`
-- **Indexes:** `idx_pairs_persona_a (persona_a_id)`, `idx_pairs_persona_b (persona_b_id)`
-- **Foreign Keys:** `persona_a_id` -> `personas.id`, `persona_b_id` -> `personas.id`
-- **RLS:** Disabled
-- **Referenced by:** conversations, conversation_generation_queue
-
----
-
-### `scenarios` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/conversations-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Conversation scenario templates with context and constraints.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | integer | NO | nextval() | PK |
-| `domain_id` | integer | NO | | FK -> conversation_domains |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `title` | text | NO | | |
-| `context_description` | text | NO | | |
-| `goals` | jsonb | NO | '{}' | |
-| `required_register` | text | YES | | |
-| `required_relationship_type` | text | YES | | |
-| `complexity_tier` | text | YES | | CHECK: T1-T6 |
-| `keywords` | text[] | YES | '{}' | |
-| `suitable_archetypes` | text[] | YES | '{}' | |
-| `cultural_note` | text | YES | | |
-| `generation_method` | text | NO | | CHECK: llm/template |
-| `is_validated` | boolean | NO | false | |
-| `is_active` | boolean | NO | true | |
-| `created_at` | timestamptz | NO | now() | |
-
-- **Primary Key:** `scenarios_pkey (id)`
-- **Indexes:** `idx_scenarios_active (is_active WHERE is_active=true)`, `idx_scenarios_domain (domain_id)`, `idx_scenarios_language (language_id)`, `idx_scenarios_tier (complexity_tier)`
-- **Foreign Keys:** `domain_id` -> `conversation_domains.id`, `language_id` -> `dim_languages.id`
-- **RLS:** Disabled
-- **Referenced by:** conversations, conversation_generation_queue
-
----
-
-### `conversations` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/conversations-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Generated conversations (multi-turn dialogue) between persona pairs.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `scenario_id` | integer | NO | | FK -> scenarios |
-| `persona_pair_id` | integer | NO | | FK -> persona_pairs |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `model_used` | text | NO | | |
-| `temperature` | numeric | NO | | |
-| `turn_count` | integer | NO | | |
-| `turns` | jsonb | NO | | Array of dialogue turns |
-| `corpus_features` | jsonb | YES | '{}' | Extracted linguistic features |
-| `quality_score` | numeric | YES | | |
-| `passed_qc` | boolean | NO | false | |
-| `generation_batch_id` | uuid | YES | | |
-| `is_active` | boolean | NO | true | |
-| `created_at` | timestamptz | NO | now() | |
-
-- **Primary Key:** `conversations_pkey (id)`
-- **Indexes:** `idx_conv_active (is_active WHERE is_active=true)`, `idx_conv_batch (generation_batch_id)`, `idx_conv_language (language_id)`, `idx_conv_pair (persona_pair_id)`, `idx_conv_passed_qc (passed_qc)`, `idx_conv_scenario (scenario_id)`, `idx_conv_turns_gin (turns GIN)`
-- **Foreign Keys:** `scenario_id` -> `scenarios.id`, `persona_pair_id` -> `persona_pairs.id`, `language_id` -> `dim_languages.id`
-- **RLS:** Disabled
-- **Referenced by:** exercises
-
----
-
-### `conversation_generation_queue` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/conversations-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Queue for scheduling conversation generation jobs.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `scenario_id` | integer | NO | | FK -> scenarios |
-| `persona_pair_id` | integer | NO | | FK -> persona_pairs |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `status_id` | integer | NO | 1 | FK -> dim_status |
-| `conversations_generated` | integer | YES | 0 | |
-| `error_log` | text | YES | | |
-| `created_at` | timestamptz | NO | now() | |
-| `processed_at` | timestamptz | YES | | |
-
-- **Primary Key:** `conversation_generation_queue_pkey (id)`
-- **Indexes:** `idx_conv_queue_lang (language_id)`, `idx_conv_queue_status (status_id)`
-- **Foreign Keys:** `scenario_id` -> `scenarios.id`, `persona_pair_id` -> `persona_pairs.id`, `language_id` -> `dim_languages.id`, `status_id` -> `dim_status.id`
-- **RLS:** Disabled
+All six tables were dropped on 2026-09-22. Old definitions: [[archive/database/schema-removed-tables]].
 
 ---
 
@@ -1276,7 +1045,9 @@ Pre-generated vocabulary learning assets (prompts/exercises) for word senses.
 | `sense_id` | integer | NO | | FK -> dim_word_senses |
 | `language_id` | integer | NO | | FK -> dim_languages |
 | `asset_type` | text | NO | | CHECK: prompt1_core/prompt2_exercises/prompt3_transforms |
-| `content` | jsonb | NO | | |
+| `content` | jsonb | YES | | NULL once the content has moved to Storage (`word_assets_content_storage.sql`) |
+| `content_path` | text | YES | | Object path in the private `word-asset-content` bucket; one bundle per word meaning |
+| `sentence_n` | smallint | YES | | Number of example sentences, kept in the row so counting needs no Storage read |
 | `model_used` | text | NO | | |
 | `prompt_version` | text | NO | 'v1' | |
 | `is_valid` | boolean | NO | true | |
@@ -1420,33 +1191,6 @@ Individual word quiz results within a test attempt.
 
 ---
 
-### `vocabulary_review_queue` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/db_backups/stage1-unused-tables-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Admin review queue for vocabulary items flagged during generation or validation.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | bigint | NO | GENERATED ALWAYS AS IDENTITY | PK |
-| `vocab_id` | integer | NO | | FK -> dim_vocabulary |
-| `sense_id` | integer | YES | | FK -> dim_word_senses |
-| `issue_type` | text | NO | | CHECK: validation_failed/duplicate_suspected/definition_unclear/offensive_content/llm_error |
-| `proposed_definition` | text | YES | | |
-| `failure_reason` | text | YES | | |
-| `context_sentence` | text | YES | | |
-| `status` | text | YES | 'pending' | CHECK: pending/reviewing/resolved/dismissed |
-| `reviewed_by` | uuid | YES | | FK -> users |
-| `resolution_notes` | text | YES | | |
-| `resolved_at` | timestamptz | YES | | |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `vocabulary_review_queue_pkey (id)`
-- **Indexes:** `idx_review_status (status WHERE status='pending')`
-- **Foreign Keys:** `vocab_id` -> `dim_vocabulary.id`, `sense_id` -> `dim_word_senses.id`, `reviewed_by` -> `users.id`
-- **RLS:** Enabled
-
----
-
 ## 6. Corpus, Collocation & Style System
 
 Tables for corpus-based collocation extraction, writing-style profiling, and study packs.
@@ -1514,68 +1258,6 @@ Extracted collocations with statistical association measures.
 
 ---
 
-### `collocation_packs` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/language-packs-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Themed packs of collocations for study.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | bigint | NO | nextval() | PK |
-| `pack_name` | text | NO | | |
-| `description` | text | YES | '' | |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `tags` | text[] | YES | '{}' | |
-| `source_type` | text | YES | 'corpus' | |
-| `pack_type` | text | YES | 'topic' | CHECK: author/genre/topic/style |
-| `total_items` | integer | YES | 0 | |
-| `difficulty_range` | text | YES | | |
-| `is_public` | boolean | YES | true | |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `collocation_packs_pkey (id)`
-- **Foreign Keys:** `language_id` -> `dim_languages.id`
-- **RLS:** Disabled
-- **Referenced by:** pack_collocations, user_pack_selections, pack_style_items
-
----
-
-### `pack_collocations` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/language-packs-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Junction table: collocation pack <-> collocation.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | bigint | NO | nextval() | PK |
-| `pack_id` | bigint | NO | | FK -> collocation_packs |
-| `collocation_id` | bigint | NO | | FK -> corpus_collocations |
-
-- **Primary Key:** `pack_collocations_pkey (id)`
-- **Unique:** `pack_collocations_pack_id_collocation_id_key (pack_id, collocation_id)`
-- **Indexes:** `idx_pack_collocations_collocation (collocation_id)`, `idx_pack_collocations_pack (pack_id)`
-- **Foreign Keys:** `pack_id` -> `collocation_packs.id`, `collocation_id` -> `corpus_collocations.id`
-- **RLS:** Disabled
-
----
-
-### `user_pack_selections` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/language-packs-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Tracks which collocation packs a user has selected. Rebuilt in Phase 2: user_id fixed from text to uuid, composite PK, proper FKs, RLS enabled.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `user_id` | uuid | NO | | FK -> users ON DELETE CASCADE |
-| `pack_id` | bigint | NO | | FK -> collocation_packs ON DELETE CASCADE |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `(user_id, pack_id)` (composite)
-- **Foreign Keys:** `user_id` -> `users.id` ON DELETE CASCADE, `pack_id` -> `collocation_packs.id` ON DELETE CASCADE
-- **RLS:** Enabled (Phase 2). Policies: users manage own selections, service_role full access.
-
----
-
 ### `corpus_style_profiles`
 
 Writing-style profile for a corpus source. One row per source, containing extracted linguistic features (n-grams, sentence patterns, syntactic preferences, discourse markers) as JSONB.
@@ -1605,273 +1287,15 @@ Writing-style profile for a corpus source. One row per source, containing extrac
 
 ---
 
-### `style_pack_items` — ARCHIVED & DROPPED 2026-09-22
+## 7. Mystery system (removed)
 
-> Exported to `archive/modules/language-packs-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Individual learnable items extracted from a style profile. Each row represents one characteristic feature (n-gram, sentence pattern, syntactic feature, discourse marker) that can be turned into exercises.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | bigint | NO | nextval() | PK |
-| `corpus_source_id` | bigint | NO | | FK -> corpus_sources ON DELETE CASCADE |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `item_type` | text | NO | | CHECK: frequent_ngram/characteristic_ngram/sentence_pattern/syntactic_feature/discourse_pattern/vocabulary_item |
-| `item_text` | text | NO | | The characteristic text (n-gram, POS template, feature label, marker) |
-| `item_data` | jsonb | YES | '{}' | Type-specific metadata (example sentences, frequency, keyness) |
-| `frequency` | integer | YES | 0 | Raw occurrence count in source |
-| `keyness_score` | float | YES | 0.0 | Statistical distinctiveness vs reference corpus |
-| `sort_order` | integer | YES | 0 | Display ordering within a pack |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `style_pack_items_pkey (id)`
-- **Indexes:** `idx_style_pack_items_source_type (corpus_source_id, item_type)`
-- **Foreign Keys:** `corpus_source_id` -> `corpus_sources.id` ON DELETE CASCADE, `language_id` -> `dim_languages.id`
-- **RLS:** Disabled
-- **Referenced by:** pack_style_items, exercises
+All six tables were dropped on 2026-09-22 and the code went on 2026-11-23. Old definitions: [[archive/database/schema-removed-tables]].
 
 ---
 
-### `pack_style_items` — ARCHIVED & DROPPED 2026-09-22
+## 8. Organisation system (removed)
 
-> Exported to `archive/modules/language-packs-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Junction table: collocation pack <-> style item. Links style items into packs (pack_type='style').
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | bigint | NO | nextval() | PK |
-| `pack_id` | bigint | NO | | FK -> collocation_packs ON DELETE CASCADE |
-| `style_item_id` | bigint | NO | | FK -> style_pack_items ON DELETE CASCADE |
-
-- **Primary Key:** `pack_style_items_pkey (id)`
-- **Unique:** `pack_style_items_pack_id_style_item_id_key (pack_id, style_item_id)`
-- **Foreign Keys:** `pack_id` -> `collocation_packs.id` ON DELETE CASCADE, `style_item_id` -> `style_pack_items.id` ON DELETE CASCADE
-- **RLS:** Disabled
-
----
-
-## 7. Mystery System (removed)
-
-Multi-scene narrative mysteries with comprehension questions and ELO matching.
-
-> **Removed.** Tables dropped 2026-09-22; the feature was removed from the codebase 2026-11-23 (TASK-1227). The `dim_test_types` rows `mystery` (id 8) and `listening_lab` (id 12), `questions.pool_source` and the `mystery_*` prompt rows are also gone live (checked 2026-11-23). The sections below are history only.
-
----
-
-### `mysteries` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/mysteries-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Master mystery records (multi-scene listening/reading puzzles).
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `slug` | text | NO | | UNIQUE |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `difficulty` | integer | NO | | CHECK: 1-9 |
-| `title` | text | NO | | |
-| `premise` | text | NO | | |
-| `suspects` | jsonb | NO | '[]' | |
-| `solution_suspect` | text | NO | | |
-| `solution_reasoning` | text | NO | | |
-| `archetype` | text | YES | | |
-| `target_vocab_ids` | integer[] | YES | '{}' | |
-| `vocab_sense_ids` | integer[] | YES | '{}' | |
-| `generation_model` | text | YES | 'gpt-4' | |
-| `gen_user` | uuid | NO | | FK -> users |
-| `is_active` | boolean | YES | true | |
-| `total_attempts` | integer | YES | 0 | |
-| `created_at` | timestamptz | YES | now() | |
-| `updated_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `mysteries_pkey (id)`
-- **Unique:** `mysteries_slug_key (slug)`
-- **Indexes:** `idx_mysteries_active (is_active WHERE is_active=true)`, `idx_mysteries_difficulty (difficulty)`, `idx_mysteries_language (language_id)`
-- **Foreign Keys:** `language_id` -> `dim_languages.id`, `gen_user` -> `users.id`
-- **RLS:** Enabled
-- **Referenced by:** mystery_scenes, mystery_attempts, mystery_progress, mystery_skill_ratings
-
----
-
-### `mystery_scenes` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/mysteries-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Individual scenes within a mystery (1-5 per mystery).
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `mystery_id` | uuid | NO | | FK -> mysteries |
-| `scene_number` | integer | NO | | CHECK: 1-5 |
-| `title` | text | NO | | |
-| `transcript` | text | NO | | |
-| `audio_url` | text | YES | | |
-| `clue_text` | text | NO | | |
-| `clue_type` | text | YES | 'evidence' | |
-| `is_finale` | boolean | YES | false | |
-| `target_words` | jsonb | YES | | |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `mystery_scenes_pkey (id)`
-- **Unique:** `mystery_scenes_mystery_id_scene_number_key (mystery_id, scene_number)`
-- **Indexes:** `idx_mystery_scenes_mystery (mystery_id)`
-- **Foreign Keys:** `mystery_id` -> `mysteries.id`
-- **RLS:** Enabled
-- **Referenced by:** mystery_questions
-
----
-
-### `mystery_questions` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/mysteries-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Questions attached to mystery scenes.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `scene_id` | uuid | NO | | FK -> mystery_scenes |
-| `question_text` | text | NO | | |
-| `choices` | jsonb | NO | | |
-| `answer` | jsonb | NO | | |
-| `answer_explanation` | text | YES | | |
-| `question_type_id` | integer | YES | | FK -> dim_question_types |
-| `sense_ids` | integer[] | YES | | |
-| `is_deduction` | boolean | YES | false | Whether this is a deduction question |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `mystery_questions_pkey (id)`
-- **Indexes:** `idx_mystery_questions_scene (scene_id)`
-- **Foreign Keys:** `scene_id` -> `mystery_scenes.id`, `question_type_id` -> `dim_question_types.id`
-- **RLS:** Enabled
-
----
-
-### `mystery_progress` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/mysteries-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-User progress through a mystery (save state).
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `user_id` | uuid | NO | | FK -> users |
-| `mystery_id` | uuid | NO | | FK -> mysteries |
-| `current_scene` | integer | NO | 1 | |
-| `scene_responses` | jsonb | YES | '{}' | |
-| `notebook_state` | jsonb | YES | '{"clues":[],"suspects":[]}' | |
-| `mode` | text | NO | 'reading' | CHECK: reading/listening |
-| `started_at` | timestamptz | YES | now() | |
-| `updated_at` | timestamptz | YES | now() | |
-| `completed_at` | timestamptz | YES | | |
-
-- **Primary Key:** `mystery_progress_pkey (id)`
-- **Unique:** `mystery_progress_user_id_mystery_id_key (user_id, mystery_id)`
-- **Indexes:** `idx_mystery_progress_user (user_id)`
-- **Foreign Keys:** `user_id` -> `users.id`, `mystery_id` -> `mysteries.id`
-- **RLS:** Enabled
-
----
-
-### `mystery_skill_ratings` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/mysteries-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Per-mystery ELO ratings (analogous to test_skill_ratings).
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `mystery_id` | uuid | NO | | UNIQUE. FK -> mysteries |
-| `elo_rating` | integer | YES | 1400 | CHECK: 400-3000 |
-| `volatility` | numeric | YES | 1.0 | |
-| `total_attempts` | integer | YES | 0 | |
-| `created_at` | timestamptz | YES | now() | |
-| `updated_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `mystery_skill_ratings_pkey (id)`
-- **Unique:** `mystery_skill_ratings_mystery_id_key (mystery_id)`
-- **Foreign Keys:** `mystery_id` -> `mysteries.id`
-- **RLS:** Enabled
-
----
-
-### `mystery_attempts` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/modules/mysteries-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Records each user mystery completion with ELO snapshots.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `user_id` | uuid | NO | | FK -> users |
-| `mystery_id` | uuid | NO | | FK -> mysteries |
-| `language_id` | integer | NO | | FK -> dim_languages |
-| `test_type_id` | integer | NO | | FK -> dim_test_types |
-| `score` | integer | NO | | CHECK >= 0 |
-| `total_questions` | integer | NO | | CHECK > 0 |
-| `percentage` | real | YES | GENERATED (score/total_questions * 100) | |
-| `user_elo_before` | integer | NO | | |
-| `user_elo_after` | integer | NO | | |
-| `mystery_elo_before` | integer | NO | | |
-| `mystery_elo_after` | integer | NO | | |
-| `attempt_number` | integer | YES | 1 | |
-| `is_first_attempt` | boolean | YES | true | |
-| `idempotency_key` | uuid | YES | | |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `mystery_attempts_pkey (id)`
-- **Indexes:** `idx_mystery_attempts_mystery (mystery_id)`, `idx_mystery_attempts_user (user_id)`
-- **Foreign Keys:** `user_id` -> `users.id`, `mystery_id` -> `mysteries.id`, `language_id` -> `dim_languages.id`, `test_type_id` -> `dim_test_types.id`
-- **RLS:** Enabled
-
----
-
-## 8. Organization System
-
-Multi-tenant organization support for schools/businesses.
-
----
-
-### `organizations` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/db_backups/stage1-unused-tables-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Organization records with subscription tiers and token pools.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `name` | text | NO | | |
-| `slug` | text | NO | | UNIQUE |
-| `subscription_tier_id` | smallint | NO | | FK -> dim_subscription_tiers |
-| `max_users` | integer | YES | | |
-| `token_pool` | integer | YES | 0 | CHECK >= 0 |
-| `is_active` | boolean | YES | true | |
-| `created_at` | timestamptz | YES | now() | |
-| `updated_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `organizations_pkey (id)`
-- **Unique:** `organizations_slug_key (slug)`
-- **Indexes:** `idx_organizations_active (is_active WHERE is_active=true)`, `idx_organizations_slug (slug)`
-- **Foreign Keys:** `subscription_tier_id` -> `dim_subscription_tiers.id`
-- **RLS:** Enabled
-- **Referenced by:** users, tests, organization_members
-
----
-
-### `organization_members` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/db_backups/stage1-unused-tables-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-Junction table: organization <-> user with role.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `organization_id` | uuid | NO | | FK -> organizations |
-| `user_id` | uuid | NO | | FK -> users |
-| `role` | text | NO | 'student' | CHECK: student/teacher/admin/owner |
-| `joined_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `organization_members_pkey (organization_id, user_id)`
-- **Indexes:** `idx_org_members_org (organization_id)`, `idx_org_members_user (user_id)`
-- **Foreign Keys:** `organization_id` -> `organizations.id`, `user_id` -> `users.id`
-- **RLS:** Enabled
+Both tables were dropped on 2026-09-22; the `organization_id` columns on `users` and `tests` remain, without foreign keys. Old definitions: [[archive/database/schema-removed-tables]].
 
 ---
 
@@ -2051,31 +1475,11 @@ attributable per sense and per call kind.
 
 ---
 
-### `flagged_content` — ARCHIVED & DROPPED 2026-09-22
-
-> Exported to `archive/db_backups/stage1-unused-tables-2026-09-21.zip`; dropped by `migrations/archive_unused_modules_2026_09_21.sql` (applied 2026-09-22). No code reads it. Section kept for history.
-AI-generated content flagged by safety checks.
-
-| Column | Type | Nullable | Default | Notes |
-|--------|------|----------|---------|-------|
-| `id` | uuid | NO | gen_random_uuid() | PK |
-| `user_id` | uuid | YES | | FK -> users |
-| `content_hash` | text | NO | | |
-| `content_type` | text | NO | | |
-| `flagged_categories` | jsonb | YES | | |
-| `created_at` | timestamptz | YES | now() | |
-
-- **Primary Key:** `flagged_content_pkey (id)`
-- **Foreign Keys:** `user_id` -> `users.id`
-- **RLS:** Enabled
-
----
-
 ## 11. Test Sentence References (TASK-901 — live)
 
 Sentence-level L2 segmentation of test transcripts and their L1 reference translations
 ([[features/test-sentence-references.tech]], [[decisions/ADR-037-sentence-level-l1-references]]).
-Migration: `migrations/test_sentence_references_schema.sql` (applied live; both tables hold data: Japanese and Chinese references exist for every active test per [[log]] 2026-11-17); the L1-script trigger fix is pending (section 14). SQL test:
+Migration: `migrations/test_sentence_references_schema.sql` (applied live; both tables hold data: Japanese and Chinese references exist for every active test per [[log]] 2026-11-17); the corrected L1-script check is live. SQL test:
 `tests/sql/test_sentence_references.sql`. Both tables are service-role only (RLS on, every
 client privilege revoked, no policies — [[decisions/ADR-034-no-client-db-writes]]).
 
@@ -2102,9 +1506,9 @@ One row per sentence of an active test's transcript, written by `scripts/build_t
 - **Foreign Keys:** `test_id` -> `tests.id` (CASCADE)
 - **Triggers:** BEFORE INSERT OR UPDATE OF test_id, char_start, char_end, l2_text -> `test_sentences_check_l2_text()` (check_violation on mismatch or span past the transcript end)
 - **RLS:** Enabled, no policies; `REVOKE ALL FROM PUBLIC, anon, authenticated`; `GRANT ALL TO service_role`
-- **Referenced by:** test_sentence_references, test_sentence_audio (not applied)
+- **Referenced by:** test_sentence_references, test_sentence_audio
 
-### `test_sentence_audio` — **written, not applied** (TASK-1329, ADR-080)
+### `test_sentence_audio` (live and empty; TASK-1334, ADR-080)
 
 One TTS clip per shadowing line (a sentence, or one part of a long sentence) and speed. Migration
 `migrations/shadowing_sentence_audio.sql` (rollback `_rollback.sql`); filled by `scripts/build_sentence_audio.py`
@@ -2508,11 +1912,6 @@ Columns: `key` text NN (PK), `value` numeric, `updated_at` timestamptz NN defaul
 #### `script_conversion_overrides`
 Simplified-to-Traditional Chinese override pairs for the script converter. Read by `services/vocabulary_ladder/script_converter.py`; written by `scripts/backfill_hant_mirrors.py`; migration `traditional_chinese_groundwork.sql`. Columns: `simplified` text NN (PK), `traditional` text NN, `note` text, `created_at` timestamptz NN default `now()`. Service-role only.
 
-#### `tests_tier_backup_20260926` and `tests_tier_backup_20260927_v1`
-One-off snapshots taken before the JEV tier re-assignment (`migrations/task819_jev_tier_assignment.sql`, `scripts/retier_tests_with_jev.py`) and the tier calibration (`migrations/task821_tier_calibration.sql`). Not read or written by the running application. Both are RLS on with no policy; `anon` and `authenticated` hold SELECT grants but see no rows. Candidates for removal (open question).
-
-- `tests_tier_backup_20260926`: `test_id` uuid NN (PK), `target_age_tier` smallint, `difficulty` integer, `seeded_elo` integer, `is_active` boolean, `backed_up_at` timestamptz NN default `now()`.
-- `tests_tier_backup_20260927_v1`: `test_id` uuid NN (PK), `target_age_tier` smallint, `difficulty` integer, `age_tier_calibration` text, `backed_up_at` timestamptz NN default `now()`.
 
 ### Learner state tables added after 2026-09
 
@@ -2619,7 +2018,13 @@ PK `(user_id, language_id, week_start_date)`. FKs: `language_id` -> `dim_languag
 #### `user_word_watchlist`
 Words a learner uploaded to be matched against newly generated tests (word-list import). Written by `services/word_list_import/upload_handler.py` (insert, inline mode) and `services/word_list_import/queue.py` (insert when a queued word is finished, ADR-082) and `match_sweep.py` (match columns); read by `build_daily_session`, `knowledge_report_summary`, `knowledge_report_words`, `sweep_cron.py`, `batch_limits.py`. Service-role access in practice: policy `rls_select` (SELECT, public role: service_role, owner, or admin) exists but `authenticated` holds no table grant. See `migrations/security_watchlist_reports_no_client_writes.sql`.
 
-Columns: `id` bigint NN identity (ALWAYS), `user_id` uuid NN, `sense_id` integer NN, `language_id` smallint NN, `upload_batch_id` uuid NN, `created_at` timestamptz NN default `now()`, `ladder_exercises_generated` boolean NN default `false`, `last_matched_test_id` uuid, `last_matched_at` timestamptz, `active` boolean NN default `true`, `last_matched_surfaced_at` timestamptz. FKs: `language_id` -> `dim_languages(id)`, `last_matched_test_id` -> `tests(id)`, `sense_id` -> `dim_word_senses(id)`, `user_id` -> `users(id)` ON DELETE CASCADE. Indexes: `idx_user_word_watchlist_active_sense_id (sense_id) WHERE active = true`, `idx_user_word_watchlist_language_id (language_id)`, `idx_user_word_watchlist_last_matched_test_id (last_matched_test_id) WHERE last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_pending_word_upload (user_id, language_id) WHERE active = true AND last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_sense_id (sense_id)`, `idx_user_word_watchlist_upload_batch_id (upload_batch_id)`, `idx_user_word_watchlist_user_id (user_id)`. The watermark table for the nightly sweep (`word_upload_sweep_state`) is **not live**: see the Pending section.
+Columns: `id` bigint NN identity (ALWAYS), `user_id` uuid NN, `sense_id` integer NN, `language_id` smallint NN, `upload_batch_id` uuid NN, `created_at` timestamptz NN default `now()`, `ladder_exercises_generated` boolean NN default `false`, `last_matched_test_id` uuid, `last_matched_at` timestamptz, `active` boolean NN default `true`, `last_matched_surfaced_at` timestamptz. FKs: `language_id` -> `dim_languages(id)`, `last_matched_test_id` -> `tests(id)`, `sense_id` -> `dim_word_senses(id)`, `user_id` -> `users(id)` ON DELETE CASCADE. Indexes: `idx_user_word_watchlist_active_sense_id (sense_id) WHERE active = true`, `idx_user_word_watchlist_language_id (language_id)`, `idx_user_word_watchlist_last_matched_test_id (last_matched_test_id) WHERE last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_pending_word_upload (user_id, language_id) WHERE active = true AND last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_sense_id (sense_id)`, `idx_user_word_watchlist_upload_batch_id (upload_batch_id)`, `idx_user_word_watchlist_user_id (user_id)`. 
+
+#### `word_upload_sweep_state`
+One row holding the watermark of the nightly watchlist sweep. Columns: `id` smallint NN (PK), `last_swept_created_at` timestamptz NN, `updated_at` timestamptz NN. Read and written by `services/word_list_import/sweep_cron.py`. Service role only.
+
+#### `knowledge_frame_bands_cache`
+One-row cache of the word-frequency band sizes used by the Knowledge Report and the vocabulary placement. Columns: `id` boolean NN (PK, always true), `value` jsonb NN, `built_at` timestamptz NN. Emptied by the trigger function `knowledge_frame_bands_cache_clear()` when the source data changes (`migrations/db_review_frame_bands_cache.sql`). Service role only.
 
 #### `user_knowledge_snapshots`
 Nightly per-learner, per-language snapshot of the inputs of the Knowledge Report estimate (calibration bands, tracked-word counts), kept 120 days. Written by `services/knowledge_snapshots.py` and read back by the same job; pruned by `knowledge_snapshots_prune`. Defined in `migrations/knowledge_report_foundation.sql`. Service-role only.
@@ -2631,18 +2036,17 @@ Section 11 documents the TASK-901 additions; for completeness the live table is:
 
 ---
 
-## 14. Pending schema changes (migration written, NOT applied live)
+## 14. Database ahead of, or behind, the code (checked live 2026-12-22)
 
-Verified against the live database on 2026-11-23. The apply sheet with order, pre-checks, post-checks and rollbacks is `migrations/PENDING-2026-11-23.md`; nothing in this section is live. The function side of each item is in [[database/rpcs.tech]] ("Pending function changes").
+Every change listed in `migrations/PENDING-2026-11-23.md`, `PENDING-2026-11-27.md` and `PENDING-2026-11-28.md` is **live**: the unique keys on both rating tables with their `ON CONFLICT` writers, `word_upload_sweep_state` with its lock functions, the corrected L1-script check, the definition-mode filter in `prestudy_plan_inputs`, the word-quiz retake fallback, `review_today()`, the two dropped functions, grammar-drill tracking and `word_upload_queue`. The headers of those three files still say "not applied"; they are out of date.
 
-| Schema effect | File | State today (live) |
-|---|---|---|
-| Unique index on `user_skill_ratings (user_id, language_id, test_type_id)` and on `test_skill_ratings (test_id, test_type_id)` (`CREATE UNIQUE INDEX CONCURRENTLY`, one statement per run) | `skill_ratings_natural_key_unique.sql` | Absent: live has only the `id` primary keys and the non-unique `idx_user_skill_ratings_language_test_type`, `idx_user_skill_ratings_user_id`, `idx_test_skill_ratings_test_id`, `idx_test_skill_ratings_test_type_id`. Until the ON CONFLICT writers follow, a racing first submission can insert a duplicate rating row. |
-| New table `word_upload_sweep_state` (RLS on, no policy, service role only) plus two sweep advisory-lock functions | `word_upload_sweep_advisory_lock_hardened.sql` (replaces the unsafe `word_upload_sweep_advisory_lock.sql`, kept with a STALE/UNSAFE header) | Table and functions absent (`to_regclass` is NULL). The nightly `services/word_list_import/sweep_cron.py` run therefore errors. |
-| One-off data fix: delete `dt_card` ids 11 and 12 (a zh entry built from a ja error) and re-queue profile entry 10 | `data_fix_dt_cards_cross_language_20261123.sql` | Both cards still exist. |
-| Function-only changes (no table impact): drop of the 4-argument `update_vocabulary_from_word_test`; escaped-range L1 script check (the live trigger function wrongly starts the Han range at U+8C48 instead of U+F900); `prestudy_plan_inputs` definition-mode filter; ON CONFLICT writers in five submission RPCs and `apply_calibration_to_skill_ratings`; drop of `get_quiz_distractors_batch`; `get_word_quiz_candidates` retake fallback | see the list in [[database/rpcs.tech]] | Each file's pre-check hash equals the live body: all unapplied. |
+What does not match, in either direction:
 
-Also written, effect already live (no action): `security_tests_service_role_only.sql`, `security_watchlist_reports_no_client_writes.sql`, `record_exercise_attempt.sql` (comment text only), and the 13 `baseline_*.sql` files (repo copies of live functions that had no definition; each is a no-op).
+| Item | State |
+|---|---|
+| `exercise_explanations` table ([[decisions/ADR-064-exercise-explanations-in-learner-language]]) | Migration written, **not live**. The feature works from memory only, so explanations are not kept between restarts. |
+| `user_study_plans.stated_level` (text), `calibration_sessions.start_band` (smallint) | **Live, but absent from `main`.** They belong to the unmerged branch `claude/youthful-euler-k3gznj` (welcome flow). No code on `main` reads them. |
+| `test_sentence_audio` | Live and empty: the clip builder (TASK-1335) is not written, so Shadowing speaks with the device voice. |
 
 ---
 
@@ -2680,7 +2084,7 @@ Exercise accuracy percentages grouped by exercise type, complexity tier, and lan
 
 ### Analytics and calibration views added after 2026-09
 
-All eight live views (the three above plus these five) are `security_invoker = true` (migration `security_views_invoker.sql`); only `service_role` holds SELECT on them (`anon` and `authenticated` have no grant). None is read by application code except where stated.
+All live views are `security_invoker = true` (migration `security_views_invoker.sql`); only `service_role` holds SELECT on them (`anon` and `authenticated` have no grant). None is read by application code except where stated.
 
 - `v_ladder_judge_reject_rates`: per language, ladder level, prompt version and judge key, the number of exercises, rejected and kept items and the reject rate, from `exercises.tags` and `word_assets`. Columns: `language_id`, `ladder_level`, `prompt_version`, `judge_key`, `exercises_n`, `rejected_n`, `kept_n`, `items_n`, `reject_rate`. Created by `phase16_ladder_judge_reject_rates.sql`. No application reader.
 - `v_sense_family_coverage`: per sense, the exercise families still missing for its language. Columns: `sense_id`, `language_id`, `missing_families text[]`, `missing_count`, `required_count`. Built on `dim_exercise_capabilities` and `word_assets`; read by `services/vocabulary_ladder/config.py` and `queue_drain.py`.
@@ -2709,7 +2113,7 @@ Live column lists of the three older views: `corpus_statistics` (`language_id`, 
 | `test_attempts` | AFTER INSERT | -- | `update_skill_attempts_count()` | O(1) increment test_skill_ratings.total_attempts (Phase 3: was COUNT(*)) |
 | `exercise_attempts` | AFTER INSERT | `trigger_sync_exercise_history` | `sync_exercise_history()` | Copy to user_exercise_history for anti-repetition (Phase 4) |
 | `test_sentences` | BEFORE INSERT/UPDATE | `test_sentences_check_l2_text` | `test_sentences_check_l2_text()` | l2_text must equal the transcript span (TASK-901, live) |
-| `test_sentence_references` | BEFORE INSERT/UPDATE | `test_sentence_references_check_l1_script` | `test_sentence_references_check_l1_script()` | Reject L2 script (Han / kana) in l1_text (TASK-901, live; the live Han range wrongly starts at U+8C48, fix pending: section 14) |
+| `test_sentence_references` | BEFORE INSERT/UPDATE | `test_sentence_references_check_l1_script` | `test_sentence_references_check_l1_script()` | Reject L2 script (Han / kana) in l1_text (TASK-901, live) |
 | `user_study_plans` | BEFORE UPDATE | `trg_user_study_plans_updated_at` | `touch_user_study_plans_updated_at()` | Auto-set updated_at |
 | `selection_tuning` | BEFORE UPDATE | `selection_tuning_touch` | `selection_tuning_touch()` | Auto-set updated_at |
 | `dim_vocabulary` | AFTER UPDATE | `trg_dim_vocabulary_language_propagate` | `propagate_vocab_language_to_senses()` | Copies a changed language to the vocabulary's senses |
@@ -2722,11 +2126,11 @@ Live column lists of the three older views: `corpus_statistics` (`language_id`, 
 | `generation_queue` | BEFORE INSERT | `generation_queue_sense_quarantine` | `trg_generation_queue_sense_quarantine()` | Blocks queueing quarantined senses |
 | `calibration_anchor_blocklist` | AFTER INSERT | `blocklist_retire_exercises` | `trg_blocklist_retire_exercises()` | Retires exercises of a newly quarantined sense |
 
-**Note (live count 2026-11-23: 23 triggers on 17 tables; the rows above complete the list).** Duplicate trigger `update_skill_attempts_count_trigger` on test_attempts was removed in Phase 1.
+**Note (live count 2026-12-22: 26 triggers).** The additions since the list above clear `knowledge_frame_bands_cache` when its source data changes. Duplicate trigger `update_skill_attempts_count_trigger` on test_attempts was removed in Phase 1.
 
 ---
 
-## Key Database Functions (2026-05 selection of 52; the authoritative reference for all 214 live functions is [[database/rpcs.tech]])
+## Key Database Functions (2026-05 selection of 52; the authoritative reference for all live functions is [[database/rpcs.tech]])
 
 ### ELO & Scoring
 - `calculate_elo_rating(current, opposing, actual_score, k_factor, volatility_multiplier)` -> integer
@@ -2834,11 +2238,11 @@ words up on its next manual refresh). See [[decisions/ADR-047-basic-word-knowled
 
 ### Grammar drill tracking (LIVE since 2026-11-28)
 
-**Applied to the live project on 2026-11-28** (owner: "push to db", then chose "Apply tracking migration"), as migration `grammar_drill_tracking` through the Supabase tooling. Before: none of the three objects existed, database 431 MB. After (read back): both tables RLS on with one policy each, no privilege for `anon` or `authenticated`, `service_role` may write; function `SECURITY DEFINER`, `search_path=public, pg_temp`, owner `postgres`, ACL `{postgres=X/postgres,service_role=X/postgres}`; `grammar_drill_daily.stage` CHECK 1 to 7; both tables empty (16 kB each); database 431 MB. What follows was written while it was pending.
+**Applied to the live project on 2026-11-28** (owner: "push to db", then chose "Apply tracking migration"), as migration `grammar_drill_tracking` through the Supabase tooling. Before: none of the three objects existed, database 431 MB. After (read back): both tables RLS on with one policy each, no privilege for `anon` or `authenticated`, `service_role` may write; function `SECURITY DEFINER`, `search_path=public, pg_temp`, owner `postgres`, ACL `{postgres=X/postgres,service_role=X/postgres}`; `grammar_drill_daily.stage` CHECK 1 to 7; both tables empty (16 kB each); database 431 MB.
 
 **Shared by every language since 2026-11-28** ([[decisions/ADR-070-one-tracking-structure-for-every-language]]): the Chinese grammar drills (language 1, topics of `static/data/grammar/zh`, stages 1 to 4) and the Japanese drills (language 3: every particle and grammar skill id, stages 1 to 7; `conj-<form>` and `read-<category>`, stages 1 to 4). `stage` is CHECKed 1 to 7; the per-topic limit and the shape of `state` are enforced in `services/grammar_drill_tracking.py` (`Profile`). `state` always holds `u` (highest stage reached) and `l` (epoch seconds of the last answer); Chinese adds `r`, `q`, `e`; Japanese adds `s` (the browser's ladder state: `l, la, e, n, c, rt, due, iv, last, miss`). The table `user_drill_progress` that the particle drill had pending is withdrawn (never applied).
 
-`migrations/grammar_drill_tracking.sql` (TASK-1259, [[decisions/ADR-066-grammar-drill-daily-tracking]]; rollback `migrations/grammar_drill_tracking_rollback.sql`; apply entry `migrations/PENDING-2026-11-27.md`). Two new tables and one new function; nothing existing changes. Not counted in the live totals on this page until applied (then 102 tables). Owner decision 2026-11-27: the database stop line is **480 MB** (was 475 MB). Feature specification: [[features/grammar-drills.tech]].
+`migrations/grammar_drill_tracking.sql` (TASK-1259, [[decisions/ADR-066-grammar-drill-daily-tracking]]; rollback `migrations/grammar_drill_tracking_rollback.sql`; apply entry `migrations/PENDING-2026-11-27.md`). Two new tables and one new function; nothing existing changes. Owner decision 2026-11-27: the database stop line is **480 MB** (was 475 MB). Feature specification: [[features/grammar-drills.tech]].
 
 **`grammar_drill_daily`**: one row per learner, language, topic and practice day. Counts are over first answers. Written only by `record_grammar_drill_round`. Columns are ordered widest first.
 
@@ -2878,9 +2282,9 @@ Primary key `grammar_drill_state_pkey (user_id, language_id, topic)`; no other i
 
 **Size (measured on a scratch PostgreSQL 16, 472,680 daily rows):** about 246 bytes per daily row including the primary key index (167 heap + 79 index); 665 bytes per state row for two stages of results, about 1,250 at the most; both tables empty 32 kB. Queries for the owner, including table sizes against the 480 MB line: [[tasklist/grammar-drill-tracking-runbook]].
 
-### Word-upload queue (PENDING, written 2026-11-28; not live)
+### Word-upload queue (live)
 
-`migrations/word_upload_queue.sql` (TASK-1347, [[decisions/ADR-082-word-upload-queue]]; rollback `migrations/word_upload_queue_rollback.sql`; apply entry `migrations/PENDING-2026-11-28.md`). One new table, nothing existing changes. Full column list and lifecycle: [[features/word-upload-queue.tech]].
+`migrations/word_upload_queue.sql` (TASK-1347, [[decisions/ADR-082-word-upload-queue]]; rollback `migrations/word_upload_queue_rollback.sql`; applied live, checked 2026-12-22). Full column list and lifecycle: [[features/word-upload-queue.tech]].
 
 **`word_upload_queue`**: one row per (learner, language, raw uploaded word). Written by `services/word_list_import/queue.py` (`enqueue_words` from `POST /api/word-list/submit`; `resolve_rows`, `advance` from the post-submit job, the hourly `word_upload_queue_advance_hourly` job and `scripts/word_upload_queue.py`); read by `GET /api/word-list/watchlist` and the daily batch cap.
 
@@ -2892,7 +2296,7 @@ Columns: `id` bigint NN identity (ALWAYS) PK, `user_id` uuid NN FK `users(id)` O
 
 ---
 
-## RLS Summary (live, 2026-11-23)
+## RLS Summary (live, checked 2026-12-22)
 
 All 100 tables have RLS enabled (the 2026-05-12 split of 36 enabled and 28 disabled is obsolete). The eight views run with `security_invoker = true`.
 
@@ -2911,7 +2315,7 @@ Tables with a policy but no client table grant (`calibration_responses`, `user_w
 - [[algorithms/elo-ranking]] -- ELO calculation details
 - [[algorithms/vocabulary-ladder]] -- 9-level vocabulary ladder
 - [[features/vocabulary-knowledge]] -- BKT model details
-- [[features/vocab-dojo.tech]] -- Exercise serving algorithm
+- [[archive/features/vocab-dojo.tech]] -- Exercise serving algorithm
 - [[api/rpcs.tech]] -- Full RPC specifications
-- [[database/rpcs.tech]] -- Function reference for all 214 live functions (signatures, security, execute rights, tables touched, canonical files, pending changes)
+- [[database/rpcs.tech]] -- Function reference for all live functions (signatures, security, execute rights, tables touched, canonical files, pending changes)
 - [[features/calibration.tech]], [[features/dual-translation.tech]], [[features/dt-guided-self-repair.tech]], [[features/test-prestudy]], [[features/test-sentence-references.tech]] -- feature specs behind the tables of section 13

@@ -196,7 +196,7 @@ age tiers 1–2.
 **Files:** `migrations/dt_rubric_v1_seed.sql`, `tests/test_dual_translation_rubric_seed.py`.
 **Verification:** load active rubric; weights and bands match spec.
 **Notes:** `config` conforms to the TASK-606 "Implementation contracts" shape
-([[algorithms/translation-grading-cascade.tech]]) — **not** reinvented: `weights.default[dim]` +
+([[archive/algorithms/translation-grading-cascade.tech]]) — **not** reinvented: `weights.default[dim]` +
 partial `weights.by_language[l2][dim]` overrides, and
 `band_descriptors[str(age_tier)][dim][l2] = {"1".."4": text}`. 5 dims; default weights put
 `accuracy`+`understandability` highest (0.30 each), `fidelity`/`range` mid (0.15), `naturalness`
@@ -290,7 +290,7 @@ first draft, not native-reviewed, flagged for QA alongside TASK-616) and
 → Tier 1 accuracy/range → Tier 2 understandability/fidelity/naturalness, always run once Tier 0
 hasn't resolved, since those three dims are Tier-2-exclusive → eager explanation render → fail-open
 merge). Two JSON config shapes that the wiki only described in prose had to be made concrete to
-implement this — documented in [[algorithms/translation-grading-cascade.tech]] "Implementation
+implement this — documented in [[archive/algorithms/translation-grading-cascade.tech]] "Implementation
 contracts": `dt_rubric_version.config` (weights + band descriptors) and `dt_taxonomy_version.taxonomy`
 (per-pair subtype tables with an L2-baseline fallback, **new** `subtype_glosses` for what the model
 sees in the L2-only prompt, and the existing per-L1 `templates` for the learner-facing explanation).
@@ -719,5 +719,5 @@ cost one live grade) and native ZH/JA/ES UI-string review (folds into TASK-616) 
 
 ## Related Pages
 - [[features/dual-translation]] / [[features/dual-translation.tech]] / [[features/dual-translation-remediation.tech]]
-- [[algorithms/translation-grading-cascade.tech]]
+- [[archive/algorithms/translation-grading-cascade.tech]]
 - [[business-rules/translation-error-taxonomy]]

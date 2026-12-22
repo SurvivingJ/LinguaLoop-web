@@ -37,5 +37,5 @@ From the system perspective: when conversations are generated or text sources ar
 ## Related Pages
 
 - [[features/corpus-analysis.tech]] — Technical specification
-- [[features/language-packs]] — Packs built from corpus analysis
-- [[features/exercises]] — Exercises generated from collocations
+- [[archive/features/language-packs]] — Packs built from corpus analysis
+- [[archive/features/exercises]] — Exercises generated from collocations

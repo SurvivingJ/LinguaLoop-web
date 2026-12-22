@@ -71,7 +71,7 @@ GET /api/vocab-dojo/word/<sense_id>/exercises?language_id=...
 
 ## RPC: `get_ladder_session`
 
-[migrations/phase8_momentum_bands.sql:1005-1184](../../migrations/phase8_momentum_bands.sql#L1005-L1184)
+[migrations/phase8_momentum_bands.sql:1005-1184](../../../migrations/phase8_momentum_bands.sql#L1005-L1184)
 
 ```sql
 CREATE OR REPLACE FUNCTION public.get_ladder_session(
@@ -177,7 +177,7 @@ ladder_graduate(p_user_id, p_sense_id, p_stress_test_score, p_language_id)
 
 ## Python: `LadderService.assemble_gate` and `assemble_stress_test`
 
-[services/vocabulary_ladder/ladder_service.py:94-178](../../services/vocabulary_ladder/ladder_service.py#L94-L178)
+[services/vocabulary_ladder/ladder_service.py:94-178](../../../services/vocabulary_ladder/ladder_service.py#L94-L178)
 
 ```python
 def assemble_gate(user_id, sense_id, language_id, gate_name) -> list[dict]:
@@ -225,7 +225,7 @@ P3_A uses sentences[1, 4, 4] for L4/L7/L8
 P3_B uses sentences[7, 0, 8] for L4/L7/L8
 ```
 
-(Full assignments in [services/vocabulary_ladder/config.py SENTENCE_ASSIGNMENTS_A/B](../../services/vocabulary_ladder/config.py).)
+(Full assignments in [services/vocabulary_ladder/config.py SENTENCE_ASSIGNMENTS_A/B](../../../services/vocabulary_ladder/config.py).)
 
 ## Endpoint Surface
 
@@ -245,7 +245,7 @@ All routes require Supabase JWT (`@supabase_jwt_required`).
 
 ## Lazy Ladder-Row Init
 
-[routes/vocab_dojo.py:376-418](../../routes/vocab_dojo.py#L376-L418)
+[routes/vocab_dojo.py:376-418](../../../routes/vocab_dojo.py#L376-L418)
 
 ```
 _ensure_ladder_rows(db, user, language):
@@ -268,16 +268,16 @@ _ensure_ladder_rows(db, user, language):
 ## Future Direction
 
 - **Daily-session merge into SQL** — ✅ Shipped (Phase 9, 2026-05-12). `get_exercise_session` RPC mirrors this design and delegates ladder picks to `get_ladder_session` internally. See [[algorithms/ladder-implementation-analysis]] and [[database/rpcs.tech]].
-- **L1 audio rendering** — ✅ Shipped (2026-05-12). [services/vocabulary_ladder/exercise_renderer.py](../../services/vocabulary_ladder/exercise_renderer.py)::`_render_phonetic` calls Azure TTS (via [services/test_generation/agents/audio_synthesizer.py](../../services/test_generation/agents/audio_synthesizer.py)) using the language-specific voices in `dim_languages.tts_voice_ids`, stores the public R2 URL under `exercises.content.audio_url`, slugged deterministically as `l1_{sense_id}_{language_id}`. Frontend `renderPhonetic` (`static/js/exercise-renderers.js`) auto-plays and hides the IPA/pronunciation text when an `audio_url` is present (otherwise the answer is given away). Voice config helper: [services/exercise_generation/audio_voice.py](../../services/exercise_generation/audio_voice.py). Chinese voices seeded by [migrations/seed_chinese_tts_voices.sql](../../migrations/seed_chinese_tts_voices.sql). Listening flashcard audio is now also language-aware via the same helper.
+- **L1 audio rendering** — ✅ Shipped (2026-05-12). [services/vocabulary_ladder/exercise_renderer.py](../../../services/vocabulary_ladder/exercise_renderer.py)::`_render_phonetic` calls Azure TTS (via [services/test_generation/agents/audio_synthesizer.py](../../../services/test_generation/agents/audio_synthesizer.py)) using the language-specific voices in `dim_languages.tts_voice_ids`, stores the public R2 URL under `exercises.content.audio_url`, slugged deterministically as `l1_{sense_id}_{language_id}`. Frontend `renderPhonetic` (`static/js/exercise-renderers.js`) auto-plays and hides the IPA/pronunciation text when an `audio_url` is present (otherwise the answer is given away). Voice config helper: [services/exercise_generation/audio_voice.py](../../../services/exercise_generation/audio_voice.py). Chinese voices seeded by [migrations/seed_chinese_tts_voices.sql](../../../migrations/seed_chinese_tts_voices.sql). Listening flashcard audio is now also language-aware via the same helper.
 - **Level 10 capstone** — `contextual_use` family is weighted but has no live exercise. Stress test composition reserves 2/8 slots for it. Until shipped, the stress-test assembler falls back to the highest available level for those slots.
 
 ## Related Pages
 
-- [[features/vocab-dojo]] — Prose description
+- [[archive/features/vocab-dojo]] — Prose description
 - [[algorithms/vocabulary-ladder]] — Ring/family/gate model
 - [[algorithms/vocabulary-ladder.tech]] — Full ladder spec
 - [[algorithms/ladder-implementation-analysis]] — Audit + improvement priorities
-- [[features/exercises.tech]] — Exercise table schema
+- [[archive/features/exercises.tech]] — Exercise table schema
 - [[features/flashcards.tech]] — FSRS handoff
 - [[database/schema.tech]] — `user_word_ladder`, `user_exercise_history` DDL
 - [[database/rpcs.tech]] — RPC definitions

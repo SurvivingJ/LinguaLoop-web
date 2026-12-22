@@ -92,7 +92,7 @@ Shipped together with Priority 1. The `get_exercise_session` RPC mirrors `get_la
 
 ### Priority 5: IRT difficulty calibration ✅ Resolved (Phase 11)
 
-Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrations/add_irt_calibration_metadata.sql) (3 new columns + `irt_apply_calibration` / `irt_compute_user_theta` RPCs) + [migrations/phase11_irt_selection.sql](../../migrations/phase11_irt_selection.sql) (Gaussian IRT weight inside `get_exercise_session`). The fitter is [services/irt/calibrator.py](../../services/irt/calibrator.py) — 2PL MLE via `scipy.optimize.minimize`, with a tier-seed prior pull (k=10 pseudocounts) so newly-eligible items don't swing on one cohort. Runs nightly at 04:00 UTC via APScheduler ([app.py](../../app.py)), guarded by a Postgres advisory lock. Triggerable on demand from the admin dashboard's IRT Calibration tab.
+Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrations/add_irt_calibration_metadata.sql) (3 new columns + `irt_apply_calibration` / `irt_compute_user_theta` RPCs) + [migrations/phase11_irt_selection.sql](../../migrations/archive/phase11_irt_selection.sql) (Gaussian IRT weight inside `get_exercise_session`). The fitter is [services/irt/calibrator.py](../../services/irt/calibrator.py) — 2PL MLE via `scipy.optimize.minimize`, with a tier-seed prior pull (k=10 pseudocounts) so newly-eligible items don't swing on one cohort. Runs nightly at 04:00 UTC via APScheduler ([app.py](../../app.py)), guarded by a Postgres advisory lock. Triggerable on demand from the admin dashboard's IRT Calibration tab.
 
 ## Quantitative Impact Assessment
 
@@ -108,8 +108,8 @@ Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrat
 - [[algorithms/ladder-implementation-analysis.tech]] — Technical analysis with code references
 - [[algorithms/vocabulary-ladder]] — Current ladder design (Momentum Bands)
 - [[algorithms/vocabulary-ladder.tech]] — Current ladder technical specification
-- [[features/exercises]] — Exercise type inventory
-- [[features/vocab-dojo]] — Adaptive exercise serving
+- [[archive/features/exercises]] — Exercise type inventory
+- [[archive/features/vocab-dojo]] — Adaptive exercise serving
 - [[features/vocabulary-knowledge]] — BKT integration (overall p_known)
 - [[algorithms/bkt-implementation-analysis]] — BKT analysis (interacts with ladder)
 - [[decisions/ADR-005-momentum-bands]] — Decision behind the refactor

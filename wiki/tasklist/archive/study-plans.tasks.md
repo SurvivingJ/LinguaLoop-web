@@ -451,7 +451,7 @@ misleads. Recorded so a future audit doesn't read the 0-row `pg_proc` probe as a
 **Complexity:** M
 **Depends On:** TASK-219 (T+30 days stable)
 
-**Description:** Remove `get_exercise_session` and `get_ladder_session` deprecation wrappers. Replace `/api/exercises/session` and `/api/vocab-dojo/session` handlers with 302 redirects to `/api/practice/session` with appropriate query params. Mark `wiki/features/exercises.md` and `wiki/features/vocab-dojo.md` `status: deprecated` (already done in this round); consider deleting after one more release.
+**Description:** Remove `get_exercise_session` and `get_ladder_session` deprecation wrappers. Replace `/api/exercises/session` and `/api/vocab-dojo/session` handlers with 302 redirects to `/api/practice/session` with appropriate query params. Mark `wiki/archive/features/exercises.md` and `wiki/archive/features/vocab-dojo.md` `status: deprecated` (already done in this round); consider deleting after one more release.
 
 **Acceptance Criteria:**
 - [x] Wrapper RPCs dropped from DB. — `migrations/phase17_drop_deprecation_wrappers.sql`

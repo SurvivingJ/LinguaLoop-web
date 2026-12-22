@@ -9,7 +9,7 @@ open_questions: []
 
 # Exercises
 
-> **RETIRED 2026-07-14 (TASK-220) — see [[features/practice-engine]].** The standalone `/exercises` page (route, template, and nav link) has been removed, the `get_exercise_session` wrapper RPC dropped, and `/api/exercises/session` redirected to `/api/practice/session?mode=auto` until the exercises route module was deleted on 2026-11-14; there is now no `/api/exercises/*` route at all (checked in code 2026-11-23). The canonical surface is the unified `/session` Practice player. Original merger context (2026-05-21): Exercises (Daily Mixed Session) was folded into the merged Practice Engine alongside [[features/vocab-dojo|Vocab Dojo]] per [[decisions/ADR-007-merge-exercises-vocab-dojo]].
+> **RETIRED 2026-07-14 (TASK-220) — see [[features/practice-engine]].** The standalone `/exercises` page (route, template, and nav link) has been removed, the `get_exercise_session` wrapper RPC dropped, and `/api/exercises/session` redirected to `/api/practice/session?mode=auto` until the exercises route module was deleted on 2026-11-14; there is now no `/api/exercises/*` route at all (checked in code 2026-11-23). The canonical surface is the unified `/session` Practice player. Original merger context (2026-05-21): Exercises (Daily Mixed Session) was folded into the merged Practice Engine alongside [[archive/features/vocab-dojo|Vocab Dojo]] per [[decisions/ADR-007-merge-exercises-vocab-dojo]].
 >
 > Content below describes the legacy split-surface design and is preserved for historical context only.
 
@@ -89,10 +89,10 @@ All generated assets include TL reasoning for every option (correct and incorrec
 
 ## Related Pages
 
-- [[features/exercises.tech]] — Technical specification
+- [[archive/features/exercises.tech]] — Technical specification
 - [[algorithms/vocabulary-ladder]] — 10-level progression system
-- [[features/language-packs]] — Exercises within packs
-- [[features/vocab-dojo]] — Adaptive exercise serving
+- [[archive/features/language-packs]] — Exercises within packs
+- [[archive/features/vocab-dojo]] — Adaptive exercise serving
 - [[features/vocabulary-knowledge]] — BKT updates from exercise results
 - [[decisions/ADR-003-age-tiers]] — Age Tier difficulty system
 - [[database/schema.tech]] — `exercises`, `exercise_attempts` tables

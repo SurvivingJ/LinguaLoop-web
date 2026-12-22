@@ -16,7 +16,7 @@ dependencies:
   - "i18n: static/i18n/{en,es,zh,ja}.json (session.*, test_list.*)"
 breaking_change_risk: medium
 open_questions:
-  - "Link [[i18n-applytodom-clobbers-defaults]] in 'Accessibility' resolves to no wiki page (no file at commit 0d345e98); the failure mode is described inline there."
+  - "Link `i18n-applytodom-clobbers-defaults` (a working note outside this wiki) in 'Accessibility' resolves to no wiki page (no file at commit 0d345e98); the failure mode is described inline there."
 ---
 
 # Daily Session Runner (`/session`) — Technical Specification
@@ -232,7 +232,7 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
 - **i18n contract:** `itemTypeLabel()` resolves `T('test_list.' + test_type)`, so every
   servable `test_type` needs a `test_list.<type>` key in all four locales.
   `test_list.pitch_accent` was missing in all four and was added 2026-08-07 — see
-  [[i18n-applytodom-clobbers-defaults]] failure mode.
+  `i18n-applytodom-clobbers-defaults` (a working note outside this wiki) failure mode.
 
 ## Key Architectural Decisions
 

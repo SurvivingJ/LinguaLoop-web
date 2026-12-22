@@ -422,7 +422,7 @@ PRIMARY KEY (user_id, language_id)
 
 ## Asset Pipeline (unchanged shape, Phase 8 tweaks)
 
-Pipeline shape per [[features/exercises.tech]]. Phase 8 changes:
+Pipeline shape per [[archive/features/exercises.tech]]. Phase 8 changes:
 - **Prompt 1 v2** (`vocab_prompt1_core`, language_id=2): generates **10 sentences** (was 6) so A/B variants can pick from disjoint pools. Other prompt templates unchanged.
 - **A/B variants:** `word_assets.asset_type` accepts `prompt2_exercises_A`, `prompt2_exercises_B`, `prompt3_transforms_A`, `prompt3_transforms_B`. Variant A consumes sentence indices 0–5; Variant B consumes 6–9 with selective reuse. Variant is stored on each generated `exercises.tags->>'variant'`.
 
@@ -436,8 +436,8 @@ B: L3=6  L4=7  L5=8  L6=9  L7=0 (correct 6,7,9)  L8=8  L9=3
 
 - [[algorithms/ladder-implementation-analysis]] — Prose analysis
 - [[algorithms/vocabulary-ladder.tech]] — Current ladder spec (Momentum Bands)
-- [[features/exercises.tech]] — Exercise table schema
-- [[features/vocab-dojo.tech]] — Session builder + endpoints
+- [[archive/features/exercises.tech]] — Exercise table schema
+- [[archive/features/vocab-dojo.tech]] — Session builder + endpoints
 - [[features/flashcards.tech]] — FSRS source for `fsrs_schedule_review`
 - [[algorithms/bkt-implementation-analysis.tech]] — BKT analysis (overall p_known)
 - [[database/schema.tech]] — Full table DDL

@@ -153,7 +153,7 @@ Two different phase threshold maps exist in the codebase:
 _PHASE_THRESHOLDS = [(0.30, 'A'), (0.55, 'B'), (0.80, 'C')]  # else D
 ```
 
-**get_exercise_session RPC** (`wiki/features/vocab-dojo.tech.md`):
+**get_exercise_session RPC** (`wiki/archive/features/vocab-dojo.tech.md`):
 ```sql
 WHEN p_known < 0.40 THEN 'A'
 WHEN p_known < 0.65 THEN 'B'
@@ -285,5 +285,5 @@ Ladder exercises update BKT through `update_from_word_test()` and trigger lapse 
 
 - [[algorithms/bkt-implementation-analysis]] — Prose analysis
 - [[features/vocabulary-knowledge.tech]] — Original specification
-- [[features/vocab-dojo.tech]] — Session builder that consumes BKT
+- [[archive/features/vocab-dojo.tech]] — Session builder that consumes BKT
 - [[database/rpcs.tech]] — Full RPC SQL definitions

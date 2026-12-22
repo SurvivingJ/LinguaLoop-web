@@ -20,7 +20,7 @@ root cause and latent bugs in the ladder generation pipeline, and (Part B)
 the prompting infrastructure and prompt structure, with improvement options.
 
 Related: [[algorithms/vocabulary-ladder.tech]], [[features/exercise-generation-prompts]],
-[[features/exercises.tech]], [[reviews/code-review-2026-05-24]].
+[[archive/features/exercises.tech]], [[reviews/code-review-2026-05-24]].
 
 ---
 
@@ -30,7 +30,7 @@ Related: [[algorithms/vocabulary-ladder.tech]], [[features/exercise-generation-p
 
 A **language-blind validator contradicting its own prompt**. Chain:
 
-1. [admin_local.py:1339](../../routes/admin_local.py#L1339) deletes all existing
+1. `admin_local.py:1339` (file since removed) deletes all existing
    exercises for the sense, then runs the pipeline.
 2. The Chinese P1 template returns a structurally correct asset for 小熊 (a
    concrete noun): `pos 名词`, valid IPA `[ɕiɑʊ˨˩˦ xjɑŋ˧˥]`, 10 sentences, and
@@ -61,13 +61,13 @@ gates were left English-centric. **Incomplete port.**
 
 | ID | Sev | Bug | Location |
 |----|-----|-----|----------|
-| B1 | High | **Destructive regen.** Exercises are deleted *before* the pipeline runs, and `render_all` returns `[]` on any P1 invalidation — so a failed/stricter regen **wipes a previously-good word's exercises**. | [admin_local.py:1338-1339](../../routes/admin_local.py#L1338-L1339) |
+| B1 | High | **Destructive regen.** Exercises are deleted *before* the pipeline runs, and `render_all` returns `[]` on any P1 invalidation — so a failed/stricter regen **wipes a previously-good word's exercises**. | `admin_local.py:1338-1339` (file since removed) |
 | B2 | High | **`morphological_forms >= 2` is wrong for English too.** Invariant words (`sheep`, `deer`, `must`, `the`, `very`) have <2 forms → 0 exercises. The only consumer (L4) already skips cleanly when morphology is absent. | [validators.py:105-107](../../services/vocabulary_ladder/validators.py#L105-L107) |
 | B3 | Med | **Mandatory IPA gate** — same English-centric assumption; passed for 小熊 only because the model volunteered IPA. Any omission hard-fails (and triggers B1). | [validators.py:110-111](../../services/vocabulary_ladder/validators.py#L110-L111) |
 | B4 | Med | **Corpus extraction broken for non-English.** `self.db_language_id` doesn't exist → `hasattr` always False → hardcodes language 2 (English processor); `\b…\b` regex forms no boundaries between CJK chars. Chinese gets no corpus reuse. | [asset_pipeline.py:340](../../services/vocabulary_ladder/asset_pipeline.py#L340), [:353](../../services/vocabulary_ladder/asset_pipeline.py#L353) |
 | B5 | Med | **L4 (Morphology Slot) stays active for concrete Chinese nouns.** `compute_active_levels` only drops L5/L8 for concrete nouns; L4 relies on the model returning `null` rather than config gating. | [config.py:208-216](../../services/vocabulary_ladder/config.py#L208-L216) |
 | B6 | Low | **Single-shot P1, no retry/repair** (P2/P3 have retry + salvage; P1 does not). Given the all-or-nothing P1 gate, one bad sample = 0 exercises. | [prompt1_core.py:83-94](../../services/vocabulary_ladder/asset_generators/prompt1_core.py#L83-L94) |
-| B7 | Low | **Opaque admin error.** "Expected at least 2 morphological_forms" gives an admin no signal that it's a language/validator mismatch vs. render-blocking. | [admin_local.py:1345-1346](../../routes/admin_local.py#L1345-L1346) |
+| B7 | Low | **Opaque admin error.** "Expected at least 2 morphological_forms" gives an admin no signal that it's a language/validator mismatch vs. render-blocking. | `admin_local.py:1345-1346` (file since removed) |
 
 ### A2. Fixes
 
@@ -212,5 +212,5 @@ Ranked by leverage:
 ## Related Pages
 - [[algorithms/vocabulary-ladder.tech]] — ladder levels, POS routing
 - [[features/exercise-generation-prompts]] — verbatim P1/P2/P3 text
-- [[features/exercises.tech]] — legacy generation pipeline (still canonical)
+- [[archive/features/exercises.tech]] — legacy generation pipeline (still canonical)
 - [[reviews/code-review-2026-05-24]] — prior backend review

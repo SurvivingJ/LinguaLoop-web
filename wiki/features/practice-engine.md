@@ -102,5 +102,5 @@ The merger kept the old routes and database functions as thin wrappers for one r
 - [[features/vocabulary-knowledge]] — BKT formula and decay (unchanged).
 - [[decisions/ADR-007-merge-exercises-vocab-dojo]] — Why the merger.
 - [[decisions/ADR-012-grammar-items-excluded-v1]] — Why grammar items wait until V2.
-- [[features/exercises]] — Deprecated (redirected here).
-- [[features/vocab-dojo]] — Deprecated (redirected here).
+- [[archive/features/exercises]] — Deprecated (redirected here).
+- [[archive/features/vocab-dojo]] — Deprecated (redirected here).

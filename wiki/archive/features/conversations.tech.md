@@ -188,6 +188,6 @@ Return JSON: [{ "question": "...", "options": ["...", "...", "...", "..."], "cor
 
 ## Related Pages
 
-- [[features/conversations]] — Prose description
-- [[features/language-packs.tech]] — Pack integration
+- [[archive/features/conversations]] — Prose description
+- [[archive/features/language-packs.tech]] — Pack integration
 - [[features/corpus-analysis.tech]] — Post-generation analysis

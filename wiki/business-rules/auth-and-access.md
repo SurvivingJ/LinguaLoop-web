@@ -59,5 +59,5 @@ open_questions:
 
 ## Related Pages
 
-- [[features/token-economy]] — Token access rules
+- [[archive/features/token-economy]] — Token access rules
 - [[database/schema.tech]] — Auth functions

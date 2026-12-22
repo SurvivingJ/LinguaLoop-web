@@ -224,8 +224,8 @@ services/vocabulary_ladder/
 
 ## Related Pages
 
-- [[features/exercises]] — Prose description
+- [[archive/features/exercises]] — Prose description
 - [[algorithms/vocabulary-ladder.tech]] — Full ladder specification
-- [[features/vocab-dojo.tech]] — Exercise serving algorithm
-- [[features/language-packs.tech]] — Pack-specific exercise generation
+- [[archive/features/vocab-dojo.tech]] — Exercise serving algorithm
+- [[archive/features/language-packs.tech]] — Pack-specific exercise generation
 - [[database/schema.tech]] — `exercises`, `exercise_attempts` DDL

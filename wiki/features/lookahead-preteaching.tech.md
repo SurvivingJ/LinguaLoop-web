@@ -515,13 +515,13 @@ block for learners at this ability.
 | +1,500 | 57 (97%) | 87 (89%) |
 
 Total addressable: 702 ja / 1,773 zh. At ~$0.024 and ~5.5 min wall clock per
-sense ([[task515-batch-economics]]), **500 senses ≈ $12 and ≈ 46 hours per
+sense (`task515-batch-economics` (a working note outside this wiki)), **500 senses ≈ $12 and ≈ 46 hours per
 language**, serial. Wall clock is the constraint, not spend.
 
 Each sense needs ≥3 active exercises covering Ring 1 and Ring 2 families —
 `phonetic_recognition`/`definition_match` plus `cloze_completion` and
 `cloze_typed`/`morphology_slot` — which is what
-[[features/exercises]]' `batch-exercise-generation` path already produces.
+[[archive/features/exercises]]' `batch-exercise-generation` path already produces.
 
 **The demand ranking is a query, not a new system**, and
 `open_preteach_cohort(p_force)` in dry-run emits it per learner. The nightly

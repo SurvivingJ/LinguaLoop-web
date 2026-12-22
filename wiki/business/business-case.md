@@ -512,5 +512,5 @@ The base case has 1,078 solo payers at M36, so ramen falls outside the 36-month 
 - [[business/market-research]] — Research appendix with sources
 - [[decisions/ADR-047-credits-and-subscription-model]] — The monetisation decision
 - [[overview/project]] — What LinguaDojo is
-- [[features/token-economy]] — The legacy token system this replaces
-- [[features/dual-translation]], [[features/comprehension-tests]], [[features/vocab-dojo]], [[features/study-plans]] — The product being sold
+- [[archive/features/token-economy]] — The legacy token system this replaces
+- [[features/dual-translation]], [[features/comprehension-tests]], [[archive/features/vocab-dojo]], [[features/study-plans]] — The product being sold

@@ -1721,7 +1721,7 @@ Full spec: [[tasklist/planner-surface-fixes.tasks]]. Decision: [[decisions/ADR-0
 |----|---------|-------|--------|------------|------------|
 | — | language-packs | (all tasks blocked) | [?] | — | Design resolution needed |
 
-See [[tasklist/archive/language-packs.tasks]] and [[features/language-packs.tech]] `open_questions` for blockers.
+See [[tasklist/archive/language-packs.tasks]] and [[archive/features/language-packs.tech]] `open_questions` for blockers.
 
 ### DT lock-in drill after Show answer (ADR-079, proposed) — NEW 2026-12-04
 Full spec: [[tasklist/dt-answer-lockin-drill.tasks]] · [[features/dt-guided-self-repair.tech]] §18 · [[decisions/ADR-079-dt-show-answer-lock-in-drill]].

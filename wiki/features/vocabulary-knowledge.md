@@ -62,6 +62,6 @@ As a learner takes tests and completes exercises, the system silently builds a m
 
 - [[features/vocabulary-knowledge.tech]] — Technical details
 - [[features/comprehension-tests]] — Source of comprehension evidence
-- [[features/exercises]] — Source of exercise evidence
+- [[archive/features/exercises]] — Source of exercise evidence
 - [[features/flashcards]] — FSRS scheduling uses knowledge state
 - [[algorithms/elo-ranking]] — ELO and BKT work together for adaptive matching

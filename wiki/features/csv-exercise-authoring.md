@@ -92,6 +92,6 @@ Every word that falls out along the way is listed with the step and the reason.
 ## Related Pages
 - [[features/csv-exercise-authoring.tech]]
 - [[features/lookahead-preteaching]]
-- [[features/exercises.tech]]
+- [[archive/features/exercises.tech]]
 - [[algorithms/vocabulary-ladder]]
 - [[tasklist/csv-exercise-authoring.tasks]]

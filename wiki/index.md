@@ -267,10 +267,10 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[features/dictation.tech]] — Grader, RPC, replay K-multiplier, inline diff UI
 - [[features/shadowing]] — **NEW 2026-12-18**: hear a sentence, say it back, the next one starts by itself; device-side turn detection, no score — **built in the repo, migration not applied, no clips yet**
 - [[features/shadowing.tech]] — Lines and readings, `GET /api/tests/<id>/shadowing`, `test_sentence_audio`, end-of-turn rules, clip-generation brief
-- [[features/language-packs]] — Corpus-first themed study bundles (current priority) — **ARCHIVED 2026-09-21** (see `archive/modules/`)
-- [[features/language-packs.tech]] — 7-stage pack generation pipeline — **ARCHIVED 2026-09-21** (see `archive/modules/`)
-- [[features/exercises]] — **DEPRECATED 2026-05-21** — merged into [[features/practice-engine]] (legacy generation pipeline still canonical here)
-- [[features/exercises.tech]] — **DEPRECATED 2026-05-21** — session-time selection moved to practice-engine.tech
+- [[archive/features/language-packs]] — Corpus-first themed study bundles (current priority) — **ARCHIVED 2026-09-21** (see `archive/modules/`)
+- [[archive/features/language-packs.tech]] — 7-stage pack generation pipeline — **ARCHIVED 2026-09-21** (see `archive/modules/`)
+- [[archive/features/exercises]] — **DEPRECATED 2026-05-21** — merged into [[features/practice-engine]] (legacy generation pipeline still canonical here)
+- [[archive/features/exercises.tech]] — **DEPRECATED 2026-05-21** — session-time selection moved to practice-engine.tech
 - [[features/exercise-explanations]] — **NEW 2026-11-26**: options and answer feedback in the learner's language (definition options from gloss rows; per-option spot-the-error explanations)
 - [[features/exercise-explanations.tech]] — `definition_serving.py` gloss pool and rebuild rules; `exercise_explanations.py` prompt, validation, cache table, warm-up, endpoint, renderer; Storage files (§3); word-option types (§4)
 - [[features/exercise-generation-prompts]] — Verbatim text of vocab pipeline Prompts 1/2/3
@@ -286,16 +286,16 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - Mockup: `wiki/demos/knowledge-report-goal-path.html` — **NEW 2026-11-18, preferred layout**: the goal-path report fleshed out (estimate first, goal and exam date, level path, next steps, this week, keep missing, read next, skills, 13 weeks, lists), Pro and Core, ja and zh
 - [[features/flashcards]] — FSRS spaced-repetition review (now a Maintenance sub-type)
 - [[features/flashcards.tech]] — FSRS technical spec
-- [[features/mysteries]] — Murder mystery stories gated by comprehension — **ARCHIVED 2026-09-21, REMOVED from the code 2026-11-23** (TASK-1227; deprecated; see `archive/modules/`)
-- [[features/mysteries.tech]] — Mystery generation and serving — **ARCHIVED 2026-09-21, REMOVED from the code 2026-11-23** (deprecated; see `archive/modules/`)
-- [[features/conversations]] — Simulated dialogue generation for corpus — **ARCHIVED 2026-09-21** (see `archive/modules/`)
-- [[features/conversations.tech]] — Two-step scenario generation (Matrix Builder + Expander) — **ARCHIVED 2026-09-21** (see `archive/modules/`)
+- [[archive/features/mysteries]] — Murder mystery stories gated by comprehension — **ARCHIVED 2026-09-21, REMOVED from the code 2026-11-23** (TASK-1227; deprecated; see `archive/modules/`)
+- [[archive/features/mysteries.tech]] — Mystery generation and serving — **ARCHIVED 2026-09-21, REMOVED from the code 2026-11-23** (deprecated; see `archive/modules/`)
+- [[archive/features/conversations]] — Simulated dialogue generation for corpus — **ARCHIVED 2026-09-21** (see `archive/modules/`)
+- [[archive/features/conversations.tech]] — Two-step scenario generation (Matrix Builder + Expander) — **ARCHIVED 2026-09-21** (see `archive/modules/`)
 - [[features/corpus-analysis]] — NLP pipeline for collocation extraction
 - [[features/corpus-analysis.tech]] — Corpus analysis technical spec
-- [[features/token-economy]] — Token-based access and Stripe payments — **DEPRECATED 2026-11-23: retired (TASK-1210), code removed**
-- [[features/token-economy.tech]] — Payment flow technical spec — **DEPRECATED 2026-11-23: retired, routes and service removed**
-- [[features/vocab-dojo]] — **DEPRECATED 2026-05-21** — merged into [[features/practice-engine]]
-- [[features/vocab-dojo.tech]] — **DEPRECATED 2026-05-21** — get_ladder_session is now a wrapper
+- [[archive/features/token-economy]] — Token-based access and Stripe payments — **DEPRECATED 2026-11-23: retired (TASK-1210), code removed**
+- [[archive/features/token-economy.tech]] — Payment flow technical spec — **DEPRECATED 2026-11-23: retired, routes and service removed**
+- [[archive/features/vocab-dojo]] — **DEPRECATED 2026-05-21** — merged into [[features/practice-engine]]
+- [[archive/features/vocab-dojo.tech]] — **DEPRECATED 2026-05-21** — get_ladder_session is now a wrapper
 - [[features/pinyin-trainer]] — Chinese tone-guessing game mode with sandhi rules
 - [[features/pinyin-trainer.tech]] — Pypinyin pipeline, token schema, submit-pinyin endpoint
 - [[features/pitch-accent-trainer]] — Japanese pitch-accent game mode (heiban/atamadaka/nakadaka/odaka), Quick + Contour renderers
@@ -318,8 +318,8 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[features/japanese-grammar-drill]] — **NEW 2026-11-27, in progress (built)**: a second Japanese course on the particle ladder (`/grammar-drill`: giving and receiving, transitive pairs, keigo, こそあど, connectors, adverbs, sound words, conditionals, sentence patterns, kanji readings, look-alike kanji; 182 skills, 8,340 reviewed items) and a rule-generated reading drill (`/reading-drill`: numbers, prices, times, dates, durations, ages, katakana)
 - [[features/japanese-grammar-drill.tech]] — the `ja-grammar` course directory and `PD_COURSE`, the `course` route parameter, the two kanji question kinds (`ask`), `numbers.js`, tests
 - [[features/particle-drill.tech]] — content formats (`data/particle_drill/`), `/api/particle-drill` routes, browser engine (`static/js/particles/`), ladder rules, authoring pipeline (`claude -p` author + reviewer), pending `user_drill_progress`
-- [[features/model-arena]] — Admin tool: head-to-head OpenRouter model comparison (prose + questions, blind-judged)
-- [[features/model-arena.tech]] — Arena orchestrator, judge rubrics, OpenRouter pricing integration
+- [[archive/features/model-arena]] — Admin tool: head-to-head OpenRouter model comparison (prose + questions, blind-judged)
+- [[archive/features/model-arena.tech]] — Arena orchestrator, judge rubrics, OpenRouter pricing integration
 - [[features/dual-translation]] — **NEW 2026-06-23 (planned)**: L1→L2 back-translation practice; noticing/diff loop; explained errors + spaced remediation. **+2026-11-17**: all-done screen + explicit re-serve (repeats kept out of the error profile), passages from untaken tests after attempted ones, preview-page entry (`test-available`)
 - [[features/dual-translation.tech]] — Feature 1 (grading): data model, OpenRouter cascade, rubric, RPCs. **+2026-11-14**: "Single-call grader (ADR-044)" section, rewritten for prompt v2 — flow, decode and span-location ladder, five-dimension scoring, config (default on), contract additions, `dt_grading_call` + seven `dt_error_instance` asset columns (migration final, not applied), missing-migration fallback **+2026-11-16**: `/next` contract (`language_id`, selection order, sentence-window fallback, `ALL_DONE`/`NO_PASSAGES`), provider refusal → 503 `GRADING_UNAVAILABLE`
 - [[features/dt-guided-self-repair]] — **NEW 2026-11-14, in progress (built, not live)**: after a DT submit the learner fixes their own flagged sentences one at a time in a pop-up, with a where → what kind → clue → answer hint ladder and a one-sentence re-check; unfixed sentences return in daily practice
@@ -351,8 +351,8 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[algorithms/bkt-implementation-analysis.tech]] — BKT technical analysis: 9 SQL functions, architecture map, improvement status
 - [[algorithms/ladder-implementation-analysis]] — Ladder/exercise audit (Priority-1 integration gap resolved by Practice Engine merger 2026-05-21)
 - [[algorithms/ladder-implementation-analysis.tech]] — Ladder technical analysis with consolidation proposals
-- [[algorithms/translation-grading-cascade]] — **NEW 2026-06-23**: Tier-0-deterministic-first grading ladder for dual translation
-- [[algorithms/translation-grading-cascade.tech]] — Tiers, OpenRouter slugs, prompt caching, budget guardrails
+- [[archive/algorithms/translation-grading-cascade]] — **NEW 2026-06-23**: Tier-0-deterministic-first grading ladder for dual translation
+- [[archive/algorithms/translation-grading-cascade.tech]] — Tiers, OpenRouter slugs, prompt caching, budget guardrails
 - [[algorithms/evidence-first-grading]] — **NEW 2026-07-04 (planned)**: DT grading v2 — scores computed from severity-weighted errors (MQM), Detector/Verifier split, 3-layer explanations, eval harness; research-grounded
 - [[algorithms/evidence-first-grading.tech]] — Full v2 spec: derived scoring formulas, taxonomy v5, complete Detector/Verifier/Explainer prompts (EN/ZH/JA), rollout phases
 - [[algorithms/daily-session-implementation-analysis]] — **NEW 2026-07-05**: Daily training pipeline audit — 4 verdicts (HTML ready-ish; 6 types covered; scheduling broken ×3; no interleaving)

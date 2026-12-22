@@ -45,4 +45,4 @@ Pages:
 
 ## Related Pages
 
-- [[features/mysteries]] — Prose description
+- [[archive/features/mysteries]] — Prose description

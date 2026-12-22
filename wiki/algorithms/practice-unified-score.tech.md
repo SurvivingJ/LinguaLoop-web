@@ -197,5 +197,5 @@ Acquisition does *not* fall through to Maintenance (a learner who asked for Acqu
 - [[algorithms/vocabulary-ladder.tech]] — Source of ladder_priority subscores.
 - [[features/vocabulary-knowledge.tech]] — BKT formula.
 - [[features/flashcards.tech]] — FSRS state.
-- [[features/exercises.tech]] — IRT calibration (deprecated for the prose redirect; the `exercises` table itself is still canonical).
+- [[archive/features/exercises.tech]] — IRT calibration (deprecated for the prose redirect; the `exercises` table itself is still canonical).
 - [[decisions/ADR-007-merge-exercises-vocab-dojo]], [[decisions/ADR-012-grammar-items-excluded-v1]].
