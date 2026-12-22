@@ -2364,6 +2364,8 @@ Defined in `migrations/dt_guided_self_repair.sql`; written only by `services/dua
 Introduced by `migrations/calibration_sessions_and_ability.sql` and successors (`task769`..`task773b`, `calibration_pronunciation_mode.sql`, `calibration_distractor_cache_packed.sql`, `calibration_bkt_evidence.sql`). Feature spec: [[features/calibration.tech]]. Placement-mode objects (`calibration_placement_*`, `knowledge_*`, `calibration_zh_*`) are defined in `migrations/calibration_placement.sql`, `calibration_placement_rpcs.sql`, `calibration_zh_tones.sql`, `knowledge_report_foundation.sql` and related files, applied live 2026-11-22 (see [[log]]). All tables below have RLS enabled. Convention in this section: "service-role only" means RLS on, no policy, no `anon`/`authenticated` grant, so only the backend (service key) and SECURITY DEFINER functions reach it.
 
 #### `calibration_sessions`
+
+- **Live 2026-12-22:** `start_band smallint NULL CHECK (start_band BETWEEN 1 AND 7)`, the opening band from the stated level (`welcome_flow.sql`, ADR-087).
 One row per placement run. Written by `calibration_build_items`, `calibration_record_answer`, `calibration_placement_*` RPCs (see [[database/rpcs.tech]]); read by `services/calibration_service.py` and `knowledge_*` functions.
 
 | Column | Type | Null | Default |
@@ -2573,6 +2575,8 @@ Remember-this-device tokens for sign-in. Written and read by `services/device_se
 Columns: `id` uuid NN default `gen_random_uuid()`, `device_id` uuid NN, `user_id` uuid NN, `token_hash` bytea NN, `generation` integer NN default `1`, `device_label` text, `user_agent` text, `ip_hash` bytea, `created_at` timestamptz NN default `now()`, `last_used_at` timestamptz NN default `now()`, `expires_at` timestamptz NN, `revoked_at` timestamptz, `revoked_reason` text. PK `id`; FK `user_id` -> `users(id)` ON DELETE CASCADE. Indexes `trusted_devices_device_id_idx (device_id)`, unique `trusted_devices_token_hash_idx (token_hash)`, `trusted_devices_user_active_idx (user_id) WHERE revoked_at IS NULL`. RLS policies (all for role `public`, but each tests `auth.role()`): `rls_select` allows service_role or `is_admin(auth.uid())`; `rls_insert` (INSERT, WITH CHECK), `rls_update` and `rls_delete` allow service_role only. `anon` and `authenticated` hold SELECT grants only.
 
 #### `user_study_plans`
+
+- **Live 2026-12-22:** `stated_level text NULL`, the level code given in the welcome, `new` or `unsure` (`welcome_flow.sql`).
 One study plan per learner per language (daily minutes, weekday shape, excluded modules, new-words-per-day, budget scope, prestudy mode). Written by `services/study_plan_settings.py` (direct updates and the `apply_study_plan_template` RPC) and `services/study_plan_service.py`; read by `services/day_boundary.py`, `services/study_plan_settings.py`, `services/test_service.py` and the functions `build_daily_session`, `plan_local_date`, `plan_local_day_start`, `review_governor_state`.
 
 | Column | Type | Null | Default |

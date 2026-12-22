@@ -7811,6 +7811,46 @@ proper noun no longer fails in `init_ladders`. Existing rows: `migrations/fix_la
 carries the content files; `scratch_offline/upload_asset_files.py` uploads them before the SQL.
 Captures made since 2026-12-13 must be re-captured (delete the run's `upload_writes.jsonl`).
 
+## [2026-12-22] update | Three prototypes of the new-learner welcome
+Owner asked for a welcome procedure (official level, daily study, skills on/off, then a placement calibrated at the
+stated level) as three standalone HTML prototypes with sample data. Filed: `wiki/demos/welcome-a-guided.html` (one
+question per screen), `welcome-b-one-page.html` (one page with a live week), `welcome-c-mountain.html` (level found by
+reading sample sentences). **Prototypes only: no app code or database changed.** Rules kept: brand-new learners skip the
+placement, the result is a range and never a level, at least one skill stays on, freed minutes go to the other skills.
+Open: which version to build, and how a stated level changes the placement's warm-up (PQ17 in [[features/vocab-placement]]).
+
+## [2026-12-22] update | Welcome flow: prototype A chosen and specified
+Owner: "Use option A except when picking skills to turn on/off, use the pictured layout" (the stamp grid from C). Updated
+`wiki/demos/welcome-a-guided.html`; also corrected it to the app's rules (own language is one of three or Other; at least 10
+new words a day). Created [[features/welcome-flow]] and [[features/welcome-flow.tech]]. **No app code or database changed.**
+Open: WQ1 (how the placement uses the stated level) to WQ4. No tasks written yet.
+
+## [2026-12-22] update | Welcome flow: placement start decided, tasks written
+Owner: "Agree with option 1". WQ1 and PQ17 answered: [[decisions/ADR-087-stated-level-orders-placement-opening]]. Created
+[[tasklist/welcome-flow.tasks]] (TASK-1361 to 1367, none started) and updated [[tasklist/master]]. The prototype
+`wiki/demos/welcome-a-guided.html` now opens at the chosen level and works outwards. **No app code or database changed.**
+Merged main into the branch.
+
+## [2026-12-22] update | Welcome flow built in the repo (TASK-1361 to 1365)
+Owner approved building without touching the live database or deploying. New: `migrations/welcome_flow.sql`, `services/welcome.py`,
+`routes/welcome.py`, the five-step `/welcome` page, placement opening at the stated level, `scripts/measure_level_bands.py`. Removed:
+the "studied before" gate and `POST /api/auth/mark-welcome-seen`. Measured (live, read-only): HSK 1 to 4 share a start band, as do
+HSK 6 and 7–9, N4 and N3, N2 and N1. Simulation: range coverage and width unchanged. Checked in Chromium with faked API answers. Left: a native
+speaker for the es, ja and zh text (TASK-1366); live migration, deploy and live test (TASK-1367).
+
+## [2026-12-22] update | Welcome flow migration applied live (TASK-1361)
+Owner approved. `migrations/welcome_flow.sql`: `user_study_plans.stated_level` and `calibration_sessions.start_band` exist, the 1 to 7
+check is valid, 3 plans and 83 sessions unchanged with both columns empty, no client grants, columns readable through the API. The
+code is not deployed (TASK-1367).
+
+## [2026-12-22] update | Skill stamp mock-ups for Japanese and English
+Owner asked for culturally relevant stamps. `wiki/demos/welcome-stamp-ideas.html` shows three designs per language. Recommended: round
+murasaki seal (as the seal calendar) and postage stamps. No choice made and no app code changed.
+
+## [2026-12-22] update | Skill stamps chosen and built
+Owner: round purple seal for Japanese, postage stamp for English. Built on the welcome page's skills step and enrolment card, in the
+repo only (not deployed); Chinese keeps the red seal. Updated [[features/welcome-flow]] and [[features/welcome-flow.tech]].
+
 ## [2026-12-22] update | Script audit: every script reviewed, repaired or retired, and documented
 Owner asked for an audit of all scripts. New pages: [[scripts/index]] and one page per area; `scripts/README.md`; guard `tests/test_scripts_documented.py`. **Retired (10):** listed with reasons in [[scripts/index]]. **Main repairs:** the nightly Dual Translation synthesis pointed at `scripts/`, which is not deployed, so no profile was updated after 2026-12-19; the job is now `services/dual_translation/nightly_synthesis.py` (needs a deploy). About 40 scripts stopped at the database's 1,000-row limit, including the spend ceilings and `cleanup_classifier_data.py`, which could have deleted rows it had not merged. `run_exercise_gen_eval.py` left files in the live asset bucket. `render_existing_assets`, `build_calibration_distractor_cache` and both `Corpuses/` scripts now need `--apply`; `Corpuses/ingest_corpus.py` starts again. **Not done:** the repaired scripts were tested with fakes and `--help`, not run against the live database. Pages updated: [[overview/project.tech]], [[database/schema.tech]], [[features/calibration.tech]], [[tasklist/review-2026-11-22.tasks]].
 

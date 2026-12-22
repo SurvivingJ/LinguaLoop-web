@@ -1,118 +1,645 @@
-/* Welcome (onboarding) page. The shared auth shell (one-screen layout,
-   pinned dock) lives in css/redesign/auth.css; page details are here. */
+/* Welcome steps (/welcome): one question per screen, the action pinned at the
+   bottom; from 900px an enrolment card beside it fills with seals. */
 
-.welcome-page .welcome-header {
+html:has(> body.wl-body) {
+  overflow: hidden;
+}
+
+body.ld-body.wl-body {
+  height: 100%;
+  height: var(--ld-vvh, 100dvh);
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+  background: var(--bg);
+}
+
+body.ld-body.wl-body > .wl-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.wl {
+  --wl-mura: #5b2c6f;
+  --wl-mura-ink: #fbf1e2;
+
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.wl-col {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  min-width: 0;
+  min-height: 0;
 }
 
-.welcome-page .welcome-card-title {
-  margin: 0 0 6px;
-  font: 700 1rem/1.25 var(--f-body);
-  color: var(--ink);
-}
-
-.welcome-page .welcome-list {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.875rem;
-  color: var(--ink);
-}
-
-.welcome-page .native-language-desc {
-  margin: 0 0 8px;
-}
-
-/* Native-language picker: three stat tiles (flag, name, check). Persists
-   server-side (users.native_language_id), not to localStorage. */
-.native-language-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 76px;
-  text-align: center;
-  cursor: pointer;
-  transition:
-    border-color var(--duration-fast),
-    background-color var(--duration-fast);
-}
-
-.native-language-card:hover {
-  border-color: var(--line-strong);
-}
-
-.native-language-card:focus-visible {
-  outline: 2px solid var(--brand);
+.wl :focus-visible {
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
-.native-language-card.selected {
-  border-color: var(--brand);
-  background: var(--brand-wash);
+.wl-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 680px;
+  min-height: 60px;
+  margin-inline: auto;
+  padding: calc(var(--ld-safe-t) + 8px) var(--ld-pad-r) 8px var(--ld-pad-l);
 }
 
-.native-language-card .nl-flag {
-  font-size: 1.5rem;
-  line-height: 1.1;
-  user-select: none;
-}
-
-.native-language-card .nl-name {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.native-language-card.selected .nl-name {
-  color: var(--brand);
-}
-
-.native-language-card .nl-check {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  color: var(--brand);
-  font-size: 0.9rem;
+.wl-back[hidden] {
   display: none;
 }
 
-.native-language-card.selected .nl-check {
-  display: inline;
+.wl-prog {
+  flex: 1;
+  display: flex;
+  gap: 6px;
 }
 
-/* Report / Profile / Language selector explainer rows */
-.welcome-features .feature-icon {
-  font: 400 1.05rem/1 var(--f-body);
+.wl-prog i {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--line);
 }
 
-.welcome-features .feature-icon.report {
-  background: var(--bad-wash);
-  color: var(--bad);
+.wl-prog i.is-on {
+  background: var(--brand);
 }
 
-.welcome-features .feature-icon.language {
-  background: var(--good-wash);
-  color: var(--good);
+.wl-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
 }
 
-.welcome-features .ld-trow__mid b {
+.wl-in {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: clamp(8px, 3vh, 36px) var(--ld-pad-r) 24px var(--ld-pad-l);
+}
+
+.wl-in > * {
+  min-width: 0;
+}
+
+.wl-in p {
+  margin: 0;
+}
+
+.wl-head {
+  display: grid;
+  gap: 8px;
+}
+
+.wl-h1 {
+  font-size: clamp(1.875rem, 5vw, 2.625rem);
+  line-height: 1.05;
+}
+
+.wl .wl-h1:focus {
+  outline: 0;
+}
+
+.wl-h2 {
+  margin: 0;
+  font: 700 1rem/1.3 var(--f-body);
+  color: var(--ink);
+}
+
+.wl-small {
+  font-size: 0.875rem;
+}
+
+.wl-dock__in {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.wl-dock__in p {
+  margin: 0 0 6px;
+}
+
+/* ---------- Choices ---------- */
+.wl-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wl-tile,
+.wl-row {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.wl-tile {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 18px 6px 14px;
+  text-align: center;
+}
+
+.wl-tile b {
+  font: 600 1.5rem/1.25 var(--f-cjk);
+}
+
+.wl-tile b[lang='en'] {
+  font-family: var(--f-display);
+  font-weight: 700;
+}
+
+.wl-tile small {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.wl-tile:hover,
+.wl-row:hover {
+  border-color: var(--ink);
+}
+
+.wl-tile[aria-checked='true'],
+.wl-row[aria-checked='true'] {
+  border-color: var(--brand);
+  background: var(--brand-wash);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.wl-native,
+.wl-list {
+  display: grid;
+  gap: 8px;
+}
+
+.wl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.ld-chip.wl-chip {
+  justify-content: center;
+  padding: 0 16px;
+  border: 1.5px solid var(--line-strong);
   font-size: 0.9375rem;
+  font-weight: 700;
 }
 
-.welcome-features .ld-trow__mid small {
-  line-height: 1.35;
+button.ld-chip.wl-chip[aria-checked='true'],
+button.ld-chip.wl-chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.wl-row {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr) auto;
+  gap: 0 14px;
+  align-items: center;
+  min-height: 60px;
+  padding: 9px 16px;
+  text-align: start;
+}
+
+.wl-row > b {
+  font: 700 1.3125rem/1 var(--f-display);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.wl-row small {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.wl-row--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wl-row--plain b,
+.wl-row--plain small {
+  display: block;
+}
+
+.wl-old {
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+
+.wl-old summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wl-old .wl-chips {
+  padding: 8px 0 4px;
+}
+
+/* ---------- Time ---------- */
+.wl-mins {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.wl-mins b {
+  font: 700 6rem/0.9 var(--f-display);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.wl-range {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.wl-quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+button.ld-chip.wl-chip:where(.wl-quick *) {
+  padding: 0;
+  border-radius: var(--r-md);
+}
+
+/* ---------- Skills: a grid of stamps ---------- */
+.wl-stamps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 10px;
+}
+
+.wl-stamp {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.wl-stamp i {
+  display: grid;
+  place-items: center;
+  width: min(100%, 104px);
+  aspect-ratio: 1;
+  border-radius: 13px;
+  background: var(--brand);
+  box-shadow:
+    inset 0 0 0 4px var(--brand),
+    inset 0 0 0 5.5px var(--brand-ink);
+  color: var(--brand-ink);
+  font: 700 clamp(1.875rem, 5vw, 3.125rem) / 1 var(--f-cjk);
+  transform: rotate(-1.5deg);
+  transition: transform var(--duration-fast);
+}
+
+.wl-stamp:nth-child(even) i {
+  transform: rotate(2deg);
+}
+
+.wl-stamp:hover i {
+  transform: scale(1.04);
+}
+
+.wl-stamp span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.wl-stamp small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.wl-stamp[aria-checked='false'] i {
+  border: 2px dashed var(--line-strong);
+  background: none;
+  box-shadow: none;
+  color: var(--ink-2);
+  transform: none;
+}
+
+/* Japanese: a round seal in murasaki, as on the seal calendar. */
+:root[data-scheme='dark'] .wl {
+  --wl-mura: #a873bd;
+  --wl-mura-ink: #17101a;
+}
+
+.wl-stamps--ja .wl-stamp i {
+  border-radius: 50%;
+}
+
+.wl-stamps--ja .wl-stamp[aria-checked='true'] i {
+  background: var(--wl-mura);
+  box-shadow:
+    inset 0 0 0 5px var(--wl-mura),
+    inset 0 0 0 6.5px var(--wl-mura-ink);
+  color: var(--wl-mura-ink);
+}
+
+/* English: postage stamps, drawn by onboarding.js. */
+.wl-stamps--en .wl-stamp i {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.wl-post {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wl-post__edge {
+  fill: #fffdf6;
+  stroke: #a8946f;
+  stroke-width: 1.1;
+}
+
+.wl-post__edge.is-off {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.wl-post__line {
+  fill: none;
+  stroke: #fff6e6;
+}
+
+.wl-post__pic {
+  fill: none;
+  stroke: #fff6e6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-off ~ .wl-post__pic {
+  stroke: var(--ink-2);
+}
+
+.wl-post__value,
+.wl-post__mark {
+  fill: #fff6e6;
+  font: 700 17px/1 var(--f-display);
+  font-variant-numeric: lining-nums;
+  text-anchor: middle;
+}
+
+.wl-post__mark {
+  font-size: 38px;
+}
+
+/* ---------- Ready ---------- */
+.wl-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wl-steps li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.wl-sum {
+  margin: 0;
+  padding: 4px 18px;
+}
+
+.wl-sum div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wl-sum div:last-child {
+  border: 0;
+}
+
+.wl-sum dt {
+  flex: none;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.wl-sum dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+}
+
+/* ---------- The enrolment card (wide screens) ---------- */
+.wl-side {
+  display: none;
+}
+
+@media (width <= 480px) {
+  /* "Vocabulary" fits a quarter of a 360px screen. */
+  .wl-stamps {
+    column-gap: 8px;
+  }
+
+  .wl-stamp,
+  .wl-stamp small {
+    font-size: 0.8125rem;
+  }
+
+  .wl-stamp {
+    letter-spacing: -0.01em;
+  }
+
+  .wl-row {
+    grid-template-columns: 4.6em minmax(0, 1fr);
+  }
+
+  .wl-row > b {
+    grid-row: 1 / 3;
+  }
+
+  .wl-row > small {
+    grid-column: 2;
+  }
+
+  .wl-row--plain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .wl {
+    grid-template-columns: minmax(300px, 38%) minmax(0, 1fr);
+  }
+
+  .wl-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(24px, 4vw, 56px);
+    overflow: hidden;
+    background: #a92d17;
+    color: #fff3e6;
+  }
+
+  .wl-side::before {
+    content: '道';
+    position: absolute;
+    right: -0.12em;
+    bottom: -0.28em;
+    font: 700 min(46vw, 520px) / 1 var(--f-cjk);
+    opacity: 0.09;
+    pointer-events: none;
+  }
+
+  .wl-brand {
+    position: relative;
+    margin: 0;
+    font: 700 1.625rem/1 var(--f-display);
+  }
+
+  .wl-side__note {
+    position: relative;
+    margin: 0;
+    font-size: 0.875rem;
+    color: #fbdccb;
+  }
+
+  /* A paper card in every theme and mode. */
+  .wl-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 22px 24px 10px;
+    border-radius: 6px;
+    background: #fbf4e6;
+    box-shadow: 0 24px 40px -20px rgb(0 0 0 / 60%);
+    color: #231d18;
+    transform: rotate(-1.2deg);
+  }
+
+  .wl-card__title {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #231d18;
+    font: 700 1.5rem/1.15 var(--f-display);
+  }
+
+  .wl-card__row {
+    display: grid;
+    grid-template-columns: 6em minmax(0, 1fr) 46px;
+    align-items: center;
+    min-height: 62px;
+    border-bottom: 1px solid #dccdb0;
+  }
+
+  .wl-card__row:last-child {
+    border: 0;
+  }
+
+  .wl-card__row span {
+    font-size: 0.875rem;
+    color: #655b51;
+  }
+
+  .wl-card__stamp {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    background: #b8321a;
+    color: #fff3e6;
+    font: 700 1.375rem/1 var(--f-cjk);
+    transform: rotate(4deg);
+  }
+
+  /* The card is paper in every mode, so its purple does not change. */
+  .wl-card--ja .wl-card__stamp:not(.is-empty) {
+    border-radius: 50%;
+    background: #5b2c6f;
+  }
+
+  .wl-card--en .wl-card__stamp:not(.is-empty) {
+    background: none;
+  }
+
+  .wl-card__stamp.is-new {
+    animation: wl-stamp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .wl-card__stamp.is-empty {
+    border: 1.5px dashed #b9a684;
+    background: none;
+  }
+
+  .wl-dock {
+    border-top: 0;
+  }
+}
+
+@keyframes wl-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.9) rotate(-8deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .native-language-card {
+  .wl-stamp i,
+  .wl-card__stamp.is-new {
     transition: none;
+    animation: none;
   }
 }

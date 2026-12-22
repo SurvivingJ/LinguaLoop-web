@@ -368,22 +368,6 @@ def get_profile():
         return jsonify({'error': 'Server error occurred'}), 500
 
 
-@auth_bp.route('/mark-welcome-seen', methods=['POST'])
-@jwt_required
-def mark_welcome_seen():
-    """Flag the authenticated user as having seen the welcome page.
-
-    Called by the onboarding "Get Started" button so the welcome page is
-    shown exactly once per user. Idempotent.
-    """
-    try:
-        result = auth_bp.auth_service.mark_welcome_seen(g.current_user_id)
-        return jsonify(result), 200 if result.get('success') else 500
-    except Exception:
-        logger.exception('mark-welcome-seen failed')
-        return jsonify({'success': False, 'error': 'Server error occurred'}), 500
-
-
 @auth_bp.route('/logout', methods=['POST'])
 @jwt_required
 def logout():

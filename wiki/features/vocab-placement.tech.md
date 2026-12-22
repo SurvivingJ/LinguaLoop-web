@@ -540,9 +540,8 @@ stopping rule.
 
 ## 8. What the learner sees
 
-**Before** (onboarding entry only, PQ7): "Have you studied {language} before?" with "Yes", "Only a
-few words" and "No". "Yes" opens the placement, which the learner can still skip. The other two
-answers skip it and **store nothing**. The other entry points (§15) offer the placement whenever the
+**Before** (onboarding entry only): the welcome steps ask for a level ([[features/welcome-flow]]). "I'm brand new" skips the
+placement; any other answer opens it, and the learner can still skip. The other entry points (§15) offer the placement whenever the
 learner has no placement for that language, so it is offered again later without any new state.
 Elsewhere the placement starts directly.
 
@@ -894,7 +893,7 @@ for zh, en and ja (`calibration_placement.PLACEMENT_LANGUAGES`); any other langu
 - `CONFIG` (version 1): warm-up 2; earliest stop 40/20; cap 60/40; time cap 540 s; `SD_RATIO = 0.12/1.645`;
   zh pair pseudo-count 0.25; probe p = {forced_guess 0.15, reading_after_miss 0.25, sound_pair 0.5 (ja)}; probe budget 4 per session and
   2 per kind; recheck delay 7 days; exclude 180 d; fast median 800 ms over ≥ 10 answers; resume 24 h.
-- `warmup_order(rng)`, `next_band(tallies, frame, rng)`, `should_stop(tallies, frame, config) -> reason|None`,
+- `warmup_order(rng, start_band=None)` (each pass sorted by distance from the stated level's band, ADR-087), `next_band(tallies, frame, rng)`, `should_stop(tallies, frame, config) -> reason|None`,
   `eligible(tallies, stop_reason)`, `word_groups(rows)`, `minutes_left(tallies, config)`.
 
 `services/vocabulary/knowledge_estimate.py` (TASK-1035) gains `pair_counts(...)`,
@@ -934,25 +933,9 @@ counting the user's placement sessions for the pair since midnight UTC (429 `RAT
 - **Result:** the blocks of §8. Word groups expand in place; the actions link to `/session`; the band
   strip is drawn as inline SVG with a dot per 5% of the pool.
 
-### Onboarding gate (TASK-1085)
-Built 2026-11-27 (PQ7 answered). The study language is chosen on `/language-selection`, the page after
-`/welcome`, so the gate lives there:
-- `static/js/pages/onboarding.js`: "Get Started" sets `sessionStorage['ld_onboarding'] = '1'` (per tab).
-- `templates/language_selection.html`: `#langGate` (hidden card under the three languages; a `.ld-seg`
-  radiogroup of `[data-studied="yes|few|no"]`; `#langGateHint`) and `#placement-btn` (hidden link, first
-  in the dock).
-- `static/js/pages/language-selection.js` (`renderGate`): only when the mark is set and a language is
-  selected, the card shows "Have you studied {language} before?" (`onboarding.studied_before`, language
-  name from `lang_select.name_*`). "Yes" shows `#placement-btn` ("Take the placement test",
-  `onboarding.placement_cta`, href `/placement?lang=<id>`) as the main action, the hint
-  (`onboarding.placement_hint` with `{time}` = `placement.intro_time_en` for English, else
-  `placement.intro_time_cjk`), turns "Start Daily Session" into a ghost button (the skip) and hides
-  "Browse tests". "Only a few words" and "No" restore the page. Answering is optional: "Start Daily
-  Session" is enabled as soon as a language is chosen.
-- **Nothing is stored or sent**: the answer lives in a variable. Leaving the page by any of the three
-  actions saves `selectedLanguageId` as before and removes the mark, so a later visit to the page (or a
-  returning learner on a new device, who comes from `/login`) never sees the gate.
-- Test: `tests/unit/language-selection-gate.test.js` (5 cases).
+### Onboarding entry (TASK-1365, replaces the TASK-1085 gate)
+The "Have you studied {language} before?" card on `/language-selection` is gone (2026-12-22). The welcome steps ask for a
+level instead and open `/placement?lang=L&def=D&from=welcome`, which starts at once: [[features/welcome-flow.tech]].
 
 ### Entry points (TASK-1085)
 Built 2026-11-27 (all but onboarding); each is a plain link to `/placement`, which opens on the study language, and each is always shown (also after a placement, so it doubles as the retake entry):
@@ -978,7 +961,6 @@ Flat keys in `static/i18n/{en,es,ja,zh}.json`, all four locales in the same task
   `.ended_early`, `.fast_flag`.
 - **Next steps and method:** `.next_session`, `.next_check`, `.how_title`, `.how_body_cjk`,
   `.how_body_en`, `.unavailable`.
-- **Onboarding gate:** `onboarding.studied_before`, `.studied_yes`, `.studied_few`, `.studied_no`.
 - **Labels:** `.label_low|medium|good` reuse the report's keys.
 
 Copy rules:
@@ -1058,7 +1040,7 @@ Copy rules:
 ## 19. Testing Strategy
 
 - **Unit, pure Python** (`tests/test_placement_design.py`, `tests/test_knowledge_estimate.py`):
-  - the warm-up's first pass is 7 → 1 and covers every band twice;
+  - the warm-up covers every band twice, 7 → 1, or outwards from the stated level's band (ADR-087);
   - allocation picks the band with the largest Δ (hand-computed fixture) from the previous call's
     tallies;
   - exhausted bands are skipped;

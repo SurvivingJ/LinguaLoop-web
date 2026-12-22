@@ -83,3 +83,37 @@ def test_v0_end_now(lang, l1, stop_at):
     s = _summ(rows, lang)
     assert all(r['eligible'] for r in rows)
     assert s['m'][0] >= 0.88 and s['mr'][0] >= 0.88
+
+
+def _true_band(L):
+    """The band where this learner knows about half the words: what an honest stated level points at."""
+    share = [mean(b) for b in L.meaning]
+    return min(range(1, 8), key=lambda b: (abs(share[b - 1] - 0.5), -b))
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize('lang,l1', [('zh', 'en'), ('ja', 'en'), ('en', 'en')], ids=['zh', 'ja', 'en'])
+def test_stated_level_order_costs_no_precision(lang, l1):
+    """ADR-087: opening at the stated level (right, or two bands off) against the commonest-first order,
+    on the same learners."""
+    rng = random.Random(zlib.crc32(f'087/{lang}'.encode()))
+    pool = sm.build_pool(sm.LANG_IDS[lang], rng)
+    starts = {'none': lambda b: None, 'right': lambda b: b, 'too_hard': lambda b: max(1, b - 2),
+              'too_easy': lambda b: min(7, b + 2)}
+    cov, width = {k: [] for k in starts}, {k: [] for k in starts}
+    for i in range(1500):
+        L = sm.make_learner(lang, l1, SKIPS[i % 2], pool, rng)
+        truth, band = sm.truths(L, pool)['m'], _true_band(L)
+        for k, start in starts.items():
+            r = sm.run_placement(L, pool, random.Random(f'{lang}:{i}:{k}'), start_band=start(band))
+            e = r['est']['m']
+            assert r['eligible']
+            c = sm.covers(e, truth)
+            if c is not None:
+                cov[k].append(c)
+                width[k].append((e['hi'] - (0 if e['kind'] == 'upper_only' else e['lo'])) / sum(sm.FRAMES[L.lang]))
+    print(f'\nADR-087 {lang}: ' + '; '.join(
+        f'{k} cover {mean(cov[k]):.3f} width {mean(width[k]):.4f} (n {len(cov[k])})' for k in starts))
+    for k in ('right', 'too_hard', 'too_easy'):
+        assert mean(cov[k]) >= mean(cov['none']) - 0.02        # SE of each cover is about 0.006
+        assert mean(width[k]) <= mean(width['none']) + 0.005

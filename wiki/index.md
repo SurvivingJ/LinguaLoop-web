@@ -1,5 +1,9 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (**SCRIPT AUDIT** — every script reviewed, 10 retired, the rest documented in [[scripts/index]]; the nightly Dual Translation error-profile job runs again once deployed.)
+Last updated: 2026-12-22 (welcome flow built in the repo, TASK-1361–1365, [[tasklist/welcome-flow.tasks]]; migration live, code not deployed.)
+
+Prior: 2026-12-22 (**SCRIPT AUDIT** — every script reviewed, 10 retired, the rest documented in [[scripts/index]]; the nightly Dual Translation error-profile job runs again once deployed.)
+
+Prior: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
 
 Prior: 2026-12-22 (**FILE-LIST INDEXES REBUILT** — live: database 326 MB of 500. See [[evaluations/database-audit-2026-12-22]].)
 
@@ -17,7 +21,6 @@ Prior: 2026-12-22 (**DATABASE AUDIT** — read-only: speed, information shared, 
 
 Prior: 2026-12-22 (**WORD ASSET CONTENT MOVED TO STORAGE** — all 96,930 rows verified; `VACUUM FULL` run, database 374 MB. See [[decisions/ADR-083-word-asset-content-in-storage]].)
 
-Prior: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
 
 Prior: 2026-12-22 (old daily load removed; a study plan is now required, [[decisions/ADR-086-study-plan-required]].)
 
@@ -279,8 +282,12 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[features/vocabulary-knowledge.tech]] — BKT formula, transit parameter, decay model, inference mechanisms
 - [[features/knowledge-report]] — **NEW 2026-11-17 (planned)**: "My vocabulary" — a vocabulary range from the vocabulary check, measured evidence first, exam-list buckets; Free/Core summary, Pro word-by-word view + export
 - [[features/knowledge-report.tech]] — Estimator formula and gates, every metric's SQL, RPCs, `/api/knowledge/*` routes, entitlement seam and 402, snapshots, exam-list tables, performance, security, tests
+- [[features/welcome-flow]] — **NEW 2026-12-22 (built in the repo, not live)**: new-learner welcome, one question per screen (languages, official level, daily time, skills as stamps), then the placement from the stated level; owner chose prototype A
+- [[features/welcome-flow.tech]] — stepper, `POST /api/welcome`, two columns, placement start order, level-to-band mapping
 - [[features/vocab-placement]] — **NEW 2026-11-18 (planned)**: a short adaptive placement test built on the vocabulary check; zh/ja ask the meaning, then the reading after a right meaning (zh with tones); about 7 minutes (60 questions); a range, never a level
 - [[features/vocab-placement.tech]] — Placement mode schema (new columns, no new tables), SQL functions, adaptive band allocation, stopping rule, pair estimator, evidence writes and reading-gap queue, report integration, IRT v2 shadow plan, validation V0–V10
+- Mockups: `wiki/demos/welcome-a-guided.html`, `welcome-b-one-page.html`, `welcome-c-mountain.html` — **NEW 2026-12-22; owner chose A with stamps for the skills step**: new-learner welcome (language, official level, daily minutes, skills, then a placement that starts at the stated level), sample data, zh/ja/en
+- Mockup: `wiki/demos/welcome-stamp-ideas.html` — 2026-12-22, owner chose purple seals (ja) and postage stamps (en), built: skill stamps for Japanese (purple seal, indigo cloth, station stamp) and English (postage, wax, library)
 - Mockups: `wiki/demos/knowledge-report-pro-mockups.html` — **NEW 2026-11-18**: five interactive Pro-view options (evidence ledger, exam map, frequency profile, skills & trouble words, reading readiness) on the owner's real ja/zh data and two synthetic learners
 - Mockups: `wiki/demos/knowledge-report-full-mockups.html` — **NEW 2026-11-18**: three complete learner-facing reports (A one scrolling report, B tabbed workspace, C exam-goal path), demo learner or the owner's real data, ja/zh
 - Mockup: `wiki/demos/knowledge-report-goal-path.html` — **NEW 2026-11-18, preferred layout**: the goal-path report fleshed out (estimate first, goal and exam date, level path, next steps, this week, keep missing, read next, skills, 13 weeks, lists), Pro and Core, ja and zh
@@ -472,6 +479,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-081-ink-and-lacquer-redesign]] — **PROPOSED 2026-12-19**: the clickable-prototype redesign (washi and lacquer, vermilion and gold) in six PRs; every theme gets light and dark, colours stay tokens (checked to 4.5:1), new `--card-line` / `--card-shadow` / `--accent-text`, study language on `<html data-study-lang>`
 - [[decisions/ADR-085-dt-wrong-word-split-by-asking]] — **ACCEPTED 2026-12-13**: wrong-word mistakes split into new words and mixed-up words by asking the learner; stored in `explanation_variant` and vocabulary evidence (no new table, no migration, no flashcards)
 - [[decisions/ADR-086-study-plan-required]] — **ACCEPTED 2026-12-22**: no daily session or daily tests without a study plan for the language; the non-plan daily load is removed
+- [[decisions/ADR-087-stated-level-orders-placement-opening]] — the stated level sets only the order of the placement's opening words
 
 ## Task Lists
 - [[tasklist/dt-transactional-save.tasks]] — **NEW 2026-12-18** (TASK-1353–1355): apply the ADR-061 migration (owner go-ahead), the old write path (deleted, no switch), decide on taking the lock before grading
@@ -535,6 +543,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[tasklist/dt-review-retranslate.tasks]] — **NEW 2026-12-02** (TASK-1306–1307): past-mistake review is a re-translation (TASK-1307, done in the repo); the grader skip (TASK-1306) was built and withdrawn
 - [[tasklist/prestudy-known-words.tasks]] — **NEW 2026-12-04** (TASK-1308–1311): mark a word known in prestudy (all four done; the migration is applied to the live database)
 - [[tasklist/planner-surface-fixes.tasks]] — **NEW 2026-12-01** (TASK-1298–1304): carry-over no longer inflates surfaces (done), `build_daily_session` pool cap (applied live 2026-12-01, done), real-data run of the cap (done), measured-minutes prep (done, not wired), tests' carry-over capped (done); ADR-075 decided (done); its wiring is written and tested, awaiting the apply (`[~]`, TASK-1303)
+- [[tasklist/welcome-flow.tasks]] — **NEW 2026-12-22** (TASK-1361–1367): migration, level bands, placement order, API, page, translation, launch; 1361–1365 built, migration live, deploy pending
 - [[tasklist/particle-drill.tasks]] — **NEW 2026-11-27** (TASK-1276–1242): format and pipeline, content, page and engine done; open: native-speaker spot check, apply the progress table, study-time / session / ELO decision, guide translation, report-a-sentence
 - [[tasklist/content-pipeline-remediation.plan]] — Content pipeline remediation plan
 - [[tasklist/exercise-gen-cost.implementation-plan]] — Exercise generation cost reduction implementation plan (TASK-809..816)

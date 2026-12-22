@@ -19,13 +19,19 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 90 | 106 |
-| In Progress (`[~]`) | 24 | 31 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 83 | 82 |
+| Not Started | 91 | 107 |
+| In Progress (`[~]`) | 25 | 32 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 86 | 85 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 272 | 424 |
-| **Total distinct task ids** | **476** | **651** |
+| Done | 274 | 426 |
+| **Total distinct task ids** | **483** | **658** |
+
+*2026-12-22 (Welcome flow migration applied live):* TASK-1361 `[?]` → Done (`[?]` −1, Done +1). The code is not deployed.
+
+*2026-12-22 (Welcome flow, built in the repo):* TASK-1362 Done; 1361, 1363, 1364, 1365 `[?]` (awaiting the live migration and deploy, TASK-1367); 1366 `[~]` (native speaker). Not Started −6, `[~]` +1, `[?]` +4, Done +1.
+
+*2026-12-22 (Welcome flow, specified):* seven new ids in [[tasklist/welcome-flow.tasks]] ([[decisions/ADR-087-stated-level-orders-placement-opening]]): TASK-1361–1367, all Not Started (+7).
 
 *2026-12-22 (My vocabulary: applied live):* the two database changes and the exam-list upload are live (owner approved); TASK-1053 is Done: `[?]` −1, Done +1. The page is not deployed.
 
@@ -1767,6 +1773,19 @@ Full spec: [[tasklist/shadowing.tasks]] · [[features/shadowing.tech]] · [[deci
 | TASK-1336 | shadowing | Real-phone try-out | [?] Blocked (needs a device) | S | TASK-1331 |
 | TASK-1337 | shadowing | In the daily session | [ ] Not Started | M | TASK-1336 |
 | TASK-1338 | shadowing | Silero VAD, if needed | [ ] Not Started (conditional) | M | TASK-1336 |
+
+### Welcome flow (ADR-087) — NEW 2026-12-22
+Full spec: [[tasklist/welcome-flow.tasks]] · [[features/welcome-flow.tech]].
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1361 | welcome-flow | Migration: stated level and start band | [x] | S | — |
+| TASK-1362 | welcome-flow | Measure the frequency band of each exam level | [x] | S | — |
+| TASK-1363 | welcome-flow | Open the placement at the stated level | [?] | M | TASK-1361, TASK-1362 |
+| TASK-1364 | welcome-flow | Welcome API: options and save | [?] | M | TASK-1361 |
+| TASK-1365 | welcome-flow | Welcome page: the guided steps | [?] | L | TASK-1364 |
+| TASK-1366 | welcome-flow | Translate and review the welcome text | [~] | S | TASK-1365 |
+| TASK-1367 | welcome-flow | Launch and check the welcome flow | [ ] | S | TASK-1363, TASK-1365 |
 
 ## Fully complete (archived, nothing remaining)
 

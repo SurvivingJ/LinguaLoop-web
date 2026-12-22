@@ -142,7 +142,8 @@ def _answer_reading(L, b, i, rng):
     return 'right' if rng.random() < 0.25 else 'wrong'
 
 
-def run_placement(L: Learner, pool, rng: random.Random, *, stop_at: int | None = None) -> dict:
+def run_placement(L: Learner, pool, rng: random.Random, *, stop_at: int | None = None,
+                  start_band: int | None = None) -> dict:
     """One placement with the production rules. ``stop_at`` simulates "End now" at that many scored items."""
     lang = L.lang
     frame = FRAMES[lang]
@@ -154,7 +155,7 @@ def run_placement(L: Learner, pool, rng: random.Random, *, stop_at: int | None =
     left = [list(range(len(band))) for band in pool]
     for lst in left:
         rng.shuffle(lst)
-    order = pd.warmup_order(rng)
+    order = pd.warmup_order(rng, start_band)
     reason = None
     while True:
         if stop_at is not None and T['scored'] >= stop_at and pd.can_end_now(T):

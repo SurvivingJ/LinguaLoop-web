@@ -244,20 +244,6 @@ class AuthService:
         }
 
     
-    def mark_welcome_seen(self, user_id: str) -> Dict:
-        """Flip has_seen_welcome to true. Idempotent — re-calling is a no-op."""
-        try:
-            # Admin client: self.supabase has no per-request user JWT, so the
-            # RLS "auth.uid() = id" policy silently matches zero rows and this
-            # write was a no-op — the flag never actually persisted from here.
-            self.supabase_admin.table('users').update({
-                'has_seen_welcome': True
-            }).eq('id', user_id).execute()
-            return {'success': True}
-        except Exception as e:
-            self.logger.error(f'mark_welcome_seen error for {user_id}: {e}')
-            return {'success': False, 'error': 'Failed to update welcome flag'}
-
     def logout(self, user_id: str, access_token: Optional[str] = None) -> Dict:
         """Revoke the caller's Supabase session and record the activity.
 
