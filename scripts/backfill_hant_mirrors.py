@@ -37,9 +37,9 @@ Dry run unless --apply is given (--dry-run is accepted as an explicit alias).
 import logging
 
 try:
-    from _common import admin_db, base_parser, bootstrap, paginate
+    from _common import admin_db, base_parser, bootstrap, bulk_update, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap, paginate
+    from scripts._common import admin_db, base_parser, bootstrap, bulk_update, paginate
 
 bootstrap()
 
@@ -77,6 +77,7 @@ def backfill_lemmas(db, conv: ScriptConverter, dry_run: bool, limit: int, force:
         rows = rows[:limit]
 
     logger.info("lemmas: %d ZH lemma(s) loaded", len(rows))
+    updates: list[dict] = []
     for r in rows:
         lemma = (r.get('lemma') or '').strip()
         if not lemma:
@@ -92,16 +93,12 @@ def backfill_lemmas(db, conv: ScriptConverter, dry_run: bool, limit: int, force:
         if not force and current == trad:
             stats['skipped'] += 1
             continue
-        if dry_run:
-            stats['updated'] += 1
-            continue
-        try:
-            db.table('dim_vocabulary').update(
-                {'lemma_traditional': trad}).eq('id', r['id']).execute()
-            stats['updated'] += 1
-        except Exception as e:
-            logger.warning("update failed for lemma id=%s: %s", r['id'], e)
-            stats['failed'] += 1
+        updates.append({'id': r['id'], 'lemma_traditional': trad})
+    if dry_run:
+        stats['updated'] = len(updates)
+    else:
+        stats['updated'], write_failed = bulk_update(db, 'dim_vocabulary', updates)
+        stats['failed'] += write_failed
     logger.info("lemmas DONE. updated=%d skipped=%d failed=%d",
                 stats['updated'], stats['skipped'], stats['failed'])
     return stats

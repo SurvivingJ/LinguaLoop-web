@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (**SLOW QUERIES** — live: stored word frequencies on tests, quicker quiz wrong options. See [[evaluations/database-audit-2026-12-22]].)
+Last updated: 2026-12-22 (**BULK UPDATES** — repo, migration not applied: maintenance scripts send 500 changes per request. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**SLOW QUERIES** — live: stored word frequencies on tests, quicker quiz wrong options. See [[evaluations/database-audit-2026-12-22]].)
 
 Prior: 2026-12-22 (**`exercises` COMPACTED** — live: database 344 MB of 500; the audit's unused-file count corrected from 12,045 to 656. See [[evaluations/database-audit-2026-12-22]].)
 

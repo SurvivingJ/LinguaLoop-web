@@ -30,9 +30,9 @@ Dry run unless --apply is given (--dry-run is accepted as an explicit alias).
 import logging
 
 try:
-    from _common import admin_db, base_parser, bootstrap
+    from _common import admin_db, base_parser, bootstrap, bulk_update
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap
+    from scripts._common import admin_db, base_parser, bootstrap, bulk_update
 
 bootstrap()
 
@@ -63,6 +63,7 @@ def main():
             .select('id, lemma') \
             .eq('language_id', LANGUAGE_ID_JA) \
             .is_('reading', 'null') \
+            .order('id') \
             .range(offset, offset + page_size - 1) \
             .execute()
         page = resp.data or []
@@ -78,7 +79,7 @@ def main():
     logger.info("Found %d dim_vocabulary rows (language_id=%d) missing reading",
                 len(rows), LANGUAGE_ID_JA)
 
-    updated = 0
+    updates = []
     failed = 0
     for row in rows:
         lemma = row.get('lemma') or ''
@@ -96,9 +97,13 @@ def main():
 
         if args.dry_run:
             logger.info("[dry-run] id=%s lemma=%r -> reading=%r", row['id'], lemma, reading)
-        else:
-            db.table('dim_vocabulary').update({'reading': reading}).eq('id', row['id']).execute()
-        updated += 1
+        updates.append({'id': row['id'], 'reading': reading})
+
+    if args.dry_run:
+        updated = len(updates)
+    else:
+        updated, write_failed = bulk_update(db, 'dim_vocabulary', updates, args.batch_size)
+        failed += write_failed
 
     logger.info("Done: %d updated, %d failed, %s", updated, failed,
                 '(dry-run, nothing written)' if args.dry_run else '')

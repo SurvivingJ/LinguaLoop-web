@@ -49,9 +49,9 @@ from datetime import date, datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 try:
-    from _common import admin_db, base_parser, bootstrap, paginate
+    from _common import admin_db, base_parser, bootstrap, bulk_update, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap, paginate
+    from scripts._common import admin_db, base_parser, bootstrap, bulk_update, paginate
 
 bootstrap()
 
@@ -76,7 +76,7 @@ def fetch_active_tests(db, language_id: int | None, columns: str) -> list[dict]:
     out: list[dict] = []
     offset = 0
     while True:
-        q = db.table('tests').select(columns).eq('is_active', True).order('created_at')
+        q = db.table('tests').select(columns).eq('is_active', True).order('created_at').order('id')
         if language_id is not None:
             q = q.eq('language_id', language_id)
         page = q.range(offset, offset + PAGE - 1).execute().data or []
@@ -231,8 +231,7 @@ def apply_changes(db, affected: list[dict], tests: list[dict], passages: list[di
                     os.path.relpath(path, ROOT))
 
     due = [(tid, h) for tid, h in stale_hash_tests(tests, replaced) if tid not in replaced]
-    for tid, h in due:
-        db.table('tests').update({'transcript_hash': h}, returning='minimal').eq('id', tid).execute()
+    bulk_update(db, 'tests', [{'id': tid, 'transcript_hash': h} for tid, h in due], strict=True)
     logger.info("transcript_hash written for %d further active test(s)", len(due))
 
     for p in passages:

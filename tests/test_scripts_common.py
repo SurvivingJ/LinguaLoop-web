@@ -168,3 +168,41 @@ def test_backfill_token_maps_writes_with_apply(monkeypatch):
     assert runner.run() is True
     assert created == ['abc']
     assert runner.db.writes == [('tests', {'vocab_token_map': [['abc', 7]]})]
+
+
+class _BulkDB:
+    """Records bulk_update calls; refuses any chunk that holds ``bad_id``."""
+
+    def __init__(self, bad_id=None):
+        self.bad_id, self.calls = bad_id, []
+
+    def rpc(self, name, params):
+        assert name == 'bulk_update'
+        self.calls.append((params['p_table'], [r['id'] for r in params['p_rows']]))
+        return self
+
+    def execute(self):
+        ids = self.calls[-1][1]
+        if self.bad_id in ids:
+            raise RuntimeError('refused')
+        return type('Result', (), {'data': len(ids)})()
+
+
+def test_bulk_update_sends_chunks_and_goes_on_after_a_refused_one():
+    rows = [{'id': i, 'reading': str(i)} for i in range(7)]
+    db = _BulkDB(bad_id=4)
+    assert _common.bulk_update(db, 'dim_vocabulary', rows, chunk=3) == (4, 3)
+    assert db.calls == [('dim_vocabulary', [0, 1, 2]), ('dim_vocabulary', [3, 4, 5]), ('dim_vocabulary', [6])]
+    assert _common.bulk_update(_BulkDB(), 'dim_vocabulary', []) == (0, 0)
+
+
+def test_strict_bulk_update_stops_at_a_refused_chunk():
+    db = _BulkDB(bad_id=1)
+    with pytest.raises(RuntimeError, match='refused'):
+        _common.bulk_update(db, 'tests', [{'id': i, 'x': 1} for i in range(4)], chunk=2, strict=True)
+    assert len(db.calls) == 1
+
+
+def test_bulk_update_names_the_function_the_migration_creates():
+    sql = open(os.path.join(_common.ROOT, 'migrations', 'bulk_update_rpc.sql'), encoding='utf-8').read()
+    assert 'FUNCTION public.bulk_update(p_table text, p_rows jsonb)' in sql
