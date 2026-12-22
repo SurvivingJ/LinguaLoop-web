@@ -7750,3 +7750,11 @@ proper noun no longer fails in `init_ladders`. Existing rows: `migrations/fix_la
 **Offline package:** capture lost every `word_assets` row (content goes to Storage, ADR-083). The package now
 carries the content files; `scratch_offline/upload_asset_files.py` uploads them before the SQL.
 Captures made since 2026-12-13 must be re-captured (delete the run's `upload_writes.jsonl`).
+
+## [2026-12-22] update | Three prototypes of the new-learner welcome
+Owner asked for a welcome procedure (official level, daily study, skills on/off, then a placement calibrated at the
+stated level) as three standalone HTML prototypes with sample data. Filed: `wiki/demos/welcome-a-guided.html` (one
+question per screen), `welcome-b-one-page.html` (one page with a live week), `welcome-c-mountain.html` (level found by
+reading sample sentences). **Prototypes only: no app code or database changed.** Rules kept: brand-new learners skip the
+placement, the result is a range and never a level, at least one skill stays on, freed minutes go to the other skills.
+Open: which version to build, and how a stated level changes the placement's warm-up (PQ17 in [[features/vocab-placement]]).

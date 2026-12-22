@@ -3,7 +3,7 @@ title: Vocabulary placement
 type: feature
 status: in-progress
 tech_page: ./vocab-placement.tech.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 open_questions:
   - "PQ1 OPEN: For Chinese and Japanese, lead the ranges with 'meaning and reading' (default) or with 'meaning'?"
   - "PQ2 ANSWERED (owner, 2026-11-18): no exam-level output, 'not at the moment'. TASK-1090 stays parked."
@@ -21,7 +21,7 @@ open_questions:
   - "PQ14 OPEN: Chinese launches on today's word pool (3,623 words) before the Chinese pool refresh. Default: yes."
   - "PQ15 OPEN: Proceed although the database is at its size limit (about 20–25 KB per placement)? Default: yes."
   - "PQ16 OPEN: Exclude account 110fb390 (looks automated) from every validation. Default: yes."
-  - "PQ17 OPEN: Use the learner's stated exam level as a starting guess? Default: not in v1."
+  - "PQ17 OPEN, direction given (owner, 2026-12-22): new learners pick a level on the official scale and the placement starts there. Prototyped in wiki/demos/welcome-*.html; still to specify: how a stated level sets the warm-up words, which today always cover all seven frequency levels."
   - "PQ18 OPEN: Does the placement replace the open-ended check in navigation? Default: no."
   - "PQ19 OPEN: May a placement move the learner's test level? Default: not until the report's OQ33 (how 'I don't know' is scored there) is answered."
   - "PQ20 OPEN: 'Practise these readings' for every tier in v1? Default: yes."
