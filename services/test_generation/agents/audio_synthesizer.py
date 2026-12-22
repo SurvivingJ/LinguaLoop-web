@@ -331,7 +331,3 @@ class AudioSynthesizer:
             'en-US-EmmaMultilingualNeural'      # Professional female
         ]
         return random.choice(default_voices)
-
-    def reset_call_count(self) -> None:
-        """Reset the API call counter."""
-        self.api_call_count = 0

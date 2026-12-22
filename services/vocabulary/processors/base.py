@@ -36,7 +36,6 @@ class BaseLanguageProcessor(ABC):
     Subclasses must implement:
         - extract_lemma_tokens(): tokenize and lemmatize text
         - tokenize_full(): full tokenization for display (token map)
-        - is_ready(): health check for required NLP models
     """
 
     @abstractmethod
@@ -79,15 +78,5 @@ class BaseLanguageProcessor(ABC):
             depending on whether they were reached via a conjugated surface
             or read as literal kanji, so re-deriving in isolation can silently
             pick the wrong one.
-        """
-        ...
-
-    @abstractmethod
-    def is_ready(self) -> bool:
-        """
-        Health check: are all required NLP models available?
-
-        Returns:
-            True if processor can handle requests
         """
         ...

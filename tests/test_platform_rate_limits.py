@@ -26,8 +26,6 @@ def _build(config):
     with patch('services.supabase_factory.get_supabase', return_value=mock_supabase), \
          patch('services.supabase_factory.get_supabase_admin', return_value=mock_supabase), \
          patch('app.DimensionService') as dim, \
-         patch('app.ServiceFactory'), \
-         patch('app.R2Service'), \
          patch('app.AuthService'):
         data = _make_mock_dimension_service()
         dim.initialize = MagicMock()
@@ -154,3 +152,45 @@ def test_pages_static_and_health_are_not_rate_limited(limited):
     for _ in range(12):
         assert limited.get('/login').status_code == 200
         assert limited.get('/api/health').status_code == 200
+
+
+def test_rejected_tokens_stop_costing_an_auth_call(limited_app):
+    """Tokens only GoTrue can judge: a budget of rejections per address."""
+    from gotrue.errors import AuthApiError
+    from middleware import auth
+    client = limited_app.test_client()
+    get_user = MagicMock(side_effect=AuthApiError('bad jwt', 403, 'bad_jwt'))
+    supabase = MagicMock()
+    supabase.auth.get_user = get_user
+
+    def call(token, ip):
+        return client.get('/api/users/preferences',
+                          headers={**_bearer(token), 'X-Forwarded-For': ip}).status_code
+
+    with patch('middleware.auth._get_supabase_client', return_value=supabase):
+        # One call per request, though the limiter and the route both ask.
+        assert call('junk', '203.0.113.50') == 401
+        assert get_user.call_count == 1
+        with patch.object(auth, '_REJECT_LIMIT', 3):
+            codes = [call(f'junk-{i}', '203.0.113.50') for i in range(5)]
+            assert codes == [401, 401, 429, 429, 429]
+            assert get_user.call_count == 3
+            assert call('junk-x', '203.0.113.51') == 401
+
+
+def test_oversized_text_is_refused_or_cut(client, auth_headers, mock_supabase):
+    from routes.practice import MAX_USER_RESPONSE_CHARS
+    from routes.reports import MAX_DESCRIPTION_CHARS
+    body = {'report_category': 'other', 'description': 'x' * (MAX_DESCRIPTION_CHARS + 1)}
+    assert client.post('/api/reports/submit', json=body, headers=auth_headers).status_code == 400
+
+    body.update(description='long enough text', user_agent='u' * 9000, current_page=['not', 'text'])
+    client.post('/api/reports/submit', json=body, headers=auth_headers)
+    row = next(c.args[0] for c in mock_supabase.table.return_value.insert.call_args_list
+               if 'report_category' in c.args[0])
+    assert len(row['user_agent']) == 500 and isinstance(row['current_page'], str)
+
+    for bad in ({'typed': 'x' * MAX_USER_RESPONSE_CHARS}, 'text', ['x']):
+        resp = client.post('/api/practice/attempt', headers=auth_headers,
+                           json={'exercise_id': 'e1', 'is_correct': True, 'user_response': bad})
+        assert resp.status_code == 400

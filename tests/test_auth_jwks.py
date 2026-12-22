@@ -1,6 +1,8 @@
 """ES256 access tokens are verified locally against the project JWKS (TASK-1239)."""
 
 import base64
+import io
+import json
 import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -99,10 +101,33 @@ def test_unreachable_jwks_falls_back_to_gotrue(ctx):
     assert ctx.gotrue.auth.get_user.call_count == 1
 
 
-def test_unknown_kid_falls_back_to_gotrue(ctx):
-    claims, err = auth._authenticate(_token(kid='rotated'))
-    assert err is None
-    assert ctx.gotrue.auth.get_user.call_count == 1
+def test_unknown_kid_is_refused_without_asking_gotrue(ctx):
+    claims, err = auth._authenticate(_token(kid='invented'))
+    assert claims is None and err[1] == 401
+    ctx.gotrue.auth.get_user.assert_not_called()
+
+
+def test_invented_key_ids_refetch_the_key_set_once(monkeypatch):
+    # The real client: a first fetch, then at most one refetch per cooldown.
+    monkeypatch.setenv('SUPABASE_URL', URL)
+    auth.reset_jwks_client()
+    fetches = []
+
+    class Response:
+        def __enter__(self):
+            fetches.append(1)
+            return io.BytesIO(json.dumps({'keys': [JWK]}).encode())
+
+        def __exit__(self, *_):
+            return False
+
+    monkeypatch.setattr('urllib.request.OpenerDirector.open', lambda *a, **k: Response())
+    monkeypatch.setattr('urllib.request.urlopen', lambda *a, **k: Response())
+    for i in range(20):
+        assert auth._verify_with_jwks(_token(kid=f'invented-{i}')) is None
+    assert 1 <= len(fetches) <= 2
+    assert auth._verify_with_jwks(_token())['sub'] == 'user-1'
+    auth.reset_jwks_client()
 
 
 def test_success_is_cached(ctx):

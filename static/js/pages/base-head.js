@@ -268,6 +268,7 @@
       if (user) store.setItem('user_data', JSON.stringify(user));
     }
   }
+  // Reveals the page: signed in, or not known to be signed out.
   function succeed() {
     if (settled) return;
     settled = true;
@@ -281,6 +282,11 @@
     bounceToLogin();
   }
 
+  // The server could not answer (rate limit, 5xx, no network): the cookies are
+  // still good, so show the page and let authFetch try again.
+  let unavailable = false;
+  const serverBusy = (r) => r.status === 429 || r.status >= 500;
+
   // Published so authFetch waits for this renewal instead of firing page
   // requests with the stale token and racing it with refreshes of its own
   // (refresh tokens rotate: parallel refreshes collide). Refresh cookie first
@@ -290,6 +296,7 @@
     credentials: 'include',
   })
     .then(function (r) {
+      if (serverBusy(r)) unavailable = true;
       return r.ok ? r.json() : null;
     })
     .then(function (data) {
@@ -302,6 +309,7 @@
       return false;
     })
     .catch(function () {
+      unavailable = true;
       return false;
     })
     .then(function (done) {
@@ -311,6 +319,7 @@
         credentials: 'same-origin',
       })
         .then(function (r) {
+          if (serverBusy(r)) unavailable = true;
           if (!r.ok) throw new Error('device-restore status ' + r.status);
           return r.json();
         })
@@ -321,8 +330,10 @@
           storeToken(data.jwt_token, data.user, true);
           succeed();
         })
-        .catch(function () {
-          fail();
+        .catch(function (e) {
+          if (e instanceof TypeError) unavailable = true; // fetch: no network
+          if (unavailable) succeed();
+          else fail();
         });
     });
 })();

@@ -343,8 +343,6 @@ def app(mock_supabase, monkeypatch):
                         MagicMock(name='get_supabase_admin', return_value=mock_supabase))
     monkeypatch.setattr('services.dimension_service.DimensionService', MockDimSvc)
     monkeypatch.setattr('app.DimensionService', MockDimSvcApp)
-    monkeypatch.setattr('app.ServiceFactory', MagicMock(name='ServiceFactory'))
-    monkeypatch.setattr('app.R2Service', MagicMock(name='R2Service'))
     monkeypatch.setattr('app.AuthService', MagicMock(name='AuthService'))
 
     # SupabaseFactory stubs

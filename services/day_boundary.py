@@ -229,9 +229,3 @@ def review_today(now: Optional[datetime] = None) -> date:
 def review_today_iso(now: Optional[datetime] = None) -> str:
     """``review_today`` as ISO ``YYYY-MM-DD``."""
     return review_today(now).isoformat()
-
-
-def utc_today_iso(now: Optional[datetime] = None) -> str:
-    """The pre-ADR-022 behaviour, kept explicit for callers that genuinely
-    want a global date (cron sweeps) rather than a learner-local one."""
-    return (now or datetime.now(_UTC)).astimezone(_UTC).date().isoformat()

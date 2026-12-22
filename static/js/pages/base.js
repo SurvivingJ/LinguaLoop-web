@@ -62,13 +62,22 @@ window.LINGUADOJO = {
  * access token to localStorage. Used as the last resort before
  * bouncing the user to /login.
  */
+// True while the last renewal failed because the server could not answer (rate
+// limit, 5xx, no network) rather than because the sign-in was refused. The
+// cookies are still good then, so nobody may be signed out for it.
+let _renewalUnavailable = false;
+const _serverBusy = (r) => r.status === 429 || r.status >= 500;
+
 async function _tryDeviceRestore() {
   try {
     const r = await fetch('/api/auth/device-restore', {
       method: 'POST',
       credentials: 'same-origin',
     });
-    if (!r.ok) return false;
+    if (!r.ok) {
+      if (_serverBusy(r)) _renewalUnavailable = true;
+      return false;
+    }
     const data = await r.json();
     if (!data.success || !data.jwt_token) return false;
     // device-restore always lands the user on a remembered device,
@@ -81,6 +90,7 @@ async function _tryDeviceRestore() {
     return true;
   } catch (e) {
     console.error('device-restore error:', e);
+    _renewalUnavailable = true;
     return false;
   }
 }
@@ -97,6 +107,7 @@ let _renewalInFlight = null;
 function _renewTokenOnce() {
   if (_renewalInFlight) return _renewalInFlight;
   _renewalInFlight = (async () => {
+    _renewalUnavailable = false;
     // ---- Step 1: try the HttpOnly refresh cookie --------------
     // The refresh token is never in JS storage; it rides as an
     // HttpOnly cookie. credentials:'include' sends it; the server
@@ -114,9 +125,12 @@ function _renewTokenOnce() {
           window.LINGUADOJO.JWT_TOKEN = data.jwt_token;
           return data.jwt_token;
         }
+      } else if (_serverBusy(refreshResponse)) {
+        _renewalUnavailable = true;
       }
     } catch (e) {
       console.error('refresh-token error:', e);
+      _renewalUnavailable = true;
     }
     // ---- Step 2: try the trusted-device cookie ----------------
     if (await _tryDeviceRestore()) return window.LINGUADOJO.JWT_TOKEN;
@@ -174,7 +188,8 @@ document.addEventListener('visibilitychange', function () {
 /**
  * Authenticated fetch wrapper with automatic token refresh.
  * On 401: try the Supabase refresh token first; if that fails, try
- * the trusted-device cookie; only then bounce to /login.
+ * the trusted-device cookie; only then bounce to /login. When the server could
+ * not answer, the 401 goes back to the caller and the session is kept.
  */
 window.authFetch = async function (url, options = {}) {
   // The head script may be renewing an expired token right now:
@@ -210,6 +225,8 @@ window.authFetch = async function (url, options = {}) {
     options.headers['Authorization'] = `Bearer ${fresh}`;
     return await fetch(url, options);
   }
+
+  if (_renewalUnavailable) return response;
 
   // ---- Step 3: give up; send the user to /login -----------------
   _clearAllTokens();

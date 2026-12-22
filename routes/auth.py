@@ -268,8 +268,9 @@ def refresh_token():
                 persistent = bool(request.cookies.get(Config.DEVICE_COOKIE_NAME))
                 _set_refresh_cookie(response, new_refresh, persistent=persistent)
             return response
-        else:
-            return jsonify(result), 401
+        # 503 = could not ask: the cookie is still good, so the browser must
+        # keep its session. 401 = the token itself was refused.
+        return jsonify(result), 503 if result.get('unavailable') else 401
 
     except Exception as e:
         logger.error('Exception in refresh_token: %s', e, exc_info=True)
@@ -280,8 +281,9 @@ def refresh_token():
 def device_restore():
     """Silently re-authenticate a remembered device.
 
-    Validates the HttpOnly trusted-device cookie, rotates it, and mints a
-    fresh Supabase-shaped JWT. Used by base.html when the short-lived access
+    Validates the HttpOnly trusted-device cookie, mints a fresh Supabase
+    session, then rotates the cookie. The order matters: a session that cannot
+    be minted (503) leaves the cookie valid for the next try. Used by base.html when the short-lived access
     token is missing or expired and there is no usable Supabase refresh
     token in storage.
     """
@@ -297,14 +299,10 @@ def device_restore():
         return jsonify({'error': 'No device token'}), 401
 
     try:
-        restored = device_service.restore_from_token(
-            raw_token=raw_token,
-            user_agent=request.headers.get('User-Agent'),
-            ip=_client_ip(),
-        )
+        restored = device_service.check_token(raw_token)
     except Exception as e:
-        logger.error('device-restore: restore_from_token crashed: %s', e, exc_info=True)
-        return jsonify({'error': 'Server error'}), 500
+        logger.error('device-restore: token check failed: %s', e, exc_info=True)
+        return jsonify({'error': 'Sign-in service unavailable'}), 503
 
     if not restored:
         # Bad / expired / revoked / reuse — clear the cookie so the browser
@@ -319,7 +317,18 @@ def device_restore():
         email=restored['user_email'],
     )
     if not minted.get('success'):
-        return jsonify({'error': 'Failed to mint session'}), 500
+        return jsonify({'error': 'Sign-in service unavailable'}), 503
+
+    new_device_token = None
+    try:
+        new_device_token, _expires = device_service.rotate(
+            restored['row'],
+            user_agent=request.headers.get('User-Agent'),
+            ip=_client_ip(),
+        )
+    except Exception as e:
+        # The session is good and the presented token still works.
+        logger.error('device-restore: rotation failed: %s', e, exc_info=True)
 
     # Fetch the user profile so the frontend can repopulate user_data.
     profile = auth_bp.auth_service.get_user_profile(restored['user_id'])
@@ -340,7 +349,8 @@ def device_restore():
     }
 
     response = make_response(jsonify(body), 200)
-    _set_device_cookie(response, restored['new_raw_token'])
+    if new_device_token:
+        _set_device_cookie(response, new_device_token)
     # Re-issue the refresh cookie for this remembered device so authFetch can
     # silently refresh the access token without another device-restore.
     if minted.get('refresh_token'):

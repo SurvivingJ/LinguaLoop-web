@@ -175,6 +175,43 @@ describe('authFetch', () => {
   });
 });
 
+describe('when the sign-in service cannot answer', () => {
+  const busy = (status) => ({ ok: false, status, json: async () => ({}) });
+
+  it.each([429, 503])('authFetch keeps the session on a %i', async (status) => {
+    const token = jwt(3600);
+    localStorage.setItem('jwt_token', token);
+    run(HEAD);
+    run(BODY);
+    fetchMock.mockImplementation(async (url) =>
+      url === '/api/thing' || url === '/api/auth/device-restore'
+        ? jsonResponse({}, false)
+        : busy(status)
+    );
+    const response = await window.authFetch('/api/thing');
+    expect(response.status).toBe(401);
+    expect(localStorage.getItem('jwt_token')).toBe(token);
+    expect(window.location.pathname).toBe('/tests');
+  });
+
+  it('authFetch signs out when the sign-in is refused', async () => {
+    localStorage.setItem('jwt_token', jwt(3600));
+    run(HEAD);
+    run(BODY);
+    fetchMock.mockImplementation(async () => jsonResponse({}, false));
+    await window.authFetch('/api/thing');
+    expect(localStorage.getItem('jwt_token')).toBeNull();
+  });
+
+  it('the head script shows the page instead of redirecting', async () => {
+    fetchMock.mockImplementation(async () => busy(503));
+    run(HEAD);
+    await window.__ldAuthRenewal;
+    expect(document.getElementById('__lingua_block_paint')).toBeNull();
+    expect(document.getElementById('__lingua_auth_status')).toBeNull();
+  });
+});
+
 describe('report form', () => {
   function setupReportForm() {
     document.body.innerHTML = `
