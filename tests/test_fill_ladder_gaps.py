@@ -71,3 +71,15 @@ def test_a_word_without_ladder_exercises_is_rendered_from_its_stored_assets(run)
 def test_no_core_and_no_apply_write_nothing(run):
     assert run(assets={})[0].startswith('no stored assets')
     assert run(apply=False)[2] == []
+
+
+@pytest.mark.parametrize('apply', [True, False])
+def test_out_of_date_rows_are_refreshed(monkeypatch, apply):
+    """5 became a function word; 6 is right already; 7 is a proper noun and is left alone."""
+    row = lambda sid, levels: {'user_id': 'u', 'sense_id': sid, 'active_levels': levels,  # noqa: E731
+                               'dim_word_senses': {'dim_vocabulary': {'language_id': 1}}}
+    monkeypatch.setattr(mod, 'paginate', lambda q: [row(5, [1, 2, 3, 4]), row(6, [1, 2]), row(7, [1])])
+    monkeypatch.setattr(mod, 'active_levels_for_senses', lambda db, ids, lang: {5: [1, 2, 3], 6: [1, 2], 7: []})
+    db = MagicMock()
+    assert mod.refresh_rows(db, None, apply) == [(5, [1, 2, 3, 4], [1, 2, 3])]
+    assert db.table.return_value.update.call_count == (1 if apply else 0)

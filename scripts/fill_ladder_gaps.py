@@ -10,6 +10,9 @@ word on a learner's ladder) and writes only what is missing:
   ``--attempts`` different sentences of the word, until the judges accept one;
 - no stored assets: reported. Those need the authoring pipeline first.
 
+Last, it brings ``user_word_ladder.active_levels`` up to date: writing a word's
+material can change its class, and with it the skills it is asked for.
+
 Judges fail closed: when one cannot answer, nothing is written for that word.
 Existing exercises are never changed or removed.
 
@@ -44,6 +47,7 @@ from services.vocabulary_ladder.asset_pipeline import VocabAssetPipeline  # noqa
 from services.vocabulary_ladder.config import (  # noqa: E402
     LADDER_LEVELS, PROMPT2_LEVELS, compute_active_levels)
 from services.vocabulary_ladder.exercise_renderer import LadderExerciseRenderer  # noqa: E402
+from services.vocabulary_ladder.ladder_service import active_levels_for_senses  # noqa: E402
 from services.vocabulary_ladder.validators import VocabAssetValidator  # noqa: E402
 
 logger = logging.getLogger(__name__)
@@ -79,6 +83,32 @@ def find_gaps(db, sense_ids: list[int] | None) -> list[dict]:
                 gaps.append({'sense_id': r['id'], 'lemma': vocab['lemma'], 'language_id': vocab['language_id'],
                              'levels': levels, 'have': sorted(have.get(r['id'], ())), 'missing': missing})
     return gaps
+
+
+def refresh_rows(db, sense_ids: list[int] | None, apply: bool) -> list[tuple]:
+    """Ladder rows whose levels are out of date: [(sense_id, old, new)]. Written with ``apply``."""
+    def query():
+        q = db.table('user_word_ladder').select(
+            'user_id, sense_id, active_levels, dim_word_senses(dim_vocabulary(language_id))')
+        return (q.in_('sense_id', sense_ids) if sense_ids else q).order('sense_id').order('user_id')
+
+    by_language: dict[int, list[dict]] = {}
+    for r in paginate(query):
+        by_language.setdefault(r['dim_word_senses']['dim_vocabulary']['language_id'], []).append(r)
+    changes = []
+    for language_id, rows in by_language.items():
+        ids = sorted({r['sense_id'] for r in rows})
+        for i in range(0, len(ids), CHUNK):
+            levels = active_levels_for_senses(db, ids[i:i + CHUNK], language_id)
+            for r in rows:
+                new = levels.get(r['sense_id'])
+                if not new or new == r['active_levels']:    # [] = proper noun: leave the row alone
+                    continue
+                changes.append((r['sense_id'], r['active_levels'], new))
+                if apply:
+                    (db.table('user_word_ladder').update({'active_levels': new})
+                     .eq('user_id', r['user_id']).eq('sense_id', r['sense_id']).execute())
+    return changes
 
 
 def _new_material(db, gap, core, stored, levels, attempt):
@@ -167,6 +197,8 @@ def main(argv=None) -> int:
         logger.info('%s %s: has levels %s, lacks %s', g['sense_id'], g['lemma'], g['have'], sorted(g['missing']))
     logger.info('%d word(s) with a gap', len(gaps))
     if args.dry_run:
+        for change in refresh_rows(db, ids, False):
+            logger.info('row of %s: levels %s would become %s', *change)
         return 0
 
     def work(gap):
@@ -182,6 +214,8 @@ def main(argv=None) -> int:
                 line = f'FAILED, nothing written: {exc}'
             failed += 'wrote' not in line or 'STILL' in line
             logger.info('%s %s: %s', gap['sense_id'], gap['lemma'], line)
+    for change in refresh_rows(db, ids, True):
+        logger.info('row of %s: levels %s are now %s', *change)
     logger.info('done: %d of %d words filled', len(gaps) - failed, len(gaps))
     return 1 if failed else 0
 

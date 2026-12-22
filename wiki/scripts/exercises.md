@@ -73,9 +73,9 @@ python scripts/render_existing_assets.py --language ja --sense-ids 1,2 --apply
 
 ## `fill_ladder_gaps.py`
 
-Finds words that lack an exercise for a skill the ladder asks for, and makes only what is missing: from the stored assets, or, if a judge refused those, from new material on another sentence of the word. Existing exercises are not touched. Words with no stored assets are only reported.
+Finds words that lack an exercise for a skill the ladder asks for, and makes only what is missing: from the stored assets, or, if a judge refused those, from new material on another sentence of the word. Existing exercises are not touched. Words with no stored assets are only reported. It also brings the levels in learners' ladder rows up to date, since writing a word's material can change its class.
 
-- **Writes:** Exercises and `word_assets`
+- **Writes:** Exercises, `word_assets` and `user_word_ladder.active_levels`
 - **Cost:** Generator and judges. `LLM_FORCE_PROVIDER=claude_cli` runs both through `claude -p`
 - **Options:** `[--apply] [--dry-run] --sense-ids SENSE_IDS --attempts N --workers N`; without `--sense-ids`, every word on a learner's ladder
 

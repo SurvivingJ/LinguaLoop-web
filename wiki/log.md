@@ -413,3 +413,10 @@ Owner: "Ensure there is light mode in the wiki. Then fix the flash card schedule
 - **Not yet live:** `migrations/fsrs_published_formula.sql`, `migrations/ladder_mastery_reachable.sql` (each with a rollback), waiting for the owner's approval.
 - **Notebook:** a Light / Dark switch on every page; two articles and their figures updated.
 - **Found:** TASK-1372, TASK-1373. Amended [[decisions/ADR-005-momentum-bands]].
+
+## [2026-12-22] update | Two migrations live; every ladder word has its exercises; plan for TASK-1373
+Owner: "Yes apply the two db changes. Then fix task 1372. Then plan out how to fix task 1373."
+- **Live:** `fsrs_published_formula`, `ladder_mastery_reachable` (bodies and grants checked). The Python half of the scheduler goes live with the next deploy.
+- **TASK-1372:** 72 ladder words lacked an exercise; 68 are fixed. New `scripts/fill_ladder_gaps.py` ([[scripts/exercises]]); new ladder rows leave out a skill that has no exercise.
+- **TASK-1373:** planned, not built. Counting only the word's own skills is not enough; the plan uses the average gap over the current ring's skills.
+- **Found:** TASK-1374 (four dictionary faults), TASK-1375 (live generation failing since November), TASK-1376 (a wrong traditional conversion).
