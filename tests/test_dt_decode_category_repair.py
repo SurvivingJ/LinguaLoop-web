@@ -31,7 +31,7 @@ def _extract_taxonomy(name: str) -> dict:
 
 @pytest.fixture(scope="module")
 def tax_v5() -> dict:
-    return _extract_taxonomy("dt_taxonomy_v5_seed.sql")
+    return _extract_taxonomy("archive/dt_taxonomy_v5_seed.sql")
 
 
 @pytest.fixture(scope="module")

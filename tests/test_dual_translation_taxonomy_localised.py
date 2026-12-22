@@ -36,9 +36,9 @@ from services.dual_translation import grader_cascade, prompts
 
 MIGRATIONS = pathlib.Path(__file__).resolve().parents[1] / "migrations"
 SEED_FILES = {
-    2: MIGRATIONS / "dt_taxonomy_en_seed.sql",
-    3: MIGRATIONS / "dt_taxonomy_ja_seed.sql",
-    4: MIGRATIONS / "dt_taxonomy_zh_seed.sql",
+    2: MIGRATIONS / "archive" / "dt_taxonomy_en_seed.sql",
+    3: MIGRATIONS / "archive" / "dt_taxonomy_ja_seed.sql",
+    4: MIGRATIONS / "archive" / "dt_taxonomy_zh_seed.sql",
 }
 L2_CODES = ("zh", "en", "ja")
 L1_CODES = ("zh", "en", "ja")

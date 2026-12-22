@@ -155,18 +155,21 @@ def _entailment_backend_llm(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _dt_single_call_off(monkeypatch):
-    """Pin the ADR-044 single-call grader OFF for the whole suite.
+def _dt_no_model_calls(monkeypatch):
+    """No test makes a real Dual Translation grading call.
 
-    Its production default is ON (2026-11-14). The older Dual Translation tests
-    exercise the v1/v2 flows and the pre-ADR-044 persistence through
-    ``grade_submission`` / ``_persist_grade`` without naming a flow; with the
-    single-call grader on they would be graded by it instead - and, with an
-    OpenRouter key in the environment, make a real paid call.
-    ``tests/test_dual_translation_single_call_grader.py`` turns it on per test
-    and checks the production default in a fresh interpreter.
+    The single-call grader is the only model-call grader; its model boundary
+    is ``single_call_grader.call_structured``. Unless a test patches that
+    boundary itself (a later ``monkeypatch.setattr`` wins), every call raises,
+    so a test that grades without naming a model gets the no-grade contract
+    instead of a real, paid OpenRouter call.
     """
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_GRADER', False)
+    from services.dual_translation import single_call_grader
+
+    def _no_model(*_a, **_k):
+        raise RuntimeError("tests make no real grading calls; patch call_structured")
+
+    monkeypatch.setattr(single_call_grader, 'call_structured', _no_model)
 
 
 @pytest.fixture(autouse=True)

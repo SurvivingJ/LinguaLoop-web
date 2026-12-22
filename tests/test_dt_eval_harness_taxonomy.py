@@ -22,7 +22,7 @@ runner = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(runner)
 
 V6_SEED = _ROOT / "migrations" / "dt_taxonomy_v6_seed.sql"
-V5_SEED = _ROOT / "migrations" / "dt_taxonomy_v5_seed.sql"
+V5_SEED = _ROOT / "migrations" / "archive" / "dt_taxonomy_v5_seed.sql"
 
 
 @pytest.fixture(autouse=True)
@@ -170,7 +170,7 @@ def test_stubbed_v6_run_scores_perfectly_and_renders_v6_section():
     assert ev["variant_basis"]["model"] >= ev["total"]
 
     meta = {"date": "2026-10-04", "l1": "zh", "slugs": [], "tokens_in": 0, "tokens_out": 0,
-            "n_calls": 0, "cost": 0.0, "framework_v2": True, "fixture_set": "v6",
+            "n_calls": 0, "cost": 0.0, "fixture_set": "v6",
             "taxonomy_file": str(V6_SEED), "taxonomy_version": version,
             "log_counts": {"exemplar_drop": 0, "no_explanation_template": 0}}
     report = runner._render_report("en", metrics, meta)
@@ -186,7 +186,7 @@ def test_dry_run_with_taxonomy_file_prints_plan_and_spends_nothing(monkeypatch, 
     monkeypatch.setattr(runner, "get_supabase_admin", _boom)
     monkeypatch.setattr("sys.argv", [
         "run_dt_grading_eval.py", "--l2", "en", "--out", str(tmp_path / "r.md"),
-        "--framework-v2", "--taxonomy-file", str(V6_SEED), "--fixture-set", "v6",
+        "--taxonomy-file", str(V6_SEED), "--fixture-set", "v6",
     ])
     assert runner.main() == 0
     out = capsys.readouterr().out

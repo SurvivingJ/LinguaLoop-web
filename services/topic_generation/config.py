@@ -2,7 +2,9 @@
 Topic Generation Configuration
 
 Extends main Config with topic generation specific settings.
-All settings can be overridden via environment variables.
+All settings can be overridden via environment variables, except ``dry_run``:
+that is set per run by the entry point's ``--dry-run`` flag (or directly by a
+library caller), never from the environment.
 """
 
 import os
@@ -144,9 +146,10 @@ class TopicGenConfig:
     )
 
     # Operational Settings
-    dry_run: bool = field(
-        default_factory=lambda: os.getenv('TOPIC_DRY_RUN', 'false').lower() == 'true'
-    )
+    # Set by scripts/run_topic_generation.py --dry-run (or a library caller
+    # setting this attribute / passing dry_run=True); not an env var, so a
+    # stray environment can neither suppress nor enable writes.
+    dry_run: bool = False
     log_level: str = field(
         default_factory=lambda: os.getenv('TOPIC_LOG_LEVEL', 'INFO')
     )

@@ -1,7 +1,7 @@
 """Shape tests for the rubric v1 seed (TASK-604).
 
 These feed the *real* seeded config — extracted straight out of
-``migrations/dt_rubric_v1_seed.sql`` (the exact artifact applied live) — through
+``migrations/archive/dt_rubric_v1_seed.sql`` (the exact artifact applied live) — through
 both production consumer access paths, with no live DB:
 
   * ``services.dual_translation.grader_cascade.get_active_rubric`` (load) and
@@ -28,7 +28,7 @@ import routes.dual_translation as dt_routes
 from services.dual_translation import grader_cascade, prompts
 from services.dual_translation.tier0 import RUBRIC_DIMENSIONS, MAX_BAND
 
-SEED_PATH = pathlib.Path(__file__).resolve().parents[1] / "migrations" / "dt_rubric_v1_seed.sql"
+SEED_PATH = pathlib.Path(__file__).resolve().parents[1] / "migrations" / "archive" / "dt_rubric_v1_seed.sql"
 L2_CODES = ("zh", "en", "ja")
 TIERS = (1, 2, 3, 4, 5, 6)
 BANDS = {"1", "2", "3", "4"}
