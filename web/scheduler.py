@@ -75,7 +75,7 @@ class Job:
 #         the UTC day; idempotent upsert, so both workers may run it.
 JOBS = (
     Job('dt_error_synthesis_nightly',
-        'scripts.dt_nightly_synthesis:run_nightly_synthesis',
+        'services.dual_translation.nightly_synthesis:run_nightly_synthesis',
         {'hour': 3, 'minute': 50}, 'DT error synthesis', _log_skippable),
     Job('irt_calibration_nightly',
         'services.irt.calibrator:calibrate_all_active_languages',

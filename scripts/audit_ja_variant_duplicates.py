@@ -35,11 +35,13 @@ from itertools import combinations
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts._common import paginate  # noqa: E402
+
 from dotenv import load_dotenv
 load_dotenv(os.path.join(os.getcwd(), '.env'))
 
 from config import Config
-from scripts.sense_linking_common import PAGE, get_processor
+from scripts.sense_linking_common import get_processor
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s - %(message)s')
 logging.getLogger('httpx').setLevel(logging.WARNING)
@@ -102,14 +104,9 @@ def main() -> int:
     db = get_supabase_admin()
     language_id = Config.LANGUAGE_CODE_TO_ID['ja']
 
-    rows, off = [], 0
-    while True:
-        page = (db.table('dim_vocabulary').select('id, lemma, reading, part_of_speech, frequency_rank')
-                .eq('language_id', language_id).range(off, off + PAGE - 1).execute().data or [])
-        rows += page
-        if len(page) < PAGE:
-            break
-        off += PAGE
+    rows = list(paginate(
+        lambda: db.table('dim_vocabulary').select('id, lemma, reading, part_of_speech, frequency_rank')
+        .eq('language_id', language_id).order('id')))
     logger.info("ja vocab rows: %d", len(rows))
 
     proc = get_processor('ja')
@@ -124,15 +121,8 @@ def main() -> int:
 
     # usage counts, so a pair can be ranked by how much it actually costs
     senses = defaultdict(int)
-    off = 0
-    while True:
-        page = (db.table('dim_word_senses').select('id, vocab_id')
-                .range(off, off + PAGE - 1).execute().data or [])
-        for s in page:
-            senses[s['vocab_id']] += 1
-        if len(page) < PAGE:
-            break
-        off += PAGE
+    for s in paginate(lambda: db.table('dim_word_senses').select('id, vocab_id').order('id')):
+        senses[s['vocab_id']] += 1
 
     pairs = defaultdict(list)
     seen_pairs = set()

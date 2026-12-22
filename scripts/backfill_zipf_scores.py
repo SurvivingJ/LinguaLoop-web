@@ -6,11 +6,11 @@ Queries rows where frequency_rank IS NULL, computes Zipf scores via wordfreq,
 and updates in batches.
 
 Usage:
-    python scripts/backfill_zipf_scores.py --language cn [--apply] [--limit 500] [--batch-size 50]
+    python scripts/backfill_zipf_scores.py --language zh [--apply] [--limit 500] [--batch-size 50]
     python scripts/backfill_zipf_scores.py --all [--apply]
 
 Options:
-    --language CODE   Language code: cn, en, jp
+    --language CODE   Language code: zh, en, ja
     --all             Process all languages
     --apply           Write the changes (default: dry run)
     --dry-run         Preview changes without writing to DB (the default)

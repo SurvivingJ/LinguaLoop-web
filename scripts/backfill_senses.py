@@ -79,12 +79,12 @@ def _load_worklist(db, language_id: int):
     seeded.update(r['vocab_id'] for r in paginate(lambda: db.table('dim_word_senses')
                 .select('vocab_id')
                 .eq('definition_language_id', language_id)
-                .eq('definition_level', 'simple'), PAGE))
+                .eq('definition_level', 'simple').order('id'), PAGE))
 
     worklist = []
     for r in paginate(lambda: db.table('dim_vocabulary')
                 .select('id, lemma')
-                .eq('language_id', language_id), PAGE):
+                .eq('language_id', language_id).order('id'), PAGE):
         if r['id'] not in seeded:
             worklist.append((r['id'], r['lemma']))
 

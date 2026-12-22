@@ -129,7 +129,7 @@ def _fetch_all(client, table: str, since_iso: str, pipelines: list[str]) -> list
     rows.extend(paginate(lambda: client.table(table)
             .select('*')
             .gte('created_at', since_iso)
-            .in_('pipeline', pipelines), page_size))
+            .in_('pipeline', pipelines).order('id'), page_size))
     return rows
 
 

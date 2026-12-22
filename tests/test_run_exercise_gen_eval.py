@@ -1106,3 +1106,35 @@ def test_load_senses_from_run_dir_missing_directory_raises(tmp_path):
 def test_load_senses_from_run_dir_empty_directory_raises(tmp_path):
     with pytest.raises(SystemExit):
         harness.load_senses_from_run_dir(str(tmp_path))
+
+
+# ---------------------------------------------------------------------------
+# Asset files (ADR-083): uploads must stay in memory
+# ---------------------------------------------------------------------------
+
+def test_run_eval_uploads_no_asset_file_and_restores_the_real_storage(tmp_path):
+    from services import word_asset_content
+
+    live = word_asset_content.backend()
+    live.seed('zh/1.aaaaaaaaaaaaaaaa.json', b'{}')
+    seen = {}
+
+    class UploadingPipeline(StubPipeline):
+        def _generate_for_sense_impl(self, sense_id, language_id, force, batch_id):
+            path = word_asset_content.put_bundle(
+                language_id, sense_id, {'prompt1_core': {'lemma': 'stub'}})
+            seen['read_back'] = word_asset_content.backend().get(path)
+            seen['live_read'] = word_asset_content.backend().get('zh/1.aaaaaaaaaaaaaaaa.json')
+            return super()._generate_for_sense_impl(sense_id, language_id, force, batch_id)
+
+    sink, lock = [], threading.Lock()
+    db = harness.InterceptingClient(FakeRealClient(), sink, lock)
+    summary = harness.run_eval(
+        [7], 1, pipeline_factory=lambda: UploadingPipeline(db),
+        renderer_factory=lambda: StubRenderer(db), batch_id='b', out_dir=str(tmp_path),
+        capture_sink=sink, lock=lock)
+
+    assert summary['status_counts'] == {'success': 1}
+    assert b'stub' in seen['read_back'] and seen['live_read'] == b'{}'
+    assert live.paths() == ['zh/1.aaaaaaaaaaaaaaaa.json']
+    assert word_asset_content.backend() is live

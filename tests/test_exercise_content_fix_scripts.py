@@ -433,7 +433,7 @@ def test_audio_reads_through_select_columns_and_writes_once_per_sense(monkeypatc
         ('select', ('id, exercise_type, word_sense_id, language_id, content_version',), {}),
         ('eq', ('language_id', 3), {}), ('eq', ('is_active', True), {}),
         ('in_', ('exercise_type', ['phonetic_recognition', 'listening_flashcard']), {}),
-        ('range', (0, 499), {})]
+        ('order', ('id',), {}), ('range', (0, 499), {})]
     assert [(w['sense_id'], w['language_id']) for w in fake.writes] == [(10, 3), (12, 3)]
     for write in fake.writes:
         assert write['db'] is db

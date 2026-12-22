@@ -116,18 +116,17 @@ def all_senses_for_language(db, language_id: int) -> list[int]:
     """
     vocab_ids: list[int] = []
     vocab_ids.extend(r['id'] for r in paginate(lambda: db.table('dim_vocabulary').select('id')
-                  .eq('language_id', language_id), 1000))
+                  .eq('language_id', language_id).order('id'), 1000))
 
     sense_ids: list[int] = []
     for i in range(0, len(vocab_ids), 400):
         chunk = vocab_ids[i:i + 400]
         # Same-language senses only: a cross-language gloss shares the vocab_id
         # and would otherwise be exported (and exercised) as a second sense.
-        rows = (db.table('dim_word_senses').select('id')
-                  .in_('vocab_id', chunk)
-                  .eq('definition_language_id', language_id)
-                  .execute().data or [])
-        sense_ids.extend(r['id'] for r in rows)
+        sense_ids.extend(r['id'] for r in paginate(
+            lambda: db.table('dim_word_senses').select('id')
+            .in_('vocab_id', chunk)
+            .eq('definition_language_id', language_id).order('id')))
     return sense_ids
 
 
@@ -168,10 +167,9 @@ def rank_by_test_frequency(db, language_id: int) -> Counter:
     """How many active tests reference each sense. Reuses run_content_build."""
     import run_content_build as rcb  # sibling script, as run_ladder_from_existing does
 
-    test_ids = [r['id'] for r in (
-        db.table('tests').select('id')
-          .eq('language_id', language_id).eq('is_active', True)
-          .limit(2000).execute().data or []
+    test_ids = [r['id'] for r in paginate(
+        lambda: db.table('tests').select('id')
+        .eq('language_id', language_id).eq('is_active', True).order('id')
     )]
     counts = rcb.sense_ids_for_tests(db, test_ids)
     logger.info("%d distinct senses referenced across %d active tests",
@@ -227,9 +225,8 @@ def fetch_sense_test_rows(db, sense_ids: list[int], language_id: int,
 
     Same predicate as the RPC (active tests of this language whose
     ``vocab_sense_ids`` contain the sense) and the same columns, so the rows
-    can go straight into ``mine_sentences``. Each sense's rows keep the order
-    the query returned them in; scripts/verify_mining_split.py checks that
-    this order matches the per-sense RPC, because mining stops at the cap.
+    can go straight into ``mine_sentences``. Rows come in test-id order, so the
+    cap on mined sentences picks the same ones on every run.
     """
     wanted = set(sense_ids)
     by_sense: dict[int, list[dict]] = {s: [] for s in sense_ids}
@@ -239,7 +236,7 @@ def fetch_sense_test_rows(db, sense_ids: list[int], language_id: int,
         for row in paginate(lambda: db.table('tests')
                       .select('id, transcript, difficulty, vocab_token_map, vocab_sense_ids')
                       .eq('language_id', language_id).eq('is_active', True)
-                      .overlaps('vocab_sense_ids', [str(s) for s in chunk]), 1000):
+                      .overlaps('vocab_sense_ids', [str(s) for s in chunk]).order('id'), 1000):
             if row['id'] in seen_tests:
                 continue  # already assigned by an earlier chunk
             seen_tests.add(row['id'])

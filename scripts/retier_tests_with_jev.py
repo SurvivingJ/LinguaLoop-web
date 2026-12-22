@@ -108,11 +108,10 @@ def summarise(results: list) -> None:
 
 def verify_cost_logging(db, since_iso: str, expected_calls: int) -> int:
     """llm_calls.cost_usd has silently gone NULL before — check it landed."""
-    rows = (
-        db.table('llm_calls').select('cost_usd, task_name')
+    rows = list(paginate(
+        lambda: db.table('llm_calls').select('cost_usd, task_name')
         .eq('task_name', tier_classifier.PASSAGE_TASK)
-        .gte('created_at', since_iso).limit(2000).execute()
-    ).data or []
+        .gte('created_at', since_iso).order('id')))
     nulls = sum(1 for r in rows if r['cost_usd'] is None)
     total = sum(float(r['cost_usd']) for r in rows if r['cost_usd'] is not None)
     print(f'\nllm_calls: {len(rows)} rows for {tier_classifier.PASSAGE_TASK} '

@@ -135,7 +135,7 @@ while it holds files; the placement schema rollback refuses while placement sess
 
 1. Apply `migrations/calibration_pool_refresh_language_and_katakana.sql` and
    `migrations/pronunciation_distractors_ja_kana_pattern.sql`.
-2. `python scripts/build_calibration_distractor_cache.py --refresh-pool --word-language 3` — rebuilds the ja pool
+2. `python scripts/build_calibration_distractor_cache.py --refresh-pool --word-language 3 --apply` — rebuilds the ja pool
    only; record the zh and en pool row counts before and after (they must not change).
 3. Delete the ja pronunciation-cache rows whose anchor has fewer than 3 cached wrong readings consistent with the
    word's visible kana. Count first (read-only, 2026-11-19: **277 of 567** kanji+kana anchors; the spec estimated
@@ -159,7 +159,7 @@ while it holds files; the placement schema rollback refuses while placement sess
     WHERE c.anchor_sense_id = k.anchor_sense_id AND c.mode = 'pronunciation' AND k.consistent < 3;
    ```
 4. Refill: `python scripts/build_calibration_distractor_cache.py --word-language 3 --definition-language 3 --mode
-   pronunciation`, then `--coverage` (run `calibration_clear_distractor_cache_misses()` first if misses block it).
+   pronunciation --apply`, then `--coverage` (run `calibration_clear_distractor_cache_misses()` first if misses block it).
 5. Gate: `python scripts/placement_readiness_gate.py --word-language 3 --psql "<DSN>"` must print PASS for (3, 1),
    (3, 2) and (3, 3). The exam-list share check needs the ADR-054 JLPT file (TASK-1053); until then say so in the log.
    On the local sample, before the refresh, (3, 2) fails at 69% ready, as live does.
@@ -226,7 +226,7 @@ applied when they were written. The database was 473.15 MB on 2026-11-24, so the
   review, 493 written), 5,280 en/zh glosses, hiragana pronunciations on the 2,640 native rows.
 - **Not done — blocked on the OpenRouter key (total limit $11 spent):** N3 embeddings (1,320 senses, ≈$0.0002), then
   the ja pool refresh (`calibration_refresh_anchor_pool(3)`), cache fill
-  (`build_calibration_distractor_cache.py --word-language 3`) and the ja gates. Until then N3 words have exercises but
+  (`build_calibration_distractor_cache.py --word-language 3 --apply`) and the ja gates. Until then N3 words have exercises but
   are not placement anchors.
 - Exercises: fat-seed (110 runs × 12, `claude -p`, $58.75 notional incl. re-reviews), uploaded `--no-render`, then
   rendered with every judge on Claude (Sonnet, 12,445 judge calls, $163.13 notional) **fail-closed**: judges ran inside

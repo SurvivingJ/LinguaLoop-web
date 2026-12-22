@@ -6,12 +6,12 @@
 The font is not in the repo: any Shippori Mincho Bold file (Google Fonts, OFL)
 works, or a subset holding only 道. Needs Pillow.
 """
-import sys
-from PIL import Image, ImageDraw, ImageFont
-FONT, OUT = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'static/icons'
+import argparse
+
 A, B, CREAM = (0xD2, 0x4A, 0x2C), (0xA8, 0x30, 0x1B), (0xFF, 0xF3, 0xE6)
 
 def grad(n):
+    from PIL import Image
     im = Image.new('RGB', (n, n))
     px = im.load()
     for y in range(n):
@@ -20,7 +20,8 @@ def grad(n):
             px[x, y] = tuple(round(A[i] * (1 - t) + B[i] * t) for i in range(3))
     return im
 
-def icon(n, maskable=False, rounded=True):
+def icon(font, n, maskable=False, rounded=True):
+    from PIL import Image, ImageDraw, ImageFont
     im = grad(n).convert('RGBA')
     d = ImageDraw.Draw(im)
     s = 0.8 if maskable else 1.0  # maskable: keep the art in the middle 80%
@@ -28,7 +29,7 @@ def icon(n, maskable=False, rounded=True):
     inset = pad + n * s * 0.09
     d.rounded_rectangle([inset, inset, n - inset, n - inset], radius=n * s * 0.14,
                         outline=CREAM + (140,), width=max(2, round(n * s * 0.02)))
-    f = ImageFont.truetype(FONT, round(n * s * 0.56))
+    f = ImageFont.truetype(font, round(n * s * 0.56))
     d.text((n / 2, n / 2 + n * s * 0.02), '道', font=f, fill=CREAM + (255,), anchor='mm')
     if rounded and not maskable:
         m = Image.new('L', (n, n), 0)
@@ -36,9 +37,20 @@ def icon(n, maskable=False, rounded=True):
         im.putalpha(m)
     return im
 
-icon(192).save(f'{OUT}/icon-192.png', optimize=True)
-icon(512).save(f'{OUT}/icon-512.png', optimize=True)
-icon(512, maskable=True).save(f'{OUT}/icon-maskable-512.png', optimize=True)
-icon(180, rounded=False).convert('RGB').save(f'{OUT}/apple-touch-icon.png', optimize=True)
-icon(64).save(f'{OUT}/favicon-64.png', optimize=True)
-print('ok')
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Draw the install icons.')
+    parser.add_argument('font', help='path to a Shippori Mincho Bold .ttf')
+    parser.add_argument('out', nargs='?', default='static/icons', help='output folder (default %(default)s)')
+    args = parser.parse_args(argv)
+    font, out = args.font, args.out
+    icon(font, 192).save(f'{out}/icon-192.png', optimize=True)
+    icon(font, 512).save(f'{out}/icon-512.png', optimize=True)
+    icon(font, 512, maskable=True).save(f'{out}/icon-maskable-512.png', optimize=True)
+    icon(font, 180, rounded=False).convert('RGB').save(f'{out}/apple-touch-icon.png', optimize=True)
+    icon(font, 64).save(f'{out}/favicon-64.png', optimize=True)
+    print('ok')
+
+
+if __name__ == '__main__':
+    main()

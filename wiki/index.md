@@ -1,6 +1,10 @@
 # LinguaDojo Wiki Index
 Last updated: 2026-12-22 (welcome flow built in the repo, TASK-1361–1365, [[tasklist/welcome-flow.tasks]]; migration live, code not deployed.)
+
+Prior: 2026-12-22 (**SCRIPT AUDIT** — every script reviewed, 10 retired, the rest documented in [[scripts/index]]; the nightly Dual Translation error-profile job runs again once deployed.)
+
 Prior: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
+
 Prior: 2026-12-22 (**FILE-LIST INDEXES REBUILT** — live: database 326 MB of 500. See [[evaluations/database-audit-2026-12-22]].)
 
 Prior: 2026-12-22 (**BULK UPDATES** — live: maintenance scripts send up to 500 changes per request. See [[evaluations/database-audit-2026-12-22]].)
@@ -212,6 +216,18 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 ## Overview
 - [[overview/project]] — What LinguaLoop is and why it exists
 - [[overview/project.tech]] — Tech stack, architecture, nightly jobs, admin pipeline dashboard (re-verified 2026-11-23)
+
+## Scripts
+- [[scripts/index]] — **NEW 2026-12-22**: every script we keep, what it does, what it writes and costs, how to run it; retired scripts
+- [[scripts/tests-and-topics]] — Making topics and comprehension tests, building tests offline, and repairing what is attached to a test: sentences, embeddings, tiers, answer choices.
+- [[scripts/vocabulary-and-senses]] — The dictionary: words, two-level definitions, glosses in other languages, embeddings, readings, and the links between a test and its words.
+- [[scripts/exercises]] — Word assets and vocabulary-ladder exercises: building them with hosted models or in a Claude Code session, audio, explanations, measure words and counters, and the lookup files the exercises need.
+- [[scripts/reading-aids-and-zh-text]] — Pinyin, furigana and pitch for tests, and the tools for fixing Chinese word splitting in stored tests.
+- [[scripts/calibration-and-placement]] — The pool of words used to estimate vocabulary size, its cached wrong answers, and the checks to run after changing the SQL behind it.
+- [[scripts/dual-translation]] — Grading, error profiles, grading data, and the native-language reference sentences.
+- [[scripts/drills-and-languages]] — Grammar, particle and idiom content kept as files in the repo, and what is needed to add a study language.
+- [[scripts/evaluation]] — Measuring generation quality, judges, tiers, prompts and test selection.
+- [[scripts/operations]] — Housekeeping, the test account, and generated site files.
 
 ## Features
 - [[features/new-word-drill]] — **2026-11-10 IN PROGRESS (built, live)**: every new word is drilled to a target of counted correct answers (5/3/2/2, spaced, varied formats, cold recall first) over four intro sessions before joining the ladder at ring 2; research-backed (successive relearning)
