@@ -12,8 +12,8 @@
 -- senses is picked more often" note of the previous version cannot occur: the
 -- unique key uq_sense_def_level allows one such sense per headword.)
 --
--- STATUS: NOT APPLIED. Independent of any app deploy, in either order.
--- Rollback: re-run get_quiz_distractors_sample_ids_first.sql.
+-- STATUS: APPLIED to the live project 2026-12-22 (20261222123633).
+-- Rollback: re-run archive/get_quiz_distractors_sample_ids_first.sql.
 -- =============================================================================
 
 BEGIN;

@@ -7752,3 +7752,6 @@ Owner approved ("Yes go ahead"). Permanently deleted 1,088 files, after re-check
 
 ## [2026-12-22] update | Slow queries: two migrations written and tested (not applied)
 Owner: "Yes" to a pull request and to starting on the slow queries. PR #126 opened (includes PR #124's commits). S3 `tests_vocab_zipf.sql` and S4 `get_quiz_distractors_shuffle_headwords.sql` written; timings and checks in [[evaluations/database-audit-2026-12-22]]. Tested on a local PostgreSQL 16 copy of the live rows (since deleted); live was only read. Applying needs the owner's approval. Pages updated: [[evaluations/database-audit-2026-12-22]], [[database/rpcs.tech]], index.
+
+## [2026-12-22] update | Applied live (owner go-ahead): tests_vocab_zipf, get_quiz_distractors_shuffle_headwords
+Owner: "Yes". Checked after: `recommended_tests_ranked` returns the same 15,382 rows (md5 per language, fixed `p_as_of`); `vocab_zipf` right on all 1,192 tests; test dates unchanged; live function bodies equal the files; no API or database errors. `get_recommended_tests` 1,230 to 272 ms on a new connection (92 ms after that); quiz options 76 ms (41 ms). Database 346 MB. `get_quiz_distractors_sample_ids_first.sql` archived. Pages updated: [[evaluations/database-audit-2026-12-22]], [[database/rpcs.tech]], [[database/schema.tech]], index.
