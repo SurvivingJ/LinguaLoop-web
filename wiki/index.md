@@ -1,5 +1,6 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
+Last updated: 2026-12-22 (three welcome-flow prototypes in `wiki/demos/welcome-*.html`, no app code changed.)
+Prior: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
 Prior: 2026-12-22 (old daily load removed; a study plan is now required, [[decisions/ADR-086-study-plan-required]].)
 Prior: 2026-12-22 (old fallbacks and unused code deleted, code only; see [[log]].)
 
@@ -249,6 +250,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[features/knowledge-report.tech]] — Estimator formula and gates, every metric's SQL, RPCs, `/api/knowledge/*` routes, entitlement seam and 402, snapshots, exam-list tables, performance, security, tests
 - [[features/vocab-placement]] — **NEW 2026-11-18 (planned)**: a short adaptive placement test built on the vocabulary check; zh/ja ask the meaning, then the reading after a right meaning (zh with tones); about 7 minutes (60 questions); a range, never a level
 - [[features/vocab-placement.tech]] — Placement mode schema (new columns, no new tables), SQL functions, adaptive band allocation, stopping rule, pair estimator, evidence writes and reading-gap queue, report integration, IRT v2 shadow plan, validation V0–V10
+- Mockups: `wiki/demos/welcome-a-guided.html`, `welcome-b-one-page.html`, `welcome-c-mountain.html` — **NEW 2026-12-22, for the owner to choose from**: new-learner welcome (language, official level, daily minutes, skills, then a placement that starts at the stated level), sample data, zh/ja/en
 - Mockups: `wiki/demos/knowledge-report-pro-mockups.html` — **NEW 2026-11-18**: five interactive Pro-view options (evidence ledger, exam map, frequency profile, skills & trouble words, reading readiness) on the owner's real ja/zh data and two synthetic learners
 - Mockups: `wiki/demos/knowledge-report-full-mockups.html` — **NEW 2026-11-18**: three complete learner-facing reports (A one scrolling report, B tabbed workspace, C exam-goal path), demo learner or the owner's real data, ja/zh
 - Mockup: `wiki/demos/knowledge-report-goal-path.html` — **NEW 2026-11-18, preferred layout**: the goal-path report fleshed out (estimate first, goal and exam date, level path, next steps, this week, keep missing, read next, skills, 13 weeks, lists), Pro and Core, ja and zh

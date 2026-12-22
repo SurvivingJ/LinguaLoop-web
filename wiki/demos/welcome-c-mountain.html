@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome C: the mountain path</title>
+<meta name="claude:search" content="Clickable prototype of a new-learner welcome for a language app, drawn as a mountain path with a gate for each exam level. The learner reads sample sentences to find the gate where it gets hard, burns down an incense stick to set daily minutes, stamps the skills to keep, then climbs the path in a short vocabulary placement. Illustrated onboarding, sample data.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Manrope:wght@400..700&family=Noto+Serif+SC:wght@500;600;700&family=Shippori+Mincho:wght@500;700&display=swap"><style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5eee2,#14110f);--surface:light-dark(#fff,#1f1a16);--surface-2:light-dark(#ede4d3,#2a2420);
+--ink:light-dark(#231d18,#ede6da);--ink-2:light-dark(#655b51,#b0a699);--line:light-dark(#e0d3bc,#3a322c);--line-strong:light-dark(#b9a684,#6a5d50);
+--brand:light-dark(#b8321a,#f06a4a);--brand-ink:light-dark(#fff3e6,#14110f);--brand-wash:light-dark(#f6e3e0,#3c231c);
+--glow:light-dark(#b8862b,#d4af63);--glow-text:light-dark(#7d570c,#e8c777);--glow-wash:light-dark(#f4ecdd,#382e20);
+--good:light-dark(#2e7a3d,#7cc48e);--good-wash:light-dark(#deeae0,#2a3227);--bad:light-dark(#b0281a,#f2836c);--bad-wash:light-dark(#f2ddda,#3d2721);
+--shadow:0 1px 2px rgb(60 40 20/.1),0 12px 24px -14px rgb(60 40 20/.4);
+--display:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--body:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;--cjk:'Noto Serif SC','Songti SC',STSong,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(32px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;text-wrap:balance;font-variant-numeric:lining-nums}
+h1:focus{outline:0}
+h2{font:700 24px/1.15 var(--display);font-variant-numeric:lining-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.muted{color:var(--ink-2)}.small{font-size:14px}
+:lang(zh){font-family:var(--cjk)}:lang(ja){font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:1.5px solid transparent;border-radius:16px;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{background:var(--surface-2);color:var(--ink-2);cursor:default;filter:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.link{border:0;background:none;min-height:44px;padding:0 6px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:15px}
+.chip[aria-checked=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.seal{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:9px;background:var(--brand);color:var(--brand-ink);font:700 23px/1 var(--cjk)}
+.switch{position:relative;flex:none;display:block;width:48px;height:28px;border-radius:99px;background:var(--line-strong);transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surface);transition:transform .15s}
+[aria-checked=true]>.switch{background:var(--brand)}[aria-checked=true]>.switch::after{transform:translateX(20px)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--brand);cursor:pointer}
+.note{padding:12px 14px;border-radius:14px;background:var(--glow-wash);font-size:15px}
+.proto{font-size:13px;color:var(--ink-2)}.proto button{border:0;background:none;padding:12px 6px;font-weight:700;text-decoration:underline;color:inherit}
+/* placement */
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14px;color:var(--ink-2);font-weight:600}
+.qbar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden}.qbar i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .3s}
+.qword{font-size:clamp(44px,11vw,68px);line-height:1.15;font-weight:600;text-align:center;padding:22px 0 14px}
+.qword:not(:lang(zh)):not(:lang(ja)){font-family:var(--display);font-weight:700}
+.qask{text-align:center;font-weight:700;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;text-align:start;border:1.5px solid var(--line-strong);border-radius:15px;background:var(--surface);color:var(--ink);font-weight:600}
+.opt:hover{border-color:var(--ink)}.opt kbd{font:600 13px var(--body);color:var(--ink-2);width:1em}
+.idk{display:block;margin:6px auto 0}
+.reveal{display:grid;gap:10px}
+.rrow{display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 14px;border-radius:14px;font-weight:600}
+.rrow span:first-child{font-size:14px;font-weight:500}.rrow.y{background:var(--good-wash)}.rrow.n{background:var(--bad-wash)}.rrow b.y{color:var(--good)}.rrow b.n{color:var(--bad)}
+.qnext{margin:4px 0 6px;text-align:center;font-size:15px;color:var(--ink-2)}
+.reveal .btn{width:100%}
+/* result */
+.range{position:relative;height:18px;border-radius:9px;background:var(--surface-2);margin:14px 0 6px}
+.range i{position:absolute;inset-block:0;border-radius:9px;background:var(--brand)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.big{font:700 clamp(40px,8vw,60px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.words{display:grid;gap:0;padding:0;margin:0;list-style:none}
+.words li{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.words li b{font-size:19px;font-weight:600}.words small{font-size:14px;color:var(--ink-2)}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}.tag.r{background:var(--good-wash);color:var(--good)}.tag.m{background:var(--glow-wash);color:var(--glow-text)}.tag.x{background:var(--surface-2);color:var(--ink-2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--sky1:light-dark(#f3c9a0,#1b1420);--sky2:light-dark(#fbeed8,#4a2a35);--sun:light-dark(#c9391d,#f3e3c0);--m1:light-dark(#d9b9a0,#3d2733);--m2:light-dark(#a98a80,#2d1e2a);--m3:light-dark(#5d5357,#201621);--m4:light-dark(#2f2a2e,#130d14);--path:light-dark(#fbeed8,#d9b98a)}
+.app{height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(380px,1fr)}
+.scene{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 62%)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{position:absolute;left:12%;top:13%;width:clamp(64px,13vw,150px);aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.brand{position:absolute;left:20px;top:18px;font:700 24px/1 var(--display)}
+.gate{position:absolute;width:56px;height:60px;margin:-46px 0 0 -28px;padding:0;border:0;background:none;display:grid;justify-items:center;align-content:end;color:#231d18}
+.gate svg{width:42px;height:34px;overflow:visible}.gate svg path{fill:none;stroke:var(--gc,#8d7d78);stroke-width:4.4;stroke-linecap:round}
+.gate.lit{--gc:#e0492a}.gate span{font:700 14px/1 var(--body);padding:4px 7px;border-radius:7px;background:#fbf4e6;color:#231d18;white-space:nowrap;margin-bottom:3px}
+.gate[aria-pressed=true] span,.gate.here span{background:#b8321a;color:#fff3e6}.gate:disabled{cursor:default}
+.dots{position:absolute;top:62px;display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid #fbf4e6;background:#fbf4e6}.dots i.r{background:#2e7a3d}.dots i.m{background:#d4a03a}.dots i.x{background:#5d5357}
+.me{position:absolute;width:26px;height:44px;margin:-40px 0 0 24px;transition:left .5s cubic-bezier(.3,.7,.3,1),top .5s cubic-bezier(.3,.7,.3,1);z-index:2;pointer-events:none}
+.panel{display:flex;flex-direction:column;height:100dvh;background:var(--bg)}
+.stage{flex:1;overflow:auto;padding:clamp(20px,5vh,56px) clamp(18px,4vw,52px) 20px}.in{display:grid;gap:20px;max-width:540px;margin:auto}
+.dock{padding:10px clamp(18px,4vw,52px) max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.dock>div{max-width:540px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}.dock .proto{grid-column:1/-1;text-align:center}.dock .btn:only-of-type{grid-column:1/-1}
+.sent{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;box-shadow:var(--shadow)}.sent .s{font-size:clamp(24px,3.4vw,31px);line-height:1.45;font-weight:500}.sent .s:not([lang]){font-family:var(--display);font-weight:700;line-height:1.2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{padding:0 8px}
+.alt{display:flex;flex-wrap:wrap;gap:0 18px}.alt .link{padding:0}
+.tiles{display:grid;gap:10px}.lang{display:flex;align-items:center;gap:16px;min-height:72px;padding:10px 18px;border:1.5px solid var(--line-strong);border-radius:18px;background:var(--surface);text-align:start}.lang b{font-size:25px;font-weight:600;min-width:4.2em}.lang[aria-checked=true]{border-color:var(--brand);background:var(--brand-wash);box-shadow:inset 0 0 0 1px var(--brand)}
+.incense{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:end}.incense p b{font:700 80px/.85 var(--display);font-variant-numeric:lining-nums;letter-spacing:-.04em}
+.burn{position:relative;height:210px;width:110px}.burn .st{position:absolute;bottom:34px;left:52px;width:6px;border-radius:3px 3px 0 0;background:linear-gradient(#e0492a 0 5px,#3a2d26 5px 9px,#a8703f 9px)}
+.burn .bowl{position:absolute;bottom:0;left:8px;width:94px;height:40px;border-radius:8px 8px 46px 46px;background:#6f4632;border-top:8px solid #8d5c42}
+.burn svg{position:absolute;left:30px;width:50px;height:56px}.burn svg path{fill:none;stroke:var(--ink-2);stroke-width:2;opacity:.55;stroke-linecap:round}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}
+.stp{border:0;background:none;padding:0;display:grid;justify-items:center;gap:7px;align-content:start;text-align:center;font-size:14px;font-weight:700;line-height:1.2}
+.stp i{display:grid;place-items:center;width:min(100%,82px);aspect-ratio:1;border-radius:13px;background:#b8321a;color:#fff3e6;font:700 clamp(30px,5vw,42px)/1 var(--cjk);box-shadow:inset 0 0 0 4px #b8321a,inset 0 0 0 5.5px #fff3e6;transform:rotate(-1.5deg);transition:transform .15s}.stp:nth-child(even) i{transform:rotate(2deg)}.stp:hover i{transform:scale(1.04)}
+.stp[aria-checked=false] i{background:none;color:var(--ink-2);box-shadow:none;border:2px dashed var(--line-strong);transform:none}.stp small{font-weight:500;color:var(--ink-2);font-size:14px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px 0;border-block:1px solid var(--line)}
+@media(max-width:899px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:36dvh minmax(0,1fr)}.panel{height:auto;min-height:0}.stage{padding-top:20px}.gate{width:46px;margin-left:-23px}.gate svg{width:32px;height:26px}.gate span{font-size:13px;padding:3px 5px}.brand{font-size:20px;top:14px}.burn{height:150px}.incense p b{font-size:64px}.dots{top:60px;gap:2px}.dots i{width:10px;height:10px}.sun{width:62px;top:19%}h1{font-size:32px}}
+</style></head><body>
+<div class="app"><section class="scene" id="scene" aria-label="Mountain path with one gate for each level"></section>
+<main class="panel"><div class="stage" id="stage"><div class="in" id="in"></div></div><div class="dock" id="dock"></div></main></div>
+<script>
+/* ---------- Sample data. Levels for Chinese follow the 2025 HSK list, Japanese the open JLPT lists;
+   English levels are illustrative. A word is [word, meaning, 3 wrong meanings, reading, 3 wrong readings]. ---------- */
+const LANGS = {
+  zh: { name: 'Chinese', native: '中文', scale: 'HSK', pool: 3623, minutes: 7, readingAsk: 'How is it read? Mind the tones.', reading: 'Pinyin',
+    levels: [
+      { n: '1', words: 300, can: 'Greet people, say when and where', s: '我明天去医院。', t: 'I’m going to the hospital tomorrow.' },
+      { n: '2', words: 500, can: 'Shop, order food, make simple plans', s: '我正在准备明天的考试。', t: 'I’m preparing for tomorrow’s exam.' },
+      { n: '3', words: 1000, can: 'Handle daily life, study and travel', s: '这是一个学习中文的好机会。', t: 'This is a good opportunity to study Chinese.' },
+      { n: '4', words: 2000, can: 'Talk about work, give opinions and reasons', s: '这次旅行给了我很多经验。', t: 'This trip gave me a lot of experience.' },
+      { n: '5', words: 3600, can: 'Follow news and TV with some gaps', s: '他的身体正在慢慢恢复，情况已经稳定了。', t: 'He is slowly recovering, and his condition is now stable.' },
+      { n: '6', words: 5400, can: 'Read long articles, discuss abstract topics', s: '人们常常忽略自己对手机的依赖。', t: 'People often overlook their dependence on their phones.' },
+      { n: '7–9', words: 11000, can: 'Academic and professional Chinese', s: '双方斟酌再三，终于达成了妥协。', t: 'After much deliberation, the two sides finally reached a compromise.' }],
+    bank: [
+      [['明天', 'tomorrow', ['yesterday', 'this morning', 'next week'], 'míngtiān', ['mìngtián', 'jīnnián', 'jìnniǎn']],
+       ['喝', 'to drink', ['to eat', 'to buy', 'to look'], 'hē', ['hé', 'chī', 'chí']],
+       ['医院', 'hospital', ['school', 'shop', 'station'], 'yīyuàn', ['yìyuán', 'xuéxiào', 'xuěxiāo']]],
+      [['准备', 'to prepare', ['to finish', 'to practise', 'to invite'], 'zhǔnbèi', ['zhūnbēi', 'jìhuà', 'jǐhuá']],
+       ['介绍', 'to introduce', ['to thank', 'to help', 'to visit'], 'jièshào', ['jiéshāo', 'bāngzhù', 'bǎngzhū']],
+       ['游泳', 'to swim', ['to run', 'to climb', 'to dance'], 'yóuyǒng', ['yōuyòng', 'pǎobù', 'pāobǔ']]],
+      [['机会', 'opportunity', ['habit', 'plan', 'result'], 'jīhuì', ['jǐhuí', 'xíguàn', 'xǐguān']],
+       ['环境', 'environment', ['climate', 'attitude', 'direction'], 'huánjìng', ['huànjīng', 'qìhòu', 'qǐhóu']],
+       ['简单', 'simple', ['strange', 'serious', 'common'], 'jiǎndān', ['jiàndǎn', 'qíguài', 'qìguāi']]],
+      [['旅行', 'to travel', ['to move house', 'to exercise', 'to rest'], 'lǚxíng', ['lǜxǐng', 'bānjiā', 'bǎnjià']],
+       ['经验', 'experience', ['education', 'knowledge', 'skill'], 'jīngyàn', ['jìngyán', 'jiàoyù', 'jiǎoyú']],
+       ['保护', 'to protect', ['to give up', 'to provide', 'to criticise'], 'bǎohù', ['bàohú', 'fàngqì', 'fángqí']]],
+      [['恢复', 'to recover', ['to increase', 'to reduce', 'to delay'], 'huīfù', ['huǐfú', 'zēngjiā', 'zèngjiǎ']],
+       ['矛盾', 'contradiction', ['difference', 'reason', 'evidence'], 'máodùn', ['màodūn', 'qūbié', 'qǔbiě']],
+       ['稳定', 'stable', ['strict', 'flexible', 'sudden'], 'wěndìng', ['wèndǐng', 'yángé', 'yàngē']]],
+      [['忽略', 'to overlook', ['to deny', 'to emphasise', 'to imitate'], 'hūlüè', ['húlüè', 'fǒurèn', 'fǒurén']],
+       ['依赖', 'to rely on', ['to compete for', 'to look down on', 'to give in to'], 'yīlài', ['yìlái', 'zhēngduó', 'zhèngduǒ']],
+       ['罕见', 'rarely seen', ['widespread', 'obvious', 'out of date'], 'hǎnjiàn', ['hànjiān', 'pǔbiàn', 'pūbiān']]],
+      [['妥协', 'to compromise', ['to clash', 'to surrender', 'to cooperate'], 'tuǒxié', ['tuōxiě', 'chōngtū', 'chóngtǔ']],
+       ['斟酌', 'to weigh carefully', ['to overturn', 'to announce', 'to carry out'], 'zhēnzhuó', ['zhènzhuō', 'tuīfān', 'tuìfán']],
+       ['敷衍', 'to do something half-heartedly', ['to show off', 'to flatter', 'to keep a secret'], 'fūyǎn', ['fùyàn', 'xuànyào', 'xuányāo']]]],
+    skills: [['reading', 'Reading', '读', 'Read a text, answer questions', 30], ['listening', 'Listening', '听', 'Hear it first, read it after', 32], ['dictation', 'Dictation', '写', 'Type what you hear', 14],
+      ['pinyin', 'Pinyin', '音', 'Tones and spelling', 6], ['measure', 'Measure words', '量', 'Pick 个, 本, 张 and the rest', 6], ['flashcards', 'Flashcards', '卡', 'One short round a day', 0],
+      ['translation', 'Dual translation', '译', 'Translate out and back again', 24], ['vocab', 'Vocabulary review', '复', 'Keep words from fading', 70]] },
+  ja: { name: 'Japanese', native: '日本語', scale: 'JLPT', pool: 3175, minutes: 7, readingAsk: 'How is it read?', reading: 'Reading',
+    levels: [
+      { n: 'N5', words: 700, can: 'Greet people, read simple signs', s: '明日、病院に行きます。', t: 'I’m going to the hospital tomorrow.' },
+      { n: 'N4', words: 1350, can: 'Follow slow everyday conversation', s: '旅行の準備はもう終わりましたか。', t: 'Have you finished preparing for the trip?' },
+      { n: 'N3', words: 3400, can: 'Get the gist of news and daily talk', s: '天気は私たちの気分に影響を与える。', t: 'The weather affects our mood.' },
+      { n: 'N2', words: 5100, can: 'Read articles, work in Japanese', s: '彼の説明には矛盾が多く、信用できない。', t: 'His explanation is full of contradictions and can’t be trusted.' },
+      { n: 'N1', words: 7700, can: 'Follow lectures and editorials', s: '双方が妥協し、計画は大幅に見直された。', t: 'Both sides compromised and the plan was substantially revised.' }],
+    bank: [
+      [['病院', 'hospital', ['school', 'bank', 'library'], 'びょういん', ['びょうき', 'だいがく', 'かいいん']],
+       ['飲む', 'to drink', ['to read', 'to buy', 'to rest'], 'のむ', ['よむ', 'かむ', 'すむ']],
+       ['大変', 'very hard, tough', ['important', 'quiet', 'famous'], 'たいへん', ['たいせつ', 'へんじ', 'だいがく']]],
+      [['経験', 'experience', ['economy', 'plan', 'exam'], 'けいけん', ['けいかく', 'しけん', 'けいざい']],
+       ['準備', 'preparation', ['explanation', 'address', 'competition'], 'じゅんび', ['じゅうしょ', 'せつめい', 'ばんぐみ']],
+       ['複雑', 'complicated', ['simple', 'dangerous', 'convenient'], 'ふくざつ', ['ふくしゅう', 'ざっし', 'かんたん']]],
+      [['影響', 'influence', ['impression', 'shadow', 'custom'], 'えいきょう', ['えいえん', 'おんきょう', 'けいこう']],
+       ['我慢', 'putting up with something', ['being proud', 'being satisfied', 'complaining'], 'がまん', ['じまん', 'まんぞく', 'ふまん']],
+       ['緊張', 'being nervous', ['being forbidden', 'going on a business trip', 'being moved'], 'きんちょう', ['しゅちょう', 'きんし', 'かくちょう']]],
+      [['矛盾', 'contradiction', ['standard', 'waste', 'suspicion'], 'むじゅん', ['きじゅん', 'むだ', 'ひょうじゅん']],
+       ['怠る', 'to neglect', ['to refuse', 'to apologise', 'to be taught'], 'おこたる', ['ことわる', 'おそわる', 'あやまる']],
+       ['省略', 'leaving something out', ['strategy', 'details', 'reflection'], 'しょうりゃく', ['せいりゃく', 'しょうさい', 'けいりゃく']]],
+      [['妥協', 'compromise', ['cooperation', 'inertia', 'boundary'], 'だきょう', ['きょうりょく', 'だせい', 'きょうかい']],
+       ['促す', 'to urge', ['to overturn', 'to give (treatment, aid)', 'to hold (an event)'], 'うながす', ['くつがえす', 'ほどこす', 'もよおす']],
+       ['大幅', 'substantial, large-scale', ['rough, careless', 'gradual', 'temporary'], 'おおはば', ['だいふく', 'おおがら', 'はばひろ']]]],
+    skills: [['reading', 'Reading', '読', 'Read a text, answer questions', 30], ['listening', 'Listening', '聴', 'Hear it first, read it after', 34], ['dictation', 'Dictation', '書', 'Type what you hear', 14],
+      ['pitch', 'Pitch accent', '調', 'Hear where the pitch drops', 8], ['flashcards', 'Flashcards', '札', 'One short round a day', 0],
+      ['translation', 'Dual translation', '訳', 'Translate out and back again', 24], ['vocab', 'Vocabulary review', '復', 'Keep words from fading', 72]] },
+  en: { name: 'English', native: 'English', scale: 'CEFR', pool: 3754, minutes: 5,
+    levels: [
+      { n: 'A1', can: 'Introduce yourself, ask simple questions', s: 'I have breakfast in the kitchen.', t: '' },
+      { n: 'A2', can: 'Shop, travel, talk about routine', s: 'Can I borrow your umbrella? It looks dangerous out there.', t: '' },
+      { n: 'B1', can: 'Get by in most everyday situations', s: 'She complained about the noise, but they avoided the subject.', t: '' },
+      { n: 'B2', can: 'Work and study in English', s: 'He was reluctant to sign without a thorough explanation.', t: '' },
+      { n: 'C1', can: 'Read demanding texts, argue a point', s: 'The rules may mitigate the damage, but only under close scrutiny.', t: '' },
+      { n: 'C2', can: 'Understand practically everything', s: 'His spurious claims did little to quell the unrest.', t: '' }],
+    bank: [
+      [['breakfast', 'the first meal of the day', ['the last meal of the day', 'a hot drink', 'a room for eating']], ['cheap', 'not costing much', ['very small', 'not clean', 'easy to find']], ['kitchen', 'the room where you cook', ['the room where you sleep', 'a tall cupboard', 'a garden wall']]],
+      [['borrow', 'to take something and give it back later', ['to give something as a present', 'to pay for something', 'to look for something']], ['dangerous', 'likely to hurt you', ['hard to understand', 'very exciting', 'far away']], ['forget', 'to not remember', ['to say sorry', 'to say no', 'to not agree']]],
+      [['complain', 'to say you are not happy about something', ['to ask for permission', 'to explain something clearly', 'to agree to do something']], ['avoid', 'to stay away from something', ['to go back to something', 'to get used to something', 'to take part in something']], ['improve', 'to get better', ['to get bigger', 'to go on longer', 'to happen again']]],
+      [['reluctant', 'not wanting to do something', ['certain to happen', 'unable to decide', 'proud of something']], ['thorough', 'covering every detail', ['done very quickly', 'only partly true', 'easy to break']], ['drawback', 'a disadvantage', ['a delay', 'a sudden change', 'a second attempt']]],
+      [['mitigate', 'to make something less severe', ['to copy closely', 'to move to a new place', 'to put off until later']], ['scrutiny', 'close, critical examination', ['strong disagreement', 'public approval', 'lack of care']], ['undermine', 'to weaken gradually', ['to describe too simply', 'to pay too little', 'to support from below']]],
+      [['spurious', 'false, though it seems genuine', ['said without thinking', 'extremely detailed', 'full of energy']], ['quell', 'to put an end to unrest', ['to provoke a quarrel', 'to ask repeatedly', 'to hide feelings']], ['laconic', 'using very few words', ['easily annoyed', 'painfully slow', 'deeply sad']]]],
+    skills: [['reading', 'Reading', 'R', 'Read a text, answer questions', 34], ['listening', 'Listening', 'L', 'Hear it first, read it after', 36], ['dictation', 'Dictation', 'D', 'Type what you hear', 14], ['flashcards', 'Flashcards', 'F', 'One short round a day', 0],
+      ['translation', 'Dual translation', 'T', 'Translate out and back again', 24], ['vocab', 'Vocabulary review', 'V', 'Keep words from fading', 74]] }
+};
+const NATIVE = [['en', 'English'], ['zh', '中文'], ['ja', '日本語'], ['es', 'Español']];
+
+/* ---------- Answers so far. level is 'new', 'unsure' or an index into levels. ---------- */
+const fresh = () => ({ step: 0, native: 'en', lang: 'zh', level: null, minutes: 30, off: [], newWords: 5, week: [1, 1, 1, 1, 1, 1, 1] });
+let S = fresh();
+const L = () => LANGS[S.lang];
+const label = i => S.lang === 'zh' ? 'HSK ' + L().levels[i].n : L().levels[i].n;
+const levelText = () => S.level === 'new' ? 'Brand new' : S.level === 'unsure' ? 'Not sure yet' : S.level === null ? '' : label(S.level);
+const startAt = () => typeof S.level === 'number' ? S.level : Math.floor((L().levels.length - 1) / 2);
+const suggestWords = m => m < 20 ? 3 : m < 40 ? 5 : m < 55 ? 8 : 10;
+const hm = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '');
+const skillOn = k => !S.off.includes(k);
+
+/* Minutes per skill for a day. Flashcards are fixed; freed time is shared among the skills that stay on. */
+function dayPlan(total) {
+  const on = L().skills.filter(s => skillOn(s[0])), rest = on.filter(s => s[0] !== 'flashcards'), out = {};
+  if (total <= 0) return out;
+  const flash = on.length > rest.length ? Math.min(total, total < 20 ? 2 : 4) : 0;
+  if (flash) out.flashcards = flash;
+  if (!rest.length) return out;
+  const sum = rest.reduce((a, s) => a + s[4], 0), left = total - flash;
+  const raw = rest.map(s => [s[0], left * s[4] / sum]);
+  raw.forEach(([k, v]) => out[k] = Math.floor(v));
+  let over = left - raw.reduce((a, [k]) => a + out[k], 0);
+  raw.sort((a, b) => (b[1] % 1) - (a[1] % 1)).forEach(([k]) => { if (over-- > 0) out[k]++; });
+  return out;
+}
+function toggleSkill(k) {
+  if (skillOn(k)) { if (S.off.length < L().skills.length - 1) S.off.push(k); }
+  else S.off = S.off.filter(x => x !== k);
+}
+const lastOn = k => skillOn(k) && S.off.length === L().skills.length - 1;
+function setLang(k) { S.lang = k; S.level = null; S.off = []; if (S.native === k) S.native = k === 'en' ? 'es' : 'en'; }
+
+/* ---------- Drawing helpers ---------- */
+const $ = (q, el = document) => el.querySelector(q);
+function paint(el, html) {              // redraw, keeping keyboard focus on the same control
+  const id = document.activeElement?.id;
+  el.innerHTML = html;
+  if (id) document.getElementById(id)?.focus({ preventScroll: true });
+}
+const tl = (text, tag = 'span') => S.lang === 'en' ? `<${tag}>${text}</${tag}>` : `<${tag} lang="${S.lang}">${text}</${tag}>`;
+
+/* ---------- Placement demo: 6 words. Starts at the stated level; right goes up, a missed meaning goes down. ---------- */
+const DEMO = 6;
+function placement(el, { onWord = () => {}, onDone }) {
+  const lang = L(), top = lang.levels.length - 1, used = new Set(), log = [];
+  let at = startAt(), word, stage, opts, gotMeaning;
+  const pick = () => {
+    for (let d = 0; d <= top; d++) for (const i of [at - d, at + d]) if (lang.bank[i]) {
+      const j = lang.bank[i].findIndex((_, n) => !used.has(i + '.' + n));
+      if (j >= 0) { used.add(i + '.' + j); at = i; return lang.bank[i][j]; }
+    }
+  };
+  const mix = (right, wrong) => { const a = [right, ...wrong]; const r = Math.floor(Math.random() * 4); return [...a.slice(r), ...a.slice(0, r)]; };
+  const frame = body => `<div class="qtop"><span>Word ${Math.min(log.length + (stage === 'reveal' ? 0 : 1), DEMO)} of ${DEMO}</span>${log.length >= 3 && log.length < DEMO ? '<button class="link small" data-q="stop">Stop here and see your result</button>' : '<span>Shortened demo</span>'}</div>
+    <div class="qbar"><i style="width:${log.length / DEMO * 100}%"></i></div>${body}`;
+  function ask() {
+    opts = stage === 'meaning' ? mix(word[1], word[2]) : mix(word[3], word[4]);
+    el.innerHTML = frame(`${tl(word[0], 'p').replace('<p', '<p class="qword"')}
+      <p class="qask" id="qask" tabindex="-1" role="status">${stage === 'meaning' ? 'What does it mean?' : lang.readingAsk}</p>
+      <div class="opts">${opts.map((o, i) => `<button class="opt" data-q="${i}"><kbd>${i + 1}</kbd><span${stage === 'reading' && S.lang === 'ja' ? ' lang="ja"' : ''}>${o}</span></button>`).join('')}</div>
+      <button class="link idk" data-q="idk">I don’t know</button>`);
+    $('#qask', el).focus({ preventScroll: true });
+  }
+  function next() { word = pick(); stage = 'meaning'; onWord({ at, log }); ask(); }
+  function finish(readingRight) {
+    const res = !gotMeaning ? 'x' : word[3] && !readingRight ? 'm' : 'r', was = at;
+    log.push({ word: word[0], meaning: word[1], reading: word[3] || '', level: was, res });
+    at = res === 'r' ? Math.min(top, at + 1) : res === 'x' ? Math.max(0, at - 1) : at;
+    stage = 'reveal';
+    const move = log.length >= DEMO ? '' : at > was ? 'Next word: a step harder.' : at < was ? 'Next word: a step easier.' : 'Next word: about the same level.';
+    const row = (name, val, ok, l) => `<p class="rrow ${ok ? 'y' : 'n'}"><span>${name}</span><span${l ? ` lang="${l}"` : ''}>${val}</span><b class="${ok ? 'y' : 'n'}">${ok ? 'Right' : 'Missed'}</b></p>`;
+    onWord({ at, log, moved: true });
+    el.innerHTML = frame(`${tl(word[0], 'p').replace('<p', '<p class="qword"')}<div class="reveal" role="status">
+      ${row('Meaning', word[1], gotMeaning)}${word[3] ? (gotMeaning ? row(lang.reading, word[3], readingRight, S.lang === 'ja' ? 'ja' : '') : `<p class="rrow" style="background:var(--surface-2)"><span>${lang.reading}</span><span${S.lang === 'ja' ? ' lang="ja"' : ''}>${word[3]}</span></p>`) : ''}
+      <p class="qnext">${label(was)} word. ${move}</p><button class="btn" id="qgo" data-q="go">${log.length >= DEMO ? 'See your result' : 'Next word'}</button></div>`);
+    $('#qgo', el).focus({ preventScroll: true });
+  }
+  function act(a) {
+    if (a === 'stop') return end();
+    if (a === 'go') return log.length >= DEMO ? end() : next();
+    if (stage === 'reveal') return;
+    const ok = a !== 'idk' && opts[+a] === (stage === 'meaning' ? word[1] : word[3]);
+    if (stage === 'meaning') { gotMeaning = ok; if (ok && word[3]) { stage = 'reading'; return ask(); } return finish(false); }
+    finish(ok);
+  }
+  const click = e => { const b = e.target.closest('[data-q]'); if (b) act(b.dataset.q); };
+  const key = e => { if (/^[1-4]$/.test(e.key) && stage !== 'reveal' && !e.metaKey && !e.ctrlKey) act(String(e.key - 1)); };
+  const stop = () => { el.removeEventListener('click', click); removeEventListener('keydown', key); };
+  const end = () => { stop(); onDone(score(log)); };
+  el.addEventListener('click', click); addEventListener('keydown', key);
+  next();
+  return stop;
+}
+function score(log) {
+  const lang = L(), n = lang.levels.length;
+  const mid = log.reduce((a, w) => a + w.level + { r: 1, m: .5, x: 0 }[w.res], 0) / log.length / n;
+  const half = log.length < DEMO ? .2 : .15, r = v => Math.round(Math.max(0, Math.min(1, v)) * lang.pool / 50) * 50;
+  return { log, lo: r(mid - half), hi: Math.min(lang.pool, r(mid + half)), early: log.length < DEMO };
+}
+function resultHTML(R) {
+  const lang = L(), c = k => R.log.filter(w => w.res === k).length, both = lang.reading ? 'meaning and reading' : 'meaning';
+  const tag = { r: 'Recognised', m: 'Practise reading', x: 'To learn' };
+  return `<p class="big">${R.lo ? R.lo.toLocaleString('en') + '–' + R.hi.toLocaleString('en') : 'Under ' + R.hi.toLocaleString('en')}</p>
+    <p>You recognised the ${both} of roughly this many of the ${lang.pool.toLocaleString('en')} ${lang.name} words the check draws from.</p>
+    <div class="range" role="img" aria-label="Estimated range on a scale from 0 to ${lang.pool}"><i style="left:${R.lo / lang.pool * 100}%;right:${100 - R.hi / lang.pool * 100}%"></i></div>
+    <div class="ends"><span>0</span><span>Rough estimate${R.early ? ', wider because you stopped early' : ''}</span><span>${lang.pool.toLocaleString('en')}</span></div>
+    <ul class="words" style="margin-top:18px">${R.log.map(w => `<li>${tl(w.word, 'b')}<small>${w.meaning}${w.reading ? ', ' + w.reading : ''}</small><span class="tag ${w.res}">${tag[w.res]}</span></li>`).join('')}</ul>`;
+}
+const todayList = () => { const p = dayPlan(S.minutes); return L().skills.filter(s => p[s[0]]).map(s => [s, p[s[0]]]).sort((a, b) => b[1] - a[1]); };
+
+let R = null, stopQuiz = null, look = 2, lo = -1, hi = 99, shown = false, moved = null, marks = [];
+/* The path climbs left to right in bends; t runs from 0 (foot) to 1 (summit), both in % of the scene. */
+const pathAt = t => [10 + 78 * t + 3 * Math.sin(t * 9.4), 90 - 60 * t];
+const gateAt = i => pathAt((i + .55) / L().levels.length);
+const gateArt = '<svg viewBox="0 0 42 34" aria-hidden="true"><path d="M9 34V7M33 34V7M2 5q19 5 38 0M7 15h28"/></svg>';
+const walker = '<svg viewBox="0 0 26 44" width="26" height="44" aria-hidden="true"><path d="M13 13c-6 0-9 9-9 22h18c0-13-3-22-9-22z" fill="#fff3e6"/><path d="M13 13c5 3 6 12 5 22h4c0-13-3-22-9-22z" fill="#d8c3a4"/><path d="M6 34l-1 9M19 34l1 9" stroke="#231d18" stroke-width="2.5"/><circle cx="13" cy="10" r="5.5" fill="#e6b98f"/><path d="M1 10L13 1l12 9z" fill="#c98a35"/><path d="M13 1l12 9H15z" fill="#a06a22"/></svg>';
+
+function scene() {
+  const n = L().levels.length, pts = Array.from({ length: 60 }, (_, i) => pathAt(i / 59).map(v => v.toFixed(1)).join(' ')).join('L');
+  const pick = S.step === 1 ? look : typeof S.level === 'number' ? S.level : null;
+  const at = S.step === 5 || S.step === 6 ? moved : pick, foot = pathAt(0), pos = at === null ? foot : gateAt(at);
+  if (!$('#scene .sun')) $('#scene').innerHTML = `<div class="sun"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 58Q10 44 18 47T34 34T50 40T66 26T82 33T100 18V100H0z" style="fill:var(--m1)"/><path d="M0 76Q14 60 26 63T48 47T66 41T84 22T100 14V100H0z" style="fill:var(--m2)"/>
+    <path d="M0 88Q16 80 30 76T56 60T76 42T92 27T100 25V100H0z" style="fill:var(--m3)"/><path d="M0 97Q22 92 44 86T74 72T100 60V100H0z" style="fill:var(--m4)"/>
+    <path d="M${pts}" fill="none" style="stroke:var(--path)" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="brand" style="color:var(--ink)">LinguaDojo</span><div id="gates"></div><div class="me" id="me">${walker}</div>`;
+  paint($('#gates'), L().levels.map((v, i) => { const [x, y] = gateAt(i), d = marks.filter(w => w.level === i);
+    return `<button class="gate ${pick !== null && i <= pick ? 'lit' : ''} ${S.step >= 5 && i === at ? 'here' : ''}" id="g-${i}" style="left:${x}%;top:${y}%" data-act="look:${i}" aria-pressed="${S.step === 1 && look === i}" aria-label="${label(i)}" ${S.step === 1 ? '' : 'disabled'}><span>${v.n}</span>${gateArt}${d.length ? `<b class="dots">${d.map(w => `<i class="${w.res}"></i>`).join('')}</b>` : ''}</button>`; }).join(''));
+  $('#me').style.left = pos[0] + '%'; $('#me').style.marginLeft = at === null ? '-13px' : pos[0] > 75 ? '16px' : '22px'; $('#me').style.top = pos[1] + '%';
+}
+const head = (h, p) => `<header style="display:grid;gap:8px"><h1 id="h" tabindex="-1">${h}</h1>${p ? `<p class="muted">${p}</p>` : ''}</header>`;
+const found = () => hi - lo <= 1 || (lo === L().levels.length - 1);
+const views = [
+  () => head('Which mountain are you climbing?', 'Find your place on the path, choose your pace, then climb. About ten minutes.') +
+    `<div class="tiles" role="radiogroup" aria-label="Language to learn">${Object.entries(LANGS).map(([k, l]) => `<button class="lang" id="l-${k}" role="radio" aria-checked="${S.lang === k}" data-act="lang:${k}"><b lang="${k}">${l.native}</b><span>${l.name}<br><span class="small muted">${l.scale}, ${l.levels.length} gates</span></span></button>`).join('')}</div>
+     <p style="margin-bottom:-10px"><b>Your own language</b></p><div class="chips" role="radiogroup" aria-label="Your own language">${NATIVE.filter(n => n[0] !== S.lang).map(([k, n]) => `<button class="chip" id="n-${k}" lang="${k}" role="radio" aria-checked="${S.native === k}" data-act="native:${k}">${n}</button>`).join('')}</div>`,
+  () => { const v = L().levels[look], done = found() && S.level !== null;
+    return head('Can you read this?', `<span role="status">${done ? `<b>Your climb starts at ${label(S.level)}.</b> ${lo === S.level && lo < L().levels.length - 1 && hi === lo + 1 ? `You read this one, and ${label(hi)} was too hard.` : hi === 0 ? 'Even the first gate is hard, so we’ll begin right there.' : lo === L().levels.length - 1 ? 'That’s the top gate.' : 'You chose this gate.'}` : `Answer for this sentence and we’ll move you up or down. If you know your ${L().scale} level, tap its gate.`}</span>`) +
+    `<div class="sent"><p><b>${label(look)}</b> <span class="muted small">${v.can}${v.words ? ', about ' + v.words.toLocaleString('en') + ' words' : ''}</span></p>${tl(v.s, 'p').replace('<p', '<p class="s"')}
+     ${v.t ? (shown ? `<p class="muted">${v.t}</p>` : '<button class="link small" id="show" data-act="show" style="justify-self:start;padding:0">Show the meaning</button>') : ''}
+     <div class="two"><button class="btn ghost" id="hard" data-act="hard">Too hard</button><button class="btn ghost" id="easy" data-act="easy">I can read it</button></div></div>
+     <div class="alt"><button class="link small" id="v-new" data-act="new">I’m brand new</button><button class="link small" id="v-un" data-act="unsure">Skip this, start in the middle</button></div>`; },
+  () => head('How long will you sit each day?', 'Zen halls timed a sitting by one stick of incense. Choose the length of yours.') +
+    `<div class="incense"><div class="burn" id="burn">${burn()}</div><p><b id="mn">${S.minutes}</b><br><span class="muted">minutes a day</span></p></div>
+     <input type="range" id="mr" min="10" max="120" step="5" value="${S.minutes}" aria-label="Minutes a day"><div class="chips">${[15, 30, 45, 60].map(m => `<button class="chip" id="m-${m}" aria-pressed="${S.minutes === m}" data-act="min:${m}">${m} min</button>`).join('')}</div><p class="muted" id="mt">${note()}</p>`,
+  () => head('Stamp the skills you’ll train', `Tap a stamp to leave that skill out. Your ${S.minutes} minutes are shared among the rest.`) +
+    `<div class="stamps">${L().skills.map(([k, n, g]) => `<button class="stp" id="s-${k}" role="switch" aria-checked="${skillOn(k)}" ${lastOn(k) ? 'aria-disabled="true"' : ''} data-act="skill:${k}"><i ${S.lang === 'en' ? '' : `lang="${S.lang}"`} aria-hidden="true">${g}</i><span>${n}<br><small>${skillOn(k) ? (dayPlan(S.minutes)[k] || 0) + ' min' : 'Left out'}</small></span></button>`).join('')}</div>
+     <p class="note" role="status">${S.off.length === L().skills.length - 1 ? 'At least one skill has to stay in.' : !skillOn('vocab') ? 'Without vocabulary review, words you learn won’t come back for review.' : 'Skills you leave out stay available from the rest of the app.'}</p>`,
+  () => S.level === 'new' ? head('You’re at the foot of the path', 'You start with the first words, so there’s nothing to check yet. The word check waits in My vocabulary.') + sum()
+    : head(typeof S.level === 'number' ? `Ready to climb from ${label(S.level)}?` : 'Ready to climb from the middle?', `A word check, about ${L().minutes} minutes. Recognise a word and you go up a gate. Miss it and you step down one.`) + `<p>For each word, pick its meaning${L().reading ? ', then how it’s read' : ''}. If you have no idea, choose “I don’t know”. If you think you know it, answer.</p>` + sum(),
+  () => '<div id="quiz"></div>',
+  () => head(R ? 'Here’s how far you see today' : 'Your path is ready') + (R ? `<div>${resultHTML(R)}</div>` : '') + `<h2>Today, ${hm(S.minutes)}</h2><div class="sum">${todayList().map(([s, m]) => `<span><b>${s[1]}</b> ${m} min</span>`).join('')}</div>`
+];
+const sum = () => `<div class="sum"><span><b>${hm(S.minutes)}</b> a day</span><span><b>${L().skills.length - S.off.length}</b> skills</span><span><b>${suggestWords(S.minutes)}</b> new words a day</span></div>`;
+const note = () => `${hm(S.minutes * 7)} a week, with room for about ${suggestWords(S.minutes)} new words a day.`;
+function burn() { const h = 14 + S.minutes / 120 * (innerWidth < 900 ? 52 : 100); return `<svg viewBox="0 0 50 56" aria-hidden="true" style="bottom:${h + 38}px"><path d="M25 55c-9-10 9-17 0-28s7-14 1-25"/></svg><div class="st" style="height:${h}px"></div><div class="bowl"></div>`; }
+const canGo = () => S.step !== 1 || S.level !== null;
+function draw(focus) {
+  paint($('#in'), views[S.step]()); scene();
+  const t = ['Set out', typeof S.level === 'number' ? `Start at ${label(S.level)}` : 'Find your gate first', 'Continue', 'Continue', S.level === 'new' ? 'See my first day' : 'Start climbing', '', 'Start today’s session'][S.step];
+  $('#dock').innerHTML = `<div>${S.step && S.step < 6 ? '<button class="btn ghost" data-act="back">Back</button>' : ''}${t ? `<button class="btn" id="go" data-act="go" ${canGo() ? '' : 'disabled'}>${t}</button>` : '<span></span>'}<p class="proto">Prototype, sample data ${S.step === 4 && S.level !== 'new' ? '<button data-act="skip">Skip the climb</button>' : ''}<button data-act="restart">Start over</button></p></div>`;
+  if (focus) { $('#stage').scrollTop = 0; $('#h')?.focus({ preventScroll: true }); }
+}
+function go(n) {
+  stopQuiz?.(); stopQuiz = null; S.step = n;
+  if (n < 5) marks = [];
+  if (n === 5) { marks = []; moved = startAt(); }
+  if (n === 6 && !R) moved = typeof S.level === 'number' ? S.level : null;
+  draw(true);
+  if (n === 5) stopQuiz = placement($('#quiz'), { onWord: ({ at, log }) => { moved = at; marks = log; scene(); }, onDone: r => { stopQuiz = null; R = r; go(6); } });
+}
+function resetLook() { look = Math.floor((L().levels.length - 1) / 2); lo = -1; hi = 99; shown = false; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const [a, v] = b.dataset.act.split(':'), top = L().levels.length - 1;
+  if (a === 'go') return S.step === 6 ? (b.textContent = 'The daily session would open here', b.disabled = true) : S.step === 4 && S.level === 'new' ? (R = null, go(6)) : go(S.step + 1);
+  if (a === 'skip') { R = null; return go(6); }
+  if (a === 'back') return go(S.step - 1);
+  if (a === 'restart') { S = fresh(); R = null; resetLook(); return go(0); }
+  if (a === 'new' || a === 'unsure') { S.level = a; return go(2); }
+  if (a === 'lang') { setLang(v); resetLook(); }
+  if (a === 'native') S.native = v;
+  if (a === 'show') shown = true;
+  if (a === 'look') { look = +v; S.level = look; lo = look - 1; hi = look; shown = false; }
+  if (a === 'easy') { if (hi <= look) hi = 99; lo = look; shown = false; if (lo === top) S.level = top; else if (hi === lo + 1) S.level = lo; else { S.level = null; look = Math.min(top, hi === 99 ? look + 1 : Math.floor((lo + hi) / 2)); } }
+  if (a === 'hard') { if (lo >= look) lo = -1; hi = look; shown = false; if (hi === 0) S.level = 0; else if (hi === lo + 1) { S.level = lo; look = lo; } else { S.level = null; look = Math.max(0, lo === -1 ? look - 1 : Math.floor((lo + hi) / 2)); } }
+  if (a === 'min') S.minutes = +v;
+  if (a === 'skill') toggleSkill(v);
+  draw();
+});
+document.addEventListener('input', e => { if (e.target.id !== 'mr') return; S.minutes = +e.target.value; $('#mn').textContent = S.minutes; $('#mt').textContent = note(); $('#burn').innerHTML = burn(); document.querySelectorAll('[id^=m-]').forEach(c => c.setAttribute('aria-pressed', c.id === 'm-' + S.minutes)); });
+resetLook(); draw(false);
+</script></body></html>
