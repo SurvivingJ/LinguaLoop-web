@@ -3,7 +3,7 @@ title: Flashcards — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./flashcards.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "user_flashcards table"
   - "dim_word_senses table"
@@ -52,7 +52,7 @@ All FSRS dates use one app-wide review calendar that rolls over at midnight Sydn
 
 ## FSRS Implementation
 
-`services/vocabulary/fsrs.py` implements the FSRS-4 algorithm:
+`services/vocabulary/fsrs.py` implements the published FSRS version 4 formula with its default weights (`data/fsrs/fsrs45_params.json`); SQL `fsrs_schedule_review` is the same (`migrations/fsrs_published_formula.sql`). `tests/test_fsrs_parity.py` compares both with numbers from the authors' package (PyPI `fsrs` 1.0.0). One forgetting curve everywhere, `R = 1 / (1 + days / (9 · stability))`: it sets the interval, scores the answer, and fades word knowledge in `bkt_apply_decay`. Learning and relearning cards use the same memory formula; only their due dates differ (again and hard: tomorrow).
 - Calculates new stability based on difficulty, elapsed time, and rating
 - Updates difficulty based on response quality
 - Computes next review interval from stability

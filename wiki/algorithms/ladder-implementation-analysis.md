@@ -34,7 +34,7 @@ The 2026-04-11 audit listed six "critical discrepancies." All six now read diffe
 
 | 2026-04-11 claim | 2026-05-11 reality |
 |---|---|
-| Ladder is 9 levels, not 10. Level 10 Capstone Production is missing. | Still 9 live exercise types. But a sixth cognitive family (`contextual_use`) is reserved in `FAMILY_WEIGHTS` with weight 0.18 and slot for the future capstone. Its absence caps any word's overall p_known at ≈ 0.92 until L10 ships. |
+| Ladder is 9 levels, not 10. Level 10 Capstone Production is missing. | Still 9 live exercise types. A sixth family (`contextual_use`) was reserved for the capstone; since TASK-1368 it does not count in the score, so its absence no longer blocks mastery. |
 | Promotion happens on any single first-try success. | Replaced. Promotion is now ring-based: a ring clears when every required family meets its threshold (R1/R2: 0.50, R3: 0.65, R4: 0.72). R2→R3 and R3→R4 are additionally gated by 3-exercise threshold gates. R4 cleared + Gate B passed + p_known ≥ 0.88 + every active family ≥ 0.72 → 8-exercise stress test → `mastered` + FSRS handoff. |
 | No demotion exists in the code. | Partially true. Mastered words that fail are demoted to `relearning` via the lapse path, with a 30% extra confidence penalty on the failed family. Pre-mastery words can never lose a ring or fail back to a lower ring — even repeated failure only erodes family confidence. |
 | The `user_word_progress` table is missing. | Confirmed — never created. The single live table is `user_word_ladder` with Phase 4 + Phase 8 columns combined. |
@@ -100,7 +100,7 @@ Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrat
 |-------------|-----------|-------------|-----------|--------|
 | Fix daily-session bucket-5 + consolidate daily-session into SQL | M (1–2d) | High — restores daily ladder slot, one source of truth | Low | ✅ Phase 9, 2026-05-12 |
 | Cross-session advancement gating + ring demotion (counter-driven) | M (4–8h) | Medium — guards against single-day farming; structural step-back signal | Low | ✅ Phase 10, 2026-05-12 |
-| L10 capstone (`contextual_use`) | L (2–3d) | Very high — unlocks mastery ceiling | Medium (runtime LLM cost) | Open |
+| L10 capstone (`contextual_use`) | L (2–3d) | High — trains free use | Medium (runtime LLM cost) | Open |
 | IRT calibration | M (4–8h) | Medium — better targeting within a family | None | ✅ Phase 11, 2026-05-12 |
 
 ## Related Pages

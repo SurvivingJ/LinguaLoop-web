@@ -67,19 +67,9 @@ The daily-mixed-session path (`/api/exercises/session` → `ExerciseSessionServi
 
 Six families. Each ladder level maps to exactly one. Each attempt updates exactly one family's confidence.
 
-```python
-# services/vocabulary_ladder/config.py
-FAMILY_WEIGHTS = {
-    'form_recognition':         0.12,
-    'meaning_recall':           0.18,
-    'form_production':          0.20,
-    'collocation':              0.16,
-    'semantic_discrimination':  0.16,
-    'contextual_use':           0.18,  # reserved for future L10 capstone
-}
-```
+The weights live in one place, SQL `ladder_compute_p_known(p_fc jsonb, p_active_levels integer[])` (`migrations/ladder_mastery_reachable.sql`): form_recognition 0.12, meaning_recall 0.18, form_production 0.20, collocation 0.16, semantic_discrimination 0.16.
 
-`p_known_overall = Σ(family_weight × family_confidence)`. Mirrored in SQL by `ladder_compute_p_known(p_fc jsonb)` for use inside RPCs.
+`p_known_overall = Σ(weight × confidence) / Σ(weight)` over the families that have a level in `active_levels` (NULL or empty: all nine levels). A `contextual_use` key may still stand in stored `family_confidence`; it is ignored.
 
 ## Level → Ring → Family Map
 
@@ -99,7 +89,7 @@ FAMILY_WEIGHTS = {
 SQL helpers in `phase8_momentum_bands.sql`:
 - `ladder_get_family(level int) → text` — IMMUTABLE
 - `ladder_get_ring(level int) → int` — IMMUTABLE
-- `ladder_ring_families(ring int, active_levels int[]) → text[]` — IMMUTABLE; consults active_levels so concrete nouns don't require collocation in R2.
+- `ladder_ring_families(ring int, active_levels int[]) → text[]` — IMMUTABLE; consults active_levels so concrete nouns don't require collocation in R2. Ring 4 returns every family in `active_levels` (`migrations/ladder_mastery_reachable.sql`).
 
 ## Rings, Gates, Stress Test
 
@@ -127,11 +117,11 @@ GATES = {
 STRESS_TEST = {
     'min_p_known': 0.88, 'min_family_confidence': 0.72,
     'battery_size': 8, 'pass_threshold': 6,
-    'require_production': True, 'require_contextual': True,
+    'require_production': True,
     'max_zero_families': 1,
     'composition': {
         'form_production': 2, 'meaning_recall': 1, 'form_recognition': 1,
-        'collocation': 1, 'semantic_discrimination': 1, 'contextual_use': 2,
+        'collocation': 1, 'semantic_discrimination': 1,
     },
 }
 ```
@@ -321,7 +311,7 @@ Frontend ergonomics: returns `out_is_gate` (true if `word_state='gated'`) and `o
 - `ladder_get_family(level)` — pure level → family map.
 - `ladder_get_ring(level)` — pure level → ring map.
 - `ladder_ring_families(ring, active_levels)` — required families given active levels (concrete-noun aware).
-- `ladder_compute_p_known(p_fc jsonb)` — weighted aggregate.
+- `ladder_compute_p_known(p_fc jsonb, p_active_levels integer[])` — weighted mean over the active families.
 - `fsrs_schedule_review(stability, difficulty, last_review, reps, lapses, state, rating, review_date)` — PostgreSQL port of `services/vocabulary/fsrs.py`; uses FSRS-4.5 default weights inlined in the function body.
 
 ## Python Surface (`services/vocabulary_ladder/`)

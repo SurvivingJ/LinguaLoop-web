@@ -5,7 +5,7 @@
 --brand:light-dark(#b5331e,#f06a4a);--on:light-dark(#fff3e6,#14110f);--gold:light-dark(#8e6410,#e8c777);
 --good:light-dark(#2e7a3d,#7cc48e);--bad:light-dark(#b0281a,#f2836c);
 --c1:light-dark(#c2362c,#d9583a);--c2:light-dark(#2b5f9e,#4f82cc);--c3:light-dark(#b8862b,#b08a35);
---night:#1b1512;--paper:#f3e9d8;--seal:#b5331e;
+--night:light-dark(#e7d8bb,#1b1512);--paper:light-dark(#231d18,#f3e9d8);--seal:#b5331e;
 --fd:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--fb:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;
 --fc:'Noto Serif SC','Songti SC','Hiragino Mincho ProN','Noto Serif CJK SC',serif;--fm:ui-monospace,Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -25,11 +25,13 @@ pre,.scroll{overflow-x:auto}
 .seal{display:inline-grid;place-items:center;aspect-ratio:1;width:1.9em;border-radius:.24em;background:var(--seal);color:#fff3e6;
 font-family:var(--fc);font-weight:700;line-height:1;box-shadow:inset 0 0 0 .07em #f6d9c8,inset 0 0 0 .13em var(--seal)}
 .top .seal{font-size:17px}
+.theme{display:flex;border:1px solid color-mix(in srgb,var(--paper) 45%,transparent);border-radius:6px;overflow:hidden}
+.theme button{all:unset;cursor:pointer;padding:0 14px;min-height:44px;font:600 14px var(--fb);color:var(--paper)}.theme button[aria-pressed=true]{background:var(--paper);color:var(--night)}.theme button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 
 .hero{background:var(--night);color:var(--paper);padding:clamp(20px,4vw,52px) max(5vw,16px) clamp(34px,5vw,64px);position:relative;overflow:hidden}
 .hero>*{position:relative}.hero .in{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:center}
 .hero .seal{font-size:clamp(46px,9.5vw,112px);rotate:-4deg}
-.hero h1{max-width:15em}.hero p{max-width:60ch;margin-top:16px;color:#d8cbb8;font-size:18px}.hero .kind{color:#e8c777;font-size:15px;margin:0 0 10px}
+.hero h1{max-width:15em}.hero p{max-width:60ch;margin-top:16px;color:light-dark(#4f463d,#d8cbb8);font-size:18px}.hero .kind{color:light-dark(#6f4c08,#e8c777);font-size:15px;margin:0 0 10px}
 .wrap{max-width:1080px;margin:auto;padding:0 16px;width:100%}@media(min-width:900px){.wrap{padding:0 28px}}
 
 article .wrap>*{margin-block:0}article .wrap>*+*{margin-top:18px}article .wrap>h2{margin-top:58px}article .wrap>h3{margin-top:32px}
@@ -63,7 +65,7 @@ figure{margin:0;max-width:none}figure svg{width:100%;height:auto;display:block}f
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--ink2)}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 .src{font-size:15px;border-top:1px solid var(--line);padding-top:18px}.src li+li{margin-top:3px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:none!important}.pn a{border-top:3px solid var(--brand);padding-top:12px;text-decoration:none;color:var(--ink);font:600 23px/1.15 var(--fd)}.pn a small{display:block;font:14px var(--fb);color:var(--ink2);margin-bottom:4px}.pn a+a{text-align:end}
-footer{background:var(--night);color:#d8cbb8;margin-top:72px;padding:30px max(5vw,16px);font-size:14.5px}footer p{max-width:80ch;margin:auto}
+footer{background:var(--night);color:light-dark(#4f463d,#d8cbb8);margin-top:72px;padding:30px max(5vw,16px);font-size:14.5px}footer p{max-width:80ch;margin:auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips span{padding:5px 10px;border-radius:8px;background:var(--soft);font-size:14px}.chips .on{background:var(--brand);color:var(--on)}.chips .ok{outline:2px solid var(--good)}.chips .no{outline:2px solid var(--bad)}
 
 .board{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:min(380px,100%)}.board>span{border:1.5px dashed #6e3527;border-radius:8px}.board a{color:inherit;text-decoration:none}.hero .board .seal{font-size:clamp(17px,2.4vw,31px);width:100%;rotate:0deg;transition:scale .15s}.board a:hover .seal{scale:1.1}

@@ -185,7 +185,7 @@ Called by `update_vocabulary_from_word_test()` when `p_exercise_type IS NOT NULL
 
 **`bkt_apply_decay(p_known, p_last_evidence_at, p_stability, p_evidence_count)`** — IMMUTABLE. Two-path decay:
 
-- **Path A (FSRS):** If `p_stability > 0`, use `retrievability = exp(-days / stability)`. This uses the research-backed FSRS memory model — accounts for spacing, lapses, and difficulty.
+- **Path A (FSRS):** If `p_stability > 0`, use `retrievability = 1 / (1 + days / (9 * stability))`. This uses the research-backed FSRS memory model — accounts for spacing, lapses, and difficulty.
 - **Path B (fallback):** Evidence-count-scaled half-life: `half_life = 30 * (1 + 0.5 * ln(1 + evidence_count))`. More evidence = slower forgetting.
 - Floor: 0.10. No decay within 1 day.
 

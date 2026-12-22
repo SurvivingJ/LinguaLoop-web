@@ -36,6 +36,7 @@ def main():
     html += ''.join(f'<div data-page="{n}" hidden>{parts(n + ".html")[1]}</div>' for n in names)
     page = head + '\n' + html + '\n' + footer
     page = page.replace('<link rel="stylesheet" href="blog.css">', '<style>\n' + (HERE / 'blog.css').read_text(encoding='utf-8') + '</style>')
+    page = page.replace('<script src="theme.js"></script>', '<script>\n' + (HERE / 'theme.js').read_text(encoding='utf-8') + '</script>')
     page = page.replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#index"')
     page = re.sub(r'href="([a-z-]+)\.html"', r'href="#\1"', page)
     code = ''.join((HERE / f).read_text(encoding='utf-8') for f in ('blog.js', 'labs-learning.js', 'labs-building.js'))

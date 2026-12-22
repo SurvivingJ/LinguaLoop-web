@@ -218,7 +218,7 @@ Same legend. Not callable usefully from the client (service-role only).
 | `irt_compute_user_theta(p_user_id uuid, p_language_id smallint)` | numeric | I | Ability from exercise history | R `user_exercise_history` | `add_irt_calibration_metadata` |
 | `is_admin(p_user_id uuid)`, `is_moderator(p_user_id uuid)` | boolean | D | RLS helpers; the only functions `anon` and `authenticated` may execute | R `users`, `dim_subscription_tiers` | `security_function_auth_checks` |
 | `ladder_apply_progress(p_user_id uuid, p_sense_id integer, p_exercise_id uuid, p_is_correct boolean, p_is_first_attempt boolean, p_exercise_context text=d)` | jsonb | I* | Ladder progress write used by `record_exercise_attempt` | R `exercises`; R/W `user_word_ladder` | `ladder_apply_progress` |
-| `ladder_compute_p_known(p_fc jsonb)`, `ladder_compute_priority(...)`, `ladder_get_family(p_level integer)`, `ladder_ring_families(p_ring integer, p_active_levels integer[])` | numeric / text / text[] | I | Ladder helpers | pure | `phase8_momentum_bands`, `phase12_get_practice_session` |
+| `ladder_compute_p_known(p_fc jsonb, p_active_levels integer[])`, `ladder_compute_priority(...)`, `ladder_get_family(p_level integer)`, `ladder_ring_families(p_ring integer, p_active_levels integer[])` | numeric / text / text[] | I | Ladder helpers | pure | `phase8_momentum_bands`, `phase12_get_practice_session` |
 | `max_unlocked_tier(p_user_id uuid, p_language_id smallint)` | smallint | D | Highest classifier tier the learner has unlocked | R `dim_classifiers`, `user_classifier_mastery` | `baseline_max_unlocked_tier` |
 | `new_word_minutes(p_language_id smallint)`, `new_words_effective(p_quota integer, p_level text)`, `new_words_for_day(p_new_words_per_day integer, p_weight numeric)` | numeric / integer | I | New-word budget arithmetic | R `dim_languages` (first) | `session_module_exclusions`, `review_governor` |
 | `plan_local_date(p_user_id uuid, p_language_id smallint, p_at timestamptz=d)`, `plan_local_day_start(p_user_id uuid, p_language_id smallint)`, `resolve_plan_timezone(p_tz text)`, `week_start_for(p_date date)` | date / timestamptz / text | D / I | Learner-local day boundary (ADR-022) | R `user_study_plans`, `tz_names` | `task716_local_day_boundary`, `new_words_completed_accrual`, `latency_2026_11_db`, `phase13_build_daily_session` |
@@ -1366,7 +1366,7 @@ $function$
 - **Security:** INVOKER
 - **Language:** plpgsql (IMMUTABLE)
 - **Description:** **(Phase 7, supersedes Phase 5)** FSRS stability-informed temporal decay. Two-path model:
-  - **Path A:** If `p_stability > 0`, uses `retrievability = exp(-days / stability)` (FSRS-backed)
+  - **Path A:** If `p_stability > 0`, uses `retrievability = 1 / (1 + days / (9 · stability))`, the FSRS curve: 0.9 when days = stability (`migrations/fsrs_published_formula.sql`)
   - **Path B:** Fallback to evidence-count-scaled half-life: `30 * (1 + 0.5 * ln(1 + evidence_count))`
   - Floor: 0.10. No decay within 1 day.
 
@@ -2162,20 +2162,20 @@ END;
 | 2 | L4 active | form_production |
 | 2 | L5 active | collocation |
 | 3 | L6 or L7 active | semantic_discrimination |
-| 4 | L8 active | collocation |
-| 4 | L9 active | form_production |
+| 4 | any | every family in `active_levels` (`migrations/ladder_mastery_reachable.sql`) |
 
 ---
 
-### `ladder_compute_p_known(p_fc jsonb): numeric`
+### `ladder_compute_p_known(p_fc jsonb, p_active_levels integer[]): numeric`
 
 - **Security:** INVOKER
 - **Language:** SQL (IMMUTABLE)
-- **Description:** Weighted aggregate of family confidences. Mirrors `services/vocabulary_ladder/config.py::compute_p_known_overall`.
+- **Description:** Weighted mean of the family confidences, over the families with a level in `p_active_levels` (NULL or empty: all nine). The only copy of the weights. Replaces the one-argument version.
 
 ```
-p_known = 0.12·form_recognition + 0.18·meaning_recall + 0.20·form_production
-        + 0.16·collocation + 0.16·semantic_discrimination + 0.18·contextual_use
+p_known = Σ(w · confidence) / Σ(w)
+w: form_recognition 0.12, meaning_recall 0.18, form_production 0.20,
+   collocation 0.16, semantic_discrimination 0.16
 ```
 
 Rounds to 4 decimals.
@@ -2186,7 +2186,7 @@ Rounds to 4 decimals.
 
 - **Security:** INVOKER
 - **Language:** plpgsql (STABLE)
-- **Description:** Port of FSRS-4.5 to PostgreSQL ([services/vocabulary/fsrs.py](../../services/vocabulary/fsrs.py)). Used by `ladder_record_attempt` on the lapse path. Encodes the 17 default FSRS weights inline. Returns `jsonb` with `stability, difficulty, due_date, state, reps, lapses`.
+- **Description:** The published FSRS version 4 formula, the same as [services/vocabulary/fsrs.py](../../services/vocabulary/fsrs.py) (`migrations/fsrs_published_formula.sql`). Used by `ladder_record_attempt` on the lapse path. Weights from `fsrs_params()`. Returns `jsonb` with `stability, difficulty, due_date, state, reps, lapses`.
 - **States:** `new | learning | review | relearning`.
 - **Ratings:** `1=again, 2=hard, 3=good, 4=easy`.
 - **Constants:** `retention=0.9`, `max_interval=365` days.

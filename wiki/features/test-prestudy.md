@@ -244,8 +244,8 @@ as one card with four dots in the runner:
    is the noticing surface as in DT today, plus one row per primed word: produced, produced in a
    different form, or omitted (about 5 min).
 
-Why this is the right closing stage: the ladder's `contextual_use` family has no exercise type,
-which caps every word's p_known at about 0.82 (0.68 for Chinese and Japanese); producing the primed words in their original
+Why this is the right closing stage: the ladder's `contextual_use` family has no exercise type
+(it no longer counts in the ladder score, TASK-1368); producing the primed words in their original
 passage is that capstone, and each per-word row is the first `contextual_use` evidence the
 system has had. It costs no new budget: dual translation is already a planner surface slot
 ([[decisions/ADR-021-plannable-surface-boundary]]), and the workflow fills today's DT slot with

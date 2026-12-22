@@ -17,7 +17,7 @@ Nineteen interactive articles in plain language: how the app looks, how its lear
 | [Do you know this word?](do-you-know-this-word.html) | Learning algorithms | The app never knows. It holds a probability for every meaning you have met, and changes its mind with each answer. |
 | [The word ladder](the-word-ladder.html) | Learning algorithms | Recognising a word, recalling it and using it are different abilities. The ladder trains them in that order, and does not let one stand in for another. |
 | [Meeting a new word](meeting-a-new-word.html) | Learning algorithms | New words used to get one exercise a day. That was too little to hold on to. Now each one gets a short, dense start. |
-| [When to see a word again](when-to-see-it-again.html) | Learning algorithms | The best moment for a review is just before you forget. The app uses a well-known method to find it, and gets it wrong at the moment. |
+| [When to see a word again](when-to-see-it-again.html) | Learning algorithms | The best moment for a review is just before you forget. The app uses a well-known method to find it. For a long time it had copied that method wrong. |
 | [Choosing the next test](choosing-the-next-test.html) | Learning algorithms | A test can match your level and still be full of words you have never seen. So the app asks two questions about each candidate. |
 | [Planning the week](planning-the-week.html) | Learning algorithms | More time for weak skills sounds simple. The hard part is a skill you have hardly tried: is it weak, or just unknown? |
 | [How many words do you know?](how-many-words.html) | Learning algorithms | Nobody can ask you about 12,000 words. Around fifty good questions are enough for an honest estimate, if it comes with its own margin of error. |
@@ -35,10 +35,11 @@ Nineteen interactive articles in plain language: how the app looks, how its lear
 
 - `*.html`: one file per article, plus `index.html`. Edit them directly.
 - `blog.css`: the look (Dojo theme of [[decisions/ADR-081-ink-and-lacquer-redesign]], light and dark).
+- `theme.js`: the Light / Dark switch at the top of every page. It follows the device until you choose, then remembers.
 - `blog.js`: sliders, bars and line charts, without libraries. `labs-learning.js` and `labs-building.js`: the figures, one `lab('id', …)` per figure.
 - `bundle.py`: joins everything into one page for publishing (`python wiki/blog/bundle.py OUT_DIR`).
 
-The formulas in the figures are copies of the app's own. **When a formula changes, change its figure too**: `when-to-see-it-again.html` and `the-word-ladder.html` describe faults (TASK-1368, TASK-1369, TASK-1371 in [[tasklist/fixes-2026-12-22.tasks]]) and need an update once those are fixed. The figures say so when they simulate or simplify: the drill order, the plan's random draws and the placement's question choice follow the app's rules but not its exact code.
+The formulas in the figures are copies of the app's own. **When a formula changes, change its figure too.** `when-to-see-it-again.html` and `the-word-ladder.html` tell of faults repaired in December 2026 (TASK-1368, TASK-1369, TASK-1371 in [[tasklist/fixes-2026-12-22.tasks]]). The figures say so when they simulate or simplify: the drill order, the plan's random draws and the placement's question choice follow the app's rules but not its exact code.
 
 The only outside request is Google Fonts; without it the pages fall back to system fonts. The blog is not part of the live website.
 

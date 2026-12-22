@@ -2166,7 +2166,7 @@ Live column lists of the three older views: `corpus_statistics` (`language_id`, 
 - `ladder_record_attempt(...)` -> jsonb -- atomic family-BKT update, ring/gate evaluation, lapse handling, FSRS schedule on lapse
 - `ladder_pass_gate(p_user_id, p_sense_id, p_gate_name)` -> jsonb -- ring advancement after passing a gate battery
 - `ladder_graduate(p_user_id, p_sense_id, p_stress_test_score, p_language_id)` -> jsonb -- FSRS handoff (seeds stability/difficulty/due_date) on stress test pass
-- Helpers: `ladder_get_family`, `ladder_get_ring`, `ladder_ring_families`, `ladder_compute_p_known`, `fsrs_schedule_review` (FSRS-4.5 port to PostgreSQL)
+- Helpers: `ladder_get_family`, `ladder_get_ring`, `ladder_ring_families`, `ladder_compute_p_known`, `fsrs_schedule_review` (FSRS version 4 in PostgreSQL)
 
 ### Exercise content in Storage (ADR-049; `migrations/exercise_content_storage.sql` applied live 2026-11-17; commit and session RPCs canonical in `migrations/exercise_content_drop_column.sql`, live 2026-11-19)
 All three are `SECURITY INVOKER`, `SET search_path = public, pg_temp`, EXECUTE for `service_role` only.

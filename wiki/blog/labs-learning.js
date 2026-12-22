@@ -38,22 +38,23 @@
   });
 
   // ---- The ladder ------------------------------------------------------------
-  const FAM = { form_recognition: ['Recognise it', 0.12], meaning_recall: ['Recall the meaning', 0.18], form_production: ['Produce the form', 0.2], collocation: ['Know its partners', 0.16], semantic_discrimination: ['Tell it from similar words', 0.16], contextual_use: ['Use it in context', 0.18] };
-  const RINGS = [[['form_recognition'], 0.5], [['meaning_recall', 'form_production', 'collocation'], 0.5], [['semantic_discrimination'], 0.65], [['form_production', 'collocation'], 0.72]];
+  const FAM = { form_recognition: ['Recognise it', 0.12], meaning_recall: ['Recall the meaning', 0.18], form_production: ['Produce the form', 0.2], collocation: ['Know its partners', 0.16], semantic_discrimination: ['Tell it from similar words', 0.16] };
+  const RINGS = [[['form_recognition'], 0.5], [['meaning_recall', 'form_production', 'collocation'], 0.5], [['semantic_discrimination'], 0.65], [['form_recognition', 'meaning_recall', 'form_production', 'collocation', 'semantic_discrimination'], 0.72]];
   const fresh = () => ({ day: 1, c: Object.fromEntries(Object.keys(FAM).map((k) => [k, 0.1])), days: {}, log: 'Day 1. Answer some exercises.' });
   let L = fresh();
   lab('ladder-lab', [{ k: 'lang', label: 'Language of the word', v: 'zh', opts: [['zh', 'Chinese or Japanese'], ['en', 'English']] }],
     '<div class="r"></div><div class="f"></div><div class="seg"><button class="nx">Next day</button><button class="all">Do everything right for a month</button><button class="rs">Start again</button></div><p class="say" aria-live="polite" style="margin-top:12px"></p><div class="a"></div>', (v, o, run) => {
-      const has = (f) => f !== 'contextual_use' && !(f === 'collocation' && v.lang === 'zh');
+      const has = (f) => !(f === 'collocation' && v.lang === 'zh');
       const answer = (f, ok) => { const c = L.c[f]; L.c[f] = clamp(ok ? c + (1 - c) * 0.15 : c * (1 - 0.12), 0.02, 0.98); if (ok) (L.days[f] ||= new Set()).add(L.day); };
       const clear = RINGS.map(([fs, th]) => fs.filter(has).every((f) => L.c[f] >= th && (L.days[f]?.size || 0) >= 2));
       let ring = clear.findIndex((x) => !x); if (ring < 0) ring = 4;
-      const total = Object.entries(FAM).reduce((s, [f, [, w]]) => s + w * L.c[f], 0);
-      o.querySelector('.r').innerHTML = `<div class="chips">${['Ring 1: recognise', 'Ring 2: recall and form', 'Ring 3: discriminate', 'Ring 4: produce', 'Stress test'].map((t, i) => `<span class="${i === ring ? 'on' : i < ring ? 'ok' : ''}">${t}</span>`).join('')}</div>`;
+      const mine = Object.entries(FAM).filter(([f]) => has(f)), total = mine.reduce((s, [f, [, w]]) => s + w * L.c[f], 0) / mine.reduce((s, [, [, w]]) => s + w, 0);
+      if (ring === 4 && total < 0.88) ring = 3;
+      o.querySelector('.r').innerHTML = `<div class="chips">${['Ring 1: recognise', 'Ring 2: recall and form', 'Ring 3: discriminate', 'Ring 4: all of them', 'Stress test'].map((t, i) => `<span class="${i === ring ? 'on' : i < ring ? 'ok' : ''}">${t}</span>`).join('')}</div>`;
       const f = o.querySelector('.f'); f.innerHTML = '';
       for (const [k, [name]] of Object.entries(FAM)) {
         const row = el(bars([{ name, v: L.c[k], text: pct(L.c[k]), c: has(k) ? 'c1' : 'c3' }]));
-        const s = el(has(k) ? '<div class="seg" style="margin:-4px 0 12px"><button>Right</button><button>Wrong</button></div>' : '<p class="say" style="margin:-4px 0 12px">No exercise of this kind exists for this language, so it never moves.</p>');
+        const s = el(has(k) ? '<div class="seg" style="margin:-4px 0 12px"><button>Right</button><button>Wrong</button></div>' : '<p class="say" style="margin:-4px 0 12px">No exercise of this kind exists for this language, so it does not count.</p>');
         s.querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-label', `${name}: ${b.textContent}`); b.onclick = () => { answer(k, !i); L.log = `Day ${L.day}. ${name}: ${i ? 'wrong' : 'right'}.`; run(); }; });
         f.append(row, s);
       }
@@ -61,7 +62,7 @@
       o.querySelector('.rs').onclick = () => { L = fresh(); run(); };
       o.querySelector('.all').onclick = () => { for (let i = 0; i < 30; i += 1) { L.day += 1; Object.keys(FAM).filter(has).forEach((k) => answer(k, true)); } L.log = `Day ${L.day}. Every exercise that exists has been right for a month.`; run(); };
       o.querySelector('.say:last-of-type').textContent = L.log;
-      o.querySelector('.a').innerHTML = nums([[total.toFixed(2), 'overall score', total >= 0.88 ? 'up' : ''], ['0.88', 'needed for the stress test'], [v.lang === 'zh' ? '0.68' : '0.82', 'the highest score possible today', 'down']]);
+      o.querySelector('.a').innerHTML = nums([[total.toFixed(2), 'overall score', total >= 0.88 ? 'up' : ''], ['0.88', 'needed for the stress test']]);
     });
 
   // ---- New-word drill ------------------------------------------------------------
@@ -84,7 +85,7 @@
     box.onclick = (e) => e.target.dataset.i && mark(+e.target.dataset.i); mark(0);
   });
 
-  // ---- Reviews: FSRS as built and as published -------------------------------------
+  // ---- Reviews: FSRS before the repair and as published, which the app now follows -------------------------------------
   const W = [0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61], E = Math.exp;
   const first = (g) => ({ S: W[g - 1], D: clamp(W[4] - (g - 3) * W[5], 1, 10) });
   const asBuilt = ({ S, D }, g, t) => {
@@ -94,8 +95,8 @@
   };
   const published = ({ S, D }, g, t) => {
     const R = 1 / (1 + t / (9 * S)), d = clamp(W[7] * W[4] + (1 - W[7]) * (D - W[6] * (g - 3)), 1, 10);
-    if (g === 1) return { D: d, S: W[11] * D ** -W[12] * ((S + 1) ** W[13] - 1) * E((1 - R) * W[14]) };
-    return { D: d, S: S * (1 + E(W[8]) * (11 - D) * S ** -W[9] * (E((1 - R) * W[10]) - 1) * (g === 2 ? W[15] : g === 4 ? W[16] : 1)) };
+    if (g === 1) return { D: d, S: Math.max(0.1, Math.min(S, W[11] * d ** -W[12] * ((S + 1) ** W[13] - 1) * E((1 - R) * W[14]))) };
+    return { D: d, S: S * (1 + E(W[8]) * (11 - d) * S ** -W[9] * (E((1 - R) * W[10]) - 1) * (g === 2 ? W[15] : g === 4 ? W[16] : 1)) };
   };
   const next = (S) => clamp(Math.round(S), 1, 365);
   let rate = [3, 3, 3, 3, 3, 3];
@@ -105,13 +106,13 @@
     o.querySelector('.chips').innerHTML = rate.map((g) => `<span>${NAME[g]}</span>`).join('');
     const walk = (f) => { let c, t = 0; return rate.map((g, i) => { c = i ? f(c, g, t) : first(g); t = g === 1 ? 1 : next(c.S); return [i + 1, t]; }); };
     const a = walk(asBuilt), b = walk(published), top = Math.max(10, ...a.map((x) => x[1]), ...b.map((x) => x[1])), y = [10, 30, 60, 120, 240, 365].find((q) => q >= top);
-    o.querySelector('.a').innerHTML = nums([[`${a.at(-1)[1]} days`, 'next review, as the app is built today', 'down'], [`${b.at(-1)[1]} days`, 'next review, by the published method', 'up']]);
-    plot(o.querySelector('.p'), { alt: 'Days until the next review, by review number', x: [1, Math.max(2, rate.length)], y: [0, y], xt: rate.map((_, i) => i + 1), yt: [0, y / 2, y], xf: (x) => `review ${x}`, xtf: String, yf: (d) => `${Math.round(d)} d`, xl: 'review number', series: [{ name: 'as built', c: 'c1', dots: true, p: a }, { name: 'as published', c: 'c2', dots: true, p: b }] });
+    o.querySelector('.a').innerHTML = nums([[`${a.at(-1)[1]} days`, 'next review, before the repair', 'down'], [`${b.at(-1)[1]} days`, 'next review, by the published method, as now', 'up']]);
+    plot(o.querySelector('.p'), { alt: 'Days until the next review, by review number', x: [1, Math.max(2, rate.length)], y: [0, y], xt: rate.map((_, i) => i + 1), yt: [0, y / 2, y], xf: (x) => `review ${x}`, xtf: String, yf: (d) => `${Math.round(d)} d`, xl: 'review number', series: [{ name: 'before', c: 'c1', dots: true, p: a }, { name: 'now', c: 'c2', dots: true, p: b }] });
   });
   lab('curve-lab', [{ k: 'S', label: 'Stability of the memory', min: 2, max: 60, v: 20, f: (x) => `${x} days` }], '<div class="a"></div><div class="p"></div>', (v, o) => {
     const A = (t) => E(-t / v.S), B = (t) => 1 / (1 + t / (9 * v.S));
-    o.querySelector('.a').innerHTML = nums([[pct(B(v.S)), `recall on day ${v.S}, by the rule that picks the date`], [pct(A(v.S)), `recall on day ${v.S}, by the rule that scores the answer`, 'down']]);
-    plot(o.querySelector('.p'), { alt: 'Two forgetting curves', x: [0, 120], y: [0, 1], xt: [0, 30, 60, 90, 120], yt: [0, 0.25, 0.5, 0.75, 1], xf: (x) => `day ${Math.round(x)}`, yf: pct, xl: 'days since the last review', vline: [v.S, 'due'], series: [{ name: 'picks the date', c: 'c2', p: range(0, 120, 60).map((t) => [t, B(t)]) }, { name: 'scores the answer', c: 'c1', p: range(0, 120, 60).map((t) => [t, A(t)]) }] });
+    o.querySelector('.a').innerHTML = nums([[pct(B(v.S)), `recall on day ${v.S}, by the rule the app uses now`], [pct(A(v.S)), `recall on day ${v.S}, by the old scoring rule`, 'down']]);
+    plot(o.querySelector('.p'), { alt: 'Two forgetting curves', x: [0, 120], y: [0, 1], xt: [0, 30, 60, 90, 120], yt: [0, 0.25, 0.5, 0.75, 1], xf: (x) => `day ${Math.round(x)}`, yf: pct, xl: 'days since the last review', vline: [v.S, 'due'], series: [{ name: 'now', c: 'c2', p: range(0, 120, 60).map((t) => [t, B(t)]) }, { name: 'old scoring rule', c: 'c1', p: range(0, 120, 60).map((t) => [t, A(t)]) }] });
   });
 
   // ---- Choosing the next test ------------------------------------------------------------

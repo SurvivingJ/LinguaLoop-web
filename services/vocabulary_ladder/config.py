@@ -128,7 +128,6 @@ STRESS_TEST = {
     'battery_size': 8,
     'pass_threshold': 6,  # at least 6/8
     'require_production': True,   # at least 1/2 form_production correct
-    'require_contextual': True,   # at least 1/2 contextual_use correct
     'max_zero_families': 1,       # at most 1 family scores 0 in the test
     'composition': {
         'form_production': 2,
@@ -136,7 +135,6 @@ STRESS_TEST = {
         'form_recognition': 1,
         'collocation': 1,
         'semantic_discrimination': 1,
-        'contextual_use': 2,
     },
 }
 

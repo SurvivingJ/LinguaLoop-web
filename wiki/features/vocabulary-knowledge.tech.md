@@ -39,7 +39,7 @@ Evidence Sources:
 
 Decay (read-time):
   bkt_effective_p_known(p_known, last_evidence_at, stability, evidence_count)
-    Path A: FSRS stability → retrievability = exp(-days / stability)
+    Path A: FSRS stability → retrievability = 1 / (1 + days / (9 * stability))
     Path B: evidence-count-scaled half-life (fallback when no flashcard)
 
 Storage:
@@ -125,7 +125,7 @@ bkt_effective_p_known(p_known, last_evidence_at, stability, evidence_count):
 
   // Path A: FSRS stability available
   if stability > 0:
-    retrievability = exp(-days_since / stability)
+    retrievability = 1 / (1 + days_since / (9 * stability))
   // Path B: evidence-count-scaled half-life fallback
   else:
     half_life = 30 * (1 + 0.5 * ln(1 + evidence_count))

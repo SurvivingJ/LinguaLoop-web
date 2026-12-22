@@ -406,3 +406,10 @@ Owner request: "Audit our wiki and ensure it aligns with our current codebase, c
 - **Found, not changed** ([[tasklist/fixes-2026-12-22.tasks]]): TASK-1368, no word can reach "mastered"; TASK-1371, flashcard intervals hardly grow because the FSRS weights are read two places off (live); TASK-1369, two forgetting curves in FSRS; TASK-1370, out-of-date migration notes. The live database also has columns from the unmerged branch `claude/youthful-euler-k3gznj` ([[database/schema.tech]] §14).
 - **New:** [[blog/README]], a set of interactive articles.
 
+## [2026-12-22] update | Flashcard intervals and ladder mastery repaired; light mode in the notebook
+Owner: "Ensure there is light mode in the wiki. Then fix the flash card scheduler and mastery score." Merged main first (welcome flow; its board and index entries moved into the new layout).
+- **TASK-1371, TASK-1369:** `services/vocabulary/fsrs.py` and SQL `fsrs_schedule_review` follow the published formula, checked against the authors' package; `bkt_apply_decay` uses the same curve. Gaps for an always-right card: 2, 7, 21, 58, 145, 337 days (before: 3 to 4 days for ever). Cards are corrected at their next review.
+- **TASK-1368:** four causes found and fixed (score, last ring, empty gate, repeated exercise in the final test). A simulated word masters in 22 to 23 sessions.
+- **Not yet live:** `migrations/fsrs_published_formula.sql`, `migrations/ladder_mastery_reachable.sql` (each with a rollback), waiting for the owner's approval.
+- **Notebook:** a Light / Dark switch on every page; two articles and their figures updated.
+- **Found:** TASK-1372, TASK-1373. Amended [[decisions/ADR-005-momentum-bands]].

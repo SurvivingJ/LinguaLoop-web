@@ -237,7 +237,7 @@ Gate **failure** is not a separate RPC. Python calls `ladder_record_attempt` for
 ```
 ladder_graduate(user, sense, stress_test_score, language)
   → SELECT ... FOR UPDATE
-  → p_known := ladder_compute_p_known(family_confidence)
+  → p_known := ladder_compute_p_known(family_confidence, active_levels)
   → stress_bonus := 1.0 (≥0.90) | 0.5 (≥0.80) | 0.0 (else)
   → stability   := clamp(7 + 21·p_known + 6·stress_bonus, 7, 34)
   → family_stddev over the 5 active families
@@ -417,7 +417,7 @@ PRIMARY KEY (user_id, language_id)
 | Daily-session → single SQL `get_exercise_session` RPC | ✅ Live (Phase 9) | [migrations/phase9_get_exercise_session.sql](../../migrations/phase9_get_exercise_session.sql) |
 | Cross-session promotion gating | ✅ Live (Phase 10) | New `family_success_dates` JSONB; ring clears only if every required family has ≥ 2 distinct success dates |
 | Ring demotion on consecutive_failures | ✅ Live (Phase 10) | Triggered when consecutive_failures ≥ 3 on a ring-gating family; resets only the exit gate of the dropped-into ring |
-| L10 Capstone Production | Not done | `contextual_use` family weighted but no exercise type; caps overall p_known at ≈0.82 (en) / ≈0.68 (zh, ja), below the 0.88 pre-mastery threshold (TASK-1368) |
+| L10 Capstone Production | Not done | No exercise type trains free use of a word. Since TASK-1368 the family is out of the score, so it no longer blocks mastery |
 | IRT calibration | ✅ Live (Phase 11) | Nightly 2PL fit from `user_exercise_history` (first-attempts only) into `irt_difficulty` / `irt_discrimination`. `get_exercise_session` weights candidate items by `exp(-0.5 · ((b − θ_user)/σ)²)` with σ=1.0 once `irt_n_attempts ≥ 20`; otherwise falls back to flat weight so new content still surfaces. Runner: [services/irt/calibrator.py](../../services/irt/calibrator.py). |
 
 ## Asset Pipeline (unchanged shape, Phase 8 tweaks)
