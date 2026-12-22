@@ -7750,3 +7750,8 @@ proper noun no longer fails in `init_ladders`. Existing rows: `migrations/fix_la
 **Offline package:** capture lost every `word_assets` row (content goes to Storage, ADR-083). The package now
 carries the content files; `scratch_offline/upload_asset_files.py` uploads them before the SQL.
 Captures made since 2026-12-13 must be re-captured (delete the run's `upload_writes.jsonl`).
+
+## [2026-12-22] update | Ladder levels repair applied live
+PR #127 merged and deployed (`d8ce4bf6`); owner approved the repair. Ran
+`migrations/fix_ladder_active_levels_by_language.sql`: 382 rows (216 zh, 166 ja). Checked after: no zh/ja row
+lists level 5 or 8, and every row's `current_level` is in its `active_levels`.

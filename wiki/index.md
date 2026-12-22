@@ -1,5 +1,5 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
+Last updated: 2026-12-22 (zh/ja ladder levels fixed, data repair applied live; offline upload package fixed; see [[log]].)
 Prior: 2026-12-22 (old daily load removed; a study plan is now required, [[decisions/ADR-086-study-plan-required]].)
 Prior: 2026-12-22 (old fallbacks and unused code deleted, code only; see [[log]].)
 
