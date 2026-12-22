@@ -22,7 +22,6 @@
 |-------|------|---------|---------|-------------|
 | `daily_topic_quota` | `int` | `5` | `TOPIC_DAILY_QUOTA` | Maximum topics approved per run |
 | `similarity_threshold` | `float` | `0.85` | `TOPIC_SIMILARITY_THRESHOLD` | Cosine similarity threshold for duplicate detection (0.5-1.0) |
-| `max_candidates_per_run` | `int` | `10` | `TOPIC_MAX_CANDIDATES` | Number of candidates requested from Explorer |
 
 #### LLM Configuration (via OpenRouter)
 

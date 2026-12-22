@@ -80,8 +80,6 @@ def _isolate(monkeypatch):
     monkeypatch.setattr(grader_cascade, 'get_active_taxonomy_version', lambda db: 6)
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_MODEL', PRIMARY)
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', FALLBACK)
-    monkeypatch.setitem(dt_routes._asset_columns_state, 'unavailable_until', 0.0)
-    monkeypatch.setitem(dt_routes._asset_columns_state, 'logged', False)
     tier0.clear_cache()
     yield
     tier0.clear_cache()
@@ -1247,10 +1245,6 @@ class _Result:
         self.data = data
 
 
-class _MissingColumn(Exception):
-    """What postgrest-py raises for PGRST204 / 42703."""
-    code = 'PGRST204'
-
 
 class _Query:
     def __init__(self, db, table):
@@ -1258,8 +1252,6 @@ class _Query:
 
     def select(self, columns='*', **k):
         self._db.calls.append((self._table, 'select', columns))
-        if self._db.missing_columns and any(c in columns for c in self._db.missing_columns):
-            raise _MissingColumn(f'column {self._table}.{self._db.missing_columns[0]} does not exist')
         return self
 
     def eq(self, *a, **k):
@@ -1271,11 +1263,6 @@ class _Query:
     def insert(self, payload):
         if self._table == self._db.fail_table:
             raise RuntimeError(f'relation "{self._table}" does not exist (PGRST205)')
-        rows = payload if isinstance(payload, list) else [payload]
-        if self._db.missing_columns and any(c in row for row in rows for c in self._db.missing_columns):
-            self._db.rejected.append((self._table, payload))
-            raise _MissingColumn(
-                f"Could not find the '{self._db.missing_columns[0]}' column of '{self._table}' in the schema cache")
         self._db.calls.append((self._table, 'insert', payload))
         return self
 
@@ -1288,9 +1275,8 @@ class _Query:
 
 
 class _DB:
-    def __init__(self, data=None, fail_table=None, missing_columns=()):
+    def __init__(self, data=None, fail_table=None):
         self.data, self.fail_table, self.calls = data or {}, fail_table, []
-        self.missing_columns, self.rejected = tuple(missing_columns), []
 
     def table(self, name):
         return _Query(self, name)
@@ -1317,118 +1303,13 @@ class TestPersistence:
             naturalness=(4, 'many things with it'), range_=(4, 'Arduino board'))})
         return _grade(EN_GOLD, EN_TENSE, 'en')
 
-    def test_columns_found_missing_writes_no_asset_column_and_no_call_row(self, monkeypatch, logged):
-        # The degrade path: the asset columns were just found missing, so the
-        # grade is saved without them and no dt_grading_call row is attempted.
-        monkeypatch.setitem(dt_routes._asset_columns_state, 'unavailable_until', float('inf'))
-        contract = self._contract(monkeypatch)
-        assets = contract.pop('grading_assets')
-        db = _DB()
-
-        dt_routes._persist_grade(db, 5, EN_TENSE, None, contract)
-        dt_routes._persist_grading_assets(db, 5, assets)
-
-        (rows,) = db.inserts('dt_error_instance')
-        assert not set(rows[0]) & set(_ASSET_ERROR_COLUMNS)
-        assert 'explanation_parts' not in rows[0]
-        assert db.inserts('dt_grading_call') == []
-        # The trace on dt_grade still names the model, prompt version and usage.
-        (grade,) = db.inserts('dt_grade')
-        assert grade['grader_trace']['single_call']['model'] == PRIMARY
-        assert grade['scores'] == {
-            'accuracy': 3, 'fidelity': 4, 'understandability': 4, 'naturalness': 4, 'range': 4}
-
-    def test_writes_the_per_error_fields_and_the_call_row(self, monkeypatch, logged):
-        contract = self._contract(monkeypatch)
-        assets = contract.pop('grading_assets')
-        db = _DB()
-
-        dt_routes._persist_grade(db, 5, EN_TENSE, None, contract)
-        dt_routes._persist_grading_assets(db, 5, assets)
-
-        (rows,) = db.inserts('dt_error_instance')
-        row = rows[0]
-        assert row['sentence_index'] == 1
-        assert row['model_severity'] == 'minor' and row['severity'] == 'major'
-        assert row['model_note'] == _NOTE and row['explanation_source'] == 'model'
-        assert _NOTE not in row['explanation']  # the stored explanation is the template
-        assert row['confidence'] == 0.6 and row['confidence_label'] == 'medium'
-        assert row['span_source'] == 'exact' and row['correction_source'] == 'model_quote'
-        assert 'explanation_parts' not in row and row['taxonomy_version'] == 6
-        (call_rows,) = db.inserts('dt_grading_call')
-        (call_row,) = call_rows
-        assert call_row['submission_id'] == 5
-        assert call_row['model_slug'] == PRIMARY and call_row['status'] == 'ok'
-        assert call_row['prompt_version'] == sc_prompts.PROMPT_VERSION
-        assert call_row['response']['errors'][0]['learner_quote'] == 'was'
-        assert call_row['response']['naturalness'] == {'band': 4, 'evidence': 'many things with it'}
-
-    def test_every_value_written_passes_the_migration_checks(self, monkeypatch, logged):
-        """The value sets in code and the CHECKs in dt_grading_assets.sql are one list."""
-        with open(os.path.join(_REPO, 'migrations', 'dt_grading_assets.sql'), encoding='utf-8') as fh:
-            sql = fh.read()
-
-        def allowed(column):
-            body = re.search(rf"CHECK \({column} IS NULL\s+OR {column} IN \(([^)]*)\)\)", sql).group(1)
-            return set(re.findall(r"'([^']+)'", body))
-
-        assert allowed('span_source') == set(scg.SPAN_SOURCES)
-        assert allowed('correction_source') == set(scg.CORRECTION_SOURCES)
-        assert allowed('confidence_label') == set(sc_prompts.CONFIDENCE_LABELS)
-        # 'explainer' stays in the CHECK for rows written while the opt-in
-        # Explainer call existed; the grader now writes only model/template.
-        assert allowed('explanation_source') == {
-            scg.EXPLANATION_FROM_MODEL, scg.EXPLANATION_FROM_TEMPLATE, 'explainer'}
-        for column in _ASSET_ERROR_COLUMNS:
-            assert re.search(rf"ADD COLUMN IF NOT EXISTS {column}\s", sql), column
-        from services.dual_translation import explainer
-        assert f'char_length(model_note) <= {explainer.MAX_APPLICATION_CHARS}' in sql
-
-    def test_migration_is_additive_and_idempotent(self):
-        with open(os.path.join(_REPO, 'migrations', 'dt_grading_assets.sql'), encoding='utf-8') as fh:
-            statements = '\n'.join(
-                line for line in fh.read().splitlines() if not line.lstrip().startswith('--'))
-        for forbidden in (r'\bDROP\b', r'\bDELETE\s+FROM\b', r'\bTRUNCATE\b', r'\bALTER\s+COLUMN\b',
-                          r'\bRENAME\b', r'\bUPDATE\s+public\b'):
-            assert not re.search(forbidden, statements, re.IGNORECASE), forbidden
-        assert not re.search(r'ADD COLUMN (?!IF NOT EXISTS)', statements)
-        assert not re.search(r'CREATE TABLE (?!IF NOT EXISTS)', statements)
-        assert not re.search(r'CREATE INDEX (?!IF NOT EXISTS)', statements)
-        # every CHECK on the existing table is added only when absent
-        assert statements.count('ADD CONSTRAINT') == statements.count('IF NOT EXISTS (SELECT 1 FROM pg_constraint')
-
-    def test_tolerates_errors_from_the_old_flows(self, monkeypatch):
-        """v1/v2 errors carry none of the new keys: the insert simply omits them."""
-        old_error = {
-            'span_reproduction': [0, 1], 'span_reference': [0, 1], 'category': 'lexical',
-            'subtype': 'x', 'source': 'interlingual', 'severity': 'minor',
-            'learner_form': 'a', 'corrected_form': 'b', 'explanation': 'why',
-            'confidence': 0.9, 'is_mistake': False,
-        }
-        db = _DB()
-
-        dt_routes._persist_grade(db, 5, 'repro', None, {
-            'scores': {}, 'overall_band': 3, 'diff': [], 'grader_trace': {}, 'errors': [old_error],
-        })
-        dt_routes._persist_grading_assets(db, 5, None)
-
-        (rows,) = db.inserts('dt_error_instance')
-        assert not set(rows[0]) & set(_ASSET_ERROR_COLUMNS)
-        assert db.inserts('dt_grading_call') == []
-
-    def test_cached_select_names_the_new_columns_unless_found_missing(self, monkeypatch):
+    def test_cached_select_names_the_grading_asset_columns(self):
         data = {'dt_grade': [{'scores': {}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}]}
 
         db = _DB(data)
         dt_routes._cached_grade(db, 5)
         (on,) = db.selects('dt_error_instance')
         assert all(col in on for col in _ASSET_ERROR_COLUMNS)
-
-        monkeypatch.setitem(dt_routes._asset_columns_state, 'unavailable_until', float('inf'))
-        db = _DB(data)
-        dt_routes._cached_grade(db, 5)
-        (off,) = db.selects('dt_error_instance')
-        assert 'sentence_index' not in off
 
     def test_reloaded_grade_shows_the_model_explanation_again(self, monkeypatch):
         """explanation_parts is not a column; a cached grade rebuilds it from
@@ -1487,10 +1368,10 @@ class TestPersistence:
 
 
 # ---------------------------------------------------------------------------
-# Item 6 — the grader default is ON, and a missing migration cannot cost a grade
+# Item 6 — the grader default is ON, and a failed call row cannot cost a grade
 # ---------------------------------------------------------------------------
 
-class TestDefaultsOnAndMissingMigration:
+class TestDefaultsAndCallRowFailure:
 
     def test_defaults(self):
         """Read the defaults in a fresh interpreter with the DT_* variables unset
@@ -1527,15 +1408,13 @@ class TestDefaultsOnAndMissingMigration:
         return _grade(EN_GOLD, EN_TENSE, 'en')
 
     def test_the_grading_assets_row_failing_does_not_stop_the_grade(self, monkeypatch, logged, caplog):
-        """The error rows go through dt_save_graded_submission, which writes the columns the
-        table has and ignores the rest (tested in test_dt_transactional_save_sql.py), so a
-        database without the grading-asset columns still gets its grade. The call row is the
-        optional part: its failure is logged and swallowed."""
+        """The call row is the optional part of a grade: its failure is logged and
+        swallowed."""
         contract = self._contract(monkeypatch)
         assets = contract.pop('grading_assets')
         db = _DB(fail_table='dt_grading_call')
 
-        with caplog.at_level('ERROR', logger=dt_routes.logger.name):
+        with caplog.at_level('WARNING', logger=dt_routes.logger.name):
             dt_routes._persist_grade(db, 5, EN_TENSE, None, contract)   # must not raise
             dt_routes._persist_grading_assets(db, 5, assets)            # must not raise
 
@@ -1544,53 +1423,6 @@ class TestDefaultsOnAndMissingMigration:
         (grade,) = db.inserts('dt_grade')                  # the grade row is written
         assert grade['overall_band'] == contract['overall_band']
         assert db.inserts('dt_grading_call') == []
-
-    def test_missing_column_is_logged_once_and_later_reads_skip_the_doomed_attempt(
-            self, monkeypatch, caplog):
-        data = {
-            'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
-            'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],
-        }
-        db = _DB(data, missing_columns=('confidence_label',))
-
-        with caplog.at_level('ERROR', logger=dt_routes.logger.name):
-            for submission_id in (5, 6, 7):
-                dt_routes._cached_grade(db, submission_id)
-
-        reads = db.selects('dt_error_instance')
-        assert len(reads) == 4  # the first read tried with the columns and without; the others only without
-        assert sum('grading-asset columns unavailable' in r.getMessage() for r in caplog.records) == 1
-
-    def test_columns_are_probed_again_after_the_pause(self, monkeypatch):
-        """Applying the migration later needs no restart."""
-        data = {
-            'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
-            'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],
-        }
-        dt_routes._cached_grade(_DB(data, missing_columns=('confidence_label',)), 5)
-        assert dt_routes._asset_columns_usable() is False
-
-        dt_routes._asset_columns_state['unavailable_until'] = 0.0  # the pause is over; migration applied
-        db = _DB(data)
-        dt_routes._cached_grade(db, 5)
-
-        (read,) = db.selects('dt_error_instance')
-        assert 'confidence_label' in read
-
-    def test_missing_column_on_read_still_serves_the_cached_grade(self, monkeypatch, caplog):
-        data = {
-            'dt_grade': [{'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
-            'dt_error_instance': [{'explanation': 'RULE', 'learner_form': 'was'}],
-        }
-        db = _DB(data, missing_columns=('confidence_label',))
-
-        with caplog.at_level('ERROR', logger=dt_routes.logger.name):
-            cached = dt_routes._cached_grade(db, 5)
-
-        assert cached['overall_band'] == 3 and cached['errors'] == data['dt_error_instance']
-        first, second = db.selects('dt_error_instance')
-        assert 'confidence_label' in first and not any(c in second for c in _ASSET_ERROR_COLUMNS)
-        assert sum('grading-asset columns unavailable' in r.getMessage() for r in caplog.records) == 1
 
 
 class TestBudgetCap:

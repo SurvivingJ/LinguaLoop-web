@@ -80,7 +80,7 @@ def test_sheep_validates():
 
 
 def test_sheep_has_active_levels():
-    active = compute_active_levels(_SHEEP_ASSET['semantic_class'])
+    active = compute_active_levels(_SHEEP_ASSET['semantic_class'], 2)
     assert len(active) >= 1
 
 
@@ -113,7 +113,7 @@ def test_xiong_validates():
 
 def test_xiong_has_active_levels():
     # 具体名词 skips collocation levels (5, 8) but still has active levels
-    active = compute_active_levels(_XIONG_ASSET['semantic_class'])
+    active = compute_active_levels(_XIONG_ASSET['semantic_class'], 1)
     assert len(active) >= 1
     # Confirm collocation levels are skipped
     assert 5 not in active
@@ -149,7 +149,7 @@ def test_the_validates():
 
 
 def test_the_has_active_levels():
-    active = compute_active_levels(_THE_ASSET['semantic_class'])
+    active = compute_active_levels(_THE_ASSET['semantic_class'], 2)
     assert len(active) >= 1
 
 

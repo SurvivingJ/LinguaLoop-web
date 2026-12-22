@@ -8,7 +8,6 @@ open_questions: []
 dependencies:
   - "service: services.dual_translation.{tier0,prompts,grader_cascade,router} — v1 modules being revised"
   - "table: dt_error_instance (severity CHECK extension required), dt_rubric_version (config v3), dt_taxonomy_version (v5)"
-  - "service: services.model_arena.llm_runner.call_model_with_usage"
   - "service: services.dictation.grader — Tier 0 diff, also supplies candidate regions + token counts"
 breaking_change_risk: medium
 ---

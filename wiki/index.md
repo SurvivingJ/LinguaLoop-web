@@ -1,5 +1,9 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
+Last updated: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
+Prior: 2026-12-22 (old daily load removed; a study plan is now required, [[decisions/ADR-086-study-plan-required]].)
+Prior: 2026-12-22 (old fallbacks and unused code deleted, code only; see [[log]].)
+
+Prior: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
 
 Prior: 2026-12-12 (**DT ERROR PROFILE IN PLAIN LANGUAGE** — owner: the profile page was too broad and not plain English; it now shows each mistake type in plain words (en/zh/ja), the learner's own mistakes with corrections, words to learn, written correct examples and sentences from their tests; new `GET /api/dual-translation/profile/<l2>/<subtype>`; no schema change. See [[features/dual-translation-remediation.tech]].)
 
@@ -435,6 +439,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]] — **PROPOSED 2026-12-18**: shadowing detects the learner's turn on the device by loudness (Silero VAD as the upgrade), plays one Azure clip per sentence (new `test_sentence_audio`, not applied) with the device voice until then, splits long sentences at a comma, keeps no score
 - [[decisions/ADR-081-ink-and-lacquer-redesign]] — **PROPOSED 2026-12-19**: the clickable-prototype redesign (washi and lacquer, vermilion and gold) in six PRs; every theme gets light and dark, colours stay tokens (checked to 4.5:1), new `--card-line` / `--card-shadow` / `--accent-text`, study language on `<html data-study-lang>`
 - [[decisions/ADR-085-dt-wrong-word-split-by-asking]] — **ACCEPTED 2026-12-13**: wrong-word mistakes split into new words and mixed-up words by asking the learner; stored in `explanation_variant` and vocabulary evidence (no new table, no migration, no flashcards)
+- [[decisions/ADR-086-study-plan-required]] — **ACCEPTED 2026-12-22**: no daily session or daily tests without a study plan for the language; the non-plan daily load is removed
 
 ## Task Lists
 - [[tasklist/dt-transactional-save.tasks]] — **NEW 2026-12-18** (TASK-1353–1355): apply the ADR-061 migration (owner go-ahead), the old write path (deleted, no switch), decide on taking the lock before grading
