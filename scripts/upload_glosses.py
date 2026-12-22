@@ -289,7 +289,7 @@ def apply(db, batch: dict, writable: list[dict], args) -> dict:
 
         try:
             db.table('dim_word_senses') \
-                .upsert(rows, on_conflict='vocab_id,definition_language_id,definition_level,sense_rank') \
+                .upsert(rows, on_conflict='vocab_id,definition_language_id,definition_level,sense_rank', returning='minimal') \
                 .execute()
             stats['written'] += 1
             stats['rows_written'] += len(rows)

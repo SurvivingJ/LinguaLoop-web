@@ -5,7 +5,7 @@ status: complete
 last_updated: 2026-12-22
 open_questions:
   - "OPEN: move the Railway app out of California (region choice is the owner's; first raised 2026-11-26)?"
-  - "OPEN: why does the app start about 42 times a day (Railway sleeping, health checks, redeploys)?"
+  - "OPEN: confirm in Railway that app sleeping is what starts the app about 42 times a day, and whether to turn it off."
   - "OPEN: is the per-exercise judge metadata in exercises.tags still wanted once a batch has been accepted?"
 ---
 
@@ -42,6 +42,15 @@ Ordinary learner calls lose roughly 220–290 ms each to distance. No index can 
 Singapore region is the nearest option known to the wiki.
 
 ### S2. Every app start downloads the dictionary, badly
+**Fixed in the repo 2026-12-22, live after the next deploy.** Correction: the loader could already read prebuilt files (added 2026-12-19),
+but the files were never made. `data/lexicon/gloss_pool_1_2.json.gz` and `gloss_pool_3_2.json.gz` (560 KB) are now committed, and the loader
+adds glosses newer than the file, so new words are not hidden by frequent restarts. Measured against the live database: 62 requests and
+4.8 MB per start become 2 requests and 4 bytes, with identical pools. Edited or deleted glosses need a rebuild
+(`scripts/build_gloss_pool_files.py`).
+
+**Restarts:** starts are spread over every hour of the day, and one (06:53 UTC) coincides with a single page request that took 6.0 s
+against 0.3-0.5 s for the next ones. This fits Railway putting the idle app to sleep; not confirmed, the setting is only visible in Railway.
+
 `definition_serving._gloss_page` / `_vocab_page` load the zh→en and ja→en gloss pools at start-up
 (and again after `POOL_TTL_S`, 6 h) in 1,000-row offset pages.
 
@@ -96,6 +105,10 @@ Fix: `REVOKE SELECT ... FROM PUBLIC, anon, authenticated` on every `public` tabl
 from writes to reads.
 
 ### I2. Every write returns the full row
+**Fixed in the repo 2026-12-22** where rows are large or written in bulk: writes to `tests`, `topics`, `dim_word_senses`, `word_assets`,
+`questions` and `corpus_sources` whose result is unused now ask for `returning='minimal'`. Left alone on purpose: small tables (about 1 KB a
+row or less), where it would save almost nothing, and one-off repair scripts.
+
 `postgrest-py` defaults to `return=representation`; in the services only `llm_calls_archive` asks for `minimal`. Average echoed row:
 `tests` 55.7 kB, `topics` 19.8 kB, `dim_word_senses` 6.9 kB with a vector (0.55 kB without). Today's 1,158 `tests`
 updates alone returned about 60 MB nobody read.
@@ -103,6 +116,9 @@ updates alone returned about 60 MB nobody read.
 Fix: `returning='minimal'` wherever the result is unused, starting with `tests`, `dim_word_senses`, `topics`.
 
 ### I3. `GET /api/auth/profile` returns the whole `users` row
+**Fixed in the repo 2026-12-22, live after the next deploy:** the route returns `id` only, and sign-in / device-restore read eight named
+columns instead of `*`.
+
 Includes `organization_id`, `deleted_at`, `anonymized_at` and free-test counters. The only caller found (`static/js/pages/login.js`)
 checks the status code and ignores the body. Return `id` only.
 

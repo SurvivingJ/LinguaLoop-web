@@ -100,7 +100,7 @@ def main() -> int:
         json.dump([{'id': t['id'], 'pinyin_payload': t['pinyin_payload']} for t, _ in plans], fh, ensure_ascii=False)
     log.info('backup written: %s', path)
     for t, new in plans:
-        db.table('tests').update({'pinyin_payload': new}).eq('id', t['id']).execute()
+        db.table('tests').update({'pinyin_payload': new}, returning='minimal').eq('id', t['id']).execute()
     log.info('applied: %d tests', len(plans))
     return 0
 

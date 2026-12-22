@@ -273,7 +273,7 @@ def write_one(db, c: Candidate, new_choices: list[str]) -> str:
         return 'skipped: row gone'
     if rows[0]['choices'] != c.choices or _answer_text(rows[0]['answer']).strip() != c.answer:
         return 'skipped: row changed since scan'
-    db.table('questions').update({'choices': new_choices}).eq('id', c.id).execute()
+    db.table('questions').update({'choices': new_choices}, returning='minimal').eq('id', c.id).execute()
     return 'written'
 
 
@@ -290,7 +290,7 @@ def restore(db, path: str, apply: bool) -> Counter:
                 stats['skipped: changed since run'] += 1
                 continue
             if apply:
-                db.table('questions').update({'choices': rec['old_choices']}).eq('id', rec['id']).execute()
+                db.table('questions').update({'choices': rec['old_choices']}, returning='minimal').eq('id', rec['id']).execute()
                 stats['restored'] += 1
             else:
                 stats['would restore'] += 1

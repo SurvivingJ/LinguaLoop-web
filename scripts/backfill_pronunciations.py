@@ -116,7 +116,7 @@ def main():
                 stats['updated'] += len(chunk)
                 continue
             try:
-                db.table('dim_word_senses').update({'pronunciation': pron}).in_('id', chunk).execute()
+                db.table('dim_word_senses').update({'pronunciation': pron}, returning='minimal').in_('id', chunk).execute()
                 stats['updated'] += len(chunk)
             except Exception as e:
                 logger.warning("DB update failed for senses %s: %s", chunk, e)

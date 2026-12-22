@@ -159,7 +159,7 @@ def run(source_language: str, gloss_languages: list[str], levels: list[str],
     @retry_transient_db_call
     def _write(write_row):
         db.table('dim_word_senses') \
-            .upsert(write_row, on_conflict='vocab_id,definition_language_id,definition_level,sense_rank') \
+            .upsert(write_row, on_conflict='vocab_id,definition_language_id,definition_level,sense_rank', returning='minimal') \
             .execute()
 
     def work(task):

@@ -140,7 +140,7 @@ def run(limit: int = 0, dry_run: bool = False, force: bool = False):
                 print(f"  ... ({len(payload.get('transcript') or [])} total tokens)")
             else:
                 db.table('tests') \
-                    .update({'furigana_payload': payload}) \
+                    .update({'furigana_payload': payload}, returning='minimal') \
                     .eq('id', test_id) \
                     .execute()
 

@@ -76,7 +76,7 @@ class _Table:
     def select(self, cols):
         return _Q(self).select(cols)
 
-    def update(self, values):
+    def update(self, values, returning=None):
         return _Q(self, 'update', values)
 
 

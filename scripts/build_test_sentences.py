@@ -135,7 +135,7 @@ def run_db(apply: bool, test_id: str | None) -> int:
         if rows:
             db.table('test_sentences').insert(rows).execute()
         if (t.get('transcript_hash') or '') != h:
-            db.table('tests').update({'transcript_hash': h}).eq('id', t['id']).execute()
+            db.table('tests').update({'transcript_hash': h}, returning='minimal').eq('id', t['id']).execute()
     summarise(all_rows, tests)
     log.info('%s: %d tests to (re)build, %d unchanged', 'applied' if apply else 'dry run', changed, skipped)
     return 0
@@ -178,7 +178,7 @@ def run_repair_maps(apply: bool) -> int:
             continue
         os.makedirs(backup_dir, exist_ok=True)
         sr.dump_json(os.path.join(backup_dir, f'{t["id"]}.json'), {'test_id': t['id'], 'vocab_token_map': tm})
-        db.table('tests').update({'vocab_token_map': fixed}).eq('id', t['id']).execute()
+        db.table('tests').update({'vocab_token_map': fixed}, returning='minimal').eq('id', t['id']).execute()
         for r in ok_rows:
             sp = by_idx[r['idx']]
             db.table('test_sentences').update({'token_start': sp.token_start, 'token_end': sp.token_end}).eq('id', r['id']).execute()
