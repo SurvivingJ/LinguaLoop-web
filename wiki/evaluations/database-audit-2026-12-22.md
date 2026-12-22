@@ -6,14 +6,13 @@ last_updated: 2026-12-22
 open_questions:
   - "OPEN: move the Railway app out of California (region choice is the owner's; first raised 2026-11-26)?"
   - "OPEN: why does the app start about 42 times a day (Railway sleeping, health checks, redeploys)?"
-  - "OPEN: does any planned client need to read Supabase tables directly? If not, all anon / authenticated SELECT grants can go."
   - "OPEN: is the per-exercise judge metadata in exercises.tags still wanted once a batch has been accepted?"
 ---
 
 # Database audit — 2026-12-22
 
 Read-only audit of project `kpfqrjtfxmujzolwsvdq` (Postgres 17, Sydney, Free plan) plus the code that
-calls it. **Nothing was changed.** Follow-up to [[evaluations/latency-2026-11-26]] and TASK-1217.
+calls it. **The audit itself changed nothing**; fixes applied since are marked in place. Follow-up to [[evaluations/latency-2026-11-26]] and TASK-1217.
 
 **Read timings with care.** A `word_assets` backfill was running throughout, so absolute milliseconds
 are worse than normal. Page counts ("buffers", 8 kB each) and sizes do not depend on load.
@@ -85,6 +84,9 @@ learners. `set_sense_embeddings` already shows the batched form; use the same sh
 ## Findings: information shared
 
 ### I1. Anyone can download the dictionary without signing in
+**Fixed 2026-12-22** (owner approved): `migrations/security_close_client_reads.sql` is live. `anon` and `authenticated` are refused on
+all 105 tables; `service_role` reads all 105. The rest of this section is the state before the fix.
+
 Confirmed by switching to the `anon` role: 98,925 senses, 29,383 words, all 28,020 embeddings, 10,480 internal
 `validation_notes`, 27,131 character rows. `users` returned 0 rows to `anon`, and the other personal tables have own-row policies or no `anon` grant (policies read, not each one queried).
 The app does not use this access: no non-service-role REST call appears in 24 h of logs, there is no
@@ -137,7 +139,7 @@ Notes:
 ## Recommended order
 
 1. **Let the backfill finish, then D1 and D2** (quiet period). Removes the cap risk.
-2. **I1** revoke public reads; **I3** trim the profile response.
+2. **I1** revoke public reads (done 2026-12-22); **I3** trim the profile response.
 3. **S1** region (owner decision, no code).
 4. **S2** gloss pools as files; find out why the app restarts so often.
 5. **I2** minimal returns and **S6** batched bulk writes.

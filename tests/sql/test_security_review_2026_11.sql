@@ -86,12 +86,12 @@ BEGIN
   END IF;
   RAISE NOTICE 'PASS: no leftover policies';
 
-  -- The owner can still read their own watchlist and reports (RLS-filtered).
-  IF NOT has_table_privilege('authenticated', 'public.user_word_watchlist', 'SELECT')
-     OR NOT has_table_privilege('authenticated', 'public.user_reports', 'SELECT') THEN
-    RAISE EXCEPTION 'FAIL: authenticated lost own-row SELECT on watchlist / reports';
+  -- No client read either (security_close_client_reads.sql, 2026-12-22).
+  IF has_table_privilege('authenticated', 'public.user_word_watchlist', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.user_reports', 'SELECT') THEN
+    RAISE EXCEPTION 'FAIL: authenticated can SELECT watchlist / reports';
   END IF;
-  RAISE NOTICE 'PASS: own-row SELECT kept on watchlist / reports';
+  RAISE NOTICE 'PASS: no client SELECT on watchlist / reports';
 END $$;
 
 -- ---- submission RPCs: service_role only, search_path pinned, NULL-safe gate ------------

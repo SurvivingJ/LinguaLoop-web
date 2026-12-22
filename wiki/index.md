@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (**DATABASE AUDIT** — read-only: speed, information shared, storage size; 453 of 500 MB used; nothing changed live. See [[evaluations/database-audit-2026-12-22]].)
+Last updated: 2026-12-22 (**PUBLIC DATABASE READS CLOSED** — owner approved, applied live: `anon` / `authenticated` hold no privilege on any `public` table or view; undo file kept. See [[decisions/ADR-034-no-client-db-writes]].)
+
+Prior: 2026-12-22 (**DATABASE AUDIT** — read-only: speed, information shared, storage size; 453 of 500 MB used; nothing changed live. See [[evaluations/database-audit-2026-12-22]].)
 
 Prior: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
 
@@ -405,7 +407,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-031-dt-taxonomy-v6-merge]] — **PROPOSED 2026-09-27**: merge DT v5 (translation-level types kept) with the jev_grammar taxonomy (finer grammar types, jev question buckets; ladder-only target_* dropped). zh 20 / ja 23 / en 20 types (incl. new `meaning_inversion`, fidelity/critical); new-type dimension/severity reviewed by Opus author/reviewer pairs (4 changes conceded); 8 of 10 split labels relabelled, 2 escalated (的-for-得); en `phrasal_verb` + ja `particle_other` ported to jev (addendum, B1/B9).
 - [[decisions/ADR-032-session-module-exclusion]] — **ACCEPTED 2026-10-12**: module exclusion redistributes time in Tier B (one scale factor over kept scalable modules) and is re-filtered in Tier C as defence in depth; immediate effect via TASK-705 same-day rebuild
 - [[decisions/ADR-033-budget-scope-and-new-word-budget]] — **NEW 2026-10-13, revised (b)**: new words are a learner-set daily quota inside the planner with an optional tail (the first version's extra pool is superseded); review governor; calibration evidence; budget scope controls whether the vocabulary share is inside the daily target
-- [[decisions/ADR-034-no-client-db-writes]] — **NEW 2026-10-14**: browser/user-JWT roles get no direct table writes or privileged function EXECUTE; all writes go through Flask with the service role; RLS on every public table
+- [[decisions/ADR-034-no-client-db-writes]] — **NEW 2026-10-14**: browser/user-JWT roles get no direct table writes or privileged function EXECUTE; all writes go through Flask with the service role; RLS on every public table. Amended 2026-12-22: no direct reads either
 - [[decisions/ADR-035-study-time-ledger]] — **NEW 2026-10-14**: event-row ledger (not per-kind columns on `weekly_plan_states`) for weekly study minutes — proposed
 - [[decisions/ADR-014-batch-service-credential]] — Dedicated batch-service credential, scoped to `jwt_required` only (a second ADR-014 exists; renumbering is TASK-1231)
 - [[decisions/ADR-023-topic-recency-session-exclusion]] — Per-user topic-recency exclusion in `get_recommended_tests`

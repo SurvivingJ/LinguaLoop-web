@@ -81,15 +81,17 @@ WHERE NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.objid = c.oid AND d.deptype 
                   WHERE d.objid = c.oid AND d.deptype IN ('a', 'i') AND t.relname = 'user_reports'))))
 ORDER BY 2, 3;
 
--- 5. anon holding any privilege on a public table (anon should have none)
-SELECT 'anon_table_privilege' AS check_name,
-       c.oid::regclass::text  AS object,
-       pr.priv                AS privilege
+-- 5. anon / authenticated holding any privilege on a public table or view
+--    (security_close_client_reads.sql; opening one to a client needs an ADR)
+SELECT 'client_table_privilege'      AS check_name,
+       c.oid::regclass::text         AS object,
+       r.rolname || ':' || pr.priv   AS privilege
 FROM pg_class c
 JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = 'public'
+CROSS JOIN (SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')) r
 CROSS JOIN (VALUES ('SELECT'), ('INSERT'), ('UPDATE'), ('DELETE'), ('TRUNCATE'),
                    ('REFERENCES'), ('TRIGGER')) pr(priv)
-WHERE c.relkind IN ('r', 'p')
+WHERE c.relkind IN ('r', 'p', 'v', 'm', 'f')
   AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.objid = c.oid AND d.deptype = 'e')
-  AND has_table_privilege('anon', c.oid, pr.priv)
+  AND has_table_privilege(r.rolname, c.oid, pr.priv)
 ORDER BY 2, 3;
