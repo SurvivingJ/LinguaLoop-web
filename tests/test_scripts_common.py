@@ -125,7 +125,7 @@ class _RecordingDB:
         db = self
 
         class _T:
-            def update(self, payload):
+            def update(self, payload, returning=None):
                 db.writes.append((name, payload))
                 return self
 

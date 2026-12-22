@@ -90,7 +90,7 @@ def main() -> int:
                     'vocab_sense_ids': t['vocab_sense_ids']} for t, _, _ in plans], fh, ensure_ascii=False)
     log.info('backup written: %s', path)
     for t, new, ids in plans:
-        db.table('tests').update({'vocab_token_map': new, 'vocab_sense_ids': ids}).eq('id', t['id']).execute()
+        db.table('tests').update({'vocab_token_map': new, 'vocab_sense_ids': ids}, returning='minimal').eq('id', t['id']).execute()
     log.info('applied: %d tests', len(plans))
     return 0
 

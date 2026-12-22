@@ -69,7 +69,7 @@ def main(argv=None) -> int:
         vectors = embedder.embed_batch([r['transcript'] for r in window])
         for r, v in zip(window, vectors):
             try:
-                db.table('tests').update({'passage_embedding': v}).eq('id', r['id']).execute()
+                db.table('tests').update({'passage_embedding': v}, returning='minimal').eq('id', r['id']).execute()
                 done += 1
             except Exception as exc:  # noqa: BLE001 -- report and continue
                 failed += 1

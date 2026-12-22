@@ -42,7 +42,7 @@ class _UpdateChain:
         self._payload = None
         self._row_id = None
 
-    def update(self, payload):
+    def update(self, payload, returning=None):
         self._payload = payload
         return self
 

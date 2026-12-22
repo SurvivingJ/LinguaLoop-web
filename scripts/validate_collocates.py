@@ -206,7 +206,7 @@ class CollocateValidationRun:
             fields = word_asset_content.row_fields(
                 self.db, sense_id, self.language_id, 'prompt1_core', content) \
                 if sense_id is not None else {'content': content}
-            self.db.table('word_assets').update(fields).eq('id', asset_id).execute()
+            self.db.table('word_assets').update(fields, returning='minimal').eq('id', asset_id).execute()
         except Exception as exc:
             logger.error('Could not write tag for asset %s: %s', asset_id, exc)
 

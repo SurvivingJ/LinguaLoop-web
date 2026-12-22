@@ -182,7 +182,7 @@ def run_backfill(language_code: str, limit: int = 0, force: bool = False,
                 )
             else:
                 db.table('questions') \
-                    .update({'sense_ids': q_senses}) \
+                    .update({'sense_ids': q_senses}, returning='minimal') \
                     .eq('id', q['id']) \
                     .execute()
             updated += 1

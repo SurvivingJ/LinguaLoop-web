@@ -224,7 +224,7 @@ def apply_changes(db, affected: list[dict], tests: list[dict], passages: list[di
         }
         if t.get('vocab_token_map'):
             update['vocab_token_map'] = new_map
-        db.table('tests').update(update).eq('id', t['id']).execute()
+        db.table('tests').update(update, returning='minimal').eq('id', t['id']).execute()
         replaced[t['id']] = m.cleaned
         logger.info("CLEANED %s (%s, %s): -%d chars, backup %s",
                     t['id'], code, m.kind, len(t['transcript']) - len(m.cleaned),
@@ -232,7 +232,7 @@ def apply_changes(db, affected: list[dict], tests: list[dict], passages: list[di
 
     due = [(tid, h) for tid, h in stale_hash_tests(tests, replaced) if tid not in replaced]
     for tid, h in due:
-        db.table('tests').update({'transcript_hash': h}).eq('id', tid).execute()
+        db.table('tests').update({'transcript_hash': h}, returning='minimal').eq('id', tid).execute()
     logger.info("transcript_hash written for %d further active test(s)", len(due))
 
     for p in passages:

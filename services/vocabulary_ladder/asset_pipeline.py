@@ -1116,7 +1116,8 @@ class VocabAssetPipeline:
                 **word_asset_content.row_fields(self.db, sense_id, language_id, asset_type, content),
             }
             self.db.table('word_assets').upsert(
-                row, on_conflict='sense_id,asset_type'
+                row, on_conflict='sense_id,asset_type',
+                returning='minimal',
             ).execute()
 
             logger.info(
@@ -1172,7 +1173,7 @@ class VocabAssetPipeline:
                     updates['definition'] = new_def
 
             if updates:
-                self.db.table('dim_word_senses').update(updates).eq('id', sense_id).execute()
+                self.db.table('dim_word_senses').update(updates, returning='minimal').eq('id', sense_id).execute()
 
         except Exception as e:
             logger.error("Failed to update vocabulary metadata for sense %s: %s",

@@ -351,7 +351,7 @@ def apply_decisions(db, sheet: dict, args) -> dict:
             'vocab_sense_ids': sense_ids,
             'vocab_sense_stats': vocab_stats,
             'vocab_token_map': token_map,
-        }).eq('id', test_id).execute()
+        }, returning='minimal').eq('id', test_id).execute()
         logger.info(
             "test %s: linked %d senses (%d selected, %d created), %d/%d tokens linked",
             test_id, len(sense_ids), stats['selected'], stats['created'],
@@ -444,7 +444,7 @@ def rebuild_from_token_map(db, args) -> int:
                 'vocab_sense_ids': sense_ids,
                 'vocab_sense_stats': {'unique_senses': len(sense_ids),
                                       'source': 'token_map_rebuild'},
-            }).eq('id', test['id']).execute()
+            }, returning='minimal').eq('id', test['id']).execute()
             logger.info("test %s (%s): linked %d senses from token map",
                         test['id'], test.get('slug'), len(sense_ids))
         updated += 1

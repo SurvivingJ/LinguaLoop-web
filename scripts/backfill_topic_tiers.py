@@ -132,7 +132,8 @@ def stamp_tiers(db, limit: int, dry_run: bool) -> None:
 
         try:
             db.table('topics').update(
-                {'target_age_tier': tier}
+                {'target_age_tier': tier},
+                returning='minimal',
             ).eq('id', topic['id']).execute()
         except Exception as exc:
             logger.error('could not stamp %s: %s', topic['id'], exc)

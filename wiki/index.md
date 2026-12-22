@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (**PUBLIC DATABASE READS CLOSED** — owner approved, applied live: `anon` / `authenticated` hold no privilege on any `public` table or view; undo file kept. See [[decisions/ADR-034-no-client-db-writes]].)
+Last updated: 2026-12-22 (**LESS DATA SERVED** — repo, not deployed: start-up dictionary read from committed files, large writes return nothing, profile request returns the id only. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**PUBLIC DATABASE READS CLOSED** — owner approved, applied live: `anon` / `authenticated` hold no privilege on any `public` table or view; undo file kept. See [[decisions/ADR-034-no-client-db-writes]].)
 
 Prior: 2026-12-22 (**DATABASE AUDIT** — read-only: speed, information shared, storage size; 453 of 500 MB used; nothing changed live. See [[evaluations/database-audit-2026-12-22]].)
 

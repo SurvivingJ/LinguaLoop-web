@@ -444,7 +444,7 @@ class TestService:
             'audio_generated': True,
             'audio_url': audio_url,
             'updated_at': datetime.now(timezone.utc).isoformat()
-        }).eq('id', test_id).execute()
+        }, returning='minimal').eq('id', test_id).execute()
 
     # -------------------------------------------------------------------------
     # TEST ATTEMPTS
