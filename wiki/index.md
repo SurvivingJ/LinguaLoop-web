@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
+Last updated: 2026-12-22 (**DATABASE AUDIT** — read-only: speed, information shared, storage size; 453 of 500 MB used; nothing changed live. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
 
 Prior: 2026-12-12 (**DT ERROR PROFILE IN PLAIN LANGUAGE** — owner: the profile page was too broad and not plain English; it now shows each mistake type in plain words (en/zh/ja), the learner's own mistakes with corrections, words to learn, written correct examples and sentences from their tests; new `GET /api/dual-translation/profile/<l2>/<subtype>`; no schema change. See [[features/dual-translation-remediation.tech]].)
 
@@ -507,6 +509,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[lessons/windows-process-and-network-tools]] — netstat / tasklist / taskkill / wmic — find what owns a port, what command launched a PID, and how to kill stale processes
 
 ## Evaluations
+- [[evaluations/database-audit-2026-12-22]] — **NEW 2026-12-22**: read-only database audit: speed, information shared, storage size, with a recommended order
 - [[evaluations/answer-length-distractors-2026-12-13]] — **NEW 2026-12-13**: 695 of 4,075 live questions have a clearly-longest right answer (zh 355, en 127, ja 213); the rewrite script, a 6-question preview and why the judge must run; rewriting waits on the owner
 - [[evaluations/italian-pack-pilot-2026-11-28]] — Italian content pack pilot: 35 agents, what was produced, the profile's exercise-type decisions, reviewer change rates per stage (2% for form tables, 60% for collocations), decisions for the owner
 - [[evaluations/vocab-placement-research-2026-11-18]] — **NEW 2026-11-18**: placement-test research record — literature (67 sources, abstracts only), products, code and data audit, simulation of 9 designs × 8 learner populations, two challenge reviews and how each finding was handled; full reports and simulation scripts archived alongside
