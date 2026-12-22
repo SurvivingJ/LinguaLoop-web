@@ -64,6 +64,8 @@ except ImportError:  # run or imported as scripts.<name>
 bootstrap()
 
 
+from services import language_registry
+from services.pronunciation import pronunciation_for_vocab
 from services.supabase_factory import SupabaseFactory, get_supabase_admin
 from services.vocabulary.language_detection import check_text_language
 
@@ -249,6 +251,8 @@ def validate(glosses: list[dict], batch: dict) -> tuple[list[dict], list[dict], 
 def apply(db, batch: dict, writable: list[dict], args) -> dict:
     target_ids = batch['target_language_ids']
     source_ref = f'{args.source_model} v1'
+    word_language_id = language_registry.code_to_id(legacy=True).get(
+        batch.get('source_language_code'))
 
     stats = {'written': 0, 'failed': 0, 'rows_written': 0}
     for entry in writable:
@@ -275,6 +279,13 @@ def apply(db, batch: dict, writable: list[dict], args) -> dict:
             stats['written'] += 1
             stats['rows_written'] += len(rows)
             continue
+
+        # The word's pronunciation, not the gloss's; a test can link a gloss row.
+        pronunciation = pronunciation_for_vocab(
+            db, entry['vocab_id'], entry['lemma'], word_language_id)
+        if pronunciation:
+            for row in rows:
+                row['pronunciation'] = pronunciation
 
         try:
             db.table('dim_word_senses') \
