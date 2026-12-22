@@ -168,10 +168,6 @@ def repair_token_map(transcript: str, token_map: list) -> Optional[list]:
     return out if ''.join(t for t, _ in out) == text else None
 
 
-def senses_in_span(token_map: list, token_start: int, token_end: int) -> list[int]:
-    return [sid for _, sid in token_map[token_start:token_end] if sid]
-
-
 # ---------------------------------------------------------------------------
 # Script / preamble helpers
 # ---------------------------------------------------------------------------
@@ -210,10 +206,6 @@ def leaked_script(l1_text: str, l2_code: str) -> list[str]:
     return found
 
 
-def normalise_digits(s: str) -> str:
-    return unicodedata.normalize('NFKC', s or '')
-
-
 # Numbers are compared by value, not by digit string: "102万" is satisfied by
 # "1,020,000" or "1.02 million" (or "102 wan"), "1000" by "1,000", and a "5" in
 # the original is NOT satisfied by the "5" inside "15" or "2015". In the
@@ -226,7 +218,6 @@ _EN_SCALES = {'hundred': 100, 'thousand': 10 ** 3, 'million': 10 ** 6, 'billion'
               'trillion': 10 ** 12}
 _CJK_MENTION_RE = re.compile(f'(?:(?:{_NUM})[{"".join(_CJK_UNITS)}])+(?:{_NUM})?')
 _EN_MENTION_RE = re.compile(f'({_NUM})(?:\\s*({"|".join(_EN_SCALES)})\\b)?', re.IGNORECASE)
-_NUM_RE = re.compile(_NUM)
 _MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
            'september', 'october', 'november', 'december')
 # Full English month names count as a mention (so 11月 is carried by "November");
@@ -524,10 +515,6 @@ def strip_author_notes(doc: dict) -> dict:
     clean = {k: v for k, v in doc.items() if k != 'author_notes'}
     clean['sentences'] = [{'idx': s.get('idx'), 'l2': s.get('l2'), 'l1': s.get('l1')} for s in doc.get('sentences', [])]
     return clean
-
-
-def verdict_ok(v: dict) -> bool:
-    return v.get('verdict') in ('pass', 'rewritten')
 
 
 def faithful_reviews(new_row: dict, run_id: str, existing: Iterable[dict]) -> int:

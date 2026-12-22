@@ -71,7 +71,8 @@ from services.study_session.queue import (  # noqa: F401  (re-exported: earlier 
     valid_block_ids as _valid_block_ids,
 )
 from services.study_session.session import minutes_per_new_word as _mpnw
-from services.test_service import get_test_service, parse_language_id
+from services.dimension_service import parse_language_id
+from services.test_service import get_test_service
 from utils.responses import (
     api_errors, ApiResponse, api_success, bad_request, not_found,
 )

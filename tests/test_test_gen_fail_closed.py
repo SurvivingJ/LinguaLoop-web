@@ -266,7 +266,7 @@ def test_retry_loop_does_not_convert_the_abort_into_a_missing_question():
                 gen._generate_validated_question(
                     prose=PROSE, language_name='English',
                     question_type_code='literal_detail', difficulty=6,
-                    kept_questions=[], language_id=1, db=MagicMock(),
+                    kept_questions=[], prompt_template='tpl', language_id=1, db=MagicMock(),
                 )
 
 
@@ -280,6 +280,7 @@ def test_generate_questions_does_not_swallow_it():
                 gen.generate_questions(
                     prose=PROSE, language_name='English',
                     question_type_codes=['literal_detail', 'main_idea'],
+                    prompt_templates={'literal_detail': 'tpl', 'main_idea': 'tpl'},
                     difficulty=6, language_id=1, db=MagicMock(),
                 )
 
@@ -294,6 +295,7 @@ def test_generate_questions_still_returns_a_question_when_serving():
         questions = gen.generate_questions(
             prose=PROSE, language_name='English',
             question_type_codes=['literal_detail'],
+            prompt_templates={'literal_detail': 'tpl'},
             difficulty=6, language_id=1, db=MagicMock(),
         )
 

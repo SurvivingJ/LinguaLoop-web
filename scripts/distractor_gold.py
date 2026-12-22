@@ -314,10 +314,6 @@ def gold_reject(label: dict | None) -> bool | None:
     return None
 
 
-def labelled_items(items: Iterable[dict]) -> list[dict]:
-    return [it for it in items if primary_label(it) is not None]
-
-
 # ---------------------------------------------------------------------- metrics
 
 

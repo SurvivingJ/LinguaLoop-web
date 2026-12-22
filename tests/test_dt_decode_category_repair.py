@@ -141,10 +141,11 @@ def test_gate_dropped_error_is_now_kept(
 
 
 def test_batch_decode_keeps_both_zh_b_errors(tax_v6):
-    """zh_multi_01 lost BOTH gold errors in arm B; through `_decode_errors` both survive."""
+    """zh_multi_01 lost BOTH gold errors in arm B; through `_decode_error` both survive."""
     subtypes = grader_cascade._resolve_subtypes(tax_v6, "en", "zh")
     raws = [dict(c[5]) for c in DROPPED_CASES if c[0].startswith("zh_B_")]
-    decoded = grader_cascade._decode_errors(raws, subtypes, tax_v6, "en", ZH_MULTI_01_REPRO, ZH_MULTI_01_REF, "zh")
+    decoded = [grader_cascade._decode_error(raw, subtypes, tax_v6, "en", ZH_MULTI_01_REPRO, ZH_MULTI_01_REF, "zh")
+               for raw in raws]
     assert [d["subtype"] for d in decoded] == ["measure_word", "aspect_negation"]
 
 
