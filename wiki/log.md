@@ -7722,3 +7722,6 @@ Only 为, 得 and 长 outside settled words are flagged (replaces the old watch 
 
 ## [2026-12-22] update | Claude check of 为, 得, 长 readings (no stored data changed)
 Headless Claude (Sonnet, no tools, sentences only) read all 944 flagged characters: differs from the rules in 80, right in 79 of those on manual reading (the other is acceptable either way); 80 random agreements all looked right. It differs from stored pinyin in 164 places (109 tests). Results in `data/reading_fixes/2026-12-22_claude_review.json`. The OpenRouter model that test generation would actually call is still untested.
+
+## [2026-12-22] update | Second round of pinyin corrections (live data)
+198 readings corrected in 125 tests (161 from the Claude check of 为/得/长, 37 from the new rules for other characters), plus 1 neighbouring sandhi tone; read back and reviewed in context by Claude, not a native speaker. Previous values: `data/reading_fixes/2026-12-22_before_round2.json.gz`. **Open:** 49 变得 (stored dé, should be neutral) and 3 长时间 (stored zhǎng) sit inside words the check does not flag and were not in the approved set.
