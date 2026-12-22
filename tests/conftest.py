@@ -193,6 +193,17 @@ def _knowledge_summary_cache():
 
 
 @pytest.fixture(autouse=True)
+def _empty_word_lists():
+    """No test reads exam word lists from Storage: the default store holds no files
+    (tests/test_word_lists.py installs its own)."""
+    from services.exercise_content.backends import InMemoryBackend
+    from services.vocabulary import word_lists
+    word_lists.set_default_store(word_lists.WordListStore(InMemoryBackend()))
+    yield
+    word_lists.set_default_store(None)
+
+
+@pytest.fixture(autouse=True)
 def _no_jwks_fetch(monkeypatch, request):
     """No test fetches a real key set: the key set counts as unreachable, so an ES256 token
     goes to the (faked) GoTrue call. tests/test_auth_jwks.py installs a local key set instead."""

@@ -71,6 +71,10 @@ ENDPOINT_LIMITS = {
     # routes (words, word_detail, list_words, export) are added with their routes.
     'knowledge.summary': (('30 per minute; 600 per hour', user_or_ip),),
     'knowledge.prestudy_suggestion': (('30 per minute; 300 per hour', user_or_ip),),
+    'knowledge.activity': (('30 per minute; 300 per hour', user_or_ip),),
+    'knowledge.read_next': (('30 per minute; 300 per hour', user_or_ip),),
+    'knowledge.missed': (('30 per minute; 300 per hour', user_or_ip),),
+    'knowledge.list_words': (('60 per minute; 1200 per hour', user_or_ip),),
     # Vocabulary placement (vocab-placement tech §14). The per-language cap of
     # 3 starts a day is enforced in services/calibration_placement.start().
     'calibration.placement_start': (('10 per day', user_or_ip),),
