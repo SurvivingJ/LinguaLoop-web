@@ -22,10 +22,10 @@ from services.dual_translation import prompts, scoring
 from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS
 
 MIGRATIONS = pathlib.Path(__file__).resolve().parents[1] / "migrations"
-V2_PATH = MIGRATIONS / "dt_rubric_v2_seed.sql"
-V4_PATH = MIGRATIONS / "dt_rubric_v4_seed.sql"
-V5_PATH = MIGRATIONS / "dt_rubric_v5_seed.sql"
-TAXONOMY_V5_PATH = MIGRATIONS / "dt_taxonomy_v5_seed.sql"
+V2_PATH = MIGRATIONS / "archive" / "dt_rubric_v2_seed.sql"
+V4_PATH = MIGRATIONS / "archive" / "dt_rubric_v4_seed.sql"
+V5_PATH = MIGRATIONS / "archive" / "dt_rubric_v5_seed.sql"
+TAXONOMY_V5_PATH = MIGRATIONS / "archive" / "dt_taxonomy_v5_seed.sql"
 
 
 def _extract_rubric_config(path: pathlib.Path) -> dict:

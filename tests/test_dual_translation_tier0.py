@@ -2,8 +2,8 @@
 
 Model-free and DB-free: Tier 0 never calls a model and never touches Supabase,
 so these tests exercise services.dual_translation.tier0.grade_tier0 directly
-against plain strings, mirroring the style of test_dual_translation_router.py
-(focused functions, an autouse cache-clearing fixture, no fixtures heavier
+against plain strings (focused functions,
+an autouse cache-clearing fixture, no fixtures heavier
 than needed).
 """
 

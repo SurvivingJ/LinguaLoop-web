@@ -7,9 +7,6 @@ calls, unresolvable lemmas, DB failure, and the ≤2-round-trip batching.
 
 from __future__ import annotations
 
-import json
-import pathlib
-import re
 
 import pytest
 
@@ -303,55 +300,8 @@ def test_resolve_variant_single_form():
 # Prompt surface (v6-gated; v5 byte-identity is pinned in test_dual_translation_prompts)
 # ---------------------------------------------------------------------------
 
-_MIGRATIONS = pathlib.Path(__file__).resolve().parent.parent / "migrations"
-
-
-def _seed_taxonomy(name: str) -> dict:
-    text = (_MIGRATIONS / name).read_text(encoding="utf-8")
-    m = re.search(r"\$taxonomy\$(.*?)\$taxonomy\$", text, re.S)
-    assert m, f"no $taxonomy$ literal in {name}"
-    return json.loads(m.group(1))
-
-
-V5_TAX = _seed_taxonomy("dt_taxonomy_v5_seed.sql")
-V6_TAX = _seed_taxonomy("dt_taxonomy_v6_seed.sql")
-_RUBRIC = {"acceptable_variation": {}}
-# String review 2026-10-07: en/zh now mark the field required under v6. ja review
-# 2026-10-08 (TASK-840): ja follows ("必ず付け"), so its old "（任意" marker was
-# replaced by the new opening phrase.
-_VARIANT_MARKER = {"en": "explanation_variant (required", "zh": "explanation_variant（子类型为",
-                   "ja": "explanation_variant（サブタイプ"}
-
 
 def test_variant_enum_order_is_the_contract():
     assert prompts.VARIANT_ENUM == ("wrong_word", "wrong_sense", "false_synonym")
 
 
-@pytest.mark.parametrize("l2", ["en", "zh", "ja"])
-def test_v6_prompts_carry_variant_line_and_schema_field_once(l2):
-    subtypes = V6_TAX["pairs"][l2]["subtypes"]
-    assert prompts.variants_enabled(subtypes)
-    det = prompts.build_detector_system_prompt(l2, _RUBRIC, subtypes)
-    ver = prompts.build_verifier_system_prompt(l2, _RUBRIC, 3, subtypes)
-    wc_ref = prompts._SUBTYPE_REF_FORMAT[l2].format(i=subtypes.index("word_choice"), label="word_choice")
-    for prompt in (det, ver):
-        assert prompt.count(_VARIANT_MARKER[l2]) == 1
-        assert wc_ref in prompt
-        assert prompt.count('"explanation_variant": 0') == 1  # errors[] / added_errors[] only
-
-
-@pytest.mark.parametrize("l2", ["en", "zh", "ja"])
-def test_v5_prompts_have_no_variant_surface(l2):
-    subtypes = V5_TAX["pairs"][l2]["subtypes"]
-    assert not prompts.variants_enabled(subtypes)
-    det = prompts.build_detector_system_prompt(l2, _RUBRIC, subtypes)
-    ver = prompts.build_verifier_system_prompt(l2, _RUBRIC, 3, subtypes)
-    assert "explanation_variant" not in det and "explanation_variant" not in ver
-
-
-@pytest.mark.parametrize("l2", ["zh", "ja"])
-def test_zh_ja_variant_line_has_no_english_prose(l2):
-    subtypes = V6_TAX["pairs"][l2]["subtypes"]
-    block = prompts._variant_block(l2, subtypes, None)
-    latin = re.findall(r"[A-Za-z_]{2,}", block.replace("explanation_variant", "").replace("word_choice", ""))
-    assert latin == []

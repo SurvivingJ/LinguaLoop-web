@@ -21,11 +21,16 @@ The script wraps `TestGenerationOrchestrator` with optional per-agent debug inst
 |---|---|---|
 | `TEST_GEN_BATCH_SIZE` | `50` | Maximum queue items to process per run |
 | `TEST_GEN_TARGET_DIFFICULTIES` | `[4, 6, 9]` | JSON array of difficulty levels to generate |
-| `TEST_GEN_DRY_RUN` | `false` | Set `true` to skip database writes |
 | `TEST_GEN_LOG_LEVEL` | `INFO` | Logging level (overridden to `DEBUG` when debug mode is on) |
 | `TEST_GEN_DEBUG` | `true` | Enable verbose per-agent debug wrappers |
 
 Source: lines 10-16.
+
+## Arguments
+
+| Argument | Default | Description |
+|---|---|---|
+| `--dry-run` | off (writing run) | Generate without persisting: skip database writes and audio generation |
 
 ## Key Functions
 

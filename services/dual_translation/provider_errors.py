@@ -26,7 +26,7 @@ stages and stops instead of paying for calls that will be refused the same
 way; the outcome is the one the full chain would have produced (no grade,
 nothing saved, the route's GRADING_UNAVAILABLE).
 
-The grader call sites (``grader_cascade._call_tier`` / ``_invoke_model`` and
+The grader call sites (``grader_cascade._invoke_model`` and
 ``single_call_grader._attempt``) call ``note_answer`` when the provider returned
 a response (even an unusable one) and ``note_failure`` when the call raised.
 Outside ``capture()`` both are no-ops. The recorder lives in a ``ContextVar``;

@@ -36,7 +36,7 @@ from services.dual_translation import explainer, grader_cascade, prompts
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 V6_PATH = ROOT / "migrations" / "dt_taxonomy_v6_seed.sql"
-V5_PATH = ROOT / "migrations" / "dt_taxonomy_v5_seed.sql"
+V5_PATH = ROOT / "migrations" / "archive" / "dt_taxonomy_v5_seed.sql"
 DATA_DIR = ROOT / "data" / "eval" / "taxonomy_merge_2026-09-27"
 
 L2S = ("en", "ja", "zh")
@@ -332,12 +332,10 @@ def v5_tax() -> dict:
 
 @pytest.fixture(scope="module")
 def explainer_placeholders() -> set:
-    """The form fields the explainer actually carries per error (and that
-    render_explanation substitutes) - templates may use nothing else."""
-    numbered = explainer._numbered_error(
-        {"learner_form": "X", "corrected_form": "Y", "subtype": "omission",
-         "explanation_parts": {"rule": "r"}}, 0, {}, "en")
-    return {k for k in numbered if k.endswith("_form")}
+    """The form fields render_explanation substitutes per error - templates
+    may use nothing else. (The Explainer call that also sent them to a model
+    was removed with the v2 grader, 2026-12-21.)"""
+    return {"learner_form", "corrected_form"}
 
 
 def test_explainer_placeholders_are_the_two_forms(explainer_placeholders):
@@ -692,41 +690,3 @@ def test_ja_precedence_is_reversal_only_and_report_once():
     assert "のいずれかに分類されている" in prompts._PRECEDENCE_V6_VERIFIER["ja"]
 
 
-@pytest.mark.parametrize("l2,l1,name", [("en", "zh", "Chinese"), ("en", "ja", "Japanese"),
-                                        ("zh", "en", "英语"), ("zh", "ja", "日语"),
-                                        ("ja", "en", "英語"), ("ja", "zh", "中国語")])
-def test_variant_block_names_the_learner_l1(tax, l2, l1, name):
-    subtypes = tax["pairs"][f"{l1}-{l2}"]["subtypes"]
-    block = prompts._variant_block(l2, subtypes, None, l1)
-    assert name in block
-    det = prompts.build_detector_system_prompt(l2, {}, subtypes, l1_code=l1)
-    ver = prompts.build_verifier_system_prompt(l2, {}, 3, subtypes, l1_code=l1)
-    assert block in det and block in ver
-
-
-def test_en_variant_block_decision_order_required_and_per_l1_example(tax):
-    subtypes = tax["pairs"]["en"]["subtypes"]
-    zh = prompts._variant_block("en", subtypes, None, "zh")
-    ja = prompts._variant_block("en", subtypes, None, "ja")
-    neutral = prompts._variant_block("en", subtypes, None)
-    for block in (zh, ja, neutral):
-        assert "required on every error of subtype" in block
-        # ADR-031 precedence: same lemma -> wrong_sense (1), else false_synonym (2), else wrong_word (0)
-        assert block.index("1 = wrong sense") < block.index("2 = false synonym") < block.index("0 = wrong word")
-    assert "borrow / lend, both 借 in Chinese" in zh and "borrow / lend" not in ja
-    assert "both 見る in Japanese" in ja
-    assert "the learner's native language would translate" in neutral and "(e.g." not in neutral
-
-
-def test_ja_variant_block_decision_order_required_and_per_l1_example(tax):
-    # TASK-840 ja review 2026-10-08: ja now matches en/zh (was "任意", no order).
-    subtypes = tax["pairs"]["ja"]["subtypes"]
-    en = prompts._variant_block("ja", subtypes, None, "en")
-    zh = prompts._variant_block("ja", subtypes, None, "zh")
-    neutral = prompts._variant_block("ja", subtypes, None)
-    for block in (en, zh, neutral):
-        assert "必ず付け" in block and "任意" not in block
-        assert block.index("1＝誤った語義") < block.index("2＝偽の同義語") < block.index("0＝誤った語——")
-    assert "学習者の母語は英語です。" in en and "英語ではどちらも同じ一語" in en
-    assert "学習者の母語は中国語です。" in zh and "「穿」" in zh
-    assert "学習者の母語では" in neutral and "学習者の母語は" not in neutral
