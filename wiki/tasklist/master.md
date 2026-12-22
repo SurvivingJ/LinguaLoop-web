@@ -11,24 +11,24 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 108 |
-| `[~]` Started | 22 |
-| `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 296 |
+| `[ ]` To do | 106 |
+| `[~]` Started | 19 |
+| `[?]` Waiting for a decision, a device, data or money | 76 |
+| `[x]` Done, in files that still have open work | 300 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
 
 | ID | Why |
 |---|---|
-| TASK-1368, 1369, 1371 | Mastery and flashcard gaps: fixed and tested; two migrations wait for approval to go live. |
+| TASK-1373 | "Weakest word first" does not work for Chinese and Japanese. The fix is planned; the database change needs a yes. |
 | TASK-1237 | One written migration is not live, so model-written explanations are lost at every restart. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1372** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1374** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -180,16 +180,12 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 0 of 6 done
+[[tasklist/fixes-2026-12-22.tasks]] · 4 of 6 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
-| TASK-1368 | No word can reach "mastered" on the ladder | [~] Started | S | built; approval to apply the migration |
-| TASK-1369 | FSRS uses two different forgetting curves | [~] Started | S | built; approval to apply the migration |
 | TASK-1370 | Migration notes say "pending" for migrations that are live | [ ] To do | XS |  |
-| TASK-1371 | Flashcard intervals hardly grow (FSRS weights read two places off) | [~] Started | S | built; approval to apply the migration |
-| TASK-1372 | Some ladder words lack an exercise for a skill they must pass | [ ] To do | S |  |
-| TASK-1373 | "Weakest word first" does not work for words without collocation | [ ] To do | XS | after TASK-1368 |
+| TASK-1373 | "Weakest word first" does not work for words without collocation | [?] Waiting | S | plan ready; owner's approval |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

@@ -39,6 +39,10 @@ def active_levels_for_senses(db, sense_ids: list[int], language_id: int) -> dict
     Every writer of ``user_word_ladder`` sets ``active_levels`` from here; the
     column's default is all nine levels, which is wrong for zh and ja. A word
     that cannot be read counts as unclassified. Proper nouns get ``[]``.
+
+    A skill family the word has no exercise for is left out: it could never be
+    practised, so the word would stop at that ring for ever (TASK-1372). A word
+    without any ladder exercise keeps its full levels until some are made.
     """
     classes: dict = {}
     try:
@@ -52,7 +56,32 @@ def active_levels_for_senses(db, sense_ids: list[int], language_id: int) -> dict
             classes[row['id']] = (row.get('dim_vocabulary') or {}).get('semantic_class')
     except Exception as e:
         logger.warning("semantic class read failed for %d senses: %s", len(sense_ids), e)
-    return {sid: compute_active_levels(classes.get(sid), language_id) for sid in sense_ids}
+    have = _families_with_exercises(db, sense_ids)
+    return {
+        sid: [lv for lv in compute_active_levels(classes.get(sid), language_id)
+              if not have.get(sid) or LADDER_LEVELS[lv]['family'] in have[sid]]
+        for sid in sense_ids}
+
+
+def _families_with_exercises(db, sense_ids: list[int]) -> dict[int, set[str]]:
+    """{sense_id: families with an active ladder exercise}. A failed read gives {}."""
+    have: dict[int, set[str]] = {}
+    try:
+        for i in range(0, len(sense_ids), 50):      # 50 x ~15 rows: under the 1000-row cap
+            resp = (
+                db.table('exercises')
+                .select('word_sense_id, ladder_level')
+                .in_('word_sense_id', sense_ids[i:i + 50])
+                .eq('is_active', True)
+                .in_('ladder_level', list(LADDER_LEVELS))
+                .execute()
+            )
+            for row in (resp.data or []):
+                have.setdefault(row['word_sense_id'], set()).add(LADDER_LEVELS[row['ladder_level']]['family'])
+    except Exception as e:
+        logger.warning("exercise level read failed for %d senses: %s", len(sense_ids), e)
+        return {}
+    return have
 
 
 class LadderService:

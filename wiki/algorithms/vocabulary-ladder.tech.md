@@ -319,6 +319,7 @@ Frontend ergonomics: returns `out_is_gate` (true if `word_state='gated'`) and `o
 `LadderService` in [ladder_service.py](../../services/vocabulary_ladder/ladder_service.py):
 
 - `record_attempt(...)` → thin `ladder_record_attempt` wrapper. All progression logic is in SQL.
+- `active_levels_for_senses(db, sense_ids, language)` → the levels a new row gets: those of the word's class and language, less any family the word has no active exercise for (TASK-1372). A word with no ladder exercise at all keeps every level. Rows are not updated later, so run `scripts/fill_ladder_gaps.py` ([[scripts/exercises]]) after authoring.
 - `init_ladder(user, sense, language)` → uses `bkt_to_starting_level(p_known, active_levels)` to seed `current_level` for new rows. **Note:** the seeded `current_level` is only used for backwards-compatibility metadata; the actual progression is driven by `current_ring` + `family_confidence`.
 - `assemble_gate(user, sense, language, gate_name)` → fetches up to `GATES[gate_name].battery_size` exercises from the unlocked ring's levels, preferring unseen A/B variants.
 - `pass_gate(...)` → `ladder_pass_gate` wrapper.

@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- ladder_mastery_reachable.sql - a word can reach "mastered" (TASK-1368)
--- Date: 2026-12-22. NOT YET APPLIED (waits for the owner's approval).
+-- Date: 2026-12-22. Applied live 2026-12-22.
 --
 -- Why no word could finish:
 --   1. ladder_compute_p_known counted contextual_use (no exercise feeds it) and

@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- fsrs_published_formula.sql - review intervals grow as FSRS intends (TASK-1371, TASK-1369)
--- Date: 2026-12-22. NOT YET APPLIED (waits for the owner's approval).
+-- Date: 2026-12-22. Applied live 2026-12-22.
 --
 -- fsrs_schedule_review read its weights two places off (w10-w12 where success
 -- needs w8-w10, and so on), so a right answer added almost nothing and every
