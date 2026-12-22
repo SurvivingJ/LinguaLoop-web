@@ -102,7 +102,7 @@ class SupabaseBackend:
             q = self.db.table(table).select(cols)
             for k, v in eq.items():
                 q = q.eq(k, v)
-            return q.limit(5000)
+            return q.limit(1000)
         return self._read(build)
 
     def answered_elsewhere(self, user: str, vocab: int, session: str, since: str) -> int:

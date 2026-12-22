@@ -537,7 +537,7 @@ def submit(submission_id: int) -> ApiResponse:
         )
 
         # TASK-610: systematic errors are synthesised OFF the hot path by the
-        # nightly job (scripts/dt_nightly_synthesis.py), which reads these
+        # nightly job (services/dual_translation/nightly_synthesis.py), which reads these
         # dt_error_instance rows directly and clusters/promotes them into
         # dt_error_profile_entry — there is no submit-time enqueue step.
 

@@ -28,9 +28,9 @@ sys.path.insert(0, ROOT)
 from services.dual_translation import sentence_refs as sr  # noqa: E402
 
 try:
-    from _common import base_parser, bulk_update  # noqa: E402
+    from _common import base_parser, bulk_update, paginate  # noqa: E402
 except ImportError:  # imported as scripts.<name>
-    from scripts._common import base_parser, bulk_update  # noqa: E402
+    from scripts._common import base_parser, bulk_update, paginate  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
 log = logging.getLogger('build_test_sentences')
@@ -97,22 +97,18 @@ def run_db(apply: bool, test_id: str | None) -> int:
     if not SupabaseFactory.is_initialized():
         SupabaseFactory.initialize()
     db = get_supabase_admin()
-    q = db.table('tests').select('id, language_id, transcript, vocab_token_map, transcript_hash').eq('is_active', True)
-    if test_id:
-        q = q.eq('id', test_id)
-    tests = q.execute().data or []
-    existing = {}
-    start = 0
-    while True:  # paged: the API returns at most 1000 rows per request
-        q2 = db.table('test_sentences').select('test_id, transcript_hash').order('id')
-        if test_id:
-            q2 = q2.eq('test_id', test_id)
-        page = q2.range(start, start + 999).execute().data or []
-        for r in page:
-            existing[r['test_id']] = r['transcript_hash']
-        if len(page) < 1000:
-            break
-        start += 1000
+
+    def tests_query():
+        q = (db.table('tests').select('id, language_id, transcript, vocab_token_map, transcript_hash')
+             .eq('is_active', True).order('id'))
+        return q.eq('id', test_id) if test_id else q
+
+    def sentences_query():
+        q = db.table('test_sentences').select('test_id, transcript_hash').order('id')
+        return q.eq('test_id', test_id) if test_id else q
+
+    tests = list(paginate(tests_query))
+    existing = {r['test_id']: r['transcript_hash'] for r in paginate(sentences_query)}
     all_rows, changed, skipped = {}, 0, 0
     for t in tests:
         rows, warnings = rows_for_test(t)
@@ -152,7 +148,8 @@ def run_repair_maps(apply: bool) -> int:
     if not SupabaseFactory.is_initialized():
         SupabaseFactory.initialize()
     db = get_supabase_admin()
-    tests = db.table('tests').select('id, language_id, transcript, vocab_token_map').eq('is_active', True).execute().data or []
+    tests = list(paginate(lambda: db.table('tests').select('id, language_id, transcript, vocab_token_map')
+                          .eq('is_active', True).order('id')))
     backup_dir = os.path.join(ROOT, 'data', 'token_map_repair', datetime.date.today().isoformat())
     repaired = refused = spans_set = 0
     for t in tests:

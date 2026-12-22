@@ -8,6 +8,7 @@ Reads code and files only (services/language_readiness.py); the database
 steps are printed for a person to verify. Exits 1 when the named language
 fails a required check.
 """
+import argparse
 import os
 import sys
 
@@ -18,8 +19,11 @@ from services import language_readiness, language_registry  # noqa: E402
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    if not argv:
+    parser = argparse.ArgumentParser(
+        description='Report what a language still needs before it can be switched on.')
+    parser.add_argument('code', nargs='?', help='language code; omit for a one-line summary of every language')
+    args = parser.parse_args(argv)
+    if not args.code:
         for lang in language_registry.all_languages(include_planned=True):
             results = language_readiness.report(lang)
             req = [r for r in results if r.level == language_readiness.REQUIRED]
@@ -28,7 +32,7 @@ def main(argv=None):
                   f'required {sum(r.ok for r in req)}/{len(req)}, optional {sum(r.ok for r in opt)}/{len(opt)}')
         return 0
     try:
-        lang = language_registry.get(argv[0], include_planned=True)
+        lang = language_registry.get(args.code, include_planned=True)
     except KeyError as exc:
         print(exc.args[0])
         print('Add it to services/language_registry.py first.')

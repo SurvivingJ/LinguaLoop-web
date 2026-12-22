@@ -68,9 +68,9 @@ import traceback
 from datetime import datetime, timezone
 
 try:
-    from _common import bootstrap
+    from _common import bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import bootstrap
+    from scripts._common import bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -264,14 +264,12 @@ def report_cost(since: datetime) -> None:
     try:
         from services.test_generation.database_client import TestDatabaseClient
         db = TestDatabaseClient().client
-        resp = (
-            db.table('llm_calls')
+        rows = list(paginate(
+            lambda: db.table('llm_calls')
             .select('model, cost_usd')
             .eq('pipeline', 'test_gen')
             .gte('created_at', since.isoformat())
-            .execute()
-        )
-        rows = resp.data or []
+            .order('id')))
         if not rows:
             print('\nCost: no llm_calls rows found for this window.')
             return

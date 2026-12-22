@@ -981,7 +981,7 @@ The zh pool covers 3,643 of 12,802 zh lemmas because it was not refreshed after 
 seeding (`wiki/features/calibration.tech.md:667-675`). Refresh it so the zh/zh frame covers the dictionary.
 
 **Acceptance Criteria:**
-- [ ] `PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --refresh-pool` and the cache fill run; `--coverage` output recorded.
+- [ ] `PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --refresh-pool --apply` and the cache fill run; `--coverage` output recorded.
 - [ ] Pool and cache bytes before and after recorded in `wiki/log.md`.
 - [ ] `knowledge_frame_bands()->'1:1'` sums to ≥ 12,000; the growth card shows the pool-change notice for zh learners with snapshots.
 

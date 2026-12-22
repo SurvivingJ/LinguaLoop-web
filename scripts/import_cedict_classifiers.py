@@ -147,7 +147,7 @@ def _load_existing_state(db):
     curated, cedict, both = set(), set(), set()
     for r in paginate(lambda: db.table('dim_classifier_noun_pairs')
               .select('lemma_text, classifier_id, source')
-              .eq('language_id', LANGUAGE_ID_ZH), 1000):
+              .eq('language_id', LANGUAGE_ID_ZH).order('id'), 1000):
         key = (r['lemma_text'], r['classifier_id'])
         both.add(key)
         if r['source'] == 'curated':

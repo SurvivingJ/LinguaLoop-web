@@ -28,9 +28,9 @@ from collections import defaultdict
 # Run-as-script bootstrap (mirrors scripts/run_dt_grading_eval.py): put the repo
 # root on the path and load .env before importing app services.
 try:
-    from _common import admin_db, base_parser, bootstrap
+    from _common import admin_db, base_parser, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap
+    from scripts._common import admin_db, base_parser, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -89,14 +89,9 @@ def _submission_l2(db, submission_ids: list[int]) -> dict[int, str]:
 def _errors_by_submission(db, submission_ids: list[int]) -> dict[int, list[dict]]:
     out: dict[int, list[dict]] = defaultdict(list)
     for chunk in _chunks(submission_ids):
-        rows = (
-            db.table("dt_error_instance")
-            .select("submission_id, subtype, severity, is_mistake")
-            .in_("submission_id", chunk)
-            .execute()
-            .data
-        )
-        for row in rows:
+        for row in paginate(lambda: db.table("dt_error_instance")
+                            .select("submission_id, subtype, severity, is_mistake")
+                            .in_("submission_id", chunk).order("id")):
             out[row["submission_id"]].append(row)
     return out
 

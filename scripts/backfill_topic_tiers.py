@@ -36,9 +36,9 @@ import logging
 from collections import Counter
 
 try:
-    from _common import admin_db, base_parser, bootstrap
+    from _common import admin_db, base_parser, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap
+    from scripts._common import admin_db, base_parser, bootstrap, paginate
 
 bootstrap(log_format='%(asctime)s %(levelname)s %(message)s')
 
@@ -57,12 +57,8 @@ ALL_TIERS = tuple(range(1, N_TIERS + 1))
 # ----------------------------------------------------------------------
 
 def report(db) -> None:
-    topics = (
-        db.table('topics').select('id, target_age_tier').limit(10000).execute()
-    ).data or []
-    tests = (
-        db.table('tests').select('id, target_age_tier').limit(10000).execute()
-    ).data or []
+    topics = list(paginate(lambda: db.table('topics').select('id, target_age_tier').order('id')))
+    tests = list(paginate(lambda: db.table('tests').select('id, target_age_tier').order('id')))
 
     topic_counts = Counter(t.get('target_age_tier') for t in topics)
     test_counts = Counter(t.get('target_age_tier') for t in tests)
@@ -167,21 +163,22 @@ def queue_tiers(db, tiers: list[int], dry_run: bool) -> None:
         return
     pending_id = status[0]['id']
 
-    topics = (
-        db.table('topics').select('id, concept_english, target_age_tier')
-        .in_('target_age_tier', tiers).limit(10000).execute()
-    ).data or []
+    topics = list(paginate(
+        lambda: db.table('topics').select('id, concept_english, target_age_tier')
+        .in_('target_age_tier', tiers).order('id')))
     if not topics:
         logger.info('no topics at tier(s) %s', tiers)
         return
 
     # Idempotent: never re-queue a (topic, language) pair that is already
     # sitting in the queue. Re-running this must be safe.
-    existing = (
-        db.table('production_queue').select('topic_id, language_id')
-        .in_('topic_id', [t['id'] for t in topics]).limit(10000).execute()
-    ).data or []
-    already = {(row['topic_id'], row['language_id']) for row in existing}
+    topic_ids = {t['id'] for t in topics}
+    already = {
+        (row['topic_id'], row['language_id'])
+        for row in paginate(lambda: db.table('production_queue')
+                            .select('topic_id, language_id').order('id'))
+        if row['topic_id'] in topic_ids
+    }
 
     rows = [
         {

@@ -37,9 +37,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 try:
-    from _common import bootstrap
+    from _common import bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import bootstrap
+    from scripts._common import bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -212,9 +212,10 @@ def main() -> int:
 
     # spend, read back from llm_calls for this window
     try:
-        rows = (db.table("llm_calls").select("task_name,model,cost_usd")
-                .gte("created_at", started.isoformat()).eq("pipeline", "test_gen")
-                .execute().data)
+        rows = list(paginate(
+            lambda: db.table("llm_calls").select("task_name,model,cost_usd")
+            .gte("created_at", started.isoformat()).eq("pipeline", "test_gen")
+            .order("id")))
         by: dict = {}
         for r in rows:
             k = (r["task_name"], r["model"])
