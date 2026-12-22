@@ -153,3 +153,17 @@ def reading_for(tagged: list, w: int, i: int) -> str | None:
         return None
 
     return None
+
+
+# The rules for these characters are wrong often enough to ask a language model,
+# except inside words that have only one reading.
+_UNRELIABLE = frozenset("为得长")
+_SETTLED_WORDS = frozenset(
+    "认为 因为 成为 作为 行为 为了 为什么 得到 获得 觉得 取得 变得 显得 记得 值得 "
+    "长期 成长 增长 长度 生长 长时间".split()
+)
+
+
+def needs_review(word: str, char: str) -> bool:
+    """True when the reading of ``char`` in ``word`` should be checked."""
+    return char in _UNRELIABLE and word not in _SETTLED_WORDS

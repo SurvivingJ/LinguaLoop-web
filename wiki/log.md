@@ -7716,3 +7716,6 @@ Speech-to-text over all 997 active test recordings found 233 that no longer matc
 
 ## [2026-12-22] update | Chinese reading rules (branch only, not merged; no stored data changed)
 New `services/pinyin_reading_rules.py`: picks readings for common polyphones from the splitter's words and tags, applied in `pinyin_service.process_passage` before sandhi. Dry run over 568 active Chinese tests: matches 484 of the 496 readings corrected today (the rules were tuned on these, so this is not an independent score) and would change 195 further places, of which a manual read found about 10 wrong (mostly 为 read wéi where it means "for").
+
+## [2026-12-22] update | LLM check for unreliable Chinese readings (branch only, not merged)
+Only 为, 得 and 长 outside settled words are flagged (replaces the old watch list). Test generation now calls `resolve_polyphones_llm`: one call per passage, a reading is taken only if pypinyin lists it, sandhi is redone. Accuracy against the rules is **not yet measured**: the OpenRouter key in the cloud environment had expired.

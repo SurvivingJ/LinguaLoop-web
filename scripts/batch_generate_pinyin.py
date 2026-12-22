@@ -74,7 +74,7 @@ def run(limit: int = 0, resolve_polyphones: bool = False, dry_run: bool = False)
                 flagged_count = sum(1 for t in payload if t.get('requires_review'))
                 if flagged_count > 0:
                     logger.info(f"  Resolving {flagged_count} polyphones for {slug}...")
-                    payload = resolve_polyphones_llm(transcript, payload)
+                    payload = resolve_polyphones_llm(payload)
                     time.sleep(0.5)  # Rate limiting for LLM calls
 
             playable = [t for t in payload if not t['is_punctuation']]
