@@ -7725,3 +7725,6 @@ Headless Claude (Sonnet, no tools, sentences only) read all 944 flagged characte
 
 ## [2026-12-22] update | Second round of pinyin corrections (live data)
 198 readings corrected in 125 tests (161 from the Claude check of 为/得/长, 37 from the new rules for other characters), plus 1 neighbouring sandhi tone; read back and reviewed in context by Claude, not a native speaker. Previous values: `data/reading_fixes/2026-12-22_before_round2.json.gz`. **Open:** 49 变得 (stored dé, should be neutral) and 3 长时间 (stored zhǎng) sit inside words the check does not flag and were not in the approved set.
+
+## [2026-12-22] update | 变得 and 长时间 readings corrected (live data)
+52 readings in 47 tests (49 变得 to neutral de, 3 长时间 to cháng), read back and reviewed in context. Previous values: `data/reading_fixes/2026-12-22_before_round3.json.gz`.
