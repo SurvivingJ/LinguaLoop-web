@@ -15,7 +15,6 @@ import pytest
 
 import routes.knowledge as knowledge_routes
 from middleware.auth import clear_auth_cache
-from services import optional_rpc
 from services.vocabulary import knowledge_report as kr
 from tests._knowledge_fakes import FRAMES, USER, FakeDB, de6_summary_rpc, tier_row
 from web.rate_limits import ENDPOINT_LIMITS
@@ -26,12 +25,10 @@ AUTH = {'Authorization': 'Bearer learner-token'}
 @pytest.fixture(autouse=True)
 def _state(monkeypatch):
     clear_auth_cache()
-    optional_rpc.reset()
     kr.reset_frame_cache()
     monkeypatch.setattr(kr, '_billing_entitlements', lambda: None)
     yield
     clear_auth_cache()
-    optional_rpc.reset()
     kr.reset_frame_cache()
 
 
