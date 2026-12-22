@@ -1,29 +1,11 @@
 from services.ai_service import AIService
-from services.prompt_service import PromptService
 from services.llm_service import get_client
-from services.r2_service import R2Service
 
 class ServiceFactory:
     def __init__(self, config):
         self.config = config
         self._ai_service = None
-        self._prompt_service = None
-        self._r2_service = None
-    
-    @property
-    def r2_service(self):
-        """Lazy-load R2 service"""
-        if self._r2_service is None and self.config.R2_ACCESS_KEY_ID:
-            self._r2_service = R2Service(self.config)
-        return self._r2_service
-    
-    @property
-    def prompt_service(self):
-        """Lazy initialization of PromptService"""
-        if self._prompt_service is None:
-            self._prompt_service = PromptService()
-        return self._prompt_service
-    
+
     @property
     def openai_service(self):
         """Initialize AI service with OpenRouter support"""
@@ -36,7 +18,6 @@ class ServiceFactory:
                 self._ai_service = AIService(
                     openai_client,
                     self.config,
-                    self.prompt_service,
                     use_openrouter=True
                 )
             elif self.config.OPENAI_API_KEY:
@@ -48,7 +29,6 @@ class ServiceFactory:
                 self._ai_service = AIService(
                     openai_client,
                     self.config,
-                    self.prompt_service,
                     use_openrouter=False
                 )
         return self._ai_service

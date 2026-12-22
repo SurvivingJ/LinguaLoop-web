@@ -1,17 +1,13 @@
 """
-Categorical Maps, Numeric Key Infrastructure & Age-Tier Complexity System
+Categorical Maps, Numeric Key Maps & Age-Tier Complexity System
 
 Provides:
 - CATEGORICAL_MAPS: English enum → per-language translations for register and relationship_type
 - SCENARIO_KEY_MAP / GOALS_KEY_MAP: numeric JSON key → English DB column mappings
 - Age-tier complexity system: VALID_TIERS, TIER_CONSTRAINTS, TIER_DISPLAY_NAMES, mappings
-- Helper functions for localizing prompt inputs, reverse-looking-up LLM output, and tier lookups
 """
 
-import logging
-from typing import Dict, List, Optional
-
-logger = logging.getLogger(__name__)
+from typing import Dict
 
 # ── Categorical translations ────────────────────────────────────────────────
 # Maps English DB enum values to target-language translations.
@@ -54,108 +50,6 @@ GOALS_KEY_MAP: Dict[str, str] = {
     '2': 'persona_b',
 }
 
-# ── Language-specific delimiters ────────────────────────────────────────────
-
-_DELIMITERS: Dict[int, str] = {
-    1: '、',   # Chinese comma
-    2: ', ',   # English comma
-    3: '、',   # Japanese comma
-}
-
-
-# ── Helper functions ────────────────────────────────────────────────────────
-
-def localize_categorical(
-    category: str, english_value: str, language_id: int,
-) -> str:
-    """Translate a single English enum value to its target-language equivalent.
-
-    Returns the original English value as fallback if no translation exists.
-    """
-    cat_map = CATEGORICAL_MAPS.get(category, {})
-    translations = cat_map.get(english_value)
-    if translations is None:
-        logger.warning(
-            "No translation for %s='%s' — returning English value",
-            category, english_value,
-        )
-        return english_value
-    return translations.get(language_id, english_value)
-
-
-def localize_list(
-    category: str, english_values: List[str], language_id: int,
-) -> str:
-    """Translate a list of English enum values and join with language-appropriate delimiter."""
-    if not english_values:
-        return ''
-    delimiter = _DELIMITERS.get(language_id, ', ')
-    return delimiter.join(
-        localize_categorical(category, v, language_id) for v in english_values
-    )
-
-
-def reverse_lookup(
-    category: str, localized_value: str, language_id: int,
-) -> Optional[str]:
-    """Map a localized value back to its English DB enum.
-
-    Handles whitespace/punctuation stripping. Returns None if no match found.
-    """
-    cat_map = CATEGORICAL_MAPS.get(category, {})
-    if not cat_map:
-        logger.warning("Unknown category for reverse lookup: '%s'", category)
-        return None
-
-    # Normalise: strip whitespace and common trailing punctuation
-    cleaned = localized_value.strip(' \t.。、，,')
-
-    # Build reverse map for the requested language
-    reverse: Dict[str, str] = {}
-    for english_key, translations in cat_map.items():
-        loc = translations.get(language_id)
-        if loc is not None:
-            reverse[loc] = english_key
-
-    # Exact match
-    if cleaned in reverse:
-        return reverse[cleaned]
-
-    # Case-insensitive match (mainly for English)
-    cleaned_lower = cleaned.lower()
-    for loc_val, eng_key in reverse.items():
-        if loc_val.lower() == cleaned_lower:
-            return eng_key
-
-    # Substring containment fallback (handles e.g. "正式的" matching "正式")
-    for loc_val, eng_key in reverse.items():
-        if loc_val in cleaned or cleaned in loc_val:
-            logger.info(
-                "Fuzzy match: '%s' → '%s' (via '%s')", localized_value, eng_key, loc_val,
-            )
-            return eng_key
-
-    logger.warning(
-        "Reverse lookup failed for %s='%s' (lang=%d)", category, localized_value, language_id,
-    )
-    return None
-
-
-def remap_numeric_keys(raw: dict, key_map: Dict[str, str]) -> dict:
-    """Translate numeric string keys to English DB column names.
-
-    Unknown keys are dropped with a debug log.
-    """
-    remapped = {}
-    for num_key, value in raw.items():
-        db_col = key_map.get(str(num_key))
-        if db_col is None:
-            logger.debug("Ignoring unknown numeric key '%s'", num_key)
-            continue
-        remapped[db_col] = value
-    return remapped
-
-
 # ── Age-Tier Complexity System ─────────────────────────────────────────────
 # Replaces CEFR (A1-C2) with 6 age-equivalent tiers (T1-T6).
 # Language IDs: 1=Chinese, 2=English, 3=Japanese
@@ -164,7 +58,6 @@ VALID_TIERS = ('T1', 'T2', 'T3', 'T4', 'T5', 'T6')
 
 # 1:1 migration mapping (for legacy data conversion)
 CEFR_TO_TIER = {'A1': 'T1', 'A2': 'T2', 'B1': 'T3', 'B2': 'T4', 'C1': 'T5', 'C2': 'T6'}
-TIER_TO_CEFR = {v: k for k, v in CEFR_TO_TIER.items()}
 
 # Display names per language
 TIER_DISPLAY_NAMES: Dict[str, Dict[int, str]] = {
@@ -243,11 +136,6 @@ TIER_CONSTRAINTS: Dict[str, Dict[int, str]] = {
     },
 }
 
-# Numeric scores for difficulty calculation (replaces CEFR_NUMERIC)
-TIER_NUMERIC: Dict[str, float] = {
-    'T1': 1.0, 'T2': 2.0, 'T3': 3.0, 'T4': 3.5, 'T5': 4.0, 'T6': 5.0,
-}
-
 # IRT difficulty seeds (replaces CEFR_TO_IRT)
 TIER_TO_IRT: Dict[str, float] = {
     'T1': -2.0, 'T2': -1.0, 'T3': 0.0, 'T4': 0.5, 'T5': 1.0, 'T6': 2.0,
@@ -274,30 +162,3 @@ DIFFICULTY_TO_TIER: Dict[int, str] = {
     1: 'T1', 2: 'T1', 3: 'T2', 4: 'T2', 5: 'T3',
     6: 'T4', 7: 'T5', 8: 'T6', 9: 'T6',
 }
-
-
-# ── Tier helper functions ──────────────────────────────────────────────────
-
-def get_tier_constraint(tier: str, language_id: int) -> str:
-    """Return the constraint definition for a tier in the target language."""
-    tier_def = TIER_CONSTRAINTS.get(tier, TIER_CONSTRAINTS['T3'])
-    return tier_def.get(language_id, tier_def[2])
-
-
-def get_tier_display(tier: str, language_id: int) -> str:
-    """Return the display name for a tier in the target language."""
-    names = TIER_DISPLAY_NAMES.get(tier, TIER_DISPLAY_NAMES['T3'])
-    return names.get(language_id, names[2])
-
-
-def build_tier_legend(language_id: int) -> str:
-    """Build the full tier legend for scenario generation prompts.
-
-    Returns a multi-line string with each tier's display name and constraint.
-    """
-    lines = []
-    for tier in VALID_TIERS:
-        display = get_tier_display(tier, language_id)
-        constraint = get_tier_constraint(tier, language_id)
-        lines.append(f'{tier} = {display}: {constraint}')
-    return '\n'.join(lines)

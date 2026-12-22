@@ -98,8 +98,9 @@ row, and remember where I got to if I close the tab halfway through.
 - **Skipping is not completing.** A skipped item stays incomplete and reappears; it is
   only marked visually so the learner can tell "I passed on this" from "I haven't got
   there yet".
-- **No plan, or no week computed.** The runner still works: the server falls back to a
-  legacy daily load rather than showing nothing.
+- **A study plan is required.** With no plan for the language, the session page sends the learner to
+  the study plan page to choose one, then brings them back. A week that has not been computed yet is
+  computed on the spot. If the day still cannot be built, the runner shows its error card with a retry.
 - **Day boundary is the learner's local day.** The day rolls over at local midnight in the
   learner's plan timezone (UTC when none is set). Flashcard due dates are the exception: several
   readers still compare them in UTC (see [[features/practice-engine.tech]]).

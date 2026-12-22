@@ -7725,5 +7725,28 @@ Reported: the page did not work and should show the previous layout (JLPT/HSK wo
 ## [2026-12-22] update | My vocabulary: database changes and exam lists applied live
 Owner approved ("Yes"). Applied `knowledge_calibration_inputs` (output identical for all five learner/language pairs; summary 5.6 s → 220 ms) and `migrations/knowledge_report_path.sql`; uploaded both lists as v1. In dictionary / items — HSK: L1 280/300, L2 189/197, L3 446/491, L4 916/990, L5 1424/1579, L6 1439/1777, L7-9 2597/5562 (290,450 B); JLPT: N5 686/700, N4 626/647, N3 2044/2058, N2 1581/1698, N1 788/2626 (287,328 B). **Not done:** merge and deploy of `claude/ecstatic-goodall-fxo314`; nothing checked on the deployed site. Pages updated: [[features/knowledge-report.tech]] (§18), [[tasklist/knowledge-report.tasks]], [[tasklist/master]].
 
+## [2026-12-22] update | Old fallbacks and unused code deleted
+Owner asked, after a legacy audit. Code only; the database was not changed. Deleted: `utils/question_validator.py`, `services/model_arena/`, `prompts/` and the built-in prompts in the prose, title and question writers, the gloss generator and its backfill script, `PromptService`, unused functions and constants. One read path now where there were two: the daily-session bundles, `GET /api/dual-translation/next`, classifier drill sessions, submission and study-plan saves. A failure there now surfaces instead of switching to the older path. Kept because the live database still needs them: the DT grading claim, the `exercise_explanations` fallback (TASK-1237), the classifier mastery batch fallback; and the legacy daily load, used by learners with no study plan.
+
+## [2026-12-22] update | Old daily load removed; study plan required
+Owner asked. Code only; the database was not changed. Removed `TestService._compute_daily_load` and its
+helpers, three config values only it used, its last two-query backup in `_enrich_daily_load`, the dead
+`study_plan_enabled` flag and its "preview mode" banner, and six generation settings nothing read. With no
+plan the daily-load APIs answer `409 STUDY_PLAN_REQUIRED`; `/session` and `/tests` send the learner to
+`/study-plan`, which returns them after a template is chosen. See [[decisions/ADR-086-study-plan-required]].
+Checked: ruff, pytest, vitest, eslint, and the three flows in Chromium with the API faked.
+
 ## [2026-12-22] update | Unused audio and old Japanese exercise files deleted (live storage)
 Owner approved ("Yes go ahead"). Permanently deleted 1,088 files, after re-checking each against the live data: 199 R2 audio files whose test no longer exists (156 MB); 233 R2 recordings replaced by the 2026-12-22 re-record (223 MB), so the `old_url` values in `data/audio_rerecord/2026-12-22.jsonl` (branch `claude/sleepy-turing-8atp22`) no longer resolve; 656 `exercise-content/ja/` files that no `exercises` row pointed at (4.7 MB). Exact names: `data/storage_cleanup/2026-12-22/`. **Checked after:** all 1,012 test recordings present in R2; no exercise row is missing its content file; 11,389 files under `explanations/` untouched. No database rows changed. **For the storage audit of the same day (D4):** its 12,045 "orphaned" `exercise-content` files included the 11,389 explanation files, which the app reads; the real orphans were these 656.
+
+## [2026-12-22] update | Ladder levels by language, and the offline upload package
+Owner asked. **Ladder levels:** every writer of `user_word_ladder` now sets `active_levels` for the word's
+language (`active_levels_for_senses`); before, they used English's levels or the column's all-nine default.
+zh/ja have no L5/L8 exercises, so a word listing level 5 could not pass ring 2. `compute_active_levels`
+now requires `language_id`, and unclassified words get only the language's levels. A batch containing a
+proper noun no longer fails in `init_ladders`. Existing rows: `migrations/fix_ladder_active_levels_by_language.sql`
+(382 rows when previewed) is **NOT APPLIED**; run it after this code is live. The dormant SQL function
+`ladder_record_attempt` still creates rows with all nine levels (no caller in the app).
+**Offline package:** capture lost every `word_assets` row (content goes to Storage, ADR-083). The package now
+carries the content files; `scratch_offline/upload_asset_files.py` uploads them before the SQL.
+Captures made since 2026-12-13 must be re-captured (delete the run's `upload_writes.jsonl`).

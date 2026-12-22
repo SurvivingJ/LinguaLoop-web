@@ -62,9 +62,9 @@ class ProseWriter:
         difficulty: int,
         word_count_min: int,
         word_count_max: int,
+        prompt_template: str,
         keywords: Optional[list] = None,
         complexity_tier: Optional[str] = None,
-        prompt_template: Optional[str] = None,
         model_override: Optional[str] = None,
         seed: Optional[int] = None,
         template_version: Optional[int] = None,
@@ -84,27 +84,18 @@ class ProseWriter:
         if not complexity_tier:
             complexity_tier = DIFFICULTY_TO_TIER.get(difficulty, 'T3')
 
-        if prompt_template:
-            # Placeholder names match the active DB templates:
-            # {topic_concept}, {keywords}, {complexity_tier}, {min_words}, {max_words}
-            prompt = prompt_template.format(
-                topic_concept=topic_concept,
-                keywords=keywords_str,
-                complexity_tier=complexity_tier,
-                min_words=word_count_min,
-                max_words=word_count_max,
-                language=language_name,
-                language_code=language_code,
-                difficulty=difficulty,
-            )
-        else:
-            prompt = self._build_default_prompt(
-                topic_concept,
-                language_name,
-                difficulty,
-                word_count_min,
-                word_count_max,
-            )
+        # Placeholder names match the active DB templates:
+        # {topic_concept}, {keywords}, {complexity_tier}, {min_words}, {max_words}
+        prompt = prompt_template.format(
+            topic_concept=topic_concept,
+            keywords=keywords_str,
+            complexity_tier=complexity_tier,
+            min_words=word_count_min,
+            max_words=word_count_max,
+            language=language_name,
+            language_code=language_code,
+            difficulty=difficulty,
+        )
 
         # TASK-740 Phase 5: dedup retry nudge, appended plain-text rather
         # than templated — see services/test_generation/dedup.py:DEDUP_RETRY_NUDGE.
@@ -142,45 +133,6 @@ class ProseWriter:
             f"(target: {word_count_min}-{word_count_max} words)"
         )
         return prose
-
-    def _build_default_prompt(
-        self,
-        topic: str,
-        language: str,
-        difficulty: int,
-        word_count_min: int,
-        word_count_max: int,
-    ) -> str:
-        """Build default prose generation prompt (legacy fallback).
-
-        Only used when no DB template is supplied. The active code path passes
-        a template from prompt_templates via the orchestrator.
-        """
-        tier = DIFFICULTY_TO_TIER.get(difficulty, 'T3')
-
-        return f"""Generate a natural, engaging prose passage in {language} for language learners.
-
-TOPIC: {topic}
-TARGET LEVEL: {tier}
-DIFFICULTY: {difficulty}/9
-WORD COUNT: {word_count_min}-{word_count_max} words
-
-Requirements:
-- Write ONLY in {language}
-- Use vocabulary and grammar appropriate for complexity tier {tier}
-- Create natural, flowing prose suitable for listening comprehension
-- Include clear main ideas with supporting details
-- Avoid overly complex or technical vocabulary for lower levels
-- For higher levels, include nuanced expressions and complex structures
-
-Style:
-- Conversational but informative
-- Clear paragraph structure
-- Varied sentence lengths
-- Culturally appropriate content
-
-Return ONLY the prose text, with no additional commentary or formatting.
-"""
 
     def reset_call_count(self) -> None:
         """Reset the API call counter."""

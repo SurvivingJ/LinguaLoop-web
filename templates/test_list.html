@@ -40,6 +40,10 @@
         <div class="tl-hrow daily-load-grid" id="dailyLoadGrid">
             <!-- Populated by JavaScript -->
         </div>
+        <div class="ld-note ld-note--warn" id="dailyPlanRequired" hidden>
+            <p class="mb-2" data-tl-t="test_list.plan_required">Choose a study plan to get your daily tests.</p>
+            <a class="ld-btn" id="dailyPlanLink" href="{{ url_for('study_plan_page') }}" data-tl-t="test_list.plan_required_cta">Choose a study plan</a>
+        </div>
     </section>
 
     <section class="suggested-section" aria-labelledby="recommendedTitle">

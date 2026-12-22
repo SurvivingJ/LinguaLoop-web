@@ -36,9 +36,6 @@ ALLOWED = {
     'scripts/dt_rewrite_history_v6.py':
         'four-mode mutually exclusive group (dry run is the default; --rehearse/--apply/--restore); '
         'argparse already exits 2 on --apply --dry-run',
-    # Retired: cannot write.
-    'scripts/backfill_gloss_definitions.py':
-        'retired: run() raises before any read or write (cross-language-glosses skill replaces it)',
     # Write only local files; --dry-run skips the file (and model calls).
     'scripts/build_distractor_gold_frame.py': 'writes only data/eval files; reads the database',
     'scripts/build_exercise_gen_reference_set.py': 'writes only the --out JSON; reads the database',

@@ -153,14 +153,15 @@ class _StubDB:
         return table
 
     def rpc(self, name, args):
-        if name == 'ladder_new_word_state':
-            data = {
-                'unstarted': self.unstarted,
-                'started_today': self.started_today,
-                'unstarted_sense_ids': [],
-            }
-        elif name == 'review_governor_state':
-            data = {'level': 'normal', 'overdue_items': 0, 'due_items': 0}
+        ladder = {
+            'unstarted': self.unstarted,
+            'started_today': self.started_today,
+            'unstarted_sense_ids': [],
+        }
+        if name == 'new_word_state_inputs':
+            data = {'governor': {'level': 'normal'}, 'ladder': ladder}
+        elif name == 'ladder_new_word_state':
+            data = ladder
         elif name == 'set_new_words_shortfall':
             self.shortfalls.append(args['p_shortfall'])
             data = True

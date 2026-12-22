@@ -613,6 +613,7 @@ def admit_prestudy(service, user_id: str, language_id: int, drilled: List[int], 
     today = _today(db, user_id, language_id)
     now = datetime.now(timezone.utc).isoformat()
     rows = []
+    levels = word_levels(db, fresh, language_id)
     for i, sid in enumerate(fresh):
         is_met = sid in met
         if i < room and is_met:
@@ -628,7 +629,8 @@ def admit_prestudy(service, user_id: str, language_id: int, drilled: List[int], 
             fields = new_intro_fields(today.isoformat(), [{'event': 'queued', 'source': 'prestudy',
                                                            'met': is_met, 'at': now}])
             out['queued'].append(sid)
-        rows.append({'user_id': user_id, 'sense_id': sid, **_fresh_ladder_columns(), **fields})
+        rows.append({'user_id': user_id, 'sense_id': sid, **_fresh_ladder_columns(),
+                     'active_levels': levels[sid], **fields})
     db.table('user_word_ladder').insert(rows).execute()
     _invalidate_new_word_state(user_id)
     if out['queued']:
@@ -677,6 +679,15 @@ def overload(db, user_id: str, language_id: int, sense_ids: List[int]) -> List[i
         _invalidate_new_word_state(user_id)
         done.append(int(r['sense_id']))
     return done
+
+
+def word_levels(db, sense_ids: List[int], language_id: int) -> Dict[int, List[int]]:
+    """``active_levels`` for new ladder rows. A proper noun the learner asked
+    to study keeps the language's full set rather than an empty ladder."""
+    from services.vocabulary_ladder.config import compute_active_levels
+    from services.vocabulary_ladder.ladder_service import active_levels_for_senses
+    levels = active_levels_for_senses(db, sense_ids, language_id)
+    return {sid: lv or compute_active_levels(None, language_id) for sid, lv in levels.items()}
 
 
 def _fresh_ladder_columns() -> dict:
@@ -765,8 +776,9 @@ def route_untaught(db, user_id: str, language_id: int, payload: dict) -> dict:
     if admit:
         today = _today(db, user_id, language_id).isoformat()
         now = datetime.now(timezone.utc).isoformat()
+        levels = word_levels(db, admit, language_id)
         rows = [{'user_id': user_id, 'sense_id': sid, **_fresh_ladder_columns(),
-                 **new_intro_fields(today, [{'event': 'overload', 'source': UNTAUGHT_SOURCE,
+                 'active_levels': levels[sid], **new_intro_fields(today, [{'event': 'overload', 'source': UNTAUGHT_SOURCE,
                                              'date': today, 'at': now}])}
                 for sid in admit]
         try:

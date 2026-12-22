@@ -36,7 +36,7 @@ GET /session ──► web/pages.py (register_pages) ──► templates/study_s
                                                         │
               services/study_session/session.py::build_study_session()
                  1. _daily_load_with_intake: test_service.get_or_create_daily_load()
-                       (STUDY_PLAN_ENABLED + plan → RPC build_daily_session, else legacy)
+                       (no plan → 409 STUDY_PLAN_REQUIRED; else RPC build_daily_session on first use)
                     then practice_service.admit_daily_new_words(); if it says needs_rebuild,
                     StudyPlanService.rebuild_today() ONCE and the load is read again
                  2. _today_load_row → daily_session_targets, completed_blocks
@@ -58,9 +58,11 @@ The ordering layer is **pure Python** (`services/study_session/queue.py`; it rea
 ### `GET /api/study-session?language_id=<int>`
 - **Purpose:** return today's single ordered queue plus resume position.
 - **Arguments:** `language_id` (query, required, int; parsed by `parse_language_id`).
+- **Errors:** `409 STUDY_PLAN_REQUIRED` when the learner has no plan for the language; `controller.js`
+  then opens `/study-plan?language_id=L&next=session|practice`, which returns here once a template is chosen.
 - **Returns:**
   ```jsonc
-  { "load_date": "YYYY-MM-DD", "language_id": 1, "study_plan_enabled": true,
+  { "load_date": "YYYY-MM-DD", "language_id": 1, 
     "progress": { "completed": 0, "total": 7 }, "next_index": 0,
     "governor": { "level": "normal", "overdue_items": 0, "overdue_minutes": 0, "threshold_minutes": 0,
                   "new_words_quota": 10, "new_words_effective": 10 } /* null without a plan */,

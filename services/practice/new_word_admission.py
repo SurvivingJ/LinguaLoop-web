@@ -228,7 +228,7 @@ class NewWordAdmissionMixin:
 
         Reads the plan once (``new_words_per_day``, ``weekday_shape``,
         ``timezone``, ``excluded_modules``), applies the review-load governor
-        and counts the ladder through ``ladder_new_word_state``:
+        and counts the ladder through ``new_word_state_inputs``:
 
             quota       Q  = new_words_for_day(npd, weight of today's weekday)
             effective   E  = effective_new_words(Q, governor level)
@@ -265,8 +265,7 @@ class NewWordAdmissionMixin:
         with_governor = 'practice' not in excluded
         day_start = local_day_start_utc(tz).isoformat()
 
-        # One round trip for both RPCs (ADR-043 option B). None when the
-        # bundle is not deployed yet or fails: then the two separate calls.
+        # Governor and ladder count in one round trip (ADR-043 option B).
         from services.optional_rpc import call_bundle
         bundle = call_bundle(self.db, 'new_word_state_inputs', {
             'p_user_id':       user_id,
@@ -275,33 +274,17 @@ class NewWordAdmissionMixin:
             'p_day_start':     day_start,
             'p_with_governor': with_governor,
         })
+        if bundle is None:
+            return None
 
-        if not with_governor:
-            gov: Dict[str, Any] = {'level': 'normal'}
-        elif bundle is not None:
-            gov = _plan.parse_review_governor(bundle.get('governor'))
+        if with_governor:
+            gov: Dict[str, Any] = _plan.parse_review_governor(bundle.get('governor'))
         else:
-            gov = _plan.get_review_governor(
-                self.db, user_id, language_id, today
-            ) or {'level': 'normal'}
+            gov = {'level': 'normal'}
         level = gov.get('level') or 'normal'
         effective = _plan.effective_new_words(quota, level)
 
-        if bundle is not None:
-            st = bundle.get('ladder')
-        else:
-            try:
-                st = self.db.rpc('ladder_new_word_state', {
-                    'p_user_id':     user_id,
-                    'p_language_id': language_id,
-                    'p_day_start':   day_start,
-                }).execute().data
-            except Exception as e:
-                logger.warning(
-                    'new-word state: ladder_new_word_state failed for user=%s '
-                    'lang=%s: %s', user_id, language_id, e,
-                )
-                return None
+        st = bundle.get('ladder')
         if isinstance(st, list):
             st = st[0] if st else None
         if not isinstance(st, dict):
@@ -1237,7 +1220,7 @@ class NewWordAdmissionMixin:
 
     # -- subscription --------------------------------------------------
 
-    def _insert_ladder_rows(self, user_id: str, sense_ids: List[int], language_id: Optional[int] = None) -> bool:
+    def _insert_ladder_rows(self, user_id: str, sense_ids: List[int], language_id: int) -> bool:
         """Seed ladder rows for ``sense_ids``. True if the insert landed.
 
         ``user_word_ladder`` has no language_id column (see
@@ -1266,10 +1249,12 @@ class NewWordAdmissionMixin:
         ]
         from services import intro_drill
         if rows:
-            from services.day_boundary import plan_today_iso, utc_today_iso
-            today = plan_today_iso(self.db, user_id, language_id) if language_id else utc_today_iso()
+            from services.day_boundary import plan_today_iso
+            today = plan_today_iso(self.db, user_id, language_id)
+            levels = intro_drill.word_levels(self.db, sense_ids, language_id)
             for r in rows:
                 r.update(intro_drill.new_intro_fields(today))
+                r['active_levels'] = levels[r['sense_id']]
         try:
             self.db.table('user_word_ladder').insert(rows).execute()
         except Exception as e:

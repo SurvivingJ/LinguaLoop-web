@@ -69,10 +69,6 @@ class Syllable:
     tone: int              # 1-4, 5 neutral, 0 not a syllable
 
     @property
-    def is_syllable(self) -> bool:
-        return self.base is not None
-
-    @property
     def frame(self) -> str:
         """The toneless identity of the token: its base, or '?' + text for a non-syllable."""
         return self.base if self.base is not None else '?' + self.text.lower()

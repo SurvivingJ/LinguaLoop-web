@@ -53,9 +53,8 @@ from services.prompt_service import get_template_config  # noqa: F401 — resolv
 from services.test_generation.schemas import likert_to_verdict  # noqa: F401
 
 from .base import (
-    JudgeOutcome, JudgeSpec, accept_item, candidate_outcome, empty_meta,
-    llm_call_kwargs, log_verdict, numbered, run_candidate_judge, safe_accept,
-    split_rejected,
+    JudgeSpec, empty_meta,
+    llm_call_kwargs, numbered, run_candidate_judge, split_rejected,
     log_judge_verdict,  # noqa: F401 — resolved by the runner
 )
 
@@ -192,24 +191,6 @@ def filter_invented_derivations(
         'version': judged['version'],
     }
     return kept, meta
-
-
-def judge_derivation(
-    db, stem: str, correct_answer: str, candidate: str, language_id: int,
-) -> JudgeOutcome:
-    """Single-candidate verdict, for the planted-defect test and admin tools."""
-    if not candidate:
-        return accept_item('no candidate to judge')
-
-    judged = _judge(_FAMILY_SPEC, db, language_id, [candidate], {
-        'stem': stem, 'correct_answer': correct_answer or '(none)',
-    })
-    if not judged['ok']:
-        return safe_accept('word_family judge unavailable — safe-accept')
-
-    outcome = candidate_outcome(judged, candidate)
-    log_verdict(_FAMILY_SPEC, judged['model'], outcome.verdict, outcome.confidence)
-    return outcome
 
 
 def _judge(

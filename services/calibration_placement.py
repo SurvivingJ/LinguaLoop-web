@@ -53,10 +53,6 @@ class PlacementError(Exception):
 PLACEMENT_LANGUAGES = frozenset(language_registry.ids())
 
 
-def enabled_languages() -> set[int]:
-    return set(PLACEMENT_LANGUAGES)
-
-
 def require_enabled(language_id: int) -> None:
     if int(language_id) not in PLACEMENT_LANGUAGES:
         raise PlacementError('Vocabulary placement is not available for this language', 404, 'NOT_FOUND')
@@ -209,13 +205,6 @@ def _insert_session(user_id: str, language_id: int, definition_language_id: int)
 def _save_result(session_id: str, result: Optional[dict]) -> None:
     db = get_supabase_admin()
     db.table('calibration_sessions').update({'result': result}).eq('id', session_id).execute()
-
-
-def _pending_item_row(session_id: str) -> Optional[dict]:
-    db = get_supabase_admin()
-    rows = (db.table('calibration_responses').select('id').eq('session_id', session_id)
-            .is_('answered_at', 'null').order('id', desc=True).limit(1).execute().data or [])
-    return rows[0] if rows else None
 
 
 def _previous_result(user_id: str, language_id: int, definition_language_id: int, before_session: str) -> Optional[dict]:
