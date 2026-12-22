@@ -59,7 +59,7 @@ def test_cached_pool_never_loads():
     ds.reset_cache()
 
 
-def test_dt_rpc_inputs_build_materials_only_when_asked(monkeypatch):
+def test_dt_next_inputs_build_materials_only_when_asked(monkeypatch):
     from routes import dual_translation as dt
     built = []
     real = dt._materials_from_rows
@@ -69,7 +69,7 @@ def test_dt_rpc_inputs_build_materials_only_when_asked(monkeypatch):
         {'id': 't2', 'at': False, 'rows': [[2, 0, True, True, 0.5, 10]]},
         {'id': 't3', 'at': False, 'rows': [[3, 0, True, True, 0.5, 10]]},
     ]}
-    inputs = dt._RpcInputs('u1', data)
+    inputs = dt._NextInputs('u1', data)
     assert built == []
     assert inputs.test_meta('t2')['id'] == 't2' and inputs.test_meta('nope') is None
     out = inputs.materials([{'id': 't2'}])

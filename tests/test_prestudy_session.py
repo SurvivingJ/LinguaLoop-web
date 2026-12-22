@@ -83,7 +83,27 @@ class _DB:
 
     def rpc(self, name, params):
         self.rpcs.append((name, params))
-        return SimpleNamespace(execute=lambda: SimpleNamespace(data=True))
+        data = _plan_inputs(self.tables, params) if name == 'prestudy_plan_inputs' else True
+        return SimpleNamespace(execute=lambda: SimpleNamespace(data=data))
+
+
+def _plan_inputs(tables, params):
+    """What the prestudy_plan_inputs database function returns for these tables."""
+    tests = [t for t in tables.get('tests', []) if t['id'] in params['p_test_ids']]
+    ids = {s for t in tests for s in (t.get('vocab_sense_ids') or [])}
+    knowledge = [k for k in tables.get('user_vocabulary_knowledge', [])
+                 if k['user_id'] == params['p_user_id'] and k['sense_id'] in ids]
+    known = {k['sense_id'] for k in knowledge}
+    state = tables.get('user_calibration_state') or [{}]
+    return {
+        'tests': tests,
+        'knowledge': knowledge,
+        'freq': [{'id': r['id'], 'frequency_rank': (r.get('dim_vocabulary') or {}).get('frequency_rank')}
+                 for r in tables.get('dim_word_senses', []) if r['id'] in ids - known],
+        'ability_zipf': state[0].get('ability_zipf'),
+        'with_exercises': sorted({e['word_sense_id'] for e in tables.get('exercises', [])
+                                  if e.get('is_active') and e['word_sense_id'] in ids}),
+    }
 
 
 T1, T2, T3 = ('11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222',

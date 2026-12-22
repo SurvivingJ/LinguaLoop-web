@@ -55,8 +55,6 @@ ALL_LEVELS: list[int] = list(range(1, 10))
 
 # Levels served by each prompt
 PROMPT2_LEVELS: set[int] = {1, 3, 5, 6}
-DATABASE_LEVELS: set[int] = {2}
-LOCAL_LEVELS: set[int] = {9}
 
 # ---------------------------------------------------------------------------
 # The P3 family: one shared prompt, plus the levels split out of it (TASK-520)
@@ -78,38 +76,6 @@ PROMPT3_MONOLITH_LEVELS: set[int] = {7}
 SPLIT_LEVEL_TASKS: dict[int, str] = {
     4: 'ladder_l4_morphology_generation',
     8: 'ladder_l8_collocation_repair_generation',
-}
-
-# ---------------------------------------------------------------------------
-# Exercise families — cognitive skill groupings with educational weights
-# ---------------------------------------------------------------------------
-# Weights reflect importance for overall vocabulary mastery.
-# p_known_overall = Σ(family_weight × family_confidence)
-
-FAMILY_WEIGHTS: dict[str, float] = {
-    'form_recognition': 0.12,
-    'meaning_recall': 0.18,
-    'form_production': 0.20,
-    'collocation': 0.16,
-    'semantic_discrimination': 0.16,
-    'contextual_use': 0.18,  # Future L10 capstone
-}
-
-# Default initial confidence for all families
-DEFAULT_FAMILY_CONFIDENCE: dict[str, float] = {
-    'form_recognition': 0.10,
-    'meaning_recall': 0.10,
-    'form_production': 0.10,
-    'collocation': 0.10,
-    'semantic_discrimination': 0.10,
-    'contextual_use': 0.10,
-}
-
-# Which families are exercised by the current 9-level ladder
-# (contextual_use has no levels yet — future L10)
-ACTIVE_FAMILIES: set[str] = {
-    'form_recognition', 'meaning_recall', 'form_production',
-    'collocation', 'semantic_discrimination',
 }
 
 # ---------------------------------------------------------------------------
@@ -173,19 +139,6 @@ STRESS_TEST = {
         'contextual_use': 2,
     },
 }
-
-# ---------------------------------------------------------------------------
-# Momentum band scheduling — dynamic intervals during acquisition
-# ---------------------------------------------------------------------------
-
-MOMENTUM_BANDS: list[dict] = [
-    {'name': 'low',    'max_p_known': 0.45, 'interval_days': 1},
-    {'name': 'medium', 'max_p_known': 0.75, 'interval_days': 1},
-    {'name': 'high',   'max_p_known': 1.01, 'interval_days': 2},
-]
-
-# Session limits
-MAX_WORD_APPEARANCES_PER_SESSION = 2  # unless new or gate-failed
 
 # P1 sentence judge (Phase 4): minimum number of base sentences that must
 # survive as acceptable (verdict accept OR flag) after the judge plus one
@@ -262,39 +215,6 @@ TIER_GATE_LANG_CODES: dict[int, str] = {
     lang.id: lang.wordfreq for lang in language_registry.all_languages() if lang.wordfreq
 }
 
-
-# ---------------------------------------------------------------------------
-# Maintenance review template distribution (post-mastery, FSRS-driven)
-# ---------------------------------------------------------------------------
-
-MAINTENANCE_FAMILY_WEIGHTS: dict[str, float] = {
-    'form_recognition': 0.05,
-    'meaning_recall': 0.25,
-    'form_production': 0.20,
-    'collocation': 0.15,
-    'semantic_discrimination': 0.15,
-    'contextual_use': 0.20,
-}
-
-# ---------------------------------------------------------------------------
-# Session priority scoring weights
-# ---------------------------------------------------------------------------
-
-SESSION_PRIORITY_WEIGHTS: dict[str, float] = {
-    'overdue': 0.35,
-    'weakness': 0.25,
-    'gate_urgency': 0.20,
-    'novelty_need': 0.10,
-    'relapse_risk': 0.10,
-}
-
-# ---------------------------------------------------------------------------
-# Word states
-# ---------------------------------------------------------------------------
-
-WORD_STATES: list[str] = [
-    'new', 'active', 'gated', 'pre_mastery', 'relearning', 'mastered',
-]
 
 # ---------------------------------------------------------------------------
 # semantic_class -> active ladder levels routing (ratified enum, plan §4)
@@ -570,7 +490,7 @@ def _fallback_active_levels(semantic_class: str | None) -> list[int]:
 
 def compute_active_levels(
     semantic_class: str | None,
-    language_id: int = 2,
+    language_id: int,
 ) -> list[int]:
     """Return the active ladder levels for a word, derived from the capability
     matrix (TASK-504, plan §6.2).
@@ -583,17 +503,27 @@ def compute_active_levels(
     `function` -> [1,2,3,6,7] (no productive/collocation levels), `concrete` ->
     [1,2,3,4,6,7,9] (collocation L5/L8 dropped), everything else -> full 9.
 
+    ``language_id`` is required: zh and ja have no L5/L8, and a word given them
+    can never clear the ring that asks for that level.
+
     Unclassified / unrecognised semantic_class (NULL or a legacy value not in the
-    ratified enum) returns the permissive full ladder — the pre-backfill default.
+    ratified enum) is permissive: every level the language has enabled.
     If the matrix has no rows for the language at all, falls back to the legacy
     semantic_class-only routing.
     """
-    if semantic_class not in SEMANTIC_CLASSES:
-        # Pre-backfill / unrecognised: permissive full ladder.
-        return list(ALL_LEVELS)
-
     if not any(cap['language_id'] == language_id for cap in CAPABILITY_MATRIX):
+        if semantic_class not in SEMANTIC_CLASSES:
+            return list(ALL_LEVELS)
         return _fallback_active_levels(semantic_class)
+
+    if semantic_class not in SEMANTIC_CLASSES:
+        # Pre-backfill / unrecognised: every level this language has.
+        return sorted({
+            cap['ladder_level']
+            for cap in CAPABILITY_MATRIX
+            if cap['language_id'] == language_id and cap['is_enabled']
+            and cap['ladder_level'] is not None
+        })
 
     levels = {
         cap['ladder_level']
@@ -1005,53 +935,6 @@ def bkt_to_starting_level(p_known: float, active_levels: list[int]) -> int:
     return active_levels[0]
 
 
-def next_active_level(current: int, active_levels: list[int]) -> int | None:
-    """Return the next level in active_levels after current, or None if at max."""
-    try:
-        idx = active_levels.index(current)
-        if idx + 1 < len(active_levels):
-            return active_levels[idx + 1]
-    except ValueError:
-        # current not in active_levels — find next above it
-        above = [lv for lv in active_levels if lv > current]
-        if above:
-            return above[0]
-    return None
-
-
-def prev_active_level(current: int, active_levels: list[int]) -> int | None:
-    """Return the previous level in active_levels before current, or None if at min."""
-    try:
-        idx = active_levels.index(current)
-        if idx > 0:
-            return active_levels[idx - 1]
-    except ValueError:
-        below = [lv for lv in active_levels if lv < current]
-        if below:
-            return below[-1]
-    return None
-
-
-def get_ring_for_level(level: int) -> int:
-    """Return the ring number (1-4) for a given ladder level."""
-    info = LADDER_LEVELS.get(level)
-    return info['ring'] if info else 1
-
-
-def get_family_for_level(level: int) -> str:
-    """Return the cognitive family for a given ladder level."""
-    info = LADDER_LEVELS.get(level)
-    return info['family'] if info else 'form_recognition'
-
-
-def get_levels_for_ring(ring: int, active_levels: list[int]) -> list[int]:
-    """Return the active levels belonging to a specific ring."""
-    ring_info = RINGS.get(ring)
-    if not ring_info:
-        return []
-    return [lv for lv in ring_info['levels'] if lv in active_levels]
-
-
 def get_levels_for_family(family: str, active_levels: list[int]) -> list[int]:
     """Return the active levels belonging to a specific cognitive family."""
     return [
@@ -1060,59 +943,11 @@ def get_levels_for_family(family: str, active_levels: list[int]) -> list[int]:
     ]
 
 
-def compute_p_known_overall(family_confidence: dict[str, float]) -> float:
-    """Compute overall p_known as weighted aggregate of family confidences."""
-    total = 0.0
-    for family, weight in FAMILY_WEIGHTS.items():
-        conf = family_confidence.get(family, 0.10)
-        total += weight * conf
-    return round(total, 4)
-
-
-def get_momentum_band(p_known: float) -> dict:
-    """Return the momentum band for a given p_known value."""
-    for band in MOMENTUM_BANDS:
-        if p_known < band['max_p_known']:
-            return band
-    return MOMENTUM_BANDS[-1]
-
-
-def compute_word_state(
-    current_ring: int,
-    gates_passed: dict[str, bool],
-    p_known: float,
-    stress_test_passed: bool = False,
-) -> str:
-    """Compute the word_state from progression data."""
-    if stress_test_passed:
-        return 'mastered'
-    if current_ring >= 4 and gates_passed.get('gate_b', False) and p_known >= STRESS_TEST['min_p_known']:
-        return 'pre_mastery'
-    # Check if waiting for a gate
-    if current_ring == 2 and not gates_passed.get('gate_a', False):
-        return 'gated'
-    if current_ring == 3 and not gates_passed.get('gate_b', False):
-        return 'gated'
-    if current_ring <= 1 and p_known < 0.20:
-        return 'new'
-    return 'active'
-
-
 # ---------------------------------------------------------------------------
 # Sentence assignment: which P1 sentence feeds which level
 # ---------------------------------------------------------------------------
 # P1 generates 10 sentences (indices 0-9). Variant A and B draw from
 # different subsets to produce distinct exercises for the same word.
-
-DEFAULT_SENTENCE_ASSIGNMENTS: dict[int, int] = {
-    3: 0,   # L3 Cloze uses sentence 0
-    4: 1,   # L4 Morphology uses sentence 1
-    5: 2,   # L5 Collocation Gap uses sentence 2
-    6: 3,   # L6 Semantic Discrimination uses sentence 3
-    7: 4,   # L7 Spot Incorrect uses sentence 4 (plus 0,1 as correct)
-    8: 4,   # L8 Collocation Repair uses sentence 4
-    9: 5,   # L9 Jumbled uses sentence 5
-}
 
 # Variant A uses sentences 0-5 (same as current/default)
 SENTENCE_ASSIGNMENTS_A: dict[int, int] = {

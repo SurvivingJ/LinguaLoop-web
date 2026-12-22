@@ -120,6 +120,7 @@ def production_shares(db) -> dict[tuple[int, str], float]:
         rows = (
             db.table('questions')
             .select('question_type_id, tests!inner(language_id)')
+            .order('id')
             .range(page * size, page * size + size - 1)
             .execute()
             .data

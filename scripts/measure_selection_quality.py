@@ -67,6 +67,7 @@ from typing import Iterable, Optional, Sequence
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts._common import paginate  # noqa: E402
 from services import language_registry  # noqa: E402
 
 #: Clamp for the inverted Elo expectation; the spec's [0.05, 0.95].
@@ -218,27 +219,19 @@ def spearman(xs: Sequence[Optional[float]], ys: Sequence[Optional[float]]) -> Op
 # Data access (read-only)
 # =============================================================================
 
-def _fetch_all(query, page: int = 1000) -> list[dict]:
-    rows, start = [], 0
-    while True:
-        batch = query.range(start, start + page - 1).execute().data or []
-        rows.extend(batch)
-        if len(batch) < page:
-            return rows
-        start += page
-
-
 def fetch_attempts(db, since: Optional[str], until: Optional[str]) -> list[dict]:
-    q = (db.table('test_attempts')
-           .select('id,user_id,test_id,test_type_id,language_id,score,total_questions,'
-                   'percentage,user_elo_before,user_elo_after,test_elo_before,'
-                   'is_first_attempt,created_at')
-           .order('created_at'))
-    if since:
-        q = q.gte('created_at', since)
-    if until:
-        q = q.lte('created_at', until)
-    return _fetch_all(q)
+    def query():
+        q = (db.table('test_attempts')
+             .select('id,user_id,test_id,test_type_id,language_id,score,total_questions,'
+                     'percentage,user_elo_before,user_elo_after,test_elo_before,'
+                     'is_first_attempt,created_at')
+             .order('created_at').order('id'))
+        if since:
+            q = q.gte('created_at', since)
+        if until:
+            q = q.lte('created_at', until)
+        return q
+    return list(paginate(query))
 
 
 def fetch_type_codes(db) -> dict[int, str]:

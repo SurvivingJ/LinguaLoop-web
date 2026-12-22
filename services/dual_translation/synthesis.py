@@ -11,7 +11,7 @@ No embeddings and no LLM calls: the grader already emits a structured taxonomy
 
 Everything here is a pure function over plain dicts, so the whole pipeline is
 testable with no DB. The DB + CLI wiring lives in
-``scripts/dt_nightly_synthesis.py``.
+``services/dual_translation/nightly_synthesis.py``.
 
 Pipeline ([[features/dual-translation-remediation.tech]] §Pipeline):
   1. mistake gate — drop ``is_mistake=True`` (self-corrected / one-off slips;

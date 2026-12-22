@@ -285,17 +285,6 @@ def test_db_none_is_a_db_failure_not_a_crash():
     assert counts["default"] == 1
 
 
-def test_resolve_variant_single_form():
-    assert wcv.resolve_variant(
-        _db(), learner_form="知道", corrected_form="认识", l2_code="zh",
-        l1_language_id=EN, model_variant=None, l2_language_id=ZH,
-    ) == ("false_synonym", "shared_gloss")
-    assert wcv.resolve_variant(
-        _db(), learner_form="borrow", corrected_form="lend", l2_code="en",
-        l1_language_id=ZH, model_variant="false_synonym", l2_language_id=EN,
-    ) == ("false_synonym", "model")
-
-
 # ---------------------------------------------------------------------------
 # Prompt surface (v6-gated; v5 byte-identity is pinned in test_dual_translation_prompts)
 # ---------------------------------------------------------------------------

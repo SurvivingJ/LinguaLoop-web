@@ -66,7 +66,7 @@ def _pronunciations(monkeypatch):
     db = install(monkeypatch, RecordingDB(), mod)
     monkeypatch.setattr(mod, 'fetch_senses', lambda db_, language_id, force, limit: [
         {'id': 7, 'dim_vocabulary': {'lemma': '书'}}])
-    monkeypatch.setattr(mod, 'zh_pronunciation', lambda lemma: 'shū')
+    monkeypatch.setattr(mod, 'pronunciation_for', lambda lemma, lang, reading=None: 'shū')
     return mod, db, ['--language', 'zh']
 
 

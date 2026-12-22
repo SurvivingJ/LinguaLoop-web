@@ -294,9 +294,6 @@ class Config:
     # ==========================================================================
     DEFAULT_ELO_RATING = 1400
     DEFAULT_VOLATILITY = 100
-    MAX_DAILY_TESTS = 3
-    POOR_PERFORMANCE_THRESHOLD = 70  # percentage
-    DAILY_TEST_COOLDOWN_SECONDS = 86400
 
     # ==========================================================================
     # VOCABULARY LADDER PIPELINE
@@ -310,19 +307,14 @@ class Config:
     # ==========================================================================
     # EXERCISE SCHEDULING
     # ==========================================================================
-    DEFAULT_EXERCISE_SESSION_SIZE = 20
     MIN_EXERCISE_SESSION_SIZE = 5
     MAX_EXERCISE_SESSION_SIZE = 50
 
     # ==========================================================================
     # STUDY PLANS — Phase 13 orchestrator
     # ==========================================================================
-    # Phase-13 orchestrator is always attempted; legacy _compute_daily_load
-    # remains the fallback when no plan row exists or the resolver declines.
+    # A learner needs a plan for a language before they get a daily load.
     # New-word drill (ADR-040): four criterion-based intro sessions before ring 2.
-
-    # Default daily-minutes assigned at onboarding / backfill.
-    STUDY_PLAN_DEFAULT_DAILY_MINUTES = 30
 
     # ------------------------------------------------------------------
     # Session budget settings (wiki/features/session-budget-settings.tech.md,

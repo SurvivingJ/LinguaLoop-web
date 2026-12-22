@@ -76,7 +76,7 @@ class _Table:
     def select(self, cols):
         return _Q(self).select(cols)
 
-    def update(self, values):
+    def update(self, values, returning=None):
         return _Q(self, 'update', values)
 
 
@@ -268,7 +268,7 @@ def test_backfill_dry_run_writes_nothing(monkeypatch, store):
     monkeypatch.setattr(bf, '_has_path_column', True)
     db = _seeded_db()
     before = copy.deepcopy(db.t.rows)
-    assert bf.run_move(db, type('A', (), {'apply': False, 'max_senses': None})()) == 0
+    assert bf.run_move(db, type('A', (), {'apply': False, 'max_senses': None, 'after_sense': None})()) == 0
     assert db.t.rows == before and store.paths() == [] and db.rpcs == []
 
 
@@ -277,7 +277,7 @@ def test_backfill_apply_then_verify_then_restore(monkeypatch, store):
     monkeypatch.setattr(bf, '_has_path_column', True)
     db = _seeded_db()
     original = {(r['sense_id'], r['asset_type']): copy.deepcopy(r['content']) for r in db.t.rows}
-    args = type('A', (), {'apply': True, 'max_senses': None})()
+    args = type('A', (), {'apply': True, 'max_senses': None, 'after_sense': None})()
 
     assert bf.run_move(db, args) == 0
     assert all(r['content'] is None and r['content_path'] for r in db.t.rows)
@@ -288,6 +288,15 @@ def test_backfill_apply_then_verify_then_restore(monkeypatch, store):
     assert bf.run_verify(db, args) == 0
     hydrated = wac.hydrate(copy.deepcopy(db.t.rows), strict=True)
     assert {(r['sense_id'], r['asset_type']): r['content'] for r in hydrated} == original
+
+
+def test_backfill_after_sense_starts_the_listing_there(monkeypatch, store):
+    from scripts import backfill_word_asset_content as bf
+    monkeypatch.setattr(bf, '_has_path_column', True)
+    db = _seeded_db()
+    args = type('A', (), {'apply': True, 'max_senses': None, 'after_sense': 5})()
+    assert bf.run_move(db, args) == 0
+    assert {r['sense_id'] for r in db.t.rows if r['content'] is None} == {6, 9}
 
 
 def test_backfill_leaves_a_row_that_changed_after_the_read(monkeypatch, store):

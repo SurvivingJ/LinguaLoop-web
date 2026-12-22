@@ -321,3 +321,9 @@ v6 seed, which carries the pinned scoring keys, so that pin still bites.
 `dt_taxonomy_v6_rollback.sql` and `dt_rubric_v6_seed.sql` (the canonical v6
 record and its rollback), and `dt_rewrite_history_v6.sql` (not a seed file;
 outside this change).
+
+## 2026-12-22 — database audit, S4
+
+| Archived file | Object | New canonical file | Marker checked |
+|---|---|---|---|
+| `get_quiz_distractors_sample_ids_first.sql` | `get_quiz_distractors(integer,smallint,integer,smallint)` | `get_quiz_distractors_shuffle_headwords.sql` | live body hash equals the new file's (`words AS MATERIALIZED` present); re-run this file to roll back |

@@ -76,7 +76,7 @@ def main():
     page_size = 1000
     all_rows.extend(paginate(lambda: db.table('dim_vocabulary') \
             .select('id, lemma, part_of_speech') \
-            .eq('language_id', LANGUAGE_ID_JA), page_size))
+            .eq('language_id', LANGUAGE_ID_JA).order('id'), page_size))
     kana_rows = [r for r in all_rows if r.get('lemma') and _KANA_ONLY.match(r['lemma'])]
     if args.limit:
         kana_rows = kana_rows[:args.limit]

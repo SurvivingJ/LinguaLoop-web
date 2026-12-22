@@ -1,6 +1,6 @@
 """ES256 access tokens are verified locally against the project JWKS (TASK-1239)."""
 
-import json
+import base64
 import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -18,9 +18,11 @@ ISS = f'{URL}/auth/v1'
 
 def _key(kid):
     private = ec.generate_private_key(ec.SECP256R1())
-    jwk = json.loads(jwt.algorithms.ECAlgorithm.to_jwk(private.public_key()))
-    jwk.update({'kid': kid, 'alg': 'ES256', 'use': 'sig'})
-    return private, jwk
+    # Written out, not ECAlgorithm.to_jwk: that drops a coordinate's leading zero byte
+    # (about 1 random key in 200), and PyJWK then refuses the key.
+    n = private.public_key().public_numbers()
+    x, y = (base64.urlsafe_b64encode(c.to_bytes(32, 'big')).rstrip(b'=').decode() for c in (n.x, n.y))
+    return private, {'kty': 'EC', 'crv': 'P-256', 'x': x, 'y': y, 'kid': kid, 'alg': 'ES256', 'use': 'sig'}
 
 
 KEY, JWK = _key('k1')

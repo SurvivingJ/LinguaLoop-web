@@ -1,24 +1,14 @@
 #!/usr/bin/env python3
 """
-Backfill dim_word_senses.pronunciation deterministically (no LLM cost).
+Backfill empty dim_word_senses.pronunciation values (deterministic, no LLM cost).
 
-TASK-506 (Exercise Generation v2, Phase 0). dim_word_senses.pronunciation is a
-hard requirement for reading / tone exercise types but is ~0% populated
-(finding G3). This script fills it deterministically:
-
-  ZH (language_id=1): pypinyin with jieba word-context + the existing sandhi
-      engine (services/pinyin_service.process_passage). Stored as
-      "<tone-marked pinyin> (<machine-readable dictionary tone digits>)". Sandhi is
-      context-dependent, so it is never stored; graders derive it at run time.
-      e.g. 你好 -> "nǐ hǎo (ni3 hao3)". Both parts carry dictionary (base)
-      tones; neutral tones are 5.
-  JA (language_id=3): fugashi + UniDic (unidic-lite) kana reading, normalised to
-      hiragana. NOTE: as of 2026-06-14 there are 0 JA senses (the TASK-505 JA
-      extraction batch is deferred for cost), so --language ja is currently a
-      no-op; the code path is ready for when JA senses exist.
+New rows get theirs when they are written (services/pronunciation.py, which
+also defines the zh and ja formats). This fills rows that are still empty, gloss
+rows included. A word that helper cannot read (Latin letters in zh, DNA or SaaS
+in ja) stays empty and is counted as unreadable.
 
 Idempotent: skips senses whose pronunciation is already populated unless --force.
-Failures are logged with a reason and counted; they never abort the run.
+Writes 500 rows per request; failures are logged and counted, they never abort the run.
 
 Usage:
     python scripts/backfill_pronunciations.py --language zh [--apply] [--limit N] [--force]
@@ -31,13 +21,14 @@ import logging
 
 # Add parent directory to path for imports
 try:
-    from _common import admin_db, base_parser, bootstrap
+    from _common import admin_db, base_parser, bootstrap, bulk_update
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap
+    from scripts._common import admin_db, base_parser, bootstrap, bulk_update
 
 bootstrap()
 
 from services import language_registry  # noqa: E402
+from services.pronunciation import is_copyable, pronunciation_for  # noqa: E402
 
 
 logger = logging.getLogger(__name__)
@@ -50,104 +41,21 @@ LANGUAGE_CODE_TO_ID = language_registry.code_to_id(legacy=True)
 
 PAGE_SIZE = 1000
 
-# Tone-mark vowel tables (tones 1-4; neutral tone 5 = no mark).
-_TONE_MARKS = {
-    'a': 'āáǎà', 'e': 'ēéěè', 'i': 'īíǐì',
-    'o': 'ōóǒò', 'u': 'ūúǔù', 'ü': 'ǖǘǚǜ',
-}
-
-
-def _add_diacritic(syllable: str, tone: int) -> str:
-    """Place the tone diacritic on the correct vowel of a toneless syllable.
-
-    Standard placement: a/e always take the mark; in 'ou' the o takes it;
-    otherwise the last vowel of i/o/u/ü takes it. Tone 5 (neutral) / out of
-    range -> returned unchanged.
-    """
-    if not syllable or tone < 1 or tone > 4:
-        return syllable
-
-    if 'a' in syllable:
-        v, idx = 'a', syllable.index('a')
-    elif 'e' in syllable:
-        v, idx = 'e', syllable.index('e')
-    elif 'ou' in syllable:
-        v, idx = 'o', syllable.index('ou')
-    else:
-        idx = -1
-        v = None
-        for i in range(len(syllable) - 1, -1, -1):
-            if syllable[i] in 'iouü':
-                v, idx = syllable[i], i
-                break
-        if v is None:
-            return syllable
-
-    marked = _TONE_MARKS[v][tone - 1]
-    return syllable[:idx] + marked + syllable[idx + 1:]
-
-
-def zh_pronunciation(lemma: str) -> str | None:
-    """Compute "<tone-marked pinyin> (<dictionary tone digits>)" for a ZH lemma."""
-    from services.pinyin_service import process_passage
-
-    tokens = [t for t in process_passage(lemma) if not t['is_punctuation']]
-    if not tokens:
-        return None
-
-    marked_parts = []
-    digit_parts = []
-    for t in tokens:
-        syl = t['pinyin_text']
-        if not syl:
-            continue
-        base = t['base_tone']
-        marked_parts.append(_add_diacritic(syl, base))
-        digit_parts.append(f"{syl}{base}")
-
-    if not marked_parts:
-        return None
-
-    return f"{' '.join(marked_parts)} ({' '.join(digit_parts)})"
-
-
-_KATA_TO_HIRA_OFFSET = 0x30A1 - 0x3041
-
-
-def _kata_to_hira(text: str) -> str:
-    out = []
-    for ch in text:
-        code = ord(ch)
-        # Katakana block ァ(0x30A1)–ヶ(0x30F6) -> Hiragana
-        if 0x30A1 <= code <= 0x30F6:
-            out.append(chr(code - _KATA_TO_HIRA_OFFSET))
-        else:
-            out.append(ch)
-    return ''.join(out)
-
-
-def ja_pronunciation(lemma: str, tagger) -> str | None:
-    """Compute the hiragana reading for a JA lemma via fugashi + UniDic."""
-    readings = []
-    for word in tagger(lemma):
-        feat = word.feature
-        # unidic-lite exposes `kana` (katakana surface reading); fall back to
-        # `pron` (pronunciation) then the surface itself.
-        kana = getattr(feat, 'kana', None) or getattr(feat, 'pron', None)
-        readings.append(_kata_to_hira(kana) if kana else word.surface)
-    reading = ''.join(readings).strip()
-    return reading or None
-
-
 def fetch_senses(db, language_id: int, force: bool, limit: int) -> list[dict]:
-    """Page through dim_word_senses for the given language."""
+    """The language's senses that need a value.
+
+    A row whose sense already has a value on another of its rows (another
+    level or definition language) carries it as ``copy_from``.
+    """
     rows: list[dict] = []
     start = 0
     while True:
         q = (
             db.table('dim_word_senses')
-            .select('id, pronunciation, dim_vocabulary!inner(lemma, language_id)')
+            .select('id, vocab_id, sense_rank, pronunciation, '
+                    'dim_vocabulary!inner(lemma, reading, language_id)')
             .eq('dim_vocabulary.language_id', language_id)
+            .order('id')
             .range(start, start + PAGE_SIZE - 1)
         )
         resp = q.execute()
@@ -156,11 +64,13 @@ def fetch_senses(db, language_id: int, force: bool, limit: int) -> list[dict]:
         if len(batch) < PAGE_SIZE:
             break
         start += PAGE_SIZE
-        if limit and len(rows) >= limit:
-            break
 
     if not force:
+        known = {(r.get('vocab_id'), r.get('sense_rank')): r['pronunciation']
+                 for r in rows if is_copyable(r.get('pronunciation'), language_id)}
         rows = [r for r in rows if not (r.get('pronunciation') or '').strip()]
+        for r in rows:
+            r['copy_from'] = known.get((r.get('vocab_id'), r.get('sense_rank')))
     if limit:
         rows = rows[:limit]
     return rows
@@ -178,52 +88,32 @@ def main():
     if db is None:
         raise RuntimeError("Service role client unavailable (set SUPABASE_SERVICE_ROLE_KEY).")
 
-    tagger = None
-    if language_id == 3:
-        import fugashi
-        tagger = fugashi.Tagger()
-
     senses = fetch_senses(db, language_id, args.force, args.limit)
     logger.info("Fetched %d sense(s) to process (language_id=%d, force=%s)",
                 len(senses), language_id, args.force)
 
-    stats = {'updated': 0, 'skipped_empty': 0, 'failed': 0}
+    updates: list[dict] = []
+    computed: dict[tuple, str | None] = {}
+    stats = {'updated': 0, 'unreadable': 0, 'failed': 0}
     for row in senses:
-        sense_id = row['id']
         vocab = row.get('dim_vocabulary') or {}
-        lemma = (vocab.get('lemma') or '').strip()
-        if not lemma:
-            stats['skipped_empty'] += 1
-            continue
-        try:
-            if language_id == 1:
-                pron = zh_pronunciation(lemma)
-            else:
-                pron = ja_pronunciation(lemma, tagger)
-        except Exception as e:
-            logger.warning("Pronunciation failed for sense %s (%r): %s", sense_id, lemma, e)
-            stats['failed'] += 1
-            continue
+        word = (vocab.get('lemma') or '', vocab.get('reading'))
+        if word not in computed:
+            computed[word] = pronunciation_for(word[0], language_id, word[1])
+        value = row.get('copy_from') or computed[word]
+        if value:
+            updates.append({'id': row['id'], 'pronunciation': value})
+        else:
+            stats['unreadable'] += 1
 
-        if not pron:
-            logger.warning("Empty pronunciation for sense %s (%r)", sense_id, lemma)
-            stats['failed'] += 1
-            continue
+    if args.dry_run:
+        logger.debug("[dry-run] %s", updates)
+        stats['updated'] = len(updates)
+    else:
+        stats['updated'], stats['failed'] = bulk_update(db, 'dim_word_senses', updates)
 
-        if args.dry_run:
-            logger.info("[dry-run] sense %s %r -> %s", sense_id, lemma, pron)
-            stats['updated'] += 1
-            continue
-
-        try:
-            db.table('dim_word_senses').update({'pronunciation': pron}).eq('id', sense_id).execute()
-            stats['updated'] += 1
-        except Exception as e:
-            logger.warning("DB update failed for sense %s: %s", sense_id, e)
-            stats['failed'] += 1
-
-    logger.info("Done. updated=%d skipped_empty=%d failed=%d",
-                stats['updated'], stats['skipped_empty'], stats['failed'])
+    logger.info("Done. updated=%d unreadable=%d failed=%d",
+                stats['updated'], stats['unreadable'], stats['failed'])
 
 
 if __name__ == '__main__':

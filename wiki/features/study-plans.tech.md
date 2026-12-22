@@ -302,7 +302,7 @@ COMMIT;
 
 After the wipe:
 - New signups create `user_study_plans` rows via onboarding → `apply_study_plan_template` RPC.
-- Any leftover users without plan rows fall through to legacy `_compute_daily_load` (handled in `services/test_service.py::get_or_create_daily_load`).
+- Users without a plan row are asked to choose one before they get a daily session ([[decisions/ADR-086-study-plan-required]]).
 - No `INSERT … ON CONFLICT DO NOTHING` backfill is needed; the original backfill SQL is reproduced below as reference-only (the author's local plan file is not in the repository) for possible future scenarios where we want to seed plans for inherited users.
 
 <details><summary>Reference-only backfill SQL (do NOT run during pre-launch rollout)</summary>
@@ -371,7 +371,7 @@ CREATE OR REPLACE FUNCTION public.build_daily_session(
 Returns the daily_test_loads row + daily_session_targets as jsonb.
 
 Behavior:
-1. Look up `weekly_plan_states` for the Monday of `p_date`'s week. If none and `Config.STUDY_PLAN_ENABLED`, call `compute_weekly_plan` then continue. If `Config.STUDY_PLAN_ENABLED = false`, return `{"error":"plan_disabled"}` (callers fall back to legacy `_compute_daily_load`).
+1. Look up `weekly_plan_states` for the Monday of `p_date`'s week. If none, return `E_NOWEEK` (the caller computes the week and asks again).
 2. Compute `today_budget = total_weekly_minutes · weekday_weight[today] / 7`.
 3. Run greedy allocator (algorithm in [[algorithms/study-plan-adaptation.tech]]).
 4. Hydrate test slots per skill:
@@ -458,7 +458,7 @@ Called from:
 |---|---|
 | `process_test_submission` (and dictation/pinyin/pitch variants) | **Unchanged.** Body-of-RPC modification was deferred during implementation in favor of a side-car hook RPC — see next row. The submission RPCs are entangled with ELO + idempotency + retry-slot factor + furigana and a 4× duplication would have been brittle. Timing capture has no influence on ELO calculation, so isolating it in a hook is clean. |
 | `apply_attempt_timing_and_progress(p_attempt_id, p_started_at, p_finished_at) RETURNS jsonb` **(new)** | Post-submission hook called by the `routes/tests/` package (`submit.py`) after each submission RPC returns its `attempt_id`. Atomically: (a) UPDATEs `test_attempts(started_at, duration_ms)` after computing `duration_ms = (finished − started)·1000` and silently capping to (0, 3_600_000); (b) calls `record_session_progress(..., 'test', <skill from dim_test_types.type_code>, 1, duration_minutes)`. NULL-timestamp-tolerant (skips the UPDATE while still recording progress). Best-effort: failures are warned, not raised. See `migrations/phase13_apply_attempt_timing_and_progress.sql`. |
-| `services/test_service.py::get_or_create_daily_load` | If `Config.STUDY_PLAN_ENABLED` AND `user_study_plans` row exists for (user, language), call `build_daily_session(user, language, today)`; else legacy `_compute_daily_load`. External signature unchanged. |
+| `services/test_service.py::get_or_create_daily_load` | Serves today's row, building it with `build_daily_session(user, language, today)` on first use. No plan → `StudyPlanRequired` (409 `STUDY_PLAN_REQUIRED`); a day that cannot be built → `DailyLoadUnavailable` (500). |
 | `services/practice/attempt_recording.py::record_attempt_with_updates` (via `PracticeSessionService`) | Accept `session_mode` + `expected_seconds` from caller; compute effective seconds via `_effective_practice_seconds` (clamp + p50 fallback) and pass them with `p_plan_kind` to the `record_exercise_attempt` RPC, which calls `record_session_progress(..., 'practice_acq'/'practice_maint', p_delta_seconds=<sec>)` inside its transaction (TASK-701; see [[features/practice-engine.tech]]). |
 | `routes/tests/submit.py` — all 4 submit handlers (`submit_test_attempt`, `submit_pinyin_attempt`, `submit_pitch_accent_attempt`, `submit_dictation_attempt`) | Read `started_at` / `finished_at` from request body and call `_apply_timing_and_progress(client, attempt_id, body)` helper right after the submission RPC succeeds. Helper wraps the new hook RPC and logs (but does not raise) on failure. |
 
@@ -532,10 +532,10 @@ Per [[decisions/ADR-013-global-feature-flag-rollout]] (revised 2026-05-22 — pr
 4. **Wipe.** Run `phase13_wipe_user_state_for_launch.sql` once. TRUNCATE … RESTART IDENTITY CASCADE on all 12 user-state tables; reference data untouched.
 5. **Flip.** Set `Config.STUDY_PLAN_ENABLED = True` and deploy. From this moment:
    - First-time signups → onboarding → `apply_study_plan_template` → `user_study_plans` row → next daily-load runs through `build_daily_session`.
-   - Any leftover users without plans keep getting legacy `_compute_daily_load` until they visit Settings.
+   - Users without a plan are asked to choose one ([[decisions/ADR-086-study-plan-required]]).
    - Sunday 23:00 UTC cron computes the first weekly state for every `user_study_plans` row.
 6. **Monitor.** Track DAU, session-completion-rate, sessions-per-DAU, tests-per-session, practice-minutes-per-session.
-7. **Rollback** by toggling `Config.STUDY_PLAN_ENABLED = False` if any metric looks pathological. Rollback is instant; legacy `_compute_daily_load` resumes for every user (`weekly_plan_states` rows just go unread).
+7. **Rollback** is no longer a switch: the flag and the non-plan daily load are gone ([[decisions/ADR-086-study-plan-required]]).
 8. **Deprecation cycle.** After 30 days stable, remove the `get_exercise_session` / `get_ladder_session` deprecation wrappers; replace `/api/exercises/session` and `/api/vocab-dojo/session` handlers with 302s to `/api/practice/session` (done; the routes were later deleted outright, 2026-11-14).
 
 ## Worked Example
@@ -709,7 +709,7 @@ Returned: 11 items across 4 words. User completes 8; each submit fires `record_s
 - [[features/session-budget-settings.tech]] — Budget scope, daily new-word quota, optional tail, review governor; [[decisions/ADR-033-budget-scope-and-new-word-budget]].
 - [[algorithms/study-plan-adaptation.tech]] — Adapter math in depth.
 - [[features/practice-engine.tech]] — The Practice surface this orchestrator allocates to.
-- [[features/comprehension-tests.tech]] — Test side; `_compute_daily_load` becomes the fallback.
+- [[features/comprehension-tests.tech]] — Test side.
 - [[database/schema.tech]] — Full schema (with this spec's tables).
 - [[database/rpcs.tech]] — Full RPC catalog (with this spec's RPCs).
 - [[decisions/ADR-008-study-plan-orchestration-layer]], [[decisions/ADR-009-two-budget-tests-vs-practice]],

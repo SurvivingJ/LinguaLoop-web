@@ -225,7 +225,7 @@ class TestSynthesisAdvisoryLock:
     def test_skips_entirely_when_another_worker_holds_the_lock(self, monkeypatch):
         """The guard's negative case: a held lock must prevent the sweep from
         running at all, not merely log something."""
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
 
         db = _FakeDB({})
         db.rpc_returns['pg_try_advisory_lock_for_dt_synthesis'] = [False]
@@ -242,7 +242,7 @@ class TestSynthesisAdvisoryLock:
         assert 'pg_advisory_unlock_for_dt_synthesis' not in db.rpc_calls
 
     def test_runs_and_summarises_when_the_lock_is_free(self, monkeypatch):
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
 
         db = _FakeDB({})
         db.rpc_returns['pg_try_advisory_lock_for_dt_synthesis'] = [True]
@@ -262,7 +262,7 @@ class TestSynthesisAdvisoryLock:
     def test_lock_is_released_even_when_the_sweep_raises(self, monkeypatch):
         """A crash mid-sweep must not strand the lock — otherwise every later
         night silently no-ops on a lock nobody holds a session for."""
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
 
         db = _FakeDB({})
         db.rpc_returns['pg_try_advisory_lock_for_dt_synthesis'] = [True]
@@ -281,7 +281,7 @@ class TestSynthesisAdvisoryLock:
     def test_falls_through_when_the_lock_rpc_is_not_deployed(self, monkeypatch):
         """Same fail-open shape as the study-plan and IRT helpers: a missing
         RPC must not stop the sweep, because the upsert is idempotent."""
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
 
         class _NoRpcDB(_FakeDB):
             def rpc(self, name, params):
@@ -329,7 +329,7 @@ _SINCE = datetime(2026, 9, 1, tzinfo=timezone.utc)
 class TestTaxonomyVersionStampAndLegacyGuard:
 
     def test_stamps_every_upserted_row_without_mutating_input(self, monkeypatch):
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
         from services.dual_translation import grader_cascade
 
         monkeypatch.setattr(grader_cascade, 'get_active_taxonomy_version', lambda db: 6)
@@ -344,7 +344,7 @@ class TestTaxonomyVersionStampAndLegacyGuard:
 
     def test_v5_active_stamps_5(self, monkeypatch):
         """Under v5 active the stamp is 5."""
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
         from services.dual_translation import grader_cascade
 
         monkeypatch.setattr(grader_cascade, 'get_active_taxonomy_version', lambda db: 5)
@@ -357,7 +357,7 @@ class TestTaxonomyVersionStampAndLegacyGuard:
 
     def test_unreadable_version_writes_unstamped(self, monkeypatch):
         """Never overwrite a stamped row with NULL on a transient read failure."""
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
         from services.dual_translation import grader_cascade
 
         monkeypatch.setattr(grader_cascade, 'get_active_taxonomy_version', lambda db: None)
@@ -368,7 +368,7 @@ class TestTaxonomyVersionStampAndLegacyGuard:
         assert db.calls == [('upsert', 'dt_error_profile_entry', [_profile_row()])]
 
     def test_legacy_slug_warns_once_and_still_clusters(self, monkeypatch, caplog):
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
         from services.dual_translation import grader_cascade
 
         monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: _V6_TAXONOMY)
@@ -393,7 +393,7 @@ class TestTaxonomyVersionStampAndLegacyGuard:
 
     def test_all_active_slugs_is_silent(self, monkeypatch, caplog):
         """Negative case: in-vocabulary rows (from per-pair AND baseline lists) never warn."""
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
         from services.dual_translation import grader_cascade
 
         monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: _V6_TAXONOMY)
@@ -406,7 +406,7 @@ class TestTaxonomyVersionStampAndLegacyGuard:
         assert caplog.records == []
 
     def test_unreadable_taxonomy_skips_guard_without_failing(self, monkeypatch, caplog):
-        from scripts import dt_nightly_synthesis as mod
+        from services.dual_translation import nightly_synthesis as mod
         from services.dual_translation import grader_cascade
 
         def _missing(db):

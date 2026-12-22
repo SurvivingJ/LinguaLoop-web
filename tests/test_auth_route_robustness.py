@@ -118,6 +118,15 @@ class TestHI07_ExcInfoOnBroadExcept:
             "get_profile's broad `except` must log with exc_info=True."
         )
 
+    def test_get_profile_returns_only_the_id(self, client, app, auth_headers):
+        from routes.auth import auth_bp
+        auth_bp.auth_service = MagicMock()
+        auth_bp.auth_service.get_user_profile.return_value = {
+            'success': True, 'user': {'id': 'u1', 'email': 'a@b.c', 'last_login': 'x'}}
+        resp = client.get('/api/auth/profile', headers=auth_headers)
+        assert resp.status_code == 200
+        assert resp.get_json() == {'success': True, 'user': {'id': 'u1'}}
+
     def test_logout_logs_traceback_when_service_raises(
         self, client, app, auth_headers, caplog
     ):

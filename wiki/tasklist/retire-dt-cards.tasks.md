@@ -56,19 +56,19 @@ Dry run prints the 4 rows it would export and the objects it would drop; after t
 **Depends On:** none
 
 **Description:**
-`dt_next_inputs` returns the sentence rows of every candidate test (about 176 KB for zh, measured 2026-11-23) although `GET /next` uses only the first eligible window, and a per-table fallback (`_TableInputs`) duplicates the RPC path by hand. Part 2 would make the RPC return only the chosen window (or the first K candidates) and delete the fallback. Risky (the serving order and the sentence-reference review rules must be reproduced exactly in SQL) and the gain is unmeasured, so it stays parked. When picked up it ships as one path: no environment switch between the old and the new selection.
+`dt_next_inputs` returns the sentence rows of every candidate test (about 176 KB for zh, measured 2026-11-23) although `GET /next` uses only the first eligible window. Part 2 would make the RPC return only the chosen window (or the first K candidates). (The per-table fallback that duplicated the RPC path was deleted 2026-12-22.) Risky (the serving order and the sentence-reference review rules must be reproduced exactly in SQL) and the gain is unmeasured, so it stays parked. When picked up it ships as one path: no environment switch between the old and the new selection.
 
 **Acceptance Criteria:**
 - [ ] The owner un-parks it
 - [ ] Before/after: `length(dt_next_inputs(...)::text)` for a zh learner and `/next` latency, both measured and written down
 - [ ] The serving order (resume, new window from an attempted test, new window from an untaken test nearest the learner's level, skipped, re-serve) is unchanged, with SQL tests on a throwaway Postgres
-- [ ] The per-table fallback and its 10-minute retry window are deleted
+- [x] The per-table fallback and its 10-minute retry window are deleted (done on its own, 2026-12-22)
 
 **Technical Notes:**
 See [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] (decision 2) and [[features/dual-translation.tech]] ("Reads (TASK-990)"). The hash-based rotation key computed in Python would need `pgcrypto` or an equivalent stable SQL order.
 
 **Files to Create / Modify:**
-- `migrations/dt_next_inputs.sql` (changed), `routes/dual_translation.py` (`_choose_next`, `_TableInputs`), `tests/test_dt_next_inputs.py`, a new SQL test
+- `migrations/dt_next_inputs.sql` (changed), `routes/dual_translation.py` (`_choose_next`, `_NextInputs`), `tests/test_dt_next_inputs.py`, a new SQL test
 
 **Verification:**
 Measure the payload and time `/next` for a zh learner; run the serving-order tests.

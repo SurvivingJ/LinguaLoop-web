@@ -282,8 +282,6 @@ class TestDrillRule:
             def rpc(self, name, params):
                 return SimpleNamespace(execute=lambda: SimpleNamespace(data=bundle))
 
-        from services import optional_rpc
-        optional_rpc.reset()
         plans = prestudy.plan_for_tests(_BundleDB(), 'u1', LANG, [{'id': 't1', 'test_type': 'reading'}])
         assert len(calls) == 1 and real(*calls[0]) == [2, 4]
         # 2 drill words, 1 with exercises: (60 + 2*5*8 + 1*2*20 + 40) / 60 = 3.67 -> 4

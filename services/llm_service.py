@@ -206,8 +206,7 @@ def get_client(
 
     ``max_retries`` is forwarded to the OpenAI SDK when not None. The default
     (None) leaves the SDK's own default (2 retries) untouched, which callers
-    without a tenacity wrapper (e.g. services/model_arena/llm_runner.py) rely
-    on. ``call_llm`` passes 0 so tenacity is its only retry layer. Clients are
+    without a tenacity wrapper rely on. ``call_llm`` passes 0 so tenacity is its only retry layer. Clients are
     cached per (endpoint, key, max_retries), so the two never share an instance.
 
     Returns an ``OpenAI`` instance for HTTP providers, or a ``ClaudeCliClient``

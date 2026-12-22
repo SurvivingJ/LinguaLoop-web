@@ -16,6 +16,8 @@ open_questions:
 
 # Daily Session Implementation Analysis — Technical Evidence
 
+> **2026-12-22:** the `_compute_daily_load` fallback described below was removed; a study plan is now required ([[decisions/ADR-086-study-plan-required]]).
+
 Findings F1–F16, each with evidence and a fix sketch. Severity: C=critical,
 H=high, M=medium, L=low. Remediation tasks: [[tasklist/archive/daily-session-hardening.tasks]].
 

@@ -32,7 +32,7 @@ class FakeDB:
         db = self
 
         class _T:
-            def update(self, values):
+            def update(self, values, returning=None):
                 class _U:
                     def eq(self, col, val):
                         return _Exec(lambda: db.updates.append((name, col, val, values)))

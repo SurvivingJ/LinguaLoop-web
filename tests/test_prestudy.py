@@ -299,30 +299,7 @@ class TestSubmissionPrestudiedFlag:
         assert result['success'] is True
         assert client.rpc.call_args[0][1]['p_prestudied'] is True
 
-    def test_falls_back_when_function_lacks_the_parameter(self, app):
-        class _Missing(Exception):
-            def json(self):
-                return {'code': 'PGRST202', 'message': 'Could not find the function public.process_test_submission'}
-
-        sent = []
-        client = MagicMock()
-
-        def _rpc(name, params):
-            sent.append(dict(params))
-            chain = MagicMock()
-            if 'p_prestudied' in params:
-                chain.execute.side_effect = _Missing('missing')
-            else:
-                chain.execute.return_value = MagicMock(data={'success': True, 'attempt_id': 'b'})
-            return chain
-
-        client.rpc.side_effect = _rpc
-        with app.app_context():
-            result = _call_submission_rpc(client, 'u', 't', 1, 1, db_responses=[], prestudied=True)
-        assert result['attempt_id'] == 'b'
-        assert 'p_prestudied' in sent[0] and 'p_prestudied' not in sent[1]
-
-    def test_jsonb_success_quirk_is_not_mistaken_for_missing_function(self, app):
+    def test_jsonb_success_raised_as_an_error_is_still_success(self, app):
         class _Jsonb(Exception):
             def json(self):
                 return {'success': True, 'attempt_id': 'c'}

@@ -1,7 +1,7 @@
 """CSV exercise authoring infrastructure (TASK-795 .. TASK-797).
 
-Offline: no database, no LLM. The live parity proof for the mining split is
-scripts/verify_mining_split.py (12/12 ja senses byte-identical, 2026-09-19).
+Offline: no database, no LLM. The mining split was proved against
+live data on 2026-09-19 (12/12 ja senses byte-identical).
 
 Run: PYTHONPATH=. python -m pytest tests/test_csv_exercise_authoring.py -q
 """

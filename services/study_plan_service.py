@@ -1042,8 +1042,8 @@ class StudyPlanService:
     ) -> Dict[str, Any]:
         """Wrap the build_daily_session RPC with logging + error shape.
 
-        Returns the RPC jsonb verbatim. Errors with codes E_NOPLAN or
-        E_NOWEEK indicate the caller should fall back to legacy daily-load.
+        Returns the RPC jsonb verbatim. On E_NOWEEK the caller computes the
+        week and asks again; any other error means the day cannot be built.
 
         ``target_date`` defaults to the learner's LOCAL date (ADR-022), not
         ``date.today()`` — the old default was the process's local date, a

@@ -19,7 +19,7 @@ Single-call design (numeric-key JSON, JSON mode):
 
 One sense becomes TWO dim_word_senses rows (definition_level simple+standard)
 at the same sense_rank, source='llm', source_ref='<model> v<prompt_version>'.
-pronunciation is filled deterministically later (pypinyin / fugashi), not here.
+pronunciation is set deterministically on write (services/pronunciation.py).
 
 Prompt templates (prompt_templates table, numeric-key, per language incl. ja):
 - vocab_sense_selection     : pick an existing standard sense for this occurrence
@@ -42,6 +42,7 @@ from services.llm_service import (
     SENSE_MODEL_DEFAULT,
     SENSE_MODEL_FALLBACK,
 )
+from services.pronunciation import pronunciation_for_vocab
 from services.vocabulary.language_detection import check_text_language
 
 logger = logging.getLogger(__name__)
@@ -503,6 +504,12 @@ class SenseGenerator:
             }
             for level in ('simple', 'standard')
         ]
+        # Added only when there is one: an upsert must not blank a stored value.
+        pronunciation = pronunciation_for_vocab(
+            self._db, vocab_id, lemma, self._language_id)
+        if pronunciation:
+            for row in rows:
+                row['pronunciation'] = pronunciation
         try:
             response = self._db.table('dim_word_senses') \
                 .upsert(rows, on_conflict='vocab_id,definition_language_id,definition_level,sense_rank') \

@@ -31,7 +31,7 @@ GET /api/study-session?language_id=L
       services/study_session/session.py::build_study_session(db, user, language, today,
             test_service=get_test_service(), practice_service=get_practice_session_service(),
             mpnw=lambda: minutes_per_new_word(db, language))
-  → payload {load_date, language_id, study_plan_enabled, queue, progress, next_index,
+  → payload {load_date, language_id, queue, progress, next_index,
              governor, tail, tail_queue}
 
 POST /api/study-session/complete-block  {language_id, block_id}
@@ -70,11 +70,13 @@ Functions: `next_incomplete_index`, `_stable_seed` (sha256 of `user:load_date`, 
 3. `intro_status` = `queue.intro_reviews_status(build_practice_chunks(...), targets, completed_blocks, enabled=intro_drill.ENABLED)`; `dt_repair_status` likewise (`enabled=repair_settings.DT_GUIDED_REPAIR`).
 4. `_session_reads`: the speed round is skipped when `'practice'` is in `targets.excluded_modules`; intro counts only when `intro_status == 'check'`; `mpnw` only when a new-word state exists; DT-repair count only when status is `check`.
 5. `build_session_queue(tests, targets, completed_blocks, user_id, load_date, speed_round_available)`: items are `kind='test'` (`id, slug, test_type, title, elo_rating, slot_type, is_completed`); order = flashcards first, then `_interleave_practice(round_robin(tests), practice_chunks + dual_translation items)`, then the bonus speed round (`is_bonus`) last. Deterministic per `(user, load_date)`.
+
+   Flashcards blocks are then sized to the cards due now (`session._with_due_flashcards` -> `queue.size_flashcard_blocks`, same filter as `GET /api/flashcards/due`): incomplete blocks take up to 10 each in queue order, and a block left with none is recorded through `complete_block` (weekly counter included). So cards reviewed on `/flashcards` count against the day's blocks once none are left for them. A failed count leaves the blocks as planned.
 6. `apply_prestudy` (via `_with_prestudy`): per test with a plan, adds `prestudy_offer {unknown_share, minutes_est, recommended}`; in mode `auto` inserts a `kind='prestudy'` block before every unfinished retry slot and every unfinished new test whose plan mode is `full` or `light`; mode `ask` recommends only (`full` or retry); mode `off` no blocks. When pending prestudy minutes reach one test slot (`test_budget_minutes / n_tests`), that many unstarted new tests without a block move to the end as optional (`is_bonus`, `deferred_for_prestudy`), before any speed round.
 7. `with_intro_reviews`: status `done` keeps the chunk (completed); `check` adds `{kind: practice, id: intro_reviews, mode: maintenance, minutes}` before the first practice item when due drill reviews or follow-ups exist; `covered` / `off` add nothing.
 8. `with_dt_repair`: adds `{kind: dt_repair, id: dt_repair, items: n}` before the first `dual_translation` item, else before the first practice item, else at the end, when `n_due > 0`.
 9. `_governor_and_tail`: `compute_governor_and_tail(state, queue_without_tests, completed_blocks, mpnw)`; `governor = {level, overdue_items, overdue_minutes, threshold_minutes, new_words_quota, new_words_effective}` (null without a plan); `tail` only when every non-bonus item is complete and something remains: `reviews_left_items = governor.due_items` (0 if `practice` excluded), `new_words_left = max(0, min(E - started_today, unstarted))`, minutes via `item_seconds` (default 20) and `mpnw`; `tail_queue` = chunks of at most 10 minutes, at most 20 minutes per round (reviews first), ids `tail_maint_k` / `tail_acq_k` continuing after completed ones, `is_bonus` and `is_tail` true. Tail items never join `queue`, so `progress` and completion are unchanged.
-10. Return `{load_date, language_id, study_plan_enabled: Config.STUDY_PLAN_ENABLED, queue, progress: {completed, total}, next_index, governor, tail, tail_queue}`.
+10. Return `{load_date, language_id, queue, progress: {completed, total}, next_index, governor, tail, tail_queue}`.
 
 ## Completion (`complete_block`)
 Reads today's `daily_test_loads` row (`NoDailyLoad` if absent). Valid ids = `valid_block_ids(daily_session_targets, extra_ids = tail_window_ids(blocks) | today_prestudy_ids(test_ids) | {intro_reviews, dt_repair})`, which also includes practice chunk ids, surface ids and `speed_round_1`. Not valid -> `InvalidBlockId`. If the id is new it is appended and written, then `record_surface_progress` runs (best effort; no-op for practice chunks, prestudy, speed round, intro reviews, DT repair and tail ids, which credit through their own services). Tail ids accepted: the next `ceil(20 / 10) = 2` of each kind after those already completed. Test slots complete through `POST /api/tests/daily-load/complete`, not here.

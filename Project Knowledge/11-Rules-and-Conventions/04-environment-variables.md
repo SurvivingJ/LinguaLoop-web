@@ -69,16 +69,11 @@ This is the canonical list of all environment variables used across the LinguaLo
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `TEST_GEN_BATCH_SIZE` | No | `50` | Number of tests to generate per batch run |
-| `TEST_GEN_QUESTIONS` | No | `5` | Questions per test |
 | `TEST_GEN_PROSE_MODEL` | No | `google/gemini-2.0-flash-exp` | LLM model for prose/transcript generation |
 | `TEST_GEN_QUESTION_MODEL` | No | `google/gemini-2.0-flash-exp` | LLM model for question generation |
 | `TEST_GEN_PROSE_TEMP` | No | `0.9` | Temperature for prose generation |
 | `TEST_GEN_QUESTION_TEMP` | No | `0.7` | Temperature for question generation |
-| `TEST_GEN_TTS_MODEL` | No | `tts-1` | TTS model identifier |
-| `TEST_GEN_TTS_VOICE` | No | `alloy` | Default TTS voice |
-| `TEST_GEN_TTS_SPEED` | No | `1.0` | TTS playback speed multiplier |
 | `TEST_GEN_MAX_RETRIES` | No | `3` | Max retry attempts per agent operation |
-| `TEST_GEN_RETRY_DELAY` | No | `2.0` | Seconds between retries |
 | `TEST_GEN_LOG_LEVEL` | No | `INFO` | Logging level for test generation |
 | `TEST_GEN_SYSTEM_USER_ID` | No | `de6fd05b-0871-45d4-a2d8-0195fdf5355e` | UUID credited as test creator |
 | `TEST_GEN_TARGET_DIFFICULTIES` | No | `[1, 3, 6, 9]` | JSON array of difficulty levels to generate |
@@ -89,7 +84,6 @@ This is the canonical list of all environment variables used across the LinguaLo
 |----------|----------|---------|-------------|
 | `TOPIC_DAILY_QUOTA` | No | `5` | Topics to generate per daily run |
 | `TOPIC_SIMILARITY_THRESHOLD` | No | `0.85` | Cosine similarity threshold for deduplication (0.5-1.0) |
-| `TOPIC_MAX_CANDIDATES` | No | `10` | Max topic candidates per generation run |
 | `TOPIC_LLM_MODEL` | No | `google/gemini-2.0-flash-exp` | LLM model for topic exploration/validation |
 | `TOPIC_LLM_TEMPERATURE` | No | `0.8` | Temperature for topic LLM calls |
 | `TOPIC_EMBEDDING_MODEL` | No | `text-embedding-3-small` | OpenAI embedding model |

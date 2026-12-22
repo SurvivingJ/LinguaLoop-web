@@ -19,7 +19,6 @@
     plansByLang: {}, // lang_id → { plan, current_week }
     templatesByLang: {}, // lang_id → [templates]
     selectedLangId: null,
-    studyPlanEnabled: false,
   };
 
   // The plan and templates need a language id, which only the ELO response
@@ -37,12 +36,14 @@
   }
 
   function prefetchLikelyLanguage() {
-    let hint = NaN;
+    let hint = requestedLangId;
     try {
-      hint = parseInt(
-        localStorage.getItem(FIRST_LANG_KEY) || localStorage.getItem('selectedLanguageId'),
-        10
-      );
+      hint =
+        hint ||
+        parseInt(
+          localStorage.getItem(FIRST_LANG_KEY) || localStorage.getItem('selectedLanguageId'),
+          10
+        );
     } catch (_e) {
       /* storage blocked */
     }
@@ -58,9 +59,20 @@
     return pending || fetchPlanAndTemplates(langId);
   }
 
+  // A page that needs a plan sends the learner here with ?language_id=&next=;
+  // choosing a plan then takes them back.
+  const NEXT_PAGES = { session: '/session', practice: '/session?mode=practice', tests: '/tests' };
+  const query = new URLSearchParams(window.location.search);
+  const requestedLangId = parseInt(query.get('language_id'), 10) || null;
+  const nextPage = NEXT_PAGES[query.get('next')] || null;
+
   document.addEventListener('DOMContentLoaded', init);
 
   async function init() {
+    // Back must not lead to the page that sent them here: it would send them again.
+    if (nextPage && window.LinguaShell) {
+      window.LinguaShell.setTaskHeader({ backHref: '/language-selection' });
+    }
     try {
       prefetchLikelyLanguage();
       await loadActiveLanguages();
@@ -68,7 +80,8 @@
         showError(T('study_plan.error.no_languages'));
         return;
       }
-      const firstId = state.languages[0].id;
+      const requested = state.languages.find((lang) => lang.id === requestedLangId);
+      const firstId = (requested || state.languages[0]).id;
       Object.keys(prefetched).forEach((id) => {
         if (String(id) !== String(firstId)) delete prefetched[id];
       });
@@ -78,8 +91,8 @@
         /* storage blocked */
       }
       renderLanguageCards();
-      // Auto-select the first language
-      await selectLanguage(state.languages[0].id);
+      // Auto-select the language asked for, else the first
+      await selectLanguage(firstId);
     } catch (err) {
       console.error(err);
       showError(err.message || 'Failed to load.');
@@ -104,6 +117,11 @@
         code: lang.code,
         name: lang.name,
       }));
+    }
+    // A language they are only starting has no rating yet; still offer it.
+    if (requestedLangId && !state.languages.some((lang) => lang.id === requestedLangId)) {
+      const lang = window.LinguaLanguages.list().find((l) => l.id === requestedLangId);
+      if (lang) state.languages.push({ id: lang.id, code: lang.code, name: lang.name });
     }
   }
 
@@ -154,7 +172,6 @@
       const pd = await planRes.json();
       const planPayload = pd.data || pd; // unwrap if api_success() shape
       state.plansByLang[langId] = planPayload;
-      state.studyPlanEnabled = !!planPayload.study_plan_enabled;
       showPlanEditor(langId);
     } else {
       const t = await planRes.text();
@@ -162,7 +179,6 @@
     }
 
     updateTotalTally();
-    toggleFlagBanner();
   }
 
   function showNoPlanState(langId) {
@@ -197,6 +213,13 @@
     if (!res.ok) {
       const t = await res.text();
       showSaveBanner(false, T('study_plan.template.failed', { error: t }));
+      return;
+    }
+    if (nextPage) {
+      localStorage.setItem('selectedLanguageId', String(langId));
+      localStorage.removeItem('selectedLanguage'); // would win in the app bar
+      if (window.LinguaStudyLang) window.LinguaStudyLang.set(langId);
+      window.location.replace(nextPage);
       return;
     }
     await selectLanguage(langId); // reload
@@ -574,12 +597,6 @@
     tally.classList.toggle('warn', total > 90);
   }
 
-  function toggleFlagBanner() {
-    document
-      .getElementById('flagDisabledBanner')
-      .classList.toggle('d-none', state.studyPlanEnabled);
-  }
-
   // ---------------------------------------------------------------------
   // Redesign: Time / Daily session / This week tabs, and the dock actions.
   // Save shows on the first two tabs, Recompute on "This week" (mockup).
@@ -790,10 +807,6 @@
   document.getElementById('recomputeBtn').addEventListener('click', async () => {
     const langId = state.selectedLangId;
     if (!langId) return;
-    if (!state.studyPlanEnabled) {
-      showSaveBanner(false, T('study_plan.recompute_disabled'));
-      return;
-    }
     try {
       const res = await window.authFetch('/api/study-plan/recompute', {
         method: 'POST',

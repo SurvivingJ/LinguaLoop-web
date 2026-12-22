@@ -142,7 +142,7 @@ class TokenMapBackfillRunner:
         page_size = 1000
         for row in paginate(lambda: self.db.table('dim_vocabulary') \
                 .select('id, lemma') \
-                .eq('language_id', self.language_id), page_size):
+                .eq('language_id', self.language_id).order('id'), page_size):
             self._vocab_cache[(row['lemma'], self.language_id)] = row['id']
 
         logger.info(f"Loaded {len(self._vocab_cache)} vocab entries")
@@ -152,12 +152,12 @@ class TokenMapBackfillRunner:
         if vocab_ids:
             for i in range(0, len(vocab_ids), 500):
                 chunk = vocab_ids[i:i + 500]
-                result = self.db.table('dim_word_senses') \
-                    .select('id, vocab_id, sense_rank') \
-                    .in_('vocab_id', chunk) \
-                    .order('sense_rank') \
-                    .execute()
-                for row in (result.data or []):
+                # Paged: 500 words can carry more than 1000 senses (two levels
+                # plus cross-language glosses).
+                for row in paginate(lambda: self.db.table('dim_word_senses')
+                                    .select('id, vocab_id, sense_rank')
+                                    .in_('vocab_id', chunk)
+                                    .order('sense_rank').order('id')):
                     vid = row['vocab_id']
                     if vid not in self._sense_cache:
                         self._sense_cache[vid] = row['id']
@@ -356,7 +356,7 @@ class TokenMapBackfillRunner:
 
                 if self.apply:
                     self.db.table('tests') \
-                        .update({'vocab_token_map': token_map}) \
+                        .update({'vocab_token_map': token_map}, returning='minimal') \
                         .eq('id', test['id']) \
                         .execute()
 

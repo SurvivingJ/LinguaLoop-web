@@ -155,6 +155,13 @@ def _entailment_backend_llm(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_gloss_pool_files(monkeypatch, tmp_path_factory):
+    """Gloss pools load from each test's fake database, not from the committed
+    snapshots in data/lexicon (a test that wants a file sets its own folder)."""
+    monkeypatch.setenv('GLOSS_POOL_DIR', str(tmp_path_factory.getbasetemp() / 'no-gloss-pool-files'))
+
+
+@pytest.fixture(autouse=True)
 def _dt_no_model_calls(monkeypatch):
     """No test makes a real Dual Translation grading call.
 
@@ -190,6 +197,17 @@ def _knowledge_summary_cache():
     knowledge_report.reset_summary_cache()
     yield
     knowledge_report.reset_summary_cache()
+
+
+@pytest.fixture(autouse=True)
+def _empty_word_lists():
+    """No test reads exam word lists from Storage: the default store holds no files
+    (tests/test_word_lists.py installs its own)."""
+    from services.exercise_content.backends import InMemoryBackend
+    from services.vocabulary import word_lists
+    word_lists.set_default_store(word_lists.WordListStore(InMemoryBackend()))
+    yield
+    word_lists.set_default_store(None)
 
 
 @pytest.fixture(autouse=True)

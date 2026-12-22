@@ -94,7 +94,7 @@ def preview_word(sense_id: int, language_id: int) -> ApiResponse:
                 pass
 
     from services.vocabulary_ladder.config import LADDER_LEVELS, compute_active_levels
-    active_levels = compute_active_levels(vocab.get('semantic_class', ''))
+    active_levels = compute_active_levels(vocab.get('semantic_class', ''), language_id)
 
     return api_success({
         'word': {
