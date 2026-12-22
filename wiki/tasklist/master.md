@@ -19,13 +19,15 @@ below.
 
 | Status | Rows in this file | All task files (union, file status wins) |
 |--------|-------------------|------------------------------------------|
-| Not Started | 90 | 106 |
+| Not Started | 97 | 113 |
 | In Progress (`[~]`) | 24 | 31 |
 | Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 83 | 82 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
 | Done | 272 | 424 |
-| **Total distinct task ids** | **476** | **651** |
+| **Total distinct task ids** | **483** | **658** |
+
+*2026-12-22 (Welcome flow, specified):* seven new ids in [[tasklist/welcome-flow.tasks]] ([[decisions/ADR-087-stated-level-orders-placement-opening]]): TASK-1361–1367, all Not Started (+7).
 
 *2026-12-22 (My vocabulary: applied live):* the two database changes and the exam-list upload are live (owner approved); TASK-1053 is Done: `[?]` −1, Done +1. The page is not deployed.
 
@@ -1594,7 +1596,7 @@ Full spec: [[tasklist/review-2026-11-22.tasks]]. Record: [[evaluations/codebase-
 | TASK-1214 | codebase-review-2026-11-22 | Audit EXECUTE grants on public functions | [ ] | S | — |
 | TASK-1215 | codebase-review-2026-11-22 | Enforce the Content-Security-Policy and review access-token storage | [x] | XL | TASK-1216 |
 | TASK-1216 | codebase-review-2026-11-22 | Cut /session page weight | [~] | XL | E2E coverage for /session (first sub-step) |
-| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap (2026-12-13: migration, two index drops and llm_calls VACUUM FULL applied; the word_assets backfill waits for the deploy) | [~] | L | — |
+| TASK-1217 | codebase-review-2026-11-22 | Database size: 349 MB of the 500 MB Free-plan cap (2026-12-13: migration, two index drops and llm_calls VACUUM FULL applied; 2026-12-22: word_assets backfill done and verified; VACUUM FULL word_assets run the same day, database 374 MB; open: exercises.tags, re-measure) | [~] | L | — |
 | TASK-1218 | codebase-review-2026-11-22 | Pipeline script safety: align write conventions and fix the skill text (convention + skill text done 2026-11-23; transactional classifier rebuild / sentence-reference upload RPCs and `Corpuses/ingest_corpus.py` open) | [~] | L | — |
 | TASK-1219 | codebase-review-2026-11-22 | Test-suite follow-ups | [ ] | L | — |
 | TASK-1220 | codebase-review-2026-11-22 | Unknown test slug on the submit routes probably returns 500 instead of 404 | [ ] | S | — |
@@ -1767,6 +1769,19 @@ Full spec: [[tasklist/shadowing.tasks]] · [[features/shadowing.tech]] · [[deci
 | TASK-1336 | shadowing | Real-phone try-out | [?] Blocked (needs a device) | S | TASK-1331 |
 | TASK-1337 | shadowing | In the daily session | [ ] Not Started | M | TASK-1336 |
 | TASK-1338 | shadowing | Silero VAD, if needed | [ ] Not Started (conditional) | M | TASK-1336 |
+
+### Welcome flow (ADR-087) — NEW 2026-12-22
+Full spec: [[tasklist/welcome-flow.tasks]] · [[features/welcome-flow.tech]].
+
+| ID | Feature | Title | Status | Complexity | Depends On |
+|----|---------|-------|--------|------------|------------|
+| TASK-1361 | welcome-flow | Migration: stated level and start band | [ ] | S | — |
+| TASK-1362 | welcome-flow | Measure the frequency band of each exam level | [ ] | S | — |
+| TASK-1363 | welcome-flow | Open the placement at the stated level | [ ] | M | TASK-1361, TASK-1362 |
+| TASK-1364 | welcome-flow | Welcome API: options and save | [ ] | M | TASK-1361 |
+| TASK-1365 | welcome-flow | Welcome page: the guided steps | [ ] | L | TASK-1364 |
+| TASK-1366 | welcome-flow | Translate and review the welcome text | [ ] | S | TASK-1365 |
+| TASK-1367 | welcome-flow | Launch and check the welcome flow | [ ] | S | TASK-1363, TASK-1365 |
 
 ## Fully complete (archived, nothing remaining)
 

@@ -17,6 +17,8 @@
 -- STATUS: APPLIED to the live project 2026-12-21. Checked after: transcript_words equals
 --   transcript_word_count(transcript) on all 1,192 tests, and recommended_tests_ranked returns
 --   identical rows for 4 learner/language pairs (p_as_of fixed) before and after.
+-- recommended_tests_ranked() is superseded by tests_vocab_zipf.sql (2026-12-22); do not re-run
+--   that statement. The column and dictation_max_words() are still current here.
 -- Rollback: db_review_recommended_tests_word_count_rollback.sql
 -- =============================================================================
 

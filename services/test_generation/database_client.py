@@ -836,7 +836,7 @@ class TestDatabaseClient:
             data['generation_model'] = test.generation_model
 
         self.client.table('tests') \
-            .insert(data) \
+            .insert(data, returning='minimal') \
             .execute()
 
         logger.info(f"Inserted test: {test.slug}")

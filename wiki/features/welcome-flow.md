@@ -5,7 +5,7 @@ status: planned
 tech_page: ./welcome-flow.tech.md
 last_updated: 2026-12-22
 open_questions:
-  - "WQ1 OPEN: How closely should the placement follow the stated level? Default: the same 14 opening words as today (two per frequency level), asked from the stated level outwards, so the result stays as accurate. The prototype instead steps up after a right answer and down after a miss."
+  - "WQ1 ANSWERED (owner, 2026-12-22): the same opening words as today, two per frequency level, asked from the stated level outwards (ADR-087)."
   - "WQ2 OPEN: Offer sample sentences ('Can you read this?', prototype C) behind 'I'm not sure'? Default: not in the first version."
   - "WQ3 OPEN: Does a learner adding a second language see the level, time and skills steps too? Default: yes, starting from the level step."
   - "WQ4 OPEN: Show the older six-level HSK conversion? Default: yes, by number of words."
@@ -35,7 +35,7 @@ as stamps. One question per screen, with a progress bar and Back on every step.
    minutes go to the others. "I can't play sound" turns Listening and Dictation off together.
 5. **Ready.** A summary and a short explanation of the word check. The plan is saved when the learner goes on, whether
    they start the check or choose "Skip for now".
-6. **Word check.** The vocabulary placement ([[features/vocab-placement]]), starting around the stated level.
+6. **Word check.** The vocabulary placement ([[features/vocab-placement]]), opening at the stated level and working outwards.
 7. **Result and first day.** The placement's range and words, then today's session.
 
 On wide screens an enrolment card beside the questions gets a stamp for each answer.
@@ -57,9 +57,10 @@ On wide screens an enrolment card beside the questions gets a stamp for each ans
 - Everything chosen here can be changed later in Study plan.
 
 ## Open Questions
-See the frontmatter. All four have defaults, so none blocks the work except WQ1, which decides how the placement changes.
+See the frontmatter. WQ1 is answered; the other three have defaults, so nothing blocks the work.
 
 ## Related Pages
 - [[features/welcome-flow.tech]]
 - [[features/vocab-placement]], [[features/session-modules]], [[features/study-plans]]
-- [[decisions/ADR-086-study-plan-required]]
+- [[decisions/ADR-086-study-plan-required]], [[decisions/ADR-087-stated-level-orders-placement-opening]]
+- [[tasklist/welcome-flow.tasks]]

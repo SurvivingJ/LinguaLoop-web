@@ -236,11 +236,14 @@ function paint(el, html) {              // redraw, keeping keyboard focus on the
 }
 const tl = (text, tag = 'span') => S.lang === 'en' ? `<${tag}>${text}</${tag}>` : `<${tag} lang="${S.lang}">${text}</${tag}>`;
 
-/* ---------- Placement demo: 6 words. Starts at the stated level; right goes up, a missed meaning goes down. ---------- */
+/* ---------- Placement demo: 6 words. Opens at the stated level, then works outwards, easier first.
+   The real check does the same with two words from each of seven frequency levels, then adapts. ---------- */
 const DEMO = 6;
 function placement(el, { onWord = () => {}, onDone }) {
   const lang = L(), top = lang.levels.length - 1, used = new Set(), log = [];
-  let at = startAt(), word, stage, opts, gotMeaning;
+  const near = lang.levels.map((_, i) => i).sort((a, b) => Math.abs(a - startAt()) - Math.abs(b - startAt()) || a - b);
+  const levelOf = n => near[n % near.length];
+  let at = levelOf(0), word, stage, opts, gotMeaning;
   const pick = () => {
     for (let d = 0; d <= top; d++) for (const i of [at - d, at + d]) if (lang.bank[i]) {
       const j = lang.bank[i].findIndex((_, n) => !used.has(i + '.' + n));
@@ -262,9 +265,9 @@ function placement(el, { onWord = () => {}, onDone }) {
   function finish(readingRight) {
     const res = !gotMeaning ? 'x' : word[3] && !readingRight ? 'm' : 'r', was = at;
     log.push({ word: word[0], meaning: word[1], reading: word[3] || '', level: was, res });
-    at = res === 'r' ? Math.min(top, at + 1) : res === 'x' ? Math.max(0, at - 1) : at;
+    at = levelOf(log.length);
     stage = 'reveal';
-    const move = log.length >= DEMO ? '' : at > was ? 'Next word: a step harder.' : at < was ? 'Next word: a step easier.' : 'Next word: about the same level.';
+    const move = log.length >= DEMO ? '' : at > was ? 'Next: a harder word.' : at < was ? 'Next: an easier word.' : 'Next: another at this level.';
     const row = (name, val, ok, l) => `<p class="rrow ${ok ? 'y' : 'n'}"><span>${name}</span><span${l ? ` lang="${l}"` : ''}>${val}</span><b class="${ok ? 'y' : 'n'}">${ok ? 'Right' : 'Missed'}</b></p>`;
     onWord({ at, log, moved: true });
     el.innerHTML = frame(`${tl(word[0], 'p').replace('<p', '<p class="qword"')}<div class="reveal" role="status">
@@ -290,7 +293,9 @@ function placement(el, { onWord = () => {}, onDone }) {
 }
 function score(log) {
   const lang = L(), n = lang.levels.length;
-  const mid = log.reduce((a, w) => a + w.level + { r: 1, m: .5, x: 0 }[w.res], 0) / log.length / n;
+  const seen = {}; log.forEach(w => (seen[w.level] ||= []).push({ r: 1, m: 0, x: 0 }[w.res]));
+  const keys = Object.keys(seen).map(Number), mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const mid = mean(lang.levels.map((_, i) => mean(seen[keys.reduce((a, b) => Math.abs(b - i) < Math.abs(a - i) ? b : a)])));
   const half = log.length < DEMO ? .2 : .15, r = v => Math.round(Math.max(0, Math.min(1, v)) * lang.pool / 50) * 50;
   return { log, lo: r(mid - half), hi: Math.min(lang.pool, r(mid + half)), early: log.length < DEMO };
 }
@@ -329,7 +334,7 @@ const views = [
     `<div class="list" role="radiogroup" aria-label="${L().scale} level">
       ${radio('v-new', S.level === 'new', 'level:new', 'row plain', '<span><b>I’m brand new</b><br><span class="muted small">No word check. You start from the first words.</span></span>')}
       ${L().levels.map((v, i) => radio('v-' + i, S.level === i, 'level:' + i, 'row', `<b>${label(i)}</b><span>${v.can}</span><small>${v.words ? 'about ' + v.words.toLocaleString('en') + ' words' : ''}</small>`)).join('')}
-      ${radio('v-un', S.level === 'unsure', 'level:unsure', 'row plain', '<span><b>I’m not sure</b><br><span class="muted small">The word check starts in the middle and finds its way.</span></span>')}
+      ${radio('v-un', S.level === 'unsure', 'level:unsure', 'row plain', '<span><b>I’m not sure</b><br><span class="muted small">The word check starts in the middle and works outwards.</span></span>')}
     </div>${S.lang === 'zh' ? `<details id="old"><summary>I passed the older six-level HSK</summary><div class="chips" style="padding:6px 0 10px">${Object.entries(OLD_HSK).map(([o, i]) => `<button class="chip" id="o-${o}" data-act="level:${i}">Old HSK ${o}</button>`).join('')}</div><p class="small muted">We pick the closest level today by number of words.</p></details>` : ''}`,
   () => head('How long can you study each day?', 'Choose what you can manage on an ordinary day. Small and steady works.') +
     `<p class="mins"><b id="mn">${S.minutes}</b><span class="muted">minutes</span></p>
@@ -344,7 +349,7 @@ const views = [
     ? head(`Your ${L().name} plan is ready`, 'You’re starting from the beginning, so there is no word check. You can take it any time from My vocabulary.') + summary()
     : head(typeof S.level === 'number' ? `Now a word check, starting at ${label(S.level)}` : 'Now a word check, starting in the middle', `About ${L().minutes} minutes. It finds which words you recognise, so practice can start with the ones you don’t.`) +
       `<ul class="steps"><li><span class="seal" aria-hidden="true">1</span><span>See a word on its own and pick its meaning${L().reading ? ', then how it’s read' : ''}.</span></li>
-       <li><span class="seal" aria-hidden="true">2</span><span>Get it right and the next word is harder. Miss it and the next is easier.</span></li>
+       <li><span class="seal" aria-hidden="true">2</span><span>The first words are around your level. Then we try easier and harder ones.</span></li>
        <li><span class="seal" aria-hidden="true">3</span><span>No idea? Choose “I don’t know”. If you think you know it, answer.</span></li></ul>${summary()}`,
   () => '<div id="quiz"></div>',
   () => head(R ? 'You’re placed. Here’s what we saw' : 'You’re in. Here’s your first day', '') + (R ? `<div>${resultHTML(R)}</div>` : '') +

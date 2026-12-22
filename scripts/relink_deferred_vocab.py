@@ -138,7 +138,7 @@ def relink(db, test_row: dict, dry_run: bool) -> tuple[int, int]:
     db.table('tests').update({
         'vocab_sense_ids': existing + added,
         'vocab_sense_stats': stats,
-    }).eq('id', test_row['id']).execute()
+    }, returning='minimal').eq('id', test_row['id']).execute()
 
     # NOTE: vocab_token_map and questions.sense_ids are deliberately NOT
     # rebuilt here. Both are derived from the passage and the question text by
