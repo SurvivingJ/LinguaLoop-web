@@ -7735,3 +7735,6 @@ helpers, three config values only it used, its last two-query backup in `_enrich
 plan the daily-load APIs answer `409 STUDY_PLAN_REQUIRED`; `/session` and `/tests` send the learner to
 `/study-plan`, which returns them after a template is chosen. See [[decisions/ADR-086-study-plan-required]].
 Checked: ruff, pytest, vitest, eslint, and the three flows in Chromium with the API faked.
+
+## [2026-12-22] update | Unused audio and old Japanese exercise files deleted (live storage)
+Owner approved ("Yes go ahead"). Permanently deleted 1,088 files, after re-checking each against the live data: 199 R2 audio files whose test no longer exists (156 MB); 233 R2 recordings replaced by the 2026-12-22 re-record (223 MB), so the `old_url` values in `data/audio_rerecord/2026-12-22.jsonl` (branch `claude/sleepy-turing-8atp22`) no longer resolve; 656 `exercise-content/ja/` files that no `exercises` row pointed at (4.7 MB). Exact names: `data/storage_cleanup/2026-12-22/`. **Checked after:** all 1,012 test recordings present in R2; no exercise row is missing its content file; 11,389 files under `explanations/` untouched. No database rows changed. **For the storage audit of the same day (D4):** its 12,045 "orphaned" `exercise-content` files included the 11,389 explanation files, which the app reads; the real orphans were these 656.
