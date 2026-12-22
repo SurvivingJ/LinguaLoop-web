@@ -154,11 +154,11 @@ Rebuild `/welcome` as the stepper in `wiki/demos/welcome-a-guided.html`: languag
 - [ ] Gone: the old welcome content, the "studied before" gate, `ld_onboarding`, and their styles, strings and tests
 
 **Technical Notes:**
-No switch between old and new. `ld_onboarding` is also mentioned in `static/js/pages/base.js`; check that use before removing it. No inline script ([[decisions/ADR-084-csp-enforced-and-access-token-storage]]). Use the app's `ld-*` components and theme tokens. The older-HSK conversion is included (WQ4 default).
+No switch between old and new. `static/js/pages/base.js` also uses the name `langGate`; check whether that is related before touching it. No inline script ([[decisions/ADR-084-csp-enforced-and-access-token-storage]]). Use the app's `ld-*` components and theme tokens. The older-HSK conversion is included (WQ4 default).
 
 **Files to Create / Modify:**
 - `templates/onboarding.html`, `static/js/pages/onboarding.js`, `static/css/pages/onboarding.css` — rewritten
-- `templates/language_selection.html`, `static/js/pages/language-selection.js`, `static/js/pages/base.js` — remove the gate
+- `templates/language_selection.html`, `static/js/pages/language-selection.js` — remove the gate
 - `static/js/pages/placement.js` — finish at the session when `from=welcome`
 - `tests/unit/welcome.test.js` — new; `tests/unit/language-selection-gate.test.js` — delete
 - `static/i18n/*.json` — English strings
