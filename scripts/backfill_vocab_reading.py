@@ -63,6 +63,7 @@ def main():
             .select('id, lemma') \
             .eq('language_id', LANGUAGE_ID_JA) \
             .is_('reading', 'null') \
+            .order('id') \
             .range(offset, offset + page_size - 1) \
             .execute()
         page = resp.data or []

@@ -50,9 +50,9 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -228,14 +228,14 @@ def spend_since(db, since_iso: str) -> float:
     per-model estimate table would be wrong within a month.
     """
     try:
-        resp = (
-            db.table('llm_calls')
+        rows = paginate(
+            lambda: db.table('llm_calls')
             .select('cost_usd')
             .gte('created_at', since_iso)
             .not_.is_('cost_usd', 'null')
-            .execute()
+            .order('id')
         )
-        return round(sum(float(r['cost_usd'] or 0) for r in (resp.data or [])), 4)
+        return round(sum(float(r['cost_usd'] or 0) for r in rows), 4)
     except Exception as exc:
         logger.warning('cost query failed: %s', exc)
         return 0.0
@@ -250,14 +250,14 @@ def _judge_verdicts_since(db, since_iso: str) -> dict:
     """
     out: dict[str, dict[str, int]] = {}
     try:
-        resp = (
-            db.table('llm_calls')
+        rows = paginate(
+            lambda: db.table('llm_calls')
             .select('task_name, judge_verdict')
             .gte('created_at', since_iso)
             .not_.is_('judge_verdict', 'null')
-            .execute()
+            .order('id')
         )
-        for row in resp.data or []:
+        for row in rows:
             bucket = out.setdefault(row['task_name'], {})
             verdict = row['judge_verdict']
             bucket[verdict] = bucket.get(verdict, 0) + 1

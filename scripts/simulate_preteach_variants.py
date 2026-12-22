@@ -136,15 +136,15 @@ def load_snapshot(db, language_id: int, user_id: str) -> Dict[str, Any]:
     """Everything the simulation needs, in a handful of bulk reads."""
     tests = _page_all(lambda: db.table('tests')
                       .select('id, vocab_sense_ids')
-                      .eq('language_id', language_id))
+                      .eq('language_id', language_id).order('id'))
     tests = [t for t in tests if t.get('vocab_sense_ids')]
 
     senses = _page_all(lambda: db.table('dim_word_senses')
                        .select('id, vocab_id')
-                       .eq('word_language_id', language_id))
+                       .eq('word_language_id', language_id).order('id'))
     vocab = _page_all(lambda: db.table('dim_vocabulary')
                       .select('id, frequency_rank')
-                      .eq('language_id', language_id))
+                      .eq('language_id', language_id).order('id'))
     zipf_by_vocab = {v['id']: v['frequency_rank'] for v in vocab
                      if v.get('frequency_rank') is not None}
     zipf = {s['id']: zipf_by_vocab[s['vocab_id']] for s in senses
@@ -153,7 +153,7 @@ def load_snapshot(db, language_id: int, user_id: str) -> Dict[str, Any]:
     uvk = _page_all(lambda: db.table('user_vocabulary_knowledge')
                     .select('sense_id, p_known')
                     .eq('user_id', user_id)
-                    .eq('language_id', language_id))
+                    .eq('language_id', language_id).order('id'))
     p_known_rows = {r['sense_id']: float(r['p_known']) for r in uvk
                     if r.get('p_known') is not None}
 
@@ -161,7 +161,7 @@ def load_snapshot(db, language_id: int, user_id: str) -> Dict[str, Any]:
                    .select('word_sense_id, ladder_level')
                    .eq('language_id', language_id)
                    .eq('is_active', True)
-                   .not_.is_('word_sense_id', 'null'))
+                   .not_.is_('word_sense_id', 'null').order('id'))
     n_ex: Dict[int, int] = defaultdict(int)
     n_ladder: Dict[int, int] = defaultdict(int)
     for row in ex:

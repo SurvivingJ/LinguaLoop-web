@@ -41,6 +41,8 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts._common import paginate  # noqa: E402
+
 from pydantic import BaseModel, Field  # noqa: E402
 
 from services.test_generation.agents.question_validator import (  # noqa: E402
@@ -132,10 +134,9 @@ def scan(db, *, language_id: int | None = None) -> tuple[list[Candidate], int, d
     ids = sorted(tests)
     for i in range(0, len(ids), TEST_CHUNK):
         chunk = ids[i:i + TEST_CHUNK]
-        rows = (db.table('questions')
-                .select('id, test_id, question_text, choices, answer, question_type_id')
-                .in_('test_id', chunk).execute().data or [])
-        for r in rows:
+        for r in paginate(lambda: db.table('questions')
+                          .select('id, test_id, question_text, choices, answer, question_type_id')
+                          .in_('test_id', chunk).order('id')):
             scanned += 1
             c = flag(r, int(tests[r['test_id']]['language_id']))
             if c:

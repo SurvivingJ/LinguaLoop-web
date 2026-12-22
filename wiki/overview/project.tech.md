@@ -109,7 +109,7 @@ Counts are physical lines of `.py` (or the extension noted) found 2026-11-23, `_
 | `templates/` | 25 html / 2,722 | One Jinja2 shell per page (list in [[api/rpcs.tech]]). |
 | `static/` | js 61 files / 28,212; css 19 / 13,779; `i18n/` 4 json; `vendor/` | Vanilla JS (`pages/`, `session/`, `prestudy/`), styles, locales, self-hosted libraries. |
 | `migrations/` | 386 `.sql` (47 under `archive/`) | Append-only SQL; `migrations/CLAUDE.md` holds the rules and `PENDING-2026-11-23.md` the not-yet-applied list. |
-| `scripts/` | 120 py / 36,290 | Standalone CLI tools (backfills, seeding, evaluation, sweeps, `dt_nightly_synthesis.py`). |
+| `scripts/` | 142 py / 43,809 | Standalone CLI tools (backfills, seeding, evaluation, sweeps), each documented in [[scripts/index]]. Not deployed. |
 | `tests/` | 296 py / 77,202 | pytest suite (287 top-level test modules plus `unit/`, `sql/`, `e2e/` (Playwright, not pytest)). Hermetic: see below. |
 | `playwright/`, `playwright.config.js`, `vitest.config.js`, `eslint.config.js` | — | Frontend test and lint configuration. |
 | `data/`, `prompts/`, `Corpuses/`, `Portal/`, `Project Knowledge/`, `sandbox/`, `scratch_offline/`, `raw/` | — | Working data, static fallback prompts, corpora, unrelated side projects (`Portal/` is excluded from ruff), experiments. Not part of the served app. |
@@ -119,7 +119,7 @@ There is no local admin app, admin-dashboard or Model Arena route module, exerci
 
 ## Script write convention
 
-A script under `scripts/` that can write to the live database or Storage writes nothing unless `--apply` is given: a bare run is a dry run, `--dry-run` is accepted as an explicit alias, and `--apply --dry-run` together exits with code 2. The flags come from `scripts/_common.base_parser` (or `add_apply_flags` for one sub-command, as for `exercise_stage_runner.py render`), and `tests/test_scripts_apply_convention_guard.py` fails when a script defines `--dry-run` itself. Exempt, each with its reason in the guard's allowlist: the generation runners whose run is the write (`run_generation_batch.py`, `run_test_generation_cli.py`, `run_ladder_from_existing.py`, and `dt_nightly_synthesis.py`, which the scheduler runs in-process), `dt_rewrite_history_v6.py` (its own four-mode group, already dry run by default), the retired `backfill_gloss_definitions.py`, and five scripts that write only local files. Scripts that write by design with no dry-run flag at all (for example `render_existing_assets.py`, `build_calibration_distractor_cache.py`, `Corpuses/verify_collocations.py`) are listed under TASK-1218 in [[tasklist/review-2026-11-22.tasks]] (2026-11-23).
+A script under `scripts/` that can write to the live database or Storage writes nothing unless `--apply` is given: a bare run is a dry run, `--dry-run` is accepted as an explicit alias, and `--apply --dry-run` together exits with code 2. The flags come from `scripts/_common.base_parser` (or `add_apply_flags` for one sub-command, as for `exercise_stage_runner.py render`), and `tests/test_scripts_apply_convention_guard.py` fails when a script defines `--dry-run` itself. Exempt, each with its reason in the guard's allowlist: the generation runners whose run is the write (`run_generation_batch.py`, `run_test_generation_cli.py`, `run_test_generation.py`, `run_topic_generation.py`, `run_ladder_from_existing.py`) and five scripts that write only local files. A few checks add their own test rows and remove them. The full list of exceptions is in [[scripts/index]] (2026-12-22).
 
 ## Background Scheduler
 
@@ -127,7 +127,7 @@ A script under `scripts/` that can write to the live database or Storage writes 
 
 | Job id | Schedule (UTC) | Target | What it does |
 |---|---|---|---|
-| `dt_error_synthesis_nightly` | daily 03:50 | `scripts.dt_nightly_synthesis:run_nightly_synthesis` | Clusters the day's `dt_error_instance` rows into `dt_error_profile_entry` for the `/profile` page (it used to queue error cards, retired 2026-12-18), before the morning's first request; advisory lock. |
+| `dt_error_synthesis_nightly` | daily 03:50 | `services.dual_translation.nightly_synthesis:run_nightly_synthesis` | Clusters the day's `dt_error_instance` rows into `dt_error_profile_entry` for the `/profile` page (it used to queue error cards, retired 2026-12-18), before the morning's first request; advisory lock. Until 2026-12-22 the target was in `scripts/`, which is not deployed, so the job failed on import. |
 | `irt_calibration_nightly` | daily 04:00 | `services.irt.calibrator:calibrate_all_active_languages` | 2PL fit of `irt_difficulty` / `irt_discrimination` for every active language; lock `irt_try_lock`. |
 | `exercise_time_estimate_refresh` | daily 04:05 | `services.study_plan_service:_refresh_exercise_time_estimates` | RPCs `refresh_practice_time_estimates` (p50 seconds per exercise type and test type, last 30 days, at least 30 samples) and `refresh_new_word_minutes`. |
 | `slug_health_nightly` | daily 04:10 | `services.model_health:run_slug_health_check` | Probes the model slugs in use; logs an ERROR naming dead ones; advisory lock. |

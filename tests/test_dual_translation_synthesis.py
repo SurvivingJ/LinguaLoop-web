@@ -2,7 +2,7 @@
 
 Pure-logic tests — no DB, no OpenRouter — mirroring the "mock every boundary"
 convention of the other dual-translation suites. The DB/CLI wiring in
-scripts/dt_nightly_synthesis.py is intentionally not exercised here (it needs a
+services/dual_translation/nightly_synthesis.py is intentionally not exercised here (it needs a
 live Supabase, out of scope for unit tests); everything testable lives in the
 pure ``services.dual_translation.synthesis`` module.
 """

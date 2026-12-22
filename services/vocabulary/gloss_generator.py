@@ -40,9 +40,6 @@ Cross-language glosses are now written by Claude Code in-session:
                                          directly -- SenseGenerator._write_two_levels
                                          hardcodes the WORD's own language and
                                          cannot be reused for a gloss row)
-
-See scripts/backfill_gloss_definitions.py for the (also retired) batch driver
-that used to call into this module.
 """
 
 import logging
@@ -71,10 +68,5 @@ def build_gloss_prompt(*_args, **_kwargs) -> str:
 
 
 def translate_definition(*_args, **_kwargs) -> str | None:
-    """Retired. See module docstring. Raises unconditionally.
-
-    Kept as a function (rather than deleted) only so
-    scripts/backfill_gloss_definitions.py's existing import keeps resolving
-    and fails with this message instead of an ImportError.
-    """
+    """Retired. See module docstring. Raises unconditionally."""
     raise NotImplementedError(_RETIRED_MESSAGE)

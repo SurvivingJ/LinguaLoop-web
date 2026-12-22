@@ -671,7 +671,7 @@ in place.
 that writes senses, embeddings, pronunciations or frequency ranks:
 
 ```
-PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --refresh-pool
+PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --refresh-pool --apply
 PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --coverage
 ```
 

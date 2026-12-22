@@ -47,6 +47,7 @@ class _LLMCallsTable:
         self._pending_insert = None
         self._since = None
         self._not_null_col = None
+        self._range = (0, 999)
         self.not_ = self
 
     def insert(self, row):
@@ -64,6 +65,13 @@ class _LLMCallsTable:
         self._not_null_col = col
         return self
 
+    def order(self, *_a, **_k):
+        return self
+
+    def range(self, start, end):
+        self._range = (start, min(end, start + 999))   # PostgREST's 1000-row cap
+        return self
+
     def execute(self):
         if self._pending_insert is not None:
             row = self._pending_insert
@@ -79,7 +87,8 @@ class _LLMCallsTable:
             rows = [r for r in rows if r.get(self._not_null_col) is not None]
         if self._not_null_col == 'cost_usd' and self._on_cost_read is not None:
             self._on_cost_read()   # spend_since() is reading the spend
-        return _Resp(list(rows))
+        start, end = self._range
+        return _Resp(list(rows[start:end + 1]))
 
 
 class _CombinedDB(FakeContentDB):
@@ -283,3 +292,12 @@ def test_spend_since_sums_only_rows_with_a_cost_and_since_the_cutoff():
     spent = batch.spend_since(db, '2026-01-01T00:00:00+00:00')
 
     assert spent == pytest.approx(0.30)  # only the two rows from 2026-01-01 onward with non-null cost
+
+
+def test_spend_since_counts_every_row_past_the_1000_row_response_cap():
+    """A sum over one capped response would leave the ceiling unreachable."""
+    db = _CombinedDB()
+    db.llm_calls_rows.extend(
+        {'cost_usd': 0.01, 'created_at': '2026-01-01T00:00:00+00:00'} for _ in range(2500))
+
+    assert batch.spend_since(db, '2026-01-01T00:00:00+00:00') == pytest.approx(25.0)
