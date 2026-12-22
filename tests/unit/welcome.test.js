@@ -216,6 +216,40 @@ describe('the steps', () => {
   });
 });
 
+describe('the stamps of each language', () => {
+  beforeEach(() => mount());
+  const toSkills = async (id, modules) => {
+    optionsReply = () => reply({ ...ZH, modules });
+    await toLevels(id);
+    click('#wl-level-unsure');
+    click('#wlNext');
+    click('#wlNext');
+  };
+  const art = (m) => $(`#wl-skill-${m} i`);
+
+  it('Chinese and Japanese show a character', async () => {
+    await toSkills(1, ZH.modules);
+    expect($('.wl-stamps--zh')).not.toBeNull();
+    ZH.modules.forEach((m) => expect(art(m).textContent).not.toBe(''));
+    await mount();
+    await toSkills(3, ['reading', 'pitch_accent', 'practice']);
+    expect($('.wl-stamps--ja')).not.toBeNull();
+    expect(art('pitch_accent').textContent).toBe('調');
+  });
+
+  it('English shows a postage stamp worth its minutes, and only its outline when off', async () => {
+    const en = ['reading', 'listening', 'dictation', 'flashcards', 'dual_translation', 'practice'];
+    await toSkills(2, en);
+    en.forEach((m) => expect(art(m).querySelector('.wl-post__pic')).not.toBeNull());
+    const minutes = parseInt($('#wl-skill-reading small').textContent, 10);
+    expect(art('reading').querySelector('.wl-post__value').textContent).toBe(String(minutes));
+    click('#wl-skill-reading');
+    expect(art('reading').querySelector('.wl-post__edge.is-off')).not.toBeNull();
+    expect(art('reading').querySelector('.wl-post__value')).toBeNull();
+    expect($('#wl-skill-reading').textContent).toContain('Off');
+  });
+});
+
 describe('saving', () => {
   beforeEach(() => mount());
 

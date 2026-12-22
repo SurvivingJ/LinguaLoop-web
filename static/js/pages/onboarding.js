@@ -16,7 +16,10 @@
   const SCALE = { zh: 'HSK', ja: 'JLPT', en: 'CEFR' };
   // The older six-level HSK to today's levels, by number of words.
   const OLD_HSK = { 1: 'hsk1', 2: 'hsk1', 3: 'hsk2', 4: 'hsk3', 5: 'hsk4', 6: 'hsk5' };
-  // The character on each skill's stamp, in the language being learned.
+  // What each skill's stamp shows. Chinese: a character on a square red seal;
+  // Japanese: a character on a round purple seal (murasaki, as the seal
+  // calendar); English: a picture on a postage stamp, a colour per skill
+  // (prototype wiki/demos/welcome-stamp-ideas.html).
   const STAMP = {
     zh: {
       reading: '读',
@@ -37,20 +40,83 @@
       dual_translation: '訳',
       practice: '復',
     },
-    en: {
-      reading: 'R',
-      listening: 'L',
-      dictation: 'D',
-      flashcards: 'F',
-      dual_translation: 'T',
-      practice: 'V',
-    },
   };
   const CARD_STAMP = {
     zh: ['中', '级', '时', '技'],
     ja: ['日', '級', '時', '技'],
     en: ['En', '✓', '✓', '✓'],
   };
+
+  // Line pictures around 0,0, about 40 units wide.
+  const POSTAGE = {
+    reading: [
+      '#1f4e79',
+      'M0-12C-7-17-16-17-21-14V13C-16 10-7 10 0 15C7 10 16 10 21 13V-14C16-17 7-17 0-12ZV15',
+    ],
+    listening: [
+      '#2f6b4f',
+      'M-11-3C-11-23 15-22 14-3C14 6 5 8 4 14C2 22-9 20-9 12M-3-3C-3-11 7-11 7-3C7 2 0 1 1 7',
+    ],
+    dictation: ['#8e2a2a', 'M-17 18L-13 5L10-18L18-10L-5 13ZM-13 5L-5 13M4-12L12-4'],
+    flashcards: [
+      '#a85a12',
+      'M-8-13L12-18L19 9L14 10M-15-11H5Q8-11 8-8V15Q8 18 5 18H-15Q-18 18-18 15V-8Q-18-11-15-11ZM-11-2H1M-11 5H-3',
+    ],
+    dual_translation: ['#5b3a78', 'M-19-7H17L8-16M19 8H-17L-8 17'],
+    practice: ['#1d6a72', 'M15-9A17 17 0 1 0 17 5M17-19V-8H6'],
+  };
+  // The outline of a postage stamp: half-round bites on every side of 80 x 96.
+  const PERFORATED = (function () {
+    const corners = [
+      [10, 2, 1, 0, 8, 10],
+      [90, 2, 0, 1, 10, 9.6],
+      [90, 98, -1, 0, 8, 10],
+      [10, 98, 0, -1, 10, 9.6],
+    ];
+    const r = 3.2;
+    let d = 'M10 2';
+    corners.forEach(function (c) {
+      for (let i = 0; i < c[4]; i++) {
+        const mid = c[5] * (i + 0.5);
+        const at = function (dist) {
+          return `${(c[0] + c[2] * dist).toFixed(1)} ${(c[1] + c[3] * dist).toFixed(1)}`;
+        };
+        d += `L${at(mid - r)}A${r} ${r} 0 0 0 ${at(mid + r)}`;
+      }
+      d += `L${c[0] + c[2] * c[4] * c[5]} ${c[1] + c[3] * c[4] * c[5]}`;
+    });
+    return d + 'Z';
+  })();
+
+  // `inside` is SVG drawn on the coloured field; without a colour only the
+  // outline is left (a skill that is off).
+  function postageStamp(color, inside) {
+    return (
+      `<svg class="wl-post" viewBox="0 0 100 100"><path class="wl-post__edge${color ? '' : ' is-off'}" d="${PERFORATED}"/>` +
+      (color
+        ? `<rect x="18" y="10" width="64" height="80" fill="${color}"/><rect class="wl-post__line" x="21.5" y="13.5" width="57" height="73"/>`
+        : '') +
+      `${inside}</svg>`
+    );
+  }
+  // The value on a skill's stamp is its minutes a day.
+  function skillPostage(m, on, minutes) {
+    const art = POSTAGE[m];
+    if (!art) return '';
+    return postageStamp(
+      on ? art[0] : '',
+      `<path class="wl-post__pic" transform="translate(50 ${on ? 45 : 50}) scale(1.08)" d="${art[1]}"/>` +
+        (on ? `<text class="wl-post__value" x="50" y="81">${minutes || '½'}</text>` : '')
+    );
+  }
+  function cardStamp(lang, i) {
+    if (lang !== 'en') return CARD_STAMP[lang][i];
+    const color = Object.values(POSTAGE)[i][0];
+    return postageStamp(
+      color,
+      `<text class="wl-post__mark" x="50" y="63">${CARD_STAMP.en[i]}</text>`
+    );
+  }
 
   // ------------------------------------------------------------------
   // Pure helpers (also on window.LinguaWelcome for the unit tests)
@@ -329,7 +395,6 @@
 
   function skillsStep() {
     const plan = dayPlan(options(), state.minutes, state.off);
-    const lang = code() === 'en' ? '' : ` lang="${code()}"`;
     const quiet = SOUND_SKILLS.every(function (m) {
       return !isOn(m);
     });
@@ -339,7 +404,7 @@
     return (
       head(w('skills_title'), w('skills_sub', { time: duration(state.minutes) })) +
       `<div><button type="button" class="ld-chip wl-chip" id="wlQuiet" data-act="quiet" aria-pressed="${quiet}">${w('no_sound')}</button></div>` +
-      '<div class="wl-stamps">' +
+      `<div class="wl-stamps wl-stamps--${code()}">` +
       options()
         .modules.map(function (m) {
           const on = isOn(m);
@@ -348,7 +413,7 @@
           return (
             `<button type="button" class="wl-stamp" id="wl-skill-${m}" role="switch" aria-checked="${on}"` +
             `${on && onlyOneOn() ? ' aria-disabled="true"' : ''} data-act="skill:${m}">` +
-            `<i${lang} aria-hidden="true">${(STAMP[code()] || {})[m] || ''}</i>` +
+            `<i lang="${code()}" aria-hidden="true">${code() === 'en' ? skillPostage(m, on, plan[m]) : STAMP[code()][m] || ''}</i>` +
             `<span>${esc(moduleName(m))}<small>${time}</small></span></button>`
           );
         })
@@ -410,7 +475,6 @@
 
   function drawSide() {
     const total = options() ? options().modules.length : 0;
-    const stamps = CARD_STAMP[code()] || CARD_STAMP.en;
     const rows = [
       [w('card_language'), state.lang ? esc(languageName()) : ''],
       [w('sum_level'), options() ? esc(levelText()) : ''],
@@ -418,12 +482,12 @@
       [w('card_skills'), w('card_skills_value', { n: total - state.off.length, total: total })],
     ];
     $('wlSide').innerHTML =
-      `<p class="wl-brand">LinguaDojo</p><div class="wl-card"><p class="wl-card__title">${w('card_title')}</p>` +
+      `<p class="wl-brand">LinguaDojo</p><div class="wl-card wl-card--${code() || 'none'}"><p class="wl-card__title">${w('card_title')}</p>` +
       rows
         .map(function (r, i) {
           const done = state.step > i;
           const cls = done ? (state.stamped <= i ? ' is-new' : '') : ' is-empty';
-          return `<div class="wl-card__row"><span>${r[0]}</span><b>${done ? r[1] : ''}</b><i class="wl-card__stamp${cls}">${done ? stamps[i] : ''}</i></div>`;
+          return `<div class="wl-card__row"><span>${r[0]}</span><b>${done ? r[1] : ''}</b><i class="wl-card__stamp${cls}">${done ? cardStamp(code(), i) : ''}</i></div>`;
         })
         .join('') +
       `</div><p class="wl-side__note">${w('card_note')}</p>`;

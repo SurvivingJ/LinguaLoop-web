@@ -30,8 +30,9 @@ as stamps. One question per screen, with a progress bar and Back on every step.
 2. **Level.** "I'm brand new", each level of the official scale (HSK, JLPT or CEFR) with what a learner can do
    there, or "I'm not sure". Chinese also converts the older six-level HSK.
 3. **Daily time.** 10 to 120 minutes, with 15, 30, 45 and 60 as shortcuts, and the weekly total.
-4. **Skills.** A grid of red stamps, four across, one per skill offered for the language. All start on. Each shows
-   its character, name and approximate minutes a day. Tapping one turns it into a dashed outline marked "Off", and its
+4. **Skills.** A grid of stamps, four across, one per skill offered for the language. Their look belongs to the language (owner,
+   2026-12-22): square red seals for Chinese, round purple seals (murasaki, as on the seal calendar) for Japanese, and postage
+   stamps for English, each with its own picture and colour. All start on. Each shows its character or picture, name and approximate minutes a day. Tapping one turns it into a dashed outline marked "Off", and its
    minutes go to the others. "I can't play sound" turns Listening and Dictation off together.
 5. **Ready.** A summary and a short explanation of the word check. The plan is saved when the learner goes on, whether
    they start the check or choose "Skip for now".
