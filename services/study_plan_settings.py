@@ -473,28 +473,13 @@ def _apply_session_settings(
 
 
 def _save_plan(db, user_id: str, language_id: int, update: Dict[str, Any]) -> Any:
-    """UPDATE the plan row. Before migrations/prestudy_workflow.sql is applied
-    the prestudy_mode column does not exist: drop it and save the rest."""
-    def _write():
-        return (
-            db.table('user_study_plans')
-            .update(update)
-            .eq('user_id', user_id)
-            .eq('language_id', language_id)
-            .execute()
-        )
-
-    try:
-        return _write()
-    except Exception as e:
-        if 'prestudy_mode' not in update or 'prestudy_mode' not in str(e):
-            raise
-        update.pop('prestudy_mode')
-        if not update:
-            raise PlanUpdateRejected(
-                "Prestudy settings are not available yet", 409, "PRESTUDY_MODE_UNAVAILABLE",
-            ) from None
-        return _write()
+    return (
+        db.table('user_study_plans')
+        .update(update)
+        .eq('user_id', user_id)
+        .eq('language_id', language_id)
+        .execute()
+    )
 
 
 def _recompute_and_rebuild(db, user_id: str, language_id: int, local_today: LocalToday) -> bool:
