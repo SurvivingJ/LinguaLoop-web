@@ -154,7 +154,6 @@ class BatchConfig:
     count: int = 20                                   # tests to generate
     test_type: str = 'listening'                      # 'listening' | 'reading'
     tier_id: Optional[int] = None                     # dim_complexity_tiers.id 1-6, or None (balanced)
-    topic_source: str = 'queue'                       # 'queue'
     dry_run: bool = False
     start_index: int = 0                              # resume from index
     delay_ms: int = 0                                 # ms between LLM calls

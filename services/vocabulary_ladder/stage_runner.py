@@ -52,7 +52,6 @@ PLAN_FILE = '02b_plan.json'
 PLAN_CSV = 'plan.csv'
 UPLOAD_DIR = '07_upload'
 
-AUTHOR_STAGES = (1, 3, 4, 5)
 JUDGE_STAGES = (2, 6)
 
 # Items per call. Stage 1 writes ten sentences per sense; stage 6 carries
