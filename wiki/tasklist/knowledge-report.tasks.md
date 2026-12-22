@@ -4,7 +4,7 @@ feature: knowledge-report
 prose_page: ../features/knowledge-report.md
 tech_page: ../features/knowledge-report.tech.md
 total_tasks: 40
-done: 14
+done: 15
 ---
 
 # Knowledge Report — Task Breakdown
@@ -588,7 +588,7 @@ appears as `'-ism`) and import the Anki file.
 
 ## TASK-1049: List RPCs, word-list store and route (LIVE-DB)
 
-**Status:** [~] In Progress — store, `knowledge_list_buckets`, level-words route built 2026-12-22 (§18); not applied live; `knowledge_report_list_words` not written
+**Status:** [~] In Progress — store, `knowledge_list_buckets` (applied live 2026-12-22), level-words route built (§18); `knowledge_report_list_words` not written
 **Feature:** knowledge-report
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -687,7 +687,7 @@ the ladder shows them in daily practice (P2). One of the four Pro launch gate it
 
 ## TASK-1052: Word-list builder and upload script [?]
 
-**Status:** [~] In Progress — builder built 2026-12-22, dry run done; upload is TASK-1053
+**Status:** [~] In Progress — builder built and used for TASK-1053 on 2026-12-22; its tests are in `tests/test_word_lists.py`; HSK rates not reconciled with the research table (source is the mockup)
 **Feature:** knowledge-report
 **Type:** infra
 **Complexity:** M (3-8h)
@@ -725,9 +725,9 @@ with `--upload`, store it as a new immutable version `word-lists/<list_code>/v<N
 
 ---
 
-## TASK-1053: Upload the exam lists to Storage [?] (LIVE-STORAGE, owner)
+## TASK-1053: Upload the exam lists to Storage [x] (LIVE-STORAGE, owner)
 
-**Status:** [?] Blocked — files built locally 2026-12-22; awaiting owner approval to upload (LIVE-STORAGE)
+**Status:** [x] Done (2026-12-22) — both lists uploaded as v1; level counts read back for a zh and a ja learner
 **Feature:** knowledge-report
 **Type:** infra
 **Complexity:** S (1-3h)
