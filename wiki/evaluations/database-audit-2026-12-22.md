@@ -71,6 +71,10 @@ The `test_vocab` step unnests all active tests' `vocab_sense_ids` and looks up e
 
 Fix: store a `vocab_zipf real[]` beside `tests.vocab_sense_ids`, maintained when the ids or a frequency change.
 
+**Ready, not applied (2026-12-22):** `migrations/tests_vocab_zipf.sql`. Live timings of that step: first call on a new
+connection 332 to 55 ms, later calls 113 to 46 ms. On a local copy of the live rows the function returns the same 47,000
+rows for 12 learner/language pairs (both weights, two dates).
+
 ### S4. Distractor functions read almost the whole senses table
 `get_quiz_distractors` (long-run mean 1,625 ms, 98 calls) and `get_distractors` (195–456 ms, about 1,980 calls) read
 20,781 candidate rows to pick 3. The scan touches 5,778 heap pages out of 7,336.
@@ -78,6 +82,15 @@ Fix: store a `vocab_zipf real[]` beside `tests.vocab_sense_ids`, maintained when
 Fix: index `(word_language_id, definition_language_id, definition_level, sense_rank) INCLUDE (vocab_id)`,
 filter on `dim_word_senses.word_language_id` instead of joining to find the language. It replaces
 `idx_dim_word_senses_wl_dl_level`.
+
+**Ready, not applied (2026-12-22), and simpler than planned: no new index.** `migrations/get_quiz_distractors_shuffle_headwords.sql`
+shuffles the headwords and stops at the first matches. Live timings: first call on a new connection 500 to 960 ms before, 77 ms
+after; later calls 66 to 37 ms. Same odds per headword (20,000 local calls each). `get_distractors` has no caller except as the
+fallback for this function, so it is left alone.
+
+**Why the long-run means are so far above the warm times:** the first call on each new database connection is the slow one
+(2.9 s for the ranked function, 157 ms for the next). It reads about 60 MB of cached pages; with light traffic many
+app calls probably land on new connections. Reading fewer pages is what helps, more than any single query plan.
 
 ### S5. Embeddings make the busiest table wide
 `dim_word_senses` has 98,925 rows; 28,020 carry a 1,032-byte vector. That is about 28 MB of the 52 MB of live rows.
@@ -164,7 +177,7 @@ Notes:
 3. **S1** region (owner decision, no code).
 4. **S2** gloss pools as files (repo, awaiting deploy); find out why the app restarts so often.
 5. **I2** minimal returns (repo, awaiting deploy) and **S6** batched bulk writes.
-6. **S4** index, then **S3** stored frequencies.
+6. **S4** and **S3**: migrations written and tested, awaiting the owner's approval to apply.
 7. **D4** (done), then D5; **D3**, D6, D8–D10.
 8. **S5** embedding table; later, one `word_assets` row per sense instead of seven (`exercises.word_asset_id` depends on it).
 
