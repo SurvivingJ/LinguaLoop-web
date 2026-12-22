@@ -3,7 +3,7 @@ title: Knowledge Report ("My vocabulary") — Technical Specification
 type: feature-tech
 status: planned
 prose_page: ./knowledge-report.md
-last_updated: 2026-11-18
+last_updated: 2026-12-22
 dependencies:
   - "user_vocabulary_knowledge, user_flashcards, user_word_ladder, user_word_watchlist (read)"
   - "dim_word_senses, dim_vocabulary, dim_exercise_types, exercises (exercise_type only, by PK) (read)"
@@ -1238,6 +1238,10 @@ which must not happen for `bkt_report_detail` until the Pro launch gate (TASK-10
   - ja: T1 kanji = lemma (1); T2 kana-only = lemma (2); T3a kana-only = `reading` (3); T3b reading
     equal + ≥ 1 shared kanji (4); T3c kanji word whose kana form is a lemma (5); reading-only
     homophones are **not** matched.
+  - **One item per dictionary word** (2026-12-22): a word matched by two spellings (～人 and 人) is
+    listed once, at its lowest level. A loose match (method 5, or the 儿-stripped method 6) to a word
+    that another item spells out is stored as **not in the dictionary**: it is a different word that
+    only sounds or looks alike (僧 is not そう; 少儿 is not 少).
   - Validation before anything is written: `word_lists.validate_word_list(doc, list_code)` (the
     reader's own validator, so builder and reader share one schema check), every non-null `vocab_id`
     exists among the rows read for `language_id`, file ≤ 5,242,880 B, `built_from` filled; the
@@ -1321,6 +1325,9 @@ which must not happen for `bkt_report_detail` until the Pro launch gate (TASK-10
 ---
 
 ## 10. Component Specification (UI)
+
+> **Layout superseded on 2026-12-22 by the goal path (§18).** The cards listed below
+> (`knEstimate`, `knGroups`, `knLists`, `knGrowth`, `knWords`) no longer exist.
 
 ### `templates/knowledge.html`
 - Extends `base.html`; `{% set task_mode = true %}`, `{% set task_back = 'history' %}`; blocks
@@ -1678,6 +1685,53 @@ Built on `claude/beautiful-planck-0fftk4`; nothing applied live. Apply order:
   19; the calibration fixture (§2.6) is unchanged. Re-run K3/K4 on the day the migrations are applied.
 - **Performance (read-only indicators, live data):** summary 20–26 ms warm for 110fb390/zh, default words page 13 ms;
   `knowledge_frame_bands` 136 ms warm (cached in-process).
+
+---
+
+## 18. Build notes (2026-12-22) — the goal-path page
+
+**Why:** on 2026-12-22 every `knowledge_report_summary` call returned 500, so the page showed only an error:
+`knowledge_calibration_inputs` probed `calibration_anchor_pool` by `vocab_id`, which has no index, and ran past
+the 8 s statement timeout. The function now starts from the word's rank-1 senses and probes the pool by primary
+key (live, read-only timing: about 3 s before, 47 ms after, as a prepared statement). In the same change the
+page was rebuilt in the goal-path order the owner asked for. **Nothing is applied live yet.**
+
+**Apply order:** (1) `migrations/knowledge_calibration_inputs.sql` (fixes the current page without a deploy);
+(2) `migrations/knowledge_report_path.sql` (required before the deploy); (3) upload both list files:
+`python scripts/build_word_lists.py --list <code> --source wiki/demos/knowledge-report-goal-path.html --upload`.
+
+**Page order:** vocabulary range (hero, four frequency groups) → Your path (goal, exam date, ring, focus level) →
+exam levels, each opening in place (New / Seen / Known / Missed, 9 words, all, "Add N to practice") → legend and
+list note → next steps → this week → keep missing → read next → how you answer → last 13 weeks → my word list →
+Pro card. Sheets: "Your goal" and "How these numbers work".
+
+**Added server surface** (`services/vocabulary/knowledge_path.py`, `word_lists.py`; `routes/knowledge.py`):
+
+| Route | Tier | Limit | Returns |
+|---|---|---|---|
+| `GET /api/knowledge/lists/<list_code>/words?language_id&level&bucket&offset&limit` | Pro | 60/min, 1200/h | `{level, bucket, counts{unseen,seen,known,missed}, total, offset, rows[{vocab_id,word,gloss,reading}]}`; `auto=1` = opened by the page, not logged as demand |
+| `GET /api/knowledge/activity?language_id` | all | 30/min, 300/h | `{hours[[utc_hour, checks, wrong]], rated[[date, rated_known_words]]}` (13 weeks) |
+| `GET /api/knowledge/missed?language_id` | Pro | 30/min, 300/h | `{total, rows[3 × {word…, misses, family}]}` |
+| `GET /api/knowledge/read-next?language_id` | all | 30/min, 300/h | `{tests[3 × {slug,title,test_type,difficulty,total,known,seen,new}]}` |
+
+SQL (`migrations/knowledge_report_path.sql`, STABLE, service role only): `knowledge_list_buckets(user, language,
+vocab_ids[], level_idx[])` (§2.8) and `knowledge_report_activity(user, language, days, as_of)` (first-try
+exercise attempts and word-quiz answers per UTC hour; the browser groups them into local days).
+
+**Differences from this spec:**
+- **Level words** reuse `knowledge_report_words` with its `vocab_ids` filter. `knowledge_report_list_words` (§6.1)
+  was not written; paging is `offset`/`limit ≤ 50`, not a cursor; there is no `cumulative`. Entries are ordered
+  most common first by the builder.
+- **Goal and exam date (OQ35)** are kept in `localStorage` (`kn.goal.<language_id>`), so they do not follow the
+  learner to another device. Default goal: HSK 4, JLPT N3. No column was added.
+- **Not built:** per-level 30-day change (OQ36), the all-words browser and per-word sheet (TASK-1045–1047),
+  export (TASK-1048; the Pro card still names it), per-level estimated % (OQ34), imported-list tab beyond the
+  "My word list" counts, the "See by frequency" screen (the four groups are on the hero).
+- **Removed:** the 30 / 90 day growth card and the per-group tracked / rated-known counts. `growth` and
+  `groups[].tracked` are still in the summary payload and are no longer drawn.
+- **English** has no list file, so the path is hidden and the hero states rated-known and tracked words.
+- **Builder source** is the committed mockup (sha256 pinned), which carries both lists; an earlier built file is
+  not a source any more.
 
 ---
 

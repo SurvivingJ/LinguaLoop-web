@@ -62,6 +62,8 @@ data/exercise_seeding/
 data/exercise_explanations/
 data/llm_calls_archive/
 data/word_upload_queue/
+# Exam word lists built by scripts/build_word_lists.py; the served copies are in Storage (ADR-054)
+data/word_lists/
 
 # Local LLM-call usage logs (full prompt/response text — not for git)
 logs/llm_usage/

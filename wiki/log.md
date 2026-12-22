@@ -7710,3 +7710,6 @@ Owner approved ("Yes") my offer to fix the one direct reader of `word_assets.con
 
 ## [2026-12-22] update | Flashcards blocks follow the cards due now
 Reported: all due flashcards reviewed, Today still asked for 10. The day's block count was fixed at solve time and reviews outside the block never ticked it off. The session GET now sizes incomplete flashcards blocks to the live due count and records empty ones as done. No migration. Pages updated: [[features/study-session-package.tech]].
+
+## [2026-12-22] update | My vocabulary: broken page fixed, goal-path layout built
+Reported: the page did not work and should show the previous layout (JLPT/HSK words known per level, estimate). Cause: `knowledge_calibration_inputs` scanned the anchor pool per word and the summary RPC timed out (500 on every call). Rewrote that probe; built the goal-path page, exam word lists (Storage files, builder, reader), two read functions and four routes. **Nothing applied or uploaded live:** two migrations and the list upload await the owner. Pages updated: [[features/knowledge-report]], [[features/knowledge-report.tech]] (§8, §18), [[tasklist/knowledge-report.tasks]], [[tasklist/master]].
