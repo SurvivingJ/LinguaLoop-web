@@ -126,6 +126,8 @@
     idkBtn: $('plcIdkBtn'),
     nextBtn: $('plcNextBtn'),
     newBtn: $('plcNewBtn'),
+    doneBtn: $('plcDoneBtn'),
+    leave: $('plcLeave'),
     retryBtn: $('plcRetryBtn'),
     langName: $('plcLangName'),
   };
@@ -220,8 +222,15 @@
     return LANG_CODE[id] ? id : 3;
   }
 
-  // D as the check's start: the UI locale's language, English for es.
+  // Opened as the last welcome step (onboarding.js): starts at once and leads
+  // on to the daily session instead of back to the Me tab.
+  const FROM_WELCOME = new URLSearchParams(window.location.search).get('from') === 'welcome';
+
+  // D as the check's start: the UI locale's language, English for es. The
+  // welcome sends ?def= when the word pool has no meanings in that language.
   function definitionLanguageId() {
+    const def = parseInt(new URLSearchParams(window.location.search).get('def'), 10);
+    if (LANG_CODE[def]) return def;
     return CODE_TO_ID[uiLocale()] || 2;
   }
 
@@ -356,7 +365,12 @@
     el.message.dataset.state = o.state || key;
     state.messageKey = key;
     state.retry = o.retry || null;
-    show('message', state.retry ? 'retryActions' : null);
+    let dock = state.retry ? 'retryActions' : null;
+    if (!dock && FROM_WELCOME) {
+      el.newBtn.hidden = true;
+      dock = 'resultActions';
+    }
+    show('message', dock);
   }
 
   function showUnavailable() {
@@ -1161,6 +1175,7 @@
     state.lang = wordLanguageId();
     state.defLang = definitionLanguageId();
     const ready = i18nReady();
+    if (FROM_WELCOME) ready.then(leadToSession);
 
     // A frozen result by id (a link to a past placement).
     const sid = new URLSearchParams(window.location.search).get('session_id');
@@ -1185,7 +1200,21 @@
         resultOpts(latest.data, { sessionId: latest.data.session_id || null, unseen: true })
       );
     }
-    return showIntro();
+    // The welcome has just explained the check.
+    return FROM_WELCOME ? start() : showIntro();
+  }
+
+  function leadToSession() {
+    [el.doneBtn, el.leave].forEach(function (a) {
+      if (a) a.href = '/session';
+    });
+    if (window.LinguaShell && window.LinguaShell.setTaskHeader) {
+      window.LinguaShell.setTaskHeader({ backHref: '/session' });
+    }
+    if (el.doneBtn) {
+      el.doneBtn.setAttribute('data-i18n', 'welcome.start_session');
+      el.doneBtn.textContent = tr('welcome.start_session');
+    }
   }
 
   // Exactly once, whether this runs before DOMContentLoaded or after it.

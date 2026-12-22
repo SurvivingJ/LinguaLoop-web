@@ -28,6 +28,35 @@ def test_warmup_first_pass_is_commonest_first_and_covers_every_band_twice():
     assert sorted(order) == sorted(list(range(1, 8)) * 2)
 
 
+@pytest.mark.parametrize('start,one_pass', [
+    (7, [7, 6, 5, 4, 3, 2, 1]), (6, [6, 7, 5, 4, 3, 2, 1]), (4, [4, 5, 3, 6, 2, 7, 1]), (1, [1, 2, 3, 4, 5, 6, 7])])
+def test_warmup_works_outwards_from_the_stated_level(start, one_pass):
+    assert pd.warmup_order(random.Random(1), start) == one_pass * 2
+
+
+def test_warmup_without_a_stated_level_is_unchanged():
+    second = list(range(1, 8))
+    random.Random(5).shuffle(second)
+    assert pd.warmup_order(random.Random(5), None) == [7, 6, 5, 4, 3, 2, 1] + second
+
+
+def test_start_bands_are_valid_and_a_harder_level_is_never_commoner():
+    assert set(pd.START_BAND) == {ZH, EN, JA}
+    for levels in pd.START_BAND.values():
+        bands = list(levels.values())                          # easiest level first
+        assert all(1 <= b <= 7 for b in bands) and bands == sorted(bands, reverse=True)
+
+
+def test_every_exam_list_level_has_a_start_band():
+    assert [pd.level_code(ZH, x) for x in ('1', '2', '3', '4', '5', '6', '7-9')] == list(pd.START_BAND[ZH])
+    assert [pd.level_code(JA, x) for x in ('N5', 'N4', 'N3', 'N2', 'N1')] == list(pd.START_BAND[JA])
+
+
+def test_start_band_for_no_level():
+    assert pd.start_band_for(EN, 'b1') == 5
+    assert [pd.start_band_for(ZH, x) for x in ('new', 'unsure', None, 'n5')] == [None] * 4
+
+
 def test_warmup_sequence_follows_the_order():
     rng = random.Random(3)
     order = pd.warmup_order(random.Random(9))

@@ -50,6 +50,7 @@ from routes.dt_repair import dt_repair_bp
 from routes.test_intros import test_intros_bp
 from routes.word_list_import import word_list_import_bp
 from routes.knowledge import knowledge_bp
+from routes.welcome import welcome_bp
 
 
 def create_app(config_class=Config):
@@ -253,6 +254,7 @@ def _register_blueprints(app):
     # Phase 12/13: unified Practice surface + Study Plan orchestration.
     app.register_blueprint(practice_bp, url_prefix='/api/practice')
     app.register_blueprint(study_plan_bp, url_prefix='/api/study-plan')
+    app.register_blueprint(welcome_bp, url_prefix='/api/welcome')
     app.register_blueprint(study_session_bp, url_prefix='/api/study-session')
     app.register_blueprint(dual_translation_bp, url_prefix='/api/dual-translation')
     app.register_blueprint(dt_repair_bp, url_prefix='/api/dual-translation/repair')

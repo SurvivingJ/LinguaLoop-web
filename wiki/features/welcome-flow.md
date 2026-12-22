@@ -1,7 +1,7 @@
 ---
 title: Welcome flow for new learners
 type: feature
-status: planned
+status: in-progress
 tech_page: ./welcome-flow.tech.md
 last_updated: 2026-12-22
 open_questions:
@@ -14,7 +14,7 @@ open_questions:
 # Welcome flow for new learners
 
 ## Purpose
-Takes a new learner from sign-up to a study plan and a placement in one path. It replaces the current
+Takes a new learner from sign-up to a study plan and a placement in one path. Built in the repo on 2026-12-22, not live yet. It replaces the old
 welcome page, the "Have you studied before?" question on the language page, and the separate plan picker.
 
 ## User Story
@@ -46,6 +46,7 @@ On wide screens an enrolment card beside the questions gets a stamp for each ans
 - **Leaving part-way:** nothing is saved before step 5, and the next login starts the flow again.
 - **Placement unavailable** for the language: treated as skipped, with a line saying it can be taken later.
 - **Leaving during the word check:** the plan is already saved; the check can be resumed for 24 hours.
+- **Neighbouring levels can start alike.** HSK 1 to 4 open at the same word frequency, as do HSK 6 and 7–9, N4 and N3, N2 and N1.
 - **Minutes on the stamps are approximate.** The real session depends on what is due and on the learner's results.
 
 ## Business Rules

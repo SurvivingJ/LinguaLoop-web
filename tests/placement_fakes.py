@@ -36,6 +36,7 @@ class FakePlacementSQL:
         self.responses: list[dict] = []
         self.ids = itertools.count(1)
         self.evidence_calls = []
+        self.stated_levels = {}                  # {(user_id, language_id): stated level}
         self.rpc_calls = []
         self.pool = {}
         vid = itertools.count(1000)
@@ -60,6 +61,7 @@ class FakePlacementSQL:
         monkeypatch.setattr(cp, '_open_session', self.open_session)
         monkeypatch.setattr(cp, '_starts_today', self.starts_today)
         monkeypatch.setattr(cp, '_insert_session', self.insert_session)
+        monkeypatch.setattr(cp, '_stated_level', lambda u, lang: self.stated_levels.get((u, lang)))
         monkeypatch.setattr(cp, '_save_result', self.save_result)
         monkeypatch.setattr(cp, '_previous_result', self.previous_result)
         monkeypatch.setattr(cp, '_session_by_id', lambda sid: self.sessions.get(str(sid)))
@@ -84,10 +86,10 @@ class FakePlacementSQL:
         return sum(1 for s in self.sessions.values() if s['user_id'] == user_id and s['word_language_id'] == lang
                    and s['started_at'] >= midnight)
 
-    def insert_session(self, user_id, lang, dlang):
+    def insert_session(self, user_id, lang, dlang, start_band):
         sid = str(uuid.UUID(int=self.rng.getrandbits(128)))
         self.sessions[sid] = dict(id=sid, user_id=user_id, word_language_id=lang, definition_language_id=dlang,
-                                  mode='placement', started_at=self.now, ended_at=None, stop_reason=None,
+                                  mode='placement', start_band=start_band, started_at=self.now, ended_at=None, stop_reason=None,
                                   result=None, bkt_applied_at=None, last_activity=self.now)
         return self.sessions[sid]
 

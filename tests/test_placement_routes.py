@@ -132,6 +132,33 @@ def test_resume_within_24h_and_abandon_after(fake):
     assert cp.latest(USER, 3)['unseen'] is False
 
 
+def _bands(fake):
+    return [r['zipf_band'] for r in fake.responses if r['item_kind'] == 'meaning' and r['probe_kind'] is None]
+
+
+def test_stated_level_orders_the_opening_and_survives_resume(fake):
+    fake.stated_levels[(USER, 2)] = 'b1'                       # band 5
+    out = cp.start(USER, 2, 2)
+    sid, item = out['session_id'], out['item']
+    assert fake.sessions[sid]['start_band'] == 5
+    for n in range(4):
+        item = cp.answer(USER, sid, item['response_id'], None, 1000)['next_item']
+    fake.stated_levels[(USER, 2)] = 'c2'                       # changed meanwhile: the session keeps its own
+    cp._cache.clear()
+    item = cp.start(USER, 2, 2)['item']
+    for n in range(9):
+        item = cp.answer(USER, sid, item['response_id'], None, 1000)['next_item']
+    opening = _bands(fake)[:14]
+    assert sorted(opening) == sorted([1, 2, 3, 4, 5, 6, 7] * 2)
+    assert list(dict.fromkeys(opening)) == [5, 6, 4, 7, 3, 2, 1]      # outwards from the stored band
+
+
+def test_no_stated_level_keeps_the_commonest_first_order(fake):
+    sid = cp.start(USER, 2, 2)['session_id']
+    assert fake.sessions[sid]['start_band'] is None
+    assert _bands(fake) == [7]
+
+
 def test_retake_comparison_and_daily_cap(fake):
     _play(fake, 2, 2, lambda i, f: None)
     _, second = _play(fake, 2, 2, lambda i, f: f.key_of(i['response_id']))
