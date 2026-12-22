@@ -10,10 +10,10 @@ This mirrors the logic in orchestrator._match_question_senses() — questions
 about inference (where no vocab directly appears) fall back to all sense_ids.
 
 Usage:
-    python scripts/backfill_question_sense_ids.py --language cn [--limit 10] [--force] [--apply]
+    python scripts/backfill_question_sense_ids.py --language zh [--limit 10] [--force] [--apply]
 
 Options:
-    --language CODE   Required. Language code: cn, en, jp
+    --language CODE   Required. Language code: zh, en, ja
     --limit N         Process at most N tests (default: all)
     --force           Overwrite existing sense_ids on questions
     --apply           Write the changes (default: dry run)

@@ -76,7 +76,7 @@ def fetch_active_tests(db, language_id: int | None, columns: str) -> list[dict]:
     out: list[dict] = []
     offset = 0
     while True:
-        q = db.table('tests').select(columns).eq('is_active', True).order('created_at')
+        q = db.table('tests').select(columns).eq('is_active', True).order('created_at').order('id')
         if language_id is not None:
             q = q.eq('language_id', language_id)
         page = q.range(offset, offset + PAGE - 1).execute().data or []

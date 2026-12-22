@@ -85,7 +85,7 @@ def _fetch_underserved(db, threshold: int) -> list[tuple[str, str]]:
     counts: dict[int, set] = {}
     for row in paginate(lambda: db.table('dim_counter_noun_pairs')
               .select('lemma_text, counter_id')
-              .eq('language_id', LANGUAGE_ID_JA), 1000):
+              .eq('language_id', LANGUAGE_ID_JA).order('id'), 1000):
         counts.setdefault(row['counter_id'], set()).add(row['lemma_text'])
 
     out = []
@@ -116,13 +116,13 @@ def _existing_vocab(db, nouns: list[str]) -> set[str]:
 def _spend_since(db, since_iso: str) -> float:
     """Actual USD spent since a timestamp, from llm_calls.cost_usd."""
     try:
-        rows = (
-            db.table('llm_calls')
-              .select('cost_usd')
-              .gte('created_at', since_iso)
-              .not_.is_('cost_usd', 'null')
-              .execute()
-        ).data or []
+        rows = paginate(
+            lambda: db.table('llm_calls')
+            .select('cost_usd')
+            .gte('created_at', since_iso)
+            .not_.is_('cost_usd', 'null')
+            .order('id')
+        )
         return round(sum(float(r['cost_usd'] or 0) for r in rows), 4)
     except Exception as exc:
         logger.warning("cost query failed: %s", exc)

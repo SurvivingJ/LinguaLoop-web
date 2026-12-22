@@ -15,7 +15,7 @@ language_id, i.e. the WORD's language. A gloss row needs it set to the target
 language instead, so the two simple+standard rows per (vocab_id, sense_rank,
 target language) are upserted directly here, on the same
 `vocab_id,definition_language_id,definition_level,sense_rank` key
-SenseGenerator and backfill_gloss_definitions.py both use. This is additive
+SenseGenerator uses. This is additive
 only -- it never updates or deletes the source sense_id, so nothing that
 already references it (word_assets, exercises, user_word_ladder, ...) is
 touched.

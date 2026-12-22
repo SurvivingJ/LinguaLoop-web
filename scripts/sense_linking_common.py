@@ -24,6 +24,8 @@ import logging
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts._common import paginate  # noqa: E402
+
 from config import Config
 from services.vocabulary.processors import (
     ChineseProcessor,
@@ -122,6 +124,7 @@ class VocabIndex:
             resp = db.table('dim_vocabulary') \
                 .select('id, lemma, lemma_traditional') \
                 .eq('language_id', self.language_id) \
+                .order('id') \
                 .range(offset, offset + PAGE - 1) \
                 .execute()
             rows = resp.data or []
@@ -199,14 +202,12 @@ def fetch_standard_senses(db, vocab_ids: list[int], language_id: int) -> dict[in
     out: dict[int, list[dict]] = {vid: [] for vid in vocab_ids}
     for i in range(0, len(vocab_ids), 500):
         chunk = vocab_ids[i:i + 500]
-        resp = db.table('dim_word_senses') \
-            .select('id, vocab_id, definition, sense_rank, example_sentence, source') \
-            .in_('vocab_id', chunk) \
-            .eq('definition_language_id', language_id) \
-            .eq('definition_level', 'standard') \
-            .order('sense_rank') \
-            .execute()
-        for row in (resp.data or []):
+        for row in paginate(lambda: db.table('dim_word_senses')
+                            .select('id, vocab_id, definition, sense_rank, example_sentence, source')
+                            .in_('vocab_id', chunk)
+                            .eq('definition_language_id', language_id)
+                            .eq('definition_level', 'standard')
+                            .order('sense_rank').order('id')):
             out.setdefault(row['vocab_id'], []).append(row)
     return out
 

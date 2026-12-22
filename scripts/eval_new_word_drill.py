@@ -68,7 +68,8 @@ def main() -> int:
         return 1
 
     ladder = [r for r in fetch_all(lambda: db.table('user_word_ladder').select(
-        'user_id, sense_id, word_state, current_ring, gates_passed, intro_stage, intro_history, created_at'))
+        'user_id, sense_id, word_state, current_ring, gates_passed, intro_stage, intro_history, created_at')
+        .order('user_id').order('sense_id'))
         if r['user_id'] not in args.exclude_user]
     drill = [r for r in ladder if r['word_state'] == 'intro' or r.get('intro_history')]
     before = [r for r in ladder if not (r['word_state'] == 'intro' or r.get('intro_history'))]
@@ -78,11 +79,11 @@ def main() -> int:
     for u in users:
         for a in fetch_all(lambda: db.table('exercise_attempts').select(
                 'sense_id, is_correct, is_first_attempt, created_at, source, time_taken_ms, exercise_type')
-                .eq('user_id', u).not_.is_('sense_id', 'null').order('created_at')):
+                .eq('user_id', u).not_.is_('sense_id', 'null').order('created_at').order('id')):
             attempts[(u, a['sense_id'])].append(a)
     know = {}
     for u in users:
-        for k in fetch_all(lambda: db.table('user_vocabulary_knowledge').select('sense_id, p_known').eq('user_id', u)):
+        for k in fetch_all(lambda: db.table('user_vocabulary_knowledge').select('sense_id, p_known').eq('user_id', u).order('id')):
             know[(u, k['sense_id'])] = float(k['p_known'])
 
     now = datetime.now(timezone.utc)

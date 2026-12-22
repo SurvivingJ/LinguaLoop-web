@@ -81,7 +81,7 @@ def load_worklist(db, language_id: int) -> tuple[list[dict], int]:
                          .select('vocab_id')
                          .eq('definition_language_id', language_id)
                          .eq('definition_level', 'simple')
-                         .range(o, o + PAGE - 1))
+                         .order('id').range(o, o + PAGE - 1))
     has_simple = {r['vocab_id'] for r in simple_rows}
 
     standard_rows = _paged(lambda o: db.table('dim_word_senses')
@@ -89,7 +89,7 @@ def load_worklist(db, language_id: int) -> tuple[list[dict], int]:
                            .eq('definition_language_id', language_id)
                            .eq('definition_level', 'standard')
                            .order('sense_rank')
-                           .range(o, o + PAGE - 1))
+                           .order('id').range(o, o + PAGE - 1))
     primary_standard: dict[int, dict] = {}
     for row in standard_rows:
         primary_standard.setdefault(row['vocab_id'], row)
@@ -97,7 +97,7 @@ def load_worklist(db, language_id: int) -> tuple[list[dict], int]:
     vocab_rows = _paged(lambda o: db.table('dim_vocabulary')
                         .select('id, lemma, part_of_speech')
                         .eq('language_id', language_id)
-                        .range(o, o + PAGE - 1))
+                        .order('id').range(o, o + PAGE - 1))
 
     worklist = []
     manual_skipped = 0

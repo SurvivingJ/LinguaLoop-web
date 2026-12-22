@@ -7,16 +7,16 @@ Produces prose, questions, audio, and saves to database.
 
 Usage:
     # Default: 20 tests, balanced across tiers [1-6]
-    python -m scripts.run_test_generation_cli --language cn
+    python -m scripts.run_test_generation_cli --language zh
 
     # All 10 at tier 3
     python -m scripts.run_test_generation_cli --language en --count 10 --tier 3
 
     # Reading-only (no audio), dry run
-    python -m scripts.run_test_generation_cli --language jp --type reading --dry-run
+    python -m scripts.run_test_generation_cli --language ja --type reading --dry-run
 
     # Resume from index 12 after a failure
-    python -m scripts.run_test_generation_cli --language cn --count 50 --start-index 12
+    python -m scripts.run_test_generation_cli --language zh --count 50 --start-index 12
 """
 
 import sys

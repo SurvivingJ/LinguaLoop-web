@@ -27,9 +27,9 @@ import collections
 import random
 
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -62,14 +62,14 @@ def main() -> None:
         pair = f'{LANG[wl]}/{LANG[dl]}'
 
         # Anchors: standard-level, embedded senses of this exact pair.
-        rows = (db.table('dim_word_senses')
+        rows = list(paginate(
+                lambda: db.table('dim_word_senses')
                 .select('id, definition, vocab_id, dim_vocabulary!inner(lemma, frequency_rank)')
                 .eq('word_language_id', wl)
                 .eq('definition_language_id', dl)
                 .eq('definition_level', 'standard')
                 .not_.is_('embedding', 'null')
-                .limit(4000)
-                .execute().data or [])
+                .order('id')))
         if not rows:
             summary.append(f'{pair}: NO ANCHORS')
             continue

@@ -93,14 +93,14 @@ def load_complete_source_pairs(db, source_id: int) -> tuple[list[dict], int]:
     an earlier run (definition_language_id = some OTHER language) can never
     be picked up here as a second "source" definition. dim_vocabulary.language_id
     is checked too, as a cheap assertion against the one-native-row-per-word
-    invariant (mirrors backfill_gloss_definitions.py's old _load_source_senses).
+    invariant.
     """
     rows = _paged(lambda o: db.table('dim_word_senses')
                   .select('vocab_id, sense_rank, definition_level, definition, '
                           'example_sentence, dim_vocabulary(lemma, language_id)')
                   .eq('definition_language_id', source_id)
                   .in_('definition_level', LEVELS)
-                  .range(o, o + PAGE - 1))
+                  .order('id').range(o, o + PAGE - 1))
 
     by_key: dict[tuple[int, int], dict] = {}
     for r in rows:
@@ -135,7 +135,7 @@ def load_glossed_targets(db, target_id: int) -> set[tuple[int, int]]:
                   .select('vocab_id, sense_rank, definition_level')
                   .eq('definition_language_id', target_id)
                   .eq('source', 'llm_gloss')
-                  .range(o, o + PAGE - 1))
+                  .order('id').range(o, o + PAGE - 1))
     levels_by_key: dict[tuple[int, int], set[str]] = {}
     for r in rows:
         key = (r['vocab_id'], r['sense_rank'])

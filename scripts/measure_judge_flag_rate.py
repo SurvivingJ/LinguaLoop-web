@@ -64,9 +64,9 @@ from threading import Lock
 # Run-as-script bootstrap (mirrors scripts/rescore_dt_grades.py): repo root on the
 # path and .env loaded before any app service is imported.
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -474,15 +474,13 @@ def report(results: list[dict]) -> None:
 def report_cost(db, arms: list[str], since: str) -> None:
     """Read spend back out of llm_calls — the run's own rows, by arm tag."""
     task_names = [f"flag_rate_{a}" for a in arms]
-    rows = (
-        db.table("llm_calls")
+    rows = list(paginate(
+        lambda: db.table("llm_calls")
         .select("task_name, model, cost_usd")
         .in_("task_name", task_names)
         .gte("created_at", since)
-        .execute()
-        .data
-        or []
-    )
+        .order("id")
+    ))
     if not rows:
         print("\n[warn] no llm_calls rows found for this run; cost unavailable")
         return
