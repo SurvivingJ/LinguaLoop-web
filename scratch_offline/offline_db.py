@@ -93,6 +93,12 @@ class Q:
     def delete(self, **k): self.op = 'delete'; return self
     def execute(self):
         if self.op != 'select':
+            if self.table == 'word_assets':
+                if self.op == 'update' and 'content_path' in self.payload:
+                    # The uploader repointing a sense's other rows at its new file;
+                    # package_upload.py builds the files and paths itself.
+                    return _Res([])
+                self.payload = _inline_content(self.payload)
             with open(os.path.join(SNAP, 'writes.jsonl'), 'a', encoding='utf-8') as fh:
                 fh.write(json.dumps({'op': self.op, 'table': self.table, 'payload': self.payload, 'where': getattr(self, 'where', []), 'on_conflict': k_conf(self)}, ensure_ascii=False, default=str) + '\n')
             return _Res(self.payload if isinstance(self.payload, list) else [self.payload or {}])
@@ -129,6 +135,22 @@ class Client:
         class R:
             def execute(s): return _Res([])
         return R()
+
+# word_assets content lives in Storage (ADR-083), which is out of reach here. The
+# uploader writes to memory, and each captured row gets its content back inline so
+# that writes.jsonl is complete on its own.
+from services import word_asset_content
+from services.exercise_content.backends import InMemoryBackend
+word_asset_content.set_backend(InMemoryBackend())
+
+def _inline_content(payload):
+    if isinstance(payload, list):
+        return [_inline_content(r) for r in payload]
+    if payload.get('content') is None and payload.get('content_path'):
+        bundle = word_asset_content.read_bundle(payload['content_path'])
+        payload = {k: v for k, v in payload.items() if k != 'content_path'}
+        payload['content'] = bundle[payload['asset_type']]
+    return payload
 
 from services import supabase_factory as sf
 _c = Client()
