@@ -9,6 +9,7 @@ Pipeline:
      (services/vocabulary/zh_segmenter.py), so a test's tone groups match its
      clickable words and jieba's fake guesses (人用, 很强) never appear
   2. pypinyin tone extraction per character
+     then pinyin_reading_rules for characters pypinyin often gets wrong
   3. Deterministic sandhi rules (三声变调, 一, 不)
   4. Polyphone flagging for LLM fallback
 """
@@ -16,6 +17,8 @@ Pipeline:
 import logging
 
 from pypinyin import pinyin, Style
+
+from services.pinyin_reading_rules import reading_for
 
 logger = logging.getLogger(__name__)
 
@@ -50,10 +53,30 @@ POLYPHONE_WATCHLIST = frozenset({
 _YI_KEEPS_TONE_AFTER = frozenset("第统唯初十万之其归划专同单")
 
 
+def tag_words(text: str) -> list[tuple[str, str]]:
+    """(word, tag) pairs of `text` from the checked splitter."""
+    from services.vocabulary import zh_segmenter
+    return [(w, t) for w, t in zh_segmenter.cut_with_tags(text) if w]
+
+
 def segment_words(text: str) -> list[str]:
     """Words of `text` (concatenating to it) from the checked splitter."""
-    from services.vocabulary import zh_segmenter
-    return [w for w, _ in zh_segmenter.cut_with_tags(text) if w]
+    return [w for w, _ in tag_words(text)]
+
+
+def _apply_reading_rules(tokens: list[dict], tagged: list[tuple[str, str]]) -> None:
+    """Replace pypinyin's reading where a rule knows better (before sandhi)."""
+    pos = 0
+    for w, (word, _) in enumerate(tagged):
+        for i in range(len(word)):
+            token = tokens[pos]
+            pos += 1
+            if token["is_punctuation"]:
+                continue
+            reading = reading_for(tagged, w, i)
+            if reading:
+                tone, clean = _parse_tone(reading)
+                token.update(pinyin_text=clean, base_tone=tone, context_tone=tone)
 
 
 def process_passage(text: str) -> list[dict]:
@@ -65,8 +88,10 @@ def process_passage(text: str) -> list[dict]:
     if not text or not text.strip():
         return []
 
-    words = segment_words(text)
+    tagged = tag_words(text)
+    words = [w for w, _ in tagged]
     tokens = _build_tokens(words)
+    _apply_reading_rules(tokens, tagged)
     tokens = _apply_sandhi(tokens)
     _flag_polyphones(tokens, words)
     return tokens
