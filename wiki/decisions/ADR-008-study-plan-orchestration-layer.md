@@ -6,6 +6,8 @@ date: 2026-05-21
 
 # ADR-008: Study Plan as a Cross-Surface Orchestration Layer
 
+> **2026-12-22:** the non-plan daily load (`_compute_daily_load`) and its fallback role are gone; see [[decisions/ADR-086-study-plan-required]].
+
 ## Context
 
 Every practice surface in LinguaLoop schedules itself in isolation. `daily_test_loads` fills 8–12 ELO-matched tests. `get_practice_session` (post-merger; see [[decisions/ADR-007-merge-exercises-vocab-dojo]]) fills Practice items per mode. FSRS reviews surface separately. Language-specific trainers (pinyin, measure-word, pitch-accent) each have their own cadence. There is no concept of a weekly target mix or a daily time budget that spans these surfaces.

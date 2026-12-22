@@ -158,7 +158,6 @@ Read from the environment through `config.py` unless noted. Defaults as in code.
 
 | Setting | Default | Effect |
 |---|---|---|
-| `STUDY_PLAN_ENABLED` | on | Study-plan orchestration, plan progress counters, `POST /api/study-plan/recompute`. |
 | `NEW_WORD_DRILL_ENABLED` | on | New-word drill ([[features/new-word-drill.tech]]). |
 | `ENTITLEMENTS_ENFORCED` | off | Billing gates log `entitlement_shadow_deny` and serve. |
 | `RATELIMIT_ENABLED`, `RATELIMIT_STORAGE_URI`, `RATELIMIT_API_DEFAULT` | on, `memory://`, `300 per minute` | Rate limits ([[features/web-package.tech]]). |

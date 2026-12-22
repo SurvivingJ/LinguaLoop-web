@@ -142,7 +142,7 @@ class TestNewWordStateBundle:
 # ---------------------------------------------------------------------------
 
 class TestDailyLoadMerges:
-    def _svc(self, data, fail_embed=False):
+    def _svc(self, data):
         from services.test_service import TestService
         svc = TestService.__new__(TestService)
         calls = []
@@ -160,19 +160,13 @@ class TestDailyLoadMerges:
 
             def execute(self):
                 calls.append((self.table, self.sel))
-                if fail_embed and 'test_skill_ratings(' in (self.sel or ''):
-                    raise RuntimeError('embed not available')
-                if self.table == 'tests':
-                    embed = 'test_skill_ratings(' in self.sel
-                    return SimpleNamespace(data=[
-                        {**{k: v for k, v in t.items() if k != 'ratings'},
-                         **({'test_skill_ratings': [{'test_type_id': 1, 'elo_rating': e,
-                                                     'dim_test_types': {'type_code': c}}
-                                                    for c, e in t['ratings'].items()]} if embed else {})}
-                        for t in data])
-                return SimpleNamespace(data=[{'test_id': t['id'], 'test_type_id': 1, 'elo_rating': e,
-                                              'dim_test_types': {'type_code': c}}
-                                             for t in data for c, e in t['ratings'].items()])
+                assert self.table == 'tests' and 'test_skill_ratings(' in self.sel
+                return SimpleNamespace(data=[
+                    {**{k: v for k, v in t.items() if k != 'ratings'},
+                     'test_skill_ratings': [{'test_type_id': 1, 'elo_rating': e,
+                                             'dim_test_types': {'type_code': c}}
+                                            for c, e in t['ratings'].items()]}
+                    for t in data])
 
         svc._admin = SimpleNamespace(table=lambda name: Q(name))
         return svc, calls
@@ -184,15 +178,12 @@ class TestDailyLoadMerges:
                         {'test_id': 'b', 'test_type': 'listening', 'slot_type': 'retry'},
                         {'test_id': 'gone', 'test_type': 'reading', 'slot_type': 'new'}]}
 
-    def test_one_query_and_same_result_as_two(self):
-        embedded, calls_e = self._svc(self.DATA)
-        separate, calls_s = self._svc(self.DATA, fail_embed=True)
-        a = embedded._enrich_daily_load(self.ROW)
-        b = separate._enrich_daily_load(self.ROW)
-        assert a == b
-        assert [t['elo_rating'] for t in a['tests']] == [1250, 1400]
-        assert all('test_skill_ratings' not in t for t in a['tests'])
-        assert len(calls_e) == 1 and len(calls_s) == 3   # failed embed + 2 fallback reads
+    def test_tests_and_ratings_come_from_one_query(self):
+        svc, calls = self._svc(self.DATA)
+        load = svc._enrich_daily_load(self.ROW)
+        assert [t['elo_rating'] for t in load['tests']] == [1250, 1400]
+        assert all('test_skill_ratings' not in t for t in load['tests'])
+        assert len(calls) == 1
 
     def test_route_reuses_the_row_the_service_read(self):
         from services.test_service import daily_load_row_key

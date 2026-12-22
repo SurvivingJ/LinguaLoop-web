@@ -122,7 +122,6 @@
   },
   "GET /api/study-plan*": {
     "status": "success",
-    "study_plan_enabled": true,
     "plan": {
       "template_id": 1,
       "daily_minutes": 30,

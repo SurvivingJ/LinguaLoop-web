@@ -277,7 +277,6 @@ def plan_overview(
         'plan': plan,
         'current_week': current_week,
         'weekly_study': weekly_study,
-        'study_plan_enabled': True,
         'available_modules': available,
         'minutes_per_new_word': mpnw,
         'typical_day': typical_day,

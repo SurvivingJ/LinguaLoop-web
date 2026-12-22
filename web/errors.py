@@ -9,6 +9,7 @@ from flask import current_app, g, redirect, render_template, request, url_for
 from werkzeug.exceptions import HTTPException
 from werkzeug.routing import RoutingException
 
+from services.test_service import StudyPlanRequired
 from utils.responses import api_error
 
 # status -> (error_code, message). A message of None uses the exception's own.
@@ -65,6 +66,13 @@ def register_error_handlers(app):
         if exc.code >= 500:
             return _error_page(exc.code)
         return exc
+
+    @app.errorhandler(StudyPlanRequired)
+    def handle_study_plan_required(exc):
+        # Any request for the daily load from a learner with no plan; the
+        # front end sends them to /study-plan to choose one.
+        return api_error('Choose a study plan to start your daily session',
+                         409, 'STUDY_PLAN_REQUIRED')
 
     @app.errorhandler(Exception)
     def handle_unexpected_exception(exc):

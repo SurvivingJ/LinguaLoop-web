@@ -1,12 +1,11 @@
 """Regression tests for TASK-700 — weekly-plan seeding.
 
-Covers the three legs that together ensured a study-plan user actually gets a
-plan-driven daily load instead of silently degrading to the legacy 3-test load:
+Covers the three legs that together ensure a study-plan user actually gets a
+daily load:
 
   Leg 1  services/test_service.py       — on E_NOWEEK, get_or_create_daily_load
                                            lazily computes the week and retries
-                                           build_daily_session before falling
-                                           back to legacy.
+                                           build_daily_session.
   Leg 2  services/study_plan_service.py — the Sunday 23:00 UTC cron seeds the
                                            *upcoming* week, so a fresh Monday
                                            request finds a week row.
@@ -19,8 +18,10 @@ from datetime import date
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 import services.study_plan_service as study_plan_service
-from services.test_service import TestService
+from services.test_service import DailyLoadUnavailable, TestService
 
 
 # ---------------------------------------------------------------------------
@@ -39,6 +40,11 @@ def _chainable_admin(execute_results):
     m.eq.return_value = m
     m.execute.side_effect = list(execute_results)
     return m
+
+
+def _with_plan():
+    """The learner has a study plan, so the daily load is built from it."""
+    return patch('services.test_service.plan_row', return_value={'timezone': 'UTC'})
 
 
 # ---------------------------------------------------------------------------
@@ -62,7 +68,6 @@ class TestLazyComputeOnNoWeek:
         ])
 
         svc = TestService(supabase_admin=admin)
-        svc._user_has_study_plan = MagicMock(return_value=True)
         svc._enrich_daily_load = MagicMock(
             side_effect=lambda row: {'enriched': True, 'row': row}
         )
@@ -74,8 +79,8 @@ class TestLazyComputeOnNoWeek:
         ]
         resolver.compute_weekly_plan.return_value = {'target_counts': {'r': 1}}
 
-        with patch('services.study_plan_service.StudyPlanService',
-                   return_value=resolver):
+        with _with_plan(), patch('services.study_plan_service.StudyPlanService',
+                                 return_value=resolver):
             result = svc.get_or_create_daily_load('u1', 1)
 
         # Lazy compute fired exactly once, keyed to the week the RPC reported.
@@ -84,19 +89,13 @@ class TestLazyComputeOnNoWeek:
         )
         # Resolver was retried after the compute.
         assert resolver.build_daily_session.call_count == 2
-        # Result came from the refetched plan-driven row, not the legacy path.
+        # Result came from the row the resolver saved.
         assert result == {'enriched': True, 'row': refetched_row}
 
-    def test_retry_still_noweek_falls_back_to_legacy(self):
-        """If the retry still declines, we fall through to the legacy load."""
-        admin = _chainable_admin([
-            SimpleNamespace(data=[]),  # existence check → none
-        ])
-
+    def test_retry_still_noweek_is_an_error(self):
+        """If the retry still declines, the failure is raised to the caller."""
+        admin = _chainable_admin([SimpleNamespace(data=[])])  # no existing load
         svc = TestService(supabase_admin=admin)
-        svc._user_has_study_plan = MagicMock(return_value=True)
-        # Legacy path returns no items → early empty-load dict (no insert).
-        svc._compute_daily_load = MagicMock(return_value=[])
 
         resolver = MagicMock()
         resolver.build_daily_session.side_effect = [
@@ -104,15 +103,13 @@ class TestLazyComputeOnNoWeek:
             {'error': 'no_week', 'code': 'E_NOWEEK', 'week_start': '2026-07-20'},
         ]
 
-        with patch('services.study_plan_service.StudyPlanService',
-                   return_value=resolver):
-            result = svc.get_or_create_daily_load('u1', 1)
+        with _with_plan(), patch('services.study_plan_service.StudyPlanService',
+                                 return_value=resolver), \
+                pytest.raises(DailyLoadUnavailable):
+            svc.get_or_create_daily_load('u1', 1)
 
         resolver.compute_weekly_plan.assert_called_once()
         assert resolver.build_daily_session.call_count == 2
-        # Legacy fallback ran.
-        svc._compute_daily_load.assert_called_once_with('u1', 1)
-        assert result['tests'] == []
 
 
 # ---------------------------------------------------------------------------
