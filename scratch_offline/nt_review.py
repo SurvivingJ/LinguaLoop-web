@@ -96,7 +96,6 @@ answer) or that it is not a real word. When you do replace a distractor, the
 issue must say why the NEW word cannot fit the blank. Explanations may be fixed
 freely. Patches that change an option text without such an issue are discarded.
 """
-_OPTION_BLOCKS = ('level_3', 'level_5', 'level_8')
 _FIT_WORDS = re.compile(r'fits? (in )?the blank|also (be |a )?correct|second correct|also fits|also (works|acceptable|'
                         r'natural|grammatical)|not a (real )?word|non-?word|実在しない|正解にな|空欄に入|成り立つ|自然|もう一つの正解',
                         re.I)

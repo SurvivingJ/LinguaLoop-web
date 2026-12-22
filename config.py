@@ -310,7 +310,6 @@ class Config:
     # ==========================================================================
     # EXERCISE SCHEDULING
     # ==========================================================================
-    DEFAULT_EXERCISE_SESSION_SIZE = 20
     MIN_EXERCISE_SESSION_SIZE = 5
     MAX_EXERCISE_SESSION_SIZE = 50
 
@@ -320,9 +319,6 @@ class Config:
     # Phase-13 orchestrator is always attempted; legacy _compute_daily_load
     # remains the fallback when no plan row exists or the resolver declines.
     # New-word drill (ADR-040): four criterion-based intro sessions before ring 2.
-
-    # Default daily-minutes assigned at onboarding / backfill.
-    STUDY_PLAN_DEFAULT_DAILY_MINUTES = 30
 
     # ------------------------------------------------------------------
     # Session budget settings (wiki/features/session-budget-settings.tech.md,
