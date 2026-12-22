@@ -1,25 +1,17 @@
 """Daily-session read merges (ADR-043 option B, TASK-930).
 
-Each merge must give exactly the result of the per-table reads it replaces,
-and fall back to them when its bundle RPC is missing or fails.
+One database call returns several reads; when it fails, only the part that
+needs it is left out.
 """
 
 from __future__ import annotations
 
 from types import SimpleNamespace
 
-import pytest
 from flask import Flask
 
 from services import optional_rpc, prestudy, request_cache
 from tests.test_prestudy_session import T1, T2, _DB
-
-
-@pytest.fixture(autouse=True)
-def _reset_optional_rpc():
-    optional_rpc.reset()
-    yield
-    optional_rpc.reset()
 
 
 class _RpcDB(_DB):
@@ -56,42 +48,24 @@ class TestCallBundle:
     def test_non_dict_is_none(self):
         assert optional_rpc.call_bundle(_RpcDB(rpc_results={'f': True}), 'f', {}) is None
 
-    def test_missing_function_is_remembered(self):
-        db = _RpcDB(rpc_errors={'f': "{'code': 'PGRST202', 'message': 'Could not find the function public.f'}"})
-        assert optional_rpc.call_bundle(db, 'f', {}) is None
-        assert optional_rpc.call_bundle(db, 'f', {}) is None
-        assert len(db.rpcs) == 1          # second call skipped
-
-    def test_other_errors_are_retried(self):
+    def test_an_error_is_none_and_the_next_call_tries_again(self):
         db = _RpcDB(rpc_errors={'f': 'connection reset'})
-        optional_rpc.call_bundle(db, 'f', {})
-        optional_rpc.call_bundle(db, 'f', {})
+        assert optional_rpc.call_bundle(db, 'f', {}) is None
+        assert optional_rpc.call_bundle(db, 'f', {}) is None
         assert len(db.rpcs) == 2
 
 
 # ---------------------------------------------------------------------------
-# prestudy.plan_for_tests: bundle == per-table reads
+# prestudy.plan_for_tests
 # ---------------------------------------------------------------------------
 
-TABLES = {
+BUNDLE = {   # what prestudy_plan_inputs returns
     'tests': [{'id': T1, 'vocab_sense_ids': [1, 2, 3, 4, 5]},
               {'id': T2, 'vocab_sense_ids': [5, 6]}],
-    'user_vocabulary_knowledge': [
-        {'user_id': 'u', 'sense_id': 1, 'p_known': 0.9, 'status': 'known', 'evidence_count': 3},
-        {'user_id': 'u', 'sense_id': 2, 'p_known': 0.1, 'status': 'unknown', 'evidence_count': 3},
-        {'user_id': 'u', 'sense_id': 6, 'p_known': 0.6, 'status': 'learning', 'evidence_count': 1}],
-    'dim_word_senses': [{'id': 3, 'dim_vocabulary': {'frequency_rank': 7.0}},
-                        {'id': 4, 'dim_vocabulary': {'frequency_rank': 2.0}},
-                        {'id': 5, 'dim_vocabulary': None}],
-    'user_calibration_state': [{'ability_zipf': 4.2}],
-    'exercises': [{'word_sense_id': 2, 'is_active': True}, {'word_sense_id': 2, 'is_active': True},
-                  {'word_sense_id': 4, 'is_active': True}, {'word_sense_id': 6, 'is_active': True}],
-}
-
-BUNDLE = {   # what prestudy_plan_inputs returns for TABLES
-    'tests': TABLES['tests'],
-    'knowledge': [{k: r[k] for k in ('sense_id', 'p_known', 'status', 'evidence_count')}
-                  for r in TABLES['user_vocabulary_knowledge']],
+    'knowledge': [
+        {'sense_id': 1, 'p_known': 0.9, 'status': 'known', 'evidence_count': 3},
+        {'sense_id': 2, 'p_known': 0.1, 'status': 'unknown', 'evidence_count': 3},
+        {'sense_id': 6, 'p_known': 0.6, 'status': 'learning', 'evidence_count': 1}],
     'freq': [{'id': 3, 'frequency_rank': 7.0}, {'id': 4, 'frequency_rank': 2.0},
              {'id': 5, 'frequency_rank': None}],
     'ability_zipf': 4.2,
@@ -102,28 +76,30 @@ TESTS = [{'id': T1, 'test_type': 'reading'}, {'id': T2, 'test_type': 'listening'
          {'id': 'x', 'test_type': 'dictation'}]
 
 
+def _plans(bundle):
+    db = _RpcDB({}, rpc_results={'prestudy_plan_inputs': bundle})   # no tables at all
+    return prestudy.plan_for_tests(db, 'u', 3, TESTS), db
+
+
 class TestPrestudyBundle:
-    def test_bundle_gives_the_same_plans_as_the_per_table_reads(self):
-        per_table = prestudy.plan_for_tests(_RpcDB(TABLES), 'u', 3, TESTS)        # rpc -> None
-        db = _RpcDB({}, rpc_results={'prestudy_plan_inputs': BUNDLE})             # no tables at all
-        bundled = prestudy.plan_for_tests(db, 'u', 3, TESTS)
-        assert per_table and bundled == per_table
+    def test_one_call_for_the_reading_and_listening_tests(self):
+        plans, db = _plans(BUNDLE)
+        assert set(plans) == {T1, T2}
         assert [n for n, _ in db.rpcs] == ['prestudy_plan_inputs']
-        assert db.rpcs[0][1]['p_test_ids'] == [T1, T2]     # reading/listening only
+        assert db.rpcs[0][1]['p_test_ids'] == [T1, T2]
 
     def test_missing_ability_uses_the_default(self):
-        b = dict(BUNDLE, ability_zipf=None)
-        t = dict(TABLES, user_calibration_state=[])
-        assert prestudy.plan_for_tests(_RpcDB({}, rpc_results={'prestudy_plan_inputs': b}), 'u', 3, TESTS) \
-            == prestudy.plan_for_tests(_RpcDB(t), 'u', 3, TESTS)
+        missing, _ = _plans(dict(BUNDLE, ability_zipf=None))
+        default, _ = _plans(dict(BUNDLE, ability_zipf=prestudy.DEFAULT_ABILITY_ZIPF))
+        assert missing == default
 
-    def test_falls_back_when_the_bundle_errors(self):
-        db = _RpcDB(TABLES, rpc_errors={'prestudy_plan_inputs': 'boom'})
-        assert prestudy.plan_for_tests(db, 'u', 3, TESTS) == prestudy.plan_for_tests(_RpcDB(TABLES), 'u', 3, TESTS)
+    def test_a_failed_call_gives_no_plans(self):
+        db = _RpcDB({}, rpc_errors={'prestudy_plan_inputs': 'boom'})
+        assert prestudy.plan_for_tests(db, 'u', 3, TESTS) == {}
 
 
 # ---------------------------------------------------------------------------
-# new_word_state: one RPC instead of two
+# new_word_state: governor and ladder count in one call
 # ---------------------------------------------------------------------------
 
 PLAN = {'user_id': 'u', 'language_id': 3, 'timezone': 'UTC', 'new_words_per_day': 10,
@@ -141,19 +117,16 @@ def _service(db):
 
 
 class TestNewWordStateBundle:
-    def test_bundle_matches_the_two_rpcs(self):
-        two = _RpcDB({'user_study_plans': [PLAN]},
-                     rpc_results={'review_governor_state': GOV, 'ladder_new_word_state': LADDER})
-        one = _RpcDB({'user_study_plans': [PLAN]},
-                     rpc_results={'new_word_state_inputs': {'governor': GOV, 'ladder': LADDER}})
-        # make the two-RPC fake look "not deployed" for the bundle
-        two.rpc_errors['new_word_state_inputs'] = 'PGRST202 Could not find the function'
-        a = _service(two)._new_word_state('u', 3)
-        optional_rpc.reset()     # `two` marked the bundle as not deployed
-        b = _service(one)._new_word_state('u', 3)
-        assert a == b and a['level'] == 'reduced' and a['unstarted'] == 3
-        assert [n for n, _ in one.rpcs] == ['new_word_state_inputs']
-        assert [n for n, _ in two.rpcs] == ['new_word_state_inputs', 'review_governor_state', 'ladder_new_word_state']
+    def test_state_comes_from_one_call(self):
+        db = _RpcDB({'user_study_plans': [PLAN]},
+                    rpc_results={'new_word_state_inputs': {'governor': GOV, 'ladder': LADDER}})
+        state = _service(db)._new_word_state('u', 3)
+        assert state['level'] == 'reduced' and state['unstarted'] == 3
+        assert [n for n, _ in db.rpcs] == ['new_word_state_inputs']
+
+    def test_a_failed_call_is_none(self):
+        db = _RpcDB({'user_study_plans': [PLAN]}, rpc_errors={'new_word_state_inputs': 'boom'})
+        assert _service(db)._new_word_state('u', 3) is None
 
     def test_practice_excluded_skips_the_governor(self):
         plan = dict(PLAN, excluded_modules=['practice'])

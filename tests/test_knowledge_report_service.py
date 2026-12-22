@@ -14,7 +14,6 @@ from flask import Flask
 from werkzeug.datastructures import MultiDict
 
 from config import Config
-from services import optional_rpc
 from services.vocabulary import knowledge_estimate as ke
 from services.vocabulary import knowledge_report as kr
 from tests._knowledge_fakes import (
@@ -27,13 +26,11 @@ TODAY = NOW.date()
 
 @pytest.fixture(autouse=True)
 def _clean_state(monkeypatch):
-    optional_rpc.reset()
     kr.reset_frame_cache()
     monkeypatch.setattr(kr, '_stub_warned', False)
     monkeypatch.setattr(Config, 'ENTITLEMENTS_ENFORCED', False)
     monkeypatch.setattr(kr, '_billing_entitlements', lambda: None)
     yield
-    optional_rpc.reset()
     kr.reset_frame_cache()
 
 
