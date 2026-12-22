@@ -41,9 +41,9 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 try:
-    from _common import admin_db, base_parser, bootstrap, paginate
+    from _common import admin_db, base_parser, bootstrap, bulk_update, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, base_parser, bootstrap, paginate
+    from scripts._common import admin_db, base_parser, bootstrap, bulk_update, paginate
 
 bootstrap(log_format='%(message)s')
 
@@ -193,16 +193,13 @@ def apply(db, p: dict) -> str:
         json.dump(backup, fh, ensure_ascii=False)
     log.info('backup written: %s', path)
 
-    for c, ok, by_idx in plans:
-        db.table('tests').update({'vocab_token_map': c['new_map'], 'vocab_sense_ids': c['new_ids']}) \
-            .eq('id', c['test']['id']).execute()
-        for r in ok:
-            sp = by_idx[r['idx']]
-            db.table('test_sentences').update({'token_start': sp.token_start, 'token_end': sp.token_end}) \
-                .eq('id', r['id']).execute()
-    for q in p['questions']:
-        db.table('questions').update({'sense_ids': [s for s in q['sense_ids'] if s not in fake]}) \
-            .eq('id', q['id']).execute()
+    bulk_update(db, 'tests', [{'id': c['test']['id'], 'vocab_token_map': c['new_map'],
+                               'vocab_sense_ids': c['new_ids']} for c, _, _ in plans], 50, strict=True)
+    bulk_update(db, 'test_sentences', [{'id': r['id'], 'token_start': by_idx[r['idx']].token_start,
+                                        'token_end': by_idx[r['idx']].token_end}
+                                       for _, ok, by_idx in plans for r in ok], strict=True)
+    bulk_update(db, 'questions', [{'id': q['id'], 'sense_ids': [s for s in q['sense_ids'] if s not in fake]}
+                                  for q in p['questions']], strict=True)
     ids = p['exercises']
     for i in range(0, len(ids), 100):
         db.table('exercises').update({'is_active': False}).in_('id', ids[i:i + 100]).execute()
@@ -217,14 +214,10 @@ def apply(db, p: dict) -> str:
 def restore(db, path: str) -> None:
     with gzip.open(path, 'rt', encoding='utf-8') as fh:
         b = json.load(fh)
-    for t in b['tests']:
-        db.table('tests').update({'vocab_token_map': t['vocab_token_map'],
-                                  'vocab_sense_ids': t['vocab_sense_ids']}).eq('id', t['id']).execute()
-    for r in b['test_sentences']:
-        db.table('test_sentences').update({'token_start': r['token_start'], 'token_end': r['token_end']}) \
-            .eq('id', r['id']).execute()
-    for q in b['questions']:
-        db.table('questions').update({'sense_ids': q['sense_ids']}).eq('id', q['id']).execute()
+    for table, cols, chunk in (('tests', ('id', 'vocab_token_map', 'vocab_sense_ids'), 50),
+                               ('test_sentences', ('id', 'token_start', 'token_end'), 500),
+                               ('questions', ('id', 'sense_ids'), 500)):
+        bulk_update(db, table, [{k: r[k] for k in cols} for r in b[table]], chunk, strict=True)
     ids = b['exercises_deactivated']
     for i in range(0, len(ids), 100):
         db.table('exercises').update({'is_active': True}).in_('id', ids[i:i + 100]).execute()

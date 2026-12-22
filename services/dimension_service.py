@@ -8,7 +8,7 @@ import logging
 from typing import Optional, Dict, List, Tuple
 
 from config import Config
-from services.supabase_factory import get_supabase
+from services.supabase_factory import get_supabase_admin
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,7 @@ class DimensionService:
     @classmethod
     def initialize(cls, supabase_client=None) -> None:
         """Pre-load dimension tables into cache."""
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return
 
@@ -110,7 +110,7 @@ class DimensionService:
             id_to_code = {v: k for k, v in cls._test_type_cache.items()}
             return cls._test_type_cache.copy(), id_to_code
 
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return []
 
@@ -141,7 +141,7 @@ class DimensionService:
             return cls._language_cache[code]
 
         # Query database if not cached
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return None
 
@@ -183,7 +183,7 @@ class DimensionService:
             return cls._test_type_cache[code]
 
         # Query database if not cached
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return None
 

@@ -1,6 +1,24 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
+Last updated: 2026-12-22 (**FILE-LIST INDEXES REBUILT** — live: database 326 MB of 500. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**BULK UPDATES** — live: maintenance scripts send up to 500 changes per request. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**SLOW QUERIES** — live: stored word frequencies on tests, quicker quiz wrong options. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**`exercises` COMPACTED** — live: database 344 MB of 500; the audit's unused-file count corrected from 12,045 to 656. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**LESS DATA SERVED** — repo, not deployed: start-up dictionary read from committed files, large writes return nothing, profile request returns the id only. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**PUBLIC DATABASE READS CLOSED** — owner approved, applied live: `anon` / `authenticated` hold no privilege on any `public` table or view; undo file kept. See [[decisions/ADR-034-no-client-db-writes]].)
+
+Prior: 2026-12-22 (**DATABASE AUDIT** — read-only: speed, information shared, storage size; 453 of 500 MB used; nothing changed live. See [[evaluations/database-audit-2026-12-22]].)
+
+Prior: 2026-12-22 (**WORD ASSET CONTENT MOVED TO STORAGE** — all 96,930 rows verified; `VACUUM FULL` run, database 374 MB. See [[decisions/ADR-083-word-asset-content-in-storage]].)
+
+Prior: 2026-12-22 (zh/ja ladder levels fixed, data repair not yet applied; offline upload package fixed; see [[log]].)
+
 Prior: 2026-12-22 (old daily load removed; a study plan is now required, [[decisions/ADR-086-study-plan-required]].)
+
 Prior: 2026-12-22 (old fallbacks and unused code deleted, code only; see [[log]].)
 
 Prior: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
@@ -407,7 +425,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-031-dt-taxonomy-v6-merge]] — **PROPOSED 2026-09-27**: merge DT v5 (translation-level types kept) with the jev_grammar taxonomy (finer grammar types, jev question buckets; ladder-only target_* dropped). zh 20 / ja 23 / en 20 types (incl. new `meaning_inversion`, fidelity/critical); new-type dimension/severity reviewed by Opus author/reviewer pairs (4 changes conceded); 8 of 10 split labels relabelled, 2 escalated (的-for-得); en `phrasal_verb` + ja `particle_other` ported to jev (addendum, B1/B9).
 - [[decisions/ADR-032-session-module-exclusion]] — **ACCEPTED 2026-10-12**: module exclusion redistributes time in Tier B (one scale factor over kept scalable modules) and is re-filtered in Tier C as defence in depth; immediate effect via TASK-705 same-day rebuild
 - [[decisions/ADR-033-budget-scope-and-new-word-budget]] — **NEW 2026-10-13, revised (b)**: new words are a learner-set daily quota inside the planner with an optional tail (the first version's extra pool is superseded); review governor; calibration evidence; budget scope controls whether the vocabulary share is inside the daily target
-- [[decisions/ADR-034-no-client-db-writes]] — **NEW 2026-10-14**: browser/user-JWT roles get no direct table writes or privileged function EXECUTE; all writes go through Flask with the service role; RLS on every public table
+- [[decisions/ADR-034-no-client-db-writes]] — **NEW 2026-10-14**: browser/user-JWT roles get no direct table writes or privileged function EXECUTE; all writes go through Flask with the service role; RLS on every public table. Amended 2026-12-22: no direct reads either
 - [[decisions/ADR-035-study-time-ledger]] — **NEW 2026-10-14**: event-row ledger (not per-kind columns on `weekly_plan_states`) for weekly study minutes — proposed
 - [[decisions/ADR-014-batch-service-credential]] — Dedicated batch-service credential, scoped to `jwt_required` only (a second ADR-014 exists; renumbering is TASK-1231)
 - [[decisions/ADR-023-topic-recency-session-exclusion]] — Per-user topic-recency exclusion in `get_recommended_tests`
@@ -435,7 +453,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[decisions/ADR-078-prestudy-self-reported-known-words]] — **ACCEPTED 2026-12-04**: a learner can mark a word known in prestudy (preview popover, prime dock); it is treated as fully known (p_known >= 0.90, own evidence kind, no side effects), and the word's other prestudy evidence is skipped
 - [[decisions/ADR-079-dt-show-answer-lock-in-drill]] — **PROPOSED 2026-12-04**: after Show answer in the DT repair sheet the learner must copy the answer 5 times, fill random gaps (3 rounds), then re-translate in full; no change to scheduling or score; no cap; also fires on a low-graded sentence (penalty 5: one major, or five minors); one additive migration (not written). Spec: [[features/dt-guided-self-repair.tech]] §18
 - [[decisions/ADR-084-csp-enforced-and-access-token-storage]] — **ACCEPTED 2026-12-12**: CSP enforced with a per-request script nonce (import maps), no inline scripts or handlers, `CSP_MODE` switch; access token stays in Web Storage until the httpOnly-cookie session (refresh token already HttpOnly).
-- [[decisions/ADR-083-word-asset-content-in-storage]] — **PROPOSED 2026-12-12**: `word_assets.content` moves to the private Storage bucket `word-asset-content`, one content-addressed JSON file per sense; mode flag off/read/write, dry-run backfill with verify and restore. Not applied.
+- [[decisions/ADR-083-word-asset-content-in-storage]] — **ACCEPTED, live 2026-12-22**: `word_assets.content` is in the private Storage bucket `word-asset-content`, one content-addressed JSON file per sense; dry-run backfill with verify and restore.
 - [[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]] — **PROPOSED 2026-12-18**: shadowing detects the learner's turn on the device by loudness (Silero VAD as the upgrade), plays one Azure clip per sentence (new `test_sentence_audio`, not applied) with the device voice until then, splits long sentences at a comma, keeps no score
 - [[decisions/ADR-081-ink-and-lacquer-redesign]] — **PROPOSED 2026-12-19**: the clickable-prototype redesign (washi and lacquer, vermilion and gold) in six PRs; every theme gets light and dark, colours stay tokens (checked to 4.5:1), new `--card-line` / `--card-shadow` / `--accent-text`, study language on `<html data-study-lang>`
 - [[decisions/ADR-085-dt-wrong-word-split-by-asking]] — **ACCEPTED 2026-12-13**: wrong-word mistakes split into new words and mixed-up words by asking the learner; stored in `explanation_variant` and vocabulary evidence (no new table, no migration, no flashcards)
@@ -512,6 +530,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[lessons/windows-process-and-network-tools]] — netstat / tasklist / taskkill / wmic — find what owns a port, what command launched a PID, and how to kill stale processes
 
 ## Evaluations
+- [[evaluations/database-audit-2026-12-22]] — **NEW 2026-12-22**: read-only database audit: speed, information shared, storage size, with a recommended order
 - [[evaluations/answer-length-distractors-2026-12-13]] — **NEW 2026-12-13**: 695 of 4,075 live questions have a clearly-longest right answer (zh 355, en 127, ja 213); the rewrite script, a 6-question preview and why the judge must run; rewriting waits on the owner
 - [[evaluations/italian-pack-pilot-2026-11-28]] — Italian content pack pilot: 35 agents, what was produced, the profile's exercise-type decisions, reviewer change rates per stage (2% for form tables, 60% for collocations), decisions for the owner
 - [[evaluations/vocab-placement-research-2026-11-18]] — **NEW 2026-11-18**: placement-test research record — literature (67 sources, abstracts only), products, code and data audit, simulation of 9 designs × 8 learner populations, two challenge reviews and how each finding was handled; full reports and simulation scripts archived alongside

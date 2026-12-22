@@ -267,7 +267,7 @@ def run_validation(language_code: str, limit: int = 0, fix: bool = False,
             else:
                 try:
                     db.table('dim_word_senses') \
-                        .update({'definition': new_def}) \
+                        .update({'definition': new_def}, returning='minimal') \
                         .eq('id', sense_id) \
                         .execute()
                     stats['definition_fixed'] += 1
@@ -296,7 +296,7 @@ def run_validation(language_code: str, limit: int = 0, fix: bool = False,
             else:
                 try:
                     db.table('dim_word_senses') \
-                        .update({'example_sentence': new_example}) \
+                        .update({'example_sentence': new_example}, returning='minimal') \
                         .eq('id', sense_id) \
                         .execute()
                     stats['example_fixed'] += 1

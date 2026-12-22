@@ -24,7 +24,7 @@ class _Table:
     def __init__(self, db):
         self.db = db
 
-    def update(self, values):
+    def update(self, values, returning=None):
         return _Call(self.db, 'update', values)
 
 

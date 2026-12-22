@@ -23,9 +23,9 @@ Options:
 import logging
 
 try:
-    from _common import base_parser, bootstrap
+    from _common import base_parser, bootstrap, bulk_update
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import base_parser, bootstrap
+    from scripts._common import base_parser, bootstrap, bulk_update
 
 bootstrap()
 
@@ -130,7 +130,7 @@ def run_backfill(language_code: str, limit: int = 0, force: bool = False,
     tests = (query.execute()).data or []
     logger.info(f"Found {len(tests)} tests with vocab_sense_ids for {language_code}")
 
-    stats = {'tests': 0, 'questions_updated': 0, 'skipped': 0, 'fallback': 0}
+    stats = {'tests': 0, 'questions_updated': 0, 'skipped': 0, 'fallback': 0, 'failed': 0}
 
     for i, test in enumerate(tests):
         test_id = test['id']
@@ -163,7 +163,7 @@ def run_backfill(language_code: str, limit: int = 0, force: bool = False,
             continue
 
         # Match per-question sense_ids
-        updated = 0
+        updates = []
         for q in questions:
             if not force and q.get('sense_ids') and len(q['sense_ids']) > 0:
                 continue
@@ -180,13 +180,12 @@ def run_backfill(language_code: str, limit: int = 0, force: bool = False,
                     f"{len(q_senses)} senses"
                     f"{' (fallback — no direct matches)' if is_fallback else ''}"
                 )
-            else:
-                db.table('questions') \
-                    .update({'sense_ids': q_senses}) \
-                    .eq('id', q['id']) \
-                    .execute()
-            updated += 1
+            updates.append({'id': q['id'], 'sense_ids': q_senses})
 
+        updated = len(updates)
+        if updates and not dry_run:
+            updated, failed = bulk_update(db, 'questions', updates)
+            stats['failed'] += failed
         stats['questions_updated'] += updated
         stats['tests'] += 1
         logger.info(
@@ -201,6 +200,7 @@ def run_backfill(language_code: str, limit: int = 0, force: bool = False,
     logger.info(f"  Tests skipped:      {stats['skipped']}")
     logger.info(f"  Questions updated:  {stats['questions_updated']}")
     logger.info(f"  Fallback (all ids): {stats['fallback']}")
+    logger.info(f"  Write failures:     {stats['failed']}")
     logger.info("=" * 60)
 
     return stats

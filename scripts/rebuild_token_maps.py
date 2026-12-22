@@ -208,7 +208,7 @@ def run(db, tests: list[dict], language_code: str, language_id: int,
         if verdict.startswith('refuse'):
             refused += 1
         elif verdict == 'write' and not dry_run:
-            db.table('tests').update({'vocab_token_map': new_map}) \
+            db.table('tests').update({'vocab_token_map': new_map}, returning='minimal') \
                 .eq('id', test['id']).execute()
 
     logger.info("Summary (%s): %s", 'dry run' if dry_run else 'applied',
