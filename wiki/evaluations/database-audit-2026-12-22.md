@@ -137,7 +137,7 @@ ids and content versions, all 8 indexes valid. **Database now 344 MB of 500.**
 | D1 | `word_assets`: finish the backfill, then `VACUUM FULL` | 97 MB heap holds 29 MB of live data, 15 MB of which is still to move (1,981 of 13,876 senses) | **~84 MB** |
 | D2 | `exercises`: `VACUUM FULL` | 77 MB heap holds 45 MB of live data | **~30 MB** |
 | D3 | `exercises.tags` judge metadata | 11.4 MB on 90,131 rows; `sentence_validity_judge` has 7 distinct values over 52,081 rows | ~11 MB |
-| D4 | Orphaned `exercise-content` files | **Corrected 2026-12-22:** 656 Japanese files (4.7 MB) have no row pointing at them. The first count (12,045 files, 51 MB) wrongly included 11,389 learner explanation files under `explanations/` (in use, 47 MB) | 5 MB of Storage |
+| D4 | Orphaned `exercise-content` files | **Corrected 2026-12-22:** 656 Japanese files (4.7 MB) have no row pointing at them. The first count (12,045 files, 51 MB) wrongly included 11,389 learner explanation files under `explanations/` (in use, 47 MB) | **Done 2026-12-22** by another session: the 656 files are deleted, nothing live is missing |
 | D5 | `storage.objects` indexes | 36.6 MB of indexes for 18 MB of rows; one unique index is 15.6 MB against 4.7 MB for a similar one | ~10–25 MB, untested |
 | D6 | `tests.passage_embedding`, `topics.embedding` as `vector(1536)` | 5.7 + 2.1 MB; used only for duplicate checks when generating | ~6 MB as `halfvec(512)` |
 | D7 | `dim_word_senses` `VACUUM FULL` | 11 % dead space | ~6 MB |
@@ -165,7 +165,7 @@ Notes:
 4. **S2** gloss pools as files (repo, awaiting deploy); find out why the app restarts so often.
 5. **I2** minimal returns (repo, awaiting deploy) and **S6** batched bulk writes.
 6. **S4** index, then **S3** stored frequencies.
-7. **D4** sweep (small), then D5; **D3**, D6, D8–D10.
+7. **D4** (done), then D5; **D3**, D6, D8–D10.
 8. **S5** embedding table; later, one `word_assets` row per sense instead of seven (`exercises.word_asset_id` depends on it).
 
 ## Looked at and not recommended
