@@ -269,3 +269,13 @@ def test_wrong_method_uses_the_error_envelope(client):
 
 def test_test_apps_do_not_start_the_scheduler(app):
     assert not hasattr(app, 'scheduler')
+
+
+def test_cors_wildcard_is_ignored_because_credentials_are_supported(monkeypatch):
+    import app as app_module
+    from config import Config
+
+    monkeypatch.setattr(Config, 'CORS_ORIGINS', ['*', 'https://example.com'])
+    assert app_module._cors_origins() == ['https://example.com']
+    monkeypatch.setattr(Config, 'CORS_ORIGINS', ['http://localhost:5000'])
+    assert app_module._cors_origins() == ['http://localhost:5000']

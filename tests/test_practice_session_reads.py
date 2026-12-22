@@ -36,7 +36,6 @@ def session_svc(monkeypatch):
     # Placeholder definition_match items: no definition language, no localising.
     monkeypatch.setattr('services.vocabulary.gloss_lookup.get_user_definition_language_id',
                         lambda db, user_id: None)
-    monkeypatch.setattr(intro_drill, 'ENABLED', True)
     monkeypatch.setattr(intro_drill, 'block_for_session', lambda *a, **k: None)
     items = seed_content_files([{'exercise_id': f'e{i}', 'sense_id': i, 'mode': 'maintenance',
                                  'exercise_type': 'definition_match'} for i in range(25)], 1)

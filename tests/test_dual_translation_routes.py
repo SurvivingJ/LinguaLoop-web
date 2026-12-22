@@ -139,6 +139,29 @@ class TestResolveL1LanguageId:
         db = _FakeDB({'users': []})
         assert dt_routes._resolve_l1_language_id(db, 'u1') == dt_routes.DEFAULT_L1_LANGUAGE_ID
 
+    def test_database_error_still_propagates(self):
+        """Unlike the gloss callers, DT never silently served English on a
+        failed users read; routing through the cached resolver keeps that."""
+        class _FailingQuery(_FakeQuery):
+            def execute(self):
+                raise RuntimeError('users down')
+
+        class _FailingDB(_FakeDB):
+            def table(self, name):
+                return _FailingQuery([], self.calls, name)
+
+        with pytest.raises(RuntimeError, match='users down'):
+            dt_routes._resolve_l1_language_id(_FailingDB({}), 'u1')
+
+    def test_second_call_is_served_from_the_native_language_cache(self):
+        db = _FakeDB({'users': [{'native_language_id': 3}]})
+        reads = []
+        real_table = db.table
+        db.table = lambda name: reads.append(name) or real_table(name)
+        assert dt_routes._resolve_l1_language_id(db, 'u1') == 3
+        assert dt_routes._resolve_l1_language_id(db, 'u1') == 3
+        assert reads == ['users']   # one users read for both calls
+
 
 # ---------------------------------------------------------------------------
 # GET /next selection: tests/test_dual_translation_next_selection.py (a
@@ -330,35 +353,7 @@ class TestTaxonomyColumns:
         assert 'explanation_variant' in dt_routes._ERROR_INSERT_COLUMNS
         assert 'explanation_parts' not in dt_routes._ERROR_INSERT_COLUMNS
 
-    def test_flag_off_insert_never_names_new_columns(self, monkeypatch):
-        """Before migrations/dt_taxonomy_v6_columns.sql is applied, an insert
-        naming the new columns would be rejected by PostgREST — so with the flag
-        off they are dropped even if an error dict carries them."""
-        monkeypatch.setattr(Config, 'DT_TAXONOMY_COLUMNS', False)
-        db = _FakeDB({})
-
-        dt_routes._persist_grade(db, 5, 'repro', None, self._contract(self._ERROR))
-
-        row = self._error_insert(db)[0]
-        assert 'taxonomy_version' not in row
-        assert 'explanation_variant' not in row
-        assert 'explanation_parts' not in row
-        assert row['submission_id'] == 5
-
-    def test_flag_off_cached_select_is_unchanged(self, monkeypatch):
-        monkeypatch.setattr(Config, 'DT_TAXONOMY_COLUMNS', False)
-        db = _SelectRecordingDB({
-            'dt_grade': [{'scores': {}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
-            'dt_error_instance': [],
-        })
-
-        dt_routes._cached_grade(db, 5)
-
-        selects = [p for n, m, p in db.calls if n == 'dt_error_instance' and m == 'select']
-        assert selects == [_PRE_842_ERROR_SELECT]
-
-    def test_flag_on_insert_carries_version_and_variant(self, monkeypatch):
-        monkeypatch.setattr(Config, 'DT_TAXONOMY_COLUMNS', True)
+    def test_insert_carries_version_and_variant(self):
         db = _FakeDB({})
 
         dt_routes._persist_grade(db, 5, 'repro', None, self._contract(self._ERROR))
@@ -368,10 +363,9 @@ class TestTaxonomyColumns:
         assert row['explanation_variant'] == 'false_synonym'
         assert 'explanation_parts' not in row
 
-    def test_flag_on_variant_nulled_on_non_word_choice(self, monkeypatch):
+    def test_variant_nulled_on_non_word_choice(self):
         """dt_error_instance_explanation_variant_check ties the variant to
         word_choice; a stale variant on a re-typed error must not fail the insert."""
-        monkeypatch.setattr(Config, 'DT_TAXONOMY_COLUMNS', True)
         db = _FakeDB({})
         retyped = {**self._ERROR, 'subtype': 'omission'}
 
@@ -381,8 +375,7 @@ class TestTaxonomyColumns:
         assert row['explanation_variant'] is None
         assert row['taxonomy_version'] == 6
 
-    def test_flag_on_absent_keys_are_not_inserted(self, monkeypatch):
-        monkeypatch.setattr(Config, 'DT_TAXONOMY_COLUMNS', True)
+    def test_absent_keys_are_not_inserted(self):
         db = _FakeDB({})
         legacy = {k: v for k, v in self._ERROR.items()
                   if k not in ('taxonomy_version', 'explanation_variant')}
@@ -393,8 +386,7 @@ class TestTaxonomyColumns:
         assert 'taxonomy_version' not in row
         assert 'explanation_variant' not in row
 
-    def test_flag_on_cached_select_reads_new_columns_back(self, monkeypatch):
-        monkeypatch.setattr(Config, 'DT_TAXONOMY_COLUMNS', True)
+    def test_cached_select_reads_new_columns_back(self):
         db = _SelectRecordingDB({
             'dt_grade': [{'scores': {}, 'overall_band': 3, 'diff': [], 'grader_trace': {}}],
             'dt_error_instance': [{'subtype': 'word_choice', 'taxonomy_version': 6,
@@ -404,7 +396,9 @@ class TestTaxonomyColumns:
         result = dt_routes._cached_grade(db, 5)
 
         selects = [p for n, m, p in db.calls if n == 'dt_error_instance' and m == 'select']
-        assert selects == [_PRE_842_ERROR_SELECT + ', taxonomy_version, explanation_variant']
+        assert selects == [_PRE_842_ERROR_SELECT + ', taxonomy_version, explanation_variant, '
+                           'sentence_index, model_severity, model_note, span_source, '
+                           'correction_source, confidence_label, explanation_source']
         assert result['errors'][0]['explanation_variant'] == 'wrong_word'
 
 

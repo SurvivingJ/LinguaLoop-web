@@ -98,10 +98,6 @@ class TestEligibility:
         e["sentence_index"] = None
         assert planner.plan(SC, [e], model, 4)["reason"] == "sentence_index_missing"
 
-    def test_flag_off(self, model, monkeypatch):
-        monkeypatch.setattr(settings, "DT_GUIDED_REPAIR", False)
-        assert not planner.plan(SC, [], model, 4)["eligible"]
-
 
 FIVE_GOLD = "A b. C d. E f. G h. I j."
 FIVE_REPRO = "A x. C y. E z. G w. I v."
@@ -131,19 +127,10 @@ class TestNoBypassByDefault:
 
     def test_defaults(self):
         assert settings.DT_REPAIR_BYPASS_FLAGGED == 0
-        assert settings.DT_REPAIR_BYPASS_ON_BAND_ONE is False
 
 
 class TestBypass:
-    """The old rules, still available by configuration."""
-
-    def test_band_of_one(self, model, monkeypatch):
-        monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_ON_BAND_ONE", True)
-        grade = {**SC, "scores": {"accuracy": 1, "fidelity": 3}}
-        r = planner.plan(grade, [err(1, 0, "sick")], model, 4)
-        assert r["status"] == "bypassed" and r["steps"] == []
-        assert [d["step_kind"] for d in r["direct_items"]] == ["direct"]
-        assert r["direct_items"][0]["step_order"] is None
+    """Bypass by flagged-sentence count, still available by configuration."""
 
     def test_five_flagged(self, monkeypatch):
         monkeypatch.setattr(settings, "DT_REPAIR_BYPASS_FLAGGED", 5)

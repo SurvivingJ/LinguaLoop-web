@@ -21,30 +21,34 @@ Everything else is done in Python:
     becomes ``span_reference`` / ``corrected_form`` (``correction_source =
     model_quote``); a missing/unlocatable quote falls back to aligning the two
     sentences (``aligned_diff``) and finally to the whole reference sentence;
-  * each error goes through the same ``grader_cascade._decode_error`` validation
-    as the v1/v2 flows, so it comes out in the identical ``dt_error_instance``
-    shape with the template-rendered ``explanation`` (ADR-015);
+  * each error goes through ``grader_cascade._decode_error`` validation, so it
+    comes out in the ``dt_error_instance`` shape with the template-rendered ``explanation`` (ADR-015);
   * accuracy / fidelity / understandability are derived by the unchanged
     ``scoring.compute_dimension_bands``; naturalness / range are the model's
     judgments; ``scoring.compute_overall`` weighs all five.
 
-Dispatch (``grader_cascade._grade_cascade``, after the Tier 0 short-circuit,
-gated by ``Config.DT_SINGLE_CALL_GRADER``, default ON since 2026-11-14):
+Dispatch (``grader_cascade._grade_cascade``, after the Tier 0 short-circuit;
+the only model-call flow since the v1/v2 graders were removed, 2026-12-21):
 
-    primary model  --fails-->  fallback model (once)  --fails-->  configured flow
+    primary model  --fails-->  fallback model (once)  --fails-->  no grade
 
 "Fails" = the call raised, or the response was not a JSON object with an
-``errors`` list. ``grade`` then returns ``(None, failure)`` and the cascade grades
-the submission with the configured v2/v1 flow, stamping why on
-``grader_trace.single_call`` (``mark_fallback``). A single-call failure therefore
-never awards silent full marks. Any unexpected exception in here is treated the
+``errors`` list. ``grade`` then returns ``(None, failure)`` and the cascade
+answers ``no_grade_contract``: no scores, ``overall_band`` None, provisional,
+the reason on ``grader_trace.single_call``. The route persists nothing and the
+learner is asked to try again, so a single-call failure never awards silent
+full marks. Any unexpected exception in here is treated the
 same way - this module must not be able to break grading.
+One exception to the chain: a provider refusal of the primary model that dooms
+the fallback too (revoked key, key limit, no credits with only paid models
+left — ``provider_errors.dooms_chain``) stops it early, with the same no-grade
+outcome.
 
 Naturalness and range - scored, but NOT validated to the same standard
 ----------------------------------------------------------------------
-All five rubric dimensions are scored, as the grading contract expects. The two
-judged dimensions mirror the v2 Verifier: the same rubric band descriptors for
-the passage's age tier go in the prompt, and a judgment counts only when its
+All five rubric dimensions are scored, as the grading contract expects. For the two
+judged dimensions the rubric band descriptors for the passage's age tier go in
+the prompt, and a judgment counts only when its
 band is 1-4 AND its evidence quote is found in the learner text
 (``_decode_judgments``, the equivalent of ``grader_cascade._judgment_band`` /
 ``_has_valid_evidence``). In addition a naturalness band below 4 is discarded
@@ -73,8 +77,7 @@ counted in ``defaulted``.
 An entry the model marks ``low`` ("it could well be acceptable") is WITHHELD: not
 in ``errors``, not scored, counted in ``dropped.low_confidence`` and listed in
 ``withheld_low_confidence``. On the gold set all low-confidence entries were
-false alarms on correct sentences. ``Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE``
-(default off) keeps them, for a UI that has an "unsure" state.
+false alarms on correct sentences, and the UI has no "unsure" state.
 
 Explanations
 ------------
@@ -85,10 +88,8 @@ one paragraph, no score-like digits, mentions the learner or corrected form) plu
 a cheap wrong-language check, is SHOWN to the learner as
 ``explanation_parts.application`` - the field the results UI already renders under
 the Rule text. When a guard rejects it, the template stands alone. Each error
-records which it was in ``explanation_source`` (model | template | explainer) and
+records which it was in ``explanation_source`` (model | template) and
 the accepted text in ``model_note``; the reject reason is in the per-error trace.
-``Config.DT_SINGLE_CALL_EXPLAINER`` (default off) runs the v2 Explainer as a
-second call; its Application layer then takes precedence.
 
 Unknown error types
 -------------------
@@ -99,11 +100,11 @@ dropped and counted (``dropped.unknown_type``) with a warning. Never silent.
 
 Budget gate
 -----------
-The route's daily token budget (TASK-601) degrades the v1/v2 flows by capping
-``max_tier``. The single call is cheaper than a tier-1-only grade, so it runs
-regardless of ``max_tier``; its tokens are still reported in
-``grader_trace.tokens`` (what the budget sums), and a fall-back to the configured
-flow honours ``max_tier`` as before.
+The route's daily token budget (TASK-601) degrades rather than hard-fails:
+at/over budget the cascade passes ``max_tier='tier1'`` and the single call runs
+capped to its primary model (``budget_capped``: no fallback model), so an
+over-budget submit costs at most one call. Its tokens are reported in
+``grader_trace.tokens`` (what the budget sums).
 
 Persistence
 -----------
@@ -111,8 +112,7 @@ Pure with respect to grade persistence, like the rest of the cascade: the
 contract carries a response-only ``grading_assets`` list (one record per model
 attempt) that the route pops, stores in ``dt_grading_call`` and never returns to
 the client. The one side effect is observability: each attempt is logged to
-``llm_calls`` through ``services.llm_service._log_llm_call`` (fail-soft,
-``Config.DT_SINGLE_CALL_LOG_LLM_CALLS``).
+``llm_calls`` through ``services.llm_service._log_llm_call`` (fail-soft).
 
 ``call_structured`` and ``_log_call`` are module-level so tests can monkeypatch
 them as the model / observability boundaries.
@@ -174,8 +174,7 @@ CALL_TIMEOUT_S = 30
 DEFAULT_SOURCE = "intralingual"
 DEFAULT_CONFIDENCE = 0.5
 
-# Entries the model marks with this confidence are withheld from the grade unless
-# Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE is on.
+# Entries the model marks with this confidence are withheld from the grade.
 WITHHELD_CONFIDENCE = "low"
 
 # Below this token-level similarity a learner sentence is treated as a free
@@ -214,7 +213,6 @@ CORRECTION_SOURCES = (CORRECTION_MODEL_QUOTE, CORRECTION_ALIGNED, CORRECTION_SEN
 
 EXPLANATION_FROM_MODEL = "model"
 EXPLANATION_FROM_TEMPLATE = "template"
-EXPLANATION_FROM_EXPLAINER = "explainer"
 
 JUDGMENT_OK = "ok"
 JUDGMENT_MISSING = "missing"
@@ -287,8 +285,6 @@ def call_structured(
 def _log_call(attempt: dict, *, l2_code: str, prompt_hash: bytes, raw_response: Optional[str]) -> None:
     """Record one attempt in ``llm_calls`` via the shared helper (fail-soft there;
     guarded here too so observability can never break grading)."""
-    if not Config.DT_SINGLE_CALL_LOG_LLM_CALLS:
-        return
     try:
         from services import llm_service
 
@@ -345,15 +341,21 @@ def grade(
     l2_language_id: int,
     l1_language_id: Optional[int] = None,
     age_tier: Optional[int] = None,
+    budget_capped: bool = False,
 ) -> tuple[Optional[dict], Optional[dict]]:
     """Grade one Tier-0-unresolved submission with the single-call flow.
 
     ``age_tier`` selects the rubric's naturalness/range band descriptors quoted in
-    the prompt (as the v2 Verifier does); None quotes none.
+    the prompt; None quotes none.
+
+    ``budget_capped``: the user is at/over the daily token budget (TASK-601
+    degrade, never hard-fail). The single call still runs, but as the ONLY
+    model call: no fallback model. On failure there is no grade, as for any
+    other failure.
 
     Returns ``(contract, None)`` on success, or ``(None, failure)`` when the flow
-    could not produce a grade — the caller then runs the configured flow and
-    passes its contract and ``failure`` to ``mark_fallback``. ``failure`` is
+    could not produce a grade — the caller then answers ``no_grade_contract``
+    with that ``failure``, which is
     ``{reason, attempts, assets, tokens}``.
     """
     try:
@@ -361,33 +363,57 @@ def grade(
             db, tier0_result=tier0_result, rubric_cfg=rubric_cfg, taxonomy_cfg=taxonomy_cfg,
             subtypes=subtypes, gold_l2=gold_l2, reproduction=reproduction, l2_code=l2_code,
             l1_code=l1_code, l2_language_id=l2_language_id, l1_language_id=l1_language_id,
-            age_tier=age_tier,
+            age_tier=age_tier, budget_capped=budget_capped,
         )
     except Exception as exc:  # noqa: BLE001 — never let this flow break grading
         logger.warning(
-            "dual_translation.single_call_grader: unexpected failure, using the configured flow: %s",
+            "dual_translation.single_call_grader: unexpected failure, no grade: %s",
             exc, exc_info=True,
         )
         return None, _failure(f"single-call error: {type(exc).__name__}: {str(exc)[:200]}", [], [])
 
 
-def mark_fallback(contract: dict, failure: dict) -> dict:
-    """Stamp a contract produced by the configured (v2/v1) flow with the fact that
-    the single-call flow was tried first and why it did not grade. The failed
-    attempts' tokens are added to ``grader_trace.tokens`` (they were spent, and
-    the daily budget sums that field) and their asset records ride along."""
-    trace = contract.setdefault("grader_trace", {})
-    tokens = trace.setdefault("tokens", {"in": 0, "out": 0})
+def no_grade_contract(db, tier0_result, failure: dict) -> dict:
+    """The contract when neither single-call model produced a grade: no
+    scores, ``overall_band`` None, provisional. Never a silent full-marks
+    default: the route persists nothing (a grade with no evidence would poison
+    the idempotency cache, TASK-633/ADR-019) and the learner is asked to try
+    again. The failed attempts' tokens are reported in ``grader_trace.tokens``
+    (they were spent, and the daily budget sums that field) and their asset
+    records ride along for ``dt_grading_call``."""
+    from services.dual_translation import grader_cascade as gc  # lazy: gc imports this module's caller
+
     spent = failure.get("tokens") or {}
-    tokens["in"] = int(tokens.get("in") or 0) + int(spent.get("in") or 0)
-    tokens["out"] = int(tokens.get("out") or 0) + int(spent.get("out") or 0)
-    fallback_flow = "v2" if trace.get("framework_version") == 2 else "v1"
-    trace["single_call"] = {
-        "used": False,
-        "path": f"fallback_flow:{fallback_flow}",
-        "reason": failure.get("reason"),
-        "prompt_version": sc_prompts.PROMPT_VERSION,
-        "attempts": failure.get("attempts") or [],
+    contract = {
+        "scores": {},
+        "overall_band": None,
+        "diff": tier0_result.diff,
+        "errors": [],
+        "highlights": [],
+        "grader_trace": {
+            "tier": FLOW,
+            "deterministic_prefilter": False,
+            "cache_hit": False,
+            "tokens": {"in": int(spent.get("in") or 0), "out": int(spent.get("out") or 0)},
+            "slugs": [],
+            "framework_version": FLOW,
+            "provisional": True,
+            "rejected_count": 0,
+            "prompt_version": {
+                "rubric": gc.get_active_rubric_version(db),
+                "taxonomy": gc.get_active_taxonomy_version(db),
+            },
+            "fell_open": True,
+            "reason": failure.get("reason"),
+            "single_call": {
+                "used": False,
+                "path": "no_grade",
+                "reason": failure.get("reason"),
+                "prompt_version": sc_prompts.PROMPT_VERSION,
+                "attempts": failure.get("attempts") or [],
+            },
+        },
+        "provisional": True,
     }
     if failure.get("assets"):
         contract["grading_assets"] = failure["assets"]
@@ -400,7 +426,7 @@ def mark_fallback(contract: dict, failure: dict) -> dict:
 
 def _grade(
     db, *, tier0_result, rubric_cfg, taxonomy_cfg, subtypes, gold_l2, reproduction,
-    l2_code, l1_code, l2_language_id, l1_language_id, age_tier,
+    l2_code, l1_code, l2_language_id, l1_language_id, age_tier, budget_capped=False,
 ) -> tuple[Optional[dict], Optional[dict]]:
     from services.dual_translation import grader_cascade as gc  # lazy: gc imports this module's caller
 
@@ -423,10 +449,9 @@ def _grade(
     if not primary:
         return None, _failure("no single-call model configured", [], [])
     slugs = [("primary", primary)]
-    if fallback and fallback != primary:
+    if fallback and fallback != primary and not budget_capped:
         slugs.append(("fallback", fallback))
 
-    free_translation = bool(Config.DT_SINGLE_CALL_FREE_TRANSLATION)
     alignment = build_sentence_pairs(gold_l2, reproduction)
     pairs = alignment.pairs
     descriptors = _band_descriptors(rubric_cfg, age_tier, l2_code)
@@ -444,21 +469,21 @@ def _grade(
     payload: Optional[dict] = None
     used: Optional[dict] = None
     decoded: Optional[tuple] = None
-    variant = sc_prompts.prompt_variant(free_translation)
-    for role, slug in slugs:
+    variant = sc_prompts.prompt_variant()
+    for index, (role, slug) in enumerate(slugs):
         guard = slug not in VALIDATED_MODELS
-        variant = sc_prompts.prompt_variant(free_translation, guard=guard)
+        variant = sc_prompts.prompt_variant(guard=guard)
         system_prompt = sc_prompts.build_system_prompt(
-            l2_code, free_translation=free_translation, band_descriptors=descriptors, guard=guard,
+            l2_code, band_descriptors=descriptors, guard=guard,
         )
         user_prompt = sc_prompts.build_user_prompt(pairs, l1_code, l2_code, guard=guard)
         prompt_hash = hashlib.sha256((system_prompt + "\n\x00\n" + user_prompt).encode("utf-8")).digest()
-        attempt, raw_text, parsed = _attempt(role, slug, system_prompt, user_prompt, schema)
+        attempt, raw_text, parsed, refusal = _attempt(role, slug, system_prompt, user_prompt, schema)
         attempts.append(attempt)
         if attempt["status"] == STATUS_OK:
             # Decode inside the loop: an answer that parses but is mostly not
             # valid entries is malformed, and the next model gets its turn (then
-            # the configured flow) instead of storing a half-valid grade.
+            # no grade) instead of storing a half-valid grade.
             severity_rule = SEVERITY_RULES.get(slug, {}).get(l2_code, DEFAULT_SEVERITY_RULE)
             result = _decode(
                 gc, parsed["errors"], pairs=pairs, type_ids=type_ids, subtypes=subtypes,
@@ -489,6 +514,21 @@ def _grade(
         if attempt["status"] == STATUS_OK:
             payload, used = parsed, attempt
             break
+        # Circuit breaker: a provider refusal that dooms the remaining
+        # model(s) (provider_errors.dooms_chain — e.g. a revoked key, or no
+        # credits with only paid models left) ends this flow here instead
+        # of paying for a fallback call that will be refused the same way.
+        # Only while nothing has answered: a malformed answer is an answer,
+        # and the ordinary fall-through stands.
+        answered = any(a["status"] != STATUS_CALL_FAILED for a in attempts)
+        remaining = [s for _r, s in slugs[index + 1:]]
+        if refusal is not None and not answered and remaining \
+                and provider_errors.dooms_chain(refusal, remaining):
+            logger.warning(
+                "dual_translation.single_call_grader: %s refusal from %r dooms the "
+                "remaining model(s) %r; not calling them", refusal.kind, slug, remaining,
+            )
+            break
 
     if payload is None or decoded is None:
         reason = "; ".join(f"{a['role']} {a['slug']} {a['status']}" for a in attempts)
@@ -509,7 +549,7 @@ def _grade(
     assets[-1]["errors_kept"] = len(errors)
     assets[-1]["dropped"] = dict(dropped)
 
-    # ── word_choice variant (v6), exactly as the v2 flow does it ─────────
+    # ── word_choice variant (v6) ─────────────────────────────────────────
     variant_basis = None
     if prompts.variants_enabled(subtypes):
         variant_basis = word_choice_variant.resolve_variants(
@@ -523,24 +563,13 @@ def _grade(
     # explanation, when it passed the guards in _decode, is what the UI shows as
     # the Application layer; a rejected one leaves the template on its own.
     tokens_in, tokens_out = _sum_tokens(attempts)
-    explainer_trace = None
-    if errors and Config.DT_SINGLE_CALL_EXPLAINER:
-        errors, exp_in, exp_out, exp_reason = explainer.attach_explanations(
-            db, errors=errors, reference=gold_l2, reproduction=reproduction,
-            l1_code=l1_code, l2_language_id=l2_language_id, taxonomy_cfg=taxonomy_cfg,
-        )
-        tokens_in += exp_in
-        tokens_out += exp_out
-        explainer_trace = {"tokens": {"in": exp_in, "out": exp_out}, "reason": exp_reason}
     explanation_sources = {EXPLANATION_FROM_MODEL: 0, EXPLANATION_FROM_TEMPLATE: 0}
     for err, row in zip(errors, per_error):
         parts = err.get("explanation_parts")
         if not isinstance(parts, dict):
             parts = {"rule": err.get("explanation", ""), "application": None}
             err["explanation_parts"] = parts
-        if parts.get("application"):  # the opt-in second Explainer call won
-            err["explanation_source"] = EXPLANATION_FROM_EXPLAINER
-        elif err.get("model_note"):
+        if err.get("model_note"):
             parts["application"] = err["model_note"]
             err["explanation_source"] = EXPLANATION_FROM_MODEL
         else:
@@ -549,9 +578,8 @@ def _grade(
         explanation_sources[err["explanation_source"]] = (
             explanation_sources.get(err["explanation_source"], 0) + 1)
 
-    if Config.DT_TAXONOMY_COLUMNS:
-        for err in errors:
-            err["taxonomy_version"] = taxonomy_version
+    for err in errors:
+        err["taxonomy_version"] = taxonomy_version
 
     # ── Scoring: three derived dimensions + the two judged ones ──────────
     bands = dict(scoring.compute_dimension_bands(errors, subtype_meta, rubric_cfg))
@@ -604,9 +632,6 @@ def _grade(
         "confidence_scale": dict(sc_prompts.CONFIDENCE_VALUES),
         "per_error": per_error,
     }
-    if explainer_trace is not None:
-        single_trace["explainer"] = explainer_trace
-
     grader_trace = {
         "tier": FLOW,
         "deterministic_prefilter": False,
@@ -647,7 +672,7 @@ def _grade(
 
 def _band_descriptors(rubric_cfg: dict, age_tier, l2_code: str) -> str:
     """The active rubric's naturalness/range band descriptors for this age tier
-    (the same text the v2 Verifier quotes), or "" when there are none."""
+    or "" when there are none."""
     if age_tier is None:
         return ""
     try:
@@ -659,7 +684,8 @@ def _band_descriptors(rubric_cfg: dict, age_tier, l2_code: str) -> str:
 
 
 def _attempt(role: str, slug: str, system_prompt: str, user_prompt: str, schema: dict):
-    """Run one model attempt -> (attempt_record, raw_text, parsed_payload_or_None)."""
+    """Run one model attempt -> (attempt_record, raw_text, parsed_payload_or_None,
+    provider_refusal_or_None). The refusal is the circuit breaker's input."""
     attempt = {
         "role": role, "slug": slug, "status": STATUS_CALL_FAILED, "provider": None,
         "tokens": {"in": 0, "out": 0, "cached": None, "reasoning": None},
@@ -673,8 +699,8 @@ def _attempt(role: str, slug: str, system_prompt: str, user_prompt: str, schema:
     except Exception as exc:  # noqa: BLE001 — network/API errors fail this attempt
         logger.warning("dual_translation.single_call_grader: call to %r failed: %s", slug, exc)
         attempt["error"] = provider_errors.failure_text(exc)[:ERROR_TEXT_CAP]
-        provider_errors.note_failure(exc, slug=slug, role=role)
-        return attempt, None, None
+        refusal = provider_errors.note_failure(exc, slug=slug, role=role)
+        return attempt, None, None, refusal
     provider_errors.note_answer(slug=slug, role=role)
 
     latency = result.get("latency_s")
@@ -700,16 +726,16 @@ def _attempt(role: str, slug: str, system_prompt: str, user_prompt: str, schema:
         )
         attempt["status"] = STATUS_MALFORMED_JSON
         attempt["error"] = f"{type(exc).__name__}: {exc}"[:ERROR_TEXT_CAP]
-        return attempt, raw_text, None
+        return attempt, raw_text, None, None
     if not isinstance(payload, dict) or not isinstance(payload.get("errors"), list):
         logger.warning(
             "dual_translation.single_call_grader: response from %r failed shape validation: %.200r",
             slug, payload,
         )
         attempt["status"] = STATUS_MALFORMED_SHAPE
-        return attempt, raw_text, None
+        return attempt, raw_text, None, None
     attempt["status"] = STATUS_OK
-    return attempt, raw_text, payload
+    return attempt, raw_text, payload, None
 
 
 def _asset_record(
@@ -807,8 +833,7 @@ def _decode(
     nor a legacy alias of one (``unknown_type``), when its learner quote cannot be
     located AND it names no usable sentence (``span_unlocatable``), or when the
     shared ``_decode_error`` validation rejects it (``decode_rejected``). An entry
-    the model itself marked confidence = low is withheld (``low_confidence``;
-    ``Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE`` keeps it)."""
+    the model itself marked confidence = low is withheld (``low_confidence``)."""
     errors: list[dict] = []
     per_error: list[dict] = []
     counts = {
@@ -853,7 +878,7 @@ def _decode(
         if confidence is None:
             confidence, confidence_label = DEFAULT_CONFIDENCE, None
             counts["defaulted"]["confidence"] += 1
-        if confidence_label == WITHHELD_CONFIDENCE and not Config.DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE:
+        if confidence_label == WITHHELD_CONFIDENCE:
             # The model's own "this could well be acceptable". On gold every such
             # entry was a false alarm on a correct sentence, so it is neither shown
             # nor scored - but it is counted and kept in the trace for review.
@@ -1067,7 +1092,7 @@ def _decode_judgments(
 ) -> tuple[dict, dict]:
     """The model's naturalness / range judgments -> ({dim: band}, trace).
 
-    Mirrors the v2 Verifier's gate (``grader_cascade._judgment_band``): a judgment
+    Uses ``grader_cascade._judgment_band``'s gate: a judgment
     counts only with a band in 1..4 AND evidence that is really in the learner
     text. Here the evidence is a quote, so "valid" means it is found in the
     reproduction verbatim or after normalisation.

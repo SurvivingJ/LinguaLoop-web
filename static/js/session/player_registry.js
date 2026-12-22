@@ -4,6 +4,7 @@
 // the user finishes, or ctx.onSkip() to advance without marking complete.
 
 import { escapeHtml, applyI18n } from './dom.js';
+import { ensureClassicAsset } from './classic_assets.js';
 
 // Players are loaded on demand (dynamic import), not all up front: the page
 // used to fetch every player (~256 KB over a 4-level import chain) before it
@@ -21,6 +22,18 @@ const LOADERS = {
   speed_round: () => import('./players/speed_round.js'),
   prestudy: () => import('./players/prestudy.js'),
   dt_repair: () => import('./players/dt_repair.js'),
+};
+
+// Classic scripts a player reads from a window global at mount time
+// (classic_assets.js loads them on demand instead of study_session.html
+// loading all three on every visit). Dual translation is deliberately not
+// here: it only needs the repair sheet after a graded submit, so its player
+// loads it then. Practice's prestudy graders likewise load only when the
+// round actually carries new words (players/practice.js).
+const PLAYER_CLASSICS = {
+  practice: ['exerciseRenderers'],
+  speed_round: ['exerciseRenderers'],
+  dt_repair: ['dtRepair'],
 };
 
 const _modules = {}; // name -> Promise<module>
@@ -43,8 +56,11 @@ function lazyPlayer(name) {
     container.innerHTML =
       '<div class="session-player-loading" data-player-loading>' +
       '<div class="spinner-border text-primary" role="status"></div></div>';
-    loadModule(name)
-      .then((mod) => {
+    Promise.all([
+      loadModule(name),
+      ...(PLAYER_CLASSICS[name] || []).map((asset) => ensureClassicAsset(asset)),
+    ])
+      .then(([mod]) => {
         if (destroyed) return;
         container.innerHTML = '';
         handle = mod.mount(container, ctx);
@@ -142,13 +158,17 @@ const moduleNameFor = (item) =>
   (item && (KIND_MODULES[item.kind] || TEST_MODULES[item.test_type])) || null;
 
 // Start importing the players a queue will need, without blocking anything.
+// Their classic scripts (above) warm up at the same time.
 export function preloadPlayers(items) {
   const names = new Set();
   (items || []).forEach((item) => {
     const name = moduleNameFor(item);
     if (name) names.add(name);
   });
-  names.forEach((name) => loadModule(name).catch(() => {}));
+  names.forEach((name) => {
+    loadModule(name).catch(() => {});
+    (PLAYER_CLASSICS[name] || []).forEach((asset) => ensureClassicAsset(asset));
+  });
 }
 
 // Ask an upcoming item's player to start loading its data. A player opts in by

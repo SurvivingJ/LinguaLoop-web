@@ -194,6 +194,26 @@ def build_surface_items(
     return items
 
 
+def size_flashcard_blocks(
+    queue: List[Dict[str, Any]], due_cards: int
+) -> List[Dict[str, Any]]:
+    """Size the incomplete flashcards blocks to the cards due right now.
+
+    The plan fixes the number of blocks when the day is solved, but cards can be
+    reviewed outside them (the /flashcards page). Blocks take the due cards in
+    queue order; a block left with none is marked completed.
+    """
+    remaining = max(0, int(due_cards))
+    sized: List[Dict[str, Any]] = []
+    for item in queue:
+        if item['kind'] == 'flashcards' and not item['is_completed']:
+            cards = min(item['cards'], remaining)
+            remaining -= cards
+            item = {**item, 'cards': cards, 'is_completed': cards == 0}
+        sized.append(item)
+    return sized
+
+
 def valid_block_ids(targets: Dict[str, Any], extra_ids: Optional[set] = None) -> set:
     """Non-test block ids that are legitimately part of today's session.
 
@@ -630,16 +650,16 @@ INTRO_REVIEWS_BLOCK_ID = 'intro_reviews'
 
 def intro_reviews_status(
     queue: List[Dict[str, Any]], targets: Dict[str, Any],
-    completed_blocks: List[str], enabled: bool = True,
+    completed_blocks: List[str],
 ) -> str:
     """Whether the queue needs the intro-review chunk.
 
-    ``off``: the drill is disabled or Vocabulary review is excluded.
+    ``off``: Vocabulary review is excluded.
     ``done``: the chunk was completed today (it stays in the queue as done).
     ``covered``: an open maintenance chunk already serves the reviews.
     ``check``: add the chunk if any review is due (the caller counts them).
     """
-    if not enabled or 'practice' in (targets.get('excluded_modules') or []):
+    if 'practice' in (targets.get('excluded_modules') or []):
         return 'off'
     if INTRO_REVIEWS_BLOCK_ID in (completed_blocks or []):
         return 'done'
@@ -672,12 +692,12 @@ DT_REPAIR_KIND = 'dt_repair'
 
 
 def dt_repair_status(
-    targets: Dict[str, Any], completed_blocks: List[str], enabled: bool = True,
+    targets: Dict[str, Any], completed_blocks: List[str],
 ) -> str:
-    """``off``: guided repair disabled or Dual Translation excluded.
+    """``off``: Dual Translation excluded.
     ``done``: the block was completed today (stays in the queue as done).
     ``check``: add the block if any item is due (the caller counts them)."""
-    if not enabled or 'dual_translation' in (targets.get('excluded_modules') or []):
+    if 'dual_translation' in (targets.get('excluded_modules') or []):
         return 'off'
     if DT_REPAIR_BLOCK_ID in (completed_blocks or []):
         return 'done'

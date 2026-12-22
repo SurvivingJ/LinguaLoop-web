@@ -14,7 +14,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from config import Config
 from services.practice_session_service import PracticeSessionService
 
 SQL = re.sub(r'\s+', ' ', (Path(__file__).resolve().parent.parent / 'migrations'
@@ -39,8 +38,6 @@ class _DB:
 
 @pytest.fixture
 def make_svc(monkeypatch):
-    monkeypatch.setattr(Config, 'STUDY_PLAN_ENABLED', True)
-
     def _make(**kw):
         s = PracticeSessionService.__new__(PracticeSessionService)
         s.db = _DB(**kw)
@@ -67,13 +64,12 @@ def test_attempt_with_session_credits_both_and_progress_unchanged(make_svc):
     assert 'p_delta_seconds => v_secs' in SQL and 'p_delta_count => 0' in SQL
 
 
-def test_credits_even_when_study_plan_disabled(make_svc, monkeypatch):
-    monkeypatch.setattr(Config, 'STUDY_PLAN_ENABLED', False)
+def test_credit_is_not_gated_on_the_plan_kind(make_svc):
+    # No session_mode: no plan kind, but the ledger credit still lands.
     svc = make_svc()
-    svc.record_attempt_with_updates('u', 'ex-1', True, time_taken_ms=8_000, session_mode='acquisition')
+    svc.record_attempt_with_updates('u', 'ex-1', True, time_taken_ms=8_000)
     a = svc.db.args()
     assert a['p_credit_seconds'] == 8 and a['p_plan_kind'] is None
-    # The credit is not gated on the plan kind.
     assert SQL.index('IF v_lang IS NOT NULL AND v_secs > 0 THEN') < SQL.index('credit_study_time(')
 
 

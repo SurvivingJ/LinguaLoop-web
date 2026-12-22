@@ -126,8 +126,7 @@ class SessionAssemblyMixin:
             # the definition_match options (definition_serving) both need it.
             'nl': lambda: get_user_definition_language_id(db, user_id),
         }
-        if intro_drill.ENABLED:
-            reads['intro_ids'] = lambda: intro_drill.intro_sense_ids(db, user_id)
+        reads['intro_ids'] = lambda: intro_drill.intro_sense_ids(db, user_id)
         if language_id in script_serving.SCRIPT_VARIANT_LANGUAGES:
             reads['preferences'] = lambda: self._exercise_preferences(user_id)
         fetched = dict(zip(reads, run_parallel(*[_settled(r) for r in reads.values()])))
@@ -204,30 +203,28 @@ class SessionAssemblyMixin:
         # A word the engine picked that the learner was never taught (met once
         # in a test, never drilled) starts the drill at session 1 instead of
         # being served as an ordinary exercise (ADR-046).
-        if intro_drill.ENABLED:
-            try:
-                routed = intro_drill.route_untaught(self.db, user_id, language_id, payload)
-                if routed['admitted'] or routed['deferred']:
-                    payload['untaught_routed'] = routed
-            except Exception as e:
-                logger.warning(
-                    'untaught-word routing failed (non-fatal) for user=%s lang=%s: %s',
-                    user_id, language_id, e,
-                )
         try:
-            if intro_drill.ENABLED:
-                # Intro words are drilled only by the drill: drop them from
-                # the regular items (BKT/FSRS reviews can still pick them).
-                intro_ids = _unwrap(fetched['intro_ids'])
-                if intro_ids and payload.get('items'):
-                    payload['items'] = [i for i in payload['items']
-                                        if i.get('sense_id') not in intro_ids]
-                block = intro_drill.block_for_session(self, user_id, language_id, mode,
-                                                      gloss_lang=nl_language_id)
-                if block:
-                    payload['intro_drill'] = block
-                    if payload.get('no_content_reason'):
-                        payload['no_content_reason'] = None
+            routed = intro_drill.route_untaught(self.db, user_id, language_id, payload)
+            if routed['admitted'] or routed['deferred']:
+                payload['untaught_routed'] = routed
+        except Exception as e:
+            logger.warning(
+                'untaught-word routing failed (non-fatal) for user=%s lang=%s: %s',
+                user_id, language_id, e,
+            )
+        try:
+            # Intro words are drilled only by the drill: drop them from
+            # the regular items (BKT/FSRS reviews can still pick them).
+            intro_ids = _unwrap(fetched['intro_ids'])
+            if intro_ids and payload.get('items'):
+                payload['items'] = [i for i in payload['items']
+                                    if i.get('sense_id') not in intro_ids]
+            block = intro_drill.block_for_session(self, user_id, language_id, mode,
+                                                  gloss_lang=nl_language_id)
+            if block:
+                payload['intro_drill'] = block
+                if payload.get('no_content_reason'):
+                    payload['no_content_reason'] = None
         except Exception as e:
             logger.warning(
                 'intro drill block failed (non-fatal) for user=%s lang=%s: %s',
@@ -446,44 +443,42 @@ class SessionAssemblyMixin:
         if reviews:
             try:
                 from services import intro_drill
-                if intro_drill.ENABLED:
-                    before = len(payload['items'])
-                    intro_drill.route_untaught(self.db, user_id, language_id, payload)
-                    # routed words are counted below as drill words instead
-                    payload['extra']['reviews_served'] -= before - len(payload['items'])
+                before = len(payload['items'])
+                intro_drill.route_untaught(self.db, user_id, language_id, payload)
+                # routed words are counted below as drill words instead
+                payload['extra']['reviews_served'] -= before - len(payload['items'])
             except Exception as e:
                 logger.warning('extra round: untaught routing failed (non-fatal): %s', e)
         if reviews or (new_words and targets):
             try:
                 from services import intro_drill
-                if intro_drill.ENABLED:
-                    rows: List[Dict[str, Any]] = []
-                    if reviews:
-                        today = intro_drill._today(self.db, user_id, language_id)
-                        rows = intro_drill.select_block_rows(
-                            intro_drill.due_rows(self.db, user_id, language_id, today),
-                            'maintenance', 0)
-                    if new_words and targets:
-                        have = {int(r['sense_id']) for r in rows}
-                        rows += [r for r in (self.db.table('user_word_ladder').select(
-                            'sense_id, intro_stage, intro_due_date, intro_history, created_at'
-                        ).eq('user_id', user_id).eq('word_state', 'intro').in_(
-                            'sense_id', list(targets)).execute().data or [])
-                            if int(r['sense_id']) not in have]
-                    block = intro_drill.build_block(
-                        self.db, user_id, language_id, rows[:intro_drill.INTRO_BLOCK_MAX_WORDS])
-                    if block:
-                        target_set = {int(t) for t in targets}
-                        drilled = {w['sense_id'] for w in block['words']}
-                        # a drill word is drilled by the drill only
-                        payload['items'] = [i for i in payload['items']
-                                            if i.get('sense_id') not in drilled]
-                        payload['intro_drill'] = block
-                        payload['extra']['new_words_served'] = sum(
-                            1 for w in block['words'] if w['sense_id'] in target_set)
-                        payload['extra']['reviews_served'] += sum(
-                            1 for w in block['words'] if w['sense_id'] not in target_set)
-                        payload['no_content_reason'] = None
+                rows: List[Dict[str, Any]] = []
+                if reviews:
+                    today = intro_drill._today(self.db, user_id, language_id)
+                    rows = intro_drill.select_block_rows(
+                        intro_drill.due_rows(self.db, user_id, language_id, today),
+                        'maintenance', 0)
+                if new_words and targets:
+                    have = {int(r['sense_id']) for r in rows}
+                    rows += [r for r in (self.db.table('user_word_ladder').select(
+                        'sense_id, intro_stage, intro_due_date, intro_history, created_at'
+                    ).eq('user_id', user_id).eq('word_state', 'intro').in_(
+                        'sense_id', list(targets)).execute().data or [])
+                        if int(r['sense_id']) not in have]
+                block = intro_drill.build_block(
+                    self.db, user_id, language_id, rows[:intro_drill.INTRO_BLOCK_MAX_WORDS])
+                if block:
+                    target_set = {int(t) for t in targets}
+                    drilled = {w['sense_id'] for w in block['words']}
+                    # a drill word is drilled by the drill only
+                    payload['items'] = [i for i in payload['items']
+                                        if i.get('sense_id') not in drilled]
+                    payload['intro_drill'] = block
+                    payload['extra']['new_words_served'] = sum(
+                        1 for w in block['words'] if w['sense_id'] in target_set)
+                    payload['extra']['reviews_served'] += sum(
+                        1 for w in block['words'] if w['sense_id'] not in target_set)
+                    payload['no_content_reason'] = None
             except Exception as e:
                 logger.warning('extra round: intro block failed (non-fatal): %s', e)
         # ADR-049: fill item content (see get_session), before the steps that

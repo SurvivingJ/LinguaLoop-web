@@ -215,7 +215,6 @@ class TestNewWordStateMemo:
 
     def test_a_ladder_insert_forces_a_recount(self, flask_app, monkeypatch):
         svc, calls = self._service(monkeypatch)
-        monkeypatch.setattr('services.intro_drill.ENABLED', False)
         with flask_app.test_request_context('/', method='GET'):
             assert svc.new_word_state('u1', 3)['unstarted'] == 1
             svc._insert_ladder_rows('u1', [101], 3)

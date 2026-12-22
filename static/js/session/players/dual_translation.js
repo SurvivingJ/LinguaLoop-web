@@ -14,6 +14,7 @@
 // repair sheet below.)
 
 import { T, escapeHtml as esc } from '../dom.js';
+import { ensureClassicAsset } from '../classic_assets.js';
 
 // GET /next for the session's study language (the server falls back to the
 // language of the learner's latest test when none is given).
@@ -375,7 +376,10 @@ export function mount(container, ctx) {
     return grade.redacted ? showServerResult(repair) : renderResult(grade);
   }
 
-  function openRepair(repair, after) {
+  async function openRepair(repair, after) {
+    // The repair sheet script + CSS load on first use, not with the session.
+    await ensureClassicAsset('dtRepair');
+    if (state.destroyed) return undefined;
     if (!window.DTRepairSheet) {
       console.error('dual_translation: DTRepairSheet global not loaded');
       return after();

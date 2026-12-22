@@ -392,7 +392,7 @@ class TestOnDemandEndpoint:
     def _wire(self, monkeypatch, db=None, test=TEST_ROW):
         db = db or FakeDB(_tables())
         monkeypatch.setattr(test_routes, 'get_db', lambda: db)
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda _db, ident: test)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda _db, ident, **_kw: test)
         return db
 
     def test_requires_auth(self, client):
@@ -481,7 +481,7 @@ class TestGenerationUsesRowIds:
 
     def _post(self, client, auth_headers, monkeypatch, db, quizzed):
         monkeypatch.setattr(test_routes, 'get_db', lambda: db)
-        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda _db, ident: TEST_ROW)
+        monkeypatch.setattr(test_routes, '_find_test_for_prestudy', lambda _db, ident, **_kw: TEST_ROW)
         monkeypatch.setattr(prestudy, 'test_sense_ids', lambda _db, t: {11, 12, 13, 14, 15, 16})
         monkeypatch.setattr(prestudy, 'get_session', lambda _db, u, sid: {
             'id': sid, 'test_id': 't1', 'status': 'open', 'mode': 'prime', 'language_id': LANG})

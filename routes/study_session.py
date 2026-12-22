@@ -12,8 +12,8 @@ Endpoints (all require auth):
            queue: [ {kind:'test', ...} | {kind:'practice', ...}
                   | {kind:'flashcards', ...} | {kind:'dual_translation', ...} ] }
        Tests come from test_service.get_or_create_daily_load (which already
-       routes through build_daily_session when STUDY_PLAN_ENABLED + a plan
-       exists, else legacy). Practice blocks and the TASK-714 surface blocks
+       routes through build_daily_session when a plan exists,
+       else legacy). Practice blocks and the TASK-714 surface blocks
        come from daily_test_loads.daily_session_targets; per-block completion
        from daily_test_loads.completed_blocks.
 

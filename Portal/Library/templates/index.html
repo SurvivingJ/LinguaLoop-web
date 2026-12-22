@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Library</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/library.css') }}">
@@ -13,12 +13,49 @@
     <header class="app-header">
         <h1>Library</h1>
         <span id="item-count" class="item-count"></span>
+        <div class="header-actions">
+            <a class="header-action" href="/export/library.html"
+               title="Download standalone library.html for your phone">
+                <i class="fas fa-download"></i> Phone file
+            </a>
+            <a class="header-action" href="/api/backup"
+               title="Download a full JSON backup">
+                <i class="fas fa-database"></i> Backup
+            </a>
+            {% if auth_enabled %}
+            <form method="post" action="/logout" class="logout-form">
+                <button class="header-action" type="submit" title="Sign out">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </form>
+            {% endif %}
+        </div>
     </header>
 
     <!-- Search bar (sticky) -->
-    <div class="search-bar">
+    <div class="search-bar" id="search-bar">
         <i class="fas fa-search search-icon"></i>
         <input type="text" id="search-input" placeholder="Search your library..." autocomplete="off">
+        <select id="sort-select" class="sort-select" title="Sort">
+            <option value="title">Title</option>
+            <option value="creator">Creator</option>
+            <option value="year">Year</option>
+            <option value="rating">Rating</option>
+            <option value="added">Recently added</option>
+        </select>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar" id="filter-bar">
+        <select id="status-filter" class="filter-select" title="Status">
+            <option value="">Any status</option>
+            <option value="owned">Owned</option>
+            <option value="wishlist">Wishlist</option>
+            <option value="loaned">Loaned out</option>
+        </select>
+        <select id="format-filter" class="filter-select" title="Format">
+            <option value="">Any format</option>
+        </select>
     </div>
 
     <!-- Tab bar -->
@@ -29,8 +66,14 @@
         <button class="tab" data-tab="videos">
             <i class="fas fa-film"></i> Videos <span id="videos-count" class="tab-count"></span>
         </button>
+        <button class="tab" data-tab="music">
+            <i class="fas fa-compact-disc"></i> Music <span id="music-count" class="tab-count"></span>
+        </button>
         <button class="tab" data-tab="watched">
             <i class="fas fa-eye"></i> Watched <span id="watched-count" class="tab-count"></span>
+        </button>
+        <button class="tab" data-tab="intake">
+            <i class="fas fa-camera"></i> Intake <span id="intake-count" class="tab-count"></span>
         </button>
     </nav>
 
@@ -43,31 +86,67 @@
         </div>
         <div id="empty-state" class="empty-state" style="display:none;">
             <i class="fas fa-book-open"></i>
-            <p>No items yet. Scan a barcode to add your first book!</p>
+            <p id="empty-state-text">No items yet.</p>
         </div>
+
+        <!-- Photo intake: photograph shelves, agent proposes, you approve -->
+        <section id="intake-section" style="display:none;">
+            <div class="intake-panel">
+                <p class="intake-intro">Photograph a shelf or rack, upload it here,
+                   then run an agent over the queue — it proposes entries and
+                   nothing enters your library until you approve it.</p>
+                <input type="text" id="intake-hint" class="intake-input"
+                       placeholder="Hint for the agent (e.g. CD rack, top shelf)"
+                       autocomplete="off">
+                <div class="intake-row">
+                    <select id="intake-kind" class="form-select">
+                        <option value="">Any kind</option>
+                        <option value="book">Books</option>
+                        <option value="movie">Movies</option>
+                        <option value="tv">TV</option>
+                        <option value="music">Music</option>
+                    </select>
+                    <input type="text" id="intake-location" class="intake-input"
+                           placeholder="Location (optional)" autocomplete="off">
+                </div>
+                <label class="btn btn-primary intake-upload-btn" id="intake-upload-label">
+                    <i class="fas fa-camera"></i> Take / choose photos
+                    <input type="file" id="intake-file-input" accept="image/*"
+                           capture="environment" multiple hidden>
+                </label>
+                <div id="intake-progress" class="intake-progress" style="display:none;">
+                    <div id="intake-progress-bar" class="intake-progress-bar"></div>
+                </div>
+            </div>
+            <div id="intake-grid" class="intake-grid"></div>
+            <div id="intake-empty" class="empty-state" style="display:none;">
+                <i class="fas fa-camera"></i>
+                <p>No intake photos yet. Photograph a shelf to start.</p>
+            </div>
+        </section>
     </main>
 
-    <!-- View toggle FAB -->
+    <!-- View toggle FAB (books) -->
     <button id="view-toggle" class="view-toggle-fab" title="Switch view">
         <i id="view-toggle-icon" class="fas fa-layer-group"></i>
     </button>
 
-    <!-- Scan FAB -->
+    <!-- Scan FAB (books + music) -->
     <button id="scan-fab" class="scan-fab" title="Scan barcode">
         <i class="fas fa-barcode"></i>
     </button>
 
-    <!-- Add Watched FAB -->
-    <button id="add-watched-fab" class="add-watched-fab" title="Add watched title" style="display:none;">
+    <!-- Manual add FAB (every tab) -->
+    <button id="add-fab" class="add-fab" title="Add manually">
         <i class="fas fa-plus"></i>
     </button>
 
-    <!-- Select-mode FAB (books tab only) -->
+    <!-- Select-mode FAB (books grid only) -->
     <button id="select-fab" class="select-fab" title="Select books" style="display:none;">
         <i class="fas fa-check-square"></i>
     </button>
 
-    <!-- Selection action bar (shown when select mode is active) -->
+    <!-- Selection action bar -->
     <div id="select-bar" class="select-bar" style="display:none;">
         <span id="select-count" class="select-count">0 selected</span>
         <div class="select-bar-actions">
@@ -81,7 +160,7 @@
     <!-- Scanner overlay -->
     <div id="scanner-overlay" class="overlay" style="display:none;">
         <div class="overlay-header">
-            <h2>Scan Barcode</h2>
+            <h2 id="scanner-title">Scan Barcode</h2>
             <button class="close-btn" data-close="scanner-overlay">&times;</button>
         </div>
         <div id="scanner-region" class="scanner-region"></div>
@@ -89,42 +168,86 @@
             <i class="fas fa-camera"></i> Scan from photo
             <input type="file" id="scan-file-input" accept="image/*" capture="environment" hidden>
         </label>
-        <button id="manual-entry-link" class="link-btn">Enter ISBN manually</button>
+        <button id="manual-entry-link" class="link-btn">Enter manually</button>
         <button id="bulk-entry-link" class="link-btn">Bulk add many ISBNs</button>
         <button id="bulk-covers-link" class="link-btn">Bulk add missing covers</button>
     </div>
 
-    <!-- Selection modal -->
+    <!-- Selection modal (edition / release picker) -->
     <div id="selection-modal" class="modal-overlay" style="display:none;">
         <div class="modal">
             <div class="modal-header">
-                <h2>Select the correct edition</h2>
+                <h2 id="selection-title">Select the correct edition</h2>
                 <button class="close-btn" data-close="selection-modal">&times;</button>
             </div>
             <div id="selection-options" class="selection-options"></div>
         </div>
     </div>
 
-    <!-- Manual entry modal -->
+    <!-- Manual add / edit modal (all kinds) -->
     <div id="manual-modal" class="modal-overlay" style="display:none;">
         <div class="modal">
             <div class="modal-header">
-                <h2>Add Book</h2>
+                <h2 id="manual-title-heading">Add item</h2>
                 <button class="close-btn" data-close="manual-modal">&times;</button>
             </div>
             <form id="manual-form" class="manual-form">
-                <input type="text" id="manual-isbn" placeholder="ISBN (optional)"
-                       inputmode="numeric" pattern="[0-9]*" autocomplete="off">
-                <div class="form-row">
+                <select id="manual-kind" class="form-select">
+                    <option value="book">Book</option>
+                    <option value="movie">Movie</option>
+                    <option value="tv">TV series</option>
+                    <option value="music">Music (CD / vinyl)</option>
+                </select>
+                <input type="text" id="manual-isbn" placeholder="ISBN (books, optional)"
+                       autocomplete="off">
+                <div class="form-row" id="manual-lookup-row">
                     <button type="button" id="manual-search-btn" class="btn btn-secondary">
-                        <i class="fas fa-search"></i> Lookup
+                        <i class="fas fa-search"></i> ISBN lookup
                     </button>
                 </div>
+                <input type="text" id="manual-barcode" placeholder="Barcode (CDs, optional)"
+                       inputmode="numeric" autocomplete="off">
                 <input type="text" id="manual-title" placeholder="Title *" required>
-                <input type="text" id="manual-author" placeholder="Author">
-                <input type="text" id="manual-publisher" placeholder="Publisher">
-                <input type="text" id="manual-year" placeholder="Year">
-                <button type="submit" class="btn btn-primary">Save to Library</button>
+                <input type="text" id="manual-creator" placeholder="Author / artist / director">
+                <input type="text" id="manual-year" placeholder="Year" inputmode="numeric">
+                <input type="text" id="manual-format" placeholder="Format (Blu-ray, paperback, CD…)"
+                       list="format-suggestions" autocomplete="off">
+                <datalist id="format-suggestions">
+                    <option value="Paperback"></option>
+                    <option value="Hardback"></option>
+                    <option value="Ebook"></option>
+                    <option value="DVD"></option>
+                    <option value="Blu-ray"></option>
+                    <option value="4K UHD"></option>
+                    <option value="Jellyfin"></option>
+                    <option value="CD"></option>
+                    <option value="Vinyl"></option>
+                </datalist>
+                <input type="text" id="manual-genre" placeholder="Genre">
+                <input type="text" id="manual-location" placeholder="Location (shelf, box…)">
+                <select id="manual-status" class="form-select">
+                    <option value="owned">Owned</option>
+                    <option value="wishlist">Wishlist</option>
+                    <option value="loaned">Loaned out</option>
+                </select>
+                <select id="manual-progress" class="form-select">
+                    <option value="">Not started</option>
+                    <option value="in_progress">In progress</option>
+                    <option value="read">Read</option>
+                    <option value="watched">Watched</option>
+                    <option value="listened">Listened</option>
+                </select>
+                <input type="text" id="manual-publisher" placeholder="Publisher (books)">
+                <input type="text" id="manual-pages" placeholder="Page count (books)"
+                       inputmode="numeric">
+                <input type="text" id="manual-rating" placeholder="Rating 0–5 (optional)"
+                       inputmode="decimal">
+                <input type="text" id="manual-cover" placeholder="Cover image URL (optional)">
+                <textarea id="manual-notes" class="manual-notes" rows="3"
+                          placeholder="Notes"></textarea>
+                <button type="submit" class="btn btn-primary" id="manual-save-btn">
+                    Save to Library
+                </button>
             </form>
         </div>
     </div>
@@ -137,9 +260,8 @@
                 <button class="close-btn" data-close="bulk-modal">&times;</button>
             </div>
             <div id="bulk-step-input" class="bulk-step">
-                <p class="bulk-hint">Paste or type ISBNs — one per line, or separated by spaces/commas.</p>
+                <p class="bulk-hint">Paste or type ISBNs — one per line, or separated by spaces/commas. ISBN-10 (including X) works too.</p>
                 <textarea id="bulk-isbns" class="bulk-textarea"
-                          inputmode="numeric"
                           autocomplete="off"
                           placeholder="9780140449266&#10;9780393354508&#10;9781400079988"></textarea>
                 <button id="bulk-lookup-btn" class="btn btn-primary">
@@ -156,30 +278,7 @@
         </div>
     </div>
 
-    <!-- Add Watched modal -->
-    <div id="watched-modal" class="modal-overlay" style="display:none;">
-        <div class="modal">
-            <div class="modal-header">
-                <h2>Add Watched Title</h2>
-                <button class="close-btn" data-close="watched-modal">&times;</button>
-            </div>
-            <form id="watched-form" class="manual-form">
-                <input type="text" id="watched-title" placeholder="Title *" required>
-                <input type="text" id="watched-year" placeholder="Year">
-                <select id="watched-type" class="form-select">
-                    <option value="Movie">Movie</option>
-                    <option value="TV Show">TV Show</option>
-                    <option value="Mini-Series">Mini-Series</option>
-                    <option value="Documentary">Documentary</option>
-                    <option value="Anime">Anime</option>
-                </select>
-                <input type="text" id="watched-cover" placeholder="Poster URL (optional)">
-                <button type="submit" class="btn btn-primary">Save to Watched</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Book/video detail modal -->
+    <!-- Detail modal -->
     <div id="detail-modal" class="detail-modal" style="display:none;">
         <div class="detail-content">
             <div id="detail-cover-wrap"></div>
@@ -187,15 +286,24 @@
                 <div id="detail-title" class="detail-title"></div>
                 <div id="detail-author" class="detail-author"></div>
                 <div id="detail-meta" class="detail-meta"></div>
+                <div id="detail-notes" class="detail-notes"></div>
                 <button id="detail-find-cover-btn" class="btn btn-secondary" style="display:none;">
                     <i class="fas fa-image"></i> Find cover image
                 </button>
+                <div class="detail-actions">
+                    <button id="detail-edit-btn" class="btn btn-secondary">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button id="detail-delete-btn" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
                 <button class="detail-close" data-close="detail-modal">Close</button>
             </div>
         </div>
     </div>
 
-    <!-- Cover picker modal (single book) -->
+    <!-- Cover picker modal -->
     <div id="cover-picker-modal" class="modal-overlay" style="display:none;">
         <div class="modal cover-picker-modal">
             <div class="modal-header">
@@ -205,12 +313,12 @@
             <p id="cover-picker-subtitle" class="bulk-hint"></p>
             <div id="cover-picker-grid" class="cover-picker-grid"></div>
             <div id="cover-picker-empty" class="bulk-row-empty" style="display:none;">
-                No covers found. Try adjusting the title or author.
+                No covers found. Try adjusting the title or creator.
             </div>
         </div>
     </div>
 
-    <!-- Bulk-cover modal (retroactive) -->
+    <!-- Bulk-cover modal -->
     <div id="bulk-cover-modal" class="modal-overlay" style="display:none;">
         <div class="modal bulk-modal">
             <div class="modal-header">
@@ -225,13 +333,35 @@
         </div>
     </div>
 
+    <!-- Intake review modal -->
+    <div id="intake-review-modal" class="modal-overlay" style="display:none;">
+        <div class="modal intake-review-modal">
+            <div class="modal-header">
+                <h2>Review photo</h2>
+                <button class="close-btn" data-close="intake-review-modal">&times;</button>
+            </div>
+            <img id="intake-review-img" class="intake-review-img" alt="Intake photo">
+            <p id="intake-review-hint" class="bulk-hint"></p>
+            <p id="intake-review-note" class="intake-agent-note" style="display:none;"></p>
+            <div class="intake-review-actions">
+                <button id="intake-approve-all-btn" class="btn btn-primary">
+                    <i class="fas fa-check-double"></i> Approve all
+                </button>
+                <button id="intake-delete-photo-btn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete photo
+                </button>
+            </div>
+            <div id="intake-proposals" class="intake-proposals"></div>
+        </div>
+    </div>
+
     <!-- Toast container -->
     <div id="toast-container" class="toast-container"></div>
 
     <!-- Loading overlay -->
     <div id="loading" class="loading-overlay" style="display:none;">
         <div class="spinner"></div>
-        <p>Looking up book...</p>
+        <p id="loading-text">Looking up...</p>
     </div>
 
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>

@@ -213,9 +213,8 @@ def sweep_immediate_matches(watchlist_rows: list, db_client) -> dict:
         db_client: Either a Supabase client directly (exposes `.table(...)`)
             or a duck-typed `TestDatabaseClient`-shaped wrapper exposing
             `.client` for the underlying Supabase client — matches the
-            flexibility `services/word_list_import/upload_handler.py` and
-            `services/vocabulary/word_resolver.py` already assume for their
-            own `db_client` parameters.
+            flexibility `services/vocabulary/word_resolver.py` already
+            assumes for its own `db_client` parameter.
 
     Returns:
         {

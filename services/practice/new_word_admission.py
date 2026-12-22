@@ -23,7 +23,6 @@ from services.practice.constants import (
     LADDER_MIN_EXERCISES_PER_SENSE,
     LADDER_SUBSCRIBED_ROW_LIMIT,
     LADDER_TOPUP_MAX_PER_CALL,
-    NOMINATION_OVERFETCH,
     RECENT_TEST_CHUNK,
     RECENT_TEST_ROW_LIMIT,
     RECENT_TEST_WINDOW_DAYS,
@@ -143,7 +142,7 @@ class NewWordAdmissionMixin:
         (or any other state) are left alone. Best effort.
         """
         from services import intro_drill
-        if not intro_drill.ENABLED or not sense_ids:
+        if not sense_ids:
             return
         try:
             today = plan_today_iso(self.db, user_id, language_id)
@@ -570,39 +569,29 @@ class NewWordAdmissionMixin:
     def _gate_and_admit(
         self, candidates: List[int], want: int, language_id: int,
     ) -> List[int]:
-        """Run ranked candidate sense ids through the supply gate.
+        """Admit the first ``want`` ranked candidates.
 
-        Overfetches (``want * NOMINATION_OVERFETCH``) because exercise coverage
-        sits near 3% of tested senses, keeps those with at least
-        LADDER_MIN_EXERCISES_PER_SENSE active exercises, queues the starved for
-        generation (capped by DEMAND_GENERATION_MAX_PER_CALL) and returns
-        ``admitted[:want]``. Fails closed when supply cannot be verified.
+        Intro session 1 needs no ladder exercises (gloss + sentence +
+        reading), so admission does not wait for exercise supply; admitted
+        senses with fewer than LADDER_MIN_EXERCISES_PER_SENSE active
+        exercises are queued for generation (capped by
+        DEMAND_GENERATION_MAX_PER_CALL). Supply is read for the admitted
+        senses alone.
         """
         if not candidates or want <= 0:
             return []
-        head = candidates[:max(want * NOMINATION_OVERFETCH, want)]
-        from services import intro_drill
-        if intro_drill.ENABLED:
-            # Intro session 1 needs no ladder exercises (gloss + sentence +
-            # reading); starved words are still queued for generation below.
-            # Only the `want` admitted senses matter, so supply is read for
-            # those alone, not for the whole overfetched head.
-            admitted = head[:want]
-            supplied = self._senses_with_supply(admitted, language_id)
-            starved = [sid for sid in admitted if sid not in supplied]
-        else:
-            supplied = self._senses_with_supply(head, language_id)
-            admitted = [sid for sid in head if sid in supplied]
-            starved = [sid for sid in head if sid not in supplied]
+        admitted = candidates[:want]
+        supplied = self._senses_with_supply(admitted, language_id)
+        starved = [sid for sid in admitted if sid not in supplied]
         if starved:
             logger.info(
-                'ladder intake: %d of %d nominated sense(s) for lang=%s have '
-                'fewer than %d active exercises and were held back',
-                len(starved), len(head), language_id,
+                'ladder intake: %d of %d admitted sense(s) for lang=%s have '
+                'fewer than %d active exercises; queued for generation',
+                len(starved), len(admitted), language_id,
                 LADDER_MIN_EXERCISES_PER_SENSE,
             )
             self._request_generation(starved, language_id)
-        return admitted[:want]
+        return admitted
 
     def _recent_test_sense_ids(self, user_id: str, language_id: int) -> set:
         """Senses carried by tests the learner took in the recent window.
@@ -981,9 +970,9 @@ class NewWordAdmissionMixin:
         ``HAVING COUNT(*) >= n``; row volume is bounded by
         candidates x exercises-per-sense, and candidates is capped by callers.
 
-        Fails **closed** — a sense whose supply could not be verified is not
-        admitted. Admitting one is precisely the dead end this gate exists to
-        prevent.
+        On lookup failure returns the empty set: every sense counts as
+        starved, so admission (which needs no exercises for intro session 1)
+        still proceeds and generation is requested for all of them.
         """
         if not sense_ids:
             return set()
@@ -1003,7 +992,7 @@ class NewWordAdmissionMixin:
                 )
             except Exception as e:
                 logger.error(
-                    'supply gate lookup failed; admitting no senses: %s', e
+                    'supply lookup failed; treating all as starved: %s', e
                 )
                 return set()
             counts: Dict[int, int] = {}
@@ -1276,7 +1265,7 @@ class NewWordAdmissionMixin:
             for sid in sense_ids
         ]
         from services import intro_drill
-        if intro_drill.ENABLED and rows:
+        if rows:
             from services.day_boundary import plan_today_iso, utc_today_iso
             today = plan_today_iso(self.db, user_id, language_id) if language_id else utc_today_iso()
             for r in rows:

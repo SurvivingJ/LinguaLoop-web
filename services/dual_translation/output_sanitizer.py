@@ -64,6 +64,14 @@ FORM_CAP = 1000                  # learner_form / corrected_form (slices; never 
 TRACE_STRING_CAP = 4000          # any string inside grader_trace / asset records
 MAX_ERRORS = 30                  # errors kept per submission (single-call decode)
 MAX_REPRODUCTION_CHARS = 2000    # the submit route refuses a longer reproduction
+# Model-output size backstops, applied BEFORE any regex pass. Legitimate grade
+# JSON is a few KB (single-call MAX_TOKENS=1400; cascade/explainer answers are
+# error lists of the same order), so 128K chars is far above any real answer
+# while bounding the work a runaway/injected completion can make us do.
+MAX_MODEL_JSON_CHARS = 128_000
+# Learner-facing strings are capped at <=600 chars on output; 32K of input is
+# already generous headroom for markup removal to reveal the kept prefix.
+MAX_MODEL_TEXT_CHARS = 32_000
 
 SHORT_ENUMS = ('category', 'subtype', 'source', 'severity', 'explanation_variant',
                'model_severity', 'span_source', 'correction_source', 'confidence_label',
@@ -78,14 +86,22 @@ _INVISIBLE_RE = re.compile('[​-‏‪-‮⁠-⁤⁦-⁯﻿­]')
 _CONTROL_RE = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]')
 _SURROGATE_RE = re.compile('[\ud800-\udfff]')
 _LINE_SEP_RE = re.compile('[\r\n\t  \u0085]+')
-_THINK_RE = re.compile(
-    r'<\s*(think|thinking|reasoning|reflection|scratchpad|analysis)\b[^>]*>.*?<\s*/\s*\1\s*>',
-    re.IGNORECASE | re.DOTALL,
+_THINK_OPEN_RE = re.compile(
+    r'<\s*(think|thinking|reasoning|reflection|scratchpad|analysis)\b[^>]*>',
+    re.IGNORECASE,
 )
+_THINK_CLOSE_RES = {
+    tag: re.compile(r'<\s*/\s*' + tag + r'\s*>', re.IGNORECASE)
+    for tag in ('think', 'thinking', 'reasoning', 'reflection', 'scratchpad', 'analysis')
+}
 _UNCLOSED_THINK_RE = re.compile(r'<\s*(think|thinking|reasoning)\b[^>]*>(?:(?!\{).)*', re.IGNORECASE | re.DOTALL)
 _FENCE_RE = re.compile(r'```[a-zA-Z0-9_-]*')
 _TAG_RE = re.compile(r'<\s*/?\s*[a-zA-Z][^<>]{0,300}>')
-_SCRIPT_RE = re.compile(r'<\s*(script|style|iframe|object)\b.*?(<\s*/\s*\1\s*>|$)', re.IGNORECASE | re.DOTALL)
+_SCRIPT_OPEN_RE = re.compile(r'<\s*(script|style|iframe|object)\b[^>]*>', re.IGNORECASE)
+_SCRIPT_CLOSE_RES = {
+    tag: re.compile(r'<\s*/\s*' + tag + r'\s*>', re.IGNORECASE)
+    for tag in ('script', 'style', 'iframe', 'object')
+}
 _MD_LINK_RE = re.compile(r'!?\[([^\]]{0,300})\]\([^)]{0,500}\)')
 _MD_EMPH_RE = re.compile(r'(\*\*|__|~~)(.+?)\1')
 _MD_SINGLE_EMPH_RE = re.compile(r'(?<![\w*])\*(?!\s)([^*\n]{1,300}?)(?<!\s)\*(?![\w*])')
@@ -105,6 +121,54 @@ def strip_invisible(text: str) -> str:
     return unicodedata.normalize('NFC', text)
 
 
+def _strip_tag_blocks(text: str, open_re, close_res: dict, *, strip_unclosed_to_end: bool) -> str:
+    """Remove ``<tag>...</tag>`` blocks (replaced by one space), in linear time.
+
+    The previous single-regex form (``<think\\b[^>]*>.*?</think>``) is quadratic
+    on repeated unclosed tags — 160 KB of ``<think>`` took ~10 s. Here each
+    opening tag is paired with the next closing tag of the same name via a
+    precomputed position list, so total work stays proportional to input size.
+    Semantics match the regex: non-greedy (first close wins), and an unclosed
+    block is left alone unless ``strip_unclosed_to_end`` (script/style, where
+    the old regex's ``|$`` alternative stripped to end of string).
+    """
+    import bisect
+
+    closes: dict[str, list] = {}
+    close_starts: dict[str, list] = {}
+    for tag, close_re in close_res.items():
+        closes[tag] = [(m.start(), m.end()) for m in close_re.finditer(text)]
+        close_starts[tag] = [c[0] for c in closes[tag]]
+    out: list[str] = []
+    pos = 0
+    for m in open_re.finditer(text):
+        if m.start() < pos:
+            continue  # inside a block already removed
+        tag = m.group(1).lower()
+        tag_closes = closes[tag]
+        idx = bisect.bisect_left(close_starts[tag], m.end())
+        if idx >= len(tag_closes):
+            if strip_unclosed_to_end:
+                out.append(text[pos:m.start()])
+                out.append(' ')
+                pos = len(text)
+            # No close for this tag anywhere later: no later opening of the
+            # same tag can pair either, but other tags still can — keep going
+            # only if some other tag has a close left. The loop is linear
+            # regardless; simply continue.
+            continue
+        out.append(text[pos:m.start()])
+        out.append(' ')
+        pos = tag_closes[idx][1]
+    out.append(text[pos:])
+    return ''.join(out)
+
+
+def _strip_think_blocks(text: str) -> str:
+    return _strip_tag_blocks(text, _THINK_OPEN_RE, _THINK_CLOSE_RES,
+                             strip_unclosed_to_end=False)
+
+
 def clean_learner_text(text: str) -> str:
     """A learner's reproduction before grading: invisible/control characters
     out (NUL would fail the dt_submission write), line breaks kept, edges
@@ -122,8 +186,8 @@ def extract_json_object(text: Any, prefer_key: Optional[str] = None) -> dict:
     is none (empty answer, truncated JSON, an array or a scalar only)."""
     if not isinstance(text, str) or not text.strip():
         raise ValueError("empty model response")
-    cleaned = strip_invisible(text).replace(' ', ' ')
-    cleaned = _THINK_RE.sub(' ', cleaned)
+    cleaned = strip_invisible(text[:MAX_MODEL_JSON_CHARS]).replace(' ', ' ')
+    cleaned = _strip_think_blocks(cleaned)
     cleaned = _UNCLOSED_THINK_RE.sub(' ', cleaned)
     cleaned = _FENCE_RE.sub(' ', cleaned)
     decoder = json.JSONDecoder()
@@ -152,6 +216,8 @@ def parse_model_json(content: Any) -> Any:
     result when it parses (unchanged behaviour for well-behaved models), else
     the tolerant ``extract_json_object``. Raises ValueError when neither works."""
     from services.llm_output_cleaner import clean_json_response
+    if isinstance(content, str):
+        content = content[:MAX_MODEL_JSON_CHARS]
     try:
         return json.loads(clean_json_response(content))
     except (ValueError, TypeError):
@@ -166,9 +232,10 @@ def clean_model_text(text: Any, cap: int) -> Optional[str]:
     """One line of plain text, at most ``cap`` characters, or None."""
     if not isinstance(text, str):
         return None
-    out = strip_invisible(text)
-    out = _THINK_RE.sub(' ', out)
-    out = _SCRIPT_RE.sub(' ', out)
+    out = strip_invisible(text[:MAX_MODEL_TEXT_CHARS])
+    out = _strip_think_blocks(out)
+    out = _strip_tag_blocks(out, _SCRIPT_OPEN_RE, _SCRIPT_CLOSE_RES,
+                            strip_unclosed_to_end=True)
     out = _TAG_RE.sub(' ', out)
     out = _FENCE_RE.sub(' ', out)
     out = _MD_LINK_RE.sub(r'\1', out)

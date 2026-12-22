@@ -10,6 +10,7 @@ import logging
 
 from middleware.auth import admin_required
 from routes.common import get_db
+from services.concurrency import run_parallel
 from services.pinyin_format import display_pronunciation
 from utils.responses import api_errors, ApiResponse, api_success
 from utils.validation import require_language_id
@@ -30,45 +31,53 @@ def preview_word(sense_id: int, language_id: int) -> ApiResponse:
     """
     db = get_db()
 
-    # Fetch word data
-    sense_resp = (
-        db.table('dim_word_senses')
-        .select('id, definition, pronunciation, ipa_pronunciation, '
-                'morphological_forms, dim_vocabulary(lemma, semantic_class, '
-                'part_of_speech, level_tag)')
-        .eq('id', sense_id)
-        .single()
-        .execute()
+    # The sense, its assets and its exercises are independent reads (all
+    # keyed by sense_id / language_id), so they run as one batch. Column
+    # lists are built here, on the request thread; the callables capture
+    # only db and ids (they run outside the request context). Results come
+    # back in call order, so a failing sense read still raises first, as it
+    # did serially. Hydration stays after, sequential as before: both
+    # hydrators may do their own (concurrent) reads.
+    from services.exercise_content import store
+    asset_columns = word_asset_content.columns(
+        'sense_id, asset_type, content, model_used, is_valid, validation_errors, '
+        'prompt_version, created_at')
+    exercise_columns = store.select_columns(
+        'id, exercise_type, {content}, complexity_tier, ladder_level, word_sense_id')
+    sense_resp, assets_resp, ex_resp = run_parallel(
+        lambda: (
+            db.table('dim_word_senses')
+            .select('id, definition, pronunciation, ipa_pronunciation, '
+                    'morphological_forms, dim_vocabulary(lemma, semantic_class, '
+                    'part_of_speech, level_tag)')
+            .eq('id', sense_id)
+            .single()
+            .execute()
+        ),
+        lambda: (
+            db.table('word_assets')
+            .select(asset_columns)
+            .eq('sense_id', sense_id)
+            .execute()
+        ),
+        lambda: (
+            db.table('exercises')
+            .select(exercise_columns)
+            .eq('word_sense_id', sense_id)
+            .eq('language_id', language_id)
+            .eq('is_active', True)
+            .not_.is_('ladder_level', 'null')
+            .order('ladder_level')
+            .execute()
+        ),
     )
     sense_data = sense_resp.data or {}
     vocab = sense_data.get('dim_vocabulary') or {}
-
-    # Fetch assets
-    assets_resp = (
-        db.table('word_assets')
-        .select(word_asset_content.columns(
-            'sense_id, asset_type, content, model_used, is_valid, validation_errors, '
-            'prompt_version, created_at'))
-        .eq('sense_id', sense_id)
-        .execute()
-    )
     assets = {row['asset_type']: row
               for row in word_asset_content.hydrate(assets_resp.data or [])}
 
-    # Fetch exercises; content through the exercise-content store (ADR-049),
-    # filled before the jumbled preparation below reads it.
-    from services.exercise_content import store
-    ex_resp = (
-        db.table('exercises')
-        .select(store.select_columns(
-            'id, exercise_type, {content}, complexity_tier, ladder_level, word_sense_id'))
-        .eq('word_sense_id', sense_id)
-        .eq('language_id', language_id)
-        .eq('is_active', True)
-        .not_.is_('ladder_level', 'null')
-        .order('ladder_level')
-        .execute()
-    )
+    # Exercise content through the exercise-content store (ADR-049), filled
+    # before the jumbled preparation below reads it.
     exercises = ex_resp.data or []
     store.hydrate(exercises, language_id=language_id)
 

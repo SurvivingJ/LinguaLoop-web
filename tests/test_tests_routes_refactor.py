@@ -105,16 +105,18 @@ class TestInitLadders:
         return [{k: v for k, v in r.items() if k != 'updated_at'} for r in rows]
 
     def test_same_rows_as_one_call_per_sense(self):
-        with patch('services.intro_drill.ENABLED', False):
-            db = self._db()
-            rows = LadderService(db).init_ladders('u', [1, 2, 3], 1)
-            assert self._strip(rows) == self._strip(self._single_rows([1, 2, 3]))
+        db = self._db()
+        rows = LadderService(db).init_ladders('u', [1, 2, 3], 1)
+        assert self._strip(rows) == self._strip(self._single_rows([1, 2, 3]))
 
     def test_two_reads_and_one_upsert(self):
-        with patch('services.intro_drill.ENABLED', False):
-            db = self._db()
-            LadderService(db).init_ladders('u', [1, 2, 3], 1)
-        assert len(db.queries) == 3
+        db = self._db()
+        LadderService(db).init_ladders('u', [1, 2, 3], 1)
+        # knowledge + senses reads, the plan-timezone read for the intro
+        # fields, and one upsert.
+        assert [q.table for q in db.queries] == [
+            'user_vocabulary_knowledge', 'dim_word_senses',
+            'user_study_plans', 'user_word_ladder']
         writes = [q.write for q in db.queries if q.write]
         assert len(writes) == 1 and writes[0][0] == 'upsert'
         assert [r['sense_id'] for r in writes[0][1]] == [1, 2, 3]
@@ -124,9 +126,8 @@ class TestInitLadders:
             if isinstance(q.write[1], list) or q.write[1]['sense_id'] == 2:
                 raise RuntimeError('boom')
             return []
-        with patch('services.intro_drill.ENABLED', False):
-            db = self._db(user_word_ladder=ladder)
-            rows = LadderService(db).init_ladders('u', [1, 2, 3], 1)
+        db = self._db(user_word_ladder=ladder)
+        rows = LadderService(db).init_ladders('u', [1, 2, 3], 1)
         assert [r['sense_id'] for r in rows] == [1, 3]
 
     def test_seed_ladder_skips_existing_and_batches(self):

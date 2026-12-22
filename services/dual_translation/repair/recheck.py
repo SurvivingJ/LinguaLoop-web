@@ -51,7 +51,7 @@ def _result(status: str, **extra) -> dict:
     out = {
         "status": status, "errors": [], "model": None,
         "prompt_version": sc_prompts.PROMPT_VERSION,
-        "prompt_variant": sc_prompts.prompt_variant(bool(Config.DT_SINGLE_CALL_FREE_TRANSLATION)),
+        "prompt_variant": sc_prompts.prompt_variant(),
         "tokens": {"in": 0, "out": 0, "cached": None}, "cost_usd": None, "latency_ms": 0,
     }
     out.update(extra)
@@ -85,9 +85,8 @@ def recheck_sentence(
     slug = (Config.DT_SINGLE_CALL_MODEL or "").strip()
     if not slug:
         return _result(STATUS_UNSUPPORTED)
-    free = bool(Config.DT_SINGLE_CALL_FREE_TRANSLATION)
     pairs = build_sentence_pairs(reference_sentence, revised_sentence).pairs
-    system = sc_prompts.build_system_prompt(l2_code, free_translation=free, band_descriptors="")
+    system = sc_prompts.build_system_prompt(l2_code, band_descriptors="")
     user = sc_prompts.build_user_prompt(pairs, l1_code, l2_code)
     schema = sc_prompts.response_schema(l2_code, l1_code)
 

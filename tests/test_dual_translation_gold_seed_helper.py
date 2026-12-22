@@ -89,7 +89,7 @@ def test_rubric_v5_seed_carries_the_scoring_keys():
     """The pinning test above skips while TASK-627 is pending — which would also skip
     forever, silently, if TASK-627 landed under different key names. Fail loudly the
     moment the v5 seed exists without the keys this module reads."""
-    v5 = MIGRATIONS / "dt_rubric_v5_seed.sql"
+    v5 = MIGRATIONS / "archive" / "dt_rubric_v5_seed.sql"
     if not v5.exists():
         pytest.skip("TASK-627 rubric v5 seed not written yet")
     configs = _dollar_quoted_configs(v5.read_text(encoding="utf-8"))

@@ -245,7 +245,6 @@ def test_unstarted_sense_ids_reads_ladder_state(monkeypatch):
 
 def test_review_round_carries_due_drill_reviews(monkeypatch):
     from services import intro_drill as idr
-    monkeypatch.setattr(idr, 'ENABLED', True)
     monkeypatch.setattr(idr, '_today', lambda *a: __import__('datetime').date(2026, 11, 11))
     rows = [{'sense_id': 8, 'intro_stage': 2}, {'sense_id': 9, 'intro_stage': 1, 'intro_history': []}]
     monkeypatch.setattr(idr, 'due_rows', lambda *a: rows)
@@ -285,8 +284,6 @@ def test_freshly_admitted_words_are_not_re_promoted():
 
 
 def test_promotion_updates_only_never_started_new_rows(monkeypatch):
-    from services import intro_drill as idr
-    monkeypatch.setattr(idr, 'ENABLED', True)
     monkeypatch.setattr(new_word_admission, 'plan_today_iso', lambda *a: '2026-11-13')
     s = PracticeSessionService.__new__(PracticeSessionService)
     s.db = MagicMock()
@@ -303,7 +300,6 @@ def test_promotion_updates_only_never_started_new_rows(monkeypatch):
 
 def test_extra_new_words_come_as_one_drill_block(monkeypatch):
     from services import intro_drill as idr
-    monkeypatch.setattr(idr, 'ENABLED', True)
     monkeypatch.setattr(idr, 'build_block', lambda db, u, l, rows: {
         'words': [{'sense_id': int(r['sense_id'])} for r in rows]})
     s = _svc(_state(unstarted=[1, 2, 3, 4, 5]),

@@ -42,7 +42,7 @@ The `TestGenConfig` dataclass holds all configuration for the test generation pi
 
 | Field | Type | Default | Env Variable | Description |
 |-------|------|---------|--------------|-------------|
-| `dry_run` | `bool` | `false` | `TEST_GEN_DRY_RUN` | Skip database writes and audio generation |
+| `dry_run` | `bool` | `false` | -- (set by `scripts/run_test_generation.py --dry-run`) | Skip database writes and audio generation |
 | `log_level` | `str` | `INFO` | `TEST_GEN_LOG_LEVEL` | Logging level for the pipeline |
 
 ### Identity

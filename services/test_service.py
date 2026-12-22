@@ -525,8 +525,8 @@ class TestService:
 
         Routing (Phase 13 — Study Plans):
           1. If today's load already exists in daily_test_loads, return it.
-          2. Else if Config.STUDY_PLAN_ENABLED AND user has a user_study_plans
-             row for (user, language_id), delegate to build_daily_session
+          2. Else if the user has a user_study_plans row for
+             (user, language_id), delegate to build_daily_session
              (Tier C resolver — see [[features/study-plans.tech]]). On
              success, the RPC has already UPSERTed daily_test_loads +
              daily_test_load_items; re-fetch and enrich.
@@ -561,9 +561,11 @@ class TestService:
             return self._enrich_daily_load(existing.data[0])
 
         # ------------------------------------------------------------------
-        # Phase 13 routing: try Study Plan resolver first if enabled.
+        # Phase 13 routing: try the Study Plan resolver first when a plan
+        # row exists; legacy _compute_daily_load below is the fallback for
+        # no plan row and for any resolver decline/crash.
         # ------------------------------------------------------------------
-        if Config.STUDY_PLAN_ENABLED and self._user_has_study_plan(user_id, language_id):
+        if self._user_has_study_plan(user_id, language_id):
             try:
                 from services.study_plan_service import StudyPlanService, _monday_of
                 svc = StudyPlanService(db=self.admin)

@@ -25,17 +25,13 @@ Note this is *complementary* to the TASK-740 dedup work, not covered by it:
 only 5 of the 29 measured duplicate groups are within-topic.
 
 zh/ja phrasings below are ordinary test-register wording, but they have not had
-a native review pass. ``TEST_GEN_STEM_ROTATION`` (default on) is the kill
-switch if any of them reads badly in production — one stilted stem is still a
-better failure than the same stem 36 times, but the switch means that call can
-be reversed without a deploy.
+a native review pass.
 """
 
 from __future__ import annotations
 
 import hashlib
 import logging
-import os
 from typing import List, Optional, Sequence
 
 logger = logging.getLogger(__name__)
@@ -135,13 +131,6 @@ STEM_POOLS: dict[str, dict[str, tuple[str, ...]]] = {
 }
 
 
-def is_enabled() -> bool:
-    """Whether stem rotation is active. Kill switch: TEST_GEN_STEM_ROTATION=0."""
-    return os.getenv('TEST_GEN_STEM_ROTATION', '1').strip().lower() not in (
-        '0', 'false', 'no', 'off',
-    )
-
-
 def pool_for(language_code: Optional[str], question_type: str) -> tuple[str, ...]:
     """The stem pool for a (language, type), or () when there isn't one."""
     if not language_code:
@@ -161,8 +150,6 @@ def select_stem(
     does not exist yet when questions are written. Selection is a hash, not
     ``random``, so a regeneration of the same test produces the same stem.
     """
-    if not is_enabled():
-        return None
     pool = pool_for(language_code, question_type)
     if not pool:
         return None
