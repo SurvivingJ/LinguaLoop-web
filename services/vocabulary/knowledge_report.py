@@ -25,12 +25,15 @@ from config import Config
 from services import request_cache
 from services.optional_rpc import call_bundle
 from services.vocabulary import knowledge_estimate as ke
+from services.vocabulary import word_lists
 
 logger = logging.getLogger(__name__)
 
 ENTITLEMENT_KEY = 'bkt_report_detail'
 PRO_MESSAGE = 'The word-by-word view is part of Pro.'
 SUMMARY_RPC = 'knowledge_report_summary'
+BUCKETS_RPC = 'knowledge_list_buckets'
+NEXT_LEVEL_SHARE = 0.80              # §2.8: a level under this share rated known is the next one
 FRAME_RPC = 'knowledge_frame_bands'
 SNAPSHOT_TABLE = 'user_knowledge_snapshots'
 
@@ -325,16 +328,57 @@ def load_snapshots(db, user_id: str, language_id: int, today: date) -> list[dict
     return request_cache.memo(('kr_snapshots', user_id, int(language_id), today.isoformat()), load)
 
 
-# ---------------------------------------------------------------- exam lists seam (TASK-1049)
+# ---------------------------------------------------------------- exam lists (§2.8, ADR-054)
 
-def list_coverage(db, user_id: str, language_id: int, summary_rpc: Mapping) -> tuple[list, bool]:
-    """``(lists, lists_unavailable)`` for the summary (tech §6.3).
+def _list_block(word_list, buckets: Mapping) -> Optional[dict]:
+    """One ``lists`` item of §6.3, or None when the SQL counts do not add up to the file's."""
+    by_level = {_num(row.get('level_idx')): row for row in buckets.get('levels') or []}
+    levels = []
+    for index, (code, (items, missing)) in enumerate(zip(word_list.level_codes, word_list.totals()),
+                                                     start=1):
+        row = by_level.get(index) or {}
+        if _num(row.get('in_dictionary')) != items - missing:
+            logger.warning('word_list_bucket_mismatch list=%s level=%s', word_list.list_code, code)
+            return None
+        levels.append({'level': code, 'items': items, 'in_dictionary': items - missing,
+                       'not_in_dictionary': missing,
+                       **{k: _num(row.get(k)) for k in ('rated_known', 'seen_not_rated',
+                                                        'no_evidence', 'other_meaning_only')}})
+    return {'list_code': word_list.list_code, 'version': word_list.version, 'title': word_list.name,
+            'edition': word_list.edition, 'is_official': word_list.is_official,
+            'attribution': word_list.attribution, 'allow_export': word_list.allow_export,
+            'built_at': word_list.built_at, 'level_codes': list(word_list.level_codes),
+            'levels': levels}
 
-    Until the word-list store exists (TASK-1049: ``services/vocabulary/word_lists.py`` and
-    ``knowledge_list_buckets``) there is no list file for any language, which is state E4:
-    ``([], False)``. TASK-1049 replaces this body; its contract is that a Storage or bucket failure
-    returns ``([], True)`` and never raises."""
-    return [], False
+
+def list_coverage(db, user_id: str, language_id: int) -> tuple[list, bool]:
+    """``(lists, lists_unavailable)`` for the summary (tech §6.3). A language with no list file
+    gives ``([], False)``; a Storage or ``knowledge_list_buckets`` failure ``([], True)``."""
+    lists = []
+    for code in word_lists.LIST_CODES_BY_LANGUAGE.get(int(language_id), ()):
+        try:
+            word_list = word_lists.default_store().latest(code)
+        except word_lists.WordListsUnavailable:
+            return [], True
+        if word_list is None:
+            continue
+        vocab_ids, level_idx = word_list.bucket_arrays()
+        buckets = call_bundle(db, BUCKETS_RPC, {
+            'p_user_id': user_id, 'p_language_id': int(language_id),
+            'p_vocab_ids': vocab_ids, 'p_level_idx': level_idx})
+        block = None if buckets is None else _list_block(word_list, buckets)
+        if block is None:
+            return [], True
+        lists.append(block)
+    return lists, False
+
+
+def next_level(lists: Sequence[Mapping]) -> Optional[dict]:
+    """The lowest level of the first list still under ``NEXT_LEVEL_SHARE`` rated known."""
+    for level in (lists[0]['levels'] if lists else []):
+        if level['in_dictionary'] and level['rated_known'] / level['in_dictionary'] < NEXT_LEVEL_SHARE:
+            return level
+    return None
 
 
 # ---------------------------------------------------------------- summary (§6.3)
@@ -582,7 +626,8 @@ def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = Non
     })
 
     level, enforced = report_detail_level(db, user_id)
-    lists, lists_unavailable = list_coverage(db, user_id, language_id, rpc)
+    lists, lists_unavailable = list_coverage(db, user_id, language_id)
+    upcoming = next_level(lists)
     watch = rpc.get('watchlist') or {}
     tracked_words = _num(tracked.get('words'))
     lang = Config.LANGUAGES.get(int(language_id)) or {}
@@ -612,8 +657,9 @@ def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = Non
         'pro_teaser': {
             'tracked_meanings': _num(tracked.get('meanings')) or None,
             'missed_recent': _num(missed.get('meanings')) or None,
-            'missing_next_level': None,       # TASK-1050 (needs list files)
-            'next_level': None,
+            'missing_next_level': (upcoming['in_dictionary'] - upcoming['rated_known']
+                                   if upcoming else None),
+            'next_level': upcoming['level'] if upcoming else None,
         },
     }
 

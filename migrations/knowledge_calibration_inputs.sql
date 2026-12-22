@@ -241,10 +241,15 @@ rk AS (
              WHERE k.user_id = p_user_id AND k.language_id = p_language_id
              GROUP BY s.vocab_id) g
      WHERE g.wc > g.ww AND g.p_last >= 0.75 AND NOT g.marked_unknown
+       -- Start from the word's own rank-1 senses and probe the pool by its primary key. The pool
+       -- has no index on vocab_id, so starting there read every row of (L, D) once per rated word
+       -- and the report summary ran into the statement timeout (2026-12-22).
        AND EXISTS (SELECT 1
-                     FROM calibration_anchor_pool p
-                     JOIN dim_word_senses ps ON ps.id = p.sense_id AND ps.sense_rank = 1
-                    WHERE p.word_language_id = p_language_id AND p.definition_language_id = cfg.d
+                     FROM dim_word_senses ps
+                     JOIN calibration_anchor_pool p
+                       ON p.word_language_id = p_language_id AND p.definition_language_id = cfg.d
+                      AND p.sense_id = ps.id
+                    WHERE ps.vocab_id = g.vocab_id AND ps.sense_rank = 1
                       AND p.vocab_id = g.vocab_id AND p.has_embedding
                       AND NOT EXISTS (SELECT 1 FROM calibration_anchor_blocklist bl WHERE bl.sense_id = p.sense_id))
 )
