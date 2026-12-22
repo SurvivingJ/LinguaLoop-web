@@ -1694,11 +1694,15 @@ Built on `claude/beautiful-planck-0fftk4`; nothing applied live. Apply order:
 `knowledge_calibration_inputs` probed `calibration_anchor_pool` by `vocab_id`, which has no index, and ran past
 the 8 s statement timeout. The function now starts from the word's rank-1 senses and probes the pool by primary
 key (live, read-only timing: about 3 s before, 47 ms after, as a prepared statement). In the same change the
-page was rebuilt in the goal-path order the owner asked for. **Nothing is applied live yet.**
+page was rebuilt in the goal-path order the owner asked for. Both migrations and both list files are live (below); the page itself is not deployed yet.
 
-**Apply order:** (1) `migrations/knowledge_calibration_inputs.sql` (fixes the current page without a deploy);
-(2) `migrations/knowledge_report_path.sql` (required before the deploy); (3) upload both list files:
-`python scripts/build_word_lists.py --list <code> --source wiki/demos/knowledge-report-goal-path.html --upload`.
+**Applied live 2026-12-22** (owner approved): `knowledge_calibration_inputs` (only the changed block was
+swapped in; the function body hash equals the file's, and its output is identical before and after for all five
+learner and language pairs with calibration data) and `migrations/knowledge_report_path.sql` (body hashes equal
+the file's; service role only). `word-lists/hsk30_2025/v1.json` (290,450 B) and
+`word-lists/jlpt_waller/v1.json` (287,328 B) are uploaded. Checked from a build container, not the deployed site:
+`knowledge_report_summary` 220 ms in the database (was 5.6 s), 1.55 s on a first PostgREST call; cold list read
+about 2.2 s per list (each Storage request 0.06–0.7 s, against the 2 s cap). **Remaining:** merge and deploy.
 
 **Page order:** vocabulary range (hero, four frequency groups) → Your path (goal, exam date, ring, focus level) →
 exam levels, each opening in place (New / Seen / Known / Missed, 9 words, all, "Add N to practice") → legend and

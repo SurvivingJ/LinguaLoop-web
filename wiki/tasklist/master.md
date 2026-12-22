@@ -21,11 +21,13 @@ below.
 |--------|-------------------|------------------------------------------|
 | Not Started | 90 | 106 |
 | In Progress (`[~]`) | 24 | 31 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 84 | 83 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 83 | 82 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 271 | 423 |
+| Done | 272 | 424 |
 | **Total distinct task ids** | **476** | **651** |
+
+*2026-12-22 (My vocabulary: applied live):* the two database changes and the exam-list upload are live (owner approved); TASK-1053 is Done: `[?]` −1, Done +1. The page is not deployed.
 
 *2026-12-22 (My vocabulary: page fixed and goal path built):* TASK-1049, 1050 Not Started → In Progress; TASK-1052, 1072 `[?]` → In Progress ([[features/knowledge-report.tech]] §18): Not Started −2, In Progress +4, `[?]` −2. Two live writes and one upload await the owner.
 
@@ -1515,11 +1517,11 @@ Full spec: [[tasklist/knowledge-report.tasks]] · [[features/knowledge-report]] 
 | TASK-1046 | knowledge-report | Pro UI — All words and Missed recently tabs, filters, sorts, search | [ ] | L | TASK-1045, TASK-1040 |
 | TASK-1047 | knowledge-report | Word sheet — detail RPC, route and UI (LIVE-DB) | [ ] | M | TASK-1044, TASK-1046 |
 | TASK-1048 | knowledge-report | Export — filtered and list CSV, Anki text (Pro) | [ ] | M | TASK-1045, TASK-1046, TASK-1049 |
-| TASK-1049 | knowledge-report | List RPCs, word-list store and route (LIVE-DB) | [~] built in repo, not applied | L | TASK-1034, TASK-1038 |
+| TASK-1049 | knowledge-report | List RPCs, word-list store and route (LIVE-DB) | [~] applied live, one RPC not written | L | TASK-1034, TASK-1038 |
 | TASK-1050 | knowledge-report | List cards (summary) and the Pro Lists tab | [~] level path built | M | TASK-1049, TASK-1046 |
 | TASK-1051 | knowledge-report | "Add these words to my word list" (Pro study action) | [ ] | S | TASK-1050, TASK-1046 |
-| TASK-1052 | knowledge-report | Word-list builder and upload script | [~] built, dry run done | M | TASK-1049 |
-| TASK-1053 | knowledge-report | Upload the exam lists to Storage [?] (LIVE-STORAGE, owner) | [?] awaiting owner approval to upload | S | TASK-1034, TASK-1052 |
+| TASK-1052 | knowledge-report | Word-list builder and upload script | [~] built and used | M | TASK-1049 |
+| TASK-1053 | knowledge-report | Upload the exam lists to Storage [?] (LIVE-STORAGE, owner) | Done — uploaded 2026-12-22 | S | TASK-1034, TASK-1052 |
 | TASK-1054 | knowledge-report | Performance evaluation on live data | [ ] | S | TASK-1036, TASK-1044 |
 | TASK-1055 | knowledge-report | End-to-end smoke and visual fixtures | [ ] | S | TASK-1040, TASK-1046 |
 | TASK-1056 | knowledge-report | Validate the estimator and the ratings | [?] needs OQ6 (exclude 110fb390?), TASK-1061 (forced-choice items, OQ5)… | M | TASK-1035, TASK-1037, TASK-1061 |
@@ -1538,7 +1540,7 @@ Full spec: [[tasklist/knowledge-report.tasks]] · [[features/knowledge-report]] 
 | TASK-1069 | knowledge-report | Today card | [?] OQ19 (placement on Today) | S | TASK-1040 |
 | TASK-1070 | knowledge-report | "Upcoming tests" coverage card (Pro) | [?] OQ32 | M | TASK-1041, TASK-1046 |
 | TASK-1071 | knowledge-report | Estimated percentage per exam level | [?] OQ34 and TASK-1056 | M | TASK-1050, TASK-1056 |
-| TASK-1072 | knowledge-report | Goal-path layout (mockup C) in the spec and the page | [~] built in repo, not deployed | L | TASK-1040, TASK-1046, TASK-1050, TASK-1037 |
+| TASK-1072 | knowledge-report | Goal-path layout (mockup C) in the spec and the page | [~] database live, page not deployed | L | TASK-1040, TASK-1046, TASK-1050, TASK-1037 |
 | TASK-1073 | knowledge-report | Vocabulary placement test — research and design | [x] Done (2026-11-18) → [[tasklist/vocab-placement.tasks]] | M | — |
 
 ### Vocabulary placement — NEW 2026-11-18
