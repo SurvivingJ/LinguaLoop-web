@@ -1,17 +1,27 @@
 """Response security headers."""
 
 import secrets
+from urllib.parse import urlsplit
 
 from flask import abort, g, request
+
+from config import Config
 
 # Content-Security-Policy. Scripts run only from this origin or, for the inline
 # import maps (browsers cannot load an import map from a file), with this
 # request's nonce: no 'unsafe-inline' for scripts. Styles keep 'unsafe-inline'
 # (style attributes are everywhere; a later step). Bootstrap, Font Awesome and
 # Bootstrap Icons are self-hosted under static/vendor/; the only third party
-# left is Google Fonts.
+# left is Google Fonts. Audio (tests, exercises, shadowing clips) is served from
+# the R2 public host, so media-src names it; without that, default-src 'self'
+# makes the browser refuse every clip.
 #
 # The policy is always enforced on HTML responses: there is no switch to report-only or off.
+
+
+def _origin(url: str) -> str:
+    parts = urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}"
 
 
 def csp_policy(nonce: str) -> str:
@@ -22,6 +32,7 @@ def csp_policy(nonce: str) -> str:
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' data: https://fonts.gstatic.com",
         "img-src 'self' data: https:",
+        f"media-src 'self' {_origin(Config.R2_PUBLIC_URL)}",
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",

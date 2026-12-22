@@ -48,7 +48,7 @@ def test_every_value_is_a_flat_string(path):
 # Vocabulary placement (wiki/features/vocab-placement.tech.md §16, TASK-1084)
 # ---------------------------------------------------------------------------
 
-PLACEMENT_PREFIXES = ('placement.', 'onboarding.studied_')
+PLACEMENT_PREFIXES = ('placement.',)
 
 #: The keys §16 names. The page uses a few more (all `placement.*`); parity
 #: below covers those too.
@@ -67,7 +67,7 @@ PLACEMENT_SPEC_KEYS = [
         'next_session', 'next_check', 'how_title', 'how_body_cjk', 'how_body_en',
         'unavailable',
     )
-] + ['onboarding.studied_' + k for k in ('before', 'yes', 'few', 'no')]
+]
 
 
 def _placement_keys(path):

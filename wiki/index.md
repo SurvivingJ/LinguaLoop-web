@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-22 · Pages: 392
+Last updated: 2026-12-22 · Pages: 396
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -11,6 +11,9 @@ How the wiki is laid out: a plain-English page and, beside it, a `tech` page wit
 - [[blog/README]]: interactive articles about the design, the learning algorithms and the engineering
 
 ## Features
+
+### Starting out
+- [[features/welcome-flow]] · [[features/welcome-flow.tech|tech]]: The first steps of a new learner (built, not yet launched)
 
 ### Tests
 - [[features/comprehension-tests]] · [[features/comprehension-tests.tech|tech]]: Reading and listening tests with five questions
@@ -192,6 +195,7 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 - [[decisions/ADR-084-csp-enforced-and-access-token-storage|ADR-084]]: Enforce a nonce-based CSP; keep the access token in Web Storage for now
 - [[decisions/ADR-085-dt-wrong-word-split-by-asking|ADR-085]]: Split wrong-word mistakes by asking the learner, stored in existing columns
 - [[decisions/ADR-086-study-plan-required|ADR-086]]: A study plan is required before there is a daily session
+- [[decisions/ADR-087-stated-level-orders-placement-opening|ADR-087]]: The stated level sets only the order of the placement's opening words
 - [[decisions/ADR-088-reference-first-grading|ADR-088]]: Reference-First Deterministic Grading for Dual Translation
 - [[decisions/ADR-089-credits-and-subscription-model|ADR-089]]: Hybrid subscription + credits monetisation model *(proposed)*
 
@@ -242,7 +246,7 @@ Newest first. They record what was true on their date and are not updated.
 
 ## Tasks
 - [[tasklist/master]]: all open work
-- By topic: [[tasklist/answer-length-distractors.tasks|answer-length-distractors]], [[tasklist/billing.tasks|billing]], [[tasklist/calibration.tasks|calibration]], [[tasklist/distractor-judge-calibration.tasks|distractor-judge-calibration]], [[tasklist/dt-answer-lockin-drill.tasks|dt-answer-lockin-drill]], [[tasklist/dt-guided-self-repair.tasks|dt-guided-self-repair]], [[tasklist/dt-single-call-grader.tasks|dt-single-call-grader]], [[tasklist/dt-taxonomy-v6.tasks|dt-taxonomy-v6]], [[tasklist/dt-transactional-save.tasks|dt-transactional-save]], [[tasklist/exercise-content-storage.tasks|exercise-content-storage]], [[tasklist/exercise-gen-cost.tasks|exercise-gen-cost]], [[tasklist/fixes-2026-11-16.tasks|fixes-2026-11-16]], [[tasklist/fixes-2026-11-26.tasks|fixes-2026-11-26]], [[tasklist/fixes-2026-12-22.tasks|fixes-2026-12-22]], [[tasklist/grammar-drills.tasks|grammar-drills]], [[tasklist/idiom-trainer.tasks|idiom-trainer]], [[tasklist/ink-and-lacquer.tasks|ink-and-lacquer]], [[tasklist/japanese-grammar-drill.tasks|japanese-grammar-drill]], [[tasklist/jev-entailment-judge.tasks|jev-entailment-judge]], [[tasklist/knowledge-report.tasks|knowledge-report]], [[tasklist/latency.tasks|latency]], [[tasklist/lookahead-preteaching.tasks|lookahead-preteaching]], [[tasklist/mobile-redesign.tasks|mobile-redesign]], [[tasklist/new-language-content-packs.tasks|new-language-content-packs]], [[tasklist/particle-drill.tasks|particle-drill]], [[tasklist/planner-surface-fixes.tasks|planner-surface-fixes]], [[tasklist/practice-progress-clarity.tasks|practice-progress-clarity]], [[tasklist/retire-dt-cards.tasks|retire-dt-cards]], [[tasklist/review-2026-11-22.tasks|review-2026-11-22]], [[tasklist/review-2026-12-11.tasks|review-2026-12-11]], [[tasklist/security-hardening.tasks|security-hardening]], [[tasklist/session-budget-settings.tasks|session-budget-settings]], [[tasklist/session-modules.tasks|session-modules]], [[tasklist/shadowing.tasks|shadowing]], [[tasklist/test-sentence-references.tasks|test-sentence-references]], [[tasklist/vocab-placement.tasks|vocab-placement]], [[tasklist/vocabulary-aware-test-selection.tasks|vocabulary-aware-test-selection]], [[tasklist/word-upload-queue.tasks|word-upload-queue]], [[tasklist/zh-ja-content-seeding.tasks|zh-ja-content-seeding]]
+- By topic: [[tasklist/answer-length-distractors.tasks|answer-length-distractors]], [[tasklist/billing.tasks|billing]], [[tasklist/calibration.tasks|calibration]], [[tasklist/distractor-judge-calibration.tasks|distractor-judge-calibration]], [[tasklist/dt-answer-lockin-drill.tasks|dt-answer-lockin-drill]], [[tasklist/dt-guided-self-repair.tasks|dt-guided-self-repair]], [[tasklist/dt-single-call-grader.tasks|dt-single-call-grader]], [[tasklist/dt-taxonomy-v6.tasks|dt-taxonomy-v6]], [[tasklist/dt-transactional-save.tasks|dt-transactional-save]], [[tasklist/exercise-content-storage.tasks|exercise-content-storage]], [[tasklist/exercise-gen-cost.tasks|exercise-gen-cost]], [[tasklist/fixes-2026-11-16.tasks|fixes-2026-11-16]], [[tasklist/fixes-2026-11-26.tasks|fixes-2026-11-26]], [[tasklist/fixes-2026-12-22.tasks|fixes-2026-12-22]], [[tasklist/grammar-drills.tasks|grammar-drills]], [[tasklist/idiom-trainer.tasks|idiom-trainer]], [[tasklist/ink-and-lacquer.tasks|ink-and-lacquer]], [[tasklist/japanese-grammar-drill.tasks|japanese-grammar-drill]], [[tasklist/jev-entailment-judge.tasks|jev-entailment-judge]], [[tasklist/knowledge-report.tasks|knowledge-report]], [[tasklist/latency.tasks|latency]], [[tasklist/lookahead-preteaching.tasks|lookahead-preteaching]], [[tasklist/mobile-redesign.tasks|mobile-redesign]], [[tasklist/new-language-content-packs.tasks|new-language-content-packs]], [[tasklist/particle-drill.tasks|particle-drill]], [[tasklist/planner-surface-fixes.tasks|planner-surface-fixes]], [[tasklist/practice-progress-clarity.tasks|practice-progress-clarity]], [[tasklist/retire-dt-cards.tasks|retire-dt-cards]], [[tasklist/review-2026-11-22.tasks|review-2026-11-22]], [[tasklist/review-2026-12-11.tasks|review-2026-12-11]], [[tasklist/security-hardening.tasks|security-hardening]], [[tasklist/session-budget-settings.tasks|session-budget-settings]], [[tasklist/session-modules.tasks|session-modules]], [[tasklist/shadowing.tasks|shadowing]], [[tasklist/test-sentence-references.tasks|test-sentence-references]], [[tasklist/vocab-placement.tasks|vocab-placement]], [[tasklist/welcome-flow.tasks|welcome-flow]], [[tasklist/vocabulary-aware-test-selection.tasks|vocabulary-aware-test-selection]], [[tasklist/word-upload-queue.tasks|word-upload-queue]], [[tasklist/zh-ja-content-seeding.tasks|zh-ja-content-seeding]]
 - Plans and runbooks: [[tasklist/content-pipeline-remediation.plan|content-pipeline-remediation.plan]], [[tasklist/exercise-gen-cost.implementation-plan|exercise-gen-cost.implementation-plan]], [[tasklist/grammar-drill-tracking-runbook|grammar-drill-tracking-runbook]], [[tasklist/report-and-placement-apply-runbook|report-and-placement-apply-runbook]], [[tasklist/word-list-import.plan|word-list-import.plan]]
 
 ## Scripts
@@ -271,7 +275,7 @@ Newest first. They record what was true on their date and are not updated.
 - [[design/dt-feedback/option-1-focused-correction/SPEC]]: DT Feedback — Option 1: Focused Correction
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]]: DT Feedback — Option 2: Guided Self-Repair (hint ladder, retry before reveal)
 - [[design/dt-feedback/option-3-pattern-coach/SPEC]]: DT Feedback — Option 3: Pattern Coach
-- `wiki/demos/`: the HTML mock-ups behind the mobile shell, prestudy, practice progress and My vocabulary
+- `wiki/demos/`: the HTML mock-ups behind the mobile shell, prestudy, practice progress and My vocabulary, and the welcome flow
 
 ## Archive
 

@@ -112,8 +112,16 @@ OTP passwordless login. `auth_bp.auth_service` (`AuthService`) and `auth_bp.devi
 | POST | `/api/auth/refresh-token` | `auth.refresh_token` | none (cookie); 60/min per IP | Reads the refresh cookie, rotates it, returns `{success, jwt_token}`. `400` no cookie, `401` rejected. | `base.js` |
 | POST | `/api/auth/device-restore` | `auth.device_restore` | none (device cookie); 30/min per IP | Validates and rotates the trusted-device cookie, mints a session (`mint_session_for_user`), returns the user and `jwt_token`; `401` clears the device cookie. `503` when the device service is missing. | `base.js` |
 | GET | `/api/auth/profile` | `auth.get_profile` | JWT | `AuthService.get_user_profile` (reads `users`). `404` when no row. | `login.js` |
-| POST | `/api/auth/mark-welcome-seen` | `auth.mark_welcome_seen` | JWT | Idempotent flag on `users`. | `onboarding.js` |
 | POST | `/api/auth/logout` | `auth.logout` | JWT | Revokes the device row, signs the session out (not for the batch identity), clears both cookies. | `base.js` |
+
+## `/api/welcome` — [routes/welcome.py](../../routes/welcome.py)
+
+New-learner welcome ([[features/welcome-flow.tech]]). In the repo 2026-12-22, not deployed.
+
+| Method | Path | Handler | Auth | Notes | Client |
+|---|---|---|---|---|---|
+| GET | `/api/welcome/options` | `welcome_api.get_options` | JWT | `?language_id&definition_language_id` → levels, modules, templates, minutes per slot, `placement_ready`. `400` unknown language. | `onboarding.js` |
+| POST | `/api/welcome` | `welcome_api.save_welcome` | JWT; 10/min, 60/h | Saves the plan, stated level and native language, then `has_seen_welcome` → `plan`, `next`, `definition_language_id`. `400` invalid answers. | `onboarding.js` |
 
 ## `/api/tests` — package [routes/tests/](../../routes/tests/)
 

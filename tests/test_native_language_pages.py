@@ -11,18 +11,15 @@ wired to the right endpoints/i18n keys. Full interactive click-through
 from tests._page_source import page_source
 
 
-class TestOnboardingNativePicker:
-    """GET /welcome renders onboarding.html with the L1 picker."""
+class TestWelcome:
+    """GET /welcome renders the shell onboarding.js draws the steps into."""
 
-    def test_welcome_renders_native_picker(self, client):
+    def test_welcome_renders_and_saves_through_one_endpoint(self, client):
         html = page_source(client, '/welcome')
-        # The three selectable cards, one per supported language id.
-        assert 'native-language-card' in html
-        assert 'data-id="1"' in html and 'data-id="2"' in html and 'data-id="3"' in html
-        # i18n hook for the prompt copy.
-        assert 'onboarding.native_title' in html
-        # Persists server-side, not via localStorage.
-        assert '/api/users/native-language' in html
+        assert 'id="wlStep"' in html and 'id="wlDock"' in html
+        assert 'data-session-url="/session"' in html and 'data-placement-url="/placement"' in html
+        assert "'/api/welcome'" in html
+        assert 'mark-welcome-seen' not in html
 
 
 class TestProfileNativeField:

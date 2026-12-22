@@ -4,7 +4,7 @@
 Backs the small "i" info button shown on every test-taking page: the first
 time a user reaches a given test type they get an explainer modal shown
 automatically; after that it's only reachable via the info button. Mirrors
-users.has_seen_welcome (see services/auth_service.py mark_welcome_seen) but
+users.has_seen_welcome (set by services/welcome.py) but
 keyed per test_type instead of being a single global flag — see
 migrations/add_test_intro_seen.sql for why this is a table and not another
 boolean column on users.

@@ -459,6 +459,37 @@ describe('boot and intro', () => {
 // Items and probes
 // ---------------------------------------------------------------------------
 
+describe('opened from the welcome steps', () => {
+  const FROM = '?lang=2&def=2&from=welcome';
+
+  it('starts at once with the meanings it was given and leads on to the session', async () => {
+    routes['POST /start'] = started(ZH_M1);
+    window.LinguaI18n.currentLanguage = () => 'ja';
+    await boot({ search: FROM });
+    const start = calls.find((c) => c.path === '/start');
+    expect(start.body).toEqual({ word_language_id: 2, definition_language_id: 2 });
+    expect(visible('plcItem')).toBe(true);
+    expect($('plcDoneBtn').getAttribute('href')).toBe('/session');
+    expect($('plcDoneBtn').textContent).toBe('Start today’s session');
+    expect($('plcLeave').getAttribute('href')).toBe('/session');
+    expect(window.LinguaShell.setTaskHeader).toHaveBeenCalledWith({ backHref: '/session' });
+  });
+
+  it('is never a dead end when no placement can start', async () => {
+    routes['POST /start'] = { ok: false, status: 404, body: { status: 'error' } };
+    await boot({ search: FROM });
+    expect($('plcMessage').dataset.state).toBe('unavailable');
+    expect(visible('plcDoneBtn')).toBe(true);
+    expect(visible('plcNewBtn')).toBe(false);
+  });
+
+  it('changes nothing for a placement opened from My vocabulary', async () => {
+    await boot({ search: '?lang=2' });
+    expect(visible('plcIntro')).toBe(true);
+    expect($('plcDoneBtn').getAttribute('href')).toBe('/profile');
+  });
+});
+
 describe('item rendering', () => {
   it('a meaning item shows the word only: no reading, even if a payload carried one', async () => {
     await startTest('1', { ...ZH_M1, pronunciation: 'xuéxí', reading: 'xuéxí' });

@@ -40,6 +40,16 @@ CONFIG = {
     'gap_answer_cap_s': 60,
 }
 
+# Exam levels a learner may state in the welcome steps, easiest first, and the zipf band (7 = the
+# commonest words) their placement opens at (ADR-087): the band of the median word of the level's list
+# in the placement pool. HSK (2025) and JLPT: measured 2026-12-22 by scripts/measure_level_bands.py.
+# CEFR: assumed, the app has no CEFR word list.
+START_BAND: dict[int, dict[str, int]] = {
+    LANG_ZH: {'hsk1': 6, 'hsk2': 6, 'hsk3': 6, 'hsk4': 6, 'hsk5': 5, 'hsk6': 4, 'hsk7': 4},
+    LANG_JA: {'n5': 5, 'n4': 4, 'n3': 4, 'n2': 3, 'n1': 3},
+    LANG_EN: {'a1': 7, 'a2': 6, 'b1': 5, 'b2': 4, 'c1': 3, 'c2': 2},
+}
+
 STOP_REASONS = ('precision', 'cap', 'time', 'exhausted', 'learner', 'abandoned')
 COMPLETE_REASONS = ('precision', 'cap', 'time', 'exhausted')
 
@@ -50,6 +60,16 @@ def family(language_id: int) -> str:
 
 def has_reading(language_id: int) -> bool:
     return language_registry.has_feature(int(language_id), 'pronunciation_calibration')
+
+
+def level_code(language_id: int, list_level: str) -> str:
+    """The stated-level code of an exam list's level ('3' of HSK → 'hsk3', '7-9' → 'hsk7', 'N5' → 'n5')."""
+    return f"hsk{list_level.split('-')[0]}" if is_zh(language_id) else list_level.lower()
+
+
+def start_band_for(language_id: int, stated_level: Optional[str]) -> Optional[int]:
+    """The band a placement opens at; None ('new', 'unsure', never asked) = commonest words first."""
+    return START_BAND.get(int(language_id), {}).get(stated_level or '')
 
 
 def is_zh(language_id: int) -> bool:
@@ -107,8 +127,13 @@ def session_sds(tallies: dict, frame: Sequence[int], language_id: int) -> tuple[
 
 # ---------------------------------------------------------------- warm-up and allocation (§6)
 
-def warmup_order(rng: random.Random) -> list[int]:
-    """First pass commonest band first (7 → 1), second pass a random order: 14 bands."""
+def warmup_order(rng: random.Random, start_band: Optional[int] = None) -> list[int]:
+    """The 14 opening bands, two per band. With ``start_band`` (the learner stated a level, ADR-087) each pass
+    works outwards from it, the commoner band first on a tie. Without: first pass commonest band first
+    (7 → 1), second pass a random order."""
+    if start_band is not None:
+        outwards = sorted(range(1, N_BANDS + 1), key=lambda b: (abs(b - start_band), -b))
+        return outwards * 2
     second = list(range(1, N_BANDS + 1))
     rng.shuffle(second)
     return list(range(N_BANDS, 0, -1)) + second

@@ -35,6 +35,18 @@ Says PASS or FAIL for launching placement in a language pair (at least 90% of wo
 python scripts/placement_readiness_gate.py --word-language 3
 ```
 
+## `measure_level_bands.py`
+
+Shows which word-frequency band each HSK and JLPT level sits in, and compares it with `START_BAND` in `services/placement_design.py`, which decides where a new learner's placement opens (ADR-087). Run after the placement pool or the exam word lists change. Exits with code 1 when they differ.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** None
+
+```bash
+python -m scripts.measure_level_bands
+```
+
 ## `dump_calibration_distractors.py`
 
 Prints real items for a person to read, and counts mechanical faults.

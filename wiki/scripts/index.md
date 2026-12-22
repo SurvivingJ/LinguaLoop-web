@@ -15,7 +15,7 @@ Every command-line script we keep, what it is for and how to run it. All 142 fil
 | [[scripts/vocabulary-and-senses]] | 25 | The dictionary: words, two-level definitions, glosses in other languages, embeddings, readings, and the links between a test and its words. |
 | [[scripts/exercises]] | 28 | Word assets and vocabulary-ladder exercises: building them with hosted models or in a Claude Code session, audio, explanations, measure words and counters, and the lookup files the exercises need. |
 | [[scripts/reading-aids-and-zh-text]] | 8 | Pinyin, furigana and pitch for tests, and the tools for fixing Chinese word splitting in stored tests. |
-| [[scripts/calibration-and-placement]] | 8 | The pool of words used to estimate vocabulary size, its cached wrong answers, and the checks to run after changing the SQL behind it. |
+| [[scripts/calibration-and-placement]] | 9 | The pool of words used to estimate vocabulary size, its cached wrong answers, and the checks to run after changing the SQL behind it. |
 | [[scripts/dual-translation]] | 9 | Grading, error profiles, grading data, and the native-language reference sentences. |
 | [[scripts/drills-and-languages]] | 14 | Grammar, particle and idiom content kept as files in the repo, and what is needed to add a study language. |
 | [[scripts/evaluation]] | 27 | Measuring generation quality, judges, tiers, prompts and test selection. |
@@ -167,6 +167,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `load_vocab_list.py` | [[scripts/vocabulary-and-senses]] |
 | `measure_entailment_ab.py` | [[scripts/evaluation]] |
 | `measure_judge_flag_rate.py` | [[scripts/evaluation]] |
+| `measure_level_bands.py` | [[scripts/calibration-and-placement]] |
 | `measure_selection_quality.py` | [[scripts/evaluation]] |
 | `merge_classifier_curation.py` | [[scripts/exercises]] |
 | `merge_counter_curation.py` | [[scripts/exercises]] |

@@ -98,8 +98,9 @@ def _session_rng(session_id: str, salt: str = '') -> random.Random:
     return random.Random(f'placement:{session_id}:{salt}')
 
 
-def _warmup_order(session_id: str) -> list[int]:
-    return pd.warmup_order(_session_rng(session_id, 'warmup'))
+def _warmup_order(session: dict) -> list[int]:
+    """The session's opening order: the same on every answer and on resume (ADR-087)."""
+    return pd.warmup_order(_session_rng(session['id'], 'warmup'), session.get('start_band'))
 
 
 def _draws(session_id: str, response_id: int) -> dict:
@@ -166,6 +167,22 @@ def frame_for(language_id: int, definition_language_id: int) -> list[int]:
     return [int(x) for x in frame]
 
 
+def definition_language_for(language_id: int, preferred: Optional[int]) -> Optional[int]:
+    """The language a placement of ``language_id`` can show meanings in: ``preferred`` when the word pool has
+    it, else English, else None (no placement for this language)."""
+    if int(language_id) not in PLACEMENT_LANGUAGES:
+        return None
+    for definition_id in (preferred, pd.LANG_EN):
+        if definition_id is None:
+            continue
+        try:
+            if any(frame_for(language_id, definition_id)):
+                return int(definition_id)
+        except PlacementError:
+            continue
+    return None
+
+
 def _session_row(user_id: str, session_id: str) -> Optional[dict]:
     db = get_supabase_admin()
     rows = (db.table('calibration_sessions').select('*').eq('id', session_id).eq('user_id', user_id)
@@ -191,11 +208,21 @@ def _starts_today(user_id: str, language_id: int, now: datetime) -> int:
     return len(rows)
 
 
-def _insert_session(user_id: str, language_id: int, definition_language_id: int) -> dict:
+def _stated_level(user_id: str, language_id: int) -> Optional[str]:
+    """The exam level the learner stated for this language; None without a plan or an answer."""
+    db = get_supabase_admin()
+    rows = (db.table('user_study_plans').select('stated_level').eq('user_id', user_id)
+            .eq('language_id', int(language_id)).limit(1).execute().data or [])
+    return rows[0].get('stated_level') if rows else None
+
+
+def _insert_session(user_id: str, language_id: int, definition_language_id: int,
+                    start_band: Optional[int]) -> dict:
     db = get_supabase_admin()
     rows = db.table('calibration_sessions').insert({
         'user_id': user_id, 'word_language_id': int(language_id),
         'definition_language_id': int(definition_language_id), 'mode': MODE,
+        'start_band': start_band,
     }).execute().data or []
     if not rows:
         raise RuntimeError('could not open a placement session')
@@ -371,8 +398,9 @@ def start(user_id: str, language_id: int, definition_language_id: int, *, now: O
     if _starts_today(user_id, language_id, now) >= DAILY_STARTS_PER_LANGUAGE:
         raise PlacementError('You can start at most 3 placements per language per day', 429, 'RATE_LIMITED')
     frame_for(language_id, definition_language_id)               # 404 early for a pair with no pool
-    session = _insert_session(user_id, language_id, definition_language_id)
-    order = _warmup_order(session['id'])
+    start_band = pd.start_band_for(language_id, _stated_level(user_id, language_id))
+    session = _insert_session(user_id, language_id, definition_language_id, start_band)
+    order = _warmup_order(session)
     item = _rpc('calibration_placement_next_item', {
         'p_user_id': user_id, 'p_session_id': session['id'], 'p_band': order[0],
         'p_exclude_days': pd.CONFIG['exclude_days']})
@@ -391,7 +419,7 @@ def _resume_item(user_id: str, session: dict) -> Optional[dict]:
                                                                int(session['word_language_id']))
     frame = frame_for(int(session['word_language_id']), int(session['definition_language_id']))
     band = pd.next_band(tallies, frame, int(session['word_language_id']), _session_rng(session['id'], 'resume'),
-                        order=_warmup_order(session['id'])) or pd.N_BANDS
+                        order=_warmup_order(session)) or pd.N_BANDS
     return _rpc('calibration_placement_next_item', {
         'p_user_id': user_id, 'p_session_id': session['id'], 'p_band': band,
         'p_exclude_days': pd.CONFIG['exclude_days']})
@@ -411,7 +439,7 @@ def answer(user_id: str, session_id: str, response_id: int, position: Optional[i
     next_band = None
     if prev is not None and pd.may_start_new_word(prev, lang):
         next_band = pd.next_band(prev, frame, lang, _session_rng(session_id, f'band:{response_id}'),
-                                 order=_warmup_order(session_id))
+                                 order=_warmup_order(session))
     out = _rpc('calibration_placement_answer', {
         'p_user_id': user_id, 'p_session_id': session_id, 'p_response_id': int(response_id),
         'p_position': position, 'p_latency_ms': latency_ms, 'p_next_band': next_band,
@@ -430,7 +458,7 @@ def answer(user_id: str, session_id: str, response_id: int, position: Optional[i
                 reason = 'exhausted'
             elif pd.may_start_new_word(tallies, lang):
                 band = pd.next_band(tallies, frame, lang, _session_rng(session_id, f'band2:{response_id}'),
-                                    order=_warmup_order(session_id))
+                                    order=_warmup_order(session))
                 next_item = _rpc('calibration_placement_next_item', {
                     'p_user_id': user_id, 'p_session_id': session_id, 'p_band': band,
                     'p_exclude_days': pd.CONFIG['exclude_days']}) if band else None
