@@ -288,32 +288,3 @@ def resolve_variants(
         else:
             _set(err, *_residual(_model(err), lemmas_differ=True, lookup_ran=lookup_ran))
     return counts
-
-
-def resolve_variant(
-    db, *, learner_form: str, corrected_form: str, l2_code: str,
-    l1_language_id: Optional[int], model_variant: Optional[str],
-    l2_language_id: Optional[int] = None,
-) -> tuple[str, str]:
-    """Single-error form of :func:`resolve_variants` → ``(variant, basis)``.
-
-    `l2_language_id` is resolved from `l2_code` via DimensionService when not
-    given (a failed lookup leaves the lemma steps skipped, never raises)."""
-    if l2_language_id is None:
-        try:
-            from services.dimension_service import DimensionService
-            l2_language_id = DimensionService.get_language_id(l2_code, db)
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("dual_translation.word_choice_variant: no language id for %r (%s)", l2_code, exc)
-            l2_language_id = None
-    err = {
-        "subtype": WORD_CHOICE,
-        "learner_form": learner_form,
-        "corrected_form": corrected_form,
-        "explanation_variant": model_variant,
-    }
-    counts = resolve_variants(
-        db, [err], l2_code=l2_code, l2_language_id=l2_language_id, l1_language_id=l1_language_id,
-    )
-    basis = next(b for b, n in counts.items() if n)
-    return err["explanation_variant"], basis

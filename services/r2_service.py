@@ -1,7 +1,7 @@
 # services/r2_service.py
 import boto3
 from botocore.config import Config as BotoConfig
-from botocore.exceptions import ClientError, BotoCoreError
+from botocore.exceptions import ClientError
 import logging
 
 logger = logging.getLogger(__name__)
@@ -70,85 +70,7 @@ class R2Service:
                 logger.warning(f"Bucket '{self.bucket_name}' does not exist")
             else:
                 raise e
-    
-    def upload_audio(self, filename: str, audio_data: bytes) -> bool:
-        """
-        Upload audio data to R2 bucket
-        
-        Args:
-            filename: Name of the file (e.g., "test-slug.mp3")
-            audio_data: Binary audio data
-            
-        Returns:
-            bool: True if successful, False otherwise
-        """
-        if not self.r2_client:
-            logger.error("R2 client not initialized")
-            return False
 
-        try:
-            logger.debug(f"Uploading {filename} to R2 bucket: {self.bucket_name} ({len(audio_data)} bytes)")
-            
-            # Upload to bucket root (not in subdirectory)
-            self.r2_client.put_object(
-                Bucket=self.bucket_name,
-                Key=filename,  # File goes to bucket root
-                Body=audio_data,
-                ContentType='audio/mpeg',
-                CacheControl='public, max-age=31536000',  # Cache for 1 year
-                Metadata={
-                    'uploaded-by': 'linguadojo-backend',
-                    'content-type': 'audio/mpeg'
-                }
-            )
-            
-            logger.info(f"Successfully uploaded {filename} to R2")
-
-            # Log the public URL if available
-            if self.public_url:
-                public_url = f"{self.public_url}/{filename}"
-                logger.debug(f"Public URL: {public_url}")
-
-            return True
-
-        except ClientError as e:
-            error_code = e.response['Error']['Code']
-            logger.error(f"AWS ClientError uploading {filename}: {error_code} - {e}")
-            return False
-        except BotoCoreError as e:
-            logger.error(f"BotoCoreError uploading {filename}: {e}")
-            return False
-        except Exception as e:
-            logger.error(f"Unexpected error uploading {filename}: {e}")
-            return False
-    
-    def file_exists(self, filename: str) -> bool:
-        """
-        Check if audio file exists in R2 bucket
-        
-        Args:
-            filename: Name of the file to check
-            
-        Returns:
-            bool: True if file exists, False otherwise
-        """
-        if not self.r2_client:
-            return False
-        
-        try:
-            self.r2_client.head_object(Bucket=self.bucket_name, Key=filename)
-            return True
-        except ClientError as e:
-            error_code = e.response['Error']['Code']
-            if error_code == '404':
-                return False
-            else:
-                logger.error(f"Error checking file existence: {e}")
-                return False
-        except Exception as e:
-            logger.error(f"Unexpected error checking file: {e}")
-            return False
-    
     def get_audio_url(self, slug: str) -> str:
         """
         Get public URL for audio file

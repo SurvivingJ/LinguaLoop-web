@@ -7747,6 +7747,17 @@ Owner: "Yes, once the move finishes, compact". The `word_assets` move and its `V
 ## [2026-12-22] update | Applied live (owner go-ahead): VACUUM FULL public.word_assets
 Owner: "Can you run the vacuum now?" (after being told to ask on or after 2026-12-29). Before: no long transactions and no locks on the table. After: `word_assets` 106 MB to 20 MB, database 459 MB to 374 MB (391.7 million bytes); 96,930 rows, all with `content_path`; reject-rate view unchanged; a moved sense loads through the renderer. This supersedes the "not run" line in the entry above.
 
+## [2026-12-22] update | Old fallbacks and unused code deleted
+Owner asked, after a legacy audit. Code only; the database was not changed. Deleted: `utils/question_validator.py`, `services/model_arena/`, `prompts/` and the built-in prompts in the prose, title and question writers, the gloss generator and its backfill script, `PromptService`, unused functions and constants. One read path now where there were two: the daily-session bundles, `GET /api/dual-translation/next`, classifier drill sessions, submission and study-plan saves. A failure there now surfaces instead of switching to the older path. Kept because the live database still needs them: the DT grading claim, the `exercise_explanations` fallback (TASK-1237), the classifier mastery batch fallback; and the legacy daily load, used by learners with no study plan.
+
+## [2026-12-22] update | Old daily load removed; study plan required
+Owner asked. Code only; the database was not changed. Removed `TestService._compute_daily_load` and its
+helpers, three config values only it used, its last two-query backup in `_enrich_daily_load`, the dead
+`study_plan_enabled` flag and its "preview mode" banner, and six generation settings nothing read. With no
+plan the daily-load APIs answer `409 STUDY_PLAN_REQUIRED`; `/session` and `/tests` send the learner to
+`/study-plan`, which returns them after a template is chosen. See [[decisions/ADR-086-study-plan-required]].
+Checked: ruff, pytest, vitest, eslint, and the three flows in Chromium with the API faked.
+
 ## [2026-12-22] update | Unused audio and old Japanese exercise files deleted (live storage)
 Owner approved ("Yes go ahead"). Permanently deleted 1,088 files, after re-checking each against the live data: 199 R2 audio files whose test no longer exists (156 MB); 233 R2 recordings replaced by the 2026-12-22 re-record (223 MB), so the `old_url` values in `data/audio_rerecord/2026-12-22.jsonl` (branch `claude/sleepy-turing-8atp22`) no longer resolve; 656 `exercise-content/ja/` files that no `exercises` row pointed at (4.7 MB). Exact names: `data/storage_cleanup/2026-12-22/`. **Checked after:** all 1,012 test recordings present in R2; no exercise row is missing its content file; 11,389 files under `explanations/` untouched. No database rows changed. **For the storage audit of the same day (D4):** its 12,045 "orphaned" `exercise-content` files included the 11,389 explanation files, which the app reads; the real orphans were these 656.
 
@@ -7764,3 +7775,15 @@ Owner: "Yes". Migration 20261222125925. Checked after: live body equals the file
 
 ## [2026-12-22] update | Applied live (owner go-ahead): storage.objects indexes rebuilt
 Owner: "Yes". Plain `REINDEX INDEX` on seven indexes, each its own transaction (0.05 to 0.9 s): indexes 40.4 to 18.7 MB, database 363.4 to 341.7 million bytes (326 MB). Checked after: 10 indexes, all valid, none left over; 39,224 rows; files read from three buckets and one folder listed; no errors in the logs. Also fixed `tests/test_auth_jwks.py`, which failed for about 1 random key in 200 (seen once in CI). Page updated: [[evaluations/database-audit-2026-12-22]], index.
+
+## [2026-12-22] update | Ladder levels by language, and the offline upload package
+Owner asked. **Ladder levels:** every writer of `user_word_ladder` now sets `active_levels` for the word's
+language (`active_levels_for_senses`); before, they used English's levels or the column's all-nine default.
+zh/ja have no L5/L8 exercises, so a word listing level 5 could not pass ring 2. `compute_active_levels`
+now requires `language_id`, and unclassified words get only the language's levels. A batch containing a
+proper noun no longer fails in `init_ladders`. Existing rows: `migrations/fix_ladder_active_levels_by_language.sql`
+(382 rows when previewed) is **NOT APPLIED**; run it after this code is live. The dormant SQL function
+`ladder_record_attempt` still creates rows with all nine levels (no caller in the app).
+**Offline package:** capture lost every `word_assets` row (content goes to Storage, ADR-083). The package now
+carries the content files; `scratch_offline/upload_asset_files.py` uploads them before the SQL.
+Captures made since 2026-12-13 must be re-captured (delete the run's `upload_writes.jsonl`).

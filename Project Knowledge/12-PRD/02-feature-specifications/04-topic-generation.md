@@ -278,7 +278,6 @@ class TopicGenConfig:
 **Environment Variables**:
 - `TOPIC_DAILY_QUOTA`: Override daily quota
 - `TOPIC_SIMILARITY_THRESHOLD`: Override similarity threshold
-- `TOPIC_MAX_CANDIDATES`: Override Explorer output size
 - `TOPIC_LLM_MODEL`: Override LLM model
 - Dry run: pass `--dry-run` to `scripts/run_topic_generation.py`
 - `OPENROUTER_API_KEY`: Required for LLM calls

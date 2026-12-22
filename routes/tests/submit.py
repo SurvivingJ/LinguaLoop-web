@@ -67,28 +67,13 @@ def _unwrap_rpc_response(rpc_name, response_data, on_success):
     return _submission_failure_response(rpc_name, response_data)
 
 
-def _is_missing_function_error(exc) -> bool:
-    """PostgREST's "no function matches these argument names" (PGRST202)."""
-    text = str(exc)
-    try:
-        payload = exc.json() if hasattr(exc, 'json') else {}
-    except Exception:
-        payload = {}
-    code = (payload or {}).get('code') if isinstance(payload, dict) else None
-    return code == 'PGRST202' or 'PGRST202' in text or 'Could not find the function' in text
-
-
 def _submit_rpc(client, rpc_name, user_id, test_id, language_id, test_type_id,
-                idempotency_key, extra, optional_param=None):
+                idempotency_key, extra):
     """Call one of the process_*_submission RPCs and handle JSONB response quirks.
 
     Returns the parsed RPC result dict on success, or a
     ``(jsonify_response, status_code)`` tuple on failure. Failure envelopes
     never include SQLERRM text — see CR-04.
-
-    ``optional_param`` names a parameter in ``extra`` that an older database
-    function may not have: when PostgREST reports the function missing, the
-    call is repeated once without it.
     """
     def _on_success(data):
         current_app.logger.info(
@@ -107,12 +92,6 @@ def _submit_rpc(client, rpc_name, user_id, test_id, language_id, test_type_id,
     try:
         response = client.rpc(rpc_name, params).execute()
     except Exception as e:
-        if optional_param in params and _is_missing_function_error(e):
-            current_app.logger.warning(
-                "%s has no %s yet; submitting without it", rpc_name, optional_param)
-            del extra[optional_param]
-            return _submit_rpc(client, rpc_name, user_id, test_id, language_id, test_type_id,
-                               params['p_idempotency_key'], extra)
         # supabase-py raises on JSONB responses; rescue the payload here so
         # we can dispatch both success and failure paths uniformly.
         error_data = e.json() if hasattr(e, 'json') else (e.args[0] if e.args else {})
@@ -124,12 +103,9 @@ def _submit_rpc(client, rpc_name, user_id, test_id, language_id, test_type_id,
 def _call_submission_rpc(client, user_id, test_id, language_id, test_type_id, db_responses, furigana_used=False, idempotency_key=None, prestudied=False):
     extra = {'p_responses': db_responses, 'p_furigana_used': bool(furigana_used)}
     if prestudied:
-        # Only sent when true, so a database without migrations/prestudy_elo_factor.sql
-        # keeps working for every ordinary submission; if the function lacks the
-        # parameter the attempt is graded at full K rather than failed.
         extra['p_prestudied'] = True
     return _submit_rpc(client, 'process_test_submission', user_id, test_id, language_id,
-                       test_type_id, idempotency_key, extra, optional_param='p_prestudied')
+                       test_type_id, idempotency_key, extra)
 
 
 def _call_dictation_submission_rpc(

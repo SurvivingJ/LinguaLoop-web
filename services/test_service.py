@@ -11,7 +11,7 @@ import threading
 import time
 import traceback
 import weakref
-from datetime import datetime, timezone, date
+from datetime import date
 from uuid import UUID
 
 from services.day_boundary import (
@@ -36,16 +36,19 @@ def daily_load_row_key(user_id, language_id, load_date) -> tuple:
 # Re-export from dimension_service for backwards compatibility
 from services.dimension_service import (
     DimensionService,
-    parse_language_id,
     LANGUAGE_ID_TO_NAME,
 )
 
 logger = logging.getLogger(__name__)
 
 
-#: Most recent attempts the legacy daily load looks at. Equal to PostgREST's
-#: default row cap, which already truncated this read; now it is explicit.
-DAILY_LOAD_ATTEMPT_WINDOW = 1000
+class StudyPlanRequired(Exception):
+    """The learner has no study plan for this language, so there is no daily
+    load to build. web/errors.py answers it with 409 STUDY_PLAN_REQUIRED."""
+
+
+class DailyLoadUnavailable(Exception):
+    """The learner has a plan, but today's load could not be built from it."""
 
 
 class NoMatchingAttemptError(Exception):
@@ -298,58 +301,6 @@ class TestService:
     # TEST RETRIEVAL
     # -------------------------------------------------------------------------
 
-    def get_tests(self, language_id: int = None, difficulty: int = None,
-                  test_type: str = 'reading', limit: int = 50) -> List[Dict]:
-        """
-        Fetch tests list with optional filters.
-
-        Args:
-            language_id: Filter by language
-            difficulty: Filter by difficulty level
-            test_type: Order by this test type's ELO rating
-            limit: Maximum number of tests to return
-        """
-        if not self.admin:
-            return []
-
-        try:
-            query = self.admin.table('tests').select(
-                'id, slug, language_id, topic, difficulty, '
-                'listening_rating, reading_rating, dictation_rating, created_at'
-            )
-
-            if language_id:
-                lang_id = parse_language_id(language_id)
-                if lang_id:
-                    query = query.eq('language_id', lang_id)
-
-            if difficulty is not None:
-                query = query.eq('difficulty', str(int(difficulty)))
-
-            # Order by the appropriate rating column
-            type_key = (test_type or 'reading').lower()
-            order_col = 'reading_rating'
-            if type_key in ('listening', 'reading', 'dictation'):
-                order_col = f'{type_key}_rating'
-
-            query = query.order(order_col, desc=True).limit(limit)
-            result = query.execute()
-            data = result.data or []
-
-            # Ensure difficulty is int
-            for t in data:
-                if t.get('difficulty') is not None:
-                    try:
-                        t['difficulty'] = int(t['difficulty'])
-                    except (ValueError, TypeError):
-                        pass
-
-            return data
-
-        except Exception as e:
-            logger.error(f"Error fetching tests: {e}")
-            return []
-
     def get_test_by_slug(self, slug: str) -> Optional[Dict]:
         """
         Get a single test by slug with its questions.
@@ -435,17 +386,6 @@ class TestService:
                 return [raw]
         return []
 
-    def update_audio(self, test_id: int, audio_url: str) -> None:
-        """Update test with generated audio URL."""
-        if not self.admin:
-            return
-
-        self.admin.table('tests').update({
-            'audio_generated': True,
-            'audio_url': audio_url,
-            'updated_at': datetime.now(timezone.utc).isoformat()
-        }, returning='minimal').eq('id', test_id).execute()
-
     # -------------------------------------------------------------------------
     # TEST ATTEMPTS
     # -------------------------------------------------------------------------
@@ -521,20 +461,21 @@ class TestService:
 
     def get_or_create_daily_load(self, user_id: str, language_id: int) -> Dict:
         """
-        Get today's daily test load, or compute and cache it if not yet created.
+        Today's daily test load, built from the learner's study plan on first use.
 
-        Routing (Phase 13 — Study Plans):
-          1. If today's load already exists in daily_test_loads, return it.
-          2. Else if the user has a user_study_plans row for
-             (user, language_id), delegate to build_daily_session
-             (Tier C resolver — see [[features/study-plans.tech]]). On
-             success, the RPC has already UPSERTed daily_test_loads +
-             daily_test_load_items; re-fetch and enrich.
-          3. Else (or if build_daily_session returns E_NOPLAN / E_NOWEEK):
-             fall back to legacy _compute_daily_load.
+        An existing daily_test_loads row for today is served as it is. Otherwise
+        build_daily_session (Tier C resolver — see [[features/study-plans.tech]])
+        writes the row, which is read back and enriched.
 
         Returns dict with load_date, tests (enriched), and progress.
+
+        Raises StudyPlanRequired when the learner has no user_study_plans row
+        for the language, and DailyLoadUnavailable when the plan's day cannot
+        be built.
         """
+        if plan_row(self.admin, user_id, language_id) is None:
+            raise StudyPlanRequired(f'no study plan for language {language_id}')
+
         # ADR-022 / TASK-716: "today" is the learner's LOCAL date, resolved
         # through user_study_plans.timezone by the one shared helper that
         # routes/study_session.py also calls. Unset / invalid zones fail safe
@@ -547,109 +488,57 @@ class TestService:
         # we serve that row verbatim and never re-invoke the resolver — so
         # TASK-705's same-day-safe path is not exercised and no progress can be
         # disturbed. A forward move simply starts a new date.
-        existing = self.admin.table('daily_test_loads')\
+        existing = self._today_load_row(user_id, language_id, today)
+        if existing is None:
+            self._build_daily_load(user_id, language_id, date.fromisoformat(today))
+            existing = self._today_load_row(user_id, language_id, today)
+            if existing is None:
+                raise DailyLoadUnavailable('build_daily_session saved no daily load')
+
+        # GET /api/study-session reads this same row again for its targets
+        # and completed blocks; hand it over (latency 2026-11, ADR-043 B).
+        request_cache.put(daily_load_row_key(user_id, language_id, today), existing)
+        return self._enrich_daily_load(existing)
+
+    def _today_load_row(self, user_id: str, language_id: int, today: str) -> Optional[Dict]:
+        rows = self.admin.table('daily_test_loads')\
             .select('*')\
             .eq('user_id', user_id)\
             .eq('language_id', language_id)\
             .eq('load_date', today)\
-            .execute()
+            .execute().data
+        return rows[0] if rows else None
 
-        if existing.data:
-            # GET /api/study-session reads this same row again for its targets
-            # and completed blocks; hand it over (latency 2026-11, ADR-043 B).
-            request_cache.put(daily_load_row_key(user_id, language_id, today), existing.data[0])
-            return self._enrich_daily_load(existing.data[0])
+    def _build_daily_load(self, user_id: str, language_id: int, local_today: date) -> None:
+        """Run build_daily_session for ``local_today``; it upserts
+        daily_test_loads and daily_test_load_items."""
+        from services.study_plan_service import StudyPlanService, _monday_of
+        svc = StudyPlanService(db=self.admin)
+        # Pass the SAME local date the row lookup used (ADR-022). Letting the
+        # wrapper default to date.today() would reintroduce a second,
+        # server-local derivation of "today".
+        result = svc.build_daily_session(user_id, language_id, local_today)
 
-        # ------------------------------------------------------------------
-        # Phase 13 routing: try the Study Plan resolver first when a plan
-        # row exists; legacy _compute_daily_load below is the fallback for
-        # no plan row and for any resolver decline/crash.
-        # ------------------------------------------------------------------
-        if self._user_has_study_plan(user_id, language_id):
+        # E_NOWEEK: no weekly_plan_states row exists for the target week (a
+        # freshly-created plan, or the Sunday pacer has not seeded it yet).
+        # Compute the week once, then retry the resolver. This only fires on
+        # the absent-week code, never on a normal request.
+        if result.get('code') == 'E_NOWEEK':
             try:
-                from services.study_plan_service import StudyPlanService, _monday_of
-                svc = StudyPlanService(db=self.admin)
-                # Pass the SAME local date the row lookup above used (ADR-022).
-                # Letting the wrapper default to date.today() would reintroduce
-                # a second, server-local derivation of "today".
-                local_today = date.fromisoformat(today)
-                resolver_result = svc.build_daily_session(
-                    user_id, language_id, local_today,
-                )
+                week_start = date.fromisoformat(result.get('week_start') or '')
+            except (TypeError, ValueError):
+                week_start = _monday_of(local_today)
+            logger.info(
+                'build_daily_session E_NOWEEK for user=%s lang=%s; '
+                'computing weekly plan for week=%s and retrying',
+                user_id, language_id, week_start,
+            )
+            svc.compute_weekly_plan(user_id, language_id, week_start)
+            result = svc.build_daily_session(user_id, language_id, local_today)
 
-                # E_NOWEEK: no weekly_plan_states row exists for the target
-                # week (a freshly-created plan, or the Sunday pacer has not
-                # seeded it yet). Lazily compute the week once, then retry the
-                # resolver. This is rate-guarded by construction — it only fires
-                # on the absent-week code, never on a normal request — so the
-                # retry either succeeds or we fall through to legacy below.
-                if (isinstance(resolver_result, dict)
-                        and resolver_result.get('code') == 'E_NOWEEK'):
-                    raw_week = resolver_result.get('week_start')
-                    try:
-                        week_start = (
-                            date.fromisoformat(raw_week) if raw_week
-                            else _monday_of(local_today)
-                        )
-                    except (TypeError, ValueError):
-                        week_start = _monday_of(local_today)
-                    logger.info(
-                        'build_daily_session E_NOWEEK for user=%s lang=%s; '
-                        'lazily computing weekly plan for week=%s and retrying',
-                        user_id, language_id, week_start,
-                    )
-                    svc.compute_weekly_plan(user_id, language_id, week_start)
-                    resolver_result = svc.build_daily_session(
-                        user_id, language_id, local_today,
-                    )
-
-                # Non-error result means the RPC UPSERTed; re-fetch + enrich.
-                if isinstance(resolver_result, dict) and 'error' not in resolver_result:
-                    self._log_hydration_shortfalls(user_id, language_id, resolver_result)
-                    refetched = self.admin.table('daily_test_loads')\
-                        .select('*')\
-                        .eq('user_id', user_id)\
-                        .eq('language_id', language_id)\
-                        .eq('load_date', today)\
-                        .execute()
-                    if refetched.data:
-                        request_cache.put(daily_load_row_key(user_id, language_id, today), refetched.data[0])
-                        return self._enrich_daily_load(refetched.data[0])
-                else:
-                    # Logged error code (E_NOPLAN / E_NOWEEK / E_RPC); fall through.
-                    logger.info(
-                        'build_daily_session declined for user=%s lang=%s: %s; '
-                        'falling back to legacy _compute_daily_load',
-                        user_id, language_id, resolver_result,
-                    )
-            except Exception as e:
-                logger.warning(
-                    'build_daily_session crashed for user=%s lang=%s: %s; '
-                    'falling back to legacy _compute_daily_load',
-                    user_id, language_id, e,
-                )
-
-        # Legacy path
-        load_items = self._compute_daily_load(user_id, language_id)
-
-        if not load_items:
-            return {
-                'load_date': today,
-                'tests': [],
-                'progress': {'completed': 0, 'total': 0}
-            }
-
-        # Persist
-        record = self.admin.table('daily_test_loads').insert({
-            'user_id': user_id,
-            'language_id': language_id,
-            'load_date': today,
-            'test_ids': load_items,
-            'completed_test_ids': []
-        }).execute()
-
-        request_cache.put(daily_load_row_key(user_id, language_id, today), record.data[0])
-        return self._enrich_daily_load(record.data[0])
+        if 'error' in result:
+            raise DailyLoadUnavailable(f'build_daily_session declined: {result}')
+        self._log_hydration_shortfalls(user_id, language_id, result)
 
     @staticmethod
     def _log_hydration_shortfalls(user_id: str, language_id: int, resolver_result: Dict) -> None:
@@ -693,218 +582,14 @@ class TestService:
         except Exception as e:  # pragma: no cover - pure observability
             logger.debug('shortfall logging skipped: %s', e)
 
-    def _user_has_study_plan(self, user_id: str, language_id: int) -> bool:
-        """Cheap probe: does user_study_plans have a row for (user, language)?"""
-        try:
-            return plan_row(self.admin, user_id, language_id) is not None
-        except Exception as e:
-            logger.warning('user_study_plans probe failed: %s', e)
-            return False
-
-    def _compute_daily_load(self, user_id: str, language_id: int) -> List[Dict]:
-        """
-        Core algorithm for selecting up to 3 daily tests.
-
-        Strategy:
-        - 1-2 slots: tests the user performed poorly on (<70%) and haven't retried in 24h
-        - Remaining slots: new ELO-matched tests via the recommended RPC
-        """
-        MAX_TESTS = Config.MAX_DAILY_TESTS
-        POOR_THRESHOLD = Config.POOR_PERFORMANCE_THRESHOLD
-        COOLDOWN_SECONDS = Config.DAILY_TEST_COOLDOWN_SECONDS
-
-        now = datetime.now(timezone.utc)
-
-        # Session modules (ADR-032): a learner who switched a test type off in
-        # the Study Plan must not get it from this legacy path either. No plan
-        # row (or a failed read) means no exclusions.
-        excluded = self._excluded_modules(user_id, language_id)
-
-        # Build test_type id-to-code map
-        id_to_type_code = {}
-        if DimensionService._test_type_cache:
-            id_to_type_code = {v: k for k, v in DimensionService._test_type_cache.items()}
-
-        # Step 1: Find retry candidates (poorly performed tests)
-        try:
-            attempts_result = self.admin.table('test_attempts')\
-                .select('test_id, percentage, test_type_id, created_at, user_elo_after')\
-                .eq('user_id', user_id)\
-                .eq('language_id', language_id)\
-                .order('created_at', desc=True)\
-                .limit(DAILY_LOAD_ATTEMPT_WINDOW)\
-                .execute()
-        except Exception as e:
-            logger.error(f"Error fetching attempts for daily load: {e}")
-            attempts_result = type('obj', (object,), {'data': []})()
-
-        # Group by test_id, keep only the latest attempt per test
-        latest_by_test = {}
-        for a in (attempts_result.data or []):
-            if a['test_id'] not in latest_by_test:
-                latest_by_test[a['test_id']] = a
-
-        # Filter for retry candidates
-        retry_pool = []
-        for test_id, a in latest_by_test.items():
-            if a['percentage'] is None or a['percentage'] >= POOR_THRESHOLD:
-                continue
-            # Check cooldown: latest attempt must be older than 24 hours
-            try:
-                attempt_time = datetime.fromisoformat(a['created_at'].replace('Z', '+00:00'))
-                if (now - attempt_time).total_seconds() < COOLDOWN_SECONDS:
-                    continue
-            except (ValueError, TypeError):
-                continue
-            if excluded and id_to_type_code.get(a['test_type_id'], 'listening') in excluded:
-                continue
-            retry_pool.append(a)
-
-        # Sort by percentage ascending (worst performance first)
-        retry_pool.sort(key=lambda a: a['percentage'])
-
-        # Step 2: Select 1-2 retry tests
-        num_retries = min(2, len(retry_pool))
-        retry_tests = retry_pool[:num_retries]
-        num_new = MAX_TESTS - num_retries
-
-        # Build the load items from retries
-        load_items = []
-        selected_test_ids = set()
-
-        for r in retry_tests:
-            type_code = id_to_type_code.get(r['test_type_id'], 'listening')
-            load_items.append({
-                'test_id': r['test_id'],
-                'slot_type': 'retry',
-                'test_type': type_code,
-                'original_percentage': round(r['percentage'], 1)
-            })
-            selected_test_ids.add(r['test_id'])
-
-        # Step 3: Fill remaining slots with new ELO-matched tests
-        if num_new > 0:
-            try:
-                recommended_result = self.admin.rpc('get_recommended_tests', {
-                    'p_user_id': user_id,
-                    'p_language_id': language_id
-                }).execute()
-
-                recommended = recommended_result.data or []
-
-                # Filter out already-selected and already-attempted tests
-                new_tests = [
-                    t for t in recommended
-                    if t.get('test_id') not in selected_test_ids
-                    and t.get('test_id') not in latest_by_test
-                    and t.get('test_type', 'listening') not in excluded
-                ]
-
-                # One test per topic per day: two tests on the same topic let
-                # the first give away the second (a dictation and a reading
-                # on the same T-shirt, 2026-11-11 walkthrough).
-                topic_of = self._topics_for(
-                    [t.get('test_id') for t in new_tests] + list(selected_test_ids))
-                used_topics = {topic_of[tid] for tid in selected_test_ids if topic_of.get(tid)}
-
-                for t in new_tests:
-                    if num_new <= 0:
-                        break
-                    if t.get('test_id') in selected_test_ids:
-                        continue
-                    topic = topic_of.get(t.get('test_id'))
-                    if topic and topic in used_topics:
-                        continue
-                    if topic:
-                        used_topics.add(topic)
-                    load_items.append({
-                        'test_id': t['test_id'],
-                        'slot_type': 'new',
-                        'test_type': t.get('test_type', 'listening')
-                    })
-                    selected_test_ids.add(t['test_id'])
-                    num_new -= 1
-
-            except Exception as e:
-                logger.error(f"Error fetching recommended tests for daily load: {e}")
-
-        # Step 4: If still need more tests, fall back to a direct ELO-matched query.
-        # The recommended-tests RPC can under-serve (skill gaps, exhausted pool), so
-        # this last-resort query pulls active tests in the user's ELO band and — the
-        # point of TASK-707 — carries each test's *real* skill type so the runner
-        # mounts the correct player and rates the correct skill (F9). We read from
-        # test_skill_ratings (not `tests`) because both ELO and skill type live there,
-        # one row per (test, skill); the `tests!inner` embed scopes to the language and
-        # active tests.
-        if num_new > 0:
-            try:
-                # Approximate the user's ELO from their most recent attempt in this
-                # language. user_elo_after is per-skill, but the latest value is a
-                # good-enough centre for the band; unrated users default to 1200.
-                user_elo = 1200
-                for a in (attempts_result.data or []):
-                    # attempts_result is ordered created_at desc — first is most recent
-                    user_elo = a.get('user_elo_after') or 1200
-                    break
-
-                elo_min = max(400, user_elo - 200)
-                elo_max = min(3000, user_elo + 200)
-
-                fallback_result = self.admin.table('test_skill_ratings')\
-                    .select('test_id, elo_rating, dim_test_types(type_code), '
-                            'tests!inner(id, is_active, language_id)')\
-                    .eq('tests.language_id', language_id)\
-                    .eq('tests.is_active', True)\
-                    .gte('elo_rating', elo_min)\
-                    .lte('elo_rating', elo_max)\
-                    .limit(50)\
-                    .execute()
-
-                for r in (fallback_result.data or []):
-                    test_id = r['test_id']
-                    if test_id in selected_test_ids or test_id in latest_by_test:
-                        continue
-                    type_code = (r.get('dim_test_types') or {}).get('type_code', 'listening')
-                    if type_code in excluded:
-                        continue
-                    load_items.append({
-                        'test_id': test_id,
-                        'slot_type': 'new',
-                        'test_type': type_code
-                    })
-                    selected_test_ids.add(test_id)
-                    num_new -= 1
-                    if num_new <= 0:
-                        break
-
-            except Exception as e:
-                logger.error(f"Error in fallback test selection for daily load: {e}")
-
-        return load_items
-
-    def _excluded_modules(self, user_id: str, language_id: int) -> set:
-        """The learner's ``user_study_plans.excluded_modules`` as a set.
-
-        Empty when there is no plan row or the read fails (fail open: the legacy
-        path must keep producing a load).
-        """
-        try:
-            row = plan_row(self.admin, user_id, language_id)
-            if row:
-                return {m for m in (row.get('excluded_modules') or []) if isinstance(m, str)}
-        except Exception as e:
-            logger.warning(f"Could not read excluded_modules for daily load: {e}")
-        return set()
-
     @staticmethod
     def _normalize_load_item(item):
         """Coerce one test_ids element to the canonical dict shape.
 
-        Elements are dicts {test_id, test_type, slot_type, ...} from both the
-        legacy _compute_daily_load and the current build_daily_session
-        (phase13_build_daily_session_test_objs.sql). Defensively tolerate the
-        pre-fix build_daily_session output (bare UUID strings) so an old cached
-        row never 500s enrichment; bare strings lose the per-slot mode, so we
+        Elements are dicts {test_id, test_type, slot_type, ...} from
+        build_daily_session (phase13_build_daily_session_test_objs.sql).
+        Defensively tolerate its pre-fix output (bare UUID strings) so an old
+        cached row never 500s enrichment; bare strings lose the per-slot mode, so we
         default test_type='listening' / slot_type='new'.
         """
         if isinstance(item, str):
@@ -929,55 +614,21 @@ class TestService:
             }
 
         # Fetch full test details and their ELO ratings in ONE round trip
-        # (embedded resource; latency 2026-11, ADR-043 B). Falls back to the
-        # two separate queries below if the embed fails.
+        # (embedded resource; latency 2026-11, ADR-043 B).
         ids = [item['test_id'] for item in test_ids_list]
         tests_map: Dict[str, Dict] = {}
         ratings_map: Dict[str, Dict] = {}
-        embedded_ok = False
-        try:
-            tests_result = self.admin.table('tests').select(
-                'id, slug, title, language_id, difficulty, style, tier, '
-                'audio_url, audio_generated, is_custom, total_attempts, '
-                'test_skill_ratings(test_type_id, elo_rating, dim_test_types(type_code))'
-            ).in_('id', ids).execute()
-            for t in (tests_result.data or []):
-                ratings = t.pop('test_skill_ratings', None) or []
-                tests_map[t['id']] = t
-                for rating in ratings:
-                    type_code = (rating.get('dim_test_types') or {}).get('type_code', 'unknown')
-                    ratings_map.setdefault(t['id'], {})[type_code] = rating['elo_rating']
-            embedded_ok = True
-        except Exception as e:
-            logger.warning(f"Embedded tests+ratings read failed, using two queries: {e}")
-
-        if not embedded_ok:
-            try:
-                tests_result = self.admin.table('tests').select(
-                    'id, slug, title, language_id, difficulty, style, tier, '
-                    'audio_url, audio_generated, is_custom, total_attempts'
-                ).in_('id', ids).execute()
-
-                tests_map = {t['id']: t for t in (tests_result.data or [])}
-            except Exception as e:
-                logger.error(f"Error enriching daily load: {e}")
-                tests_map = {}
-
-        # Fetch ELO ratings for these tests (fallback path only)
-        if ids and not embedded_ok:
-            try:
-                ratings_result = self.admin.table('test_skill_ratings').select(
-                    'test_id, test_type_id, elo_rating, dim_test_types(type_code)'
-                ).in_('test_id', ids).execute()
-
-                for rating in (ratings_result.data or []):
-                    test_id = rating['test_id']
-                    type_code = rating.get('dim_test_types', {}).get('type_code', 'unknown')
-                    if test_id not in ratings_map:
-                        ratings_map[test_id] = {}
-                    ratings_map[test_id][type_code] = rating['elo_rating']
-            except Exception as e:
-                logger.error(f"Error fetching ratings for daily load: {e}")
+        tests_result = self.admin.table('tests').select(
+            'id, slug, title, language_id, difficulty, style, tier, '
+            'audio_url, audio_generated, is_custom, total_attempts, '
+            'test_skill_ratings(test_type_id, elo_rating, dim_test_types(type_code))'
+        ).in_('id', ids).execute()
+        for t in (tests_result.data or []):
+            ratings = t.pop('test_skill_ratings', None) or []
+            tests_map[t['id']] = t
+            for rating in ratings:
+                type_code = (rating.get('dim_test_types') or {}).get('type_code', 'unknown')
+                ratings_map.setdefault(t['id'], {})[type_code] = rating['elo_rating']
 
         enriched_tests = []
         for item in test_ids_list:
@@ -1056,19 +707,6 @@ class TestService:
             'all_complete': len(completed) >= total
         }
 
-    def _topics_for(self, test_ids) -> Dict:
-        """{test_id: topic_id} for these tests (missing/None topics omitted).
-        Best effort: {} on failure, which simply skips the topic check."""
-        ids = [t for t in dict.fromkeys(test_ids) if t]
-        if not ids:
-            return {}
-        try:
-            rows = self.admin.table('tests').select('id, topic_id').in_('id', ids).execute().data or []
-        except Exception as e:
-            logger.warning("topic lookup for daily load failed: %s", e)
-            return {}
-        return {r['id']: r.get('topic_id') for r in rows if r.get('topic_id')}
-
     def mark_daily_slot_complete_on_submit(self, user_id: str, language_id: int,
                                            test_id: str) -> bool:
         """Mark today's daily-load slot complete as soon as a test is submitted.
@@ -1098,7 +736,7 @@ class TestService:
             return False
         row = rows[0]
         # test_ids holds slot objects ({test_id, slot_type, test_type}) from
-        # the Study Plan resolver, plain ids from the legacy path.
+        # the Study Plan resolver, plain ids in old rows.
         scheduled = {str(t.get('test_id') if isinstance(t, dict) else t)
                      for t in (row.get('test_ids') or [])}
         if str(test_id) not in scheduled:

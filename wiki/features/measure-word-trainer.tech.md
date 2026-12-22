@@ -220,9 +220,8 @@ updated (no `user_classifier_mastery` row older than 2026-11-17 02:02 UTC). The 
 `update_classifier_mastery` promoted on every correct answer once `attempts >= 5 AND ewma >= 0.80`,
 skipping levels.
 
-**Session (`services/drill_service.py`).** Reads `get_classifier_drill_session_v2` and falls back
-to v1 when v2 is missing (cached 5 minutes; on v1 the first correct id becomes
-`classifier_id_primary`). Item fields added: `level`, `mastery_level`, `classifier_id_primary`,
+**Session (`services/drill_service.py`).** Reads `get_classifier_drill_session_v2` (the fall-back to
+v1 was removed 2026-12-22; the v1 function is still in the database, uncalled). Item fields added: `level`, `mastery_level`, `classifier_id_primary`,
 `reverse_noun_options` (0 or 3 nouns), `cloze_sentence`, `cloze_blanked`, `max_tier`. Levels are
 clamped to the item's content (level 4 without a cloze → Reverse; without reverse nouns → Type).
 `noun_gloss` is masked: an accepted classifier that follows a numeral or demonstrative in the gloss

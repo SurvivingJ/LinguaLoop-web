@@ -6,7 +6,7 @@ optional reads fail. See tests/study_plan_route_harness.py for the fakes.
 
 import pytest
 
-from tests.study_plan_route_harness import FakeDB, FakeQuery, install, plan_tables
+from tests.study_plan_route_harness import FakeDB, install, plan_tables
 
 
 def put(client, **body):
@@ -75,39 +75,6 @@ class TestUpdateWithoutAPlan:
         assert r.status_code == 400
         assert r.get_json()['error'] == "no editable fields in request body"
         assert db.executed == []
-
-
-class _NoPrestudyColumnDB(FakeDB):
-    """user_study_plans has no prestudy_mode column (migration not applied)."""
-
-    def table(self, name):
-        query = FakeQuery(self, name)
-        if name == 'user_study_plans':
-            run = query.execute
-
-            def execute():
-                payloads = [a[0] for n, a in query.ops if n == 'update']
-                if payloads and 'prestudy_mode' in payloads[0]:
-                    raise RuntimeError("column prestudy_mode does not exist")
-                return run()
-            query.execute = execute
-        return query
-
-
-class TestPrestudyModeColumnMissing:
-    def test_prestudy_mode_alone_is_409(self, setup):
-        client, db, _ = setup(db=_NoPrestudyColumnDB(plan_tables()))
-        r = put(client, prestudy_mode='ask')
-        assert r.status_code == 409
-        assert r.get_json()['error_code'] == 'PRESTUDY_MODE_UNAVAILABLE'
-        assert db.updates_for('user_study_plans') == []
-
-    def test_the_other_fields_are_still_saved(self, setup):
-        client, db, _ = setup(db=_NoPrestudyColumnDB(plan_tables()))
-        r = put(client, prestudy_mode='ask', daily_minutes=40)
-        assert r.status_code == 200
-        assert r.get_json()['updated_fields'] == ['daily_minutes']
-        assert db.updates_for('user_study_plans') == [{'daily_minutes': 40}]
 
 
 class TestGet:

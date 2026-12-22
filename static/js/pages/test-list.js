@@ -501,6 +501,11 @@
         renderReady,
       ]);
 
+      if (response.status === 409 && (await response.json()).error_code === 'STUDY_PLAN_REQUIRED') {
+        displayPlanRequired(languageId);
+        return;
+      }
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -520,6 +525,19 @@
       console.error('Error loading daily load:', error);
       // Silently fail - the section just won't show
     }
+  }
+
+  // No plan for this language: the section asks for one in place of the tests.
+  function displayPlanRequired(languageId) {
+    const section = document.getElementById('dailyLoadSection');
+    section.style.display = '';
+    document.getElementById('dailyProgressText').hidden = true;
+    document.getElementById('dailyProgress').hidden = true;
+    document.getElementById('dailyLoadGrid').hidden = true;
+    document.getElementById('dailyPlanRequired').hidden = false;
+    document.getElementById('dailyPlanLink').href =
+      `/study-plan?language_id=${encodeURIComponent(languageId)}&next=tests`;
+    localizePage();
   }
 
   function displayDailyLoad(dailyLoad) {

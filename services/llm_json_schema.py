@@ -102,7 +102,3 @@ def response_format_for(model: type[BaseModel]) -> dict:
         'type': 'json_schema',
         'json_schema': {'name': _name(model), 'strict': strict, 'schema': cleaned},
     }
-
-
-def is_strict(model: type[BaseModel]) -> bool:
-    return response_format_for(model)['json_schema']['strict']

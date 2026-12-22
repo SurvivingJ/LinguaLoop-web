@@ -356,7 +356,8 @@ async function fetchSession() {
   if (early) {
     try {
       const res = await early;
-      if (res && res.ok) return res;
+      // 409 is the server's answer for "no study plan", not a failed request.
+      if (res && (res.ok || res.status === 409)) return res;
     } catch (e) {
       console.warn('[session] early session request failed, retrying:', e);
     }
@@ -368,6 +369,12 @@ async function fetchSession() {
 // session.index straight away (the Today card is not shown).
 async function loadSession({ resume = null } = {}) {
   const res = await fetchSession();
+  if (res.status === 409 && (await res.json()).error_code === 'STUDY_PLAN_REQUIRED') {
+    // No daily session without a plan: choose one, then come back here.
+    const next = session.practiceOnly ? 'practice' : 'session';
+    window.location.replace(`/study-plan?language_id=${session.languageId}&next=${next}`);
+    return false;
+  }
   if (!res.ok) throw new Error(`Session load failed (${res.status})`);
   const body = await res.json();
   const data = body.data || body;

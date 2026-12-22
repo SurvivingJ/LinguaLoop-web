@@ -2,14 +2,9 @@
 (TASK-989), start any time (untaken tests), open-submission reuse and retired
 windows (TASK-991), and the recording of repeats at submit.
 
-``_rpc_payload`` is a Python mirror of ``migrations/dt_next_inputs.sql`` over
-the filtering fake DB of tests/test_dual_translation_next_selection.py, so the
-selection is checked to be the same through the bundle and through the
-per-table reads. (The SQL itself is checked against the live schema by
-tests/sql/test_dt_next_inputs.sql.)
+The fake DB answers ``dt_next_inputs`` from tests/_dt_next_inputs_mirror.py.
 """
 
-import hashlib
 import json
 
 import pytest
@@ -17,140 +12,9 @@ import pytest
 import routes.dual_translation as dt_routes
 from services.dimension_service import DimensionService
 from tests.test_dual_translation_next_selection import (
-    EN, JA, JA_TEST, UNTAKEN_JA_TEST, USER, ZH, ZH_TEST, ZH_WINDOWS,
-    _TableDB, _Query, _Result, _grade, _serve, _tables,
+    EN, JA, JA_TEST, UNTAKEN_JA_TEST, USER, ZH_TEST, ZH_WINDOWS,
+    _TableDB, _grade, _tables,
 )
-
-USABLE = ('pass', 'rewritten')
-
-
-# ---------------------------------------------------------------------------
-# Python mirror of dt_next_inputs
-# ---------------------------------------------------------------------------
-
-def _rpc_payload(t, user_id, l2, l1):
-    attempts = [a for a in t.get('test_attempts', []) if a['user_id'] == user_id]
-    if l2 is None:
-        latest = sorted(attempts, key=lambda a: (a['created_at'], a['id']), reverse=True)
-        l2 = latest[0]['language_id'] if latest else None
-    if l1 is None:
-        u = next((u for u in t.get('users', []) if u['id'] == user_id), None)
-        l1 = (u or {}).get('native_language_id') or 2
-    attempted = sorted({str(a['test_id']) for a in attempts})
-    grades = {g['submission_id']: g for g in t.get('dt_grade', [])}
-    passages = {p['id']: p for p in t.get('dt_passage', [])}
-    hist = {}
-    for s in [s for s in t.get('dt_submission', []) if s['user_id'] == user_id]:
-        h = hist.setdefault(s['passage_id'], {'ls': '', 'g': False, 'lg': None, 'b': None, 'o': None, 'sk': False})
-        h['ls'] = max(h['ls'], s.get('created_at') or '')
-        g = grades.get(s['id'])
-        if g:
-            h['g'] = True
-            at = g.get('created_at') or ''
-            if h['lg'] is None or at >= h['lg']:
-                h['lg'], h['b'] = at, g.get('overall_band')
-        elif not s.get('reproduction') and s.get('l1_language_id') == l1:
-            if s['id'] > (h['o'] or 0):
-                h['o'], h['sk'] = s['id'], bool(s.get('skipped_at'))
-    history = []
-    for pid, h in hist.items():
-        p = passages.get(pid)
-        if p:
-            history.append({'p': pid, **h, 'l2': p['l2_language_id'], 'st': p['status'],
-                            't': p['source_ref_id'], 's': p.get('sentence_start'),
-                            'e': p.get('sentence_end'), 'a': p['age_tier']})
-    refs = [r for r in t.get('test_sentence_references', [])
-            if r['l1_language_id'] == l1 and r['is_active'] and r['review_verdict'] in USABLE]
-    ref_by_sentence = {r['sentence_id']: r for r in refs}
-    sentences = t.get('test_sentences', [])
-    cand = [x for x in t.get('tests', []) if x['is_active'] and x['language_id'] == l2 and any(
-        s['test_id'] == x['id'] and s['id'] in ref_by_sentence for s in sentences)]
-    tests = []
-    for c in cand:
-        rows = []
-        for s in sorted((s for s in sentences if s['test_id'] == c['id']), key=lambda s: s['idx']):
-            r = ref_by_sentence.get(s['id'])
-            fresh = not c.get('transcript_hash') or s.get('transcript_hash') == c['transcript_hash']
-            rows.append([s['id'], s['idx'], fresh, r is not None,
-                         round(r['tightness'], 3) if r and r.get('tightness') is not None else None,
-                         len(s['l2_text'])])
-        tests.append({'id': c['id'], 'h': c.get('transcript_hash'), 'd': c.get('difficulty'),
-                      'at': c['id'] in attempted, 'elo': c.get('_elo'), 'rows': rows})
-    ranges = [{'id': p['id'], 't': p['source_ref_id'], 's': p['sentence_start'], 'e': p['sentence_end'],
-               'st': p['status'], 'a': p['age_tier']}
-              for p in t.get('dt_passage', [])
-              if p.get('sentence_start') is not None and p['source_ref_id'] in {c['id'] for c in cand}]
-    # prefetch: first 3 tests with 2+ usable unserved sentences in the default order
-    salt = len(hist)
-    served = {}
-    for h in history:
-        if h['s'] is not None:
-            served.setdefault(h['t'], set()).update(range(h['s'], h['e'] + 1))
-
-    def rot(tid):
-        return hashlib.sha256(f"{user_id}|{tid}|{salt}".encode()).hexdigest()
-    ranked = [x for x in tests if sum(1 for r in x['rows'] if r[2] and r[3]
-                                      and r[1] not in served.get(x['id'], set())) >= 2]
-    ranked.sort(key=lambda x: (not x['at'], (x['elo'] is None, x['elo'] or 0) if not x['at'] else (0, 0),
-                               rot(x['id'])))
-    prefetch = {x['id'] for x in ranked[:3]}
-    texts = [[s['id'], s['l2_text'], ref_by_sentence[s['id']]['l1_text']]
-             for s in sentences if s['test_id'] in prefetch and s['id'] in ref_by_sentence]
-    return {'l1': l1, 'l2': l2, 'salt': salt, 'attempted': attempted, 'history': history,
-            'tests': tests, 'ranges': ranges, 'texts': texts}
-
-
-class _RpcCall:
-    def __init__(self, db, name, params):
-        self.db, self.name, self.params = db, name, params
-
-    def execute(self):
-        if self.name != 'dt_next_inputs':
-            # Every other function (the transactional-save RPCs) is "not deployed" here,
-            # so the routes take their statement-by-statement path.
-            raise RuntimeError(f'PGRST202 Could not find the function public.{self.name}')
-        self.db.reads.append(f'rpc:{self.name}')
-        if self.db.rpc_broken:
-            raise RuntimeError('PGRST202 Could not find the function public.dt_next_inputs')
-        p = self.params
-        return _Result(json.loads(json.dumps(_rpc_payload(self.db.tables, p['p_user_id'], p['p_l2'], p['p_l1']))))
-
-
-class _EmbedQuery(_Query):
-    """test_sentence_references with test_sentences(l2_text) embedded."""
-
-    def select(self, *a, **k):
-        self.columns = a[0] if a else ''
-        return self
-
-    def execute(self):
-        result = super().execute()
-        if self.op == 'select' and 'test_sentences(' in getattr(self, 'columns', ''):
-            by_id = {s['id']: s for s in self.db.tables.get('test_sentences', [])}
-            for row in result.data:
-                row['test_sentences'] = {'l2_text': by_id.get(row['sentence_id'], {}).get('l2_text')}
-        return result
-
-
-class _RpcDB(_TableDB):
-    def __init__(self, tables, rpc_broken=False):
-        super().__init__(tables)
-        self.rpc_broken = rpc_broken
-
-    def rpc(self, name, params):
-        return _RpcCall(self, name, params)
-
-    def table(self, name):
-        return _EmbedQuery(self, name)
-
-    def round_trips(self):
-        return len(self.reads) + len(self.inserts)
-
-
-@pytest.fixture(autouse=True)
-def _fresh_bundle_state(monkeypatch):
-    monkeypatch.setitem(dt_routes._next_inputs_state, 'unavailable_until', 0.0)
-    monkeypatch.setitem(dt_routes._next_inputs_state, 'logged', False)
 
 
 @pytest.fixture(autouse=True)
@@ -163,44 +27,7 @@ def _retries_not_due(monkeypatch):
 
 def _choose_via(db, l2, **kw):
     inputs = dt_routes._next_inputs(db, USER, l2)
-    return dt_routes._choose_next(db, USER, inputs.l1, inputs.l2, None, inputs=inputs, **kw), inputs
-
-
-# ---------------------------------------------------------------------------
-# Same selection through the bundle and through the per-table reads
-# ---------------------------------------------------------------------------
-
-def _walk(db_cls, l2, tables, **kw):
-    db = db_cls(tables)
-    seen = []
-    for _ in range(12):
-        choice, inputs = _choose_via(db, l2, **kw)
-        seen.append(choice)
-        if choice['kind'] == 'none':
-            break
-        _grade(db, _serve(db, choice))
-    return seen, db
-
-
-@pytest.mark.parametrize('l2', [ZH, JA])
-@pytest.mark.parametrize('variant', ['default', 'no_attempts', 'retired_window', 'stale_row'])
-def test_bundle_and_table_reads_choose_the_same(l2, variant):
-    tables = _tables()
-    if variant == 'no_attempts':
-        tables['test_attempts'] = []
-    if variant == 'retired_window':
-        tables['dt_passage'].append({'id': 77, 'l2_language_id': JA, 'source_kind': 'test_transcript',
-                                     'source_ref_id': JA_TEST, 'l2_text': 'x', 'age_tier': 3,
-                                     'status': 'retired', 'sentence_start': 0, 'sentence_end': 1})
-    if variant == 'stale_row':
-        for r in tables['test_sentences']:
-            if r['id'] == 502:
-                r['transcript_hash'] = 'old'
-    via_rpc, rpc_db = _walk(_RpcDB, l2, json.loads(json.dumps(tables)))
-    via_tables, _ = _walk(lambda t: _RpcDB(t, rpc_broken=True), l2, json.loads(json.dumps(tables)))
-    assert via_rpc == via_tables
-    assert via_rpc[-1]['kind'] == 'none'
-    assert any(r.startswith('rpc:') for r in rpc_db.reads)
+    return dt_routes._choose_next(db, USER, inputs.l1, inputs.l2, inputs=inputs, **kw), inputs
 
 
 def test_untaken_order_follows_the_learner_level():
@@ -218,7 +45,7 @@ def test_untaken_order_follows_the_learner_level():
     tables['test_sentence_references'] += [
         {'sentence_id': 800 + i, 'l1_language_id': EN, 'l1_text': s, 'tightness': 0.9,
          'review_verdict': 'pass', 'is_active': True} for i, s in enumerate(['Near.', 'A test.'])]
-    choice, _ = _choose_via(_RpcDB(tables), JA)
+    choice, _ = _choose_via(_TableDB(tables), JA)
     assert choice == {'kind': 'range', 'test_id': near, 'start': 0, 'end': 1, 'untaken': True}
 
 
@@ -228,7 +55,7 @@ def test_untaken_order_follows_the_learner_level():
 
 @pytest.fixture
 def rpc_app(app, monkeypatch):
-    db = _RpcDB(_tables())
+    db = _TableDB(_tables())
     app.supabase_service = db
     monkeypatch.setattr(DimensionService, 'get_language_code',
                         classmethod(lambda cls, lid: {1: 'zh', 2: 'en', 3: 'ja'}.get(lid)))
@@ -311,14 +138,11 @@ class TestRoundTrips:
         resp = client.post(f"/api/dual-translation/{first['submission_id']}/skip", headers=auth_headers)
         assert resp.status_code == 404
 
-    def test_missing_function_falls_back_to_the_table_reads(self, client, auth_headers, rpc_app, caplog):
+    def test_a_failing_bundle_call_is_a_server_error(self, client, auth_headers, rpc_app):
         rpc_app.rpc_broken = True
-        with caplog.at_level('WARNING', logger='routes.dual_translation'):
-            s1, d1 = _next(client, auth_headers, 'language_id=3')
-            s2, _ = _next(client, auth_headers, 'language_id=3')
-        assert (s1, s2) == (200, 200) and d1['source'] == 'sentence_refs'
-        assert sum('dt_next_inputs unavailable' in r.getMessage() for r in caplog.records) == 1
-        assert rpc_app.reads.count('rpc:dt_next_inputs') == 1  # not retried on every call
+        status, _ = _next(client, auth_headers, 'language_id=3')
+        assert status == 500
+        assert rpc_app.inserts == []
 
 
 class TestReserve:
@@ -368,24 +192,10 @@ class TestScopeAndUntaken:
         passage = next(p for p in rpc_app.tables['dt_passage'] if p['id'] == data['passage_id'])
         assert passage['source_ref_id'] == UNTAKEN_JA_TEST
 
-    @pytest.mark.parametrize('broken', [False, True])
-    def test_scope_is_applied_before_the_per_call_cap(self, client, auth_headers, rpc_app, monkeypatch, broken):
-        """A test outside the first max_tests candidates is still served when asked
-        for by id (found on the real app: the cap dropped it -> NO_PASSAGES)."""
-        monkeypatch.setattr(dt_routes._TableInputs, 'max_tests', 1)
-        rpc_app.rpc_broken = broken
-        rpc_app.tables['test_attempts'] = []
-        status, data = _next(client, auth_headers, f'language_id=3&test_id={JA_TEST}')
-        assert status == 200
-        passage = next(p for p in rpc_app.tables['dt_passage'] if p['id'] == data['passage_id'])
-        assert passage['source_ref_id'] == JA_TEST
-
-    @pytest.mark.parametrize('broken', [False, True])
-    def test_test_id_uses_the_tests_own_language(self, client, auth_headers, rpc_app, broken):
+    def test_test_id_uses_the_tests_own_language(self, client, auth_headers, rpc_app):
         """Review 2026-11-17: the preview page links /dual-translation?test_id=
         and the page sends the SELECTED study language, which may be another
         one (a Japanese test while Chinese is selected): the test decides."""
-        rpc_app.rpc_broken = broken
         status, data = _next(client, auth_headers, f'language_id=1&test_id={UNTAKEN_JA_TEST}')
         assert status == 200
         passage = next(p for p in rpc_app.tables['dt_passage'] if p['id'] == data['passage_id'])

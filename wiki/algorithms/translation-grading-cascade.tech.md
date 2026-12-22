@@ -8,8 +8,6 @@ open_questions: []
 dependencies:
   - "service: services.dictation.grader (Levenshtein WordDiff)"
   - "table: prompt_templates (OpenRouter slugs per language+stage)"
-  - "service: services.model_arena.pricing (OpenRouter /v1/models pricing fetcher) — pattern reused"
-  - "service: services.model_arena.llm_runner.call_model_with_usage — OpenRouter call + token usage"
   - "service: services.llm_output_cleaner.clean_json_response — strips fences before json.loads"
   - "table: dt_rubric_version, dt_taxonomy_version — shapes now defined by services/dual_translation/grader_cascade.py + services/dual_translation/prompts.py (see Implementation contracts below)"
 breaking_change_risk: low

@@ -6,7 +6,6 @@ prose_page: judge-eval-campaign.md
 last_updated: 2026-11-23
 dependencies:
   - "scripts/measure_entailment_ab.py — the working 7-arm harness this generalises"
-  - "services/model_arena/pricing.py:fetch_model_list — existing OpenRouter /models discovery + cache"
   - "services/exercise_generation/judges/base.py — THRESHOLD_ACCEPT/REJECT, classify(), safe_accept()"
   - "services/test_generation/schemas.py:AnswerEntailmentVerdict"
   - "llm_calls table — measured cost_usd read-back"
@@ -52,7 +51,7 @@ services/judge_eval/
 ```
 
 `services/judge_eval/` follows the placement convention set by
-`services/model_arena/` and `services/dual_translation/eval_metrics.py` — eval
+`services/dual_translation/eval_metrics.py` — eval
 logic lives under `services/<domain>/`, not in `scripts/`.
 
 ## The tiered funnel

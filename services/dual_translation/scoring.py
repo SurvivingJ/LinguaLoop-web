@@ -42,9 +42,6 @@ from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS
 # the module stays import-light; pinned equal to prompts.SEVERITY_ENUM by test.
 SEVERITIES = ("minor", "major", "critical")
 
-# Dimensions whose band is derived here from penalties. `understandability` is
-# derived but is NOT a subtype_meta dimension — every error feeds it.
-PENALTY_DIMENSIONS = ("accuracy", "fidelity")
 DERIVED_DIMENSIONS = ("accuracy", "fidelity", "understandability")
 
 # The three keys the TASK-627 rubric v5 seed adds to dt_rubric_version.config.

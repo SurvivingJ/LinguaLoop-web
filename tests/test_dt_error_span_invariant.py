@@ -72,9 +72,10 @@ def _base_raw(**overrides):
 
 
 def _decode(raws, reproduction, reference, l2_code=''):
-    return grader_cascade._decode_errors(
-        raws, SUBTYPES, TAXONOMY_CFG, 'zh', reproduction, reference, l2_code,
-    )
+    decoded = (grader_cascade._decode_error(
+        raw, SUBTYPES, TAXONOMY_CFG, 'zh', reproduction, reference, l2_code,
+    ) for raw in raws)
+    return [item for item in decoded if item is not None]
 
 
 # ---------------------------------------------------------------------------
@@ -182,7 +183,7 @@ def test_every_decoded_error_satisfies_the_invariant(case_id, repro, ref, l2, ov
 
 
 def test_whole_batch_decode_satisfies_the_invariant():
-    """The batch path (``_decode_errors``), not just one error at a time — the
+    """A whole batch, not just one error at a time — the
     drifted live rows were written 14-at-a-time from a single submission."""
     repro, ref = LIVE_REPRODUCTION, LIVE_REFERENCE
     raws = [

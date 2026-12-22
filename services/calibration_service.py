@@ -36,7 +36,6 @@ logger = logging.getLogger(__name__)
 #: 1-in-4 guess rate the ability curve assumes, and the over-fetch in
 #: semantic_distractors' pool all assume it.
 OPTIONS_PER_ITEM = 4
-DISTRACTORS_PER_ITEM = OPTIONS_PER_ITEM - 1
 
 #: Chance of a correct answer with no knowledge at all. Fixed, not fitted: with
 #: four options it is known a priori, and fitting it as a free parameter on a few

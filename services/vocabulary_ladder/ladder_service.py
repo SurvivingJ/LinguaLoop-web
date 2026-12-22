@@ -33,6 +33,28 @@ from services.vocabulary_ladder.config import (
 logger = logging.getLogger(__name__)
 
 
+def active_levels_for_senses(db, sense_ids: list[int], language_id: int) -> dict[int, list[int]]:
+    """{sense_id: active ladder levels of its word}, for every id asked for.
+
+    Every writer of ``user_word_ladder`` sets ``active_levels`` from here; the
+    column's default is all nine levels, which is wrong for zh and ja. A word
+    that cannot be read counts as unclassified. Proper nouns get ``[]``.
+    """
+    classes: dict = {}
+    try:
+        resp = (
+            db.table('dim_word_senses')
+            .select('id, dim_vocabulary(semantic_class)')
+            .in_('id', sense_ids)
+            .execute()
+        )
+        for row in (resp.data or []):
+            classes[row['id']] = (row.get('dim_vocabulary') or {}).get('semantic_class')
+    except Exception as e:
+        logger.warning("semantic class read failed for %d senses: %s", len(sense_ids), e)
+    return {sid: compute_active_levels(classes.get(sid), language_id) for sid in sense_ids}
+
+
 class LadderService:
     """Manages vocabulary ladder progression for users."""
 
@@ -220,7 +242,9 @@ class LadderService:
         except Exception:
             pass
 
-        active_levels = self._get_active_levels_for_sense(sense_id)
+        active_levels = active_levels_for_senses(self.db, [sense_id], language_id)[sense_id]
+        if not active_levels:
+            return {}  # proper nouns are not learned on the ladder
         row = self._new_ladder_row(
             user_id, sense_id, p_known, active_levels, self._intro_fields(user_id, language_id))
 
@@ -262,15 +286,16 @@ class LadderService:
         except Exception:
             pass
 
-        levels_by_sense = self._get_active_levels_for_senses(sense_ids)
+        levels_by_sense = active_levels_for_senses(self.db, sense_ids, language_id)
         intro_fields = self._intro_fields(user_id, language_id)
         rows = [
             self._new_ladder_row(
-                user_id, sid, p_known_by_sense.get(sid, 0.10),
-                levels_by_sense[sid] if sid in levels_by_sense else list(range(1, 10)),
-                intro_fields)
+                user_id, sid, p_known_by_sense.get(sid, 0.10), levels_by_sense[sid], intro_fields)
             for sid in sense_ids
+            if levels_by_sense[sid]  # proper nouns are not learned on the ladder
         ]
+        if not rows:
+            return []
 
         written = rows
         try:
@@ -314,44 +339,6 @@ class LadderService:
         except Exception:
             pass
         return None
-
-    def _get_active_levels_for_sense(self, sense_id: int) -> list[int]:
-        """Compute active levels from the word's semantic class."""
-        try:
-            resp = (
-                self.db.table('dim_word_senses')
-                .select('dim_vocabulary(semantic_class)')
-                .eq('id', sense_id)
-                .single()
-                .execute()
-            )
-            vocab = (resp.data or {}).get('dim_vocabulary') or {}
-            sc = vocab.get('semantic_class', '')
-            return compute_active_levels(sc)
-        except Exception:
-            return list(range(1, 10))
-
-    def _get_active_levels_for_senses(self, sense_ids: list[int]) -> dict[int, list[int]]:
-        """{sense_id: active levels}. A sense with no row is left out and a
-        failed read returns {}; callers then use all nine levels, as
-        _get_active_levels_for_sense does."""
-        try:
-            resp = (
-                self.db.table('dim_word_senses')
-                .select('id, dim_vocabulary(semantic_class)')
-                .in_('id', sense_ids)
-                .execute()
-            )
-        except Exception:
-            return {}
-        out = {}
-        for r in (resp.data or []):
-            try:
-                vocab = r.get('dim_vocabulary') or {}
-                out[r['id']] = compute_active_levels(vocab.get('semantic_class', ''))
-            except Exception:
-                continue
-        return out
 
     def _intro_fields(self, user_id: str, language_id: int) -> dict:
         """New-word drill (ADR-040): new words start in intro session 1."""

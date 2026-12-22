@@ -154,7 +154,6 @@ class BatchConfig:
     count: int = 20                                   # tests to generate
     test_type: str = 'listening'                      # 'listening' | 'reading'
     tier_id: Optional[int] = None                     # dim_complexity_tiers.id 1-6, or None (balanced)
-    topic_source: str = 'queue'                       # 'queue'
     dry_run: bool = False
     start_index: int = 0                              # resume from index
     delay_ms: int = 0                                 # ms between LLM calls
@@ -710,7 +709,7 @@ class TestGenerationOrchestrator:
             title = None
 
         # Step 2: Generate questions. get_prompt_template raises if a question
-        # template is missing — no silent fallback to legacy inline prompts.
+        # template is missing.
         question_templates = {}
         for type_code in set(question_types):
             question_templates[type_code] = self.db.get_prompt_template(
