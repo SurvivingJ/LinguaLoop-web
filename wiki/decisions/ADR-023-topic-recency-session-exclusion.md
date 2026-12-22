@@ -6,6 +6,8 @@ date: 2026-08-30
 
 # ADR-023: Per-user topic-recency exclusion in get_recommended_tests
 
+> **2026-12-22:** the non-plan daily load (`_compute_daily_load`) and its fallback role are gone; see [[decisions/ADR-086-study-plan-required]].
+
 ## Context
 
 TASK-740 Phase 5 (finding #3, 2026-08-29 review): a learner can be served

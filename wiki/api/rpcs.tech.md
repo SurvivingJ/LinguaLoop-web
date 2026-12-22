@@ -126,7 +126,7 @@ OTP passwordless login. `auth_bp.auth_service` (`AuthService`) and `auth_bp.devi
 | GET | `/api/tests/test/<identifier>` | `catalog.get_test_with_ratings` | **optional** | `get_test_content` (in-process TTL cache of `tests`, `questions`, `dim_word_senses`) plus `test_skill_ratings` and per-user reads; slug or UUID; `?mode=dictation` or a pending dictation slot withholds `transcript` and `vocab_token_map`; returns `test_data, questions_data, skill_ratings, vocab_token_map, definitions` and the pinyin/pitch/furigana payloads when present | yes |
 | GET | `/api/tests/random` | `catalog.get_random_test` | JWT | RPC `get_recommended_test(p_user_id, p_language_id)`; `404` when empty | `test-list.js` |
 | GET | `/api/tests/recommended` | `catalog.get_recommended_tests` | JWT | RPC `get_recommended_tests(p_user_id, p_language_id)` | `test-list.js` |
-| GET | `/api/tests/daily-load` | `catalog.get_daily_load` | JWT | `TestService.get_or_create_daily_load` (`daily_test_loads`; routes through `build_daily_session` when `STUDY_PLAN_ENABLED` and a plan exist, else `get_recommended_tests`) | yes |
+| GET | `/api/tests/daily-load` | `catalog.get_daily_load` | JWT | `TestService.get_or_create_daily_load` (`daily_test_loads`; builds the day with `build_daily_session`; `409 STUDY_PLAN_REQUIRED` with no plan) | yes |
 | POST | `/api/tests/daily-load/complete` | `catalog.complete_daily_load_test` | JWT | `TestService.mark_daily_test_complete` (`test_attempts`, `daily_test_loads`); `400` when no attempt today | yes |
 | GET | `/api/tests/history` | `catalog.get_test_history` | JWT | `attempts.list_test_history` (`test_attempts`, `tests`, `dim_test_types`); `limit ≤ 100`, `offset` | `profile.js` |
 | POST | `/api/tests/<slug>/submit` | `submit.submit_test_attempt` | JWT | RPC `process_test_submission`; then bookkeeping | yes |
@@ -348,7 +348,7 @@ Every RPC name that Python (outside `scripts/`, `tests/` and archives) calls, wi
 | `ladder_record_attempt`, `ladder_pass_gate`, `ladder_graduate` | `services/vocabulary_ladder/ladder_service.py` (`record_attempt`, `pass_gate`, `graduate`) |
 | `update_vocabulary_from_test`, `update_vocabulary_from_word_test`, `update_vocabulary_from_word_tests_batch`, `bkt_contextual_inference`, `bkt_infer_from_frequency`, `get_word_quiz_candidates`, `get_quiz_distractors` (falls back to `get_distractors`) | `services/vocabulary/knowledge_service.py` |
 | `update_vocabulary_from_placement_batch` | `services/placement_evidence.py: write` |
-| `get_recommended_test`, `get_recommended_tests` | `routes/tests/catalog.py`; `services/test_service.py: _compute_daily_load`; `services/vocabulary/knowledge_report.py: prestudy_suggestion` |
+| `get_recommended_test`, `get_recommended_tests` | `routes/tests/catalog.py`; `services/vocabulary/knowledge_report.py: prestudy_suggestion` |
 | `build_daily_session`, `compute_weekly_plan_load_signals`, `compute_weekly_plan_persist`, `review_governor_state`, `refresh_practice_time_estimates`, `refresh_new_word_minutes`, `pg_try_advisory_lock_for_study_plan` / `pg_advisory_unlock_for_study_plan` | `services/study_plan_service.py` |
 | `apply_study_plan_template` | `services/study_plan_settings.py: apply_template` |
 | `record_session_progress` | `services/study_session/session.py: record_surface_progress` (and inside `record_exercise_attempt`) |

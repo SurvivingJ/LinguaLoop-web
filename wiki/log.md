@@ -7727,3 +7727,11 @@ Owner approved ("Yes"). Applied `knowledge_calibration_inputs` (output identical
 
 ## [2026-12-22] update | Old fallbacks and unused code deleted
 Owner asked, after a legacy audit. Code only; the database was not changed. Deleted: `utils/question_validator.py`, `services/model_arena/`, `prompts/` and the built-in prompts in the prose, title and question writers, the gloss generator and its backfill script, `PromptService`, unused functions and constants. One read path now where there were two: the daily-session bundles, `GET /api/dual-translation/next`, classifier drill sessions, submission and study-plan saves. A failure there now surfaces instead of switching to the older path. Kept because the live database still needs them: the DT grading claim, the `exercise_explanations` fallback (TASK-1237), the classifier mastery batch fallback; and the legacy daily load, used by learners with no study plan.
+
+## [2026-12-22] update | Old daily load removed; study plan required
+Owner asked. Code only; the database was not changed. Removed `TestService._compute_daily_load` and its
+helpers, three config values only it used, its last two-query backup in `_enrich_daily_load`, the dead
+`study_plan_enabled` flag and its "preview mode" banner, and six generation settings nothing read. With no
+plan the daily-load APIs answer `409 STUDY_PLAN_REQUIRED`; `/session` and `/tests` send the learner to
+`/study-plan`, which returns them after a template is chosen. See [[decisions/ADR-086-study-plan-required]].
+Checked: ruff, pytest, vitest, eslint, and the three flows in Chromium with the API faked.
