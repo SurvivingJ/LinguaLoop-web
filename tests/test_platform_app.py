@@ -4,6 +4,7 @@ import importlib
 import json
 import sys
 from unittest.mock import MagicMock
+from urllib.parse import urlsplit
 
 import pytest
 from flask import url_for
@@ -11,6 +12,7 @@ from flask import url_for
 from web.pages import LOGIN_REDIRECTS, PAGES
 import re
 
+from config import Config
 from web.security import csp_policy
 
 
@@ -149,6 +151,14 @@ def test_csp_is_enforced_without_unsafe_inline_scripts(client):
     assert "'unsafe-inline'" not in script_src and "'unsafe-eval'" not in script_src
     assert "script-src-attr 'none'" in policy and "object-src 'none'" in policy
     assert policy == csp_policy(_nonce(policy))
+
+
+def test_csp_allows_audio_from_the_storage_host(client):
+    """Audio URLs are cross-origin (Config.get_audio_url)."""
+    policy = client.get('/login').headers['Content-Security-Policy']
+    media_src = next(d for d in policy.split('; ') if d.startswith('media-src '))
+    audio = urlsplit(Config.get_audio_url('x'))
+    assert f'{audio.scheme}://{audio.netloc}' in media_src.split()
 
 
 def test_csp_nonce_is_fresh_per_request(client):

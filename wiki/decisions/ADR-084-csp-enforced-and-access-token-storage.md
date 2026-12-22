@@ -16,6 +16,7 @@ The Content-Security-Policy was report-only and allowed `'unsafe-inline'` script
 2. Inline import maps (they cannot be files) carry `nonce="{{ csp_nonce() }}"`. Every other inline script and inline event handler moved to static files and `addEventListener`.
 3. ~~`CSP_MODE` = `enforce` | `report` | `off`~~ **Removed 2026-12-19** (owner: no environment switch between new and old code). The policy is always enforced; the rollback is a code revert.
 4. The access token stays in Web Storage until the httpOnly-cookie session lands (owner: "can come later").
+5. **Added 2026-12-22:** `media-src 'self' <origin of Config.R2_PUBLIC_URL>`. The enforced policy had no `media-src`, so `default-src 'self'` made browsers refuse every audio file on `audio.linguadojo.com` (tests, exercises, shadowing clips). The zero-violation browser check did not exercise audio playback.
 
 ## Threat model
 - **XSS** is what reads Web Storage. With no inline script allowed and scripts only from this origin, an HTML-injection bug can no longer run script; a script would have to be served from our own origin. The remaining exposure is a script-gadget or a compromised first-party file.
@@ -24,7 +25,7 @@ The Content-Security-Policy was report-only and allowed `'unsafe-inline'` script
 
 ## Consequences
 - New templates must not use inline `<script>` or `on*=` attributes; `tests/test_platform_app.py` fails on either, and on a page whose inline script lacks the response nonce.
-- A new third-party script needs a policy change.
+- A new third-party script, or audio/video from a new host, needs a policy change.
 
 ## Alternatives Considered
 - **Hashes instead of nonces** — import maps are generated per deploy; hashes would need recomputing for every asset change.
