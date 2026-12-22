@@ -7708,6 +7708,29 @@ Owner: "Yes, apply the migration. Ensure that multiple attempts on a translation
 ## [2026-12-20] update | Offline snapshot tool reads word asset content from Storage
 Owner approved ("Yes") my offer to fix the one direct reader of `word_assets.content` outside `services/word_asset_content.py`. `scratch_offline/nt_snapshot.py` now selects `content_path` too and, in `add`, fills `content` from the bucket with `word_asset_content.hydrate(strict=True)` (a file that cannot be read stops the run) and drops `content_path`, so snapshots keep their old shape; `staging/rest_snapshot.py` gets the same through `hydrate_rows`. One code path, no switch; before the rows move it changes nothing (content is inline, `content_path` is NULL). No migration, no live write. **Verified (run here):** new `tests/test_nt_snapshot.py` (5 passed), ruff clean. **Not checked:** a real snapshot against the live bucket (nothing has moved yet). Pages updated: [[decisions/ADR-083-word-asset-content-in-storage]].
 
+## [2026-12-22] update | Audio blocked by the Content-Security-Policy
+Reported: test `ja-d6-the-evolution-of-the-epistolar-20261127044059` plays no audio. Its file is in R2 and valid (17 s MP3). Cause: the enforced CSP had no `media-src`, so `default-src 'self'` blocked `audio.linguadojo.com` on every page (reproduced in Chromium). Fixed in `web/security.py` with a test; takes effect on deploy. Audit of `tests` against the bucket: one active test with an audio-requiring rating has no audio (`ja-d4-the-old-temple-bell-20261112042529`, dictation). Pages updated: [[decisions/ADR-084-csp-enforced-and-access-token-storage]].
+
+## [2026-12-22] update | Test audio re-recorded and stored readings corrected (live data)
+Speech-to-text over all 997 active test recordings found 233 that no longer matched their transcript (text rewritten after synthesis; two English files read out generation notes). Those, plus one test with no audio, were re-recorded under new file names (`data/audio_rerecord/2026-12-22.jsonl`). Kana-only Japanese: the voice can read word-initial は as "wa" (歯, 橋, 花); fixed by passing kanji to TTS only. Stored readings corrected where they disagreed with the voice and the voice was judged right: 496 places in `pinyin_payload` (plus 38 neighbouring sandhi tones) and 15 in `furigana_payload`, 258 tests; previous values in `data/reading_fixes/2026-12-22_before.json.gz`. **Open:** `services/pinyin_service.py` reads each word without sentence context, so new tests will repeat these errors; 3 `pitch_payload` tokens still carry the old reading (38682096 行っ, 2732be50 生, e0dc6a74 方); too-close-to-call cases were not reviewed.
+
+## [2026-12-22] update | Chinese reading rules (branch only, not merged; no stored data changed)
+New `services/pinyin_reading_rules.py`: picks readings for common polyphones from the splitter's words and tags, applied in `pinyin_service.process_passage` before sandhi. Dry run over 568 active Chinese tests: matches 484 of the 496 readings corrected today (the rules were tuned on these, so this is not an independent score) and would change 195 further places, of which a manual read found about 10 wrong (mostly 为 read wéi where it means "for").
+
+## [2026-12-22] update | LLM check for unreliable Chinese readings (branch only, not merged)
+Only 为, 得 and 长 outside settled words are flagged (replaces the old watch list). Test generation now calls `resolve_polyphones_llm`: one call per passage, a reading is taken only if pypinyin lists it, sandhi is redone. Accuracy against the rules is **not yet measured**: the OpenRouter key in the cloud environment had expired.
+
+## [2026-12-22] update | Claude check of 为, 得, 长 readings (no stored data changed)
+Headless Claude (Sonnet, no tools, sentences only) read all 944 flagged characters: differs from the rules in 80, right in 79 of those on manual reading (the other is acceptable either way); 80 random agreements all looked right. It differs from stored pinyin in 164 places (109 tests). Results in `data/reading_fixes/2026-12-22_claude_review.json`. The OpenRouter model that test generation would actually call is still untested.
+
+## [2026-12-22] update | Second round of pinyin corrections (live data)
+198 readings corrected in 125 tests (161 from the Claude check of 为/得/长, 37 from the new rules for other characters), plus 1 neighbouring sandhi tone; read back and reviewed in context by Claude, not a native speaker. Previous values: `data/reading_fixes/2026-12-22_before_round2.json.gz`. **Open:** 49 变得 (stored dé, should be neutral) and 3 长时间 (stored zhǎng) sit inside words the check does not flag and were not in the approved set.
+
+## [2026-12-22] update | 变得 and 长时间 readings corrected (live data)
+52 readings in 47 tests (49 变得 to neutral de, 3 长时间 to cháng), read back and reviewed in context. Previous values: `data/reading_fixes/2026-12-22_before_round3.json.gz`.
+
+## [2026-12-22] update | LLM reading check left out of test generation
+Test generation uses the rules only until the check has been compared using the app's own model. `resolve_polyphones_llm` stays available to `scripts/batch_generate_pinyin.py`.
 ## 2026-12-22 change | zh/ja pronunciation set when a sense row is written
 
 `dim_word_senses.pronunciation` was only filled by a manually run backfill, so later words (e.g. ja 外交)

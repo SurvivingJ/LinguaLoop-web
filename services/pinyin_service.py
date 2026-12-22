@@ -9,51 +9,51 @@ Pipeline:
      (services/vocabulary/zh_segmenter.py), so a test's tone groups match its
      clickable words and jieba's fake guesses (人用, 很强) never appear
   2. pypinyin tone extraction per character
+     then pinyin_reading_rules for characters pypinyin often gets wrong
   3. Deterministic sandhi rules (三声变调, 一, 不)
-  4. Polyphone flagging for LLM fallback
+  4. Flagging of unreliable readings, checked by resolve_polyphones_llm
 """
 
 import logging
 
 from pypinyin import pinyin, Style
 
+from services.pinyin_reading_rules import needs_review, reading_for
+
 logger = logging.getLogger(__name__)
 
 # Characters that are always punctuation / whitespace — skip in gameplay
 _PUNCTUATION = set("。，！？；：""''（）【】《》、…—·,.!?;:\"'()[]<>{}\n\r\t ")
-
-# High-risk polyphones: when jieba segments these as single-char tokens,
-# pypinyin's default reading may be wrong. Flag for LLM resolution.
-POLYPHONE_WATCHLIST = frozenset({
-    # Critical (high frequency, major grammatical shifts)
-    "还", "行", "得", "地", "重", "教", "长", "少", "乐", "了",
-    "着", "和", "分", "觉", "好", "干", "差",
-    # Extended watchlist
-    "把", "薄", "背", "奔", "便", "剥", "泊", "参", "藏", "曾",
-    "刹", "场", "朝", "称", "澄", "乘", "冲", "处", "创", "答",
-    "大", "当", "倒", "提", "调", "度", "都", "发", "坊", "缝",
-    "佛", "给", "更", "供", "冠", "哈", "号", "喝", "横", "划",
-    "会", "几", "济", "系", "假", "间", "将", "降", "角", "结",
-    "解", "尽", "禁", "劲", "卷", "圈", "卡", "看", "壳", "空",
-    "落", "累", "量", "凉", "撩", "露", "率", "绿", "抹", "埋",
-    "没", "闷", "蒙", "模", "难", "宁", "弄", "排", "炮", "片",
-    "屏", "铺", "曝", "栖", "强", "悄", "翘", "切", "亲", "曲",
-    "撒", "塞", "散", "丧", "色", "煞", "扇", "折", "舍", "什",
-    "省", "盛", "似", "熟", "数", "说", "弹", "挑", "帖", "吐",
-    "鲜", "相", "削", "血", "应", "载", "脏", "择", "扎", "轧",
-    "挣", "只", "中", "种", "转", "综", "钻", "作",
-})
-
 
 # 一 keeps its first tone as an ordinal or inside these fixed words
 # (第一, 统一, 唯一, 十一 ...). Mirrored in static/js/prestudy/prestudy.js.
 _YI_KEEPS_TONE_AFTER = frozenset("第统唯初十万之其归划专同单")
 
 
+def tag_words(text: str) -> list[tuple[str, str]]:
+    """(word, tag) pairs of `text` from the checked splitter."""
+    from services.vocabulary import zh_segmenter
+    return [(w, t) for w, t in zh_segmenter.cut_with_tags(text) if w]
+
+
 def segment_words(text: str) -> list[str]:
     """Words of `text` (concatenating to it) from the checked splitter."""
-    from services.vocabulary import zh_segmenter
-    return [w for w, _ in zh_segmenter.cut_with_tags(text) if w]
+    return [w for w, _ in tag_words(text)]
+
+
+def _apply_reading_rules(tokens: list[dict], tagged: list[tuple[str, str]]) -> None:
+    """Replace pypinyin's reading where a rule knows better (before sandhi)."""
+    pos = 0
+    for w, (word, _) in enumerate(tagged):
+        for i in range(len(word)):
+            token = tokens[pos]
+            pos += 1
+            if token["is_punctuation"]:
+                continue
+            reading = reading_for(tagged, w, i)
+            if reading:
+                tone, clean = _parse_tone(reading)
+                token.update(pinyin_text=clean, base_tone=tone, context_tone=tone)
 
 
 def process_passage(text: str) -> list[dict]:
@@ -65,10 +65,12 @@ def process_passage(text: str) -> list[dict]:
     if not text or not text.strip():
         return []
 
-    words = segment_words(text)
+    tagged = tag_words(text)
+    words = [w for w, _ in tagged]
     tokens = _build_tokens(words)
+    _apply_reading_rules(tokens, tagged)
     tokens = _apply_sandhi(tokens)
-    _flag_polyphones(tokens, words)
+    _flag_polyphones(tokens)
     return tokens
 
 
@@ -241,68 +243,82 @@ def _apply_sandhi_to_chunk(chunk: list[dict]) -> None:
                     token["sandhi_rule"] = "'不' changes to 2nd tone when preceding a 4th tone."
 
 
-def _flag_polyphones(tokens: list[dict], words: list[str]) -> None:
-    """Flag single-character tokens that are known polyphones.
-
-    When jieba segments a polyphone as a standalone character (not part of
-    a recognized compound), pypinyin may pick the wrong reading. These get
-    flagged for optional LLM resolution at batch-processing time.
-    """
+def _flag_polyphones(tokens: list[dict]) -> None:
+    """Flag readings the rules cannot be trusted with, for the LLM to check."""
     for token in tokens:
-        if token["is_punctuation"]:
-            continue
-        if token["char"] in POLYPHONE_WATCHLIST and len(token["word"].strip()) == 1:
-            token["requires_review"] = True
+        if not token["is_punctuation"]:
+            token["requires_review"] = needs_review(token["word"], token["char"])
 
 
-def resolve_polyphones_llm(sentence: str, tokens: list[dict]) -> list[dict]:
-    """Resolve flagged polyphone tokens using LLM.
+_SENTENCE_ENDS = frozenset("。！？!?\n")
 
-    Calls DeepSeek via llm_service.call_llm() for each flagged token.
-    Updates tokens in-place and returns the modified list.
+
+def _sentence_around(tokens: list[dict], idx: int) -> str:
+    """The sentence holding ``tokens[idx]``, with that character in 【】."""
+    start = idx
+    while start and tokens[start - 1]["char"] not in _SENTENCE_ENDS:
+        start -= 1
+    end = idx
+    while end + 1 < len(tokens) and tokens[end]["char"] not in _SENTENCE_ENDS:
+        end += 1
+    return "".join(
+        f"【{t['char']}】" if i == idx else t["char"]
+        for i, t in enumerate(tokens[start:end + 1], start)
+    ).strip()
+
+
+def resolve_polyphones_llm(tokens: list[dict]) -> list[dict]:
+    """Check the flagged readings with one LLM call for the whole passage.
+
+    A reading is taken only if pypinyin lists it for that character. Anything
+    else (failed call, missing or unknown answer) keeps the rules' reading and
+    leaves the token flagged. Updates tokens in place and returns them.
     """
     from services.llm_service import call_llm
     from config import Config
 
-    flagged = [(i, t) for i, t in enumerate(tokens) if t.get("requires_review")]
+    flagged = [i for i, t in enumerate(tokens) if t.get("requires_review")]
     if not flagged:
         return tokens
 
-    model = Config.get_model_for_language("chinese", "questions")
+    items = "\n".join(f"{n}. {_sentence_around(tokens, i)}" for n, i in enumerate(flagged, 1))
+    prompt = (
+        "Each numbered Chinese sentence has one polyphonic character marked with 【】.\n"
+        "Give the Mandarin reading of the marked character as it is used in that "
+        "sentence, as pinyin with a tone number (5 = neutral tone), e.g. wei4, de5. "
+        "Give the dictionary tone, before any tone sandhi.\n\n"
+        f"{items}\n\n"
+        'Respond in JSON: {"readings": {"1": "wei4", "2": "de5"}}'
+    )
 
-    for idx, token in flagged:
-        prompt = (
-            f'Analyze this Chinese sentence: "{sentence}"\n\n'
-            f'The character "{token["char"]}" (at position {idx}) is a polyphone (多音字).\n'
-            f'Based on the grammatical context, determine its correct pinyin and tone.\n\n'
-            f'Respond in JSON: {{"pinyin_text": "string (pinyin without tone number, e.g. huan)", '
-            f'"tone": integer (1-5, where 5 is neutral)}}'
+    try:
+        result = call_llm(
+            prompt,
+            model=Config.get_model_for_language("chinese", "questions"),
+            language="chinese",
+            temperature=0.0,
+            response_format="json",
+            pipeline="test_gen",
+            task_name="pinyin_polyphone_review",
         )
+        readings = result["readings"]
+    except Exception as e:
+        logger.warning("Polyphone review failed, keeping rule readings: %s", e)
+        return tokens
 
-        try:
-            result = call_llm(
-                prompt,
-                model=model,
-                language="chinese",
-                temperature=0.0,
-                response_format="json",
-                max_tokens=100,
-            )
+    for n, idx in enumerate(flagged, 1):
+        token = tokens[idx]
+        reading = str(readings.get(str(n), "")).strip().lower().replace("v", "ü")
+        allowed = pinyin(token["char"], style=Style.TONE3, heteronym=True,
+                         v_to_u=True, neutral_tone_with_five=True)[0]
+        if reading not in allowed:
+            logger.warning("Polyphone review: %r is not a reading of %s", reading, token["char"])
+            continue
+        tone, clean = _parse_tone(reading)
+        token.update(pinyin_text=clean, base_tone=tone, context_tone=tone,
+                     requires_review=False)
 
-            if isinstance(result, dict) and "pinyin_text" in result and "tone" in result:
-                token["pinyin_text"] = result["pinyin_text"]
-                tone = int(result["tone"])
-                token["base_tone"] = tone
-                token["context_tone"] = tone
-                token["requires_review"] = False
-                logger.info(f"LLM resolved polyphone '{token['char']}' → {result['pinyin_text']}{tone}")
-            else:
-                logger.warning(f"Unexpected LLM response for '{token['char']}': {result}")
-
-        except Exception as e:
-            logger.warning(f"LLM resolution failed for '{token['char']}': {e}")
-            # Keep default pypinyin reading — correct ~95% of the time
-
-    # Re-apply sandhi after LLM corrections may have changed base tones
-    tokens = _apply_sandhi(tokens)
-    return tokens
+    for token in tokens:
+        if not token["is_punctuation"]:
+            token.update(context_tone=token["base_tone"], is_sandhi=False, sandhi_rule=None)
+    return _apply_sandhi(tokens)
