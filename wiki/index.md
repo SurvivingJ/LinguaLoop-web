@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
+Last updated: 2026-12-22 (old fallbacks and unused code deleted, code only; see [[log]].)
+
+Prior: 2026-12-19 (merged with main; **DT WRONG WORD: "DID YOU KNOW THIS WORD?"** — owner approved splitting wrong-word mistakes by asking the learner, with no new table: the answer is saved on the mistake (`explanation_variant`) and as vocabulary evidence; the profile shows "New words" and "Mixed-up words"; new `POST /api/dual-translation/word-known`; no schema change. See [[decisions/ADR-085-dt-wrong-word-split-by-asking]].)
 
 Prior: 2026-12-12 (**DT ERROR PROFILE IN PLAIN LANGUAGE** — owner: the profile page was too broad and not plain English; it now shows each mistake type in plain words (en/zh/ja), the learner's own mistakes with corrections, words to learn, written correct examples and sentences from their tests; new `GET /api/dual-translation/profile/<l2>/<subtype>`; no schema change. See [[features/dual-translation-remediation.tech]].)
 
