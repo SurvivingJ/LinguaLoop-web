@@ -37,11 +37,6 @@ LADDER_MIN_EXERCISES_PER_SENSE = 3
 LADDER_EVIDENCE_MIN_COUNT = 2
 LADDER_EVIDENCE_P_KNOWN_MAX = 0.40
 
-# How many ranked nominations to run through the supply gate per slot wanted.
-# Exercise coverage sits near 3% of tested senses, so most nominations fail
-# the gate and a 1:1 slice would almost always come back empty.
-NOMINATION_OVERFETCH = 20
-
 # Row ceilings on the intake reads. All are per-user and comfortably above
 # any real learner's history; they exist so a pathological account cannot pull
 # an unbounded result set onto the request path.
@@ -120,7 +115,6 @@ __all__ = [
     'LADDER_MIN_EXERCISES_PER_SENSE',
     'LADDER_SUBSCRIBED_ROW_LIMIT',
     'LADDER_TOPUP_MAX_PER_CALL',
-    'NOMINATION_OVERFETCH',
     'PRACTICE_ATTEMPT_MAX_SECONDS',
     'PRACTICE_SESSION_MIN_ITEMS',
     'PRESTUDY_FOLLOWUPS_PER_SESSION',

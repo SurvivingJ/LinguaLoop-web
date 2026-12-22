@@ -39,7 +39,6 @@ except ImportError:  # run or imported as scripts.<name>
 bootstrap()
 
 
-from config import Config
 from services.supabase_factory import get_supabase_admin
 from services.dual_translation import synthesis
 
@@ -127,8 +126,7 @@ def fetch_error_records(db, *, since: datetime, user_id: str | None = None) -> l
         })
     if dropped:
         logger.warning('%d error rows dropped: submission had no resolvable passage L2', dropped)
-    if Config.DT_TAXONOMY_COLUMNS:
-        _warn_on_legacy_subtypes(db, records)
+    _warn_on_legacy_subtypes(db, records)
     return records
 
 
@@ -151,7 +149,7 @@ def _warn_on_legacy_subtypes(db, records: list[dict]) -> int:
     Never blocks the sweep — if the active taxonomy cannot be read, that is
     logged and the check is skipped.
     """
-    from services.dual_translation import grader_cascade  # lazy: flag-on path only
+    from services.dual_translation import grader_cascade  # lazy: keeps import light
 
     try:
         active = _active_pair_subtypes(grader_cascade.get_active_taxonomy(db))
@@ -196,12 +194,9 @@ def fetch_existing_status(db, user_ids: list[str]) -> dict[tuple, str]:
 
 def _taxonomy_stamp(db) -> dict:
     """``{'taxonomy_version': <active version>}`` to merge into every written
-    row, or ``{}``. Empty while ``Config.DT_TAXONOMY_COLUMNS`` is off (the column
-    may not exist yet — PostgREST would reject the whole upsert) and when the
-    version read fails (never overwrite a stamped row with NULL)."""
-    if not Config.DT_TAXONOMY_COLUMNS:
-        return {}
-    from services.dual_translation import grader_cascade  # lazy: flag-on path only
+    row, or ``{}`` when the version read fails (never overwrite a stamped row
+    with NULL)."""
+    from services.dual_translation import grader_cascade  # lazy: keeps import light
 
     version = grader_cascade.get_active_taxonomy_version(db)
     if version is None:
@@ -213,9 +208,9 @@ def _taxonomy_stamp(db) -> dict:
 def upsert_profile_rows(db, rows: list[dict]) -> None:
     """Upsert profile rows on the composite UNIQUE key, chunked.
 
-    TASK-851: with ``Config.DT_TAXONOMY_COLUMNS`` on, every row is stamped with
-    the active ``dt_taxonomy_version.version`` (the vocabulary its ``subtype`` is
-    in). The caller's dicts are not mutated."""
+    TASK-851: every row is stamped with the active
+    ``dt_taxonomy_version.version`` (the vocabulary its ``subtype`` is in). The
+    caller's dicts are not mutated."""
     stamp = _taxonomy_stamp(db)
     if stamp:
         rows = [{**r, **stamp} for r in rows]

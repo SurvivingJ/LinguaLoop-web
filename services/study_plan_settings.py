@@ -277,7 +277,7 @@ def plan_overview(
         'plan': plan,
         'current_week': current_week,
         'weekly_study': weekly_study,
-        'study_plan_enabled': bool(Config.STUDY_PLAN_ENABLED),
+        'study_plan_enabled': True,
         'available_modules': available,
         'minutes_per_new_word': mpnw,
         'typical_day': typical_day,
@@ -519,8 +519,6 @@ def _recompute_and_rebuild(db, user_id: str, language_id: int, local_today: Loca
             "post-settings weekly-plan compute failed user=%s lang=%s: %s", user_id, language_id, e,
         )
 
-    if not Config.STUDY_PLAN_ENABLED:
-        return False
     try:
         return bool(svc.rebuild_today(user_id, language_id))
     except Exception as e:

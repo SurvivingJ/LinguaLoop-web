@@ -203,9 +203,10 @@ def test_reasoning_disabled_via_enabled_false_for_qwen_without_price_routing(mon
     existing to add it to. Requires LADDER_QWEN_REASONING=off; see the on/off
     tests further below for the default ('on')."""
     monkeypatch.setenv('LADDER_QWEN_REASONING', 'off')
-    monkeypatch.setenv('LLM_AB_NO_PRICE_ROUTING', '1')
     client = _Client()
-    _call(monkeypatch, client, model='qwen/qwen3.7-plus', pipeline='vocab_ladder')
+    # Explicit empty routing opts out of the vocab_ladder price default.
+    _call(monkeypatch, client, model='qwen/qwen3.7-plus', pipeline='vocab_ladder',
+          provider_routing={})
 
     extra_body = client.chat.completions.last_payload['extra_body']
     assert extra_body['reasoning'] == {'enabled': False}

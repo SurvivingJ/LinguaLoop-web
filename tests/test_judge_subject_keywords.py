@@ -1,30 +1,19 @@
-"""The distractor judge's subject/domain slot must actually be populated.
+"""The distractor judge's subject/domain slot (prompt {5}).
 
-Why this file exists: `judge_distractor_plausibility` has accepted a
-``keywords=`` argument since v3, and its ONLY caller never passed it. Prompt
-slot ``{5}`` therefore always rendered the fallback
-"(infer the subject from the passage above)" in production, for every question
-in every language, for the whole life of v3 and v4.
+Production deliberately leaves the slot empty, so it renders the fallback
+"(infer the subject from the passage above)": supplying the topic concept +
+keywords was measured (2026-08-16) to TIGHTEN the judge's off-topic band and
+raise ja rejects, so the gated plumbing that fed it was removed. These tests
+pin that the slot still renders the fallback end to end (a blank domain line
+would make band 2 unanswerable), that the judge API still fills the slot when
+a caller passes keywords explicitly (measurement scripts do), and that the
+type slot carries the type_code string.
 
-That mattered because band 2 ("off-topic / different subject") IS a
-domain-membership test and produced 100% of all zh and ja rejects — the judge
-was being asked to invent the domain boundary it was then scoring against. A
-model that infers narrowly rejects; one that infers broadly accepts, which is
-most of the measured qwen/gemini divergence.
-
-Nothing failed when the parameter went dead. No test broke, no log fired, the
-prompt rendered fine — it just quietly stopped carrying signal, and it took a
-450-distractor sample to notice. These tests make it fail loudly instead:
-`test_keywords_reach_the_rendered_prompt_end_to_end` drives the real
-orchestrator-facing entry point and asserts the topic data comes out the far
-end inside the actual prompt string.
-
-See wiki/evaluations/distractor-judge-language-divergence-2026-08-16 §4.
+See wiki/evaluations/distractor-judge-language-divergence-2026-08-16.
 """
 
 from unittest.mock import MagicMock, patch
 
-import pytest
 
 import services.exercise_generation.judges.distractor_plausibility as dp_mod
 import services.test_generation.agents.question_generator as qg_mod
@@ -32,11 +21,7 @@ from services.exercise_generation.judges.base import JudgeOutcome
 from services.exercise_generation.judges.distractor_plausibility import (
     judge_distractor_plausibility,
 )
-from services.test_generation.agents.question_generator import (
-    QuestionGenerator,
-    _format_subject,
-)
-from services.test_generation.orchestrator import _subject_kwargs
+from services.test_generation.agents.question_generator import QuestionGenerator
 from services.test_generation.schemas import (
     DistractorPlausibilityVerdict,
     MCQuestion,
@@ -73,28 +58,6 @@ def _capture_judge_prompt(**judge_kwargs):
     return seen['prompt']
 
 
-# ---------------------------------------------------------------------------
-# _format_subject — how the topic data becomes the one string the slot takes
-# ---------------------------------------------------------------------------
-
-@pytest.mark.parametrize('concept, keywords, expected', [
-    ('Urban gardening', ['compost', 'soil'], 'Urban gardening: compost, soil'),
-    ('Urban gardening', [], 'Urban gardening'),
-    ('Urban gardening', None, 'Urban gardening'),
-    (None, ['compost', 'soil'], 'compost, soil'),
-    ('', [''], ''),
-    (None, None, ''),
-])
-def test_format_subject_shapes(concept, keywords, expected):
-    assert _format_subject(concept, keywords) == expected
-
-
-def test_format_subject_drops_blank_keywords_without_leaving_separators():
-    """The translator returns a free-form list; blank entries must not render
-    as a dangling ', ' that reads to the judge as an empty domain."""
-    assert _format_subject('Topic', ['a', '', '  ', 'b']) == 'Topic: a, b'
-
-
 def test_empty_subject_restores_the_infer_from_passage_fallback():
     """No topic data must mean "infer it", never an assertion of a blank
     domain — a blank domain line would make band 2 unanswerable."""
@@ -125,13 +88,11 @@ def test_type_code_renders_as_the_string_not_an_id():
 # End to end — the regression guard
 # ---------------------------------------------------------------------------
 
-def test_keywords_reach_the_rendered_prompt_end_to_end():
+def test_subject_slot_renders_the_fallback_end_to_end():
     """Drive the real `generate_questions` entry point the orchestrator calls
-    and assert the topic data arrives inside the judge's prompt.
-
-    This is the test that would have caught the original defect: every
-    narrower test still passed while the caller silently dropped the argument.
-    """
+    and assert the judge prompt's subject slot is the infer-from-passage
+    fallback — never a blank domain, never the topic line whose measured
+    effect was tighter rejects."""
     seen = {}
 
     def fake_judge_llm(prompt, **kw):
@@ -163,39 +124,8 @@ def test_keywords_reach_the_rendered_prompt_end_to_end():
             prompt_templates={'vocabulary_context': 'tpl'},
             language_id=1,
             db=MagicMock(),
-            topic_concept='家庭堆肥',
-            keywords=['微生物', '土壤'],
         )
 
     prompt = seen['prompt']
-    assert 'SUBJECT=家庭堆肥: 微生物, 土壤' in prompt, (
-        'the caller dropped keywords= again — prompt slot {5} is dead:\n'
-        + prompt
-    )
+    assert 'SUBJECT=(infer the subject from the passage above)' in prompt, prompt
     assert 'TYPE=vocabulary_context' in prompt
-
-
-# ---------------------------------------------------------------------------
-# The orchestrator's default-off gate
-# ---------------------------------------------------------------------------
-
-def test_orchestrator_withholds_the_subject_line_by_default(monkeypatch):
-    """Default OFF is a measured decision (the subject line raised ja rejects),
-    so it must be pinned. Without this, "no keywords in production" is
-    indistinguishable from the TASK-717 bug having quietly returned."""
-    monkeypatch.delenv('JUDGE_SUBJECT_KEYWORDS', raising=False)
-    assert _subject_kwargs('家庭堆肥', ['微生物']) == {}
-
-
-@pytest.mark.parametrize('value', ['1', 'true', 'TRUE', 'yes', 'on'])
-def test_orchestrator_passes_the_subject_line_when_enabled(monkeypatch, value):
-    """The plumbing must still be intact for TASK-718/719 to switch on."""
-    monkeypatch.setenv('JUDGE_SUBJECT_KEYWORDS', value)
-    assert _subject_kwargs('家庭堆肥', ['微生物']) == {
-        'topic_concept': '家庭堆肥', 'keywords': ['微生物']}
-
-
-@pytest.mark.parametrize('value', ['', '0', 'false', 'off', 'nope'])
-def test_only_recognised_truthy_values_enable_it(monkeypatch, value):
-    monkeypatch.setenv('JUDGE_SUBJECT_KEYWORDS', value)
-    assert _subject_kwargs('家庭堆肥', ['微生物']) == {}

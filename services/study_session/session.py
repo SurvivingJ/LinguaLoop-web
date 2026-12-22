@@ -19,6 +19,7 @@ from config import Config
 from services import request_cache
 from services import study_plan_service as _plan
 from services.concurrency import run_parallel
+from services.day_boundary import review_today_iso
 from services.study_session import queue as _queue
 from services.test_service import daily_load_row_key
 
@@ -82,7 +83,7 @@ def _daily_load_with_intake(
     daily_load = test_service.get_or_create_daily_load(user_id, language_id)
     try:
         intake = practice_service.admit_daily_new_words(user_id, language_id)
-        if intake.get('needs_rebuild') and Config.STUDY_PLAN_ENABLED:
+        if intake.get('needs_rebuild'):
             _plan.StudyPlanService(db).rebuild_today(user_id, language_id)
             # The rebuild rewrites today's targets; recount below.
             request_cache.invalidate('new_word_state')
@@ -126,6 +127,20 @@ def due_followup_count(db, user_id: str, language_id: int, today: str) -> int:
         return 0
 
 
+def due_card_count(db, user_id: str, language_id: int) -> int:
+    """Flashcards due now: the same filter as GET /api/flashcards/due."""
+    res = (
+        db.table('user_flashcards')
+        .select('id', count='exact')
+        .eq('user_id', user_id)
+        .eq('language_id', language_id)
+        .or_(f'due_date.lte.{review_today_iso()},state.eq.new')
+        .limit(1)
+        .execute()
+    )
+    return int(res.count)
+
+
 def intro_review_minutes(n_intro: int, n_followups: int) -> int:
     """Minutes of the intro-review chunk; 0 when nothing is due."""
     if not n_intro and not n_followups:
@@ -140,7 +155,7 @@ def intro_review_minutes(n_intro: int, n_followups: int) -> int:
 def _session_reads(
     db, user_id: str, language_id: int, today: str, tests: List[Dict[str, Any]],
     *, speed_round: bool, intro_counts: bool, mpnw: Optional[Callable[[], float]],
-    dt_repair_counts: bool = False,
+    dt_repair_counts: bool = False, flashcard_counts: bool = False,
 ) -> Dict[str, Outcome]:
     """The reads the queue is decorated with, run concurrently.
 
@@ -170,6 +185,8 @@ def _session_reads(
         calls['followups_due'] = lambda: due_followup_count(db, user_id, language_id, today)
     if mpnw is not None:
         calls['mpnw'] = mpnw
+    if flashcard_counts:
+        calls['cards_due'] = lambda: due_card_count(db, user_id, language_id)
     if dt_repair_counts:
         def dt_repair_due():
             from services.dual_translation.repair import service as repair_service
@@ -219,9 +236,8 @@ def _intro_reviews_status(
     practice_items: List[Dict[str, Any]], targets: Dict[str, Any], completed_blocks: List[str],
 ) -> str:
     try:
-        from services import intro_drill
         return _queue.intro_reviews_status(
-            practice_items, targets, completed_blocks, enabled=intro_drill.ENABLED)
+            practice_items, targets, completed_blocks)
     except Exception as exc:
         logger.warning("intro review chunk failed (non-fatal): %s", exc)
         return 'off'
@@ -259,9 +275,7 @@ def with_intro_reviews(
 
 def _dt_repair_status(targets: Dict[str, Any], completed_blocks: List[str]) -> str:
     try:
-        from services.dual_translation.repair import settings as repair_settings
-        return _queue.dt_repair_status(
-            targets, completed_blocks, enabled=repair_settings.DT_GUIDED_REPAIR)
+        return _queue.dt_repair_status(targets, completed_blocks)
     except Exception as exc:
         logger.warning("dt_repair block failed (non-fatal): %s", exc)
         return 'off'
@@ -287,6 +301,29 @@ def with_dt_repair(
         logger.warning("dt_repair block failed (non-fatal): %s", exc)
         return queue
     return _queue.insert_dt_repair(queue, n_due, False) if n_due > 0 else queue
+
+
+def _with_due_flashcards(
+    db, user_id: str, language_id: int, today: str,
+    queue: List[Dict[str, Any]], outcome: Optional[Outcome],
+) -> List[Dict[str, Any]]:
+    """Match the flashcards blocks to what is due, and record as done the ones
+    with nothing left (weekly counter included, as if the player had finished
+    them). Best effort: a failed count leaves the blocks as planned."""
+    if outcome is None:
+        return queue
+    due, error = outcome
+    if error is not None:
+        logger.warning("due flashcard count failed (non-fatal): %s", error)
+        return queue
+    sized = _queue.size_flashcard_blocks(queue, due)
+    for before, after in zip(queue, sized):
+        if after['is_completed'] and not before['is_completed']:
+            try:
+                complete_block(db, user_id, language_id, today, after['id'])
+            except Exception as exc:
+                logger.warning("completing empty %s failed (non-fatal): %s", after['id'], exc)
+    return sized
 
 
 def _governor_and_tail(
@@ -350,6 +387,9 @@ def build_study_session(
         intro_counts=intro_status == 'check',
         mpnw=mpnw if has_state else None,
         dt_repair_counts=dt_repair_status == 'check',
+        flashcard_counts=any(
+            i['kind'] == 'flashcards' and not i['is_completed']
+            for i in _queue.build_surface_items(targets, completed_blocks)),
     )
 
     # Tests round-robined by type, practice split into ≤10-min chunks
@@ -363,11 +403,13 @@ def build_study_session(
         db, user_id, language_id, queue, reads['prestudy_plans'], completed_blocks, targets)
     queue = with_intro_reviews(queue, intro_status, reads)
     queue = with_dt_repair(queue, dt_repair_status, reads)
+    queue = _with_due_flashcards(
+        db, user_id, language_id, today, queue, reads.get('cards_due'))
 
     return {
         'load_date':          load_date,
         'language_id':        language_id,
-        'study_plan_enabled': bool(Config.STUDY_PLAN_ENABLED),
+        'study_plan_enabled': True,
         'queue':              queue,
         'progress':           {
             'completed': sum(1 for q in queue if q['is_completed']),
@@ -462,7 +504,7 @@ def record_surface_progress(
     (user, language, date, block) so a retried POST dedupes inside the RPC.
     """
     skill = _queue.surface_skill_for(block_id)
-    if not skill or not Config.STUDY_PLAN_ENABLED:
+    if not skill:
         return
 
     attempt_id = uuid.uuid5(

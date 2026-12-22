@@ -1,26 +1,28 @@
 /* Knowledge Report, "My vocabulary" (templates/knowledge.html, static/js/pages/knowledge.js).
-   wiki/features/knowledge-report.tech.md §10. Scoped under .kn-page (the sheet under .kn-sheet);
+   wiki/features/knowledge-report.tech.md §10. Scoped under .kn-page (the sheets under .kn-sheet);
    theme tokens only; touch targets at least 44 px; no horizontal scroll at 390 px. */
 
-.kn-page .kn-card {
+/* ---------- shared pieces ---------- */
+.kn-page .kn-card,
+.kn-page .kn-section,
+.kn-page .kn-stack,
+.kn-sheet .kn-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
-.kn-page .kn-card__head {
+.kn-page .kn-card {
+  gap: 10px;
+}
+
+.kn-page .kn-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-
-.kn-page .kn-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  gap: 4px 8px;
   min-width: 0;
 }
 
@@ -30,8 +32,8 @@
   text-align: center;
 }
 
-.kn-page .kn-body-text,
-.kn-page .kn-subtitle {
+.kn-page .kn-flush,
+.kn-sheet .kn-flush {
   margin: 0;
 }
 
@@ -42,17 +44,7 @@
   overflow-wrap: anywhere;
 }
 
-.kn-page .kn-headline--soft {
-  font-weight: 500;
-}
-
-.kn-page .kn-basis,
-.kn-page .kn-why,
-.kn-page .kn-sentence {
-  margin: 0;
-}
-
-/* A claim with its prefix: "MODEL  Rated known after a direct check: 69 words". */
+/* A claim with its prefix: "MODEL  words rated known after a direct check". */
 .kn-page .kn-line {
   display: flex;
   flex-wrap: wrap;
@@ -60,6 +52,7 @@
   gap: 2px 8px;
   margin: 0;
   min-width: 0;
+  font-size: 0.875rem;
 }
 
 .kn-page .kn-line__text {
@@ -73,104 +66,6 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-2);
-}
-
-.kn-page .kn-prefix--block {
-  margin: 0;
-}
-
-.kn-page .kn-estimate__head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Range bar: track 0 → N, the interval as a band, the point as a tick (never printed). */
-.kn-page .kn-range-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.kn-page .kn-range {
-  position: relative;
-  height: 14px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-
-.kn-page .kn-range--thin {
-  height: 8px;
-}
-
-.kn-page .kn-range__fill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: 9px;
-  background: var(--brand-wash);
-  box-shadow: inset 0 0 0 1.5px var(--brand);
-}
-
-.kn-page .kn-range__tick {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--brand);
-}
-
-.kn-page .kn-range__ends {
-  display: flex;
-  justify-content: space-between;
-}
-
-.kn-page .kn-group,
-.kn-page .kn-skill {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-}
-
-.kn-page .kn-group:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.kn-page .kn-group__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 8px;
-}
-
-.kn-page .kn-group__counts {
-  gap: 2px 14px;
-  color: var(--ink);
-}
-
-.kn-page .kn-pair {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.kn-page .kn-skill__pct {
-  font-weight: 700;
-}
-
-.kn-page .kn-stats .ld-stat small {
-  overflow-wrap: anywhere;
-}
-
-.kn-page .kn-seg > button {
-  min-height: 44px;
 }
 
 .kn-page .kn-actions {
@@ -191,6 +86,8 @@
 }
 
 .kn-page .kn-link {
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
   min-height: 44px;
   padding: 0;
@@ -202,14 +99,672 @@
   cursor: pointer;
 }
 
-.kn-page .kn-pro__clauses {
+.kn-page .kn-lockrow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Stacked bar and its legend: rated known, seen, not yet seen, not in the app, new to you. */
+.kn-page .kn-stackbar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.kn-page .kn-stackbar > i {
+  display: block;
+  height: 100%;
+}
+
+.kn-page .kn-seg--known {
+  background: var(--good);
+}
+
+.kn-page .kn-seg--seen {
+  background: var(--info);
+}
+
+.kn-page .kn-seg--unseen {
+  background: var(--line-strong);
+}
+
+.kn-page .kn-seg--notin {
+  background: repeating-linear-gradient(45deg, var(--line) 0 3px, var(--surface-2) 3px 6px);
+}
+
+.kn-page .kn-seg--new {
+  background: var(--warn);
+}
+
+.kn-page .kn-seg--wrong {
+  background: var(--bad);
+}
+
+.kn-page .kn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.kn-page .kn-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kn-page .kn-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ---------- hero: the vocabulary range ----------
+   The hero is dark in some themes and near-white in others, so its tints are mixed from
+   --hero-ink, never from white. */
+.kn-page .kn-hero {
+  gap: 8px;
+}
+
+.kn-page .kn-hero p {
   margin: 0;
 }
 
+.kn-page .kn-hero .kn-stack {
+  gap: 8px;
+}
+
+.kn-page .kn-hero__tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--hero-ink) 10%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kn-page .kn-hero__text,
+.kn-page .kn-hero__small {
+  color: var(--hero-dim);
+  font-size: 0.875rem;
+}
+
+.kn-page .kn-hero__small {
+  font-size: 0.75rem;
+}
+
+.kn-page .kn-hero__big {
+  font: 750 2.25rem/1.1 var(--f-display);
+}
+
+.kn-page .kn-hero__lead {
+  font-weight: 600;
+}
+
+.kn-page .kn-hero__note {
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--hero-ink) 9%, transparent);
+  font-size: 0.8125rem;
+}
+
+.kn-page .kn-hero .kn-prefix {
+  color: var(--hero-dim);
+}
+
+.kn-page .kn-hero .kn-link {
+  color: var(--hero-ink);
+}
+
+.kn-page .kn-hero .ld-btn--ghost {
+  border-color: color-mix(in srgb, var(--hero-ink) 35%, transparent);
+}
+
+/* Range bar: track 0 → N, the interval as a band, the point as a tick (never printed). */
+.kn-page .kn-range {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+.kn-page .kn-range--thin {
+  height: 8px;
+}
+
+.kn-page .kn-range__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: var(--brand);
+  opacity: 0.35;
+}
+
+.kn-page .kn-range__tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.kn-page .kn-hero .kn-range {
+  background: color-mix(in srgb, var(--hero-ink) 14%, transparent);
+}
+
+.kn-page .kn-hero .kn-range__fill {
+  background: var(--hero-ink);
+  opacity: 0.4;
+}
+
+.kn-page .kn-hero .kn-range__tick {
+  background: var(--hero-ink);
+}
+
+.kn-page .kn-freq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kn-page .kn-freq__tile {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--hero-ink) 7%, transparent);
+}
+
+.kn-page .kn-freq__tile b {
+  font-size: 1.125rem;
+}
+
+.kn-page .kn-freq__tile span {
+  color: var(--hero-dim);
+  font-size: 0.75rem;
+}
+
+/* ---------- your path ---------- */
+.kn-page .kn-goalbtn {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--glow);
+  border-radius: var(--r-pill);
+  background: var(--glow-wash);
+  color: var(--glow-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kn-page .kn-countdown {
+  margin: 0;
+  font-weight: 600;
+}
+
+.kn-page .kn-ringwrap {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.kn-page .kn-ring {
+  width: 124px;
+  height: 124px;
+}
+
+.kn-page .kn-ring circle {
+  fill: none;
+  stroke-width: 14;
+}
+
+.kn-page .kn-ring__track {
+  stroke: var(--surface-2);
+}
+
+.kn-page .kn-ring__seen {
+  stroke: var(--info);
+}
+
+.kn-page .kn-ring__known {
+  stroke: var(--good);
+}
+
+.kn-page .kn-ring text {
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.kn-page .kn-ring__n {
+  font: 750 26px var(--f-display);
+}
+
+.kn-page .kn-ring .kn-ring__of {
+  fill: var(--ink-2);
+  font: 11px var(--f-body);
+}
+
+.kn-page .kn-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--glow-wash);
+  font-size: 0.875rem;
+}
+
+.kn-page .kn-callout b {
+  color: var(--glow-text);
+}
+
+.kn-page .kn-path {
+  display: flex;
+  flex-direction: column;
+}
+
+.kn-page .kn-node {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  scroll-margin-top: 8px;
+}
+
+.kn-page .kn-node__rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.kn-page .kn-node__rail::after {
+  content: '';
+  position: absolute;
+  top: 38px;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.kn-page .kn-node:last-child .kn-node__rail::after {
+  display: none;
+}
+
+.kn-page .kn-disc {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.kn-page .kn-disc > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  font: 750 0.6875rem var(--f-display);
+}
+
+.kn-page .kn-node--goal .kn-disc {
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+.kn-page .kn-node--beyond {
+  opacity: 0.6;
+}
+
+.kn-page .kn-node__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 16px;
+}
+
+.kn-page .kn-node__head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kn-page .kn-node__title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.kn-page .kn-exp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.kn-page .kn-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kn-page .kn-kv > div {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.kn-page .kn-kv b {
+  font-size: 1.25rem;
+}
+
+.kn-page .kn-kv span {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+}
+
+.kn-page .kn-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.kn-page .kn-tabs__tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  overflow: hidden;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.kn-page .kn-tabs__tab[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.kn-page .kn-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+}
+
+.kn-page .kn-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  text-align: center;
+}
+
+.kn-page .kn-tile--unseen {
+  border-style: dashed;
+}
+
+.kn-page .kn-tile--seen {
+  border-color: var(--info);
+  background: var(--info-wash);
+}
+
+.kn-page .kn-tile--known {
+  border-color: var(--good);
+  background: var(--good-wash);
+}
+
+.kn-page .kn-tile--missed {
+  border-color: var(--bad);
+  background: var(--bad-wash);
+}
+
+.kn-page .kn-tile__w {
+  font-family: var(--f-cjk);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.kn-page .kn-tile small {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- week, missed, read next, skills, weeks ---------- */
+.kn-page .kn-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.kn-page .kn-week > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kn-page .kn-day {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.kn-page .kn-day--on {
+  background: var(--good-wash);
+  color: var(--good);
+}
+
+.kn-page .kn-day--today {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.kn-page .kn-words {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.kn-page .kn-word {
+  display: grid;
+  grid-template-columns: minmax(72px, auto) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kn-page .kn-word:last-child {
+  border-bottom: 0;
+}
+
+.kn-page .kn-word__w {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--f-cjk);
+  font-size: 1.125rem;
+}
+
+.kn-page .kn-word__w small {
+  font-size: 0.6875rem;
+}
+
+.kn-page .kn-word__md {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.kn-page .kn-test {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.kn-page .kn-test:last-child {
+  border-bottom: 0;
+}
+
+.kn-page .kn-test__title {
+  min-width: 0;
+  font-family: var(--f-cjk);
+  overflow-wrap: anywhere;
+}
+
+.kn-page .kn-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.kn-page .kn-skill__pct {
+  font: 750 1.125rem var(--f-display);
+}
+
+.kn-page .kn-insight {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--info-wash);
+  font-size: 0.875rem;
+}
+
+.kn-page .kn-chart {
+  width: 100%;
+}
+
+.kn-page .kn-chart text {
+  fill: var(--ink-2);
+  font: 10px var(--f-body);
+}
+
+.kn-page .kn-chart .kn-chart__y {
+  text-anchor: end;
+}
+
+.kn-page .kn-chart .kn-chart__x {
+  text-anchor: middle;
+}
+
+.kn-page .kn-chart__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.kn-page .kn-chart__ok {
+  fill: var(--good);
+}
+
+.kn-page .kn-chart__bad {
+  fill: var(--bad);
+}
+
+.kn-page .kn-chart__line {
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 2;
+}
+
+.kn-page .kn-chart__dot {
+  fill: var(--glow);
+}
+
+/* ---------- sheets ---------- */
 .kn-sheet .kn-how {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin: 0;
   padding-left: 1.1rem;
+}
+
+.kn-sheet .kn-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kn-sheet .kn-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+
+.kn-sheet .kn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }

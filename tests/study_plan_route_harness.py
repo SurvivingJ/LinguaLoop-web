@@ -117,18 +117,16 @@ def make_fake_service_module(*, rebuild_result=True, compute_raises=False, rebui
     return mod
 
 
-def install(monkeypatch, db, *, service=None, study_plan_enabled=True):
+def install(monkeypatch, db, *, service=None):
     """Return a Flask test client with fakes wired in."""
     import middleware.auth as auth
     import routes.study_plan as sp
-    from config import Config
 
     service = service or make_fake_service_module()
     monkeypatch.setitem(sys.modules, 'services.study_plan_service', service)
     monkeypatch.setattr(auth, '_authenticate', lambda token: ({'sub': 'user-1'}, None))
     monkeypatch.setattr(sp, 'get_db', lambda: db)
     monkeypatch.setattr(sp, 'plan_today', lambda d, u, l: __import__('datetime').date(2026, 10, 14))
-    monkeypatch.setattr(Config, 'STUDY_PLAN_ENABLED', study_plan_enabled, raising=False)
 
     app = Flask(__name__)
     app.config['TESTING'] = True

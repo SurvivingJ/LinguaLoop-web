@@ -227,65 +227,24 @@ class Config:
     # Dual Translation — per-user/day token budget guardrail (TASK-601). Sum
     # of dt_grade.grader_trace token counts (in+out) for a user's submissions
     # since UTC midnight is compared against this each submit; at/over budget
-    # degrades the cascade to max_tier='tier1' (Tier 2 dimensions fail open to
-    # MAX_BAND) rather than hard-failing the submission. Operator-adjustable
+    # degrades rather than hard-failing: the single-call grader is capped to
+    # its primary model only (no fallback call). Operator-adjustable
     # so a cost incident can be throttled without a code deploy.
     DT_DAILY_TOKEN_BUDGET = int(os.environ.get('DT_DAILY_TOKEN_BUDGET', '20000'))
 
-    # Dual Translation — Evidence-First Grading v2 framework (TASK-628, ADR-019).
-    # Global config flag (ADR-013 rollout pattern), default OFF. When False the
-    # grading cascade runs the shipped v1 flow (Tier-1 accuracy/range + Tier-2
-    # rest, model-emitted band scores). When True it runs the v2 flow: a Detector
-    # call (errors + highlights, no scores) followed by a Verifier call (verdicts +
-    # added errors + naturalness/range judgments with mandatory evidence spans),
-    # a Python merge, then DERIVED severity-weighted scoring (services.dual_
-    # translation.scoring, TASK-627). Default ON since 2026-07-19 (TASK-632: the
-    # eval harness passed on the v2 stack — span F1 and clean-FP improved vs the
-    # Phase-1 baseline on EN/ZH, JA span F1 up with a one-item clean-FP caveat; see
-    # wiki/evaluations/dt-grading-v2-2026-07-19.md). Roll back by exporting
-    # DT_FRAMEWORK_V2=false — the v1 tier1/tier2 body is retained for exactly that.
-    # Requires the rubric v5+ config (scoring keys) to be active.
-    DT_FRAMEWORK_V2 = os.environ.get('DT_FRAMEWORK_V2', 'True').lower() == 'true'
-
-    # Dual Translation — v2 Tier-3 arbiter escalation (TASK-628, tech spec §2).
-    # Config-gated, default OFF (the existing reserved tier-3 slot). Only consulted
-    # under DT_FRAMEWORK_V2: when the Verifier rejects >= 50% of the Detector's
-    # proposed errors OR its own confidence < 0.5, a Tier-3 arbiter re-adjudicates
-    # the contested errors. Off by default so the two-call flow is the shipping
-    # behaviour; an operator turns this on only if the FP/rejection data warrants
-    # the third call's cost.
-    DT_TIER3_ARBITER_ENABLED = os.environ.get('DT_TIER3_ARBITER_ENABLED', 'False').lower() == 'true'
-
-    # Dual Translation — taxonomy v6 row stamping (TASK-842, ADR-031). Default
-    # ON since 2026-11-14: migrations/dt_taxonomy_v6_columns.sql (the column part)
-    # was applied to production that day. Gates every read/write of the columns it
-    # adds (dt_error_instance.taxonomy_version / .explanation_variant): when on,
-    # _grade_v2 stamps taxonomy_version on every final error, the error insert
-    # whitelists both columns and _cached_grade reads them back; TASK-851 adds
-    # the remediation writers — scripts/dt_nightly_synthesis.py stamps
-    # dt_error_profile_entry.taxonomy_version and warns once per run on subtypes
-    # outside the active pair lists. Export DT_TAXONOMY_COLUMNS=false ONLY for a
-    # database that does not have those columns (a fresh restore from before the
-    # migration): PostgREST rejects an insert/select naming a missing column,
-    # which would fail every graded submission.
-    DT_TAXONOMY_COLUMNS = os.environ.get('DT_TAXONOMY_COLUMNS', 'True').lower() == 'true'
-
-    # Dual Translation — single-call generative grader (ADR-044). Global config
-    # flag (ADR-013 rollout pattern), default ON since 2026-11-14 (owner approval
-    # after the prompt-v2 re-validation); export DT_SINGLE_CALL_GRADER=false to go
-    # back to the configured flow. When on, a submission that Tier 0 does not
-    # resolve is graded by ONE structured-output call
+    # Dual Translation — single-call generative grader (ADR-044), the only
+    # model-call grader since 2026-12-21 (the v1 and v2 flows and the
+    # DT_SINGLE_CALL_GRADER switch were removed). A submission that Tier 0 does
+    # not resolve is graded by ONE structured-output call
     # (services.dual_translation.single_call_grader, prompt v2) that returns an
     # error list plus naturalness/range judgments; accuracy / fidelity /
-    # understandability are derived in Python by services.dual_translation.scoring,
-    # exactly as in the v2 flow. If the primary model errors or returns unusable
-    # JSON the fallback model is tried once; if that fails too the submission is
-    # graded by the configured flow below (DT_FRAMEWORK_V2 -> v2, else v1) — never
-    # silently full-marked.
+    # understandability are derived in Python by services.dual_translation.scoring.
+    # If the primary model errors or returns unusable JSON the fallback model is
+    # tried once; if that fails too the submission gets no grade (nothing is
+    # stored, the learner is asked to try again) — never silently full-marked.
     # Requires taxonomy v6 and the rubric v5+ scoring keys to be the loaded
-    # config; under any other taxonomy the single call is skipped and the
-    # configured flow grades (grader_trace.single_call.reason says why).
-    DT_SINGLE_CALL_GRADER = os.environ.get('DT_SINGLE_CALL_GRADER', 'True').lower() == 'true'
+    # config; under any other taxonomy no grade is given
+    # (grader_trace.single_call.reason says why).
     # The ADR-044 validated pair (primary + fallback). The free models that were the
     # temporary defaults from 2026-11-16 (particle-ai/particle-1:free,
     # nvidia/nemotron-3.5-super-vl:free) failed the gold set on 2026-11-23 — see
@@ -301,8 +260,6 @@ class Config:
     # exercise_explanations. The pair was chosen on 2026-11-26 on live ja items:
     # deepseek-v4.1-flash answered in ~4 s, gemini-3.5-flash in ~10 s, both
     # accurate (qwen3.7-plus was as accurate but took 41 s).
-    EXERCISE_EXPLANATIONS_ENABLED = (
-        os.environ.get('EXERCISE_EXPLANATIONS_ENABLED', 'True').lower() == 'true')
     EXERCISE_EXPLANATION_MODEL = os.environ.get(
         'EXERCISE_EXPLANATION_MODEL', 'deepseek/deepseek-v4.1-flash')
     # Tried once when the primary model fails or answers unusably. Blank disables it.
@@ -313,54 +270,24 @@ class Config:
     EXERCISE_EXPLANATION_WARM_PER_REQUEST = _env_int('EXERCISE_EXPLANATION_WARM_PER_REQUEST', 8)
     # Per-process cache of knowledge_report_summary per (user, language), seconds; 0 = off.
     KNOWLEDGE_SUMMARY_CACHE_SECONDS = _env_int('KNOWLEDGE_SUMMARY_CACHE_SECONDS', 180)
-    # Track E's "free translations are expected" prompt paragraph. Default OFF:
-    # with prompt v1 it removed false flags on rephrased sentences but lowered
-    # recall on near-verbatim answers (gpt-6-luna .88 -> .80). Not re-measured
-    # with prompt v2. Turning it on changes the recorded prompt variant.
-    DT_SINGLE_CALL_FREE_TRANSLATION = (
-        os.environ.get('DT_SINGLE_CALL_FREE_TRANSLATION', 'False').lower() == 'true')
-    # Also run the v2 Explainer (one more cheap L1 call per error-bearing
-    # submission) on single-call grades. Default OFF: the flow stays one call and
-    # the learner is shown the Rule template plus the grading model's own L1
-    # explanation (when it passes the Explainer's guards).
-    DT_SINGLE_CALL_EXPLAINER = os.environ.get('DT_SINGLE_CALL_EXPLAINER', 'False').lower() == 'true'
-    # Keep the errors the grading model itself marks confidence = low ("it could
-    # well be acceptable") in the grade. Default OFF: on the v6 gold set every
-    # such entry was a false alarm on a correct sentence, and the results UI has
-    # no "unsure" state yet, so they are withheld (counted and listed in
-    # grader_trace.single_call.withheld_low_confidence). Turn on once the UI can
-    # show an unsure error differently; they are then scored like any error.
-    DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE = (
-        os.environ.get('DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE', 'False').lower() == 'true')
-    # Log each single-call grading request to llm_calls (services.llm_service).
-    # On by default; the offline eval harness turns it off.
-    DT_SINGLE_CALL_LOG_LLM_CALLS = (
-        os.environ.get('DT_SINGLE_CALL_LOG_LLM_CALLS', 'True').lower() == 'true')
 
-    # Dual Translation — grading-asset persistence (ADR-044). Default ON since
-    # 2026-11-14. Gates every read/write of what migrations/dt_grading_assets.sql
-    # adds: the dt_error_instance columns sentence_index / model_severity /
-    # model_note / span_source / correction_source / confidence_label /
-    # explanation_source, and the dt_grading_call table (one row per grading model
-    # call). Apply that migration before deploying this default. Unlike
-    # DT_TAXONOMY_COLUMNS it is safe if the migration is missing: a statement that
-    # fails with these columns is retried without them, the problem is logged once
-    # and the grade is still saved (routes/dual_translation.py,
-    # _asset_columns_usable) — but those fields are then not stored. Export
-    # DT_GRADING_ASSET_COLUMNS=false to skip them outright.
-    DT_GRADING_ASSET_COLUMNS = os.environ.get('DT_GRADING_ASSET_COLUMNS', 'True').lower() == 'true'
+    # Dual Translation — cross-worker grading claim. Default ON. Gates every
+    # read/write of dt_submission.grading_claimed_at / grading_claim_token
+    # (migrations/dt_grading_claim.sql): before grading, a submit atomically
+    # claims the submission, so a duplicate submit on another worker waits
+    # for the stored grade instead of paying the grader twice. Safe if the
+    # migration is missing, like DT_GRADING_ASSET_COLUMNS: the claim update
+    # fails, the problem is logged once, and submits fall back to the
+    # in-process lock alone (routes/dual_translation.py, _try_claim) until
+    # the columns are probed again. Apply the migration to get the
+    # cross-worker protection; export DT_GRADING_CLAIM=false to skip it.
+    DT_GRADING_CLAIM = os.environ.get('DT_GRADING_CLAIM', 'True').lower() == 'true'
 
     # Billing enforcement (billing TASK-980/997, ADR-055). Off: gated features
     # log `entitlement_shadow_deny` and serve. Flipped by billing's rollout only,
     # and not for the knowledge report's word-by-word view before its Pro launch
     # gate (TASK-1059). The report's stub seam ignores it (it can never deny).
     ENTITLEMENTS_ENFORCED = _env_bool('ENTITLEMENTS_ENFORCED', False)
-
-    # Word-list upload (ADR-082). Off (default): submitted words go to the
-    # word_upload_queue table and the operator builds their assets offline
-    # (scripts/word_upload_queue.py). On: the old path, which resolves each word
-    # and runs the ladder LLM pipeline in a web-process worker thread.
-    WORD_LIST_INLINE_GENERATION = _env_bool('WORD_LIST_INLINE_GENERATION', False)
 
     # ==========================================================================
     # ELO & GAME CONSTANTS
@@ -390,17 +317,9 @@ class Config:
     # ==========================================================================
     # STUDY PLANS — Phase 13 orchestrator
     # ==========================================================================
-    # Global kill switch. When False, get_or_create_daily_load falls through
-    # to legacy _compute_daily_load and the orchestrator never fires. Rollback
-    # is "set to False and redeploy". See ADR-013.
-    # Flipped to True (default) on 2026-05-22 after pre-launch wipe per R4.2.
-    # Set STUDY_PLAN_ENABLED=false in the env to roll back without a deploy.
-    STUDY_PLAN_ENABLED = os.getenv('STUDY_PLAN_ENABLED', 'True').lower() == 'true'
-
-    # New-word drill (ADR-040): new ladder words go through four criterion-based
-    # intro sessions before ring 2. Set NEW_WORD_DRILL_ENABLED=false to admit
-    # new words straight to ring 1 as before (existing intro rows keep running).
-    NEW_WORD_DRILL_ENABLED = os.getenv('NEW_WORD_DRILL_ENABLED', 'True').lower() == 'true'
+    # Phase-13 orchestrator is always attempted; legacy _compute_daily_load
+    # remains the fallback when no plan row exists or the resolver declines.
+    # New-word drill (ADR-040): four criterion-based intro sessions before ring 2.
 
     # Default daily-minutes assigned at onboarding / backfill.
     STUDY_PLAN_DEFAULT_DAILY_MINUTES = 30

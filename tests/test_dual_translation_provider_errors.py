@@ -7,8 +7,7 @@ finish", which invites a retry that can never succeed). Now:
 
 * ``services.dual_translation.provider_errors`` classifies those errors and
   records, per grading request, what each model call did;
-* every grader call site (single-call ``_attempt``, v2 ``_invoke_model``, v1
-  ``_call_tier`` incl. its worker-thread Tier 2) reports into that record;
+* the grader call site (single-call ``_attempt``) reports into that record;
 * the submit route returns 503 ``GRADING_UNAVAILABLE`` and saves nothing when
   a refusal happened and no model answered at all.
 """
@@ -26,10 +25,6 @@ import routes.dual_translation as dt_routes
 from config import Config
 from services.dimension_service import DimensionService
 from services.dual_translation import grader_cascade, provider_errors, single_call_grader as scg, tier0
-from services.dual_translation.router import ResolvedRoute
-from tests.test_dual_translation_grader_cascade import (
-    RUBRIC_CFG, TAXONOMY_CFG, _ten_word_gold, _ten_word_repro_five_wrong,
-)
 from tests.test_dual_translation_single_call_grader import (
     EN_GOLD, EN_TENSE, RUBRIC_V6, TAXONOMY_V6, _NoDB,
 )
@@ -174,14 +169,7 @@ def v6(monkeypatch):
     monkeypatch.setattr(grader_cascade, 'get_active_taxonomy_version', lambda db: 6)
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_MODEL', 'primary/model:free')
     monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model:free')
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FREE_TRANSLATION', False)
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_EXPLAINER', False)
     monkeypatch.setattr(scg, '_log_call', lambda attempt, **kw: None)
-    monkeypatch.setattr(
-        grader_cascade, 'resolve_tier',
-        lambda db, tier, lid, **k: ResolvedRoute(requested_tier=tier, used_tier=tier,
-                                                 slug=f'{tier}/model', fell_open=False),
-    )
     tier0.clear_cache()
     yield
     tier0.clear_cache()
@@ -202,60 +190,145 @@ def _grade(**kwargs):
 
 class TestGraderPaths:
 
-    def test_single_call_then_v2_all_refused(self, v6, monkeypatch):
+    def test_key_limit_on_the_primary_stops_the_chain(self, v6, monkeypatch):
+        # Circuit breaker: a key-limit refusal on the primary dooms the
+        # fallback (same OpenRouter key), so it is not called. The outcome is
+        # the all-refused one: no grade.
         monkeypatch.setattr(scg, 'call_structured', _raise(key_limit))
-        monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _raise(key_limit))
         with provider_errors.capture() as calls:
-            contract = _grade(single_call=True, framework_v2=True)
+            contract = _grade()
         assert contract.get('overall_band') is None  # what used to reach the learner
         assert calls.refused_without_answer()
-        roles = [r['role'] for r in calls.summary()]
-        assert roles[:2] == ['primary', 'fallback']
-        assert len(roles) >= 3  # the v2 detector was refused too
+        assert [r['role'] for r in calls.summary()] == ['primary']  # fallback not called
+        assert contract['grader_trace']['single_call']['path'] == 'no_grade'
 
-    def test_single_call_refused_but_v2_answers_is_not_unavailable(self, v6, monkeypatch):
-        monkeypatch.setattr(scg, 'call_structured', _raise(daily_quota))
-        monkeypatch.setattr(grader_cascade, 'call_model_with_usage',
-                            lambda *a, **k: ('not json', 5, 5, 0.1))
+    def test_one_model_answering_is_not_unavailable(self, v6, monkeypatch):
+        # A paid fallback: the free-models quota refusal does not doom it.
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model')
+        refused = {'n': 0}
+
+        def _primary_refused_fallback_answers(*a, **k):
+            refused['n'] += 1
+            if refused['n'] == 1:
+                raise daily_quota()
+            return {'content': 'not json', 'tokens_in': 5, 'tokens_out': 5, 'cached_tokens': 0,
+                    'reasoning_tokens': 0, 'cost_usd': 0.0, 'latency_s': 0.1,
+                    'provider': 'p', 'finish_reason': 'stop'}
+
+        monkeypatch.setattr(scg, 'call_structured', _primary_refused_fallback_answers)
         with provider_errors.capture() as calls:
-            _grade(single_call=True, framework_v2=True)
+            _grade()
         assert calls.refusals and calls.answered >= 1
         assert not calls.refused_without_answer()
 
-    def test_single_call_transient_failure_is_not_a_refusal(self, v6, monkeypatch):
+    def test_transient_failure_is_not_a_refusal(self, v6, monkeypatch):
         monkeypatch.setattr(scg, 'call_structured', _raise(timeout))
-        monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _raise(server_error))
         with provider_errors.capture() as calls:
-            _grade(single_call=True, framework_v2=True)
-        assert calls.refusals == [] and calls.failed >= 3
+            _grade()
+        assert calls.refusals == [] and calls.failed == 2
         assert not calls.refused_without_answer()
 
-    def test_v1_concurrent_tier2_records_from_its_worker_thread(self, monkeypatch):
-        monkeypatch.setattr(DimensionService, 'get_language_code', classmethod(lambda cls, lid: LANG_CODES.get(lid)))
-        monkeypatch.setattr(grader_cascade, 'get_active_rubric', lambda db: RUBRIC_CFG)
-        monkeypatch.setattr(grader_cascade, 'get_active_taxonomy', lambda db: TAXONOMY_CFG)
-        monkeypatch.setattr(
-            grader_cascade, 'resolve_tier',
-            lambda db, tier, lid, **k: ResolvedRoute(requested_tier=tier, used_tier=tier,
-                                                     slug=f'{tier}-slug', fell_open=False),
-        )
-        threads = set()
 
-        def _refuse(model, *a, **k):
-            threads.add(threading.get_ident())
-            raise no_credits()
-        monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _refuse)
-        tier0.clear_cache()
+# ---------------------------------------------------------------------------
+# Circuit breaker: a refusal that dooms the remaining models stops the chain
+# ---------------------------------------------------------------------------
+
+def _generic_quota():
+    return _status_error(openai.RateLimitError, 429, 'Daily quota reached for this model')
+
+
+def _model_forbidden():
+    return _status_error(openai.PermissionDeniedError, 403, 'Model access denied by provider')
+
+
+class TestDoomsChain:
+    """The narrow rule: key/account-level refusals doom the chain; per-model
+    or ambiguous ones never short-circuit."""
+
+    @pytest.mark.parametrize('make, remaining, dooms', [
+        (bad_key, ['a/b'], True),                    # same key signs every call
+        (bad_key, ['a/b:free'], True),               # free models need the key too
+        (bad_key, [None], True),
+        (key_limit, ['a/b:free'], True),             # key limit, named in message
+        (_model_forbidden, ['a/b'], False),          # 403 not naming the key
+        (no_credits, ['a/b'], True),                 # paid model, no credits
+        (no_credits, ['a/b:free'], False),           # free model needs no credits
+        (no_credits, ['a/b', 'c/d:free'], False),
+        (no_credits, [None], False),                 # unresolved slug might be free
+        (no_credits, [], False),
+        (daily_quota, ['a/b:free'], True),           # free-models-per-day, all free left
+        (daily_quota, ['a/b'], False),               # paid model is the way out
+        (daily_quota, [None], False),
+        (_generic_quota, ['a/b'], False),            # may be a per-model quota
+        (_generic_quota, ['a/b:free'], False),
+    ])
+    def test_dooms_chain(self, make, remaining, dooms):
+        refusal = provider_errors.classify(make(), slug='m/x', role='primary')
+        assert refusal is not None
+        assert provider_errors.dooms_chain(refusal, remaining) is dooms
+
+    def test_circuit_open_needs_no_answer_yet(self):
         with provider_errors.capture() as calls:
-            grader_cascade.grade_submission(
-                None, passage_id=643, gold_l2=_ten_word_gold(),
-                reproduction=_ten_word_repro_five_wrong(),
-                l2_language_id=2, l1_language_id=1, age_tier=3, framework_v2=False, single_call=False,
-            )
-        tier0.clear_cache()
-        assert len(threads) == 2  # tier 1 on this thread, tier 2 on the worker
-        assert sorted(r['role'] for r in calls.summary()) == ['tier1', 'tier2']
+            provider_errors.note_failure(bad_key(), slug='a', role='primary')
+            assert calls.circuit_open(['b/c'])
+            provider_errors.note_answer(slug='b', role='fallback')
+            assert not calls.circuit_open(['c/d'])
+
+
+class TestCircuitBreakerChain:
+
+    def _counting(self, monkeypatch, single_exc):
+        counts = {'single': []}
+
+        def _single(slug, *a, **k):
+            counts['single'].append(slug)
+            raise single_exc()
+
+        monkeypatch.setattr(scg, 'call_structured', _single)
+        return counts
+
+    def test_auth_refusal_calls_nothing_else(self, v6, monkeypatch):
+        counts = self._counting(monkeypatch, bad_key)
+        with provider_errors.capture() as calls:
+            contract = _grade()
+        assert counts == {'single': ['primary/model:free']}
+        assert contract['overall_band'] is None and contract['provisional'] is True
         assert calls.refused_without_answer()
+
+    def test_no_credits_with_a_paid_fallback_calls_nothing_else(self, v6, monkeypatch):
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_MODEL', 'primary/model')
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model')
+        counts = self._counting(monkeypatch, no_credits)
+        contract = _grade()
+        assert counts == {'single': ['primary/model']}
+        assert contract['overall_band'] is None
+
+    def test_no_credits_still_tries_a_free_fallback(self, v6, monkeypatch):
+        # Fixture slugs are :free: the fallback still gets its turn — a
+        # free model needs no credits.
+        counts = self._counting(monkeypatch, no_credits)
+        _grade()
+        assert counts['single'] == ['primary/model:free', 'fallback/model:free']
+
+    def test_free_quota_skips_a_free_fallback(self, v6, monkeypatch):
+        counts = self._counting(monkeypatch, daily_quota)
+        with provider_errors.capture() as calls:
+            contract = _grade()
+        assert counts['single'] == ['primary/model:free']  # free fallback doomed too
+        assert contract['overall_band'] is None
+        assert calls.refused_without_answer()
+
+    def test_free_quota_still_tries_a_paid_fallback(self, v6, monkeypatch):
+        monkeypatch.setattr(Config, 'DT_SINGLE_CALL_FALLBACK_MODEL', 'fallback/model')
+        counts = self._counting(monkeypatch, daily_quota)
+        _grade()
+        assert counts['single'] == ['primary/model:free', 'fallback/model']
+
+    @pytest.mark.parametrize('make', [_generic_quota, _model_forbidden, timeout, per_minute])
+    def test_ambiguous_and_ordinary_failures_fall_through(self, v6, monkeypatch, make):
+        counts = self._counting(monkeypatch, make)
+        _grade()
+        assert counts['single'] == ['primary/model:free', 'fallback/model:free']
 
 
 # ---------------------------------------------------------------------------
@@ -373,15 +446,16 @@ class TestFailureRecords:
         assert 'Insufficient credits' in provider_errors.failure_text(exc)
 
     def test_single_call_attempts_carry_the_provider_text(self, v6, monkeypatch):
+        # Circuit breaker: only the primary attempt exists — its key-limit
+        # refusal doomed the fallback and v2, which were not called.
         monkeypatch.setattr(scg, 'call_structured', _raise(key_limit))
-        monkeypatch.setattr(grader_cascade, 'call_model_with_usage', _raise(key_limit))
         with provider_errors.capture() as calls:
-            contract = _grade(single_call=True, framework_v2=True)
+            contract = _grade()
         assets = contract['grading_assets']
         assert [(a['role'], a['status']) for a in assets] == [
-            ('primary', 'call_failed'), ('fallback', 'call_failed')]
+            ('primary', 'call_failed')]
         assert all('Key limit exceeded' in a['error'] for a in assets)
-        assert 'detector' in [f['role'] for f in calls.failures]
+        assert [f['role'] for f in calls.failures] == ['primary']
 
 
 class TestSubmitStoresFailedCalls:
@@ -410,18 +484,16 @@ class TestSubmitStoresFailedCalls:
         monkeypatch.setattr(dt_routes.repair_hooks, 'after_grade', lambda db, contract, **kw: contract)
         return out
 
-    def _grader(self, *, single_call_exc, flow_exc=None, band=None, framework_version=2):
+    def _grader(self, *, single_call_exc, band=None):
         asset = dict(self._ASSET)
 
         def _fake(db, **kwargs):
             provider_errors.note_failure(single_call_exc, slug='m/x:free', role='primary')
-            if flow_exc is not None:
-                provider_errors.note_failure(flow_exc, slug='tier1/model', role='detector')
             return {
                 'scores': {} if band is None else {'accuracy': band}, 'overall_band': band,
                 'diff': [], 'errors': [], 'provisional': band is None,
-                'grader_trace': {'tokens': {'in': 0, 'out': 0}, 'framework_version': framework_version,
-                                 'single_call': {'used': False}},
+                'grader_trace': {'tokens': {'in': 0, 'out': 0}, 'framework_version': 'single_call',
+                                 'single_call': {'used': band is not None}},
                 'grading_assets': [asset],
             }
         return _fake
@@ -430,41 +502,30 @@ class TestSubmitStoresFailedCalls:
         return client.post('/api/dual-translation/5/submit', headers=auth_headers,
                            json={'reproduction': '猫です'})
 
-    def test_refused_submit_stores_every_failed_call(self, client, auth_headers, monkeypatch, stored):
-        monkeypatch.setattr(dt_routes, 'grade_submission',
-                            self._grader(single_call_exc=key_limit(), flow_exc=no_credits()))
+    def test_refused_submit_stores_the_failed_call(self, client, auth_headers, monkeypatch, stored):
+        monkeypatch.setattr(dt_routes, 'grade_submission', self._grader(single_call_exc=key_limit()))
         resp = self._submit(client, auth_headers)
         assert resp.status_code == 503
         assert stored['grades'] == []
         [(sid, rows)] = stored['calls']
         assert sid == 5
+        assert len(rows) == 1  # stored once, from the grader's own asset record
         assert rows[0]['flow'] == 'single_call' and 'Key limit exceeded' in rows[0]['error']
-        flow_row = rows[1]
-        assert {k: flow_row[k] for k in ('flow', 'role', 'model_slug', 'prompt_version',
-                                         'prompt_variant', 'l2_code', 'status')} == {
-            'flow': 'v2', 'role': 'fallback', 'model_slug': 'tier1/model',
-            'prompt_version': 'configured-flow', 'prompt_variant': 'detector',
-            'l2_code': 'ja', 'status': 'call_failed'}
-        assert 'Insufficient credits' in flow_row['error']
-        assert len(rows) == 2  # the single-call failure is not stored twice
 
-    def test_provisional_submit_stores_the_failed_calls(self, client, auth_headers, monkeypatch, stored):
-        monkeypatch.setattr(dt_routes, 'grade_submission',
-                            self._grader(single_call_exc=timeout(), flow_exc=server_error()))
+    def test_no_grade_submit_stores_the_failed_call(self, client, auth_headers, monkeypatch, stored):
+        monkeypatch.setattr(dt_routes, 'grade_submission', self._grader(single_call_exc=timeout()))
         resp = self._submit(client, auth_headers)
         assert resp.status_code == 200 and json.loads(resp.data)['provisional'] is True
         assert stored['grades'] == []
         [(_, rows)] = stored['calls']
-        assert [r['flow'] for r in rows] == ['single_call', 'v2']
-        assert rows[1]['error'].startswith('InternalServerError: ')
+        assert [r['flow'] for r in rows] == ['single_call']
         assert 'grading_assets' not in json.loads(resp.data)
 
     def test_graded_submit_stores_calls_once_after_the_grade(self, client, auth_headers, monkeypatch, stored):
         monkeypatch.setattr(dt_routes, 'grade_submission',
-                            self._grader(single_call_exc=timeout(), flow_exc=timeout(), band=3,
-                                         framework_version=1))
+                            self._grader(single_call_exc=timeout(), band=3))
         resp = self._submit(client, auth_headers)
         assert resp.status_code == 200 and json.loads(resp.data)['overall_band'] == 3
         assert len(stored['grades']) == 1
         [(_, rows)] = stored['calls']
-        assert [r['flow'] for r in rows] == ['single_call', 'v1']
+        assert [r['flow'] for r in rows] == ['single_call']

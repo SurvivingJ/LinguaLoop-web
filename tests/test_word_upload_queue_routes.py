@@ -1,7 +1,6 @@
-"""routes/word_list_import.py in queue mode (the default, ADR-082):
+"""routes/word_list_import.py queue mode (ADR-082):
 POST /api/word-list/submit stores the words in word_upload_queue and calls no
-LLM; GET /api/word-list/watchlist also returns the learner's open queue rows.
-The inline path is covered by tests/test_word_list_import_routes.py."""
+LLM; GET /api/word-list/watchlist also returns the learner's open queue rows."""
 
 import pytest
 
@@ -37,13 +36,9 @@ class _Pool:
 
 @pytest.fixture(autouse=True)
 def _queue_mode(monkeypatch):
-    from config import Config
-    monkeypatch.setattr(Config, 'WORD_LIST_INLINE_GENERATION', False)
     monkeypatch.setattr(wli, '_limiter', batch_limits.BatchLimiter())
     pool = _Pool()
     monkeypatch.setattr(wli, '_pool', pool)
-    monkeypatch.setattr(wli, 'process_word_list_upload',
-                        lambda *a, **k: pytest.fail('inline pipeline ran in queue mode'))
     return pool
 
 
@@ -125,6 +120,25 @@ def test_watchlist_includes_open_queue_rows(client, db):
     db.tables['user_word_watchlist'] = []
     body = client.get('/api/word-list/watchlist', headers=AUTH_HEADERS).get_json()
     assert body['watchlist'] == []
+    assert [r['raw_word'] for r in body['queue']] == ['走る']
+
+
+def test_watchlist_newest_first_capped_alongside_queue(client, db):
+    _submit(client, ['走る'])
+    db.tables['user_word_watchlist'] = [
+        {'id': i, 'user_id': USER, 'sense_id': 10 + i, 'language_id': 3,
+         'upload_batch_id': 'batch-a',
+         'created_at': f'2026-09-0{i}T00:00:00Z',
+         'ladder_exercises_generated': True, 'last_matched_test_id': None,
+         'last_matched_at': None, 'active': True}
+        for i in (1, 2, 3)
+    ]
+    body = client.get('/api/word-list/watchlist?limit=2',
+                      headers=AUTH_HEADERS).get_json()
+    assert [r['id'] for r in body['watchlist']] == [3, 2]
+    assert body['truncated'] is True and body['limit'] == 2
+    # No embedded sense in the fake rows -> lemma None, as unresolvable.
+    assert all(r['lemma'] is None for r in body['watchlist'])
     assert [r['raw_word'] for r in body['queue']] == ['走る']
 
 

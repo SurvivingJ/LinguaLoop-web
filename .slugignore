@@ -1,11 +1,31 @@
 # Not needed at runtime: keeps the deploy slug small.
-# Runtime reads only data/collocations, data/classifier_curation, data/counter_curation, data/lexicon, data/fsrs.
+# Runtime reads only data/collocations, data/lexicon, data/fsrs and
+# data/particle_drill. Everything else under data/ is authoring sources
+# (whose built output ships in static/data/), seed bundles, eval/run
+# artefacts or one-off fix records, read only by scripts/ (also excluded).
 data/eval
 data/exercise_seeding
 data/sense_seeding
 data/sentence_refs
 data/calibration
 data/arena_runs
+data/grammar_drills
+data/idioms
+data/offline_tests
+data/language_packs
+data/topics
+data/zh_segmentation
+data/fixtures
+data/backups
+data/transcript_cleanup
+data/token_map_repair
+data/sense_linking_fixes
+data/transcript_fixes
+data/sentence_resegment
+data/question_audit
+data/classifier_curation
+data/counter_curation
+migrations
 tests
 wiki
 sandbox

@@ -155,19 +155,21 @@ def _entailment_backend_llm(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _dt_single_call_off(monkeypatch):
-    """Pin the two ADR-044 flags OFF for the whole suite.
+def _dt_no_model_calls(monkeypatch):
+    """No test makes a real Dual Translation grading call.
 
-    Their production default is ON (2026-11-14). The older Dual Translation tests
-    exercise the v1/v2 flows and the pre-ADR-044 persistence through
-    ``grade_submission`` / ``_persist_grade`` without naming a flow; with the
-    single-call grader on they would be graded by it instead - and, with an
-    OpenRouter key in the environment, make a real paid call.
-    ``tests/test_dual_translation_single_call_grader.py`` turns each flag on per
-    test and checks the production defaults in a fresh interpreter.
+    The single-call grader is the only model-call grader; its model boundary
+    is ``single_call_grader.call_structured``. Unless a test patches that
+    boundary itself (a later ``monkeypatch.setattr`` wins), every call raises,
+    so a test that grades without naming a model gets the no-grade contract
+    instead of a real, paid OpenRouter call.
     """
-    monkeypatch.setattr(Config, 'DT_SINGLE_CALL_GRADER', False)
-    monkeypatch.setattr(Config, 'DT_GRADING_ASSET_COLUMNS', False)
+    from services.dual_translation import single_call_grader
+
+    def _no_model(*_a, **_k):
+        raise RuntimeError("tests make no real grading calls; patch call_structured")
+
+    monkeypatch.setattr(single_call_grader, 'call_structured', _no_model)
 
 
 @pytest.fixture(autouse=True)
@@ -188,6 +190,17 @@ def _knowledge_summary_cache():
     knowledge_report.reset_summary_cache()
     yield
     knowledge_report.reset_summary_cache()
+
+
+@pytest.fixture(autouse=True)
+def _empty_word_lists():
+    """No test reads exam word lists from Storage: the default store holds no files
+    (tests/test_word_lists.py installs its own)."""
+    from services.exercise_content.backends import InMemoryBackend
+    from services.vocabulary import word_lists
+    word_lists.set_default_store(word_lists.WordListStore(InMemoryBackend()))
+    yield
+    word_lists.set_default_store(None)
 
 
 @pytest.fixture(autouse=True)

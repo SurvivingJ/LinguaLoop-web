@@ -154,10 +154,11 @@ def _fresh_bundle_state(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _retries_off(monkeypatch):
+def _retries_not_due(monkeypatch):
     """The fake DB stamps grades 2026-11-16, long past the retry wait; the
-    tests here are about new windows and re-serve. The retry tests switch it on."""
-    monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', False)
+    tests here are about new windows and re-serve, so the wait is stretched
+    until no retry is due. The retry test restores the production wait."""
+    monkeypatch.setattr(dt_routes, 'DT_RETRY_AFTER_HOURS', 10 ** 7)
 
 
 def _choose_via(db, l2, **kw):
@@ -289,7 +290,7 @@ class TestRoundTrips:
         assert len(rpc_app.tables['dt_submission']) == 2
 
     def test_a_passage_got_wrong_is_retried_through_the_route(self, client, auth_headers, rpc_app, monkeypatch):
-        monkeypatch.setattr(dt_routes, 'DT_RETRY_WRONG', True)
+        monkeypatch.setattr(dt_routes, 'DT_RETRY_AFTER_HOURS', 20)
         _, first = _next(client, auth_headers, 'language_id=1')
         sub = next(s for s in rpc_app.tables['dt_submission'] if s['id'] == first['submission_id'])
         rpc_app.tables['dt_grade'].append({'id': 9001, 'submission_id': sub['id'], 'overall_band': 2,
