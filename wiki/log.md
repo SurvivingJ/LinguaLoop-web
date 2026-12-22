@@ -7731,3 +7731,6 @@ Owner approved ("Yes"). Applied `knowledge_calibration_inputs` (output identical
 **Script change:** `--after-sense N` starts the move's listing after sense N, because the listing from the first sense (past all the moved rows) timed out. The live app had 500s on six `dim_word_senses` reads about the same time; cause not established.
 **Failures on the way (rows stayed inline and were moved later):** Storage timeouts, connection resets, one server disconnect, and 32 senses when the container restarted during a chunk.
 **Database:** 418 MB before, 459 MB (481.5 million bytes) after. `VACUUM FULL public.word_assets;` not run; ask the owner on or after 2026-12-29.
+
+## [2026-12-22] update | Applied live (owner go-ahead): VACUUM FULL public.word_assets
+Owner: "Can you run the vacuum now?" (after being told to ask on or after 2026-12-29). Before: no long transactions and no locks on the table. After: `word_assets` 106 MB to 20 MB, database 459 MB to 374 MB (391.7 million bytes); 96,930 rows, all with `content_path`; reject-rate view unchanged; a moved sense loads through the renderer. This supersedes the "not run" line in the entry above.
