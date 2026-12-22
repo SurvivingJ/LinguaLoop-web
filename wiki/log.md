@@ -7733,3 +7733,6 @@ Owner: "Yes close the public access". Applied `migrations/security_close_client_
 
 ## [2026-12-22] update | Less data served: gloss pool files, minimal writes, profile id only (repo, not deployed)
 Owner asked to work on the other audit suggestions while the `word_assets` move finishes. S2: snapshot files built and committed, loader adds newer glosses (62 requests and 4.8 MB per start become 2 requests; pools identical). I2: `returning='minimal'` on unused results of large-row writes. I3: `/api/auth/profile` returns the id only; sign-in reads named columns. Suite: 7,646 passed. Restarts look like Railway app sleeping (not confirmed). No database change. Page updated: [[evaluations/database-audit-2026-12-22]].
+
+## [2026-12-22] update | Applied live (owner go-ahead): VACUUM FULL public.exercises; orphan count corrected
+Owner: "Yes, once the move finishes, compact". The `word_assets` move and its `VACUUM FULL` were completed by another session (PR #124). `exercises` 92 to 63 MB, database 374 to 344 MB; 183,909 rows, same ids and content versions, 8 valid indexes. **Correction:** the audit's "12,045 orphaned exercise files" was wrong: 11,389 are learner explanations in use; 656 ja files (4.7 MB) are unused. Nothing was deleted. TASK-1217's rows are left to PR #124 to avoid a conflict. Page updated: [[evaluations/database-audit-2026-12-22]].

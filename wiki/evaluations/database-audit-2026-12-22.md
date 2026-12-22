@@ -128,12 +128,16 @@ every public table; `is_admin` / `is_moderator` are callable by anon but answer 
 
 ## Findings: storage
 
+**Done 2026-12-22.** D1: another session finished the move and ran `VACUUM FULL` (106 to 20 MB; see [[decisions/ADR-083-word-asset-content-in-storage]]).
+D2: `VACUUM (FULL, ANALYZE) public.exercises` run at 10:55 UTC with the owner's approval: 92 to 63 MB, 183,909 rows before and after, same
+ids and content versions, all 8 indexes valid. **Database now 344 MB of 500.**
+
 | # | Item | Evidence | Saving (estimate) |
 |---|---|---|---|
 | D1 | `word_assets`: finish the backfill, then `VACUUM FULL` | 97 MB heap holds 29 MB of live data, 15 MB of which is still to move (1,981 of 13,876 senses) | **~84 MB** |
 | D2 | `exercises`: `VACUUM FULL` | 77 MB heap holds 45 MB of live data | **~30 MB** |
 | D3 | `exercises.tags` judge metadata | 11.4 MB on 90,131 rows; `sentence_validity_judge` has 7 distinct values over 52,081 rows | ~11 MB |
-| D4 | Orphaned `exercise-content` files | 12,045 of 25,984 files (51 MB) have no row pointing at them; each also costs database space | 51 MB of Storage |
+| D4 | Orphaned `exercise-content` files | **Corrected 2026-12-22:** 656 Japanese files (4.7 MB) have no row pointing at them. The first count (12,045 files, 51 MB) wrongly included 11,389 learner explanation files under `explanations/` (in use, 47 MB) | 5 MB of Storage |
 | D5 | `storage.objects` indexes | 36.6 MB of indexes for 18 MB of rows; one unique index is 15.6 MB against 4.7 MB for a similar one | ~10–25 MB, untested |
 | D6 | `tests.passage_embedding`, `topics.embedding` as `vector(1536)` | 5.7 + 2.1 MB; used only for duplicate checks when generating | ~6 MB as `halfvec(512)` |
 | D7 | `dim_word_senses` `VACUUM FULL` | 11 % dead space | ~6 MB |
@@ -148,19 +152,20 @@ Notes:
 - `VACUUM FULL` locks the table and writes a second copy first. Do `word_assets` first (peak about 475 MB), then
   `exercises` (peak about 430 MB). The other order peaks at about 515 MB, over the cap.
 - D3: `v_ladder_judge_reject_rates` reads these keys. Archive or summarise before removing.
-- D4: `scripts/sweep_exercise_content.py` already does this; dry run first.
+- D4: `scripts/sweep_exercise_content.py` removes only these; it never lists `explanations/` or `_archive/`. **Never delete the bucket's
+  unreferenced files by comparing with `exercises` alone.** In the 2026-12-22 dry run en and zh had none and ja timed out while listing (2 s limit).
 - D5: a Supabase-owned table. The `postgres` role holds `MAINTAIN`, so `REINDEX` should be permitted; not attempted.
 - D6: truncating to 512 dimensions shifts similarity scores, so the match thresholds need re-checking.
 
 ## Recommended order
 
-1. **Let the backfill finish, then D1 and D2** (quiet period). Removes the cap risk.
-2. **I1** revoke public reads (done 2026-12-22); **I3** trim the profile response.
+1. **Let the backfill finish, then D1 and D2** (done 2026-12-22).
+2. **I1** revoke public reads (done 2026-12-22); **I3** trim the profile response (repo, awaiting deploy).
 3. **S1** region (owner decision, no code).
-4. **S2** gloss pools as files; find out why the app restarts so often.
-5. **I2** minimal returns and **S6** batched bulk writes.
+4. **S2** gloss pools as files (repo, awaiting deploy); find out why the app restarts so often.
+5. **I2** minimal returns (repo, awaiting deploy) and **S6** batched bulk writes.
 6. **S4** index, then **S3** stored frequencies.
-7. **D4** sweep, then D5; **D3**, D6, D8–D10.
+7. **D4** sweep (small), then D5; **D3**, D6, D8–D10.
 8. **S5** embedding table; later, one `word_assets` row per sense instead of seven (`exercises.word_asset_id` depends on it).
 
 ## Looked at and not recommended
