@@ -3,8 +3,6 @@ title: Scripts
 type: overview
 status: complete
 last_updated: 2026-12-22
-open_questions:
-  - "run_generation_batch.py treats a failed spend query as $0, so the --ceiling stops working and only a warning is logged. Should the run stop instead?"
 ---
 
 # Scripts

@@ -88,9 +88,10 @@ class ChunkReport:
     failed: int = 0
     skipped: int = 0
     exercises_created: int = 0
-    cost_usd: float = 0.0
+    cost_usd: float | None = 0.0            # None: the spend could not be read
     queued: int = 0
     aborted_reason: str | None = None
+    spend_unknown: bool = False             # aborted because the ceiling could not be checked
     skips_by_type: dict = field(default_factory=dict)
     judge_verdicts: dict = field(default_factory=dict)
 
@@ -221,8 +222,11 @@ def _senses_with_valid_assets(db, sense_ids: list[int]) -> set[int]:
 # Cost
 # ---------------------------------------------------------------------------
 
-def spend_since(db, since_iso: str) -> float:
+def spend_since(db, since_iso: str) -> float | None:
     """Actual USD spent since a timestamp, from ``llm_calls.cost_usd``.
+
+    ``None`` when the query fails. That is not $0: a run with a ceiling must
+    stop on it, because it can no longer tell what it has spent.
 
     Measured rather than estimated: token pricing changes under us and a
     per-model estimate table would be wrong within a month.
@@ -238,7 +242,15 @@ def spend_since(db, since_iso: str) -> float:
         return round(sum(float(r['cost_usd'] or 0) for r in rows), 4)
     except Exception as exc:
         logger.warning('cost query failed: %s', exc)
-        return 0.0
+        return None
+
+
+def _abort_spend_unknown(report: ChunkReport) -> None:
+    """Record that a run with a ceiling stops because its spend cannot be read."""
+    report.spend_unknown = True
+    if not report.aborted_reason:
+        report.aborted_reason = 'could not read the spend so far, so the ceiling cannot be enforced'
+        logger.error(report.aborted_reason)
 
 
 def _judge_verdicts_since(db, since_iso: str) -> dict:
@@ -474,6 +486,10 @@ def run_chunk(
             # the safe direction.
             if ceiling_usd and completed % 10 == 0:
                 spent = spend_since(db, started)
+                if spent is None:
+                    _abort_spend_unknown(report)
+                    abort.set()
+                    continue
                 projected = spent / completed * len(senses)
                 report.cost_usd = spent
                 if projected > ceiling_usd:
@@ -493,6 +509,8 @@ def run_chunk(
         report.aborted_reason = 'stop requested'
 
     report.cost_usd = spend_since(db, started)
+    if ceiling_usd and report.cost_usd is None:
+        _abort_spend_unknown(report)
     report.judge_verdicts = _judge_verdicts_since(db, started)
     return report
 
@@ -546,9 +564,10 @@ def run_language(db, language_id: int, top: int, chunk_size: int,
 def _print_report(report: ChunkReport) -> None:
     logger.info(
         'chunk report | attempted=%d success=%d partial=%d failed=%d skipped=%d '
-        'exercises=%d cost=$%.4f queued=%d valid_rate=%.0f%%',
+        'exercises=%d cost=%s queued=%d valid_rate=%.0f%%',
         report.attempted, report.succeeded, report.partial, report.failed,
-        report.skipped, report.exercises_created, report.cost_usd,
+        report.skipped, report.exercises_created,
+        'unknown' if report.cost_usd is None else f'${report.cost_usd:.4f}',
         report.queued, report.valid_rate * 100,
     )
     if report.skips_by_type:
@@ -574,7 +593,8 @@ def main() -> None:
     parser.add_argument('--max-chunks', type=int, default=1,
                         help='chunks to run this invocation (default 1)')
     parser.add_argument('--ceiling', type=float, default=None,
-                        help='abort a chunk if its projected cost exceeds this USD')
+                        help='abort a chunk if its projected cost exceeds this USD, '
+                             'and the whole run if the spend cannot be read')
     parser.add_argument('--workers', type=int, default=1,
                         help='senses in flight at once (default 1 — serial). '
                              'Each sense already fans out 8 ways internally, so '
@@ -606,12 +626,16 @@ def main() -> None:
             db, language_id, args.top, args.chunk, args.max_chunks,
             args.ceiling, args.dry_run, workers=args.workers,
         ))
+        if any(r.spend_unknown for r in all_reports):
+            break       # the next language could not be held to the ceiling either
 
     logger.info('=' * 60)
-    logger.info('run complete: %d chunks, %d exercises, $%.4f',
+    unread = sum(r.cost_usd is None for r in all_reports)
+    logger.info('run complete: %d chunks, %d exercises, $%.4f%s',
                 len(all_reports),
                 sum(r.exercises_created for r in all_reports),
-                sum(r.cost_usd for r in all_reports))
+                sum(r.cost_usd or 0 for r in all_reports),
+                f' (cost of {unread} chunk(s) unknown)' if unread else '')
 
     if args.json:
         print(json.dumps([asdict(r) for r in all_reports],
