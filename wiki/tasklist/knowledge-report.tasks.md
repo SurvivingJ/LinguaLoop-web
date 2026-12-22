@@ -588,7 +588,7 @@ appears as `'-ism`) and import the Anki file.
 
 ## TASK-1049: List RPCs, word-list store and route (LIVE-DB)
 
-**Status:** [ ] Not Started
+**Status:** [~] In Progress — store, `knowledge_list_buckets`, level-words route built 2026-12-22 (§18); not applied live; `knowledge_report_list_words` not written
 **Feature:** knowledge-report
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -629,7 +629,7 @@ virtual `my_word_list`. Works before any list file exists: tests use `InMemoryBa
 
 ## TASK-1050: List cards (summary) and the Pro Lists tab
 
-**Status:** [ ] Not Started
+**Status:** [~] In Progress — level path built 2026-12-22 (§18); imported-list tab not built
 **Feature:** knowledge-report
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -687,7 +687,7 @@ the ladder shows them in daily practice (P2). One of the four Pro launch gate it
 
 ## TASK-1052: Word-list builder and upload script [?]
 
-**Status:** [?] Blocked — needs OQ2 (HSK edition) and OQ3 (licences, list-subset export) answered
+**Status:** [~] In Progress — builder built 2026-12-22, dry run done; upload is TASK-1053
 **Feature:** knowledge-report
 **Type:** infra
 **Complexity:** M (3-8h)
@@ -727,7 +727,7 @@ with `--upload`, store it as a new immutable version `word-lists/<list_code>/v<N
 
 ## TASK-1053: Upload the exam lists to Storage [?] (LIVE-STORAGE, owner)
 
-**Status:** [?] Blocked — OQ2 and OQ3 only (the files live in Storage, so no database size gate — ADR-054, revised 2026-11-18)
+**Status:** [?] Blocked — files built locally 2026-12-22; awaiting owner approval to upload (LIVE-STORAGE)
 **Feature:** knowledge-report
 **Type:** infra
 **Complexity:** S (1-3h)
@@ -1157,9 +1157,9 @@ about X–Y% of them."
 
 ---
 
-## TASK-1072: Goal-path layout (mockup C) in the spec and the page [?]
+## TASK-1072: Goal-path layout (mockup C) in the spec and the page [~]
 
-**Status:** [?] Blocked — OQ35 (where the goal and exam date are stored) and OQ36 (per-level 30-day change)
+**Status:** [~] In Progress — page built 2026-12-22 (§18); not deployed; goal stored in the browser (OQ35); per-level 30-day change not built (OQ36)
 **Feature:** knowledge-report
 **Type:** feature
 **Complexity:** L (1-2d)

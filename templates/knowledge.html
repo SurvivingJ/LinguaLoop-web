@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {#- Knowledge Report, "My vocabulary" (wiki/features/knowledge-report.tech.md §3.1, §10).
-    Task mode like the DT error profile: Back pill, one scrolling stage of cards, no dock.
-    Every card stays hidden (d-none) until static/js/pages/knowledge.js renders it; element ids
-    are the contract with that script. Styles: static/css/pages/knowledge.css (.kn-page). -#}
+    Task mode like the DT error profile: Back pill, one scrolling stage, no dock. The layout is the
+    goal path (wiki/demos/knowledge-report-goal-path.html): vocabulary range, the learner's goal and
+    the exam levels up to it, then next steps, this week, missed words, tests to read next, skills
+    and the last 13 weeks. Every block stays hidden (d-none) until static/js/pages/knowledge.js
+    renders it; element ids are the contract with that script. Styles: static/css/pages/knowledge.css. -#}
 {% set task_mode = true %}
 
 {% block title %}My vocabulary | LinguaDojo{% endblock %}
@@ -31,7 +33,7 @@
 
         <section id="knEmpty" class="ld-card kn-card d-none" aria-labelledby="knEmptyTitle">
             <h2 class="ld-h2" id="knEmptyTitle"></h2>
-            <p class="ld-muted kn-body-text" data-i18n="knowledge.state.empty_body">Take the vocabulary check or a test, and this page will show what you know.</p>
+            <p class="ld-muted kn-flush" data-i18n="knowledge.state.empty_body">Take the vocabulary check or a test, and this page will show what you know.</p>
             <div class="kn-actions">
                 <a class="ld-btn" href="{{ url_for('placement_page') }}" data-i18n="knowledge.state.empty_placement">Take the 7-minute placement</a>
                 <a class="ld-btn ld-btn--ghost" href="{{ url_for('calibration_page') }}" data-i18n="knowledge.state.empty_check">Take the vocabulary check</a>
@@ -39,58 +41,94 @@
             </div>
         </section>
 
-        <section id="knEstimate" class="ld-card kn-card d-none" aria-labelledby="knEstimateTitle">
-            <h2 class="ld-h2" id="knEstimateTitle" data-i18n="knowledge.estimate.title">Words you know</h2>
-            <div id="knEstimateBody" class="kn-card__body"></div>
+        <section id="knHero" class="ld-hero kn-hero d-none" aria-labelledby="knHeroTitle">
+            <h2 class="visually-hidden" id="knHeroTitle" data-i18n="knowledge.estimate.title">Words you know</h2>
+            <div id="knHeroBody" class="kn-stack"></div>
             <button type="button" class="kn-link" id="knHowOpen" data-bs-toggle="modal" data-bs-target="#knSheet"
                     aria-haspopup="dialog" data-i18n="knowledge.how.open">How this works</button>
         </section>
 
-        <section id="knGroups" class="ld-card kn-card d-none" aria-labelledby="knGroupsTitle">
-            <h2 class="ld-h2" id="knGroupsTitle" data-i18n="knowledge.group.title">By word frequency</h2>
-            <div id="knGroupsBody" class="kn-card__body"></div>
-        </section>
-
-        <section id="knLists" class="ld-card kn-card d-none" aria-labelledby="knListsTitle">
-            <h2 class="ld-h2" id="knListsTitle" data-i18n="knowledge.lists.title">Exam word lists</h2>
-            <div id="knListsBody" class="kn-card__body"></div>
-        </section>
-
-        <section id="knWordList" class="ld-card kn-card d-none" aria-labelledby="knWordListTitle">
-            <h2 class="ld-h2" id="knWordListTitle" data-i18n="knowledge.wordlist.title">My word list</h2>
-            <div id="knWordListBody" class="kn-card__body"></div>
-        </section>
-
-        <section id="knGrowth" class="ld-card kn-card d-none" aria-labelledby="knGrowthTitle">
-            <div class="kn-card__head">
-                <h2 class="ld-h2" id="knGrowthTitle" data-i18n="knowledge.growth.title">Last 30 / 90 days</h2>
-                <div class="ld-seg kn-seg" id="knGrowthSeg" role="group" aria-labelledby="knGrowthTitle">
-                    <button type="button" data-window="30" aria-pressed="true" data-i18n="knowledge.growth.window_30">30 days</button>
-                    <button type="button" data-window="90" aria-pressed="false" data-i18n="knowledge.growth.window_90">90 days</button>
-                </div>
+        <section id="knPath" class="ld-card kn-card d-none" aria-labelledby="knPathTitle">
+            <div class="kn-head">
+                <h2 class="ld-h2" id="knPathTitle" data-i18n="knowledge.path.title">Your path</h2>
+                <button type="button" class="kn-goalbtn" id="knGoalOpen" data-bs-toggle="modal" data-bs-target="#knGoal"
+                        aria-haspopup="dialog"></button>
             </div>
-            <div id="knGrowthBody" class="kn-card__body"></div>
+            <div id="knPathBody" class="kn-stack"></div>
         </section>
 
-        <section id="knSkills" class="ld-card kn-card d-none" aria-labelledby="knSkillsTitle">
-            <h2 class="ld-h2" id="knSkillsTitle" data-i18n="knowledge.skills.title">Skills</h2>
-            <p class="ld-small ld-muted kn-subtitle" data-i18n="knowledge.skills.subtitle">First-try accuracy, last 90 days.</p>
-            <div id="knSkillsBody" class="kn-card__body"></div>
-        </section>
+        <div id="knLevels" class="kn-path d-none"></div>
+        <div id="knListNote" class="kn-stack d-none"></div>
 
-        <section id="knNext" class="ld-card kn-card d-none" aria-labelledby="knNextTitle">
+        <section id="knNext" class="kn-section d-none" aria-labelledby="knNextTitle">
             <h2 class="ld-h2" id="knNextTitle" data-i18n="knowledge.next.title">What to do next</h2>
             <div id="knNextBody" class="kn-actions kn-actions--stack"></div>
         </section>
 
-        <section id="knProTeaser" class="ld-card kn-card kn-card--pro d-none" aria-labelledby="knProTitle">
-            <h2 class="ld-h2" id="knProTitle"></h2>
-            <div id="knProBody" class="kn-card__body"></div>
+        <section id="knWeek" class="ld-card kn-card d-none" aria-labelledby="knWeekTitle">
+            <div class="kn-head">
+                <h2 class="ld-h2" id="knWeekTitle" data-i18n="knowledge.week.title">This week</h2>
+                <span class="ld-small ld-muted" id="knWeekSummary"></span>
+            </div>
+            <div id="knWeekBody" class="kn-week"></div>
         </section>
 
-        <section id="knWords" class="kn-words d-none" aria-labelledby="knWordsTitle">
-            <h2 class="ld-h2 visually-hidden" id="knWordsTitle" data-i18n="knowledge.pro.preview_title">Word by word</h2>
+        <section id="knMissed" class="kn-section d-none" aria-labelledby="knMissedTitle">
+            <h2 class="ld-h2" id="knMissedTitle" data-i18n="knowledge.missed.title">Keep missing</h2>
+            <div id="knMissedBody" class="kn-stack"></div>
         </section>
+
+        <section id="knReadNext" class="kn-section d-none" aria-labelledby="knReadTitle">
+            <div class="kn-head">
+                <h2 class="ld-h2" id="knReadTitle" data-i18n="knowledge.read.title">Read next</h2>
+                <a class="kn-link" href="{{ url_for('tests') }}" data-i18n="knowledge.read.more">More tests</a>
+            </div>
+            <div id="knReadBody" class="kn-stack"></div>
+        </section>
+
+        <section id="knSkills" class="ld-card kn-card d-none" aria-labelledby="knSkillsTitle">
+            <h2 class="ld-h2" id="knSkillsTitle" data-i18n="knowledge.skills.title">How you answer</h2>
+            <p class="ld-small ld-muted kn-flush" data-i18n="knowledge.skills.subtitle">First-try accuracy, last 90 days.</p>
+            <div id="knSkillsBody" class="kn-stack"></div>
+        </section>
+
+        <section id="knWeeks" class="ld-card kn-card d-none" aria-labelledby="knWeeksTitle">
+            <h2 class="ld-h2" id="knWeeksTitle" data-i18n="knowledge.weeks.title">Last 13 weeks</h2>
+            <div id="knWeeksBody" class="kn-stack"></div>
+        </section>
+
+        <section id="knWordList" class="ld-card kn-card d-none" aria-labelledby="knWordListTitle">
+            <div class="kn-head">
+                <h2 class="ld-h2" id="knWordListTitle" data-i18n="knowledge.wordlist.title">My word list</h2>
+                <a class="kn-link" href="{{ url_for('word_list_page') }}" data-i18n="knowledge.wordlist.add">Add words</a>
+            </div>
+            <div id="knWordListBody" class="kn-stack"></div>
+        </section>
+
+        <section id="knProTeaser" class="ld-card kn-card d-none" aria-labelledby="knProTitle">
+            <h2 class="ld-h2" id="knProTitle"></h2>
+            <div id="knProBody" class="kn-stack"></div>
+        </section>
+    </div>
+</div>
+
+<div class="modal fade kn-sheet" id="knGoal" tabindex="-1" aria-labelledby="knGoalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title ld-h2" id="knGoalTitle" data-i18n="knowledge.goal.title">Your goal</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" data-i18n-aria="common.close"></button>
+            </div>
+            <form class="modal-body kn-stack" id="knGoalForm">
+                <p class="ld-small ld-muted kn-flush" data-i18n="knowledge.goal.intro">Your path, focus and next steps follow this goal. It is saved in this browser.</p>
+                <fieldset class="kn-options" id="knGoalLevels"><legend class="visually-hidden" data-i18n="knowledge.goal.title">Your goal</legend></fieldset>
+                <label class="kn-field">
+                    <span data-i18n="knowledge.goal.exam_date">Exam date (optional)</span>
+                    <input type="date" id="knGoalDate" class="form-control">
+                </label>
+                <button type="submit" class="ld-btn" data-bs-dismiss="modal" data-i18n="knowledge.goal.save">Save goal</button>
+            </form>
+        </div>
     </div>
 </div>
 
@@ -107,6 +145,7 @@
                     <li data-i18n="knowledge.how.recognition_only">It measures recognition: choosing the right meaning from four options. It does not show whether you can produce the word.</li>
                     <li data-i18n="knowledge.how.idk_rule">If you choose “I don't know”, we count the word as not known. Guesses are corrected for the 1-in-4 chance of being right. If some of the words you skipped were partly known, the true figure is higher.</li>
                     <li data-i18n="knowledge.how.ratings_not_probabilities">“Rated known after a direct check” is the app's own rating of a word you have answered directly. It is a model rating, not a probability, and reading tests can change it.</li>
+                    <li data-i18n="knowledge.how.exam_lists">The HSK list follows the 2025 syllabus. The JLPT has no official list, so we use the community lists most learners use. Knowing a level's words is not the same as passing its exam.</li>
                     <li data-i18n="knowledge.how.not_logged">Some practice is not logged word by word and is not counted here: prestudy warm-ups, flashcard ratings, dictation and translation practice.</li>
                 </ul>
             </div>

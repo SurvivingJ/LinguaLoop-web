@@ -3,7 +3,7 @@ title: Knowledge Report ("My vocabulary")
 type: feature
 status: in-progress
 tech_page: ./knowledge-report.tech.md
-last_updated: 2026-11-18
+last_updated: 2026-12-22
 open_questions:
   - "OQ1 OPEN: UI name. Default 'My vocabulary' (es 'Mi vocabulario', ja 'わたしの語彙', zh '我的词汇'), because 'Report' already means 'Report an issue'. Native review needed."
   - "OQ2 OPEN: Which HSK list: the November 2025 CLEC syllabus (default) or the 2021 national standard? 41.5% of shared words differ in level."
@@ -129,7 +129,7 @@ their own data* ("251 words with their evidence · 10 missed recently · CSV and
 is blurred, nothing pops up, and after a downgrade nothing is deleted.
 
 ## Layout (owner preference 2026-11-18)
-The owner prefers the **goal path** design (mockup C, fleshed out in `wiki/demos/knowledge-report-goal-path.html`). From the top: the vocabulary range (estimate first, with the four frequency groups); the learner's goal (exam level and optional exam date, editable) with a ring of words rated known up to that goal and a focus level; the exam levels as a path, each opening in place to show its new, seen, known and missed words with "Add to practice"; next steps; this week; words you keep missing; tests to read next; how you answer; the last 13 weeks; your own lists; then all words, export and "How these numbers work". Core learners see the same page with counts, and a Pro row wherever Pro would show the words themselves. The tech spec still describes the earlier card order; TASK-1072 brings it in line once OQ35 and OQ36 are answered.
+The owner prefers the **goal path** design (mockup C, fleshed out in `wiki/demos/knowledge-report-goal-path.html`). From the top: the vocabulary range (estimate first, with the four frequency groups); the learner's goal (exam level and optional exam date, editable) with a ring of words rated known up to that goal and a focus level; the exam levels as a path, each opening in place to show its new, seen, known and missed words with "Add to practice"; next steps; this week; words you keep missing; tests to read next; how you answer; the last 13 weeks; your own lists; then all words, export and "How these numbers work". Core learners see the same page with counts, and a Pro row wherever Pro would show the words themselves. Built in the repository on 2026-12-22 and not yet deployed ([[features/knowledge-report.tech]] §18). For now the goal and exam date are remembered in the browser only (OQ35), and the per-level 30-day change (OQ36), the all-words list and export are not built.
 
 ## Constraints & Edge Cases
 - **There is very little learner data today.** Three learners have any word evidence; one looks like
