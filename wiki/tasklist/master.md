@@ -21,11 +21,13 @@ below.
 |--------|-------------------|------------------------------------------|
 | Not Started | 91 | 107 |
 | In Progress (`[~]`) | 25 | 32 |
-| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 87 | 86 |
+| Blocked / Deferred / Awaiting decision (`[?]`; includes "Done (repo), awaiting live apply") | 86 | 85 |
 | Won't Do (obsolete) | 3 | 4 |
 | Superseded | 3 | 3 |
-| Done | 273 | 425 |
+| Done | 274 | 426 |
 | **Total distinct task ids** | **483** | **658** |
+
+*2026-12-22 (Welcome flow migration applied live):* TASK-1361 `[?]` → Done (`[?]` −1, Done +1). The code is not deployed.
 
 *2026-12-22 (Welcome flow, built in the repo):* TASK-1362 Done; 1361, 1363, 1364, 1365 `[?]` (awaiting the live migration and deploy, TASK-1367); 1366 `[~]` (native speaker). Not Started −6, `[~]` +1, `[?]` +4, Done +1.
 
@@ -1777,7 +1779,7 @@ Full spec: [[tasklist/welcome-flow.tasks]] · [[features/welcome-flow.tech]].
 
 | ID | Feature | Title | Status | Complexity | Depends On |
 |----|---------|-------|--------|------------|------------|
-| TASK-1361 | welcome-flow | Migration: stated level and start band | [?] | S | — |
+| TASK-1361 | welcome-flow | Migration: stated level and start band | [x] | S | — |
 | TASK-1362 | welcome-flow | Measure the frequency band of each exam level | [x] | S | — |
 | TASK-1363 | welcome-flow | Open the placement at the stated level | [?] | M | TASK-1361, TASK-1362 |
 | TASK-1364 | welcome-flow | Welcome API: options and save | [?] | M | TASK-1361 |

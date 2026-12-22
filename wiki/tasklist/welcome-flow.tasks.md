@@ -4,7 +4,7 @@ feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
 total_tasks: 7
-done: 1
+done: 2
 ---
 
 # Welcome flow — Task Breakdown
@@ -15,7 +15,7 @@ Order: 1361 and 1362 first (independent), then 1363 and 1364, then 1365, 1366 an
 
 ## TASK-1361: Migration: stated level and start band
 
-**Status:** [?] Done (repo) 2026-12-22, awaiting live apply
+**Status:** [x] Done 2026-12-22 (applied live, owner approved)
 **Feature:** welcome-flow
 **Type:** infra
 **Complexity:** S
@@ -27,7 +27,7 @@ Add `user_study_plans.stated_level text NULL` and `calibration_sessions.start_ba
 **Acceptance Criteria:**
 - [x] `migrations/welcome_flow.sql` is idempotent and carries pre-checks, post-checks and an undo block
 - [x] Existing rows keep NULL in both columns
-- [ ] Written and tested in the repo (done); **applied live only after the owner approves, and before the code is deployed**
+- [x] Written and tested in the repo; **applied live only after the owner approves, and before the code is deployed**
 
 **Technical Notes:**
 Follow the layout of `migrations/calibration_placement.sql`. Grant nothing to `anon` or `authenticated` ([[decisions/ADR-034-no-client-db-writes]]).
@@ -72,7 +72,7 @@ Run the script against the live data (read-only) and compare its output with the
 
 ## TASK-1363: Open the placement at the stated level
 
-**Status:** [?] Done (repo) 2026-12-22, awaiting TASK-1361 live and the deploy
+**Status:** [?] Done (repo) 2026-12-22, awaiting the deploy
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** M
@@ -102,7 +102,7 @@ Give `warmup_order` a `start_band` and have the placement read the learner's `st
 
 ## TASK-1364: Welcome API: options and save
 
-**Status:** [?] Done (repo) 2026-12-22, awaiting TASK-1361 live and the deploy
+**Status:** [?] Done (repo) 2026-12-22, awaiting the deploy
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** M
@@ -135,7 +135,7 @@ Reuse `apply_template`, `update_plan` and `available_modules` in `services/study
 
 ## TASK-1365: Welcome page: the guided steps
 
-**Status:** [?] Done (repo) 2026-12-22, awaiting TASK-1361 live and the deploy
+**Status:** [?] Done (repo) 2026-12-22, awaiting the deploy
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** L
@@ -207,7 +207,7 @@ Load `/welcome` in each interface language at 360 px and check nothing is cut of
 With the owner's approval, apply the migration, deploy, and take a new account through the flow on the live site.
 
 **Acceptance Criteria:**
-- [ ] Migration post-checks pass before the deploy
+- [x] Migration post-checks pass before the deploy
 - [ ] A new account reaches the placement, whose first word comes from the stated level's band, and then a session without the turned-off skills
 - [ ] An existing learner logs in and is not sent to the welcome
 - [ ] The test account is removed afterwards, with the owner's approval
