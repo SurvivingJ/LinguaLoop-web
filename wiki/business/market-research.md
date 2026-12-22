@@ -313,4 +313,4 @@ This is a condensed appendix to [[business/business-case]] and [[business/pricin
 - [[business/business-case]] — Uses these figures
 - [[business/pricing-plan]] — Prices derived from them
 - [[business/pricing-plan.tech]] — Implementation
-- [[decisions/ADR-047-credits-and-subscription-model]] — Decision record
+- [[decisions/ADR-089-credits-and-subscription-model]] — Decision record

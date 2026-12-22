@@ -1,9 +1,9 @@
 ---
 title: App Shell and Design System — Technical Specification
 type: page-tech
-status: in-progress
+status: complete
 prose_page: app-shell.md
-last_updated: 2026-11-16
+last_updated: 2026-12-22
 dependencies:
   - "templates/base.html (shell, task-mode blocks, tab bar, app bar, modals)"
   - "static/css/styles.css (tokens, themes, SHARED COMPONENTS .ld-*, Bootstrap restyle)"
@@ -20,8 +20,8 @@ breaking_change_risk: high
 # App Shell and Design System — Technical Specification
 
 Decision: [[decisions/ADR-048-mobile-app-shell]]. Source of truth for the look:
-`wiki/demos/mobile-redesign-mockup.html`. State on 2026-11-16: built in the working tree,
-**not committed and not deployed** (TASK-988). Claims below were checked against the files.
+`wiki/demos/mobile-redesign-mockup.html`. Live. The colours, fonts and themes were
+replaced on 2026-12-19 by Ink and Lacquer ([[decisions/ADR-081-ink-and-lacquer-redesign]]); the shell and its modes stay. Claims below were checked against the files.
 
 ## Architecture Overview
 

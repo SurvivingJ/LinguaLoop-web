@@ -4,7 +4,7 @@ type: feature-tech
 status: in-progress
 prose_page: ./shadowing.md
 decision: ../decisions/ADR-080-shadowing-energy-vad-and-sentence-clips.md
-last_updated: 2026-12-18
+last_updated: 2026-12-22
 ---
 
 # Shadowing — technical specification
@@ -18,7 +18,7 @@ Tasks: [[tasklist/shadowing.tasks]].
 |---|---|
 | `services/shadowing.py` | Pure: sentence splitting, lines, reading alignment (pinyin, furigana), clip matching. No Flask. |
 | `routes/tests/shadowing.py` | `GET /api/tests/<identifier>/shadowing` |
-| `migrations/shadowing_sentence_audio.sql` (+ `_rollback`) | `test_sentence_audio`, one row per line clip. **Written, not applied** (TASK-1334). |
+| `migrations/shadowing_sentence_audio.sql` (+ `_rollback`) | `test_sentence_audio`, one row per line clip. Live (TASK-1334); the table is still empty until the clips are made (TASK-1335). |
 | `static/js/session/shadow-endpointer.js` | Pure: start / end of the learner's turn from loudness frames |
 | `static/js/session/shadow-mic.js` | Microphone, 20 ms loudness frames (dBFS), noise-floor check; records nothing |
 | `static/js/session/shadow-voice.js` | Says a line: own clip → device voice → none |
@@ -66,7 +66,7 @@ this test as an unfinished dictation (`_transcript_withheld_for`), because the d
 `clips` holds only clips whose `text_hash` matches the line now (a re-segmented sentence drops its old clips).
 Reading `test_sentence_audio` fails soft: before the migration is applied the endpoint returns lines with no clips.
 
-## 4. `test_sentence_audio` (migration written, not applied)
+## 4. `test_sentence_audio` (live, empty until TASK-1335)
 
 `id` bigint identity PK · `sentence_id` → `test_sentences(id)` ON DELETE CASCADE · `chunk_idx` smallint ≥ 0 ·
 `speed` real (0.25, 2] default 1.0 · `voice` text · `audio_url` text `^https://` · `duration_ms` int > 0 ·

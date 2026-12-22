@@ -1,7 +1,7 @@
 ---
 title: Calibration — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: calibration.md
 last_updated: 2026-11-23
 dependencies:

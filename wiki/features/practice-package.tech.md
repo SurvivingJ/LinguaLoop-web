@@ -3,7 +3,7 @@ title: Practice Package (services/practice) — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./practice-package.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "services/practice_session_service.py (composition and import point)"
   - "services/practice/{session_assembly,attempt_recording,new_word_admission,constants}.py"
@@ -13,7 +13,6 @@ dependencies:
 breaking_change_risk: medium
 open_questions:
   - "OPEN (known issue, not fixed): admission queue A1 has no known / probably_known veto; A2 and A2r do; [[decisions/ADR-047-basic-word-knowledge-prior]] says such words are vetoed. Owner: repeated recent misses override 'known'; the ADR is to be amended elsewhere. This page documents the code."
-  - "PENDING APPLY (TASK-1211): FSRS dates use one app-wide review day (midnight Sydney time, Australia/Sydney, services/day_boundary.REVIEW_TIMEZONE). Python is done; the SQL readers/writers are in migrations/fsrs_review_day_aest.sql (PENDING-2026-11-23 group 10), to be applied with the Python deploy. See 'FSRS review day' in [[features/practice-engine.tech]]."
   - "Verified on 2026-11-23 against the code of the merged session branch (commit 0d345e98, which includes the 2026-11-23 review packages and the calibration / placement merge), not against a deployed build. The live database was checked for record_exercise_attempt (present, advisory lock in source) and the other RPC names; the md5 of the live record_exercise_attempt body was not compared with migrations/record_exercise_attempt.sql."
   - "OPEN: the supply check, placement admission (A2 / A2r) and the 2026-11-23 attempt path are described from code and unit tests; no production run was observed."
 ---
@@ -133,7 +132,7 @@ Placement (ADR-059, [[features/vocab-placement]]): `_placement_ledger` reads `ca
 
 #### Supply gate (`_gate_and_admit(candidates, want, language_id)`)
 `head = candidates[:max(want * 20, want)]`.
-- **Drill on** (`intro_drill.ENABLED`, `Config.NEW_WORD_DRILL_ENABLED`, default true): `admitted = head[:want]`; `supplied = _senses_with_supply(admitted, language_id)`; `starved = admitted - supplied`. The supply check therefore reads only the admitted senses: **one `exercises` query for any batch size** (chunked at 100; the cap on a daily call is 12, an extra round 10). Previously it ran over the whole overfetched head (2 queries at 10 words, 3 at 15). Starved words are still admitted and sent to generation.
+- **New-word drill** (always on): `admitted = head[:want]`; `supplied = _senses_with_supply(admitted, language_id)`; `starved = admitted - supplied`. The supply check therefore reads only the admitted senses: **one `exercises` query for any batch size** (chunked at 100; the cap on a daily call is 12, an extra round 10). Previously it ran over the whole overfetched head (2 queries at 10 words, 3 at 15). Starved words are still admitted and sent to generation.
 - **Drill off**: `supplied = _senses_with_supply(head)`; `admitted = head ∩ supplied`; `starved = head - supplied`.
 - `_senses_with_supply`: a sense passes with >= 3 active exercises in the learner's language; fails closed (returns empty on a read error).
 - `_request_generation(starved, language_id)` enqueues up to 5 per call in `generation_queue` through `queue_drain.enqueue(... REASON_SUBSCRIBE_TOPUP, detail={'source': 'evidence_queue'})`; best effort.

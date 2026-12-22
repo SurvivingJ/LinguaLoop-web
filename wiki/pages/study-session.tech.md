@@ -268,7 +268,7 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
 - **`tests/test_study_session_tail.py`, `tests/test_plannable_surfaces.py`, `tests/test_prestudy_session.py`** — tail, surface and prestudy queue composition.
 - **`tests/test_daily_load_shortfall.py`** — hydration-shortfall WARNING (TASK-702).
 - **`tests/test_daily_load_retry_slot.py`** — retry-slot contract (TASK-704).
-- **`tests/test_daily_load_fallback_type.py`** — legacy fallback type labels (TASK-707).
+- **`tests/test_daily_load_fallback_type.py` (since removed)** — legacy fallback type labels (TASK-707).
 - **Gaps (explicit):** no automated a11y assertions and no JS unit tests for
   `controller.js`; the ARIA work is verified structurally, not with assistive tech.
 

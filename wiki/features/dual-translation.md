@@ -1,7 +1,7 @@
 ---
 title: Dual Translation
 type: feature
-status: in-progress
+status: complete
 tech_page: ./dual-translation.tech.md
 last_updated: 2026-11-23
 open_questions:
@@ -142,4 +142,4 @@ error-vs-mistake gate, and promotion threshold.
 - [[evaluations/dt-free-grader-goldset-2026-11-23]] — gold-set check of the free models in use
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] and [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposals
 - [[features/flashcards]] — reuses FSRS-4 for remediation card scheduling
-- [[decisions/ADR-014-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]], [[decisions/ADR-016-per-pair-error-taxonomy]], [[decisions/ADR-017-dual-translation-standalone-l1l2-mvp]]
+- [[decisions/ADR-088-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]], [[decisions/ADR-016-per-pair-error-taxonomy]], [[decisions/ADR-017-dual-translation-standalone-l1l2-mvp]]

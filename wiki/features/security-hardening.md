@@ -1,7 +1,7 @@
 ---
 title: Security Hardening (database and API access)
 type: feature
-status: in-progress
+status: complete
 tech_page: ./security-hardening.tech.md
 last_updated: 2026-11-23
 open_questions:

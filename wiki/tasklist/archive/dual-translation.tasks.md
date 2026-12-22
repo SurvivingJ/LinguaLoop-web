@@ -20,7 +20,7 @@ last_updated: 2026-07-04
 
 Mapped to the brief's build sequence (§6): Stage 1 grading MVP → Stage 2 error synthesis →
 Stage 3 spaced remediation → Stage 4 localisation, with cross-cutting infra from day one.
-All decisions: [[decisions/ADR-014-reference-first-grading]],
+All decisions: [[decisions/ADR-088-reference-first-grading]],
 [[decisions/ADR-015-eager-error-explanations]], [[decisions/ADR-016-per-pair-error-taxonomy]],
 [[decisions/ADR-017-dual-translation-standalone-l1l2-mvp]].
 
@@ -446,7 +446,7 @@ Backed by GET/PATCH `/api/users/native-language` endpoints. The column `users.na
 ## Stage 2 — Error synthesis
 
 ## TASK-609: Migration — `dt_error_profile_entry`
-**Status:** [ ] Not Started · **Type:** infra · **Complexity:** S · **Model:** Haiku 4.5 · **Thinking:** think · **Depends On:** TASK-602
+**Status:** [x] Done (shipped; status corrected 2026-12-22) · **Type:** infra · **Complexity:** S · **Model:** Haiku 4.5 · **Thinking:** think · **Depends On:** TASK-602
 **Files:** `migrations/dt_error_profile.sql`. **Verification:** table present with UNIQUE key.
 
 ## TASK-610: Mistake gate + embedding clustering + promotion rule
@@ -482,7 +482,7 @@ all 4 locales (en/es/ja/zh). 5 new unit tests in `tests/test_dual_translation_ro
 ## Stage 3 — Spaced remediation
 
 ## TASK-612: Migration — `dt_card`, `dt_card_review`
-**Status:** [ ] Not Started · **Type:** infra · **Complexity:** S · **Model:** Haiku 4.5 · **Thinking:** think · **Depends On:** TASK-609
+**Status:** [x] Done (shipped; status corrected 2026-12-22) · **Type:** infra · **Complexity:** S · **Model:** Haiku 4.5 · **Thinking:** think · **Depends On:** TASK-609
 **Files:** `migrations/dt_cards.sql`. **Verification:** tables present.
 
 ## TASK-613: Card generation (cloze + isolate-and-re-translate) toward corrected_form

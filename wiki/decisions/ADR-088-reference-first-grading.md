@@ -1,10 +1,12 @@
 ---
-title: "ADR-014: Reference-First Deterministic Grading for Dual Translation"
+title: "ADR-088: Reference-First Deterministic Grading for Dual Translation"
 status: accepted
 date: 2026-06-22
 ---
 
-# ADR-014: Reference-First Deterministic Grading for Dual Translation
+# ADR-088: Reference-First Deterministic Grading for Dual Translation
+
+> Renumbered from ADR-014 on 2026-12-22, because two decisions shared that number. Older notes and commits say ADR-014.
 
 ## Context
 The Dual Translation feature grades a learner's L2 reproduction against an existing gold L2

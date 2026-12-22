@@ -1,7 +1,7 @@
 ---
 title: Calibration
 type: feature
-status: in-progress
+status: complete
 tech_page: calibration.tech.md
 last_updated: 2026-09-08
 open_questions:

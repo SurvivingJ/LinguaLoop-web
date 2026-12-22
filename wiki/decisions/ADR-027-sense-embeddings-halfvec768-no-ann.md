@@ -42,7 +42,7 @@ The only consumers are `semantic_distractors()` (calibration foils; its results 
 4. Every writer calls `scripts/backfill_sense_embeddings.py::sense_vector()`. The column
    rejects vectors of any other length.
 
-Migration: `migrations/shrink_sense_embeddings_halfvec768.sql` (applied 2026-09-22).
+Migration: `migrations/archive/shrink_sense_embeddings_halfvec768.sql` (applied 2026-09-22).
 
 ## Consequences
 

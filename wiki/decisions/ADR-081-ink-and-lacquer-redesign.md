@@ -1,12 +1,12 @@
 ---
 title: "ADR-081: Ink and Lacquer — the clickable-prototype redesign, brought into the app in six pull requests"
-status: proposed
+status: accepted
 date: 2026-12-19
 ---
 
 # ADR-081: Ink and Lacquer — the clickable-prototype redesign, brought into the app in six pull requests
 
-Status: **proposed** (owner request 2026-12-19: *"Can you now build out all of the required code changes to integrate
+Status: **accepted** (built and live, checked 2026-12-22; was proposed) (owner request 2026-12-19: *"Can you now build out all of the required code changes to integrate
 this into our app"*). Supersedes the colour palette of [[decisions/ADR-048-mobile-app-shell]]; the shell model of
 ADR-048 (one task per screen, header / stage / dock, four bottom tabs) stays.
 

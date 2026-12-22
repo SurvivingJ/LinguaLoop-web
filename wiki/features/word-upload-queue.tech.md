@@ -1,11 +1,11 @@
 ---
 title: Word-Upload Queue — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: word-upload-queue.md
-last_updated: 2026-11-28
+last_updated: 2026-12-22
 dependencies:
-  - "NEW table: word_upload_queue (migrations/word_upload_queue.sql — PENDING live apply)"
+  - "NEW table: word_upload_queue (migrations/word_upload_queue.sql, live)"
   - "NEW code: services/word_list_import/queue.py, scripts/word_upload_queue.py, .claude/skills/word-upload-queue/SKILL.md"
   - "CHANGED: routes/word_list_import.py (queue mode default), config.py (WORD_LIST_INLINE_GENERATION), web/scheduler.py (hourly job), static/js/word_list.js, templates/word_list.html, static/i18n/*.json, scripts/export_sense_seed_worklist.py and scripts/export_gloss_worklist.py (--vocab-ids)"
   - "EXISTING: user_word_watchlist, services/word_list_import/match_sweep.py, services/vocabulary/word_resolver.py, services/exercise_content/store.py"

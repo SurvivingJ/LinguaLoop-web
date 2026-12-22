@@ -17,7 +17,7 @@ open_questions:
 
 # LinguaDojo Business Case
 
-All money is in AUD unless marked. FX is 1 USD = A$1.47. Revenue figures are ex-GST. **E** marks an estimate. Market and competitor sources are in [[business/market-research]]. Prices and credit rules are in [[business/pricing-plan]]. The monetisation model is recorded in [[decisions/ADR-047-credits-and-subscription-model]].
+All money is in AUD unless marked. FX is 1 USD = A$1.47. Revenue figures are ex-GST. **E** marks an estimate. Market and competitor sources are in [[business/market-research]]. Prices and credit rules are in [[business/pricing-plan]]. The monetisation model is recorded in [[decisions/ADR-089-credits-and-subscription-model]].
 
 ## Revision 2026-11-17 (v3): Core + Pro
 
@@ -86,7 +86,7 @@ All money is in AUD unless marked. FX is 1 USD = A$1.47. Revenue figures are ex-
 - **This is a viable bootstrapped business, but a slow one.** It needs about **A$50k of founder business cash** and nearly 4 years before it pays the founder a salary.
 - **The outcome depends mostly on organic sign-up volume, conversion and price discipline, not AI cost.** The cheaper ladder makes conversion (and whether Core lifts it) the most important thing to measure after launch.
 
-**Decision asked of the founder.** The launch prices, the two solo tiers and tutors-first are now decided. Still to do: approve the hybrid model ([[decisions/ADR-047-credits-and-subscription-model]]), commit about A$50k of business cash (D16), accept the D19 measurement trigger, and build billing (Gate G0) for a January 2027 launch.
+**Decision asked of the founder.** The launch prices, the two solo tiers and tutors-first are now decided. Still to do: approve the hybrid model ([[decisions/ADR-089-credits-and-subscription-model]]), commit about A$50k of business cash (D16), accept the D19 measurement trigger, and build billing (Gate G0) for a January 2027 launch.
 
 ---
 
@@ -510,7 +510,7 @@ The base case has 1,078 solo payers at M36, so ramen falls outside the 36-month 
 - [[business/pricing-plan]] — Prices, credits, policies, founder decisions
 - [[business/pricing-plan.tech]] — Schema, entitlements, Stripe mapping
 - [[business/market-research]] — Research appendix with sources
-- [[decisions/ADR-047-credits-and-subscription-model]] — The monetisation decision
+- [[decisions/ADR-089-credits-and-subscription-model]] — The monetisation decision
 - [[overview/project]] — What LinguaDojo is
 - [[archive/features/token-economy]] — The legacy token system this replaces
 - [[features/dual-translation]], [[features/comprehension-tests]], [[archive/features/vocab-dojo]], [[features/study-plans]] — The product being sold

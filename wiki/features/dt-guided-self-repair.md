@@ -1,15 +1,15 @@
 ---
 title: DT Guided Self-Repair
 type: feature
-status: in-progress
+status: complete
 tech_page: ./dt-guided-self-repair.tech.md
-last_updated: 2026-12-04
+last_updated: 2026-12-22
 open_questions:
   - "OPEN (owner, proposed 2026-12-04): the low-grade threshold of the lock-in drill (sentence penalty 5: one major or critical error, or five minors) is a default; the share of flagged sentences it catches is unmeasured. Should a low-graded sentence that the learner fixed with the \"what kind\" or clue hint also get the drill? Default: no."
   - "OPEN (owner, proposed 2026-12-04): the drill's time is credited as study time under the existing clamp (300 s for a repair pass); a drill of 9 inputs on up to 3 sentences can exceed it. Raise the clamp or leave it? Default: leave."
   - "OPEN (data, not a decision): drill thresholds (5 copies, gap shares 30/50/70 %, 2 misses per gap, 2 full checks) are design defaults; zh / ja / es drill strings will be unreviewed; not tried with a real IME keyboard."
   - "OPEN (owner): known issues of the re-check (unguarded prompt variant, no injection protection, stricter JSON parsing) are recorded in [[features/dt-guided-self-repair.tech]] section 15; fixing them needs a gold-set re-validation."
-  - "OPEN (owner): Everyone or an A/B test? Default in this spec: every learner whose grade comes from the single-call grader gets the guided flow (DT_GUIDED_REPAIR=on). The A/B test in the design spec (§7) is not built; the existing correction-style arm is still stamped on each submission and applies to the full result screen shown after the flow."
+  - "OPEN (owner): Everyone or an A/B test? Default in this spec: every learner whose grade comes from the single-call grader gets the guided flow. The A/B test in the design spec (§7) is not built; the existing correction-style arm is still stamped on each submission and applies to the full result screen shown after the flow."
   - "OPEN (owner): Should 'maybe' flags (the grader's own low-confidence errors) be shown as the 'This part may need another look' step? Default: no. The grader withholds them today (DT_SINGLE_CALL_SHOW_LOW_CONFIDENCE=off) because on the gold set every one was a false alarm. The step is fully specified and built, so turning it on is a config change, but it would also count those errors in the score."
   - "OPEN (owner): Daily review (re-translation) has no numeric grade: 'check and grade' is the existing verdict (fixed / still not quite / no issue found). Should a review also show a score for the re-translation? Default: no; repairs never change the score ([[decisions/ADR-076-dt-review-is-a-retranslation]])."
   - "OPEN (owner): Hint templates (the 'what kind' name and the 'clue') are AI-drafted and unreviewed; Chinese and Japanese clue texts exist only for the English-L2 error types. Is it acceptable to ship with them before native review (TASK-938)? Default: ship; a missing template falls back to a general clue, never to model-written text."
@@ -202,7 +202,7 @@ See frontmatter. All other choices in this page are design defaults recorded in 
 ## Related Pages
 - [[features/dt-guided-self-repair.tech]] — technical specification
 - [[tasklist/dt-guided-self-repair.tasks]] — task breakdown
-- [[tasklist/dt-review-retranslate.tasks]] — the 2026-12-02 re-translation review (TASK-1307)
+- [[tasklist/archive/dt-review-retranslate.tasks]] — the 2026-12-02 re-translation review (TASK-1307)
 - [[decisions/ADR-076-dt-review-is-a-retranslation]] — daily review is a re-translation
 - [[decisions/ADR-079-dt-show-answer-lock-in-drill]] — proposed: the forced lock-in drill after Show answer
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]] — the chosen design

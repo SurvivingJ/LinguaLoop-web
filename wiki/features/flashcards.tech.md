@@ -1,7 +1,7 @@
 ---
 title: Flashcards — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./flashcards.md
 last_updated: 2026-11-23
 dependencies:

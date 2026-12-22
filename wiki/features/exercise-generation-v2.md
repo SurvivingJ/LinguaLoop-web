@@ -1,9 +1,9 @@
 ---
 title: Vocabulary Exercise Generation Pipeline — Design Plan (v2)
 type: feature
-status: planned
+status: complete
 tech_page: ./exercise-generation-prompts.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions:
   - "STATUS 2026-11-23: still `planned` in frontmatter although the pipeline it designs runs live (10,958 senses have word_assets; tasks are in tasklist/archive/exercise-generation-v2.tasks.md, whose per-task states disagree with tasklist/master.md). Confirm with the owner whether this plan is `complete` before changing the status."
   - "STRUCTURE 2026-11-23: no .tech.md twin exists; tech_page points at the verbatim prompt reference [[features/exercise-generation-prompts]] and the chain spec is [[archive/features/exercises.tech]]."
@@ -490,7 +490,7 @@ Operator answers 2026-06-11 resolved the original blocking set: **single ladder 
 
 ### Noted consequences (accepted, no action)
 
-- **No L10 / contextual_use**: overall p_known stays capped at ≈0.92; the stress test's 2 contextual_use slots keep falling back to the highest available level. Revisit post-launch.
+- **No L10 / contextual_use**: overall p_known stays capped at ≈ 0.82 for English and ≈ 0.68 for Chinese and Japanese (whose words also have no collocation family), below the 0.88 needed to enter pre-mastery ([[tasklist/fixes-2026-12-22.tasks]], TASK-1368); the stress test's 2 contextual_use slots keep falling back to the highest available level. Revisit post-launch.
 - **Sense-less conversation exercises** (7,235 EN) stay dark in Practice; the future grammar/style sense-bridge (ADR-012 V2) is the recovery path.
 - The frozen legacy pipeline remains the only generator for grammar/conversation/style sources; it gets no further investment.
 

@@ -3,7 +3,7 @@ title: API — Technical Specification
 type: api-tech
 status: complete
 prose_page: ./rpcs.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 dependencies:
   - "Flask app factory `create_app()` in `app.py`, wired by the `web/` package (see [[features/web-package.tech]])"
   - "19 route modules in `routes/` (the `routes/tests/` package is one of them; see [[features/routes-tests-package.tech]])"
@@ -28,7 +28,7 @@ Related: [[api/rpcs]] (prose), [[overview/project.tech]] (architecture, schedule
 
 ## Application wiring in one paragraph
 
-`wsgi.py` calls `create_app()` in `app.py`. The factory validates `Config`, builds the Flask app behind `ProxyFix`, turns strict slashes off, sets CORS (`/api/*` only), then installs the `web/` pieces in this order: security headers and the request-size limit, static-asset versioning and compression, the external services, the scheduler (skipped when `TESTING`), the blueprints, the error handlers, the four inline core routes, the page routes, and last the rate limits (which attach to endpoints by name, so every route must exist first). Details and the order guarantees are in [[features/web-package.tech]]. Production runs `gunicorn wsgi:app --workers 2 --worker-class gthread --threads 8 --timeout 120` (`Procfile`): **two worker processes**, so every in-process structure (rate-limit counters, the scheduler, the DT submit lock, the exercise-content cache) exists twice.
+`wsgi.py` calls `create_app()` in `app.py`. The factory validates `Config`, builds the Flask app behind `ProxyFix`, turns strict slashes off, sets CORS (`/api/*` only), then installs the `web/` pieces in this order: security headers and the request-size limit, static-asset versioning and compression, the external services, the scheduler (skipped when `TESTING`), the blueprints, the error handlers, the four inline core routes, the page routes, and last the rate limits (which attach to endpoints by name, so every route must exist first). Details and the order guarantees are in [[features/web-package.tech]]. Production runs one gunicorn worker with 16 threads and `--preload` (`Procfile`), so every in-process structure (rate-limit counters, the scheduler, the DT submit lock, the exercise-content cache) exists once.
 
 ## Authentication
 
@@ -48,7 +48,7 @@ All decorators are in [middleware/auth.py](../../middleware/auth.py). The token 
 
 `web/errors.py` turns every uncaught exception and every HTTP error under `/api/` into the same envelope: `400 BAD_REQUEST`, `401 UNAUTHORIZED`, `403 FORBIDDEN`, `404 NOT_FOUND ("Endpoint not found")`, `405 METHOD_NOT_ALLOWED` (also for non-API paths), `413 PAYLOAD_TOO_LARGE`, `429 RATE_LIMITED`, `500 SERVER_ERROR`, `503 SERVICE_UNAVAILABLE`, `402 PAYMENT_REQUIRED`. Outside `/api/` an unknown URL (404) **redirects to `/login`**, a 5xx renders `templates/error.html`. The auth routes in `routes/auth.py` and the three middleware failures above predate the envelope and return `{"error": ...}` or `{"success": false, ...}` bodies.
 
-Rate limits (`web/rate_limits.py`): every `/api/` route is limited to `300 per minute` per verified user id, else per client IP (`/api/health` and the batch identity are exempt); the stricter per-endpoint limits are listed in the notes below. Counters are in process memory unless `RATELIMIT_STORAGE_URI` points at Redis, so with two workers a client can reach about twice each limit.
+Rate limits (`web/rate_limits.py`): every `/api/` route is limited to `300 per minute` per verified user id, else per client IP (`/api/health` and the batch identity are exempt); the stricter per-endpoint limits are listed in the notes below. Counters are in process memory unless `RATELIMIT_STORAGE_URI` points at Redis; with the one worker they are exact.
 
 ---
 
@@ -160,7 +160,7 @@ All `@jwt_required`.
 
 ## `/api/payments` — removed 2026-11-23
 
-No `/api/payments/*` route exists. `routes/payments.py`, its blueprint registration and `services/payment_service.py` were deleted with the token economy (TASK-1210, owner decision: retired, proposed as a future implementation). `GET /api/payments/token-packages` (static `Config.TOKEN_PACKAGES`, no client) is gone; `POST /api/payments/create-intent` had been removed earlier because no verified Stripe webhook existed. A request to either now gets the generic `404 NOT_FOUND` envelope. The live database functions `process_stripe_payment`, `add_tokens_atomic` and `get_token_balance` still exist but nothing in HTTP or Python reaches them. If rebuilt: [[archive/features/token-economy.tech]] (section 'If rebuilt') and [[decisions/ADR-047-credits-and-subscription-model]].
+No `/api/payments/*` route exists. `routes/payments.py`, its blueprint registration and `services/payment_service.py` were deleted with the token economy (TASK-1210, owner decision: retired, proposed as a future implementation). `GET /api/payments/token-packages` (static `Config.TOKEN_PACKAGES`, no client) is gone; `POST /api/payments/create-intent` had been removed earlier because no verified Stripe webhook existed. A request to either now gets the generic `404 NOT_FOUND` envelope. The live database functions `process_stripe_payment`, `add_tokens_atomic` and `get_token_balance` still exist but nothing in HTTP or Python reaches them. If rebuilt: [[archive/features/token-economy.tech]] (section 'If rebuilt') and [[decisions/ADR-089-credits-and-subscription-model]].
 
 ## `/api/reports` — [routes/reports.py](../../routes/reports.py)
 
@@ -229,6 +229,9 @@ All `@jwt_required`.
 | GET | `/api/study-plan/templates?language_id=` | `study_plan.get_templates` | `dim_study_plan_templates` | yes |
 | GET | `/api/study-session?language_id=` | `study_session.get_study_session` | `services/study_session/session.build_study_session`: the day's ordered queue of test slots, practice chunks and surface blocks (`daily_test_loads`; `get_or_create_daily_load`) | yes |
 | POST | `/api/study-session/complete-block` | `study_session.complete_block` | `{language_id, block_id}`; idempotent append to `daily_test_loads.completed_blocks`; surface blocks also RPC `record_session_progress`; `404` no daily load, `400` bad block id | yes |
+| POST | `/api/study-session/seal` | `study_session.seal_session` | `{language_id}`; the server re-checks the queue and records `session_done` ([[features/seal-calendar.tech]]) |
+| GET | `/api/study-session/seals?language_id=&month=YYYY-MM` | `study_session.get_seals` | one month of the seal calendar |
+| GET | `/api/study-session/word-stats?language_id=` | `study_session.get_word_stats` | today's review and new-word counts for the start card, without rebuilding the session |
 
 ## Drills — [routes/drills.py](../../routes/drills.py)
 
@@ -246,7 +249,7 @@ All `@jwt_required`.
 | GET | `/api/particle-drill/conjugation?language_id=3` | `particle_drill.get_conjugation` | conjugation guides, verb and adjective lists | yes |
 | GET | `/api/particle-drill/conjugation/words?language_id=3` | `particle_drill.get_conjugation_words` | `services/particle_drill/conjugation.known_words`: the caller's known verbs and adjectives from `user_vocabulary_knowledge`, classified (`{d, k, c, en, lv, known}`); read only | yes |
 
-### Grammar drill tracking — [routes/grammar_drill.py](../../routes/grammar_drill.py) (added 2026-11-27; migration PENDING)
+### Grammar drill tracking — [routes/grammar_drill.py](../../routes/grammar_drill.py) (added 2026-11-27)
 
 Blueprint `grammar_drill` at `/api/grammar-drill`; validation and storage in `services/grammar_drill_tracking.py`. Both `@jwt_required`, own data only, for the languages that have a profile: Chinese (`language_id` 1) and, since 2026-11-28, Japanese (3: particle, grammar, conjugation and reading drills; [[decisions/ADR-070-one-tracking-structure-for-every-language]]). Until `migrations/grammar_drill_tracking.sql` is applied both answer `503` with `error_code: GRAMMAR_TRACKING_UNAVAILABLE` (logged; remembered 600 s per process) and the page ignores it. Full specification (arguments, bounds, errors): [[features/grammar-drills.tech]] "API / RPC Surface"; decision: [[decisions/ADR-066-grammar-drill-daily-tracking]].
 
@@ -266,20 +269,23 @@ All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `
 | POST | `/api/dual-translation/<submission_id>/submit` | `dual_translation.submit` | see below; limit 10/min, 120/h | yes |
 | POST | `/api/dual-translation/<submission_id>/skip` | `dual_translation.skip` | marks an open submission skipped; `409 ALREADY_SUBMITTED` once translated | yes |
 | GET | `/api/dual-translation/profile` | `dual_translation.get_profile` | `dt_error_profile_entry` | `dual_translation_profile.js` |
+| GET | `/api/dual-translation/profile/<l2>/<subtype>` | `dual_translation.get_profile_detail` | one mistake type opened: meaning, recent mistakes, words to learn, examples; reads only; `400` for an unknown language or type | `dual_translation_profile.js` |
+| POST | `/api/dual-translation/word-known` | `dual_translation.post_word_known` | `{error_ids:[int], answer:'new'\|'mixed'}`: "did you know this word?" (ADR-085); saved on the mistakes and as vocabulary evidence | result screen |
 | GET | `/api/dual-translation/repair/submissions/<id>/session` | `dt_repair.get_session` | guided-repair session | yes |
 | GET | `/api/dual-translation/repair/submissions/<id>/result` | `dt_repair.get_result` | full grade contract once the session is finished | yes |
 | POST | `/api/dual-translation/repair/items/<id>/open` | `dt_repair.open_item` | start or resume a step | yes |
 | POST | `/api/dual-translation/repair/items/<id>/hint` | `dt_repair.hint` | next hint rung; limit 60/min | yes |
 | POST | `/api/dual-translation/repair/items/<id>/check` | `dt_repair.check` | re-check a revision (one model call at most); limit 20/min, 300/h | yes |
-| POST | `/api/dual-translation/repair/items/<id>/reveal` | `dt_repair.reveal` | show the answer; the response carries `drill` (object or null) when a lock-in drill follows (ADR-079; repo only, not deployed) | yes |
+| POST | `/api/dual-translation/repair/items/<id>/reveal` | `dt_repair.reveal` | show the answer; the response carries `drill` (object or null) when a lock-in drill follows (ADR-079) | yes |
 | POST | `/api/dual-translation/repair/items/<id>/drill/check` | `dt_repair.drill_check` | the drill's full phase: Tier 0, else at most 2 re-check calls; limit 20/min, 300/h (ADR-079; repo only) | yes |
-| POST | `/api/dual-translation/repair/items/<id>/drill/finish` | `dt_repair.drill_finish` | record how a drill ended: one `drill_finished` event per item and sitting; `recorded:false` when the migration is not applied (ADR-079; repo only) | yes |
+| POST | `/api/dual-translation/repair/items/<id>/drill/finish` | `dt_repair.drill_finish` | record how a drill ended: one `drill_finished` event per item and sitting; `recorded:false` if the row could not be written (ADR-079) | yes |
 | POST | `/api/dual-translation/repair/items/<id>/dispute` | `dt_repair.dispute` | "mine is fine" | yes |
 | POST | `/api/dual-translation/repair/items/<id>/skip` | `dt_repair.skip` | skip a daily-practice item | yes |
 | POST | `/api/dual-translation/repair/sessions/<id>/finish` | `dt_repair.finish` | end the pass | yes |
 | GET | `/api/dual-translation/repair/practice/due?language_id=` | `dt_repair.practice_due` | today's practice items; limit 30/min | `dt_repair.js` |
+| GET | `/api/dual-translation/repair/practice/summary?language_id=` | `dt_repair.practice_summary` | counts: due now, more queued (read-only) | `dt_repair.js` |
 
-Every `dt_repair` route answers `503 REPAIR_DISABLED` while `DT_GUIDED_REPAIR` is off (default on), `RepairError` as its own status and code, anything else `500 SERVER_ERROR`.
+Every `dt_repair` route answers `RepairError` as its own status and code, anything else `500 SERVER_ERROR`.
 
 ### `POST /api/dual-translation/<submission_id>/submit`
 
@@ -293,7 +299,7 @@ Body `{reproduction, idempotency_key?, primed_token?, active_ms?}`. Order of eve
 6. **Persist** (`_persist_grade`): the reproduction on `dt_submission`, the `dt_error_instance` rows, and the `dt_grade` row **last**. If the `dt_grade` insert fails, `_discard_error_rows` removes this request's own error rows before the exception propagates. The handler then reads `_cached_grade`: if another submit stored a grade in the meantime (typically another gunicorn worker), the learner gets **that stored grade as a `200`** and this request's grade is dropped; with no stored grade the failure is a real `500`.
 7. **After the grade:** repeats (the learner already had this passage graded) store their errors on `dt_grade.grader_trace.repeat` only and create no error rows, repair session or target-word evidence; otherwise `repair_hooks.after_grade` builds the response, target-word BKT evidence is recorded, the prestudy Produce result is stored, and `credit_study_time` (kind `dual_translation`, `active_ms` clamped) runs once.
 
-**Limits with several workers (`Procfile`: 2 workers).** The lock is per process. Two concurrent submits that land on different workers each grade (two grader calls, double cost) and race on the unique `dt_grade` insert; the loser cleans up its own error rows and returns the winner's grade, so the stored data stays consistent, but the grading work is not de-duplicated. Nothing serialises across processes.
+**If a second worker were added** (production runs one)**.** The lock is per process. Two concurrent submits that land on different workers each grade (two grader calls, double cost) and race on the unique `dt_grade` insert; the loser cleans up its own error rows and returns the winner's grade, so the stored data stays consistent, but the grading work is not de-duplicated. Nothing serialises across processes.
 
 ## Test intros, word list, calibration, knowledge, admin vocab
 
@@ -312,7 +318,12 @@ Body `{reproduction, idempotency_key?, primed_token?, active_ms?}`. Order of eve
 | POST | `/api/calibration/placement/end` | `calibration.placement_end` | JWT | RPC `calibration_placement_close`, evidence write (`update_vocabulary_from_placement_batch`) | yes |
 | GET | `/api/calibration/placement/result` | `calibration.placement_result` | JWT | stored result of a session | `placement.js` (`call('GET', '/result?session_id=')` on the `/api/calibration/placement` base) |
 | GET | `/api/calibration/placement/latest` | `calibration.placement_latest` | JWT | latest result for `word_language_id` | `placement.js` (`call('GET', '/latest?word_language_id=')`) |
-| GET | `/api/knowledge/summary?language_id=` | `knowledge.summary` | JWT; 30/min, 600/h | `knowledge_report.summary` (RPC `knowledge_report_summary`, `knowledge_frame_bands`, `user_knowledge_snapshots`); `404` while `KNOWLEDGE_REPORT_ENABLED` is off; `403` for a non-UUID identity; `503` when the RPC is unavailable; always `Cache-Control: private, no-store` | `knowledge.js` |
+| GET | `/api/knowledge/summary?language_id=` | `knowledge.summary` | JWT; 30/min, 600/h | `knowledge_report.summary` (RPC `knowledge_report_summary`, `knowledge_frame_bands`, `user_knowledge_snapshots`); `403` for a non-UUID identity; `503` when the RPC is unavailable; always `Cache-Control: private, no-store` | `knowledge.js` |
+| GET | `/api/knowledge/activity?language_id=` | `knowledge.activity` | JWT | `services/vocabulary/knowledge_path.activity` | `knowledge.js` |
+| GET | `/api/knowledge/read-next?language_id=` | `knowledge.read_next` | JWT | tests to read next, `{tests}` | `knowledge.js` |
+| GET | `/api/knowledge/missed?language_id=` | `knowledge.missed` | JWT; entitlement gate `knowledge.missed` | words missed recently | `knowledge.js` |
+| GET | `/api/knowledge/lists/<list_code>/words?language_id=&level=` | `knowledge.list_words` | JWT; entitlement gate `knowledge.list_words` | words of one exam level; optional `bucket`, `offset`, `limit` (1–50), `auto=1` | `knowledge.js` |
+| GET | `/api/knowledge/root-garden?language_id=` | `knowledge.root_garden` | JWT | [[features/root-garden.tech]] | `root-garden.js` |
 | GET | `/api/knowledge/prestudy-suggestion?language_id=` | `knowledge.prestudy_suggestion` | JWT; 30/min, 300/h | next-step rule 2 (RPC `get_recommended_tests`); same gates | `knowledge.js` |
 
 The `calibration` module's own docstring lists the four vocabulary-check endpoints; the placement group was appended later. The vocabulary check never moves ELO or mastery except at `/end`, where a definition-mode result goes to the guarded `apply_calibration_to_skill_ratings`. See [[features/calibration.tech]], [[features/vocab-placement.tech]], [[features/knowledge-report.tech]].
@@ -335,7 +346,7 @@ Every RPC name that Python (outside `scripts/`, `tests/` and archives) calls, wi
 |---|---|
 | `process_test_submission`, `process_dictation_submission`, `process_pinyin_submission`, `process_pitch_accent_submission` | `routes/tests/submit.py: _submit_rpc` (name passed per route) |
 | `process_classifier_drill_submission` | `services/drill_service.py: DrillService.submit_session` (both drills) |
-| `record_grammar_drill_round` (**not live yet**: `migrations/grammar_drill_tracking.sql` pending, 2026-11-27) | `services/grammar_drill_tracking.py: record_round` |
+| `record_grammar_drill_round` | `services/grammar_drill_tracking.py: record_round` |
 | `get_classifier_drill_session_v2` / `get_classifier_drill_session`, `get_counter_drill_session`, `update_classifier_mastery` | `services/drill_service.py` (names held on the two `DrillService` instances) |
 | `apply_attempt_timing_and_progress` | `services/attempts.py: apply_timing_and_progress` |
 | `record_exercise_attempt` | `services/practice/attempt_recording.py: record_attempt_with_updates` |
@@ -366,9 +377,9 @@ Every RPC name that Python (outside `scripts/`, `tests/` and archives) calls, wi
 | `sense_similarity_to_lemmas` | `services/vocabulary_ladder/sense_neighbours.py` |
 | `pg_try_advisory_lock_for_model_health` / `pg_advisory_unlock_for_model_health` | `services/model_health.py` |
 | `pg_try_advisory_lock_for_queue_drain` / `pg_advisory_unlock_for_queue_drain` | `services/vocabulary_ladder/queue_drain.py` |
-| `pg_try_advisory_lock_for_word_upload_sweep` / `pg_advisory_unlock_for_word_upload_sweep` | `services/word_list_import/sweep_cron.py` — **absent live** (migration pending, see [[overview/project.tech]] scheduler) |
+| `pg_try_advisory_lock_for_word_upload_sweep` / `pg_advisory_unlock_for_word_upload_sweep` | `services/word_list_import/sweep_cron.py` |
 
-**No Python caller left** (still live in the database, listed in [[database/rpcs.tech]]): `get_quiz_distractors_batch` (its flag `QUIZ_DISTRACTORS_BATCH` was removed; the drop is pending), `bkt_update_comprehension`, `bkt_update_word_test`, `bkt_update_exercise`, `add_tokens_atomic`, `get_token_balance`, `process_stripe_payment`, `can_use_free_test`, `get_vocab_recommendations`, `batch_lookup_lemmas`, `irt_compute_user_theta`. **Dropped or archived** (absent live): `get_ladder_session`, `get_exercise_session` (ADR-049 clean-up, 2026-11-17), `process_mystery_submission`, `get_recommended_mysteries`, `get_packs_with_user_selection` (module archive of 2026-09-21).
+**No Python caller left** (still live in the database, listed in [[database/rpcs.tech]]): `bkt_update_comprehension`, `bkt_update_word_test`, `bkt_update_exercise`, `add_tokens_atomic`, `get_token_balance`, `process_stripe_payment`, `can_use_free_test`, `get_vocab_recommendations`, `batch_lookup_lemmas`, `irt_compute_user_theta`. **Dropped or archived** (absent live): `get_ladder_session`, `get_exercise_session` (ADR-049 clean-up, 2026-11-17), `process_mystery_submission`, `get_recommended_mysteries`, `get_packs_with_user_selection` (module archive of 2026-09-21).
 
 ## Removed routes (history)
 

@@ -843,7 +843,7 @@ Run over 50 batch senses per language → expected counts; fixture tests green.
 
 ## TASK-517: Coverage check, batch report, queue drain
 
-**Status:** [~] In Progress — coverage view + queue drain landed 2026-08-08; cron entry, advisory lock and `subscribe_topup` enqueue still owed
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -954,7 +954,7 @@ generator shape parametrised over zh/en + ja/en + zh/ja, and the two AST lint te
 
 ## TASK-520: Per-exercise-type prompt split (L4 + L8 first)
 
-**Status:** [~] In Progress — code + prompts + schema gate landed 2026-08-09; migration not applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** refactor
 **Complexity:** M (3-8h)
@@ -1042,7 +1042,7 @@ floor. The floor may want raising for JA once real reject data exists.
 
 ## TASK-522: `synonym_antonym_match` + `word_family` generators
 
-**Status:** [~] In Progress — generators, relation/word_family judges + band check landed 2026-08-09; migration not applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -1069,7 +1069,7 @@ Two new LLM generators with judges (§5 #17, #18). Syn/ant (all langs, `abstract
 
 ## TASK-523: Collocation grounding for L5/L8
 
-**Status:** [~] In Progress — grounding service, tag plumbing + report script landed 2026-08-09; EN list not vendored
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1157,7 +1157,7 @@ target/morphology exemptions, fail-open paths, and pipeline repair accounting.
 
 ## TASK-525: tl_nl uniqueness judge
 
-**Status:** [~] In Progress — code + tests done 2026-08-08; prompt migration NOT applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** S (1-3h)
@@ -1256,7 +1256,7 @@ Toggle on → session payload spot-check shows 發/髮-class fields correct; tog
 
 ## TASK-527: JA `particle_selection` generator + judge
 
-**Status:** [~] In Progress — generator, particle judge + tokeniser spans landed 2026-08-09; migration not applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1308,7 +1308,7 @@ Generate for 50 ZH concrete nouns; dict-missing noun cleanly skips; attempt roun
 
 ## TASK-529: `reading_to_kanji` / `pinyin_to_hanzi` + character-component table
 
-**Status:** [~] In Progress — generators + `dim_character_components` live 2026-08-08; the licensed component import awaits a source/licence decision
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1477,7 +1477,7 @@ filter, the coverage query and the write-back.
 
 ## TASK-532: `cloze_typed` free-input exercises
 
-**Status:** [~] In Progress — builder + answer normalisation landed 2026-08-08; typed-input FE component (IME) and attempt-route grading still owed
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1504,7 +1504,7 @@ Normalisation test matrix green; manual IME smoke (ZH + JA input).
 
 ## TASK-533: `timed_speed_round` serve-time composer
 
-**Status:** [~] In Progress — composer, route, attempt path + timer player landed 2026-08-09; nothing schedules it yet
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)

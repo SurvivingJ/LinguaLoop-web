@@ -132,7 +132,7 @@ See [[tasklist/archive/exercise-generation-v2.tasks]] for full spec per task. Im
 | TASK-536 | exercise-generation-v2 | Per-user format prefs + item retirement | [?] | M | TASK-534 |
 
 ### Dual Translation
-See [[tasklist/archive/dual-translation.tasks]] for full spec per task. Implements [[features/dual-translation]] (ingested 2026-06-23 from `raw/dual-translation-implementation-brief.md` + the dual-translation learning-science report). Decisions: [[decisions/ADR-014-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]], [[decisions/ADR-016-per-pair-error-taxonomy]], [[decisions/ADR-017-dual-translation-standalone-l1l2-mvp]], [[decisions/ADR-018-level-neutral-grading]]. Staged: Stage 1 grading MVP → Stage 2 synthesis → Stage 3 remediation → Stage 4 localisation.
+See [[tasklist/archive/dual-translation.tasks]] for full spec per task. Implements [[features/dual-translation]] (ingested 2026-06-23 from `raw/dual-translation-implementation-brief.md` + the dual-translation learning-science report). Decisions: [[decisions/ADR-088-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]], [[decisions/ADR-016-per-pair-error-taxonomy]], [[decisions/ADR-017-dual-translation-standalone-l1l2-mvp]], [[decisions/ADR-018-level-neutral-grading]]. Staged: Stage 1 grading MVP → Stage 2 synthesis → Stage 3 remediation → Stage 4 localisation.
 
 | ID | Feature | Title | Status | Complexity | Depends On |
 |----|---------|-------|--------|------------|------------|

@@ -1,11 +1,10 @@
 ---
 title: Authentication & Access Control
 type: business-rule
-status: in-progress
-last_updated: 2026-05-25
+status: complete
+last_updated: 2026-12-22
 open_questions:
   - "Global admin role — currently determined by subscription tier is_admin flag. Should there be a separate admin table?"
-  - "ANSWERED (2026-05-25) — Service-role bypass replacement decided in [[decisions/ADR-014-batch-service-credential]]: introduce BATCH_SERVICE_TOKEN, scope to jwt_required only. Implementation pending."
 ---
 
 # Authentication & Access Control

@@ -1,7 +1,7 @@
 ---
 title: App Shell and Design System (mobile redesign)
 type: page
-status: in-progress
+status: complete
 tech_page: app-shell.tech.md
 last_updated: 2026-11-16
 open_questions:

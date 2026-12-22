@@ -3,7 +3,7 @@ title: Dictation — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./dictation.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "table: tests (audio_url, transcript, vocab_token_map, vocab_sense_ids)"
   - "table: test_attempts (+ 4 new columns)"
@@ -16,8 +16,7 @@ dependencies:
   - "Service: services.dictation.grader, services.dictation.tokenizer (new)"
   - "Service: services.vocabulary.knowledge_service (reused)"
   - "Frontend: templates/test_dictation.html (new)"
-open_questions:
-  - "OPEN: the two pending skill-rating migrations (migrations/skill_ratings_natural_key_unique.sql then migrations/skill_ratings_writers_on_conflict.sql) are not applied live (checked 2026-11-23); until then a first-ever simultaneous submission could insert a duplicate rating row."
+open_questions: []
 breaking_change_risk: low
 ---
 

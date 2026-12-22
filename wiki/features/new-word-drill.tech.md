@@ -1,9 +1,9 @@
 ---
 title: New-Word Drill — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./new-word-drill.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "table: user_word_ladder (new intro_* columns)"
   - "table: exercise_attempts (source column from migrations/prestudy_workflow.sql; new source value 'intro')"
@@ -68,7 +68,7 @@ account). Where the build differs from the plan above, **this section wins**:
    _report_ladder_progress`), setting `result['ladder']['intro_restart'] = True`.
 9. **Quota default:** new plans get `max(10, daily_minutes // 6)` new words a day
    (`routes/study_plan.py`); the DB default is 10.
-10. **Flag:** `NEW_WORD_DRILL_ENABLED` (env, default true). Off: new words go to ring 1 as before;
+10. **No flag.** The drill is always on (the env switch was removed). Historical note, when off: new words went to ring 1;
     existing intro rows keep being served.
 11. **Done 2026-11-10 (second pass):** the review governor counts due drill reviews weighted by
     expected items (`migrations/new_word_drill_governor.sql`); the forecast adds 10 drill review

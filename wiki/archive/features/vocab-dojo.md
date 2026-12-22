@@ -3,7 +3,7 @@ title: Vocab Dojo
 type: feature
 status: deprecated
 tech_page: ./vocab-dojo.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions:
   - "OPEN: the retirement banner says /api/vocab-dojo/session 302s to the practice session, but no such redirect exists in the code at HEAD (routes/vocab_dojo.py has only the gate and stress-test endpoints). Confirm the intended behaviour."
 ---
@@ -78,7 +78,7 @@ If a gate or stress test is failed, the family confidences degrade and the learn
 ## Constraints & Edge Cases
 
 - A word becomes a stress-test candidate only when *every active family* has confidence ≥ 0.72, not just the families required for R4. This guards against a learner blitzing one ring while another family quietly lags.
-- The 6th family `contextual_use` has no exercise type yet — it's reserved for a future Level 10 Capstone. Its 0.10 default confidence caps a word's overall p_known at ≈ 0.92 until the capstone ships.
+- The 6th family `contextual_use` has no exercise type yet — it's reserved for a future Level 10 Capstone. Its 0.10 default confidence caps a word's overall p_known at ≈ 0.82 for English and ≈ 0.68 for Chinese and Japanese (whose words also have no collocation family), below the 0.88 needed to enter pre-mastery ([[tasklist/fixes-2026-12-22.tasks]], TASK-1368).
 - Post-mastery scheduling is FSRS-driven (see [[features/flashcards]]). Mastered words have `review_due_at = NULL`; their next maintenance review lives in `user_flashcards.due_date`.
 - If a mastered word fails an exercise — the lapse path — it drops to `relearning`, takes a 30% extra family-confidence penalty, and FSRS gets a "AGAIN" rating.
 

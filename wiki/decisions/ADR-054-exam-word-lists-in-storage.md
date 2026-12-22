@@ -1,6 +1,6 @@
 ---
 title: "ADR-054: Exam word lists are versioned reference files in Storage; v1 shows measured coverage buckets only"
-status: proposed
+status: accepted
 date: 2026-11-17
 ---
 

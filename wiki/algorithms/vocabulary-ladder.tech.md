@@ -1,7 +1,7 @@
 ---
 title: Vocabulary Ladder — Technical Specification
 type: algorithm-tech
-status: in-progress
+status: complete
 prose_page: ./vocabulary-ladder.md
 last_updated: 2026-11-23
 dependencies:

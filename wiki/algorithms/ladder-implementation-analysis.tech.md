@@ -1,9 +1,9 @@
 ---
 title: Vocabulary Ladder & Exercise System — Implementation Analysis (Technical)
 type: algorithm-tech
-status: in-progress
+status: complete
 prose_page: ./ladder-implementation-analysis.md
-last_updated: 2026-05-12
+last_updated: 2026-12-22
 dependencies:
   - "migrations/phase8_momentum_bands.sql — Momentum Bands core (1184 lines)"
   - "migrations/phase9_get_exercise_session.sql — daily-session SQL RPC + helpers"
@@ -90,7 +90,7 @@ The Phase 9 RPC delegates to two existing RPCs internally — `get_session_sense
 | `services/vocabulary_ladder/asset_generators/prompt3_transforms.py` | Sonnet: L4/7/8 exercises (A/B variants) | — |
 | `services/vocabulary_ladder/validators.py` | Schema + linguistic + pedagogical validation | — |
 | `services/vocabulary_ladder/exercise_renderer.py` | Frontend-ready formatting | — |
-| `services/exercise_session_service.py` | Daily-session orchestrator (RPC call + virtual picks + cache + enrich) | ~500 |
+| `services/exercise_session_service.py` (since removed) | Daily-session orchestrator (RPC call + virtual picks + cache + enrich) | ~500 |
 | `migrations/phase9_get_exercise_session.sql` | `get_exercise_session` RPC + phase/tier helpers | ~280 |
 | `services/exercise_generation/config.py` | PHASE_MAP, type registries | ~178 |
 | `routes/vocab_dojo.py` | Six dojo endpoints | ~419 |
@@ -417,7 +417,7 @@ PRIMARY KEY (user_id, language_id)
 | Daily-session → single SQL `get_exercise_session` RPC | ✅ Live (Phase 9) | [migrations/phase9_get_exercise_session.sql](../../migrations/phase9_get_exercise_session.sql) |
 | Cross-session promotion gating | ✅ Live (Phase 10) | New `family_success_dates` JSONB; ring clears only if every required family has ≥ 2 distinct success dates |
 | Ring demotion on consecutive_failures | ✅ Live (Phase 10) | Triggered when consecutive_failures ≥ 3 on a ring-gating family; resets only the exit gate of the dropped-into ring |
-| L10 Capstone Production | Not done | `contextual_use` family weighted but no exercise type; caps overall p_known at ≈0.92 |
+| L10 Capstone Production | Not done | `contextual_use` family weighted but no exercise type; caps overall p_known at ≈0.82 (en) / ≈0.68 (zh, ja), below the 0.88 pre-mastery threshold (TASK-1368) |
 | IRT calibration | ✅ Live (Phase 11) | Nightly 2PL fit from `user_exercise_history` (first-attempts only) into `irt_difficulty` / `irt_discrimination`. `get_exercise_session` weights candidate items by `exp(-0.5 · ((b − θ_user)/σ)²)` with σ=1.0 once `irt_n_attempts ≥ 20`; otherwise falls back to flat weight so new content still surfaces. Runner: [services/irt/calibrator.py](../../services/irt/calibrator.py). |
 
 ## Asset Pipeline (unchanged shape, Phase 8 tweaks)

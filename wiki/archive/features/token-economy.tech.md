@@ -23,7 +23,7 @@ open_questions: []
 
 ## If rebuilt
 
-Relation to the newer design: [[decisions/ADR-047-credits-and-subscription-model]] (hybrid subscription plus credits; founder answer 2026-11-17 retires daily free tokens) and [[tasklist/billing.tasks]] (TASK-982 to TASK-1000). A rebuild should start from that design, not from this page. A working token version would need:
+Relation to the newer design: [[decisions/ADR-089-credits-and-subscription-model]] (hybrid subscription plus credits; founder answer 2026-11-17 retires daily free tokens) and [[tasklist/billing.tasks]] (TASK-982 to TASK-1000). A rebuild should start from that design, not from this page. A working token version would need:
 
 1. **The grant function.** `grant_daily_free_tokens(p_user_id uuid)` created by a migration that follows `migrations/CLAUDE.md` (`SECURITY DEFINER`, `SET search_path`, `REVOKE` from PUBLIC/anon/authenticated, `GRANT` to `service_role`). It never existed live or in any migration.
 2. **The balance columns.** The old route read `users.tokens` and `users.last_free_token_date`, which do not exist live. Either add them or read `user_tokens` (`purchased_tokens`, `bonus_tokens`) and keep one source of truth.
@@ -63,5 +63,5 @@ A small read-modify-write race still exists between the idempotency lookup and t
 
 ## Related Pages
 
-- [[decisions/ADR-047-credits-and-subscription-model]] — the newer credits and subscription design
+- [[decisions/ADR-089-credits-and-subscription-model]] — the newer credits and subscription design
 - [[archive/features/token-economy]] — Prose description

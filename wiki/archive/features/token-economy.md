@@ -10,7 +10,7 @@ open_questions:
 
 # Token Economy & Payments
 
-> **Retired 2026-11-23 by owner decision; proposed as a future implementation.** The application side was removed on 2026-11-23 (TASK-1210): the daily free-token grant, the balance endpoint, the token-package list and the payment service. Learners were never charged or blocked by tokens (every test submission is recorded as a free test), so nothing a learner can do changed. The text below is the original design, kept as history. Details: [[archive/features/token-economy.tech]]. The monetisation plan that is actually being designed is [[decisions/ADR-047-credits-and-subscription-model]] and [[tasklist/billing.tasks]].
+> **Retired 2026-11-23 by owner decision; proposed as a future implementation.** The application side was removed on 2026-11-23 (TASK-1210): the daily free-token grant, the balance endpoint, the token-package list and the payment service. Learners were never charged or blocked by tokens (every test submission is recorded as a free test), so nothing a learner can do changed. The text below is the original design, kept as history. Details: [[archive/features/token-economy.tech]]. The monetisation plan that is actually being designed is [[decisions/ADR-089-credits-and-subscription-model]] and [[tasklist/billing.tasks]].
 
 ## Purpose
 
@@ -34,11 +34,11 @@ LinguaLoop uses a token-based economy to meter premium content. Free-tier users 
 
 ## If rebuilt
 
-A working version would need a daily free-token grant that exists in the database, a place to keep each learner's balance that the app actually reads, a payment webhook that checks Stripe's signature and cannot credit the same payment twice, and balance changes that cannot race. It would also need to be reconciled with the credits and subscription model in [[decisions/ADR-047-credits-and-subscription-model]] (founder answer 2026-11-17: daily free tokens are retired). Technical list: [[archive/features/token-economy.tech]].
+A working version would need a daily free-token grant that exists in the database, a place to keep each learner's balance that the app actually reads, a payment webhook that checks Stripe's signature and cannot credit the same payment twice, and balance changes that cannot race. It would also need to be reconciled with the credits and subscription model in [[decisions/ADR-089-credits-and-subscription-model]] (founder answer 2026-11-17: daily free tokens are retired). Technical list: [[archive/features/token-economy.tech]].
 
 ## Related Pages
 
-- [[decisions/ADR-047-credits-and-subscription-model]] — the newer credits and subscription design
+- [[decisions/ADR-089-credits-and-subscription-model]] — the newer credits and subscription design
 
 - [[archive/features/token-economy.tech]] — Technical specification
 - [[database/schema.tech]] — `user_tokens`, `token_transactions`, `dim_subscription_tiers`

@@ -1,7 +1,7 @@
 ---
 title: Furigana Overlay — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: furigana-overlay.md
 last_updated: 2026-05-20
 dependencies:

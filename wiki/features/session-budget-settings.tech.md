@@ -3,7 +3,7 @@ title: Session Budget Settings — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./session-budget-settings.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "table: user_study_plans (new columns excluded_modules, budget_scope, new_words_per_day)"
   - "table: weekly_plan_states (new columns budget_scope, review_target_minutes, new_words_target, new_words_completed, acq_target_minutes, tail_completed_min, tail_new_words_completed; constraint weekly_plan_states_shares_sum relaxed)"
@@ -848,7 +848,7 @@ point. Note that calibration anchors come from `calibration_anchor_pool`, which 
 exercise coverage, so A2 nominations feed generation like any other starved sense.
 
 > **Current code (verified 2026-11-23 against commit 0d345e98; supersedes the description above where they differ).**
-> (1) With the new-word drill on (`NEW_WORD_DRILL_ENABLED`, default true) `_gate_and_admit` admits `head[:want]` and runs the supply check on **those senses only** (one query for any batch size); starved admitted words are still queued for generation. With the drill off it checks the whole overfetched head and admits only those that pass. (2) Vocabulary placement (ADR-059, [[features/vocab-placement]]) adds evidence: missed placement meanings join A2, and words whose meaning was right but reading not right form a new queue A2r that alternates with A2 in one ranked list (`_interleave`); placement evidence writes are subtracted from A1's evidence counts. (3) A1 has no status veto; A2 and A2r veto `known` / `probably_known` (see the open question in [[features/new-word-drill.tech]]). The full admission flow is in [[features/practice-package.tech]].
+> (1) With the new-word drill (always on) `_gate_and_admit` admits `head[:want]` and runs the supply check on **those senses only** (one query for any batch size); starved admitted words are still queued for generation. With the drill off it checks the whole overfetched head and admits only those that pass. (2) Vocabulary placement (ADR-059, [[features/vocab-placement]]) adds evidence: missed placement meanings join A2, and words whose meaning was right but reading not right form a new queue A2r that alternates with A2 in one ranked list (`_interleave`); placement evidence writes are subtracted from A1's evidence counts. (3) A1 has no status veto; A2 and A2r veto `known` / `probably_known` (see the open question in [[features/new-word-drill.tech]]). The full admission flow is in [[features/practice-package.tech]].
 
 ### Cold start: how calibration evidence is identified (4B)
 

@@ -1,7 +1,7 @@
 ---
 title: Corpus Analysis
 type: feature
-status: in-progress
+status: complete
 tech_page: ./corpus-analysis.tech.md
 last_updated: 2026-04-10
 open_questions: []

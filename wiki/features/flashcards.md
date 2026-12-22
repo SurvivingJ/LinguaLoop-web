@@ -1,7 +1,7 @@
 ---
 title: Flashcards (FSRS)
 type: feature
-status: in-progress
+status: complete
 tech_page: ./flashcards.tech.md
 last_updated: 2026-11-23
 open_questions: []

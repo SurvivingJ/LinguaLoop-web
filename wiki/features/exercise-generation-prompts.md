@@ -122,7 +122,7 @@ These three templates are currently `is_active = true` in
 - **L5 restriction + L8 sentence-coverage:** [migrations/restrict_l5_and_lock_l8_sentence.sql](../../migrations/restrict_l5_and_lock_l8_sentence.sql)
   — deactivates P1 v3 and inserts P1 v4 with tightened collocate rule and
   collocate-must-appear-in-a-sentence requirement.
-- **`get_distractors` auth fix:** [migrations/get_distractors_drop_auth_check.sql](../../migrations/archive/get_distractors_drop_auth_check.sql)
+- **`get_distractors` auth fix:** [migrations/archive/get_distractors_drop_auth_check.sql](../../migrations/archive/get_distractors_drop_auth_check.sql)
   — removes the `auth.uid() IS NULL` raise that was failing the admin
   pipeline's service-role calls.
 - **Pipeline-side L5 gate:** `services/vocabulary_ladder/asset_pipeline.py`

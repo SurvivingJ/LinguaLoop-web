@@ -65,7 +65,7 @@ exactly one index.
 It timed out on every call and had zero callers. Its use case is served by the new function.
 Repairing it would leave a second, subtly different neighbour searcher with no callers —
 which is how it rotted the first time. Its definition is preserved in
-`migrations/dim_word_senses_embedding.sql`.
+`migrations/archive/dim_word_senses_embedding.sql`.
 
 ### 4. A new RPC, `semantic_distractors()`, with the band as parameters
 

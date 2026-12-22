@@ -195,7 +195,7 @@ All 6 types × 3 languages describe only how to build the *question*. The elabor
 rubric exists only on the judge side; the generator has never been told any of it. This is the
 root asymmetry — content is being filtered against a specification it was never given.
 
-This is the same class of defect as [[tasklist/ladder-numeric-keys.tasks]] (English field names
+This is the same class of defect as [[tasklist/archive/ladder-numeric-keys.tasks]] (English field names
 pulling ZH/JA generation toward English), one layer up: English *content* rather than English keys.
 
 ---
@@ -439,6 +439,6 @@ each), so the judge's per-call cost on zh/ja drops ~85%.
 - [[tasklist/distractor-judge-calibration.tasks]] — TASK-717–722, the fix breakdown
 - [[evaluations/exercise-pipeline-eval-2026-06-09]] — earlier judge-layer eval; "cloze judge ships
   rejected distractors anyway" is a sibling of the reject-routing finding in §7
-- [[tasklist/ladder-numeric-keys.tasks]] — the English-contamination fix one layer down
+- [[tasklist/archive/ladder-numeric-keys.tasks]] — the English-contamination fix one layer down
 - [[features/comprehension-tests.tech]] — the pipeline this judge gates
 - [[reviews/exercise-generation-audit-2026-06-07]] — prior finding of English-centric validation

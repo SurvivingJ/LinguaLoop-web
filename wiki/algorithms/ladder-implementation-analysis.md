@@ -1,9 +1,9 @@
 ---
 title: Vocabulary Ladder & Exercise System — Implementation Analysis
 type: algorithm
-status: in-progress
+status: complete
 tech_page: ./ladder-implementation-analysis.tech.md
-last_updated: 2026-05-12
+last_updated: 2026-12-22
 open_questions:
   - "Are the legacy Phase 4 columns first_try_success_count and first_try_failure_count still useful now that consecutive_failures drives demotion and a new family_success_dates JSONB drives advancement? They remain written but never read; candidates for removal in a future migration."
 ---
@@ -88,11 +88,11 @@ Shipped together with Priority 1. The `get_exercise_session` RPC mirrors `get_la
 
 ### Priority 4: Ship the L10 capstone — `contextual_use` family (L, Very high impact)
 
-`contextual_use` is weighted into overall p_known at 0.18 but has no live exercise type. This means every word's overall p_known is capped at ≈ 0.92 (the contribution of the 0.10 default for `contextual_use`). The stress test composition reserves 2/8 slots for `contextual_use` exercises that don't exist — `assemble_stress_test` falls back to the highest available level. Once shipped, a Level 10 free-text capstone graded by a small LLM would close this loop. Needs: new exercise type, runtime LLM call, grading rubric, cost management.
+`contextual_use` is weighted into overall p_known at 0.18 but has no live exercise type. This caps every word's overall p_known at ≈ 0.82 for English and ≈ 0.68 for Chinese and Japanese (whose words also have no collocation family), below the 0.88 needed to enter pre-mastery ([[tasklist/fixes-2026-12-22.tasks]], TASK-1368). The stress test composition reserves 2/8 slots for `contextual_use` exercises that don't exist — `assemble_stress_test` falls back to the highest available level. Once shipped, a Level 10 free-text capstone graded by a small LLM would close this loop. Needs: new exercise type, runtime LLM call, grading rubric, cost management.
 
 ### Priority 5: IRT difficulty calibration ✅ Resolved (Phase 11)
 
-Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrations/add_irt_calibration_metadata.sql) (3 new columns + `irt_apply_calibration` / `irt_compute_user_theta` RPCs) + [migrations/phase11_irt_selection.sql](../../migrations/archive/phase11_irt_selection.sql) (Gaussian IRT weight inside `get_exercise_session`). The fitter is [services/irt/calibrator.py](../../services/irt/calibrator.py) — 2PL MLE via `scipy.optimize.minimize`, with a tier-seed prior pull (k=10 pseudocounts) so newly-eligible items don't swing on one cohort. Runs nightly at 04:00 UTC via APScheduler ([app.py](../../app.py)), guarded by a Postgres advisory lock. Triggerable on demand from the admin dashboard's IRT Calibration tab.
+Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrations/add_irt_calibration_metadata.sql) (3 new columns + `irt_apply_calibration` / `irt_compute_user_theta` RPCs) + [migrations/archive/phase11_irt_selection.sql](../../migrations/archive/phase11_irt_selection.sql) (Gaussian IRT weight inside `get_exercise_session`). The fitter is [services/irt/calibrator.py](../../services/irt/calibrator.py) — 2PL MLE via `scipy.optimize.minimize`, with a tier-seed prior pull (k=10 pseudocounts) so newly-eligible items don't swing on one cohort. Runs nightly at 04:00 UTC via APScheduler ([app.py](../../app.py)), guarded by a Postgres advisory lock. Triggerable on demand from the admin dashboard's IRT Calibration tab.
 
 ## Quantitative Impact Assessment
 

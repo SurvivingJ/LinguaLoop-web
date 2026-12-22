@@ -1,7 +1,7 @@
 ---
 title: Vocabulary-Aware Test Selection
 type: feature
-status: in-progress
+status: complete
 tech_page: vocabulary-aware-test-selection.tech.md
 last_updated: 2026-11-23
 open_questions:

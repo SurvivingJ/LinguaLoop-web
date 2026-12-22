@@ -1,7 +1,7 @@
 ---
 title: Practice Extra Rounds
 type: feature
-status: in-progress
+status: complete
 tech_page: practice-extra-rounds.tech.md
 last_updated: 2026-11-09
 open_questions: []
@@ -61,4 +61,4 @@ None.
 - [[features/practice-extra-rounds.tech]]
 - [[features/session-budget-settings]]
 - [[decisions/ADR-036-open-ended-practice-beyond-budget]]
-- [[tasklist/practice-extra-rounds.tasks]]
+- [[tasklist/archive/practice-extra-rounds.tasks]]

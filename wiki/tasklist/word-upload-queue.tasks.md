@@ -13,7 +13,7 @@ done: 0
 
 ## TASK-1347: Queue uploaded words for offline asset building
 
-**Status:** [?] Done (repo) 2026-11-28, awaiting live apply of `migrations/word_upload_queue.sql`
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** word-upload-queue
 **Type:** feature
 **Complexity:** L (1-2d)

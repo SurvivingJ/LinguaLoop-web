@@ -1,7 +1,7 @@
 ---
 title: Practice Unified Score — Technical Specification
 type: algorithm-tech
-status: planned
+status: complete
 prose_page: ./practice-unified-score.md
 last_updated: 2026-05-21
 dependencies:

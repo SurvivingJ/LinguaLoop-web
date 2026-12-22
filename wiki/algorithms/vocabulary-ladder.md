@@ -1,9 +1,9 @@
 ---
 title: Vocabulary Ladder
 type: algorithm
-status: in-progress
+status: complete
 tech_page: ./vocabulary-ladder.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions:
   - "Will the contextual_use family (and a Level 10 capstone) be implemented, or has it been deferred indefinitely?"
 ---
@@ -58,7 +58,7 @@ Every attempt updates the confidence of exactly one family. Five families are ex
 | semantic_discrimination | 6, 7 | 0.16 |
 | contextual_use | — (future L10) | 0.18 |
 
-Overall p_known is the weighted sum. Because `contextual_use` has no live exercise type, its confidence stays at the 0.10 default — which mathematically caps a word's overall p_known at ≈ 0.92 until the capstone ships.
+Overall p_known is the weighted sum. Because `contextual_use` has no live exercise type, its confidence stays at the 0.10 default. That caps the overall p_known at ≈ 0.82 for English and ≈ 0.68 for Chinese and Japanese (whose words also have no collocation family), below the 0.88 needed to enter pre-mastery ([[tasklist/fixes-2026-12-22.tasks]], TASK-1368).
 
 ### Ring Advancement
 

@@ -1096,7 +1096,7 @@ Five CLAUDE.md-schema hygiene defects found during the code review: (1)
 tasks done including a live production migration; (2)
 `wiki/archive/algorithms/translation-grading-cascade.tech.md` says `status: planned` while other pages
 call it "v1, shipped"; (3) TASK-625's completion date disagrees between the tasklist (2026-07-07)
-and `wiki/log.md` (2026-07-06); (4) `wiki/tasklist/master.md`'s `last_updated` predates the
+and `wiki/log.md` (2026-07-06); (4) `wiki/tasklist/archive/master-pre-2026-12-22.md`'s `last_updated` predates the
 TASK-625-done row it contains; (5) `wiki/evaluations/dt-grading-baseline-2026-07-05.md` uses
 `type: evaluation` and lives in a directory absent from CLAUDE.md §2/§8's schema.
 
@@ -1111,7 +1111,7 @@ TASK-625-done row it contains; (5) `wiki/evaluations/dt-grading-baseline-2026-07
 **Files to Create / Modify:**
 - `wiki/algorithms/evidence-first-grading.md`, `.tech.md`
 - `wiki/archive/algorithms/translation-grading-cascade.tech.md`
-- `wiki/tasklist/evidence-first-grading.tasks.md`, `wiki/log.md`, `wiki/tasklist/master.md`
+- `wiki/tasklist/evidence-first-grading.tasks.md`, `wiki/log.md`, `wiki/tasklist/archive/master-pre-2026-12-22.md`
 - `CLAUDE.md` (root) — §2 directory tree, §8 type enum
 - `wiki/index.md`
 

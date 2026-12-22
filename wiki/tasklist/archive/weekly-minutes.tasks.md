@@ -350,7 +350,7 @@ Escape nothing new: values are numbers; labels come from i18n.
 
 ## TASK-896: Integration, wiki sync and rollout (live apply approval-gated)
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** weekly-minutes
 **Agent:** ALL
 **Type:** infra

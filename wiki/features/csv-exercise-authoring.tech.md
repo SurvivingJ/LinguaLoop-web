@@ -1,7 +1,7 @@
 ---
 title: CSV Exercise Authoring — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./csv-exercise-authoring.md
 last_updated: 2026-11-23
 dependencies:
@@ -58,7 +58,7 @@ open_questions:
 >
 > Operator docs: `.claude/skills/batch-exercise-authoring` and
 > `.claude/skills/batch-exercise-judging`. Tasks:
-> [[tasklist/csv-exercise-authoring.tasks]].
+> [[tasklist/archive/csv-exercise-authoring.tasks]].
 
 > **Revised 2026-09-19.** The first draft of this page specified a single fat
 > pass per sense and accepted three quality losses for it (no mined sentences,

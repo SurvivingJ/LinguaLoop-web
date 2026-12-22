@@ -1,7 +1,7 @@
 ---
 title: Study Plan Adaptation
 type: algorithm
-status: planned
+status: complete
 tech_page: ./study-plan-adaptation.tech.md
 last_updated: 2026-05-21
 open_questions: []

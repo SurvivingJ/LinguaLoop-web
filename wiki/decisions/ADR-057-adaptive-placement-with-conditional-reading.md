@@ -1,6 +1,6 @@
 ---
 title: "ADR-057: Vocabulary placement is an adaptive, band-stratified run of the vocabulary check with a conditional reading item and a cap-or-precision stop"
-status: proposed
+status: accepted
 date: 2026-11-18
 ---
 

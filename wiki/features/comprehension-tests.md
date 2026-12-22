@@ -1,11 +1,10 @@
 ---
 title: Comprehension Tests
 type: feature
-status: in-progress
+status: complete
 tech_page: ./comprehension-tests.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions:
-  - "OPEN: should a retake of a test show the post-test word quiz again? Live today only words the system is unsure about are quizzed (probability known between 25% and 75%), so after a first attempt a retake often gets no quiz. A fix is written but not applied; it needs a product decision."
   - "Content generation pipeline still needs work on quality and consistency"
 ---
 
@@ -59,7 +58,7 @@ The vocabulary matching uses **set-based operations** (not vector embeddings): e
 - Users start at ELO 1200; ratings clamped to [400, 3000].
 - Free-tier users get a limited number of daily free tests; beyond that, tokens are consumed.
 - Idempotency key prevents double-submission.
-- Simultaneous submissions by one learner are applied one after the other so no rating change is lost. A very first submission in a language could in theory create a duplicate rating row if two arrive at the same instant; none exist, and a database fix is written but not yet applied ([[algorithms/elo-implementation-analysis]]).
+- Simultaneous submissions by one learner are applied one after the other so no rating change is lost. A unique key on each rating makes a duplicate rating row impossible, even for two first submissions at the same instant.
 - First attempt is flagged separately from repeat attempts.
 - Tests can be tiered: free-tier, premium-tier, enterprise-tier.
 - Pack-associated tests (study_pack_id set) follow inverted density logic: final tests use natural word frequency.

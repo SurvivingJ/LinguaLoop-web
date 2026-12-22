@@ -11,7 +11,7 @@ accepted: 2026-11-14
 
 ## Context
 The live Dual Translation (DT) error taxonomy is **v5** ([[business-rules/translation-error-taxonomy]],
-`migrations/dt_taxonomy_v5_seed.sql`): 15–17 subtypes per language, each carrying `dimension`
+`migrations/archive/dt_taxonomy_v5_seed.sql`): 15–17 subtypes per language, each carrying `dimension`
 (accuracy/fidelity/naturalness — read by `services/dual_translation/scoring.py` to compute per-dimension
 bands), `default_severity`, `treatable`, and `cloze_suitable`. Every subtype is also keyed into
 per-user profiles (`dt_error_profile_entry`), remediation cards (`cards.py`), and the grading cascade

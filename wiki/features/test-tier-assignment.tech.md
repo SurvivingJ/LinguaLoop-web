@@ -169,4 +169,4 @@ jev).
 - [[evaluations/jev-tier-calibration-2026-09-27]]
 - [[database/schema.tech]]
 - [[database/rpcs.tech]]
-- [[tasklist/jev-tier-assignment.tasks]]
+- [[tasklist/archive/jev-tier-assignment.tasks]]

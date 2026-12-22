@@ -1,6 +1,6 @@
 ---
 title: "ADR-052: The report leads with measured evidence; model ratings are secondary and decay is not shown in v1"
-status: proposed
+status: accepted
 date: 2026-11-17
 ---
 

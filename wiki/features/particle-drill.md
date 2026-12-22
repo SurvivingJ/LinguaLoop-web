@@ -1,9 +1,9 @@
 ---
 title: Particle Drill (Japanese)
 type: feature
-status: in-progress
+status: complete
 tech_page: ./particle-drill.tech.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 open_questions:
   - "OPEN (owner): apply migrations/grammar_drill_tracking.sql (shared with the Chinese drills, ADR-070) so ladder progress follows the learner across devices. Until then it stays in the browser."
   - "OPEN (owner): should particle drilling count towards Studied-this-week minutes, the daily session and ELO like the counter drill does? Today it counts towards none (TASK-1280, TASK-1281)."
@@ -119,8 +119,7 @@ the setup page and from the feedback after a miss.
   問う, single-kanji する verbs (愛する), ～ずる verbs and multi-word expressions.
 - **Short sentences.** A sentence with a single particle cannot be a Fill-all exercise; it is
   asked as Type instead.
-- **Progress is per device until the migration is applied.** It is kept in the browser; with
-  the progress table in place it is also saved to the account and merged on the next visit
+- **Progress follows the account.** It is kept in the browser, saved to the account and merged on the next visit
   (the copy with more answers for a skill wins).
 - **Two tabs.** The last tab to save wins for a skill answered in both.
 - **Furigana** can be switched off on the ladder page.

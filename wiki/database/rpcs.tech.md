@@ -9,8 +9,8 @@ dependencies:
   - "migrations/phase8_momentum_bands.sql — vocabulary ladder RPCs"
   - "migrations/phase9_get_exercise_session.sql — daily-session RPC"
   - "migrations/add_irt_calibration_metadata.sql — IRT persistence + lock RPCs"
-  - "migrations/phase11_irt_selection.sql — IRT-aware get_exercise_session"
-  - "migrations/restore_get_distractors_auth_check.sql — re-adds auth.role() guard on get_distractors (2026-05-15)"
+  - "migrations/archive/phase11_irt_selection.sql — IRT-aware get_exercise_session"
+  - "migrations/archive/restore_get_distractors_auth_check.sql — re-adds auth.role() guard on get_distractors (2026-05-15)"
   - "migrations/add_test_attempts_idempotency_index.sql — partial index for process_test_submission idempotency lookup (2026-05-15)"
   - "migrations/drop_unused_rpcs.sql — drops 4 dead RPCs (2026-05-15; three of them are live, see Live Function Reference)"
 open_questions:
@@ -34,7 +34,7 @@ breaking_change_risk: high
 > - `compute_weekly_plan_persist(p_user_id, p_language_id, p_week_start, p_computed jsonb) RETURNS jsonb` — atomic UPSERT of Python-computed Tier B output; preserves `completed_counts`/`practice_completed_*_min`/`session_progress_log`.
 > - `build_daily_session(p_user_id uuid, p_language_id smallint, p_date date=CURRENT_DATE) RETURNS jsonb` — Tier C resolver in PL/pgSQL; greedy + spacing-penalty fill; writes `daily_test_loads` + `daily_session_targets`. Returns `code=E_NOPLAN` or `E_NOWEEK` jsonb on missing prerequisites. **TASK-702:** hydrates budgeted slots from `get_recommended_tests` (`slot_type='new'`) then tops up shortfalls from `get_replay_tests` (`slot_type='replay'`); returns per-skill `requested_counts` / `hydrated_counts` (primary fill only) / `replay_counts`; `used_minutes` reflects placed slots (+ `budgeted_minutes` for the raw budget). Canonical: `task702_build_daily_session.sql`.
 > - `record_session_progress(p_user_id, p_language_id, p_attempt_id uuid, p_kind text, p_skill text, p_delta_count int DEFAULT 0, p_delta_minutes int DEFAULT 0, p_delta_seconds int DEFAULT 0) RETURNS boolean` — idempotent counter update keyed by `attempt_id`. Practice accrues `p_delta_seconds` into `practice_completed_*_sec`; the `*_min` columns are re-derived as `ROUND(sec/60)` (TASK-701, `phase18_practice_time_seconds.sql`). Test path uses `p_delta_count`/`p_delta_minutes`.
-> - `apply_attempt_timing_and_progress(p_attempt_id uuid, p_started_at timestamptz, p_finished_at timestamptz) RETURNS jsonb` — post-submission hook called by `routes/tests.py` to persist `started_at`/`duration_ms` on `test_attempts` and invoke `record_session_progress(..., 'test', ...)` atomically. NULL-timestamp-tolerant.
+> - `apply_attempt_timing_and_progress(p_attempt_id uuid, p_started_at timestamptz, p_finished_at timestamptz) RETURNS jsonb` — post-submission hook called by `routes/tests/` to persist `started_at`/`duration_ms` on `test_attempts` and invoke `record_session_progress(..., 'test', ...)` atomically. NULL-timestamp-tolerant.
 > - `refresh_practice_time_estimates() RETURNS jsonb` — nightly job that refreshes `dim_exercise_types.expected_seconds_p50` (from `exercise_attempts.time_taken_ms`) and `dim_test_types.expected_minutes_p50` (from `test_attempts.duration_ms`) from observed P50s over the last 30 days, requiring ≥30 samples per type.
 > - `test_time_estimate(p_skill text) RETURNS numeric` — `STABLE` helper. Prefers `dim_test_types.expected_minutes_p50` when set; else falls back to a hard-coded seed matching `Config.TEST_TYPE_MINUTES`.
 > - `week_start_for(p_date date) RETURNS date` — `IMMUTABLE` helper returning the Monday of `p_date`'s ISO week.
@@ -44,7 +44,7 @@ breaking_change_risk: high
 > **Submission RPCs (`process_test_submission` + variants): unchanged.** Body-of-RPC modification was deferred in favor of the `apply_attempt_timing_and_progress` hook called by the route handler after the submission returns. Timing has no influence on ELO calculation so isolating it as a hook avoids duplicating ~250 lines × 4 RPCs.
 >
 > **Deprecation wrappers — REMOVED 2026-07-14 (TASK-220):**
-> - `get_exercise_session`, `get_ladder_session` — **dropped** by `migrations/phase17_drop_deprecation_wrappers.sql` (now in `migrations/archive/`). The drop did not take effect live; ADR-049 dropped them on 2026-11-17 and they were checked absent on 2026-11-19 (TASK-1031). They had been thin wrappers delegating to `get_practice_session('auto', size·0.6 min)` and `get_practice_session('acquisition', count·0.5 min)`. `/api/exercises/session` and `/api/vocab-dojo/session` now 302 to `/api/practice/session`; the standalone pages were retired. The full-spec sections for both RPCs below are retained as historical record only.
+> - `get_exercise_session`, `get_ladder_session` — **dropped** by `migrations/archive/phase17_drop_deprecation_wrappers.sql` (now in `migrations/archive/`). The drop did not take effect live; ADR-049 dropped them on 2026-11-17 and they were checked absent on 2026-11-19 (TASK-1031). They had been thin wrappers delegating to `get_practice_session('auto', size·0.6 min)` and `get_practice_session('acquisition', count·0.5 min)`. `/api/exercises/session` and `/api/vocab-dojo/session` now 302 to `/api/practice/session`; the standalone pages were retired. The full-spec sections for both RPCs below are retained as historical record only.
 >
 > **Cron:**
 > - New job `study_plan_weekly_recompute` — Sundays at 23:00 UTC; iterates `user_study_plans`, calls `compute_weekly_plan` per row under an advisory lock (same pattern as `irt_calibration_nightly`).
@@ -54,9 +54,9 @@ breaking_change_risk: high
 
 This section is the authoritative, current reference. Every row was generated from `pg_proc` of project `kpfqrjtfxmujzolwsvdq` (schema `public`, functions owned by the application, i.e. not extension members) on 2026-11-23; the per-function sections further down are the older DDL-level notes and are kept for history, with their status corrected in place where it was wrong. Where a per-function section below and this section disagree, this section wins.
 
-**Totals (live):** 214 functions: 85 SECURITY DEFINER, 129 SECURITY INVOKER; 4 names are overloaded (`bkt_apply_decay`, `bkt_effective_p_known`, `update_vocabulary_from_word_test`, `test_time_estimate`). 94 distinct names are called by the application (directly by name from `routes/`, `services/`, `scripts/`, or through the helpers `call_bundle`, `optional_rpc`, the drill session config in `services/drill_service.py`, and `services/calibration_placement.py`), 72 more are called only by those functions, and 44 are neither (94 + 72 + 44 = 210 names; 214 rows because of the 4 overloads) (triggers, helpers for the app-less admin tasks, history). Counts of "called by the app" come from a grep of `.rpc(` and dynamic names in the repo at HEAD, so a name built at run time that the grep could not see may be missing (see `open_questions`).
+**Totals (live, 2026-12-22):** 232 functions (229 names): 90 SECURITY DEFINER, 142 SECURITY INVOKER; 3 names are overloaded (`bkt_apply_decay`, `bkt_effective_p_known`, `test_time_estimate`). 94 distinct names are called by the application (directly by name from `routes/`, `services/`, `scripts/`, or through the helpers `call_bundle`, `optional_rpc`, the drill session config in `services/drill_service.py`, and `services/calibration_placement.py`), 72 more are called only by those functions, and 44 are neither (94 + 72 + 44 = 210 names; 214 rows because of the 4 overloads) (triggers, helpers for the app-less admin tasks, history). Counts of "called by the app" come from a grep of `.rpc(` and dynamic names in the repo at HEAD, so a name built at run time that the grep could not see may be missing (see `open_questions`).
 
-**Who may execute (`has_function_privilege`, all 214 checked):** `service_role` can execute every function; `anon` and `authenticated` can execute only `is_admin(uuid)` and `is_moderator(uuid)` (RLS helpers; they answer only for the caller's own JWT subject). Everything else is service-role only, so the Flask backend must use the service key to call them (the per-user JWT cannot). Default privileges on new functions still grant EXECUTE to `anon`/`authenticated` (see `pg_default_acl`), so every new function needs an explicit REVOKE in its migration.
+**Who may execute (`has_function_privilege`, all 232 checked):** `service_role` can execute every function; `anon` and `authenticated` can execute only `is_admin(uuid)` and `is_moderator(uuid)` (RLS helpers; they answer only for the caller's own JWT subject). Everything else is service-role only, so the Flask backend must use the service key to call them (the per-user JWT cannot). Default privileges on new functions still grant EXECUTE to `anon`/`authenticated` (see `pg_default_acl`), so every new function needs an explicit REVOKE in its migration.
 
 **Security column legend:** `D` = SECURITY DEFINER with `search_path = public, pg_temp` (every DEFINER function pins a search path); `I` = SECURITY INVOKER. Exceptions to the standard search path: `search_path = public` for `apply_calibration_to_skill_ratings`, `get_counter_drill_session`, `get_recommended_tests`, `get_replay_tests`, `irt_apply_calibration`, `irt_release_lock`, `irt_try_lock`, the eight `pg_try_advisory_lock_for_*`/`pg_advisory_unlock_for_*` functions, `recommended_tests_ranked`, `selection_vocab_ability`, `trg_blocklist_retire_exercises`, and (INVOKER) `is_sense_quarantined`, `trg_exercises_sense_quarantine`, `trg_generation_queue_sense_quarantine`; `public, extensions, pg_temp` for `pronunciation_distractors`; `public, pg_temp` plus `plan_cache_mode = force_custom_plan` for `semantic_distractors`; `public, pg_temp` plus `statement_timeout = 600s` for `calibration_cache_distractors_chunk`. INVOKER functions without a letter suffix have no pinned path (62 functions), those marked `I*` have `search_path = public, pg_temp`.
 
@@ -262,7 +262,6 @@ Service-role only unless stated. Trigger functions are attached as listed in the
 | `purge_old_log_rows(p_llm_raw_response_days=d, p_stage_timings_days=d, p_error_logs_days=d, p_batch_limit=d, p_dry_run=d)` | jsonb | `log_retention_purge` | Retention for `llm_calls.raw_response`, `generation_stage_timings`, `app_error_logs` |
 | `selection_tuning_touch()`, `touch_user_study_plans_updated_at()`, `update_updated_at_column()` | trigger | `task744_selection_tuning_table`, `phase13_user_study_plans`, `baseline_update_updated_at_column` | `updated_at` maintenance |
 | `semdisc_note_is_vague(n text)` | boolean | `baseline_semdisc_note_is_vague` | Judge-note helper |
-| `sync_exercise_history()` | trigger | `phase4_schema_evolution` | Copies `exercise_attempts` to `user_exercise_history` |
 | `test_sentence_references_check_l1_script()`, `test_sentences_check_l2_text()` | trigger | `test_sentence_references_schema` | Reference-table guards |
 | `trg_blocklist_retire_exercises()`, `trg_exercises_sense_quarantine()`, `trg_generation_queue_sense_quarantine()` | trigger | `task767_sense_quarantine_guards` | Quarantine guards |
 | `trg_dim_vocabulary_normalize_pos()` | trigger | `standardise_part_of_speech` | Normalises POS on write |
@@ -287,7 +286,7 @@ Every function in this table is service-role only.
 | `knowledge_report_activity(p_user_id, p_language_id, p_days, p_as_of)` | jsonb | Daily activity series for the Knowledge Report | `knowledge_report_path` |
 | `knowledge_frame_bands_cache_clear()` | trigger | Empties the frequency-band cache | `db_review_frame_bands_cache` |
 | `word_assets_move_content(p_sense_id, p_path, p_expected)` / `word_assets_restore_content(p_sense_id, p_bundle)` | integer | Move a word's asset content to Storage, and back | `word_assets_content_storage` |
-| `set_sense_embeddings(p_rows)` | integer | Bulk write of word-meaning embeddings | live only: no file in `migrations/` defines it |
+| `set_sense_embeddings(p_rows)` | integer | Bulk write of word-meaning embeddings | `migrations/set_sense_embeddings_rpc.sql` |
 | `pg_try_advisory_lock_for_*()` / `pg_advisory_unlock_for_*()` with `model_health`, `queue_drain`, `word_upload_sweep` | boolean | One-runner-at-a-time locks for nightly jobs | `task510_model_health_advisory_lock`, `task517_queue_drain_advisory_lock`, `word_upload_sweep_advisory_lock_hardened` |
 
 **Placement helpers** (all in `calibration_placement_rpcs`): the vocabulary placement is assembled inside Postgres from small functions prefixed `calibration_placement_`.
@@ -332,7 +331,7 @@ See [[features/vocab-placement.tech]].
 | Corpus & Collocations | 1 | `get_top_collocations_for_sources` |
 | Category / Topic Matching | 2 | `get_next_category`, `match_topics` |
 | Prompt Templates | 1 | (`get_prompt_template` is LIVE although documented dropped 2026-05-15 — no callers; the Python method of the same name on `conversation_generation/database_client.py` is unrelated and remains) |
-| Utility / Triggers | 2 | `update_updated_at_column`, `sync_exercise_history` |
+| Utility / Triggers | 1 | `update_updated_at_column` |
 | Vocabulary Ladder (Phase 8) | 9 | `ladder_get_family`, `ladder_get_ring`, `ladder_ring_families`, `ladder_compute_p_known`, `fsrs_schedule_review`, `ladder_record_attempt`, `ladder_pass_gate`, `ladder_graduate`, `get_ladder_session` |
 | Exercise Session (Phase 9 + 11) | 4 | `exercise_type_phase_weight`, `tier_window_for_p_known`, `tier_to_phase`, `get_exercise_session` (Phase 11 adds the `p_user_theta` parameter and Gaussian IRT weight) |
 | IRT Calibration (Phase 11) | 4 | `irt_apply_calibration`, `irt_compute_user_theta`, `irt_try_lock`, `irt_release_lock` |
@@ -948,10 +947,10 @@ $function$
 - **Language:** plpgsql
 - **Description:** Returns multiple recommended tests for a user by language id. Checks subscription tier for premium access. Excludes tests the user has already attempted **for that same test type**. Returns up to **10** tests per test type (listening, reading, dictation, pinyin, pitch_accent), deduplicated by `(test_id, test_type)`, sorted by ELO proximity.
 - **Migration history:**
-  - 2026-05-13 — signature changed from `(uuid, text)` to `(uuid, smallint)` via [migrations/fix_get_recommended_tests_signature.sql](../../migrations/archive/fix_get_recommended_tests_signature.sql).
-  - 2026-05-17 — [migrations/update_get_recommended_tests_for_dictation.sql](../../migrations/archive/update_get_recommended_tests_for_dictation.sql): the `NOT EXISTS test_attempts` exclusion key changed from `(user_id, test_id)` to `(user_id, test_id, test_type_id)` so a user who took the listening version of a test still sees the dictation lane; added an 80-word transcript cap on the dictation lane specifically; CTE filter now requires `dim_test_types.is_active = true`.
+  - 2026-05-13 — signature changed from `(uuid, text)` to `(uuid, smallint)` via [migrations/archive/fix_get_recommended_tests_signature.sql](../../migrations/archive/fix_get_recommended_tests_signature.sql).
+  - 2026-05-17 — [migrations/archive/update_get_recommended_tests_for_dictation.sql](../../migrations/archive/update_get_recommended_tests_for_dictation.sql): the `NOT EXISTS test_attempts` exclusion key changed from `(user_id, test_id)` to `(user_id, test_id, test_type_id)` so a user who took the listening version of a test still sees the dictation lane; added an 80-word transcript cap on the dictation lane specifically; CTE filter now requires `dim_test_types.is_active = true`.
   - 2026-06 — pinyin then pitch_accent added to `target_types` (now the full slug-based set the study planner can schedule).
-  - 2026-07-19 (TASK-702) — per-type candidate cap raised **3 → 10** (`rank_in_type <= 10`) via [migrations/task702_get_recommended_tests_rank_cap.sql](../../migrations/archive/task702_get_recommended_tests_rank_cap.sql), so `build_daily_session` can hydrate heavy-weekday budgets before falling back to replay slots. Canonical file is now `task702_get_recommended_tests_rank_cap.sql`.
+  - 2026-07-19 (TASK-702) — per-type candidate cap raised **3 → 10** (`rank_in_type <= 10`) via [migrations/archive/task702_get_recommended_tests_rank_cap.sql](../../migrations/archive/task702_get_recommended_tests_rank_cap.sql), so `build_daily_session` can hydrate heavy-weekday budgets before falling back to replay slots. Canonical file is now `task702_get_recommended_tests_rank_cap.sql`.
 
 **Returns:** `TABLE(test_id uuid, slug text, test_type text, title text, difficulty_level integer, elo_rating integer, elo_diff integer, tier text)`
 
@@ -1056,9 +1055,9 @@ $function$
 - **Language:** plpgsql
 - **Security:** DEFINER
 - **Language:** plpgsql
-- **Description:** The primary test submission handler. Validates answers server-side against the `questions` table, calculates score, updates ELO ratings, records the attempt, and updates user language activity. Supports idempotency via UUID key. As of 2026-05-15, repeat attempts no longer skip ELO updates unconditionally — when a repeat is launched from today's daily-load *retry slot*, it earns reduced-volatility ELO via a time-decay factor. See [[decisions/ADR-006-retry-slot-reduced-elo]] and [migrations/process_test_submission_reduced_repeats.sql](../../migrations/archive/process_test_submission_reduced_repeats.sql).
+- **Description:** The primary test submission handler. Validates answers server-side against the `questions` table, calculates score, updates ELO ratings, records the attempt, and updates user language activity. Supports idempotency via UUID key. As of 2026-05-15, repeat attempts no longer skip ELO updates unconditionally — when a repeat is launched from today's daily-load *retry slot*, it earns reduced-volatility ELO via a time-decay factor. See [[decisions/ADR-006-retry-slot-reduced-elo]] and [migrations/archive/process_test_submission_reduced_repeats.sql](../../migrations/archive/process_test_submission_reduced_repeats.sql).
 
-The live function body is maintained in [migrations/task704_process_test_submission_retry_elo.sql](../../migrations/archive/task704_process_test_submission_retry_elo.sql) (canonical as of TASK-704, 2026-07-19; supersedes the archived `process_test_submission_reduced_repeats.sql` V4) — refer there for the canonical SQL. NB the **live signature is 8-arg**: it also takes `p_furigana_used boolean DEFAULT false` (furigana dampener 0.5× on user K), which the heading above omits. The re-landed damping applies in the live inline-ELO style (logistic expected score), not the archived `calculate_elo_rating`/volatility-helper style. High-level outline:
+The live function body is maintained in [migrations/archive/task704_process_test_submission_retry_elo.sql](../../migrations/archive/task704_process_test_submission_retry_elo.sql) (canonical as of TASK-704, 2026-07-19; supersedes the archived `process_test_submission_reduced_repeats.sql` V4) — refer there for the canonical SQL. NB the **live signature is 8-arg**: it also takes `p_furigana_used boolean DEFAULT false` (furigana dampener 0.5× on user K), which the heading above omits. The re-landed damping applies in the live inline-ELO style (logistic expected score), not the archived `calculate_elo_rating`/volatility-helper style. High-level outline:
 
 ```text
 -- 1. Auth + input validation (unchanged)
@@ -1107,9 +1106,9 @@ The live function body is maintained in [migrations/task704_process_test_submiss
 - **Idempotency:** Returns cached result if `idempotency_key` matches existing attempt.
 - **Migration history:**
   - V1 → [migrations/elo_functions.sql](../../migrations/elo_functions.sql) (text-keyed schema, original)
-  - V2 → `migrations/process_test_submission_v2.sql` (added server-side grading; inlined ELO; volatility dropped — DROPPED)
+  - V2 → `migrations/archive/process_test_submission_v2.sql` (added server-side grading; inlined ELO; volatility dropped — DROPPED)
   - V3 → [migrations/wire_volatility_and_exclude_attempted.sql](../../migrations/wire_volatility_and_exclude_attempted.sql) (helpers re-wired, asymmetric K restored)
-  - V4 → [migrations/process_test_submission_reduced_repeats.sql](../../migrations/archive/process_test_submission_reduced_repeats.sql) (retry-slot reduced-volatility repeats, `elo_reduction_factor` column)
+  - V4 → [migrations/archive/process_test_submission_reduced_repeats.sql](../../migrations/archive/process_test_submission_reduced_repeats.sql) (retry-slot reduced-volatility repeats, `elo_reduction_factor` column)
 
 ---
 
@@ -2301,7 +2300,7 @@ The daily mixed exercise session is built by a single SQL RPC `get_exercise_sess
 
 - **Security:** INVOKER
 - **Language:** SQL (IMMUTABLE)
-- **Description:** Maps a complexity tier (T1–T6) to a phase letter (A/B/C/D). Used to label supplementary exercises in the session output. Mirrors `services/conversation_generation/categorical_maps.py::TIER_TO_PHASE`.
+- **Description:** Maps a complexity tier (T1–T6) to a phase letter (A/B/C/D). Used to label supplementary exercises in the session output. Mirrors `services/categorical_maps.py::TIER_TO_PHASE`.
 
 ```
 T1, T2 → A    T3 → B    T4 → C    T5, T6 → D
@@ -2364,7 +2363,7 @@ Source: [migrations/add_irt_calibration_metadata.sql](../../migrations/add_irt_c
 
 ## Security Summary
 
-The following table lists 48 application functions and their security model as of 2026-05 (stale: 214 functions are live, 85 SECURITY DEFINER; see the Live Function Reference for the current security column and execute privileges):
+The following table lists 48 application functions and their security model as of 2026-05 (stale: 232 functions are live, 90 SECURITY DEFINER; see the Live Function Reference for the current security column and execute privileges):
 
 | # | Function | Security | Auth Check |
 |---|----------|----------|------------|
@@ -2408,7 +2407,6 @@ The following table lists 48 application functions and their security model as o
 | 38 | `process_mystery_submission` | DEFINER | Self only (`auth.uid()`) |
 | 39 | `process_stripe_payment` | DEFINER | None (server-side only) |
 | 40 | `process_test_submission` | DEFINER | Self only (`auth.uid()`) |
-| 41 | `sync_exercise_history` | INVOKER | Trigger (no direct call) |
 | 42 | `tests_containing_sense` | INVOKER | None (STABLE) |
 | 43 | `update_skill_attempts_count` | INVOKER | Trigger (no direct call) |
 | 44 | `update_test_attempts_count` | INVOKER | Trigger (no direct call) |

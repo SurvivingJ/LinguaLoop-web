@@ -1,10 +1,12 @@
 ---
-title: "ADR-047: Hybrid subscription + credits monetisation model"
+title: "ADR-089: Hybrid subscription + credits monetisation model"
 status: proposed
 date: 2026-11-17
 ---
 
-# ADR-047: Hybrid subscription + credits monetisation model
+# ADR-089: Hybrid subscription + credits monetisation model
+
+> Renumbered from ADR-047 on 2026-12-22, because two decisions shared that number. Older notes and commits say ADR-047.
 
 ## Context
 

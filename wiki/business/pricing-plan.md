@@ -25,7 +25,7 @@ open_questions:
 ## Related pages
 - Business case and numbers: [[business/business-case]]
 - Implementation: [[business/pricing-plan.tech]]
-- Decision record: [[decisions/ADR-047-credits-and-subscription-model]]
+- Decision record: [[decisions/ADR-089-credits-and-subscription-model]]
 - Sources: [[business/market-research]]
 
 ## Purpose
@@ -354,7 +354,7 @@ Every pack keeps a positive margin, even in the worst case. Any new sense or cus
 - [[business/pricing-plan.tech]] — Technical specification
 - [[business/business-case]] — Unit economics and scenarios
 - [[business/market-research]] — Competitor prices and sources
-- [[decisions/ADR-047-credits-and-subscription-model]] — The decision record
+- [[decisions/ADR-089-credits-and-subscription-model]] — The decision record
 - [[archive/features/token-economy]] — Legacy token system being replaced
 - [[features/dual-translation]] — DT grading (fair-use capped)
 - [[business-rules/auth-and-access]] — Tier and role rules

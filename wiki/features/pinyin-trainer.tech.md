@@ -3,7 +3,7 @@ title: Pinyin Tone Trainer — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./pinyin-trainer.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "tests table (pinyin_payload JSONB column)"
   - "dim_test_types (pinyin row, id=11)"
@@ -14,7 +14,6 @@ dependencies:
   - "jieba library"
   - "DeepSeek LLM (optional polyphone resolution)"
 open_questions:
-  - "OPEN: the pending skill-rating migrations (migrations/skill_ratings_natural_key_unique.sql, then migrations/skill_ratings_writers_on_conflict.sql) are not applied live (checked 2026-11-23); a first-ever simultaneous pinyin submission could insert a duplicate rating row."
   - "OPEN: the UI component section below still describes the pre-extraction inline-JS template (test_pinyin.html:LINE references are historical); the game now lives in static/js/session/players/pinyin.js. Needs a rewrite against that file."
 breaking_change_risk: low
 ---

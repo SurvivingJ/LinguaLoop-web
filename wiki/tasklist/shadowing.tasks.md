@@ -19,7 +19,7 @@ Decision: [[decisions/ADR-080-shadowing-energy-vad-and-sentence-clips]] (propose
 | TASK-1331 | Player, page, preview tile, styles, strings in 4 locales | [x] Done (2026-12-18, repo) | L | TASK-1330 |
 | TASK-1332 | Tests: pytest (lines, route), vitest (endpointer, player) | [x] Done (2026-12-18, repo; route and vitest suites not run locally) | M | TASK-1331 |
 | TASK-1333 | Documentation | [x] Done (2026-12-18) | S | TASK-1331 |
-| TASK-1334 | Apply the migration to the live database | [ ] Not Started (owner) | XS | TASK-1329 |
+| TASK-1334 | Apply the migration to the live database | [x] Done (live 2026-12-22) | XS | TASK-1329 |
 | TASK-1335 | Make the per-sentence clips (`scripts/build_sentence_audio.py`; brief in the tech page §9) | [ ] Not Started (owner's Claude Code) | M | TASK-1334 |
 | TASK-1336 | Try it on real phones: iOS Safari and Android Chrome, speaker and earphones, quiet and noisy room | [?] Blocked (needs a device) | S | TASK-1331 |
 | TASK-1337 | Offer shadowing in the daily session (player registry, planner) | [ ] Not Started (after TASK-1336) | M | TASK-1336 |

@@ -211,4 +211,4 @@ of an occasionally too-generous grade during an outage.
 - [[features/dual-translation.tech]] — where the cascade is invoked
 - [[features/dictation.tech]] — Tier 0 diff grader
 - [[archive/features/model-arena.tech]] — OpenRouter pricing fetcher + runner pattern
-- [[decisions/ADR-014-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]]
+- [[decisions/ADR-088-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]]

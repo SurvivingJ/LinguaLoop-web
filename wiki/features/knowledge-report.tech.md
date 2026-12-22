@@ -1,7 +1,7 @@
 ---
 title: Knowledge Report ("My vocabulary") — Technical Specification
 type: feature-tech
-status: planned
+status: complete
 prose_page: ./knowledge-report.md
 last_updated: 2026-12-22
 dependencies:
@@ -698,7 +698,7 @@ COMMIT;
 
 If the project refuses a direct `DELETE` on `storage.buckets` (unverified here), the owner removes the
 empty bucket in the Storage dashboard instead. ADR-049's rollback goes further and never deletes its
-bucket, pointing to the dashboard (`migrations/exercise_content_storage_rollback.sql:18-20`).
+bucket, pointing to the dashboard (`migrations/archive/exercise_content_storage_rollback.sql:18-20`).
 
 **Paths and versions.** One folder per list: `word-lists/<list_code>/v<N>.json`, `N` = 1, 2, 3, …
 Files are immutable (`SupabaseStorageBackend.put` sends `x-upsert: false` and raises `AlreadyExists`,
@@ -1174,7 +1174,7 @@ which must not happen for `bkt_report_detail` until the Pro launch gate (TASK-10
   where tags = `linguadojo freq_<group>` plus `<list_code>_<level>` for list scope; TAB, CR and LF
   inside fields become a space. (INFERENCE from the Anki manual's text-import file headers; verify
   with a real import in TASK-1048.)
-- **Escaping** (`utils/csv_export.py`): `safe_cell(v)`: `None` → `''`; numbers via `format`; a string
+- **Escaping** (`utils/csv_export.py` (since removed)): `safe_cell(v)`: `None` → `''`; numbers via `format`; a string
   whose **first character** is `=`, `+`, `-`, `@`, TAB or CR gets a leading `'` (OWASP CSV injection;
   real en lemmas can start with `-`, so only the first character is tested and the rest kept);
   applied to both formats. CSV via `csv.writer(…, quoting=csv.QUOTE_MINIMAL, lineterminator='\r\n')`.
@@ -1527,7 +1527,7 @@ words"` form (`static/js/i18n-manager.js:123-161`). No key in the `report.*` nam
 - `tests/test_knowledge_report_service.py` (pattern `tests/test_session_merges.py:19-66`): summary
   assembly from a canned RPC payload; next-step rule order; prestudy suggestion threshold; Pro teaser
   clauses omitted when zero; one entitlement read per request; frame cache TTL.
-- `tests/test_csv_export.py`: `safe_cell` for `=`, `+`, `-`, `@`, TAB, CR, normal text, numbers, `None`;
+- `tests/test_csv_export.py` (since removed): `safe_cell` for `=`, `+`, `-`, `@`, TAB, CR, normal text, numbers, `None`;
   BOM only on the first CSV chunk; CRLF; CJK round trip through `csv.reader`; Anki header lines and
   TAB/newline replacement; list exports carry `list_source` (= the file's `attribution`); a file with
   `allow_export: false` → 403.
@@ -1694,7 +1694,7 @@ Built on `claude/beautiful-planck-0fftk4`; nothing applied live. Apply order:
 `knowledge_calibration_inputs` probed `calibration_anchor_pool` by `vocab_id`, which has no index, and ran past
 the 8 s statement timeout. The function now starts from the word's rank-1 senses and probes the pool by primary
 key (live, read-only timing: about 3 s before, 47 ms after, as a prepared statement). In the same change the
-page was rebuilt in the goal-path order the owner asked for. Both migrations and both list files are live (below); the page itself is not deployed yet.
+page was rebuilt in the goal-path order the owner asked for. Both migrations, both list files and the page are live.
 
 **Applied live 2026-12-22** (owner approved): `knowledge_calibration_inputs` (only the changed block was
 swapped in; the function body hash equals the file's, and its output is identical before and after for all five

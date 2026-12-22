@@ -1,6 +1,6 @@
 ---
 title: "ADR-051: Estimate vocabulary size from the calibration sample, over the check's own word pool"
-status: proposed
+status: accepted
 date: 2026-11-17
 ---
 

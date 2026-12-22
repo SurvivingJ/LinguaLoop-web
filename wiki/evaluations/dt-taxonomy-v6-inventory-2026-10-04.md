@@ -1,3 +1,10 @@
+---
+title: "Mistake types v6: what the live data held"
+type: evaluation
+status: complete
+last_updated: 2026-10-04
+---
+
 # DT Taxonomy v6 — Live Data Inventory (read-only)
 
 Date: 2026-10-04 | Project: `kpfqrjtfxmujzolwsvdq` (Supabase, live) | Task: TASK-836

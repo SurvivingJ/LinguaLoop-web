@@ -3,11 +3,9 @@ title: What Is LinguaDojo
 type: overview
 status: complete
 tech_page: ./project.tech.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 open_questions:
-  - "OPEN: Payments. Buying tokens is switched off: the payment-intent route was removed because nothing verified a completed payment and credited the tokens. It returns together with a verified Stripe webhook. Until then the only live token-related page of the API is the package list."
-  - "OPEN: The daily free tokens are never granted (the database function behind them does not exist), so token balances do not move. Decide the token economy, then create the function."
-  - "OPEN: Subscription tiers beyond free — billing is designed ([[tasklist/billing.tasks]]) but not enforced; `ENTITLEMENTS_ENFORCED` is off."
+  - "OPEN: Subscription tiers beyond free. Billing is designed ([[tasklist/billing.tasks]]) but not enforced; `ENTITLEMENTS_ENFORCED` is off and there are no payment routes."
 ---
 
 # What Is LinguaDojo
@@ -26,7 +24,7 @@ A learner signs up with an emailed one-time code, picks a target language and ca
 
 1. **Place and assess** — An optional vocabulary placement (about 40 to 60 questions) and ongoing comprehension tests (reading, listening, dictation, Chinese pinyin tones, Japanese pitch accent) establish the learner's level and seed the knowledge model for the words tested.
 2. **Prepare** — Before a test the learner can study its key words (prestudy), and new words first go through a short criterion-based drill before they enter the ladder.
-3. **Practise** — The daily session mixes: the *Practice* engine (due reviews, learning-zone words and new words, drawn from a per-word ladder with gates and a pre-mastery stress test), flashcard review (FSRS), and the measure-word and counter drills.
+3. **Practise** — The daily session mixes: the *Practice* engine (due reviews, learning-zone words and new words, drawn from a per-word ladder with gates and a pre-mastery stress test), flashcard review (FSRS), and the language's own drills (measure words, counters, grammar, idioms). A study plan sets how many minutes and new words a day gets; every learner has one ([[decisions/ADR-086-study-plan-required]]).
 4. **Produce** — *Dual translation*: the learner reads a passage in their own language and reproduces it in the language they study; the answer is graded and, with guided self-repair, the learner fixes their own mistakes step by step with hints on request; the sentences they could not fix come back in later practice.
 5. **Review and progress** — Words that graduate from the ladder become flashcards; the Knowledge Report ("My vocabulary") shows how many words the learner knows and how that grows. As the rating rises, harder tests and richer ladder rings unlock.
 
@@ -43,27 +41,30 @@ A learner signs up with an emailed one-time code, picks a target language and ca
 | Vocab ladder: gates and stress test | Working | Per-word ladder with rings and families; exercise content is stored in Supabase Storage rather than in the database. |
 | New-word drill | Working | Short criterion-based sessions before a new word joins the ladder. |
 | Study plan and session budget | Working | Per-language daily minutes, modules and new-word settings; weekly recompute. |
-| Dual translation with guided self-repair | Working | Translation reproduction graded by a single-call model grader; error profile, guided self-repair (the older review-card system was retired 2026-12-18). |
+| Dual translation with guided self-repair | Working | Translation reproduction graded by a single-call model grader; error profile, guided self-repair, and a lock-in drill after "Show answer". |
 | Measure-word and counter drills | Working | Chinese measure words and Japanese counters, with per-item mastery for Chinese. |
-| Word-list import and watchlist | Working | Learners upload up to 50 words; a nightly sweep is meant to match them to new tests (the sweep currently fails, see the technical page). |
+| Word-list import and watchlist | Working | Learners upload up to 50 words. Words that already have exercises go straight onto their list; the rest wait in a queue the operator works offline. A nightly sweep matches the list to new tests. |
+| Grammar, particle, conjugation and reading drills | Working | Chinese grammar topics; Japanese grammar, particles, verb forms and kanji readings. |
+| Idiom trainer | Working | 成语 and 四字熟語, learnt in six stages. |
+| Shadowing | Working | Say each line back after the speaker; the phone listens for when you stop, and no recording leaves it. |
+| Root garden, seal calendar | Working | The learner's words as a tree of character roots; a stamp for every study day. |
+| Installable app | Working | Can be added to the Home Screen and opens full screen. |
 | Vocabulary check (calibration) | Working | Infinite multiple-choice check that measures vocabulary on a frequency scale. |
 | Vocabulary placement | Working | Adaptive placement test for Chinese, Japanese and English; always on (no switch); reached from the Me page, the empty "My vocabulary" page and the vocabulary check. New learners are offered it during onboarding after "Have you studied {language} before?". |
 | Knowledge Report ("My vocabulary") | Working | Summary and growth of the learner's vocabulary; always on (no switch); nightly snapshots accrue history since 2026-11-24. |
-| Mobile app shell | Working | One task per screen, themes, shared components. |
+| Mobile app shell | Working | One task per screen, six themes in light and dark ("Ink and Lacquer"), shared components. |
 | Corpus analysis | Working (operator) | Ingestion, collocation extraction, style profiling, through admin-only endpoints. |
-| Token economy | **Not working** | Token packages are listed, but buying is switched off and the daily free tokens are never granted. |
 | Mysteries, conversations, language packs | Archived 2026-09-21 | Built but little used; code and data are in `archive/modules/`. |
-| Listening lab, Model Arena, the local admin dashboard | Removed | The listening lab and the head-to-head model comparison tool and the local admin app that drove the content pipelines no longer exist. |
-| Payments (create a payment) | Removed | The payment-intent route was removed until a verified webhook exists. |
+| Listening lab, Model Arena, local admin dashboard, token economy, payments | Removed | Retired on purpose; see [[index]] "Archive". |
 
 ## Who Uses It
 
 - **Individual learners** (current focus) — sign up with an email code, pick a language, start practising.
-- **Schools / language institutes** (future B2B) — `organizations` and `organization_members` tables exist but have no current production usage.
+- **Schools / language institutes** (future B2B) — an idea only. The tables once made for it were dropped in September 2026.
 
 ## Content Creation
 
-All content is system-generated by LLM pipelines run by the operator from scripts and authoring skills in the repository (there is no user-generated or CMS-authored content, and no web dashboard for it any more). The learner-facing API only reads finished content, apart from the word-list upload, where a learner can ask for exercises for words of their own. Those words are queued and built offline by the operator with the same skills ([[features/word-upload-queue]]); generating them inside the website is a switch, off by default.
+All content is system-generated by LLM pipelines run by the operator from scripts and authoring skills in the repository (there is no user-generated or CMS-authored content, and no web dashboard for it any more). The learner-facing API only reads finished content, apart from the word-list upload, where a learner can ask for exercises for words of their own. Those words are queued and built offline by the operator with the same skills ([[features/word-upload-queue]]). The website itself never generates content.
 
 ## Brand & Theming
 
@@ -82,5 +83,6 @@ Per [[decisions/ADR-004-brand-name]], the canonical brand text is `LinguaDojo`: 
 - [[pages/app-shell]] — Mobile app shell
 - [[archive/features/mysteries]] — Archived mystery system
 - [[algorithms/elo-ranking]] — ELO algorithm
-- [[algorithms/vocabulary-ladder]] — Phase 8 momentum bands
+- [[algorithms/vocabulary-ladder]] — The word ladder
+- [[blog/README]] — The same story as interactive articles
 - [[decisions/ADR-004-brand-name]] — LinguaDojo brand reconciliation

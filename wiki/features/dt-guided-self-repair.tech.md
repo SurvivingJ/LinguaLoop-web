@@ -1,9 +1,9 @@
 ---
 title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-12-13
+last_updated: 2026-12-22
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -27,7 +27,7 @@ Prose: [[features/dt-guided-self-repair]]. Tasks: [[tasklist/dt-guided-self-repa
 **Build state (2026-11-14, after WP-INT):** backend and frontend are built and were run against each
 other (real routes over an in-memory DB, §14 "Integration verification"); every contract change found
 there is folded into §4 below. `migrations/dt_guided_self_repair.sql` was **applied and the feature has been live since 2026-11-16** (checked 2026-11-23: 22 `dt_repair_session` rows, the
-first created 2026-11-16 20:30 UTC, 26 `dt_repair_item` rows; `DT_GUIDED_REPAIR` defaults true in `services/dual_translation/repair/settings.py`).
+first created 2026-11-16 20:30 UTC, 26 `dt_repair_item` rows).
 The original build-state wording ("not applied, not deployed") described 2026-11-14. The missing-table paths in §3.3 remain as a safeguard.
 Design: [[design/dt-feedback/option-2-guided-self-repair/SPEC]] — **Revision 2 (app-style flow)
 governs layout**; §1.2 (ladder), §1.4 (which errors get a ladder), §2.1 (recording), §5.2 (span
@@ -1415,7 +1415,7 @@ No file is touched by more than one package. WP-INT runs after both.
   `tests/e2e/dt-repair/noscroll.cjs` (new)
 
 **WP-INT (after both):** tests/e2e/dt-repair.spec.js (new; **not in the repository at HEAD**, only `tests/e2e/dt-repair/` remains), `wiki/index.md`, `wiki/log.md`,
-`wiki/tasklist/master.md`, `wiki/features/dual-translation.tech.md` ("Still needed" section →
+`wiki/tasklist/archive/master-pre-2026-12-22.md`, `wiki/features/dual-translation.tech.md` ("Still needed" section →
 link here), `wiki/tasklist/dt-single-call-grader.tasks.md` (TASK-939/940 → superseded by this
 breakdown), `wiki/features/dt-guided-self-repair*.md` (status), and applying the migration
 (owner).
@@ -1654,7 +1654,7 @@ These concern grading logic that is validated and was deliberately not changed. 
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — part 1 built: `dt_card` retired; part 2 parked
 - [[decisions/ADR-073-dt-entry-choice-and-review-ahead]] — §16, the page's entry choice
 - [[decisions/ADR-076-dt-review-is-a-retranslation]] — §17, daily review is a re-translation
-- [[tasklist/dt-review-retranslate.tasks]] — TASK-1307 (TASK-1306, a grader change, was withdrawn)
+- [[tasklist/archive/dt-review-retranslate.tasks]] — TASK-1307 (TASK-1306, a grader change, was withdrawn)
 - [[decisions/ADR-079-dt-show-answer-lock-in-drill]] — §18, proposed: the forced lock-in drill after Show answer
 
 
@@ -1683,7 +1683,7 @@ handoff, a "See full feedback" handoff, or a remembered open repair pass; also w
 
 ## 17. Daily practice is a re-translation (2026-12-02)
 
-[[decisions/ADR-076-dt-review-is-a-retranslation]], [[tasklist/dt-review-retranslate.tasks]] (TASK-1307). Owner, 2026-12-02:
+[[decisions/ADR-076-dt-review-is-a-retranslation]], [[tasklist/archive/dt-review-retranslate.tasks]] (TASK-1307). Owner, 2026-12-02:
 "show me my mistake; then when I click next it shows me the English and a box for me to type my translation; then check and
 grade". Applies to both daily surfaces (the Dual Translation page's "Review past mistakes" and the daily session's
 `dt_repair` block), which share the sheet (`mode: 'daily'`). The repair pass (`mode: 'pass'`) is unchanged.
@@ -1747,11 +1747,11 @@ en / zh / ja UI; new `mistake` assertions), `integrated.cjs` against the real ap
   (`resumeAndClean`, after the 2026-12-01 hub entry); the other stages pass. Not fixed here.
 - Not tried on a real phone, Safari or an IME keyboard (the existing TASK for real devices covers the sheet as a whole).
 
-## 18. Lock-in drill after "Show answer" (built in the repo 2026-12-04; migration applied live 2026-12-05; code not deployed until merged)
+## 18. Lock-in drill after "Show answer" (built in the repo 2026-12-04; live)
 
 **Status (2026-12-04):** TASK-1317–1326 are done in the repository (backend, sheet, contract tests, docs); the migration was **applied to the live
-database on 2026-12-05** (TASK-1328; the `kind` CHECK now lists nine kinds, validated), the code is not deployed until the pull request is
-merged, and nothing was tried on a real phone or IME (TASK-1327). An independent review the same
+database on 2026-12-05** (TASK-1328; the `kind` CHECK now lists nine kinds, validated) and the code is live;
+nothing was tried on a real phone or IME (TASK-1327). An independent review the same
 day found no blocker; its fixes are in (typographic punctuation folded in copies, one `drill_finished` row per item and sitting, the pass
 surface refused while a daily sitting is open, non-finite times ignored, Escape and blur while composing, paste blocked in the full
 phase). Section 18.1: a closing check that does not auto-reveal carries **no** `drill` key (absent, read as null).
@@ -1887,7 +1887,7 @@ results are summarised in the one `drill_finished` event (§18.5).
 `POST /repair/items/<item_id>/drill/finish`, body
 `{"surface", "client_check_id" (uuid, idempotency key), "ended": "completed"|"full_failed"|"full_unchecked"|"abandoned", "copies_done", "copy_misses", "rounds": [{"round", "gaps", "misses", "shown", "repeated"}], "full": {"mode", "checks", "result"}, "active_ms"}`.
 Response `{"item_id", "recorded"}`; `recorded` is false (HTTP 200, nothing written, one log line per process) when the database
-rejects the `drill_finished` kind because the migration is not applied. Everything is clamped, never a 400, except `surface`,
+rejects the `drill_finished` kind (a safeguard; the migration is live). Everything is clamped, never a 400, except `surface`,
 `client_check_id` and `ended`; `rounds[].gaps`, `misses` and `shown` accept a count or a list (its length is used); `text` is read from
 `full.text` or a top-level `text`; `trigger` is the server's, not the client's; 409 `NO_DRILL` for an item that does not qualify.
 Writes **one** `dt_repair_event` row: `kind = 'drill_finished'`, `hint_level = 4`, `result` = the full-phase result when it is one of
@@ -1911,8 +1911,7 @@ refused (409 `NO_DRILL`) while a daily sitting is open on the item, for both rou
 
 ### 18.7 Database
 One additive migration `migrations/dt_repair_drill_event.sql` (+ rollback): drop and recreate the `kind` CHECK on `dt_repair_event`
-with `drill_finished` added. No new table, no new column. **Written, not applied**, until the owner says so (the repository's
-migration rule). Update [[database/schema.tech]] and [[api/rpcs.tech]] when it is.
+with `drill_finished` added. No new table, no new column. Applied live 2026-12-05.
 
 ### 18.8 Client changes
 Files: `static/js/dt-repair-sheet.js` (views `drill_copy`, `drill_gaps`, `drill_full`; the answer view's primary button reads
@@ -1944,7 +1943,7 @@ the reveal) besides the `abandoned` drill event. Reduced motion: no shake, no au
 See the frontmatter of [[features/dt-guided-self-repair]]: study-time clamp and the unreviewed zh / ja / es strings. Decided: a
 passed drill never changes the schedule; there is no cap.
 
-## 19. Last try on the answer screen and the attempts review (built in the repo 2026-12-12; not deployed)
+## 19. Last try on the answer screen and the attempts review (built 2026-12-12; live)
 
 Owner request: when retrying, show the correction of the answer just submitted, not only the original sentence; once
 right, show an analysis of every submission for that sentence and the issues that kept coming up. **No schema change**:

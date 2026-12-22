@@ -1,7 +1,7 @@
 ---
 title: Security Hardening — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./security-hardening.md
 last_updated: 2026-11-23
 dependencies:

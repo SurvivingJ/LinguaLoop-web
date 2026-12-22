@@ -51,7 +51,7 @@ items only; Practice mode sends it.
 - [x] Attempts update FSRS/BKT and weekly counters (`is_tail`, per-item `session_mode`).
 
 **Files to Create / Modify:**
-- `migrations/practice_review_ahead.sql`, `services/practice_session_service.py`,
+- `migrations/archive/practice_review_ahead.sql`, `services/practice_session_service.py`,
   `routes/practice.py`, `static/js/session/{tail,controller}.js`,
   `static/js/session/players/practice.js`, `templates/study_session.html`, `static/i18n/*.json`,
   `tests/test_practice_extra_rounds.py`, `tests/unit/session-tail.test.js`
@@ -62,7 +62,7 @@ items only; Practice mode sends it.
 
 ## TASK-899: Apply `practice_review_ahead.sql` live and smoke-test
 
-**Status:** [ ] Not Started (LIVE-DB — needs user approval)
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** practice-extra-rounds
 **Type:** infra
 **Complexity:** S

@@ -338,7 +338,7 @@ DDL in `create_all_tables.sql` and `archive/` still shows them.
 **Before (2026-09-21):** 960 MB of a 1,144 MB database — ~466 MB TOAST (55,002 float32 1536-d
 vectors) and ~456 MB across seven partial HNSW indexes; non-embedding data only ~12 MB.
 
-**After (2026-09-22, `migrations/shrink_sense_embeddings_halfvec768.sql`):** 113 MB; whole
+**After (2026-09-22, `migrations/archive/shrink_sense_embeddings_halfvec768.sql`):** 113 MB; whole
 database **252 MB**. Vectors are halfvec(768) (≈1.5 KB each) and there is no ANN index.
 
 Measured trade-offs of the truncation (1536-d → 768-d, live data): cosine correlation 0.980;
@@ -1012,7 +1012,7 @@ Records each exercise attempt by a user.
 
 ### `user_exercise_history`
 
-Purpose-built anti-repetition table (Phase 4). Auto-populated via `sync_exercise_history()` trigger on `exercise_attempts` INSERT. Replaces the pattern of scanning 500 rows from `exercise_attempts` per session build.
+**A view since 2026-12, not a table.** It shows recent rows of `exercise_attempts` in the shape the session builder reads (`user_id`, `language_id`, `exercise_id`, `sense_id`, `exercise_type`, `session_date`, ...). The old copy, its trigger `trigger_sync_exercise_history` and the function `sync_exercise_history()` are gone. The column list below is kept as the view's shape; keys and indexes no longer apply.
 
 | Column | Type | Nullable | Default | Notes |
 |--------|------|----------|---------|-------|
@@ -1031,7 +1031,6 @@ Purpose-built anti-repetition table (Phase 4). Auto-populated via `sync_exercise
 - **Indexes:** `idx_ueh_anti_repeat (user_id, language_id, session_date, exercise_id)`, `idx_ueh_user_lang_date (user_id, language_id, session_date DESC)`, `idx_ueh_user_sense (user_id, sense_id, created_at DESC)`
 - **Foreign Keys:** `user_id` -> `users.id` ON DELETE CASCADE, `language_id` -> `dim_languages.id`, `exercise_id` -> `exercises.id`, `sense_id` -> `dim_word_senses.id`
 - **RLS:** Enabled. Policies: users read own history, service_role full access.
-- **Trigger source:** Auto-populated from `exercise_attempts` via `trigger_sync_exercise_history` AFTER INSERT.
 
 ---
 
@@ -1681,7 +1680,7 @@ Same shape and purpose for Japanese; read by `get_counter_drill_session` and the
 Feature specs: [[features/dual-translation.tech]], [[features/dt-guided-self-repair.tech]] (guided repair), [[decisions/ADR-044-dt-single-call-generative-grader]], [[decisions/ADR-045-dt-guided-self-repair]]. `dt_passage` is documented in section 11 below. All tables here have RLS enabled with **no policy**, and `anon`/`authenticated` hold no grant: they are service-role only (the FastAPI backend with the service key). Every `id` is `bigint GENERATED ALWAYS AS IDENTITY`. Writers are `routes/dual_translation.py` and `services/dual_translation/` unless stated.
 
 #### `dt_submission`
-One learner reproduction of a passage. Written by `routes/dual_translation.py` (insert; `skipped_at` update); read by `services/dual_translation/cards.py`, `repair/budget.py`, `scripts/rescore_dt_grades.py`, and the functions `build_daily_session` and `dt_next_inputs`.
+One learner reproduction of a passage. Written by `routes/dual_translation.py` (insert; `skipped_at` update); read by `services/dual_translation/cards.py` (since removed), `repair/budget.py`, `scripts/rescore_dt_grades.py`, and the functions `build_daily_session` and `dt_next_inputs`.
 
 | Column | Type | Null | Default |
 |---|---|---|---|
@@ -1743,7 +1742,7 @@ Rolling per-learner error profile: one row per (learner, L1, L2, subtype). Upser
 Columns: `id` bigint NN identity, `user_id` uuid NN, `l1_language_id` integer NN, `l2_language_id` integer NN, `subtype` text NN, `count` integer NN, `severity_rank` real NN, `trend` jsonb, `remediation_status` text NN (CHECK `watching`,`queued`,`drilling`,`resolved`), `updated_at` timestamptz default `now()`, `taxonomy_version` smallint, `remap_flag` text (CHECK `split_needs_review`,`merged`). UNIQUE `(user_id, l1_language_id, l2_language_id, subtype)`; FKs `user_id` -> `users(id)`, both language ids -> `dim_languages(id)`. Indexes `idx_dt_error_profile_entry_severity_rank (user_id, severity_rank DESC)`, `idx_dt_error_profile_entry_status (remediation_status) WHERE remediation_status IN ('queued','drilling')`, `idx_dt_error_profile_entry_user (user_id)`.
 
 #### `dt_card` and `dt_card_review`
-**Retired 2026-12-18 ([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1): no code reads or writes these tables any more; they hold 4 cards and 0 reviews and stay until the owner agrees to drop them (TASK-1358).** Spaced-repetition drill cards built from profile entries, and their review log. Before the retirement `dt_card` was written by `services/dual_translation/cards.py` and `routes/dual_translation.py`, and `dt_card_review` by the review route. Defined in `migrations/dt_cards.sql`.
+**Retired 2026-12-18 ([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1): no code reads or writes these tables any more; they hold 4 cards and 0 reviews and stay until the owner agrees to drop them (TASK-1358).** Spaced-repetition drill cards built from profile entries, and their review log. Before the retirement `dt_card` was written by `services/dual_translation/cards.py` (since removed) and `routes/dual_translation.py`, and `dt_card_review` by the review route. Defined in `migrations/dt_cards.sql`.
 
 - `dt_card`: `id` bigint NN identity, `user_id` uuid NN, `profile_entry_id` bigint, `origin_error_id` bigint, `card_type` text NN (CHECK `cloze`,`isolate_retranslate`), `subtype` text NN, `prompt_payload` jsonb NN, `stability` real, `difficulty` real, `due_date` date, `state` text (CHECK `new`,`learning`,`review`,`relearning`), `reps` integer, `lapses` integer, `last_review` timestamptz, `created_at` timestamptz default `now()`, `updated_at` timestamptz default `now()`, `taxonomy_version` smallint. FKs `origin_error_id` -> `dt_error_instance(id)`, `profile_entry_id` -> `dt_error_profile_entry(id)`, `user_id` -> `users(id)` (none cascade). Indexes `idx_dt_card_due (user_id, due_date) WHERE due_date IS NOT NULL`, `idx_dt_card_origin_error (origin_error_id)`, `idx_dt_card_profile_entry (profile_entry_id)`, `idx_dt_card_subtype (user_id, subtype)`, `idx_dt_card_user (user_id)`.
 - `dt_card_review`: `id` bigint NN identity, `card_id` bigint NN, `rating` smallint NN (CHECK 1..4), `was_correct` boolean, `reviewed_at` timestamptz default `now()`. FK `card_id` -> `dt_card(id)`. Indexes `idx_dt_card_review_card (card_id)`, `idx_dt_card_review_reviewed_at (reviewed_at)`.
@@ -2016,7 +2015,7 @@ The week's plan target and progress per learner and language (Monday-anchored). 
 PK `(user_id, language_id, week_start_date)`. FKs: `language_id` -> `dim_languages(id)`, `user_id` -> `auth.users(id)` ON DELETE CASCADE. Indexes `idx_weekly_plan_states_user_lang (user_id, language_id, week_start_date DESC)`, `idx_weekly_plan_states_week (week_start_date)`. RLS policy `weekly_plan_states_self_select` (SELECT, public role, own rows); authenticated has SELECT only.
 
 #### `user_word_watchlist`
-Words a learner uploaded to be matched against newly generated tests (word-list import). Written by `services/word_list_import/upload_handler.py` (insert, inline mode) and `services/word_list_import/queue.py` (insert when a queued word is finished, ADR-082) and `match_sweep.py` (match columns); read by `build_daily_session`, `knowledge_report_summary`, `knowledge_report_words`, `sweep_cron.py`, `batch_limits.py`. Service-role access in practice: policy `rls_select` (SELECT, public role: service_role, owner, or admin) exists but `authenticated` holds no table grant. See `migrations/security_watchlist_reports_no_client_writes.sql`.
+Words a learner uploaded to be matched against newly generated tests (word-list import). Written by `services/word_list_import/upload_handler.py` (since removed) (insert, inline mode) and `services/word_list_import/queue.py` (insert when a queued word is finished, ADR-082) and `match_sweep.py` (match columns); read by `build_daily_session`, `knowledge_report_summary`, `knowledge_report_words`, `sweep_cron.py`, `batch_limits.py`. Service-role access in practice: policy `rls_select` (SELECT, public role: service_role, owner, or admin) exists but `authenticated` holds no table grant. See `migrations/security_watchlist_reports_no_client_writes.sql`.
 
 Columns: `id` bigint NN identity (ALWAYS), `user_id` uuid NN, `sense_id` integer NN, `language_id` smallint NN, `upload_batch_id` uuid NN, `created_at` timestamptz NN default `now()`, `ladder_exercises_generated` boolean NN default `false`, `last_matched_test_id` uuid, `last_matched_at` timestamptz, `active` boolean NN default `true`, `last_matched_surfaced_at` timestamptz. FKs: `language_id` -> `dim_languages(id)`, `last_matched_test_id` -> `tests(id)`, `sense_id` -> `dim_word_senses(id)`, `user_id` -> `users(id)` ON DELETE CASCADE. Indexes: `idx_user_word_watchlist_active_sense_id (sense_id) WHERE active = true`, `idx_user_word_watchlist_language_id (language_id)`, `idx_user_word_watchlist_last_matched_test_id (last_matched_test_id) WHERE last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_pending_word_upload (user_id, language_id) WHERE active = true AND last_matched_test_id IS NOT NULL`, `idx_user_word_watchlist_sense_id (sense_id)`, `idx_user_word_watchlist_upload_batch_id (upload_batch_id)`, `idx_user_word_watchlist_user_id (user_id)`. 
 
@@ -2044,7 +2043,7 @@ What does not match, in either direction:
 
 | Item | State |
 |---|---|
-| `exercise_explanations` table ([[decisions/ADR-064-exercise-explanations-in-learner-language]]) | Migration written, **not live**. The feature works from memory only, so explanations are not kept between restarts. |
+| `exercise_explanations` table ([[decisions/ADR-064-exercise-explanations-generated-once-and-cached]]) | Migration written, **not live**. The feature works from memory only, so explanations are not kept between restarts. |
 | `user_study_plans.stated_level` (text), `calibration_sessions.start_band` (smallint) | **Live, but absent from `main`.** They belong to the unmerged branch `claude/youthful-euler-k3gznj` (welcome flow). No code on `main` reads them. |
 | `test_sentence_audio` | Live and empty: the clip builder (TASK-1335) is not written, so Shadowing speaks with the device voice. |
 
@@ -2111,7 +2110,6 @@ Live column lists of the three older views: `corpus_statistics` (`language_id`, 
 | `users` | AFTER INSERT | -- | `create_user_dependencies()` | Auto-create user_tokens, user_languages, etc. |
 | `test_attempts` | AFTER INSERT | -- | `update_test_attempts_count()` | O(1) increment tests.total_attempts (Phase 3: was COUNT(*)) |
 | `test_attempts` | AFTER INSERT | -- | `update_skill_attempts_count()` | O(1) increment test_skill_ratings.total_attempts (Phase 3: was COUNT(*)) |
-| `exercise_attempts` | AFTER INSERT | `trigger_sync_exercise_history` | `sync_exercise_history()` | Copy to user_exercise_history for anti-repetition (Phase 4) |
 | `test_sentences` | BEFORE INSERT/UPDATE | `test_sentences_check_l2_text` | `test_sentences_check_l2_text()` | l2_text must equal the transcript span (TASK-901, live) |
 | `test_sentence_references` | BEFORE INSERT/UPDATE | `test_sentence_references_check_l1_script` | `test_sentence_references_check_l1_script()` | Reject L2 script (Han / kana) in l1_text (TASK-901, live) |
 | `user_study_plans` | BEFORE UPDATE | `trg_user_study_plans_updated_at` | `touch_user_study_plans_updated_at()` | Auto-set updated_at |
@@ -2219,7 +2217,6 @@ Dropped duplicates: `idx_cc_validated_lmi`, `idx_counter_pairs_counter`, `idx_co
 RLS policies now call `(select auth.uid())` / `(select auth.role())` (evaluated once per statement).
 
 ### Triggers
-- `sync_exercise_history()` -> trigger -- copy exercise_attempts to user_exercise_history (Phase 4)
 
 ### Live changes applied 2026-11-17 (reviewed migrations, all backward compatible)
 

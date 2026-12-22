@@ -843,7 +843,7 @@ the amended 402 helper, the gate reference in TASK-997, and the calibration pool
 - [ ] [[tasklist/billing.tasks]]: TASK-993 → "Superseded by TASK-1034–TASK-1071"; TASK-980's `payment_required` amended to TASK-1038's signature; TASK-997 references TASK-1059.
 - [ ] `lint` finds no contradiction on `payment_required`, TASK-993 or the Pro gate.
 
-**Files to Create / Modify:** `wiki/database/schema.tech.md`, `wiki/api/rpcs.tech.md`, `wiki/features/vocabulary-knowledge.tech.md`, `wiki/features/calibration.tech.md`, `wiki/tasklist/billing.tasks.md`, `wiki/tasklist/master.md`, `wiki/index.md`, `wiki/log.md`.
+**Files to Create / Modify:** `wiki/database/schema.tech.md`, `wiki/api/rpcs.tech.md`, `wiki/features/vocabulary-knowledge.tech.md`, `wiki/features/calibration.tech.md`, `wiki/tasklist/billing.tasks.md`, `wiki/tasklist/archive/master-pre-2026-12-22.md`, `wiki/index.md`, `wiki/log.md`.
 
 **Verification:** run the wiki `lint` operation.
 

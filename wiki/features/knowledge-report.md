@@ -1,7 +1,7 @@
 ---
 title: Knowledge Report ("My vocabulary")
 type: feature
-status: in-progress
+status: complete
 tech_page: ./knowledge-report.tech.md
 last_updated: 2026-12-22
 open_questions:

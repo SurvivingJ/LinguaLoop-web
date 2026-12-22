@@ -25,7 +25,7 @@ open_questions:
 
 # LinguaDojo Pricing Plan — Technical Specification
 
-This page specifies how [[business/pricing-plan]] is implemented on the existing scaffolding. The decision is recorded in [[decisions/ADR-047-credits-and-subscription-model]]. Current schema is in [[database/schema.tech]]. The legacy design is in [[archive/features/token-economy.tech]]. Roles are in [[business-rules/auth-and-access]].
+This page specifies how [[business/pricing-plan]] is implemented on the existing scaffolding. The decision is recorded in [[decisions/ADR-089-credits-and-subscription-model]]. Current schema is in [[database/schema.tech]]. The legacy design is in [[archive/features/token-economy.tech]]. Roles are in [[business-rules/auth-and-access]].
 
 ## Architecture Overview
 
@@ -524,7 +524,7 @@ These are specified in a future `features/classes-and-assignments` page, which d
 ## Related Pages
 - [[business/pricing-plan]] — Prose counterpart
 - [[business/business-case]] — Why these prices
-- [[decisions/ADR-047-credits-and-subscription-model]] — Decision record
+- [[decisions/ADR-089-credits-and-subscription-model]] — Decision record
 - [[database/schema.tech]] — Current schema
 - [[archive/features/token-economy.tech]] — Legacy design (partly stale: lists a webhook route that does not exist)
 - [[business-rules/auth-and-access]] — Roles (the Free = 2 tests a day row conflicts with the production seed)

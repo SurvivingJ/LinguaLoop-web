@@ -3,14 +3,14 @@ title: Study Session Package (services/study_session) — Technical Specificatio
 type: feature-tech
 status: complete
 prose_page: ./study-session-package.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "services/study_session/queue.py (pure composition) and services/study_session/session.py (reads / writes)"
   - "routes/study_session.py (blueprint study_session_bp, /api/study-session)"
   - "services/test_service.py::get_or_create_daily_load and daily_load_row_key"
   - "services/study_plan_service.py (StudyPlanService.rebuild_today, get_minutes_per_new_word, TAIL_OFFER_MAX_MIN)"
   - "services/practice_session_service.py (admit_daily_new_words, new_word_state, PRESTUDY_FOLLOWUP* constants)"
-  - "services/intro_drill.py, services/prestudy.py, services/vocabulary_ladder/speed_round.py, services/dual_translation/repair (service.count_due, settings.DT_GUIDED_REPAIR)"
+  - "services/intro_drill.py, services/prestudy.py, services/vocabulary_ladder/speed_round.py, services/dual_translation/repair (service.count_due)"
   - "services/day_boundary.py (plan_today_iso), services/request_cache.py, services/concurrency.py (run_parallel)"
   - "RPC: build_daily_session, record_session_progress; table: daily_test_loads (test_ids, daily_session_targets, completed_blocks)"
   - "static/js/session/controller.js, player_registry.js, tail.js, players/*"
@@ -67,7 +67,7 @@ Functions: `next_incomplete_index`, `_stable_seed` (sha256 of `user:load_date`, 
 
 1. `_daily_load_with_intake` -> `tests`; `load_row` -> `targets = daily_session_targets`, `completed_blocks`; `load_date = daily_load.load_date or today`.
 2. `state_outcome` = `practice_service.new_word_state(...)` (usually already in the request cache).
-3. `intro_status` = `queue.intro_reviews_status(build_practice_chunks(...), targets, completed_blocks, enabled=intro_drill.ENABLED)`; `dt_repair_status` likewise (`enabled=repair_settings.DT_GUIDED_REPAIR`).
+3. `intro_status` = `queue.intro_reviews_status(build_practice_chunks(...), targets, completed_blocks, enabled=intro_drill.ENABLED)`; `dt_repair_status` likewise.
 4. `_session_reads`: the speed round is skipped when `'practice'` is in `targets.excluded_modules`; intro counts only when `intro_status == 'check'`; `mpnw` only when a new-word state exists; DT-repair count only when status is `check`.
 5. `build_session_queue(tests, targets, completed_blocks, user_id, load_date, speed_round_available)`: items are `kind='test'` (`id, slug, test_type, title, elo_rating, slot_type, is_completed`); order = flashcards first, then `_interleave_practice(round_robin(tests), practice_chunks + dual_translation items)`, then the bonus speed round (`is_bonus`) last. Deterministic per `(user, load_date)`.
 

@@ -389,12 +389,12 @@ Enforce ADR-049 §4: inserts into `exercises` and changes to `content` only thro
 - [x] `exercise_content_begin`, `exercise_content_commit`, `exercise_content_live_versions` exactly as ADR §8 (signatures, JSON shapes, `pg_advisory_xact_lock(47047, p_sense_id)`, version and row-id-set CAS, `ERRCODE = '22023'` cases, insert column list with defaults, `dedupe_key = md5(coalesce(<row JSON>->'content'->>'context_sentence',''))` (from the JSON passed in, never the column) for exactly the 8 types of `uq_exercises_context_free_variant`, final version stamp). Each: `SECURITY INVOKER`, `SET search_path = public, pg_temp`, REVOKE/GRANT, `COMMENT ON FUNCTION` citing ADR-049.
 - [x] `INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types) VALUES ('exercise-content', 'exercise-content', false, 1048576, ARRAY['application/json']) ON CONFLICT (id) DO NOTHING;` and `NOTIFY pgrst, 'reload schema';`.
 - [x] Header: purpose, ADR link, "NOT applied", apply order (this file, then `exercise_content_session_rpcs.sql`), the rule that rollback is valid only before `EXERCISE_CONTENT_WRITE=dual` was ever set.
-- [x] `migrations/exercise_content_storage_rollback.sql`: drops the three functions, the sequence and both columns (never deletes bucket objects; says so).
+- [x] `migrations/archive/exercise_content_storage_rollback.sql`: drops the three functions, the sequence and both columns (never deletes bucket objects; says so).
 - [x] `tests/sql/test_exercise_content_storage.sql` (BEGIN … ROLLBACK, same style as `tests/sql/test_session_budget_settings.sql`, run by the operator on staging): fresh sense begin → `current_version` 0; commit inserts two rows (version N, `dedupe_key` set for a context-free type, NULL otherwise); a stale `p_expected_version` → `version_conflict`, nothing changed; a row deleted between begin and commit → `rows_changed`; insert for another sense → SQLSTATE 22023; update recomputes `dedupe_key`; `live_versions` output shape.
 - [x] `tests/test_exercise_content_migration_schema.py` (static, offline): the file contains no `UPDATE public.exercises`; the column is added `NOT NULL DEFAULT 0`; REVOKE/GRANT for every function and the sequence; the 8-type list equals `_CONTEXT_FREE_UNIQUE_TYPES` in `services/vocabulary_ladder/exercise_renderer.py` (parse the source) and the type array of `uq_exercises_context_free_variant` in `migrations/task743_context_free_exercise_caps.sql`; the bucket row has `public` false; `tests/test_migration_security_lint.py` passes.
 
 **Files to Create / Modify:**
-- `migrations/exercise_content_storage.sql`, `migrations/exercise_content_storage_rollback.sql` — new.
+- `migrations/exercise_content_storage.sql`, `migrations/archive/exercise_content_storage_rollback.sql` — new.
 - `tests/sql/test_exercise_content_storage.sql`, `tests/test_exercise_content_migration_schema.py` — new.
 
 **Verification:**
@@ -412,22 +412,22 @@ Enforce ADR-049 §4: inserts into `exercises` and changes to `content` only thro
 **Built:** branch `ecs/c-sql`, commit `ced9d87` (merged `67ca70e`). `get_practice_session` appends content with `jsonb_set(v_items, '{-1,content}', …)` instead of `|| CASE …` (left-associative `||` would append a separate array element); the strict line rule still holds. `p_include_content = NULL` behaves like false. The rollback refuses once `exercises.content` is gone.
 
 **Description:**
-`migrations/exercise_content_session_rpcs.sql`, **not applied**. `get_practice_session` and
+`migrations/archive/exercise_content_session_rpcs.sql`, **not applied**. `get_practice_session` and
 `get_review_ahead_items` gain `p_include_content boolean DEFAULT true`; behaviour with the default
 is today's output plus a `content_version` key per item. Also drops the three dead live functions
 that return content (Appendix A row 22; repo/live drift).
 
 **Acceptance Criteria:**
 - [x] One transaction: `DROP FUNCTION IF EXISTS public.get_practice_session(uuid, smallint, text, smallint, numeric);` then `CREATE FUNCTION public.get_practice_session(p_user_id uuid, p_language_id smallint, p_mode text DEFAULT 'auto', p_target_minutes smallint DEFAULT 15, p_user_theta numeric DEFAULT NULL, p_include_content boolean DEFAULT true) RETURNS jsonb LANGUAGE plpgsql STABLE SET search_path = public, pg_temp`. Same pattern for `get_review_ahead_items(…, p_include_content boolean DEFAULT true)` (`LANGUAGE sql VOLATILE`, as live).
-- [x] Bodies start from the canonical files (`migrations/get_practice_session_language_scope.sql`, `migrations/practice_review_ahead.sql`; both match live, md5-checked 2026-11-17). Only these edits: selected `e.content` → `CASE WHEN p_include_content THEN e.content END AS content`; add `e.content_version`; each item object gains `'content_version', <value>` and carries `'content'` only when `p_include_content` (`… || CASE WHEN p_include_content THEN jsonb_build_object('content', …) ELSE '{}'::jsonb END`).
+- [x] Bodies start from the canonical files (`migrations/archive/get_practice_session_language_scope.sql`, `migrations/archive/practice_review_ahead.sql`; both match live, md5-checked 2026-11-17). Only these edits: selected `e.content` → `CASE WHEN p_include_content THEN e.content END AS content`; add `e.content_version`; each item object gains `'content_version', <value>` and carries `'content'` only when `p_include_content` (`… || CASE WHEN p_include_content THEN jsonb_build_object('content', …) ELSE '{}'::jsonb END`).
 - [x] REVOKE ALL FROM PUBLIC, anon, authenticated; GRANT EXECUTE TO service_role; COMMENTs.
 - [x] `DROP FUNCTION IF EXISTS public.get_exercise_session(uuid, smallint, integer); … (uuid, smallint, integer, numeric); public.get_ladder_session(uuid, smallint, integer);` and `NOTIFY pgrst, 'reload schema';`.
-- [x] `migrations/exercise_content_session_rpcs_rollback.sql`: drops the 6-arg functions and recreates the 5-arg ones verbatim from the canonical files (does not recreate the dead functions). Header: roll back only with `EXERCISE_CONTENT_SOURCE=db`.
+- [x] `migrations/archive/exercise_content_session_rpcs_rollback.sql`: drops the 6-arg functions and recreates the 5-arg ones verbatim from the canonical files (does not recreate the dead functions). Header: roll back only with `EXERCISE_CONTENT_SOURCE=db`.
 - [x] `tests/test_exercise_content_migration_rpcs.py` (static): extracts old and new bodies and diffs them line by line (whitespace-normalised); every removed line contains `content`; every added line contains `content` or `p_include_content`; the three DROPs and the grants are present; `p_include_content boolean DEFAULT true` on both; security lint passes.
 - [x] Old migration files are **not** archived here (they stay canonical until the live apply; TASK-1031 archives).
 
 **Files to Create / Modify:**
-- `migrations/exercise_content_session_rpcs.sql`, `migrations/exercise_content_session_rpcs_rollback.sql` — new.
+- `migrations/archive/exercise_content_session_rpcs.sql`, `migrations/archive/exercise_content_session_rpcs_rollback.sql` — new.
 - `tests/test_exercise_content_migration_rpcs.py` — new.
 
 **Verification:**
@@ -718,7 +718,7 @@ Run the real store, writers, readers, backfill and sweep together over `FakeCont
   7. Missing file in `storage`: fallback on → served from the column with a WARNING; fallback off → item dropped, `content_unavailable` when nothing is left.
   8. Prestudy payload and speed round in `storage` equal `db` mode.
 - [x] `OFFLINE pytest -q` over the whole suite: no failures beyond the baseline ones noted at the top of this file.
-- [x] Wiki: `wiki/database/schema.tech.md` (`exercises`: `content_version`, `dedupe_key`, real index list), `wiki/features/practice-engine.tech.md` (signature + `content_version` in the return shape + `p_include_content`), `wiki/features/practice-extra-rounds.tech.md` (`get_review_ahead_items` signature), this file's statuses, `wiki/tasklist/master.md`, `wiki/log.md`.
+- [x] Wiki: `wiki/database/schema.tech.md` (`exercises`: `content_version`, `dedupe_key`, real index list), `wiki/features/practice-engine.tech.md` (signature + `content_version` in the return shape + `p_include_content`), `wiki/features/practice-extra-rounds.tech.md` (`get_review_ahead_items` signature), this file's statuses, `wiki/tasklist/archive/master-pre-2026-12-22.md`, `wiki/log.md`.
 
 **Files to Create / Modify:**
 - `tests/test_exercise_content_integration.py` — new.
@@ -742,7 +742,7 @@ Run the real store, writers, readers, backfill and sweep together over `FakeCont
 Operator task, not for agents (LIVE-DB, owner approval). Deploy the Phase-1 code with
 `EXERCISE_CONTENT_SOURCE=db` and `EXERCISE_CONTENT_WRITE=db` (behaviour identical to today; the
 code works before the migrations). Then apply `migrations/exercise_content_storage.sql`, then
-`migrations/exercise_content_session_rpcs.sql`, on staging first if one exists.
+`migrations/archive/exercise_content_session_rpcs.sql`, on staging first if one exists.
 
 **Acceptance Criteria:**
 - [x] Both migrations applied, 2026-11-17:

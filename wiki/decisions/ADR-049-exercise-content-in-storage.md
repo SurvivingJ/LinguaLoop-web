@@ -58,7 +58,7 @@ shape the design:
    prestudy page **all of the test's linked senses** (live, active tests: zh p50 78 / p90 126 /
    max 306; ja p50 43 / p90 75 / max 89; en p50 43 / p90 270 / max 382, of which only senses
    with exercises are read).
-6. **Repo/live drift**: `migrations/phase17_drop_deprecation_wrappers.sql` (TASK-220, wiki says
+6. **Repo/live drift**: `migrations/archive/phase17_drop_deprecation_wrappers.sql` (TASK-220, wiki says
    "removed 2026-07-14") is not in effect live — `get_exercise_session(uuid,smallint,integer)`
    (the phase-9 body, returns `e.content`), `get_exercise_session(uuid,smallint,integer,numeric)`
    and `get_ladder_session(uuid,smallint,integer)` all exist (service_role only, no Python
@@ -207,7 +207,7 @@ Phase-1 migration `migrations/exercise_content_storage.sql` (additive, no row re
 the 8 context-free types as `md5(coalesce(content->>'context_sentence',''))`); the sequence; the
 three write-side RPCs (Decision 8); the bucket row.
 
-Phase-1 migration `migrations/exercise_content_session_rpcs.sql`: `get_practice_session` and
+Phase-1 migration `migrations/archive/exercise_content_session_rpcs.sql`: `get_practice_session` and
 `get_review_ahead_items` gain `p_include_content boolean DEFAULT true` (old 5-arg signatures
 dropped in the same transaction, so today's 5-argument calls resolve to the new function); every
 item gains `content_version`; `content` is present only when `p_include_content`. Bodies are
@@ -449,7 +449,9 @@ entirely in the database, so the judge tags and `v_ladder_judge_reject_rates` ar
 
 ## Implementation status (Phase 1, integrated 2026-11-17 — TASK-1025)
 
-**Status stays `proposed`**: everything below is in the repo on branch
+> **2026-12-22:** accepted and live since 2026-11-17/19. The status notes below are the build diary.
+
+**Status at the time: `proposed`**: everything below is in the repo on branch
 `claude/dreamy-brahmagupta-40a4gq`, offline-tested; nothing is applied, deployed or flipped
 (operator tasks TASK-1026–1030). Both flags default to `db`, which issues exactly the pre-ADR
 PostgREST/RPC calls (checked by running the db-mode serve and write paths of the foundation
@@ -754,8 +756,8 @@ operator step, **—** no change.
 
 | # | Location | R/W | Path | What it does with content | Package |
 |---|---|---|---|---|---|
-| 1 | `get_practice_session` (live; `migrations/get_practice_session_language_scope.sql`) | R | serve | returns `content` per item (maintenance LIMIT 60 + acquisition loop ≤ 50 words) | c (+ d caller) |
-| 2 | `get_review_ahead_items` (live; `migrations/practice_review_ahead.sql`) | R | serve | returns `content`, ≤ 10 items | c (+ d caller) |
+| 1 | `get_practice_session` (live; `migrations/archive/get_practice_session_language_scope.sql`) | R | serve | returns `content` per item (maintenance LIMIT 60 + acquisition loop ≤ 50 words) | c (+ d caller) |
+| 2 | `get_review_ahead_items` (live; `migrations/archive/practice_review_ahead.sql`) | R | serve | returns `content`, ≤ 10 items | c (+ d caller) |
 | 3 | `services/practice/session_assembly.py:260` `_practice_session_rpc` (get_session, session floor, extra rounds), `:544` review-ahead call | R | serve | passes RPC items (with content) to the client | d |
 | 4 | `services/practice/session_assembly.py:273` `_inject_prestudy_followups` (select at :298) | R | serve | selects content for ≤ 5 follow-up senses, returns it | d |
 | 5 | `services/practice/session_assembly.py:729` `_prepare_jumbled_items`, `:764` `_apply_script_variant` (→ `script_serving`) | R (in memory) | serve | inspects/rewrites content in place after selection, not persisted | d (order: after hydrate) |
