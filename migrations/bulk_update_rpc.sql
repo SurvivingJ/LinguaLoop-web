@@ -16,7 +16,7 @@
 --     column, a table outside public. The whole call is one transaction.
 --
 -- SECURITY INVOKER and service_role only: it can do nothing the caller's own PATCH could not.
--- STATUS: NOT APPLIED. Only scripts call it; apply before running them, no app deploy involved.
+-- STATUS: APPLIED to the live project 2026-12-22 (20261222125925). Only scripts call it.
 -- Test: tests/sql/test_bulk_update.sql
 -- Rollback: DROP FUNCTION public.bulk_update(text, jsonb);
 -- =============================================================================
