@@ -2,7 +2,7 @@
 
 import pytest
 
-from services.pinyin_service import process_passage
+from services.pinyin_service import process_passage, resolve_polyphones_llm
 
 
 @pytest.mark.parametrize('text,char,expected', [
@@ -29,3 +29,25 @@ from services.pinyin_service import process_passage
 def test_reading(text, char, expected):
     token = next(t for t in process_passage(text) if t['char'] == char)
     assert f"{token['pinyin_text']}{token['base_tone']}" == expected
+
+
+def _review(monkeypatch, text, answer):
+    monkeypatch.setattr('services.llm_service.call_llm', answer)
+    return resolve_polyphones_llm(process_passage(text))
+
+
+def test_review_takes_the_answer_and_redoes_sandhi(monkeypatch):
+    tokens = _review(monkeypatch, '我为你好。', lambda *a, **k: {'readings': {'1': 'wei2'}})
+    token = next(t for t in tokens if t['char'] == '为')
+    assert (token['base_tone'], token['requires_review']) == (2, False)
+
+
+@pytest.mark.parametrize('result', [{'readings': {'1': 'bao3'}}, {'readings': {}}, {}])
+def test_review_keeps_rule_reading_on_a_bad_answer(monkeypatch, result):
+    tokens = _review(monkeypatch, '他为家人工作。', lambda *a, **k: result)
+    token = next(t for t in tokens if t['char'] == '为')
+    assert (token['base_tone'], token['requires_review']) == (4, True)
+
+
+def test_settled_words_are_not_flagged():
+    assert not any(t['requires_review'] for t in process_passage('因为他得到了帮助。'))

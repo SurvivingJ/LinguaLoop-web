@@ -916,8 +916,10 @@ class TestGenerationOrchestrator:
         }
         if lang_config.language_code in language_registry.codes_with('pinyin') and prose:
             try:
-                from services.pinyin_service import process_passage
-                record['pinyin_payload'] = process_passage(prose)
+                from services.pinyin_service import (
+                    process_passage, resolve_polyphones_llm,
+                )
+                record['pinyin_payload'] = resolve_polyphones_llm(process_passage(prose))
             except Exception as e:
                 logger.warning(f"Pinyin payload generation failed (non-fatal): {e}")
         if lang_config.language_code in language_registry.codes_with('pitch_accent') and prose:
