@@ -7823,3 +7823,7 @@ code is not deployed (TASK-1367).
 ## [2026-12-22] update | Skill stamp mock-ups for Japanese and English
 Owner asked for culturally relevant stamps. `wiki/demos/welcome-stamp-ideas.html` shows three designs per language. Recommended: round
 murasaki seal (as the seal calendar) and postage stamps. No choice made and no app code changed.
+
+## [2026-12-22] update | Skill stamps chosen and built
+Owner: round purple seal for Japanese, postage stamp for English. Built on the welcome page's skills step and enrolment card, in the
+repo only (not deployed); Chinese keeps the red seal. Updated [[features/welcome-flow]] and [[features/welcome-flow.tech]].

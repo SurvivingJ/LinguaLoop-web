@@ -93,6 +93,10 @@ levels map evenly across the bands (A1 = 7, A2 = 6, B1 = 5, B2 = 4, C1 = 3, C2 =
 - **Skills grid:** four equal columns; `button role="switch" aria-checked`; character marked `aria-hidden` with `lang`; name and minutes
   as visible text. Off = dashed outline plus the word "Off", so colour is not the only signal. The last one on is `aria-disabled`,
   with a status message.
+- **Stamp art** (`onboarding.js`, mock-up `wiki/demos/welcome-stamp-ideas.html`): `STAMP` holds the zh and ja characters, styled by
+  `.wl-stamps--<code>`; `POSTAGE` holds the English pictures and colours, drawn as SVG with the minutes a day as the stamp's value
+  (½ under one minute); off leaves the perforated outline. The enrolment card uses the same art. All of it is `aria-hidden`.
+  A new study language needs its own entry.
 - **Minutes preview:** flashcards keep their fixed time; the rest scale by one factor to fill the day, as
   `apply_module_exclusions` does. Whole minutes that add up to the daily total.
 - **Focus:** moves to the heading on each step and stays on the same control when a step redraws.
