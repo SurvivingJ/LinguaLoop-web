@@ -7736,3 +7736,13 @@ Owner asked to work on the other audit suggestions while the `word_assets` move 
 
 ## [2026-12-22] update | Applied live (owner go-ahead): VACUUM FULL public.exercises; orphan count corrected
 Owner: "Yes, once the move finishes, compact". The `word_assets` move and its `VACUUM FULL` were completed by another session (PR #124). `exercises` 92 to 63 MB, database 374 to 344 MB; 183,909 rows, same ids and content versions, 8 valid indexes. **Correction:** the audit's "12,045 orphaned exercise files" was wrong: 11,389 are learner explanations in use; 656 ja files (4.7 MB) are unused. Nothing was deleted. TASK-1217's rows are left to PR #124 to avoid a conflict. Page updated: [[evaluations/database-audit-2026-12-22]].
+
+## [2026-12-22] update | Applied live (owner go-ahead): word_assets.content moved to Storage (ADR-083, TASK-1217)
+**Owner go-aheads, in order:** "Yes" (chunk 1, 500 senses); "Yes" (the rest in chunks of 2,000 with `--verify` and `VACUUM`, stopping on a mismatch, a failed sense, 480 MB or an empty exercise); "Yes" (`VACUUM`, and carry on past read timeouts within a limit); "Continue" (same rule for connection resets); "Change the script then try again" (after the listing query hit the 8 s statement timeout); "Yes" (after a container restart); "Yes" (the last 643 senses, counting "server disconnected" like a reset).
+**Result:** 96,930 rows, 13,876 senses, 13,876 files (112 MB), none unreferenced; no row with neither content nor path; every `prompt1_core` row has `sentence_n`; reject-rate view unchanged. Moved senses load through the renderer's `_load_assets`; the live app's screens were not checked.
+**Script change:** `--after-sense N` starts the move's listing after sense N, because the listing from the first sense (past all the moved rows) timed out. The live app had 500s on six `dim_word_senses` reads about the same time; cause not established.
+**Failures on the way (rows stayed inline and were moved later):** Storage timeouts, connection resets, one server disconnect, and 32 senses when the container restarted during a chunk.
+**Database:** 418 MB before, 459 MB (481.5 million bytes) after. `VACUUM FULL public.word_assets;` not run; ask the owner on or after 2026-12-29.
+
+## [2026-12-22] update | Applied live (owner go-ahead): VACUUM FULL public.word_assets
+Owner: "Can you run the vacuum now?" (after being told to ask on or after 2026-12-29). Before: no long transactions and no locks on the table. After: `word_assets` 106 MB to 20 MB, database 459 MB to 374 MB (391.7 million bytes); 96,930 rows, all with `content_path`; reject-rate view unchanged; a moved sense loads through the renderer. This supersedes the "not run" line in the entry above.
