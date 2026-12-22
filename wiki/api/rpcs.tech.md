@@ -261,7 +261,7 @@ All `@jwt_required`. The DT tables (`dt_passage`, `dt_submission`, `dt_grade`, `
 
 | Method | Path | Handler | Reaches | Client |
 |---|---|---|---|---|
-| GET | `/api/dual-translation/next` | `dual_translation.get_next` | `language_id?`, `reserve=1`, `test_id?`; RPC `dt_next_inputs` (per-table fallback), `dt_submission` insert/reuse; `404 ALL_DONE` / `NO_PASSAGES`; always a passage (the due-error-card branch was retired 2026-12-18) | yes |
+| GET | `/api/dual-translation/next` | `dual_translation.get_next` | `language_id?`, `reserve=1`, `test_id?`; RPC `dt_next_inputs` (no fallback), `dt_submission` insert/reuse; `404 ALL_DONE` / `NO_PASSAGES`; always a passage (the due-error-card branch was retired 2026-12-18) | yes |
 | GET | `/api/dual-translation/test-available` | `dual_translation.get_test_available` | `?test_id=` or `?slug=` → `{available, test_id, l1_language_id}` | `dt-test-entry.js` |
 | POST | `/api/dual-translation/<submission_id>/submit` | `dual_translation.submit` | see below; limit 10/min, 120/h | yes |
 | POST | `/api/dual-translation/<submission_id>/skip` | `dual_translation.skip` | marks an open submission skipped; `409 ALREADY_SUBMITTED` once translated | yes |

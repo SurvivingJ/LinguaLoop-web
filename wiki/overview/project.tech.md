@@ -105,14 +105,13 @@ Counts are physical lines of `.py` (or the extension noted) found 2026-11-23, `_
 | `services/exercise_generation/`, `test_generation/`, `topic_generation/` | 26 / 4,709; 17 / 6,912; 13 / 2,711 | Generation pipelines (exercises, comprehension tests, topics). |
 | `services/corpus/`, `dictation/`, `irt/`, `word_list_import/` | 12 / 2,859; 4 / 502; 2 / 364; 6 / 1,119 | Corpus ingestion and style analysis; dictation grading; IRT calibration; word-list upload and the watchlist sweep. |
 | `services/classifier_curation/`, `counter_curation/` | 5 / 202; 5 / 272 | Offline authoring tools for the measure-word and counter drills. |
-| `services/model_arena/` | 3 / 123 | Only `llm_runner.py` and `pricing.py`, still imported by the dual-translation grader (`call_model_with_usage`, `fetch_model_list`). The Model Arena itself (routes, UI, runs) is gone. |
 | `templates/` | 25 html / 2,722 | One Jinja2 shell per page (list in [[api/rpcs.tech]]). |
 | `static/` | js 61 files / 28,212; css 19 / 13,779; `i18n/` 4 json; `vendor/` | Vanilla JS (`pages/`, `session/`, `prestudy/`), styles, locales, self-hosted libraries. |
 | `migrations/` | 386 `.sql` (47 under `archive/`) | Append-only SQL; `migrations/CLAUDE.md` holds the rules and `PENDING-2026-11-23.md` the not-yet-applied list. |
 | `scripts/` | 120 py / 36,290 | Standalone CLI tools (backfills, seeding, evaluation, sweeps, `dt_nightly_synthesis.py`). |
 | `tests/` | 296 py / 77,202 | pytest suite (287 top-level test modules plus `unit/`, `sql/`, `e2e/` (Playwright, not pytest)). Hermetic: see below. |
 | `playwright/`, `playwright.config.js`, `vitest.config.js`, `eslint.config.js` | — | Frontend test and lint configuration. |
-| `data/`, `prompts/`, `Corpuses/`, `Portal/`, `Project Knowledge/`, `sandbox/`, `scratch_offline/`, `raw/` | — | Working data, static fallback prompts, corpora, unrelated side projects (`Portal/` is excluded from ruff), experiments. Not part of the served app. |
+| `data/`, `Corpuses/`, `Portal/`, `Project Knowledge/`, `sandbox/`, `scratch_offline/`, `raw/` | — | Working data, corpora, unrelated side projects (`Portal/` is excluded from ruff), experiments. Not part of the served app. |
 | `wiki/` | — | This wiki. |
 
 There is no local admin app, admin-dashboard or Model Arena route module, exercises, mystery or conversations route module, task-runner service or exercise-session service any more.

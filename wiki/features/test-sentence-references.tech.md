@@ -232,7 +232,7 @@ Gate, used by `select_window_for_primed` (GET /next and Produce):
 window ≥ floor, leaving out sentences in `agreed` (`faithful_reviews >= 2`,
 `sentence_refs.FLOOR_OVERRIDE_REVIEWS`) and sentences with no score; nothing left to average →
 passes if every sentence is agreed, else only a floor of 0. `/next` reads `faithful_reviews` in
-`dt_next_inputs` (`ag` per test) and its per-table fallback; `services/prestudy.py` (Produce) reads it
+`dt_next_inputs` (`ag` per test); `services/prestudy.py` (Produce) reads it
 with the references; `build_daily_session` mirrors the rule for its adjacent-pair availability count
 (`migrations/archive/build_daily_session_dt_agreed.sql`, applied live 2026-11-17).
 
@@ -244,8 +244,7 @@ zh 2,985/3,008, en→zh 473/484; fixed 2–4 sentence packing gives zh 856 and j
 Since 2026-11-17 `/next` serves only 2–4 sentence windows built from these references (resume,
 attempted tests, then untaken tests, skip and reserve); the selection is specified in
 [[features/dual-translation.tech]] (`_choose_next`, `dt_next_inputs`). Its window gate is
-`select_window_for_primed` with the ADR-050 `agreed` set: `dt_next_inputs` returns `ag` per test,
-the per-table fallback reads `faithful_reviews`. The daily session's availability count
+`select_window_for_primed` with the ADR-050 `agreed` set: `dt_next_inputs` returns `ag` per test. The daily session's availability count
 (`migrations/archive/build_daily_session_dt_agreed.sql`) applies the same override to adjacent pairs.
 
 ### Changed: grader target words (TASK-910)
