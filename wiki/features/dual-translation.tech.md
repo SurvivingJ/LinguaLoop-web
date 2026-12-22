@@ -13,7 +13,7 @@ dependencies:
   - "table: users.native_language_id (added TASK-607, migrations/add_users_native_language.sql) — the learner's L1; user_languages only tracks L2 study languages, never recorded this"
   - "table: prompt_templates — holds OpenRouter model slugs per language/stage (model router)"
   - "service: services.dictation.grader (Levenshtein WordDiff) — reused for Tier 0"
-  - "service: shared OpenRouter client (as used by services.model_arena.llm_runner)"
+  - "service: shared OpenRouter client (services.llm_service.get_client)"
   - "tables: dt_passage, dt_submission, dt_grade, dt_error_instance, dt_rubric_version, dt_taxonomy_version, dt_grading_call (dt_passage_reference was dropped: whole-passage references no longer exist)"
   - "new service: services.dual_translation.* (passage_builder, grader_cascade, router)"
   - "service (2026-11-14, flag-gated): services.dual_translation.single_call_grader / single_call_prompts / sentence_pairs — ADR-044"
@@ -347,17 +347,15 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
 - **Reads (TASK-990):** one RPC, `dt_next_inputs(p_user_id, p_l2, p_l1)` (see [[api/rpcs.tech]]),
   returns attempts, served/graded history, eligible tests with ELO, and windows' sentence
   references (the `legacy` array of whole passages was removed 2026-11-17; the revised
-  `migrations/dt_next_inputs.sql` must be re-applied). If it fails, the route logs once, stops trying for
-  `_NEXT_INPUTS_RETRY_S` (600 s) and uses the per-table reads (`_TableInputs`, about 21–23 trips).
+  `migrations/dt_next_inputs.sql` must be re-applied). It is the only read path: the per-table reads
+  that used to take over when it failed were removed 2026-12-22, so a failed call is a 500.
   The payload grows with the content in the language because the RPC returns the sentence rows of
   **every** candidate test although `_choose_next` uses only the first eligible window: about 176 KB
   (175,771 bytes) for zh (274 tests) for the test account, measured 2026-11-23 (server execution 313 ms zh,
   595 ms en); it was 77.6 KB zh / 41.2 KB ja on 2026-11-17, before more references were reviewed.
 - **Round trips (read from the code at the merged HEAD, 2026-11-23):** on the RPC path `/next` makes 1 to 5 database calls, typically 2 to 3
   after the RPC itself: the RPC (1), 0-2 for a window-text read miss, 0-1 to create the window's `dt_passage`,
-  0-1 to open or create the `dt_submission` (0 on resume). It makes **no LLM call**. The per-table fallback path
-  (`_TableInputs`) costs roughly 15 to 30 round trips and duplicates the RPC path's logic by hand; see the proposed
-  [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]].
+  0-1 to open or create the `dt_submission` (0 on resume). It makes **no LLM call**.
 - **Latency (HTTP from gunicorn next to a remote DB, test account, 2026-11-17):** zh 2.65 / 1.20 /
   1.45 s, ja 0.92 / 0.77 / 8.54 s (the last one materialised error cards, above); before the RPC:
   17–19 round trips, 5.5–6.4 s.

@@ -15,7 +15,6 @@ import pytest
 
 import routes.knowledge as knowledge_routes
 from middleware.auth import clear_auth_cache
-from services import optional_rpc
 from services.vocabulary import knowledge_report as kr
 from tests._knowledge_fakes import FRAMES, USER, FakeDB, de6_summary_rpc, tier_row
 from web.rate_limits import ENDPOINT_LIMITS
@@ -26,12 +25,10 @@ AUTH = {'Authorization': 'Bearer learner-token'}
 @pytest.fixture(autouse=True)
 def _state(monkeypatch):
     clear_auth_cache()
-    optional_rpc.reset()
     kr.reset_frame_cache()
     monkeypatch.setattr(kr, '_billing_entitlements', lambda: None)
     yield
     clear_auth_cache()
-    optional_rpc.reset()
     kr.reset_frame_cache()
 
 
@@ -169,6 +166,7 @@ def test_summary_never_returns_402(learner, client, fake_db, monkeypatch):
 def test_rate_limits_are_registered_as_specified():
     assert ENDPOINT_LIMITS['knowledge.summary'][0][0] == '30 per minute; 600 per hour'
     assert ENDPOINT_LIMITS['knowledge.prestudy_suggestion'][0][0] == '30 per minute; 300 per hour'
+    assert ENDPOINT_LIMITS['knowledge.list_words'][0][0] == '60 per minute; 1200 per hour'
 
 
 # ---------------------------------------------------------------- page and Me row (TASK-1040)
@@ -177,10 +175,11 @@ def test_knowledge_page_serves_its_template(app, client):
     resp = client.get('/knowledge')
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
-    for element_id in ('knEstimate', 'knGroups', 'knGrowth', 'knSkills', 'knNext', 'knProTeaser', 'knSheet'):
+    for element_id in ('knHero', 'knPath', 'knLevels', 'knNext', 'knWeek', 'knMissed', 'knReadNext',
+                       'knSkills', 'knWeeks', 'knWordList', 'knProTeaser', 'knGoal', 'knSheet'):
         assert f'id="{element_id}"' in html
     assert 'js/pages/knowledge.js' in html and 'css/pages/knowledge.css' in html
-    stage = html[html.index('ld-screen kn-page'):html.index('id="knSheet"')]
+    stage = html[html.index('ld-screen kn-page'):html.index('id="knGoal"')]
     assert 'style=' not in stage                                   # tokens and classes only
 
 

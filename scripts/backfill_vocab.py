@@ -142,7 +142,7 @@ class VocabBackfillRunner:
         PAGE_SIZE = 1000
         for row in paginate(lambda: self.db.table('dim_vocabulary') \
                 .select('id, lemma') \
-                .eq('language_id', self.language_id), PAGE_SIZE):
+                .eq('language_id', self.language_id).order('id'), PAGE_SIZE):
             self._vocab_cache[(row['lemma'], self.language_id)] = row['id']
 
         logger.info(f"Pre-loaded {len(self._vocab_cache)} existing vocab entries for {self.language_code}")
@@ -336,7 +336,7 @@ class VocabBackfillRunner:
                         'vocab_sense_ids': sense_ids,
                         'vocab_sense_stats': vocab_stats,
                         'vocab_token_map': token_map,
-                    }) \
+                    }, returning='minimal') \
                     .eq('id', test_id) \
                     .execute()
 

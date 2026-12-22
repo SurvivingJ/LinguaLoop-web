@@ -28,17 +28,6 @@ class LanguageProcessor(ABC):
     def tokenize(self, sentence: str) -> list[str]:
         """Split a sentence into individual words, filtering out punctuation and whitespace."""
 
-    def matches_pattern(self, sentence: str, pattern_code: str) -> bool:
-        """
-        Return True if the sentence demonstrates the given grammar pattern.
-        Default uses PATTERN_HEURISTICS regex lookup from config.
-        """
-        from services.exercise_generation.config import PATTERN_HEURISTICS
-        heuristic = PATTERN_HEURISTICS.get(pattern_code)
-        if heuristic:
-            return bool(re.search(heuristic, sentence))
-        return False
-
     def contains_collocation(self, sentence: str, collocation_text: str) -> bool:
         """Return True if collocation_text appears as a contiguous substring."""
         return collocation_text.lower() in sentence.lower()
@@ -76,19 +65,6 @@ class LanguageProcessor(ABC):
                     break
         return False
 
-    def merge_short_chunks(self, chunks: list[str], min_tokens: int = 2) -> list[str]:
-        """Merge chunks shorter than min_tokens with their left neighbour."""
-        if not chunks:
-            return chunks
-        merged = [chunks[0]]
-        for chunk in chunks[1:]:
-            token_count = len(chunk.split()) if chunk.isascii() else len(chunk)
-            if token_count < min_tokens:
-                merged[-1] = merged[-1] + ' ' + chunk if chunk.isascii() else merged[-1] + chunk
-            else:
-                merged.append(chunk)
-        return merged
-
     @staticmethod
     def for_language(language_id: int) -> 'LanguageProcessor':
         """Factory method. Returns the correct subclass for the given language_id."""
@@ -113,16 +89,6 @@ class EnglishProcessor(LanguageProcessor):
     def split_sentences(self, text: str) -> list[str]:
         doc = self.nlp(text)
         return [sent.text.strip() for sent in doc.sents if sent.text.strip()]
-
-    # Dependency labels that mark the head of a top-level constituent chunk.
-    _CONSTITUENT_DEPS = frozenset({
-        'nsubj', 'nsubjpass', 'csubj', 'csubjpass',
-        'dobj', 'iobj', 'pobj', 'attr', 'oprd', 'dative',
-        'prep', 'agent',
-        'advcl', 'xcomp', 'ccomp', 'acl', 'relcl',
-        'advmod', 'npadvmod', 'nmod',
-        'conj', 'expl',
-    })
 
     # Dependencies that stay glued to the ROOT verb (aux chain, negation, particle).
     _ROOT_INTERNAL_DEPS = frozenset({'aux', 'auxpass', 'neg', 'prt', 'cop'})

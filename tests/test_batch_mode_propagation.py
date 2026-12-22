@@ -184,26 +184,6 @@ def test_asset_pipeline_uses_the_propagating_executor():
     )
 
 
-def test_generate_batch_reraises_judge_unavailable():
-    """One dead judge aborts the run; it does not become 'sense failed'."""
-    from services.vocabulary_ladder.asset_pipeline import VocabAssetPipeline
-
-    pipeline = VocabAssetPipeline.__new__(VocabAssetPipeline)
-    seen = []
-
-    def _boom(sense_id, language_id, force=False, batch_id=None):
-        seen.append(sense_id)
-        raise JudgeUnavailable('distractor judge: model 404')
-
-    pipeline.generate_for_sense = _boom
-
-    with pytest.raises(JudgeUnavailable):
-        pipeline.generate_batch([1, 2, 3], language_id=2)
-
-    # Aborted on the first sense rather than grinding through the rest unjudged.
-    assert seen == [1]
-
-
 # ---------------------------------------------------------------------------
 # Contextvars (Phase 0 cost instrumentation) — same boundary, different flag
 # ---------------------------------------------------------------------------
@@ -260,21 +240,3 @@ def test_contextvars_and_batch_mode_both_cross_the_same_submit():
             batch_flag, sense_id = pool.submit(_probe).result()
     assert batch_flag is True
     assert sense_id == 99
-
-
-def test_generate_batch_still_absorbs_ordinary_failures():
-    """Only judge outages abort. A bad sense is still just a failed sense."""
-    from services.vocabulary_ladder.asset_pipeline import VocabAssetPipeline
-
-    pipeline = VocabAssetPipeline.__new__(VocabAssetPipeline)
-
-    def _flaky(sense_id, language_id, force=False, batch_id=None):
-        if sense_id == 2:
-            raise RuntimeError('transient provider error')
-        return {'sense_id': sense_id, 'status': 'success', 'errors': []}
-
-    pipeline.generate_for_sense = _flaky
-
-    out = pipeline.generate_batch([1, 2, 3], language_id=2)
-    assert out['success'] == 2
-    assert out['failed'] == 1

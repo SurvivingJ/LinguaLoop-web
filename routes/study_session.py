@@ -8,12 +8,12 @@ left off.
 
 Endpoints (all require auth):
   GET  /api/study-session?language_id=L
-       → { load_date, language_id, study_plan_enabled, progress, next_index,
+       → { load_date, language_id, progress, next_index,
            queue: [ {kind:'test', ...} | {kind:'practice', ...}
                   | {kind:'flashcards', ...} | {kind:'dual_translation', ...} ] }
-       Tests come from test_service.get_or_create_daily_load (which already
-       routes through build_daily_session when a plan exists,
-       else legacy). Practice blocks and the TASK-714 surface blocks
+       Tests come from test_service.get_or_create_daily_load, which builds the
+       day from the learner's study plan; with no plan the answer is
+       409 STUDY_PLAN_REQUIRED. Practice blocks and the TASK-714 surface blocks
        come from daily_test_loads.daily_session_targets; per-block completion
        from daily_test_loads.completed_blocks.
 
@@ -71,7 +71,8 @@ from services.study_session.queue import (  # noqa: F401  (re-exported: earlier 
     valid_block_ids as _valid_block_ids,
 )
 from services.study_session.session import minutes_per_new_word as _mpnw
-from services.test_service import get_test_service, parse_language_id
+from services.dimension_service import parse_language_id
+from services.test_service import get_test_service
 from utils.responses import (
     api_errors, ApiResponse, api_success, bad_request, not_found,
 )

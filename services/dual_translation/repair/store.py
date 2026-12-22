@@ -122,11 +122,6 @@ def get_passage(db, passage_id: int) -> Optional[dict]:
                 .eq("id", passage_id).limit(1).execute())
 
 
-def get_grade(db, submission_id: int) -> Optional[dict]:
-    return _one(db.table("dt_grade").select("scores, overall_band, grader_trace")
-                .eq("submission_id", submission_id).limit(1).execute())
-
-
 def get_error_rows(db, submission_id: int) -> list:
     """dt_error_instance rows with ids and the grading-asset columns. Raises when
     the asset columns are missing (the caller treats that as ineligible)."""

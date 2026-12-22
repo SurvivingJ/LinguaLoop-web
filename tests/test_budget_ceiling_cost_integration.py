@@ -47,6 +47,7 @@ class _LLMCallsTable:
         self._pending_insert = None
         self._since = None
         self._not_null_col = None
+        self._range = (0, 999)
         self.not_ = self
 
     def insert(self, row):
@@ -64,6 +65,13 @@ class _LLMCallsTable:
         self._not_null_col = col
         return self
 
+    def order(self, *_a, **_k):
+        return self
+
+    def range(self, start, end):
+        self._range = (start, min(end, start + 999))   # PostgREST's 1000-row cap
+        return self
+
     def execute(self):
         if self._pending_insert is not None:
             row = self._pending_insert
@@ -79,7 +87,8 @@ class _LLMCallsTable:
             rows = [r for r in rows if r.get(self._not_null_col) is not None]
         if self._not_null_col == 'cost_usd' and self._on_cost_read is not None:
             self._on_cost_read()   # spend_since() is reading the spend
-        return _Resp(list(rows))
+        start, end = self._range
+        return _Resp(list(rows[start:end + 1]))
 
 
 class _CombinedDB(FakeContentDB):
@@ -283,3 +292,86 @@ def test_spend_since_sums_only_rows_with_a_cost_and_since_the_cutoff():
     spent = batch.spend_since(db, '2026-01-01T00:00:00+00:00')
 
     assert spent == pytest.approx(0.30)  # only the two rows from 2026-01-01 onward with non-null cost
+
+
+def test_spend_since_counts_every_row_past_the_1000_row_response_cap():
+    """A sum over one capped response would leave the ceiling unreachable."""
+    db = _CombinedDB()
+    db.llm_calls_rows.extend(
+        {'cost_usd': 0.01, 'created_at': '2026-01-01T00:00:00+00:00'} for _ in range(2500))
+
+    assert batch.spend_since(db, '2026-01-01T00:00:00+00:00') == pytest.approx(25.0)
+
+
+# ---------------------------------------------------------------------------
+# A spend that cannot be read is unknown, not $0 (owner, 2026-12-22)
+# ---------------------------------------------------------------------------
+
+def _break_cost_reads(db, monkeypatch, failures=None):
+    """Make reading the spend fail: every time, or only the first ``failures`` times."""
+    seen = []
+
+    def fail():
+        seen.append(1)
+        db.spend_read.set()
+        if failures is None or len(seen) <= failures:
+            raise RuntimeError('statement timeout')
+
+    real_table = db.table
+    monkeypatch.setattr(db, 'table', lambda name: (
+        _LLMCallsTable(db.llm_calls_rows, fail) if name == 'llm_calls' else real_table(name)))
+
+
+@pytest.mark.parametrize('failures', [None, 1])
+def test_a_failed_spend_read_stops_a_run_with_a_ceiling(_wire_real_cost_path, monkeypatch, failures):
+    db = _wire_real_cost_path
+    _break_cost_reads(db, monkeypatch, failures)
+    monkeypatch.setattr(_CostLoggingPipeline, 'hold_after', 10)
+
+    report = batch.run_chunk(db, 1, _senses(20), 100.00, False, workers=1)
+
+    assert 'could not read the spend' in report.aborted_reason
+    assert report.spend_unknown
+    assert report.succeeded < 20
+    batch._print_report(report)
+
+
+def test_a_chunk_too_short_for_a_mid_run_check_still_stops_the_run(_wire_real_cost_path, monkeypatch):
+    db = _wire_real_cost_path
+    _break_cost_reads(db, monkeypatch)
+
+    report = batch.run_chunk(db, 1, _senses(3), 100.00, False, workers=1)
+
+    assert report.spend_unknown and report.aborted_reason
+    assert report.cost_usd is None
+
+
+def test_a_failed_spend_read_without_a_ceiling_does_not_stop_the_run(_wire_real_cost_path, monkeypatch):
+    db = _wire_real_cost_path
+    _break_cost_reads(db, monkeypatch)
+
+    report = batch.run_chunk(db, 1, _senses(12), None, False, workers=1)
+
+    assert report.aborted_reason is None and report.succeeded == 12
+    assert report.cost_usd is None
+    batch._print_report(report)
+
+
+@pytest.mark.parametrize('spend_unknown, languages', [(True, [1]), (False, [1, 2, 3])])
+def test_an_unreadable_spend_stops_the_remaining_languages(monkeypatch, spend_unknown, languages):
+    ran = []
+
+    def fake_run_language(_db, language_id, *_a, **_k):
+        ran.append(language_id)
+        return [batch.ChunkReport(language_id=language_id, cost_usd=None,
+                                  aborted_reason='x', spend_unknown=spend_unknown)]
+
+    monkeypatch.setattr(batch, 'admin_db', lambda: None)
+    monkeypatch.setattr(batch, 'run_language', fake_run_language)
+    monkeypatch.setattr('sys.argv', ['x', '--all-languages', '--ceiling', '5'])
+
+    with pytest.raises(SystemExit) as exc:
+        batch.main()
+
+    assert exc.value.code == 2
+    assert ran == languages

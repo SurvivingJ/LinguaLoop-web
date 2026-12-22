@@ -70,7 +70,7 @@ def _fetch_underserved(db, threshold: int) -> list[tuple[str, str]]:
     counts: dict[int, set] = {}
     for r in paginate(lambda: db.table('dim_classifier_noun_pairs')
               .select('lemma_text, classifier_id')
-              .eq('language_id', LANGUAGE_ID_ZH), 1000):
+              .eq('language_id', LANGUAGE_ID_ZH).order('id'), 1000):
         counts.setdefault(r['classifier_id'], set()).add(r['lemma_text'])
     out = []
     for c in cls:

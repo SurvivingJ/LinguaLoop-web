@@ -6,16 +6,16 @@ Queries rows where frequency_rank IS NULL, computes Zipf scores via wordfreq,
 and updates in batches.
 
 Usage:
-    python scripts/backfill_zipf_scores.py --language cn [--apply] [--limit 500] [--batch-size 50]
+    python scripts/backfill_zipf_scores.py --language zh [--apply] [--limit 500] [--batch-size 50]
     python scripts/backfill_zipf_scores.py --all [--apply]
 
 Options:
-    --language CODE   Language code: cn, en, jp
+    --language CODE   Language code: zh, en, ja
     --all             Process all languages
     --apply           Write the changes (default: dry run)
     --dry-run         Preview changes without writing to DB (the default)
     --limit N         Process at most N rows (default: 0 = all)
-    --batch-size N    Rows per update batch (default: 50)
+    --batch-size N    Rows per update request (default: 500)
 """
 
 import sys
@@ -23,9 +23,9 @@ import logging
 
 # Add parent directory to path for imports
 try:
-    from _common import base_parser, bootstrap
+    from _common import base_parser, bootstrap, bulk_update
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import base_parser, bootstrap
+    from scripts._common import base_parser, bootstrap, bulk_update
 
 bootstrap()
 
@@ -41,7 +41,7 @@ logger = logging.getLogger(__name__)
 
 class ZipfBackfillRunner:
     def __init__(self, language_code: str, dry_run: bool = False,
-                 limit: int = 0, batch_size: int = 50):
+                 limit: int = 0, batch_size: int = 500):
         self.language_code = language_code
         self.dry_run = dry_run
         self.limit = limit
@@ -84,16 +84,9 @@ class ZipfBackfillRunner:
 
     def _update_batch(self, updates: list[dict]):
         """Write a batch of updates to the database."""
-        for item in updates:
-            try:
-                self.db.table('dim_vocabulary') \
-                    .update({'frequency_rank': item['frequency_rank']}) \
-                    .eq('id', item['id']) \
-                    .execute()
-                self.stats['rows_updated'] += 1
-            except Exception as e:
-                logger.error(f"Failed to update id={item['id']}: {e}")
-                self.stats['rows_failed'] += 1
+        changed, failed = bulk_update(self.db, 'dim_vocabulary', updates, self.batch_size)
+        self.stats['rows_updated'] += changed
+        self.stats['rows_failed'] += failed
 
     def run(self):
         """Execute the backfill."""
@@ -164,8 +157,8 @@ def main():
                        help='Process all languages')
     parser.add_argument('--limit', type=int, default=0,
                         help='Max rows to process per language (0=all)')
-    parser.add_argument('--batch-size', type=int, default=50,
-                        help='Rows per update batch')
+    parser.add_argument('--batch-size', type=int, default=500,
+                        help='Rows per update request')
 
     args = parser.parse_args()
 

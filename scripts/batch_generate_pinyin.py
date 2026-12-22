@@ -91,7 +91,7 @@ def run(limit: int = 0, resolve_polyphones: bool = False, dry_run: bool = False)
             else:
                 db.table('tests').update({
                     'pinyin_payload': payload
-                }).eq('id', test_id).execute()
+                }, returning='minimal').eq('id', test_id).execute()
 
             processed += 1
 

@@ -42,8 +42,8 @@ from services.prompt_service import get_template_config  # noqa: F401 — resolv
 from services.test_generation.schemas import likert_to_verdict  # noqa: F401
 
 from .base import (
-    JudgeOutcome, JudgeSpec, accept_item, candidate_outcome, empty_meta,
-    llm_call_kwargs, log_verdict, numbered, run_candidate_judge, split_rejected,
+    JudgeSpec, empty_meta,
+    llm_call_kwargs, numbered, run_candidate_judge, split_rejected,
     log_judge_verdict,  # noqa: F401 — resolved by the runner
 )
 
@@ -121,26 +121,6 @@ def filter_particle_foils(
         db, sentence_with_blank, correct_particle, foils, language_id,
     )
     return split_rejected(foils, judged)
-
-
-def judge_particle(
-    db,
-    sentence_with_blank: str,
-    correct_particle: str,
-    candidate: str,
-    language_id: int,
-) -> JudgeOutcome:
-    """Single-candidate verdict, for the planted-defect test and admin tools."""
-    if not candidate:
-        return accept_item('no candidate particle to judge')
-
-    judged = _judge_candidates(
-        db, sentence_with_blank, correct_particle, [candidate], language_id,
-    )
-    outcome = candidate_outcome(judged, candidate)
-    if judged['ok']:
-        log_verdict(_SPEC, judged['model'], outcome.verdict, outcome.confidence)
-    return outcome
 
 
 def _judge_candidates(

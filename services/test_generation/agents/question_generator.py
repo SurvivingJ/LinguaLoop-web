@@ -54,42 +54,6 @@ CHOICE_LENGTH_DIRECTIVE = (
 class QuestionGenerator:
     """Generates comprehension questions using LLM."""
 
-    # Question type descriptions for prompting (used only by the legacy
-    # inline fallback below; the active path loads templates from the
-    # prompt_templates table via the orchestrator).
-    QUESTION_TYPE_PROMPTS = {
-        'literal_detail': {
-            'name': 'Literal Detail',
-            'instruction': 'Ask about a specific fact or detail explicitly stated in the text. The answer should be directly findable in the passage.',
-            'cognitive_level': 1
-        },
-        'vocabulary_context': {
-            'name': 'Vocabulary in Context',
-            'instruction': 'Ask about the meaning of a word or phrase as used in the passage. Focus on how context shapes meaning.',
-            'cognitive_level': 1
-        },
-        'main_idea': {
-            'name': 'Main Idea',
-            'instruction': 'Ask about the central theme, main point, or overall purpose of the passage or a paragraph.',
-            'cognitive_level': 2
-        },
-        'supporting_detail': {
-            'name': 'Supporting Detail',
-            'instruction': 'Ask about information that supports or explains the main ideas in the passage.',
-            'cognitive_level': 2
-        },
-        'inference': {
-            'name': 'Inference',
-            'instruction': 'Ask about something not directly stated but that can be concluded from the information given.',
-            'cognitive_level': 3
-        },
-        'author_purpose': {
-            'name': 'Author Purpose/Tone',
-            'instruction': 'Ask about why the author wrote the passage, their attitude, or the intended effect on readers.',
-            'cognitive_level': 3
-        }
-    }
-
     def __init__(self, api_key: str = None, model: str = None):
         """Initialize the Question Generator.
 
@@ -138,8 +102,8 @@ class QuestionGenerator:
         prose: str,
         language_name: str,
         question_type_codes: List[str],
+        prompt_templates: Dict[str, str],
         difficulty: int = 5,
-        prompt_templates: Optional[Dict[str, str]] = None,
         model_override: Optional[str] = None,
         seed: Optional[int] = None,
         language_id: Optional[int] = None,
@@ -236,9 +200,7 @@ class QuestionGenerator:
                         question_type_code=type_code,
                         difficulty=difficulty,
                         kept_questions=kept_snapshot,
-                        prompt_template=(
-                            prompt_templates.get(type_code) if prompt_templates else None
-                        ),
+                        prompt_template=prompt_templates[type_code],
                         model_override=model_override,
                         seed=seed,
                         template_version=template_version,
@@ -287,7 +249,7 @@ class QuestionGenerator:
         question_type_code: str,
         difficulty: int,
         kept_questions: List[str],
-        prompt_template: Optional[str] = None,
+        prompt_template: str,
         model_override: Optional[str] = None,
         seed: Optional[int] = None,
         template_version: Optional[int] = None,
@@ -490,7 +452,7 @@ class QuestionGenerator:
         question_type_code: str,
         difficulty: int,
         previous_questions: List[str],
-        prompt_template: Optional[str] = None,
+        prompt_template: str,
         model_override: Optional[str] = None,
         seed: Optional[int] = None,
         template_version: Optional[int] = None,
@@ -507,28 +469,19 @@ class QuestionGenerator:
         ``avoid_context`` (optional) is a pre-formatted block of this type's
         previously rejected attempts + reasons; when non-empty it is appended to
         the prompt so the regen avoids repeating the same mistake. Appending in
-        code (rather than a template placeholder) keeps this migration-free for
-        both the DB-template and legacy inline paths.
+        code (rather than a template placeholder) keeps this migration-free.
         """
         model = model_override or self.model
 
-        if prompt_template:
-            prompt = prompt_template.format(
-                prose=prose,
-                difficulty=difficulty,
-                previous_questions='; '.join(previous_questions) if previous_questions else 'None',
-                language=language_name,
-            )
-        else:
-            prompt = self._build_question_prompt(
-                prose,
-                language_name,
-                question_type_code,
-                previous_questions,
-            )
+        prompt = prompt_template.format(
+            prose=prose,
+            difficulty=difficulty,
+            previous_questions='; '.join(previous_questions) if previous_questions else 'None',
+            language=language_name,
+        )
 
-        # Appended in code, like avoid_context below, so it reaches both the
-        # DB-template and the legacy inline prompt without a migration.
+        # Appended in code, like avoid_context below, so it reaches the DB
+        # template without a migration.
         if stem_directive:
             prompt = f"{prompt}\n\n{stem_directive}"
         prompt = f"{prompt}\n\n{CHOICE_LENGTH_DIRECTIVE}"
@@ -572,60 +525,6 @@ class QuestionGenerator:
         self.api_call_count += 1
         logger.info(f"Generated {question_type_code} question (answer_index={question.correct_answer_index})")
         return question
-
-    def _build_question_prompt(
-        self,
-        prose: str,
-        language: str,
-        question_type_code: str,
-        previous_questions: List[str]
-    ) -> str:
-        """Build legacy inline prompt for question generation.
-
-        Used only when no DB template is supplied for the question type;
-        the active code path passes templates from prompt_templates via the
-        orchestrator.
-        """
-        type_info = self.QUESTION_TYPE_PROMPTS.get(
-            question_type_code,
-            {'name': 'General', 'instruction': 'Ask a comprehension question.', 'cognitive_level': 1}
-        )
-
-        previous_text = '; '.join(previous_questions) if previous_questions else 'None'
-
-        return f"""Generate a multiple-choice comprehension question in {language}.
-
-PASSAGE:
-{prose}
-
-QUESTION TYPE: {type_info['name']}
-INSTRUCTION: {type_info['instruction']}
-
-PREVIOUSLY ASKED QUESTIONS: {previous_text}
-
-Requirements:
-1. Write the question and ALL choices ONLY in {language}. Do not use English.
-2. Create exactly 4 answer choices, all distinct.
-3. Exactly one choice is correct.
-4. Each incorrect choice (distractor) is tagged with a type:
-   - "semantic": plausible word/phrase that is wrong in meaning
-   - "grammatical": correct word used in wrong grammatical form
-   - "contextual": correct word/phrase used in wrong context or register
-5. Avoid questions similar to previously asked ones.
-6. Match the cognitive level ({type_info['cognitive_level']}/3) in complexity.
-
-Return ONLY valid JSON in this exact shape:
-{{
-    "question_text": "Your question text in {language}",
-    "choices": ["Choice 1", "Choice 2", "Choice 3", "Choice 4"],
-    "answer": "The correct choice (must exactly match one element of choices)",
-    "explanation": "Brief explanation of why the correct answer is correct",
-    "distractor_types": ["semantic", null, "contextual", "grammatical"]
-}}
-
-The `answer` field must reproduce one of the four `choices` strings verbatim.
-The `distractor_types` array uses null for the correct choice's slot.
-"""
 
     def _apply_judges(
         self,

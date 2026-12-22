@@ -980,50 +980,33 @@ def plan_for_tests(db, user_id: str, language_id: int, tests: list[dict]) -> dic
 
     ``tests`` are daily-load test dicts (id, test_type, slot_type, is_completed).
     Returns {test_id: {unknown_share, unknown, n, plan_mode, minutes_est}} for
-    tests that have linked senses. One query per table for the whole day.
-
-    The daily session calls this from its concurrent read batch, so the reads
-    here stay sequential (a nested batch could starve the shared pool).
+    tests that have linked senses, from one call for the whole day.
     """
     wanted = [t for t in tests if t.get('test_type') in PRESTUDY_TEST_TYPES and t.get('id')]
     if not wanted:
         return {}
-    # One round trip for the five reads below (ADR-043 option B); None when the
-    # bundle is not deployed yet or fails, then the per-table reads.
+    # One round trip for everything the plan reads (ADR-043 option B). When it
+    # fails the day is shown without prestudy figures.
     from services.optional_rpc import call_bundle
     bundle = call_bundle(db, 'prestudy_plan_inputs', {
         'p_user_id': user_id, 'p_language_id': language_id,
         'p_test_ids': [t['id'] for t in wanted],
     })
-    with_exercises: Optional[set[int]] = None
-    if bundle is not None:
-        rows = bundle.get('tests') or []
-        knowledge = {str(k['sense_id']): {'p': float(k['p_known']), 'status': k.get('status'),
-                                          'n': k.get('evidence_count') or 0}
-                     for k in (bundle.get('knowledge') or [])}
-        freq: dict[int, Optional[float]] = {int(r['id']): r.get('frequency_rank')
-                                            for r in (bundle.get('freq') or [])}
-        raw_ability = bundle.get('ability_zipf')
-        ability = float(raw_ability) if raw_ability is not None else DEFAULT_ABILITY_ZIPF
-        with_exercises = {int(s) for s in (bundle.get('with_exercises') or [])}
-    else:
-        rows = db.table('tests').select('id, vocab_sense_ids').in_('id', [t['id'] for t in wanted]).execute().data or []
-    senses_by_test = {r['id']: sorted({int(s) for s in (r.get('vocab_sense_ids') or []) if s}) for r in rows}
+    if bundle is None:
+        return {}
+    senses_by_test = {r['id']: sorted({int(s) for s in (r.get('vocab_sense_ids') or []) if s})
+                      for r in (bundle.get('tests') or [])}
     all_ids = sorted({s for ids in senses_by_test.values() for s in ids})
     if not all_ids:
         return {}
-    if bundle is None:
-        # Knowledge and ability are independent; frequency is read for the
-        # senses the learner has no knowledge row for.
-        knowledge, ability = run_parallel(
-            lambda: _load_knowledge(db, user_id, all_ids),
-            lambda: _ability_zipf(db, user_id, language_id),
-        )
-        missing = [s for s in all_ids if str(s) not in knowledge]
-        freq = {int(r['id']): (r.get('dim_vocabulary') or {}).get('frequency_rank')
-                for r in read_chunks(lambda part: db.table('dim_word_senses')
-                                     .select('id, dim_vocabulary(frequency_rank)').in_('id', part)
-                                     .execute().data, missing)}
+    knowledge = {str(k['sense_id']): {'p': float(k['p_known']), 'status': k.get('status'),
+                                      'n': k.get('evidence_count') or 0}
+                 for k in (bundle.get('knowledge') or [])}
+    freq: dict[int, Optional[float]] = {int(r['id']): r.get('frequency_rank')
+                                        for r in (bundle.get('freq') or [])}
+    raw_ability = bundle.get('ability_zipf')
+    ability = float(raw_ability) if raw_ability is not None else DEFAULT_ABILITY_ZIPF
+    with_exercises = {int(s) for s in (bundle.get('with_exercises') or [])}
 
     p = _p_known_fn(knowledge, freq, ability)
     # The page's drill rule (drill_sense_ids); every linked sense counts here (no
@@ -1032,10 +1015,7 @@ def plan_for_tests(db, user_id: str, language_id: int, tests: list[dict]) -> dic
     drill_by_test = {tid: drill_sense_ids(ids, described, knowledge, ability)
                      for tid, ids in senses_by_test.items()}
     top = sorted({s for d in drill_by_test.values() for s in d})
-    if with_exercises is not None:
-        have_ex = with_exercises & set(top)
-    else:
-        have_ex = senses_with_exercises(db, top) if top else set()
+    have_ex = with_exercises & set(top)
     plans: dict[str, dict] = {}
     for tid, ids in senses_by_test.items():
         if not ids:

@@ -31,7 +31,7 @@ and rejected.
 | 4 | quality sample | `python3 scratch_offline/nt_judge.py RUN --source reviewed --model opus --effort medium --rubric 3` on ~10% of runs |
 | 5 | assemble + capture the uploader's writes | `python3 scratch_offline/assemble_all.py --lang <lang>` |
 | 6 | package the SQL | `python3 scratch_offline/package_upload.py data/exercise_seeding/<lang>/payload_wf/writes.jsonl data/exercise_seeding/<lang>/upload --lang <lang>` |
-| 7 | apply, verify, render | `psql … -f upload/apply_all.sql`, `verify.sql`, then stage 8 + render (below) |
+| 7 | apply, verify, render | `python3 scratch_offline/upload_asset_files.py data/exercise_seeding/<lang>/upload`, then `psql … -f upload/apply_all.sql`, `verify.sql`, then stage 8 + render (below) |
 
 Steps 2–6 resume: re-running a step skips finished work and never re-pays.
 
@@ -128,7 +128,9 @@ Configuration lives in `scratch_offline/nt_pipeline.py` (`AUTHOR_ARGS`,
   wrong headword/POS, definition ≠ usage). List them in
   `data/exercise_seeding/<lang>/issues/` for the user; regenerating does not
   fix them.
-- **Packages:** `package_upload.py` writes `apply_all.sql` (one transaction),
+- **Packages:** `package_upload.py` writes `word-asset-content/` (the content
+  files; upload them **before** the SQL, which refuses to run without them),
+  `apply_all.sql` (one transaction),
   ~1 MB `chunks/` (each its own transaction, for the Supabase SQL editor),
   `word_assets.csv`, `verify.sql` and a README. Use `--exclude-csv
   <earlier>/word_assets.csv` for a delta. Files over 50 MB do not belong in

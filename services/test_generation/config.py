@@ -26,9 +26,6 @@ class TestGenConfig:
     target_difficulties: List[int] = field(
         default_factory=lambda: [1, 3, 6, 9]  # Default: A2, B2, C2
     )
-    questions_per_test: int = field(
-        default_factory=lambda: int(os.getenv('TEST_GEN_QUESTIONS', '5'))
-    )
     # Per-question-type regeneration budget. Each question type is generated →
     # judged → validated as a unit; on any judge/validator rejection the type is
     # regenerated with feedback (the rejected attempt + reason) up to this many
@@ -148,23 +145,9 @@ class TestGenConfig:
         default_factory=lambda: float(os.getenv('TEST_GEN_QUESTION_TEMP', '0.3'))
     )
 
-    # TTS Configuration
-    default_tts_model: str = field(
-        default_factory=lambda: os.getenv('TEST_GEN_TTS_MODEL', 'tts-1')
-    )
-    default_tts_voice: str = field(
-        default_factory=lambda: os.getenv('TEST_GEN_TTS_VOICE', 'alloy')
-    )
-    default_tts_speed: float = field(
-        default_factory=lambda: float(os.getenv('TEST_GEN_TTS_SPEED', '1.0'))
-    )
-
     # Retry Configuration
     max_retries: int = field(
         default_factory=lambda: int(os.getenv('TEST_GEN_MAX_RETRIES', '3'))
-    )
-    retry_delay: float = field(
-        default_factory=lambda: float(os.getenv('TEST_GEN_RETRY_DELAY', '2.0'))
     )
 
     # Operational Settings

@@ -51,5 +51,17 @@ def test_non_runtime_data_stays_out_of_the_deploy():
         assert not shipped, f'{name} ships non-runtime {shipped}'
 
 
+def test_every_scheduled_job_ships_with_the_app():
+    # The scheduler imports a job when it fires and only logs a failure, so a
+    # target left out of the deploy stops running without anyone noticing.
+    from web.scheduler import JOBS
+    for name in ('.slugignore', '.dockerignore'):
+        patterns = _entries(name)
+        for job in JOBS:
+            path = job.target.split(':')[0].replace('.', '/') + '.py'
+            assert (ROOT / path).is_file(), path
+            assert not _ignored(path, patterns), f'{job.id}: {path} is excluded by {name}'
+
+
 def test_no_wheel_is_committed():
     assert not list(ROOT.glob('*.whl')), 'install packages by version from requirements.txt'

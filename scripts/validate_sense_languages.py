@@ -7,10 +7,10 @@ for Chinese words, etc.). Example sentences should also be in the target languag
 Uses LLM to regenerate bad entries when --fix is specified.
 
 Usage:
-    python scripts/validate_sense_languages.py --language cn [--limit 100] [--fix] [--apply]
+    python scripts/validate_sense_languages.py --language zh [--limit 100] [--fix] [--apply]
 
 Options:
-    --language CODE   Required. Language code: cn, en, jp
+    --language CODE   Required. Language code: zh, en, ja
     --limit N         Process at most N senses (default: all)
     --fix             Regenerate bad entries via LLM (default: report only)
     --apply           With --fix, write the regenerated entries (default: dry run)
@@ -267,7 +267,7 @@ def run_validation(language_code: str, limit: int = 0, fix: bool = False,
             else:
                 try:
                     db.table('dim_word_senses') \
-                        .update({'definition': new_def}) \
+                        .update({'definition': new_def}, returning='minimal') \
                         .eq('id', sense_id) \
                         .execute()
                     stats['definition_fixed'] += 1
@@ -296,7 +296,7 @@ def run_validation(language_code: str, limit: int = 0, fix: bool = False,
             else:
                 try:
                     db.table('dim_word_senses') \
-                        .update({'example_sentence': new_example}) \
+                        .update({'example_sentence': new_example}, returning='minimal') \
                         .eq('id', sense_id) \
                         .execute()
                     stats['example_fixed'] += 1

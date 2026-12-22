@@ -8,7 +8,7 @@ import logging
 from typing import Optional, Dict, List, Tuple
 
 from config import Config
-from services.supabase_factory import get_supabase
+from services.supabase_factory import get_supabase_admin
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +19,6 @@ logger = logging.getLogger(__name__)
 
 VALID_LANGUAGE_IDS = Config.VALID_LANGUAGE_IDS
 LANGUAGE_ID_TO_NAME = Config.LANGUAGE_ID_TO_NAME
-LANGUAGE_NAME_TO_ID = {v: k for k, v in LANGUAGE_ID_TO_NAME.items()}
 LANGUAGE_ID_TO_CODE = {k: v['code'] for k, v in Config.LANGUAGES.items()}
 LANGUAGE_ID_TO_DISPLAY = {k: v['display'] for k, v in Config.LANGUAGES.items()}
 
@@ -41,7 +40,7 @@ class DimensionService:
     @classmethod
     def initialize(cls, supabase_client=None) -> None:
         """Pre-load dimension tables into cache."""
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return
 
@@ -94,19 +93,6 @@ class DimensionService:
         return cls._languages_metadata
 
     @classmethod
-    def get_exercise_capabilities(cls, language_id: Optional[int] = None) -> List[Dict]:
-        """Return cached dim_exercise_capabilities rows (TASK-504 routing matrix).
-
-        With `language_id`, returns only that language's rows. The DB copy is the
-        runtime source of truth; the in-code mirror in
-        services.vocabulary_ladder.config (CAPABILITY_MATRIX) is the seed +
-        offline routing source and must stay in sync with it.
-        """
-        if language_id is None:
-            return cls._exercise_capabilities
-        return [r for r in cls._exercise_capabilities if r.get('language_id') == language_id]
-
-    @classmethod
     def get_all_test_types(cls, supabase_client=None) -> List[Dict] | Tuple[Dict[str, int], Dict[int, str]]:
         """Return cached test type metadata.
 
@@ -124,7 +110,7 @@ class DimensionService:
             id_to_code = {v: k for k, v in cls._test_type_cache.items()}
             return cls._test_type_cache.copy(), id_to_code
 
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return []
 
@@ -155,7 +141,7 @@ class DimensionService:
             return cls._language_cache[code]
 
         # Query database if not cached
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return None
 
@@ -197,7 +183,7 @@ class DimensionService:
             return cls._test_type_cache[code]
 
         # Query database if not cached
-        client = supabase_client or get_supabase()
+        client = supabase_client or get_supabase_admin()
         if not client:
             return None
 

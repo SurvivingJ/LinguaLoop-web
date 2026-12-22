@@ -4,7 +4,7 @@ feature: knowledge-report
 prose_page: ../features/knowledge-report.md
 tech_page: ../features/knowledge-report.tech.md
 total_tasks: 40
-done: 14
+done: 15
 ---
 
 # Knowledge Report — Task Breakdown
@@ -588,7 +588,7 @@ appears as `'-ism`) and import the Anki file.
 
 ## TASK-1049: List RPCs, word-list store and route (LIVE-DB)
 
-**Status:** [ ] Not Started
+**Status:** [~] In Progress — store, `knowledge_list_buckets` (applied live 2026-12-22), level-words route built (§18); `knowledge_report_list_words` not written
 **Feature:** knowledge-report
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -629,7 +629,7 @@ virtual `my_word_list`. Works before any list file exists: tests use `InMemoryBa
 
 ## TASK-1050: List cards (summary) and the Pro Lists tab
 
-**Status:** [ ] Not Started
+**Status:** [~] In Progress — level path built 2026-12-22 (§18); imported-list tab not built
 **Feature:** knowledge-report
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -687,7 +687,7 @@ the ladder shows them in daily practice (P2). One of the four Pro launch gate it
 
 ## TASK-1052: Word-list builder and upload script [?]
 
-**Status:** [?] Blocked — needs OQ2 (HSK edition) and OQ3 (licences, list-subset export) answered
+**Status:** [~] In Progress — builder built and used for TASK-1053 on 2026-12-22; its tests are in `tests/test_word_lists.py`; HSK rates not reconciled with the research table (source is the mockup)
 **Feature:** knowledge-report
 **Type:** infra
 **Complexity:** M (3-8h)
@@ -725,9 +725,9 @@ with `--upload`, store it as a new immutable version `word-lists/<list_code>/v<N
 
 ---
 
-## TASK-1053: Upload the exam lists to Storage [?] (LIVE-STORAGE, owner)
+## TASK-1053: Upload the exam lists to Storage [x] (LIVE-STORAGE, owner)
 
-**Status:** [?] Blocked — OQ2 and OQ3 only (the files live in Storage, so no database size gate — ADR-054, revised 2026-11-18)
+**Status:** [x] Done (2026-12-22) — both lists uploaded as v1; level counts read back for a zh and a ja learner
 **Feature:** knowledge-report
 **Type:** infra
 **Complexity:** S (1-3h)
@@ -981,7 +981,7 @@ The zh pool covers 3,643 of 12,802 zh lemmas because it was not refreshed after 
 seeding (`wiki/features/calibration.tech.md:667-675`). Refresh it so the zh/zh frame covers the dictionary.
 
 **Acceptance Criteria:**
-- [ ] `PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --refresh-pool` and the cache fill run; `--coverage` output recorded.
+- [ ] `PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --refresh-pool --apply` and the cache fill run; `--coverage` output recorded.
 - [ ] Pool and cache bytes before and after recorded in `wiki/log.md`.
 - [ ] `knowledge_frame_bands()->'1:1'` sums to ≥ 12,000; the growth card shows the pool-change notice for zh learners with snapshots.
 
@@ -1157,9 +1157,9 @@ about X–Y% of them."
 
 ---
 
-## TASK-1072: Goal-path layout (mockup C) in the spec and the page [?]
+## TASK-1072: Goal-path layout (mockup C) in the spec and the page [~]
 
-**Status:** [?] Blocked — OQ35 (where the goal and exam date are stored) and OQ36 (per-level 30-day change)
+**Status:** [~] In Progress — page built 2026-12-22 (§18); not deployed; goal stored in the browser (OQ35); per-level 30-day change not built (OQ36)
 **Feature:** knowledge-report
 **Type:** feature
 **Complexity:** L (1-2d)

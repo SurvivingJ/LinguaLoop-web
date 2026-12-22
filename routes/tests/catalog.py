@@ -9,8 +9,9 @@ from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
 from services.pinyin_format import display_pronunciation
 from services import attempts
+from services.dimension_service import parse_language_id
 from services.test_service import (
-    TestService, NoMatchingAttemptError, get_test_service, parse_language_id,
+    TestService, NoMatchingAttemptError, get_test_service,
     get_test_content, get_test_skill_ratings, list_tests_with_ratings,
 )
 from utils.responses import (

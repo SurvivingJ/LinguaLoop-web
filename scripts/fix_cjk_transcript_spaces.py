@@ -86,7 +86,7 @@ def main() -> int:
                   fh, ensure_ascii=False)
     log.info('backup written: %s', path)
     db.table('tests').update({'transcript': new_text, 'vocab_token_map': new_map, 'vocab_sense_ids': new_ids,
-                              'pinyin_payload': pinyin}).eq('id', t['id']).execute()
+                              'pinyin_payload': pinyin}, returning='minimal').eq('id', t['id']).execute()
     log.info('applied; now run: python scripts/build_test_sentences.py --apply --test-id %s', t['id'])
     return 0
 

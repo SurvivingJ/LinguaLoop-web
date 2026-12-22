@@ -11,6 +11,7 @@ Usage:
     python scripts/mint_test_token.py --json     # prints the full session JSON
 """
 
+import argparse
 import json
 import os
 import sys
@@ -36,5 +37,8 @@ def mint_session() -> dict:
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Mint an access token for the test account.')
+    parser.add_argument('--json', action='store_true', help='print the full session JSON')
+    args = parser.parse_args()
     session = mint_session()
-    print(json.dumps(session) if '--json' in sys.argv else session['access_token'])
+    print(json.dumps(session) if args.json else session['access_token'])

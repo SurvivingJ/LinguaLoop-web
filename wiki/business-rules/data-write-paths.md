@@ -15,7 +15,7 @@ States who may write which data in LinguaLoop after the security hardening (ADR-
 
 ## How It Works
 - All writes and all RPC calls go through Flask using the service-role client. The browser talks only to Flask.
-- Client roles (anon, authenticated) hold no write privileges on any public table. Own-row reads are kept where a table has an own-row SELECT policy.
+- Client roles (anon, authenticated) hold no privileges, read or write, on any public table or view (reads closed 2026-12-22, [[decisions/ADR-034-no-client-db-writes]]).
 - Admin operations also go through Flask with the service role; there is no admin-JWT write policy on users.
 - The only functions callable by client roles are is_admin and is_moderator, used by RLS policies, and they answer only for the caller's own id.
 - Future tables and functions get no automatic client grants; migrations must grant explicitly (see migrations/CLAUDE.md).

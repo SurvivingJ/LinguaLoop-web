@@ -68,9 +68,9 @@ from threading import Lock
 # Run-as-script bootstrap (mirrors scripts/measure_judge_flag_rate.py): repo
 # root on the path and .env loaded before any app service is imported.
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, paginate
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, paginate
 
 bootstrap(log_level=None)
 
@@ -497,15 +497,13 @@ def report(results: list[dict]) -> None:
 
 def report_cost(db, arms: list[str], since: str) -> None:
     """Read spend back out of llm_calls — the run's own rows, by arm tag."""
-    rows = (
-        db.table("llm_calls")
+    rows = list(paginate(
+        lambda: db.table("llm_calls")
         .select("task_name, model, cost_usd")
         .in_("task_name", [f"entail_{a}" for a in arms])
         .gte("created_at", since)
-        .execute()
-        .data
-        or []
-    )
+        .order("id")
+    ))
     if not rows:
         print("\n[warn] no llm_calls rows found for this run; cost unavailable")
         return

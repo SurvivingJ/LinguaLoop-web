@@ -94,6 +94,10 @@ class _Query:
         self.filters.append((col, '>=', val))
         return self
 
+    def in_(self, col, values):
+        self.filters.append((col, 'in', [str(v) for v in values]))
+        return self
+
     def order(self, col, desc=False):
         self.order_by = (col, desc)
         return self
@@ -112,6 +116,8 @@ class _Query:
             if op == '==' and str(have) != str(val):
                 return False
             if op == '>=' and (have is None or str(have) < str(val)):
+                return False
+            if op == 'in' and str(have) not in val:
                 return False
         return True
 

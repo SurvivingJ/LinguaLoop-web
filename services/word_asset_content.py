@@ -234,7 +234,7 @@ def row_fields(db, sense_id: int, language_id: int, asset_type: str, content) ->
     path = put_bundle(language_id, sense_id, bundle)
     others = sorted(t for t in bundle if t != asset_type)
     if others:
-        (db.table(TABLE).update({'content': None, 'content_path': path})
+        (db.table(TABLE).update({'content': None, 'content_path': path}, returning='minimal')
          .eq('sense_id', int(sense_id)).in_('asset_type', others).execute())
     return {**fields, 'content': None, 'content_path': path}
 

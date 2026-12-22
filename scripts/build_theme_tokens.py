@@ -10,6 +10,7 @@ until it does.
     python scripts/build_theme_tokens.py          # rewrites the block
     python scripts/build_theme_tokens.py --check  # exit 1 if styles.css is out of date
 """
+import argparse
 import os
 import sys
 
@@ -205,7 +206,11 @@ for name in T:
     out.append(emit(sel, L))
     out.append('\n')
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Write the theme token blocks in static/css/styles.css.')
+    parser.add_argument('--check', action='store_true',
+                        help='write nothing; exit 1 if the file is out of date')
+    args = parser.parse_args(argv)
     if warn:
         print('\n'.join(warn))
         return 1
@@ -214,7 +219,7 @@ def main():
         css = fh.read()
     a, b = css.index(START), css.index(END)
     new = css[:a] + gen + css[b:]
-    if '--check' in sys.argv:
+    if args.check:
         if new != css:
             print('static/css/styles.css tokens are out of date: run scripts/build_theme_tokens.py')
             return 1

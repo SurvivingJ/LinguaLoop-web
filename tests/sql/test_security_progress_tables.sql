@@ -91,8 +91,9 @@ BEGIN
     IF has_table_privilege('anon', 'public.'||t, 'SELECT') THEN
       RAISE EXCEPTION 'FAIL: anon has SELECT on %', t;
     END IF;
-    IF NOT has_table_privilege('authenticated', 'public.'||t, 'SELECT') THEN
-      RAISE EXCEPTION 'FAIL: authenticated lost own-row SELECT on %', t;
+    -- security_close_client_reads.sql (2026-12-22): no client read either
+    IF has_table_privilege('authenticated', 'public.'||t, 'SELECT') THEN
+      RAISE EXCEPTION 'FAIL: authenticated has SELECT on %', t;
     END IF;
     IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid = ('public.'||t)::regclass) THEN
       RAISE EXCEPTION 'FAIL: RLS off on %', t;

@@ -107,11 +107,11 @@ class _FakeTable:
     def __init__(self, log, name):
         self.log, self.name = log, name
 
-    def update(self, data):
+    def update(self, data, returning=None):
         self.log.append((self.name, 'update', data))
         return self
 
-    def insert(self, data):
+    def insert(self, data, returning=None):
         self.log.append((self.name, 'insert', data))
         return self
 

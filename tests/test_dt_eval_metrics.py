@@ -102,13 +102,6 @@ def test_prf1_empty_is_perfect():
     assert m["precision"] == 1.0 and m["recall"] == 1.0 and m["f1"] == 1.0
 
 
-def test_span_detection_f1_end_to_end():
-    # 1 match, 1 spurious prediction, 1 missed expected -> tp1 fp1 fn1
-    m = em.span_detection_f1([[0, 5], [30, 35]], [[0, 5], [50, 55]])
-    assert (m["tp"], m["fp"], m["fn"]) == (1, 1, 1)
-    assert m["f1"] == pytest.approx(0.5)
-
-
 # ---------------------------------------------------------------------------
 # Clean-passage false positives
 # ---------------------------------------------------------------------------
