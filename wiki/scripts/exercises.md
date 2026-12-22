@@ -13,7 +13,7 @@ Rules that apply to every script (dry runs, language codes, settings) are in [[s
 
 ## `run_generation_batch.py`
 
-The main hosted-model build: makes assets and renders exercises for the top N words of a language, in resumable chunks with a dollar `--ceiling`. If the spend query itself fails, spend is taken as $0 and only a warning is logged, so watch the log on long runs.
+The main hosted-model build: makes assets and renders exercises for the top N words of a language, in resumable chunks with a dollar `--ceiling`. With a ceiling, the whole run stops if it cannot read what it has spent; start it again to carry on, since finished words are skipped.
 
 - **Writes:** WRITES BY DEFAULT: `word_assets`, exercises
 - **Cost:** LLM, limited by `--ceiling`
