@@ -81,9 +81,6 @@ class TopicGenConfig:
             os.getenv('TOPIC_SIMILARITY_THRESHOLDS_BY_TIER', '')
         )
     )
-    max_candidates_per_run: int = field(
-        default_factory=lambda: int(os.getenv('TOPIC_MAX_CANDIDATES', '10'))
-    )
 
     # Per-tier ideation (ADR-003 age tiers). The Explorer runs once per tier so
     # a run yields a spread across levels and each tier gets its own prompt

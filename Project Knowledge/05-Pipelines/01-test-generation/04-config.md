@@ -12,7 +12,6 @@ The `TestGenConfig` dataclass holds all configuration for the test generation pi
 |-------|------|---------|--------------|-------------|
 | `batch_size` | `int` | `50` | `TEST_GEN_BATCH_SIZE` | Max queue items to process per run |
 | `target_difficulties` | `List[int]` | `[1, 3, 6, 9]` | `TEST_GEN_TARGET_DIFFICULTIES` (JSON) | Difficulty levels to generate tests for |
-| `questions_per_test` | `int` | `5` | `TEST_GEN_QUESTIONS` | Number of questions per test |
 
 ### LLM Configuration (via OpenRouter)
 
@@ -27,16 +26,12 @@ The `TestGenConfig` dataclass holds all configuration for the test generation pi
 
 | Field | Type | Default | Env Variable | Description |
 |-------|------|---------|--------------|-------------|
-| `default_tts_model` | `str` | `tts-1` | `TEST_GEN_TTS_MODEL` | Default TTS model (legacy, Azure uses voices) |
-| `default_tts_voice` | `str` | `alloy` | `TEST_GEN_TTS_VOICE` | Default TTS voice |
-| `default_tts_speed` | `float` | `1.0` | `TEST_GEN_TTS_SPEED` | Default playback speed |
 
 ### Retry Configuration
 
 | Field | Type | Default | Env Variable | Description |
 |-------|------|---------|--------------|-------------|
 | `max_retries` | `int` | `3` | `TEST_GEN_MAX_RETRIES` | Max LLM call retries |
-| `retry_delay` | `float` | `2.0` | `TEST_GEN_RETRY_DELAY` | Base retry delay in seconds |
 
 ### Operational Settings
 
