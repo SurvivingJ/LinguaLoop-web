@@ -7,6 +7,7 @@ is run.
 
     PYTHONPATH=. python scripts/backfill_word_asset_content.py                    # dry run (default)
     PYTHONPATH=. python scripts/backfill_word_asset_content.py --apply --max-senses 2000
+    PYTHONPATH=. python scripts/backfill_word_asset_content.py --apply --max-senses 2000 --after-sense 39648
     PYTHONPATH=. python scripts/backfill_word_asset_content.py --verify           # read-only check
     PYTHONPATH=. python scripts/backfill_word_asset_content.py --restore [--apply]   # undo
     PYTHONPATH=. python scripts/backfill_word_asset_content.py --orphans [--apply]   # unreferenced files
@@ -15,6 +16,12 @@ Per sense (--apply): read the inline rows, write {asset_type: content} to
 {lang}/{sense_id}.{sha256[:16]}.json, read the file back and compare, then call
 word_assets_move_content, which sets content_path and clears content in ONE update per
 row and skips any row whose content changed since it was read.
+
+Late chunks: listing the next inline rows walks past every row already moved, which once
+ran into the 8 s statement timeout (2026-12-22, nothing moved). --after-sense N starts
+the listing after sense N; use one less than the lowest sense that still has inline rows:
+`SELECT min(sense_id) - 1 FROM word_assets WHERE content IS NOT NULL;`. A sense at or
+below N is not looked at, so a number that is too high leaves rows inline.
 
 Database space: every moved row leaves a dead row version until VACUUM. Run in chunks
 (--max-senses 2000 is ~14k rows) and run `VACUUM public.word_assets;` in the SQL editor
@@ -57,10 +64,12 @@ def _columns(db) -> str:
     return COLUMNS if _has_path_column else COLUMNS.replace(', content_path', '')
 
 
-def iter_senses(db, *, inline: bool | None = None, max_senses: int | None = None):
+def iter_senses(db, *, inline: bool | None = None, max_senses: int | None = None,
+                after_sense: int | None = None):
     """Yield ``(sense_id, rows)`` in sense order. ``inline`` True: only rows with content;
-    False: only rows with content NULL; None: every row."""
-    last = None
+    False: only rows with content NULL; None: every row. ``after_sense``: only senses
+    above this id."""
+    last = after_sense
     done = 0
     while True:
         q = db.table(wac.TABLE).select(_columns(db))
@@ -116,7 +125,8 @@ def move_sense(db, sense_id: int, rows: list, apply: bool) -> tuple[str, int, in
 def run_move(db, args) -> int:
     totals = Counter()
     samples = []
-    for sid, rows in iter_senses(db, inline=True, max_senses=args.max_senses):
+    for sid, rows in iter_senses(db, inline=True, max_senses=args.max_senses,
+                                 after_sense=args.after_sense):
         try:
             path, size, moved = move_sense(db, sid, rows, args.apply)
         except Exception as exc:
@@ -215,7 +225,11 @@ def main(argv=None) -> int:
     ap.add_argument('--restore', action='store_true', help='put content back inline')
     ap.add_argument('--orphans', action='store_true', help='files no row points at')
     ap.add_argument('--max-senses', type=int, default=None)
+    ap.add_argument('--after-sense', type=int, default=None,
+                    help='move / dry run only: start after this sense_id')
     args = ap.parse_args(argv)
+    if args.after_sense is not None and (args.verify or args.restore or args.orphans):
+        ap.error('--after-sense applies to the move and its dry run only')
     logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
 
     from dotenv import load_dotenv

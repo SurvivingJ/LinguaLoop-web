@@ -38,3 +38,10 @@ they correct jieba's dictionary tag, e.g. 研发 j -> v, 合格 n -> a. Generate
 write (the sense generator's, authoring pipelines', Chinese grammar labels).
 Re-run it after labels change; the file is only applied to tags, never to how
 text is split.
+
+## gloss_pool_<study>_<gloss>.json.gz
+Every English gloss of the Chinese (`1_2`) and Japanese (`3_2`) words, with the
+word, frequency and part of speech. The web server reads these at start-up
+instead of paging the database, then adds glosses newer than the file. Written
+by `scripts/build_gloss_pool_files.py`; rebuild and commit after glosses are
+edited or deleted in bulk.

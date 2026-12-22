@@ -336,7 +336,7 @@ class VocabBackfillRunner:
                         'vocab_sense_ids': sense_ids,
                         'vocab_sense_stats': vocab_stats,
                         'vocab_token_map': token_map,
-                    }) \
+                    }, returning='minimal') \
                     .eq('id', test_id) \
                     .execute()
 

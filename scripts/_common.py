@@ -63,6 +63,33 @@ def paginate(query_builder, page_size: int = 1000):
         start += page_size
 
 
+def bulk_update(db, table: str, rows: list[dict], chunk: int = 500, *,
+                strict: bool = False) -> tuple[int, int]:
+    """Give many rows different values, one request per ``chunk`` rows instead of one per row.
+
+    ``rows`` are ``{'id': ..., column: value, ...}``, all with the same columns and no id
+    twice (migrations/bulk_update_rpc.sql). Returns ``(changed, failed)``: rows that already
+    hold their value are left alone and counted in neither. A chunk is written whole or not
+    at all; a refused one is logged, counted as failed, and the rest go on. With ``strict``
+    it raises instead, for writes that later steps rely on.
+
+    Pass a smaller ``chunk`` when a row is large (long text, word maps, vectors).
+    """
+    changed = failed = 0
+    for start in range(0, len(rows), chunk):
+        part = rows[start:start + chunk]
+        try:
+            changed += db.rpc('bulk_update', {'p_table': table, 'p_rows': part}).execute().data or 0
+        except Exception as e:  # noqa: BLE001 -- a refused chunk must not end the run
+            if strict:
+                raise
+            logging.getLogger(__name__).error(
+                'bulk update of %s failed for %d rows (ids %s to %s): %s',
+                table, len(part), part[0].get('id'), part[-1].get('id'), e)
+            failed += len(part)
+    return changed, failed
+
+
 class ApplyArgumentParser(argparse.ArgumentParser):
     """An ArgumentParser that enforces the write convention after parsing.
 

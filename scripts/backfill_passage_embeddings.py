@@ -19,9 +19,9 @@ import logging
 import sys
 
 try:
-    from _common import admin_db, bootstrap
+    from _common import admin_db, bootstrap, bulk_update
 except ImportError:  # run or imported as scripts.<name>
-    from scripts._common import admin_db, bootstrap
+    from scripts._common import admin_db, bootstrap, bulk_update
 
 bootstrap(log_level=None)
 
@@ -67,13 +67,10 @@ def main(argv=None) -> int:
     for i in range(0, len(rows), args.batch):
         window = rows[i:i + args.batch]
         vectors = embedder.embed_batch([r['transcript'] for r in window])
-        for r, v in zip(window, vectors):
-            try:
-                db.table('tests').update({'passage_embedding': v}).eq('id', r['id']).execute()
-                done += 1
-            except Exception as exc:  # noqa: BLE001 -- report and continue
-                failed += 1
-                logger.error('update failed for %s: %s', r['id'], exc)
+        stored, refused = bulk_update(db, 'tests', [{'id': r['id'], 'passage_embedding': v}
+                                                    for r, v in zip(window, vectors)], 50)
+        done += stored
+        failed += refused
         logger.info('  %d/%d embedded', done, len(rows))
     logger.info('done: %d embedded, %d failed, %d api calls (model %s)',
                 done, failed, embedder.api_call_count, embedder.model)

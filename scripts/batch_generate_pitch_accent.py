@@ -78,7 +78,7 @@ def run(limit: int = 0, dry_run: bool = False):
                 print(json.dumps(payload[:5], ensure_ascii=False, indent=2))
                 print(f"  ... ({len(payload)} total tokens)")
             else:
-                db.table('tests').update({'pitch_payload': payload}).eq('id', test_id).execute()
+                db.table('tests').update({'pitch_payload': payload}, returning='minimal').eq('id', test_id).execute()
 
             processed += 1
 

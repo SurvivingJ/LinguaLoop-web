@@ -441,7 +441,7 @@ class CorpusIngestionService:
         # 7. Mark source as processed
         self.db.table('corpus_sources').update({
             'processed_at': datetime.now(timezone.utc).isoformat(),
-        }).eq('id', corpus_source_id).execute()
+        }, returning='minimal').eq('id', corpus_source_id).execute()
 
         # 8. Optional: run style analysis pipeline
         if analyze_style:

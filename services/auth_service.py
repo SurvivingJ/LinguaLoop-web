@@ -7,6 +7,11 @@ import logging
 from services.supabase_factory import get_supabase_admin, get_supabase_auth
 
 
+# The users columns sign-in and device-restore read (nothing else leaves the table).
+USER_COLUMNS = ('id, email, email_verified, total_tests_taken, total_tests_generated, '
+                'has_seen_welcome, created_at, last_login')
+
+
 class AuthService:
     """
     Authentication service for handling OTP-based login and user management.
@@ -182,7 +187,7 @@ class AuthService:
             # found" fallback below on every login and hard-coding
             # has_seen_welcome back to False regardless of the real value.
             result = self.supabase_admin.table('users')\
-                .select('*')\
+                .select(USER_COLUMNS)\
                 .eq('id', user_id)\
                 .execute()
 
@@ -365,7 +370,7 @@ class AuthService:
             # Admin client: same reason as _get_user_data above — self.supabase
             # never carries the caller's JWT, so RLS silently zeroes this out.
             user_result = self.supabase_admin.table('users')\
-                .select('*')\
+                .select(USER_COLUMNS)\
                 .eq('id', user_id)\
                 .execute()
 

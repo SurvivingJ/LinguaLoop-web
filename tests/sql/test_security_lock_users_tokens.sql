@@ -60,10 +60,10 @@ BEGIN
   END LOOP;
   RAISE NOTICE 'PASS: no client DML/TRUNCATE/REFERENCES/TRIGGER on users, user_tokens, token_transactions';
 
-  -- own-row SELECT survives for authenticated
-  IF NOT has_table_privilege('authenticated','public.users','SELECT')
-     OR NOT has_table_privilege('authenticated','public.user_tokens','SELECT') THEN
-    RAISE EXCEPTION 'FAIL: authenticated lost own-row SELECT on users/user_tokens';
+  -- no client read (security_close_client_reads.sql, 2026-12-22); the own-row policy is kept
+  IF has_table_privilege('authenticated','public.users','SELECT')
+     OR has_table_privilege('authenticated','public.user_tokens','SELECT') THEN
+    RAISE EXCEPTION 'FAIL: authenticated can SELECT users/user_tokens';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='user_tokens'
                  AND policyname='Users can view own tokens' AND cmd='SELECT') THEN
@@ -76,17 +76,15 @@ BEGIN
        'System can update tokens','tokens_own_data','Admin can view all reports')) THEN
     RAISE EXCEPTION 'FAIL: a dropped policy still exists';
   END IF;
-  RAISE NOTICE 'PASS: dropped policies gone, own-row SELECT kept';
+  RAISE NOTICE 'PASS: dropped policies gone, own-row policy kept';
 
-  -- user_reports: anon none, authenticated INSERT+SELECT only
+  -- user_reports: no client privilege
   IF has_table_privilege('anon','public.user_reports','SELECT')
      OR has_table_privilege('anon','public.user_reports','INSERT') THEN
     RAISE EXCEPTION 'FAIL: anon has access to user_reports';
   END IF;
-  IF NOT has_table_privilege('authenticated','public.user_reports','INSERT')
-     OR has_table_privilege('authenticated','public.user_reports','UPDATE')
-     OR has_table_privilege('authenticated','public.user_reports','DELETE') THEN
-    RAISE EXCEPTION 'FAIL: authenticated user_reports grants wrong';
+  IF has_table_privilege('authenticated','public.user_reports','SELECT,INSERT,UPDATE,DELETE') THEN
+    RAISE EXCEPTION 'FAIL: authenticated has access to user_reports';
   END IF;
   RAISE NOTICE 'PASS: user_reports grants';
 
