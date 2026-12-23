@@ -23,7 +23,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
 | TASK-1380 | New words get no time in the daily session until the branch is deployed and `daily_new_word_reserve` is applied. |
-| TASK-1237 | No Chinese sentence exercise has a pre-written explanation file. Pick: files written by headless Claude (recommended), or the live writer with OpenRouter credit. |
+| TASK-1237 | Chinese "spot the error" items have no English explanations (most "pick the sentence" items do). Pick: files written by headless Claude (recommended), or the live writer with OpenRouter credit. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
