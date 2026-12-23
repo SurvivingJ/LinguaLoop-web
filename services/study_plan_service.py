@@ -1265,11 +1265,10 @@ def _refresh_exercise_time_estimates() -> Dict[str, Any]:
     """APScheduler entry point — fired daily at 04:05 UTC.
 
     Delegates to refresh_practice_time_estimates RPC
-    (migrations/measured_time_estimates.sql, which also keeps the test account out of the samples) which atomically
-    updates both:
-      - dim_exercise_types.expected_seconds_p50 (from exercise_attempts.time_taken_ms)
-      - dim_test_types.expected_minutes_p50    (from test_attempts.duration_ms)
-    over the last 30 days, requiring ≥30 samples per type.
+    (migrations/nightly_time_estimates_and_frame_bands.sql), which updates
+    dim_exercise_types.expected_seconds_p50 from exercise_attempts.time_taken_ms over
+    the last 30 days, requiring ≥30 samples per type and leaving out the test account.
+    Test minutes are left alone (TASK-1305).
 
     Then (TASK-870) calls refresh_new_word_minutes, which writes
     dim_languages.new_word_minutes_est, and merges ``languages_updated`` into
@@ -1283,13 +1282,12 @@ def _refresh_exercise_time_estimates() -> Dict[str, Any]:
         resp = db.rpc('refresh_practice_time_estimates', {}).execute()
         summary = resp.data if isinstance(resp.data, dict) else {}
         logger.info(
-            '_refresh_exercise_time_estimates: %d exercise types, %d test types updated',
+            '_refresh_exercise_time_estimates: %d exercise types updated',
             summary.get('exercise_types_updated', 0),
-            summary.get('test_types_updated', 0),
         )
     except Exception as e:
         logger.error('refresh_practice_time_estimates RPC failed: %s', e)
-        return {'error': str(e), 'exercise_types_updated': 0, 'test_types_updated': 0}
+        return {'error': str(e), 'exercise_types_updated': 0}
 
     # TASK-870: per-language minutes-per-new-word, AFTER the exercise-type P50s
     # are fresh (the RPC reads dim_exercise_types.expected_seconds_p50). Its

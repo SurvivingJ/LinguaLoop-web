@@ -18,13 +18,13 @@ def _run(rpcs):
 
 def test_calls_new_word_refresh_after_time_estimates_and_merges_summary():
     out, db = _run({
-        'refresh_practice_time_estimates': {'exercise_types_updated': 3, 'test_types_updated': 2},
+        'refresh_practice_time_estimates': {'exercise_types_updated': 3},
         'refresh_new_word_minutes': {'languages_updated': 4},
     })
     assert [n for n, _ in db.rpc_calls] == [
         'refresh_practice_time_estimates', 'refresh_new_word_minutes']
     assert out['languages_updated'] == 4
-    assert out['exercise_types_updated'] == 3 and out['test_types_updated'] == 2
+    assert out['exercise_types_updated'] == 3
 
 
 def test_new_word_refresh_skipped_when_time_estimates_fail():
@@ -38,7 +38,7 @@ def test_new_word_refresh_skipped_when_time_estimates_fail():
 
 def test_new_word_refresh_failure_does_not_break_the_job():
     out, _ = _run({
-        'refresh_practice_time_estimates': {'exercise_types_updated': 1, 'test_types_updated': 1},
+        'refresh_practice_time_estimates': {'exercise_types_updated': 1},
         'refresh_new_word_minutes': RuntimeError('rpc missing'),
     })
     assert 'error' not in out

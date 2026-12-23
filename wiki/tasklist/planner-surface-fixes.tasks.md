@@ -246,6 +246,8 @@ The cap never lowers a count the allocator already chose.
 **Complexity:** XS (<1h) once decided
 **Depends On:** an owner decision on measured minutes for tests
 
+**2026-12-23:** the job is repaired without the test half (`migrations/nightly_time_estimates_and_frame_bands.sql`), so exercise seconds and minutes per new word get measured and test minutes stay as they are. Still open here: whether test minutes should follow measured times. No test type has the 30 samples yet.
+
 **Description:**
 Found 2026-12-01 while applying TASK-1303. The statement that builds the test-type median computes
 `percentile_cont(0.5) WITHIN GROUP (ORDER BY ta.duration_ms) / 60000.0` (double precision) and passes it to

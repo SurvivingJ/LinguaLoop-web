@@ -7874,3 +7874,9 @@ Merged to `main` (3a0bdd1d) and deployed; health, login page and CI checked afte
 
 ## [2026-12-23] content | Exercises for 181 basic N5/N4 Japanese meanings stored in the repo, not uploaded
 Owner asked for the missing N5/N4 senses and exercises, then for the exercises to be merged here so another service can upload them. The 181 meanings (15 new words, 79 extra meanings, 87 reworded) are live since today; the old wording is in `backup.n5n4_meanings_20261223`. Their exercises (1,252 questions, live sense ids) are in `data/exercise_seeding/ja/n5n4_basics_2026-12-23/`, in the `upload_exercises.py` batch format, with the upload steps in its README. An offline run of the uploader and of `prepare --stage 8` accepted all 181. No exercise rows were written to the database. Still to do after the upload: embeddings, stage 8 judging, render, audio.
+
+## [2026-12-23] fix | Two nightly database faults: repair tested, functions not live yet
+Owner: "Fix both testing first." `migrations/nightly_time_estimates_and_frame_bands.sql`, with a rollback.
+- `refresh_practice_time_estimates()` never finished (type error). Repaired without its test-minutes half, which waits on TASK-1305. Trial on live data, rolled back: minutes per new Japanese word 3.0 -> 1.22, tomorrow's plan unchanged.
+- `knowledge_frame_bands()` took 3-9 s against an 8 s limit. With two small indexes: 0.33 s on live data, same answer on staging. The last saved answer is kept for when a count runs out of time.
+- **Live so far:** the two indexes `idx_dim_word_senses_later_sense` and `idx_cal_anchor_pool_frame`, and a spare one, `idx_dim_word_senses_first_sense`, to be dropped. The functions are unchanged: a confirmation in Supabase went unanswered.
