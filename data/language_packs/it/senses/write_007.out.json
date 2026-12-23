@@ -1,0 +1,468 @@
+[
+ {
+  "lemma": "città",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/tʃit.ˈta/",
+  "tl_simple": "È un posto grande dove vivono tante persone, con strade, case e negozi.",
+  "tl_standard": "Centro abitato di grandi dimensioni, con una popolazione numerosa e servizi e attività di vario tipo.",
+  "example": "Roma è una città molto antica.",
+  "glosses": {
+   "en": {
+    "simple": "city",
+    "standard": "city; town — a large urban centre"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "città"
+  }
+ },
+ {
+  "lemma": "certo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtʃɛr.to/",
+  "tl_simple": "Dice che una cosa è vera e che non ci sono dubbi.",
+  "tl_standard": "Che non lascia dubbi e di cui si può essere sicuri.",
+  "example": "Sono certo che Anna viene domani.",
+  "glosses": {
+   "en": {
+    "simple": "certain; sure",
+    "standard": "certain; sure — without doubt"
+   }
+  },
+  "lexical": {
+   "feminine": "certa",
+   "plural_m": "certi",
+   "plural_f": "certe"
+  }
+ },
+ {
+  "lemma": "certo",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtʃɛr.to/",
+  "tl_simple": "Si usa per dire di sì con forza, come a dire: è così, senza dubbi.",
+  "tl_standard": "Avverbio usato per affermare qualcosa con sicurezza o per acconsentire.",
+  "example": "«Vieni anche tu?» «Certo, vengo volentieri!»",
+  "glosses": {
+   "en": {
+    "simple": "certainly; of course",
+    "standard": "certainly; of course; sure — used to agree"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "punto",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈpun.to/",
+  "tl_simple": "È un segno piccolissimo, come quello alla fine di una frase, o il posto esatto dove sta una cosa.",
+  "tl_standard": "Segno molto piccolo, oppure luogo preciso e limitato nello spazio.",
+  "example": "Metti un punto alla fine della frase.",
+  "glosses": {
+   "en": {
+    "simple": "point; dot; spot",
+    "standard": "point; dot; spot — a tiny mark or exact place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "punti"
+  }
+ },
+ {
+  "lemma": "portare",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/por.ˈta.re/",
+  "tl_simple": "Andare in un posto con una cosa per darla a qualcuno o lasciarla lì.",
+  "tl_standard": "Trasportare qualcosa o qualcuno da un luogo a un altro, o recarlo a destinazione.",
+  "example": "Porto io la valigia in camera.",
+  "glosses": {
+   "en": {
+    "simple": "to carry; to bring",
+    "standard": "to carry; to bring — take something to a place or person"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "portato"
+  }
+ },
+ {
+  "lemma": "nessuno",
+  "pos": "determiner",
+  "confidence": 0.93,
+  "pronunciation": "/nes.ˈsu.no/",
+  "tl_simple": "Va davanti a parole come amico per dire che non ce n'è neanche uno.",
+  "tl_standard": "Determinante che nega la presenza anche di un solo elemento di un insieme.",
+  "example": "Non c'è nessuna macchina in strada.",
+  "glosses": {
+   "en": {
+    "simple": "no; not any",
+    "standard": "no; not any; not a single — with a singular noun"
+   }
+  },
+  "lexical": {
+   "forms": "nessuno/nessun (m), nessuna/nessun' (f); no plural",
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "nessuno",
+  "pos": "pronoun",
+  "confidence": 0.94,
+  "pronunciation": "/nes.ˈsu.no/",
+  "tl_simple": "Vuol dire: non una persona, proprio zero persone.",
+  "tl_standard": "Pronome che indica l'assenza totale di persone.",
+  "example": "Non è venuto nessuno alla festa.",
+  "glosses": {
+   "en": {
+    "simple": "nobody; no one",
+    "standard": "nobody; no one; not anybody — no person at all"
+   }
+  },
+  "lexical": {
+   "forms": "nessuno, nessuna"
+  }
+ },
+ {
+  "lemma": "qualche",
+  "pos": "determiner",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkwal.ke/",
+  "tl_simple": "Va davanti a parole come libro o amica per dire: un po', non tanti.",
+  "tl_standard": "Determinante invariabile che indica una quantità piccola e non precisata, usato con un sostantivo singolare.",
+  "example": "Ho qualche domanda per te.",
+  "glosses": {
+   "en": {
+    "simple": "some; a few",
+    "standard": "some; a few — with a singular noun, invariable"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "momento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mo.ˈmen.to/",
+  "tl_simple": "È un pezzettino molto corto di tempo, come quando conti fino a tre.",
+  "tl_standard": "Breve periodo di tempo; istante in cui qualcosa avviene.",
+  "example": "Aspetta un momento, arrivo subito.",
+  "glosses": {
+   "en": {
+    "simple": "moment",
+    "standard": "moment; instant; while — a short time"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "momenti"
+  }
+ },
+ {
+  "lemma": "pubblico",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpub.bli.ko/",
+  "tl_simple": "Dice che una cosa è per tutte le persone, non solo per una famiglia o un gruppo piccolo.",
+  "tl_standard": "Che appartiene alla collettività o è aperto a tutti, in opposizione a privato.",
+  "example": "La biblioteca è un luogo pubblico.",
+  "glosses": {
+   "en": {
+    "simple": "public",
+    "standard": "public — open to everyone, not private"
+   }
+  },
+  "lexical": {
+   "feminine": "pubblica",
+   "plural_m": "pubblici",
+   "plural_f": "pubbliche"
+  }
+ },
+ {
+  "lemma": "pubblico",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈpub.bli.ko/",
+  "tl_simple": "Sono le persone che guardano, ascoltano o usano una cosa fatta per tutti.",
+  "tl_standard": "Insieme delle persone che assistono a uno spettacolo o a cui è rivolta un'attività o un servizio.",
+  "example": "Il pubblico ride e applaude alla fine.",
+  "glosses": {
+   "en": {
+    "simple": "audience; public",
+    "standard": "audience; the public — people watching or addressed"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "paese",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/pa.ˈe.se/",
+  "tl_simple": "È una terra grande con le sue città, come l'Italia o la Francia.",
+  "tl_standard": "Territorio di uno Stato, con la sua popolazione e le sue istituzioni.",
+  "example": "L'Italia è un paese del sud dell'Europa.",
+  "glosses": {
+   "en": {
+    "simple": "country",
+    "standard": "country; nation — a state and its territory"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "paesi"
+  }
+ },
+ {
+  "lemma": "amico",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.ˈmi.ko/",
+  "tl_simple": "È una persona a cui vuoi bene e con cui stai volentieri.",
+  "tl_standard": "Persona legata a un'altra da affetto, fiducia e frequentazione abituale.",
+  "example": "Marco è il mio migliore amico.",
+  "glosses": {
+   "en": {
+    "simple": "friend",
+    "standard": "friend — a person you like and trust"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "amici",
+   "feminine": "amica"
+  }
+ },
+ {
+  "lemma": "chiamare",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/kja.ˈma.re/",
+  "tl_simple": "Dire forte il nome di una persona perché venga, o parlare con lei al telefono.",
+  "tl_standard": "Rivolgersi a qualcuno pronunciandone il nome per farlo venire, oppure contattarlo per telefono.",
+  "example": "Chiamo Anna stasera dopo cena.",
+  "glosses": {
+   "en": {
+    "simple": "to call",
+    "standard": "to call; to phone; to summon — get someone to come or speak"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "chiamato"
+  }
+ },
+ {
+  "lemma": "tre",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtre/",
+  "tl_simple": "È il numero dopo il due e prima del quattro.",
+  "tl_standard": "Numero cardinale che segue il due e precede il quattro.",
+  "example": "Ho tre fratelli e una sorella.",
+  "glosses": {
+   "en": {
+    "simple": "three",
+    "standard": "three — the number after two"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "fino",
+  "pos": "preposition",
+  "confidence": 0.93,
+  "pronunciation": "/ˈfi.no/",
+  "tl_simple": "Si usa per dire il momento in cui una cosa finisce o il posto dove si arriva e ci si ferma.",
+  "tl_standard": "Preposizione, di solito seguita da a, che indica il limite finale nel tempo o nello spazio.",
+  "example": "Lavoro fino a venerdì sera.",
+  "glosses": {
+   "en": {
+    "simple": "until; up to",
+    "standard": "until; up to; as far as — fino a, time or place limit"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "foto",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈfo.to/",
+  "tl_simple": "È un'immagine di persone o di posti, fatta con il telefono o con una macchina speciale.",
+  "tl_standard": "Immagine ottenuta con un apparecchio fotografico o con il telefono.",
+  "example": "Questa foto di Anna è molto bella.",
+  "glosses": {
+   "en": {
+    "simple": "photo",
+    "standard": "photo; photograph; picture — an image from a camera"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "foto"
+  }
+ },
+ {
+  "lemma": "troppo",
+  "pos": "determiner",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtrop.po/",
+  "tl_simple": "Dice che di una cosa ce n'è più del giusto, così tanto che dà fastidio.",
+  "tl_standard": "Determinante che indica una quantità eccessiva rispetto a quanto è necessario o opportuno.",
+  "example": "Ho mangiato troppa pasta a pranzo.",
+  "glosses": {
+   "en": {
+    "simple": "too much; too many",
+    "standard": "too much; too many — more than is good or needed"
+   }
+  },
+  "lexical": {
+   "forms": "troppo, troppa, troppi, troppe"
+  }
+ },
+ {
+  "lemma": "troppo",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtrop.po/",
+  "tl_simple": "Dice che una cosa è più del giusto: tanto da non andare bene.",
+  "tl_standard": "Avverbio che indica un grado eccessivo, oltre la misura giusta.",
+  "example": "Questo caffè è troppo caldo.",
+  "glosses": {
+   "en": {
+    "simple": "too",
+    "standard": "too; excessively; too much — beyond the right degree"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "meno",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/ˈme.no/",
+  "tl_simple": "Vuol dire una quantità più piccola, non così tanto.",
+  "tl_standard": "Avverbio che indica una quantità o un grado inferiore.",
+  "example": "Oggi lavoro meno di ieri.",
+  "glosses": {
+   "en": {
+    "simple": "less",
+    "standard": "less; fewer — a smaller amount or degree"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "meglio",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmɛʎ.ʎo/",
+  "tl_simple": "Dice che una cosa va bene più di un'altra, o che una persona sta bene più di prima.",
+  "tl_standard": "Avverbio comparativo di bene, che indica un modo o una condizione migliore.",
+  "example": "Oggi mi sento meglio, grazie.",
+  "glosses": {
+   "en": {
+    "simple": "better",
+    "standard": "better — comparative of well; in a better way"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "nome",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈno.me/",
+  "tl_simple": "È la parola che dice chi è una persona o che cosa è una cosa, come Anna o tavolo.",
+  "tl_standard": "Parola con cui si designa una persona, un luogo o una cosa e la si distingue dalle altre.",
+  "example": "Il suo nome è Anna.",
+  "glosses": {
+   "en": {
+    "simple": "name",
+    "standard": "name — word identifying a person or thing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "nomi"
+  }
+ },
+ {
+  "lemma": "ciò",
+  "pos": "pronoun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈtʃɔ/",
+  "tl_simple": "Vuol dire quella cosa di cui parliamo, senza dire il suo nome.",
+  "tl_standard": "Pronome dimostrativo invariabile che indica una cosa o una situazione già nota o nominata.",
+  "example": "Ciò che dici è vero.",
+  "glosses": {
+   "en": {
+    "simple": "that; what",
+    "standard": "that; what — ciò che, the thing that"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "però",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/pe.ˈrɔ/",
+  "tl_simple": "Si usa per aggiungere una cosa diversa o contraria a quella detta prima.",
+  "tl_standard": "Congiunzione avversativa che introduce un'affermazione in contrasto con la precedente.",
+  "example": "È stanco, però continua a lavorare.",
+  "glosses": {
+   "en": {
+    "simple": "but; however",
+    "standard": "but; however; yet — introduces a contrast"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sotto",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈsot.to/",
+  "tl_simple": "Dice che una cosa sta in basso, con un'altra cosa sopra di lei.",
+  "tl_standard": "Preposizione che indica una posizione inferiore rispetto a qualcosa, spesso a contatto o coperta da essa.",
+  "example": "Il gatto dorme sotto il tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "under; below",
+    "standard": "under; below; underneath — in a lower position"
+   }
+  },
+  "lexical": {}
+ }
+]

@@ -1,0 +1,506 @@
+[
+ {
+  "lemma": "rubare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ru.ˈba.re/",
+  "tl_simple": "Prendere una cosa di un'altra persona senza chiedere e senza averne il diritto.",
+  "tl_standard": "Prendere ciò che appartiene a un'altra persona senza il suo permesso.",
+  "example": "Qualcuno ha rubato la mia bicicletta.",
+  "glosses": {
+   "en": {
+    "simple": "to steal; to rob",
+    "standard": "to steal; to rob — take what belongs to someone else"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "rubato",
+   "irregular": false,
+   "present_io": "rubo"
+  }
+ },
+ {
+  "lemma": "agire",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/a.ˈdʒi.re/",
+  "tl_simple": "Fare qualcosa per cambiare una situazione o ottenere un risultato.",
+  "tl_standard": "Compiere un'azione per ottenere un risultato o cambiare una situazione.",
+  "example": "Devi agire subito, prima che sia tardi.",
+  "glosses": {
+   "en": {
+    "simple": "to act",
+    "standard": "to act — do something to change a situation"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "agito",
+   "irregular": false,
+   "present_io": "agisco"
+  }
+ },
+ {
+  "lemma": "conservare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ser.ˈva.re/",
+  "tl_simple": "Tenere una cosa con cura, così non si perde e resta come è.",
+  "tl_standard": "Mantenere qualcosa con cura, in modo che non si perda o non cambi.",
+  "example": "Conserva le foto in una scatola.",
+  "glosses": {
+   "en": {
+    "simple": "to keep; to preserve",
+    "standard": "to keep; to preserve — hold on to with care"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "conservato",
+   "irregular": false,
+   "present_io": "conservo"
+  }
+ },
+ {
+  "lemma": "quarto",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈkwar.to/",
+  "tl_simple": "Viene dopo il terzo e prima del quinto.",
+  "tl_standard": "Numerale ordinale che indica la posizione dopo la terza.",
+  "example": "Abita al quarto piano.",
+  "glosses": {
+   "en": {
+    "simple": "fourth",
+    "standard": "fourth — the one after the third"
+   }
+  },
+  "lexical": {
+   "feminine": "quarta",
+   "plural_m": "quarti",
+   "plural_f": "quarte"
+  }
+ },
+ {
+  "lemma": "quarto",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkwar.to/",
+  "tl_simple": "Una parte di una cosa divisa in quattro parti uguali.",
+  "tl_standard": "Ciascuna delle quattro parti uguali di un intero.",
+  "example": "Un quarto della torta è per te.",
+  "glosses": {
+   "en": {
+    "simple": "quarter",
+    "standard": "quarter — one of four equal parts"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "quarti"
+  }
+ },
+ {
+  "lemma": "dispiacere",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/dis.pja.ˈtʃe.re/",
+  "tl_simple": "Essere triste per una cosa che è successa o che hai fatto.",
+  "tl_standard": "Provare rincrescimento per qualcosa che è accaduto.",
+  "example": "Mi dispiace, sono arrivato tardi.",
+  "glosses": {
+   "en": {
+    "simple": "to be sorry; to regret",
+    "standard": "to be sorry; to regret — feel sad about something that happened"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "essere",
+   "past_participle": "dispiaciuto",
+   "irregular": true,
+   "usage": "mostly third person with an indirect pronoun"
+  }
+ },
+ {
+  "lemma": "chimico",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈki.mi.ko/",
+  "tl_simple": "Che riguarda le sostanze e i loro cambiamenti.",
+  "tl_standard": "Relativo alle sostanze e alle loro trasformazioni.",
+  "example": "È un prodotto chimico molto forte.",
+  "glosses": {
+   "en": {
+    "simple": "chemical",
+    "standard": "chemical — relating to substances and their changes"
+   }
+  },
+  "lexical": {
+   "feminine": "chimica",
+   "plural_m": "chimici",
+   "plural_f": "chimiche"
+  }
+ },
+ {
+  "lemma": "chimico",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈki.mi.ko/",
+  "tl_simple": "Una persona che studia le sostanze e i loro cambiamenti.",
+  "tl_standard": "Scienziato che studia le sostanze e le loro trasformazioni.",
+  "example": "Il chimico analizza l'acqua del fiume.",
+  "glosses": {
+   "en": {
+    "simple": "chemist",
+    "standard": "chemist — a scientist, not a pharmacist"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "chimici",
+   "feminine": "chimica"
+  }
+ },
+ {
+  "lemma": "traccia",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈtrat.tʃa/",
+  "tl_simple": "Un segno lasciato da qualcuno o da qualcosa che è passato o è successo.",
+  "tl_standard": "Segno lasciato dal passaggio o dall'azione di qualcuno o qualcosa.",
+  "example": "Sulla neve ci sono le tracce di un cane.",
+  "glosses": {
+   "en": {
+    "simple": "trace; track",
+    "standard": "trace; track — a mark left by someone or something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tracce"
+  }
+ },
+ {
+  "lemma": "chat",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/tʃat/",
+  "tl_simple": "Una conversazione scritta con altre persone su internet.",
+  "tl_standard": "Conversazione scritta tra più persone attraverso internet.",
+  "example": "Parliamo ogni sera in chat con gli amici.",
+  "glosses": {
+   "en": {
+    "simple": "chat",
+    "standard": "chat — a written conversation online"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "chat"
+  }
+ },
+ {
+  "lemma": "eppure",
+  "pos": "conjunction",
+  "confidence": 0.94,
+  "pronunciation": "/ep.ˈpu.re/",
+  "tl_simple": "Dice che una cosa è vera anche se un'altra cosa fa pensare il contrario.",
+  "tl_standard": "Congiunzione che introduce un fatto contrario a quanto ci si aspetta.",
+  "example": "Era stanco, eppure ha continuato a lavorare.",
+  "glosses": {
+   "en": {
+    "simple": "and yet; but still",
+    "standard": "and yet; but still — introduces something surprising"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "giù",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈdʒu/",
+  "tl_simple": "Verso il basso, o in un luogo più basso di dove sei.",
+  "tl_standard": "Avverbio che indica movimento o posizione verso il basso.",
+  "example": "Scendi giù, la cena è pronta.",
+  "glosses": {
+   "en": {
+    "simple": "down",
+    "standard": "down — towards or in a lower place"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "solamente",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/so.la.ˈmen.te/",
+  "tl_simple": "Dice che non c'è altro oltre a quello di cui parli.",
+  "tl_standard": "Avverbio che esclude ogni altra possibilità oltre a quella indicata.",
+  "example": "Ho solamente dieci euro con me.",
+  "glosses": {
+   "en": {
+    "simple": "only",
+    "standard": "only; solely — nothing or nobody else"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "volontà",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/vo.lon.ˈta/",
+  "tl_simple": "La forza dentro di te che ti fa decidere e continuare anche quando è difficile.",
+  "tl_standard": "Facoltà di decidere e di agire con fermezza per raggiungere uno scopo.",
+  "example": "Con molta volontà ha smesso di fumare.",
+  "glosses": {
+   "en": {
+    "simple": "will; willpower",
+    "standard": "will; willpower — strength to decide and keep going"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "pietra",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpjɛ.tra/",
+  "tl_simple": "Un pezzo duro di roccia, grande o piccolo.",
+  "tl_standard": "Pezzo di roccia dura, di varie dimensioni.",
+  "example": "Ha lanciato una pietra nel lago.",
+  "glosses": {
+   "en": {
+    "simple": "stone",
+    "standard": "stone — a hard piece of rock"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "pietre"
+  }
+ },
+ {
+  "lemma": "migliaio",
+  "pos": "numeral",
+  "confidence": 0.93,
+  "pronunciation": "/miʎ.ˈʎa.jo/",
+  "tl_simple": "Circa mille persone o mille cose.",
+  "tl_standard": "Quantità approssimativa di circa mille unità.",
+  "example": "C'erano un migliaio di persone in piazza.",
+  "glosses": {
+   "en": {
+    "simple": "about a thousand",
+    "standard": "about a thousand — roughly one thousand"
+   }
+  },
+  "lexical": {
+   "plural": "migliaia",
+   "usage": "used with di before a noun"
+  }
+ },
+ {
+  "lemma": "droga",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈdrɔ.ɡa/",
+  "tl_simple": "Una sostanza che cambia come ti senti e come pensi e può fare male al corpo.",
+  "tl_standard": "Sostanza che altera la mente e può danneggiare la salute.",
+  "example": "La polizia ha trovato droga in una macchina.",
+  "glosses": {
+   "en": {
+    "simple": "drug; drugs",
+    "standard": "drug; drugs — a substance that affects the mind"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "droghe"
+  }
+ },
+ {
+  "lemma": "spingere",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈspin.dʒe.re/",
+  "tl_simple": "Usare forza su una cosa per farla muovere in avanti o lontano.",
+  "tl_standard": "Esercitare una forza su qualcosa per allontanarlo o farlo avanzare.",
+  "example": "Spingi la porta, non tirarla.",
+  "glosses": {
+   "en": {
+    "simple": "to push",
+    "standard": "to push — move something by pressing against it"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "spinto",
+   "irregular": true,
+   "present_io": "spingo"
+  }
+ },
+ {
+  "lemma": "accogliere",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ak.ˈkɔʎ.ʎe.re/",
+  "tl_simple": "Ricevere una persona che arriva e farla entrare o restare.",
+  "tl_standard": "Ricevere chi arriva, permettendogli di entrare o di restare.",
+  "example": "Ci hanno accolto con un grande sorriso.",
+  "glosses": {
+   "en": {
+    "simple": "to welcome; to receive",
+    "standard": "to welcome; to receive — greet someone who arrives"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "accolto",
+   "irregular": true,
+   "present_io": "accolgo"
+  }
+ },
+ {
+  "lemma": "pomeriggio",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/po.me.ˈrid.dʒo/",
+  "tl_simple": "La parte del giorno dopo mezzogiorno e prima della sera.",
+  "tl_standard": "Parte del giorno compresa tra il mezzogiorno e la sera.",
+  "example": "Nel pomeriggio studio e poi esco.",
+  "glosses": {
+   "en": {
+    "simple": "afternoon",
+    "standard": "afternoon — the part of the day after midday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "pomeriggi"
+  }
+ },
+ {
+  "lemma": "puro",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpu.ro/",
+  "tl_simple": "Che è solo una cosa, senza altre cose mescolate dentro.",
+  "tl_standard": "Non mescolato con elementi diversi o estranei.",
+  "example": "Qui l'acqua è pura e buona da bere.",
+  "glosses": {
+   "en": {
+    "simple": "pure",
+    "standard": "pure — not mixed with anything else"
+   }
+  },
+  "lexical": {
+   "feminine": "pura",
+   "plural_m": "puri",
+   "plural_f": "pure"
+  }
+ },
+ {
+  "lemma": "toscano",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/tos.ˈka.no/",
+  "tl_simple": "Che viene dalla Toscana o riguarda quella regione.",
+  "tl_standard": "Originario della Toscana o relativo a questa regione.",
+  "example": "Il vino toscano è famoso in tutto il mondo.",
+  "glosses": {
+   "en": {
+    "simple": "Tuscan",
+    "standard": "Tuscan — from Tuscany in central Italy"
+   }
+  },
+  "lexical": {
+   "feminine": "toscana",
+   "plural_m": "toscani",
+   "plural_f": "toscane"
+  }
+ },
+ {
+  "lemma": "toscano",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/tos.ˈka.no/",
+  "tl_simple": "Una persona che viene dalla Toscana.",
+  "tl_standard": "Persona originaria della Toscana.",
+  "example": "Marco è un toscano di Siena.",
+  "glosses": {
+   "en": {
+    "simple": "Tuscan",
+    "standard": "Tuscan — a person from Tuscany"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "toscani",
+   "feminine": "toscana"
+  }
+ },
+ {
+  "lemma": "estremo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/es.ˈtrɛ.mo/",
+  "tl_simple": "Molto grande o molto forte, più del normale.",
+  "tl_standard": "Che è molto intenso o molto lontano dal normale.",
+  "example": "Fa un freddo estremo in montagna.",
+  "glosses": {
+   "en": {
+    "simple": "extreme",
+    "standard": "extreme; utmost — very great in degree"
+   }
+  },
+  "lexical": {
+   "feminine": "estrema",
+   "plural_m": "estremi",
+   "plural_f": "estreme"
+  }
+ },
+ {
+  "lemma": "poesia",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/po.e.ˈzi.a/",
+  "tl_simple": "Un testo con parole scelte con cura, spesso in versi.",
+  "tl_standard": "Componimento letterario, spesso in versi, con un linguaggio curato.",
+  "example": "Ha scritto una poesia per la sua ragazza.",
+  "glosses": {
+   "en": {
+    "simple": "poem",
+    "standard": "poem — a literary text, often in verse"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "poesie"
+  }
+ }
+]

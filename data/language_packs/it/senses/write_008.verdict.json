@@ -1,0 +1,107 @@
+{
+ "ok": 22,
+ "fixed": 3,
+ "skipped": 0,
+ "items": {
+  "sotto": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "diventare": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "leggere": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "guardare": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "tenere": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "conoscere": {
+   "v": "fix",
+   "note": "fix: dropped joined meet sense; taught know a person/place only"
+  },
+  "mese": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "passare": {
+   "v": "ok",
+   "note": "ok: pass/go by taught, spend time left as companion"
+  },
+  "tipo": {
+   "v": "fix",
+   "note": "fix: tl_simple defined type as a group; recast as grouping similar things"
+  },
+  "gruppo": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "piccolo": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "mano": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "forse": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "invece": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "parola": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "qualcosa": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "unico": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "vivere": {
+   "v": "fix",
+   "note": "fix: tl_standard/gloss joined be alive with reside; aligned to reside sense of tl_simple/example"
+  },
+  "ricordare": {
+   "v": "ok",
+   "note": "ok: remember taught, remind left as companion"
+  },
+  "oltre": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "serie": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "serio": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "numero": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "tornare": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "uscire": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}

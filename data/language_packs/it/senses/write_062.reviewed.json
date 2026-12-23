@@ -1,0 +1,513 @@
+[
+ {
+  "lemma": "leader",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈli.der/",
+  "tl_simple": "È la persona che guida un gruppo e prende le decisioni.",
+  "tl_standard": "Persona che guida un gruppo, un partito o un'organizzazione e ne è il capo.",
+  "example": "Il leader del gruppo parla per tutti.",
+  "glosses": {
+   "en": {
+    "simple": "leader",
+    "standard": "leader; head — person in charge of a group"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "il/la",
+   "invariable": true,
+   "feminine": "leader"
+  }
+ },
+ {
+  "lemma": "perciò",
+  "pos": "conjunction",
+  "confidence": 0.96,
+  "pronunciation": "/per.ˈtʃɔ/",
+  "tl_simple": "Dice che una cosa succede per il motivo detto prima.",
+  "tl_standard": "Congiunzione che introduce una conseguenza di ciò che è stato detto prima.",
+  "example": "Piove forte, perciò resto a casa.",
+  "glosses": {
+   "en": {
+    "simple": "therefore; so",
+    "standard": "therefore; so; for that reason — introduces a result"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "scappare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/skap.ˈpa.re/",
+  "tl_simple": "Andare via in fretta da un posto, spesso perché c'è un pericolo.",
+  "tl_standard": "Allontanarsi in fretta da un luogo o da una persona, spesso per sfuggire a un pericolo.",
+  "example": "Il gatto è scappato dalla finestra.",
+  "glosses": {
+   "en": {
+    "simple": "to run away; to escape",
+    "standard": "to run away; to escape; to flee — leave quickly, often from danger"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "essere",
+   "past_participle": "scappato",
+   "irregular": false,
+   "present_io": "scappo"
+  }
+ },
+ {
+  "lemma": "omicidio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/o.mi.ˈtʃi.djo/",
+  "tl_simple": "È quando una persona uccide un'altra persona.",
+  "tl_standard": "Uccisione di una persona da parte di un'altra, considerata un reato grave.",
+  "example": "La polizia cerca chi ha commesso l'omicidio.",
+  "glosses": {
+   "en": {
+    "simple": "murder; homicide",
+    "standard": "murder; homicide — killing of a person by another"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "omicidi"
+  }
+ },
+ {
+  "lemma": "visitare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/vi.zi.ˈta.re/",
+  "tl_simple": "Andare a trovare una persona o a vedere un posto.",
+  "tl_standard": "Andare in un luogo per vederlo o da una persona per stare con lei.",
+  "example": "Domani visitiamo un museo in centro.",
+  "glosses": {
+   "en": {
+    "simple": "to visit",
+    "standard": "to visit; to go and see — a person or a place"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "visitato",
+   "irregular": false,
+   "present_io": "visito"
+  }
+ },
+ {
+  "lemma": "informare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/in.for.ˈma.re/",
+  "tl_simple": "Dire a una persona una notizia o una cosa nuova per lei.",
+  "tl_standard": "Dare a qualcuno notizie o informazioni su qualcosa.",
+  "example": "La scuola informa le famiglie del nuovo orario.",
+  "glosses": {
+   "en": {
+    "simple": "to inform",
+    "standard": "to inform; to tell — give someone news or facts"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "informato",
+   "irregular": false,
+   "present_io": "informo"
+  }
+ },
+ {
+  "lemma": "contribuire",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kon.tri.bu.ˈi.re/",
+  "tl_simple": "Fare la propria parte per un risultato, per esempio dando soldi, tempo o idee.",
+  "tl_standard": "Dare un apporto di denaro, lavoro o idee, o aiutare a produrre un effetto o un risultato.",
+  "example": "Tutti contribuiscono alle spese della casa.",
+  "glosses": {
+   "en": {
+    "simple": "to contribute",
+    "standard": "to contribute; to help — give money, time or ideas"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "contribuito",
+   "irregular": false,
+   "present_io": "contribuisco"
+  }
+ },
+ {
+  "lemma": "temere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/te.ˈme.re/",
+  "tl_simple": "Avere paura di una persona o di una cosa.",
+  "tl_standard": "Provare paura per qualcuno o qualcosa.",
+  "example": "Temo il buio quando sono solo.",
+  "glosses": {
+   "en": {
+    "simple": "to fear; to be afraid of",
+    "standard": "to fear; to be afraid of — feel fear about someone or something"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "temuto",
+   "irregular": false,
+   "present_io": "temo"
+  }
+ },
+ {
+  "lemma": "finestra",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/fi.ˈnɛ.stra/",
+  "tl_simple": "È un'apertura in una parete, di solito con il vetro, da dove entra la luce.",
+  "tl_standard": "Apertura in una parete, di solito con vetri, che lascia entrare luce e aria.",
+  "example": "Apri la finestra, fa caldo.",
+  "glosses": {
+   "en": {
+    "simple": "window",
+    "standard": "window — opening in a wall that lets in light and air"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "finestre"
+  }
+ },
+ {
+  "lemma": "frutto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈfrut.to/",
+  "tl_simple": "È la parte di una pianta che cresce dopo il fiore e che spesso si mangia, come una mela o una pera.",
+  "tl_standard": "Parte di una pianta che si forma dopo la fioritura e contiene di solito i semi.",
+  "example": "Questo frutto è dolce e maturo.",
+  "glosses": {
+   "en": {
+    "simple": "fruit",
+    "standard": "fruit — part of a plant, often eaten"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "frutti"
+  }
+ },
+ {
+  "lemma": "organo",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈɔr.ɡa.no/",
+  "tl_simple": "È una parte del corpo che fa un lavoro preciso, come il cuore o il fegato.",
+  "tl_standard": "Parte del corpo con una funzione precisa, come il cuore, il fegato o i polmoni.",
+  "example": "Il cuore è un organo molto importante.",
+  "glosses": {
+   "en": {
+    "simple": "organ",
+    "standard": "organ — part of the body with a particular job"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "organi"
+  }
+ },
+ {
+  "lemma": "punta",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpun.ta/",
+  "tl_simple": "È la parte finale di una cosa, come quella di una matita.",
+  "tl_standard": "Parte estrema di un oggetto, spesso sottile o acuta.",
+  "example": "La punta del coltello è molto affilata.",
+  "glosses": {
+   "en": {
+    "simple": "tip; point",
+    "standard": "tip; point; end — final part of something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "punte"
+  }
+ },
+ {
+  "lemma": "regime",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/re.ˈdʒi.me/",
+  "tl_simple": "È il modo in cui le persone al potere governano un paese.",
+  "tl_standard": "Sistema di governo di uno Stato, con le sue regole e le sue istituzioni.",
+  "example": "Il paese vive sotto un regime severo.",
+  "glosses": {
+   "en": {
+    "simple": "regime",
+    "standard": "regime; system of government — way a country is ruled"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "regimi"
+  }
+ },
+ {
+  "lemma": "disco",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈdis.ko/",
+  "tl_simple": "È un cerchio piatto con musica sopra, che si ascolta con una macchina speciale.",
+  "tl_standard": "Supporto piatto e circolare su cui è registrata musica da ascoltare.",
+  "example": "Ho comprato un disco dei Beatles.",
+  "glosses": {
+   "en": {
+    "simple": "record; disc",
+    "standard": "record; disc — round flat object with recorded music"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "dischi"
+  }
+ },
+ {
+  "lemma": "battere",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ˈbat.te.re/",
+  "tl_simple": "Colpire una persona o una cosa con la mano o con un oggetto.",
+  "tl_standard": "Colpire qualcuno o qualcosa, una o più volte.",
+  "example": "Non devi battere il cane.",
+  "glosses": {
+   "en": {
+    "simple": "to beat; to hit",
+    "standard": "to beat; to hit; to strike — hit someone or something"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "battuto",
+   "irregular": false,
+   "present_io": "batto"
+  }
+ },
+ {
+  "lemma": "suono",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈswɔ.no/",
+  "tl_simple": "È quello che senti con le orecchie, come una voce o una musica.",
+  "tl_standard": "Ciò che si percepisce con l'udito, prodotto da una vibrazione.",
+  "example": "Sento un suono strano in cucina.",
+  "glosses": {
+   "en": {
+    "simple": "sound",
+    "standard": "sound — what is heard with the ears"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "suoni"
+  }
+ },
+ {
+  "lemma": "artistico",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ar.ˈtis.ti.ko/",
+  "tl_simple": "Dice che una cosa riguarda l'arte, come i quadri, la musica e il teatro.",
+  "tl_standard": "Che riguarda l'arte o è fatto con gusto e sensibilità estetica.",
+  "example": "È una città con una lunga tradizione artistica.",
+  "glosses": {
+   "en": {
+    "simple": "artistic",
+    "standard": "artistic — relating to art or made with taste"
+   }
+  },
+  "lexical": {
+   "feminine": "artistica",
+   "plural_m": "artistici",
+   "plural_f": "artistiche"
+  }
+ },
+ {
+  "lemma": "borsa",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈbor.sa/",
+  "tl_simple": "È un contenitore dove metti le tue cose per portarle con te.",
+  "tl_standard": "Contenitore per portare oggetti personali, di solito con manici o una tracolla.",
+  "example": "La mia borsa è sul tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "bag",
+    "standard": "bag — container for carrying your things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "borse"
+  }
+ },
+ {
+  "lemma": "turno",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtur.no/",
+  "tl_simple": "È il momento in cui tocca a una persona fare una cosa.",
+  "tl_standard": "Momento in cui spetta a una persona fare qualcosa, in una serie ordinata.",
+  "example": "Ora è il tuo turno di giocare.",
+  "glosses": {
+   "en": {
+    "simple": "turn",
+    "standard": "turn — moment when it is someone's turn to do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "turni"
+  }
+ },
+ {
+  "lemma": "app",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈap/",
+  "tl_simple": "È un programma sul telefono o sul computer che usi per fare una cosa, come mandare messaggi.",
+  "tl_standard": "Programma per telefono o computer che serve a svolgere un compito preciso.",
+  "example": "Uso un'app per studiare le parole nuove.",
+  "glosses": {
+   "en": {
+    "simple": "app",
+    "standard": "app — program on a phone or computer"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "gratis",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈɡra.tis/",
+  "tl_simple": "Dice che una cosa si può avere o usare senza pagare.",
+  "tl_standard": "Che si ottiene o si usa senza pagare nulla.",
+  "example": "L'ingresso al museo è gratis la domenica.",
+  "glosses": {
+   "en": {
+    "simple": "free of charge",
+    "standard": "free of charge; free — costing no money"
+   }
+  },
+  "lexical": {
+   "feminine": "gratis",
+   "plural_m": "gratis",
+   "plural_f": "gratis",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "praticamente",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/pra.ti.ka.ˈmen.te/",
+  "tl_simple": "Vuol dire quasi del tutto.",
+  "tl_standard": "Quasi del tutto, per poco non completamente.",
+  "example": "Ho praticamente finito il lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "practically; virtually",
+    "standard": "practically; virtually; almost — very nearly completely"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "standard",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈstan.dard/",
+  "tl_simple": "Dice che una cosa segue il modello normale e comune.",
+  "tl_standard": "Che segue il modello comune e normale.",
+  "example": "È un modello standard, uguale per tutti.",
+  "glosses": {
+   "en": {
+    "simple": "standard",
+    "standard": "standard; normal — following the usual model"
+   }
+  },
+  "lexical": {
+   "feminine": "standard",
+   "plural_m": "standard",
+   "plural_f": "standard",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "standard",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈstan.dard/",
+  "tl_simple": "È il livello di qualità che una cosa deve avere o raggiungere.",
+  "tl_standard": "Livello di qualità a cui qualcosa deve adeguarsi.",
+  "example": "La qualità deve restare a uno standard alto.",
+  "glosses": {
+   "en": {
+    "simple": "standard; level",
+    "standard": "standard; level — quality level to be met"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "lo",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "avvicinare",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/av.vi.tʃi.ˈna.re/",
+  "tl_simple": "Mettere una persona o una cosa più vicino a qualcuno o a qualcos'altro.",
+  "tl_standard": "Portare qualcuno o qualcosa più vicino a un luogo, a una persona o a una cosa.",
+  "example": "Avvicina la sedia al tavolo, per favore.",
+  "glosses": {
+   "en": {
+    "simple": "to bring closer",
+    "standard": "to bring closer; to move something closer"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "avvicinato",
+   "irregular": false,
+   "present_io": "avvicino"
+  }
+ }
+]

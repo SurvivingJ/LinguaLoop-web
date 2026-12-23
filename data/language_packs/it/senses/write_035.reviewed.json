@@ -1,0 +1,498 @@
+[
+ {
+  "confidence": 0.97,
+  "example": "Il medico ha preso un po' di sangue dal braccio.",
+  "glosses": {
+   "en": {
+    "simple": "blood",
+    "standard": "blood — the red liquid that circulates in the body"
+   }
+  },
+  "lemma": "sangue",
+  "lexical": {
+   "article": "il",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈsan.ɡwe/",
+  "tl_simple": "È il liquido rosso che gira dentro il corpo e porta la vita a ogni parte.",
+  "tl_standard": "Liquido rosso che circola nel corpo attraverso vene e arterie, portando ossigeno alle cellule."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Siamo nella prima fase del lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "phase",
+    "standard": "phase; stage — one part of a process that develops over time"
+   }
+  },
+  "lemma": "fase",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "fasi"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfa.ze/",
+  "tl_simple": "È una parte di una cosa che si sviluppa o cambia, prima che cominci la parte dopo.",
+  "tl_standard": "Ciascuno dei momenti o stadi successivi in cui si sviluppa un processo."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Sono in contatto con mia sorella ogni giorno.",
+  "glosses": {
+   "en": {
+    "simple": "contact",
+    "standard": "contact — communication or a connection between people"
+   }
+  },
+  "lemma": "contatto",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "contatti"
+  },
+  "pos": "noun",
+  "pronunciation": "/kon.ˈtat.to/",
+  "tl_simple": "È quando due persone si parlano, si scrivono o si vedono, così restano vicine anche da lontano.",
+  "tl_standard": "Relazione o comunicazione tra persone che si parlano, si scrivono o si incontrano."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ho comprato la nuova edizione del romanzo.",
+  "glosses": {
+   "en": {
+    "simple": "edition",
+    "standard": "edition — a published version of a book or other work"
+   }
+  },
+  "lemma": "edizione",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "edizioni"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.dit.ˈtsjo.ne/",
+  "tl_simple": "È una versione di un libro o di un'altra opera, preparata per le persone che la leggono o la usano.",
+  "tl_standard": "Versione pubblicata di un'opera, o ciascuna delle successive versioni di essa."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Alla fine il lavoro è risultato più facile del previsto.",
+  "glosses": {
+   "en": {
+    "simple": "to turn out",
+    "standard": "to turn out; to prove to be — to be found in the end to be so"
+   }
+  },
+  "lemma": "risultare",
+  "lexical": {
+   "auxiliary": "essere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "risultato"
+  },
+  "pos": "verb",
+  "pronunciation": "/ri.zul.ˈta.re/",
+  "tl_simple": "Alla fine si capisce che una cosa è vera o è andata in un certo modo.",
+  "tl_standard": "Essere alla fine, dopo un controllo o un'esperienza, in un determinato modo."
+ },
+ {
+  "confidence": 0.97,
+  "example": "La mamma prepara la cena in cucina.",
+  "glosses": {
+   "en": {
+    "simple": "to prepare",
+    "standard": "to prepare; to get ready — to make something ready in advance"
+   }
+  },
+  "lemma": "preparare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "preparato"
+  },
+  "pos": "verb",
+  "pronunciation": "/pre.pa.ˈra.re/",
+  "tl_simple": "Mettere tutto pronto prima di fare una cosa, così poi si può cominciare.",
+  "tl_standard": "Disporre e rendere pronto ciò che serve per un'attività, un pasto o un evento."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Il tavolo della cucina è lungo due metri.",
+  "glosses": {
+   "en": {
+    "simple": "metre",
+    "standard": "metre; meter — the unit of length equal to one hundred centimetres"
+   }
+  },
+  "lemma": "metro",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "metri"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmɛ.tro/",
+  "tl_simple": "È una misura di lunghezza, circa dal pavimento alla maniglia di una porta.",
+  "tl_standard": "Unità di misura della lunghezza, divisa in cento centimetri."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Il risultato dell'esame è stato positivo.",
+  "glosses": {
+   "en": {
+    "simple": "positive",
+    "standard": "positive; favourable — good, or producing a helpful result"
+   }
+  },
+  "lemma": "positivo",
+  "lexical": {
+   "feminine": "positiva",
+   "plural_f": "positive",
+   "plural_m": "positivi"
+  },
+  "pos": "adjective",
+  "pronunciation": "/po.zi.ˈti.vo/",
+  "tl_simple": "Dice che una cosa è buona, va bene o aiuta.",
+  "tl_standard": "Che è favorevole, buono o produce un effetto vantaggioso."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Oggi in classe abbiamo parlato di un argomento nuovo.",
+  "glosses": {
+   "en": {
+    "simple": "topic",
+    "standard": "topic; subject — what a talk, text or lesson is about"
+   }
+  },
+  "lemma": "argomento",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "argomenti"
+  },
+  "pos": "noun",
+  "pronunciation": "/ar.ɡo.ˈmen.to/",
+  "tl_simple": "È la cosa di cui si parla, si scrive o si studia.",
+  "tl_standard": "Tema o materia di cui si parla, si scrive o si discute."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Vivono in una casa moderna vicino al mare.",
+  "glosses": {
+   "en": {
+    "simple": "modern",
+    "standard": "modern — of the present time, using recent ideas or methods"
+   }
+  },
+  "lemma": "moderno",
+  "lexical": {
+   "feminine": "moderna",
+   "plural_f": "moderne",
+   "plural_m": "moderni"
+  },
+  "pos": "adjective",
+  "pronunciation": "/mo.ˈdɛr.no/",
+  "tl_simple": "Che è di oggi o di poco tempo fa, non vecchio.",
+  "tl_standard": "Che appartiene al tempo presente o usa le idee e le tecniche più recenti."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Dopo l'elezione la città avrà un sindaco nuovo.",
+  "glosses": {
+   "en": {
+    "simple": "election",
+    "standard": "election — a vote to choose a person or people for a role"
+   }
+  },
+  "lemma": "elezione",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "elezioni"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.let.ˈtsjo.ne/",
+  "tl_simple": "È quando un gruppo di persone vota per scegliere qualcuno per un compito importante.",
+  "tl_standard": "Votazione con cui si sceglie una persona o più persone per un incarico."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Il bambino dorme tranquillo nella sua stanza.",
+  "glosses": {
+   "en": {
+    "simple": "to sleep",
+    "standard": "to sleep — to rest deeply, unaware of what is happening around one"
+   }
+  },
+  "lemma": "dormire",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ire",
+   "irregular": false,
+   "past_participle": "dormito"
+  },
+  "pos": "verb",
+  "pronunciation": "/dor.ˈmi.re/",
+  "tl_simple": "Riposare profondamente, senza accorgersi di quello che succede intorno, per un po' di tempo.",
+  "tl_standard": "Essere in uno stato di riposo profondo, con la coscienza del mondo intorno sospesa."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La sua decisione ha sorpreso tutta la famiglia.",
+  "glosses": {
+   "en": {
+    "simple": "decision",
+    "standard": "decision — a choice made after thinking about the options"
+   }
+  },
+  "lemma": "decisione",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "decisioni"
+  },
+  "pos": "noun",
+  "pronunciation": "/de.tʃi.ˈzjo.ne/",
+  "tl_simple": "È la scelta che fai dopo aver pensato a cosa è meglio.",
+  "tl_standard": "Scelta presa dopo aver riflettuto su diverse possibilità."
+ },
+ {
+  "confidence": 0.94,
+  "example": "È un cantante popolare tra i giovani.",
+  "glosses": {
+   "en": {
+    "simple": "popular",
+    "standard": "popular — liked or known by a great many people"
+   }
+  },
+  "lemma": "popolare",
+  "lexical": {
+   "feminine": "popolare",
+   "plural_f": "popolari",
+   "plural_m": "popolari"
+  },
+  "pos": "adjective",
+  "pronunciation": "/po.po.ˈla.re/",
+  "tl_simple": "Che piace a tante persone o è scelto da tante persone.",
+  "tl_standard": "Che è molto amato, conosciuto o scelto da tante persone."
+ },
+ {
+  "confidence": 0.87,
+  "example": "Non è stanco, anzi è pieno di energia.",
+  "glosses": {
+   "en": {
+    "simple": "rather",
+    "standard": "rather; on the contrary; in fact — corrects or strengthens what was just said"
+   }
+  },
+  "lemma": "anzi",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈan.tsi/",
+  "tl_simple": "Si usa per correggere quello che si è detto, o per dire una cosa ancora più forte.",
+  "tl_standard": "Avverbio che corregge o rafforza quanto detto, introducendo un'idea contraria o più forte."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Durante la crisi molte famiglie hanno perso il lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "crisis",
+    "standard": "crisis — a grave, difficult situation or turning point"
+   }
+  },
+  "lemma": "crisi",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "crisi"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈkri.zi/",
+  "tl_simple": "È un momento molto difficile, quando le cose vanno molto male e possono cambiare tanto.",
+  "tl_standard": "Situazione grave e difficile in cui le cose possono cambiare molto."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ci sono molti alberi intorno alla casa.",
+  "glosses": {
+   "en": {
+    "simple": "around",
+    "standard": "around; round — on all sides of a person or thing"
+   }
+  },
+  "lemma": "intorno",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/in.ˈtor.no/",
+  "tl_simple": "Da tutte le parti di una persona o di una cosa.",
+  "tl_standard": "Avverbio che indica lo spazio che circonda qualcuno o qualcosa da ogni lato."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Il cane è rimasto fermo davanti alla porta.",
+  "glosses": {
+   "en": {
+    "simple": "still",
+    "standard": "still; motionless — not moving, staying in the same place"
+   }
+  },
+  "lemma": "fermo",
+  "lexical": {
+   "feminine": "ferma",
+   "plural_f": "ferme",
+   "plural_m": "fermi"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈfer.mo/",
+  "tl_simple": "Che non si muove e resta nello stesso posto.",
+  "tl_standard": "Che non si muove, resta immobile nella stessa posizione."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ti racconto un segreto, ma non dirlo a nessuno.",
+  "glosses": {
+   "en": {
+    "simple": "secret",
+    "standard": "secret — something known by few people and kept hidden"
+   }
+  },
+  "lemma": "segreto",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "segreti"
+  },
+  "pos": "noun",
+  "pronunciation": "/se.ˈɡre.to/",
+  "tl_simple": "È una cosa che solo poche persone sanno e che non si deve dire agli altri.",
+  "tl_standard": "Notizia o fatto conosciuto da poche persone e tenuto nascosto agli altri."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Hanno una stanza segreta dietro la libreria.",
+  "glosses": {
+   "en": {
+    "simple": "secret",
+    "standard": "secret; hidden — kept from others, not to be known or seen"
+   }
+  },
+  "lemma": "segreto",
+  "lexical": {
+   "feminine": "segreta",
+   "plural_f": "segrete",
+   "plural_m": "segreti"
+  },
+  "pos": "adjective",
+  "pronunciation": "/se.ˈɡre.to/",
+  "tl_simple": "Che gli altri non devono sapere o vedere, perché è nascosto.",
+  "tl_standard": "Che è tenuto nascosto e non deve essere conosciuto dagli altri."
+ },
+ {
+  "confidence": 0.94,
+  "example": "L'attacco alla città è cominciato di notte.",
+  "glosses": {
+   "en": {
+    "simple": "attack",
+    "standard": "attack — a hostile action against a person, group or place"
+   }
+  },
+  "lemma": "attacco",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "attacchi"
+  },
+  "pos": "noun",
+  "pronunciation": "/at.ˈtak.ko/",
+  "tl_simple": "È quando qualcuno va contro un'altra persona, un gruppo o un luogo per fare del male o vincere.",
+  "tl_standard": "Azione ostile contro una persona, un gruppo o un luogo, per danneggiarlo o vincerlo."
+ },
+ {
+  "confidence": 0.9,
+  "example": "I due bambini hanno lo stesso punteggio: sono pari.",
+  "glosses": {
+   "en": {
+    "simple": "equal",
+    "standard": "equal; level — the same in amount, level or value"
+   }
+  },
+  "lemma": "pari",
+  "lexical": {
+   "feminine": "pari",
+   "plural_f": "pari",
+   "plural_m": "pari"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈpa.ri/",
+  "tl_simple": "Che è uguale a un altro, senza essere più o meno.",
+  "tl_standard": "Che è uguale a un altro per quantità, livello o valore."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Domani facciamo una visita ai nonni.",
+  "glosses": {
+   "en": {
+    "simple": "visit",
+    "standard": "visit — going to see a person or a place"
+   }
+  },
+  "lemma": "visita",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "visite"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈvi.zi.ta/",
+  "tl_simple": "È quando vai da una persona o in un luogo per vederlo o incontrarla.",
+  "tl_standard": "Atto di andare da una persona o in un luogo per incontrarla o vederlo."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La vittoria della squadra ha reso tutti felici.",
+  "glosses": {
+   "en": {
+    "simple": "victory",
+    "standard": "victory; win — success in a game, contest or conflict"
+   }
+  },
+  "lemma": "vittoria",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "vittorie"
+  },
+  "pos": "noun",
+  "pronunciation": "/vit.ˈtɔ.rja/",
+  "tl_simple": "È quando vinci una gara, una partita o una battaglia.",
+  "tl_standard": "Successo ottenuto vincendo una gara, una partita o un conflitto."
+ },
+ {
+  "confidence": 0.94,
+  "example": "All'improvviso è apparso un gatto sul tetto.",
+  "glosses": {
+   "en": {
+    "simple": "to appear",
+    "standard": "to appear — to come into sight"
+   }
+  },
+  "lemma": "apparire",
+  "lexical": {
+   "auxiliary": "essere",
+   "class": "-ire",
+   "irregular": true,
+   "past_participle": "apparso",
+   "present_io": "appaio"
+  },
+  "pos": "verb",
+  "pronunciation": "/ap.pa.ˈri.re/",
+  "tl_simple": "Farsi vedere, quando prima non c'eri o non si vedeva niente.",
+  "tl_standard": "Presentarsi alla vista, diventando visibile dove prima non si era."
+ }
+]

@@ -1,0 +1,502 @@
+[
+ {
+  "lemma": "occupare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ok.ku.ˈpa.re/",
+  "tl_simple": "Riempire uno spazio, o prendere una parte del tempo di una persona.",
+  "tl_standard": "Riempire uno spazio o un periodo di tempo, o prendere posto in un luogo.",
+  "example": "Questo tavolo occupa molto spazio in cucina.",
+  "glosses": {
+   "en": {
+    "simple": "to occupy; to take up",
+    "standard": "to occupy; to take up; to fill — use space or time"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "occupato"
+  }
+ },
+ {
+  "lemma": "auto",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈaw.to/",
+  "tl_simple": "Un mezzo con quattro ruote che porta le persone sulle strade.",
+  "tl_standard": "Veicolo a motore con quattro ruote usato per trasportare persone su strada.",
+  "example": "Ho parcheggiato l'auto vicino alla stazione.",
+  "glosses": {
+   "en": {
+    "simple": "car",
+    "standard": "car; automobile — a road vehicle with four wheels"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "auto",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "oppure",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/op.ˈpu.re/",
+  "tl_simple": "Una piccola parola per dire che puoi scegliere una cosa o un'altra.",
+  "tl_standard": "Congiunzione che introduce un'alternativa rispetto a quanto detto prima.",
+  "example": "Vuoi un caffè oppure un tè?",
+  "glosses": {
+   "en": {
+    "simple": "or; or else",
+    "standard": "or; or else; otherwise — introduces an alternative"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "qualità",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kwa.li.ˈta/",
+  "tl_simple": "Dice quanto una cosa è buona o ben fatta.",
+  "tl_standard": "Grado di bontà o di valore di una cosa, di un prodotto o di un lavoro.",
+  "example": "Questo pane è di buona qualità.",
+  "glosses": {
+   "en": {
+    "simple": "quality",
+    "standard": "quality — how good something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "qualità",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "specie",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈspɛ.tʃe/",
+  "tl_simple": "Un tipo di cosa, o un gruppo di animali o piante simili tra loro.",
+  "tl_standard": "Gruppo di esseri viventi simili tra loro, o più in generale un tipo o una sorta di cosa.",
+  "example": "Ci sono molte specie di uccelli in questo parco.",
+  "glosses": {
+   "en": {
+    "simple": "species; kind",
+    "standard": "species; kind; sort — a type or group of similar living things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "specie",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "pensiero",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pen.ˈsjɛ.ro/",
+  "tl_simple": "Quello che hai in mente quando rifletti su una cosa.",
+  "tl_standard": "Idea o contenuto della mente di una persona in un certo momento.",
+  "example": "Un pensiero mi gira in testa da ieri.",
+  "glosses": {
+   "en": {
+    "simple": "thought",
+    "standard": "thought; idea — something in your mind"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "pensieri"
+  }
+ },
+ {
+  "lemma": "rischio",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈris.kjo/",
+  "tl_simple": "La possibilità che succeda una cosa brutta o pericolosa.",
+  "tl_standard": "Possibilità che accada un danno o un evento negativo.",
+  "example": "C'è il rischio di pioggia domani.",
+  "glosses": {
+   "en": {
+    "simple": "risk",
+    "standard": "risk — the chance that something bad may happen"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "rischi"
+  }
+ },
+ {
+  "lemma": "intero",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/in.ˈtɛ.ro/",
+  "tl_simple": "Tutto, senza che manchi nessuna parte.",
+  "tl_standard": "Che comprende tutte le sue parti, senza che ne manchi nessuna.",
+  "example": "Ho letto il libro intero in due giorni.",
+  "glosses": {
+   "en": {
+    "simple": "whole; entire",
+    "standard": "whole; entire; complete — with no part missing"
+   }
+  },
+  "lexical": {
+   "feminine": "intera",
+   "plural_m": "interi",
+   "plural_f": "intere"
+  }
+ },
+ {
+  "lemma": "presenza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pre.ˈzɛn.tsa/",
+  "tl_simple": "Il fatto di essere in un luogo, con altre persone o cose.",
+  "tl_standard": "Il fatto di trovarsi in un luogo in un certo momento.",
+  "example": "La sua presenza mi rende tranquillo.",
+  "glosses": {
+   "en": {
+    "simple": "presence",
+    "standard": "presence — being in a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "presenze"
+  }
+ },
+ {
+  "lemma": "preferire",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/pre.fe.ˈri.re/",
+  "tl_simple": "Scegliere una cosa perché ti piace più di un'altra.",
+  "tl_standard": "Scegliere o gradire una cosa più di un'altra.",
+  "example": "Preferisco il tè al caffè.",
+  "glosses": {
+   "en": {
+    "simple": "to prefer",
+    "standard": "to prefer; to like better — choose one thing over another"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "preferito",
+   "present_io": "preferisco"
+  }
+ },
+ {
+  "lemma": "sinistra",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/si.ˈnis.tra/",
+  "tl_simple": "Il lato opposto alla destra.",
+  "tl_standard": "Lato o parte che sta dalla parte opposta alla destra.",
+  "example": "La farmacia è sulla sinistra, dopo la banca.",
+  "glosses": {
+   "en": {
+    "simple": "left; left-hand side",
+    "standard": "left; left-hand side — the opposite of right"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sinistre"
+  }
+ },
+ {
+  "lemma": "papa",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpa.pa/",
+  "tl_simple": "Il capo della Chiesa cattolica, che vive a Roma.",
+  "tl_standard": "Capo della Chiesa cattolica e vescovo di Roma.",
+  "example": "Il papa parla ai fedeli la domenica.",
+  "glosses": {
+   "en": {
+    "simple": "pope",
+    "standard": "pope — head of the Catholic Church"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "papi"
+  }
+ },
+ {
+  "lemma": "area",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈa.re.a/",
+  "tl_simple": "Una parte di un luogo, per esempio di una città o di un paese.",
+  "tl_standard": "Parte di un territorio o di uno spazio con caratteristiche proprie.",
+  "example": "In questa area ci sono molti negozi.",
+  "glosses": {
+   "en": {
+    "simple": "area; zone",
+    "standard": "area; zone; district — part of a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "aree"
+  }
+ },
+ {
+  "lemma": "popolazione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/po.po.lat.ˈtsjo.ne/",
+  "tl_simple": "Tutte le persone che vivono in un paese o in una città.",
+  "tl_standard": "Insieme delle persone che vivono in un territorio, una città o un paese.",
+  "example": "La popolazione della città cresce ogni anno.",
+  "glosses": {
+   "en": {
+    "simple": "population",
+    "standard": "population — all the people living in a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "popolazioni"
+  }
+ },
+ {
+  "lemma": "sostenere",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/sos.te.ˈne.re/",
+  "tl_simple": "Aiutare una persona a stare bene, o tenere su una cosa perché non cada.",
+  "tl_standard": "Reggere qualcosa perché non cada, o aiutare e appoggiare qualcuno, anche economicamente.",
+  "example": "I genitori sostengono i figli negli studi.",
+  "glosses": {
+   "en": {
+    "simple": "to support",
+    "standard": "to support; to back — help someone or hold something up"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "sostenuto",
+   "irregular": true,
+   "present_io": "sostengo"
+  }
+ },
+ {
+  "lemma": "festa",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈfɛs.ta/",
+  "tl_simple": "Un'occasione allegra in cui le persone stanno insieme e si divertono.",
+  "tl_standard": "Occasione di allegria e divertimento con altre persone, spesso per celebrare qualcosa.",
+  "example": "Sabato facciamo una festa per il compleanno di Anna.",
+  "glosses": {
+   "en": {
+    "simple": "party; celebration",
+    "standard": "party; celebration — a happy occasion with other people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "feste"
+  }
+ },
+ {
+  "lemma": "pezzo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpɛt.tso/",
+  "tl_simple": "Una parte di una cosa, grande o piccola.",
+  "tl_standard": "Parte staccata o porzione di qualcosa di più grande.",
+  "example": "Vuoi un pezzo di torta?",
+  "glosses": {
+   "en": {
+    "simple": "piece; bit",
+    "standard": "piece; bit; part — a portion of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "pezzi"
+  }
+ },
+ {
+  "lemma": "immaginare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/im.ma.dʒi.ˈna.re/",
+  "tl_simple": "Vedere una cosa nella mente, anche se non c'è davvero.",
+  "tl_standard": "Formarsi nella mente l'immagine di qualcosa che non è presente o non esiste.",
+  "example": "Immagina una casa vicino al mare.",
+  "glosses": {
+   "en": {
+    "simple": "to imagine",
+    "standard": "to imagine; to picture — see something in your mind"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "immaginato"
+  }
+ },
+ {
+  "lemma": "domani",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/do.ˈma.ni/",
+  "tl_simple": "Il giorno dopo oggi.",
+  "tl_standard": "Nel giorno che viene dopo quello di oggi.",
+  "example": "Domani andiamo al mare.",
+  "glosses": {
+   "en": {
+    "simple": "tomorrow",
+    "standard": "tomorrow — the day after today"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "stagione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/sta.ˈdʒo.ne/",
+  "tl_simple": "Una delle quattro parti dell'anno, come l'estate o l'inverno.",
+  "tl_standard": "Ciascuna delle quattro parti dell'anno determinate dal clima: primavera, estate, autunno, inverno.",
+  "example": "La primavera è la mia stagione preferita.",
+  "glosses": {
+   "en": {
+    "simple": "season",
+    "standard": "season — one of the four parts of the year"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "stagioni"
+  }
+ },
+ {
+  "lemma": "differenza",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/dif.fe.ˈrɛn.tsa/",
+  "tl_simple": "Quello che fa due cose non uguali tra loro.",
+  "tl_standard": "Caratteristica per cui due cose o persone non sono uguali tra loro.",
+  "example": "C'è una grande differenza tra i due prezzi.",
+  "glosses": {
+   "en": {
+    "simple": "difference",
+    "standard": "difference — what makes things unlike each other"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "differenze"
+  }
+ },
+ {
+  "lemma": "incontrare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/in.kon.ˈtra.re/",
+  "tl_simple": "Vedere una persona e stare con lei, per caso o perché avete deciso così.",
+  "tl_standard": "Trovarsi con una persona, per caso o per appuntamento.",
+  "example": "Ieri ho incontrato Marco in stazione.",
+  "glosses": {
+   "en": {
+    "simple": "to meet",
+    "standard": "to meet; to run into — see someone, by chance or by plan"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "incontrato"
+  }
+ },
+ {
+  "lemma": "singolo",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ˈsin.ɡo.lo/",
+  "tl_simple": "Uno solo, preso da solo e non insieme agli altri.",
+  "tl_standard": "Considerato uno per uno, separatamente dagli altri dello stesso gruppo.",
+  "example": "Ogni singolo studente ha un libro.",
+  "glosses": {
+   "en": {
+    "simple": "single; individual",
+    "standard": "single; individual; each — one on its own"
+   }
+  },
+  "lexical": {
+   "feminine": "singola",
+   "plural_m": "singoli",
+   "plural_f": "singole"
+  }
+ },
+ {
+  "lemma": "arma",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈar.ma/",
+  "tl_simple": "Una cosa fatta per fare male o per difendersi, come una pistola o un coltello.",
+  "tl_standard": "Strumento costruito per colpire, ferire o difendersi.",
+  "example": "La polizia ha trovato un'arma in casa.",
+  "glosses": {
+   "en": {
+    "simple": "weapon",
+    "standard": "weapon — something used to hurt or defend"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "armi"
+  }
+ },
+ {
+  "lemma": "fisico",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈfi.zi.ko/",
+  "tl_simple": "Che riguarda il corpo o le cose che si possono toccare.",
+  "tl_standard": "Che riguarda il corpo o la materia e le sue proprietà.",
+  "example": "Faccio esercizio fisico ogni mattina.",
+  "glosses": {
+   "en": {
+    "simple": "physical",
+    "standard": "physical — relating to the body or material things"
+   }
+  },
+  "lexical": {
+   "feminine": "fisica",
+   "plural_m": "fisici",
+   "plural_f": "fisiche"
+  }
+ }
+]

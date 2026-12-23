@@ -1,0 +1,503 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Il soldato saluta il suo capitano.",
+  "glosses": {
+   "en": {
+    "simple": "soldier",
+    "standard": "soldier — a member of an army, especially of low rank"
+   }
+  },
+  "lemma": "soldato",
+  "lexical": {
+   "article": "il",
+   "feminine": "soldatessa",
+   "gender": "m",
+   "plural": "soldati"
+  },
+  "pos": "noun",
+  "pronunciation": "/sol.ˈda.to/",
+  "tl_simple": "È una persona che lavora per l'esercito e difende il suo paese.",
+  "tl_standard": "Militare di grado inferiore che presta servizio nelle forze armate."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Il treno per Roma parte tra poco.",
+  "glosses": {
+   "en": {
+    "simple": "train",
+    "standard": "train — a line of carriages pulled along rails"
+   }
+  },
+  "lemma": "treno",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "treni"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtrɛ.no/",
+  "tl_simple": "È un mezzo lungo che viaggia su due linee di ferro e porta molte persone da una città all'altra.",
+  "tl_standard": "Mezzo di trasporto formato da una locomotiva e da vagoni che viaggiano su rotaie."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Mia figlia ha fatto un disegno della nostra casa.",
+  "glosses": {
+   "en": {
+    "simple": "drawing",
+    "standard": "drawing — a picture made with lines, often in pencil or pen"
+   }
+  },
+  "lemma": "disegno",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "disegni"
+  },
+  "pos": "noun",
+  "pronunciation": "/di.ˈseɲ.ɲo/",
+  "tl_simple": "È un'immagine fatta con linee, per esempio con una matita su un foglio.",
+  "tl_standard": "Rappresentazione di persone o cose tracciata con linee su una superficie."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Non voglio preoccuparti, ma ho una brutta notizia.",
+  "glosses": {
+   "en": {
+    "simple": "to worry",
+    "standard": "to worry — make someone anxious about a problem"
+   }
+  },
+  "lemma": "preoccupare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "preoccupato"
+  },
+  "pos": "verb",
+  "pronunciation": "/pre.ok.ku.ˈpa.re/",
+  "tl_simple": "Vuol dire far pensare una persona a un problema, così non sta tranquilla.",
+  "tl_standard": "Causare ansia o apprensione in qualcuno."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ha difeso il suo onore con parole calme.",
+  "glosses": {
+   "en": {
+    "simple": "honour",
+    "standard": "honour; honor — respect earned by honest, dignified conduct"
+   }
+  },
+  "lemma": "onore",
+  "lexical": {
+   "article": "l'",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/o.ˈno.re/",
+  "tl_simple": "È il rispetto che una persona riceve perché si comporta bene e dice la verità.",
+  "tl_standard": "Rispetto e considerazione dovuti a chi agisce con rettitudine e dignità."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Abito in un quartiere tranquillo vicino al fiume.",
+  "glosses": {
+   "en": {
+    "simple": "neighbourhood",
+    "standard": "neighbourhood; district — one part of a town or city"
+   }
+  },
+  "lemma": "quartiere",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "quartieri"
+  },
+  "pos": "noun",
+  "pronunciation": "/kwar.ˈtjɛ.re/",
+  "tl_simple": "È una parte di una città, con le sue strade, le sue case e i suoi negozi.",
+  "tl_standard": "Parte di una città o di un paese, con caratteristiche proprie."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Guidare con la nebbia è un pericolo.",
+  "glosses": {
+   "en": {
+    "simple": "danger",
+    "standard": "danger — something that may cause harm"
+   }
+  },
+  "lemma": "pericolo",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "pericoli"
+  },
+  "pos": "noun",
+  "pronunciation": "/pe.ˈri.ko.lo/",
+  "tl_simple": "È una cosa che può fare male a una persona o rompere qualcosa.",
+  "tl_standard": "Possibilità o situazione che può causare un danno."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La sua famiglia è cattolica e va a messa la domenica.",
+  "glosses": {
+   "en": {
+    "simple": "Catholic",
+    "standard": "Catholic — belonging to the Church headed by the Pope"
+   }
+  },
+  "lemma": "cattolico",
+  "lexical": {
+   "feminine": "cattolica",
+   "plural_f": "cattoliche",
+   "plural_m": "cattolici"
+  },
+  "pos": "adjective",
+  "pronunciation": "/kat.ˈtɔ.li.ko/",
+  "tl_simple": "Dice che una persona o una chiesa segue la religione guidata dal Papa a Roma.",
+  "tl_standard": "Che appartiene alla Chiesa di Roma o ne segue la dottrina."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Marco è un cattolico e va a messa ogni domenica.",
+  "glosses": {
+   "en": {
+    "simple": "Catholic",
+    "standard": "Catholic — a person belonging to the Church headed by the Pope"
+   }
+  },
+  "lemma": "cattolico",
+  "lexical": {
+   "article": "il",
+   "feminine": "cattolica",
+   "gender": "m",
+   "plural": "cattolici"
+  },
+  "pos": "noun",
+  "pronunciation": "/kat.ˈtɔ.li.ko/",
+  "tl_simple": "È una persona che segue la religione guidata dal Papa a Roma.",
+  "tl_standard": "Persona che appartiene alla Chiesa di Roma."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Abbiamo passato una giornata fantastica al mare.",
+  "glosses": {
+   "en": {
+    "simple": "fantastic; wonderful",
+    "standard": "fantastic; wonderful; great — exceptionally good or enjoyable"
+   }
+  },
+  "lemma": "fantastico",
+  "lexical": {
+   "feminine": "fantastica",
+   "plural_f": "fantastiche",
+   "plural_m": "fantastici"
+  },
+  "pos": "adjective",
+  "pronunciation": "/fan.ˈta.sti.ko/",
+  "tl_simple": "Dice che una cosa è molto bella e rende le persone molto contente.",
+  "tl_standard": "Che è eccezionalmente bello, buono o piacevole."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ti garantisco che il lavoro sarà pronto domani.",
+  "glosses": {
+   "en": {
+    "simple": "to guarantee",
+    "standard": "to guarantee; to assure — promise firmly that something is true or will happen"
+   }
+  },
+  "lemma": "garantire",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ire (isc)",
+   "irregular": false,
+   "past_participle": "garantito",
+   "present_io": "garantisco"
+  },
+  "pos": "verb",
+  "pronunciation": "/ɡa.ran.ˈti.re/",
+  "tl_simple": "Vuol dire promettere in modo sicuro che una cosa è vera o che succederà.",
+  "tl_standard": "Assicurare con certezza che qualcosa è vero o avverrà, assumendosene la responsabilità."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La cucina è piccola ma molto luminosa.",
+  "glosses": {
+   "en": {
+    "simple": "kitchen",
+    "standard": "kitchen — the room where food is prepared"
+   }
+  },
+  "lemma": "cucina",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "cucine"
+  },
+  "pos": "noun",
+  "pronunciation": "/ku.ˈtʃi.na/",
+  "tl_simple": "È la stanza della casa dove si prepara il cibo.",
+  "tl_standard": "Stanza di una casa destinata alla preparazione dei cibi."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Stasera andiamo al cinema con gli amici.",
+  "glosses": {
+   "en": {
+    "simple": "cinema",
+    "standard": "cinema; movie theater — a place where films are shown to the public"
+   }
+  },
+  "lemma": "cinema",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "cinema"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtʃi.ne.ma/",
+  "tl_simple": "È il luogo dove molte persone guardano insieme un film su uno schermo molto grande.",
+  "tl_standard": "Sala o edificio in cui si proiettano film per il pubblico."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Clicca sul link per vedere le foto.",
+  "glosses": {
+   "en": {
+    "simple": "link",
+    "standard": "link — a clickable connection from one web page to another"
+   }
+  },
+  "lemma": "link",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "link"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈlink/",
+  "tl_simple": "È una parola o un'immagine su una pagina di internet: se la tocchi, arrivi in un altro posto.",
+  "tl_standard": "Collegamento ipertestuale che rimanda da una pagina web a un'altra risorsa."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Questo libro è particolarmente interessante.",
+  "glosses": {
+   "en": {
+    "simple": "particularly; especially",
+    "standard": "particularly; especially — more than usual or more than in other cases"
+   }
+  },
+  "lemma": "particolarmente",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/par.ti.ko.lar.ˈmen.te/",
+  "tl_simple": "Si usa per dire che una cosa è vera soprattutto in un caso o per una persona.",
+  "tl_standard": "In modo particolare, più che in altri casi."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Stasera ceniamo a casa dei nonni.",
+  "glosses": {
+   "en": {
+    "simple": "tonight; this evening",
+    "standard": "tonight; this evening — in the evening of today"
+   }
+  },
+  "lemma": "stasera",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/sta.ˈse.ra/",
+  "tl_simple": "Vuol dire oggi, quando è già buio o quasi.",
+  "tl_standard": "Nella sera di oggi."
+ },
+ {
+  "confidence": 0.92,
+  "example": "L'unità di terapia intensiva è al secondo piano.",
+  "glosses": {
+   "en": {
+    "simple": "unit",
+    "standard": "unit — one part or section of a larger organised whole"
+   }
+  },
+  "lemma": "unità",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "unità"
+  },
+  "pos": "noun",
+  "pronunciation": "/u.ni.ˈta/",
+  "tl_simple": "È una sola parte o una sola cosa dentro un gruppo più grande, per esempio un gruppo di soldati o di lavoratori.",
+  "tl_standard": "Singolo elemento o reparto che fa parte di un insieme organizzato più grande."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Davanti alla casa c'è un albero enorme.",
+  "glosses": {
+   "en": {
+    "simple": "enormous; huge",
+    "standard": "enormous; huge; immense — very great in size or amount"
+   }
+  },
+  "lemma": "enorme",
+  "lexical": {
+   "feminine": "enorme",
+   "plural_f": "enormi",
+   "plural_m": "enormi"
+  },
+  "pos": "adjective",
+  "pronunciation": "/e.ˈnɔr.me/",
+  "tl_simple": "Dice che una cosa è molto, molto grande.",
+  "tl_standard": "Che è di dimensioni o quantità straordinariamente grandi."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Parlare due lingue è un grande vantaggio.",
+  "glosses": {
+   "en": {
+    "simple": "advantage",
+    "standard": "advantage — a favourable condition that puts you ahead of others"
+   }
+  },
+  "lemma": "vantaggio",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "vantaggi"
+  },
+  "pos": "noun",
+  "pronunciation": "/van.ˈtad.dʒo/",
+  "tl_simple": "È una cosa buona che ti aiuta a fare meglio degli altri o a stare meglio.",
+  "tl_standard": "Condizione favorevole che pone qualcuno in una posizione migliore rispetto ad altri."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La perdita del lavoro lo ha reso molto triste.",
+  "glosses": {
+   "en": {
+    "simple": "loss",
+    "standard": "loss — no longer having something you had before"
+   }
+  },
+  "lemma": "perdita",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "perdite"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpɛr.di.ta/",
+  "tl_simple": "È quando non hai più una cosa che avevi prima, perché è andata via o si è rotta.",
+  "tl_standard": "Il fatto di non avere più qualcosa che si possedeva o di cui si godeva."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Dopo tanto lavoro, meriti una vacanza.",
+  "glosses": {
+   "en": {
+    "simple": "to deserve",
+    "standard": "to deserve; to merit — be worthy of something because of what you have done"
+   }
+  },
+  "lemma": "meritare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "meritato"
+  },
+  "pos": "verb",
+  "pronunciation": "/me.ri.ˈta.re/",
+  "tl_simple": "Vuol dire avere diritto a una cosa buona per quello che hai fatto.",
+  "tl_standard": "Essere degno di ricevere qualcosa in ragione delle proprie azioni o qualità."
+ },
+ {
+  "confidence": 0.94,
+  "example": "In estate c'è mancanza d'acqua in campagna.",
+  "glosses": {
+   "en": {
+    "simple": "lack; shortage",
+    "standard": "lack; shortage — not having enough of something needed"
+   }
+  },
+  "lemma": "mancanza",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "mancanze"
+  },
+  "pos": "noun",
+  "pronunciation": "/man.ˈkan.tsa/",
+  "tl_simple": "È quando una cosa necessaria non c'è, o ce n'è troppo poca.",
+  "tl_standard": "Insufficienza o scarsità di qualcosa di necessario."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Il bambino gioca con una palla rossa.",
+  "glosses": {
+   "en": {
+    "simple": "ball",
+    "standard": "ball — a round object used in games and sports"
+   }
+  },
+  "lemma": "palla",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "palle"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpal.la/",
+  "tl_simple": "È una cosa rotonda che si usa per giocare, per esempio lanciandola o calciandola.",
+  "tl_standard": "Oggetto sferico usato in molti giochi e sport."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La mia stanza ha una finestra sul giardino.",
+  "glosses": {
+   "en": {
+    "simple": "room",
+    "standard": "room — one enclosed space inside a house or building"
+   }
+  },
+  "lemma": "stanza",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "stanze"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈstan.tsa/",
+  "tl_simple": "È una parte di una casa con le sue pareti, dove le persone dormono, mangiano o stanno insieme.",
+  "tl_standard": "Ambiente di un edificio delimitato da pareti, destinato a un uso determinato."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La gestione del ristorante richiede molta attenzione.",
+  "glosses": {
+   "en": {
+    "simple": "management",
+    "standard": "management — running and organising a business or service"
+   }
+  },
+  "lemma": "gestione",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "gestioni"
+  },
+  "pos": "noun",
+  "pronunciation": "/dʒe.ˈstjo.ne/",
+  "tl_simple": "È il lavoro di chi organizza e guida un'azienda o un servizio ogni giorno.",
+  "tl_standard": "Attività di amministrazione e conduzione di un'impresa, di un ente o di un servizio."
+ }
+]

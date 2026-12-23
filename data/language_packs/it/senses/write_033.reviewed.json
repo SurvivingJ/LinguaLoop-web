@@ -1,0 +1,506 @@
+[
+ {
+  "lemma": "contare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kon.ˈta.re/",
+  "tl_simple": "Dire i numeri uno dopo l'altro per sapere quante cose ci sono.",
+  "tl_standard": "Determinare il numero di persone o di cose elencandole una a una.",
+  "example": "Conta le sedie in cucina, per favore.",
+  "glosses": {
+   "en": {
+    "simple": "to count",
+    "standard": "to count; to count up — say numbers to find how many"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "contato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "compagnia",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/kom.paɲ.ˈɲi.a/",
+  "tl_simple": "Un gruppo di persone che lavorano insieme per vendere cose o servizi.",
+  "tl_standard": "Impresa o società organizzata per svolgere un'attività commerciale o di servizi.",
+  "example": "Lavora per una compagnia di assicurazioni.",
+  "glosses": {
+   "en": {
+    "simple": "company",
+    "standard": "company; firm; business — an organization that sells goods or services"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "compagnie"
+  }
+ },
+ {
+  "lemma": "opinione",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/o.pi.ˈnjo.ne/",
+  "tl_simple": "Quello che una persona pensa di una cosa.",
+  "tl_standard": "Giudizio o convinzione personale su una questione, una persona o un fatto.",
+  "example": "La mia opinione è diversa dalla tua.",
+  "glosses": {
+   "en": {
+    "simple": "opinion",
+    "standard": "opinion; view — what someone thinks about something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "opinioni"
+  }
+ },
+ {
+  "lemma": "matrimonio",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ma.tri.ˈmɔ.njo/",
+  "tl_simple": "L'unione ufficiale di due persone che decidono di stare insieme.",
+  "tl_standard": "Unione legale e stabile di due persone, riconosciuta dallo Stato o da una religione.",
+  "example": "Il loro matrimonio dura da vent'anni.",
+  "glosses": {
+   "en": {
+    "simple": "marriage",
+    "standard": "marriage — the official union of two people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "matrimoni"
+  }
+ },
+ {
+  "lemma": "condividere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kon.di.ˈvi.de.re/",
+  "tl_simple": "Usare o avere una cosa insieme a un'altra persona.",
+  "tl_standard": "Avere o usare qualcosa insieme con altri, dividendone l'uso o il possesso.",
+  "example": "Condividiamo l'appartamento con due studenti.",
+  "glosses": {
+   "en": {
+    "simple": "to share",
+    "standard": "to share — have or use something together with others"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "condiviso",
+   "irregular": true,
+   "present_io": "condivido"
+  }
+ },
+ {
+  "lemma": "bravo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈbra.vo/",
+  "tl_simple": "Che sa fare bene una cosa, per esempio suonare o giocare a calcio.",
+  "tl_standard": "Che ha abilità e capacità in un'attività o in un lavoro.",
+  "example": "È un bravo cuoco e prepara piatti ottimi.",
+  "glosses": {
+   "en": {
+    "simple": "good; capable",
+    "standard": "good; capable; skilful — good at doing something"
+   }
+  },
+  "lexical": {
+   "feminine": "brava",
+   "plural_m": "bravi",
+   "plural_f": "brave"
+  }
+ },
+ {
+  "lemma": "dichiarare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/di.kja.ˈra.re/",
+  "tl_simple": "Dire una cosa importante in modo chiaro e ufficiale.",
+  "tl_standard": "Affermare qualcosa in modo ufficiale, pubblico o solenne.",
+  "example": "Il sindaco ha dichiarato aperta la festa.",
+  "glosses": {
+   "en": {
+    "simple": "to declare; to state",
+    "standard": "to declare; to state — say something officially and clearly"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "dichiarato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "elemento",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/e.le.ˈmen.to/",
+  "tl_simple": "Una delle parti di cui è fatta una cosa.",
+  "tl_standard": "Ciascuna delle parti che, insieme ad altre, formano un tutto.",
+  "example": "La fiducia è un elemento importante dell'amicizia.",
+  "glosses": {
+   "en": {
+    "simple": "element; part",
+    "standard": "element; part; component — one part of a whole"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "elementi"
+  }
+ },
+ {
+  "lemma": "attuale",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/at.tu.ˈa.le/",
+  "tl_simple": "Che riguarda il tempo di adesso, non il passato o il futuro.",
+  "tl_standard": "Che appartiene al momento presente o è in vigore adesso.",
+  "example": "L'attuale direttore è arrivato l'anno scorso.",
+  "glosses": {
+   "en": {
+    "simple": "current; present",
+    "standard": "current; present-day — of the present time, not actual"
+   }
+  },
+  "lexical": {
+   "feminine": "attuale",
+   "plural_m": "attuali",
+   "plural_f": "attuali"
+  }
+ },
+ {
+  "lemma": "comunicazione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.mu.ni.kat.ˈtsjo.ne/",
+  "tl_simple": "Il modo in cui le persone si mandano messaggi e informazioni.",
+  "tl_standard": "Scambio di informazioni, idee o messaggi tra persone.",
+  "example": "La comunicazione tra i due uffici è difficile.",
+  "glosses": {
+   "en": {
+    "simple": "communication",
+    "standard": "communication — exchanging information with others"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "operazione",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/o.pe.rat.ˈtsjo.ne/",
+  "tl_simple": "Un lavoro organizzato, fatto con un piano per ottenere un risultato.",
+  "tl_standard": "Azione o insieme di azioni organizzate per raggiungere uno scopo determinato.",
+  "example": "L'operazione di soccorso è cominciata all'alba.",
+  "glosses": {
+   "en": {
+    "simple": "operation",
+    "standard": "operation — an organized piece of work done for a purpose"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "operazioni"
+  }
+ },
+ {
+  "lemma": "riferimento",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ri.fe.ri.ˈmen.to/",
+  "tl_simple": "Una parola o un segno che fa pensare a una cosa o a una persona.",
+  "tl_standard": "Menzione o indicazione che rimanda a una persona, a un fatto o a un testo.",
+  "example": "Nel discorso ha fatto un riferimento alla sua infanzia.",
+  "glosses": {
+   "en": {
+    "simple": "reference",
+    "standard": "reference; mention — a word or sign pointing to something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "riferimenti"
+  }
+ },
+ {
+  "lemma": "unire",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/u.ˈni.re/",
+  "tl_simple": "Mettere insieme due o più cose o persone.",
+  "tl_standard": "Mettere insieme più parti o persone in modo da formare un tutto.",
+  "example": "Unisci le due metà del foglio con la colla.",
+  "glosses": {
+   "en": {
+    "simple": "to join; to unite",
+    "standard": "to join; to unite; to bring together — put things or people together"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "unito",
+   "irregular": false,
+   "present_io": "unisco"
+  }
+ },
+ {
+  "lemma": "completamente",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/kom.ple.ta.ˈmen.te/",
+  "tl_simple": "In ogni parte, senza lasciare fuori niente.",
+  "tl_standard": "In modo totale e intero, senza eccezioni o parti mancanti.",
+  "example": "La stanza è completamente vuota.",
+  "glosses": {
+   "en": {
+    "simple": "completely",
+    "standard": "completely; entirely; wholly — in every part"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "comunità",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.mu.ni.ˈta/",
+  "tl_simple": "Un gruppo di persone unite dal posto in cui vivono, dal lavoro o dagli interessi.",
+  "tl_standard": "Gruppo di persone unite dal luogo in cui vivono, dal lavoro o da interessi comuni.",
+  "example": "La comunità del quartiere ha pulito il parco.",
+  "glosses": {
+   "en": {
+    "simple": "community",
+    "standard": "community — people joined by place, work or interests"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "comunità"
+  }
+ },
+ {
+  "lemma": "utile",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈu.ti.le/",
+  "tl_simple": "Che serve a fare qualcosa o a risolvere un problema.",
+  "tl_standard": "Che giova a uno scopo o rende più facile un'attività.",
+  "example": "Questo coltello è molto utile in cucina.",
+  "glosses": {
+   "en": {
+    "simple": "useful",
+    "standard": "useful; helpful — serving a purpose"
+   }
+  },
+  "lexical": {
+   "feminine": "utile",
+   "plural_m": "utili",
+   "plural_f": "utili"
+  }
+ },
+ {
+  "lemma": "colpire",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kol.ˈpi.re/",
+  "tl_simple": "Raggiungere forte una persona o una cosa, per esempio con la mano o con un oggetto.",
+  "tl_standard": "Dare un colpo a qualcuno o a qualcosa, o raggiungerlo con forza.",
+  "example": "La palla ha colpito la finestra.",
+  "glosses": {
+   "en": {
+    "simple": "to hit; to strike",
+    "standard": "to hit; to strike — reach someone or something with force"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "colpito",
+   "irregular": false,
+   "present_io": "colpisco"
+  }
+ },
+ {
+  "lemma": "salute",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sa.ˈlu.te/",
+  "tl_simple": "Come sta una persona nel corpo e nella mente: se sta bene e non è malata.",
+  "tl_standard": "Stato di benessere fisico e mentale di una persona.",
+  "example": "Camminare ogni giorno fa bene alla salute.",
+  "glosses": {
+   "en": {
+    "simple": "health",
+    "standard": "health — how well a person is in body and mind"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "conoscenza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ko.noʃ.ˈʃɛn.tsa/",
+  "tl_simple": "Le cose che una persona sa perché le ha imparate o viste.",
+  "tl_standard": "Insieme delle nozioni e delle esperienze che una persona ha appreso.",
+  "example": "La sua conoscenza della storia è profonda.",
+  "glosses": {
+   "en": {
+    "simple": "knowledge",
+    "standard": "knowledge — what someone knows or has learned"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "merito",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈmɛ.ri.to/",
+  "tl_simple": "Il valore di una persona per le cose buone che ha fatto.",
+  "tl_standard": "Valore riconosciuto a chi ha agito bene o ha ottenuto un risultato con le proprie capacità.",
+  "example": "Il merito della vittoria è di tutta la squadra.",
+  "glosses": {
+   "en": {
+    "simple": "merit; credit",
+    "standard": "merit; credit — worth earned by good actions"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "meriti"
+  }
+ },
+ {
+  "lemma": "dimenticare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/di.men.ti.ˈka.re/",
+  "tl_simple": "Non ricordare più una cosa che prima si sapeva.",
+  "tl_standard": "Perdere il ricordo di qualcosa o non pensare a fare una cosa.",
+  "example": "Ho dimenticato le chiavi a casa.",
+  "glosses": {
+   "en": {
+    "simple": "to forget",
+    "standard": "to forget — no longer remember something"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "dimenticato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "contrario",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kon.ˈtra.rjo/",
+  "tl_simple": "Che è opposto a un'altra cosa o va contro di essa.",
+  "tl_standard": "Che si oppone a qualcosa o va in direzione opposta rispetto a esso.",
+  "example": "Abbiamo idee contrarie su questo problema.",
+  "glosses": {
+   "en": {
+    "simple": "opposite; contrary",
+    "standard": "opposite; contrary — completely different in direction or meaning"
+   }
+  },
+  "lexical": {
+   "feminine": "contraria",
+   "plural_m": "contrari",
+   "plural_f": "contrarie"
+  }
+ },
+ {
+  "lemma": "contrario",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kon.ˈtra.rjo/",
+  "tl_simple": "La cosa opposta a quella di cui si parla.",
+  "tl_standard": "Ciò che è opposto a un'altra cosa o ne rappresenta il rovescio.",
+  "example": "Voleva aiutarmi, ma ha fatto il contrario.",
+  "glosses": {
+   "en": {
+    "simple": "the opposite",
+    "standard": "the opposite; the reverse — the thing opposite to another"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "contrari"
+  }
+ },
+ {
+  "lemma": "figura",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/fi.ˈɡu.ra/",
+  "tl_simple": "La forma che si vede di una persona, di un animale o di una cosa.",
+  "tl_standard": "Forma visibile di una persona, di un animale o di una cosa.",
+  "example": "Sulla parete si vedeva una figura scura.",
+  "glosses": {
+   "en": {
+    "simple": "figure; shape",
+    "standard": "figure; shape — the visible form of something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "figure"
+  }
+ },
+ {
+  "lemma": "produrre",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pro.ˈdur.re/",
+  "tl_simple": "Fare o creare qualcosa, per esempio cibo, oggetti o energia.",
+  "tl_standard": "Creare o fabbricare qualcosa con un lavoro o un processo.",
+  "example": "Questa fabbrica produce scarpe.",
+  "glosses": {
+   "en": {
+    "simple": "to produce",
+    "standard": "to produce; to make — create or manufacture something"
+   }
+  },
+  "lexical": {
+   "class": "-rre",
+   "auxiliary": "avere",
+   "past_participle": "prodotto",
+   "irregular": true,
+   "present_io": "produco"
+  }
+ }
+]

@@ -1,0 +1,506 @@
+[
+ {
+  "lemma": "inferiore",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/in.fe.ˈrjo.re/",
+  "tl_simple": "Che sta più in basso, o ha un grado più basso, rispetto a un'altra cosa.",
+  "tl_standard": "Che si trova in una posizione più bassa o ha un grado o un valore minore rispetto a un altro.",
+  "example": "Abita al piano inferiore.",
+  "glosses": {
+   "en": {
+    "simple": "lower; lesser",
+    "standard": "lower; lesser — in a lower position, rank or value"
+   }
+  },
+  "lexical": {
+   "feminine": "inferiore",
+   "plural_m": "inferiori",
+   "plural_f": "inferiori"
+  }
+ },
+ {
+  "lemma": "negativo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ne.ɡa.ˈti.vo/",
+  "tl_simple": "Che dice di no, o che mostra che una cosa non va bene.",
+  "tl_standard": "Che nega, è contrario o sfavorevole, o indica l'assenza di ciò che si cerca.",
+  "example": "Il risultato del test è negativo.",
+  "glosses": {
+   "en": {
+    "simple": "negative",
+    "standard": "negative — saying no, unfavourable, or showing absence"
+   }
+  },
+  "lexical": {
+   "feminine": "negativa",
+   "plural_m": "negativi",
+   "plural_f": "negative"
+  }
+ },
+ {
+  "lemma": "protagonista",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pro.ta.ɡo.ˈni.sta/",
+  "tl_simple": "È la persona più importante di una storia, di un film o di un libro.",
+  "tl_standard": "Personaggio principale di una storia, di un film o di un'opera teatrale.",
+  "example": "La protagonista del film è una giovane cantante.",
+  "glosses": {
+   "en": {
+    "simple": "main character; protagonist",
+    "standard": "main character; protagonist — the central person in a story"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "il/la",
+   "plural": "protagonisti",
+   "plural_f": "protagoniste",
+   "feminine": "protagonista"
+  }
+ },
+ {
+  "lemma": "maggioranza",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mad.dʒo.ˈran.tsa/",
+  "tl_simple": "È la parte più grande di un gruppo di persone, più della metà.",
+  "tl_standard": "La parte più numerosa di un insieme di persone, superiore alla metà o a ogni altra parte.",
+  "example": "La maggioranza degli studenti è d'accordo.",
+  "glosses": {
+   "en": {
+    "simple": "majority",
+    "standard": "majority — the largest part, more than half"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "maggioranze"
+  }
+ },
+ {
+  "lemma": "peggiore",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ped.ˈdʒo.re/",
+  "tl_simple": "Che va meno bene o è di qualità più bassa rispetto a un'altra cosa.",
+  "tl_standard": "Di qualità più bassa o con effetti più brutti rispetto a un altro termine di confronto.",
+  "example": "Oggi il tempo è peggiore di ieri.",
+  "glosses": {
+   "en": {
+    "simple": "worse",
+    "standard": "worse — lower in quality or effect than another"
+   }
+  },
+  "lexical": {
+   "feminine": "peggiore",
+   "plural_m": "peggiori",
+   "plural_f": "peggiori"
+  }
+ },
+ {
+  "lemma": "discutere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/dis.ˈku.te.re/",
+  "tl_simple": "Parlare insieme di un'idea o di un problema, ascoltando anche chi la pensa diversamente.",
+  "tl_standard": "Parlare con altri di un argomento, confrontando idee e opinioni diverse.",
+  "example": "Dobbiamo discutere del nuovo piano.",
+  "glosses": {
+   "en": {
+    "simple": "to discuss; to debate",
+    "standard": "to discuss; to debate — talk over an issue with others"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "discusso",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "espressione",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/es.pres.ˈsjo.ne/",
+  "tl_simple": "È il modo in cui la faccia mostra quello che una persona sente.",
+  "tl_standard": "Aspetto del volto che mostra uno stato d'animo o un sentimento.",
+  "example": "Aveva un'espressione triste e stanca.",
+  "glosses": {
+   "en": {
+    "simple": "expression",
+    "standard": "expression — the look on a face showing feelings"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "espressioni"
+  }
+ },
+ {
+  "lemma": "avvocato",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/av.vo.ˈka.to/",
+  "tl_simple": "È una persona che aiuta e difende le persone davanti a un giudice, conoscendo bene le leggi.",
+  "tl_standard": "Professionista che assiste e difende i clienti in questioni legali e davanti ai giudici.",
+  "example": "L'avvocato ha parlato con il giudice.",
+  "glosses": {
+   "en": {
+    "simple": "lawyer; solicitor",
+    "standard": "lawyer; solicitor — legal professional who represents clients"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "avvocati",
+   "feminine": "avvocata"
+  }
+ },
+ {
+  "lemma": "desiderio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/de.zi.ˈdɛ.rjo/",
+  "tl_simple": "È una cosa che vuoi molto, o la voglia forte di averla o di farla.",
+  "tl_standard": "Voglia intensa di avere o fare qualcosa.",
+  "example": "Il mio desiderio è viaggiare in Giappone.",
+  "glosses": {
+   "en": {
+    "simple": "desire; wish",
+    "standard": "desire; wish — a strong wanting to have or do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "desideri"
+  }
+ },
+ {
+  "lemma": "svolgere",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ˈzvɔl.dʒe.re/",
+  "tl_simple": "Fare un lavoro o un'attività, portandola avanti fino alla fine.",
+  "tl_standard": "Eseguire un'attività, un compito o un lavoro.",
+  "example": "Svolge un lavoro importante in ospedale.",
+  "glosses": {
+   "en": {
+    "simple": "to carry out; to do",
+    "standard": "to carry out; to do — perform a task or activity"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "svolto",
+   "irregular": true,
+   "present_io": "svolgo"
+  }
+ },
+ {
+  "lemma": "ripetere",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ri.ˈpɛ.te.re/",
+  "tl_simple": "Dire o fare di nuovo la stessa cosa un'altra volta.",
+  "tl_standard": "Dire o fare di nuovo qualcosa che è già stato detto o fatto.",
+  "example": "Puoi ripetere la domanda, per favore?",
+  "glosses": {
+   "en": {
+    "simple": "to repeat",
+    "standard": "to repeat; to say again — do or say the same thing again"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "ripetuto",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "rivelare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ri.ve.ˈla.re/",
+  "tl_simple": "Far conoscere una cosa segreta o nascosta che prima nessuno sapeva.",
+  "tl_standard": "Rendere noto ciò che era segreto o nascosto.",
+  "example": "Non voglio rivelare il segreto.",
+  "glosses": {
+   "en": {
+    "simple": "to reveal; to disclose",
+    "standard": "to reveal; to disclose — make known what was secret"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "rivelato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "importare",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/im.por.ˈta.re/",
+  "tl_simple": "Essere importante per qualcuno, così che quella persona se ne cura.",
+  "tl_standard": "Avere importanza o valore per qualcuno.",
+  "example": "Non importa se arrivi un po' tardi.",
+  "glosses": {
+   "en": {
+    "simple": "to matter; to be important",
+    "standard": "to matter; to be important — have value for someone"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "essere",
+   "past_participle": "importato",
+   "irregular": false,
+   "note": "impersonal, third person only"
+  }
+ },
+ {
+  "lemma": "concludere",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/kon.ˈklu.de.re/",
+  "tl_simple": "Finire una cosa, portandola alla sua fine.",
+  "tl_standard": "Portare a termine qualcosa, come un discorso, un lavoro o un accordo.",
+  "example": "Voglio concludere il lavoro entro venerdì.",
+  "glosses": {
+   "en": {
+    "simple": "to conclude; to finish",
+    "standard": "to conclude; to finish — bring something to an end"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "concluso",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "veloce",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ve.ˈlo.tʃe/",
+  "tl_simple": "Che si muove o succede in poco tempo, senza andare piano.",
+  "tl_standard": "Che si muove, agisce o avviene con grande rapidità.",
+  "example": "Questo treno è molto veloce.",
+  "glosses": {
+   "en": {
+    "simple": "fast; quick",
+    "standard": "fast; quick; rapid — moving or happening in little time"
+   }
+  },
+  "lexical": {
+   "feminine": "veloce",
+   "plural_m": "veloci",
+   "plural_f": "veloci"
+  }
+ },
+ {
+  "lemma": "ritrovare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ri.tro.ˈva.re/",
+  "tl_simple": "Avere di nuovo una cosa o una persona che avevi perso.",
+  "tl_standard": "Recuperare ciò che si era perduto o smarrito.",
+  "example": "Ho ritrovato le chiavi sotto il divano.",
+  "glosses": {
+   "en": {
+    "simple": "to find again",
+    "standard": "to find again — get back something that was lost"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "ritrovato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "terreno",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ter.ˈre.no/",
+  "tl_simple": "È la superficie della terra, o un pezzo di terra.",
+  "tl_standard": "Superficie del suolo o area di terra con caratteristiche proprie.",
+  "example": "Hanno comprato un terreno vicino al mare.",
+  "glosses": {
+   "en": {
+    "simple": "land; ground",
+    "standard": "land; ground — the surface or a piece of earth"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "terreni"
+  }
+ },
+ {
+  "lemma": "visione",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/vi.ˈzjo.ne/",
+  "tl_simple": "È il modo in cui una persona vede e capisce il mondo o una situazione.",
+  "tl_standard": "Modo di interpretare la realtà o una situazione, secondo le proprie idee.",
+  "example": "Abbiamo una visione diversa del futuro.",
+  "glosses": {
+   "en": {
+    "simple": "vision; outlook",
+    "standard": "vision; outlook — a way of understanding the world"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "visioni"
+  }
+ },
+ {
+  "lemma": "rivista",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ri.ˈvi.sta/",
+  "tl_simple": "È come un libro sottile, con articoli e foto, che esce ogni settimana o ogni mese.",
+  "tl_standard": "Pubblicazione periodica con articoli, notizie e fotografie su argomenti vari.",
+  "example": "Leggo una rivista di viaggi sul treno.",
+  "glosses": {
+   "en": {
+    "simple": "magazine",
+    "standard": "magazine — a periodical with articles and photographs"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "riviste"
+  }
+ },
+ {
+  "lemma": "ponte",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈpon.te/",
+  "tl_simple": "È una costruzione che passa sopra un fiume o una strada e permette di attraversarli.",
+  "tl_standard": "Costruzione che collega due punti separati da un fiume, una valle o una strada, permettendo il passaggio.",
+  "example": "Il ponte sul fiume è molto lungo.",
+  "glosses": {
+   "en": {
+    "simple": "bridge",
+    "standard": "bridge — a structure carrying a way over an obstacle"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "ponti"
+  }
+ },
+ {
+  "lemma": "scala",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈska.la/",
+  "tl_simple": "È una serie di gradini che serve per salire o scendere da un piano all'altro.",
+  "tl_standard": "Struttura formata da gradini che collega piani o livelli diversi di un edificio.",
+  "example": "La scala per il primo piano è ripida.",
+  "glosses": {
+   "en": {
+    "simple": "stairs; staircase",
+    "standard": "stairs; staircase — steps connecting different floors"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "scale"
+  }
+ },
+ {
+  "lemma": "essa",
+  "pos": "pronoun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈes.sa/",
+  "tl_simple": "Parola usata soprattutto nei libri per parlare di una donna o di una cosa già nominata.",
+  "tl_standard": "Pronome personale femminile singolare usato soprattutto nella lingua scritta formale per una donna o una cosa già nominata.",
+  "example": "La casa è vecchia, ma essa è ancora solida.",
+  "glosses": {
+   "en": {
+    "simple": "she; it",
+    "standard": "she; it — feminine, formal written, already mentioned"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "fiducia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fi.ˈdu.tʃa/",
+  "tl_simple": "È la sicurezza che una persona è onesta e farà bene quello che promette.",
+  "tl_standard": "Sicurezza nelle qualità, nell'onestà o nelle capacità di qualcuno.",
+  "example": "Ho molta fiducia in lei.",
+  "glosses": {
+   "en": {
+    "simple": "trust; confidence",
+    "standard": "trust; confidence — belief that someone is honest and reliable"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "indietro",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/in.ˈdjɛ.tro/",
+  "tl_simple": "Verso la parte che sta alle spalle, nella direzione opposta a quella in cui guardi.",
+  "tl_standard": "Nella direzione opposta a quella in cui si guarda o ci si muove, verso le spalle.",
+  "example": "Fai un passo indietro, per favore.",
+  "glosses": {
+   "en": {
+    "simple": "back; backwards",
+    "standard": "back; backwards — toward the side behind you"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "otto",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈɔt.to/",
+  "tl_simple": "Vuol dire sette più uno.",
+  "tl_standard": "Numerale cardinale che indica una quantità pari a sette più uno.",
+  "example": "Ho otto libri nella borsa.",
+  "glosses": {
+   "en": {
+    "simple": "eight",
+    "standard": "eight — invariable numeral"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ }
+]

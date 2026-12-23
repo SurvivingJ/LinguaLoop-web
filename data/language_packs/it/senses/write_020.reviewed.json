@@ -1,0 +1,497 @@
+[
+ {
+  "lemma": "tv",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ti.ˈvu/",
+  "tl_simple": "È una scatola con uno schermo dove guardiamo film, notizie e cartoni.",
+  "tl_standard": "Apparecchio con uno schermo che riceve e mostra immagini e suoni trasmessi da lontano.",
+  "example": "La sera guardiamo la tv in salotto.",
+  "glosses": {
+   "en": {
+    "simple": "TV",
+    "standard": "TV; television — the set with a screen"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tv"
+  }
+ },
+ {
+  "lemma": "raccontare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/rak.kon.ˈta.re/",
+  "tl_simple": "Vuol dire dire con le parole una storia o una cosa che è successa.",
+  "tl_standard": "Narrare a voce o per iscritto fatti reali o inventati, in ordine.",
+  "example": "La nonna racconta una storia ai bambini.",
+  "glosses": {
+   "en": {
+    "simple": "to tell; to recount",
+    "standard": "to tell; to recount; to narrate"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "raccontato"
+  }
+ },
+ {
+  "lemma": "mercato",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mer.ˈka.to/",
+  "tl_simple": "È un posto dove tante persone vendono e comprano cose, spesso cibo.",
+  "tl_standard": "Luogo, spesso all'aperto, dove si vendono e si comprano merci, soprattutto alimentari.",
+  "example": "Sabato mattina vado al mercato a comprare la frutta.",
+  "glosses": {
+   "en": {
+    "simple": "market",
+    "standard": "market — place where goods are bought and sold"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "mercati"
+  }
+ },
+ {
+  "lemma": "uccidere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ut.ˈtʃi.de.re/",
+  "tl_simple": "Vuol dire far morire una persona o un animale.",
+  "tl_standard": "Privare della vita una persona o un animale, con violenza o con un mezzo qualsiasi.",
+  "example": "Il gatto ha ucciso un topo in giardino.",
+  "glosses": {
+   "en": {
+    "simple": "to kill",
+    "standard": "to kill — a person or an animal"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "ucciso",
+   "irregular": true,
+   "present_io": "uccido"
+  }
+ },
+ {
+  "lemma": "medico",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɛ.di.ko/",
+  "tl_simple": "È una persona che ci aiuta a guarire quando stiamo male.",
+  "tl_standard": "Professionista che cura le malattie e si occupa della salute delle persone.",
+  "example": "Se hai la febbre, chiama il medico.",
+  "glosses": {
+   "en": {
+    "simple": "doctor",
+    "standard": "doctor; physician — person who treats illness"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "medici",
+   "feminine": "medica"
+  }
+ },
+ {
+  "lemma": "medico",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmɛ.di.ko/",
+  "tl_simple": "Si usa per le cose che servono a curare le persone malate, come una visita o un esame.",
+  "tl_standard": "Relativo alla cura delle malattie e alla professione di chi le cura.",
+  "example": "Domani devo fare un esame medico.",
+  "glosses": {
+   "en": {
+    "simple": "medical",
+    "standard": "medical — relating to treating illness"
+   }
+  },
+  "lexical": {
+   "feminine": "medica",
+   "plural_m": "medici",
+   "plural_f": "mediche"
+  }
+ },
+ {
+  "lemma": "vecchio",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɛk.kjo/",
+  "tl_simple": "Si dice di una persona o di una cosa che ha tanti anni.",
+  "tl_standard": "Che esiste da molto tempo o ha un'età avanzata.",
+  "example": "Questa casa è vecchia, ma è molto bella.",
+  "glosses": {
+   "en": {
+    "simple": "old",
+    "standard": "old — having existed for many years"
+   }
+  },
+  "lexical": {
+   "feminine": "vecchia",
+   "plural_m": "vecchi",
+   "plural_f": "vecchie"
+  }
+ },
+ {
+  "lemma": "vecchio",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈvɛk.kjo/",
+  "tl_simple": "È un uomo che ha tanti anni.",
+  "tl_standard": "Uomo di età avanzata.",
+  "example": "Il vecchio sedeva su una panchina al sole.",
+  "glosses": {
+   "en": {
+    "simple": "old man",
+    "standard": "old man — an elderly man"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "vecchi"
+  }
+ },
+ {
+  "lemma": "prezzo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈprɛt.tso/",
+  "tl_simple": "Sono i soldi che devi dare per comprare una cosa.",
+  "tl_standard": "Somma di denaro che si paga per acquistare un bene o un servizio.",
+  "example": "Il prezzo di questo libro è troppo alto.",
+  "glosses": {
+   "en": {
+    "simple": "price",
+    "standard": "price; cost — amount charged for something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "prezzi"
+  }
+ },
+ {
+  "lemma": "avanti",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/a.ˈvan.ti/",
+  "tl_simple": "Si usa quando si va più in là, senza tornare indietro.",
+  "tl_standard": "Nella direzione verso cui si procede, più in là rispetto al punto in cui si è.",
+  "example": "Vai avanti, la strada è libera.",
+  "glosses": {
+   "en": {
+    "simple": "forward; ahead",
+    "standard": "forward; ahead; onward"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "euro",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɛw.ro/",
+  "tl_simple": "Sono i soldi che usiamo in Italia e in tanti altri paesi d'Europa.",
+  "tl_standard": "Moneta unica adottata dall'Italia e da altri paesi dell'Unione europea.",
+  "example": "Questo libro costa dieci euro.",
+  "glosses": {
+   "en": {
+    "simple": "euro",
+    "standard": "euro — currency used in Italy and much of Europe"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "euro"
+  }
+ },
+ {
+  "lemma": "sicurezza",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/si.ku.ˈret.tsa/",
+  "tl_simple": "È quando non ci sono pericoli e stiamo bene e tranquilli.",
+  "tl_standard": "Condizione di chi è protetto da pericoli e danni.",
+  "example": "Per la sicurezza dei bambini, chiudi il cancello.",
+  "glosses": {
+   "en": {
+    "simple": "safety; security",
+    "standard": "safety; security — being protected from danger"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "tuttavia",
+  "pos": "conjunction",
+  "confidence": 0.94,
+  "pronunciation": "/tut.ta.ˈvi.a/",
+  "tl_simple": "Vuol dire: anche se è così, le cose stanno in un altro modo.",
+  "tl_standard": "Introduce un'affermazione che contrasta con quanto detto prima, senza annullarlo.",
+  "example": "Piove, tuttavia voglio uscire a piedi.",
+  "glosses": {
+   "en": {
+    "simple": "however",
+    "standard": "however; nevertheless; nonetheless"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cura",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈku.ra/",
+  "tl_simple": "È l'attenzione che diamo a una persona o a una cosa per farla stare bene.",
+  "tl_standard": "Attenzione e impegno costante nel badare a qualcuno o a qualcosa.",
+  "example": "Le piante hanno bisogno di cura ogni giorno.",
+  "glosses": {
+   "en": {
+    "simple": "care",
+    "standard": "care; attention — looking after someone or something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cure"
+  }
+ },
+ {
+  "lemma": "sera",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈse.ra/",
+  "tl_simple": "È la parte del giorno in cui il sole va giù e poi viene la notte.",
+  "tl_standard": "Parte della giornata compresa tra il pomeriggio e la notte.",
+  "example": "Questa sera ceniamo a casa di Marco.",
+  "glosses": {
+   "en": {
+    "simple": "evening",
+    "standard": "evening — part of the day before night"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sere"
+  }
+ },
+ {
+  "lemma": "paura",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pa.ˈu.ra/",
+  "tl_simple": "È quello che sentiamo quando pensiamo che può succedere una cosa brutta.",
+  "tl_standard": "Sentimento di timore e inquietudine di fronte a un pericolo reale o immaginato.",
+  "example": "Il bambino ha paura del buio.",
+  "glosses": {
+   "en": {
+    "simple": "fear",
+    "standard": "fear; fright"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "paure"
+  }
+ },
+ {
+  "lemma": "resto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈrɛ.sto/",
+  "tl_simple": "È la parte che rimane di una cosa.",
+  "tl_standard": "Parte che rimane di qualcosa dopo che l'altra parte è stata usata o tolta.",
+  "example": "Mangia tu il resto della pizza.",
+  "glosses": {
+   "en": {
+    "simple": "rest; remainder",
+    "standard": "the rest; remainder — what is left"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "cultura",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kul.ˈtu.ra/",
+  "tl_simple": "Sono le storie, la musica, le idee e le abitudini di un popolo.",
+  "tl_standard": "Insieme delle conoscenze, delle arti, delle tradizioni e dei valori di una società.",
+  "example": "Mi piace molto la cultura italiana.",
+  "glosses": {
+   "en": {
+    "simple": "culture",
+    "standard": "culture — arts, customs and knowledge of a people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "culture"
+  }
+ },
+ {
+  "lemma": "precedente",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/pre.tʃe.ˈdɛn.te/",
+  "tl_simple": "Si dice di una cosa che viene prima di un'altra.",
+  "tl_standard": "Che viene prima nel tempo o nell'ordine rispetto a qualcos'altro.",
+  "example": "La settimana precedente ero a Roma.",
+  "glosses": {
+   "en": {
+    "simple": "previous",
+    "standard": "previous; preceding — coming before"
+   }
+  },
+  "lexical": {
+   "feminine": "precedente",
+   "plural_m": "precedenti",
+   "plural_f": "precedenti"
+  }
+ },
+ {
+  "lemma": "precedente",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pre.tʃe.ˈdɛn.te/",
+  "tl_simple": "È una cosa successa prima che aiuta a decidere come fare in un caso nuovo.",
+  "tl_standard": "Fatto o decisione anteriore che serve da esempio o da riferimento per casi simili.",
+  "example": "Questo caso crea un precedente importante.",
+  "glosses": {
+   "en": {
+    "simple": "precedent",
+    "standard": "precedent — earlier case used as an example"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "precedenti"
+  }
+ },
+ {
+  "lemma": "aprile",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.ˈpri.le/",
+  "tl_simple": "È il mese che viene dopo marzo e prima di maggio.",
+  "tl_standard": "Quarto mese dell'anno, compreso tra marzo e maggio.",
+  "example": "In aprile piove spesso.",
+  "glosses": {
+   "en": {
+    "simple": "April",
+    "standard": "April — fourth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "aprili"
+  }
+ },
+ {
+  "lemma": "giugno",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈdʒuɲ.ɲo/",
+  "tl_simple": "È il mese che viene dopo maggio e prima di luglio.",
+  "tl_standard": "Sesto mese dell'anno, compreso tra maggio e luglio.",
+  "example": "A giugno finisce la scuola.",
+  "glosses": {
+   "en": {
+    "simple": "June",
+    "standard": "June — sixth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "giugni"
+  }
+ },
+ {
+  "lemma": "processo",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pro.ˈtʃɛs.so/",
+  "tl_simple": "È una serie di passi o di cambiamenti che portano a un risultato.",
+  "tl_standard": "Serie ordinata di fasi o di cambiamenti attraverso cui qualcosa si sviluppa o si realizza.",
+  "example": "Imparare una lingua è un processo lungo.",
+  "glosses": {
+   "en": {
+    "simple": "process",
+    "standard": "process — series of steps or changes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "processi"
+  }
+ },
+ {
+  "lemma": "luce",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlu.tʃe/",
+  "tl_simple": "È quella cosa chiara che ci fa vedere, come quella del sole o di una lampada.",
+  "tl_standard": "Fenomeno fisico che rende visibili gli oggetti e illumina l'ambiente.",
+  "example": "Accendi la luce, qui è buio.",
+  "glosses": {
+   "en": {
+    "simple": "light",
+    "standard": "light — from the sun or a lamp"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "luci"
+  }
+ },
+ {
+  "lemma": "azione",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/at.ˈtsjo.ne/",
+  "tl_simple": "È una cosa che una persona fa.",
+  "tl_standard": "Atto compiuto da qualcuno, o comportamento tenuto in una determinata situazione.",
+  "example": "Ogni azione ha una conseguenza.",
+  "glosses": {
+   "en": {
+    "simple": "action",
+    "standard": "action; act"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "azioni"
+  }
+ }
+]
