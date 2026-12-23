@@ -321,6 +321,24 @@
    ],
    "tip": "If you could add 'at all' or 'whichever you like' in English, it's でも."
   },
+  {"id":"ko-douiu",
+   "rule":"どういう goes before a noun and asks for its content: どういう意味 'what does it mean?'.",
+   "explain":"どういう asks for an explanation of a noun. The set phrases come up every day: どういう意味ですか 'what does it mean?', どういうことですか 'what do you mean? what is going on?', どういう人ですか 'what sort of person is it?', どういうふうに 'in what way'.\n\nIt must stand directly before a noun. When you ask about a verb or about how something is, use どう or どうやって: どう思いますか, どうやって行きますか. どうして asks 'why' and opens a whole question.\n\nどんな is close and more casual. It asks for the kind or look of a thing, while どういう asks you to explain it, so 意味, こと, 関係 and わけ go with どういう. Inside a longer sentence end the question with か: どういう人か知りません.",
+   "patterns":["どういう + [noun] ですか","どういう + [noun] を / に / で ...","どういうふうに + [verb]","どういう + [noun] か + 知る / わかる"],
+   "examples":[
+    {"jp":"これは{どういう}意味[いみ]ですか。","en":"What does this mean?"},
+    {"jp":"{どういう}ことですか。","en":"What do you mean?"},
+    {"jp":"山田[やまだ]さんは{どういう}人[ひと]ですか。","en":"What sort of person is Mr. Yamada?"},
+    {"jp":"この漢字[かんじ]は{どういう}ときに使[つか]いますか。","en":"When do you use this kanji?"},
+    {"jp":"{どういう}話[はなし]だったか、覚[おぼ]えていません。","en":"I don't remember what the talk was about."}],
+   "contrast":[
+    {"vs":"どういう vs どう","note":"どう stands alone or before a verb: どうですか, どう思いますか. どういう needs a noun."},
+    {"vs":"どういう vs どうして","note":"どうして asks why. どういう asks what sort or what it means."}],
+   "mistakes":[
+    {"bad":"この言葉[ことば]は{どう}意味[いみ]ですか。","good":"この言葉[ことば]は{どういう}意味[いみ]ですか。","note":"Before a noun use どういう."},
+    {"bad":"駅[えき]まで{どういう}行[い]きますか。","good":"駅[えき]まで{どうやって}行[い]きますか。","note":"Before a verb use どうやって."}],
+   "tip":"Is there a noun right after the gap? Then どういう fits."},
+
   {
    "id": "x-ko-kamodemo",
    "rule": "Negative verb meaning 'none'? も. One unknown or unnamed thing? か. Every choice allowed? でも.",

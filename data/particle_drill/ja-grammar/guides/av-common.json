@@ -59,5 +59,59 @@
     {"bad":"毎日[まいにち]練習[れんしゅう]したのに、{やっと}負[ま]けてしまった。","good":"毎日[まいにち]練習[れんしゅう]したのに、{とうとう}負[ま]けてしまった。","note":"やっと marks a welcome result; a defeat at the end of it all takes とうとう."},
     {"bad":"{さっき}戻[もど]ります。","good":"{すぐ}戻[もど]ります。","note":"さっき points only back into the past; 'I'll be right back' needs すぐ."},
     {"bad":"{そろそろ}昨日[きのう]出発[しゅっぱつ]しました。","good":"{そろそろ}出発[しゅっぱつ]しましょう。","note":"そろそろ looks forward to a moment about to come; it cannot describe a past event."}],
-   "tip":"Is the result a relief? やっと. The end of a long story, good or bad? とうとう. Past moment? さっき. About to happen? そろそろ."}
+   "tip":"Is the result a relief? やっと. The end of a long story, good or bad? とうとう. Past moment? さっき. About to happen? そろそろ."},
+
+  {"id":"av-freq",
+   "rule":"いつも is every time, よく is often, ときどき is sometimes; all three go before the verb with no particle.",
+   "explain":"These three words place an action on a scale. いつも leaves no gaps: いつも七時に起きます means it is seven every day. よく says it happens many times, but not always: よく図書館へ行きます. ときどき says it happens now and then: ときどき外で食べます.\n\nNone of them takes a particle, and all of them go with a positive verb. For the low end of the scale Japanese switches to words that need a negative: あまり行きません (not often), ほとんど行きません (hardly ever), 全然行きません (never).\n\nよく has a second job: before verbs such as わかる, 寝る and 見る it can mean 'well' or 'carefully' (よくわかりました). When it is about how often, you can swap in 何回も without changing the sense.",
+   "patterns":["いつも + [verb] (always)","よく + [verb] (often)","ときどき + [verb] (sometimes)"],
+   "examples":[
+    {"jp":"{いつも}バスで学校[がっこう]へ行[い]きます。","en":"I always go to school by bus."},
+    {"jp":"日曜日[にちようび]は{よく}公園[こうえん]を散歩[さんぽ]します。","en":"On Sundays I often walk in the park."},
+    {"jp":"{ときどき}母[はは]に電話[でんわ]します。","en":"I sometimes phone my mother."},
+    {"jp":"兄[あに]は{よく}本[ほん]を読[よ]みますが、弟[おとうと]は読[よ]みません。","en":"My older brother often reads, but my younger brother doesn't."},
+    {"jp":"たいてい歩[ある]きますが、{ときどき}タクシーに乗[の]ります。","en":"I mostly walk, but I sometimes take a taxi."}],
+   "contrast":[
+    {"vs":"よく vs いつも","note":"いつも allows no exceptions. If there are days when it does not happen, use よく."},
+    {"vs":"ときどき vs あまり","note":"ときどき goes with a positive verb. あまり needs a negative: あまり行きません."}],
+   "mistakes":[
+    {"bad":"{ときどき}に映画[えいが]を見[み]ます。","good":"{ときどき}映画[えいが]を見[み]ます。","note":"Frequency words take no に."},
+    {"bad":"{よく}行[い]きません。月[つき]に一[いち]度[ど]です。","good":"{あまり}行[い]きません。月[つき]に一[いち]度[ど]です。","note":"'Not often' is あまり + negative."}],
+   "tip":"Imagine seven days: いつも fills all seven, よく fills four or five, ときどき one or two."},
+
+  {"id":"av-almost",
+   "rule":"だいたい is a rough amount or the main part, ほとんど is nearly all (or, with a negative, hardly any), まあまあ is so-so.",
+   "explain":"だいたい gives an estimate or an outline: だいたい十分 'about ten minutes', だいたいわかりました 'I got the main points'. It is happy with numbers and times.\n\nほとんど sits just below 100 percent: ほとんど終わりました 'almost all done'. With a negative it flips to just above zero: ほとんど寝ませんでした 'I hardly slept'. As a noun it takes の: ほとんどの学生 'almost all the students'.\n\nまあまあ judges quality, not amount: not very good, not bad. It can stand alone with です, which makes it a handy answer to 'how was it?'. Be careful with it when you talk about something the other person made, because it can sound cool.",
+   "patterns":["だいたい + [number / time] (about)","ほとんど + [positive] (almost all)","ほとんど + [negative] (hardly any)","まあまあ + です / [adjective] (so-so)"],
+   "examples":[
+    {"jp":"家[いえ]から会社[かいしゃ]まで{だいたい}三十[さんじゅっ]分[ぷん]です。","en":"It is about thirty minutes from home to the office."},
+    {"jp":"先生[せんせい]の話[はなし]は{だいたい}わかります。","en":"I understand most of what the teacher says."},
+    {"jp":"宿題[しゅくだい]は{ほとんど}できました。","en":"My homework is almost done."},
+    {"jp":"朝[あさ]は{ほとんど}食[た]べません。","en":"I hardly eat in the morning."},
+    {"jp":"「味[あじ]はどうですか。」「{まあまあ}です。」","en":"\"How does it taste?\" \"So-so.\""}],
+   "contrast":[
+    {"vs":"だいたい vs ほとんど","note":"だいたい is a rough outline and says nothing exact. ほとんど says only a little is missing."},
+    {"vs":"ほとんど〜ない vs 全然〜ない","note":"ほとんど〜ない leaves a little: hardly any. 全然〜ない leaves nothing: none at all."}],
+   "mistakes":[
+    {"bad":"{ほとんど}学生[がくせい]が来[き]ました。","good":"{ほとんど}の学生[がくせい]が来[き]ました。","note":"Before a noun ほとんど takes の."},
+    {"bad":"駅[えき]まで{ほとんど}十[じゅっ]分[ぷん]ぐらいです。","good":"駅[えき]まで{だいたい}十[じゅっ]分[ぷん]ぐらいです。","note":"A rough number takes だいたい."}],
+   "tip":"Estimate: だいたい. Nearly full or nearly empty: ほとんど. A shrug: まあまあ."},
+
+  {"id":"av-mousugu",
+   "rule":"もうすぐ means soon: a time or event is close but has not come yet.",
+   "explain":"もうすぐ looks forward to something that is almost here: もうすぐ夏休みです, もうすぐ電車が来ます. It goes with a noun + です for a date or a season, or with a verb in the non-past form.\n\nCompare its two halves. もう alone usually says the change has already happened: もう来ました 'has already come'. すぐ alone means 'right away', often about what someone does next: すぐ行きます 'I'll go at once'. もうすぐ is for things that come by themselves with time.\n\nIt pairs well with になる for ages and lengths of time: もうすぐ二十歳になります. It does not go with a past verb.",
+   "patterns":["もうすぐ + [time / event] です","もうすぐ + [verb, non-past]","もうすぐ + [noun] になります"],
+   "examples":[
+    {"jp":"{もうすぐ}冬[ふゆ]です。","en":"It is almost winter."},
+    {"jp":"{もうすぐ}授業[じゅぎょう]が始[はじ]まります。","en":"Class will start soon."},
+    {"jp":"父[ちち]は{もうすぐ}帰[かえ]ります。","en":"My father will be home soon."},
+    {"jp":"妹[いもうと]は{もうすぐ}十[じゅっ]歳[さい]になります。","en":"My little sister will soon be ten."},
+    {"jp":"{もうすぐ}着[つ]くから、待[ま]っていてね。","en":"I'll be there soon, so wait for me."}],
+   "contrast":[
+    {"vs":"もうすぐ vs もう","note":"もう食べました is finished. もうすぐ食べます has not started."},
+    {"vs":"もうすぐ vs すぐ","note":"すぐ来てください asks someone to come at once. もうすぐ来ます says they will be here before long."}],
+   "mistakes":[
+    {"bad":"{もうすぐ}春[はる]が来[き]ました。","good":"{もうすぐ}春[はる]が来[き]ます。","note":"もうすぐ needs a non-past verb."},
+    {"bad":"{もうすぐ}来[き]てください。","good":"{すぐ}来[き]てください。","note":"A request to hurry takes すぐ."}],
+   "tip":"If you could count down to it, say もうすぐ."}
  ]}
