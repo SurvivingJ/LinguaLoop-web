@@ -458,3 +458,6 @@ Owner: "Build option 1 for task 1381. Build both for task 1380."
 - **Built and tried on the owner's plan (rolled back):** `ladder_first_answer_each_day`, `learner_exercise_speed`, `daily_new_word_reserve`, each with a rollback.
 - **Not live:** the first apply waited for a confirmation that did not come; the live functions are unchanged. `daily_new_word_reserve` must wait for the deploy.
 - **App (next deploy):** a planned new-word block holds only the words its minutes allow.
+
+## [2026-12-23] update | TASK-1381 and the speed half of TASK-1380 are live
+Owner said yes. Applied `ladder_first_answer_each_day` and `learner_exercise_speed`; live bodies and grants checked against the tested ones. `daily_new_word_reserve` waits for the deploy.

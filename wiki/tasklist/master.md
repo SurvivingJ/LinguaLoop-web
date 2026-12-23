@@ -12,9 +12,9 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 106 |
-| `[~]` Started | 21 |
+| `[~]` Started | 20 |
 | `[?]` Waiting for a decision, a device, data or money | 76 |
-| `[x]` Done, in files that still have open work | 306 |
+| `[x]` Done, in files that still have open work | 307 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -22,7 +22,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
-| TASK-1381, TASK-1380 | Built, but three migrations are not live. Until then ladder words cannot move up and new words get no time. |
+| TASK-1380 | New words get no time in the daily session until the branch is deployed and `daily_new_word_reserve` is applied. |
 | TASK-1237 | One written migration is not live, so model-written explanations are lost at every restart. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
@@ -181,14 +181,13 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 10 of 14 done
+[[tasklist/fixes-2026-12-22.tasks]] · 11 of 14 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1370 | Migration notes say "pending" for migrations that are live | [ ] To do | XS |  |
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1380 | New words never fit inside the daily session | [~] Started | S | built; apply migration 1, deploy, apply migration 2 |
-| TASK-1381 | Ladder words run out of unused exercises before they can move up | [~] Started | S | built; apply the migration |
+| TASK-1380 | New words never fit inside the daily session | [~] Started | S | half live; deploy, then apply `daily_new_word_reserve` |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

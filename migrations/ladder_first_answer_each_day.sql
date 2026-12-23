@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- ladder_first_answer_each_day.sql - a word can keep climbing on exercises seen before (TASK-1381)
--- Date: 2026-12-23. NOT APPLIED.
+-- Date: 2026-12-23. Applied live 2026-12-23.
 --
 -- Moving up needs about 4 right answers a skill; many words have fewer exercises than
 -- that, and only the first answer ever to an exercise counted.

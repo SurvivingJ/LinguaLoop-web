@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- learner_exercise_speed.sql - sessions are planned at the learner's real speed (TASK-1380)
--- Date: 2026-12-23. NOT APPLIED. Needs ladder_first_answer_each_day.sql.
+-- Date: 2026-12-23. Applied live 2026-12-23. Needs ladder_first_answer_each_day.sql.
 --
 --   * learner_exercise_seconds: seconds per exercise type from the learner's own answers;
 --     '*' is the learner's average over all types (from 20 answers on). It replaces
