@@ -35,7 +35,7 @@ def _renderer(monkeypatch):
         'prompt1_core': _CORE, 'prompt2_exercises_A': {}, 'prompt3_transforms_A': {},
     })
     monkeypatch.setattr(r, '_load_asset_ids', lambda sense_id: {'prompt1_core': 'asset-1'})
-    monkeypatch.setattr(r, '_render_hant_mirror', lambda content, language_id: None)
+    monkeypatch.setattr(r, '_render_hant_mirror', lambda *args: None)
     monkeypatch.setattr(r, '_vocab_lemma', lambda sense_id: '描く')
     return r
 

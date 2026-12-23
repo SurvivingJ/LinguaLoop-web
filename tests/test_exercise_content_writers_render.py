@@ -272,7 +272,7 @@ def _asset_renderer(monkeypatch, db):
         'prompt3_transforms_A': ZH_P3,
     })
     monkeypatch.setattr(r, '_load_asset_ids', lambda sense_id: {'prompt1_core': 'asset-1'})
-    monkeypatch.setattr(r, '_render_hant_mirror', lambda content, language_id: None)
+    monkeypatch.setattr(r, '_render_hant_mirror', lambda *args: None)
     return r
 
 

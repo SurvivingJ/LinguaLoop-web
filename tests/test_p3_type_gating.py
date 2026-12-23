@@ -303,7 +303,7 @@ def _renderer_with(monkeypatch, core, p3_content):
     })
     monkeypatch.setattr(r, '_load_asset_ids', lambda sense_id: {'prompt1_core': 'asset-1'})
     # Keep the ZH hant mirror out of the way — it is TASK-509's concern.
-    monkeypatch.setattr(r, '_render_hant_mirror', lambda content, language_id: None)
+    monkeypatch.setattr(r, '_render_hant_mirror', lambda *args: None)
     return r
 
 

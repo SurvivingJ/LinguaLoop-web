@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # Master Task List
@@ -11,10 +11,10 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 109 |
+| `[ ]` To do | 107 |
 | `[~]` Started | 19 |
 | `[?]` Waiting for a decision, a device, data or money | 77 |
-| `[x]` Done, in files that still have open work | 301 |
+| `[x]` Done, in files that still have open work | 303 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -181,16 +181,14 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 5 of 11 done
+[[tasklist/fixes-2026-12-22.tasks]] · 7 of 11 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1370 | Migration notes say "pending" for migrations that are live | [ ] To do | XS |  |
 | TASK-1373 | "Weakest word first" does not work for words without collocation | [?] Waiting | S | plan ready; owner's approval |
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1376 | Traditional Chinese text is sometimes converted wrongly | [ ] To do | S |  |
 | TASK-1377 | The quarantine list cannot be written through the API | [ ] To do | XS | a database change: owner's yes |
-| TASK-1378 | 干 has the wrong tone in four tests | [ ] To do | XS |  |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

@@ -122,11 +122,11 @@ python scripts/backfill_exercise_audio.py --language ja --report-only
 
 ## `backfill_hant_mirrors.py`
 
-Adds Traditional script to Chinese words and exercises (6,480 words had none on 2026-12-22).
+Adds Traditional script to Chinese words and exercises (6,480 words had none on 2026-12-22), and corrects copies that no longer match. `--shard I/N` splits the exercises so parts can run side by side. Run `sweep_exercise_content.py` a day after a large run. How the conversion works: [[tasklist/fixes-2026-12-22.tasks]], TASK-1376.
 
 - **Writes:** `dim_vocabulary`, exercise content
 - **Cost:** None
-- **Options:** `[--apply] [--dry-run] [--target {lemmas,exercises,all}] [--limit LIMIT] [--force]`
+- **Options:** `[--apply] [--dry-run] [--target {lemmas,exercises,all}] [--limit LIMIT] [--shard I/N] [--force]`
 
 ```bash
 python scripts/backfill_hant_mirrors.py --target lemmas --apply

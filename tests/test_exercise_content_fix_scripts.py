@@ -180,7 +180,7 @@ class _FakeConverter:
     def __init__(self, fail_for: set | None = None):
         self.fail_for = fail_for or set()
 
-    def convert_content(self, base):
+    def convert_content(self, base, sense_id=None):
         if base.get('s') in self.fail_for:
             raise RuntimeError('opencc exploded')
         return {k: f'T({v})' if isinstance(v, str) else v for k, v in base.items()}

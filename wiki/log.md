@@ -427,3 +427,8 @@ Owner: "Build the fixes for task 1374."
 - **坐在** is split into 坐 + 在, in 26 stored tests and in every new one.
 - **Exercises** written, judged and live for 干 "dry", 干 "to do" and ソフト "software".
 - **Found:** TASK-1377 (the quarantine list cannot be written through the API), TASK-1378 (wrong tone for 干 in four tests).
+
+## [2026-12-23] update | Traditional Chinese copies and the tone of 干 corrected (TASK-1376, TASK-1378)
+Owner: "Fix task 1376. Fix task 1378."
+- **TASK-1376:** the converter now works word by word and by meaning. Of 389,304 stored pieces of text, about 10,400 were converted wrongly and 52,100 were old or missing; all rewritten. Simplified text is unchanged.
+- **TASK-1378:** three wrong tones in two tests corrected, and the rule behind them. The task had wrongly listed 干预, whose stored tone was right.

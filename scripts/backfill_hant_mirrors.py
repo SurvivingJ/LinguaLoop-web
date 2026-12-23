@@ -3,7 +3,7 @@
 Backfill Traditional-script mirrors for ZH content (TASK-509).
 
 Two targets, both idempotent and both routed through ScriptConverter (OpenCC
-s2twp + the script_conversion_overrides table):
+s2twp word by word + the script_conversion_overrides table):
 
   lemmas    — fill dim_vocabulary.lemma_traditional for every ZH lemma.
   exercises — set content['hant'] on every existing ZH exercise (~2,393 rows),
@@ -25,6 +25,9 @@ rows; never served, cannot be keyed by sense) are skipped and counted as
 `unavailable`.
 
 Failures are logged and counted; they never abort the run.
+
+After a large --apply run scripts/sweep_exercise_content.py: every rewritten sense
+leaves its previous content file behind.
 
 Usage:
     python scripts/backfill_hant_mirrors.py --target all   [--apply] [--limit N] [--force]
@@ -159,7 +162,8 @@ def _write_sense_mirrors(db, sense_id: int, updates: dict[str, dict], stats: dic
         stats['failed'] += len(updates)
 
 
-def backfill_exercises(db, conv: ScriptConverter, dry_run: bool, limit: int, force: bool) -> dict:
+def backfill_exercises(db, conv: ScriptConverter, dry_run: bool, limit: int, force: bool,
+                       shard: tuple[int, int] = (0, 1)) -> dict:
     stats = {'updated': 0, 'skipped': 0, 'failed': 0, 'skipped_no_sense': 0, 'unavailable': 0,
              'conflicts': 0}
     rows = _load_exercise_rows(db, limit)
@@ -170,7 +174,8 @@ def backfill_exercises(db, conv: ScriptConverter, dry_run: bool, limit: int, for
         if not sense_id:
             stats['skipped_no_sense'] += 1
             continue
-        by_sense.setdefault(sense_id, []).append(r)
+        if sense_id % shard[1] == shard[0]:
+            by_sense.setdefault(sense_id, []).append(r)
 
     logger.info("exercises: %d ZH exercise(s) loaded over %d sense(s); %d without a sense skipped",
                 len(rows), len(by_sense), stats['skipped_no_sense'])
@@ -189,7 +194,7 @@ def backfill_exercises(db, conv: ScriptConverter, dry_run: bool, limit: int, for
                 # Mirror everything EXCEPT a pre-existing hant key (avoid nesting it).
                 base = {k: v for k, v in content.items() if k != 'hant'}
                 try:
-                    mirror = conv.convert_content(base)
+                    mirror = conv.convert_content(base, sense_id)
                 except Exception as e:
                     logger.warning("convert failed for exercise %s: %s", r['id'], e)
                     stats['failed'] += 1
@@ -219,6 +224,8 @@ def main():
     parser = base_parser(description='Backfill ZH Traditional mirrors (TASK-509).')
     parser.add_argument('--target', choices=['lemmas', 'exercises', 'all'], default='all')
     parser.add_argument('--limit', type=int, default=0)
+    parser.add_argument('--shard', default='0/1', metavar='I/N',
+                        help='exercises: only part I of N (from 0), to run parts side by side')
     parser.add_argument('--force', action='store_true',
                         help='Rewrite even rows whose mirror already matches.')
     args = parser.parse_args()
@@ -232,7 +239,10 @@ def main():
     if args.target in ('lemmas', 'all'):
         backfill_lemmas(db, conv, args.dry_run, args.limit, args.force)
     if args.target in ('exercises', 'all'):
-        backfill_exercises(db, conv, args.dry_run, args.limit, args.force)
+        index, count = (int(x) for x in args.shard.split('/'))
+        if not 0 <= index < count:
+            parser.error('--shard I/N needs 0 <= I < N')
+        backfill_exercises(db, conv, args.dry_run, args.limit, args.force, (index, count))
 
 
 if __name__ == '__main__':

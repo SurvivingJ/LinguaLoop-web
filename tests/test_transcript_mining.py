@@ -398,7 +398,7 @@ def test_rendered_rows_do_not_copy_word_level_data_into_tags(monkeypatch):
     r = rendermod.LadderExerciseRenderer(db=object())
     monkeypatch.setattr(r, '_load_assets', lambda sid: {'prompt1_core': core})
     monkeypatch.setattr(r, '_load_asset_ids', lambda sid: {'prompt1_core': 'a-1'})
-    monkeypatch.setattr(r, '_render_hant_mirror', lambda c, l: None)
+    monkeypatch.setattr(r, '_render_hant_mirror', lambda *args: None)
 
     rows = r.build_rows(sense_id=1, language_id=LANG_EN)
 

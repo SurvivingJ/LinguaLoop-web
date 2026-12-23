@@ -75,7 +75,7 @@ def _renderer_with(monkeypatch, core, p3_content):
         'prompt3_transforms_A': p3_content,
     })
     monkeypatch.setattr(r, '_load_asset_ids', lambda sense_id: {'prompt1_core': 'asset-1'})
-    monkeypatch.setattr(r, '_render_hant_mirror', lambda content, language_id: None)
+    monkeypatch.setattr(r, '_render_hant_mirror', lambda *args: None)
     return r
 
 
