@@ -7868,3 +7868,6 @@ The prompt migration is live (judge versions zh 4, en 3, ja 4) and all 843 live 
 
 ## [2026-12-23] fix | Traditional copies of the repaired Chinese questions
 The repair above left the Traditional copy (`content.hant`) of 475 Chinese questions unchanged, so 15 had no right answer among their options for Traditional readers, for about the length of the runs. Copies rebuilt and read back the same day: 843 of 843 correct in both scripts. The check now rebuilds the copy itself. Also: the test `app` fixture patches `app.SupabaseFactory`, so its result no longer depends on test order.
+
+## [2026-12-23] content | Exercises for 181 basic N5/N4 Japanese meanings stored in the repo, not uploaded
+Owner asked for the missing N5/N4 senses and exercises, then for the exercises to be merged here so another service can upload them. The 181 meanings (15 new words, 79 extra meanings, 87 reworded) are live since today; the old wording is in `backup.n5n4_meanings_20261223`. Their exercises (1,252 questions, live sense ids) are in `data/exercise_seeding/ja/n5n4_basics_2026-12-23/`, in the `upload_exercises.py` batch format, with the upload steps in its README. An offline run of the uploader and of `prepare --stage 8` accepted all 181. No exercise rows were written to the database. Still to do after the upload: embeddings, stage 8 judging, render, audio.
