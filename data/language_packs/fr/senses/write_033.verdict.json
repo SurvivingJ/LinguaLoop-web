@@ -1,0 +1,107 @@
+{
+ "ok": 12,
+ "fixed": 13,
+ "skipped": 0,
+ "items": {
+  "application": {
+   "v": "fix",
+   "note": "Removed 'petit': an app need not be small."
+  },
+  "banque": {
+   "v": "fix",
+   "note": "Broadened beyond a physical place to cover online banking."
+  },
+  "chanson": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "département": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "environnement": {
+   "v": "fix",
+   "note": "Omitted plural, which belongs to the surroundings sense, not the natural world."
+  },
+  "ferme": {
+   "v": "fix",
+   "note": "A farm need not have both animals and crops; changed 'et' to 'ou' in both definitions."
+  },
+  "final": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "maire": {
+   "v": "fix",
+   "note": "Recorded as m/f with article le/la, matching the example 'La maire'."
+  },
+  "opération": {
+   "v": "fix",
+   "note": "Broadened child definition: an operation need not open the body."
+  },
+  "parc": {
+   "v": "fix",
+   "note": "Removed 'grand' and 'public': a park need not be large or public."
+  },
+  "poser": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "seigneur": {
+   "v": "fix",
+   "note": "Omitted plural, which belongs to the historical-lord sense, not God."
+  },
+  "traitement": {
+   "v": "fix",
+   "note": "Broadened beyond a doctor giving medicine to medical care generally."
+  },
+  "visage": {
+   "v": "fix",
+   "note": "Aligned standard definition with child definition (dropped 'humaine')."
+  },
+  "véritable": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "écrire": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "avion": {
+   "v": "fix",
+   "note": "Removed 'grande' and covered cargo as well as passengers."
+  },
+  "calme": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "chien": {
+   "v": "fix",
+   "note": "Removed 'carnivore' from standard definition."
+  },
+  "cool": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "eh": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "enquête": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "envoyer": {
+   "v": "fix",
+   "note": "Added missing irregular present form 'ils envoient'."
+  },
+  "ligue": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  },
+  "limite": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical facts correct."
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "ok": 22,
+ "fixed": 3,
+ "skipped": 0,
+ "items": {
+  "on": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "ne": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "plus": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "avec": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "mais": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "se": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "vous": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "ça": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "tu": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "elle": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "son": {
+   "v": "fix",
+   "note": "Fixed possessive rule: son is also used before a vowel- or mute-h-initial feminine singular noun (son école); clarified owner in tl_simple."
+  },
+  "ou": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "si": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "avoir": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "tout (determiner)": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "tout (pronoun)": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "nous": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "faire": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "comme": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "bien": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "ils": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "cette": {
+   "v": "fix",
+   "note": "Removed false proximity: cette means this or that (feminine singular); nearness is marked by -ci/-là, not by cette itself."
+  },
+  "sa": {
+   "v": "fix",
+   "note": "Fixed possessive rule: sa is used before a consonant- or aspirate-h-initial feminine singular noun; son replaces it before a vowel sound. Clarified owner in tl_simple."
+  },
+  "même (adjective)": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  },
+  "même (adverb)": {
+   "v": "ok",
+   "note": "Checked against hint and profile; meaning, gloss, example, pronunciation and lexical facts correct as written."
+  }
+ }
+}

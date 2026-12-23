@@ -1,0 +1,494 @@
+[
+ {
+  "lemma": "origine",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɔ.ʁi.ʒin/",
+  "tl_simple": "C'est le point ou le moment où quelque chose commence.",
+  "tl_standard": "Point, lieu ou moment d'où vient une personne ou une chose.",
+  "example": "Cette fête est d'origine très ancienne.",
+  "glosses": {
+   "en": {
+    "simple": "origin",
+    "standard": "origin; source — where something comes from"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "origines"
+  }
+ },
+ {
+  "lemma": "présenter",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/pʁe.zɑ̃.te/",
+  "tl_simple": "C'est montrer une personne ou une chose aux autres et dire ce que c'est.",
+  "tl_standard": "Faire connaître une personne ou montrer une chose à quelqu'un en la nommant ou en l'expliquant.",
+  "example": "Je te présente mon amie Léa.",
+  "glosses": {
+   "en": {
+    "simple": "to introduce; to present",
+    "standard": "to introduce; to present; to show — make known to others"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "présenté"
+  }
+ },
+ {
+  "lemma": "regarder",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ʁə.ɡaʁ.de/",
+  "tl_simple": "C'est mettre les yeux sur une personne ou une chose pour la voir.",
+  "tl_standard": "Diriger les yeux vers une personne ou une chose pour la voir.",
+  "example": "Les enfants regardent un film ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to look at; to watch",
+    "standard": "to look at; to watch — direct the eyes at"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "regardé"
+  }
+ },
+ {
+  "lemma": "rouge",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ʁuʒ/",
+  "tl_simple": "C'est la couleur d'une tomate bien mûre ou du sang.",
+  "tl_standard": "Qui a la couleur du sang ou d'une tomate mûre.",
+  "example": "Elle porte une robe rouge.",
+  "glosses": {
+   "en": {
+    "simple": "red",
+    "standard": "red — colour of blood or a ripe tomato"
+   }
+  },
+  "lexical": {
+   "feminine": "rouge",
+   "plural": "rouges"
+  }
+ },
+ {
+  "lemma": "sortie",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sɔʁ.ti/",
+  "tl_simple": "C'est l'endroit par où on peut aller dehors.",
+  "tl_standard": "Endroit ou passage par lequel on sort d'un lieu.",
+  "example": "La sortie du cinéma est à droite.",
+  "glosses": {
+   "en": {
+    "simple": "exit",
+    "standard": "exit; way out — passage for leaving a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sorties"
+  }
+ },
+ {
+  "lemma": "bonjour",
+  "pos": "interjection",
+  "confidence": 0.97,
+  "pronunciation": "/bɔ̃.ʒuʁ/",
+  "tl_simple": "On dit ce mot quand on rencontre quelqu'un, le matin ou dans la journée.",
+  "tl_standard": "Mot de salutation employé quand on rencontre quelqu'un pendant la journée.",
+  "example": "Bonjour, comment allez-vous ?",
+  "glosses": {
+   "en": {
+    "simple": "hello; good morning",
+    "standard": "hello; good morning; good day — daytime greeting"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "langue",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/lɑ̃ɡ/",
+  "tl_simple": "Ce sont les mots que les gens d'un pays utilisent pour parler ensemble.",
+  "tl_standard": "Système de mots et de règles qu'un groupe de personnes utilise pour communiquer.",
+  "example": "Elle parle trois langues.",
+  "glosses": {
+   "en": {
+    "simple": "language",
+    "standard": "language — words used by a community to communicate"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "langues"
+  }
+ },
+ {
+  "lemma": "auteur",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/o.tœʁ/",
+  "tl_simple": "C'est la personne qui a écrit un livre ou un texte.",
+  "tl_standard": "Personne qui a créé une œuvre écrite, comme un livre.",
+  "example": "Cet auteur écrit des romans pour enfants.",
+  "glosses": {
+   "en": {
+    "simple": "author",
+    "standard": "author; writer — person who wrote a work"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "auteurs",
+   "feminine": "auteure"
+  }
+ },
+ {
+  "lemma": "février",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/fe.vʁi.je/",
+  "tl_simple": "C'est le deuxième mois de l'année, après janvier.",
+  "tl_standard": "Deuxième mois de l'année civile, entre janvier et mars.",
+  "example": "Mon anniversaire est en février.",
+  "glosses": {
+   "en": {
+    "simple": "February",
+    "standard": "February — second month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "févriers"
+  }
+ },
+ {
+  "lemma": "justice",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ʒys.tis/",
+  "tl_simple": "C'est traiter tout le monde de la même façon, avec les mêmes règles pour chacun.",
+  "tl_standard": "Principe selon lequel chacun est traité équitablement et selon le droit.",
+  "example": "Il demande justice pour sa famille.",
+  "glosses": {
+   "en": {
+    "simple": "justice",
+    "standard": "justice; fairness — fair treatment under the law"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "scène",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sɛn/",
+  "tl_simple": "C'est un petit morceau d'une histoire au théâtre ou dans un film.",
+  "tl_standard": "Partie d'une pièce ou d'un film qui se passe en un lieu et un moment donnés.",
+  "example": "La première scène du film est très drôle.",
+  "glosses": {
+   "en": {
+    "simple": "scene",
+    "standard": "scene — part of a play or film"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "scènes"
+  }
+ },
+ {
+  "lemma": "sinon",
+  "pos": "conjunction",
+  "confidence": 0.94,
+  "pronunciation": "/si.nɔ̃/",
+  "tl_simple": "On dit ce mot pour dire ce qui va arriver si on ne fait pas quelque chose.",
+  "tl_standard": "Mot qui introduit ce qui arrivera dans le cas contraire.",
+  "example": "Dépêche-toi, sinon nous allons être en retard.",
+  "glosses": {
+   "en": {
+    "simple": "otherwise",
+    "standard": "otherwise; if not — or else"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "voici",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/vwa.si/",
+  "tl_simple": "On dit ce mot quand on montre une chose ou une personne qui est là.",
+  "tl_standard": "Mot employé pour montrer ou annoncer une personne ou une chose présente.",
+  "example": "Voici mon frère, il s'appelle Paul.",
+  "glosses": {
+   "en": {
+    "simple": "here is; here are",
+    "standard": "here is; here are — used to present someone or something"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "appeler",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/a.pə.le/",
+  "tl_simple": "C'est dire le nom d'une personne fort pour qu'elle vienne, ou lui téléphoner.",
+  "tl_standard": "Demander à quelqu'un de venir en prononçant son nom, ou le joindre par téléphone.",
+  "example": "Je vais appeler ma mère ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to call",
+    "standard": "to call; to phone — summon or contact by phone"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "appelé",
+   "present_je": "appelle",
+   "present_nous": "appelons"
+  }
+ },
+ {
+  "lemma": "cadre",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/kadʁ/",
+  "tl_simple": "C'est ce qui entoure une chose et lui donne sa place, comme le bord autour d'une image.",
+  "tl_standard": "Ce qui entoure ou délimite quelque chose, ou l'ensemble des conditions où une action se déroule.",
+  "example": "Le cadre de cette photo est en bois.",
+  "glosses": {
+   "en": {
+    "simple": "frame; setting",
+    "standard": "frame; setting; framework — what surrounds or bounds something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "cadres"
+  }
+ },
+ {
+  "lemma": "changer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʃɑ̃.ʒe/",
+  "tl_simple": "C'est rendre une chose différente, ou devenir différent.",
+  "tl_standard": "Rendre différent ou devenir différent.",
+  "example": "Le temps va changer demain.",
+  "glosses": {
+   "en": {
+    "simple": "to change",
+    "standard": "to change — make or become different"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "changé",
+   "present_je": "change",
+   "present_nous": "changeons"
+  }
+ },
+ {
+  "lemma": "libre",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/libʁ/",
+  "tl_simple": "C'est quand une personne peut faire ce qu'elle veut, ou quand une place n'est prise par personne.",
+  "tl_standard": "Qui n'est pas empêché d'agir, ou qui n'est pas occupé.",
+  "example": "Ce siège est libre, vous pouvez vous asseoir.",
+  "glosses": {
+   "en": {
+    "simple": "free",
+    "standard": "free; available — not occupied; not free of charge"
+   }
+  },
+  "lexical": {
+   "feminine": "libre",
+   "plural": "libres"
+  }
+ },
+ {
+  "lemma": "vieux",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/vjø/",
+  "tl_simple": "C'est quand une personne ou une chose existe depuis très longtemps.",
+  "tl_standard": "Qui existe depuis longtemps ou qui est âgé.",
+  "example": "Mon grand-père est très vieux.",
+  "glosses": {
+   "en": {
+    "simple": "old",
+    "standard": "old; aged — existing for a long time"
+   }
+  },
+  "lexical": {
+   "feminine": "vieille",
+   "masculine_before_vowel": "vieil",
+   "plural": "vieux",
+   "feminine_plural": "vieilles"
+  }
+ },
+ {
+  "lemma": "facile",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/fa.sil/",
+  "tl_simple": "C'est quand on peut faire une chose sans peine.",
+  "tl_standard": "Qui peut se faire sans effort ni difficulté.",
+  "example": "Cet exercice est facile.",
+  "glosses": {
+   "en": {
+    "simple": "easy",
+    "standard": "easy; simple — done without difficulty"
+   }
+  },
+  "lexical": {
+   "feminine": "facile",
+   "plural": "faciles"
+  }
+ },
+ {
+  "lemma": "connaître",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ.nɛtʁ/",
+  "tl_simple": "C'est savoir qui est une personne ou avoir déjà vu un endroit.",
+  "tl_standard": "Savoir qui est une personne, ou avoir l'expérience d'un lieu ou d'une chose.",
+  "example": "Je connais bien cette ville.",
+  "glosses": {
+   "en": {
+    "simple": "to know",
+    "standard": "to know — be familiar with a person or place"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "connu",
+   "present_je": "connais",
+   "present_nous": "connaissons",
+   "present_ils": "connaissent"
+  }
+ },
+ {
+  "lemma": "image",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/i.maʒ/",
+  "tl_simple": "C'est un dessin ou une photo que l'on regarde.",
+  "tl_standard": "Représentation visuelle d'une personne ou d'une chose, comme un dessin ou une photo.",
+  "example": "Cette image montre un chat noir.",
+  "glosses": {
+   "en": {
+    "simple": "picture; image",
+    "standard": "picture; image — drawing or photograph"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "images"
+  }
+ },
+ {
+  "lemma": "lien",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ljɛ̃/",
+  "tl_simple": "C'est ce qui relie deux personnes ou deux choses ensemble.",
+  "tl_standard": "Relation qui unit deux personnes ou deux choses.",
+  "example": "Il y a un lien fort entre les deux sœurs.",
+  "glosses": {
+   "en": {
+    "simple": "link; bond",
+    "standard": "link; bond; connection — relation joining two things"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "liens"
+  }
+ },
+ {
+  "lemma": "mer",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/mɛʁ/",
+  "tl_simple": "C'est la grande eau salée au bord d'un pays.",
+  "tl_standard": "Grande étendue d'eau salée qui borde les continents.",
+  "example": "Les enfants nagent dans la mer.",
+  "glosses": {
+   "en": {
+    "simple": "sea",
+    "standard": "sea — large body of salt water"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mers"
+  }
+ },
+ {
+  "lemma": "pire",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/piʁ/",
+  "tl_simple": "C'est encore plus mauvais que le reste.",
+  "tl_standard": "Plus mauvais, ou le plus mauvais de tous.",
+  "example": "Aujourd'hui, le temps est pire qu'hier.",
+  "glosses": {
+   "en": {
+    "simple": "worse; worst",
+    "standard": "worse; worst — more or most bad"
+   }
+  },
+  "lexical": {
+   "feminine": "pire",
+   "plural": "pires"
+  }
+ },
+ {
+  "lemma": "rester",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁɛs.te/",
+  "tl_simple": "C'est ne pas partir et continuer à être au même endroit.",
+  "tl_standard": "Continuer à être dans un lieu sans partir.",
+  "example": "Nous restons à la maison ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to stay; to remain",
+    "standard": "to stay; to remain — not leave a place"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "être",
+   "past_participle": "resté"
+  }
+ }
+]

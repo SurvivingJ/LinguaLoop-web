@@ -1,0 +1,513 @@
+[
+ {
+  "lemma": "revue",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁə.vy/",
+  "tl_simple": "C'est comme un petit livre avec des images et des textes sur un sujet, et un nouveau sort de temps en temps.",
+  "tl_standard": "Publication périodique illustrée consacrée à un domaine ou à l'actualité.",
+  "example": "Je lis une revue de sport dans le train.",
+  "glosses": {
+   "en": {
+    "simple": "magazine",
+    "standard": "magazine — a periodical with articles and pictures"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "revues"
+  }
+ },
+ {
+  "lemma": "rose",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ʁoz/",
+  "tl_simple": "C'est la couleur claire entre le rouge et le blanc, comme celle de beaucoup de fleurs.",
+  "tl_standard": "De la couleur rouge très claire, entre le rouge et le blanc.",
+  "example": "Elle porte une robe rose aujourd'hui.",
+  "glosses": {
+   "en": {
+    "simple": "pink",
+    "standard": "pink — a pale red colour"
+   }
+  },
+  "lexical": {
+   "feminine": "rose",
+   "masculine_plural": "roses",
+   "feminine_plural": "roses"
+  }
+ },
+ {
+  "lemma": "salon",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/sa.lɔ̃/",
+  "tl_simple": "C'est la pièce de la maison où l'on s'assoit pour parler, lire ou regarder la télévision.",
+  "tl_standard": "Pièce d'un logement destinée à recevoir et à se détendre.",
+  "example": "Nous regardons un film dans le salon.",
+  "glosses": {
+   "en": {
+    "simple": "living room",
+    "standard": "living room; lounge — the main sitting room of a home"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "salons"
+  }
+ },
+ {
+  "lemma": "silence",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/si.lɑ̃s/",
+  "tl_simple": "C'est quand il n'y a aucun bruit et que personne ne parle.",
+  "tl_standard": "Absence de bruit ou fait de ne pas parler.",
+  "example": "Le silence de la nuit me fait du bien.",
+  "glosses": {
+   "en": {
+    "simple": "silence; quiet",
+    "standard": "silence; quiet — absence of noise or speech"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "silences"
+  }
+ },
+ {
+  "lemma": "sympa",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/sɛ̃.pa/",
+  "tl_simple": "Ce mot dit qu'une personne est gentille et agréable avec les autres. C'est un mot familier.",
+  "tl_standard": "Agréable et gentil dans les relations avec les autres.",
+  "example": "Ton frère est très sympa, il m'aide souvent.",
+  "glosses": {
+   "en": {
+    "simple": "nice; friendly",
+    "standard": "nice; friendly — pleasant and kind (informal)"
+   }
+  },
+  "lexical": {
+   "feminine": "sympa",
+   "masculine_plural": "sympas",
+   "feminine_plural": "sympas",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "traité",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tʁe.te/",
+  "tl_simple": "C'est un accord écrit entre des pays, qui dit ce qu'ils ont décidé ensemble.",
+  "tl_standard": "Accord officiel conclu entre des États.",
+  "example": "Les deux pays ont signé un traité de paix.",
+  "glosses": {
+   "en": {
+    "simple": "treaty",
+    "standard": "treaty — a formal agreement between countries"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "traités"
+  }
+ },
+ {
+  "lemma": "univers",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/y.ni.vɛʁ/",
+  "tl_simple": "C'est tout ce qui existe : la Terre, les étoiles et tout l'espace autour.",
+  "tl_standard": "Ensemble de tout ce qui existe, espace et matière.",
+  "example": "Les étoiles font partie de l'univers.",
+  "glosses": {
+   "en": {
+    "simple": "universe",
+    "standard": "universe — everything that exists, space and matter"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "univers"
+  }
+ },
+ {
+  "lemma": "vice",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/vis/",
+  "tl_simple": "C'est une mauvaise habitude qu'une personne a du mal à arrêter, comme fumer.",
+  "tl_standard": "Mauvaise habitude ou défaut moral dont on se défait difficilement.",
+  "example": "Le tabac est son seul vice.",
+  "glosses": {
+   "en": {
+    "simple": "vice",
+    "standard": "vice — a bad habit that is hard to give up"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "vices"
+  }
+ },
+ {
+  "lemma": "vision",
+  "pos": "noun",
+  "confidence": 0.87,
+  "pronunciation": "/vi.zjɔ̃/",
+  "tl_simple": "C'est ce qui permet de voir avec les yeux.",
+  "tl_standard": "Capacité de percevoir par les yeux; sens de la vue.",
+  "example": "Sa vision baisse avec l'âge.",
+  "glosses": {
+   "en": {
+    "simple": "eyesight; vision",
+    "standard": "eyesight; vision — the ability to see"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "visions"
+  }
+ },
+ {
+  "lemma": "écran",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/e.kʁɑ̃/",
+  "tl_simple": "C'est la partie plate d'un téléphone ou d'un ordinateur où l'on voit les images et les mots.",
+  "tl_standard": "Surface sur laquelle s'affichent des images ou des informations.",
+  "example": "L'écran de mon téléphone est cassé.",
+  "glosses": {
+   "en": {
+    "simple": "screen",
+    "standard": "screen — the flat surface showing images"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "écrans"
+  }
+ },
+ {
+  "lemma": "acteur",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ak.tœʁ/",
+  "tl_simple": "C'est une personne qui joue un rôle dans un film ou au théâtre.",
+  "tl_standard": "Personne qui interprète un rôle au théâtre ou au cinéma.",
+  "example": "Cet acteur joue dans beaucoup de films.",
+  "glosses": {
+   "en": {
+    "simple": "actor",
+    "standard": "actor — a person who performs in films or plays"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "acteurs",
+   "feminine": "actrice"
+  }
+ },
+ {
+  "lemma": "augmentation",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/oɡ.mɑ̃.ta.sjɔ̃/",
+  "tl_simple": "C'est quand une chose devient plus grande ou plus nombreuse qu'avant.",
+  "tl_standard": "Fait de devenir plus grand, plus nombreux ou plus élevé.",
+  "example": "Il y a une augmentation des prix cette année.",
+  "glosses": {
+   "en": {
+    "simple": "increase; rise",
+    "standard": "increase; rise — becoming greater in amount or price"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "augmentations"
+  }
+ },
+ {
+  "lemma": "bruit",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/bʁɥi/",
+  "tl_simple": "C'est un son que l'on entend, souvent fort ou désagréable.",
+  "tl_standard": "Son perçu par l'oreille, souvent fort ou gênant.",
+  "example": "Le bruit des voitures m'empêche de dormir.",
+  "glosses": {
+   "en": {
+    "simple": "noise; sound",
+    "standard": "noise; sound — something heard, often loud"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "bruits"
+  }
+ },
+ {
+  "lemma": "classement",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/klas.mɑ̃/",
+  "tl_simple": "C'est l'ordre des personnes ou des équipes, de la première à la dernière, selon leurs résultats.",
+  "tl_standard": "Ordre dans lequel des personnes ou des équipes sont placées selon leurs résultats.",
+  "example": "Notre équipe est première au classement.",
+  "glosses": {
+   "en": {
+    "simple": "ranking; standings",
+    "standard": "ranking; standings — order by results or performance"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "classements"
+  }
+ },
+ {
+  "lemma": "conseiller",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kɔ̃.se.je/",
+  "tl_simple": "C'est une personne qui aide quelqu'un à décider en lui donnant des idées et des avis.",
+  "tl_standard": "Personne qui donne des avis pour aider à décider.",
+  "example": "Elle travaille comme conseillère à la banque.",
+  "glosses": {
+   "en": {
+    "simple": "adviser; advisor",
+    "standard": "adviser; advisor — a person who gives advice"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "conseillers",
+   "feminine": "conseillère"
+  }
+ },
+ {
+  "lemma": "docteur",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/dɔk.tœʁ/",
+  "tl_simple": "C'est une personne qui soigne les gens malades.",
+  "tl_standard": "Personne qui exerce la médecine et soigne les malades.",
+  "example": "Le docteur m'a dit de me reposer.",
+  "glosses": {
+   "en": {
+    "simple": "doctor",
+    "standard": "doctor — a person who treats sick people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "docteurs",
+   "feminine": "docteure"
+  }
+ },
+ {
+  "lemma": "entendre",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɑ̃.tɑ̃dʁ/",
+  "tl_simple": "Percevoir un son avec les oreilles, sans forcément écouter.",
+  "tl_standard": "Percevoir par l'oreille des sons ou des paroles.",
+  "example": "J'entends les oiseaux dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "to hear",
+    "standard": "to hear — to perceive sounds with the ears"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "entendu",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "franchement",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/fʁɑ̃ʃ.mɑ̃/",
+  "tl_simple": "On dit ce mot quand on parle en disant vraiment ce que l'on pense, sans cacher la vérité.",
+  "tl_standard": "En toute sincérité, sans détour.",
+  "example": "Franchement, je ne suis pas d'accord avec toi.",
+  "glosses": {
+   "en": {
+    "simple": "frankly; honestly",
+    "standard": "frankly; honestly — saying what one really thinks"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "génération",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʒe.ne.ʁa.sjɔ̃/",
+  "tl_simple": "Ce sont les personnes nées à peu près au même moment, comme les parents ou leurs enfants.",
+  "tl_standard": "Ensemble des personnes nées à la même époque.",
+  "example": "La génération de mes parents écoutait la radio.",
+  "glosses": {
+   "en": {
+    "simple": "generation",
+    "standard": "generation — people born around the same time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "générations"
+  }
+ },
+ {
+  "lemma": "héros",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.ʁo/",
+  "tl_simple": "C'est une personne très courageuse qui fait de grandes choses pour aider les autres.",
+  "tl_standard": "Personne admirée pour son courage et ses actions exceptionnelles.",
+  "example": "Le héros du film sauve les enfants.",
+  "glosses": {
+   "en": {
+    "simple": "hero",
+    "standard": "hero — a person admired for courage"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "héros",
+   "feminine": "héroïne",
+   "usage": "h aspiré: le héros, les héros (no elision or liaison)"
+  }
+ },
+ {
+  "lemma": "raconter",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ʁa.kɔ̃.te/",
+  "tl_simple": "Dire une histoire ou expliquer ce qui s'est passé, avec des mots.",
+  "tl_standard": "Relater une histoire ou des faits à quelqu'un.",
+  "example": "Elle raconte une histoire à ses enfants chaque soir.",
+  "glosses": {
+   "en": {
+    "simple": "to tell; to recount",
+    "standard": "to tell; to recount — to relate a story or events"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "raconté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "reine",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁɛn/",
+  "tl_simple": "C'est une femme qui dirige un pays, ou la femme de l'homme qui dirige ce pays.",
+  "tl_standard": "Souveraine d'un royaume ou épouse d'un roi.",
+  "example": "La reine a visité notre ville hier.",
+  "glosses": {
+   "en": {
+    "simple": "queen",
+    "standard": "queen — a female ruler, or a king's wife"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "reines",
+   "masculine": "roi"
+  }
+ },
+ {
+  "lemma": "rejoindre",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ʁə.ʒwɛ̃dʁ/",
+  "tl_simple": "Aller retrouver une personne ou un groupe à l'endroit où ils sont.",
+  "tl_standard": "Aller retrouver une personne ou un groupe là où ils se trouvent.",
+  "example": "Je vais rejoindre mes amis au café à midi.",
+  "glosses": {
+   "en": {
+    "simple": "to join; to meet up with",
+    "standard": "to join; to meet up with — to go to where someone is"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "rejoint",
+   "irregular": true,
+   "present_je": "rejoins",
+   "present_nous": "rejoignons",
+   "present_ils": "rejoignent"
+  }
+ },
+ {
+  "lemma": "ressembler",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁə.sɑ̃.ble/",
+  "tl_simple": "Avoir presque la même apparence qu'une autre personne ou une autre chose.",
+  "tl_standard": "Avoir une apparence semblable à celle d'une autre personne ou chose.",
+  "example": "Elle ressemble beaucoup à sa mère.",
+  "glosses": {
+   "en": {
+    "simple": "to look like; to resemble",
+    "standard": "to look like; to resemble — to have a similar appearance"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "ressemblé",
+   "irregular": false,
+   "usage": "followed by à: ressembler à quelqu'un"
+  }
+ },
+ {
+  "lemma": "roman",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʁɔ.mɑ̃/",
+  "tl_simple": "C'est un long livre qui raconte une histoire inventée, avec des personnages.",
+  "tl_standard": "Long récit en prose racontant une histoire fictive.",
+  "example": "Je lis un roman passionnant en ce moment.",
+  "glosses": {
+   "en": {
+    "simple": "novel",
+    "standard": "novel — a long book telling an invented story"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "romans"
+  }
+ }
+]

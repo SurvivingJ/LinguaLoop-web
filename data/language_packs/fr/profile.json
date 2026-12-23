@@ -1,0 +1,813 @@
+{
+ "code": "fr",
+ "name": "French",
+ "native_name": "Français",
+ "proposed_language_id": 6,
+ "variety": "Contemporary standard metropolitan French as taught for DELF/DALF: written standard of national newspapers, tu and vous for address, ne retained in written negation, accents and cedilla written by the standard rule.",
+ "learner": "An adult English speaker (no other Romance language assumed) at CEFR A1 to C2; explanations and glosses are in English.",
+ "text": {
+  "allowed_regex": "^[A-Za-zÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆàâäçéèêëîïôöùûüÿœæ' ,.;:?!()\"«»–-]+$",
+  "forbidden_regex": "[0-9]",
+  "punctuation": " ,.;:?!()\"«»–",
+  "token_joiner": " ",
+  "casefold_tokens": true,
+  "length_unit": "words",
+  "sentence_min": 3,
+  "sentence_max": 22,
+  "romanisation": null
+ },
+ "pronunciation": {
+  "format": "IPA",
+  "rule": "Broad IPA between slashes with a dot between syllables and nasal vowels written with the tilde; French stress is final and not marked: /te.le.fɔn/, /mɛ.zɔ̃/, /tʁa.vaj/. Liaison is shown only where it is obligatory inside the word entry itself."
+ },
+ "levels": {
+  "scheme": "CEFR (as used by DELF/DALF and the Eaquals/CIEP linguistic inventory)",
+  "bands": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1",
+   "C2"
+  ],
+  "drill_levels": {
+   "1": "A1-A2 words; one clause of 4 to 9 words; présent, passé composé, simple imperatives; no subordinate clause",
+   "2": "B1 words; 7 to 14 words, at most one subordinate or coordinated clause; imparfait, futur, conditionnel, object pronouns, reflexives, present subjunctive in common triggers",
+   "3": "B2 words; 10 to 22 words, two clauses; fuller subjunctive, plus-que-parfait, passive, reported speech, complex connectors, y/en"
+  }
+ },
+ "gloss_languages": [
+  "en"
+ ],
+ "tts_voices": [
+  "fr-FR-DeniseNeural",
+  "fr-FR-HenriNeural"
+ ],
+ "nlp": {
+  "tokeniser": "spaCy fr_core_news_lg (fr_core_news_md where memory is tight)",
+  "lemmatiser": "spaCy fr_core_news_lg lemmatiser with its part-of-speech tags; simplemma only as the fallback used for the candidate list",
+  "notes": "Normalise the curly apostrophe to the straight one and text to NFC before anything else. Elision: l'ami, j'aime, d'accord, qu'il split into two tokens; exercises must treat the elided form and the next word as one unit for blanks and tiles. Fused forms au, aux, du, des are one token; map to à/de + article for government checks and never count as vocabulary. Hyphenated imperatives with clitics (donne-le-moi) are stripped by rule before lemmatising."
+ },
+ "ladder": [
+  {
+   "type_code": "phonetic_recognition",
+   "ladder_level": 1,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": "Distractors differ in what English ears miss: nasal vowels (bon/bonne is spelling, so use vent/vin/vont), u/ou (tu/tout), é/è, silent final consonants, and liaison. Every option is spelled differently from the headword."
+  },
+  {
+   "type_code": "definition_match",
+   "ladder_level": 2,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "cloze_completion",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Blank is a content word; distractors are same-pos words that fit the grammar but not the meaning, plus article/partitive traps where the sense allows."
+  },
+  {
+   "type_code": "cloze_typed",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "cloze_asset"
+   ],
+   "note": "Typed answer must match the lemma or an accepted inflected form; accents are required where they distinguish words (a/à, ou/où, des/dès)."
+  },
+  {
+   "type_code": "morphology_slot",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "morph_forms>=2",
+    "inflecting_pos"
+   ],
+   "note": "Slot tests gender/number agreement, verb person/tense, and participle agreement with être in the taught sense."
+  },
+  {
+   "type_code": "collocation_gap_fill",
+   "ladder_level": 5,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property",
+    "concrete"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "Gap is the collocate of a light-verb phrase (avoir faim, faire attention, prendre une décision); distractors are the English-calque verbs."
+  },
+  {
+   "type_code": "semantic_discrimination",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_definition"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "synonym_antonym_match",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "sense_embedding"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "spot_incorrect_sentence",
+   "ladder_level": 7,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "One error only, in the taught sense and pos: wrong preposition, missing ne, agreement slip, or a false-friend use."
+  },
+  {
+   "type_code": "collocation_repair",
+   "ladder_level": 8,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property",
+    "concrete"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "Repair replaces the calqued collocate with the French one; the rest of the sentence stays fixed."
+  },
+  {
+   "type_code": "jumbled_sentence",
+   "ladder_level": 9,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Tiles cut at phrase boundaries; clitic pronouns (me, te, le, y, en) stay with their verb tile so placement is not the tested point unless the topic is clitics."
+  },
+  {
+   "type_code": "word_family",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "morph_forms>=2"
+   ],
+   "note": "Family members share the root with regular suffixes (-tion, -ment, -eur, -té); distractors are lookalike roots."
+  },
+  {
+   "type_code": "tl_nl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss",
+    "false_friends_dict"
+   ],
+   "note": "English options include the false-friend meaning (actuellement = currently, librairie = bookshop) as the main trap."
+  },
+  {
+   "type_code": "nl_tl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss",
+    "false_friends_dict"
+   ],
+   "note": "French options include the calque a learner would produce from English word order or preposition choice."
+  },
+  {
+   "type_code": "text_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "listening_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "timed_speed_round",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "hanzi_to_pinyin",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "pinyin_to_hanzi",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "tone_id_word",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "kanji_to_reading",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "reading_to_kanji",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "classifier_match",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "counter_match",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "particle_selection",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no French analogue."
+  },
+  {
+   "type_code": "article_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract"
+   ],
+   "requires": [
+    "noun_gender_dict"
+   ],
+   "note": "Choose le/la/l'/les, un/une/des or the partitive du/de la for the noun in a short phrase; opaque endings and exceptions (le problème, la main) are learned word by word."
+  },
+  {
+   "type_code": "auxiliary_choice",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action"
+   ],
+   "requires": [
+    "verb_conjugation_dict"
+   ],
+   "note": "Choose avoir or être for the passé composé of the verb in a sentence; reflexive verbs and the house-of-être verbs are the tested point."
+  },
+  {
+   "type_code": "conjugation_form",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action"
+   ],
+   "requires": [
+    "verb_conjugation_dict"
+   ],
+   "note": "Produce the named person/tense form; irregular stems (je suis, je vais, je peux) and spelling changes (je mange/nous mangeons) are the tested point."
+  },
+  {
+   "type_code": "government_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action",
+    "property",
+    "abstract"
+   ],
+   "requires": [
+    "verb_government_dict"
+   ],
+   "note": "Choose the preposition the verb/adjective governs (penser à, rêver de, dépendre de), including verbs that take none where English has one (chercher, attendre, écouter)."
+  },
+  {
+   "type_code": "preposition_selection",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Sentence with one preposition blanked; options are the prepositions learners confuse here (à/de/en/dans/pour), exactly one acceptable."
+  }
+ ],
+ "unique_features": [
+  {
+   "key": "noun_gender_and_articles",
+   "title": "Gender of nouns and the form of the article",
+   "why": "Every noun has a gender English does not prepare the learner for; the article depends on gender, number and the first sound (le/la/l', un/une/des), and opaque endings and exceptions (le problème, la main) must be learned word by word.",
+   "delivered_by": "dictionary",
+   "dictionary": "noun_gender"
+  },
+  {
+   "key": "partitive",
+   "title": "The partitive article",
+   "why": "du/de la/de l'/des for unspecified quantities, collapsing to de after negation and quantity words; English has no equivalent and learners omit or overuse it.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "auxiliary_and_participle_agreement",
+   "title": "avoir/être choice and participle agreement",
+   "why": "Most verbs take avoir, reflexives and the house-of-être verbs take être with subject agreement, and avoir participles agree with a preceding direct object.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_conjugation"
+  },
+  {
+   "key": "verb_conjugation",
+   "title": "Verb conjugation and irregular stems",
+   "why": "Three classes plus high-frequency irregulars (être, avoir, aller, faire, pouvoir, vouloir) and spelling-change verbs (manger/mangeons, acheter/j'achète); forms must be drilled to reflex.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_conjugation"
+  },
+  {
+   "key": "past_tense_choice",
+   "title": "Passé composé against imparfait",
+   "why": "Completed events against background, habit and description; English simple past covers both, so the choice must be taught as aspect, not time.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "subjunctive",
+   "title": "The subjunctive and mood choice",
+   "why": "Wishes, doubt, emotion and impersonal judgement take subjunctive where English keeps indicative; triggers are a B1-B2 wall.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "clitic_pronouns",
+   "title": "Clitic pronouns, y and en",
+   "why": "me/te/le/la/lui/y/en sit before the conjugated verb in a fixed order; y and en have no English equivalent and are omitted by learners.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "negation",
+   "title": "Two-part negation",
+   "why": "ne ... pas/plus/jamais/rien wraps the conjugated verb and drops in speech; placement with infinitives and clitics is a constant error.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "liaison_and_elision",
+   "title": "Liaison and elision",
+   "why": "Silent final consonants sound before vowels (les enfants) and vowels elide (l'ami, j'aime); exercises must treat elided forms as one unit with the next word.",
+   "delivered_by": "generator"
+  },
+  {
+   "key": "preposition_government",
+   "title": "Preposition government",
+   "why": "Verbs govern fixed prepositions (penser à, rêver de, dépendre de) or none where English has one (chercher, attendre, écouter); learned per verb.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_government"
+  },
+  {
+   "key": "light_verb_collocations",
+   "title": "Light-verb collocations",
+   "why": "avoir faim/soif/peur, faire attention, prendre une décision: the verb is chosen by the noun and often differs from the English calque.",
+   "delivered_by": "dictionary",
+   "dictionary": "collocations"
+  },
+  {
+   "key": "false_friends",
+   "title": "False friends with English",
+   "why": "actuellement (currently), librairie (bookshop), assister à (attend), sensible (sensitive): lookalikes that betray at every level.",
+   "delivered_by": "dictionary",
+   "dictionary": "false_friends"
+  },
+  {
+   "key": "formal_address",
+   "title": "tu against vous",
+   "why": "Formal and plural address share vous with second-person plural verb forms; choosing wrongly is a social error, not just a grammatical one.",
+   "delivered_by": "grammar"
+  }
+ ],
+ "dictionaries": [
+  {
+   "key": "noun_gender",
+   "title": "Nouns: gender, articles and plural",
+   "unit": "one noun with one gender",
+   "target": 2000,
+   "unique": [
+    "lemma",
+    "gender"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "lemma": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "gender": [
+     "m",
+     "f"
+    ],
+    "art_def_sg": [
+     "le",
+     "la",
+     "l'"
+    ],
+    "art_indef_sg": [
+     "un",
+     "une"
+    ],
+    "partitive?": [
+     "du",
+     "de la",
+     "de l'",
+     "des",
+     "none"
+    ],
+    "gender_cue": [
+     "regular",
+     "suffix",
+     "e_ending",
+     "exception",
+     "other"
+    ],
+    "plural?": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "art_def_pl?": [
+     "les"
+    ],
+    "plural_type": [
+     "regular",
+     "spelling",
+     "invariable",
+     "irregular"
+    ],
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "verb_conjugation",
+   "title": "Verbs: auxiliary, class and key forms",
+   "unit": "one verb",
+   "target": 600,
+   "unique": [
+    "lemma"
+   ],
+   "source_pos": "verb",
+   "fields": {
+    "lemma": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "class": [
+     "-er",
+     "-ir",
+     "-re",
+     "reflexive",
+     "irregular"
+    ],
+    "auxiliary": [
+     "avoir",
+     "être",
+     "both"
+    ],
+    "auxiliary_note?": {
+     "regex": ".*"
+    },
+    "past_participle": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "present_je": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "imperfect_je": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "future_je": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "subjunctive_je": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "irregular_in": {
+     "regex": ".*"
+    },
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "verb_government",
+   "title": "Verb/adjective + preposition government",
+   "unit": "one head with one complement pattern",
+   "target": 350,
+   "unique": [
+    "head",
+    "complement"
+   ],
+   "source_pos": "verb",
+   "fields": {
+    "head": {
+     "regex": ".+"
+    },
+    "head_pos": [
+     "verb",
+     "adjective",
+     "noun"
+    ],
+    "complement": {
+     "regex": ".+"
+    },
+    "preposition": [
+     "à",
+     "de",
+     "en",
+     "dans",
+     "pour",
+     "avec",
+     "sans",
+     "sur",
+     "none"
+    ],
+    "differs_from_english": [
+     true,
+     false
+    ],
+    "english_calque?": {
+     "regex": ".*"
+    },
+    "en_pattern": {
+     "regex": ".+"
+    },
+    "example": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "collocations",
+   "title": "Light-verb and fixed collocations",
+   "unit": "one node with one collocate",
+   "target": 500,
+   "unique": [
+    "node",
+    "collocate"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "node": {
+     "regex": ".+"
+    },
+    "node_pos": [
+     "noun",
+     "verb",
+     "adjective"
+    ],
+    "collocate": {
+     "regex": ".+"
+    },
+    "pattern": {
+     "regex": ".+"
+    },
+    "phrase": {
+     "regex": ".+"
+    },
+    "wrong_collocates": {
+     "regex": ".+"
+    },
+    "calque?": {
+     "regex": ".*"
+    },
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "false_friends",
+   "title": "False friends with English",
+   "unit": "one lemma",
+   "target": 200,
+   "unique": [
+    "lemma",
+    "pos"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "lemma": {
+     "regex": "^[a-zàâäçéèêëîïôöùûüÿœæ'-]+$"
+    },
+    "pos": [
+     "noun",
+     "verb",
+     "adjective",
+     "adverb"
+    ],
+    "en_lookalike": {
+     "regex": ".+"
+    },
+    "en_meaning": {
+     "regex": ".+"
+    },
+    "fr_for_lookalike": {
+     "regex": ".+"
+    },
+    "kind": [
+     "total",
+     "partial",
+     "register"
+    ],
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  }
+ ],
+ "targets": {
+  "lexicon": 5000,
+  "senses": 5000,
+  "grammar_items": 9000,
+  "grammar_topics": 36,
+  "fat_seed_documents": 5000,
+  "dictionary_rows": 3650
+ }
+}

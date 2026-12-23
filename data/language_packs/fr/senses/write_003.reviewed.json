@@ -1,0 +1,451 @@
+[
+ {
+  "confidence": 0.93,
+  "example": "Elle me regarde avec un sourire.",
+  "glosses": {
+   "en": {
+    "simple": "me",
+    "standard": "me; to me — object form of I"
+   }
+  },
+  "lemma": "me",
+  "lexical": {
+   "number": "sg",
+   "person": "first"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/mə/",
+  "tl_simple": "C'est un petit mot pour la personne qui parle, quand une autre personne fait quelque chose pour elle ou à elle.",
+  "tl_standard": "Pronom personnel complément de la première personne du singulier, désignant la personne qui parle comme destinataire ou objet de l'action."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Nous allons à Paris et nous y restons deux jours.",
+  "glosses": {
+   "en": {
+    "simple": "there",
+    "standard": "there — replaces a place already mentioned"
+   }
+  },
+  "lemma": "y",
+  "lexical": {},
+  "pos": "pronoun",
+  "pronunciation": "/i/",
+  "tl_simple": "On dit cela pour un lieu déjà nommé. Cela veut dire : dans ce lieu.",
+  "tl_standard": "Pronom adverbial qui remplace un lieu déjà mentionné et signifie dans ce lieu ou à cet endroit."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Mon livre est sur la table.",
+  "glosses": {
+   "en": {
+    "simple": "my",
+    "standard": "my — before a masculine singular noun"
+   }
+  },
+  "lemma": "mon",
+  "lexical": {
+   "feminine": "ma",
+   "gender": "m",
+   "number": "sg",
+   "plural": "mes"
+  },
+  "pos": "determiner",
+  "pronunciation": "/mɔ̃/",
+  "tl_simple": "Cela dit qu'une chose est à moi, comme un livre ou un chien.",
+  "tl_standard": "Déterminant possessif de la première personne du singulier, employé devant un nom masculin singulier."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Elle range ses livres dans son sac.",
+  "glosses": {
+   "en": {
+    "simple": "his or her",
+    "standard": "his; her; its — before plural nouns"
+   }
+  },
+  "lemma": "ses",
+  "lexical": {
+   "number": "pl",
+   "person": "third",
+   "singular": "son/sa"
+  },
+  "pos": "determiner",
+  "pronunciation": "/se/",
+  "tl_simple": "Cela dit que plusieurs choses sont à une autre personne. Cette personne peut être un homme ou une femme.",
+  "tl_standard": "Déterminant possessif de la troisième personne, employé devant un nom pluriel pour indiquer le possesseur."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Je lui donne mon livre.",
+  "glosses": {
+   "en": {
+    "simple": "to him/her",
+    "standard": "to him; to her — indirect object pronoun"
+   }
+  },
+  "lemma": "lui",
+  "lexical": {
+   "number": "sg",
+   "person": "third"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/lɥi/",
+  "tl_simple": "On dit cela pour une autre personne. On donne ou on dit quelque chose à cette personne.",
+  "tl_standard": "Pronom personnel complément indirect de la troisième personne du singulier, désignant la personne à qui l'on donne ou dit quelque chose."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Marie vient, et Paul vient aussi.",
+  "glosses": {
+   "en": {
+    "simple": "also",
+    "standard": "also; too; as well"
+   }
+  },
+  "lemma": "aussi",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/o.si/",
+  "tl_simple": "Cela veut dire en plus. Une autre personne ou une autre chose est dans le même cas.",
+  "tl_standard": "Adverbe qui ajoute une personne, une chose ou un fait à ce qui vient d'être dit."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Je peux venir demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "can",
+    "standard": "can; to be able to"
+   }
+  },
+  "lemma": "pouvoir",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "past_participle": "pu"
+  },
+  "pos": "verb",
+  "pronunciation": "/pu.vwaʁ/",
+  "tl_simple": "Cela veut dire avoir la force de faire une chose, ou que la chose est possible pour cette personne.",
+  "tl_standard": "Verbe qui exprime la capacité ou la possibilité de faire quelque chose."
+ },
+ {
+  "confidence": 0.97,
+  "example": "J'ai deux chats à la maison.",
+  "glosses": {
+   "en": {
+    "simple": "two",
+    "standard": "two — the number after one"
+   }
+  },
+  "lemma": "deux",
+  "lexical": {},
+  "pos": "numeral",
+  "pronunciation": "/dø/",
+  "tl_simple": "C'est le nombre après un. On compte : un, puis ce nombre.",
+  "tl_standard": "Nombre cardinal qui suit un et précède trois dans la suite des nombres."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Leur maison est près de la gare.",
+  "glosses": {
+   "en": {
+    "simple": "their",
+    "standard": "their — before a singular noun"
+   }
+  },
+  "lemma": "leur",
+  "lexical": {
+   "number": "sg",
+   "person": "third",
+   "plural": "leurs"
+  },
+  "pos": "determiner",
+  "pronunciation": "/lœʁ/",
+  "tl_simple": "Cela dit qu'une chose est à plusieurs personnes. Il y a une seule chose pour tout le groupe.",
+  "tl_standard": "Déterminant possessif de la troisième personne du pluriel, employé devant un nom singulier."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Je leur écris une lettre.",
+  "glosses": {
+   "en": {
+    "simple": "to them",
+    "standard": "to them — indirect object pronoun"
+   }
+  },
+  "lemma": "leur",
+  "lexical": {
+   "number": "pl",
+   "person": "third"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/lœʁ/",
+  "tl_simple": "On dit cela pour plusieurs personnes. On donne ou on dit quelque chose à ces personnes.",
+  "tl_standard": "Pronom personnel complément indirect de la troisième personne du pluriel, désignant les personnes à qui l'on donne ou dit quelque chose."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Moi, je préfère le thé.",
+  "glosses": {
+   "en": {
+    "simple": "me",
+    "standard": "me; I — emphatic form"
+   }
+  },
+  "lemma": "moi",
+  "lexical": {
+   "number": "sg",
+   "person": "first"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/mwa/",
+  "tl_simple": "On dit cela pour insister sur la personne qui parle. C'est cette personne, pas une autre.",
+  "tl_standard": "Pronom personnel tonique de la première personne du singulier, employé pour insister sur la personne qui parle."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ces livres sont très intéressants.",
+  "glosses": {
+   "en": {
+    "simple": "these",
+    "standard": "these; those — plural demonstrative"
+   }
+  },
+  "lemma": "ces",
+  "lexical": {
+   "number": "pl",
+   "singular": "ce/cette/cet"
+  },
+  "pos": "determiner",
+  "pronunciation": "/se/",
+  "tl_simple": "On dit cela pour montrer plusieurs choses ou plusieurs personnes. Elles sont ici ou là, près de nous ou loin.",
+  "tl_standard": "Déterminant démonstratif pluriel qui désigne des personnes ou des choses que l'on montre."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Quand il pleut, je reste à la maison.",
+  "glosses": {
+   "en": {
+    "simple": "when",
+    "standard": "when — at the time that"
+   }
+  },
+  "lemma": "quand",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/kɑ̃/",
+  "tl_simple": "Cela dit le moment où une chose arrive. Une autre chose arrive au même moment ou juste après.",
+  "tl_standard": "Conjonction qui introduit le moment où se produit l'action de la proposition principale."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Après le repas, nous marchons un peu.",
+  "glosses": {
+   "en": {
+    "simple": "after",
+    "standard": "after — later in time than"
+   }
+  },
+  "lemma": "après",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/a.pʁɛ/",
+  "tl_simple": "Cela dit qu'une chose vient plus tard. Une première chose finit, puis l'autre commence.",
+  "tl_standard": "Préposition qui indique qu'un fait se produit à un moment postérieur à un autre fait ou à un moment donné."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ce livre est très intéressant.",
+  "glosses": {
+   "en": {
+    "simple": "very",
+    "standard": "very; really — intensifier"
+   }
+  },
+  "lemma": "très",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/tʁɛ/",
+  "tl_simple": "On met ce petit mot avant un mot comme grand ou beau. Il dit que c'est vraiment beaucoup.",
+  "tl_standard": "Adverbe qui renforce le degré d'un adjectif ou d'un autre adverbe."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il boit son café sans sucre.",
+  "glosses": {
+   "en": {
+    "simple": "without",
+    "standard": "without — lacking; not having"
+   }
+  },
+  "lemma": "sans",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/sɑ̃/",
+  "tl_simple": "Cela dit qu'une chose n'est pas là. On fait quelque chose, et cette chose manque.",
+  "tl_standard": "Préposition qui indique l'absence ou le manque d'une personne ou d'une chose."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Non, je ne veux pas de café.",
+  "glosses": {
+   "en": {
+    "simple": "no",
+    "standard": "no — negative answer; opposite of yes"
+   }
+  },
+  "lemma": "non",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/nɔ̃/",
+  "tl_simple": "On dit cela pour refuser. C'est le contraire de oui.",
+  "tl_standard": "Adverbe de négation employé seul pour refuser ou répondre négativement à une question."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Où est la gare, s'il vous plaît ?",
+  "glosses": {
+   "en": {
+    "simple": "where",
+    "standard": "where — in or to what place"
+   }
+  },
+  "lemma": "où",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/u/",
+  "tl_simple": "On dit cela pour demander le lieu. On veut savoir dans quel endroit est une personne ou une chose.",
+  "tl_standard": "Adverbe interrogatif qui sert à demander dans quel lieu se trouve une personne ou une chose."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Nous allons à l'école à pied.",
+  "glosses": {
+   "en": {
+    "simple": "to go",
+    "standard": "to go; to travel — move towards a place"
+   }
+  },
+  "lemma": "aller",
+  "lexical": {
+   "auxiliary": "être",
+   "class": "irregular",
+   "past_participle": "allé"
+  },
+  "pos": "verb",
+  "pronunciation": "/a.le/",
+  "tl_simple": "Cela veut dire partir vers un lieu. On bouge pour arriver à un autre endroit.",
+  "tl_standard": "Verbe qui exprime le déplacement d'une personne ou d'une chose vers un lieu."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Il dort encore à neuf heures.",
+  "glosses": {
+   "en": {
+    "simple": "still",
+    "standard": "still — continuing up to now"
+   }
+  },
+  "lemma": "encore",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ɑ̃.kɔʁ/",
+  "tl_simple": "Cela dit qu'une chose continue. Elle a commencé avant et elle n'est pas finie.",
+  "tl_standard": "Adverbe qui indique qu'une action ou un état continue au moment dont on parle."
+ },
+ {
+  "confidence": 0.88,
+  "example": "On a fini le repas, alors on va au parc.",
+  "glosses": {
+   "en": {
+    "simple": "so",
+    "standard": "so; therefore — as a result"
+   }
+  },
+  "lemma": "alors",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/a.lɔʁ/",
+  "tl_simple": "On dit cela quand une chose arrive à cause d'une autre. La première chose explique la deuxième.",
+  "tl_standard": "Adverbe qui introduit la conséquence de ce qui vient d'être dit."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Le chat dort entre les deux chaises.",
+  "glosses": {
+   "en": {
+    "simple": "between",
+    "standard": "between — in the middle of two things"
+   }
+  },
+  "lemma": "entre",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ɑ̃tʁ/",
+  "tl_simple": "Cela dit qu'une chose est au milieu de deux autres choses. Il y a une chose d'un côté et une chose de l'autre côté.",
+  "tl_standard": "Préposition qui indique la position d'une personne ou d'une chose au milieu de deux autres."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Je n'ai pas le temps de lire.",
+  "glosses": {
+   "en": {
+    "simple": "time",
+    "standard": "time; duration — the passing of hours and days"
+   }
+  },
+  "lemma": "temps",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "temps"
+  },
+  "pos": "noun",
+  "pronunciation": "/tɑ̃/",
+  "tl_simple": "C'est ce qui passe quand les minutes et les heures avancent. On ne peut pas le toucher, mais on le sent passer.",
+  "tl_standard": "Nom masculin qui désigne la durée dans laquelle se déroulent les événements et que l'on mesure en heures et en jours."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ma maison est près du parc.",
+  "glosses": {
+   "en": {
+    "simple": "my",
+    "standard": "my — before a feminine singular noun"
+   }
+  },
+  "lemma": "ma",
+  "lexical": {
+   "gender": "f",
+   "masculine": "mon",
+   "number": "sg",
+   "plural": "mes"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ma/",
+  "tl_simple": "Cela dit qu'une chose est à moi, comme une maison ou une voiture.",
+  "tl_standard": "Déterminant possessif de la première personne du singulier, employé devant un nom féminin singulier."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Elle dit bonjour à tout le monde.",
+  "glosses": {
+   "en": {
+    "simple": "to say",
+    "standard": "to say; to tell — express in words"
+   }
+  },
+  "lemma": "dire",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "past_participle": "dit"
+  },
+  "pos": "verb",
+  "pronunciation": "/diʁ/",
+  "tl_simple": "C'est parler avec des mots. On fait entendre une idée ou une histoire aux autres.",
+  "tl_standard": "Verbe qui signifie exprimer une pensée, une idée ou un fait par la parole."
+ }
+]

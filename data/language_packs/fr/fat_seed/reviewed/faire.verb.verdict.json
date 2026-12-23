@@ -1,0 +1,13 @@
+{
+ "doc": "faire.verb.json",
+ "verdict": "fixed",
+ "fatal": 2,
+ "minor": 2,
+ "notes": [
+  "Fatal: B level_3 distractor 'prenons' — 'Nous prenons les courses au marché' can mean collecting the shopping, so it also fitted the blank; replaced B distractors with regardons/vendons/comptons.",
+  "Fatal: B level_6 'Je fais une lettre à mon ami ce soir' is not clearly wrong (faire can mean compose); replaced with 'Je fais une opinion sur ce film après la séance' (se faire / avoir une opinion).",
+  "Minor: A and B level_3 shared all three distractor lemmas (avoir/prendre/mettre), over the 25% independence limit; B set rewritten, now no shared distractors.",
+  "Minor: core sentence 'Je ne fais pas de bruit...' uses the produce-a-sound sense, not carry-out-a-task; replaced with 'Je fais le tri dans mes papiers le dimanche matin.'",
+  "Checked clean: level_1 minimal pairs (fier/taire/père, maire/frère/flair) are real, one sound from /fɛʁ/, IPA claims true, no homophones; level_4 forms/labels correct; A level_6 calques (décision/question/rendez-vous) clearly wrong with right verbs named; level_7 single errors with natural corrections; synonyms accomplir/effectuer unique; prepositions pour/dans unique in their blanks."
+ ]
+}

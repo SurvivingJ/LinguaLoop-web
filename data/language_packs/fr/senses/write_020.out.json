@@ -1,0 +1,494 @@
+[
+ {
+  "lemma": "sauf",
+  "pos": "preposition",
+  "confidence": 0.96,
+  "pronunciation": "/sof/",
+  "tl_simple": "Ce mot dit qu'une personne ou une chose n'est pas avec les autres. Par exemple : tous les enfants, mais pas Léa.",
+  "tl_standard": "Préposition qui indique l'exclusion d'une personne ou d'une chose d'un ensemble.",
+  "example": "Tout le monde est là, sauf Marie.",
+  "glosses": {
+   "en": {
+    "simple": "except",
+    "standard": "except; apart from — excludes one person or thing"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "source",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/suʁs/",
+  "tl_simple": "C'est l'endroit ou la personne d'où vient une chose ou une nouvelle.",
+  "tl_standard": "Origine d'où provient une chose, une information ou un effet.",
+  "example": "Quelle est la source de cette nouvelle ?",
+  "glosses": {
+   "en": {
+    "simple": "source",
+    "standard": "source; origin — where something comes from"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sources"
+  }
+ },
+ {
+  "lemma": "troisième",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/tʁwa.zjɛm/",
+  "tl_simple": "Ce mot dit qu'une chose vient après la première et la deuxième.",
+  "tl_standard": "Qui occupe le rang numéro trois dans un ordre ou un classement.",
+  "example": "C'est la troisième maison dans la rue.",
+  "glosses": {
+   "en": {
+    "simple": "third",
+    "standard": "third — after the first and the second"
+   }
+  },
+  "lexical": {
+   "feminine": "troisième",
+   "masculine_plural": "troisièmes",
+   "feminine_plural": "troisièmes"
+  }
+ },
+ {
+  "lemma": "ami",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/a.mi/",
+  "tl_simple": "C'est une personne qu'on aime bien et avec qui on passe du temps. Pour une fille ou une femme, on écrit presque le même mot, avec une lettre en plus à la fin.",
+  "tl_standard": "Personne avec laquelle on a des liens d'affection et de confiance.",
+  "example": "Mon ami Paul habite près de chez moi.",
+  "glosses": {
+   "en": {
+    "simple": "friend",
+    "standard": "friend — masculine; a female friend is une amie"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "un",
+   "plural": "amis",
+   "feminine": "amie",
+   "feminine_plural": "amies"
+  }
+ },
+ {
+  "lemma": "aider",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/e.de/",
+  "tl_simple": "Ce mot dit qu'on fait une partie du travail d'une autre personne pour que ce soit plus facile pour elle.",
+  "tl_standard": "Apporter son soutien à quelqu'un pour lui faciliter une tâche ou surmonter une difficulté.",
+  "example": "Tu peux m'aider à porter ce sac ?",
+  "glosses": {
+   "en": {
+    "simple": "to help",
+    "standard": "to help; to assist — aider quelqu'un à faire quelque chose"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "aidé"
+  }
+ },
+ {
+  "lemma": "campagne",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kɑ̃.paɲ/",
+  "tl_simple": "Ce sont les champs, les bois et les petits villages, loin des grandes villes.",
+  "tl_standard": "Espace rural fait de champs, de bois et de villages, par opposition à la ville.",
+  "example": "Mes grands-parents vivent à la campagne.",
+  "glosses": {
+   "en": {
+    "simple": "countryside",
+    "standard": "countryside; country — rural area, not the state"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "campagnes"
+  }
+ },
+ {
+  "lemma": "coupe",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kup/",
+  "tl_simple": "C'est un grand verre avec un pied, ou le prix brillant que gagne l'équipe qui finit première.",
+  "tl_standard": "Récipient à pied pour boire, ou trophée remis au vainqueur d'une compétition sportive.",
+  "example": "L'équipe a gagné la coupe cette année.",
+  "glosses": {
+   "en": {
+    "simple": "cup",
+    "standard": "cup; trophy — drinking cup or sports trophy"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "coupes"
+  }
+ },
+ {
+  "lemma": "cour",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kuʁ/",
+  "tl_simple": "C'est un espace dehors, entouré de murs ou de bâtiments, où les enfants jouent à l'école.",
+  "tl_standard": "Espace extérieur clos, entouré de bâtiments, notamment celui où jouent les élèves d'une école.",
+  "example": "Les enfants jouent dans la cour de l'école.",
+  "glosses": {
+   "en": {
+    "simple": "courtyard; playground",
+    "standard": "courtyard; school playground — enclosed outdoor space"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cours"
+  }
+ },
+ {
+  "lemma": "durant",
+  "pos": "preposition",
+  "confidence": 0.96,
+  "pronunciation": "/dy.ʁɑ̃/",
+  "tl_simple": "Ce mot dit que quelque chose se passe pendant tout un moment, du début à la fin.",
+  "tl_standard": "Préposition qui indique la période pendant laquelle une action se déroule.",
+  "example": "Il a plu durant toute la nuit.",
+  "glosses": {
+   "en": {
+    "simple": "during",
+    "standard": "during; throughout — for the whole of a period"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "objet",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɔb.ʒɛ/",
+  "tl_simple": "C'est une chose qu'on peut toucher, prendre dans la main et poser quelque part.",
+  "tl_standard": "Chose matérielle, fabriquée ou non, que l'on peut percevoir et manipuler.",
+  "example": "Il y a un objet rond sur la table.",
+  "glosses": {
+   "en": {
+    "simple": "object; item",
+    "standard": "object; item; thing — a physical thing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "un",
+   "plural": "objets"
+  }
+ },
+ {
+  "lemma": "oh",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/o/",
+  "tl_simple": "On dit ce petit mot quand on est surpris, content ou triste, avant de dire le reste.",
+  "tl_standard": "Interjection qui exprime la surprise, la joie, la peine ou l'admiration.",
+  "example": "Oh, quel beau jardin !",
+  "glosses": {
+   "en": {
+    "simple": "oh",
+    "standard": "oh — expresses surprise, joy or sorrow"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "partout",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/paʁ.tu/",
+  "tl_simple": "Ce mot dit que quelque chose est dans tous les endroits, ici, là et plus loin.",
+  "tl_standard": "Adverbe qui indique la présence ou l'action dans tous les lieux sans exception.",
+  "example": "Il y a des fleurs partout dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "everywhere",
+    "standard": "everywhere — in all places"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "plupart",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ply.paʁ/",
+  "tl_simple": "Ce mot parle de presque toutes les personnes ou les choses d'un groupe, plus de la moitié.",
+  "tl_standard": "La plus grande partie d'un ensemble de personnes ou de choses, employée surtout dans la plupart de.",
+  "example": "La plupart des élèves aiment le sport.",
+  "glosses": {
+   "en": {
+    "simple": "most; the majority",
+    "standard": "most; the majority — la plupart de, with a plural verb"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "usage": "la plupart de + plural noun; verb usually plural"
+  }
+ },
+ {
+  "lemma": "seconde",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sə.ɡɔ̃d/",
+  "tl_simple": "C'est un tout petit moment de temps ; il en faut soixante pour faire une minute.",
+  "tl_standard": "Unité de mesure du temps égale à la soixantième partie d'une minute.",
+  "example": "Attends une seconde, je reviens.",
+  "glosses": {
+   "en": {
+    "simple": "second",
+    "standard": "second — unit of time; sixty make a minute"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "secondes"
+  }
+ },
+ {
+  "lemma": "valeur",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/va.lœʁ/",
+  "tl_simple": "Ce mot dit combien une chose compte ou combien elle coûte en argent.",
+  "tl_standard": "Importance ou prix accordé à une chose, à une personne ou à une idée.",
+  "example": "Cette maison a une grande valeur.",
+  "glosses": {
+   "en": {
+    "simple": "value",
+    "standard": "value; worth — importance or monetary worth"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "valeurs"
+  }
+ },
+ {
+  "lemma": "étude",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/e.tyd/",
+  "tl_simple": "Ce sont les années où on apprend un métier, à l'école ou après l'école, avant de travailler.",
+  "tl_standard": "Ensemble des cours et du travail suivis pour apprendre, le plus souvent au pluriel pour le parcours scolaire ou universitaire.",
+  "example": "Elle fait des études de médecine à Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "studies",
+    "standard": "studies — school or university course of learning, usually plural"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "une",
+   "plural": "études",
+   "usage": "usually plural (les études) in this sense"
+  }
+ },
+ {
+  "lemma": "chacun",
+  "pos": "pronoun",
+  "confidence": 0.94,
+  "pronunciation": "/ʃa.kœ̃/",
+  "tl_simple": "Ce mot parle de chaque personne d'un groupe, une par une. Pour les filles et les femmes, on dit presque le même mot avec une autre fin.",
+  "tl_standard": "Pronom qui désigne chaque personne d'un groupe prise séparément, avec chacune au féminin.",
+  "example": "Chacun a reçu un petit cadeau.",
+  "glosses": {
+   "en": {
+    "simple": "each one; everyone",
+    "standard": "each one; each person — feminine chacune"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "feminine": "chacune",
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "cher",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ʃɛʁ/",
+  "tl_simple": "Ce mot dit qu'une chose coûte beaucoup d'argent et qu'on hésite avant de l'acheter.",
+  "tl_standard": "Dont le prix est élevé par rapport à ce qu'on attendait ou à ce qu'on peut payer.",
+  "example": "Ce restaurant est très cher pour nous.",
+  "glosses": {
+   "en": {
+    "simple": "expensive",
+    "standard": "expensive; pricey — costing a lot of money"
+   }
+  },
+  "lexical": {
+   "feminine": "chère",
+   "masculine_plural": "chers",
+   "feminine_plural": "chères"
+  }
+ },
+ {
+  "lemma": "donnée",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/dɔ.ne/",
+  "tl_simple": "C'est un petit bout d'information qu'un ordinateur garde et utilise, comme un nombre ou un nom.",
+  "tl_standard": "Information élémentaire, souvent numérique, recueillie et traitée notamment par un ordinateur.",
+  "example": "Le programme garde chaque donnée en sécurité.",
+  "glosses": {
+   "en": {
+    "simple": "data; piece of data",
+    "standard": "data; piece of data — usually plural, les données"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "une",
+   "plural": "données",
+   "usage": "usually plural (les données)"
+  }
+ },
+ {
+  "lemma": "hors",
+  "pos": "preposition",
+  "confidence": 0.92,
+  "pronunciation": "/ɔʁ/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas dedans, qu'elle est à l'extérieur d'un endroit ou d'un groupe.",
+  "tl_standard": "Préposition qui indique la position à l'extérieur d'un lieu ou d'un ensemble, souvent dans hors de.",
+  "example": "Le chat dort hors de la maison.",
+  "glosses": {
+   "en": {
+    "simple": "outside; out of",
+    "standard": "outside; out of — hors de, not inside"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "lequel",
+  "pos": "pronoun",
+  "confidence": 0.93,
+  "pronunciation": "/lə.kɛl/",
+  "tl_simple": "On dit ce mot pour demander de choisir une chose parmi plusieurs. Pour une chose comme une table, on dit presque le même mot avec une autre fin.",
+  "tl_standard": "Pronom interrogatif qui demande de désigner un élément parmi plusieurs, avec laquelle au féminin.",
+  "example": "Voici deux livres : lequel veux-tu ?",
+  "glosses": {
+   "en": {
+    "simple": "which one",
+    "standard": "which one — masculine; feminine laquelle, plural lesquels/lesquelles"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "laquelle",
+   "masculine_plural": "lesquels",
+   "feminine_plural": "lesquelles",
+   "forms": {
+    "de": "duquel",
+    "à": "auquel"
+   }
+  }
+ },
+ {
+  "lemma": "montre",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mɔ̃tʁ/",
+  "tl_simple": "C'est une petite horloge qu'on porte au bras pour savoir l'heure.",
+  "tl_standard": "Petit instrument qui indique l'heure et se porte généralement au poignet.",
+  "example": "Ma montre dit qu'il est midi.",
+  "glosses": {
+   "en": {
+    "simple": "watch",
+    "standard": "watch; wristwatch — worn on the wrist"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "montres"
+  }
+ },
+ {
+  "lemma": "national",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/na.sjɔ.nal/",
+  "tl_simple": "Ce mot dit qu'une chose concerne tout un pays, comme la France entière.",
+  "tl_standard": "Qui concerne l'ensemble d'une nation ou d'un pays.",
+  "example": "Le musée national est ouvert le dimanche.",
+  "glosses": {
+   "en": {
+    "simple": "national",
+    "standard": "national — relating to the whole country"
+   }
+  },
+  "lexical": {
+   "feminine": "nationale",
+   "masculine_plural": "nationaux",
+   "feminine_plural": "nationales"
+  }
+ },
+ {
+  "lemma": "particulier",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/paʁ.ti.ky.lje/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas comme les autres, qu'elle a quelque chose de spécial.",
+  "tl_standard": "Qui se distingue des autres par un caractère propre, spécial ou inhabituel.",
+  "example": "Ce pain a un goût particulier.",
+  "glosses": {
+   "en": {
+    "simple": "particular; special",
+    "standard": "particular; special; distinctive — not like the others"
+   }
+  },
+  "lexical": {
+   "feminine": "particulière",
+   "masculine_plural": "particuliers",
+   "feminine_plural": "particulières"
+  }
+ },
+ {
+  "lemma": "poste",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pɔst/",
+  "tl_simple": "C'est le travail qu'une personne fait dans une entreprise ou un bureau. On dit « un » devant, pas « la ».",
+  "tl_standard": "Emploi ou fonction occupée par une personne dans une organisation, nom masculin à distinguer de la poste.",
+  "example": "Elle cherche un poste dans un hôpital.",
+  "glosses": {
+   "en": {
+    "simple": "job; post",
+    "standard": "job; post; position — masculine, un poste, not la poste"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "un",
+   "plural": "postes"
+  }
+ }
+]

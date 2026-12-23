@@ -1,0 +1,511 @@
+[
+ {
+  "lemma": "application",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/a.pli.ka.sjɔ̃/",
+  "tl_simple": "C'est un programme sur un téléphone ou un ordinateur. On l'ouvre pour jouer, écrire ou regarder des photos.",
+  "tl_standard": "Programme informatique installé sur un téléphone ou un ordinateur pour accomplir une tâche précise.",
+  "example": "J'utilise cette application pour apprendre le français.",
+  "glosses": {
+   "en": {
+    "simple": "app",
+    "standard": "app; application — a program on a phone or computer"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "applications"
+  }
+ },
+ {
+  "lemma": "banque",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/bɑ̃k/",
+  "tl_simple": "C'est là où les gens gardent leur argent en sécurité. On peut y mettre de l'argent et en prendre quand on en a besoin.",
+  "tl_standard": "Établissement où l'on dépose, garde et emprunte de l'argent.",
+  "example": "Je vais à la banque pour déposer un chèque.",
+  "glosses": {
+   "en": {
+    "simple": "bank",
+    "standard": "bank — where people keep and borrow money"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "banques"
+  }
+ },
+ {
+  "lemma": "chanson",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʃɑ̃.sɔ̃/",
+  "tl_simple": "C'est de la musique avec des paroles que l'on chante.",
+  "tl_standard": "Composition musicale faite de paroles chantées sur une mélodie.",
+  "example": "Elle chante une chanson douce à son bébé.",
+  "glosses": {
+   "en": {
+    "simple": "song",
+    "standard": "song — music with words that people sing"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "chansons"
+  }
+ },
+ {
+  "lemma": "département",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.paʁ.tə.mɑ̃/",
+  "tl_simple": "C'est une partie d'un pays, avec ses villes et ses villages. La France est divisée en beaucoup de parties comme celle-ci.",
+  "tl_standard": "Division administrative du territoire français regroupant plusieurs communes.",
+  "example": "Notre département compte beaucoup de petits villages.",
+  "glosses": {
+   "en": {
+    "simple": "department",
+    "standard": "department — an administrative area of France"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "départements"
+  }
+ },
+ {
+  "lemma": "environnement",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ɑ̃.vi.ʁɔn.mɑ̃/",
+  "tl_simple": "C'est la nature autour de nous : l'air, l'eau, les arbres et les animaux. Il faut en prendre soin pour vivre bien.",
+  "tl_standard": "Ensemble des éléments naturels qui entourent les êtres vivants.",
+  "example": "Nous devons protéger l'environnement pour nos enfants.",
+  "glosses": {
+   "en": {
+    "simple": "environment",
+    "standard": "environment — the natural world around us"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "ferme",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/fɛʁm/",
+  "tl_simple": "C'est un endroit à la campagne où l'on garde des animaux ou où l'on fait pousser des plantes pour manger.",
+  "tl_standard": "Exploitation agricole où l'on élève des animaux ou cultive la terre.",
+  "example": "Les enfants visitent une ferme et voient des vaches.",
+  "glosses": {
+   "en": {
+    "simple": "farm",
+    "standard": "farm — land where animals and crops are raised"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "fermes"
+  }
+ },
+ {
+  "lemma": "final",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/fi.nal/",
+  "tl_simple": "Ce mot dit que quelque chose est le dernier, après quoi il n'y a plus rien.",
+  "tl_standard": "Adjectif qui désigne ce qui vient en dernier et termine quelque chose.",
+  "example": "Le résultat final sera connu demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "final",
+    "standard": "final; last — coming at the very end"
+   }
+  },
+  "lexical": {
+   "feminine": "finale",
+   "feminine_plural": "finales",
+   "plural": "finals"
+  }
+ },
+ {
+  "lemma": "maire",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/mɛʁ/",
+  "tl_simple": "C'est la personne qui dirige une ville ou un village et qui s'occupe des habitants.",
+  "tl_standard": "Personne élue pour diriger une commune et représenter ses habitants.",
+  "example": "La maire de la ville a inauguré la nouvelle école.",
+  "glosses": {
+   "en": {
+    "simple": "mayor",
+    "standard": "mayor — the elected head of a town or city"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "le/la",
+   "plural": "maires",
+   "feminine": "maire"
+  }
+ },
+ {
+  "lemma": "opération",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ɔ.pe.ʁa.sjɔ̃/",
+  "tl_simple": "C'est quand un médecin soigne une personne malade en travaillant sur son corps, souvent à l'hôpital.",
+  "tl_standard": "Intervention médicale pratiquée sur le corps d'un malade pour le soigner.",
+  "example": "Son opération du genou a très bien réussi.",
+  "glosses": {
+   "en": {
+    "simple": "operation",
+    "standard": "operation; surgery — medical treatment in hospital"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "opérations"
+  }
+ },
+ {
+  "lemma": "parc",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/paʁk/",
+  "tl_simple": "C'est un espace vert avec des arbres et de l'herbe, où les gens se promènent et jouent.",
+  "tl_standard": "Espace vert planté d'arbres et destiné à la promenade.",
+  "example": "Nous nous promenons dans le parc après le déjeuner.",
+  "glosses": {
+   "en": {
+    "simple": "park",
+    "standard": "park — a green space with trees and grass"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "parcs"
+  }
+ },
+ {
+  "lemma": "poser",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/po.ze/",
+  "tl_simple": "Ce mot dit que l'on met quelque chose quelque part, par exemple sur une table.",
+  "tl_standard": "Verbe qui indique le fait de mettre quelque chose à un endroit déterminé.",
+  "example": "Pose ton sac sur la chaise, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "to put down; to place",
+    "standard": "to put down; to place; to set — put something somewhere"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "posé",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "seigneur",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/sɛ.ɲœʁ/",
+  "tl_simple": "Dans la religion chrétienne, c'est un nom que l'on donne à Dieu.",
+  "tl_standard": "Titre donné à Dieu dans la religion chrétienne.",
+  "example": "Ils prient le Seigneur chaque dimanche à l'église.",
+  "glosses": {
+   "en": {
+    "simple": "the Lord",
+    "standard": "the Lord — God, in the Christian religion"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "traitement",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/tʁɛt.mɑ̃/",
+  "tl_simple": "C'est l'ensemble des soins donnés à une personne malade pour l'aider à guérir, comme des médicaments.",
+  "tl_standard": "Ensemble des soins donnés à un malade pour le guérir.",
+  "example": "Ce traitement contre la grippe dure cinq jours.",
+  "glosses": {
+   "en": {
+    "simple": "treatment",
+    "standard": "treatment — medical care given to a sick person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "traitements"
+  }
+ },
+ {
+  "lemma": "visage",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/vi.zaʒ/",
+  "tl_simple": "C'est la partie de la tête où l'on voit les yeux, le nez et la bouche.",
+  "tl_standard": "Partie antérieure de la tête, où se trouvent les yeux, le nez et la bouche.",
+  "example": "Elle a un visage souriant et des yeux bleus.",
+  "glosses": {
+   "en": {
+    "simple": "face",
+    "standard": "face — the front of the head"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "visages"
+  }
+ },
+ {
+  "lemma": "véritable",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ve.ʁi.tabl/",
+  "tl_simple": "Ce mot dit qu'une chose est vraie et pas fausse, comme un vrai diamant.",
+  "tl_standard": "Adjectif qui désigne ce qui est vrai, authentique et conforme à la réalité.",
+  "example": "C'est un véritable ami, toujours là pour aider.",
+  "glosses": {
+   "en": {
+    "simple": "real; genuine",
+    "standard": "real; genuine; true — not false or fake"
+   }
+  },
+  "lexical": {
+   "feminine": "véritable",
+   "feminine_plural": "véritables",
+   "plural": "véritables"
+  }
+ },
+ {
+  "lemma": "écrire",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/e.kʁiʁ/",
+  "tl_simple": "Ce mot dit que l'on met des mots sur du papier ou sur un écran avec un stylo ou un clavier.",
+  "tl_standard": "Verbe qui indique le fait de tracer des signes pour former des mots sur un support.",
+  "example": "Je vais écrire une lettre à ma grand-mère.",
+  "glosses": {
+   "en": {
+    "simple": "to write",
+    "standard": "to write — put words on paper or a screen"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "écrit",
+   "irregular": true,
+   "present_je": "j'écris",
+   "present_nous": "nous écrivons",
+   "present_ils": "ils écrivent"
+  }
+ },
+ {
+  "lemma": "avion",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/a.vjɔ̃/",
+  "tl_simple": "C'est une machine qui vole dans le ciel et qui transporte des gens ou des choses d'un endroit à un autre.",
+  "tl_standard": "Appareil volant motorisé qui transporte des personnes ou des marchandises dans les airs.",
+  "example": "L'avion décolle dans une heure pour Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "plane",
+    "standard": "plane; aeroplane — a machine that flies"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "avions"
+  }
+ },
+ {
+  "lemma": "calme",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/kalm/",
+  "tl_simple": "Ce mot dit qu'une personne ou un endroit est tranquille, sans bruit et sans colère.",
+  "tl_standard": "Adjectif qui désigne ce qui est tranquille, sans agitation ni bruit.",
+  "example": "Le bébé dort, la maison est très calme.",
+  "glosses": {
+   "en": {
+    "simple": "calm; quiet",
+    "standard": "calm; quiet; peaceful — without noise or anger"
+   }
+  },
+  "lexical": {
+   "feminine": "calme",
+   "feminine_plural": "calmes",
+   "plural": "calmes"
+  }
+ },
+ {
+  "lemma": "chien",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʃjɛ̃/",
+  "tl_simple": "C'est un animal que beaucoup de gens gardent à la maison. Il aime jouer et il aboie parfois.",
+  "tl_standard": "Animal domestique souvent gardé comme compagnon par l'homme.",
+  "example": "Mon chien court dans le jardin avec les enfants.",
+  "glosses": {
+   "en": {
+    "simple": "dog",
+    "standard": "dog — a common pet animal that barks"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "chiens",
+   "feminine": "chienne"
+  }
+ },
+ {
+  "lemma": "cool",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kul/",
+  "tl_simple": "On dit ce mot quand quelque chose est très bien et agréable, par exemple une fête ou un ami sympa.",
+  "tl_standard": "Adjectif familier qui désigne ce qui est agréable, détendu ou très bien.",
+  "example": "Ce nouveau café est vraiment cool.",
+  "glosses": {
+   "en": {
+    "simple": "cool",
+    "standard": "cool — very good or pleasant (informal)"
+   }
+  },
+  "lexical": {
+   "feminine": "cool",
+   "feminine_plural": "cool",
+   "plural": "cool",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "eh",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/e/",
+  "tl_simple": "On dit ce petit mot pour appeler quelqu'un ou pour montrer qu'on est surpris.",
+  "tl_standard": "Interjection familière employée pour appeler quelqu'un ou exprimer la surprise.",
+  "example": "Eh, attends-moi, je viens avec toi !",
+  "glosses": {
+   "en": {
+    "simple": "hey!",
+    "standard": "hey! — used to call someone or show surprise (informal)"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "enquête",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɑ̃.kɛt/",
+  "tl_simple": "C'est quand des personnes cherchent la vérité sur quelque chose, par exemple après un vol, en posant beaucoup de questions.",
+  "tl_standard": "Recherche méthodique menée pour découvrir la vérité sur un fait.",
+  "example": "La police mène une enquête sur le vol de la bijouterie.",
+  "glosses": {
+   "en": {
+    "simple": "investigation",
+    "standard": "investigation; inquiry — a search for the truth"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "enquêtes"
+  }
+ },
+ {
+  "lemma": "envoyer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ɑ̃.vwa.je/",
+  "tl_simple": "Ce mot dit que l'on fait partir quelque chose vers une autre personne, comme une lettre ou un message.",
+  "tl_standard": "Verbe qui indique le fait de faire parvenir quelque chose à quelqu'un.",
+  "example": "Je vais envoyer un message à Marie ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to send",
+    "standard": "to send — make something go to another person"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "envoyé",
+   "irregular": true,
+   "present_je": "j'envoie",
+   "present_nous": "nous envoyons",
+   "present_ils": "ils envoient"
+  }
+ },
+ {
+  "lemma": "ligue",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/liɡ/",
+  "tl_simple": "C'est un groupe d'équipes de sport qui jouent les unes contre les autres dans les mêmes matchs.",
+  "tl_standard": "Groupement d'équipes sportives réunies dans une même compétition.",
+  "example": "Notre équipe joue dans une ligue de football locale.",
+  "glosses": {
+   "en": {
+    "simple": "league",
+    "standard": "league — a group of sports teams in one competition"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "ligues"
+  }
+ },
+ {
+  "lemma": "limite",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/li.mit/",
+  "tl_simple": "C'est le point où quelque chose doit s'arrêter et ne peut pas aller plus loin.",
+  "tl_standard": "Point au-delà duquel quelque chose ne peut pas aller ou continuer.",
+  "example": "Il y a une limite au nombre de places disponibles.",
+  "glosses": {
+   "en": {
+    "simple": "limit",
+    "standard": "limit; boundary — the point where something must stop"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "limites"
+  }
+ }
+]

@@ -1,0 +1,508 @@
+[
+ {
+  "lemma": "perdre",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pɛʁdʁ/",
+  "tl_simple": "C'est ne plus avoir quelque chose qu'on avait, comme des clés, ou ne pas gagner un match.",
+  "tl_standard": "Fait de ne plus avoir quelque chose ou de ne pas gagner un match ou un jeu.",
+  "example": "Je ne trouve plus mes clés, je les ai perdues.",
+  "glosses": {
+   "en": {
+    "simple": "to lose",
+    "standard": "to lose — to no longer have something, or to fail to win"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "perdu",
+   "irregular": false,
+   "present_je": "perds"
+  }
+ },
+ {
+  "lemma": "pratique",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/pʁa.tik/",
+  "tl_simple": "Ce mot dit qu'une chose est facile à utiliser et aide dans la vie de tous les jours.",
+  "tl_standard": "Adjectif qui qualifie ce qui est facile à utiliser et utile dans la vie quotidienne.",
+  "example": "Ce sac est très pratique pour aller au marché.",
+  "glosses": {
+   "en": {
+    "simple": "practical; handy",
+    "standard": "practical; handy — easy to use and useful in everyday life"
+   }
+  },
+  "lexical": {
+   "feminine": "pratique",
+   "plural": "pratiques",
+   "feminine_plural": "pratiques"
+  }
+ },
+ {
+  "lemma": "victoire",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/vik.twaʁ/",
+  "tl_simple": "C'est le bon résultat quand on gagne un match, une élection ou une autre compétition.",
+  "tl_standard": "Résultat favorable obtenu après un match, une élection, un combat ou une autre compétition.",
+  "example": "Notre équipe fête sa victoire après le match.",
+  "glosses": {
+   "en": {
+    "simple": "victory; win",
+    "standard": "victory; win — success in a match, election, fight or contest"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "victoires"
+  }
+ },
+ {
+  "lemma": "vérité",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ve.ʁi.te/",
+  "tl_simple": "C'est ce qui est vrai, ce qui s'est vraiment passé.",
+  "tl_standard": "Caractère de ce qui est vrai et correspond aux faits réels.",
+  "example": "Dis-moi la vérité, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "truth",
+    "standard": "truth — what is true and matches the facts"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "vérités"
+  }
+ },
+ {
+  "lemma": "ben",
+  "pos": "interjection",
+  "confidence": 0.94,
+  "pronunciation": "/bɛ̃/",
+  "tl_simple": "On dit ce petit mot quand on commence à répondre et qu'on cherche un peu ses idées.",
+  "tl_standard": "Petit mot familier employé au début d'une réponse, souvent avec une hésitation.",
+  "example": "Ben, je ne sais pas trop.",
+  "glosses": {
+   "en": {
+    "simple": "well; er",
+    "standard": "well; er — informal word used when starting to speak or hesitating"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "communauté",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kɔ.my.no.te/",
+  "tl_simple": "C'est un groupe de personnes qui vivent au même endroit ou partagent les mêmes idées et les mêmes intérêts.",
+  "tl_standard": "Groupe de personnes unies par un lieu, des intérêts ou des valeurs partagés.",
+  "example": "La communauté du village aide les nouvelles familles.",
+  "glosses": {
+   "en": {
+    "simple": "community",
+    "standard": "community — a group of people sharing a place, interests or values"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "communautés"
+  }
+ },
+ {
+  "lemma": "domaine",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/dɔ.mɛn/",
+  "tl_simple": "C'est un grand sujet, comme la santé ou la musique, dans lequel on travaille ou qu'on étudie.",
+  "tl_standard": "Secteur d'activité ou de connaissance, comme la santé, l'art ou la science.",
+  "example": "Elle travaille dans le domaine de la santé.",
+  "glosses": {
+   "en": {
+    "simple": "field; area",
+    "standard": "field; area — a subject or activity someone knows or works in"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "domaines"
+  }
+ },
+ {
+  "lemma": "monsieur",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mə.sjø/",
+  "tl_simple": "On dit ce mot pour parler poliment à un homme ou d'un homme.",
+  "tl_standard": "Titre de politesse employé pour s'adresser à un homme ou parler de lui.",
+  "example": "Bonjour, monsieur, comment allez-vous ?",
+  "glosses": {
+   "en": {
+    "simple": "Mr; sir; gentleman",
+    "standard": "Mr; sir; gentleman — polite title or word for a man"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "messieurs",
+   "feminine": "madame"
+  }
+ },
+ {
+  "lemma": "payer",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/pe.je/",
+  "tl_simple": "C'est donner de l'argent pour quelque chose qu'on achète ou pour un travail fait pour nous.",
+  "tl_standard": "Donner de l'argent en échange d'un bien, d'un service ou d'une dette.",
+  "example": "Je vais payer le pain à la boulangerie.",
+  "glosses": {
+   "en": {
+    "simple": "to pay",
+    "standard": "to pay — to give money for goods, services or a debt"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "payé",
+   "irregular": false,
+   "present_je": "paie",
+   "present_nous": "payons",
+   "present_ils": "paient"
+  }
+ },
+ {
+  "lemma": "peuple",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pœpl/",
+  "tl_simple": "C'est toutes les personnes d'un pays, ou d'un groupe qui partage la même histoire et souvent la même langue.",
+  "tl_standard": "Ensemble des personnes qui forment une nation ou partagent une même origine.",
+  "example": "Le peuple de ce pays parle deux langues.",
+  "glosses": {
+   "en": {
+    "simple": "people; nation",
+    "standard": "people; nation — all the people of a country or of a shared origin"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "peuples"
+  }
+ },
+ {
+  "lemma": "proche",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/pʁɔʃ/",
+  "tl_simple": "Ce mot dit qu'une personne ou une chose n'est pas loin, dans l'espace, dans le temps ou dans le cœur.",
+  "tl_standard": "Adjectif qui indique une faible distance dans l'espace ou dans le temps, ou un lien affectif fort.",
+  "example": "La gare est proche de chez moi.",
+  "glosses": {
+   "en": {
+    "simple": "near; close",
+    "standard": "near; close — not far in space or time, or emotionally close"
+   }
+  },
+  "lexical": {
+   "feminine": "proche",
+   "plural": "proches",
+   "feminine_plural": "proches"
+  }
+ },
+ {
+  "lemma": "quant",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/kɑ̃/",
+  "tl_simple": "On met ce petit mot avec à pour commencer à parler d'une personne ou d'une chose en particulier.",
+  "tl_standard": "Préposition employée avec à pour introduire le sujet dont on va parler.",
+  "example": "Quant à moi, je préfère rester à la maison.",
+  "glosses": {
+   "en": {
+    "simple": "as for",
+    "standard": "as for — used to introduce the person or thing being talked about"
+   }
+  },
+  "lexical": {
+   "pattern": "quant à"
+  }
+ },
+ {
+  "lemma": "répondre",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ʁe.pɔ̃dʁ/",
+  "tl_simple": "C'est dire ou écrire quelque chose après une question, une lettre ou un appel.",
+  "tl_standard": "Donner une réponse à une question, à une lettre ou à un appel.",
+  "example": "Peux-tu répondre à ma question, s'il te plaît ?",
+  "glosses": {
+   "en": {
+    "simple": "to answer; to reply",
+    "standard": "to answer; to reply — to respond to a question, letter or call"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "répondu",
+   "irregular": false,
+   "present_je": "réponds"
+  }
+ },
+ {
+  "lemma": "suivre",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/sɥivʁ/",
+  "tl_simple": "C'est aller derrière une personne ou continuer sur le même chemin qu'elle.",
+  "tl_standard": "Aller derrière quelqu'un ou quelque chose, ou avancer dans la même direction.",
+  "example": "Le chien suit les enfants dans la rue.",
+  "glosses": {
+   "en": {
+    "simple": "to follow",
+    "standard": "to follow — to go behind someone or in the same direction"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "suivi",
+   "irregular": true,
+   "present_je": "suis",
+   "present_nous": "suivons",
+   "present_ils": "suivent"
+  }
+ },
+ {
+  "lemma": "administration",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ad.mi.nis.tʁa.sjɔ̃/",
+  "tl_simple": "Ce sont les bureaux et les personnes qui organisent les services d'un pays ou d'une ville.",
+  "tl_standard": "Ensemble des services et des personnes qui gèrent les affaires publiques.",
+  "example": "L'administration de la ville ouvre à neuf heures.",
+  "glosses": {
+   "en": {
+    "simple": "administration; authorities",
+    "standard": "administration; authorities — the public services that run a country or town"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "administrations"
+  }
+ },
+ {
+  "lemma": "auprès",
+  "pos": "preposition",
+  "confidence": 0.93,
+  "pronunciation": "/o.pʁɛ/",
+  "tl_simple": "On met ce petit mot avec de pour dire qu'on est tout près d'une personne ou d'une chose, ou qu'on reste avec une personne.",
+  "tl_standard": "Préposition employée avec de pour indiquer qu'on est près de quelqu'un ou de quelque chose, ou avec une personne.",
+  "example": "L'enfant reste auprès de sa mère.",
+  "glosses": {
+   "en": {
+    "simple": "near; with",
+    "standard": "near; with — close to a person or thing, or staying with someone"
+   }
+  },
+  "lexical": {
+   "pattern": "auprès de"
+  }
+ },
+ {
+  "lemma": "code",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kɔd/",
+  "tl_simple": "C'est un groupe de lettres, de chiffres ou de signes qui sert à ouvrir quelque chose ou à donner une information.",
+  "tl_standard": "Ensemble de lettres, de chiffres ou de signes qui représente une information ou permet d'accéder à quelque chose.",
+  "example": "Entre le code pour ouvrir la porte.",
+  "glosses": {
+   "en": {
+    "simple": "code",
+    "standard": "code — a set of letters, numbers or signs representing information or giving access"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "codes"
+  }
+ },
+ {
+  "lemma": "gagner",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡa.ɲe/",
+  "tl_simple": "C'est remporter un match, un jeu ou une élection, ou recevoir un prix.",
+  "tl_standard": "Obtenir la victoire dans un match, un jeu, une élection ou une autre compétition.",
+  "example": "Notre équipe va gagner le match ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to win",
+    "standard": "to win — to succeed in a game, match or election, or receive a prize"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "gagné",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "honneur",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɔ.nœʁ/",
+  "tl_simple": "C'est le sentiment d'être respecté parce qu'on agit bien.",
+  "tl_standard": "Sentiment de dignité et de respect lié à une conduite estimée juste.",
+  "example": "Il a défendu son honneur devant tout le monde.",
+  "glosses": {
+   "en": {
+    "simple": "honour",
+    "standard": "honour — dignity and respect for right conduct"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "journal",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʒuʁ.nal/",
+  "tl_simple": "C'est ce qu'on lit régulièrement pour connaître les nouvelles, sur papier ou sur internet.",
+  "tl_standard": "Publication régulière qui donne les nouvelles et des articles.",
+  "example": "Je lis le journal le matin avec mon café.",
+  "glosses": {
+   "en": {
+    "simple": "newspaper",
+    "standard": "newspaper — a regular publication giving the news"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "journaux"
+  }
+ },
+ {
+  "lemma": "matière",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ma.tjɛʁ/",
+  "tl_simple": "C'est ce dont les choses sont faites, comme le bois, le verre ou l'eau.",
+  "tl_standard": "Substance dont sont faits les objets et les corps, comme le bois ou le verre.",
+  "example": "Le verre est une matière fragile.",
+  "glosses": {
+   "en": {
+    "simple": "matter; material",
+    "standard": "matter; material — the substance that things are made of"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "matières"
+  }
+ },
+ {
+  "lemma": "ouest",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/wɛst/",
+  "tl_simple": "C'est le côté où le soleil se couche le soir.",
+  "tl_standard": "Point cardinal situé du côté où le soleil se couche.",
+  "example": "Le soleil se couche à l'ouest.",
+  "glosses": {
+   "en": {
+    "simple": "west",
+    "standard": "west — the direction in which the sun sets"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "permis",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pɛʁ.mi/",
+  "tl_simple": "C'est un document officiel qui dit qu'on a le droit de faire quelque chose, comme conduire une voiture.",
+  "tl_standard": "Document officiel qui autorise une personne à faire quelque chose, comme conduire.",
+  "example": "Il a enfin son permis de conduire.",
+  "glosses": {
+   "en": {
+    "simple": "permit; licence",
+    "standard": "permit; licence — an official document allowing you to do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "permis"
+  }
+ },
+ {
+  "lemma": "rapidement",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/ʁa.pid.mɑ̃/",
+  "tl_simple": "Ce mot dit qu'une chose se fait vite, en peu de temps.",
+  "tl_standard": "Adverbe qui indique qu'une action se fait vite, en peu de temps.",
+  "example": "Elle a fini son travail rapidement.",
+  "glosses": {
+   "en": {
+    "simple": "quickly; rapidly",
+    "standard": "quickly; rapidly — in a short time, at speed"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "retrouver",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁə.tʁu.ve/",
+  "tl_simple": "C'est avoir de nouveau quelque chose qu'on avait perdu.",
+  "tl_standard": "Avoir de nouveau ce qu'on avait perdu.",
+  "example": "J'ai retrouvé mes clés sous le canapé.",
+  "glosses": {
+   "en": {
+    "simple": "to find again",
+    "standard": "to find again — to get back something that was lost"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "retrouvé",
+   "irregular": false
+  }
+ }
+]
