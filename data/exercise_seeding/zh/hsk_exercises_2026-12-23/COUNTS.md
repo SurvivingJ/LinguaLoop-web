@@ -8,13 +8,13 @@ Sets in this pack, by HSK level (2021 standard). One set covers one meaning: ten
 | 2 | 64 | 26 | 34 | 60 | 4 |
 | 3 | 169 | 76 | 80 | 156 | 13 |
 | 4 | 322 | 154 | 153 | 307 | 15 |
-| 5 | 565 | 246 | 112 | 358 | 207 |
+| 5 | 565 | 246 | 127 | 373 | 192 |
 | 6 | 897 | 340 | 0 | 340 | 557 |
 | 7-9 | 4,353 | 713 | 0 | 713 | 3,640 |
-| All | 6,476 | 1,602 | 435 | 2,037 | 4,439 |
+| All | 6,476 | 1,602 | 450 | 2,052 | 4,424 |
 
 ## Numbers the steps must report
 
-- `status` right away: 2,037 in the pack, of which 176 belong to words of `data/sense_seeding/zh_hsk/` and need that pack uploaded first.
-- `write --apply`: 7 `word_assets` rows per set, 14,259 in all.
+- `status` right away: 2,052 in the pack, of which 188 belong to words of `data/sense_seeding/zh_hsk/` and need that pack uploaded first.
+- `write --apply`: 7 `word_assets` rows per set, 14,364 in all.
 - 113 of the November sets carry corrections made for this pack (`corrections.jsonl`). 4 were left out as unsound: 酒店、破、大夫、前途.
