@@ -79,6 +79,25 @@
     {"bad":"散歩[さんぽ]するのついでに、手紙[てがみ]を出[だ]しました。","good":"散歩[さんぽ]のついでに、手紙[てがみ]を出[だ]しました。","note":"Use the noun with の or the verb directly, not both."},
     {"bad":"買[か]い物[もの]のついでに、雨[あめ]が降[ふ]り出[だ]しました。","good":"買[か]い物[もの]の最中[さいちゅう]に、雨[あめ]が降[ふ]り出[だ]しました。","note":"ついでに needs a deliberate extra action; something that happens to you takes 最中に."}],
    "tip":"Again and again: たびに. Two birds, one stone: ついでに. Interrupted mid-task: 最中に."},
+  {"id":"pt-chuu",
+   "rule":"中 after a noun is ちゅう for 'in the middle of' or 'within', and じゅう for 'all through' or 'all over'.",
+   "explain":"Read ちゅう after an activity: 仕事中, 電話中, 会議中 mean the activity is going on now. Read ちゅう also for a deadline: 今週中に 'before this week is over', and in 午前中 'in the morning'.\n\nRead じゅう when the whole of something is filled. With time: 一日中 'all day long', 一晩中 'all night'. With places: 世界中 'all over the world', 家中 'all over the house'.\n\nTwo everyday words break the deadline rule: 今日中に and 明日中に are read じゅう, though they mean 'before the day is over'. Do not mix 中 with の中: 部屋の中 (なか) is simply 'inside the room', while 部屋中 (じゅう) is 'all over the room'.",
+   "patterns":["[activity] 中[ちゅう] (in the middle of)","[week / month] 中[ちゅう]に (within)","[length of time] 中[じゅう] (all through)","[place] 中[じゅう] (all over)"],
+   "examples":[
+    {"jp":"母[はは]は今[いま]、料理[りょうり]{中[ちゅう]}です。","en":"My mother is cooking right now."},
+    {"jp":"会議[かいぎ]{中[ちゅう]}は静[しず]かにしてください。","en":"Please be quiet during the meeting."},
+    {"jp":"今週[こんしゅう]{中[ちゅう]}に返事[へんじ]をします。","en":"I will answer within this week."},
+    {"jp":"一日[いちにち]{中[じゅう]}雨[あめ]でした。","en":"It rained all day."},
+    {"jp":"世界[せかい]{中[じゅう]}の人[ひと]が見[み]ています。","en":"People all over the world are watching."},
+    {"jp":"今日[きょう]{中[じゅう]}に出[だ]してください。","en":"Please hand it in by the end of today."}],
+   "contrast":[
+    {"vs":"ちゅう vs じゅう","note":"ちゅう is a point inside something that is going on. じゅう covers all of it from end to end."},
+    {"vs":"中[じゅう] vs の中[なか]","note":"家中 is every part of the house. 家の中 is inside, not outside."}],
+   "mistakes":[
+    {"bad":"昨日[きのう]は一日[いちにち]{中[ちゅう]}寝[ね]ていました。","good":"昨日[きのう]は一日[いちにち]{中[じゅう]}寝[ね]ていました。","note":"The whole day is じゅう."},
+    {"bad":"今[いま]、電話[でんわ]の{中[ちゅう]}です。","good":"今[いま]、電話[でんわ]{中[ちゅう]}です。","note":"中 joins directly to the noun, without の."}],
+   "tip":"Busy doing it: ちゅう. Filled from end to end: じゅう."},
+
   {"id":"pt-totan",
    "rule":"Ta-form + とたん is 'the very instant X happened, Y unexpectedly happened'; masu-stem + 次第 is 'as soon as X, I will do Y'.",
    "explain":"〜たとたん(に) describes a past moment: X had only just happened when Y followed, and Y was sudden and outside anyone's plan: 立ち上がったとたん、めまいがした. The verb is always the ta-form. Y cannot be a request, an intention or an invitation.\n\n〜かと思うと (also かと思ったら) is a narrator's 'no sooner had X than Y': 空が暗くなったかと思うと、雨が降り出した. It describes things the speaker watched, such as weather or another person's behaviour, and is not used for the speaker's own actions.\n\n〜次第 looks forward. Attach it to the masu-stem: 着き次第, 決まり次第, 準備ができ次第. Y is a deliberate action, often a promise or a request: 着き次第ご連絡します. It is formal and common in business. It cannot describe a past event, which is exactly where とたん belongs.",

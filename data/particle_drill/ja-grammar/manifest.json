@@ -1,11 +1,19 @@
 {
  "skills": {
+  "av-almost": {
+   "items": 50,
+   "packs": 0
+  },
   "av-degree": {
    "items": 52,
    "packs": 0
   },
   "av-doumo": {
    "items": 52,
+   "packs": 0
+  },
+  "av-freq": {
+   "items": 51,
    "packs": 0
   },
   "av-kitto": {
@@ -31,6 +39,10 @@
   "av-mou-mada": {
    "items": 52,
    "packs": 2
+  },
+  "av-mousugu": {
+   "items": 51,
+   "packs": 0
   },
   "av-nakanaka": {
    "items": 52,
@@ -364,6 +376,10 @@
    "items": 52,
    "packs": 0
   },
+  "ko-douiu": {
+   "items": 51,
+   "packs": 0
+  },
   "ko-ka": {
    "items": 53,
    "packs": 2
@@ -390,6 +406,10 @@
   },
   "ko-nani": {
    "items": 56,
+   "packs": 0
+  },
+  "ko-sonnani": {
+   "items": 50,
    "packs": 0
   },
   "nt-homophone": {
@@ -472,6 +492,10 @@
    "items": 50,
    "packs": 2
   },
+  "pt-chuu": {
+   "items": 52,
+   "packs": 0
+  },
   "pt-dekiru": {
    "items": 53,
    "packs": 1
@@ -544,12 +568,20 @@
    "items": 52,
    "packs": 1
   },
+  "pt-mama": {
+   "items": 50,
+   "packs": 0
+  },
   "pt-mashou": {
    "items": 52,
    "packs": 1
   },
   "pt-mono": {
    "items": 52,
+   "packs": 0
+  },
+  "pt-naikotogaaru": {
+   "items": 51,
    "packs": 0
   },
   "pt-nakereba": {
@@ -886,12 +918,12 @@
   "conjugation_guides": 0,
   "groups": 64,
   "guides": 64,
-  "items": 12199,
+  "items": 12605,
   "katakana": 609,
   "packs": 178,
-  "skills": 220,
-  "skills_with_items": 220,
+  "skills": 228,
+  "skills_with_items": 228,
   "verbs": 0
  },
- "version": "956fef1e4c4f"
+ "version": "b36285f9efe5"
 }
