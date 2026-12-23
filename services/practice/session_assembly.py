@@ -561,10 +561,17 @@ class SessionAssemblyMixin:
                    if i.get('mode') == 'maintenance']
             if len(due) > 1:
                 self._most_overdue_first(due, user_id)
+            served: set = set()
             for i in due:
                 sid = i.get('sense_id')
+                if i.get('is_gate_marker') or i.get('is_stress_test_marker'):
+                    # A word's ladder test comes with its exercise, never alone.
+                    if sid in served:
+                        items.append(i)
+                    continue
                 if sid is None or sid in seen_senses:
                     continue
+                served.add(sid)
                 seen_senses.add(sid)
                 items.append(i)
                 if len(items) >= EXTRA_REVIEW_ITEMS:

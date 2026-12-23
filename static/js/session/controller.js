@@ -22,6 +22,7 @@ import {
   splitPracticeQueue,
 } from './tail.js';
 import { buildRunSheet, renderRunSheet } from './runsheet.js';
+import { renderDue } from './due.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -109,6 +110,8 @@ const session = {
   // exactly as in the daily session, but next_index (computed server-side over
   // the FULL queue) can't be trusted once we've filtered; see loadSession().
   practiceOnly: false,
+  due: null, // overdue words by exercise type (practice page)
+  _dueToken: 0,
   newWordItems: [],
   // Today-card run-sheet inputs from the session payload (runsheet.js).
   wordStats: null,
@@ -466,6 +469,7 @@ function renderStart() {
   // Coming back mid-session: the word counts were read at page load, so ask the
   // server for today's live ones (only when the page has a run-sheet to paint).
   if (done > 0) refreshWordStats();
+  refreshDue();
   $('sessionStartBtn').onclick = () => {
     start.classList.add('d-none');
     runCurrent();
@@ -531,6 +535,35 @@ function paintRunSheet() {
   });
   box.innerHTML = renderRunSheet(sheet, { t: T, esc: escapeHtml });
   box.classList.toggle('d-none', !sheet.rows.length);
+}
+
+// Practice page: overdue words by exercise type, on the start card and above the
+// extra rounds. Read again after every round, once its answers are saved. A failed
+// read leaves the numbers already shown.
+function paintDue() {
+  document.querySelectorAll('[data-session-due]').forEach((box) => {
+    box.innerHTML = renderDue(session.due, { t: T, esc: escapeHtml });
+    box.classList.toggle('d-none', !session.due);
+  });
+}
+
+async function refreshDue() {
+  if (!session.practiceOnly || !document.querySelector('[data-session-due]')) return;
+  const token = ++session._dueToken;
+  try {
+    await settleSaves();
+    const res = await window.authFetch(
+      `/api/study-session/word-stats?language_id=${session.languageId}&scope=practice`
+    );
+    if (!res || !res.ok) return;
+    const body = await res.json();
+    const data = body.data || body;
+    if (token !== session._dueToken || !data || !data.due_by_type) return;
+    session.due = data.due_by_type;
+    paintDue();
+  } catch (e) {
+    console.warn('[session] due counts not loaded:', e);
+  }
 }
 
 // Best effort: refresh `word_stats` only, then repaint the sheet. A failure
@@ -1024,6 +1057,7 @@ function showSummary() {
   paintDecor();
   hideTailPrompt();
   hideExtraPanel();
+  refreshDue();
   renderNewWordsPrompt();
   // Practice mode: show "Keep practising" now. It must not wait on (or depend
   // on) the tail fetch below, which re-builds the whole session server-side
@@ -1312,6 +1346,7 @@ function showEmpty() {
     $('sessionLoading').classList.add('d-none');
     if (startDeepLinkedNewWords() || startDeepLinkedReviews()) return;
     showEmptyWithTail();
+    refreshDue();
     renderNewWordsPrompt();
     renderExtraPanel();
     offerTail();

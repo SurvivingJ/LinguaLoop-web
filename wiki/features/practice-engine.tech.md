@@ -3,7 +3,7 @@ title: Practice Engine — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./practice-engine.md
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 dependencies:
   - "migrations/phase12_dim_practice_modes.sql — dim_practice_modes seed"
   - "migrations/phase12_user_exercise_sessions_columns.sql — adds mode + target_minutes columns"
@@ -236,6 +236,13 @@ def acquisition_session(user, language, target_minutes, theta):
 ```
 
 ### Maintenance mode (SQL)
+
+> **Changed 2026-12-23** (`migrations/practice_review_overdue_ladder.sql`, TASK-1379); the pseudo-code below is the older design.
+> 1. `ladder_due_exercises(user, language, 2)`: ladder words with `review_due_at <= now()` and no attempt today (`CURRENT_DATE`, UTC), ordered by `pick, review_due_at, sense_id`. Per word, exercises never attempted come first (only a first attempt moves `review_due_at`), then the weakest skill of the current ring. Items have `mode: 'maintenance'`; a `gated` or `pre_mastery` word also gets its test marker.
+> 2. Fading or card-due words that are not on the ladder (or are `mastered`), at most two exercises each.
+> 3. The Acquisition fall-through skips words already in the session.
+>
+> A review block that comes back empty is completed only when `no_content_reason` is `all_complete` or `no_eligible_words`; after a failed load it stays open (`players/practice.js`).
 
 ```sql
 WITH due_or_decayed AS (

@@ -239,7 +239,7 @@ All `@jwt_required`.
 | POST | `/api/study-session/complete-block` | `study_session.complete_block` | `{language_id, block_id}`; idempotent append to `daily_test_loads.completed_blocks`; surface blocks also RPC `record_session_progress`; `404` no daily load, `400` bad block id | yes |
 | POST | `/api/study-session/seal` | `study_session.seal_session` | `{language_id}`; the server re-checks the queue and records `session_done` ([[features/seal-calendar.tech]]) |
 | GET | `/api/study-session/seals?language_id=&month=YYYY-MM` | `study_session.get_seals` | one month of the seal calendar |
-| GET | `/api/study-session/word-stats?language_id=` | `study_session.get_word_stats` | today's review and new-word counts for the start card, without rebuilding the session |
+| GET | `/api/study-session/word-stats?language_id=` | `study_session.get_word_stats` | today's review and new-word counts for the start card, without rebuilding the session; with `&scope=practice`, what is due by exercise type instead |
 
 ## Drills — [routes/drills.py](../../routes/drills.py)
 

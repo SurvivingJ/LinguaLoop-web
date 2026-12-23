@@ -443,3 +443,9 @@ Owner: "Apply the task 1377 change. Use option 1 for task 1373."
 Owner: "Yes, then explain the task 1379 problem. Also, I find that I never have exercises due in my daily session."
 - **Live:** `ladder_priority_ring_weakness`, `frame_bands_cache_clear_where`. Checked: bodies, grants, and a write to both tables through the API.
 - **Found, not changed:** TASK-1379 (rewritten: one word fills the review block, drill words empty it, overdue ladder words are counted but never served) and TASK-1380 (new words never fit).
+
+## [2026-12-23] update | Reviews work through the overdue words (TASK-1379)
+Owner: "Yes fix task 1379 first. We should be able to review extra and reduce the backlog right? [...] It should show us remaining due by exercise type too (like the ladder)."
+- **Live:** `practice_review_overdue_ladder`. Review blocks and extra rounds serve overdue ladder words first, at most two exercises a word. Checked: bodies against the tested ones, grants, sessions before and after.
+- **With the next deploy:** "Reviews due, by exercise" on the Practice page; a review block that failed to load is no longer ticked off.
+- **Found:** TASK-1381 (a word with no unanswered exercise left stays in the due count).

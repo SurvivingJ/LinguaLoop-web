@@ -437,6 +437,22 @@ def word_stats_only(
     return _governor_and_tail(state_outcome, mpnw_outcome, [], [])['word_stats']
 
 
+def due_by_type(db, user_id: str, language_id: int, today: str) -> Optional[Dict[str, Any]]:
+    """What is due on the Practice page, counted by exercise type, or None when
+    the read fails: ``{ladder: [{ladder_level, exercise_type, words}], flashcards,
+    drill}``. The ladder part counts the list the review rounds serve
+    (migrations/practice_review_overdue_ladder.sql).
+    """
+    try:
+        data = db.rpc('practice_due_breakdown', {
+            'p_user_id': user_id, 'p_language_id': language_id, 'p_date': today,
+        }).execute().data
+    except Exception as exc:
+        logger.warning('due-by-type read failed (non-fatal): %s', exc)
+        return None
+    return data if isinstance(data, dict) else None
+
+
 # ---------------------------------------------------------------------------
 # POST /api/study-session/complete-block
 # ---------------------------------------------------------------------------

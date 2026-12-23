@@ -3,7 +3,7 @@ title: Practice Engine
 type: feature
 status: complete
 tech_page: ./practice-engine.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-23
 open_questions:
   - "OPEN: should grammar/style items (sense_id IS NULL) be reachable via a 'Browse drills' surface? (The language-pack flow they were tied to was archived 2026-09-21.)"
 ---
@@ -28,7 +28,7 @@ Either way, the learner sees one continuous flow. Gate batteries and stress test
    - **Maintenance** otherwise.
    - The Study Plan can override this by passing explicit `practice_maintenance_min` and `practice_acquisition_min` for the day.
 3. **Acquisition mode** picks one ladder-active word by priority, drills the families its current ring requires (one item per family, top-ranked by unified score), handles any pending gate or stress test, then re-ranks and picks the next word. Continues until accumulated expected time fills `target_minutes`.
-4. **Maintenance mode** ranks every FSRS-due-within-7-days or BKT-decay-flagged sense, picks the top items directly by unified score, drains the queue. If the queue empties before time is up, the session falls through to Acquisition for the remainder.
+4. **Maintenance mode** (review; changed 2026-12-23) serves overdue ladder words first: longest waiting first, every word once before any word twice. Then come fading words and words whose flashcard is due within 7 days. A word gets at most two exercises. Words still in the new-word drill are left out, and a word answered today waits until tomorrow. If the queue empties before time is up, the session continues with Acquisition items.
 5. Every answer the learner submits is recorded in one database step that saves the attempt, updates the exercise counters, applies BKT and the ladder, and credits study time and plan progress together; FSRS scheduling is then applied right after. If that step fails, the whole answer fails and nothing is half-saved. Two quick submissions of the same exercise can no longer both count as a first attempt.
 6. The session also reports its time consumption to `record_session_progress` so the weekly plan's Maintenance/Acquisition counters stay live.
 
@@ -66,7 +66,7 @@ Before a session is built, the engine admits new words from the learner's own ev
 
 ### Maintenance (batch-and-broad)
 
-Candidate pool: any sense with an FSRS card due within the next 7 days, OR any sense flagged as BKT-decayed (effective p_known has fallen more than 0.05 below the raw value). At most 200 candidates are pre-ranked by a cheap urgency proxy (`days_overdue / stability`), then the full unified score ranks those 200. The engine picks the top item, drills it, picks the next, and so on until time is up.
+Overdue ladder words come first (see step 4 above). After them, the candidate pool is any other sense with an FSRS card due within the next 7 days, OR any sense flagged as BKT-decayed (effective p_known has fallen more than 0.05 below the raw value). At most 200 candidates are pre-ranked by a cheap urgency proxy (`days_overdue / stability`), then the full unified score ranks those 200. The engine takes them from the top, at most two exercises a word, until time is up.
 
 If the pool empties before `target_minutes` is reached, the engine falls through to Acquisition for the remaining time — see [[decisions/ADR-007-merge-exercises-vocab-dojo|ADR-007]].
 

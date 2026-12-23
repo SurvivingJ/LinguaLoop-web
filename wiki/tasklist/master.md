@@ -11,10 +11,10 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 106 |
+| `[ ]` To do | 107 |
 | `[~]` Started | 19 |
-| `[?]` Waiting for a decision, a device, data or money | 78 |
-| `[x]` Done, in files that still have open work | 305 |
+| `[?]` Waiting for a decision, a device, data or money | 77 |
+| `[x]` Done, in files that still have open work | 306 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -22,14 +22,13 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
-| TASK-1379 | The review block of the daily session holds one word, or nothing. Overdue words are never served. The fix needs a yes. |
 | TASK-1237 | One written migration is not live, so model-written explanations are lost at every restart. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1381** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1382** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -181,14 +180,14 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 9 of 13 done
+[[tasklist/fixes-2026-12-22.tasks]] · 10 of 14 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1370 | Migration notes say "pending" for migrations that are live | [ ] To do | XS |  |
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1379 | The review block of the daily session holds one word, or nothing | [?] Waiting | M | cause found; owner's go-ahead |
 | TASK-1380 | New words never fit inside the daily session | [?] Waiting | S | owner decision |
+| TASK-1381 | A word whose exercises were all answered before stays in the due count | [ ] To do | S |  |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done
