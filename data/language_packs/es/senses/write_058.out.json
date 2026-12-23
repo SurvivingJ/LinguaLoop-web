@@ -1,0 +1,493 @@
+[
+ {
+  "lemma": "primavera",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pɾi.ma.ˈbe.ɾa/",
+  "tl_simple": "Es la parte del año en que las plantas vuelven a crecer y hace menos frío.",
+  "tl_standard": "Estación del año que sigue al invierno y precede al verano, caracterizada por el renacer de la vegetación.",
+  "example": "En primavera hay muchas flores en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "spring",
+    "standard": "spring — the season after winter"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "primaveras"
+  }
+ },
+ {
+  "lemma": "recientemente",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/re.sjen.te.ˈmen.te/",
+  "tl_simple": "Dice que algo pasó hace poco tiempo.",
+  "tl_standard": "En un tiempo cercano al presente; hace poco.",
+  "example": "Recientemente cambié de trabajo.",
+  "glosses": {
+   "en": {
+    "simple": "recently",
+    "standard": "recently; not long ago"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "reconocer",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/re.ko.no.ˈseɾ/",
+  "tl_simple": "Darte cuenta de quién es una persona porque ya la habías visto antes.",
+  "tl_standard": "Identificar a una persona o cosa que ya se conocía o se había visto antes.",
+  "example": "No te reconocí con el pelo corto.",
+  "glosses": {
+   "en": {
+    "simple": "to recognise",
+    "standard": "to recognise; to identify someone or something known before"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "reconocido",
+   "irregular": true,
+   "present_yo": "reconozco",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "romper",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/rom.ˈpeɾ/",
+  "tl_simple": "Hacer que una cosa se parta o deje de estar entera.",
+  "tl_standard": "Partir algo en pedazos o dañarlo de modo que ya no está entero.",
+  "example": "Ten cuidado, vas a romper el vaso.",
+  "glosses": {
+   "en": {
+    "simple": "to break",
+    "standard": "to break; to split or damage something so it is no longer whole"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "roto",
+   "irregular": true,
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "rostro",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈros.tɾo/",
+  "tl_simple": "Es la parte de delante de la cabeza, donde están los ojos, la nariz y la boca.",
+  "tl_standard": "Parte anterior de la cabeza humana, desde la frente hasta la barbilla.",
+  "example": "Se lavó el rostro con agua fría.",
+  "glosses": {
+   "en": {
+    "simple": "face",
+    "standard": "face — the front of the head"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "rostros"
+  }
+ },
+ {
+  "lemma": "ruido",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈrwi.do/",
+  "tl_simple": "Es un sonido que se oye, a veces fuerte o molesto.",
+  "tl_standard": "Sonido, en especial el que es fuerte, confuso o molesto.",
+  "example": "El ruido de la calle no me deja dormir.",
+  "glosses": {
+   "en": {
+    "simple": "noise",
+    "standard": "noise; sound, especially loud or unpleasant"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "ruidos"
+  }
+ },
+ {
+  "lemma": "sal",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈsal/",
+  "tl_simple": "Es una cosa blanca que se pone en la comida para darle sabor.",
+  "tl_standard": "Sustancia blanca y cristalina que se usa para sazonar los alimentos.",
+  "example": "Pon un poco de sal en la sopa.",
+  "glosses": {
+   "en": {
+    "simple": "salt",
+    "standard": "salt — white substance used to season food"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "significado",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/sig.ni.fi.ˈka.do/",
+  "tl_simple": "Es lo que una palabra o una cosa quiere decir.",
+  "tl_standard": "Sentido o idea que expresa una palabra, un texto o una señal.",
+  "example": "No entiendo el significado de esta palabra.",
+  "glosses": {
+   "en": {
+    "simple": "meaning",
+    "standard": "meaning; sense — what a word or sign expresses"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "significados"
+  }
+ },
+ {
+  "lemma": "tomo",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈto.mo/",
+  "tl_simple": "Es uno de los libros de una obra larga que tiene varias partes.",
+  "tl_standard": "Cada uno de los libros o partes en que se divide una obra extensa.",
+  "example": "El segundo tomo es más largo que el primero.",
+  "glosses": {
+   "en": {
+    "simple": "volume",
+    "standard": "volume — one book of a long work in several parts"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "tomos"
+  }
+ },
+ {
+  "lemma": "vestido",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/bes.ˈti.do/",
+  "tl_simple": "Es una prenda de ropa de una sola pieza que cubre el cuerpo.",
+  "tl_standard": "Prenda de vestir de una sola pieza que cubre el torso y parte de las piernas.",
+  "example": "María lleva un vestido azul hoy.",
+  "glosses": {
+   "en": {
+    "simple": "dress",
+    "standard": "dress — a one-piece garment"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "vestidos"
+  }
+ },
+ {
+  "lemma": "virgen",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈbiɾ.xen/",
+  "tl_simple": "Es una persona que nunca ha tenido relaciones sexuales.",
+  "tl_standard": "Persona que no ha mantenido relaciones sexuales.",
+  "example": "En la historia, la protagonista es virgen.",
+  "glosses": {
+   "en": {
+    "simple": "virgin",
+    "standard": "virgin — a person who has not had sex"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "vírgenes"
+  }
+ },
+ {
+  "lemma": "actuación",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ak.twa.ˈsjon/",
+  "tl_simple": "Es lo que hace un actor o un cantante delante del público.",
+  "tl_standard": "Representación o interpretación de un artista ante un público.",
+  "example": "Su actuación en la obra fue excelente.",
+  "glosses": {
+   "en": {
+    "simple": "performance",
+    "standard": "performance — an artist's show before an audience"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "actuaciones"
+  }
+ },
+ {
+  "lemma": "alcohol",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/al.ko.ˈol/",
+  "tl_simple": "Es lo que tienen la cerveza y el vino y puede emborrachar a una persona.",
+  "tl_standard": "Sustancia presente en bebidas como la cerveza y el vino, que puede embriagar.",
+  "example": "No toma alcohol porque va a conducir.",
+  "glosses": {
+   "en": {
+    "simple": "alcohol",
+    "standard": "alcohol — the intoxicating substance in beer and wine"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "apertura",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/a.peɾ.ˈtu.ɾa/",
+  "tl_simple": "Es el acto de abrir algo o de empezar una actividad.",
+  "tl_standard": "Acción de abrir algo o de dar comienzo a una actividad o un acto.",
+  "example": "La apertura de la tienda es mañana.",
+  "glosses": {
+   "en": {
+    "simple": "opening",
+    "standard": "opening — the act of opening or beginning something"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "aperturas"
+  }
+ },
+ {
+  "lemma": "caballo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ka.ˈba.ʝo/",
+  "tl_simple": "Es un animal grande de cuatro patas que la gente puede montar.",
+  "tl_standard": "Animal doméstico de cuatro patas, de cuello y cola largos, que se monta y se usa para tirar de cargas.",
+  "example": "El caballo corre por el campo.",
+  "glosses": {
+   "en": {
+    "simple": "horse",
+    "standard": "horse — large four-legged animal people ride"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "caballos",
+   "feminine": "yegua"
+  }
+ },
+ {
+  "lemma": "cierre",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈsje.re/",
+  "tl_simple": "Es el momento en que algo se cierra o deja de estar abierto.",
+  "tl_standard": "Acción de cerrar algo o de terminar el funcionamiento de un lugar o una actividad.",
+  "example": "El cierre de la tienda es a las nueve.",
+  "glosses": {
+   "en": {
+    "simple": "closing",
+    "standard": "closing; closure — the act of shutting or ending something"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "cierres"
+  }
+ },
+ {
+  "lemma": "circunstancia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/siɾ.kuns.ˈtan.sja/",
+  "tl_simple": "Es una de las cosas que rodean un hecho y pueden influir en él.",
+  "tl_standard": "Cada una de las condiciones o hechos que rodean una situación y la afectan.",
+  "example": "En esta circunstancia no puedo ayudarte.",
+  "glosses": {
+   "en": {
+    "simple": "circumstance",
+    "standard": "circumstance — a condition surrounding a situation"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "circunstancias"
+  }
+ },
+ {
+  "lemma": "definición",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.fi.ni.ˈsjon/",
+  "tl_simple": "Es una explicación corta de lo que quiere decir una palabra.",
+  "tl_standard": "Explicación breve y precisa del significado de una palabra o un concepto.",
+  "example": "Busca la definición en el diccionario.",
+  "glosses": {
+   "en": {
+    "simple": "definition",
+    "standard": "definition — a short explanation of a word's meaning"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "definiciones"
+  }
+ },
+ {
+  "lemma": "desastre",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.ˈsas.tɾe/",
+  "tl_simple": "Es algo muy malo que pasa y causa mucho daño.",
+  "tl_standard": "Suceso grave que causa grandes daños o pérdidas.",
+  "example": "El terremoto fue un desastre para la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "disaster",
+    "standard": "disaster — a grave event causing great damage"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "desastres"
+  }
+ },
+ {
+  "lemma": "efectivo",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/e.fek.ˈti.bo/",
+  "tl_simple": "Dice que algo funciona bien y da el resultado que se busca.",
+  "tl_standard": "Que produce el efecto o el resultado que se espera.",
+  "example": "Este método es muy efectivo para aprender.",
+  "glosses": {
+   "en": {
+    "simple": "effective",
+    "standard": "effective — producing the intended result"
+   }
+  },
+  "lexical": {
+   "feminine": "efectiva",
+   "plural": "efectivos"
+  }
+ },
+ {
+  "lemma": "emergencia",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.meɾ.ˈxen.sja/",
+  "tl_simple": "Es una situación grave y urgente en la que hay que actuar rápido.",
+  "tl_standard": "Situación grave e inesperada que exige una actuación inmediata.",
+  "example": "En una emergencia, llama a este número.",
+  "glosses": {
+   "en": {
+    "simple": "emergency",
+    "standard": "emergency — a grave situation needing immediate action"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "emergencias"
+  }
+ },
+ {
+  "lemma": "enlace",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/en.ˈla.se/",
+  "tl_simple": "Es algo que une dos cosas o dos lugares.",
+  "tl_standard": "Elemento o relación que une dos cosas, personas o lugares.",
+  "example": "Toca el enlace para abrir la página.",
+  "glosses": {
+   "en": {
+    "simple": "link",
+    "standard": "link; connection — something that joins two things"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "enlaces"
+  }
+ },
+ {
+  "lemma": "felicidad",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fe.li.si.ˈdad/",
+  "tl_simple": "Es lo que siente una persona cuando está contenta y bien.",
+  "tl_standard": "Estado de ánimo placentero de quien se siente contento.",
+  "example": "Su felicidad se nota en su sonrisa.",
+  "glosses": {
+   "en": {
+    "simple": "happiness",
+    "standard": "happiness — the feeling of being content and pleased"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "firme",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈfiɾ.me/",
+  "tl_simple": "Dice que algo se mantiene fuerte y no se mueve.",
+  "tl_standard": "Que se mantiene fuerte y estable, sin moverse ni ceder.",
+  "example": "La mesa está firme y no se mueve.",
+  "glosses": {
+   "en": {
+    "simple": "firm; steady",
+    "standard": "firm; steady — strong and not moving or giving way"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "firmes"
+  }
+ },
+ {
+  "lemma": "fácilmente",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfa.sil.ˌmen.te/",
+  "tl_simple": "Dice que algo se puede hacer sin esfuerzo ni dificultad.",
+  "tl_standard": "Sin esfuerzo ni dificultad.",
+  "example": "Puedes aprenderlo fácilmente con práctica.",
+  "glosses": {
+   "en": {
+    "simple": "easily",
+    "standard": "easily — without effort or difficulty"
+   }
+  },
+  "lexical": {}
+ }
+]

@@ -1,0 +1,510 @@
+[
+ {
+  "lemma": "arrêt",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/a.ʁɛ/",
+  "tl_simple": "C'est l'endroit où le bus ou le train ne bouge plus un moment pour les voyageurs.",
+  "tl_standard": "Lieu prévu où un véhicule de transport s'immobilise pour prendre ou laisser des voyageurs.",
+  "example": "Nous attendons le bus à cet arrêt.",
+  "glosses": {
+   "en": {
+    "simple": "stop",
+    "standard": "stop; halt — place where a bus or train stops"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "arrêts"
+  }
+ },
+ {
+  "lemma": "avocat",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.vɔ.ka/",
+  "tl_simple": "C'est une personne qui aide les gens devant le juge et qui parle pour eux.",
+  "tl_standard": "Personne qui conseille ses clients en droit et les défend devant les tribunaux.",
+  "example": "Son avocat parle au juge ce matin.",
+  "glosses": {
+   "en": {
+    "simple": "lawyer",
+    "standard": "lawyer; attorney — person who advises and defends clients in court"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "avocats",
+   "feminine": "avocate"
+  }
+ },
+ {
+  "lemma": "bonheur",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bɔ.nœʁ/",
+  "tl_simple": "C'est le grand plaisir que l'on sent dans son cœur quand tout va bien.",
+  "tl_standard": "État de profonde satisfaction et de joie durable.",
+  "example": "Elle rit avec un vrai bonheur.",
+  "glosses": {
+   "en": {
+    "simple": "happiness",
+    "standard": "happiness; joy — deep feeling of contentment"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "budget",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/byd.ʒɛ/",
+  "tl_simple": "C'est l'argent que l'on prévoit de gagner et de dépenser pendant un temps.",
+  "tl_standard": "Ensemble des recettes et des dépenses prévues pour une période donnée.",
+  "example": "Notre budget pour les vacances est petit.",
+  "glosses": {
+   "en": {
+    "simple": "budget",
+    "standard": "budget — money planned to be received and spent"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "budgets"
+  }
+ },
+ {
+  "lemma": "caractère",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ka.ʁak.tɛʁ/",
+  "tl_simple": "C'est la façon d'être d'une personne, par exemple calme, drôle ou souvent en colère.",
+  "tl_standard": "Ensemble des traits qui forment la personnalité d'un individu.",
+  "example": "Il a un caractère très calme.",
+  "glosses": {
+   "en": {
+    "simple": "character; personality",
+    "standard": "character; personality; nature — the way a person typically behaves"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "caractères"
+  }
+ },
+ {
+  "lemma": "compter",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.te/",
+  "tl_simple": "C'est dire les nombres un par un pour savoir combien il y a de choses.",
+  "tl_standard": "Énumérer des éléments un à un pour en connaître le nombre total.",
+  "example": "Elle peut compter jusqu'à cent.",
+  "glosses": {
+   "en": {
+    "simple": "to count",
+    "standard": "to count — say numbers in order to find how many"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "compté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "consommation",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kɔ̃.sɔ.ma.sjɔ̃/",
+  "tl_simple": "C'est le fait d'utiliser des choses, comme l'eau, l'électricité ou la nourriture.",
+  "tl_standard": "Utilisation de biens ou de services par des personnes ou des groupes.",
+  "example": "La consommation d'eau augmente en été.",
+  "glosses": {
+   "en": {
+    "simple": "consumption",
+    "standard": "consumption; use — using goods, food or energy"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "consommations"
+  }
+ },
+ {
+  "lemma": "dedans",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/də.dɑ̃/",
+  "tl_simple": "Cela veut dire à l'intérieur de quelque chose, pas dehors.",
+  "tl_standard": "À l'intérieur d'un lieu, d'un objet ou d'un espace fermé.",
+  "example": "Le chat est dedans, près du feu.",
+  "glosses": {
+   "en": {
+    "simple": "inside",
+    "standard": "inside; indoors — in the interior, not outside"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "découvrir",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/de.ku.vʁiʁ/",
+  "tl_simple": "C'est trouver ou apprendre quelque chose que l'on ne connaissait pas avant.",
+  "tl_standard": "Trouver ce qui était caché ou inconnu, ou apprendre un fait nouveau.",
+  "example": "Nous allons découvrir un nouveau village.",
+  "glosses": {
+   "en": {
+    "simple": "to discover",
+    "standard": "to discover; to find out — learn or find something new"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "auxiliary": "avoir",
+   "past_participle": "découvert",
+   "irregular": true,
+   "present_je": "découvre",
+   "present_nous": "découvrons",
+   "present_ils": "découvrent"
+  }
+ },
+ {
+  "lemma": "enseignement",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɑ̃.sɛɲ.mɑ̃/",
+  "tl_simple": "C'est le travail des professeurs qui aident les élèves à apprendre.",
+  "tl_standard": "Activité qui consiste à transmettre des connaissances et des savoir-faire.",
+  "example": "L'enseignement commence dès la petite école.",
+  "glosses": {
+   "en": {
+    "simple": "teaching; education",
+    "standard": "teaching; education — passing knowledge to learners"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "enseignements"
+  }
+ },
+ {
+  "lemma": "lendemain",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/lɑ̃d.mɛ̃/",
+  "tl_simple": "C'est le jour qui vient juste après celui dont on parle.",
+  "tl_standard": "Jour qui suit immédiatement le jour dont il est question.",
+  "example": "Le lendemain, nous partons tôt.",
+  "glosses": {
+   "en": {
+    "simple": "next day",
+    "standard": "next day; following day — the day after"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "lendemains"
+  }
+ },
+ {
+  "lemma": "magnifique",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ma.ɲi.fik/",
+  "tl_simple": "Cela veut dire très beau, si beau que l'on est plein d'admiration.",
+  "tl_standard": "D'une beauté ou d'une qualité remarquable qui provoque l'admiration.",
+  "example": "Quel magnifique jardin plein de fleurs !",
+  "glosses": {
+   "en": {
+    "simple": "magnificent; wonderful",
+    "standard": "magnificent; wonderful; splendid — remarkably beautiful"
+   }
+  },
+  "lexical": {
+   "feminine": "magnifique",
+   "plural": "magnifiques",
+   "feminine_plural": "magnifiques"
+  }
+ },
+ {
+  "lemma": "mari",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ma.ʁi/",
+  "tl_simple": "C'est l'homme d'une femme, quand ils sont unis pour la vie.",
+  "tl_standard": "Homme uni à une femme par le mariage.",
+  "example": "Son mari cuisine très bien.",
+  "glosses": {
+   "en": {
+    "simple": "husband",
+    "standard": "husband — man married to a woman"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "maris",
+   "feminine": "femme"
+  }
+ },
+ {
+  "lemma": "musée",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/my.ze/",
+  "tl_simple": "C'est un grand bâtiment où l'on garde de beaux objets et où les gens viennent les regarder.",
+  "tl_standard": "Lieu ouvert au public où sont conservées et montrées des collections d'objets.",
+  "example": "Nous visitons le musée dimanche.",
+  "glosses": {
+   "en": {
+    "simple": "museum",
+    "standard": "museum — building where collections are kept and shown"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "musées"
+  }
+ },
+ {
+  "lemma": "populaire",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/pɔ.py.lɛʁ/",
+  "tl_simple": "Cela veut dire que beaucoup de gens aiment cette personne ou cette chose.",
+  "tl_standard": "Qui est aimé ou apprécié par un grand nombre de personnes.",
+  "example": "Cette chanson est très populaire.",
+  "glosses": {
+   "en": {
+    "simple": "popular",
+    "standard": "popular; well liked — liked by many people"
+   }
+  },
+  "lexical": {
+   "feminine": "populaire",
+   "plural": "populaires",
+   "feminine_plural": "populaires"
+  }
+ },
+ {
+  "lemma": "prince",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pʁɛ̃s/",
+  "tl_simple": "C'est le fils d'un roi ou d'une reine.",
+  "tl_standard": "Fils d'un souverain, ou membre masculin d'une famille royale.",
+  "example": "Le prince vit dans un grand château.",
+  "glosses": {
+   "en": {
+    "simple": "prince",
+    "standard": "prince — son of a king or queen"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "princes",
+   "feminine": "princesse"
+  }
+ },
+ {
+  "lemma": "province",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/pʁɔ.vɛ̃s/",
+  "tl_simple": "C'est une grande partie d'un pays, loin de la capitale.",
+  "tl_standard": "Division du territoire d'un pays, ou ensemble des régions éloignées de la capitale.",
+  "example": "Elle habite en province, loin de Paris.",
+  "glosses": {
+   "en": {
+    "simple": "province",
+    "standard": "province — region of a country outside the capital"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "provinces"
+  }
+ },
+ {
+  "lemma": "rentrer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ʁɑ̃.tʁe/",
+  "tl_simple": "C'est revenir chez soi après être sorti.",
+  "tl_standard": "Revenir dans le lieu où l'on habite après en être sorti.",
+  "example": "Je vais rentrer à la maison ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to go back home",
+    "standard": "to go or come back home; to return home"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "both",
+   "past_participle": "rentré",
+   "irregular": false,
+   "auxiliary_note": "être when intransitive, avoir when transitive"
+  }
+ },
+ {
+  "lemma": "ressource",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ʁə.suʁs/",
+  "tl_simple": "C'est quelque chose d'utile que l'on peut utiliser quand on en a besoin, comme l'eau ou l'argent.",
+  "tl_standard": "Moyen matériel ou naturel dont on dispose pour répondre à un besoin.",
+  "example": "L'eau est une ressource précieuse.",
+  "glosses": {
+   "en": {
+    "simple": "resource",
+    "standard": "resource — useful thing available when needed"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "ressources"
+  }
+ },
+ {
+  "lemma": "retraite",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ʁə.tʁɛt/",
+  "tl_simple": "C'est le temps de la vie où l'on ne travaille plus après de longues années.",
+  "tl_standard": "Période de la vie qui suit la fin de l'activité professionnelle.",
+  "example": "Il profite de sa retraite au bord de la mer.",
+  "glosses": {
+   "en": {
+    "simple": "retirement",
+    "standard": "retirement — period after stopping work for good"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "retraites"
+  }
+ },
+ {
+  "lemma": "revenu",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ʁə.və.ny/",
+  "tl_simple": "C'est l'argent qu'une personne reçoit, souvent pour son travail.",
+  "tl_standard": "Somme d'argent reçue régulièrement, notamment en échange d'un travail.",
+  "example": "Son revenu augmente chaque année.",
+  "glosses": {
+   "en": {
+    "simple": "income",
+    "standard": "income; earnings — money a person receives"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "revenus"
+  }
+ },
+ {
+  "lemma": "sac",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sak/",
+  "tl_simple": "C'est un objet en tissu ou en cuir où l'on met des choses pour les porter.",
+  "tl_standard": "Contenant souple muni d'anses ou d'une fermeture, servant à transporter des objets.",
+  "example": "Elle met ses livres dans son sac.",
+  "glosses": {
+   "en": {
+    "simple": "bag",
+    "standard": "bag — container for carrying things"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "sacs"
+  }
+ },
+ {
+  "lemma": "secrétaire",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/sə.kʁe.tɛʁ/",
+  "tl_simple": "C'est une personne qui aide au bureau, répond au téléphone et prépare des lettres.",
+  "tl_standard": "Personne chargée des tâches administratives et de l'organisation dans un bureau.",
+  "example": "La secrétaire répond au téléphone.",
+  "glosses": {
+   "en": {
+    "simple": "secretary",
+    "standard": "secretary — person who handles office administration"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "le/la",
+   "plural": "secrétaires",
+   "feminine": "secrétaire"
+  }
+ },
+ {
+  "lemma": "siège",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sjɛʒ/",
+  "tl_simple": "C'est une chaise ou une place faite pour s'asseoir.",
+  "tl_standard": "Meuble ou place conçue pour qu'une personne puisse s'y asseoir.",
+  "example": "Ce siège est libre, tu peux t'asseoir.",
+  "glosses": {
+   "en": {
+    "simple": "seat",
+    "standard": "seat — chair or place for sitting"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "sièges"
+  }
+ },
+ {
+  "lemma": "supérieur",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/sy.pe.ʁjœʁ/",
+  "tl_simple": "Cela veut dire plus haut, comme l'étage au-dessus de celui où l'on est.",
+  "tl_standard": "Situé plus haut ou à un niveau plus élevé qu'autre chose.",
+  "example": "Sa chambre est à l'étage supérieur.",
+  "glosses": {
+   "en": {
+    "simple": "upper; higher",
+    "standard": "upper; higher — at a greater height or level"
+   }
+  },
+  "lexical": {
+   "feminine": "supérieure",
+   "plural": "supérieurs",
+   "feminine_plural": "supérieures"
+  }
+ }
+]

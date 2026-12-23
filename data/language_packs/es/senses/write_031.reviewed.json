@@ -1,0 +1,510 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Quiero un café doble, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "double",
+    "standard": "double — twice as much, or made of two parts"
+   }
+  },
+  "lemma": "doble",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "dobles"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈdo.ble/",
+  "tl_simple": "Dice que algo es dos veces la cantidad normal o tiene dos partes iguales.",
+  "tl_standard": "Que tiene dos partes o es dos veces mayor en cantidad, tamaño o valor que otra cosa."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Esta marca de zapatos es muy conocida.",
+  "glosses": {
+   "en": {
+    "simple": "brand; make",
+    "standard": "brand; make — name or sign identifying a company's products"
+   }
+  },
+  "lemma": "marca",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "marcas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmaɾ.ka/",
+  "tl_simple": "Es el nombre o el dibujo que muestra de qué empresa es un producto.",
+  "tl_standard": "Nombre comercial que identifica los productos de una empresa y los distingue de otros."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Tiene muy buena memoria para los nombres.",
+  "glosses": {
+   "en": {
+    "simple": "memory",
+    "standard": "memory — ability to remember things"
+   }
+  },
+  "lemma": "memoria",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/me.ˈmo.ɾja/",
+  "tl_simple": "Es la parte de tu mente que guarda lo que viviste y aprendiste.",
+  "tl_standard": "Facultad de la mente que permite guardar y recordar información y experiencias pasadas."
+ },
+ {
+  "confidence": 0.95,
+  "example": "No conozco el motivo de su visita.",
+  "glosses": {
+   "en": {
+    "simple": "reason; motive",
+    "standard": "reason; motive; cause — why something is done or happens"
+   }
+  },
+  "lemma": "motivo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "motivos"
+  },
+  "pos": "noun",
+  "pronunciation": "/mo.ˈti.bo/",
+  "tl_simple": "Es la razón por la que haces algo o por la que pasa algo.",
+  "tl_standard": "Causa o razón que explica una acción o un hecho."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Tienes dos opciones para viajar.",
+  "glosses": {
+   "en": {
+    "simple": "option; choice",
+    "standard": "option; choice — one of the things you can choose"
+   }
+  },
+  "lemma": "opción",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "opciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/op.ˈsjon/",
+  "tl_simple": "Es una de las cosas que puedes elegir entre varias.",
+  "tl_standard": "Cada una de las posibilidades entre las que se puede elegir."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Muestra tu pase en la puerta.",
+  "glosses": {
+   "en": {
+    "simple": "pass; permit",
+    "standard": "pass; permit — something shown to enter or travel"
+   }
+  },
+  "lemma": "pase",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "pases"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpa.se/",
+  "tl_simple": "Es algo que muestras para poder entrar a un lugar o viajar.",
+  "tl_standard": "Documento, tarjeta o registro que permite entrar en un lugar o usar un servicio."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La práctica diaria ayuda mucho.",
+  "glosses": {
+   "en": {
+    "simple": "practice",
+    "standard": "practice — doing something repeatedly to improve"
+   }
+  },
+  "lemma": "práctica",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "prácticas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpɾak.ti.ka/",
+  "tl_simple": "Es hacer una cosa muchas veces para aprender a hacerla mejor.",
+  "tl_standard": "Actividad repetida que se realiza para aprender o mejorar una habilidad."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Van a realizar el proyecto este año.",
+  "glosses": {
+   "en": {
+    "simple": "to carry out",
+    "standard": "to carry out; to do — to complete a plan or task"
+   }
+  },
+  "lemma": "realizar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "realizado",
+   "present_yo": "realizo",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/re.a.li.ˈsaɾ/",
+  "tl_simple": "Es hacer un plan o un trabajo hasta terminarlo.",
+  "tl_standard": "Llevar a cabo una acción, un plan o un trabajo."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Busca la referencia en el libro.",
+  "glosses": {
+   "en": {
+    "simple": "reference",
+    "standard": "reference — mention or source that points to something"
+   }
+  },
+  "lemma": "referencia",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "referencias"
+  },
+  "pos": "noun",
+  "pronunciation": "/re.fe.ˈɾen.sja/",
+  "tl_simple": "Es una información que ayuda a encontrar o entender otra cosa.",
+  "tl_standard": "Mención o información que remite a una persona, un texto o una fuente."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La reforma de la ley empieza en enero.",
+  "glosses": {
+   "en": {
+    "simple": "reform",
+    "standard": "reform — change made to improve a system or law"
+   }
+  },
+  "lemma": "reforma",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "reformas"
+  },
+  "pos": "noun",
+  "pronunciation": "/re.ˈfoɾ.ma/",
+  "tl_simple": "Es un cambio que se hace para mejorar algo.",
+  "tl_standard": "Cambio realizado en una institución o una ley para mejorarla."
+ },
+ {
+  "confidence": 0.96,
+  "example": "El reino tiene muchas ciudades antiguas.",
+  "glosses": {
+   "en": {
+    "simple": "kingdom",
+    "standard": "kingdom — country ruled by a king or queen"
+   }
+  },
+  "lemma": "reino",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "reinos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈrei.no/",
+  "tl_simple": "Es el país o la tierra que gobierna un rey o una reina.",
+  "tl_standard": "Territorio o país gobernado por un rey o una reina."
+ },
+ {
+  "confidence": 0.9,
+  "example": "El plan resultó muy bien.",
+  "glosses": {
+   "en": {
+    "simple": "to turn out",
+    "standard": "to turn out; to prove — to end up being a certain way"
+   }
+  },
+  "lemma": "resultar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "resultado",
+   "present_yo": "resulto",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/re.sul.ˈtaɾ/",
+  "tl_simple": "Es acabar siendo de una manera al final.",
+  "tl_standard": "Salir o acabar de una determinada manera al final de un proceso."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Hay riesgo de lluvia hoy.",
+  "glosses": {
+   "en": {
+    "simple": "risk",
+    "standard": "risk — possibility that something bad may happen"
+   }
+  },
+  "lemma": "riesgo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "riesgos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈrjes.ɡo/",
+  "tl_simple": "Es la posibilidad de que pase algo malo o peligroso.",
+  "tl_standard": "Posibilidad de que ocurra un daño o un peligro."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Saca las llaves de tu bolsa.",
+  "glosses": {
+   "en": {
+    "simple": "to take out",
+    "standard": "to take out; to remove — to bring something out of a place"
+   }
+  },
+  "lemma": "sacar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "sacado",
+   "present_yo": "saco",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/sa.ˈkaɾ/",
+  "tl_simple": "Es quitar una cosa de dentro de un lugar y ponerla fuera.",
+  "tl_standard": "Extraer algo del interior de un lugar o de un recipiente."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Siento mucho frío esta mañana.",
+  "glosses": {
+   "en": {
+    "simple": "to feel",
+    "standard": "to feel — to sense something in body or emotions"
+   }
+  },
+  "lemma": "sentir",
+  "lexical": {
+   "class": "-ir",
+   "irregular": false,
+   "past_participle": "sentido",
+   "present_yo": "siento",
+   "stem_change": "e>ie"
+  },
+  "pos": "verb",
+  "pronunciation": "/sen.ˈtiɾ/",
+  "tl_simple": "Es notar algo en tu cuerpo o en tu corazón, como frío o alegría.",
+  "tl_standard": "Percibir una sensación física o una emoción."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Hay silencio en la biblioteca.",
+  "glosses": {
+   "en": {
+    "simple": "silence; quiet",
+    "standard": "silence; quiet — absence of noise or speech"
+   }
+  },
+  "lemma": "silencio",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "silencios"
+  },
+  "pos": "noun",
+  "pronunciation": "/si.ˈlen.sjo/",
+  "tl_simple": "Es cuando no hay ruido ni nadie habla.",
+  "tl_standard": "Ausencia de ruido o de palabras en un lugar o momento."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La temporada de fútbol empieza en agosto.",
+  "glosses": {
+   "en": {
+    "simple": "season",
+    "standard": "season — period for a sport or TV series"
+   }
+  },
+  "lemma": "temporada",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "temporadas"
+  },
+  "pos": "noun",
+  "pronunciation": "/tem.po.ˈɾa.da/",
+  "tl_simple": "Es el tiempo en que dura una actividad, como un deporte o una serie de televisión.",
+  "tl_standard": "Periodo en el que se desarrolla una actividad deportiva o se emite una serie."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Termino el trabajo a las seis.",
+  "glosses": {
+   "en": {
+    "simple": "to finish; to end",
+    "standard": "to finish; to end — to reach or bring to the end"
+   }
+  },
+  "lemma": "terminar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "terminado",
+   "present_yo": "termino",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/teɾ.mi.ˈnaɾ/",
+  "tl_simple": "Es llegar al final de algo o hacer la última parte.",
+  "tl_standard": "Llegar al fin de una actividad o completar su última parte."
+ },
+ {
+  "confidence": 0.88,
+  "example": "La autoridad cerró la calle por seguridad.",
+  "glosses": {
+   "en": {
+    "simple": "authority",
+    "standard": "authority; the authorities — people or bodies with official power"
+   }
+  },
+  "lemma": "autoridad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "autoridades"
+  },
+  "pos": "noun",
+  "pronunciation": "/au.to.ɾi.ˈdad/",
+  "tl_simple": "Son las personas o grupos que tienen poder para mandar en un lugar o una actividad.",
+  "tl_standard": "Personas o instituciones con poder oficial para mandar o decidir en un ámbito."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La clase comienza a las nueve.",
+  "glosses": {
+   "en": {
+    "simple": "to begin; to start",
+    "standard": "to begin; to start — to do the first part of something"
+   }
+  },
+  "lemma": "comenzar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "comenzado",
+   "present_yo": "comienzo",
+   "stem_change": "e>ie"
+  },
+  "pos": "verb",
+  "pronunciation": "/ko.men.ˈsaɾ/",
+  "tl_simple": "Es cuando algo empieza o cuando haces la primera parte de algo.",
+  "tl_standard": "Dar principio a una actividad o empezar a ocurrir algo."
+ },
+ {
+  "confidence": 0.92,
+  "example": "El comercio entre los dos países crece.",
+  "glosses": {
+   "en": {
+    "simple": "trade; commerce",
+    "standard": "trade; commerce — buying and selling goods or services"
+   }
+  },
+  "lemma": "comercio",
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ko.ˈmeɾ.sjo/",
+  "tl_simple": "Es comprar y vender cosas o servicios entre personas, empresas o países.",
+  "tl_standard": "Actividad de comprar y vender bienes o servicios."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El agua causó daño en la casa.",
+  "glosses": {
+   "en": {
+    "simple": "damage; harm",
+    "standard": "damage; harm — injury or harm done to someone or something"
+   }
+  },
+  "lemma": "daño",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "daños"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈda.ɲo/",
+  "tl_simple": "Es el mal que sufre una persona o una cosa, como una herida o una rotura.",
+  "tl_standard": "Perjuicio o deterioro sufrido por una persona o una cosa."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La confianza es un elemento importante del equipo.",
+  "glosses": {
+   "en": {
+    "simple": "element; part",
+    "standard": "element; component; part — one of the parts of a whole"
+   }
+  },
+  "lemma": "elemento",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "elementos"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.le.ˈmen.to/",
+  "tl_simple": "Es una de las partes que forman una cosa más grande.",
+  "tl_standard": "Cada una de las partes que componen un conjunto."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Hizo un gran esfuerzo para llegar.",
+  "glosses": {
+   "en": {
+    "simple": "effort",
+    "standard": "effort — energy or work used to do something"
+   }
+  },
+  "lemma": "esfuerzo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "esfuerzos"
+  },
+  "pos": "noun",
+  "pronunciation": "/es.ˈfweɾ.so/",
+  "tl_simple": "Es la fuerza o el trabajo que pones para hacer algo.",
+  "tl_standard": "Empleo de fuerza, energía o voluntad para lograr algo."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La entrada es gratis para los niños.",
+  "glosses": {
+   "en": {
+    "simple": "free",
+    "standard": "free — costing no money; free of charge"
+   }
+  },
+  "lemma": "gratis",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "gratis"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈɡɾa.tis/",
+  "tl_simple": "Dice que una cosa no cuesta dinero y no tienes que pagarla.",
+  "tl_standard": "Que se obtiene o se ofrece sin pagar dinero."
+ }
+]

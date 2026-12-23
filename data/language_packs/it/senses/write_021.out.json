@@ -1,0 +1,476 @@
+[
+ {
+  "lemma": "pronto",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpron.to/",
+  "tl_simple": "Dice di una persona o di una cosa che può cominciare subito, senza aspettare altro.",
+  "tl_standard": "Che è preparato e in condizione di cominciare o di essere usato subito.",
+  "example": "Sono pronto, possiamo partire.",
+  "glosses": {
+   "en": {
+    "simple": "ready",
+    "standard": "ready; prepared"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "musica",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈmu.zi.ka/",
+  "tl_simple": "È quello che ascolti quando qualcuno canta o suona uno strumento.",
+  "tl_standard": "Arte dei suoni organizzati nel tempo, e le opere che ne risultano.",
+  "example": "Ascolto musica ogni sera.",
+  "glosses": {
+   "en": {
+    "simple": "music",
+    "standard": "music; musical works"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "musiche"
+  }
+ },
+ {
+  "lemma": "fratello",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/fra.ˈtɛl.lo/",
+  "tl_simple": "È un ragazzo o un uomo che ha la tua stessa mamma e lo stesso papà.",
+  "tl_standard": "Figlio degli stessi genitori rispetto agli altri figli.",
+  "example": "Mio fratello vive a Roma.",
+  "glosses": {
+   "en": {
+    "simple": "brother",
+    "standard": "brother; male sibling"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "fratelli",
+   "feminine": "sorella"
+  }
+ },
+ {
+  "lemma": "nota",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈno.ta/",
+  "tl_simple": "È un piccolo scritto con una cosa importante da ricordare.",
+  "tl_standard": "Breve scritto che serve a ricordare o a far sapere qualcosa.",
+  "example": "Ho lasciato una nota sul tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "note",
+    "standard": "note; short written message"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "note"
+  }
+ },
+ {
+  "lemma": "azienda",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.ˈtsjɛn.da/",
+  "tl_simple": "È un gruppo di persone che lavora insieme per fare e vendere cose o aiutare i clienti.",
+  "tl_standard": "Organizzazione di persone e mezzi che produce beni o servizi per venderli.",
+  "example": "Lavora in una grande azienda.",
+  "glosses": {
+   "en": {
+    "simple": "company; firm",
+    "standard": "company; firm; business"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "aziende"
+  }
+ },
+ {
+  "lemma": "arte",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈar.te/",
+  "tl_simple": "È quando una persona fa cose belle, come dipinti, statue o canzoni, per farle vedere o ascoltare.",
+  "tl_standard": "Attività umana che crea opere di bellezza, come pittura, musica e letteratura.",
+  "example": "Ama l'arte e va spesso ai musei.",
+  "glosses": {
+   "en": {
+    "simple": "art",
+    "standard": "art; the arts"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "arti"
+  }
+ },
+ {
+  "lemma": "cioè",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/tʃo.ˈɛ/",
+  "tl_simple": "Si usa per dire la stessa cosa in un modo più chiaro.",
+  "tl_standard": "Congiunzione che introduce una spiegazione o una precisazione di quanto detto.",
+  "example": "Parto domani, cioè venerdì.",
+  "glosses": {
+   "en": {
+    "simple": "that is; i.e.",
+    "standard": "that is; namely; i.e."
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "lì",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈli/",
+  "tl_simple": "Dice il posto lontano da chi parla, dove sta una cosa o una persona.",
+  "tl_standard": "Avverbio che indica un luogo lontano da chi parla.",
+  "example": "La borsa è lì, vicino alla porta.",
+  "glosses": {
+   "en": {
+    "simple": "there",
+    "standard": "there — away from the speaker"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "ottobre",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ot.ˈto.bre/",
+  "tl_simple": "È il mese dopo settembre e prima di novembre.",
+  "tl_standard": "Decimo mese dell'anno, tra settembre e novembre.",
+  "example": "A ottobre comincia la scuola.",
+  "glosses": {
+   "en": {
+    "simple": "October",
+    "standard": "October — tenth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "sud",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈsud/",
+  "tl_simple": "Dice la direzione verso il basso su una carta geografica, opposta al nord.",
+  "tl_standard": "Punto cardinale opposto al nord.",
+  "example": "Il vento viene da sud.",
+  "glosses": {
+   "en": {
+    "simple": "south",
+    "standard": "south — opposite of north"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "civile",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/tʃi.ˈvi.le/",
+  "tl_simple": "Dice le cose che riguardano le persone che vivono in un paese e le loro regole insieme.",
+  "tl_standard": "Che riguarda i cittadini e la vita della comunità.",
+  "example": "Il matrimonio civile si fa in comune.",
+  "glosses": {
+   "en": {
+    "simple": "civil",
+    "standard": "civil — relating to citizens"
+   }
+  },
+  "lexical": {
+   "plural": "civili"
+  }
+ },
+ {
+  "lemma": "squadra",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈskwa.dra/",
+  "tl_simple": "È un gruppo di persone che giocano o lavorano insieme per lo stesso scopo.",
+  "tl_standard": "Gruppo di persone che collaborano o giocano insieme, soprattutto nello sport.",
+  "example": "La nostra squadra ha vinto la partita.",
+  "glosses": {
+   "en": {
+    "simple": "team",
+    "standard": "team; squad"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "squadre"
+  }
+ },
+ {
+  "lemma": "speciale",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/spe.ˈtʃa.le/",
+  "tl_simple": "Dice di una cosa diversa dalle altre perché è più bella, più importante o fatta per una persona.",
+  "tl_standard": "Che si distingue dalle cose comuni per qualità o scopo particolare.",
+  "example": "Oggi è un giorno speciale per noi.",
+  "glosses": {
+   "en": {
+    "simple": "special",
+    "standard": "special; particular"
+   }
+  },
+  "lexical": {
+   "plural": "speciali"
+  }
+ },
+ {
+  "lemma": "aiuto",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.ˈju.to/",
+  "tl_simple": "È quello che dai a una persona quando ha un problema e non ce la fa da sola.",
+  "tl_standard": "Intervento o sostegno dato a chi si trova in difficoltà.",
+  "example": "Grazie per il tuo aiuto.",
+  "glosses": {
+   "en": {
+    "simple": "help",
+    "standard": "help; assistance; aid"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "aiuti"
+  }
+ },
+ {
+  "lemma": "relazione",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/re.la.ˈtsjo.ne/",
+  "tl_simple": "È il modo in cui due persone stanno insieme e si vogliono bene o lavorano insieme.",
+  "tl_standard": "Rapporto tra due o più persone, fondato su affetto, lavoro o interessi comuni.",
+  "example": "Hanno una relazione da tre anni.",
+  "glosses": {
+   "en": {
+    "simple": "relationship",
+    "standard": "relationship; connection between people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "relazioni"
+  }
+ },
+ {
+  "lemma": "cinque",
+  "pos": "numeral",
+  "confidence": 0.98,
+  "pronunciation": "/ˈtʃin.kwe/",
+  "tl_simple": "È il numero dopo il quattro e prima del sei.",
+  "tl_standard": "Numero cardinale che segue il quattro e precede il sei.",
+  "example": "Ho cinque libri sul tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "five",
+    "standard": "five — the number 5"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "luglio",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈluʎ.ʎo/",
+  "tl_simple": "È il mese dopo giugno e prima di agosto, quando fa molto caldo.",
+  "tl_standard": "Settimo mese dell'anno, tra giugno e agosto.",
+  "example": "A luglio andiamo al mare.",
+  "glosses": {
+   "en": {
+    "simple": "July",
+    "standard": "July — seventh month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "sopra",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈso.pra/",
+  "tl_simple": "Dice che una cosa sta più in alto di un'altra, a volte toccandola.",
+  "tl_standard": "Preposizione che indica posizione più alta rispetto a qualcosa, con o senza contatto.",
+  "example": "Il libro è sopra il tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "on; above; over",
+    "standard": "on; above; over — higher than something"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sopra",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈso.pra/",
+  "tl_simple": "Dice il posto più in alto, dove sta una cosa.",
+  "tl_standard": "Avverbio che indica la parte superiore o una posizione più alta.",
+  "example": "Metti la borsa là sopra.",
+  "glosses": {
+   "en": {
+    "simple": "above; on top",
+    "standard": "above; on top — in the higher place"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "chiudere",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈkju.de.re/",
+  "tl_simple": "Vuol dire coprire il buco di una porta o mettere insieme le due parti di una cosa aperta.",
+  "tl_standard": "Spostare una porta, una finestra o un coperchio in modo da impedire il passaggio o l'accesso.",
+  "example": "Chiudi la porta, per favore.",
+  "glosses": {
+   "en": {
+    "simple": "to close; to shut",
+    "standard": "to close; to shut — a door or window"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "chiuso",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "ordine",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈor.di.ne/",
+  "tl_simple": "È quando ogni cosa sta al suo posto e si trova facilmente.",
+  "tl_standard": "Disposizione regolare delle cose, ciascuna al proprio posto.",
+  "example": "Metti la camera in ordine.",
+  "glosses": {
+   "en": {
+    "simple": "order",
+    "standard": "order; tidiness; arrangement"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "ordini"
+  }
+ },
+ {
+  "lemma": "evento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.ˈvɛn.to/",
+  "tl_simple": "È una cosa che succede e che molte persone vanno a vedere o a cui partecipano.",
+  "tl_standard": "Fatto o manifestazione che accade in un luogo e in un tempo stabiliti.",
+  "example": "L'evento comincia alle otto.",
+  "glosses": {
+   "en": {
+    "simple": "event",
+    "standard": "event; occasion"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "eventi"
+  }
+ },
+ {
+  "lemma": "americano",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/a.me.ri.ˈka.no/",
+  "tl_simple": "Dice di una persona o di una cosa che viene dagli Stati Uniti.",
+  "tl_standard": "Che proviene dagli Stati Uniti d'America o li riguarda.",
+  "example": "Guardo spesso film americani.",
+  "glosses": {
+   "en": {
+    "simple": "American",
+    "standard": "American — from the United States"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "americano",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.me.ri.ˈka.no/",
+  "tl_simple": "È un uomo che viene dagli Stati Uniti.",
+  "tl_standard": "Persona originaria degli Stati Uniti d'America.",
+  "example": "Marco è sposato con un americano.",
+  "glosses": {
+   "en": {
+    "simple": "American",
+    "standard": "American — person from the United States"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "americani",
+   "feminine": "americana"
+  }
+ },
+ {
+  "lemma": "classe",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈklas.se/",
+  "tl_simple": "È un gruppo di bambini o ragazzi che imparano insieme con lo stesso maestro.",
+  "tl_standard": "Gruppo di alunni che seguono insieme le lezioni nella stessa scuola.",
+  "example": "Nella mia classe ci sono venti bambini.",
+  "glosses": {
+   "en": {
+    "simple": "class",
+    "standard": "class; group of students"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "classi"
+  }
+ }
+]

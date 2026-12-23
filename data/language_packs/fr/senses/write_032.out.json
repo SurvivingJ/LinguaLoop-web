@@ -1,0 +1,512 @@
+[
+ {
+  "lemma": "mémoire",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/me.mwaʁ/",
+  "tl_simple": "C'est ce qui aide une personne à se rappeler les choses du passé.",
+  "tl_standard": "Faculté de conserver et de rappeler des souvenirs, des informations ou des expériences passées.",
+  "example": "Elle a une très bonne mémoire des noms.",
+  "glosses": {
+   "en": {
+    "simple": "memory",
+    "standard": "memory — ability to remember things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "ouvert",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/u.vɛʁ/",
+  "tl_simple": "Une porte comme ça laisse passer les gens et l'air.",
+  "tl_standard": "Qui n'est pas fermé et laisse passer les personnes, l'air ou la lumière.",
+  "example": "La fenêtre est ouverte depuis ce matin.",
+  "glosses": {
+   "en": {
+    "simple": "open",
+    "standard": "open — not closed"
+   }
+  },
+  "lexical": {
+   "feminine": "ouverte",
+   "masculine_plural": "ouverts",
+   "feminine_plural": "ouvertes"
+  }
+ },
+ {
+  "lemma": "protection",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pʁɔ.tɛk.sjɔ̃/",
+  "tl_simple": "C'est ce qui garde une personne ou une chose loin du danger.",
+  "tl_standard": "Action ou moyen qui met une personne ou une chose à l'abri d'un danger.",
+  "example": "Ce casque offre une bonne protection à vélo.",
+  "glosses": {
+   "en": {
+    "simple": "protection",
+    "standard": "protection — keeping someone or something safe"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "protections"
+  }
+ },
+ {
+  "lemma": "revenir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ʁə.və.niʁ/",
+  "tl_simple": "C'est arriver encore une fois dans un endroit où on était déjà.",
+  "tl_standard": "Venir de nouveau dans un lieu où l'on était auparavant.",
+  "example": "Il va revenir à la maison ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to come back; to return",
+    "standard": "to come back; to return — to a place where one was before"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "être",
+   "past_participle": "revenu",
+   "irregular": true,
+   "present_je": "reviens",
+   "present_nous": "revenons",
+   "present_ils": "reviennent"
+  }
+ },
+ {
+  "lemma": "signe",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/siɲ/",
+  "tl_simple": "C'est une marque ou un geste qui montre quelque chose sans parler.",
+  "tl_standard": "Marque, geste ou indice qui indique ou annonce quelque chose.",
+  "example": "Elle lui a fait un signe de la main.",
+  "glosses": {
+   "en": {
+    "simple": "sign",
+    "standard": "sign — a mark or gesture that shows something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "signes"
+  }
+ },
+ {
+  "lemma": "suisse",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/sɥis/",
+  "tl_simple": "Ce mot parle des gens et des choses qui viennent du pays des Alpes, entre la France et l'Italie.",
+  "tl_standard": "Qui est originaire du pays des Alpes situé entre la France, l'Italie et l'Allemagne, ou qui le concerne.",
+  "example": "Ils mangent du chocolat suisse.",
+  "glosses": {
+   "en": {
+    "simple": "Swiss",
+    "standard": "Swiss — from Switzerland or relating to it"
+   }
+  },
+  "lexical": {
+   "feminine": "suisse",
+   "masculine_plural": "suisses",
+   "feminine_plural": "suisses"
+  }
+ },
+ {
+  "lemma": "tenir",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/tə.niʁ/",
+  "tl_simple": "C'est avoir une chose dans la main pour qu'elle ne tombe pas.",
+  "tl_standard": "Avoir quelque chose à la main ou entre les mains de manière à le garder.",
+  "example": "Elle tient son sac à la main.",
+  "glosses": {
+   "en": {
+    "simple": "to hold",
+    "standard": "to hold — to have something in one's hand"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "tenu",
+   "irregular": true,
+   "present_je": "tiens",
+   "present_nous": "tenons",
+   "present_ils": "tiennent"
+  }
+ },
+ {
+  "lemma": "album",
+  "pos": "noun",
+  "confidence": 0.86,
+  "pronunciation": "/al.bɔm/",
+  "tl_simple": "C'est un ensemble de chansons qu'un chanteur met ensemble pour les écouter.",
+  "tl_standard": "Ensemble de morceaux de musique enregistrés et publiés ensemble.",
+  "example": "J'écoute le nouvel album de ce groupe.",
+  "glosses": {
+   "en": {
+    "simple": "album",
+    "standard": "album — a collection of recorded songs"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "albums"
+  }
+ },
+ {
+  "lemma": "bah",
+  "pos": "interjection",
+  "confidence": 0.93,
+  "pronunciation": "/ba/",
+  "tl_simple": "On dit ce petit mot quand on hésite ou quand on n'est pas très surpris.",
+  "tl_standard": "Interjection familière qui marque l'hésitation, l'indifférence ou une légère surprise.",
+  "example": "Bah, ce n'est pas très grave.",
+  "glosses": {
+   "en": {
+    "simple": "well",
+    "standard": "well — informal, shows hesitation or mild surprise"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "cinéma",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/si.ne.ma/",
+  "tl_simple": "C'est un endroit où beaucoup de gens regardent un film sur un très grand écran.",
+  "tl_standard": "Lieu public où l'on projette des films devant des spectateurs.",
+  "example": "Nous allons au cinéma samedi soir.",
+  "glosses": {
+   "en": {
+    "simple": "cinema; movie theater",
+    "standard": "cinema; movie theater — place where films are shown"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "cinémas"
+  }
+ },
+ {
+  "lemma": "crise",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kʁiz/",
+  "tl_simple": "C'est un moment très difficile où tout va mal et où il faut vite trouver une solution.",
+  "tl_standard": "Période de trouble grave qui met en danger une personne, un groupe ou un pays.",
+  "example": "Le pays traverse une crise difficile.",
+  "glosses": {
+   "en": {
+    "simple": "crisis",
+    "standard": "crisis — a very difficult and dangerous time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "crises"
+  }
+ },
+ {
+  "lemma": "garder",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ɡaʁ.de/",
+  "tl_simple": "C'est ne pas donner une chose et la laisser avec soi.",
+  "tl_standard": "Conserver quelque chose sans le donner ni le perdre.",
+  "example": "Tu peux garder ce livre chez toi.",
+  "glosses": {
+   "en": {
+    "simple": "to keep",
+    "standard": "to keep — to not give something away or lose it"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "gardé",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "généralement",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ʒe.ne.ʁa.lə.mɑ̃/",
+  "tl_simple": "Ce mot dit que quelque chose arrive le plus souvent, mais pas toujours.",
+  "tl_standard": "Dans la plupart des cas, sans que ce soit toujours vrai.",
+  "example": "Il fait généralement beau en été ici.",
+  "glosses": {
+   "en": {
+    "simple": "generally",
+    "standard": "generally — in most cases, but not always"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "historique",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/is.tɔ.ʁik/",
+  "tl_simple": "Ce mot parle du passé et des gens qui vivaient avant nous.",
+  "tl_standard": "Qui concerne le passé, son étude ou les événements qui s'y sont produits.",
+  "example": "Nous visitons un vieux château historique.",
+  "glosses": {
+   "en": {
+    "simple": "historical",
+    "standard": "historical — relating to the past"
+   }
+  },
+  "lexical": {
+   "feminine": "historique",
+   "masculine_plural": "historiques",
+   "feminine_plural": "historiques"
+  }
+ },
+ {
+  "lemma": "industrie",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɛ̃.dys.tʁi/",
+  "tl_simple": "C'est le travail des usines qui fabriquent des voitures, des vêtements et beaucoup d'autres choses.",
+  "tl_standard": "Ensemble des activités qui fabriquent des produits en grande quantité, souvent dans des usines.",
+  "example": "L'industrie automobile emploie beaucoup de gens.",
+  "glosses": {
+   "en": {
+    "simple": "industry",
+    "standard": "industry — making products, often in factories"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "industries"
+  }
+ },
+ {
+  "lemma": "maladie",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ma.la.di/",
+  "tl_simple": "C'est quand le corps ou l'esprit ne va pas bien pendant un certain temps.",
+  "tl_standard": "Altération de la santé qui cause des troubles dans le corps ou l'esprit.",
+  "example": "Cette maladie le fatigue beaucoup.",
+  "glosses": {
+   "en": {
+    "simple": "illness; disease",
+    "standard": "illness; disease — a condition that harms health"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "maladies"
+  }
+ },
+ {
+  "lemma": "militaire",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/mi.li.tɛʁ/",
+  "tl_simple": "Ce mot parle des soldats et de l'armée d'un pays.",
+  "tl_standard": "Qui concerne l'armée, les soldats et la défense d'un pays.",
+  "example": "Son frère fait son service militaire.",
+  "glosses": {
+   "en": {
+    "simple": "military",
+    "standard": "military — relating to an army or soldiers"
+   }
+  },
+  "lexical": {
+   "feminine": "militaire",
+   "masculine_plural": "militaires",
+   "feminine_plural": "militaires"
+  }
+ },
+ {
+  "lemma": "mondial",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/mɔ̃.djal/",
+  "tl_simple": "Ce mot parle de tous les pays de la Terre ensemble.",
+  "tl_standard": "Qui concerne le monde entier ou l'ensemble des pays.",
+  "example": "C'est un problème mondial très sérieux.",
+  "glosses": {
+   "en": {
+    "simple": "world; global",
+    "standard": "world; global — relating to the whole world"
+   }
+  },
+  "lexical": {
+   "feminine": "mondiale",
+   "masculine_plural": "mondiaux",
+   "feminine_plural": "mondiales"
+  }
+ },
+ {
+  "lemma": "médecin",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/med.sɛ̃/",
+  "tl_simple": "C'est une personne qui aide les gens malades à aller mieux.",
+  "tl_standard": "Personne qui soigne les malades et cherche les causes de leurs troubles de santé.",
+  "example": "Le médecin examine l'enfant malade.",
+  "glosses": {
+   "en": {
+    "simple": "doctor",
+    "standard": "doctor — a person who treats sick people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "médecins",
+   "feminine": "médecin"
+  }
+ },
+ {
+  "lemma": "permettre",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pɛʁ.mɛtʁ/",
+  "tl_simple": "C'est dire oui quand une personne veut faire quelque chose.",
+  "tl_standard": "Donner à quelqu'un le droit ou la possibilité de faire quelque chose.",
+  "example": "Mes parents me permettent de sortir ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "to allow; to permit",
+    "standard": "to allow; to permit — to give someone the right to do something"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "permis",
+   "irregular": true,
+   "present_je": "permets",
+   "present_nous": "permettons",
+   "present_ils": "permettent"
+  }
+ },
+ {
+  "lemma": "soi",
+  "pos": "pronoun",
+  "confidence": 0.92,
+  "pronunciation": "/swa/",
+  "tl_simple": "Ce petit mot parle de la personne dont on parle, sans dire son nom.",
+  "tl_standard": "Pronom qui renvoie à une personne indéterminée, employé surtout après une préposition.",
+  "example": "Il faut aussi penser à soi.",
+  "glosses": {
+   "en": {
+    "simple": "oneself",
+    "standard": "oneself — used after a preposition for a general person"
+   }
+  },
+  "lexical": {
+   "person": "3",
+   "forms": "after a preposition"
+  }
+ },
+ {
+  "lemma": "vote",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vɔt/",
+  "tl_simple": "C'est le choix que chaque personne fait quand on décide ensemble, par exemple pour choisir un maire.",
+  "tl_standard": "Choix exprimé par une personne lors d'une élection ou d'une décision collective.",
+  "example": "Le vote commence à huit heures.",
+  "glosses": {
+   "en": {
+    "simple": "vote; voting",
+    "standard": "vote; voting — a choice made in an election"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "votes"
+  }
+ },
+ {
+  "lemma": "écouter",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/e.ku.te/",
+  "tl_simple": "C'est faire attention aux sons et aux paroles avec ses oreilles.",
+  "tl_standard": "Prêter attention à un son, à une voix ou à de la musique pour l'entendre.",
+  "example": "Elle écoute de la musique dans sa chambre.",
+  "glosses": {
+   "en": {
+    "simple": "to listen to",
+    "standard": "to listen to — to pay attention to a sound or voice"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "écouté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "île",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/il/",
+  "tl_simple": "C'est une terre entourée d'eau de tous les côtés.",
+  "tl_standard": "Étendue de terre entourée d'eau de tous côtés.",
+  "example": "Ils passent leurs vacances sur une île.",
+  "glosses": {
+   "en": {
+    "simple": "island",
+    "standard": "island — land surrounded by water"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "îles"
+  }
+ },
+ {
+  "lemma": "animal",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.ni.mal/",
+  "tl_simple": "C'est un être vivant qui n'est pas une plante, comme un chien, un oiseau ou un poisson.",
+  "tl_standard": "Être vivant qui n'est pas un végétal, comme un chien, un oiseau ou un poisson.",
+  "example": "Le chien est un animal fidèle.",
+  "glosses": {
+   "en": {
+    "simple": "animal",
+    "standard": "animal — a living being that is not a plant"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "animaux"
+  }
+ }
+]

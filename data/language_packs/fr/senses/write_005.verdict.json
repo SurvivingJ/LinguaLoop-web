@@ -1,0 +1,107 @@
+{
+ "ok": 22,
+ "fixed": 3,
+ "skipped": 0,
+ "items": {
+  "quoi": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "trop": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "leurs": {
+   "v": "ok",
+   "note": "ok; owners plural, plural noun"
+  },
+  "ton": {
+   "v": "ok",
+   "note": "ok; vowel-initial feminine covered (ton école)"
+  },
+  "chez": {
+   "v": "fix",
+   "note": "fix: tl_simple narrowed to a house; broadened to a person's home or place (chez le médecin)"
+  },
+  "gens": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "juste": {
+   "v": "ok",
+   "note": "ok; exactness sense kept, only-sense left for companion"
+  },
+  "oui": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "vraiment": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "grand": {
+   "v": "ok",
+   "note": "ok; big/tall kept, figurative great left for companion"
+  },
+  "pays": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ainsi": {
+   "v": "ok",
+   "note": "ok; manner sense kept"
+  },
+  "français (adjective)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "français (noun)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "mes": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "beaucoup": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "jour": {
+   "v": "fix",
+   "note": "fix: tl_simple covered daylight only; broadened to the full day between two mornings, matching tl_standard/gloss"
+  },
+  "comment": {
+   "v": "fix",
+   "note": "fix: tl_simple covered manner only; broadened to cover how a person is, matching the example"
+  },
+  "premier": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "nos": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "parce que": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "personne (noun)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "personne (pronoun)": {
+   "v": "ok",
+   "note": "ok; nobody sense kept, anybody-in-questions left for companion"
+  },
+  "trois": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "cela": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}

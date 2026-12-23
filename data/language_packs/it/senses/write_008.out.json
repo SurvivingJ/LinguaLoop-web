@@ -1,0 +1,486 @@
+[
+ {
+  "lemma": "sotto",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/ˈsot.to/",
+  "tl_simple": "Dice che una cosa sta in basso, con un'altra cosa sopra di lei.",
+  "tl_standard": "Avverbio che indica una posizione più bassa rispetto a un'altra cosa o a un punto di riferimento.",
+  "example": "Guarda sotto, forse è caduto lì.",
+  "glosses": {
+   "en": {
+    "simple": "underneath; below",
+    "standard": "underneath; below; down below — in a lower position"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "diventare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/di.ven.ˈta.re/",
+  "tl_simple": "Cambiare e cominciare a essere una cosa diversa da prima.",
+  "tl_standard": "Passare da una condizione a un'altra, assumendo una nuova qualità o un nuovo stato.",
+  "example": "Da grande voglio diventare medico.",
+  "glosses": {
+   "en": {
+    "simple": "to become",
+    "standard": "to become; to turn into — change into a new state"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "essere",
+   "past_participle": "diventato"
+  }
+ },
+ {
+  "lemma": "leggere",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ˈlɛd.dʒe.re/",
+  "tl_simple": "Guardare le parole scritte e capire che cosa dicono.",
+  "tl_standard": "Interpretare i segni scritti di un testo comprendendone il significato.",
+  "example": "La sera leggo qualche pagina di un libro.",
+  "glosses": {
+   "en": {
+    "simple": "to read",
+    "standard": "to read; to read through; to read aloud"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "letto"
+  }
+ },
+ {
+  "lemma": "guardare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ɡwar.ˈda.re/",
+  "tl_simple": "Mettere gli occhi su una persona o una cosa e seguirla con attenzione.",
+  "tl_standard": "Dirigere lo sguardo verso qualcuno o qualcosa osservandolo con attenzione.",
+  "example": "La sera guardiamo un film insieme.",
+  "glosses": {
+   "en": {
+    "simple": "to look at; to watch",
+    "standard": "to look at; to watch; to observe — direct one's eyes at"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "guardato"
+  }
+ },
+ {
+  "lemma": "tenere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/te.ˈne.re/",
+  "tl_simple": "Avere una cosa in mano o con sé e non lasciarla andare via.",
+  "tl_standard": "Reggere qualcosa con le mani o conservarlo presso di sé senza lasciarlo.",
+  "example": "Tieni tu le chiavi, io ho le mani occupate.",
+  "glosses": {
+   "en": {
+    "simple": "to hold; to keep",
+    "standard": "to hold; to keep; to hold on to — not let go of"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "tenuto",
+   "irregular": true,
+   "present_io": "tengo"
+  }
+ },
+ {
+  "lemma": "conoscere",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ko.ˈnoʃ.ʃe.re/",
+  "tl_simple": "Sapere chi è una persona o com'è un luogo perché lo si è già visto. Può anche dire vedere una persona per la prima volta.",
+  "tl_standard": "Avere esperienza diretta di una persona o di un luogo, o incontrarli per la prima volta.",
+  "example": "Conosco bene Roma, ci vado spesso.",
+  "glosses": {
+   "en": {
+    "simple": "to know; to meet",
+    "standard": "to know; to be acquainted with; to meet — people and places, not facts"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "conosciuto"
+  }
+ },
+ {
+  "lemma": "mese",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈme.se/",
+  "tl_simple": "È una delle dodici parti in cui si divide un anno, come gennaio o maggio.",
+  "tl_standard": "Ciascuna delle dodici parti in cui è diviso l'anno, di durata compresa tra ventotto e trentuno giorni.",
+  "example": "Il prossimo mese vado in vacanza.",
+  "glosses": {
+   "en": {
+    "simple": "month",
+    "standard": "month — one of the twelve parts of a year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "mesi"
+  }
+ },
+ {
+  "lemma": "passare",
+  "pos": "verb",
+  "confidence": 0.86,
+  "pronunciation": "/pas.ˈsa.re/",
+  "tl_simple": "Andare oltre un luogo o vicino a qualcuno, senza fermarsi a lungo.",
+  "tl_standard": "Muoversi attraverso un luogo o accanto a qualcuno proseguendo il cammino.",
+  "example": "Passo da casa tua verso le sei.",
+  "glosses": {
+   "en": {
+    "simple": "to pass; to go by",
+    "standard": "to pass; to go by; to come by; to pass through"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "both",
+   "past_participle": "passato"
+  }
+ },
+ {
+  "lemma": "tipo",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈti.po/",
+  "tl_simple": "È un gruppo di cose o persone che sono simili tra loro.",
+  "tl_standard": "Categoria o specie di cose o persone con caratteristiche comuni.",
+  "example": "Che tipo di musica ti piace?",
+  "glosses": {
+   "en": {
+    "simple": "type; kind",
+    "standard": "type; kind; sort — category with shared features"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "tipi"
+  }
+ },
+ {
+  "lemma": "gruppo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈɡrup.po/",
+  "tl_simple": "Sono più persone o cose messe insieme.",
+  "tl_standard": "Insieme di persone o cose riunite o considerate come un'unità.",
+  "example": "Siamo un gruppo di amici di scuola.",
+  "glosses": {
+   "en": {
+    "simple": "group",
+    "standard": "group; set — people or things together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "gruppi"
+  }
+ },
+ {
+  "lemma": "piccolo",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ˈpik.ko.lo/",
+  "tl_simple": "Dice che una cosa non è grande e occupa poco spazio.",
+  "tl_standard": "Di dimensioni ridotte rispetto alla norma o ad altre cose simili.",
+  "example": "Abito in una piccola casa vicino al mare.",
+  "glosses": {
+   "en": {
+    "simple": "small; little",
+    "standard": "small; little — of reduced size"
+   }
+  },
+  "lexical": {
+   "feminine": "piccola",
+   "plural_m": "piccoli",
+   "plural_f": "piccole"
+  }
+ },
+ {
+  "lemma": "mano",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈma.no/",
+  "tl_simple": "È la parte alla fine del braccio, con cinque dita.",
+  "tl_standard": "Parte terminale del braccio umano, con il palmo e cinque dita, usata per afferrare.",
+  "example": "Alza la mano se hai una domanda.",
+  "glosses": {
+   "en": {
+    "simple": "hand",
+    "standard": "hand — end of the arm, with fingers"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mani"
+  }
+ },
+ {
+  "lemma": "forse",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈfɔr.se/",
+  "tl_simple": "Dice che una cosa può essere vera, ma non ne siamo sicuri.",
+  "tl_standard": "Avverbio che esprime possibilità o incertezza riguardo a quanto si afferma.",
+  "example": "Forse domani piove, prendi l'ombrello.",
+  "glosses": {
+   "en": {
+    "simple": "maybe; perhaps",
+    "standard": "maybe; perhaps; possibly — expressing uncertainty"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "invece",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/in.ˈve.tʃe/",
+  "tl_simple": "Si usa quando una cosa è diversa da un'altra o prende il suo posto.",
+  "tl_standard": "Avverbio che introduce un'alternativa o un contrasto rispetto a quanto detto prima.",
+  "example": "Io resto a casa, tu invece esci.",
+  "glosses": {
+   "en": {
+    "simple": "instead; on the other hand",
+    "standard": "instead; on the other hand; whereas — marking contrast"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "parola",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pa.ˈrɔ.la/",
+  "tl_simple": "È un pezzo di lingua con un significato, come casa o cane.",
+  "tl_standard": "Unità della lingua dotata di un significato e formata da uno o più suoni.",
+  "example": "Non conosco questa parola, che cosa vuol dire?",
+  "glosses": {
+   "en": {
+    "simple": "word",
+    "standard": "word — unit of language with a meaning"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "parole"
+  }
+ },
+ {
+  "lemma": "qualcosa",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/kwal.ˈkɔ.sa/",
+  "tl_simple": "Dice che c'è una cosa, ma non diciamo quale.",
+  "tl_standard": "Pronome indefinito che indica una cosa non precisata.",
+  "example": "Vuoi qualcosa da bere?",
+  "glosses": {
+   "en": {
+    "simple": "something",
+    "standard": "something; anything — an unspecified thing"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "unico",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈu.ni.ko/",
+  "tl_simple": "Dice che ce n'è uno solo e non ce ne sono altri uguali.",
+  "tl_standard": "Che è il solo del suo genere o non ha altri uguali.",
+  "example": "È l'unico negozio aperto la domenica.",
+  "glosses": {
+   "en": {
+    "simple": "only; unique",
+    "standard": "only; unique; sole — the one and only"
+   }
+  },
+  "lexical": {
+   "feminine": "unica",
+   "plural_m": "unici",
+   "plural_f": "uniche"
+  }
+ },
+ {
+  "lemma": "vivere",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/ˈvi.ve.re/",
+  "tl_simple": "Avere la propria casa in un luogo e passarci le giornate.",
+  "tl_standard": "Essere in vita e trascorrere la propria esistenza, anche in un determinato luogo.",
+  "example": "Mia sorella vive a Milano da anni.",
+  "glosses": {
+   "en": {
+    "simple": "to live",
+    "standard": "to live; to reside; to be alive"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "both",
+   "past_participle": "vissuto"
+  }
+ },
+ {
+  "lemma": "ricordare",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ri.kor.ˈda.re/",
+  "tl_simple": "Avere ancora in mente una cosa successa prima.",
+  "tl_standard": "Conservare nella memoria persone, fatti o cose del passato.",
+  "example": "Ricordo bene la nostra prima vacanza.",
+  "glosses": {
+   "en": {
+    "simple": "to remember",
+    "standard": "to remember; to recall — keep in one's memory"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "ricordato"
+  }
+ },
+ {
+  "lemma": "oltre",
+  "pos": "preposition",
+  "confidence": 0.92,
+  "pronunciation": "/ˈol.tre/",
+  "tl_simple": "Dice che una cosa sta più in là di un punto, o è più di una certa quantità.",
+  "tl_standard": "Preposizione che indica un punto situato al di là di un limite, anche in quantità o in aggiunta.",
+  "example": "La farmacia è oltre il ponte.",
+  "glosses": {
+   "en": {
+    "simple": "beyond; over; more than",
+    "standard": "beyond; past; over; more than — past a limit or amount"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "serie",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈsɛ.rje/",
+  "tl_simple": "Sono tante cose uguali o simili messe una dopo l'altra.",
+  "tl_standard": "Successione ordinata di elementi simili o collegati tra loro.",
+  "example": "Guardo una serie in televisione la sera.",
+  "glosses": {
+   "en": {
+    "simple": "series",
+    "standard": "series — ordered set of related things; also a TV series"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "serie"
+  }
+ },
+ {
+  "lemma": "serio",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈsɛ.rjo/",
+  "tl_simple": "Dice che una persona non scherza e pensa bene a quello che fa.",
+  "tl_standard": "Che agisce con impegno e responsabilità, senza leggerezza.",
+  "example": "È una persona seria, puoi fidarti.",
+  "glosses": {
+   "en": {
+    "simple": "serious",
+    "standard": "serious; earnest — not joking, responsible"
+   }
+  },
+  "lexical": {
+   "feminine": "seria",
+   "plural_m": "seri",
+   "plural_f": "serie"
+  }
+ },
+ {
+  "lemma": "numero",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnu.me.ro/",
+  "tl_simple": "È una parola o un segno che dice quante sono le cose, come tre o dieci.",
+  "tl_standard": "Entità matematica usata per contare e misurare, espressa con parole o cifre.",
+  "example": "Qual è il tuo numero di telefono?",
+  "glosses": {
+   "en": {
+    "simple": "number",
+    "standard": "number — for counting; also a phone number"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "numeri"
+  }
+ },
+ {
+  "lemma": "tornare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/tor.ˈna.re/",
+  "tl_simple": "Andare di nuovo nel luogo da cui si era partiti.",
+  "tl_standard": "Rientrare nel luogo di partenza o in un luogo già conosciuto.",
+  "example": "Torno a casa verso le sette.",
+  "glosses": {
+   "en": {
+    "simple": "to return; to come back",
+    "standard": "to return; to come back; to go back — to a place"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "essere",
+   "past_participle": "tornato"
+  }
+ },
+ {
+  "lemma": "uscire",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/uʃ.ˈʃi.re/",
+  "tl_simple": "Andare fuori da un luogo chiuso, come una casa o una stanza.",
+  "tl_standard": "Andare o venire fuori da un luogo chiuso o delimitato.",
+  "example": "Stasera usciamo con gli amici.",
+  "glosses": {
+   "en": {
+    "simple": "to go out; to leave",
+    "standard": "to go out; to come out; to leave — exit a place"
+   }
+  },
+  "lexical": {
+   "class": "-ire",
+   "auxiliary": "essere",
+   "past_participle": "uscito",
+   "irregular": true,
+   "present_io": "esco"
+  }
+ }
+]

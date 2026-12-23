@@ -1,0 +1,495 @@
+[
+ {
+  "confidence": 0.92,
+  "example": "Tengo un mensaje escrito en el papel.",
+  "glosses": {
+   "en": {
+    "simple": "written",
+    "standard": "written; in writing — put down in letters, not spoken"
+   }
+  },
+  "lemma": "escrito",
+  "lexical": {
+   "feminine": "escrita",
+   "plural": "escritos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/es.ˈkɾi.to/",
+  "tl_simple": "Está puesto con letras para que se pueda leer.",
+  "tl_standard": "Que está puesto con letras para ser leído, no dicho con la voz."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Este libro es muy interesante.",
+  "glosses": {
+   "en": {
+    "simple": "interesting",
+    "standard": "interesting; engaging — holding your attention and curiosity"
+   }
+  },
+  "lemma": "interesante",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "interesantes"
+  },
+  "pos": "adjective",
+  "pronunciation": "/in.te.ɾe.ˈsan.te/",
+  "tl_simple": "Hace que quieras saber más o mirar más.",
+  "tl_standard": "Que despierta curiosidad y ganas de saber o mirar más."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Jamás he visto el mar.",
+  "glosses": {
+   "en": {
+    "simple": "never",
+    "standard": "never; not ever — at no time at all"
+   }
+  },
+  "lemma": "jamás",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/xa.ˈmas/",
+  "tl_simple": "En ningún momento, ni una sola vez.",
+  "tl_standard": "Adverbio que indica que algo no ocurre en ningún momento."
+ },
+ {
+  "confidence": 0.88,
+  "example": "El juicio empieza el lunes.",
+  "glosses": {
+   "en": {
+    "simple": "trial",
+    "standard": "trial; court case — a judge hears the facts and decides"
+   }
+  },
+  "lemma": "juicio",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "juicios"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈxwi.sjo/",
+  "tl_simple": "En un tribunal, se escucha a las personas y se decide un caso o un problema.",
+  "tl_standard": "Proceso en un tribunal en el que se examinan los hechos y se decide sobre un caso."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Su idea es muy original.",
+  "glosses": {
+   "en": {
+    "simple": "original",
+    "standard": "original; inventive — new and not copied from anything else"
+   }
+  },
+  "lemma": "original",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "originales"
+  },
+  "pos": "adjective",
+  "pronunciation": "/o.ɾi.ˈxi.nal/",
+  "tl_simple": "Es nuevo y diferente, no es una copia de otra cosa.",
+  "tl_standard": "Nuevo y diferente, creado sin copiar otra cosa."
+ },
+ {
+  "confidence": 0.9,
+  "example": "El peso de la caja es de diez kilos.",
+  "glosses": {
+   "en": {
+    "simple": "weight",
+    "standard": "weight — how heavy a person or thing is"
+   }
+  },
+  "lemma": "peso",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "pesos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpe.so/",
+  "tl_simple": "Dice si una persona o una cosa es ligera o si cuesta mucho levantarla.",
+  "tl_standard": "Medida de lo pesado que es un cuerpo, expresada normalmente en kilos."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La familia es pobre, pero feliz.",
+  "glosses": {
+   "en": {
+    "simple": "poor",
+    "standard": "poor; having little money — without enough to live comfortably"
+   }
+  },
+  "lemma": "pobre",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "pobres"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈpo.bɾe/",
+  "tl_simple": "Tiene muy poco dinero para vivir.",
+  "tl_standard": "Que tiene muy poco dinero para vivir."
+ },
+ {
+  "confidence": 0.9,
+  "example": "La prensa habla del partido.",
+  "glosses": {
+   "en": {
+    "simple": "the press",
+    "standard": "the press; newspapers — people and papers that report the news"
+   }
+  },
+  "lemma": "prensa",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpɾen.sa/",
+  "tl_simple": "Son los periódicos y las personas que cuentan las noticias.",
+  "tl_standard": "Conjunto de periódicos y medios que informan de las noticias."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Esta casa es propiedad de mi tía.",
+  "glosses": {
+   "en": {
+    "simple": "property",
+    "standard": "property — something owned by a person, such as land or a house"
+   }
+  },
+  "lemma": "propiedad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "propiedades"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɾo.pje.ˈdad/",
+  "tl_simple": "Es algo que pertenece a una persona, como una casa o un terreno.",
+  "tl_standard": "Bien que pertenece a una persona, como una casa, un terreno o un negocio."
+ },
+ {
+  "confidence": 0.92,
+  "example": "La revolución cambió el país.",
+  "glosses": {
+   "en": {
+    "simple": "revolution",
+    "standard": "revolution — a great, deep change in a country or society"
+   }
+  },
+  "lemma": "revolución",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "revoluciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/re.bo.lu.ˈsjon/",
+  "tl_simple": "Es un cambio muy grande en un país o en la forma de vivir de la gente.",
+  "tl_standard": "Cambio profundo en el gobierno, la sociedad o la forma de producir de un país."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El equipo celebró su victoria.",
+  "glosses": {
+   "en": {
+    "simple": "victory",
+    "standard": "victory; win — success in a battle, game or contest"
+   }
+  },
+  "lemma": "victoria",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "victorias"
+  },
+  "pos": "noun",
+  "pronunciation": "/bik.ˈto.ɾja/",
+  "tl_simple": "Es ganar una guerra, un partido o una lucha.",
+  "tl_standard": "Triunfo en una guerra, un partido, una competición o una lucha."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Mi voto es para Ana.",
+  "glosses": {
+   "en": {
+    "simple": "vote",
+    "standard": "vote — a person's choice in an election or decision"
+   }
+  },
+  "lemma": "voto",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "votos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈbo.to/",
+  "tl_simple": "Es lo que da cada persona para elegir a alguien o decidir algo entre todos.",
+  "tl_standard": "Elección que expresa una persona en unas elecciones o en una decisión de grupo."
+ },
+ {
+  "confidence": 0.9,
+  "example": "¿Cuál quieres? Quiero éste.",
+  "glosses": {
+   "en": {
+    "simple": "this one",
+    "standard": "this one — a male person or masculine thing near the speaker"
+   }
+  },
+  "lemma": "éste",
+  "lexical": {
+   "feminine": "ésta",
+   "gender": "m",
+   "number": "sg",
+   "plural": "éstos",
+   "feminine_plural": "éstas"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈes.te/",
+  "tl_simple": "Señala a un hombre o a algo como un libro que está cerca de ti.",
+  "tl_standard": "Señala a una persona o cosa cercana de quien habla, cuando es de género masculino."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Cree que el alma nunca muere.",
+  "glosses": {
+   "en": {
+    "simple": "soul",
+    "standard": "soul — the unseen part of a person believed to live after death"
+   }
+  },
+  "lemma": "alma",
+  "lexical": {
+   "article": "el",
+   "gender": "f",
+   "plural": "almas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈal.ma/",
+  "tl_simple": "Es la parte de una persona que no se ve y que, según mucha gente, sigue viva después de la muerte.",
+  "tl_standard": "Parte no visible de una persona que, según muchas creencias, sigue existiendo después de la muerte."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Tenemos que hablar de ese asunto.",
+  "glosses": {
+   "en": {
+    "simple": "matter; issue",
+    "standard": "matter; issue; subject — something to talk about or deal with"
+   }
+  },
+  "lemma": "asunto",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "asuntos"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.ˈsun.to/",
+  "tl_simple": "Es un tema o un problema del que se habla o que hay que resolver.",
+  "tl_standard": "Tema o problema del que se trata o que hay que resolver."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Estoy completamente seguro.",
+  "glosses": {
+   "en": {
+    "simple": "completely",
+    "standard": "completely; totally — in every way, with nothing missing"
+   }
+  },
+  "lemma": "completamente",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/kom.ple.ta.ˈmen.te/",
+  "tl_simple": "En todo, sin que falte nada.",
+  "tl_standard": "De manera total, en todo y sin que falte nada."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Su conocimiento de la historia es grande.",
+  "glosses": {
+   "en": {
+    "simple": "knowledge",
+    "standard": "knowledge — what a person knows from learning or experience"
+   }
+  },
+  "lemma": "conocimiento",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "conocimientos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ko.no.si.ˈmjen.to/",
+  "tl_simple": "Es lo que sabes de las cosas porque las has aprendido o vivido.",
+  "tl_standard": "Lo que una persona sabe por haberlo aprendido o vivido."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Soy estudiante de español.",
+  "glosses": {
+   "en": {
+    "simple": "student",
+    "standard": "student — a person who studies at a school or university"
+   }
+  },
+  "lemma": "estudiante",
+  "lexical": {
+   "article": "el/la",
+   "feminine": "estudiante",
+   "gender": "m/f",
+   "plural": "estudiantes"
+  },
+  "pos": "noun",
+  "pronunciation": "/es.tu.ˈdjan.te/",
+  "tl_simple": "Es una persona que está aprendiendo algo, en una escuela o por su cuenta.",
+  "tl_standard": "Persona que estudia una materia o una actividad, en un centro de enseñanza o por su cuenta."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Mi madre trabaja en un hospital.",
+  "glosses": {
+   "en": {
+    "simple": "hospital",
+    "standard": "hospital — a place where doctors treat sick or injured people"
+   }
+  },
+  "lemma": "hospital",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "hospitales"
+  },
+  "pos": "noun",
+  "pronunciation": "/os.pi.ˈtal/",
+  "tl_simple": "Es un lugar donde los médicos cuidan a las personas enfermas.",
+  "tl_standard": "Lugar donde médicos y enfermeras atienden a personas enfermas o heridas."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Todo humano necesita agua y comida.",
+  "glosses": {
+   "en": {
+    "simple": "human being",
+    "standard": "human being; person — a member of the human species"
+   }
+  },
+  "lemma": "humano",
+  "lexical": {
+   "article": "el",
+   "feminine": "humana",
+   "gender": "m",
+   "plural": "humanos"
+  },
+  "pos": "noun",
+  "pronunciation": "/u.ˈma.no/",
+  "tl_simple": "Es una persona, como tú o como yo.",
+  "tl_standard": "Persona, miembro de la especie a la que pertenecen todos los hombres y mujeres."
+ },
+ {
+  "confidence": 0.88,
+  "example": "La marcha llegó a la plaza.",
+  "glosses": {
+   "en": {
+    "simple": "march",
+    "standard": "march — a walk by a large group, often to protest"
+   }
+  },
+  "lemma": "marcha",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "marchas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmaɾ.tʃa/",
+  "tl_simple": "Mucha gente camina junta por la calle, a veces para pedir algo.",
+  "tl_standard": "Caminata de un grupo grande de personas, a menudo para protestar o pedir algo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Me duele el pie izquierdo.",
+  "glosses": {
+   "en": {
+    "simple": "foot",
+    "standard": "foot — the part at the end of the leg that you stand on"
+   }
+  },
+  "lemma": "pie",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "pies"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpje/",
+  "tl_simple": "Es la parte del cuerpo que está al final de la pierna y con la que caminas.",
+  "tl_standard": "Parte del cuerpo al final de la pierna, que se apoya en el suelo al caminar."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La tecnología cambia muy rápido.",
+  "glosses": {
+   "en": {
+    "simple": "technology",
+    "standard": "technology — machines and methods created using science"
+   }
+  },
+  "lemma": "tecnología",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "tecnologías"
+  },
+  "pos": "noun",
+  "pronunciation": "/tek.no.lo.ˈxi.a/",
+  "tl_simple": "Son las máquinas, herramientas y formas de hacer cosas que la gente crea usando la ciencia.",
+  "tl_standard": "Conjunto de máquinas, herramientas y métodos creados con ayuda de la ciencia."
+ },
+ {
+  "confidence": 0.95,
+  "example": "En verano voy a la playa.",
+  "glosses": {
+   "en": {
+    "simple": "summer",
+    "standard": "summer — the warmest season of the year"
+   }
+  },
+  "lemma": "verano",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "veranos"
+  },
+  "pos": "noun",
+  "pronunciation": "/be.ˈɾa.no/",
+  "tl_simple": "Es la parte del año en la que hace más calor.",
+  "tl_standard": "Estación del año en la que hace más calor."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Quiero aprender español.",
+  "glosses": {
+   "en": {
+    "simple": "to learn",
+    "standard": "to learn — to gain knowledge or a new skill"
+   }
+  },
+  "lemma": "aprender",
+  "lexical": {
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "aprendido",
+   "present_yo": "aprendo",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/a.pɾen.ˈdeɾ/",
+  "tl_simple": "Es llegar a saber algo nuevo o a saber hacer algo nuevo.",
+  "tl_standard": "Llegar a saber algo o a saber hacer algo mediante el estudio o la práctica."
+ }
+]

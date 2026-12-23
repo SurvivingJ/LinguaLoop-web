@@ -1,0 +1,505 @@
+[
+ {
+  "lemma": "rifiuto",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ri.ˈfju.to/",
+  "tl_simple": "Sono le cose che buttiamo via perché non ci servono più, come bottiglie vuote o carta sporca.",
+  "tl_standard": "Materiale o oggetti scartati perché non più utili, raccolti per essere smaltiti.",
+  "example": "Metti i rifiuti nel bidone fuori casa.",
+  "glosses": {
+   "en": {
+    "simple": "waste; rubbish",
+    "standard": "waste; rubbish; refuse — material thrown away as no longer useful"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "rifiuti"
+  }
+ },
+ {
+  "lemma": "mobile",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɔ.bi.le/",
+  "tl_simple": "È una cosa che sta in una stanza e serve per sedersi, dormire o mettere via le cose, come un tavolo o un letto.",
+  "tl_standard": "Oggetto d'arredo di una stanza, come un tavolo, un letto o un armadio.",
+  "example": "Abbiamo comprato un mobile nuovo per la cucina.",
+  "glosses": {
+   "en": {
+    "simple": "piece of furniture",
+    "standard": "piece of furniture — a table, bed, wardrobe and the like"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "mobili"
+  }
+ },
+ {
+  "lemma": "mobile",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈmɔ.bi.le/",
+  "tl_simple": "Dice che una cosa si può spostare da un posto a un altro.",
+  "tl_standard": "Che può essere spostato o muoversi da un luogo a un altro.",
+  "example": "Questo scaffale è mobile e posso spostarlo.",
+  "glosses": {
+   "en": {
+    "simple": "movable; mobile",
+    "standard": "movable; mobile — able to be moved from one place to another"
+   }
+  },
+  "lexical": {
+   "feminine": "mobile",
+   "plural_m": "mobili",
+   "plural_f": "mobili"
+  }
+ },
+ {
+  "lemma": "verificare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ve.ri.fi.ˈka.re/",
+  "tl_simple": "Vuol dire guardare bene una cosa per essere sicuri che è giusta o vera.",
+  "tl_standard": "Controllare qualcosa per accertarne la verità, l'esattezza o il buon funzionamento.",
+  "example": "Verifica l'orario del treno prima di partire.",
+  "glosses": {
+   "en": {
+    "simple": "to check; to verify",
+    "standard": "to check; to verify — make sure something is true or right"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "verificato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "ospite",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈɔs.pi.te/",
+  "tl_simple": "È una persona che viene a casa tua o in un albergo per un po' di tempo.",
+  "tl_standard": "Persona accolta in casa d'altri o in una struttura ricettiva per un soggiorno.",
+  "example": "Stasera abbiamo un ospite a cena.",
+  "glosses": {
+   "en": {
+    "simple": "guest",
+    "standard": "guest — person staying in someone's home or a hotel"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "l'",
+   "plural": "ospiti",
+   "feminine": "ospite"
+  }
+ },
+ {
+  "lemma": "sostanza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/sos.ˈtan.tsa/",
+  "tl_simple": "È la materia di cui è fatta una cosa, come l'acqua o il sale.",
+  "tl_standard": "Materia di cui è costituito un corpo o un prodotto.",
+  "example": "Questa sostanza è pericolosa per la salute.",
+  "glosses": {
+   "en": {
+    "simple": "substance",
+    "standard": "substance — the material something is made of"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sostanze"
+  }
+ },
+ {
+  "lemma": "proveniente",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/pro.ve.ˈnjɛn.te/",
+  "tl_simple": "Dice da quale luogo o da quale persona arriva una cosa.",
+  "tl_standard": "Originario di un luogo o derivante da una persona o da una fonte.",
+  "example": "È un vino proveniente dalla Toscana.",
+  "glosses": {
+   "en": {
+    "simple": "coming from",
+    "standard": "coming from; originating in — arriving from a place or source"
+   }
+  },
+  "lexical": {
+   "feminine": "proveniente",
+   "plural_m": "provenienti",
+   "plural_f": "provenienti"
+  }
+ },
+ {
+  "lemma": "pesce",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈpeʃ.ʃe/",
+  "tl_simple": "È un animale che vive nell'acqua e nuota.",
+  "tl_standard": "Animale vertebrato che vive nell'acqua, respira con le branchie e si muove nuotando.",
+  "example": "Nel lago ci sono molti pesci.",
+  "glosses": {
+   "en": {
+    "simple": "fish",
+    "standard": "fish — animal that lives and swims in water"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "pesci"
+  }
+ },
+ {
+  "lemma": "ripresa",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ri.ˈpre.sa/",
+  "tl_simple": "È quando una cosa che andava male comincia ad andare meglio.",
+  "tl_standard": "Miglioramento o ritorno a una condizione migliore dopo un periodo difficile.",
+  "example": "L'economia mostra segni di ripresa.",
+  "glosses": {
+   "en": {
+    "simple": "recovery",
+    "standard": "recovery — return to a better state after a bad period"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "riprese"
+  }
+ },
+ {
+  "lemma": "resistenza",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/re.zis.ˈtɛn.tsa/",
+  "tl_simple": "È la forza con cui una persona o una cosa si oppone a chi la spinge o la vuole cambiare.",
+  "tl_standard": "Capacità o azione di opporsi a una forza, a una pressione o a un cambiamento.",
+  "example": "La resistenza dei cittadini ha fermato il progetto.",
+  "glosses": {
+   "en": {
+    "simple": "resistance",
+    "standard": "resistance — opposing a force, pressure or change"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "resistenze"
+  }
+ },
+ {
+  "lemma": "amministrativo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/am.mi.nis.tra.ˈti.vo/",
+  "tl_simple": "Riguarda il lavoro di chi organizza e gestisce un ufficio, una città o un'azienda.",
+  "tl_standard": "Relativo alla gestione e all'organizzazione di un ente, di un ufficio o di un'azienda.",
+  "example": "Lavora in un ufficio amministrativo.",
+  "glosses": {
+   "en": {
+    "simple": "administrative",
+    "standard": "administrative — relating to managing an organisation or office"
+   }
+  },
+  "lexical": {
+   "feminine": "amministrativa",
+   "plural_m": "amministrativi",
+   "plural_f": "amministrative"
+  }
+ },
+ {
+  "lemma": "tassa",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈtas.sa/",
+  "tl_simple": "Sono i soldi che le persone danno allo Stato per i servizi di tutti.",
+  "tl_standard": "Somma di denaro che i cittadini devono versare allo Stato o a un ente pubblico.",
+  "example": "Ogni anno pago le tasse.",
+  "glosses": {
+   "en": {
+    "simple": "tax",
+    "standard": "tax — money citizens must pay to the state"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tasse"
+  }
+ },
+ {
+  "lemma": "fissare",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/fis.ˈsa.re/",
+  "tl_simple": "Vuol dire decidere una cosa, come un giorno o un prezzo, e non cambiarla più.",
+  "tl_standard": "Stabilire in modo definitivo qualcosa, come una data, un prezzo o un appuntamento.",
+  "example": "Abbiamo fissato la riunione per domani.",
+  "glosses": {
+   "en": {
+    "simple": "to set; to fix",
+    "standard": "to set; to fix — decide a date, price or meeting for good"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "fissato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "castello",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kas.ˈtɛl.lo/",
+  "tl_simple": "È un edificio grande e forte, con muri spessi e torri, costruito per difendersi dai nemici.",
+  "tl_standard": "Edificio fortificato, spesso con torri e mura spesse, costruito per difesa e residenza.",
+  "example": "Il castello è sulla collina.",
+  "glosses": {
+   "en": {
+    "simple": "castle",
+    "standard": "castle — large fortified building with towers"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "castelli"
+  }
+ },
+ {
+  "lemma": "esporre",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/es.ˈpor.re/",
+  "tl_simple": "Vuol dire mettere una cosa in un posto dove tutti possono vederla.",
+  "tl_standard": "Mettere qualcosa in vista in un luogo pubblico, per mostrarla ad altre persone.",
+  "example": "Il museo espone quadri antichi.",
+  "glosses": {
+   "en": {
+    "simple": "to display; to exhibit",
+    "standard": "to display; to exhibit — put something where people can see it"
+   }
+  },
+  "lexical": {
+   "class": "-rre",
+   "auxiliary": "avere",
+   "past_participle": "esposto",
+   "irregular": true,
+   "present_io": "espongo"
+  }
+ },
+ {
+  "lemma": "musicale",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/mu.zi.ˈka.le/",
+  "tl_simple": "Riguarda la musica o le canzoni.",
+  "tl_standard": "Relativo alla musica o proprio della musica.",
+  "example": "Ha un grande talento musicale.",
+  "glosses": {
+   "en": {
+    "simple": "musical",
+    "standard": "musical — relating to music"
+   }
+  },
+  "lexical": {
+   "feminine": "musicale",
+   "plural_m": "musicali",
+   "plural_f": "musicali"
+  }
+ },
+ {
+  "lemma": "blu",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ˈblu/",
+  "tl_simple": "È il colore del cielo di giorno e del mare.",
+  "tl_standard": "Del colore del cielo sereno e del mare.",
+  "example": "Indossa una camicia blu.",
+  "glosses": {
+   "en": {
+    "simple": "blue",
+    "standard": "blue — colour of a clear sky and the sea, same form always"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "portata",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/por.ˈta.ta/",
+  "tl_simple": "È una delle parti di un pasto, come la pasta o la carne, che arriva a tavola.",
+  "tl_standard": "Ciascuna delle pietanze servite in successione durante un pasto.",
+  "example": "La prima portata è la pasta.",
+  "glosses": {
+   "en": {
+    "simple": "course",
+    "standard": "course — one dish served as part of a meal"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "portate"
+  }
+ },
+ {
+  "lemma": "pubblicità",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pub.bli.tʃi.ˈta/",
+  "tl_simple": "Sono i messaggi che le aziende mostrano per far conoscere e vendere le loro cose.",
+  "tl_standard": "Attività e messaggi usati per far conoscere e vendere un prodotto o un servizio.",
+  "example": "La pubblicità in televisione è troppo lunga.",
+  "glosses": {
+   "en": {
+    "simple": "advertising",
+    "standard": "advertising — messages used to sell products or services"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "pubblicità"
+  }
+ },
+ {
+  "lemma": "tour",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈtur/",
+  "tl_simple": "È un viaggio in cui si visitano più posti, uno dopo l'altro.",
+  "tl_standard": "Viaggio organizzato con tappe in più luoghi, o giro di visite in una zona.",
+  "example": "Abbiamo fatto un tour della città.",
+  "glosses": {
+   "en": {
+    "simple": "tour",
+    "standard": "tour — organised trip visiting several places"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "tour"
+  }
+ },
+ {
+  "lemma": "venerdì",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ve.ner.ˈdi/",
+  "tl_simple": "È il giorno della settimana dopo giovedì e prima di sabato.",
+  "tl_standard": "Giorno della settimana che segue il giovedì e precede il sabato.",
+  "example": "Venerdì sera usciamo con gli amici.",
+  "glosses": {
+   "en": {
+    "simple": "Friday",
+    "standard": "Friday — day after Thursday and before Saturday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "venerdì"
+  }
+ },
+ {
+  "lemma": "fianco",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈfjan.ko/",
+  "tl_simple": "È la parte del corpo tra le costole e la gamba, a destra o a sinistra.",
+  "tl_standard": "Parte laterale del corpo umano, tra le costole e l'anca.",
+  "example": "Mi fa male il fianco destro.",
+  "glosses": {
+   "en": {
+    "simple": "side; flank",
+    "standard": "side; flank — side of the body between ribs and hip"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "fianchi"
+  }
+ },
+ {
+  "lemma": "differente",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/dif.fe.ˈrɛn.te/",
+  "tl_simple": "Dice che una cosa non è uguale a un'altra.",
+  "tl_standard": "Che non è uguale a qualcos'altro per natura, forma o qualità.",
+  "example": "Abbiamo idee molto differenti.",
+  "glosses": {
+   "en": {
+    "simple": "different",
+    "standard": "different — not the same as something else"
+   }
+  },
+  "lexical": {
+   "feminine": "differente",
+   "plural_m": "differenti",
+   "plural_f": "differenti"
+  }
+ },
+ {
+  "lemma": "pranzo",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈpran.tso/",
+  "tl_simple": "È il pasto che si mangia a metà giornata.",
+  "tl_standard": "Pasto principale consumato a metà giornata.",
+  "example": "A pranzo mangio sempre la pasta.",
+  "glosses": {
+   "en": {
+    "simple": "lunch",
+    "standard": "lunch — meal eaten in the middle of the day"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "pranzi"
+  }
+ },
+ {
+  "lemma": "scoperta",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/sko.ˈpɛr.ta/",
+  "tl_simple": "È quando si trova o si capisce una cosa nuova che prima nessuno conosceva.",
+  "tl_standard": "Ritrovamento o conoscenza di qualcosa che prima era ignoto.",
+  "example": "È stata una scoperta importante per la scienza.",
+  "glosses": {
+   "en": {
+    "simple": "discovery",
+    "standard": "discovery — finding or learning something previously unknown"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "scoperte"
+  }
+ }
+]

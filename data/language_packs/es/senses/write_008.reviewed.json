@@ -1,0 +1,489 @@
+[
+ {
+  "lemma": "política",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/po.ˈli.ti.ka/",
+  "tl_simple": "Es el trabajo de gobernar un país y de decidir sus reglas.",
+  "tl_standard": "Actividad de gobernar un Estado y de organizar la vida pública de una sociedad.",
+  "example": "Mi hermana estudia política en la universidad.",
+  "glosses": {
+   "en": {
+    "simple": "politics",
+    "standard": "politics; government and public affairs"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "problema",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/pɾo.ˈble.ma/",
+  "tl_simple": "Es algo difícil que hay que arreglar o resolver.",
+  "tl_standard": "Dificultad o asunto que requiere una solución.",
+  "example": "Tengo un problema con el coche.",
+  "glosses": {
+   "en": {
+    "simple": "problem",
+    "standard": "problem; difficulty that needs solving"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "problemas"
+  }
+ },
+ {
+  "lemma": "punto",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈpun.to/",
+  "tl_simple": "Es una marquita muy pequeña, como la que va al final de una frase.",
+  "tl_standard": "Señal o marca muy pequeña, como la que cierra una oración escrita.",
+  "example": "Pon un punto al final de la frase.",
+  "glosses": {
+   "en": {
+    "simple": "point; dot; full stop",
+    "standard": "point; dot; full stop — small mark, also in writing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "puntos"
+  }
+ },
+ {
+  "lemma": "agua",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈa.ɡwa/",
+  "tl_simple": "Es lo que bebemos cada día y llena los ríos y el mar.",
+  "tl_standard": "Líquido transparente e incoloro que bebemos y que forma ríos, lagos y mares.",
+  "example": "Quiero un vaso de agua, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "water",
+    "standard": "water — feminine, but takes the masculine-looking article in the singular"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "equipo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/e.ˈki.po/",
+  "tl_simple": "Es un grupo de personas que juegan o trabajan juntas.",
+  "tl_standard": "Grupo de personas que trabajan o juegan juntas con un mismo fin.",
+  "example": "Nuestro equipo ganó el partido ayer.",
+  "glosses": {
+   "en": {
+    "simple": "team",
+    "standard": "team; group working or playing together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "equipos"
+  }
+ },
+ {
+  "lemma": "guerra",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈɡe.ra/",
+  "tl_simple": "Es cuando dos países o grupos luchan con armas durante mucho tiempo.",
+  "tl_standard": "Lucha armada entre países o entre grupos dentro de un país.",
+  "example": "La guerra duró muchos años.",
+  "glosses": {
+   "en": {
+    "simple": "war",
+    "standard": "war; armed conflict"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "guerras"
+  }
+ },
+ {
+  "lemma": "saber",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/sa.ˈbeɾ/",
+  "tl_simple": "Es tener algo en la cabeza porque lo aprendiste antes.",
+  "tl_standard": "Conocer un hecho o la manera de hacer algo.",
+  "example": "¿Sabes dónde está la estación?",
+  "glosses": {
+   "en": {
+    "simple": "to know",
+    "standard": "to know — a fact, or how to do something"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "present_yo": "sé",
+   "past_participle": "sabido",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "ante",
+  "pos": "preposition",
+  "confidence": 0.92,
+  "pronunciation": "/ˈan.te/",
+  "tl_simple": "Dice que algo está delante de una persona o de una cosa.",
+  "tl_standard": "Preposición formal que sitúa algo delante de una persona o cosa, o antes que ella.",
+  "example": "Habló ante mucha gente en la plaza.",
+  "glosses": {
+   "en": {
+    "simple": "before; in front of",
+    "standard": "before; in front of — formal, in the presence of"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sin embargo",
+  "pos": "idiom",
+  "confidence": 0.95,
+  "pronunciation": "/sin.em.ˈbaɾ.ɡo/",
+  "tl_simple": "Se dice cuando lo que sigue es distinto de lo que esperabas.",
+  "tl_standard": "Expresión que introduce una idea contraria o distinta de la anterior.",
+  "example": "Estaba cansado; sin embargo, siguió trabajando.",
+  "glosses": {
+   "en": {
+    "simple": "however",
+    "standard": "however; nevertheless"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "favor",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fa.ˈboɾ/",
+  "tl_simple": "Es una ayuda que haces por otra persona porque te la pide.",
+  "tl_standard": "Ayuda o servicio que se hace a alguien que lo pide.",
+  "example": "¿Me haces un favor, por favor?",
+  "glosses": {
+   "en": {
+    "simple": "favour",
+    "standard": "favour; in the set phrase meaning please"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "favores"
+  }
+ },
+ {
+  "lemma": "gustar",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ɡus.ˈtaɾ/",
+  "tl_simple": "Se dice cuando algo te hace feliz y quieres más de eso.",
+  "tl_standard": "Resultar agradable o atractivo para alguien.",
+  "example": "Me gusta mucho la música.",
+  "glosses": {
+   "en": {
+    "simple": "to like",
+    "standard": "to like — literally to be pleasing to someone"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "gustado",
+   "stem_change": "none",
+   "construction": "me gusta + noun"
+  }
+ },
+ {
+  "lemma": "importante",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/im.poɾ.ˈtan.te/",
+  "tl_simple": "Dice que algo vale mucho y hay que cuidarlo o pensarlo bien.",
+  "tl_standard": "Que tiene gran valor o efecto.",
+  "example": "Es importante dormir bien cada noche.",
+  "glosses": {
+   "en": {
+    "simple": "important",
+    "standard": "important; of great value"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "importantes"
+  }
+ },
+ {
+  "lemma": "información",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/in.foɾ.ma.ˈsjon/",
+  "tl_simple": "Son datos o noticias que te ayudan a saber algo.",
+  "tl_standard": "Conjunto de datos o noticias que permiten conocer algo.",
+  "example": "Busco información sobre los trenes.",
+  "glosses": {
+   "en": {
+    "simple": "information",
+    "standard": "information; facts or news"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "mañana",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ma.ˈɲa.na/",
+  "tl_simple": "Es la primera parte del día, cuando sale el sol.",
+  "tl_standard": "Primera parte del día, desde que amanece hasta el mediodía.",
+  "example": "Trabajo por la mañana y estudio por la tarde.",
+  "glosses": {
+   "en": {
+    "simple": "morning",
+    "standard": "morning; early part of the day"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mañanas"
+  }
+ },
+ {
+  "lemma": "mañana",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/ma.ˈɲa.na/",
+  "tl_simple": "Es el día que viene después de hoy.",
+  "tl_standard": "Adverbio que indica el día siguiente al de hoy.",
+  "example": "Mañana voy a visitar a mi abuela.",
+  "glosses": {
+   "en": {
+    "simple": "tomorrow",
+    "standard": "tomorrow; the day after today"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "semana",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/se.ˈma.na/",
+  "tl_simple": "Son siete días seguidos, de lunes a domingo.",
+  "tl_standard": "Periodo de siete días consecutivos.",
+  "example": "La semana que viene tengo vacaciones.",
+  "glosses": {
+   "en": {
+    "simple": "week",
+    "standard": "week; seven days"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "semanas"
+  }
+ },
+ {
+  "lemma": "claro",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkla.ɾo/",
+  "tl_simple": "Dice que algo se entiende muy bien, sin dudas.",
+  "tl_standard": "Que se entiende con facilidad y sin confusión.",
+  "example": "Su explicación fue muy clara.",
+  "glosses": {
+   "en": {
+    "simple": "clear",
+    "standard": "clear; as an exclamation, of course"
+   }
+  },
+  "lexical": {
+   "feminine": "clara",
+   "plural": "claros",
+   "feminine_plural": "claras"
+  }
+ },
+ {
+  "lemma": "dinero",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/di.ˈne.ɾo/",
+  "tl_simple": "Es lo que usas para pagar cuando compras algo.",
+  "tl_standard": "Medio de pago aceptado para comprar bienes y servicios.",
+  "example": "No llevo dinero en la cartera.",
+  "glosses": {
+   "en": {
+    "simple": "money",
+    "standard": "money; cash"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "social",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/so.ˈsjal/",
+  "tl_simple": "Dice que algo tiene que ver con la gente y con vivir juntos.",
+  "tl_standard": "Relativo a la sociedad y a las relaciones entre las personas.",
+  "example": "Es un problema social de la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "social",
+    "standard": "social; relating to society and people"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "sociales"
+  }
+ },
+ {
+  "lemma": "ejemplo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/e.ˈxem.plo/",
+  "tl_simple": "Es una cosa que muestras para que otros entiendan tu idea.",
+  "tl_standard": "Caso o hecho que se cita para explicar o ilustrar algo.",
+  "example": "Por ejemplo, el lunes es un día de la semana.",
+  "glosses": {
+   "en": {
+    "simple": "example",
+    "standard": "example; in the set phrase meaning for example"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "ejemplos"
+  }
+ },
+ {
+  "lemma": "hora",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈo.ɾa/",
+  "tl_simple": "Es una parte del día; el día tiene veinticuatro de ellas.",
+  "tl_standard": "Unidad de tiempo equivalente a sesenta minutos.",
+  "example": "Esperé una hora en la estación.",
+  "glosses": {
+   "en": {
+    "simple": "hour",
+    "standard": "hour; sixty minutes"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "horas"
+  }
+ },
+ {
+  "lemma": "igual",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/i.ˈɡwal/",
+  "tl_simple": "Dice que dos cosas son lo mismo, sin ninguna diferencia.",
+  "tl_standard": "Que es lo mismo que otra cosa en cantidad, calidad o aspecto.",
+  "example": "Mi casa es igual que la tuya.",
+  "glosses": {
+   "en": {
+    "simple": "same; equal",
+    "standard": "same; equal; identical"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "iguales"
+  }
+ },
+ {
+  "lemma": "número",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnu.me.ɾo/",
+  "tl_simple": "Es lo que usas para contar, como uno, dos o tres.",
+  "tl_standard": "Signo o palabra que expresa una cantidad.",
+  "example": "¿Cuál es tu número de teléfono?",
+  "glosses": {
+   "en": {
+    "simple": "number",
+    "standard": "number; figure used for counting"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "números"
+  }
+ },
+ {
+  "lemma": "ti",
+  "pos": "pronoun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈti/",
+  "tl_simple": "Se usa después de palabras como para o de cuando hablas con un amigo.",
+  "tl_standard": "Pronombre personal tónico de segunda persona singular usado tras preposición.",
+  "example": "Este regalo es para ti.",
+  "glosses": {
+   "en": {
+    "simple": "you",
+    "standard": "you — after a preposition, informal singular"
+   }
+  },
+  "lexical": {
+   "person": "2",
+   "number": "sg",
+   "gender": "m/f"
+  }
+ },
+ {
+  "lemma": "millón",
+  "pos": "numeral",
+  "confidence": 0.96,
+  "pronunciation": "/mi.ˈʝon/",
+  "tl_simple": "Es una cantidad muy grande: mil veces mil.",
+  "tl_standard": "Numeral que expresa la cantidad de mil millares.",
+  "example": "La ciudad tiene un millón de habitantes.",
+  "glosses": {
+   "en": {
+    "simple": "million",
+    "standard": "million; a thousand thousand"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "millones"
+  }
+ }
+]

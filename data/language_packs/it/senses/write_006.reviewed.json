@@ -1,0 +1,477 @@
+[
+  {
+    "confidence": 0.95,
+    "example": "Credo a quello che dici.",
+    "glosses": {
+      "en": {
+        "simple": "to believe",
+        "standard": "to believe; to trust in"
+      }
+    },
+    "lemma": "credere",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ere"
+    },
+    "pos": "verb",
+    "pronunciation": "/ˈkrɛ.de.re/",
+    "tl_simple": "Vuol dire pensare che una cosa è vera, anche senza vederla.",
+    "tl_standard": "Verbo che indica il ritenere vera una cosa o il fidarsi di qualcuno."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Marco sembra stanco oggi.",
+    "glosses": {
+      "en": {
+        "simple": "to seem",
+        "standard": "to seem; to appear"
+      }
+    },
+    "lemma": "sembrare",
+    "lexical": {
+      "auxiliary": "essere",
+      "class": "-are"
+    },
+    "pos": "verb",
+    "pronunciation": "/sem.ˈbra.re/",
+    "tl_simple": "Vuol dire dare l'idea di essere in un certo modo.",
+    "tl_standard": "Verbo che indica l'apparire o il dare l'impressione di essere in un certo modo."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Lui abita vicino a casa mia.",
+    "glosses": {
+      "en": {
+        "simple": "he; him",
+        "standard": "he; him — masculine singular pronoun"
+      }
+    },
+    "lemma": "lui",
+    "lexical": {
+      "gender": "m",
+      "number": "sg",
+      "person": "3"
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈluj/",
+    "tl_simple": "Si usa per parlare di un uomo o di un ragazzo, senza dire il suo nome.",
+    "tl_standard": "Pronome personale maschile di terza persona singolare, usato come soggetto o dopo una preposizione."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Sento un rumore in cucina.",
+    "glosses": {
+      "en": {
+        "simple": "to hear",
+        "standard": "to hear — perceive sounds"
+      }
+    },
+    "lemma": "sentire",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ire"
+    },
+    "pos": "verb",
+    "pronunciation": "/sen.ˈti.re/",
+    "tl_simple": "Vuol dire ricevere suoni con le orecchie.",
+    "tl_standard": "Verbo che indica il percepire suoni o rumori con l'udito."
+  },
+  {
+    "confidence": 0.95,
+    "example": "È vero che piove oggi.",
+    "glosses": {
+      "en": {
+        "simple": "true",
+        "standard": "true — corresponding to reality"
+      }
+    },
+    "lemma": "vero",
+    "lexical": {
+      "forms": "vero, vera, veri, vere"
+    },
+    "pos": "adjective",
+    "pronunciation": "/ˈve.ro/",
+    "tl_simple": "Dice che una cosa è così come si racconta, senza bugie.",
+    "tl_standard": "Aggettivo che indica ciò che corrisponde alla realtà o a quanto affermato."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Quell'uomo lavora in banca.",
+    "glosses": {
+      "en": {
+        "simple": "man",
+        "standard": "man; adult male"
+      }
+    },
+    "lemma": "uomo",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "uomini"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈwɔ.mo/",
+    "tl_simple": "È un maschio grande, non più un bambino.",
+    "tl_standard": "Persona adulta di sesso maschile."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Sono contro questa idea.",
+    "glosses": {
+      "en": {
+        "simple": "against",
+        "standard": "against; opposed to"
+      }
+    },
+    "lemma": "contro",
+    "lexical": {},
+    "pos": "preposition",
+    "pronunciation": "/ˈkon.tro/",
+    "tl_simple": "Dice che qualcuno non è d'accordo con una persona o un'idea.",
+    "tl_standard": "Preposizione che indica opposizione o avversione verso qualcuno o qualcosa."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Quella donna insegna a scuola.",
+    "glosses": {
+      "en": {
+        "simple": "woman",
+        "standard": "woman; adult female"
+      }
+    },
+    "lemma": "donna",
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "donne"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈdɔn.na/",
+    "tl_simple": "È una femmina grande, non più una bambina.",
+    "tl_standard": "Persona adulta di sesso femminile."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Segui me, conosco la strada.",
+    "glosses": {
+      "en": {
+        "simple": "to follow",
+        "standard": "to follow; to go after"
+      }
+    },
+    "lemma": "seguire",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ire"
+    },
+    "pos": "verb",
+    "pronunciation": "/se.ˈɡwi.re/",
+    "tl_simple": "Vuol dire andare dietro a qualcuno, nella stessa direzione.",
+    "tl_standard": "Verbo che indica l'andare dietro a qualcuno o qualcosa nella stessa direzione."
+  },
+  {
+    "confidence": 0.93,
+    "example": "I libri? Li ho messi sul tavolo.",
+    "glosses": {
+      "en": {
+        "simple": "them",
+        "standard": "them — masculine plural direct object"
+      }
+    },
+    "lemma": "li",
+    "lexical": {
+      "gender": "m",
+      "number": "pl",
+      "person": "3"
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈli/",
+    "tl_simple": "Si usa per parlare di più uomini o cose maschili, quando ricevono l'azione.",
+    "tl_standard": "Pronome personale atono maschile plurale usato come complemento oggetto."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Leggo mentre tu cucini.",
+    "glosses": {
+      "en": {
+        "simple": "while",
+        "standard": "while — during the time that"
+      }
+    },
+    "lemma": "mentre",
+    "lexical": {},
+    "pos": "conjunction",
+    "pronunciation": "/ˈmen.tre/",
+    "tl_simple": "Si usa per dire che due cose succedono nello stesso tempo.",
+    "tl_standard": "Congiunzione che introduce un'azione contemporanea a quella della frase principale."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Posso chiedere una cosa?",
+    "glosses": {
+      "en": {
+        "simple": "to ask",
+        "standard": "to ask; to ask a question"
+      }
+    },
+    "lemma": "chiedere",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ere",
+      "past_participle": "chiesto"
+    },
+    "pos": "verb",
+    "pronunciation": "/ˈkjɛ.de.re/",
+    "tl_simple": "Vuol dire fare una domanda a qualcuno.",
+    "tl_standard": "Verbo che indica il rivolgersi a qualcuno per ottenere un'informazione o una risposta."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Questo libro è diverso da quello.",
+    "glosses": {
+      "en": {
+        "simple": "different",
+        "standard": "different; not the same"
+      }
+    },
+    "lemma": "diverso",
+    "lexical": {
+      "forms": "diverso, diversa, diversi, diverse"
+    },
+    "pos": "adjective",
+    "pronunciation": "/di.ˈvɛr.so/",
+    "tl_simple": "Dice che una cosa non è uguale a un'altra.",
+    "tl_standard": "Aggettivo che indica ciò che non è uguale o simile a un altro elemento."
+  },
+  {
+    "confidence": 0.95,
+    "example": "La nonna racconta una storia ai bambini.",
+    "glosses": {
+      "en": {
+        "simple": "story",
+        "standard": "story; tale"
+      }
+    },
+    "lemma": "storia",
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "storie"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈstɔ.rja/",
+    "tl_simple": "È un racconto di cose successe a persone vere o inventate.",
+    "tl_standard": "Racconto orale o scritto di fatti reali o inventati."
+  },
+  {
+    "confidence": 0.95,
+    "example": "La fine del film è triste.",
+    "glosses": {
+      "en": {
+        "simple": "end",
+        "standard": "end; ending"
+      }
+    },
+    "lemma": "fine",
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "fini"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈfi.ne/",
+    "tl_simple": "È l'ultima parte di una cosa, quando non continua più.",
+    "tl_standard": "Parte conclusiva di una cosa, di un periodo o di un'attività."
+  },
+  {
+    "confidence": 0.9,
+    "example": "Questa carta è molto fine.",
+    "glosses": {
+      "en": {
+        "simple": "thin",
+        "standard": "thin; fine — of small thickness"
+      }
+    },
+    "lemma": "fine",
+    "lexical": {
+      "forms": "fine, fini"
+    },
+    "pos": "adjective",
+    "pronunciation": "/ˈfi.ne/",
+    "tl_simple": "Dice che una cosa è molto sottile.",
+    "tl_standard": "Aggettivo che indica ciò che ha uno spessore molto ridotto."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Il posto è vicino al mare.",
+    "glosses": {
+      "en": {
+        "simple": "place",
+        "standard": "place; spot"
+      }
+    },
+    "lemma": "posto",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "posti"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈpɔ.sto/",
+    "tl_simple": "È il punto dove una persona o una cosa si trova.",
+    "tl_standard": "Luogo o punto in cui una persona o una cosa si trova o può stare."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Oggi vado al mercato.",
+    "glosses": {
+      "en": {
+        "simple": "today",
+        "standard": "today — on this day"
+      }
+    },
+    "lemma": "oggi",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈɔd.dʒi/",
+    "tl_simple": "Vuol dire in questo giorno, quello in cui siamo adesso.",
+    "tl_standard": "Avverbio che indica il giorno presente, quello in cui si parla."
+  },
+  {
+    "confidence": 0.95,
+    "example": "La legge vieta di fumare qui.",
+    "glosses": {
+      "en": {
+        "simple": "law",
+        "standard": "law; statute"
+      }
+    },
+    "lemma": "legge",
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "leggi"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈled.dʒe/",
+    "tl_simple": "È una regola importante che tutti in un paese devono rispettare.",
+    "tl_standard": "Norma stabilita da un'autorità che regola la vita di una comunità."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Ho un problema con il computer.",
+    "glosses": {
+      "en": {
+        "simple": "problem",
+        "standard": "problem; difficulty"
+      }
+    },
+    "lemma": "problema",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "problemi"
+    },
+    "pos": "noun",
+    "pronunciation": "/pro.ˈblɛ.ma/",
+    "tl_simple": "È una cosa difficile che bisogna risolvere.",
+    "tl_standard": "Difficoltà o questione che richiede una soluzione."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Sono riuscito a finire il lavoro.",
+    "glosses": {
+      "en": {
+        "simple": "to manage to",
+        "standard": "to manage to; to succeed in"
+      }
+    },
+    "lemma": "riuscire",
+    "lexical": {
+      "auxiliary": "essere",
+      "class": "-ire"
+    },
+    "pos": "verb",
+    "pronunciation": "/ri.uʃ.ˈʃi.re/",
+    "tl_simple": "Vuol dire arrivare a fare una cosa difficile.",
+    "tl_standard": "Verbo che indica il portare a termine con successo un'azione."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Ho lasciato le chiavi a casa.",
+    "glosses": {
+      "en": {
+        "simple": "to leave behind",
+        "standard": "to leave behind; to leave"
+      }
+    },
+    "lemma": "lasciare",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-are"
+    },
+    "pos": "verb",
+    "pronunciation": "/laʃ.ˈʃa.re/",
+    "tl_simple": "Vuol dire andare via e non portare una cosa con sé.",
+    "tl_standard": "Verbo che indica il non portare con sé qualcosa allontanandosi."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Cerco le mie chiavi da un'ora.",
+    "glosses": {
+      "en": {
+        "simple": "to look for",
+        "standard": "to look for; to search for"
+      }
+    },
+    "lemma": "cercare",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-are"
+    },
+    "pos": "verb",
+    "pronunciation": "/tʃer.ˈka.re/",
+    "tl_simple": "Vuol dire guardare in più posti per trovare una persona o una cosa.",
+    "tl_standard": "Verbo che indica il tentare di trovare qualcuno o qualcosa."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Mi piace molto la pizza.",
+    "glosses": {
+      "en": {
+        "simple": "to be pleasing to",
+        "standard": "to please; to be liked — the thing liked is the subject"
+      }
+    },
+    "lemma": "piacere",
+    "lexical": {
+      "auxiliary": "essere",
+      "class": "-ere",
+      "past_participle": "piaciuto"
+    },
+    "pos": "verb",
+    "pronunciation": "/pja.ˈtʃe.re/",
+    "tl_simple": "Si usa quando troviamo bella o buona una cosa.",
+    "tl_standard": "Verbo che indica il risultare gradito a qualcuno, con la cosa gradita come soggetto."
+  },
+  {
+    "confidence": 0.95,
+    "example": "È stato un piacere conoscerti.",
+    "glosses": {
+      "en": {
+        "simple": "pleasure",
+        "standard": "pleasure; enjoyment"
+      }
+    },
+    "lemma": "piacere",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "piaceri"
+    },
+    "pos": "noun",
+    "pronunciation": "/pja.ˈtʃe.re/",
+    "tl_simple": "È la gioia che si sente quando si fa una cosa bella.",
+    "tl_standard": "Sensazione di gioia o soddisfazione provata facendo o ricevendo qualcosa."
+  }
+]

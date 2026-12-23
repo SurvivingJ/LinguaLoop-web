@@ -1,0 +1,510 @@
+[
+ {
+  "lemma": "tv",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/te.ve/",
+  "tl_simple": "C'est un écran à la maison où l'on regarde des films et des informations.",
+  "tl_standard": "Appareil qui reçoit des images et des sons diffusés, ou l'ensemble des programmes ainsi diffusés.",
+  "example": "Nous regardons un film à la tv ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "TV; television",
+    "standard": "TV; television — the set and its programmes"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tv",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "urgence",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/yʁ.ʒɑ̃s/",
+  "tl_simple": "C'est un problème grave où il faut aider tout de suite.",
+  "tl_standard": "Situation grave qui demande une aide ou une action immédiate.",
+  "example": "En cas d'urgence, appelle les secours.",
+  "glosses": {
+   "en": {
+    "simple": "emergency",
+    "standard": "emergency — a serious situation needing immediate help"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "urgences"
+  }
+ },
+ {
+  "lemma": "accepter",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ak.sɛp.te/",
+  "tl_simple": "Dire oui à ce que quelqu'un te propose ou te donne.",
+  "tl_standard": "Recevoir volontiers ce qui est offert ou proposé.",
+  "example": "Elle accepte ton invitation avec plaisir.",
+  "glosses": {
+   "en": {
+    "simple": "to accept",
+    "standard": "to accept — to say yes to an offer or proposal"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "accepté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "agent",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/a.ʒɑ̃/",
+  "tl_simple": "C'est une personne qui fait un travail officiel pour l'État ou pour une entreprise.",
+  "tl_standard": "Personne chargée d'agir au nom d'une administration, d'une entreprise ou d'un service.",
+  "example": "L'agent de police règle la circulation.",
+  "glosses": {
+   "en": {
+    "simple": "agent; officer",
+    "standard": "agent; officer — a person acting for an organisation or the state"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "agents",
+   "feminine": "agente"
+  }
+ },
+ {
+  "lemma": "agriculture",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.ɡʁi.kyl.tyʁ/",
+  "tl_simple": "C'est le travail de faire pousser des plantes et d'élever des animaux pour manger.",
+  "tl_standard": "Ensemble des activités qui produisent des plantes et élèvent des animaux pour l'alimentation.",
+  "example": "L'agriculture nourrit tout le pays.",
+  "glosses": {
+   "en": {
+    "simple": "agriculture; farming",
+    "standard": "agriculture; farming — growing crops and raising animals for food"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "améliorer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/a.me.ljɔ.ʁe/",
+  "tl_simple": "Rendre quelque chose de mieux qu'avant.",
+  "tl_standard": "Rendre quelque chose meilleur, plus efficace ou plus agréable.",
+  "example": "Ce travail peut améliorer ta santé.",
+  "glosses": {
+   "en": {
+    "simple": "to improve",
+    "standard": "to improve — to make something better than before"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "amélioré",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "auto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/o.to/",
+  "tl_simple": "C'est une voiture, un véhicule avec quatre roues pour aller sur les routes.",
+  "tl_standard": "Véhicule routier à moteur servant au transport de quelques personnes.",
+  "example": "Nous partons en auto demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "car",
+    "standard": "car — a road vehicle for a few people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "autos",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "cancer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɑ̃.sɛʁ/",
+  "tl_simple": "C'est une maladie grave où des cellules du corps grandissent sans s'arrêter.",
+  "tl_standard": "Maladie grave caractérisée par la multiplication désordonnée de cellules dans le corps.",
+  "example": "Son père est soigné pour un cancer.",
+  "glosses": {
+   "en": {
+    "simple": "cancer",
+    "standard": "cancer — a serious disease of uncontrolled cell growth"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "cancers"
+  }
+ },
+ {
+  "lemma": "championnat",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʃɑ̃.pjɔ.na/",
+  "tl_simple": "C'est une grande compétition où l'on cherche la meilleure équipe ou le meilleur joueur.",
+  "tl_standard": "Compétition qui désigne le meilleur participant ou la meilleure équipe dans un sport.",
+  "example": "Notre équipe a gagné le championnat.",
+  "glosses": {
+   "en": {
+    "simple": "championship",
+    "standard": "championship — a competition to find the best player or team"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "championnats"
+  }
+ },
+ {
+  "lemma": "chasse",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʃas/",
+  "tl_simple": "C'est quand des personnes cherchent des animaux sauvages pour les attraper ou les tuer.",
+  "tl_standard": "Activité qui consiste à chercher, poursuivre et tuer ou capturer des animaux sauvages.",
+  "example": "La chasse est interdite dans ce parc.",
+  "glosses": {
+   "en": {
+    "simple": "hunting; hunt",
+    "standard": "hunting; hunt — chasing wild animals to kill or catch them"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "complet",
+  "pos": "adjective",
+  "confidence": 0.88,
+  "pronunciation": "/kɔ̃.plɛ/",
+  "tl_simple": "On dit cela quand rien ne manque et que tout est là.",
+  "tl_standard": "Qui contient tous les éléments nécessaires, sans rien qui manque.",
+  "example": "Voici la liste complète des invités.",
+  "glosses": {
+   "en": {
+    "simple": "complete",
+    "standard": "complete — with everything included, nothing missing"
+   }
+  },
+  "lexical": {
+   "feminine": "complète",
+   "plural": "complets",
+   "feminine_plural": "complètes"
+  }
+ },
+ {
+  "lemma": "complexe",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.plɛks/",
+  "tl_simple": "On dit cela quand quelque chose a beaucoup de parties et n'est pas facile à comprendre.",
+  "tl_standard": "Qui comprend de nombreux éléments liés et qui est difficile à comprendre ou à résoudre.",
+  "example": "C'est un problème complexe à résoudre.",
+  "glosses": {
+   "en": {
+    "simple": "complex; complicated",
+    "standard": "complex; complicated — with many connected parts, hard to understand"
+   }
+  },
+  "lexical": {
+   "feminine": "complexe",
+   "plural": "complexes",
+   "feminine_plural": "complexes"
+  }
+ },
+ {
+  "lemma": "concert",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kɔ̃.sɛʁ/",
+  "tl_simple": "C'est un moment où des musiciens jouent devant des gens qui écoutent.",
+  "tl_standard": "Séance publique où des musiciens jouent ou chantent devant un public.",
+  "example": "Nous allons à un concert ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "concert",
+    "standard": "concert — a public performance of music"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "concerts"
+  }
+ },
+ {
+  "lemma": "constitution",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃s.ti.ty.sjɔ̃/",
+  "tl_simple": "C'est le texte le plus important qui dit comment un pays est organisé et dirigé.",
+  "tl_standard": "Texte fondamental qui organise les pouvoirs d'un État et fixe les droits des citoyens.",
+  "example": "La constitution protège les droits des citoyens.",
+  "glosses": {
+   "en": {
+    "simple": "constitution",
+    "standard": "constitution — the fundamental law organising a state"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "constitutions"
+  }
+ },
+ {
+  "lemma": "déclaration",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/de.kla.ʁa.sjɔ̃/",
+  "tl_simple": "C'est quand quelqu'un dit ou écrit clairement ce qu'il pense ou ce qui s'est passé.",
+  "tl_standard": "Affirmation publique ou officielle de ce que l'on pense, sait ou décide.",
+  "example": "Le ministre a fait une déclaration à la presse.",
+  "glosses": {
+   "en": {
+    "simple": "declaration; statement",
+    "standard": "declaration; statement — a public or official announcement"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "déclarations"
+  }
+ },
+ {
+  "lemma": "développer",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/dev.lɔ.pe/",
+  "tl_simple": "Faire grandir quelque chose ou le rendre plus fort avec le temps.",
+  "tl_standard": "Faire croître, étendre ou rendre plus important quelque chose au fil du temps.",
+  "example": "Cette ville veut développer ses transports.",
+  "glosses": {
+   "en": {
+    "simple": "to develop",
+    "standard": "to develop — to grow or expand something over time"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "développé",
+   "irregular": false,
+   "present_je": "développe",
+   "present_nous": "développons"
+  }
+ },
+ {
+  "lemma": "forcément",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/fɔʁ.se.mɑ̃/",
+  "tl_simple": "On dit cela quand une chose doit arriver et qu'on ne peut pas l'éviter.",
+  "tl_standard": "De manière nécessaire et inévitable, sans autre possibilité.",
+  "example": "Si tu cours vite, tu seras forcément fatigué.",
+  "glosses": {
+   "en": {
+    "simple": "necessarily; inevitably",
+    "standard": "necessarily; inevitably — in a way that cannot be avoided"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "gérer",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ʒe.ʁe/",
+  "tl_simple": "S'occuper d'une chose, comme de l'argent ou une équipe, et prendre les décisions pour elle.",
+  "tl_standard": "Administrer et organiser quelque chose, comme une entreprise, un budget ou une équipe.",
+  "example": "Elle gère une petite entreprise.",
+  "glosses": {
+   "en": {
+    "simple": "to manage; to run",
+    "standard": "to manage; to run — to organise and take decisions for something"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "géré",
+   "irregular": false,
+   "present_je": "gère",
+   "present_nous": "gérons"
+  }
+ },
+ {
+  "lemma": "heureusement",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/œ.ʁøz.mɑ̃/",
+  "tl_simple": "On dit cela quand on est content parce qu'une bonne chose est arrivée.",
+  "tl_standard": "Par chance, d'une manière favorable qui apporte un soulagement.",
+  "example": "Heureusement, personne n'est blessé.",
+  "glosses": {
+   "en": {
+    "simple": "fortunately",
+    "standard": "fortunately — by good luck, with a happy result"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "impact",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɛ̃.pakt/",
+  "tl_simple": "C'est l'effet fort qu'une chose produit sur une autre.",
+  "tl_standard": "Effet important produit par quelque chose sur une situation, une personne ou un milieu.",
+  "example": "Cette décision aura un grand impact sur la ville.",
+  "glosses": {
+   "en": {
+    "simple": "impact",
+    "standard": "impact — a strong effect on something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "impacts"
+  }
+ },
+ {
+  "lemma": "inscrire",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ɛ̃s.kʁiʁ/",
+  "tl_simple": "Mettre le nom d'une personne sur une liste pour qu'elle puisse participer à quelque chose.",
+  "tl_standard": "Porter un nom sur une liste ou un registre afin de participer à une activité ou d'en garder la trace.",
+  "example": "Je vais inscrire mon fils à l'école.",
+  "glosses": {
+   "en": {
+    "simple": "to register; to enrol",
+    "standard": "to register; to enrol — to put a name on a list"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "inscrit",
+   "irregular": true,
+   "present_je": "inscris",
+   "present_nous": "inscrivons",
+   "present_ils": "inscrivent"
+  }
+ },
+ {
+  "lemma": "joie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʒwa/",
+  "tl_simple": "C'est un grand sentiment de bonheur qui donne envie de sourire.",
+  "tl_standard": "Sentiment vif de bonheur et de satisfaction.",
+  "example": "Les enfants crient de joie.",
+  "glosses": {
+   "en": {
+    "simple": "joy",
+    "standard": "joy — a strong feeling of happiness"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "kilomètre",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ki.lɔ.mɛtʁ/",
+  "tl_simple": "C'est une distance de mille mètres, comme entre deux villages proches.",
+  "tl_standard": "Unité de longueur égale à mille mètres.",
+  "example": "La gare est à deux kilomètres d'ici.",
+  "glosses": {
+   "en": {
+    "simple": "kilometre",
+    "standard": "kilometre — a unit of length of a thousand metres"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "kilomètres"
+  }
+ },
+ {
+  "lemma": "local",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/lɔ.kal/",
+  "tl_simple": "On dit cela pour ce qui vient de l'endroit où l'on vit, près de chez nous.",
+  "tl_standard": "Qui appartient à un lieu déterminé ou qui le concerne, près de chez soi.",
+  "example": "Nous achetons des produits locaux.",
+  "glosses": {
+   "en": {
+    "simple": "local",
+    "standard": "local — from or relating to the nearby area"
+   }
+  },
+  "lexical": {
+   "feminine": "locale",
+   "plural": "locaux",
+   "feminine_plural": "locales"
+  }
+ },
+ {
+  "lemma": "métier",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/me.tje/",
+  "tl_simple": "C'est le travail qu'une personne a appris à faire et qu'elle fait pour vivre.",
+  "tl_standard": "Profession ou activité manuelle ou technique exercée habituellement pour gagner sa vie.",
+  "example": "Son métier est de réparer les voitures.",
+  "glosses": {
+   "en": {
+    "simple": "job; trade; profession",
+    "standard": "job; trade; profession — work a person is trained to do"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "métiers"
+  }
+ }
+]

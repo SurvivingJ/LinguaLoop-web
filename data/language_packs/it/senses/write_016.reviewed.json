@@ -1,0 +1,490 @@
+[
+ {
+  "lemma": "sicuro",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/si.ˈku.ro/",
+  "tl_simple": "Dice che una persona sa bene una cosa e non ha dubbi.",
+  "tl_standard": "Che è convinto della verità di qualcosa e non ha dubbi.",
+  "example": "Sei sicuro che il treno parta alle otto?",
+  "glosses": {
+   "en": {
+    "simple": "sure; certain",
+    "standard": "sure; certain — convinced, without doubt"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "periodo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pe.ˈri.o.do/",
+  "tl_simple": "È un pezzo di tempo, con un inizio e una fine.",
+  "tl_standard": "Intervallo di tempo compreso tra un inizio e una fine.",
+  "example": "In questo periodo lavoro molto.",
+  "glosses": {
+   "en": {
+    "simple": "period",
+    "standard": "period; period of time"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "periodi"
+  }
+ },
+ {
+  "lemma": "testa",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtɛ.sta/",
+  "tl_simple": "È la parte del corpo sopra il collo, con gli occhi e la bocca.",
+  "tl_standard": "Parte superiore del corpo umano, che contiene il cervello e i principali organi di senso.",
+  "example": "Mi fa male la testa oggi.",
+  "glosses": {
+   "en": {
+    "simple": "head",
+    "standard": "head — part of the body"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "teste"
+  }
+ },
+ {
+  "lemma": "effetto",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ef.ˈfɛt.to/",
+  "tl_simple": "È quello che succede a causa di un'altra cosa.",
+  "tl_standard": "Risultato o conseguenza prodotto da una causa.",
+  "example": "Il caffè non ha effetto su di me.",
+  "glosses": {
+   "en": {
+    "simple": "effect",
+    "standard": "effect; result — consequence of a cause"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "effetti"
+  }
+ },
+ {
+  "lemma": "sole",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈsɔ.le/",
+  "tl_simple": "È la grande palla di luce nel cielo che ci dà luce e caldo.",
+  "tl_standard": "Stella al centro del sistema in cui si trova la Terra, fonte di luce e calore.",
+  "example": "Oggi il sole è molto forte.",
+  "glosses": {
+   "en": {
+    "simple": "sun",
+    "standard": "sun — the star that lights the Earth"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "soli"
+  }
+ },
+ {
+  "lemma": "parere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/pa.ˈre.re/",
+  "tl_simple": "È quando una cosa sembra in un certo modo, ma forse non è così davvero.",
+  "tl_standard": "Sembrare, dare l'impressione di essere in un certo modo.",
+  "example": "Marco pare stanco stasera.",
+  "glosses": {
+   "en": {
+    "simple": "to seem",
+    "standard": "to seem; to appear — give the impression"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "essere",
+   "past_participle": "parso",
+   "irregular": true,
+   "present_io": "paio"
+  }
+ },
+ {
+  "lemma": "parere",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pa.ˈre.re/",
+  "tl_simple": "È quello che una persona pensa di una cosa.",
+  "tl_standard": "Giudizio o idea che una persona ha su qualcosa.",
+  "example": "A mio parere, è una buona idea.",
+  "glosses": {
+   "en": {
+    "simple": "opinion",
+    "standard": "opinion; view — what someone thinks"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "pareri"
+  }
+ },
+ {
+  "lemma": "rapporto",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/rap.ˈpɔr.to/",
+  "tl_simple": "È il legame tra due persone o due cose.",
+  "tl_standard": "Relazione o legame tra due o più persone o cose.",
+  "example": "Ho un buon rapporto con mia sorella.",
+  "glosses": {
+   "en": {
+    "simple": "relationship",
+    "standard": "relationship — between people or things"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "rapporti"
+  }
+ },
+ {
+  "lemma": "amore",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.ˈmo.re/",
+  "tl_simple": "È il sentimento forte per una persona o una cosa a cui vuoi molto bene.",
+  "tl_standard": "Sentimento intenso di affetto verso una persona o una cosa.",
+  "example": "Tra loro c'è un grande amore.",
+  "glosses": {
+   "en": {
+    "simple": "love",
+    "standard": "love — strong feeling for someone or something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "amori"
+  }
+ },
+ {
+  "lemma": "notizia",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/no.ˈtit.tsja/",
+  "tl_simple": "È una cosa nuova che ti raccontano e che prima non sapevi.",
+  "tl_standard": "Informazione su un fatto recente, comunicata ad altri.",
+  "example": "Ho una bella notizia per te.",
+  "glosses": {
+   "en": {
+    "simple": "piece of news",
+    "standard": "piece of news; news item"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "notizie"
+  }
+ },
+ {
+  "lemma": "acqua",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈak.kwa/",
+  "tl_simple": "È il liquido trasparente che beviamo e che sta nei fiumi e nel mare.",
+  "tl_standard": "Liquido trasparente e inodore, essenziale per la vita, che forma fiumi, laghi e mari.",
+  "example": "Vorrei un bicchiere d'acqua, grazie.",
+  "glosses": {
+   "en": {
+    "simple": "water",
+    "standard": "water — the liquid we drink"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "acque"
+  }
+ },
+ {
+  "lemma": "prodotto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pro.ˈdɔt.to/",
+  "tl_simple": "È una cosa fatta da qualcuno per essere venduta o usata.",
+  "tl_standard": "Bene ottenuto da un'attività di produzione, destinato alla vendita o all'uso.",
+  "example": "Questo prodotto costa poco.",
+  "glosses": {
+   "en": {
+    "simple": "product",
+    "standard": "product — thing made to be sold or used"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "prodotti"
+  }
+ },
+ {
+  "lemma": "utilizzare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/u.ti.lid.ˈdza.re/",
+  "tl_simple": "Vuol dire usare una cosa per fare qualcosa.",
+  "tl_standard": "Usare qualcosa per uno scopo determinato.",
+  "example": "Puoi utilizzare il mio telefono.",
+  "glosses": {
+   "en": {
+    "simple": "to use",
+    "standard": "to use; to utilise"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "utilizzato"
+  }
+ },
+ {
+  "lemma": "economico",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/e.ko.ˈnɔ.mi.ko/",
+  "tl_simple": "Dice che una cosa riguarda i soldi di un paese, delle aziende e del lavoro.",
+  "tl_standard": "Che riguarda l'economia e la gestione delle risorse e della ricchezza.",
+  "example": "La situazione economica del paese è difficile.",
+  "glosses": {
+   "en": {
+    "simple": "economic",
+    "standard": "economic — relating to the economy"
+   }
+  },
+  "lexical": {
+   "plural": "economici"
+  }
+ },
+ {
+  "lemma": "settembre",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/set.ˈtɛm.bre/",
+  "tl_simple": "È il mese dopo agosto, quando ricomincia la scuola.",
+  "tl_standard": "Nono mese dell'anno, tra agosto e ottobre.",
+  "example": "A settembre ricomincia la scuola.",
+  "glosses": {
+   "en": {
+    "simple": "September",
+    "standard": "September — the ninth month"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "pagare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/pa.ˈɡa.re/",
+  "tl_simple": "Dare soldi a qualcuno per una cosa che compri o per un lavoro.",
+  "tl_standard": "Dare una somma di denaro in cambio di beni, servizi o prestazioni.",
+  "example": "Devo pagare l'affitto domani.",
+  "glosses": {
+   "en": {
+    "simple": "to pay",
+    "standard": "to pay; to pay for"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "pagato"
+  }
+ },
+ {
+  "lemma": "politico",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/po.ˈli.ti.ko/",
+  "tl_simple": "Dice che una cosa riguarda chi governa un paese e le sue leggi.",
+  "tl_standard": "Che riguarda la politica, il governo e l'organizzazione della vita pubblica.",
+  "example": "È un problema politico importante.",
+  "glosses": {
+   "en": {
+    "simple": "political",
+    "standard": "political — relating to government and public life"
+   }
+  },
+  "lexical": {
+   "plural": "politici"
+  }
+ },
+ {
+  "lemma": "politico",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/po.ˈli.ti.ko/",
+  "tl_simple": "È una persona che lavora per governare un paese o una città.",
+  "tl_standard": "Persona che si occupa attivamente di politica o ricopre cariche pubbliche.",
+  "example": "Quel politico parla spesso in televisione.",
+  "glosses": {
+   "en": {
+    "simple": "politician",
+    "standard": "politician — person active in politics"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "politici",
+   "feminine": "politica"
+  }
+ },
+ {
+  "lemma": "terzo",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈtɛr.tso/",
+  "tl_simple": "Dice che una cosa viene dopo la seconda.",
+  "tl_standard": "Che occupa la posizione numero tre in una serie ordinata.",
+  "example": "Abito al terzo piano.",
+  "glosses": {
+   "en": {
+    "simple": "third",
+    "standard": "third — number three in order"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "faccia",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈfat.tʃa/",
+  "tl_simple": "È la parte davanti della testa, con occhi, naso e bocca.",
+  "tl_standard": "Parte anteriore della testa, dalla fronte al mento.",
+  "example": "Lavati la faccia prima di uscire.",
+  "glosses": {
+   "en": {
+    "simple": "face",
+    "standard": "face — front of the head"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "facce"
+  }
+ },
+ {
+  "lemma": "soldo",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈsɔl.do/",
+  "tl_simple": "È quello che usi per comprare le cose.",
+  "tl_standard": "Denaro, mezzi di pagamento in monete o banconote.",
+  "example": "Non ho soldi per il cinema.",
+  "glosses": {
+   "en": {
+    "simple": "money",
+    "standard": "money — in the plural form"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "soldi"
+  }
+ },
+ {
+  "lemma": "votare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/vo.ˈta.re/",
+  "tl_simple": "Scegliere una persona o una risposta, per decidere insieme agli altri.",
+  "tl_standard": "Esprimere il proprio voto in una elezione o in una decisione collettiva.",
+  "example": "Domenica andiamo a votare.",
+  "glosses": {
+   "en": {
+    "simple": "to vote",
+    "standard": "to vote — in an election"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "votato"
+  }
+ },
+ {
+  "lemma": "chiesa",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈkjɛ.za/",
+  "tl_simple": "È l'edificio dove le persone vanno a pregare.",
+  "tl_standard": "Edificio destinato al culto cristiano e alle celebrazioni religiose.",
+  "example": "La chiesa del paese è molto antica.",
+  "glosses": {
+   "en": {
+    "simple": "church",
+    "standard": "church — building for Christian worship"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "chiese"
+  }
+ },
+ {
+  "lemma": "locale",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/lo.ˈka.le/",
+  "tl_simple": "È un posto aperto al pubblico, come un bar o un negozio.",
+  "tl_standard": "Spazio o edificio destinato a un'attività commerciale o aperta al pubblico.",
+  "example": "Questo locale chiude a mezzanotte.",
+  "glosses": {
+   "en": {
+    "simple": "venue; premises",
+    "standard": "venue; premises — place open to the public"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "locali"
+  }
+ },
+ {
+  "lemma": "locale",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/lo.ˈka.le/",
+  "tl_simple": "Dice che una cosa è del posto dove vivi, non di un posto lontano.",
+  "tl_standard": "Che appartiene a un luogo determinato o è limitato a esso.",
+  "example": "Compro sempre prodotti locali.",
+  "glosses": {
+   "en": {
+    "simple": "local",
+    "standard": "local — of a particular place"
+   }
+  },
+  "lexical": {
+   "plural": "locali"
+  }
+ }
+]

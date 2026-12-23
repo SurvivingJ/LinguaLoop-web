@@ -1,0 +1,469 @@
+[
+  {
+    "confidence": 0.95,
+    "example": "Mi piace il tuo modo di parlare.",
+    "glosses": {
+      "en": {
+        "simple": "way",
+        "standard": "way; manner — how something is done"
+      }
+    },
+    "lemma": "modo",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "modi"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈmɔ.do/",
+    "tl_simple": "È la maniera in cui una persona fa una cosa.",
+    "tl_standard": "Maniera in cui si compie un'azione."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Prendo le chiavi e vado via.",
+    "glosses": {
+      "en": {
+        "simple": "to take",
+        "standard": "to take; to pick up — grasp or carry away"
+      }
+    },
+    "lemma": "prendere",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ere",
+      "past_participle": "preso"
+    },
+    "pos": "verb",
+    "pronunciation": "/ˈprɛn.de.re/",
+    "tl_simple": "Afferrare una cosa e portarla con sé.",
+    "tl_standard": "Afferrare qualcosa e portarlo con sé."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Piove, quindi resto a casa.",
+    "glosses": {
+      "en": {
+        "simple": "so",
+        "standard": "so; therefore — introduces a consequence"
+      }
+    },
+    "lemma": "quindi",
+    "lexical": {},
+    "pos": "conjunction",
+    "pronunciation": "/ˈkwin.di/",
+    "tl_simple": "Dice che una cosa succede per la ragione detta prima.",
+    "tl_standard": "Congiunzione che introduce la conseguenza di quanto detto prima."
+  },
+  {
+    "confidence": 0.95,
+    "example": "La mia casa è vicino al mare.",
+    "glosses": {
+      "en": {
+        "simple": "house",
+        "standard": "house; home — place where someone lives"
+      }
+    },
+    "lemma": "casa",
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "case"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈka.sa/",
+    "tl_simple": "È il luogo dove una persona vive e dorme.",
+    "tl_standard": "Edificio o parte di edificio in cui una persona abita."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Marco è un ragazzo italiano.",
+    "glosses": {
+      "en": {
+        "simple": "Italian",
+        "standard": "Italian; from Italy — describing origin"
+      }
+    },
+    "lemma": "italiano",
+    "lexical": {
+      "forms": "italiana, italiani, italiane"
+    },
+    "pos": "adjective",
+    "pronunciation": "/i.ta.ˈlja.no/",
+    "tl_simple": "Dice che una persona o una cosa viene dall'Italia.",
+    "tl_standard": "Che appartiene all'Italia o ne è originario."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Studio l'italiano ogni giorno.",
+    "glosses": {
+      "en": {
+        "simple": "Italian",
+        "standard": "Italian; the Italian language"
+      }
+    },
+    "lemma": "italiano",
+    "lexical": {
+      "article": "l'",
+      "gender": "m"
+    },
+    "pos": "noun",
+    "pronunciation": "/i.ta.ˈlja.no/",
+    "tl_simple": "È la lingua che si parla soprattutto in Italia.",
+    "tl_standard": "Lingua romanza parlata soprattutto in Italia e in Svizzera."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Metto il libro sul tavolo.",
+    "glosses": {
+      "en": {
+        "simple": "to put",
+        "standard": "to put; to place — set something somewhere"
+      }
+    },
+    "lemma": "mettere",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ere",
+      "past_participle": "messo"
+    },
+    "pos": "verb",
+    "pronunciation": "/ˈmet.te.re/",
+    "tl_simple": "Spostare una cosa e lasciarla in un luogo.",
+    "tl_standard": "Collocare qualcosa in un luogo o in una posizione."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Grazie per il tuo aiuto.",
+    "glosses": {
+      "en": {
+        "simple": "thank you",
+        "standard": "thank you; thanks — expression of gratitude"
+      }
+    },
+    "lemma": "grazie",
+    "lexical": {},
+    "pos": "interjection",
+    "pronunciation": "/ˈɡrat.tsje/",
+    "tl_simple": "Si dice a una persona che ci ha aiutato o ci ha dato qualcosa.",
+    "tl_standard": "Formula di cortesia usata per esprimere riconoscenza."
+  },
+  {
+    "confidence": 0.93,
+    "example": "In questo caso resto a casa.",
+    "glosses": {
+      "en": {
+        "simple": "case",
+        "standard": "case; instance — a particular situation"
+      }
+    },
+    "lemma": "caso",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "casi"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈka.zo/",
+    "tl_simple": "È una situazione particolare di cui si parla.",
+    "tl_standard": "Situazione o circostanza particolare presa in esame."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Il mio lavoro comincia presto.",
+    "glosses": {
+      "en": {
+        "simple": "work",
+        "standard": "work — regular paid activity"
+      }
+    },
+    "lemma": "lavoro",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "lavori"
+    },
+    "pos": "noun",
+    "pronunciation": "/la.ˈvo.ro/",
+    "tl_simple": "È quello che una persona fa per guadagnare soldi.",
+    "tl_standard": "Attività svolta regolarmente in cambio di un compenso."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Noi viviamo a Roma.",
+    "glosses": {
+      "en": {
+        "simple": "we",
+        "standard": "we — first person plural subject"
+      }
+    },
+    "lemma": "noi",
+    "lexical": {
+      "number": "pl",
+      "person": "1"
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈnɔi/",
+    "tl_simple": "Indica me e le altre persone insieme a me.",
+    "tl_standard": "Pronome personale soggetto di prima persona plurale."
+  },
+  {
+    "confidence": 0.92,
+    "example": "Alcuni amici vengono a cena.",
+    "glosses": {
+      "en": {
+        "simple": "some",
+        "standard": "some; a few — an unspecified number"
+      }
+    },
+    "lemma": "alcuno",
+    "lexical": {
+      "forms": "alcuni (m pl), alcune (f pl)"
+    },
+    "pos": "determiner",
+    "pronunciation": "/al.ˈku.no/",
+    "tl_simple": "Dice che ci sono un po' di persone o di cose.",
+    "tl_standard": "Determinante usato soprattutto al plurale per indicare una parte non precisata di un insieme."
+  },
+  {
+    "confidence": 0.92,
+    "example": "Vi chiamo domani mattina.",
+    "glosses": {
+      "en": {
+        "simple": "you",
+        "standard": "you; to you — plural, unstressed"
+      }
+    },
+    "lemma": "vi",
+    "lexical": {
+      "number": "pl",
+      "person": "2"
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈvi/",
+    "tl_simple": "Indica le persone a cui parliamo, tutte insieme.",
+    "tl_standard": "Pronome personale atono di seconda persona plurale usato come complemento."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Questo giardino è bello.",
+    "glosses": {
+      "en": {
+        "simple": "beautiful",
+        "standard": "beautiful; lovely; nice"
+      }
+    },
+    "lemma": "bello",
+    "lexical": {
+      "before_noun": "bel, bello, bell', bei, begli",
+      "forms": "bella, belli, belle"
+    },
+    "pos": "adjective",
+    "pronunciation": "/ˈbɛl.lo/",
+    "tl_simple": "Dice che una cosa piace molto agli occhi.",
+    "tl_standard": "Che suscita piacere per il suo aspetto armonioso."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Ho poco tempo per studiare.",
+    "glosses": {
+      "en": {
+        "simple": "little",
+        "standard": "little; few — small quantity of something"
+      }
+    },
+    "lemma": "poco",
+    "lexical": {
+      "forms": "poca, pochi, poche"
+    },
+    "pos": "determiner",
+    "pronunciation": "/ˈpɔ.ko/",
+    "tl_simple": "Dice che di una cosa ce n'è solo una piccola parte.",
+    "tl_standard": "Che è presente in quantità ridotta."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Oggi ho dormito poco.",
+    "glosses": {
+      "en": {
+        "simple": "little",
+        "standard": "little; not much — small degree or amount"
+      }
+    },
+    "lemma": "poco",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈpɔ.ko/",
+    "tl_simple": "Dice che qualcosa è in piccola misura.",
+    "tl_standard": "In misura ridotta o con intensità limitata."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Vieni qui, per favore.",
+    "glosses": {
+      "en": {
+        "simple": "here",
+        "standard": "here; in this place"
+      }
+    },
+    "lemma": "qui",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈkwi/",
+    "tl_simple": "Dice che una cosa è in questo luogo, vicino a chi parla.",
+    "tl_standard": "In questo luogo, vicino a chi parla."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Questo regalo è per te.",
+    "glosses": {
+      "en": {
+        "simple": "you",
+        "standard": "you — stressed informal form, after prepositions"
+      }
+    },
+    "lemma": "te",
+    "lexical": {
+      "number": "sg",
+      "person": "2",
+      "stressed": true
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈte/",
+    "tl_simple": "Indica la persona a cui parliamo in modo amichevole, con più forza.",
+    "tl_standard": "Pronome personale tonico di seconda persona singolare usato dopo una preposizione o per enfasi."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Tu parli molto bene.",
+    "glosses": {
+      "en": {
+        "simple": "you",
+        "standard": "you — singular informal subject"
+      }
+    },
+    "lemma": "tu",
+    "lexical": {
+      "number": "sg",
+      "person": "2"
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈtu/",
+    "tl_simple": "Indica la persona a cui parliamo in modo amichevole.",
+    "tl_standard": "Pronome personale soggetto di seconda persona singolare usato in contesti informali."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Voglio viaggiare per il mondo.",
+    "glosses": {
+      "en": {
+        "simple": "world",
+        "standard": "world — the earth and everything on it"
+      }
+    },
+    "lemma": "mondo",
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "mondi"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈmon.do/",
+    "tl_simple": "È tutto quello che esiste sulla Terra e intorno a noi.",
+    "tl_standard": "Insieme della Terra e di tutto ciò che vi esiste."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Abito in una via tranquilla.",
+    "glosses": {
+      "en": {
+        "simple": "street",
+        "standard": "street; road — urban street"
+      }
+    },
+    "lemma": "via",
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "vie"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈvi.a/",
+    "tl_simple": "È una strada dentro una città o un paese, con case ai lati.",
+    "tl_standard": "Strada urbana fiancheggiata da edifici."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Marco è andato via presto.",
+    "glosses": {
+      "en": {
+        "simple": "away",
+        "standard": "away; off — movement away from a place"
+      }
+    },
+    "lemma": "via",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈvi.a/",
+    "tl_simple": "Dice che una persona o una cosa si allontana da un luogo.",
+    "tl_standard": "Lontano dal luogo in cui si era, in direzione di allontanamento."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Capisco bene questa frase.",
+    "glosses": {
+      "en": {
+        "simple": "to understand",
+        "standard": "to understand; to comprehend — grasp the meaning"
+      }
+    },
+    "lemma": "capire",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ire",
+      "present_io": "capisco"
+    },
+    "pos": "verb",
+    "pronunciation": "/ka.ˈpi.re/",
+    "tl_simple": "Avere chiaro nella mente che cosa vuol dire una cosa.",
+    "tl_standard": "Afferrare con la mente il significato di qualcosa."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Questo libro è buono.",
+    "glosses": {
+      "en": {
+        "simple": "good",
+        "standard": "good — of positive quality"
+      }
+    },
+    "lemma": "buono",
+    "lexical": {
+      "before_noun": "buon",
+      "forms": "buona, buoni, buone"
+    },
+    "pos": "adjective",
+    "pronunciation": "/ˈbwɔ.no/",
+    "tl_simple": "Dice che una cosa ha qualità che piacciono.",
+    "tl_standard": "Che presenta qualità positive."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Arriviamo a casa nel pomeriggio.",
+    "glosses": {
+      "en": {
+        "simple": "to arrive",
+        "standard": "to arrive; to get to a place"
+      }
+    },
+    "lemma": "arrivare",
+    "lexical": {
+      "auxiliary": "essere",
+      "class": "-are"
+    },
+    "pos": "verb",
+    "pronunciation": "/ar.ri.ˈva.re/",
+    "tl_simple": "Venire in un luogo alla fine di un viaggio.",
+    "tl_standard": "Giungere a destinazione dopo essersi spostati."
+  }
+]

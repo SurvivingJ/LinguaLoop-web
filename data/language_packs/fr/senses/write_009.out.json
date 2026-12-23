@@ -1,0 +1,471 @@
+[
+ {
+  "lemma": "soir",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/swaʁ/",
+  "tl_simple": "C'est le moment de la journée avant la nuit, quand le soleil se couche.",
+  "tl_standard": "Partie de la journée qui va de la fin de l'après-midi au début de la nuit.",
+  "example": "Nous mangeons ensemble ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "evening",
+    "standard": "evening — end of the day, before night"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "soirs"
+  }
+ },
+ {
+  "lemma": "souvent",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/su.vɑ̃/",
+  "tl_simple": "Ce mot dit qu'une chose arrive beaucoup de fois.",
+  "tl_standard": "Adverbe qui indique qu'une action se produit fréquemment, à de nombreuses reprises.",
+  "example": "Elle va souvent au parc avec son chien.",
+  "glosses": {
+   "en": {
+    "simple": "often",
+    "standard": "often; frequently — on many occasions"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ailleurs",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/a.jœʁ/",
+  "tl_simple": "Ce mot dit dans un autre endroit, pas ici.",
+  "tl_standard": "Adverbe qui désigne un autre lieu que celui où l'on se trouve.",
+  "example": "Il habite ailleurs, loin de la ville.",
+  "glosses": {
+   "en": {
+    "simple": "elsewhere",
+    "standard": "elsewhere; somewhere else — in another place"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ci",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/si/",
+  "tl_simple": "Ce petit mot se colle à la fin d'un autre mot pour montrer la personne ou la chose qui est proche.",
+  "tl_standard": "Forme liée placée après un mot pour désigner la personne ou la chose la plus proche.",
+  "example": "Je préfère ce livre-ci, il est plus simple.",
+  "glosses": {
+   "en": {
+    "simple": "here",
+    "standard": "here — bound form pointing to the nearer one"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "jeu",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʒø/",
+  "tl_simple": "C'est une activité pour s'amuser, avec des règles et parfois un gagnant.",
+  "tl_standard": "Activité de divertissement soumise à des règles, pratiquée seul ou à plusieurs.",
+  "example": "Les enfants jouent à un jeu dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "game",
+    "standard": "game — activity with rules, played for fun"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "jeux"
+  }
+ },
+ {
+  "lemma": "partir",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/paʁ.tiʁ/",
+  "tl_simple": "Ce mot dit qu'une personne quitte un endroit pour aller autre part.",
+  "tl_standard": "Verbe qui indique le fait de quitter un lieu pour se rendre ailleurs.",
+  "example": "Nous partons demain matin pour Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "to leave",
+    "standard": "to leave; to depart — go away from a place"
+   }
+  },
+  "lexical": {
+   "auxiliary": "être",
+   "class": "irregular",
+   "past_participle": "parti",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "effet",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.fɛ/",
+  "tl_simple": "C'est ce qui arrive à cause d'autre chose, le résultat.",
+  "tl_standard": "Résultat produit par une cause, conséquence d'une action ou d'un phénomène.",
+  "example": "Le médicament a un effet rapide sur la douleur.",
+  "glosses": {
+   "en": {
+    "simple": "effect",
+    "standard": "effect; result — what something causes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "effets"
+  }
+ },
+ {
+  "lemma": "général",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʒe.ne.ʁal/",
+  "tl_simple": "Ce mot dit que quelque chose concerne tout le monde ou toutes les choses.",
+  "tl_standard": "Adjectif qui s'applique à l'ensemble des personnes ou des choses, sans exception particulière.",
+  "example": "C'est une règle générale pour tous les élèves.",
+  "glosses": {
+   "en": {
+    "simple": "general",
+    "standard": "general — applying to everyone or everything"
+   }
+  },
+  "lexical": {
+   "feminine": "générale",
+   "masculine_plural": "généraux",
+   "feminine_plural": "générales"
+  }
+ },
+ {
+  "lemma": "ni",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/ni/",
+  "tl_simple": "On l'utilise avec ne pour dire non à deux choses à la fois.",
+  "tl_standard": "Conjonction de coordination employée avec la négation pour refuser deux éléments à la fois.",
+  "example": "Je ne bois ni thé ni café le matin.",
+  "glosses": {
+   "en": {
+    "simple": "neither; nor",
+    "standard": "neither; nor — used with ne to refuse both things"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "surtout",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/syʁ.tu/",
+  "tl_simple": "Ce mot montre la chose la plus importante ou celle que l'on préfère.",
+  "tl_standard": "Adverbe qui met en avant un élément comme le plus important ou le préféré.",
+  "example": "J'aime les fruits, surtout les pommes.",
+  "glosses": {
+   "en": {
+    "simple": "especially",
+    "standard": "especially; above all — more than the rest"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "équipe",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/e.kip/",
+  "tl_simple": "C'est un groupe de personnes qui jouent ou travaillent ensemble.",
+  "tl_standard": "Groupe de personnes réunies pour accomplir une tâche ou pratiquer un sport ensemble.",
+  "example": "Notre équipe a gagné le match de samedi.",
+  "glosses": {
+   "en": {
+    "simple": "team",
+    "standard": "team — group working or playing together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "une",
+   "plural": "équipes"
+  }
+ },
+ {
+  "lemma": "dernier",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/dɛʁ.nje/",
+  "tl_simple": "Ce mot dit que quelque chose vient après toutes les autres, à la fin.",
+  "tl_standard": "Adjectif qui désigne ce qui vient après tous les autres, à la fin d'une série.",
+  "example": "C'est le dernier jour des vacances.",
+  "glosses": {
+   "en": {
+    "simple": "last",
+    "standard": "last; latest — after all the others, or most recent"
+   }
+  },
+  "lexical": {
+   "feminine": "dernière",
+   "masculine_plural": "derniers",
+   "feminine_plural": "dernières"
+  }
+ },
+ {
+  "lemma": "porte",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/pɔʁt/",
+  "tl_simple": "C'est la partie d'une maison que l'on ouvre pour entrer ou sortir.",
+  "tl_standard": "Ouverture dans un mur, fermée par un panneau mobile, qui permet d'entrer ou de sortir.",
+  "example": "Ferme la porte, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "door",
+    "standard": "door; gate — opening you go through to enter"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "portes"
+  }
+ },
+ {
+  "lemma": "enfin",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ɑ̃.fɛ̃/",
+  "tl_simple": "Ce mot dit qu'une chose arrive après une longue attente.",
+  "tl_standard": "Adverbe qui marque l'arrivée d'un événement attendu depuis longtemps.",
+  "example": "Le train arrive enfin à la gare.",
+  "glosses": {
+   "en": {
+    "simple": "finally",
+    "standard": "finally; at last — after a long wait"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "nombre",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/nɔ̃bʁ/",
+  "tl_simple": "C'est combien il y a de personnes ou de choses.",
+  "tl_standard": "Quantité de personnes ou de choses que l'on peut compter.",
+  "example": "Le nombre d'élèves augmente chaque année.",
+  "glosses": {
+   "en": {
+    "simple": "number",
+    "standard": "number; quantity — how many there are"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "nombres"
+  }
+ },
+ {
+  "lemma": "seulement",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/sœl.mɑ̃/",
+  "tl_simple": "Ce mot dit qu'il n'y a rien de plus, juste cette chose.",
+  "tl_standard": "Adverbe qui restreint à un seul élément, sans rien d'autre.",
+  "example": "Je veux seulement un café, merci.",
+  "glosses": {
+   "en": {
+    "simple": "only",
+    "standard": "only; just — nothing more than this"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "site",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sit/",
+  "tl_simple": "C'est un endroit sur internet où l'on trouve des pages et des informations.",
+  "tl_standard": "Ensemble de pages reliées entre elles, consultables sur internet à une même adresse.",
+  "example": "Ce site donne les horaires des trains.",
+  "glosses": {
+   "en": {
+    "simple": "website",
+    "standard": "website; site — pages found on the internet"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "sites"
+  }
+ },
+ {
+  "lemma": "eau",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/o/",
+  "tl_simple": "C'est le liquide que l'on boit et qui tombe quand il pleut.",
+  "tl_standard": "Liquide transparent et sans goût, indispensable à la vie, qui forme les rivières et la pluie.",
+  "example": "Je bois un verre d'eau fraîche.",
+  "glosses": {
+   "en": {
+    "simple": "water",
+    "standard": "water — the liquid we drink"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "eaux"
+  }
+ },
+ {
+  "lemma": "ensemble",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/ɑ̃.sɑ̃bl/",
+  "tl_simple": "Ce mot dit que des personnes font quelque chose les unes avec les autres.",
+  "tl_standard": "Adverbe qui indique que plusieurs personnes agissent en commun, les unes avec les autres.",
+  "example": "Nous travaillons ensemble tous les jours.",
+  "glosses": {
+   "en": {
+    "simple": "together",
+    "standard": "together — with each other, in common"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "mère",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/mɛʁ/",
+  "tl_simple": "C'est la femme qui a un enfant et qui s'occupe de lui.",
+  "tl_standard": "Femme qui a donné naissance à un enfant ou qui l'élève.",
+  "example": "Ma mère habite à Paris depuis longtemps.",
+  "glosses": {
+   "en": {
+    "simple": "mother",
+    "standard": "mother — female parent of a child"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mères"
+  }
+ },
+ {
+  "lemma": "près",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/pʁɛ/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas loin, elle est à côté.",
+  "tl_standard": "Adverbe qui indique une faible distance par rapport à un lieu ou à une personne.",
+  "example": "La gare est près de la maison.",
+  "glosses": {
+   "en": {
+    "simple": "near; close",
+    "standard": "near; close — at a short distance from something"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "quel",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/kɛl/",
+  "tl_simple": "On le met devant une chose quand on demande de laquelle on parle.",
+  "tl_standard": "Déterminant interrogatif employé pour demander l'identité ou le choix d'une chose.",
+  "example": "Quel livre veux-tu lire ce soir ?",
+  "glosses": {
+   "en": {
+    "simple": "which; what",
+    "standard": "which; what — asks to identify something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "quelle",
+   "masculine_plural": "quels",
+   "feminine_plural": "quelles"
+  }
+ },
+ {
+  "lemma": "père",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/pɛʁ/",
+  "tl_simple": "C'est l'homme qui a un enfant et qui s'occupe de lui.",
+  "tl_standard": "Homme qui a engendré un enfant ou qui l'élève.",
+  "example": "Mon père travaille dans un bureau en ville.",
+  "glosses": {
+   "en": {
+    "simple": "father",
+    "standard": "father — male parent of a child"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "pères"
+  }
+ },
+ {
+  "lemma": "aucun",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/o.kœ̃/",
+  "tl_simple": "Ce mot dit qu'il n'y en a pas un seul, zéro.",
+  "tl_standard": "Déterminant indéfini employé avec la négation pour indiquer une quantité nulle.",
+  "example": "Il n'y a aucun problème avec le train.",
+  "glosses": {
+   "en": {
+    "simple": "no; not any",
+    "standard": "no; not any — not a single one, with ne"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "aucune"
+  }
+ },
+ {
+  "lemma": "loi",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/lwa/",
+  "tl_simple": "C'est une règle officielle que tout le monde dans un pays doit suivre.",
+  "tl_standard": "Règle obligatoire établie par l'État, que tous les citoyens doivent respecter.",
+  "example": "La loi interdit de fumer dans les restaurants.",
+  "glosses": {
+   "en": {
+    "simple": "law",
+    "standard": "law — official rule everyone must obey"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "lois"
+  }
+ }
+]

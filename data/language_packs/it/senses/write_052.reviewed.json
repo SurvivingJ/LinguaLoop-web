@@ -1,0 +1,516 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Il paziente aspetta il medico in sala d'attesa.",
+  "glosses": {
+   "en": {
+    "simple": "patient",
+    "standard": "patient — person receiving medical care"
+   }
+  },
+  "lemma": "paziente",
+  "lexical": {
+   "article": "il/la",
+   "feminine": "paziente",
+   "gender": "m/f",
+   "plural": "pazienti"
+  },
+  "pos": "noun",
+  "pronunciation": "/pat.ˈtsjɛn.te/",
+  "tl_simple": "È una persona che si fa visitare o curare da un medico.",
+  "tl_standard": "Persona che riceve cure o assistenza da un medico o in una struttura sanitaria."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Sii paziente, il treno arriva tra poco.",
+  "glosses": {
+   "en": {
+    "simple": "patient",
+    "standard": "patient — able to wait calmly"
+   }
+  },
+  "lemma": "paziente",
+  "lexical": {
+   "feminine": "paziente",
+   "plural_f": "pazienti",
+   "plural_m": "pazienti"
+  },
+  "pos": "adjective",
+  "pronunciation": "/pat.ˈtsjɛn.te/",
+  "tl_simple": "Dice di una persona che sa aspettare con calma, senza arrabbiarsi.",
+  "tl_standard": "Che sa attendere o sopportare difficoltà con calma e senza irritarsi."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La crema protegge la pelle dal sole.",
+  "glosses": {
+   "en": {
+    "simple": "to protect",
+    "standard": "to protect; to defend — keep safe from harm"
+   }
+  },
+  "lemma": "proteggere",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ere",
+   "irregular": true,
+   "past_participle": "protetto",
+   "present_io": "proteggo"
+  },
+  "pos": "verb",
+  "pronunciation": "/pro.ˈtɛd.dʒe.re/",
+  "tl_simple": "Vuol dire tenere una persona o una cosa al sicuro da un pericolo.",
+  "tl_standard": "Difendere qualcuno o qualcosa da un pericolo, un danno o una minaccia."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Alza la scatola con tutte e due le mani.",
+  "glosses": {
+   "en": {
+    "simple": "to raise",
+    "standard": "to raise; to lift — move up or increase"
+   }
+  },
+  "lemma": "alzare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "alzato"
+  },
+  "pos": "verb",
+  "pronunciation": "/al.ˈtsa.re/",
+  "tl_simple": "Vuol dire muovere una cosa verso l'alto o renderla più alta.",
+  "tl_standard": "Muovere qualcosa verso l'alto o aumentarne il livello."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Hanno trasformato il garage in una stanza per gli ospiti.",
+  "glosses": {
+   "en": {
+    "simple": "to transform",
+    "standard": "to transform; to change completely"
+   }
+  },
+  "lemma": "trasformare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "trasformato"
+  },
+  "pos": "verb",
+  "pronunciation": "/tras.for.ˈma.re/",
+  "tl_simple": "Vuol dire cambiare molto una cosa o una persona, così che diventa diversa da prima.",
+  "tl_standard": "Cambiare profondamente la forma, l'aspetto o la natura di qualcosa o di qualcuno."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Il suo contributo al progetto è stato molto importante.",
+  "glosses": {
+   "en": {
+    "simple": "contribution",
+    "standard": "contribution — help, money or ideas given"
+   }
+  },
+  "lemma": "contributo",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "contributi"
+  },
+  "pos": "noun",
+  "pronunciation": "/kon.tri.ˈbu.to/",
+  "tl_simple": "È ciò che dai o fai per aiutare qualcosa, per esempio un lavoro o una discussione.",
+  "tl_standard": "Apporto di denaro, idee o lavoro dato a un'attività, a un progetto o a una discussione."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Stasera andiamo a un concerto di musica classica.",
+  "glosses": {
+   "en": {
+    "simple": "concert",
+    "standard": "concert — live music performance"
+   }
+  },
+  "lemma": "concerto",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "concerti"
+  },
+  "pos": "noun",
+  "pronunciation": "/kon.ˈtʃɛr.to/",
+  "tl_simple": "È uno spettacolo in cui una o più persone fanno musica davanti al pubblico.",
+  "tl_standard": "Esecuzione musicale dal vivo davanti a un pubblico."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Mi ha raccontato tutta la vicenda dall'inizio.",
+  "glosses": {
+   "en": {
+    "simple": "affair",
+    "standard": "affair; story — what happened in a situation"
+   }
+  },
+  "lemma": "vicenda",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "vicende"
+  },
+  "pos": "noun",
+  "pronunciation": "/vi.ˈtʃɛn.da/",
+  "tl_simple": "È quello che è successo in una certa situazione, con le persone coinvolte.",
+  "tl_standard": "Fatto o serie di fatti che riguardano una persona o una situazione."
+ },
+ {
+  "confidence": 0.95,
+  "example": "L'incendio ha distrutto quasi tutta la casa.",
+  "glosses": {
+   "en": {
+    "simple": "to destroy",
+    "standard": "to destroy; to ruin completely"
+   }
+  },
+  "lemma": "distruggere",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ere",
+   "irregular": true,
+   "past_participle": "distrutto",
+   "present_io": "distruggo"
+  },
+  "pos": "verb",
+  "pronunciation": "/dis.ˈtrud.dʒe.re/",
+  "tl_simple": "Vuol dire rovinare una cosa completamente, così che non esiste più o non si può usare.",
+  "tl_standard": "Rovinare o abbattere qualcosa completamente, fino a farlo sparire o renderlo inutilizzabile."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Ha lasciato la carica di presidente dopo tre anni.",
+  "glosses": {
+   "en": {
+    "simple": "post",
+    "standard": "post; office — official position or role"
+   }
+  },
+  "lemma": "carica",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "cariche"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈka.ri.ka/",
+  "tl_simple": "È il ruolo che una persona ha in un gruppo, in una città o in uno Stato.",
+  "tl_standard": "Funzione o incarico affidato a una persona in un'organizzazione o in un'istituzione."
+ },
+ {
+  "confidence": 0.95,
+  "example": "L'esercito ha aiutato la città dopo il terremoto.",
+  "glosses": {
+   "en": {
+    "simple": "army",
+    "standard": "army — organised soldiers of a country"
+   }
+  },
+  "lemma": "esercito",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "eserciti"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.ˈzɛr.tʃi.to/",
+  "tl_simple": "È il gruppo organizzato di soldati di un Paese.",
+  "tl_standard": "Insieme organizzato dei soldati di uno Stato."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Hanno destinato questi soldi alle scuole del quartiere.",
+  "glosses": {
+   "en": {
+    "simple": "to allocate",
+    "standard": "to allocate; to intend for — set aside for a purpose"
+   }
+  },
+  "lemma": "destinare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "destinato"
+  },
+  "pos": "verb",
+  "pronunciation": "/des.ti.ˈna.re/",
+  "tl_simple": "Vuol dire decidere che una cosa servirà per uno scopo o per una certa persona.",
+  "tl_standard": "Assegnare qualcosa a uno scopo, a un uso o a una persona determinati."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Molte parole italiane derivano dal latino.",
+  "glosses": {
+   "en": {
+    "simple": "to come from",
+    "standard": "to come from; to derive — have its origin in"
+   }
+  },
+  "lemma": "derivare",
+  "lexical": {
+   "auxiliary": "essere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "derivato"
+  },
+  "pos": "verb",
+  "pronunciation": "/de.ri.ˈva.re/",
+  "tl_simple": "Vuol dire venire da un'altra cosa, che ne è l'inizio o la causa.",
+  "tl_standard": "Avere origine da qualcosa, esserne la conseguenza o lo sviluppo."
+ },
+ {
+  "confidence": 0.86,
+  "example": "L'applicazione della nuova legge comincia a gennaio.",
+  "glosses": {
+   "en": {
+    "simple": "application",
+    "standard": "application — putting a rule into practice"
+   }
+  },
+  "lemma": "applicazione",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "applicazioni"
+  },
+  "pos": "noun",
+  "pronunciation": "/ap.pli.ka.ˈtsjo.ne/",
+  "tl_simple": "È quando metti in pratica una regola o un metodo.",
+  "tl_standard": "Messa in pratica di una regola, di un metodo o di un principio."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Marco è il campione italiano di nuoto.",
+  "glosses": {
+   "en": {
+    "simple": "champion",
+    "standard": "champion — winner of a championship"
+   }
+  },
+  "lemma": "campione",
+  "lexical": {
+   "article": "il",
+   "feminine": "campionessa",
+   "gender": "m",
+   "plural": "campioni"
+  },
+  "pos": "noun",
+  "pronunciation": "/kam.ˈpjo.ne/",
+  "tl_simple": "È la persona o la squadra che ha vinto una gara o un campionato.",
+  "tl_standard": "Persona o squadra che ha vinto una gara o un campionato."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Il cavallo corre libero nel campo.",
+  "glosses": {
+   "en": {
+    "simple": "horse",
+    "standard": "horse — large four-legged animal people ride"
+   }
+  },
+  "lemma": "cavallo",
+  "lexical": {
+   "article": "il",
+   "feminine": "cavalla",
+   "gender": "m",
+   "plural": "cavalli"
+  },
+  "pos": "noun",
+  "pronunciation": "/ka.ˈval.lo/",
+  "tl_simple": "È un animale con quattro zampe lunghe, la criniera sul collo e una coda lunga.",
+  "tl_standard": "Mammifero domestico con criniera e coda lunga, con quattro zampe e zoccoli."
+ },
+ {
+  "confidence": 0.95,
+  "example": "L'azienda ha assunto dieci nuovi dipendenti.",
+  "glosses": {
+   "en": {
+    "simple": "employee",
+    "standard": "employee — person employed by someone else"
+   }
+  },
+  "lemma": "dipendente",
+  "lexical": {
+   "article": "il/la",
+   "feminine": "dipendente",
+   "gender": "m/f",
+   "plural": "dipendenti"
+  },
+  "pos": "noun",
+  "pronunciation": "/di.pen.ˈdɛn.te/",
+  "tl_simple": "È una persona che lavora per qualcun altro e riceve una paga.",
+  "tl_standard": "Persona assunta da un datore di lavoro, da cui riceve una paga."
+ },
+ {
+  "confidence": 0.94,
+  "example": "È ancora dipendente dai genitori per i soldi.",
+  "glosses": {
+   "en": {
+    "simple": "dependent",
+    "standard": "dependent on — needing someone or something"
+   }
+  },
+  "lemma": "dipendente",
+  "lexical": {
+   "feminine": "dipendente",
+   "plural_f": "dipendenti",
+   "plural_m": "dipendenti"
+  },
+  "pos": "adjective",
+  "pronunciation": "/di.pen.ˈdɛn.te/",
+  "tl_simple": "Dice di una persona o una cosa che ha bisogno di un'altra per vivere o funzionare.",
+  "tl_standard": "Che ha bisogno di qualcuno o di qualcosa per vivere, funzionare o esistere."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Butta la palla a Marco, per favore.",
+  "glosses": {
+   "en": {
+    "simple": "to throw",
+    "standard": "to throw; to toss — send through the air"
+   }
+  },
+  "lemma": "buttare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "buttato"
+  },
+  "pos": "verb",
+  "pronunciation": "/but.ˈta.re/",
+  "tl_simple": "Vuol dire lanciare una cosa con la mano.",
+  "tl_standard": "Lanciare qualcosa."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il direttore ha annunciato le nuove regole.",
+  "glosses": {
+   "en": {
+    "simple": "to announce",
+    "standard": "to announce — make news known to others"
+   }
+  },
+  "lemma": "annunciare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "annunciato"
+  },
+  "pos": "verb",
+  "pronunciation": "/an.nun.ˈtʃa.re/",
+  "tl_simple": "Vuol dire far sapere una notizia ad altre persone.",
+  "tl_standard": "Comunicare una notizia o una decisione ad altre persone."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La polizia ha aperto un'indagine sull'incidente.",
+  "glosses": {
+   "en": {
+    "simple": "investigation",
+    "standard": "investigation; inquiry — search for the truth"
+   }
+  },
+  "lemma": "indagine",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "indagini"
+  },
+  "pos": "noun",
+  "pronunciation": "/in.ˈda.dʒi.ne/",
+  "tl_simple": "È un lavoro per scoprire la verità su una cosa, facendo domande e cercando informazioni.",
+  "tl_standard": "Ricerca svolta per raccogliere informazioni e chiarire i fatti su un caso o un problema."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Prova un forte sentimento di gratitudine.",
+  "glosses": {
+   "en": {
+    "simple": "feeling",
+    "standard": "feeling; sentiment — emotion felt inside"
+   }
+  },
+  "lemma": "sentimento",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "sentimenti"
+  },
+  "pos": "noun",
+  "pronunciation": "/sen.ti.ˈmen.to/",
+  "tl_simple": "È quello che provi dentro di te, per esempio gioia, tristezza o amore.",
+  "tl_standard": "Stato d'animo o emozione che una persona prova verso qualcuno o qualcosa."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Abbiamo comprato un'auto elettrica.",
+  "glosses": {
+   "en": {
+    "simple": "electric",
+    "standard": "electric; electrical — powered by electricity"
+   }
+  },
+  "lemma": "elettrico",
+  "lexical": {
+   "feminine": "elettrica",
+   "plural_f": "elettriche",
+   "plural_m": "elettrici"
+  },
+  "pos": "adjective",
+  "pronunciation": "/e.ˈlɛt.tri.ko/",
+  "tl_simple": "Dice di una cosa che usa l'elettricità o la riguarda.",
+  "tl_standard": "Che funziona grazie all'elettricità o che riguarda l'elettricità."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il mio computer è lento da qualche giorno.",
+  "glosses": {
+   "en": {
+    "simple": "computer",
+    "standard": "computer — electronic machine for data"
+   }
+  },
+  "lemma": "computer",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "invariable": true,
+   "plural": "computer"
+  },
+  "pos": "noun",
+  "pronunciation": "/kom.ˈpju.ter/",
+  "tl_simple": "È una macchina elettronica che elabora informazioni seguendo istruzioni.",
+  "tl_standard": "Macchina elettronica che elabora dati seguendo istruzioni."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ognuno deve portare qualcosa da mangiare.",
+  "glosses": {
+   "en": {
+    "simple": "everyone",
+    "standard": "everyone; each person — every single person"
+   }
+  },
+  "lemma": "ognuno",
+  "lexical": {
+   "feminine": "ognuna",
+   "number": "sg"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/oɲ.ˈɲu.no/",
+  "tl_simple": "Vuol dire ciascuna persona, una per una, senza escludere nessuno.",
+  "tl_standard": "Ciascuna persona, considerata una per una rispetto a un gruppo."
+ }
+]

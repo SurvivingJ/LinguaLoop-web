@@ -1,0 +1,506 @@
+[
+ {
+  "confidence": 0.9,
+  "example": "Mi materia favorita en la escuela es la historia.",
+  "glosses": {
+   "en": {
+    "simple": "subject",
+    "standard": "subject — an area studied at school or university"
+   }
+  },
+  "lemma": "materia",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "materias"
+  },
+  "pos": "noun",
+  "pronunciation": "/ma.ˈte.ɾja/",
+  "tl_simple": "Es una de las cosas que se estudian en la escuela o en la universidad, como las matemáticas o la historia.",
+  "tl_standard": "Cada una de las asignaturas que forman parte de un plan de estudios."
+ },
+ {
+  "confidence": 0.92,
+  "example": "La oposición criticó la nueva ley en el congreso.",
+  "glosses": {
+   "en": {
+    "simple": "opposition",
+    "standard": "opposition — people or parties against a government or proposal"
+   }
+  },
+  "lemma": "oposición",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/o.po.si.ˈsjon/",
+  "tl_simple": "Es el grupo de personas que está en contra de un gobierno o de una idea.",
+  "tl_standard": "Conjunto de personas o partidos que se oponen al gobierno o a una propuesta."
+ },
+ {
+  "confidence": 0.9,
+  "example": "La escuela guarda un registro de cada estudiante.",
+  "glosses": {
+   "en": {
+    "simple": "record",
+    "standard": "record — information kept in writing or in a system"
+   }
+  },
+  "lemma": "registro",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "registros"
+  },
+  "pos": "noun",
+  "pronunciation": "/re.ˈxis.tɾo/",
+  "tl_simple": "Es información que se guarda escrita o en un sistema para poder verla después.",
+  "tl_standard": "Anotación o conjunto de datos conservados en un documento o sistema para su consulta."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Vamos al teatro el sábado por la noche.",
+  "glosses": {
+   "en": {
+    "simple": "theatre",
+    "standard": "theatre — a building where plays are performed"
+   }
+  },
+  "lemma": "teatro",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "teatros"
+  },
+  "pos": "noun",
+  "pronunciation": "/te.ˈa.tɾo/",
+  "tl_simple": "Es un lugar donde la gente va a ver historias actuadas en vivo.",
+  "tl_standard": "Edificio o sala destinada a la representación de obras dramáticas ante un público."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mi vecino me ayudó a llevar las bolsas.",
+  "glosses": {
+   "en": {
+    "simple": "neighbour",
+    "standard": "neighbour — a person who lives near you"
+   }
+  },
+  "lemma": "vecino",
+  "lexical": {
+   "article": "el",
+   "feminine": "vecina",
+   "gender": "m",
+   "plural": "vecinos"
+  },
+  "pos": "noun",
+  "pronunciation": "/be.ˈsi.no/",
+  "tl_simple": "Es una persona que vive cerca de tu casa.",
+  "tl_standard": "Persona que vive en una casa o vivienda cercana a la de otra."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La asamblea del barrio se reúne el viernes.",
+  "glosses": {
+   "en": {
+    "simple": "assembly",
+    "standard": "assembly — a meeting held to discuss and decide matters"
+   }
+  },
+  "lemma": "asamblea",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "asambleas"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.sam.ˈble.a/",
+  "tl_simple": "Es una reunión de personas para hablar y decidir cosas juntas.",
+  "tl_standard": "Reunión de los miembros de una organización o comunidad para tratar y decidir asuntos comunes."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Guardé los libros en una caja grande.",
+  "glosses": {
+   "en": {
+    "simple": "box",
+    "standard": "box — a container, usually with a lid, for keeping things"
+   }
+  },
+  "lemma": "caja",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "cajas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈka.xa/",
+  "tl_simple": "Es algo con lados, a veces con tapa, donde se guardan o se llevan cosas.",
+  "tl_standard": "Recipiente, generalmente con tapa, que sirve para guardar o transportar objetos."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Cuéntame cada detalle de tu viaje.",
+  "glosses": {
+   "en": {
+    "simple": "detail",
+    "standard": "detail — a small part of something larger"
+   }
+  },
+  "lemma": "detalle",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "detalles"
+  },
+  "pos": "noun",
+  "pronunciation": "/de.ˈta.ʝe/",
+  "tl_simple": "Es una parte pequeña de algo más grande.",
+  "tl_standard": "Parte pequeña o elemento particular de un conjunto o de una situación."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ana encontró un empleo en una oficina.",
+  "glosses": {
+   "en": {
+    "simple": "job",
+    "standard": "job; employment — paid work that a person does"
+   }
+  },
+  "lemma": "empleo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "empleos"
+  },
+  "pos": "noun",
+  "pronunciation": "/em.ˈple.o/",
+  "tl_simple": "Es el trabajo de una persona, por el que normalmente recibe dinero.",
+  "tl_standard": "Ocupación o puesto de trabajo que desempeña una persona, generalmente a cambio de un salario."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Esa enfermedad se cura con descanso y medicina.",
+  "glosses": {
+   "en": {
+    "simple": "illness; disease",
+    "standard": "illness; disease — a condition that harms the health of the body or mind"
+   }
+  },
+  "lemma": "enfermedad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "enfermedades"
+  },
+  "pos": "noun",
+  "pronunciation": "/en.feɾ.me.ˈdad/",
+  "tl_simple": "Es cuando el cuerpo o la mente no funciona bien como debería.",
+  "tl_standard": "Alteración de la salud que afecta al funcionamiento normal del cuerpo o de la mente."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La última escena de la película me hizo llorar.",
+  "glosses": {
+   "en": {
+    "simple": "scene",
+    "standard": "scene — one part of a play or film"
+   }
+  },
+  "lemma": "escena",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "escenas"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.ˈse.na/",
+  "tl_simple": "Es una parte de una historia en una obra o en una película.",
+  "tl_standard": "Parte de una obra teatral o de una película que ocurre en un lugar y un momento determinados."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La estructura de la empresa tiene tres niveles.",
+  "glosses": {
+   "en": {
+    "simple": "structure",
+    "standard": "structure — the way the parts of something are arranged"
+   }
+  },
+  "lemma": "estructura",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "estructuras"
+  },
+  "pos": "noun",
+  "pronunciation": "/es.tɾuk.ˈtu.ɾa/",
+  "tl_simple": "Es la forma en que están unidas y ordenadas las partes de algo.",
+  "tl_standard": "Distribución y orden de las partes que componen un todo."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Se dio un golpe en la cabeza con la puerta.",
+  "glosses": {
+   "en": {
+    "simple": "blow; hit",
+    "standard": "blow; hit — an impact against something or someone"
+   }
+  },
+  "lemma": "golpe",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "golpes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɡol.pe/",
+  "tl_simple": "Es cuando algo o alguien pega contra otra cosa o persona.",
+  "tl_standard": "Impacto de un cuerpo contra otro."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Hoy hace treinta grados y mucho sol.",
+  "glosses": {
+   "en": {
+    "simple": "degree",
+    "standard": "degree — a unit or level on a scale of measurement"
+   }
+  },
+  "lemma": "grado",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "grados"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɡɾa.do/",
+  "tl_simple": "Es cada paso o nivel en una escala, como la que mide el calor.",
+  "tl_standard": "Unidad o nivel en una escala de medida, como la de la temperatura o la de los ángulos."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El vaso está lleno de agua.",
+  "glosses": {
+   "en": {
+    "simple": "full",
+    "standard": "full — completely occupied, with no space left"
+   }
+  },
+  "lemma": "lleno",
+  "lexical": {
+   "feminine": "llena",
+   "plural": "llenos",
+   "plural_feminine": "llenas"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈʝe.no/",
+  "tl_simple": "Dice que no queda espacio libre porque algo está ocupado por completo.",
+  "tl_standard": "Que contiene todo lo que puede caber o está ocupado por completo."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Su matrimonio duró más de cuarenta años.",
+  "glosses": {
+   "en": {
+    "simple": "marriage",
+    "standard": "marriage — the legal or religious union of two people"
+   }
+  },
+  "lemma": "matrimonio",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "matrimonios"
+  },
+  "pos": "noun",
+  "pronunciation": "/ma.tɾi.ˈmo.njo/",
+  "tl_simple": "Es la unión oficial de dos personas como pareja.",
+  "tl_standard": "Unión legal o religiosa de dos personas."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Su misión es cuidar a los animales del parque.",
+  "glosses": {
+   "en": {
+    "simple": "mission",
+    "standard": "mission — an important task given to a person or group"
+   }
+  },
+  "lemma": "misión",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "misiones"
+  },
+  "pos": "noun",
+  "pronunciation": "/mi.ˈsjon/",
+  "tl_simple": "Es un trabajo importante que una persona o un grupo debe hacer.",
+  "tl_standard": "Encargo o tarea importante que se confía a una persona o a un grupo."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Compré pan fresco para el desayuno.",
+  "glosses": {
+   "en": {
+    "simple": "bread",
+    "standard": "bread — food made from flour and water, baked in an oven"
+   }
+  },
+  "lemma": "pan",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "panes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpan/",
+  "tl_simple": "Es una comida hecha con harina y agua que se cocina en el horno.",
+  "tl_standard": "Alimento hecho con harina y agua, generalmente con levadura, cocido en el horno."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Quiero participar en el concurso de cocina.",
+  "glosses": {
+   "en": {
+    "simple": "to participate",
+    "standard": "to participate; to take part — to join in an activity"
+   }
+  },
+  "lemma": "participar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "participado",
+   "stem_change": "none",
+   "present_yo": "participo"
+  },
+  "pos": "verb",
+  "pronunciation": "/paɾ.ti.si.ˈpaɾ/",
+  "tl_simple": "Es formar parte de una actividad, un acto o un proceso.",
+  "tl_standard": "Tomar parte en una actividad, un acto o un proceso."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El hielo en el camino es un peligro para los coches.",
+  "glosses": {
+   "en": {
+    "simple": "danger",
+    "standard": "danger — something that may cause harm"
+   }
+  },
+  "lemma": "peligro",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "peligros"
+  },
+  "pos": "noun",
+  "pronunciation": "/pe.ˈli.ɡɾo/",
+  "tl_simple": "Es algo que puede hacer daño a una persona o a una cosa.",
+  "tl_standard": "Situación o cosa que puede causar daño a alguien o a algo."
+ },
+ {
+  "confidence": 0.96,
+  "example": "María tiene el pelo largo y oscuro.",
+  "glosses": {
+   "en": {
+    "simple": "hair",
+    "standard": "hair — what grows on the head and other parts of the body"
+   }
+  },
+  "lemma": "pelo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "pelos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpe.lo/",
+  "tl_simple": "Es lo que crece en la piel de las personas y de algunos animales, sobre todo en la cabeza.",
+  "tl_standard": "Filamento que crece en la piel de las personas y de algunos animales, especialmente en la cabeza."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La presión del agua rompió la tubería.",
+  "glosses": {
+   "en": {
+    "simple": "pressure",
+    "standard": "pressure — the force of something pushing against something else"
+   }
+  },
+  "lemma": "presión",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "presiones"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɾe.ˈsjon/",
+  "tl_simple": "Es la fuerza con la que algo empuja contra otra cosa.",
+  "tl_standard": "Fuerza ejercida sobre una superficie o un cuerpo al empujarlo o comprimirlo."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Los libros de historia están en esta sección.",
+  "glosses": {
+   "en": {
+    "simple": "section",
+    "standard": "section — one part of a larger whole"
+   }
+  },
+  "lemma": "sección",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "secciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/sek.ˈsjon/",
+  "tl_simple": "Es una parte de algo más grande.",
+  "tl_standard": "Cada una de las partes en que se divide un todo, un lugar o una organización."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Vive en el tercer piso del edificio.",
+  "glosses": {
+   "en": {
+    "simple": "third",
+    "standard": "third — coming after the first and the second"
+   }
+  },
+  "lemma": "tercero",
+  "lexical": {
+   "feminine": "tercera",
+   "plural": "terceros",
+   "plural_feminine": "terceras",
+   "short_form": "tercer"
+  },
+  "pos": "adjective",
+  "pronunciation": "/teɾ.ˈse.ɾo/",
+  "tl_simple": "Dice que algo va después del primero y del segundo.",
+  "tl_standard": "Que ocupa el lugar número tres en una serie ordenada."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Mi amiga Lucía vive en otra ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "friend",
+    "standard": "friend — a woman or girl you like and trust"
+   }
+  },
+  "lemma": "amiga",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "masculine": "amigo",
+   "plural": "amigas"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.ˈmi.ɡa/",
+  "tl_simple": "Es una mujer o una niña a la que aprecias y con la que te gusta estar.",
+  "tl_standard": "Mujer o niña con la que se tiene una relación de afecto y confianza."
+ }
+]

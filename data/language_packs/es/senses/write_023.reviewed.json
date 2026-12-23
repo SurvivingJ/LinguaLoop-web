@@ -1,0 +1,506 @@
+[
+ {
+  "lemma": "superior",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/su.pe.ˈɾjoɾ/",
+  "tl_simple": "Está más arriba que otra cosa o en un nivel más alto.",
+  "tl_standard": "Que está situado más arriba o en un nivel más alto que otra cosa.",
+  "example": "Viven en el piso superior del edificio.",
+  "glosses": {
+   "en": {
+    "simple": "upper; higher",
+    "standard": "upper; higher — above another in place or level"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "superiores"
+  }
+ },
+ {
+  "lemma": "supuesto",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/su.ˈpwes.to/",
+  "tl_simple": "Se cree que es verdad, pero no se sabe seguro.",
+  "tl_standard": "Que se supone o se cree verdadero sin estar comprobado.",
+  "example": "El supuesto autor del libro no escribió nada.",
+  "glosses": {
+   "en": {
+    "simple": "supposed; alleged",
+    "standard": "supposed; alleged — believed but not proven"
+   }
+  },
+  "lexical": {
+   "feminine": "supuesta",
+   "plural": "supuestos",
+   "feminine_plural": "supuestas"
+  }
+ },
+ {
+  "lemma": "boca",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈbo.ka/",
+  "tl_simple": "Es la abertura por donde una persona o un animal come; las personas también hablan por ella.",
+  "tl_standard": "Abertura de la cara o del hocico de un animal, con labios, por la que se ingieren alimentos.",
+  "example": "Abre la boca para comer la sopa.",
+  "glosses": {
+   "en": {
+    "simple": "mouth",
+    "standard": "mouth — opening for eating, and in people for speaking"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "bocas"
+  }
+ },
+ {
+  "lemma": "capacidad",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ka.pa.si.ˈdad/",
+  "tl_simple": "Es la fuerza o el saber que tiene alguien para hacer algo.",
+  "tl_standard": "Aptitud o cualidad que permite a una persona realizar una actividad o aprender algo.",
+  "example": "Tiene gran capacidad para aprender idiomas.",
+  "glosses": {
+   "en": {
+    "simple": "ability; capacity",
+    "standard": "ability; capacity — power to do or learn something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "capacidades"
+  }
+ },
+ {
+  "lemma": "comprar",
+  "pos": "verb",
+  "confidence": 0.98,
+  "pronunciation": "/kom.ˈpɾaɾ/",
+  "tl_simple": "Dar dinero a cambio de una cosa que quieres tener.",
+  "tl_standard": "Adquirir algo pagando su precio.",
+  "example": "Quiero comprar pan en la tienda.",
+  "glosses": {
+   "en": {
+    "simple": "buy; purchase",
+    "standard": "buy; purchase — get something by paying for it"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "comprado",
+   "irregular": false,
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "crear",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/kɾe.ˈaɾ/",
+  "tl_simple": "Hacer algo nuevo que antes no existía.",
+  "tl_standard": "Producir o inventar algo nuevo que antes no existía.",
+  "example": "Van a crear una escuela en el barrio.",
+  "glosses": {
+   "en": {
+    "simple": "create",
+    "standard": "create — make something new exist"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "creado",
+   "irregular": false,
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "energía",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/e.neɾ.ˈxi.a/",
+  "tl_simple": "Es la fuerza que hace que las cosas se muevan o funcionen.",
+  "tl_standard": "Fuerza o potencia que permite realizar un trabajo, producir movimiento o hacer funcionar algo.",
+  "example": "La casa usa energía del sol.",
+  "glosses": {
+   "en": {
+    "simple": "energy",
+    "standard": "energy — power that makes things work or move"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "esperar",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/es.pe.ˈɾaɾ/",
+  "tl_simple": "No hacer algo todavía hasta que llegue una persona o pase algo.",
+  "tl_standard": "Permanecer en un lugar o sin actuar hasta que llegue alguien o suceda algo.",
+  "example": "Voy a esperar el autobús aquí.",
+  "glosses": {
+   "en": {
+    "simple": "wait for; wait",
+    "standard": "wait for; wait — stay until someone or something arrives"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "esperado",
+   "irregular": false,
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "malo",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈma.lo/",
+  "tl_simple": "No es bueno; hace daño o no sirve bien.",
+  "tl_standard": "Que no es bueno, por su calidad, su efecto o su comportamiento.",
+  "example": "Este café es malo y no me gusta.",
+  "glosses": {
+   "en": {
+    "simple": "bad",
+    "standard": "bad — not good in quality, effect or behaviour"
+   }
+  },
+  "lexical": {
+   "feminine": "mala",
+   "plural": "malos",
+   "feminine_plural": "malas",
+   "short_form": "mal"
+  }
+ },
+ {
+  "lemma": "mantener",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/man.te.ˈneɾ/",
+  "tl_simple": "Hacer que una cosa siga igual o en buen estado.",
+  "tl_standard": "Conservar algo en el mismo estado o hacer que continúe funcionando o existiendo.",
+  "example": "Debes mantener la casa limpia.",
+  "glosses": {
+   "en": {
+    "simple": "maintain; keep",
+    "standard": "maintain; keep — make something stay in a state"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "mantenido",
+   "irregular": true,
+   "present_yo": "mantengo",
+   "stem_change": "e>ie"
+  }
+ },
+ {
+  "lemma": "modelo",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/mo.ˈde.lo/",
+  "tl_simple": "Es una persona o cosa que sirve de ejemplo para copiarla o seguirla.",
+  "tl_standard": "Persona o cosa que se toma como ejemplo o patrón para imitarla o reproducirla.",
+  "example": "Ella es un modelo para sus alumnos.",
+  "glosses": {
+   "en": {
+    "simple": "model",
+    "standard": "model — person or thing taken as an example to follow"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "modelos"
+  }
+ },
+ {
+  "lemma": "natural",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/na.tu.ˈɾal/",
+  "tl_simple": "Es como está en la naturaleza o no tiene cosas añadidas por las personas.",
+  "tl_standard": "Que procede de la naturaleza o se mantiene como en ella, sin añadidos ni cambios importantes.",
+  "example": "Este jugo es natural, sin azúcar.",
+  "glosses": {
+   "en": {
+    "simple": "natural",
+    "standard": "natural — from nature, with nothing important added or changed"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "naturales"
+  }
+ },
+ {
+  "lemma": "necesidad",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ne.se.si.ˈdad/",
+  "tl_simple": "Es algo que hace falta para vivir o para hacer una cosa.",
+  "tl_standard": "Cosa indispensable o muy importante para vivir o para conseguir un fin.",
+  "example": "Tengo necesidad de dormir un poco.",
+  "glosses": {
+   "en": {
+    "simple": "need; necessity",
+    "standard": "need; necessity — something essential or required"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "necesidades"
+  }
+ },
+ {
+  "lemma": "radio",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈra.djo/",
+  "tl_simple": "Es un aparato para escuchar música, noticias y voces de lejos.",
+  "tl_standard": "Aparato o medio que permite recibir sonidos, música y programas transmitidos por ondas.",
+  "example": "Escucho la radio en la cocina.",
+  "glosses": {
+   "en": {
+    "simple": "radio",
+    "standard": "radio — device or medium for broadcast sound"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "radios"
+  }
+ },
+ {
+  "lemma": "trabajador",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tɾa.ba.xa.ˈdoɾ/",
+  "tl_simple": "Es una persona que hace las tareas de un trabajo o de un empleo.",
+  "tl_standard": "Persona que realiza un trabajo o actividad, especialmente en un empleo por un salario.",
+  "example": "Cada trabajador recibe su salario el viernes.",
+  "glosses": {
+   "en": {
+    "simple": "worker",
+    "standard": "worker — person who works in a job"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "trabajadores",
+   "feminine": "trabajadora",
+   "feminine_plural": "trabajadoras"
+  }
+ },
+ {
+  "lemma": "viejo",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈbje.xo/",
+  "tl_simple": "Tiene muchos años o existe desde hace mucho tiempo.",
+  "tl_standard": "Que tiene mucha edad o existe desde hace mucho tiempo.",
+  "example": "Mi abuelo es viejo, pero camina mucho.",
+  "glosses": {
+   "en": {
+    "simple": "old",
+    "standard": "old — having lived or existed for a long time"
+   }
+  },
+  "lexical": {
+   "feminine": "vieja",
+   "plural": "viejos",
+   "feminine_plural": "viejas"
+  }
+ },
+ {
+  "lemma": "administración",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ad.mi.nis.tɾa.ˈsjon/",
+  "tl_simple": "Es el trabajo de organizar una empresa, una oficina o un país.",
+  "tl_standard": "Actividad de dirigir y organizar los asuntos de una empresa, institución o Estado.",
+  "example": "Se encarga de la administración de la empresa.",
+  "glosses": {
+   "en": {
+    "simple": "administration; management",
+    "standard": "administration; management — running an organisation or institution"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "comisión",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ko.mi.ˈsjon/",
+  "tl_simple": "Es un grupo de personas con la tarea de estudiar o decidir algo.",
+  "tl_standard": "Grupo de personas encargado de estudiar, decidir o gestionar un asunto.",
+  "example": "La comisión va a revisar el plan mañana.",
+  "glosses": {
+   "en": {
+    "simple": "commission; committee",
+    "standard": "commission; committee — group chosen to deal with a matter"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "comisiones"
+  }
+ },
+ {
+  "lemma": "conmigo",
+  "pos": "pronoun",
+  "confidence": 0.97,
+  "pronunciation": "/kom.ˈmi.ɡo/",
+  "tl_simple": "Quiere decir en compañía de la persona que habla.",
+  "tl_standard": "Pronombre que significa en compañía de la persona que habla.",
+  "example": "¿Quieres venir conmigo al parque?",
+  "glosses": {
+   "en": {
+    "simple": "with me",
+    "standard": "with me — in my company"
+   }
+  },
+  "lexical": {
+   "person": "1",
+   "number": "sg",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "costa",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈkos.ta/",
+  "tl_simple": "Es la tierra que está junto al mar.",
+  "tl_standard": "Franja de tierra que está junto al mar.",
+  "example": "Viven en una casa cerca de la costa.",
+  "glosses": {
+   "en": {
+    "simple": "coast; coastline",
+    "standard": "coast; coastline — land beside the sea"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "costas"
+  }
+ },
+ {
+  "lemma": "crisis",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkɾi.sis/",
+  "tl_simple": "Es un momento muy difícil en el que algo puede cambiar o salir mal.",
+  "tl_standard": "Situación grave y difícil en la que algo puede cambiar o empeorar de forma importante.",
+  "example": "La crisis dejó a muchas familias sin trabajo.",
+  "glosses": {
+   "en": {
+    "simple": "crisis",
+    "standard": "crisis — very difficult situation that may get worse"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "crisis"
+  }
+ },
+ {
+  "lemma": "culpa",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkul.pa/",
+  "tl_simple": "Es la responsabilidad de haber hecho algo malo o de un error.",
+  "tl_standard": "Responsabilidad que tiene una persona por una acción mala, un daño o un error.",
+  "example": "La culpa del accidente fue del conductor.",
+  "glosses": {
+   "en": {
+    "simple": "fault; blame",
+    "standard": "fault; blame — responsibility for something bad"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "culpas"
+  }
+ },
+ {
+  "lemma": "cámara",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈka.ma.ɾa/",
+  "tl_simple": "Es un aparato para hacer fotos o grabar imágenes.",
+  "tl_standard": "Aparato que sirve para captar imágenes o grabar vídeos.",
+  "example": "Compré una cámara para el viaje.",
+  "glosses": {
+   "en": {
+    "simple": "camera",
+    "standard": "camera — device for taking photos or recording images"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cámaras"
+  }
+ },
+ {
+  "lemma": "diario",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈdja.ɾjo/",
+  "tl_simple": "Pasa o se hace cada día.",
+  "tl_standard": "Que ocurre, se hace o se repite cada día.",
+  "example": "Hago ejercicio diario por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "daily",
+    "standard": "daily — happening or done every day"
+   }
+  },
+  "lexical": {
+   "feminine": "diaria",
+   "plural": "diarios",
+   "feminine_plural": "diarias"
+  }
+ },
+ {
+  "lemma": "domingo",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/do.ˈmiŋ.ɡo/",
+  "tl_simple": "Es el día de la semana después del sábado.",
+  "tl_standard": "Día de la semana que sigue al sábado y precede al lunes.",
+  "example": "El domingo vamos a visitar a mi madre.",
+  "glosses": {
+   "en": {
+    "simple": "Sunday",
+    "standard": "Sunday — day after Saturday and before Monday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "domingos"
+  }
+ }
+]

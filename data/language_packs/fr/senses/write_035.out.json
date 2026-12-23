@@ -1,0 +1,506 @@
+[
+ {
+  "lemma": "camp",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɑ̃/",
+  "tl_simple": "C'est un endroit dehors où des gens dorment sous des tentes, souvent en été.",
+  "tl_standard": "Lieu de séjour temporaire en plein air, avec des tentes ou des installations légères, pour des vacances ou un groupe.",
+  "example": "Les enfants dorment au camp près du lac.",
+  "glosses": {
+   "en": {
+    "simple": "camp",
+    "standard": "camp — outdoor place where people sleep in tents"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "camps"
+  }
+ },
+ {
+  "lemma": "drôle",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/dʁol/",
+  "tl_simple": "Ce mot dit qu'une chose fait rire les gens.",
+  "tl_standard": "Qui provoque le rire ou l'amusement.",
+  "example": "Ce film est très drôle, tout le monde rit.",
+  "glosses": {
+   "en": {
+    "simple": "funny",
+    "standard": "funny; amusing — making people laugh"
+   }
+  },
+  "lexical": {
+   "feminine": "drôle",
+   "masculine_plural": "drôles",
+   "feminine_plural": "drôles"
+  }
+ },
+ {
+  "lemma": "débat",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.ba/",
+  "tl_simple": "C'est une discussion où des gens donnent leurs idées et ne sont pas toujours d'accord.",
+  "tl_standard": "Discussion organisée où plusieurs personnes exposent et opposent leurs opinions sur un sujet.",
+  "example": "Le débat sur l'école commence à huit heures.",
+  "glosses": {
+   "en": {
+    "simple": "debate",
+    "standard": "debate; discussion — exchange of opposing opinions"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "débats"
+  }
+ },
+ {
+  "lemma": "oublier",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/u.bli.je/",
+  "tl_simple": "C'est ne plus se rappeler quelque chose ou quelqu'un.",
+  "tl_standard": "Ne plus avoir quelque chose en mémoire, ou manquer de faire ce qu'on devait faire.",
+  "example": "Je ne veux pas oublier ton anniversaire.",
+  "glosses": {
+   "en": {
+    "simple": "to forget",
+    "standard": "to forget — to fail to remember or to do something"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "oublié",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "pauvre",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/povʁ/",
+  "tl_simple": "Ce mot dit qu'une personne a très peu d'argent pour vivre.",
+  "tl_standard": "Qui a très peu d'argent ou de ressources pour vivre.",
+  "example": "Cette famille pauvre reçoit de l'aide.",
+  "glosses": {
+   "en": {
+    "simple": "poor",
+    "standard": "poor — having very little money"
+   }
+  },
+  "lexical": {
+   "feminine": "pauvre",
+   "masculine_plural": "pauvres",
+   "feminine_plural": "pauvres"
+  }
+ },
+ {
+  "lemma": "regard",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʁə.ɡaʁ/",
+  "tl_simple": "C'est la façon dont les yeux d'une personne se posent sur quelque chose.",
+  "tl_standard": "Direction des yeux vers quelqu'un ou quelque chose, ou expression qu'ils montrent.",
+  "example": "Elle me lance un regard triste.",
+  "glosses": {
+   "en": {
+    "simple": "look; gaze",
+    "standard": "look; gaze — direction or expression of the eyes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "regards"
+  }
+ },
+ {
+  "lemma": "représenter",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ʁə.pʁe.zɑ̃.te/",
+  "tl_simple": "C'est parler ou agir pour d'autres personnes, à leur place.",
+  "tl_standard": "Agir ou parler au nom d'une personne ou d'un groupe.",
+  "example": "Elle représente les élèves de son école.",
+  "glosses": {
+   "en": {
+    "simple": "to represent",
+    "standard": "to represent — to speak or act for others"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "représenté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "rêve",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ʁɛv/",
+  "tl_simple": "C'est ce que l'on voit dans sa tête quand on dort.",
+  "tl_standard": "Suite d'images et d'idées qui viennent à l'esprit pendant le sommeil.",
+  "example": "Cette nuit, j'ai fait un rêve bizarre.",
+  "glosses": {
+   "en": {
+    "simple": "dream",
+    "standard": "dream — images seen in the mind during sleep"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "rêves"
+  }
+ },
+ {
+  "lemma": "science",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/sjɑ̃s/",
+  "tl_simple": "C'est le travail qui cherche à comprendre le monde avec des expériences et des observations.",
+  "tl_standard": "Ensemble de connaissances obtenues par l'observation et l'expérience pour expliquer le monde.",
+  "example": "La science aide à soigner les maladies.",
+  "glosses": {
+   "en": {
+    "simple": "science",
+    "standard": "science — study of the world by observation and experiment"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sciences"
+  }
+ },
+ {
+  "lemma": "souhaiter",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/su.e.te/",
+  "tl_simple": "C'est espérer très fort que quelque chose arrive.",
+  "tl_standard": "Désirer que quelque chose se réalise, pour soi ou pour quelqu'un d'autre.",
+  "example": "Nous souhaitons partir en été.",
+  "glosses": {
+   "en": {
+    "simple": "to wish",
+    "standard": "to wish; to hope for — to want something to happen"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "souhaité",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "toucher",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/tu.ʃe/",
+  "tl_simple": "C'est mettre la main ou un doigt sur quelque chose.",
+  "tl_standard": "Mettre la main ou une partie du corps en contact avec quelqu'un ou quelque chose.",
+  "example": "Ne touche pas le four, il est chaud.",
+  "glosses": {
+   "en": {
+    "simple": "to touch",
+    "standard": "to touch — to put a hand or body part on something"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "touché",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "utilisation",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/y.ti.li.za.sjɔ̃/",
+  "tl_simple": "C'est le fait de se servir de quelque chose pour faire un travail.",
+  "tl_standard": "Action ou manière de se servir de quelque chose dans un but précis.",
+  "example": "L'utilisation du téléphone est interdite en classe.",
+  "glosses": {
+   "en": {
+    "simple": "use; usage",
+    "standard": "use; usage — the act or way of using something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "utilisations"
+  }
+ },
+ {
+  "lemma": "étudiant",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.ty.djɑ̃/",
+  "tl_simple": "C'est une personne qui suit des cours après le lycée pour préparer un métier ou un diplôme.",
+  "tl_standard": "Personne qui suit des études supérieures, notamment à l'université.",
+  "example": "Cet étudiant prépare un examen de droit.",
+  "glosses": {
+   "en": {
+    "simple": "student",
+    "standard": "student — person studying at a university"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "étudiants",
+   "feminine": "étudiante"
+  }
+ },
+ {
+  "lemma": "absence",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ab.sɑ̃s/",
+  "tl_simple": "C'est le fait de ne pas être là, dans un endroit où on devait être.",
+  "tl_standard": "Fait pour une personne ou une chose de ne pas être présente dans un lieu.",
+  "example": "Son absence à l'école inquiète le professeur.",
+  "glosses": {
+   "en": {
+    "simple": "absence",
+    "standard": "absence — not being present where expected"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "absences"
+  }
+ },
+ {
+  "lemma": "capable",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ka.pabl/",
+  "tl_simple": "Ce mot dit qu'une personne peut bien faire quelque chose.",
+  "tl_standard": "Qui a les qualités ou les moyens de faire quelque chose.",
+  "example": "Elle est capable de réparer ce vélo.",
+  "glosses": {
+   "en": {
+    "simple": "capable; able",
+    "standard": "capable; able — having the skill or means to do something"
+   }
+  },
+  "lexical": {
+   "feminine": "capable",
+   "masculine_plural": "capables",
+   "feminine_plural": "capables"
+  }
+ },
+ {
+  "lemma": "cité",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/si.te/",
+  "tl_simple": "C'est un grand ensemble de bâtiments où vivent beaucoup de familles, souvent à côté d'une grande ville.",
+  "tl_standard": "Grand ensemble d'immeubles d'habitation, souvent situé en banlieue d'une grande ville.",
+  "example": "Il a grandi dans une cité près de Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "housing estate",
+    "standard": "housing estate — large group of apartment blocks"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cités"
+  }
+ },
+ {
+  "lemma": "client",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kli.jɑ̃/",
+  "tl_simple": "C'est une personne qui achète des choses dans un magasin ou paie pour un service.",
+  "tl_standard": "Personne qui achète un produit ou utilise un service payant.",
+  "example": "Le client paie à la caisse du magasin.",
+  "glosses": {
+   "en": {
+    "simple": "customer; client",
+    "standard": "customer; client — person who buys goods or services"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "clients",
+   "feminine": "cliente"
+  }
+ },
+ {
+  "lemma": "connaissance",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kɔ.nɛ.sɑ̃s/",
+  "tl_simple": "C'est tout ce qu'une personne sait et a appris.",
+  "tl_standard": "Ensemble des choses que l'on sait, apprises par l'étude ou l'expérience.",
+  "example": "Sa connaissance de l'histoire est grande.",
+  "glosses": {
+   "en": {
+    "simple": "knowledge",
+    "standard": "knowledge — what a person knows or has learned"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "connaissances"
+  }
+ },
+ {
+  "lemma": "delà",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/də.la/",
+  "tl_simple": "Ce mot, avec au et de, dit qu'une chose est plus loin qu'un endroit ou plus que ce qu'on attendait.",
+  "tl_standard": "Employé dans au-delà de pour indiquer ce qui se trouve plus loin qu'une limite ou un point donné.",
+  "example": "Au-delà de la rivière, il y a un village.",
+  "glosses": {
+   "en": {
+    "simple": "beyond",
+    "standard": "beyond — farther than a place or limit, in a fixed phrase"
+   }
+  },
+  "lexical": {
+   "usage": "au-delà de + noun"
+  }
+ },
+ {
+  "lemma": "habitude",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.bi.tyd/",
+  "tl_simple": "C'est une chose que l'on fait souvent, presque sans y penser.",
+  "tl_standard": "Manière d'agir répétée souvent, devenue presque automatique.",
+  "example": "Il a l'habitude de courir le matin.",
+  "glosses": {
+   "en": {
+    "simple": "habit; custom",
+    "standard": "habit; custom — thing done often, almost without thinking"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "habitudes"
+  }
+ },
+ {
+  "lemma": "principal",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/pʁɛ̃.si.pal/",
+  "tl_simple": "Ce mot dit qu'une chose est la plus importante parmi d'autres.",
+  "tl_standard": "Qui est le plus important ou qui vient en premier par son importance.",
+  "example": "La raison principale est le prix.",
+  "glosses": {
+   "en": {
+    "simple": "main; principal",
+    "standard": "main; principal — most important of all"
+   }
+  },
+  "lexical": {
+   "feminine": "principale",
+   "masculine_plural": "principaux",
+   "feminine_plural": "principales"
+  }
+ },
+ {
+  "lemma": "royaume",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁwa.jom/",
+  "tl_simple": "C'est le pays d'un roi ou d'une reine.",
+  "tl_standard": "État gouverné par un roi ou une reine.",
+  "example": "Le royaume est au bord de la mer.",
+  "glosses": {
+   "en": {
+    "simple": "kingdom",
+    "standard": "kingdom — country ruled by a king or queen"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "royaumes"
+  }
+ },
+ {
+  "lemma": "russe",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʁys/",
+  "tl_simple": "Ce mot concerne le grand pays dont la capitale est Moscou, ou les gens de ce pays.",
+  "tl_standard": "Qui concerne la Russie ou ses habitants.",
+  "example": "Elle lit un roman russe en traduction.",
+  "glosses": {
+   "en": {
+    "simple": "Russian",
+    "standard": "Russian — from or relating to Russia"
+   }
+  },
+  "lexical": {
+   "feminine": "russe",
+   "masculine_plural": "russes",
+   "feminine_plural": "russes"
+  }
+ },
+ {
+  "lemma": "référence",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ʁe.fe.ʁɑ̃s/",
+  "tl_simple": "C'est une information qui dit d'où vient une idée ou un texte.",
+  "tl_standard": "Indication précise de la source d'une information, d'un texte ou d'une idée.",
+  "example": "Elle donne la référence du livre à la fin.",
+  "glosses": {
+   "en": {
+    "simple": "reference",
+    "standard": "reference — precise indication of a source"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "références"
+  }
+ },
+ {
+  "lemma": "secret",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sə.kʁɛ/",
+  "tl_simple": "C'est une chose que l'on ne dit pas aux autres.",
+  "tl_standard": "Information ou chose cachée, connue de peu de personnes et qu'on ne doit pas révéler.",
+  "example": "Garde ce secret pour toi, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "secret",
+    "standard": "secret — something hidden and not to be told"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "secrets"
+  }
+ }
+]

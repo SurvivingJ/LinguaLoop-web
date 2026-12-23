@@ -1,0 +1,107 @@
+{
+ "ok": 16,
+ "fixed": 9,
+ "skipped": 0,
+ "items": {
+  "entre": {
+   "v": "fix",
+   "note": "Broadened from between-two only to between/among per hint; gloss now includes among."
+  },
+  "poder": {
+   "v": "fix",
+   "note": "IPA syllable dot added: /po.ˈdeɾ/. Lexical facts (o>ue, puedo) correct."
+  },
+  "desde": {
+   "v": "fix",
+   "note": "Was route/place only; broadened to starting point in place or time (from/since per hint)."
+  },
+  "hasta": {
+   "v": "fix",
+   "note": "Was time only; broadened to endpoint in place or time (until/up to/as far as per hint)."
+  },
+  "hacer": {
+   "v": "fix",
+   "note": "Gloss missed main equivalent make; simple definition made child-register; IPA dot /a.ˈseɾ/. Hecho/hago correct."
+  },
+  "ahora": {
+   "v": "fix",
+   "note": "IPA syllable dot added: /a.ˈo.ɾa/."
+  },
+  "esto": {
+   "v": "ok",
+   "note": "Neuter demonstrative sense, lexical gender/number and IPA correct."
+  },
+  "vez": {
+   "v": "ok",
+   "note": "Occasion sense; la vez, veces, /ˈbes/ with seseo correct."
+  },
+  "nada": {
+   "v": "ok",
+   "note": "Nothing sense and invariable pronoun correct."
+  },
+  "ni": {
+   "v": "fix",
+   "note": "tl_simple rewritten in child register; nor/neither sense kept."
+  },
+  "donde": {
+   "v": "ok",
+   "note": "Relative where sense and IPA correct."
+  },
+  "parte": {
+   "v": "ok",
+   "note": "Part sense; la parte, partes correct."
+  },
+  "solo (adverb)": {
+   "v": "ok",
+   "note": "Only/just sense, invariable, correct."
+  },
+  "solo (adjective)": {
+   "v": "ok",
+   "note": "Alone sense; sola/solos correct."
+  },
+  "algo": {
+   "v": "ok",
+   "note": "Something sense, invariable, correct."
+  },
+  "tiempo": {
+   "v": "ok",
+   "note": "Time/duration sense (not weather); el tiempo, tiempos, /ˈtjem.po/ correct."
+  },
+  "día": {
+   "v": "ok",
+   "note": "Calendar-day sense; el día, días, hiatus /ˈdi.a/ correct."
+  },
+  "uno": {
+   "v": "ok",
+   "note": "Numeral one; una/un forms correct."
+  },
+  "mejor": {
+   "v": "fix",
+   "note": "IPA syllable dot added: /me.ˈxoɾ/ (j=/x/). Comparative sense and mejores correct."
+  },
+  "mucho (determiner)": {
+   "v": "ok",
+   "note": "Quantity determiner; mucha/muchos/muchas and /ˈmu.tʃo/ correct."
+  },
+  "mucho (adverb)": {
+   "v": "ok",
+   "note": "A lot/very much sense, invariable, correct."
+  },
+  "tan": {
+   "v": "fix",
+   "note": "tl_simple rewritten in child register; degree so sense kept."
+  },
+  "ver": {
+   "v": "ok",
+   "note": "See sense; visto/veo and /ˈbeɾ/ correct."
+  },
+  "vida": {
+   "v": "ok",
+   "note": "Life sense; la vida, vidas correct."
+  },
+  "ese": {
+   "v": "ok",
+   "note": "Masculine demonstrative near listener; esa/esos and seseo /ˈe.se/ correct."
+  }
+ }
+}

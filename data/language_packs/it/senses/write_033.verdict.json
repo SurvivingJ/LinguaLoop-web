@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "contare": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "compagnia": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "opinione": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "matrimonio": {
+   "v": "fix",
+   "note": "fix: tl_simple no longer requires marriage to last for life"
+  },
+  "condividere": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "bravo": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "dichiarare": {
+   "v": "fix",
+   "note": "fix: tl_simple no longer requires declaring before everyone"
+  },
+  "elemento": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "attuale": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "comunicazione": {
+   "v": "fix",
+   "note": "fix: tl_simple broadened beyond speaking/writing; plural omitted (announcements sense)"
+  },
+  "operazione": {
+   "v": "fix",
+   "note": "fix: removed \"procedure\" from standard gloss (medical sense)"
+  },
+  "riferimento": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "unire": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "completamente": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "comunità": {
+   "v": "fix",
+   "note": "fix: tl_simple aligned with standard (place, work or interests, not same ideas)"
+  },
+  "utile": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "colpire": {
+   "v": "fix",
+   "note": "fix: tl_simple no longer requires hurting or moving the thing hit"
+  },
+  "salute": {
+   "v": "fix",
+   "note": "fix: tl_simple and gloss now include mental as well as physical health"
+  },
+  "conoscenza": {
+   "v": "fix",
+   "note": "fix: plural omitted (belongs to acquaintances sense)"
+  },
+  "merito": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "dimenticare": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "contrario (adjective)": {
+   "v": "fix",
+   "note": "fix: tl_simple no longer requires complete difference"
+  },
+  "contrario (noun)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "figura": {
+   "v": "fix",
+   "note": "fix: tl_standard and gloss aligned to visible-form sense (image sense removed)"
+  },
+  "produrre": {
+   "v": "fix",
+   "note": "fix: tl_standard no longer requires producing in quantity"
+  }
+ }
+}

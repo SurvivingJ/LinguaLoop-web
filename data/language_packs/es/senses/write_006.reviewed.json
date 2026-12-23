@@ -1,0 +1,478 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "El equipo nacional juega hoy en la capital.",
+  "glosses": {
+   "en": {
+    "simple": "national",
+    "standard": "national — of or relating to a whole country"
+   }
+  },
+  "lemma": "nacional",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "nacionales"
+  },
+  "pos": "adjective",
+  "pronunciation": "/na.sjo.ˈnal/",
+  "tl_simple": "Dice que una cosa es de todo un país o para todo un país.",
+  "tl_standard": "Que pertenece a una nación o se relaciona con ella en su conjunto."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Parece que va a llover esta tarde.",
+  "glosses": {
+   "en": {
+    "simple": "to seem; to appear",
+    "standard": "to seem; to appear; to look like — gives an impression"
+   }
+  },
+  "lemma": "parecer",
+  "lexical": {
+   "class": "-er",
+   "past_participle": "parecido",
+   "present_yo": "parezco",
+   "stem_change": "irregular"
+  },
+  "pos": "verb",
+  "pronunciation": "/pa.ɾe.ˈseɾ/",
+  "tl_simple": "Dice la idea que algo da, aunque puede no ser así de verdad.",
+  "tl_standard": "Dar una impresión o tener el aspecto de ser o estar de una manera."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Pues, no sé qué decirte ahora.",
+  "glosses": {
+   "en": {
+    "simple": "well; so",
+    "standard": "well; so; then — discourse marker in speech"
+   }
+  },
+  "lemma": "pues",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/ˈpwes/",
+  "tl_simple": "Se dice al empezar a hablar o para seguir una idea, como una pausa pequeña.",
+  "tl_standard": "Palabra que se usa al hablar para empezar, continuar o dar paso a lo que se dice."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Es verdad que Ana vive aquí.",
+  "glosses": {
+   "en": {
+    "simple": "truth",
+    "standard": "truth — what is certain or matches the facts"
+   }
+  },
+  "lemma": "verdad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "verdades"
+  },
+  "pos": "noun",
+  "pronunciation": "/beɾ.ˈdad/",
+  "tl_simple": "Es lo que es cierto y no una mentira.",
+  "tl_standard": "Cualidad de lo que es cierto o corresponde a los hechos."
+ },
+ {
+  "confidence": 0.95,
+  "example": "En la escuela estudiamos la historia de México.",
+  "glosses": {
+   "en": {
+    "simple": "history",
+    "standard": "history — past events, not a story"
+   }
+  },
+  "lemma": "historia",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "historias"
+  },
+  "pos": "noun",
+  "pronunciation": "/is.ˈto.ɾja/",
+  "tl_simple": "Es el estudio de las cosas que pasaron en otros tiempos.",
+  "tl_standard": "Estudio y relato de los hechos pasados de un pueblo o de la humanidad."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Yo cocino mientras tú pones la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "while",
+    "standard": "while — during the time that"
+   }
+  },
+  "lemma": "mientras",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/ˈmjen.tɾas/",
+  "tl_simple": "Une dos cosas que pasan al mismo tiempo.",
+  "tl_standard": "Conjunción que indica que dos acciones ocurren al mismo tiempo."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Nadie sabe la respuesta.",
+  "glosses": {
+   "en": {
+    "simple": "nobody; no one",
+    "standard": "nobody; no one; not anyone — no person at all"
+   }
+  },
+  "lemma": "nadie",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈna.dje/",
+  "tl_simple": "Dice que no hay ninguna persona.",
+  "tl_standard": "Pronombre que se refiere a ninguna persona."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Ana fue la primera en llegar.",
+  "glosses": {
+   "en": {
+    "simple": "first",
+    "standard": "first — before all the others"
+   }
+  },
+  "lemma": "primero",
+  "lexical": {
+   "feminine": "primera",
+   "feminine_plural": "primeras",
+   "plural": "primeros",
+   "short_form": "primer"
+  },
+  "pos": "adjective",
+  "pronunciation": "/pɾi.ˈme.ɾo/",
+  "tl_simple": "Va antes de todos los demás en una fila o en el tiempo.",
+  "tl_standard": "Que ocupa el lugar inicial en un orden o en una serie."
+ },
+ {
+  "confidence": 0.9,
+  "example": "La casa en la cual vivo es pequeña.",
+  "glosses": {
+   "en": {
+    "simple": "which; who",
+    "standard": "which; who; whom — relative, after an article"
+   }
+  },
+  "lemma": "cual",
+  "lexical": {
+   "forms": {
+    "feminine": "la cual",
+    "feminine_plural": "las cuales",
+    "masculine": "el cual",
+    "plural": "los cuales"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈkwal/",
+  "tl_simple": "Va después de palabras como el o la para seguir hablando de una persona o cosa ya dicha.",
+  "tl_standard": "Pronombre relativo que, con artículo, se refiere a una persona o cosa ya mencionada."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Debo estudiar hoy para el examen.",
+  "glosses": {
+   "en": {
+    "simple": "must; to have to",
+    "standard": "must; to have to; ought to — obligation to do something"
+   }
+  },
+  "lemma": "deber",
+  "lexical": {
+   "class": "-er",
+   "past_participle": "debido",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/de.ˈbeɾ/",
+  "tl_simple": "Se usa cuando es necesario hacer algo.",
+  "tl_standard": "Tener la obligación de hacer algo."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Si llueve, entonces nos quedamos en casa.",
+  "glosses": {
+   "en": {
+    "simple": "then; so",
+    "standard": "then; so; in that case — consequence or next moment"
+   }
+  },
+  "lemma": "entonces",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/en.ˈton.ses/",
+  "tl_simple": "Dice qué pasa después o qué hacemos por una razón ya dicha.",
+  "tl_standard": "Adverbio que indica el momento siguiente o una consecuencia de lo dicho."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Este tipo de pan es muy rico.",
+  "glosses": {
+   "en": {
+    "simple": "type; kind",
+    "standard": "type; kind; sort — a class of similar things"
+   }
+  },
+  "lemma": "tipo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "tipos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈti.po/",
+  "tl_simple": "Es una clase de cosas que son parecidas.",
+  "tl_standard": "Clase o grupo de personas o cosas con rasgos comunes."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La idea general es fácil de entender.",
+  "glosses": {
+   "en": {
+    "simple": "general",
+    "standard": "general — relating to the whole or most cases"
+   }
+  },
+  "lemma": "general",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "generales"
+  },
+  "pos": "adjective",
+  "pronunciation": "/xe.ne.ˈɾal/",
+  "tl_simple": "Dice que una cosa es para todos o habla de todo junto.",
+  "tl_standard": "Que se refiere a todo un conjunto o es común a la mayoría."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Mi hermano mayor vive en otra ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "older; bigger",
+    "standard": "older; bigger; oldest; biggest — for age, size or importance"
+   }
+  },
+  "lemma": "mayor",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "mayores"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ma.ˈʝoɾ/",
+  "tl_simple": "Dice que una persona tiene más años o que una cosa es más grande que otra.",
+  "tl_standard": "Comparativo de grande que indica más edad, tamaño o importancia."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Nunca he visto tal cosa.",
+  "glosses": {
+   "en": {
+    "simple": "such",
+    "standard": "such; such a — of that kind or manner"
+   }
+  },
+  "lemma": "tal",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "tales"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈtal/",
+  "tl_simple": "Dice que una cosa es de esa clase o de esa manera.",
+  "tl_standard": "Determinante que indica una clase o manera ya mencionada o conocida."
+ },
+ {
+  "confidence": 0.94,
+  "example": "¿Tienes algún libro para mí?",
+  "glosses": {
+   "en": {
+    "simple": "some; any",
+    "standard": "some; any — an unspecified one or some"
+   }
+  },
+  "lemma": "alguno",
+  "lexical": {
+   "feminine": "alguna",
+   "feminine_plural": "algunas",
+   "plural": "algunos",
+   "short_form": "algún"
+  },
+  "pos": "determiner",
+  "pronunciation": "/al.ˈɡu.no/",
+  "tl_simple": "Dice que hay una persona o cosa, o varias, pero no decimos cuáles.",
+  "tl_standard": "Determinante que indica una cantidad o una persona o cosa no precisada."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Es tarde y, además, está lloviendo.",
+  "glosses": {
+   "en": {
+    "simple": "besides; moreover",
+    "standard": "besides; moreover; also; in addition"
+   }
+  },
+  "lemma": "además",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/a.de.ˈmas/",
+  "tl_simple": "Se dice para añadir otra idea a lo ya dicho.",
+  "tl_standard": "Adverbio que añade una información a la ya expresada."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Escribí mal tu nombre.",
+  "glosses": {
+   "en": {
+    "simple": "badly; wrong",
+    "standard": "badly; wrong; poorly — in a bad or incorrect way"
+   }
+  },
+  "lemma": "mal",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈmal/",
+  "tl_simple": "Dice que algo se hace de una manera no buena.",
+  "tl_standard": "Adverbio que indica que una acción se realiza de forma incorrecta o deficiente."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Según Ana, la tienda abre temprano.",
+  "glosses": {
+   "en": {
+    "simple": "according to",
+    "standard": "according to — as stated by a source"
+   }
+  },
+  "lemma": "según",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/se.ˈɡun/",
+  "tl_simple": "Dice quién dijo una cosa o de dónde viene una idea.",
+  "tl_standard": "Preposición que indica la fuente de una información o el criterio seguido."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Llegamos a un acuerdo ayer por la tarde.",
+  "glosses": {
+   "en": {
+    "simple": "agreement",
+    "standard": "agreement; accord — a decision accepted by two or more people"
+   }
+  },
+  "lemma": "acuerdo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "acuerdos"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.ˈkweɾ.do/",
+  "tl_simple": "Es cuando dos personas piensan lo mismo y aceptan una idea.",
+  "tl_standard": "Decisión o pacto aceptado por dos o más personas."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Puedes venir cualquier día de la semana.",
+  "glosses": {
+   "en": {
+    "simple": "any",
+    "standard": "any; whichever — no matter which one"
+   }
+  },
+  "lemma": "cualquier",
+  "lexical": {
+   "full_form": "cualquiera",
+   "gender": "invariable",
+   "plural": "cualesquiera"
+  },
+  "pos": "determiner",
+  "pronunciation": "/kwal.ˈkjeɾ/",
+  "tl_simple": "Dice que no importa cuál de un grupo.",
+  "tl_standard": "Determinante que indica una persona o cosa sin elección precisa."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Muchas personas creen en Dios.",
+  "glosses": {
+   "en": {
+    "simple": "god; God",
+    "standard": "god; God — supreme being in many religions"
+   }
+  },
+  "lemma": "dios",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "dioses"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈdjos/",
+  "tl_simple": "Es quien, según muchas religiones, hizo el mundo.",
+  "tl_standard": "Ser supremo al que se atribuye la creación y el gobierno del mundo en muchas religiones."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Me gusta tu manera de hablar.",
+  "glosses": {
+   "en": {
+    "simple": "way; manner",
+    "standard": "way; manner; mode — how something is done"
+   }
+  },
+  "lemma": "manera",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "maneras"
+  },
+  "pos": "noun",
+  "pronunciation": "/ma.ˈne.ɾa/",
+  "tl_simple": "Es el modo de hacer una cosa.",
+  "tl_standard": "Forma o modo particular de hacer algo o de comportarse."
+ },
+ {
+  "confidence": 0.97,
+  "example": "¿Cuál es tu nombre?",
+  "glosses": {
+   "en": {
+    "simple": "name",
+    "standard": "name — word used to identify someone or something"
+   }
+  },
+  "lemma": "nombre",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "nombres"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈnom.bɾe/",
+  "tl_simple": "Es la palabra que usamos para llamar a una persona o cosa.",
+  "tl_standard": "Palabra con la que se llama o se identifica a una persona o cosa."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La ley no permite fumar aquí.",
+  "glosses": {
+   "en": {
+    "simple": "law",
+    "standard": "law — rule established by authority"
+   }
+  },
+  "lemma": "ley",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "leyes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈlej/",
+  "tl_simple": "Es una regla que todos en un país deben seguir.",
+  "tl_standard": "Norma obligatoria establecida por una autoridad para regular la convivencia."
+ }
+]

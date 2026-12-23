@@ -1,0 +1,505 @@
+[
+ {
+  "lemma": "local",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/lo.ˈkal/",
+  "tl_simple": "Es un lugar cerrado donde trabaja una tienda, un bar u otra gente.",
+  "tl_standard": "Lugar o edificio destinado a una actividad comercial, profesional o de otra clase.",
+  "example": "El local de la esquina abre a las nueve.",
+  "glosses": {
+   "en": {
+    "simple": "premises; place",
+    "standard": "premises; place — a building or space used for a business"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "locales"
+  }
+ },
+ {
+  "lemma": "morir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/mo.ˈɾiɾ/",
+  "tl_simple": "Es dejar de vivir para siempre.",
+  "tl_standard": "Dejar de tener vida un ser vivo.",
+  "example": "El abuelo murió el año pasado.",
+  "glosses": {
+   "en": {
+    "simple": "to die",
+    "standard": "to die — to cease to live"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "muerto",
+   "irregular": true,
+   "present_yo": "muero",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "médico",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈme.di.ko/",
+  "tl_simple": "Es la persona que cuida a la gente enferma y ayuda a curarla.",
+  "tl_standard": "Persona con estudios y título para prevenir y curar enfermedades.",
+  "example": "La médica me revisó la garganta.",
+  "glosses": {
+   "en": {
+    "simple": "doctor",
+    "standard": "doctor; physician — a person qualified to treat illness"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "médicos",
+   "feminine": "médica"
+  }
+ },
+ {
+  "lemma": "perdido",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/peɾ.ˈdi.do/",
+  "tl_simple": "Dice que una cosa ya no está donde debía y no sabemos dónde está.",
+  "tl_standard": "Que se ha extraviado y no se sabe dónde se encuentra.",
+  "example": "Busco mi paraguas perdido desde ayer.",
+  "glosses": {
+   "en": {
+    "simple": "lost",
+    "standard": "lost — misplaced and not found"
+   }
+  },
+  "lexical": {
+   "feminine": "perdida",
+   "plural": "perdidos",
+   "feminine_plural": "perdidas"
+  }
+ },
+ {
+  "lemma": "próximo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpɾok.si.mo/",
+  "tl_simple": "Dice que algo viene justo después de esto o dentro de poco tiempo.",
+  "tl_standard": "Que sigue inmediatamente en el tiempo o está muy cerca de ocurrir.",
+  "example": "El próximo tren sale en diez minutos.",
+  "glosses": {
+   "en": {
+    "simple": "next; upcoming",
+    "standard": "next; upcoming — following soon after the present one"
+   }
+  },
+  "lexical": {
+   "feminine": "próxima",
+   "plural": "próximos",
+   "feminine_plural": "próximas"
+  }
+ },
+ {
+  "lemma": "salida",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/sa.ˈli.da/",
+  "tl_simple": "Es la puerta o el camino por donde se sale de un lugar.",
+  "tl_standard": "Lugar o paso por donde se sale de un sitio.",
+  "example": "La salida está al fondo del pasillo.",
+  "glosses": {
+   "en": {
+    "simple": "exit",
+    "standard": "exit; way out — the door or passage for leaving a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "salidas"
+  }
+ },
+ {
+  "lemma": "selección",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/se.lek.ˈsjon/",
+  "tl_simple": "Es escoger unas cosas o personas y dejar fuera las demás.",
+  "tl_standard": "Acción de elegir entre varias personas o cosas las que se consideran mejores o adecuadas.",
+  "example": "La selección de libros llevó una semana.",
+  "glosses": {
+   "en": {
+    "simple": "selection",
+    "standard": "selection — choosing some people or things and leaving out others"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "selecciones"
+  }
+ },
+ {
+  "lemma": "aparecer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/a.pa.ɾe.ˈseɾ/",
+  "tl_simple": "Es empezar a verse o a estar en un lugar donde antes no se veía.",
+  "tl_standard": "Hacerse visible o presentarse de pronto en un lugar.",
+  "example": "El sol apareció entre las nubes.",
+  "glosses": {
+   "en": {
+    "simple": "to appear",
+    "standard": "to appear — to become visible or turn up"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "aparecido",
+   "irregular": true,
+   "present_yo": "aparezco",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "contacto",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kon.ˈtak.to/",
+  "tl_simple": "Es hablar o escribirse con una persona para seguir en comunicación con ella.",
+  "tl_standard": "Comunicación o relación que se mantiene con una persona o grupo.",
+  "example": "Mantengo contacto con mis amigos del colegio.",
+  "glosses": {
+   "en": {
+    "simple": "contact",
+    "standard": "contact — communication kept up with a person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "contactos"
+  }
+ },
+ {
+  "lemma": "contar",
+  "pos": "verb",
+  "confidence": 0.87,
+  "pronunciation": "/kon.ˈtaɾ/",
+  "tl_simple": "Es decir con palabras algo que pasó o una historia.",
+  "tl_standard": "Referir o narrar un hecho o una historia a alguien.",
+  "example": "Mi abuela cuenta historias de su pueblo.",
+  "glosses": {
+   "en": {
+    "simple": "to tell",
+    "standard": "to tell — to narrate a story or recount what happened"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "contado",
+   "present_yo": "cuento",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "crecimiento",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɾe.si.ˈmjen.to/",
+  "tl_simple": "Es hacerse más grande, más alto o más en número con el tiempo.",
+  "tl_standard": "Aumento de tamaño, cantidad o importancia de algo a lo largo del tiempo.",
+  "example": "El crecimiento de la ciudad fue rápido.",
+  "glosses": {
+   "en": {
+    "simple": "growth",
+    "standard": "growth — an increase in size, number or importance over time"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "crecimientos"
+  }
+ },
+ {
+  "lemma": "excelente",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ek.se.ˈlen.te/",
+  "tl_simple": "Dice que algo es muy, muy bueno.",
+  "tl_standard": "Que tiene una calidad muy alta y sobresale entre los demás.",
+  "example": "La comida de este restaurante es excelente.",
+  "glosses": {
+   "en": {
+    "simple": "excellent",
+    "standard": "excellent — of very high quality"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "excelentes"
+  }
+ },
+ {
+  "lemma": "función",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/fun.ˈsjon/",
+  "tl_simple": "Es para lo que sirve una cosa o el trabajo que hace.",
+  "tl_standard": "Finalidad o papel que desempeña una persona o cosa.",
+  "example": "La función del corazón es mover la sangre.",
+  "glosses": {
+   "en": {
+    "simple": "function",
+    "standard": "function — the purpose or role something serves"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "funciones"
+  }
+ },
+ {
+  "lemma": "independencia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/in.de.pen.ˈden.sja/",
+  "tl_simple": "Es no depender de otra persona o de otro país para decidir.",
+  "tl_standard": "Situación de quien no depende de otro para gobernarse o decidir por sí mismo.",
+  "example": "El país celebró su independencia en julio.",
+  "glosses": {
+   "en": {
+    "simple": "independence",
+    "standard": "independence — freedom from control by another person or country"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "llevar",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ʝe.ˈbaɾ/",
+  "tl_simple": "Es mover una cosa o a una persona de un lugar a otro.",
+  "tl_standard": "Transportar algo o a alguien de un lugar a otro.",
+  "example": "Llevo los libros a la biblioteca.",
+  "glosses": {
+   "en": {
+    "simple": "to take; to carry",
+    "standard": "to take; to carry — to transport something to another place"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "llevado",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "plazo",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈpla.so/",
+  "tl_simple": "Es el tiempo que te dan para hacer o pagar algo antes de que sea tarde.",
+  "tl_standard": "Periodo de tiempo fijado para hacer algo o cumplir una obligación.",
+  "example": "El plazo para pagar termina el viernes.",
+  "glosses": {
+   "en": {
+    "simple": "deadline",
+    "standard": "deadline — the time limit allowed for doing or paying something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "plazos"
+  }
+ },
+ {
+  "lemma": "santo",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈsan.to/",
+  "tl_simple": "Es una persona muy buena a la que la Iglesia recuerda y honra después de muerta.",
+  "tl_standard": "Persona reconocida por la Iglesia por su vida ejemplar y venerada tras su muerte.",
+  "example": "En la iglesia hay una imagen de un santo.",
+  "glosses": {
+   "en": {
+    "simple": "saint",
+    "standard": "saint — a holy person honoured by the Church after death"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "santos",
+   "feminine": "santa"
+  }
+ },
+ {
+  "lemma": "término",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈteɾ.mi.no/",
+  "tl_simple": "Es una palabra que se usa para nombrar algo, a veces solo en un tema especial.",
+  "tl_standard": "Palabra o expresión empleada para designar algo, a menudo en un ámbito concreto.",
+  "example": "No entiendo este término de medicina.",
+  "glosses": {
+   "en": {
+    "simple": "term",
+    "standard": "term — a word or expression used for something, often in a special field"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "términos"
+  }
+ },
+ {
+  "lemma": "verdadero",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/beɾ.da.ˈde.ɾo/",
+  "tl_simple": "Dice que algo es de verdad y no es mentira ni de mentira.",
+  "tl_standard": "Que es real y auténtico, no falso ni fingido.",
+  "example": "Su amor por la música es verdadero.",
+  "glosses": {
+   "en": {
+    "simple": "true; real",
+    "standard": "true; real — genuine and not false or pretended"
+   }
+  },
+  "lexical": {
+   "feminine": "verdadera",
+   "plural": "verdaderos",
+   "feminine_plural": "verdaderas"
+  }
+ },
+ {
+  "lemma": "verde",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈbeɾ.de/",
+  "tl_simple": "Es el color de la hierba y de las hojas de los árboles.",
+  "tl_standard": "Del color de la hierba fresca y de las hojas de las plantas.",
+  "example": "Lleva una camisa verde hoy.",
+  "glosses": {
+   "en": {
+    "simple": "green",
+    "standard": "green — the colour of grass and leaves"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "verdes"
+  }
+ },
+ {
+  "lemma": "corrupción",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ko.rup.ˈsjon/",
+  "tl_simple": "Es cuando alguien con poder hace cosas malas o acepta dinero para ayudar a otros.",
+  "tl_standard": "Uso deshonesto del poder o de un cargo público para obtener beneficios personales.",
+  "example": "La corrupción daña la confianza en el gobierno.",
+  "glosses": {
+   "en": {
+    "simple": "corruption",
+    "standard": "corruption — dishonest use of power for personal gain"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "cruz",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkɾus/",
+  "tl_simple": "Es una figura con una línea hacia arriba y otra que la atraviesa.",
+  "tl_standard": "Figura formada por dos líneas o piezas que se cruzan, una vertical y otra horizontal.",
+  "example": "Hay una cruz de madera en la pared.",
+  "glosses": {
+   "en": {
+    "simple": "cross",
+    "standard": "cross — a shape of two lines crossing, one upright and one across"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cruces"
+  }
+ },
+ {
+  "lemma": "dormir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/doɾ.ˈmiɾ/",
+  "tl_simple": "Es descansar con los ojos cerrados, como hacemos de noche en la cama.",
+  "tl_standard": "Descansar con los ojos cerrados y sin conciencia, normalmente durante la noche.",
+  "example": "Los niños duermen ocho horas cada noche.",
+  "glosses": {
+   "en": {
+    "simple": "to sleep",
+    "standard": "to sleep — to rest with eyes closed, usually at night"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "dormido",
+   "present_yo": "duermo",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "esperanza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/es.pe.ˈɾan.sa/",
+  "tl_simple": "Es creer que algo bueno puede pasar y desear que pase.",
+  "tl_standard": "Confianza en que ocurrirá algo bueno que se desea.",
+  "example": "Tengo la esperanza de verla pronto.",
+  "glosses": {
+   "en": {
+    "simple": "hope",
+    "standard": "hope — the belief and wish that something good will happen"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "esperanzas"
+  }
+ },
+ {
+  "lemma": "fiscal",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/fis.ˈkal/",
+  "tl_simple": "Dice que algo tiene que ver con los impuestos y el dinero del gobierno.",
+  "tl_standard": "Relativo a los impuestos y a las finanzas del Estado.",
+  "example": "La reforma fiscal bajó algunos impuestos.",
+  "glosses": {
+   "en": {
+    "simple": "tax; fiscal",
+    "standard": "tax; fiscal — relating to taxes and government finance"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "fiscales"
+  }
+ }
+]

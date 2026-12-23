@@ -1,0 +1,496 @@
+[
+ {
+  "lemma": "néanmoins",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ne.ɑ̃.mwɛ̃/",
+  "tl_simple": "On dit ce mot quand une chose reste vraie, même si une autre chose semble aller contre elle.",
+  "tl_standard": "Adverbe qui introduit une idée contraire à ce qui précède, sans l'annuler.",
+  "example": "Il pleut; néanmoins, nous allons au parc.",
+  "glosses": {
+   "en": {
+    "simple": "nevertheless",
+    "standard": "nevertheless; even so — despite what was just said"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "pensée",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pɑ̃.se/",
+  "tl_simple": "C'est ce qui se passe dans la tête quand on réfléchit à quelque chose.",
+  "tl_standard": "Idée ou réflexion qui se forme dans l'esprit.",
+  "example": "Une pensée triste lui est venue pendant la nuit.",
+  "glosses": {
+   "en": {
+    "simple": "thought",
+    "standard": "thought; idea — something formed in the mind"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "pensées"
+  }
+ },
+ {
+  "lemma": "propriétaire",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pʁɔ.pʁi.e.tɛʁ/",
+  "tl_simple": "C'est la personne à qui appartient une maison, un magasin ou une autre chose.",
+  "tl_standard": "Personne qui possède un bien, notamment un logement ou un terrain.",
+  "example": "Le propriétaire de cette maison habite à côté.",
+  "glosses": {
+   "en": {
+    "simple": "owner",
+    "standard": "owner — the person who owns a house or other property"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "le/la",
+   "plural": "propriétaires",
+   "feminine": "propriétaire"
+  }
+ },
+ {
+  "lemma": "propriété",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/pʁɔ.pʁi.e.te/",
+  "tl_simple": "Ce sont les choses qui appartiennent à une personne, comme une maison ou un terrain.",
+  "tl_standard": "Bien ou ensemble de biens qui appartiennent à une personne.",
+  "example": "Cette maison est la propriété de ma famille.",
+  "glosses": {
+   "en": {
+    "simple": "property",
+    "standard": "property; possessions — things that belong to someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "propriétés"
+  }
+ },
+ {
+  "lemma": "quitter",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ki.te/",
+  "tl_simple": "Partir d'un endroit, s'éloigner d'une personne ou arrêter de faire partie de quelque chose, comme un travail.",
+  "tl_standard": "Partir d'un lieu, s'éloigner d'une personne ou cesser d'appartenir à un groupe ou à une activité.",
+  "example": "Elle va quitter son travail à la fin du mois.",
+  "glosses": {
+   "en": {
+    "simple": "to leave",
+    "standard": "to leave; to depart from — to go away from a place, person or job"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "quitté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "quotidien",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ.ti.djɛ̃/",
+  "tl_simple": "Ce mot dit qu'une chose se fait chaque jour ou fait partie de la vie de tous les jours.",
+  "tl_standard": "Qui se produit chaque jour ou concerne la vie ordinaire.",
+  "example": "Le sport fait partie de ma vie quotidienne.",
+  "glosses": {
+   "en": {
+    "simple": "daily; everyday",
+    "standard": "daily; everyday — happening each day or part of ordinary life"
+   }
+  },
+  "lexical": {
+   "feminine": "quotidienne",
+   "masculine_plural": "quotidiens",
+   "feminine_plural": "quotidiennes"
+  }
+ },
+ {
+  "lemma": "risque",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁisk/",
+  "tl_simple": "C'est la possibilité qu'une chose mauvaise arrive.",
+  "tl_standard": "Possibilité qu'un danger ou un événement fâcheux se produise.",
+  "example": "Il y a un risque de pluie demain.",
+  "glosses": {
+   "en": {
+    "simple": "risk",
+    "standard": "risk — the chance that something bad may happen"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "risques"
+  }
+ },
+ {
+  "lemma": "soldat",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/sɔl.da/",
+  "tl_simple": "C'est une personne qui travaille dans l'armée.",
+  "tl_standard": "Personne qui sert dans une armée.",
+  "example": "Le soldat porte un uniforme vert.",
+  "glosses": {
+   "en": {
+    "simple": "soldier",
+    "standard": "soldier — a person who serves in an army"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "soldats",
+   "feminine": "soldate"
+  }
+ },
+ {
+  "lemma": "triste",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/tʁist/",
+  "tl_simple": "Ce mot dit qu'une personne se sent mal dans son cœur, ou qu'une chose donne ce sentiment.",
+  "tl_standard": "Qui éprouve du chagrin ou qui inspire ce sentiment.",
+  "example": "Elle est triste parce que son ami est parti.",
+  "glosses": {
+   "en": {
+    "simple": "sad",
+    "standard": "sad; unhappy — feeling sorrow, or causing that feeling"
+   }
+  },
+  "lexical": {
+   "feminine": "triste",
+   "masculine_plural": "tristes",
+   "feminine_plural": "tristes"
+  }
+ },
+ {
+  "lemma": "vert",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/vɛʁ/",
+  "tl_simple": "C'est la couleur comme celle de l'herbe.",
+  "tl_standard": "De la couleur de l'herbe.",
+  "example": "Elle porte une robe verte.",
+  "glosses": {
+   "en": {
+    "simple": "green",
+    "standard": "green — the colour like that of grass"
+   }
+  },
+  "lexical": {
+   "feminine": "verte",
+   "masculine_plural": "verts",
+   "feminine_plural": "vertes"
+  }
+ },
+ {
+  "lemma": "vide",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/vid/",
+  "tl_simple": "Ce mot dit qu'il n'y a rien ou personne dedans, comme un verre sans eau.",
+  "tl_standard": "Qui ne contient rien ou personne.",
+  "example": "La bouteille est vide, il n'y a plus d'eau.",
+  "glosses": {
+   "en": {
+    "simple": "empty",
+    "standard": "empty — containing nothing or nobody inside"
+   }
+  },
+  "lexical": {
+   "feminine": "vide",
+   "masculine_plural": "vides",
+   "feminine_plural": "vides"
+  }
+ },
+ {
+  "lemma": "âme",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɑm/",
+  "tl_simple": "C'est la partie invisible d'une personne, celle qui pense et ressent. Certaines personnes croient qu'elle ne meurt pas.",
+  "tl_standard": "Principe invisible de la vie et de la pensée chez l'être humain.",
+  "example": "Il croit que l'âme continue après la mort.",
+  "glosses": {
+   "en": {
+    "simple": "soul",
+    "standard": "soul — the invisible part of a person that thinks and feels"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "âmes"
+  }
+ },
+ {
+  "lemma": "échange",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.ʃɑ̃ʒ/",
+  "tl_simple": "C'est le fait de donner une chose et d'en recevoir une autre en retour.",
+  "tl_standard": "Action de donner une chose et d'en recevoir une autre en retour.",
+  "example": "Nous avons fait un échange de livres.",
+  "glosses": {
+   "en": {
+    "simple": "exchange; swap",
+    "standard": "exchange; swap — giving one thing and receiving another in return"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "échanges"
+  }
+ },
+ {
+  "lemma": "élu",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/e.ly/",
+  "tl_simple": "C'est une personne que les gens ont choisie par un vote pour les représenter.",
+  "tl_standard": "Personne choisie par un vote pour représenter les citoyens.",
+  "example": "Cet élu travaille pour la ville et ses habitants.",
+  "glosses": {
+   "en": {
+    "simple": "elected representative",
+    "standard": "elected representative; elected official — chosen by a vote to represent people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "élus",
+   "feminine": "élue"
+  }
+ },
+ {
+  "lemma": "énorme",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/e.nɔʁm/",
+  "tl_simple": "Ce mot dit qu'une chose est très, très grande, ou qu'il y en a vraiment beaucoup.",
+  "tl_standard": "D'une taille, d'une quantité ou d'une importance exceptionnellement grande.",
+  "example": "Ils habitent dans une énorme maison près du lac.",
+  "glosses": {
+   "en": {
+    "simple": "huge; enormous",
+    "standard": "huge; enormous — exceptionally large in size, amount or importance"
+   }
+  },
+  "lexical": {
+   "feminine": "énorme",
+   "masculine_plural": "énormes",
+   "feminine_plural": "énormes"
+  }
+ },
+ {
+  "lemma": "événement",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.ven.mɑ̃/",
+  "tl_simple": "C'est quelque chose qui arrive.",
+  "tl_standard": "Fait qui se produit.",
+  "example": "Ce festival est un grand événement pour la ville.",
+  "glosses": {
+   "en": {
+    "simple": "event",
+    "standard": "event; happening — something that happens"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "événements"
+  }
+ },
+ {
+  "lemma": "bizarre",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/bi.zaʁ/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas comme d'habitude et surprend.",
+  "tl_standard": "Qui est inhabituel et surprend par son étrangeté.",
+  "example": "J'ai entendu un bruit bizarre dans la nuit.",
+  "glosses": {
+   "en": {
+    "simple": "strange; odd",
+    "standard": "strange; odd — unusual in a surprising way"
+   }
+  },
+  "lexical": {
+   "feminine": "bizarre",
+   "masculine_plural": "bizarres",
+   "feminine_plural": "bizarres"
+  }
+ },
+ {
+  "lemma": "catégorie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.te.ɡɔ.ʁi/",
+  "tl_simple": "C'est un groupe de choses ou de personnes qui ont quelque chose en commun.",
+  "tl_standard": "Groupe de personnes ou de choses qui ont un caractère commun.",
+  "example": "Les pommes sont dans la catégorie des fruits.",
+  "glosses": {
+   "en": {
+    "simple": "category",
+    "standard": "category — a group of similar people or things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "catégories"
+  }
+ },
+ {
+  "lemma": "contenu",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.tny/",
+  "tl_simple": "C'est ce qu'il y a dedans, par exemple dans une boîte ou dans un texte.",
+  "tl_standard": "Ce qui est renfermé dans un récipient ou exprimé dans un texte.",
+  "example": "Le contenu de cette boîte est fragile.",
+  "glosses": {
+   "en": {
+    "simple": "content; contents",
+    "standard": "content; contents — what is inside a container or a text"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "contenus"
+  }
+ },
+ {
+  "lemma": "dommage",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/dɔ.maʒ/",
+  "tl_simple": "On dit ce mot quand une chose nous rend tristes ou déçus parce qu'elle aurait pu être mieux.",
+  "tl_standard": "Sentiment de regret ou de déception devant une chose fâcheuse.",
+  "example": "C'est dommage que tu ne puisses pas venir.",
+  "glosses": {
+   "en": {
+    "simple": "pity; shame",
+    "standard": "pity; shame — a feeling of regret that something is not better"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "découverte",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.ku.vɛʁt/",
+  "tl_simple": "C'est le fait de trouver quelque chose de nouveau ou que l'on ne connaissait pas.",
+  "tl_standard": "Action de trouver ce qui était inconnu ou caché.",
+  "example": "La découverte de cette grotte a surpris tout le monde.",
+  "glosses": {
+   "en": {
+    "simple": "discovery",
+    "standard": "discovery; finding — finding something new or previously unknown"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "découvertes"
+  }
+ },
+ {
+  "lemma": "empire",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɑ̃.piʁ/",
+  "tl_simple": "C'est un très grand pays, ou plusieurs pays, dirigés par un chef très puissant.",
+  "tl_standard": "Vaste État formé de plusieurs territoires et dirigé par un empereur ou un pouvoir central.",
+  "example": "Cet empire a duré pendant des siècles.",
+  "glosses": {
+   "en": {
+    "simple": "empire",
+    "standard": "empire — a large state made up of several territories under one ruler"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "empires"
+  }
+ },
+ {
+  "lemma": "entièrement",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ɑ̃.tjɛʁ.mɑ̃/",
+  "tl_simple": "Ce mot dit que c'est vrai pour tout, sans laisser une petite partie de côté.",
+  "tl_standard": "De manière complète, sans exception ni réserve.",
+  "example": "Je suis entièrement d'accord avec toi.",
+  "glosses": {
+   "en": {
+    "simple": "entirely; completely",
+    "standard": "entirely; completely — in every part, with nothing left out"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "espoir",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛs.pwaʁ/",
+  "tl_simple": "C'est le sentiment que l'on a quand on souhaite qu'une bonne chose arrive et que l'on pense que c'est possible.",
+  "tl_standard": "Sentiment d'attente d'un événement favorable que l'on souhaite et que l'on croit possible.",
+  "example": "Elle garde l'espoir de revoir son frère.",
+  "glosses": {
+   "en": {
+    "simple": "hope",
+    "standard": "hope — the feeling of wishing something good may happen"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "espoirs"
+  }
+ },
+ {
+  "lemma": "existence",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ɛɡ.zis.tɑ̃s/",
+  "tl_simple": "C'est le fait d'être réel.",
+  "tl_standard": "Fait d'être réel.",
+  "example": "Les scientifiques étudient l'existence de la vie sur d'autres planètes.",
+  "glosses": {
+   "en": {
+    "simple": "existence",
+    "standard": "existence — the fact of being real"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'"
+  }
+ }
+]

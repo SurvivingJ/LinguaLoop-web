@@ -1,0 +1,475 @@
+[
+ {
+  "lemma": "estado",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/es.ˈta.do/",
+  "tl_simple": "Es un país con su propio gobierno y sus propias leyes.",
+  "tl_standard": "Comunidad política organizada con un territorio, una población y un gobierno propio.",
+  "example": "México es un estado con muchos habitantes.",
+  "glosses": {
+   "en": {
+    "simple": "state",
+    "standard": "state — a country or political unit"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "estados"
+  }
+ },
+ {
+  "lemma": "querer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ke.ˈɾeɾ/",
+  "tl_simple": "Dice que deseas algo o que tienes cariño por una persona.",
+  "tl_standard": "Verbo que expresa el deseo de obtener o hacer algo, o el cariño hacia una persona.",
+  "example": "Quiero un café y quiero mucho a mi hermana.",
+  "glosses": {
+   "en": {
+    "simple": "to want; to love",
+    "standard": "to want; to love; to wish — desire, or affection for a person"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "querido",
+   "present_yo": "quiero",
+   "stem_change": "e>ie"
+  }
+ },
+ {
+  "lemma": "aunque",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaun.ke/",
+  "tl_simple": "Une dos ideas cuando una no impide la otra.",
+  "tl_standard": "Conjunción que introduce una dificultad u objeción que no impide lo expresado en la oración principal.",
+  "example": "Aunque llueve, salimos a caminar.",
+  "glosses": {
+   "en": {
+    "simple": "although; even though",
+    "standard": "although; even though; though — introduces a concession"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "contra",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkon.tɾa/",
+  "tl_simple": "Dice que una cosa está frente a otra y se opone a ella.",
+  "tl_standard": "Preposición que indica oposición o enfrentamiento respecto a una persona o cosa.",
+  "example": "El equipo jugó contra un rival fuerte.",
+  "glosses": {
+   "en": {
+    "simple": "against",
+    "standard": "against; opposed to"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cuenta",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈkwen.ta/",
+  "tl_simple": "Dice cuánto dinero tienes que pagar después de comer o de usar un servicio.",
+  "tl_standard": "Cantidad de dinero que se debe pagar por una comida o un servicio, o el papel donde viene escrita.",
+  "example": "Pedimos la cuenta después de cenar.",
+  "glosses": {
+   "en": {
+    "simple": "bill; check",
+    "standard": "bill; check — money owed for a meal or service"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cuentas"
+  }
+ },
+ {
+  "lemma": "decir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/de.ˈsiɾ/",
+  "tl_simple": "Es hablar para dar una idea o una noticia a otra persona.",
+  "tl_standard": "Expresar con palabras un pensamiento, una noticia o una información.",
+  "example": "Ana quiere decir algo importante.",
+  "glosses": {
+   "en": {
+    "simple": "to say; to tell",
+    "standard": "to say; to tell — express in words"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "dicho",
+   "present_yo": "digo",
+   "stem_change": "e>i",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "gobierno",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ɡo.ˈbjeɾ.no/",
+  "tl_simple": "Son las personas que dirigen un país y hacen sus leyes.",
+  "tl_standard": "Conjunto de personas e instituciones que dirigen y administran un país.",
+  "example": "El gobierno anunció nuevas medidas hoy.",
+  "glosses": {
+   "en": {
+    "simple": "government",
+    "standard": "government — the people who run a country"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "gobiernos"
+  }
+ },
+ {
+  "lemma": "país",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pa.ˈis/",
+  "tl_simple": "Es una tierra grande con su gente, sus ciudades y sus leyes.",
+  "tl_standard": "Territorio con límites propios, una población y un gobierno, como México o España.",
+  "example": "España es un país de Europa.",
+  "glosses": {
+   "en": {
+    "simple": "country",
+    "standard": "country; nation"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "países"
+  }
+ },
+ {
+  "lemma": "casa",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈka.sa/",
+  "tl_simple": "Es el lugar donde vive una persona con su familia.",
+  "tl_standard": "Edificio o vivienda donde habita una persona o una familia.",
+  "example": "Mi casa está cerca del parque.",
+  "glosses": {
+   "en": {
+    "simple": "house; home",
+    "standard": "house; home — where a person lives"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "casas"
+  }
+ },
+ {
+  "lemma": "forma",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈfoɾ.ma/",
+  "tl_simple": "Dice si una cosa es redonda, cuadrada o larga.",
+  "tl_standard": "Configuración o aspecto exterior de una cosa.",
+  "example": "La mesa tiene forma redonda.",
+  "glosses": {
+   "en": {
+    "simple": "form; shape",
+    "standard": "form; shape — outer appearance"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "formas"
+  }
+ },
+ {
+  "lemma": "nuevo",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnwe.bo/",
+  "tl_simple": "Dice que una cosa se hizo hace poco o no se usó antes.",
+  "tl_standard": "Que acaba de hacerse, comprarse o conocerse, y no existía o no se usaba antes.",
+  "example": "Compré un libro nuevo ayer.",
+  "glosses": {
+   "en": {
+    "simple": "new",
+    "standard": "new; brand new"
+   }
+  },
+  "lexical": {
+   "feminine": "nueva",
+   "plural": "nuevos"
+  }
+ },
+ {
+  "lemma": "él",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈel/",
+  "tl_simple": "Habla de un hombre o un niño sin decir su nombre.",
+  "tl_standard": "Pronombre personal masculino de tercera persona singular, usado como sujeto o tras preposición.",
+  "example": "Él vive con su hermana en Madrid.",
+  "glosses": {
+   "en": {
+    "simple": "he; him",
+    "standard": "he; him — subject, or after a preposition"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "aquí",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/a.ˈki/",
+  "tl_simple": "Dice que algo está en este lugar, cerca de quien habla.",
+  "tl_standard": "Adverbio que indica el lugar donde está quien habla o cerca de él.",
+  "example": "Ven aquí, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "here",
+    "standard": "here — in this place"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ella",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈe.ʝa/",
+  "tl_simple": "Habla de una mujer o una niña sin decir su nombre.",
+  "tl_standard": "Pronombre personal femenino de tercera persona singular, usado como sujeto o tras preposición.",
+  "example": "Ella trabaja en una escuela.",
+  "glosses": {
+   "en": {
+    "simple": "she; her",
+    "standard": "she; her — subject, or after a preposition"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "sí",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈsi/",
+  "tl_simple": "Es lo que dices para aceptar algo o estar de acuerdo.",
+  "tl_standard": "Adverbio que se usa para afirmar o aceptar algo.",
+  "example": "¿Vienes mañana? Sí, claro.",
+  "glosses": {
+   "en": {
+    "simple": "yes",
+    "standard": "yes — used to agree or accept"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "hoy",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/ˈoi/",
+  "tl_simple": "Es el día en el que estamos ahora.",
+  "tl_standard": "Adverbio que indica el día presente, el que transcurre mientras se habla.",
+  "example": "Hoy hace sol en la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "today",
+    "standard": "today — this present day"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "alguien",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈal.ɡjen/",
+  "tl_simple": "Habla de una persona sin decir quién es.",
+  "tl_standard": "Pronombre que se refiere a una persona no identificada.",
+  "example": "Alguien llamó a la puerta.",
+  "glosses": {
+   "en": {
+    "simple": "someone; somebody",
+    "standard": "someone; somebody — an unnamed person"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "quien",
+  "pos": "pronoun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkjen/",
+  "tl_simple": "Vuelve a hablar de la persona nombrada justo antes.",
+  "tl_standard": "Pronombre relativo que se refiere a una persona mencionada antes, sobre todo tras preposición.",
+  "example": "La amiga con quien viajo es Ana.",
+  "glosses": {
+   "en": {
+    "simple": "who; whom",
+    "standard": "who; whom — relative, for a person"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "plural": "quienes"
+   }
+  }
+ },
+ {
+  "lemma": "tres",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtɾes/",
+  "tl_simple": "Es la cantidad que sigue al dos cuando cuentas.",
+  "tl_standard": "Numeral cardinal que expresa la cantidad resultante de sumar dos y uno.",
+  "example": "Tengo tres hermanos menores.",
+  "glosses": {
+   "en": {
+    "simple": "three",
+    "standard": "three — cardinal number, invariable"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "caso",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈka.so/",
+  "tl_simple": "Es una situación o un hecho concreto del que se habla.",
+  "tl_standard": "Situación, suceso o asunto concreto que se considera o se trata.",
+  "example": "En este caso, es mejor esperar.",
+  "glosses": {
+   "en": {
+    "simple": "case",
+    "standard": "case; instance — a particular situation"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "casos"
+  }
+ },
+ {
+  "lemma": "momento",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/mo.ˈmen.to/",
+  "tl_simple": "Es un tiempo muy corto.",
+  "tl_standard": "Espacio de tiempo muy breve.",
+  "example": "Espera un momento, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "moment",
+    "standard": "moment; instant — a very short time"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "momentos"
+  }
+ },
+ {
+  "lemma": "bueno",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈbwe.no/",
+  "tl_simple": "Dice que una cosa está bien hecha o que gusta mucho.",
+  "tl_standard": "Que tiene buena calidad o que resulta agradable o beneficioso.",
+  "example": "Es un buen libro para niños.",
+  "glosses": {
+   "en": {
+    "simple": "good",
+    "standard": "good — of good quality, or pleasing"
+   }
+  },
+  "lexical": {
+   "feminine": "buena",
+   "plural": "buenos",
+   "short_form": "buen"
+  }
+ },
+ {
+  "lemma": "ciudad",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sju.ˈdad/",
+  "tl_simple": "Es un lugar grande donde vive mucha gente, con calles y edificios.",
+  "tl_standard": "Población grande con muchos habitantes, calles, edificios y servicios.",
+  "example": "Madrid es una ciudad grande.",
+  "glosses": {
+   "en": {
+    "simple": "city",
+    "standard": "city — a large town"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "ciudades"
+  }
+ },
+ {
+  "lemma": "nuestro",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnwes.tɾo/",
+  "tl_simple": "Dice que una cosa es de nosotros.",
+  "tl_standard": "Determinante posesivo que indica que algo pertenece a quien habla y a otras personas.",
+  "example": "Nuestro perro duerme en el jardín.",
+  "glosses": {
+   "en": {
+    "simple": "our",
+    "standard": "our — belonging to us"
+   }
+  },
+  "lexical": {
+   "feminine": "nuestra",
+   "plural": "nuestros"
+  }
+ },
+ {
+  "lemma": "luego",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈlwe.ɡo/",
+  "tl_simple": "Dice que algo pasa después de otra cosa.",
+  "tl_standard": "Adverbio que indica que algo ocurre después de otro momento o acción.",
+  "example": "Primero cenamos y luego vemos una película.",
+  "glosses": {
+   "en": {
+    "simple": "then; later",
+    "standard": "then; later; afterwards"
+   }
+  },
+  "lexical": {}
+ }
+]

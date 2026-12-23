@@ -1,0 +1,497 @@
+[
+ {
+  "lemma": "disco",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈdis.ko/",
+  "tl_simple": "Un objeto redondo y plano que guarda música para escucharla.",
+  "tl_standard": "Objeto plano y redondo en el que se graba música para reproducirla.",
+  "example": "Pongo un disco de mi cantante favorito.",
+  "glosses": {
+   "en": {
+    "simple": "record; disc",
+    "standard": "record; disc — a flat round object that stores music"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "discos"
+  }
+ },
+ {
+  "lemma": "entrega",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/en.ˈtɾe.ɡa/",
+  "tl_simple": "Cuando das una cosa a la persona que debe recibirla.",
+  "tl_standard": "Acto de poner una cosa en manos de la persona que debe recibirla.",
+  "example": "La entrega del paquete será mañana por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "delivery; handover",
+    "standard": "delivery; handing over — giving something to its recipient"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "entregas"
+  }
+ },
+ {
+  "lemma": "escritor",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/es.kɾi.ˈtoɾ/",
+  "tl_simple": "Una persona que escribe libros, cuentos o textos.",
+  "tl_standard": "Persona que se dedica a escribir obras literarias o textos.",
+  "example": "Mi escritora favorita publica un libro nuevo.",
+  "glosses": {
+   "en": {
+    "simple": "writer",
+    "standard": "writer — a person who writes books or texts"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "escritores",
+   "feminine": "escritora"
+  }
+ },
+ {
+  "lemma": "etapa",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/e.ˈta.pa/",
+  "tl_simple": "Una parte de un proceso que dura un tiempo.",
+  "tl_standard": "Cada una de las partes en que se divide el desarrollo de algo.",
+  "example": "En esta etapa del proyecto trabajamos en equipo.",
+  "glosses": {
+   "en": {
+    "simple": "stage; phase",
+    "standard": "stage; phase — one part of a process or development"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "etapas"
+  }
+ },
+ {
+  "lemma": "funcionario",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fun.sjo.ˈna.ɾjo/",
+  "tl_simple": "Una persona que trabaja para el gobierno o para una oficina pública.",
+  "tl_standard": "Persona empleada por la administración pública.",
+  "example": "La funcionaria me ayudó con los documentos.",
+  "glosses": {
+   "en": {
+    "simple": "civil servant; public official",
+    "standard": "civil servant; government official — employed by public administration"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "funcionarios",
+   "feminine": "funcionaria"
+  }
+ },
+ {
+  "lemma": "hermoso",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/eɾ.ˈmo.so/",
+  "tl_simple": "Dice que una persona o una cosa es muy bonita y da gusto verla.",
+  "tl_standard": "Que tiene una belleza que agrada a la vista.",
+  "example": "Tienen un jardín hermoso detrás de la casa.",
+  "glosses": {
+   "en": {
+    "simple": "beautiful; lovely",
+    "standard": "beautiful; lovely — very pleasing to look at"
+   }
+  },
+  "lexical": {
+   "feminine": "hermosa",
+   "plural": "hermosos"
+  }
+ },
+ {
+  "lemma": "iniciativa",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/i.ni.sja.ˈti.ba/",
+  "tl_simple": "Una idea o acción nueva que alguien propone para lograr algo.",
+  "tl_standard": "Propuesta o acción que se emprende para conseguir un fin.",
+  "example": "La iniciativa busca cuidar los parques de la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "initiative",
+    "standard": "initiative — a new proposal or action to achieve something"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "iniciativas"
+  }
+ },
+ {
+  "lemma": "kilómetro",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ki.ˈlo.me.tɾo/",
+  "tl_simple": "Una distancia larga: mil metros.",
+  "tl_standard": "Unidad de longitud equivalente a mil metros.",
+  "example": "La escuela está a un kilómetro de mi casa.",
+  "glosses": {
+   "en": {
+    "simple": "kilometre; kilometer",
+    "standard": "kilometre — a distance of a thousand metres"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "kilómetros"
+  }
+ },
+ {
+  "lemma": "liga",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈli.ɡa/",
+  "tl_simple": "Un grupo de equipos que juegan entre sí durante una temporada.",
+  "tl_standard": "Competición deportiva en la que varios equipos se enfrentan entre sí durante una temporada.",
+  "example": "Nuestro equipo ganó la liga este año.",
+  "glosses": {
+   "en": {
+    "simple": "league",
+    "standard": "league — a sports competition between teams over a season"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "ligas"
+  }
+ },
+ {
+  "lemma": "madera",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ma.ˈde.ɾa/",
+  "tl_simple": "El material que forma el tronco y las ramas de los árboles.",
+  "tl_standard": "Material que forma el tronco y las ramas de los árboles y se emplea para construir y fabricar objetos.",
+  "example": "La mesa de la cocina es de madera.",
+  "glosses": {
+   "en": {
+    "simple": "wood; timber",
+    "standard": "wood; timber — the material from trees"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "precisamente",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/pɾe.si.sa.ˈmen.te/",
+  "tl_simple": "Dice que algo es justo así, sin diferencia.",
+  "tl_standard": "De manera exacta o con total precisión.",
+  "example": "Eso es precisamente lo que yo pensaba.",
+  "glosses": {
+   "en": {
+    "simple": "precisely; exactly",
+    "standard": "precisely; exactly — in an exact way, with no difference"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "regional",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/re.xjo.ˈnal/",
+  "tl_simple": "Dice que algo es de una zona o parte de un país.",
+  "tl_standard": "Relativo a una región o propio de ella.",
+  "example": "El gobierno regional anunció nuevas medidas.",
+  "glosses": {
+   "en": {
+    "simple": "regional",
+    "standard": "regional — relating to a region or area"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "regionales"
+  }
+ },
+ {
+  "lemma": "resolución",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/re.so.lu.ˈsjon/",
+  "tl_simple": "Una decisión oficial que toma una autoridad.",
+  "tl_standard": "Decisión adoptada por una autoridad o una institución.",
+  "example": "La resolución prohíbe fumar en el edificio.",
+  "glosses": {
+   "en": {
+    "simple": "resolution",
+    "standard": "resolution — an official decision"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "resoluciones"
+  }
+ },
+ {
+  "lemma": "ruta",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈru.ta/",
+  "tl_simple": "El camino que sigues para llegar a un lugar.",
+  "tl_standard": "Camino o dirección que se sigue para ir de un lugar a otro.",
+  "example": "Tomamos la ruta más corta hasta la playa.",
+  "glosses": {
+   "en": {
+    "simple": "route; road",
+    "standard": "route; road; path — the way taken to reach a place"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "rutas"
+  }
+ },
+ {
+  "lemma": "secreto",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/se.ˈkɾe.to/",
+  "tl_simple": "Algo que una persona sabe y no cuenta a los demás.",
+  "tl_standard": "Información que se mantiene oculta y no se revela a otros.",
+  "example": "Te cuento un secreto, pero no lo digas.",
+  "glosses": {
+   "en": {
+    "simple": "secret",
+    "standard": "secret — something kept hidden from others"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "secretos"
+  }
+ },
+ {
+  "lemma": "soler",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/so.ˈleɾ/",
+  "tl_simple": "Dice que una persona hace algo normalmente, muchas veces.",
+  "tl_standard": "Verbo que expresa que una acción se realiza habitualmente.",
+  "example": "Suelo caminar al trabajo por las mañanas.",
+  "glosses": {
+   "en": {
+    "simple": "to usually do",
+    "standard": "to usually do; to be in the habit of — followed by an infinitive"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "solido",
+   "irregular": true,
+   "present_yo": "suelo",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "tendencia",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ten.ˈden.sja/",
+  "tl_simple": "La dirección en la que algo cambia poco a poco.",
+  "tl_standard": "Dirección o inclinación que sigue la evolución de algo.",
+  "example": "Hay una tendencia a trabajar desde casa.",
+  "glosses": {
+   "en": {
+    "simple": "trend; tendency",
+    "standard": "trend; tendency — the direction something is moving in"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "tendencias"
+  }
+ },
+ {
+  "lemma": "tocar",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/to.ˈkaɾ/",
+  "tl_simple": "Hacer contacto con algo, por ejemplo con la mano.",
+  "tl_standard": "Entrar en contacto con una persona o cosa, especialmente con la mano.",
+  "example": "No toques la pintura, todavía está fresca.",
+  "glosses": {
+   "en": {
+    "simple": "to touch",
+    "standard": "to touch — to make contact with something, especially with the hand"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "tocado",
+   "irregular": false,
+   "present_yo": "toco",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "tradicional",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/tɾa.di.sjo.ˈnal/",
+  "tl_simple": "Dice que algo se hace como se ha hecho desde hace mucho tiempo.",
+  "tl_standard": "Que sigue las costumbres o prácticas transmitidas durante mucho tiempo.",
+  "example": "Preparamos una comida tradicional de mi país.",
+  "glosses": {
+   "en": {
+    "simple": "traditional",
+    "standard": "traditional — following long-established customs"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "tradicionales"
+  }
+ },
+ {
+  "lemma": "acaso",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/a.ˈka.so/",
+  "tl_simple": "Dice que algo puede pasar, pero no es seguro.",
+  "tl_standard": "Adverbio que expresa posibilidad o duda.",
+  "example": "Acaso venga mañana, no lo sé.",
+  "glosses": {
+   "en": {
+    "simple": "perhaps; maybe",
+    "standard": "perhaps; maybe — expressing possibility or doubt"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "alumno",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.ˈlum.no/",
+  "tl_simple": "Una persona que aprende en una clase con un maestro.",
+  "tl_standard": "Persona que recibe enseñanza en un centro educativo.",
+  "example": "Cada alumno tiene su propio libro.",
+  "glosses": {
+   "en": {
+    "simple": "pupil; student",
+    "standard": "pupil; student — a person learning at school"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "alumnos",
+   "feminine": "alumna"
+  }
+ },
+ {
+  "lemma": "audiencia",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/aw.ˈdjen.sja/",
+  "tl_simple": "Las personas que escuchan o miran un programa o un espectáculo.",
+  "tl_standard": "Conjunto de personas que escuchan o presencian un programa, una emisión o un espectáculo.",
+  "example": "La audiencia aplaudió al final del concierto.",
+  "glosses": {
+   "en": {
+    "simple": "audience",
+    "standard": "audience — the people watching or listening"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "audiencias"
+  }
+ },
+ {
+  "lemma": "bien",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈbjen/",
+  "tl_simple": "Las cosas que una persona tiene, como una casa o dinero.",
+  "tl_standard": "Conjunto de propiedades o cosas de valor que pertenecen a una persona o institución.",
+  "example": "Vendió todos sus bienes antes de mudarse.",
+  "glosses": {
+   "en": {
+    "simple": "goods; assets; property",
+    "standard": "goods; assets; property — things of value that someone owns"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "bienes"
+  }
+ },
+ {
+  "lemma": "comienzo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.ˈmjen.so/",
+  "tl_simple": "La primera parte de algo, cuando empieza.",
+  "tl_standard": "Primera parte o momento inicial de una cosa o actividad.",
+  "example": "Al comienzo del libro hay un mapa.",
+  "glosses": {
+   "en": {
+    "simple": "beginning; start",
+    "standard": "beginning; start — the first part of something"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "comienzos"
+  }
+ },
+ {
+  "lemma": "crimen",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkɾi.men/",
+  "tl_simple": "Una acción muy mala que la ley castiga, como robar o matar.",
+  "tl_standard": "Delito grave castigado por la ley.",
+  "example": "La policía investiga el crimen.",
+  "glosses": {
+   "en": {
+    "simple": "crime",
+    "standard": "crime — a serious offence punished by law"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "crímenes"
+  }
+ }
+]
