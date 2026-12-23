@@ -449,3 +449,6 @@ Owner: "Yes fix task 1379 first. We should be able to review extra and reduce th
 - **Live:** `practice_review_overdue_ladder`. Review blocks and extra rounds serve overdue ladder words first, at most two exercises a word. Checked: bodies against the tested ones, grants, sessions before and after.
 - **With the next deploy:** "Reviews due, by exercise" on the Practice page; a review block that failed to load is no longer ticked off.
 - **Found:** TASK-1381 (a word with no unanswered exercise left stays in the due count).
+
+## [2026-12-23] query | How to fix TASK-1380 and TASK-1381
+Both tasks corrected with measurements: none of the owner's 56 due words has enough unused exercises to move up the ladder (TASK-1381), and an exercise takes about 13 seconds, not 4 or 45 (TASK-1380). Fixes proposed, nothing built.
