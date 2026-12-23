@@ -2041,7 +2041,7 @@ Section 11 documents the TASK-901 additions; for completeness the live table is:
 
 ## 14. Database ahead of, or behind, the code (checked live 2026-12-22)
 
-Every change listed in `migrations/PENDING-2026-11-23.md`, `PENDING-2026-11-27.md` and `PENDING-2026-11-28.md` is **live**: the unique keys on both rating tables with their `ON CONFLICT` writers, `word_upload_sweep_state` with its lock functions, the corrected L1-script check, the definition-mode filter in `prestudy_plan_inputs`, the word-quiz retake fallback, `review_today()`, the two dropped functions, grammar-drill tracking and `word_upload_queue`. The headers of those three files still say "not applied"; they are out of date.
+Every change listed in `migrations/archive/PENDING-2026-11-23.md`, `PENDING-2026-11-27.md` and `PENDING-2026-11-28.md` is **live**: the unique keys on both rating tables with their `ON CONFLICT` writers, `word_upload_sweep_state` with its lock functions, the corrected L1-script check, the definition-mode filter in `prestudy_plan_inputs`, the word-quiz retake fallback, `review_today()`, the two dropped functions, grammar-drill tracking and `word_upload_queue`. The three files are kept as a record in `migrations/archive/`.
 
 What does not match, in either direction:
 
@@ -2243,7 +2243,7 @@ words up on its next manual refresh). See [[decisions/ADR-047-basic-word-knowled
 
 **Shared by every language since 2026-11-28** ([[decisions/ADR-070-one-tracking-structure-for-every-language]]): the Chinese grammar drills (language 1, topics of `static/data/grammar/zh`, stages 1 to 4) and the Japanese drills (language 3: every particle and grammar skill id, stages 1 to 7; `conj-<form>` and `read-<category>`, stages 1 to 4). `stage` is CHECKed 1 to 7; the per-topic limit and the shape of `state` are enforced in `services/grammar_drill_tracking.py` (`Profile`). `state` always holds `u` (highest stage reached) and `l` (epoch seconds of the last answer); Chinese adds `r`, `q`, `e`; Japanese adds `s` (the browser's ladder state: `l, la, e, n, c, rt, due, iv, last, miss`). The table `user_drill_progress` that the particle drill had pending is withdrawn (never applied).
 
-`migrations/grammar_drill_tracking.sql` (TASK-1259, [[decisions/ADR-066-grammar-drill-daily-tracking]]; rollback `migrations/grammar_drill_tracking_rollback.sql`; apply entry `migrations/PENDING-2026-11-27.md`). Two new tables and one new function; nothing existing changes. Owner decision 2026-11-27: the database stop line is **480 MB** (was 475 MB). Feature specification: [[features/grammar-drills.tech]].
+`migrations/grammar_drill_tracking.sql` (TASK-1259, [[decisions/ADR-066-grammar-drill-daily-tracking]]; rollback `migrations/grammar_drill_tracking_rollback.sql`; apply entry `migrations/archive/PENDING-2026-11-27.md`). Two new tables and one new function; nothing existing changes. Owner decision 2026-11-27: the database stop line is **480 MB** (was 475 MB). Feature specification: [[features/grammar-drills.tech]].
 
 **`grammar_drill_daily`**: one row per learner, language, topic and practice day. Counts are over first answers. Written only by `record_grammar_drill_round`. Columns are ordered widest first.
 

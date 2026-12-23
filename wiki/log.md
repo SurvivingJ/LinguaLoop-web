@@ -461,3 +461,6 @@ Owner: "Build option 1 for task 1381. Build both for task 1380."
 
 ## [2026-12-23] update | TASK-1381 and the speed half of TASK-1380 are live
 Owner said yes. Applied `ladder_first_answer_each_day` and `learner_exercise_speed`; live bodies and grants checked against the tested ones. `daily_new_word_reserve` waits for the deploy.
+
+## [2026-12-23] update | TASK-1370 done; TASK-1237 planned
+The three `PENDING-*.md` sheets are marked as applied and moved to `migrations/archive/` (their objects checked on the live database); links updated. TASK-1237 rewritten as a plan: pre-written files already cover almost all Japanese items, so the missing table matters little; no Chinese sentence item has a file (1,039 of them on ladder words). Waits for the owner's choice.

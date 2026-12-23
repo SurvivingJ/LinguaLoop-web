@@ -237,7 +237,7 @@ Japanese drills onto the Chinese drills' tracking tables, widened to fit.
 ADR-069 and its TASK-1234–1246 became TASK-1276–1281 in the merge.
 
 **Files to Create / Modify:**
-- `services/grammar_drill_tracking.py`, `routes/grammar_drill.py`, `migrations/grammar_drill_tracking.sql`, `migrations/PENDING-2026-11-27.md`
+- `services/grammar_drill_tracking.py`, `routes/grammar_drill.py`, `migrations/grammar_drill_tracking.sql`, `migrations/archive/PENDING-2026-11-27.md`
 - `static/js/particles/store.js`, `static/js/pages/particle-drill.js`
 - `web/pages.py`, `templates/grammar_drill{,_zh,_ja}.html`, `static/js/pages/grammar-drill-redirect.js`, nav templates
 - removed: `migrations/particle_drill_progress.sql`, `services/particle_drill/progress.py`

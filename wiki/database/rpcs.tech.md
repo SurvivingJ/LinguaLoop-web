@@ -301,7 +301,7 @@ Every function in this table is service-role only.
 
 See [[features/vocab-placement.tech]].
 
-**No pending function changes** (checked live 2026-12-22): everything in `migrations/PENDING-2026-11-23.md` has been applied. Two functions still have two versions each, `bkt_apply_decay` and `bkt_effective_p_known`; see [[features/vocabulary-knowledge.tech]].
+**No pending function changes** (checked live 2026-12-22): everything in `migrations/archive/PENDING-2026-11-23.md` has been applied. Two functions still have two versions each, `bkt_apply_decay` and `bkt_effective_p_known`; see [[features/vocabulary-knowledge.tech]].
 
 ---
 
