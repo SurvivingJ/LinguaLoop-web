@@ -131,6 +131,8 @@ Vocab Dojo sessions are assembled by [get_ladder_session](../../migrations/phase
 priority = 0.35·overdue + 0.25·weakness + 0.20·gate_urgency + 0.10·novelty + 0.10·relapse
 ```
 
+Weakness is how far the word's skills in its current ring are below the goal, on average. Words with the same score come longest-waiting first.
+
 …picks the top N, then picks one exercise per word, preferring the target family for that word's current ring and rotating A/B variants. Words seen earlier the same day are filtered out; concrete-noun rows skip levels 5 and 8 via `active_levels`.
 
 ### POS and Semantic-Class Routing

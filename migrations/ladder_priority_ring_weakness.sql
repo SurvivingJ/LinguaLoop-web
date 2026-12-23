@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- ladder_priority_ring_weakness.sql - "weakest word first" works again (TASK-1373)
--- Date: 2026-12-23. STATUS: NOT YET APPLIED.
+-- Date: 2026-12-23. Applied live 2026-12-23.
 --
 -- Weakness was the lowest of all five skills. Words without collocation (all zh and
 -- ja, concrete en nouns) always have 0.10 there, and skills of a later ring stay at

@@ -291,7 +291,7 @@ priority = 0.35·overdue_score + 0.25·weakness_score
 ```
 
 - `overdue_score` = days overdue / 7 (capped at 1.0)
-- `weakness_score` = `(ring_threshold − min_family_confidence)` floored at 0
+- `weakness_score` = average of `max(0, ring_threshold − confidence)` over the skills the word's current ring asks for (`ladder_ring_families`). Before 2026-12-23: the lowest of all five skills
 - `gate_urgency` = 1.0 if `word_state='gated'` else 0
 - `novelty_score` = 0.5 if `last_exercised_family IS NULL` else 0
 - `relapse_score` = 1.0 if `word_state='relearning'` else 0

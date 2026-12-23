@@ -438,3 +438,8 @@ Owner: "Apply the task 1377 change. Use option 1 for task 1373."
 - **Built and tested:** `migrations/ladder_priority_ring_weakness.sql` (weakness is the average gap over the current ring's skills; ties go to the longest waiting) and `migrations/frame_bands_cache_clear_where.sql`, each with a rollback. `tests/test_ladder_priority.py`.
 - **Not live:** Supabase asked its own confirmation question and it was not answered in time. The live functions were checked afterwards: unchanged.
 - **Found:** TASK-1379 (a maintenance session can hold only two words).
+
+## [2026-12-23] update | TASK-1373 and TASK-1377 live; why the daily session has no exercises
+Owner: "Yes, then explain the task 1379 problem. Also, I find that I never have exercises due in my daily session."
+- **Live:** `ladder_priority_ring_weakness`, `frame_bands_cache_clear_where`. Checked: bodies, grants, and a write to both tables through the API.
+- **Found, not changed:** TASK-1379 (rewritten: one word fills the review block, drill words empty it, overdue ladder words are counted but never served) and TASK-1380 (new words never fit).
