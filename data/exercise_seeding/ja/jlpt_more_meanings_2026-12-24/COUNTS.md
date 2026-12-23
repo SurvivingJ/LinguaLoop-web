@@ -3,11 +3,11 @@
 | Level | Words | Further meanings | Sets of exercises |
 |---|---|---|---|
 | N5 | 179 | 298 | 298 |
-| N4 | 161 | 255 | 116 |
+| N4 | 161 | 255 | 126 |
 | N3 | 412 | 602 | 0 |
 | N2 | 182 | 235 | 0 |
 | N1 | 71 | 86 | 0 |
-| All | 1,005 | 1,476 | 414 |
+| All | 1,005 | 1,476 | 424 |
 
 ## What each step must report
 
@@ -17,5 +17,5 @@
 | `verify.sql` before | `pack_meanings = 0` |
 | `meanings --apply` | `Wrote 1476 meanings (8856 rows)` |
 | `verify.sql` after | `pack_meanings = 1476`, `pack_rows = 8856` |
-| `exercises` | `'to upload': 414`, 5 batches |
-| after the upload | `ja_senses_with_core` up by 414, `ja_asset_rows` up by 2898 |
+| `exercises` | `'to upload': 424`, 5 batches |
+| after the upload | `ja_senses_with_core` up by 424, `ja_asset_rows` up by 2968 |
