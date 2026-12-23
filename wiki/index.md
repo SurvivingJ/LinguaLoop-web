@@ -1,5 +1,9 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (welcome flow built in the repo, TASK-1361–1365, [[tasklist/welcome-flow.tasks]]; migration live, code not deployed.)
+Last updated: 2026-12-23 (**TRANSLATION QUESTION CHECK** — all 843 live "pick the translation" questions checked and repaired; the nightly job is not deployed. See [[features/translation-question-check]].)
+
+Prior: 2026-12-22 (**LOAD TEST + SIGN-IN FIXES** — repo, not deployed: today's setup serves about 200 learners at once, distance to the database is the limit. See [[evaluations/load-test-2026-12-22]].)
+
+Prior: 2026-12-22 (welcome flow built in the repo, TASK-1361–1365, [[tasklist/welcome-flow.tasks]]; migration live, code not deployed.)
 
 Prior: 2026-12-22 (**SCRIPT AUDIT** — every script reviewed, 10 retired, the rest documented in [[scripts/index]]; the nightly Dual Translation error-profile job runs again once deployed.)
 
@@ -299,6 +303,8 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[features/conversations.tech]] — Two-step scenario generation (Matrix Builder + Expander) — **ARCHIVED 2026-09-21** (see `archive/modules/`)
 - [[features/corpus-analysis]] — NLP pipeline for collocation extraction
 - [[features/corpus-analysis.tech]] — Corpus analysis technical spec
+- [[features/translation-question-check]] — Nightly check and repair of "pick the translation" questions
+- [[features/translation-question-check.tech]] — Judge contract, storage, nightly job and script
 - [[features/token-economy]] — Token-based access and Stripe payments — **DEPRECATED 2026-11-23: retired (TASK-1210), code removed**
 - [[features/token-economy.tech]] — Payment flow technical spec — **DEPRECATED 2026-11-23: retired, routes and service removed**
 - [[features/vocab-dojo]] — **DEPRECATED 2026-05-21** — merged into [[features/practice-engine]]
@@ -553,6 +559,7 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[lessons/windows-process-and-network-tools]] — netstat / tasklist / taskkill / wmic — find what owns a port, what command launched a PID, and how to kill stale processes
 
 ## Evaluations
+- [[evaluations/load-test-2026-12-22]] — Realistic journeys at 200 to 1,000 learners against a staging copy
 - [[evaluations/database-audit-2026-12-22]] — **NEW 2026-12-22**: read-only database audit: speed, information shared, storage size, with a recommended order
 - [[evaluations/answer-length-distractors-2026-12-13]] — **NEW 2026-12-13**: 695 of 4,075 live questions have a clearly-longest right answer (zh 355, en 127, ja 213); the rewrite script, a 6-question preview and why the judge must run; rewriting waits on the owner
 - [[evaluations/italian-pack-pilot-2026-11-28]] — Italian content pack pilot: 35 agents, what was produced, the profile's exercise-type decisions, reviewer change rates per stage (2% for form tables, 60% for collocations), decisions for the owner

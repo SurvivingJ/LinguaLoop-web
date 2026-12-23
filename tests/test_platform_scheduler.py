@@ -20,6 +20,7 @@ EXPECTED = {
     'word_upload_queue_advance_hourly': ('*', '*', 35),
     'knowledge_snapshots_nightly': ('*', 4, 25),
     'placement_close_stale_nightly': ('*', 4, 30),
+    'translation_question_check_nightly': ('*', 4, 40),
     'llm_calls_archive_weekly': ('sun', 3, 40),
     'study_plan_weekly_recompute': ('sun', 23, 0),
 }

@@ -50,8 +50,7 @@ All five rubric dimensions are scored, as the grading contract expects. For the 
 judged dimensions the rubric band descriptors for the passage's age tier go in
 the prompt, and a judgment counts only when its
 band is 1-4 AND its evidence quote is found in the learner text
-(``_decode_judgments``, the equivalent of ``grader_cascade._judgment_band`` /
-``_has_valid_evidence``). In addition a naturalness band below 4 is discarded
+(``_decode_judgments``). In addition a naturalness band below 4 is discarded
 when its evidence is only a listed grammar/meaning error, which is already
 scored on accuracy or fidelity. A judgment that fails is left out of ``scores``
 and ``overall_band`` renormalises over the rest; it is never defaulted to 4.
@@ -1091,8 +1090,7 @@ def _decode_judgments(
 ) -> tuple[dict, dict]:
     """The model's naturalness / range judgments -> ({dim: band}, trace).
 
-    Uses ``grader_cascade._judgment_band``'s gate: a judgment
-    counts only with a band in 1..4 AND evidence that is really in the learner
+    A judgment counts only with a band in 1..4 AND evidence that is really in the learner
     text. Here the evidence is a quote, so "valid" means it is found in the
     reproduction verbatim or after normalisation.
 

@@ -84,7 +84,3 @@ class TitleGenerator:
         title = clean_text(content.strip()).cleaned
         logger.info(f"Generated title: {title[:50]}...")
         return title
-
-    def reset_call_count(self) -> None:
-        """Reset the API call counter."""
-        self.api_call_count = 0

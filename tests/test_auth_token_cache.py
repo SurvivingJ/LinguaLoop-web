@@ -65,9 +65,9 @@ def gotrue(monkeypatch):
 
 @pytest.fixture
 def app_ctx():
-    """_authenticate builds jsonify() responses, so it needs an app context."""
+    """_authenticate runs inside a request."""
     app = Flask(__name__)
-    with app.app_context():
+    with app.test_request_context('/x'):
         yield app
 
 
@@ -89,14 +89,17 @@ def test_different_tokens_are_cached_separately(gotrue, app_ctx):
     assert gotrue.calls == 2
 
 
-def test_a_rejection_is_never_cached(gotrue, app_ctx):
+def test_a_rejection_is_never_cached_across_requests(gotrue):
     gotrue.auth.get_user.side_effect = None
     gotrue.auth.get_user.return_value = MagicMock(user=None)
     token = _token(exp=time.time() + 3600)
 
+    app = Flask(__name__)
     for _ in range(3):
-        claims, err = auth._authenticate(token)
-        assert claims is None and err is not None
+        with app.test_request_context('/x'):
+            for _ in range(2):  # the rate limiter, then the route
+                claims, err = auth._authenticate(token)
+                assert claims is None and err is not None
 
     assert gotrue.auth.get_user.call_count == 3
 
