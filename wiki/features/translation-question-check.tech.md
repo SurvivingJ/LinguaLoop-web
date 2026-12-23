@@ -36,7 +36,7 @@ Raise `CHECK_VERSION` to have every question checked again.
 - Structural faults first (no model call), then the check, then up to two rewrites, each checked. Keeps the best three wrong options, at least two.
 
 ### `run(db, limit, seconds, language_id, retry_unrepaired, apply, workers, on_result): dict`
-- **Returns:** counts: `found`, `passed`, `repaired`, `unrepaired`, `unreadable`, `changed_meanwhile`, `content_unavailable`, `model_unavailable`, `fault_*`.
+- **Returns:** counts: `found`, `passed`, `repaired`, `unrepaired`, `unreadable`, `changed_meanwhile`, `storage_failed`, `content_unavailable`, `model_unavailable`, `fault_*`.
 
 ## Key Architectural Decisions
 1. **Decision:** repair questions, never hide them. **Rationale:** owner's instruction, 2026-12-23. **Alternatives rejected:** switching off all 843.

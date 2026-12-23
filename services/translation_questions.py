@@ -270,9 +270,18 @@ def _check_word(db, group: list[dict], *, apply: bool, stop: threading.Event,
         for row in group:
             if row['id'] in results:
                 on_result(row, results[row['id']])
-    if results and apply and not _save(db, group, results):
-        counts['changed_meanwhile'] += len(results)
-        return counts
+    if results and apply:
+        try:
+            saved = _save(db, group, results)
+        except store.ContentStorageError as exc:
+            # One slow upload must not end the run. The word keeps its old content.
+            logger.warning('translation check: word %s left for the next run: %s',
+                           group[0]['word_sense_id'], exc)
+            counts['storage_failed'] += len(results)
+            return counts
+        if not saved:
+            counts['changed_meanwhile'] += len(results)
+            return counts
     for result in results.values():
         counts[result.outcome] += 1
         counts.update(f'fault_{name}' for name in result.faults)

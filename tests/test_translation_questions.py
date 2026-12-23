@@ -246,3 +246,20 @@ def test_the_nightly_job_is_bounded(monkeypatch):
     monkeypatch.setattr(tq, 'run', lambda db, **kw: seen.update(kw, db=db) or {})
     tq.run_nightly()
     assert seen == {'db': 'db', 'limit': tq.NIGHTLY_LIMIT, 'seconds': tq.NIGHTLY_SECONDS}
+
+
+def test_a_failed_upload_skips_that_word_and_the_run_carries_on(world, model, monkeypatch):
+    written = []
+
+    def write(db, sense_id, language_id, *, update_contents, expected_version):
+        if sense_id == 1:
+            raise store.ContentStorageError('timed out')
+        written.append(sense_id)
+
+    monkeypatch.setattr(tq.store, 'write_sense', write)
+    marked = {**ZH_Q, 'tl_sentence': '他**昨天**买了一本书。'}
+    world.rows = [row('a', 1, marked), row('b', 2, marked)]
+    counts = tq.run(world.db, limit=10)
+    assert written == [2]
+    assert (counts['storage_failed'], counts['passed']) == (1, 1)
+    assert set(world.db.updates) == {'b'}

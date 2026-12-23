@@ -7862,3 +7862,6 @@ Owner asked for these after the codebase audit. **Git history rewritten on GitHu
 
 ## [2026-12-23] update | Translation question check built and connected
 Owner: keep the 843 live "pick the translation" questions on, build out the unused check and make sure it is used. The check now also catches a wrong answer key, options that give themselves away and copied sentences (at least 250 of the 354 English ones), and questions that fail are rewritten and checked again. Runs nightly at 04:40 UTC and from `scripts/check_translation_questions.py`. **Not live:** the prompt migration `migrations/translation_question_check_prompts.sql`, the deploy and the first full run wait for the owner. Spec: [[features/translation-question-check]].
+
+## [2026-12-23] update | Translation question check: live questions repaired
+The prompt migration is live (judge versions zh 4, en 3, ja 4) and all 843 live questions have been checked, twice: the first run kept options that differed only in tense, so the rule was tightened (`CHECK_VERSION` 2) and everything checked again. All 843 are still on. 7 questions the model kept passing were rewritten on a manual reading. One slow upload ended the second run early; a failed upload now skips that word (`storage_failed`). **Not live:** the code, so the nightly job. Spec: [[features/translation-question-check]].

@@ -5,7 +5,7 @@ status: in-progress
 tech_page: ./translation-question-check.tech.md
 last_updated: 2026-12-23
 open_questions:
-  - "OPEN: approve the prompt migration and the first full run over the 843 live questions."
+  - "OPEN: does the nightly job's OpenRouter key work, and do its models judge as well as the one tested?"
 ---
 
 # Translation question check
