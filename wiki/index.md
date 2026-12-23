@@ -1,5 +1,7 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-22 (**LOAD TEST + SIGN-IN FIXES** — repo, not deployed: today's setup serves about 200 learners at once, distance to the database is the limit. See [[evaluations/load-test-2026-12-22]].)
+Last updated: 2026-12-23 (**TRANSLATION QUESTION CHECK** — repo, not deployed: unfair "pick the translation" questions are found and repaired. See [[features/translation-question-check]].)
+
+Prior: 2026-12-22 (**LOAD TEST + SIGN-IN FIXES** — repo, not deployed: today's setup serves about 200 learners at once, distance to the database is the limit. See [[evaluations/load-test-2026-12-22]].)
 
 Prior: 2026-12-22 (welcome flow built in the repo, TASK-1361–1365, [[tasklist/welcome-flow.tasks]]; migration live, code not deployed.)
 
@@ -301,6 +303,8 @@ Prior: 2026-08-12 (**Exercise Generation v2 batch closed** — TASK-521 sense-em
 - [[features/conversations.tech]] — Two-step scenario generation (Matrix Builder + Expander) — **ARCHIVED 2026-09-21** (see `archive/modules/`)
 - [[features/corpus-analysis]] — NLP pipeline for collocation extraction
 - [[features/corpus-analysis.tech]] — Corpus analysis technical spec
+- [[features/translation-question-check]] — Nightly check and repair of "pick the translation" questions
+- [[features/translation-question-check.tech]] — Judge contract, storage, nightly job and script
 - [[features/token-economy]] — Token-based access and Stripe payments — **DEPRECATED 2026-11-23: retired (TASK-1210), code removed**
 - [[features/token-economy.tech]] — Payment flow technical spec — **DEPRECATED 2026-11-23: retired, routes and service removed**
 - [[features/vocab-dojo]] — **DEPRECATED 2026-05-21** — merged into [[features/practice-engine]]

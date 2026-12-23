@@ -106,6 +106,13 @@ JOBS = (
     Job('placement_close_stale_nightly',
         'services.calibration_placement:run_nightly_close',
         {'hour': 4, 'minute': 30}, 'Placement close stale', _log_skippable),
+    # 04:40 "pick the translation" questions: checks any not yet checked and
+    # repairs the unfair ones, after the drain above so new content is included.
+    # Two workers at once would repeat work but not corrupt it: a write is
+    # refused when the content changed since it was read.
+    Job('translation_question_check_nightly',
+        'services.translation_questions:run_nightly',
+        {'hour': 4, 'minute': 40}, 'Translation question check', _log_skippable),
     # Hourly at :35, word-upload queue (ADR-082): lookup-only, no LLM. Finishes
     # queued words whose assets now exist (writes their watchlist rows) and
     # refreshes `missing` on the rest. Safe in every worker: finishing a row is

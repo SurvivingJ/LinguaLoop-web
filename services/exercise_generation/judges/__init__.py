@@ -16,4 +16,6 @@ base                    -- JudgeOutcome, batch mode, and the shared runner
 cloze                   -- Refactored cloze distractor judge (Batch 2)
 answer_entailment       -- Does the passage entail the correct answer? (Batch 2)
 distractor_plausibility -- Are distractors plausible-but-wrong? (Batch 2)
+translation_uniqueness  -- Is a "pick the translation" question fair? Used by
+                           services/translation_questions.py
 """
