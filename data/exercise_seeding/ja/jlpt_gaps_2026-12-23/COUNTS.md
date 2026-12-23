@@ -9,8 +9,8 @@
 | N1 | 1,878 | 2,105 | 0 |
 | All | 1,978 | 2,446 | 0 |
 
-Of the 1,978 meanings, 247 were live on 2026-12-23 and 1,731 are still to be written: 1,714 new words, 7 words the app
-has without any meaning, 10 further meanings of words it has.
+Of the 1,978 meanings, 247 were live on 2026-12-23 and 1,731 are still to be written: 1,712 new words, 7 words the app
+has without any meaning, 12 further meanings of words it has.
 
 ## What each step must report
 
