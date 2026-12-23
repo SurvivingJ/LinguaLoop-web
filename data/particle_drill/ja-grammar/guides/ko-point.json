@@ -89,5 +89,23 @@
    "mistakes":[
     {"bad":"「新[あたら]しい先生[せんせい]に会[あ]ったよ。」「{あの}先生[せんせい]はどんな人[ひと]？」","good":"「新[あたら]しい先生[せんせい]に会[あ]ったよ。」「{その}先生[せんせい]はどんな人[ひと]？」","note":"The listener has not met the teacher, so it is その, not あの."},
     {"bad":"この前[まえ]一緒[いっしょ]に見[み]た{その}映画[えいが]、おもしろかったね。","good":"この前[まえ]一緒[いっしょ]に見[み]た{あの}映画[えいが]、おもしろかったね。","note":"Nothing was just mentioned, and you both saw the film: a shared memory is あの. その would point back at something just said."}],
-   "tip":"Ask: have we both seen it? Yes: あ-. Only one of us: そ-."}
+   "tip":"Ask: have we both seen it? Yes: あ-. Only one of us: そ-."},
+
+  {"id":"ko-sonnani",
+   "rule":"そんなに with a negative is 'not that much'; こんなに is this much here, あんなに that much we both know of.",
+   "explain":"The most useful of the three is そんなに with a negative: そんなに難しくない 'not that difficult'. It plays something down, or corrects what the other person expects, and it goes with adjectives and verbs alike.\n\nIn front of a positive, the three words point like これ, それ and あれ. こんなに is a degree on the speaker's side: こんなにもらっていいの 'can I take this many?'. そんなに is the degree the listener has just shown: そんなに泣かないで 'don't cry like that'. あんなに is far away or in the past: あんなに勉強したのに 'though I studied so hard'.\n\nNone of them takes a noun directly. For a noun use そんな: そんな話 'a story like that'.",
+   "patterns":["そんなに + [negative] (not that ...)","こんなに + [adjective / verb] (this much)","そんなに + [adjective / verb] (that much, near you)","あんなに + [adjective / verb] (so much, back then or over there)"],
+   "examples":[
+    {"jp":"今日[きょう]は{そんなに}寒[さむ]くないです。","en":"It isn't that cold today."},
+    {"jp":"{そんなに}急[いそ]がないでください。","en":"Please don't hurry so much."},
+    {"jp":"りんごを{こんなに}もらいました。","en":"I was given this many apples."},
+    {"jp":"{あんなに}楽[たの]しい旅行[りょこう]は初[はじ]めてでした。","en":"That was the first trip I enjoyed so much."},
+    {"jp":"肉[にく]は{そんなに}食[た]べません。","en":"I don't eat that much meat."}],
+   "contrast":[
+    {"vs":"そんなに〜ない vs あまり〜ない","note":"Close in meaning, but そんなに answers an expectation: 'not as much as you think'."},
+    {"vs":"そんなに vs とても","note":"とても cannot be used with a simple negative. 'Not very' is そんなに〜ない or あまり〜ない."}],
+   "mistakes":[
+    {"bad":"この本[ほん]は{とても}高[たか]くないです。","good":"この本[ほん]は{そんなに}高[たか]くないです。","note":"'Not very' is not とても + negative."},
+    {"bad":"{そんなに}人[ひと]は知[し]りません。","good":"{そんな}人[ひと]は知[し]りません。","note":"Before a noun use そんな."}],
+   "tip":"Point with your finger: at yourself こんなに, at the listener そんなに, into the distance あんなに."}
  ]}
