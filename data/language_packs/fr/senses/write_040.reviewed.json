@@ -1,0 +1,509 @@
+[
+ {
+  "lemma": "candidat",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɑ̃.di.da/",
+  "tl_simple": "C'est une personne qui demande un travail, une place ou un titre, ou qui veut être élue.",
+  "tl_standard": "Personne qui se présente pour obtenir un poste, une place ou un titre, ou pour être élue.",
+  "example": "Il y a dix candidats pour ce poste de professeur.",
+  "glosses": {
+   "en": {
+    "simple": "candidate",
+    "standard": "candidate; applicant — person seeking a job or election"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "candidats",
+   "feminine": "candidate"
+  }
+ },
+ {
+  "lemma": "capitaine",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ka.pi.tɛn/",
+  "tl_simple": "C'est la personne qui commande un bateau, une équipe ou un groupe de soldats.",
+  "tl_standard": "Personne qui commande un navire, une équipe sportive ou une unité militaire.",
+  "example": "Le capitaine parle à son équipe avant le match.",
+  "glosses": {
+   "en": {
+    "simple": "captain",
+    "standard": "captain — person in command of a ship, team or unit"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "le/la",
+   "plural": "capitaines",
+   "feminine": "capitaine"
+  }
+ },
+ {
+  "lemma": "capitale",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ka.pi.tal/",
+  "tl_simple": "C'est la ville d'un pays où travaille le gouvernement.",
+  "tl_standard": "Ville où siège le gouvernement d'un État et qui en est le centre politique.",
+  "example": "Paris est la capitale de la France.",
+  "glosses": {
+   "en": {
+    "simple": "capital",
+    "standard": "capital — main city of a country, seat of government"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "capitales"
+  }
+ },
+ {
+  "lemma": "désolé",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/de.zɔ.le/",
+  "tl_simple": "On dit cela quand on regrette quelque chose et qu'on veut s'excuser.",
+  "tl_standard": "Qui exprime du regret, souvent en présentant ses excuses.",
+  "example": "Je suis désolé, je ne peux pas venir ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "sorry",
+    "standard": "sorry — expressing regret or an apology"
+   }
+  },
+  "lexical": {
+   "feminine": "désolée",
+   "plural": "désolés",
+   "feminine_plural": "désolées"
+  }
+ },
+ {
+  "lemma": "faveur",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/fa.vœʁ/",
+  "tl_simple": "C'est une aide ou un service gentil que l'on fait pour quelqu'un.",
+  "tl_standard": "Avantage ou service accordé à quelqu'un par bienveillance.",
+  "example": "Tu peux me faire une faveur et fermer la porte ?",
+  "glosses": {
+   "en": {
+    "simple": "favour",
+    "standard": "favour; favor — a kind act or service for someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "faveurs"
+  }
+ },
+ {
+  "lemma": "front",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fʁɔ̃/",
+  "tl_simple": "C'est la partie du visage au-dessus des yeux.",
+  "tl_standard": "Partie supérieure du visage, au-dessus des sourcils.",
+  "example": "Il a de la sueur sur le front après sa course.",
+  "glosses": {
+   "en": {
+    "simple": "forehead",
+    "standard": "forehead — part of the face above the eyes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "fronts"
+  }
+ },
+ {
+  "lemma": "mérite",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/me.ʁit/",
+  "tl_simple": "C'est la qualité d'une personne ou d'une action qui vaut des félicitations ou une récompense.",
+  "tl_standard": "Qualité qui rend une personne ou une action digne d'estime ou de récompense.",
+  "example": "Elle a gagné ce prix grâce à son mérite.",
+  "glosses": {
+   "en": {
+    "simple": "merit",
+    "standard": "merit; worth — quality deserving praise or reward"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "mérites"
+  }
+ },
+ {
+  "lemma": "noël",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/nɔ.ɛl/",
+  "tl_simple": "C'est une fête chrétienne à la fin du mois de décembre.",
+  "tl_standard": "Fête chrétienne célébrée à la fin du mois de décembre.",
+  "example": "Nous passons Noël chez mes parents cette année.",
+  "glosses": {
+   "en": {
+    "simple": "Christmas",
+    "standard": "Christmas — the Christian festival at the end of December"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "papier",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pa.pje/",
+  "tl_simple": "C'est la matière fine et plate sur laquelle on écrit ou on dessine.",
+  "tl_standard": "Matière mince et plane, faite de fibres, qui sert à écrire, dessiner ou emballer.",
+  "example": "Elle écrit son nom sur un morceau de papier.",
+  "glosses": {
+   "en": {
+    "simple": "paper",
+    "standard": "paper — thin material for writing or drawing on"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "prévoir",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/pʁe.vwaʁ/",
+  "tl_simple": "C'est penser à l'avance que quelque chose va arriver.",
+  "tl_standard": "Envisager à l'avance un événement probable.",
+  "example": "On prévoit de la pluie pour demain après-midi.",
+  "glosses": {
+   "en": {
+    "simple": "to foresee; to expect",
+    "standard": "to foresee; to expect — to think in advance that something will happen"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "prévu",
+   "irregular": true,
+   "present_je": "prévois",
+   "present_nous": "prévoyons",
+   "present_ils": "prévoient"
+  }
+ },
+ {
+  "lemma": "tribunal",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tʁi.by.nal/",
+  "tl_simple": "C'est le groupe de juges qui écoutent les gens et décident selon la loi.",
+  "tl_standard": "Institution où des juges rendent la justice en appliquant la loi.",
+  "example": "Le tribunal va décider de cette affaire demain.",
+  "glosses": {
+   "en": {
+    "simple": "court",
+    "standard": "court — judges who decide cases under the law"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "tribunaux"
+  }
+ },
+ {
+  "lemma": "télé",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/te.le/",
+  "tl_simple": "C'est l'écran à la maison où l'on regarde des films, des émissions et les informations.",
+  "tl_standard": "Appareil qui reçoit et montre des images et des sons.",
+  "example": "Les enfants regardent un dessin animé à la télé.",
+  "glosses": {
+   "en": {
+    "simple": "television; TV",
+    "standard": "television; TV — the set for watching programmes (informal)"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "télés",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "accident",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ak.si.dɑ̃/",
+  "tl_simple": "C'est un événement soudain que l'on ne voulait pas, comme quand deux voitures se cognent.",
+  "tl_standard": "Événement soudain et imprévu, souvent fâcheux, qui peut causer des dégâts ou des blessures.",
+  "example": "Il y a eu un accident de voiture sur la route.",
+  "glosses": {
+   "en": {
+    "simple": "accident",
+    "standard": "accident — sudden unintended event, such as a crash"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "accidents"
+  }
+ },
+ {
+  "lemma": "courage",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ku.ʁaʒ/",
+  "tl_simple": "C'est la force dans le cœur qui aide à faire des choses difficiles ou qui font peur.",
+  "tl_standard": "Force morale qui permet d'affronter le danger, la douleur ou la difficulté.",
+  "example": "Elle a eu le courage de dire la vérité.",
+  "glosses": {
+   "en": {
+    "simple": "courage",
+    "standard": "courage; bravery — strength to face fear or difficulty"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "entrer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ɑ̃.tʁe/",
+  "tl_simple": "C'est aller dans un endroit, par exemple passer la porte d'une maison.",
+  "tl_standard": "Passer de l'extérieur à l'intérieur d'un lieu.",
+  "example": "Elle est entrée dans la maison par la porte du jardin.",
+  "glosses": {
+   "en": {
+    "simple": "to enter; to go in",
+    "standard": "to enter; to go in — to pass into a place"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "être",
+   "past_participle": "entré",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "festival",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛs.ti.val/",
+  "tl_simple": "C'est une fête autour de la musique, des films, des spectacles ou autre chose.",
+  "tl_standard": "Manifestation consacrée à un art ou à un thème, comme la musique ou le cinéma.",
+  "example": "Nous allons à un festival de musique cet été.",
+  "glosses": {
+   "en": {
+    "simple": "festival",
+    "standard": "festival — an event celebrating music, film or another theme"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "festivals"
+  }
+ },
+ {
+  "lemma": "jeudi",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʒø.di/",
+  "tl_simple": "C'est le jour de la semaine entre mercredi et vendredi.",
+  "tl_standard": "Quatrième jour de la semaine, entre mercredi et vendredi.",
+  "example": "Nous avons cours de français le jeudi matin.",
+  "glosses": {
+   "en": {
+    "simple": "Thursday",
+    "standard": "Thursday — the day between Wednesday and Friday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "jeudis"
+  }
+ },
+ {
+  "lemma": "journaliste",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʒuʁ.na.list/",
+  "tl_simple": "C'est une personne qui cherche des informations et les raconte dans les médias.",
+  "tl_standard": "Personne dont le métier est de recueillir et de diffuser des informations dans les médias.",
+  "example": "Cette journaliste écrit pour un grand journal.",
+  "glosses": {
+   "en": {
+    "simple": "journalist",
+    "standard": "journalist; reporter — person who reports the news"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "le/la",
+   "plural": "journalistes",
+   "feminine": "journaliste"
+  }
+ },
+ {
+  "lemma": "nul",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/nyl/",
+  "tl_simple": "On dit cela d'une chose très mauvaise ou d'une personne qui ne sait pas bien faire quelque chose.",
+  "tl_standard": "Très mauvais, sans valeur ou sans aucune compétence dans un domaine.",
+  "example": "Ce film est nul, je m'ennuie depuis le début.",
+  "glosses": {
+   "en": {
+    "simple": "useless; hopeless",
+    "standard": "useless; hopeless; no good — very bad or incompetent"
+   }
+  },
+  "lexical": {
+   "feminine": "nulle",
+   "plural": "nuls",
+   "feminine_plural": "nulles"
+  }
+ },
+ {
+  "lemma": "perte",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pɛʁt/",
+  "tl_simple": "C'est quand on n'a plus quelque chose ou quelqu'un que l'on avait avant.",
+  "tl_standard": "Fait de ne plus avoir quelque chose ou quelqu'un que l'on avait.",
+  "example": "La perte de son chien l'a rendue très triste.",
+  "glosses": {
+   "en": {
+    "simple": "loss",
+    "standard": "loss — no longer having something or someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "pertes"
+  }
+ },
+ {
+  "lemma": "possibilité",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pɔ.si.bi.li.te/",
+  "tl_simple": "C'est quand quelque chose peut arriver ou quand on peut faire quelque chose.",
+  "tl_standard": "Caractère de ce qui peut se produire ou être réalisé.",
+  "example": "Il y a une possibilité de pluie ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "possibility",
+    "standard": "possibility — something that may happen or be done"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "possibilités"
+  }
+ },
+ {
+  "lemma": "riche",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ʁiʃ/",
+  "tl_simple": "On dit cela d'une personne ou d'un lieu qui a beaucoup d'argent ou de biens de valeur.",
+  "tl_standard": "Qui possède beaucoup d'argent ou de biens.",
+  "example": "Cette famille riche habite une très grande maison.",
+  "glosses": {
+   "en": {
+    "simple": "rich",
+    "standard": "rich; wealthy — having a lot of money"
+   }
+  },
+  "lexical": {
+   "feminine": "riche",
+   "plural": "riches",
+   "feminine_plural": "riches"
+  }
+ },
+ {
+  "lemma": "saint",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/sɛ̃/",
+  "tl_simple": "On dit cela de ce qui concerne Dieu ou la religion et que l'on respecte beaucoup.",
+  "tl_standard": "Qui appartient au domaine du sacré et de la religion, et inspire un grand respect.",
+  "example": "Ils visitent une ville sainte très ancienne.",
+  "glosses": {
+   "en": {
+    "simple": "holy",
+    "standard": "holy; sacred — relating to God or religion"
+   }
+  },
+  "lexical": {
+   "feminine": "sainte",
+   "plural": "saints",
+   "feminine_plural": "saintes"
+  }
+ },
+ {
+  "lemma": "tuer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/tɥe/",
+  "tl_simple": "C'est faire mourir une personne ou un animal.",
+  "tl_standard": "Causer la mort d'un être vivant.",
+  "example": "Le chat a tué une souris dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "to kill",
+    "standard": "to kill — to cause the death of a person or animal"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "tué",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "unité",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/y.ni.te/",
+  "tl_simple": "C'est une quantité que l'on utilise pour mesurer, comme un mètre.",
+  "tl_standard": "Quantité prise comme base pour mesurer quelque chose.",
+  "example": "Le mètre est une unité de longueur.",
+  "glosses": {
+   "en": {
+    "simple": "unit",
+    "standard": "unit — a standard amount used for measuring"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "unités"
+  }
+ }
+]

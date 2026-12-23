@@ -1,5 +1,5 @@
 # LinguaDojo Wiki Index
-Last updated: 2026-12-23 (**TRANSLATION QUESTION CHECK** — all 843 live "pick the translation" questions checked and repaired; the nightly job is not deployed. See [[features/translation-question-check]].)
+Last updated: 2026-12-23 (**TRANSLATION QUESTION CHECK** — all 843 live "pick the translation" questions checked and repaired; the nightly job is deployed. See [[features/translation-question-check]].)
 
 Prior: 2026-12-22 (**LOAD TEST + SIGN-IN FIXES** — repo, not deployed: today's setup serves about 200 learners at once, distance to the database is the limit. See [[evaluations/load-test-2026-12-22]].)
 

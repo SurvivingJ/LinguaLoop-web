@@ -1,0 +1,500 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Les habitants votent dimanche pour l'élection du maire.",
+  "glosses": {
+   "en": {
+    "simple": "election",
+    "standard": "election — a vote to choose representatives or a leader"
+   }
+  },
+  "lemma": "élection",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "élections"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.lɛk.sjɔ̃/",
+  "tl_simple": "C'est le moment où les gens choisissent une personne pour un travail important, en votant.",
+  "tl_standard": "Vote par lequel des personnes choisissent leurs représentants ou un responsable."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Son analyse du problème est très claire.",
+  "glosses": {
+   "en": {
+    "simple": "analysis",
+    "standard": "analysis — careful examination to understand something"
+   }
+  },
+  "lemma": "analyse",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "analyses"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.na.liz/",
+  "tl_simple": "C'est quand on regarde quelque chose avec soin pour bien le comprendre.",
+  "tl_standard": "Examen attentif et détaillé d'une chose pour en comprendre les parties et le sens."
+ },
+ {
+  "confidence": 0.87,
+  "example": "Ce système assure la sécurité de la maison.",
+  "glosses": {
+   "en": {
+    "simple": "to ensure",
+    "standard": "to ensure; to make certain — see that something happens"
+   }
+  },
+  "lemma": "assurer",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "assuré"
+  },
+  "pos": "verb",
+  "pronunciation": "/a.sy.ʁe/",
+  "tl_simple": "C'est faire ce qu'il faut pour qu'une chose arrive bien ou soit certaine.",
+  "tl_standard": "Faire en sorte qu'une chose se produise ou soit garantie."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Elle a fait une longue carrière dans l'enseignement.",
+  "glosses": {
+   "en": {
+    "simple": "career",
+    "standard": "career — a person's working life in a job or profession"
+   }
+  },
+  "lemma": "carrière",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "carrières"
+  },
+  "pos": "noun",
+  "pronunciation": "/ka.ʁjɛʁ/",
+  "tl_simple": "C'est tout le travail qu'une personne fait pendant sa vie.",
+  "tl_standard": "Ensemble des emplois occupés par une personne au cours de sa vie professionnelle."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ils ont un jardin commun derrière la maison.",
+  "glosses": {
+   "en": {
+    "simple": "common; shared",
+    "standard": "common; shared — belonging to or used by several people"
+   }
+  },
+  "lemma": "commun",
+  "lexical": {
+   "feminine": "commune",
+   "feminine_plural": "communes",
+   "masculine_plural": "communs"
+  },
+  "pos": "adjective",
+  "pronunciation": "/kɔ.mœ̃/",
+  "tl_simple": "On dit cela d'une chose que plusieurs personnes partagent ou utilisent ensemble.",
+  "tl_standard": "Qui appartient à plusieurs personnes ou est partagé entre elles."
+ },
+ {
+  "confidence": 0.97,
+  "example": "J'aime la couleur de ta robe.",
+  "glosses": {
+   "en": {
+    "simple": "colour",
+    "standard": "colour — the red, blue, green or yellow look of a thing"
+   }
+  },
+  "lemma": "couleur",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "couleurs"
+  },
+  "pos": "noun",
+  "pronunciation": "/ku.lœʁ/",
+  "tl_simple": "C'est ce qui rend une chose rouge, bleue, verte ou jaune, par exemple.",
+  "tl_standard": "Aspect d'une chose selon la lumière qu'elle renvoie, comme le rouge ou le bleu."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La durée du film est de deux heures.",
+  "glosses": {
+   "en": {
+    "simple": "duration; length of time",
+    "standard": "duration; length of time — how long something lasts"
+   }
+  },
+  "lemma": "durée",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "durées"
+  },
+  "pos": "noun",
+  "pronunciation": "/dy.ʁe/",
+  "tl_simple": "C'est le temps que quelque chose prend, du début à la fin.",
+  "tl_standard": "Temps qui s'écoule entre le début et la fin d'une chose."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Il y a une erreur dans ton calcul.",
+  "glosses": {
+   "en": {
+    "simple": "mistake; error",
+    "standard": "mistake; error — something done or said wrongly"
+   }
+  },
+  "lemma": "erreur",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "erreurs"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛ.ʁœʁ/",
+  "tl_simple": "C'est quand on fait ou dit quelque chose qui n'est pas juste.",
+  "tl_standard": "Action ou parole fausse, contraire à ce qui est juste ou attendu."
+ },
+ {
+  "confidence": 0.88,
+  "example": "C'est une espèce de petit pain rond.",
+  "glosses": {
+   "en": {
+    "simple": "kind; sort; type",
+    "standard": "kind; sort; type — a group of similar things or living beings"
+   }
+  },
+  "lemma": "espèce",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "espèces"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛs.pɛs/",
+  "tl_simple": "C'est un groupe de choses ou d'êtres qui se ressemblent beaucoup.",
+  "tl_standard": "Ensemble d'êtres ou de choses de même nature, formant un groupe distinct."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Après sa maladie, il se sent encore faible.",
+  "glosses": {
+   "en": {
+    "simple": "weak",
+    "standard": "weak — having little strength or power"
+   }
+  },
+  "lemma": "faible",
+  "lexical": {
+   "feminine": "faible",
+   "feminine_plural": "faibles",
+   "masculine_plural": "faibles"
+  },
+  "pos": "adjective",
+  "pronunciation": "/fɛbl/",
+  "tl_simple": "On dit cela d'une personne ou d'une chose qui n'a pas beaucoup de force.",
+  "tl_standard": "Qui a peu de force, de puissance ou d'intensité."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Cette rue est très large.",
+  "glosses": {
+   "en": {
+    "simple": "wide; broad",
+    "standard": "wide; broad — measuring a lot from side to side"
+   }
+  },
+  "lemma": "large",
+  "lexical": {
+   "feminine": "large",
+   "feminine_plural": "larges",
+   "masculine_plural": "larges"
+  },
+  "pos": "adjective",
+  "pronunciation": "/laʁʒ/",
+  "tl_simple": "On dit cela d'une chose qui prend beaucoup de place d'un côté à l'autre.",
+  "tl_standard": "Qui a une grande dimension d'un côté à l'autre."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Nous commençons le travail lundi matin.",
+  "glosses": {
+   "en": {
+    "simple": "Monday",
+    "standard": "Monday — the day of the week after Sunday"
+   }
+  },
+  "lemma": "lundi",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "lundis"
+  },
+  "pos": "noun",
+  "pronunciation": "/lœ̃.di/",
+  "tl_simple": "C'est le jour de la semaine après dimanche et avant mardi.",
+  "tl_standard": "Premier jour de la semaine, entre dimanche et mardi."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Elle est membre du club de lecture.",
+  "glosses": {
+   "en": {
+    "simple": "member",
+    "standard": "member — a person belonging to a group or organisation"
+   }
+  },
+  "lemma": "membre",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "membres",
+   "usage": "masculine noun, used of a man or a woman"
+  },
+  "pos": "noun",
+  "pronunciation": "/mɑ̃bʁ/",
+  "tl_simple": "C'est une personne qui fait partie d'un groupe, d'un club ou d'une équipe.",
+  "tl_standard": "Personne qui appartient à un groupe, à une organisation ou à une assemblée."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Le ministère de la Santé annonce une nouvelle règle.",
+  "glosses": {
+   "en": {
+    "simple": "ministry",
+    "standard": "ministry — a government department in charge of one area"
+   }
+  },
+  "lemma": "ministère",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "ministères"
+  },
+  "pos": "noun",
+  "pronunciation": "/mi.nis.tɛʁ/",
+  "tl_simple": "C'est la partie du gouvernement qui s'occupe d'un grand sujet, comme l'école ou la santé.",
+  "tl_standard": "Département du gouvernement chargé d'un domaine, dirigé par un ministre."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Il y a neuf pommes sur la table.",
+  "glosses": {
+   "en": {
+    "simple": "nine",
+    "standard": "nine — the number after eight and before ten"
+   }
+  },
+  "lemma": "neuf",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "numeral",
+  "pronunciation": "/nœf/",
+  "tl_simple": "C'est le nombre après huit et avant dix.",
+  "tl_standard": "Nombre qui vient après huit et avant dix."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Son objectif est de parler français couramment.",
+  "glosses": {
+   "en": {
+    "simple": "objective; goal; aim",
+    "standard": "objective; goal; aim — the result someone wants to reach"
+   }
+  },
+  "lemma": "objectif",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "objectifs"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɔb.ʒɛk.tif/",
+  "tl_simple": "C'est ce qu'on veut réussir ou atteindre.",
+  "tl_standard": "Résultat que l'on cherche à atteindre."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Elle est très pro dans son travail.",
+  "glosses": {
+   "en": {
+    "simple": "professional (informal)",
+    "standard": "professional — informal, doing something as a job or very skilfully"
+   }
+  },
+  "lemma": "pro",
+  "lexical": {
+   "feminine": "pro",
+   "feminine_plural": "pro",
+   "invariable": true,
+   "masculine_plural": "pro"
+  },
+  "pos": "adjective",
+  "pronunciation": "/pʁo/",
+  "tl_simple": "On dit cela, familièrement, d'une personne qui fait une activité comme métier ou qui la fait très bien.",
+  "tl_standard": "Professionnel, dit familièrement de ce qui relève d'un métier ou d'une grande compétence."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Il va probablement pleuvoir demain.",
+  "glosses": {
+   "en": {
+    "simple": "probably",
+    "standard": "probably — likely to happen, but not certain"
+   }
+  },
+  "lemma": "probablement",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/pʁɔ.ba.blə.mɑ̃/",
+  "tl_simple": "On dit cela quand on pense qu'une chose est vraie ou va arriver, mais sans être sûr.",
+  "tl_standard": "Selon toute vraisemblance, sans certitude absolue."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il parle à ses parents avec respect.",
+  "glosses": {
+   "en": {
+    "simple": "respect",
+    "standard": "respect — polite regard for a person or a rule"
+   }
+  },
+  "lemma": "respect",
+  "lexical": {
+   "article": "le",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʁɛs.pɛ/",
+  "tl_simple": "C'est quand on trouve une personne ou une règle importante et qu'on la traite avec soin et politesse.",
+  "tl_standard": "Considération envers une personne ou une règle, qui conduit à les traiter avec égard."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Elle est responsable de la sécurité des enfants.",
+  "glosses": {
+   "en": {
+    "simple": "responsible; in charge",
+    "standard": "responsible; in charge — having to look after something and answer for it"
+   }
+  },
+  "lemma": "responsable",
+  "lexical": {
+   "feminine": "responsable",
+   "feminine_plural": "responsables",
+   "masculine_plural": "responsables"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ʁɛs.pɔ̃.sabl/",
+  "tl_simple": "On dit cela d'une personne qui doit s'occuper d'une chose et répondre de ce qui arrive.",
+  "tl_standard": "Qui a la charge d'une chose et doit répondre de ses actes ou de ses résultats."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Elle travaille dans le secteur de la santé.",
+  "glosses": {
+   "en": {
+    "simple": "sector; area",
+    "standard": "sector; area — one part of a place or of economic activity"
+   }
+  },
+  "lemma": "secteur",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "secteurs"
+  },
+  "pos": "noun",
+  "pronunciation": "/sɛk.tœʁ/",
+  "tl_simple": "C'est une partie d'un grand ensemble, comme un quartier d'une ville ou un domaine de travail.",
+  "tl_standard": "Partie délimitée d'un ensemble, d'un territoire ou d'une activité."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Merci pour ton soutien pendant cette période difficile.",
+  "glosses": {
+   "en": {
+    "simple": "support; backing",
+    "standard": "support; backing — help and encouragement given to someone"
+   }
+  },
+  "lemma": "soutien",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "soutiens"
+  },
+  "pos": "noun",
+  "pronunciation": "/su.tjɛ̃/",
+  "tl_simple": "C'est l'aide qu'on donne à une personne ou à une cause.",
+  "tl_standard": "Aide morale ou matérielle apportée à une personne ou à une cause."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Attention, tu vas tomber dans l'escalier !",
+  "glosses": {
+   "en": {
+    "simple": "to fall",
+    "standard": "to fall; to fall down — drop towards the ground"
+   }
+  },
+  "lemma": "tomber",
+  "lexical": {
+   "auxiliary": "être",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "tombé"
+  },
+  "pos": "verb",
+  "pronunciation": "/tɔ̃.be/",
+  "tl_simple": "C'est descendre vers le bas, souvent jusqu'au sol.",
+  "tl_standard": "Être entraîné vers le bas par son poids, jusqu'au sol ou plus bas."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Nous partons en vacances en juillet.",
+  "glosses": {
+   "en": {
+    "simple": "holidays; vacation",
+    "standard": "holidays; vacation — time away from work or school"
+   }
+  },
+  "lemma": "vacances",
+  "lexical": {
+   "article": "les",
+   "gender": "f",
+   "number": "pl",
+   "plural": "vacances"
+  },
+  "pos": "noun",
+  "pronunciation": "/va.kɑ̃s/",
+  "tl_simple": "C'est le temps où on ne va pas à l'école ou au travail et où on peut se reposer ou voyager.",
+  "tl_standard": "Période de repos pendant laquelle on ne travaille pas ou on ne va pas à l'école."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Elle a gagné un concours de musique.",
+  "glosses": {
+   "en": {
+    "simple": "competition; contest",
+    "standard": "competition; contest — entrants are ranked and the best are chosen"
+   }
+  },
+  "lemma": "concours",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "concours"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔ̃.kuʁ/",
+  "tl_simple": "C'est une épreuve où plusieurs personnes essaient d'être choisies ou de gagner.",
+  "tl_standard": "Épreuve organisée entre plusieurs candidats, dont les meilleurs sont choisis ou récompensés."
+ }
+]

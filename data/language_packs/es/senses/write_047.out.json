@@ -1,0 +1,502 @@
+[
+ {
+  "lemma": "disponible",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/dis.po.ˈni.ble/",
+  "tl_simple": "Dice que una cosa se puede usar ahora o que una persona tiene tiempo libre.",
+  "tl_standard": "Que está libre para ser usado o para atender a alguien en un momento dado.",
+  "example": "El coche está disponible esta tarde.",
+  "glosses": {
+   "en": {
+    "simple": "available",
+    "standard": "available; free to be used or to help"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "disponibles"
+  }
+ },
+ {
+  "lemma": "droga",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈdɾo.ɡa/",
+  "tl_simple": "Es una cosa que una persona toma y que cambia su cuerpo o su mente; puede hacer mucho daño.",
+  "tl_standard": "Sustancia que altera el cuerpo o la mente de quien la consume y que puede causar daño o dependencia.",
+  "example": "La policía encontró droga en el coche.",
+  "glosses": {
+   "en": {
+    "simple": "drug",
+    "standard": "drug — a harmful substance people take for its effects"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "drogas"
+  }
+ },
+ {
+  "lemma": "extranjero",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/eks.tɾan.ˈxe.ɾo/",
+  "tl_simple": "Es una persona que viene de otro país.",
+  "tl_standard": "Persona que procede de un país distinto de aquel en el que se encuentra.",
+  "example": "El extranjero vive aquí desde hace dos años.",
+  "glosses": {
+   "en": {
+    "simple": "foreigner",
+    "standard": "foreigner — a person from another country"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "extranjeros",
+   "feminine": "extranjera"
+  }
+ },
+ {
+  "lemma": "formar",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/foɾ.ˈmaɾ/",
+  "tl_simple": "Es hacer algo juntando varias partes o personas.",
+  "tl_standard": "Crear o constituir algo uniendo sus partes o los elementos que lo componen.",
+  "example": "Cinco personas forman el equipo.",
+  "glosses": {
+   "en": {
+    "simple": "to form; to make up",
+    "standard": "to form; to make up — to create or constitute a whole"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "formado",
+   "irregular": false,
+   "present_yo": "formo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "frase",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfɾa.se/",
+  "tl_simple": "Son varias palabras juntas que dicen una idea completa.",
+  "tl_standard": "Conjunto de palabras ordenadas que expresa una idea o un sentido completo.",
+  "example": "Escribe una frase corta en tu cuaderno.",
+  "glosses": {
+   "en": {
+    "simple": "phrase; sentence",
+    "standard": "phrase; sentence — words together expressing a complete idea"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "frases"
+  }
+ },
+ {
+  "lemma": "global",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ɡlo.ˈbal/",
+  "tl_simple": "Dice que algo es de todo el mundo o llega a todas partes.",
+  "tl_standard": "Que afecta o comprende a todo el mundo en su conjunto.",
+  "example": "El problema es global y afecta a muchos países.",
+  "glosses": {
+   "en": {
+    "simple": "global",
+    "standard": "global; worldwide — affecting the whole world"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "globales"
+  }
+ },
+ {
+  "lemma": "impacto",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/im.ˈpak.to/",
+  "tl_simple": "Es el efecto fuerte que una cosa tiene sobre las personas o sobre otra cosa.",
+  "tl_standard": "Efecto o influencia intensa que algo produce en personas, cosas o situaciones.",
+  "example": "La noticia tuvo un gran impacto en la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "impact",
+    "standard": "impact — a strong effect or influence"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "impactos"
+  }
+ },
+ {
+  "lemma": "inteligente",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/in.te.li.ˈxen.te/",
+  "tl_simple": "Dice que alguien entiende bien las cosas y piensa con rapidez.",
+  "tl_standard": "Que tiene capacidad para entender, aprender y resolver problemas con facilidad.",
+  "example": "Mi hermana es muy inteligente y aprende rápido.",
+  "glosses": {
+   "en": {
+    "simple": "intelligent; smart",
+    "standard": "intelligent; smart — quick to understand and learn"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "inteligentes"
+  }
+ },
+ {
+  "lemma": "intentar",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/in.ten.ˈtaɾ/",
+  "tl_simple": "Es hacer un esfuerzo para conseguir algo, aunque no sepas si va a salir bien.",
+  "tl_standard": "Hacer lo necesario para conseguir algo, sin tener la seguridad de lograrlo.",
+  "example": "Voy a intentar terminar hoy el trabajo.",
+  "glosses": {
+   "en": {
+    "simple": "to try; to attempt",
+    "standard": "to try; to attempt — to make an effort to do something"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "intentado",
+   "irregular": false,
+   "present_yo": "intento",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "laboral",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/la.bo.ˈɾal/",
+  "tl_simple": "Dice que algo tiene que ver con el trabajo de las personas.",
+  "tl_standard": "Que se refiere al trabajo, a los trabajadores o a las condiciones en que trabajan.",
+  "example": "Busca un empleo con buenas condiciones laborales.",
+  "glosses": {
+   "en": {
+    "simple": "work-related",
+    "standard": "work-related; labour — connected with jobs and working conditions"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "laborales"
+  }
+ },
+ {
+  "lemma": "móvil",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmo.bil/",
+  "tl_simple": "Es un teléfono pequeño que llevas contigo y usas sin cables.",
+  "tl_standard": "Teléfono portátil que funciona sin cables y puede llevarse a cualquier lugar.",
+  "example": "Mi móvil está en la mesa de la cocina.",
+  "glosses": {
+   "en": {
+    "simple": "mobile phone",
+    "standard": "mobile phone; cell phone — a portable phone without wires"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "móviles"
+  }
+ },
+ {
+  "lemma": "presidencia",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pɾe.si.ˈden.sja/",
+  "tl_simple": "Es el puesto de la persona que manda en un país o en un grupo grande.",
+  "tl_standard": "Cargo o función de quien preside un país, una institución o una reunión.",
+  "example": "La presidencia anunció nuevas medidas hoy.",
+  "glosses": {
+   "en": {
+    "simple": "presidency",
+    "standard": "presidency; chairmanship — the office of the person in charge"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "presidencias"
+  }
+ },
+ {
+  "lemma": "publicidad",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pu.bli.si.ˈdad/",
+  "tl_simple": "Son los mensajes que intentan que la gente compre una cosa o use un servicio.",
+  "tl_standard": "Conjunto de mensajes y actividades destinados a dar a conocer y vender productos o servicios.",
+  "example": "La publicidad de la tienda está en la radio.",
+  "glosses": {
+   "en": {
+    "simple": "advertising",
+    "standard": "advertising; publicity — messages that promote products or services"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "resolver",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/re.sol.ˈbeɾ/",
+  "tl_simple": "Es encontrar la respuesta de un problema o hacer que deje de ser un problema.",
+  "tl_standard": "Encontrar la solución de un problema o una dificultad y ponerle fin.",
+  "example": "No puedo resolver este problema de matemáticas.",
+  "glosses": {
+   "en": {
+    "simple": "to solve; to resolve",
+    "standard": "to solve; to resolve — to find the answer to a problem"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "resuelto",
+   "irregular": true,
+   "present_yo": "resuelvo",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "seguidor",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/se.ɡi.ˈdoɾ/",
+  "tl_simple": "Es una persona que apoya a alguien o que mira lo que esa persona hace o publica.",
+  "tl_standard": "Persona que sigue, apoya o admira a otra, a un equipo o a una idea.",
+  "example": "El cantante tiene muchos seguidores en internet.",
+  "glosses": {
+   "en": {
+    "simple": "follower; supporter",
+    "standard": "follower; supporter — a person who follows or backs someone"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "seguidores",
+   "feminine": "seguidora"
+  }
+ },
+ {
+  "lemma": "trato",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈtɾa.to/",
+  "tl_simple": "Es la manera en que una persona se porta con otra cuando están juntas o hablan.",
+  "tl_standard": "Manera de comportarse o relacionarse con una persona en el contacto con ella.",
+  "example": "El trato con los clientes es muy amable.",
+  "glosses": {
+   "en": {
+    "simple": "treatment",
+    "standard": "treatment — the way someone behaves towards another person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "tratos"
+  }
+ },
+ {
+  "lemma": "alcanzar",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/al.kan.ˈsaɾ/",
+  "tl_simple": "Es llegar hasta un lugar o conseguir algo que querías después de esforzarte.",
+  "tl_standard": "Llegar a un punto, un nivel o una meta que se buscaba.",
+  "example": "Con trabajo puedes alcanzar tu meta.",
+  "glosses": {
+   "en": {
+    "simple": "to reach; to achieve",
+    "standard": "to reach; to achieve — to get to a place, level or goal"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "alcanzado",
+   "irregular": false,
+   "present_yo": "alcanzo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "aparte",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/a.ˈpaɾ.te/",
+  "tl_simple": "Dice que algo está separado de lo demás o se pone en otro lugar.",
+  "tl_standard": "En un lugar separado o distinto del resto.",
+  "example": "Deja las llaves aparte, encima de la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "apart; aside",
+    "standard": "apart; aside — separated from the rest"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "colaboración",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.la.bo.ɾa.ˈsjon/",
+  "tl_simple": "Es el trabajo que varias personas hacen juntas para conseguir algo.",
+  "tl_standard": "Acción de trabajar con otras personas en una tarea o un proyecto común.",
+  "example": "La colaboración entre vecinos ayudó mucho al barrio.",
+  "glosses": {
+   "en": {
+    "simple": "collaboration; cooperation",
+    "standard": "collaboration; cooperation — working together with others"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "colaboraciones"
+  }
+ },
+ {
+  "lemma": "compromiso",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kom.pɾo.ˈmi.so/",
+  "tl_simple": "Es una promesa seria de hacer algo o de cuidar algo importante.",
+  "tl_standard": "Obligación o promesa que una persona acepta y debe cumplir.",
+  "example": "Su compromiso con el equipo es total.",
+  "glosses": {
+   "en": {
+    "simple": "commitment",
+    "standard": "commitment — a serious promise or obligation to do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "compromisos"
+  }
+ },
+ {
+  "lemma": "conferencia",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/kon.fe.ˈɾen.sja/",
+  "tl_simple": "Es una charla larga en la que una persona explica un tema delante de mucha gente.",
+  "tl_standard": "Exposición oral sobre un tema ante un público, normalmente en un acto formal.",
+  "example": "Mañana hay una conferencia sobre historia en la universidad.",
+  "glosses": {
+   "en": {
+    "simple": "lecture; talk",
+    "standard": "lecture; talk — a formal speech on a subject to an audience"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "conferencias"
+  }
+ },
+ {
+  "lemma": "cuento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkwen.to/",
+  "tl_simple": "Es una historia corta, muchas veces inventada, que se cuenta para divertir.",
+  "tl_standard": "Relato breve, generalmente de ficción, que se cuenta o se lee por placer.",
+  "example": "Mi abuela me cuenta un cuento cada noche.",
+  "glosses": {
+   "en": {
+    "simple": "story; tale",
+    "standard": "story; tale — a short, usually invented, narrative"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "cuentos"
+  }
+ },
+ {
+  "lemma": "cáncer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkan.seɾ/",
+  "tl_simple": "Es una enfermedad muy grave en la que unas partes del cuerpo crecen mal y hacen daño.",
+  "tl_standard": "Enfermedad grave causada por el crecimiento descontrolado de células anormales en el cuerpo.",
+  "example": "El médico trata a pacientes con cáncer.",
+  "glosses": {
+   "en": {
+    "simple": "cancer",
+    "standard": "cancer — a serious disease of uncontrolled cell growth"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "deuda",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdew.da/",
+  "tl_simple": "Es el dinero que debes a una persona o a un banco y tienes que pagar.",
+  "tl_standard": "Cantidad de dinero que se debe a alguien y que hay que devolver o pagar.",
+  "example": "Todavía tiene una deuda con el banco.",
+  "glosses": {
+   "en": {
+    "simple": "debt",
+    "standard": "debt — money owed to a person or a bank"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "deudas"
+  }
+ },
+ {
+  "lemma": "división",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/di.bi.ˈsjon/",
+  "tl_simple": "Es el acto de separar algo en varias partes.",
+  "tl_standard": "Acción de separar un todo en partes o grupos.",
+  "example": "La división del trabajo ayuda al equipo.",
+  "glosses": {
+   "en": {
+    "simple": "division",
+    "standard": "division — the act of splitting something into parts"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "divisiones"
+  }
+ }
+]

@@ -1,0 +1,510 @@
+[
+ {
+  "lemma": "complesso",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kom.ˈplɛs.so/",
+  "tl_simple": "È fatto di tante parti insieme ed è difficile da capire.",
+  "tl_standard": "Formato da molte parti collegate tra loro e perciò non semplice da capire o da fare.",
+  "example": "Questo problema è molto complesso.",
+  "glosses": {
+   "en": {
+    "simple": "complex",
+    "standard": "complex; complicated — made of many connected parts"
+   }
+  },
+  "lexical": {
+   "feminine": "complessa",
+   "plural_m": "complessi",
+   "plural_f": "complesse"
+  }
+ },
+ {
+  "lemma": "complesso",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kom.ˈplɛs.so/",
+  "tl_simple": "È un gruppo di edifici vicini, costruiti per stare insieme.",
+  "tl_standard": "Insieme di edifici o strutture collegati che formano un'unica unità.",
+  "example": "Viviamo in un complesso di case vicino al parco.",
+  "glosses": {
+   "en": {
+    "simple": "complex",
+    "standard": "complex — group of connected buildings"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "complessi"
+  }
+ },
+ {
+  "lemma": "riferire",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ri.fe.ˈri.re/",
+  "tl_simple": "Racconta a una persona quello che è successo o che ha sentito dire.",
+  "tl_standard": "Raccontare o comunicare a qualcuno fatti, notizie o parole di altri.",
+  "example": "Marco mi ha riferito tutto quello che ha visto.",
+  "glosses": {
+   "en": {
+    "simple": "to report",
+    "standard": "to report; to relate — tell someone what happened"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "riferito",
+   "irregular": false,
+   "present_io": "riferisco"
+  }
+ },
+ {
+  "lemma": "religioso",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/re.li.ˈdʒo.so/",
+  "tl_simple": "Riguarda Dio, la fede e le preghiere delle persone.",
+  "tl_standard": "Che riguarda la religione, la fede o le pratiche di culto.",
+  "example": "Maria è una persona molto religiosa.",
+  "glosses": {
+   "en": {
+    "simple": "religious",
+    "standard": "religious — relating to faith and worship"
+   }
+  },
+  "lexical": {
+   "feminine": "religiosa",
+   "plural_m": "religiosi",
+   "plural_f": "religiose"
+  }
+ },
+ {
+  "lemma": "sposare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/spo.ˈza.re/",
+  "tl_simple": "Diventa marito o moglie di una persona.",
+  "tl_standard": "Prendere una persona come marito o come moglie.",
+  "example": "Paolo vuole sposare Anna l'anno prossimo.",
+  "glosses": {
+   "en": {
+    "simple": "to marry",
+    "standard": "to marry — take someone as husband or wife"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "sposato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "mattina",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mat.ˈti.na/",
+  "tl_simple": "È la prima parte del giorno, quando il sole sale e ci alziamo.",
+  "tl_standard": "La prima parte del giorno, dall'alba fino a mezzogiorno circa.",
+  "example": "La mattina bevo sempre un caffè.",
+  "glosses": {
+   "en": {
+    "simple": "morning",
+    "standard": "morning — first part of the day"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mattine"
+  }
+ },
+ {
+  "lemma": "nazione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/nat.ˈtsjo.ne/",
+  "tl_simple": "È un popolo con la sua terra, le sue leggi e il suo governo.",
+  "tl_standard": "Comunità di persone con territorio, leggi e governo propri, come l'Italia o la Francia.",
+  "example": "Ogni nazione ha la sua bandiera.",
+  "glosses": {
+   "en": {
+    "simple": "nation",
+    "standard": "nation; country — people with their own territory and government"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "nazioni"
+  }
+ },
+ {
+  "lemma": "inviare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/in.ˈvja.re/",
+  "tl_simple": "Manda una cosa a una persona o in un luogo lontano.",
+  "tl_standard": "Mandare qualcosa a una persona o in un luogo, per posta o con altri mezzi.",
+  "example": "Ti invio le foto questa sera.",
+  "glosses": {
+   "en": {
+    "simple": "to send",
+    "standard": "to send — dispatch something to a person or place"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "inviato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "aria",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈa.rja/",
+  "tl_simple": "È quello che respiriamo e che ci circonda, anche se non lo vediamo.",
+  "tl_standard": "La miscela di gas che circonda la Terra e che respiriamo.",
+  "example": "Apri la finestra, qui serve aria fresca.",
+  "glosses": {
+   "en": {
+    "simple": "air",
+    "standard": "air — the gas around us that we breathe"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "soggetto",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/sod.ˈdʒɛt.to/",
+  "tl_simple": "È la cosa o la persona di cui si parla in un testo o in una frase.",
+  "tl_standard": "Persona o cosa di cui si parla in un discorso, in un testo o in una frase.",
+  "example": "Il soggetto della lezione di oggi è la storia di Roma.",
+  "glosses": {
+   "en": {
+    "simple": "subject",
+    "standard": "subject — person or thing that is talked about"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "soggetti"
+  }
+ },
+ {
+  "lemma": "soggetto",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/sod.ˈdʒɛt.to/",
+  "tl_simple": "Deve seguire certe regole o può subire un cambiamento.",
+  "tl_standard": "Che deve sottostare a regole e obblighi, o che può subire cambiamenti.",
+  "example": "I prezzi sono soggetti a cambiamenti.",
+  "glosses": {
+   "en": {
+    "simple": "subject to",
+    "standard": "subject to; liable to — bound by rules or open to change"
+   }
+  },
+  "lexical": {
+   "feminine": "soggetta",
+   "plural_m": "soggetti",
+   "plural_f": "soggette"
+  }
+ },
+ {
+  "lemma": "infine",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/in.ˈfi.ne/",
+  "tl_simple": "Si usa per l'ultima cosa, dopo che tutte le altre sono passate.",
+  "tl_standard": "Alla fine, dopo tutto il resto; in conclusione.",
+  "example": "Abbiamo camminato molto e infine siamo arrivati a casa.",
+  "glosses": {
+   "en": {
+    "simple": "finally",
+    "standard": "finally; in the end — after everything else"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "là",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈla/",
+  "tl_simple": "Indica un luogo lontano da chi parla.",
+  "tl_standard": "In quel luogo lontano da chi parla.",
+  "example": "La mia borsa è là, vicino alla porta.",
+  "glosses": {
+   "en": {
+    "simple": "there",
+    "standard": "there; over there — in that place far from the speaker"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "stressed": true
+  }
+ },
+ {
+  "lemma": "qualunque",
+  "pos": "determiner",
+  "confidence": 0.94,
+  "pronunciation": "/kwa.ˈlun.kwe/",
+  "tl_simple": "Si dice quando va bene una cosa o l'altra, senza scegliere una in particolare.",
+  "tl_standard": "Qualsiasi, non importa quale, detto di persone o cose.",
+  "example": "Puoi venire a qualunque ora.",
+  "glosses": {
+   "en": {
+    "simple": "any",
+    "standard": "any; whatever — no matter which one"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "costringere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kos.ˈtrin.dʒe.re/",
+  "tl_simple": "Fa fare a una persona una cosa che non vuole fare.",
+  "tl_standard": "Obbligare qualcuno a fare qualcosa contro la sua volontà.",
+  "example": "La pioggia ci ha costretto a restare a casa.",
+  "glosses": {
+   "en": {
+    "simple": "to force",
+    "standard": "to force; to compel — make someone do something unwillingly"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "costretto",
+   "irregular": true,
+   "present_io": "costringo"
+  }
+ },
+ {
+  "lemma": "affrontare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/af.fron.ˈta.re/",
+  "tl_simple": "Va verso un problema o un pericolo senza scappare, per risolverlo.",
+  "tl_standard": "Andare incontro a un problema, un pericolo o una difficoltà per superarlo.",
+  "example": "Dobbiamo affrontare questo problema insieme.",
+  "glosses": {
+   "en": {
+    "simple": "to face",
+    "standard": "to face; to tackle — deal with a problem or danger"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "affrontato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "ammettere",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/am.ˈmet.te.re/",
+  "tl_simple": "Riconosce che una cosa è vera, anche quando è difficile dirlo.",
+  "tl_standard": "Riconoscere come vero qualcosa, spesso con difficoltà o contro il proprio interesse.",
+  "example": "Devo ammettere che hai ragione.",
+  "glosses": {
+   "en": {
+    "simple": "to admit",
+    "standard": "to admit — accept that something is true"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "ammesso",
+   "irregular": true,
+   "present_io": "ammetto"
+  }
+ },
+ {
+  "lemma": "raccogliere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/rak.ˈkɔʎ.ʎe.re/",
+  "tl_simple": "Prende tante cose e le mette insieme in un solo luogo.",
+  "tl_standard": "Riunire insieme cose o persone sparse in un solo luogo.",
+  "example": "I bambini raccolgono le foglie nel parco.",
+  "glosses": {
+   "en": {
+    "simple": "to collect",
+    "standard": "to collect; to gather — bring things together"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "raccolto",
+   "irregular": true,
+   "present_io": "raccolgo"
+  }
+ },
+ {
+  "lemma": "costruzione",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kos.trut.ˈtsjo.ne/",
+  "tl_simple": "È il lavoro di fare una casa, un ponte o un altro edificio.",
+  "tl_standard": "L'attività e il processo di costruire edifici o altre opere.",
+  "example": "La costruzione della nuova scuola dura due anni.",
+  "glosses": {
+   "en": {
+    "simple": "construction",
+    "standard": "construction — the process of building something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "costruzioni"
+  }
+ },
+ {
+  "lemma": "originale",
+  "pos": "adjective",
+  "confidence": 0.87,
+  "pronunciation": "/o.ri.dʒi.ˈna.le/",
+  "tl_simple": "È la prima versione di una cosa, non una copia fatta dopo.",
+  "tl_standard": "Che è la prima forma di qualcosa e non una copia.",
+  "example": "Questo è il documento originale, non una copia.",
+  "glosses": {
+   "en": {
+    "simple": "original",
+    "standard": "original — the first version, not a copy"
+   }
+  },
+  "lexical": {
+   "feminine": "originale",
+   "plural_m": "originali",
+   "plural_f": "originali"
+  }
+ },
+ {
+  "lemma": "legare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/le.ˈɡa.re/",
+  "tl_simple": "Tiene unite due cose con una corda, un nodo o qualcosa di simile.",
+  "tl_standard": "Unire o fissare qualcosa con una corda, un nodo o un legame simile.",
+  "example": "Lega il cane a un albero per un momento.",
+  "glosses": {
+   "en": {
+    "simple": "to tie",
+    "standard": "to tie; to bind — fasten with rope or a knot"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "legato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "girare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/dʒi.ˈra.re/",
+  "tl_simple": "Si muove in tondo, come una ruota.",
+  "tl_standard": "Muoversi in cerchio intorno a un punto, come una ruota.",
+  "example": "La ruota gira molto in fretta.",
+  "glosses": {
+   "en": {
+    "simple": "to turn",
+    "standard": "to turn; to spin — move round in a circle"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "both",
+   "past_participle": "girato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "cliente",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kli.ˈɛn.te/",
+  "tl_simple": "È una persona che compra cose o servizi in un negozio o da una ditta.",
+  "tl_standard": "Persona che compra beni o servizi da un negozio, un professionista o un'azienda.",
+  "example": "Quel negozio ha molti clienti fedeli.",
+  "glosses": {
+   "en": {
+    "simple": "customer",
+    "standard": "customer; client — person who buys goods or services"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "il/la",
+   "plural": "clienti",
+   "feminine": "cliente"
+  }
+ },
+ {
+  "lemma": "doppio",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdop.pjo/",
+  "tl_simple": "È due volte tanto, oppure è fatto di due parti uguali.",
+  "tl_standard": "Che è due volte più grande o formato da due parti uguali.",
+  "example": "Vorrei un caffè doppio, grazie.",
+  "glosses": {
+   "en": {
+    "simple": "double",
+    "standard": "double — twice as much or in two parts"
+   }
+  },
+  "lexical": {
+   "feminine": "doppia",
+   "plural_m": "doppi",
+   "plural_f": "doppie"
+  }
+ },
+ {
+  "lemma": "doppio",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈdop.pjo/",
+  "tl_simple": "È una quantità due volte più grande di un'altra.",
+  "tl_standard": "Quantità o misura due volte maggiore di un'altra.",
+  "example": "Questo lavoro richiede il doppio del tempo.",
+  "glosses": {
+   "en": {
+    "simple": "double",
+    "standard": "double — twice the amount of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "doppi"
+  }
+ }
+]

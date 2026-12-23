@@ -1,0 +1,503 @@
+[
+ {
+  "lemma": "coloro",
+  "pos": "pronoun",
+  "confidence": 0.92,
+  "pronunciation": "/ko.ˈlo.ro/",
+  "tl_simple": "Parla di quelle persone là, spesso prima di dire che cosa fanno.",
+  "tl_standard": "Pronome dimostrativo plurale che indica persone lontane o già nominate, di solito seguito da una relativa.",
+  "example": "Coloro che arrivano tardi aspettano fuori.",
+  "glosses": {
+   "en": {
+    "simple": "those",
+    "standard": "those; those people — plural, usually before who or that"
+   }
+  },
+  "lexical": {
+   "number": "pl"
+  }
+ },
+ {
+  "lemma": "poiché",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/poj.ˈke/",
+  "tl_simple": "Dice il motivo di una cosa, come quando spieghi perché fai qualcosa.",
+  "tl_standard": "Congiunzione causale che introduce il motivo di ciò che si afferma.",
+  "example": "Resto a casa, poiché piove molto.",
+  "glosses": {
+   "en": {
+    "simple": "since; because",
+    "standard": "since; as; because — introduces the reason"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "pro",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈprɔ/",
+  "tl_simple": "È la parte buona di una scelta, quella che la rende utile.",
+  "tl_standard": "Vantaggio o aspetto favorevole di una scelta, spesso contrapposto ai contro.",
+  "example": "Valutiamo i pro e i contro prima di decidere.",
+  "glosses": {
+   "en": {
+    "simple": "advantage; pro",
+    "standard": "advantage; pro — the favourable side of a choice"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "pro",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "responsabilità",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/re.spon.sa.bi.li.ˈta/",
+  "tl_simple": "È il dovere di fare bene una cosa e di rispondere se va male.",
+  "tl_standard": "Dovere di occuparsi di qualcosa e di rispondere delle conseguenze delle proprie azioni.",
+  "example": "Ha la responsabilità di chiudere il negozio.",
+  "glosses": {
+   "en": {
+    "simple": "responsibility",
+    "standard": "responsibility; liability — duty for something and its results"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "responsabilità",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "sport",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈspɔrt/",
+  "tl_simple": "È un gioco o un'attività con il corpo, come correre, nuotare o giocare a calcio.",
+  "tl_standard": "Attività fisica svolta per divertimento, salute o competizione.",
+  "example": "Fa sport tre volte alla settimana.",
+  "glosses": {
+   "en": {
+    "simple": "sport",
+    "standard": "sport; sports — physical activity for fun or competition"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "lo",
+   "plural": "sport",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "aumento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/aw.ˈmen.to/",
+  "tl_simple": "È quando una cosa diventa più grande o più alta di prima.",
+  "tl_standard": "Crescita della quantità, del prezzo o del livello di qualcosa.",
+  "example": "C'è stato un aumento dei prezzi.",
+  "glosses": {
+   "en": {
+    "simple": "increase; rise",
+    "standard": "increase; rise — growth in amount, price or level"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "aumenti"
+  }
+ },
+ {
+  "lemma": "durare",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/du.ˈra.re/",
+  "tl_simple": "Vuol dire continuare per un certo tempo, senza finire subito.",
+  "tl_standard": "Continuare a esistere o a svolgersi per un certo periodo di tempo.",
+  "example": "Il film dura due ore.",
+  "glosses": {
+   "en": {
+    "simple": "to last",
+    "standard": "to last; to go on — continue for a period of time"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "essere",
+   "past_participle": "durato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "bere",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ˈbe.re/",
+  "tl_simple": "Vuol dire mettere in bocca un liquido, come acqua o latte, e mandarlo giù.",
+  "tl_standard": "Introdurre in bocca un liquido e ingoiarlo.",
+  "example": "Bevo un bicchiere d'acqua.",
+  "glosses": {
+   "en": {
+    "simple": "to drink",
+    "standard": "to drink — take a liquid into the mouth and swallow"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "bevuto",
+   "irregular": true,
+   "present_io": "bevo"
+  }
+ },
+ {
+  "lemma": "freddo",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ˈfred.do/",
+  "tl_simple": "Dice che una cosa ha una temperatura bassa, come la neve o il ghiaccio.",
+  "tl_standard": "Che ha una temperatura bassa rispetto a ciò che lo circonda o al corpo.",
+  "example": "L'acqua è molto fredda.",
+  "glosses": {
+   "en": {
+    "simple": "cold",
+    "standard": "cold — low in temperature"
+   }
+  },
+  "lexical": {
+   "feminine": "fredda",
+   "plural_m": "freddi",
+   "plural_f": "fredde"
+  }
+ },
+ {
+  "lemma": "freddo",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈfred.do/",
+  "tl_simple": "È la sensazione di bassa temperatura che senti in inverno o toccando la neve.",
+  "tl_standard": "Temperatura bassa dell'aria o sensazione che essa produce sul corpo.",
+  "example": "Oggi fa molto freddo.",
+  "glosses": {
+   "en": {
+    "simple": "cold",
+    "standard": "cold; cold weather — low temperature or the feeling of it"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "migliorare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/miʎ.ʎo.ˈra.re/",
+  "tl_simple": "Vuol dire diventare migliore, o rendere una cosa migliore di prima.",
+  "tl_standard": "Diventare migliore oppure rendere qualcosa migliore, in qualità o in condizioni.",
+  "example": "Il tempo migliora nel pomeriggio.",
+  "glosses": {
+   "en": {
+    "simple": "to improve",
+    "standard": "to improve; to get better — become or make better"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "both",
+   "past_participle": "migliorato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "difendere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/di.ˈfɛn.de.re/",
+  "tl_simple": "Vuol dire proteggere una persona o una cosa da chi vuole fare del male.",
+  "tl_standard": "Proteggere qualcuno o qualcosa da un attacco, un pericolo o un'accusa.",
+  "example": "Difende sempre i suoi amici.",
+  "glosses": {
+   "en": {
+    "simple": "to defend",
+    "standard": "to defend; to protect — keep safe from attack or blame"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "difeso",
+   "irregular": true,
+   "present_io": "difendo"
+  }
+ },
+ {
+  "lemma": "proposito",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pro.ˈpɔ.zi.to/",
+  "tl_simple": "È ciò che una persona vuole fare, la sua intenzione per il futuro.",
+  "tl_standard": "Intenzione o decisione di fare qualcosa, fine che ci si propone.",
+  "example": "Ha il proposito di studiare ogni giorno.",
+  "glosses": {
+   "en": {
+    "simple": "purpose; intention",
+    "standard": "purpose; intention; aim — what someone means to do"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "propositi"
+  }
+ },
+ {
+  "lemma": "compagno",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/kom.ˈpaɲ.ɲo/",
+  "tl_simple": "È la persona con cui hai una relazione d'amore stabile.",
+  "tl_standard": "Persona con cui si ha una relazione sentimentale stabile, di solito senza matrimonio.",
+  "example": "Il suo compagno lavora in banca.",
+  "glosses": {
+   "en": {
+    "simple": "partner",
+    "standard": "partner — person in a stable romantic relationship"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "compagni",
+   "feminine": "compagna"
+  }
+ },
+ {
+  "lemma": "parco",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpar.ko/",
+  "tl_simple": "È un grande spazio verde con alberi ed erba, dove la gente passeggia e si riposa.",
+  "tl_standard": "Area verde, di solito pubblica, con alberi e prati, destinata al riposo e al passeggio.",
+  "example": "I bambini giocano nel parco.",
+  "glosses": {
+   "en": {
+    "simple": "park",
+    "standard": "park — public green area with trees and grass"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "parchi"
+  }
+ },
+ {
+  "lemma": "bagno",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈbaɲ.ɲo/",
+  "tl_simple": "È la stanza della casa con il water, il lavandino e la doccia o la vasca.",
+  "tl_standard": "Stanza di una casa o di un locale pubblico con servizi igienici e per lavarsi.",
+  "example": "Il bagno è in fondo al corridoio.",
+  "glosses": {
+   "en": {
+    "simple": "bathroom",
+    "standard": "bathroom; toilet — room with toilet and washing facilities"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "bagni"
+  }
+ },
+ {
+  "lemma": "religione",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/re.li.ˈdʒo.ne/",
+  "tl_simple": "È l'insieme di idee, preghiere e riti con cui le persone cercano il sacro.",
+  "tl_standard": "Insieme di credenze, riti e norme con cui una comunità si rapporta al sacro.",
+  "example": "Studia la storia delle religioni.",
+  "glosses": {
+   "en": {
+    "simple": "religion",
+    "standard": "religion — beliefs and rites about the sacred"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "religioni"
+  }
+ },
+ {
+  "lemma": "impossibile",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/im.pos.ˈsi.bi.le/",
+  "tl_simple": "Dice che una cosa non si può fare, in nessun modo.",
+  "tl_standard": "Che non può accadere o non può essere realizzato.",
+  "example": "È impossibile finire tutto oggi.",
+  "glosses": {
+   "en": {
+    "simple": "impossible",
+    "standard": "impossible — that cannot happen or be done"
+   }
+  },
+  "lexical": {
+   "feminine": "impossibile",
+   "plural_m": "impossibili",
+   "plural_f": "impossibili"
+  }
+ },
+ {
+  "lemma": "altrimenti",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/al.tri.ˈmen.ti/",
+  "tl_simple": "Dice che cosa succede se non fai così.",
+  "tl_standard": "Avverbio che introduce la conseguenza negativa di non fare quanto detto prima.",
+  "example": "Studia, altrimenti non passi l'esame.",
+  "glosses": {
+   "en": {
+    "simple": "otherwise",
+    "standard": "otherwise; or else — if not, with a bad result"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "giudice",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdʒu.di.tʃe/",
+  "tl_simple": "È la persona che in tribunale ascolta le parti e decide chi ha ragione.",
+  "tl_standard": "Magistrato che presiede un processo e decide secondo la legge.",
+  "example": "Il giudice ha ascoltato i testimoni.",
+  "glosses": {
+   "en": {
+    "simple": "judge",
+    "standard": "judge — official who decides cases in court"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "il/la",
+   "plural": "giudici",
+   "feminine": "giudice"
+  }
+ },
+ {
+  "lemma": "fenomeno",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fe.ˈnɔ.me.no/",
+  "tl_simple": "È una cosa che succede in natura o nella società e che si può osservare.",
+  "tl_standard": "Fatto o evento osservabile, naturale o sociale, oggetto di studio o di attenzione.",
+  "example": "La pioggia è un fenomeno naturale.",
+  "glosses": {
+   "en": {
+    "simple": "phenomenon",
+    "standard": "phenomenon — observable fact or event"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "fenomeni"
+  }
+ },
+ {
+  "lemma": "coinvolgere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ko.in.ˈvɔl.dʒe.re/",
+  "tl_simple": "Vuol dire far partecipare una persona a una cosa, o farla sentire parte di essa.",
+  "tl_standard": "Far partecipare qualcuno a un'attività o renderlo parte interessata di una situazione.",
+  "example": "Coinvolge tutti i colleghi nel progetto.",
+  "glosses": {
+   "en": {
+    "simple": "to involve",
+    "standard": "to involve — make someone take part in something"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "coinvolto",
+   "irregular": true,
+   "present_io": "coinvolgo"
+  }
+ },
+ {
+  "lemma": "greco",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡrɛ.ko/",
+  "tl_simple": "Dice che una persona o una cosa viene dalla Grecia o riguarda quel paese.",
+  "tl_standard": "Che appartiene alla Grecia o ai suoi abitanti, alla loro lingua e cultura.",
+  "example": "Mi piace la cucina greca.",
+  "glosses": {
+   "en": {
+    "simple": "Greek",
+    "standard": "Greek — from Greece or relating to it"
+   }
+  },
+  "lexical": {
+   "feminine": "greca",
+   "plural_m": "greci",
+   "plural_f": "greche"
+  }
+ },
+ {
+  "lemma": "greco",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈɡrɛ.ko/",
+  "tl_simple": "È la lingua che si parla in Grecia, con un alfabeto diverso dal nostro.",
+  "tl_standard": "Lingua indoeuropea parlata in Grecia, scritta con un alfabeto proprio.",
+  "example": "Studio il greco antico.",
+  "glosses": {
+   "en": {
+    "simple": "Greek",
+    "standard": "Greek — the language, not a person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "profondo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/pro.ˈfon.do/",
+  "tl_simple": "Dice che una cosa va molto in giù, come un pozzo o il mare lontano dalla riva.",
+  "tl_standard": "Che si estende molto verso il basso o verso l'interno, lontano dalla superficie.",
+  "example": "Il lago è molto profondo.",
+  "glosses": {
+   "en": {
+    "simple": "deep",
+    "standard": "deep — extending far down or inward"
+   }
+  },
+  "lexical": {
+   "feminine": "profonda",
+   "plural_m": "profondi",
+   "plural_f": "profonde"
+  }
+ }
+]

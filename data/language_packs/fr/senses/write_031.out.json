@@ -1,0 +1,520 @@
+[
+ {
+  "lemma": "couple",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ku.pl/",
+  "tl_simple": "Ce sont deux personnes qui s'aiment et qui vivent leur vie ensemble.",
+  "tl_standard": "Deux personnes unies par une relation amoureuse.",
+  "example": "Ce couple habite dans la maison à côté de l'école.",
+  "glosses": {
+   "en": {
+    "simple": "couple",
+    "standard": "couple — two people in a romantic relationship"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "couples"
+  }
+ },
+ {
+  "lemma": "course",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/kuʁs/",
+  "tl_simple": "C'est quand des gens avancent très vite pour arriver les premiers.",
+  "tl_standard": "Compétition de vitesse où les participants cherchent à arriver avant les autres.",
+  "example": "Il a gagné la course de vélo dimanche matin.",
+  "glosses": {
+   "en": {
+    "simple": "race",
+    "standard": "race — a competition to be the fastest"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "courses"
+  }
+ },
+ {
+  "lemma": "différence",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/di.fe.ʁɑ̃s/",
+  "tl_simple": "C'est ce qui fait que deux choses ne sont pas pareilles.",
+  "tl_standard": "Caractère qui distingue une chose d'une autre.",
+  "example": "La différence entre ces deux photos est très petite.",
+  "glosses": {
+   "en": {
+    "simple": "difference",
+    "standard": "difference — what makes two things unlike each other"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "différences"
+  }
+ },
+ {
+  "lemma": "décider",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/de.si.de/",
+  "tl_simple": "C'est choisir ce que l'on va faire après avoir réfléchi.",
+  "tl_standard": "Choisir une action ou une solution après réflexion.",
+  "example": "Nous avons décidé de partir demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "to decide",
+    "standard": "to decide — to choose what to do after thinking"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "décidé",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "fonds",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/fɔ̃/",
+  "tl_simple": "C'est de l'argent gardé pour payer quelque chose de précis.",
+  "tl_standard": "Somme d'argent réservée à un usage déterminé.",
+  "example": "Ce fonds aide les enfants à aller à l'école.",
+  "glosses": {
+   "en": {
+    "simple": "fund; funds",
+    "standard": "fund; funds — money kept for a particular purpose"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "fonds"
+  }
+ },
+ {
+  "lemma": "fou",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/fu/",
+  "tl_simple": "On dit cela d'une personne qui fait des choses très bizarres et sans raison.",
+  "tl_standard": "Qui a perdu la raison ou se comporte de manière déraisonnable.",
+  "example": "Il est fou de rouler si vite sous la pluie.",
+  "glosses": {
+   "en": {
+    "simple": "mad; crazy",
+    "standard": "mad; crazy — behaving without reason or sense"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "folle",
+   "plural": "fous",
+   "feminine_plural": "folles",
+   "forms": "fol before a vowel"
+  }
+ },
+ {
+  "lemma": "gestion",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ʒɛs.tjɔ̃/",
+  "tl_simple": "C'est le travail de s'occuper d'une affaire, de son argent et de ses choix.",
+  "tl_standard": "Action d'administrer une affaire, un service ou des biens.",
+  "example": "La gestion de ce petit magasin demande beaucoup de temps.",
+  "glosses": {
+   "en": {
+    "simple": "management",
+    "standard": "management; administration — running an organisation or its money"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "gestions"
+  }
+ },
+ {
+  "lemma": "juge",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʒyʒ/",
+  "tl_simple": "C'est une personne qui écoute les deux côtés et qui dit ce qui est juste selon la loi.",
+  "tl_standard": "Personne chargée de rendre la justice en appliquant la loi.",
+  "example": "Le juge écoute les deux personnes avec attention.",
+  "glosses": {
+   "en": {
+    "simple": "judge",
+    "standard": "judge — the person who decides cases in a court"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "le/la",
+   "plural": "juges",
+   "feminine": "juge"
+  }
+ },
+ {
+  "lemma": "mètre",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/mɛtʁ/",
+  "tl_simple": "C'est une longueur, comme de grands pas d'adulte, pour mesurer les choses.",
+  "tl_standard": "Unité de longueur du système métrique.",
+  "example": "Cette table fait deux mètres de long.",
+  "glosses": {
+   "en": {
+    "simple": "metre",
+    "standard": "metre — the standard unit for measuring length"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "mètres"
+  }
+ },
+ {
+  "lemma": "normal",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/nɔʁ.mal/",
+  "tl_simple": "C'est comme d'habitude, sans rien de bizarre ou de nouveau.",
+  "tl_standard": "Conforme à ce qui est habituel ou attendu.",
+  "example": "C'est normal d'avoir un peu peur avant un examen.",
+  "glosses": {
+   "en": {
+    "simple": "normal",
+    "standard": "normal — usual and as expected, nothing strange"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "normale",
+   "plural": "normaux",
+   "feminine_plural": "normales"
+  }
+ },
+ {
+  "lemma": "ouverture",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/u.vɛʁ.tyʁ/",
+  "tl_simple": "C'est le moment où un magasin ou un lieu commence à recevoir les gens.",
+  "tl_standard": "Action d'ouvrir ou moment où un lieu devient accessible au public.",
+  "example": "L'ouverture du magasin a lieu à neuf heures.",
+  "glosses": {
+   "en": {
+    "simple": "opening",
+    "standard": "opening — the moment a place starts receiving people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "ouvertures"
+  }
+ },
+ {
+  "lemma": "poids",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pwa/",
+  "tl_simple": "C'est combien une chose est lourde quand on la soulève.",
+  "tl_standard": "Mesure de la lourdeur d'un corps ou d'un objet.",
+  "example": "Le poids de cette valise est trop grand pour moi.",
+  "glosses": {
+   "en": {
+    "simple": "weight",
+    "standard": "weight — how heavy a person or thing is"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "poids"
+  }
+ },
+ {
+  "lemma": "réussir",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ʁe.y.siʁ/",
+  "tl_simple": "C'est arriver à faire bien ce que l'on voulait faire.",
+  "tl_standard": "Obtenir le résultat souhaité dans une entreprise ou une épreuve.",
+  "example": "Elle a réussi son examen de conduite du premier coup.",
+  "glosses": {
+   "en": {
+    "simple": "to succeed",
+    "standard": "to succeed; to pass — to get the result one wanted"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "auxiliary": "avoir",
+   "past_participle": "réussi",
+   "irregular": false,
+   "present_je": "réussis",
+   "present_nous": "réussissons"
+  }
+ },
+ {
+  "lemma": "servir",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/sɛʁ.viʁ/",
+  "tl_simple": "C'est apporter à manger ou à boire aux gens, à table ou dans un café.",
+  "tl_standard": "Présenter des aliments ou des boissons à quelqu'un.",
+  "example": "Le serveur sert le café aux clients de la terrasse.",
+  "glosses": {
+   "en": {
+    "simple": "to serve",
+    "standard": "to serve — to bring food or drink to people"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "servi",
+   "irregular": true,
+   "present_je": "sers",
+   "present_nous": "servons",
+   "present_vous": "servez"
+  }
+ },
+ {
+  "lemma": "suivant",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/sɥi.vɑ̃/",
+  "tl_simple": "C'est celui qui vient juste après celui-ci.",
+  "tl_standard": "Qui vient immédiatement après dans le temps ou dans un ordre.",
+  "example": "Le train suivant part dans dix minutes.",
+  "glosses": {
+   "en": {
+    "simple": "next; following",
+    "standard": "next; following — coming immediately after"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "suivante",
+   "plural": "suivants",
+   "feminine_plural": "suivantes"
+  }
+ },
+ {
+  "lemma": "taille",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/taj/",
+  "tl_simple": "C'est la grandeur d'un vêtement, pour savoir s'il va bien à une personne.",
+  "tl_standard": "Dimension d'un vêtement correspondant aux mensurations du corps.",
+  "example": "Ce pantalon n'est pas à ma taille, il est trop grand.",
+  "glosses": {
+   "en": {
+    "simple": "size",
+    "standard": "size — how big a piece of clothing is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tailles"
+  }
+ },
+ {
+  "lemma": "village",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/vi.laʒ/",
+  "tl_simple": "C'est un petit endroit où des gens habitent, plus petit qu'une ville.",
+  "tl_standard": "Petite agglomération rurale comptant peu d'habitants.",
+  "example": "Mes grands-parents habitent un village près de la rivière.",
+  "glosses": {
+   "en": {
+    "simple": "village",
+    "standard": "village — a small place where people live, in the country"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "villages"
+  }
+ },
+ {
+  "lemma": "visite",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vi.zit/",
+  "tl_simple": "C'est quand on va voir une personne ou un lieu pour un moment.",
+  "tl_standard": "Action d'aller voir quelqu'un ou de découvrir un lieu.",
+  "example": "Nous avons fait une visite chez ma tante dimanche.",
+  "glosses": {
+   "en": {
+    "simple": "visit",
+    "standard": "visit — going to see a person or a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "visites"
+  }
+ },
+ {
+  "lemma": "absolument",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ap.sɔ.ly.mɑ̃/",
+  "tl_simple": "Ce mot dit que c'est vrai à cent pour cent, sans aucun doute.",
+  "tl_standard": "De manière totale et sans aucune réserve.",
+  "example": "Je suis absolument sûr de ma réponse.",
+  "glosses": {
+   "en": {
+    "simple": "absolutely",
+    "standard": "absolutely — completely, without any doubt"
+   }
+  },
+  "lexical": {
+   "forms": "invariable"
+  }
+ },
+ {
+  "lemma": "bref",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/bʁɛf/",
+  "tl_simple": "C'est quelque chose qui ne dure pas longtemps.",
+  "tl_standard": "Qui dure peu de temps ou comporte peu de mots.",
+  "example": "Il a fait un bref discours avant le repas.",
+  "glosses": {
+   "en": {
+    "simple": "brief; short",
+    "standard": "brief; short — lasting only a short time"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "brève",
+   "plural": "brefs",
+   "feminine_plural": "brèves"
+  }
+ },
+ {
+  "lemma": "ciel",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/sjɛl/",
+  "tl_simple": "C'est le grand espace bleu au-dessus de nos têtes, avec les nuages.",
+  "tl_standard": "Espace visible au-dessus de la terre, où se trouvent les nuages et les étoiles.",
+  "example": "Le ciel est bleu et sans nuages ce matin.",
+  "glosses": {
+   "en": {
+    "simple": "sky",
+    "standard": "sky — the space above us where clouds are"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "clair",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/klɛʁ/",
+  "tl_simple": "On dit cela quand on comprend facilement ce qu'une personne explique.",
+  "tl_standard": "Facile à comprendre, sans confusion possible.",
+  "example": "Son explication est claire, tout le monde a compris.",
+  "glosses": {
+   "en": {
+    "simple": "clear",
+    "standard": "clear — easy to understand, with no confusion"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "claire",
+   "plural": "clairs",
+   "feminine_plural": "claires"
+  }
+ },
+ {
+  "lemma": "combat",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.ba/",
+  "tl_simple": "C'est quand des gens se battent les uns contre les autres.",
+  "tl_standard": "Lutte entre des personnes, des groupes ou des armées.",
+  "example": "Le combat entre les deux boxeurs a duré dix minutes.",
+  "glosses": {
+   "en": {
+    "simple": "fight; combat",
+    "standard": "fight; combat — a struggle between people or armies"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "combats"
+  }
+ },
+ {
+  "lemma": "comité",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ.mi.te/",
+  "tl_simple": "C'est un petit groupe de gens choisis pour s'occuper d'une affaire ensemble.",
+  "tl_standard": "Groupe de personnes chargé d'étudier une question ou de prendre des décisions.",
+  "example": "Le comité se réunit chaque semaine pour parler du projet.",
+  "glosses": {
+   "en": {
+    "simple": "committee",
+    "standard": "committee — a small group chosen to handle a matter"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "comités"
+  }
+ },
+ {
+  "lemma": "continuer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ̃.ti.nɥe/",
+  "tl_simple": "C'est ne pas arrêter et faire encore la même chose.",
+  "tl_standard": "Poursuivre une action sans l'interrompre.",
+  "example": "Elle continue à lire son livre après le dîner.",
+  "glosses": {
+   "en": {
+    "simple": "to continue",
+    "standard": "to continue — to keep doing something without stopping"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "continué",
+   "irregular": false
+  }
+ }
+]

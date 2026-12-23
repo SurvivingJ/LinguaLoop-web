@@ -87,6 +87,16 @@ def plan_meaning(live: Live, m: dict) -> tuple[str, int]:
     return 'left alone', 0  # someone gave the word a meaning after the pack was written
 
 
+def plan_pack(live: Live, pack: list[dict]):
+    """plan_meaning for every row; two new meanings of one word get ranks one after the other."""
+    last_rank: dict[str, int] = {}
+    for m in pack:
+        what, rank = plan_meaning(live, m)
+        if what not in ('live', 'left alone'):
+            rank = last_rank[m['lemma']] = max(rank, last_rank.get(m['lemma'], 0) + 1)
+        yield m, what, rank
+
+
 def sense_rows(m: dict, vocab_id: int, rank: int) -> list[dict]:
     rows = []
     for lang, key in ((JA, 'ja'), (EN, 'en'), (ZH, 'zh')):
@@ -105,8 +115,7 @@ def cmd_meanings(db, args) -> int:
     pack = read_jsonl('meanings.jsonl')
     live = Live(db, [m['lemma'] for m in pack])
     todo, count = [], Counter()
-    for m in pack:
-        what, rank = plan_meaning(live, m)
+    for m, what, rank in plan_pack(live, pack):
         count[what] += 1
         if what == 'left alone':
             logger.warning('%s already has another meaning, left alone: %s', m['lemma'],

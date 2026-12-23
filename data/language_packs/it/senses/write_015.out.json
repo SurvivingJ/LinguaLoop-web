@@ -1,0 +1,503 @@
+[
+ {
+  "lemma": "signore",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/siɲ.ˈɲo.re/",
+  "tl_simple": "È un uomo adulto, detto con rispetto.",
+  "tl_standard": "Uomo adulto, soprattutto quando ci si rivolge a lui con rispetto.",
+  "example": "Il signore alla porta cerca te.",
+  "glosses": {
+   "en": {
+    "simple": "gentleman; sir",
+    "standard": "gentleman; sir — polite word for an adult man"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "signori",
+   "feminine": "signora"
+  }
+ },
+ {
+  "lemma": "occhio",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈɔk.kjo/",
+  "tl_simple": "Parte della faccia con cui vediamo le cose.",
+  "tl_standard": "Organo della vista, posto nella parte anteriore della testa.",
+  "example": "Chiudi gli occhi e ascolta la musica.",
+  "glosses": {
+   "en": {
+    "simple": "eye",
+    "standard": "eye — organ used for seeing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "occhi"
+  }
+ },
+ {
+  "lemma": "rispondere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ris.ˈpon.de.re/",
+  "tl_simple": "Dire qualcosa a chi ti ha fatto una domanda.",
+  "tl_standard": "Dire o scrivere qualcosa in seguito a una domanda o a un messaggio.",
+  "example": "Puoi rispondere alla mia domanda?",
+  "glosses": {
+   "en": {
+    "simple": "to answer; to reply",
+    "standard": "to answer; to reply — say something back"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "risposto",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "ottenere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ot.te.ˈne.re/",
+  "tl_simple": "Riuscire ad avere una cosa che volevi.",
+  "tl_standard": "Riuscire ad avere qualcosa che si desidera o si cerca.",
+  "example": "Ha ottenuto un buon lavoro in banca.",
+  "glosses": {
+   "en": {
+    "simple": "to obtain; to get",
+    "standard": "to obtain; to get — succeed in having something"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "ottenuto",
+   "irregular": true,
+   "present_yo": "ottengo"
+  }
+ },
+ {
+  "lemma": "libero",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈli.be.ro/",
+  "tl_simple": "Può fare quello che vuole, senza qualcuno che lo ferma.",
+  "tl_standard": "Che non è chiuso o tenuto da altri e può agire come vuole.",
+  "example": "Oggi sono libero e posso uscire con te.",
+  "glosses": {
+   "en": {
+    "simple": "free",
+    "standard": "free — not held or controlled by others"
+   }
+  },
+  "lexical": {
+   "feminine": "libera",
+   "plural": "liberi"
+  }
+ },
+ {
+  "lemma": "ricerca",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ri.ˈtʃer.ka/",
+  "tl_simple": "Lavoro di chi studia una cosa per scoprire qualcosa di nuovo.",
+  "tl_standard": "Attività di studio svolta per scoprire fatti o conoscenze nuove.",
+  "example": "La sua ricerca sulle piante dura da anni.",
+  "glosses": {
+   "en": {
+    "simple": "research",
+    "standard": "research — study to discover new knowledge"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "ricerche"
+  }
+ },
+ {
+  "lemma": "maggiore",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/mad.ˈdʒo.re/",
+  "tl_simple": "Più grande di un'altra cosa o di un'altra persona.",
+  "tl_standard": "Più grande per misura o quantità rispetto a un altro termine.",
+  "example": "Il Po è il fiume maggiore d'Italia.",
+  "glosses": {
+   "en": {
+    "simple": "greater; larger",
+    "standard": "greater; larger — comparative of grande"
+   }
+  },
+  "lexical": {
+   "feminine": "maggiore",
+   "plural": "maggiori"
+  }
+ },
+ {
+  "lemma": "ricevere",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ri.ˈtʃe.ve.re/",
+  "tl_simple": "Avere una cosa che qualcuno ti manda o ti dà.",
+  "tl_standard": "Avere qualcosa che viene mandato, dato o consegnato da qualcuno.",
+  "example": "Ho ricevuto una lettera da mia sorella.",
+  "glosses": {
+   "en": {
+    "simple": "to receive",
+    "standard": "to receive — be given or sent something"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "ricevuto"
+  }
+ },
+ {
+  "lemma": "prossimo",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈprɔs.si.mo/",
+  "tl_simple": "Che viene subito dopo questo.",
+  "tl_standard": "Che segue immediatamente nel tempo o nello spazio.",
+  "example": "La prossima settimana vado a Roma.",
+  "glosses": {
+   "en": {
+    "simple": "next",
+    "standard": "next — coming immediately after"
+   }
+  },
+  "lexical": {
+   "feminine": "prossima",
+   "plural": "prossimi"
+  }
+ },
+ {
+  "lemma": "decidere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/de.ˈtʃi.de.re/",
+  "tl_simple": "Scegliere che cosa fare dopo averci pensato.",
+  "tl_standard": "Stabilire che cosa fare o scegliere tra più possibilità.",
+  "example": "Dobbiamo decidere dove andare in vacanza.",
+  "glosses": {
+   "en": {
+    "simple": "to decide",
+    "standard": "to decide — choose what to do"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "deciso",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "europeo",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/eu.ro.ˈpɛ.o/",
+  "tl_simple": "Che viene dall'Europa o la riguarda.",
+  "tl_standard": "Relativo all'Europa o proveniente da uno dei suoi paesi.",
+  "example": "Molti giovani europei viaggiano in treno.",
+  "glosses": {
+   "en": {
+    "simple": "European",
+    "standard": "European — from or relating to Europe"
+   }
+  },
+  "lexical": {
+   "feminine": "europea",
+   "plural": "europei"
+  }
+ },
+ {
+  "lemma": "titolo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈti.to.lo/",
+  "tl_simple": "Nome di un libro, di un film o di una canzone.",
+  "tl_standard": "Nome dato a un libro, a un film o a un'altra opera.",
+  "example": "Non ricordo il titolo di quel film.",
+  "glosses": {
+   "en": {
+    "simple": "title",
+    "standard": "title — name of a book, film or work"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "titoli"
+  }
+ },
+ {
+  "lemma": "capo",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈka.po/",
+  "tl_simple": "Persona che comanda un gruppo e dice agli altri che cosa fare.",
+  "tl_standard": "Persona che guida o comanda un gruppo, un ufficio o un'organizzazione.",
+  "example": "Il capo ha chiamato tutti in ufficio.",
+  "glosses": {
+   "en": {
+    "simple": "boss; chief",
+    "standard": "boss; chief; head — person in charge of a group"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "capi"
+  }
+ },
+ {
+  "lemma": "continuo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈti.nuo/",
+  "tl_simple": "Che non si ferma mai e va avanti senza pause.",
+  "tl_standard": "Che dura senza interruzioni o si ripete senza pause.",
+  "example": "Fuori c'è un rumore continuo di macchine.",
+  "glosses": {
+   "en": {
+    "simple": "continuous; constant",
+    "standard": "continuous; constant — without pauses"
+   }
+  },
+  "lexical": {
+   "feminine": "continua",
+   "plural": "continui"
+  }
+ },
+ {
+  "lemma": "zona",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdzɔ.na/",
+  "tl_simple": "Parte di un luogo o di una città.",
+  "tl_standard": "Parte di un territorio o di una città con caratteristiche proprie.",
+  "example": "Abito in una zona tranquilla della città.",
+  "glosses": {
+   "en": {
+    "simple": "area; zone",
+    "standard": "area; zone — part of a place or city"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "zone"
+  }
+ },
+ {
+  "lemma": "regione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/re.ˈdʒo.ne/",
+  "tl_simple": "Grande parte di un paese, con molte città.",
+  "tl_standard": "Vasta parte di un territorio o di uno stato, spesso con un governo proprio.",
+  "example": "La Toscana è una regione dell'Italia centrale.",
+  "glosses": {
+   "en": {
+    "simple": "region",
+    "standard": "region — large part of a country"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "regioni"
+  }
+ },
+ {
+  "lemma": "motivo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/mo.ˈti.vo/",
+  "tl_simple": "Ragione per cui una persona fa una cosa.",
+  "tl_standard": "Ragione che spinge una persona a fare qualcosa o spiega un fatto.",
+  "example": "Non conosco il motivo della sua partenza.",
+  "glosses": {
+   "en": {
+    "simple": "reason; motive",
+    "standard": "reason; motive — why something is done"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "motivi"
+  }
+ },
+ {
+  "lemma": "minuto",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mi.ˈnu.to/",
+  "tl_simple": "Tempo breve: ce ne sono sessanta in un'ora.",
+  "tl_standard": "Unità di tempo pari alla sessantesima parte di un'ora.",
+  "example": "Aspetta un minuto, arrivo subito.",
+  "glosses": {
+   "en": {
+    "simple": "minute",
+    "standard": "minute — sixty of them make an hour"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "minuti"
+  }
+ },
+ {
+  "lemma": "notte",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈnɔt.te/",
+  "tl_simple": "Parte del giorno quando è buio e di solito dormiamo.",
+  "tl_standard": "Parte della giornata compresa tra la sera e il mattino, quando è buio.",
+  "example": "Di notte la strada è molto silenziosa.",
+  "glosses": {
+   "en": {
+    "simple": "night",
+    "standard": "night — dark part of the day"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "notti"
+  }
+ },
+ {
+  "lemma": "vincere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvin.tʃe.re/",
+  "tl_simple": "Essere il primo in una gara o battere gli altri in un gioco.",
+  "tl_standard": "Superare gli avversari in una gara, in un gioco o in una competizione.",
+  "example": "La nostra squadra vuole vincere la partita.",
+  "glosses": {
+   "en": {
+    "simple": "to win",
+    "standard": "to win — beat others in a game or contest"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "vinto",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "realtà",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/re.al.ˈta/",
+  "tl_simple": "Le cose come sono davvero, non come le immaginiamo.",
+  "tl_standard": "Ciò che esiste davvero, in opposizione a ciò che si immagina o si sogna.",
+  "example": "In realtà non sono arrabbiato, sono solo stanco.",
+  "glosses": {
+   "en": {
+    "simple": "reality",
+    "standard": "reality — things as they truly are"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "realtà"
+  }
+ },
+ {
+  "lemma": "informazione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/in.for.ma.ˈtsjo.ne/",
+  "tl_simple": "Notizia o cosa che ti aiuta a sapere qualcosa.",
+  "tl_standard": "Notizia o dato che permette di conoscere qualcosa.",
+  "example": "Cerco informazioni sugli orari dei treni.",
+  "glosses": {
+   "en": {
+    "simple": "information",
+    "standard": "information — facts or news that tell you something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "informazioni"
+  }
+ },
+ {
+  "lemma": "accordo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ak.ˈkɔr.do/",
+  "tl_simple": "Patto tra persone che decidono insieme che cosa fare.",
+  "tl_standard": "Intesa raggiunta tra due o più persone su qualcosa da fare.",
+  "example": "Abbiamo fatto un accordo per dividere le spese.",
+  "glosses": {
+   "en": {
+    "simple": "agreement",
+    "standard": "agreement — arrangement people make together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "accordi"
+  }
+ },
+ {
+  "lemma": "grado",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈɡra.do/",
+  "tl_simple": "Misura di quanto una cosa è calda o fredda.",
+  "tl_standard": "Unità di misura della temperatura o degli angoli.",
+  "example": "Oggi ci sono venti gradi, fa caldo.",
+  "glosses": {
+   "en": {
+    "simple": "degree",
+    "standard": "degree — unit for temperature or angles"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "gradi"
+  }
+ },
+ {
+  "lemma": "corpo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈkɔr.po/",
+  "tl_simple": "Tutto quello che siamo fuori e dentro: testa, braccia, gambe e il resto.",
+  "tl_standard": "Insieme delle parti fisiche di una persona o di un animale.",
+  "example": "Dopo la corsa sento tutto il corpo stanco.",
+  "glosses": {
+   "en": {
+    "simple": "body",
+    "standard": "body — physical form of a person or animal"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "corpi"
+  }
+ }
+]

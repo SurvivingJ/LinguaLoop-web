@@ -1,0 +1,487 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Nous avons passé une belle journée à la plage.",
+  "glosses": {
+   "en": {
+    "simple": "day",
+    "standard": "day; daytime — the whole day or its daylight part"
+   }
+  },
+  "lemma": "journée",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "journées"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʒuʁ.ne/",
+  "tl_simple": "C'est le temps entre le matin et le soir, quand il fait clair dehors.",
+  "tl_standard": "Période de temps qui s'étend du lever au coucher du soleil, ou durée d'une activité pendant un jour."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Le vent vient du nord aujourd'hui.",
+  "glosses": {
+   "en": {
+    "simple": "north",
+    "standard": "north — direction opposite south"
+   }
+  },
+  "lemma": "nord",
+  "lexical": {
+   "article": "le",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/nɔʁ/",
+  "tl_simple": "C'est le côté en haut de la carte, opposé au sud.",
+  "tl_standard": "Point cardinal opposé au sud, dans la direction de l'étoile polaire."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Les enfants vont à l'école le matin.",
+  "glosses": {
+   "en": {
+    "simple": "school",
+    "standard": "school — place where children are taught"
+   }
+  },
+  "lemma": "école",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "écoles"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.kɔl/",
+  "tl_simple": "C'est l'endroit où les enfants et les jeunes vont pour apprendre beaucoup de choses.",
+  "tl_standard": "Établissement où l'on enseigne aux enfants et aux jeunes."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Le vélo est un moyen simple de se déplacer.",
+  "glosses": {
+   "en": {
+    "simple": "means; way",
+    "standard": "means; way — method used to do something"
+   }
+  },
+  "lemma": "moyen",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "moyens"
+  },
+  "pos": "noun",
+  "pronunciation": "/mwa.jɛ̃/",
+  "tl_simple": "C'est une façon de faire quelque chose ou d'arriver à un résultat.",
+  "tl_standard": "Ce qui permet de faire quelque chose ou d'atteindre un but."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Elle aime l'ordre dans sa chambre.",
+  "glosses": {
+   "en": {
+    "simple": "order",
+    "standard": "order — arrangement or sequence of things"
+   }
+  },
+  "lemma": "ordre",
+  "lexical": {
+   "article": "l'",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɔʁdʁ/",
+  "tl_simple": "C'est quand les choses sont bien rangées ou se suivent comme il faut.",
+  "tl_standard": "Disposition régulière des choses, ou suite dans laquelle elles se suivent."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Son but est de parler français couramment.",
+  "glosses": {
+   "en": {
+    "simple": "goal; aim",
+    "standard": "goal; aim; purpose — result one wants to reach"
+   }
+  },
+  "lemma": "but",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "buts"
+  },
+  "pos": "noun",
+  "pronunciation": "/by/",
+  "tl_simple": "C'est ce qu'on veut réussir ou atteindre quand on fait quelque chose.",
+  "tl_standard": "Résultat que l'on cherche à atteindre; point visé par une action."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Il a cinq frères et sœurs.",
+  "glosses": {
+   "en": {
+    "simple": "five",
+    "standard": "five — the number after four"
+   }
+  },
+  "lemma": "cinq",
+  "lexical": {
+   "forms": "invariable"
+  },
+  "pos": "numeral",
+  "pronunciation": "/sɛ̃k/",
+  "tl_simple": "C'est le nombre de doigts qu'on a sur une main.",
+  "tl_standard": "Nombre qui suit quatre et précède six."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il parle d'une manière très calme.",
+  "glosses": {
+   "en": {
+    "simple": "way; manner",
+    "standard": "way; manner — how something is done"
+   }
+  },
+  "lemma": "manière",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "manières"
+  },
+  "pos": "noun",
+  "pronunciation": "/ma.njɛʁ/",
+  "tl_simple": "C'est la façon dont on fait quelque chose, doucement ou vite par exemple.",
+  "tl_standard": "Façon particulière de faire quelque chose ou de se comporter."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mon anniversaire est en mars.",
+  "glosses": {
+   "en": {
+    "simple": "March",
+    "standard": "March — third month of the year"
+   }
+  },
+  "lemma": "mars",
+  "lexical": {
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/maʁs/",
+  "tl_simple": "C'est le mois qui vient après février, quand le printemps commence.",
+  "tl_standard": "Troisième mois de l'année, entre février et avril."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Il a jeté une pierre dans la rivière.",
+  "glosses": {
+   "en": {
+    "simple": "stone",
+    "standard": "stone — hard piece of rock"
+   }
+  },
+  "lemma": "pierre",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "pierres"
+  },
+  "pos": "noun",
+  "pronunciation": "/pjɛʁ/",
+  "tl_simple": "C'est un morceau dur de la terre ou d'un rocher, qu'on peut ramasser par terre.",
+  "tl_standard": "Matière minérale dure formant les rochers; morceau de cette matière."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Le sujet du film est l'amitié.",
+  "glosses": {
+   "en": {
+    "simple": "subject; topic",
+    "standard": "subject; topic — what is being talked about"
+   }
+  },
+  "lemma": "sujet",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "sujets"
+  },
+  "pos": "noun",
+  "pronunciation": "/sy.ʒɛ/",
+  "tl_simple": "C'est ce dont on parle dans une conversation ou dans un texte.",
+  "tl_standard": "Matière dont on parle ou sur laquelle on écrit."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Donne-moi ce truc sur la table.",
+  "glosses": {
+   "en": {
+    "simple": "thing; stuff",
+    "standard": "thing; stuff — informal word for an unnamed object"
+   }
+  },
+  "lemma": "truc",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "trucs",
+   "register": "informal"
+  },
+  "pos": "noun",
+  "pronunciation": "/tʁyk/",
+  "tl_simple": "C'est une chose dont on ne dit pas le nom, ou quelque chose en général.",
+  "tl_standard": "Chose quelconque dont on ne précise pas le nom, dans la langue familière."
+ },
+ {
+  "confidence": 0.96,
+  "example": "L'enfant joue dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "child",
+    "standard": "child — young boy or girl"
+   }
+  },
+  "lemma": "enfant",
+  "lexical": {
+   "article": "l'",
+   "gender": "m/f",
+   "plural": "enfants"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɑ̃.fɑ̃/",
+  "tl_simple": "C'est une petite personne qui n'est pas encore grande, un garçon ou une fille.",
+  "tl_standard": "Être humain dans les premières années de sa vie, avant l'adolescence."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Elle habite dans une rue calme.",
+  "glosses": {
+   "en": {
+    "simple": "street",
+    "standard": "street — road between buildings in a town"
+   }
+  },
+  "lemma": "rue",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "rues"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʁy/",
+  "tl_simple": "C'est le chemin entre les maisons dans une ville, où passent les voitures.",
+  "tl_standard": "Voie bordée de maisons dans une ville ou un village."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La ministre de la Santé parle à la télévision.",
+  "glosses": {
+   "en": {
+    "simple": "minister",
+    "standard": "minister — member of the government"
+   }
+  },
+  "lemma": "ministre",
+  "lexical": {
+   "article": "le/la",
+   "gender": "m/f",
+   "plural": "ministres"
+  },
+  "pos": "noun",
+  "pronunciation": "/mi.nistʁ/",
+  "tl_simple": "C'est une personne importante du gouvernement qui s'occupe d'un grand domaine, comme la santé.",
+  "tl_standard": "Membre du gouvernement chargé d'un département de l'administration."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Parfois, il pleut en été ici.",
+  "glosses": {
+   "en": {
+    "simple": "sometimes",
+    "standard": "sometimes — on some occasions, not always"
+   }
+  },
+  "lemma": "parfois",
+  "lexical": {
+   "forms": "invariable"
+  },
+  "pos": "adverb",
+  "pronunciation": "/paʁ.fwa/",
+  "tl_simple": "Cela veut dire que quelque chose arrive de temps en temps, pas toujours.",
+  "tl_standard": "À certains moments, de temps en temps."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Quelle heure est-il ?",
+  "glosses": {
+   "en": {
+    "simple": "which; what",
+    "standard": "which; what — feminine singular form"
+   }
+  },
+  "lemma": "quelle",
+  "lexical": {
+   "forms": "quel, quelle, quels, quelles",
+   "gender": "f",
+   "number": "sg"
+  },
+  "pos": "determiner",
+  "pronunciation": "/kɛl/",
+  "tl_simple": "On met ce petit mot avant une chose comme maison ou heure pour demander de laquelle on parle.",
+  "tl_standard": "Déterminant interrogatif ou exclamatif féminin singulier servant à demander l'identité ou la nature."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ils partent dans le sud en vacances.",
+  "glosses": {
+   "en": {
+    "simple": "south",
+    "standard": "south — direction opposite north"
+   }
+  },
+  "lemma": "sud",
+  "lexical": {
+   "article": "le",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/syd/",
+  "tl_simple": "C'est le côté en bas de la carte, opposé au nord.",
+  "tl_standard": "Point cardinal opposé au nord, dans la direction du soleil à midi."
+ },
+ {
+  "confidence": 0.94,
+  "example": "C'est un film super, je l'adore !",
+  "glosses": {
+   "en": {
+    "simple": "great; brilliant",
+    "standard": "great; brilliant — informal, invariable"
+   }
+  },
+  "lemma": "super",
+  "lexical": {
+   "forms": "invariable",
+   "register": "informal"
+  },
+  "pos": "adjective",
+  "pronunciation": "/sy.pɛʁ/",
+  "tl_simple": "Cela veut dire que quelque chose est très bien et rend très content.",
+  "tl_standard": "Excellent, formidable, dans la langue familière."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Je suis sûr de ma réponse.",
+  "glosses": {
+   "en": {
+    "simple": "sure; certain",
+    "standard": "sure; certain — without any doubt"
+   }
+  },
+  "lemma": "sûr",
+  "lexical": {
+   "forms": "sûr, sûre, sûrs, sûres"
+  },
+  "pos": "adjective",
+  "pronunciation": "/syʁ/",
+  "tl_simple": "Cela veut dire qu'on sait que quelque chose est vrai, sans aucun doute.",
+  "tl_standard": "Certain de quelque chose, qui n'a aucun doute."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Elle regarde une vidéo sur son téléphone.",
+  "glosses": {
+   "en": {
+    "simple": "video",
+    "standard": "video — moving images watched on a screen"
+   }
+  },
+  "lemma": "vidéo",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "vidéos"
+  },
+  "pos": "noun",
+  "pronunciation": "/vi.de.o/",
+  "tl_simple": "C'est un ensemble d'images qui bougent, qu'on regarde sur un téléphone ou un ordinateur.",
+  "tl_standard": "Enregistrement d'images animées que l'on peut regarder sur un écran."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Je lis un livre avant de dormir.",
+  "glosses": {
+   "en": {
+    "simple": "book",
+    "standard": "book — bound printed pages to read"
+   }
+  },
+  "lemma": "livre",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "livres"
+  },
+  "pos": "noun",
+  "pronunciation": "/livʁ/",
+  "tl_simple": "C'est un objet avec des pages pleines de mots, qu'on lit pour apprendre ou rêver.",
+  "tl_standard": "Assemblage de feuilles imprimées reliées, contenant un texte."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Elle aime l'art et visite souvent les musées.",
+  "glosses": {
+   "en": {
+    "simple": "art",
+    "standard": "art — painting, music and other creative work"
+   }
+  },
+  "lemma": "art",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "arts"
+  },
+  "pos": "noun",
+  "pronunciation": "/aʁ/",
+  "tl_simple": "C'est quand on crée de belles choses, comme des tableaux, de la musique ou des danses.",
+  "tl_standard": "Activité humaine qui crée des œuvres destinées à toucher la sensibilité et le goût du beau."
+ },
+ {
+  "confidence": 0.95,
+  "example": "C'est un beau jardin plein de fleurs.",
+  "glosses": {
+   "en": {
+    "simple": "beautiful; handsome",
+    "standard": "beautiful; handsome — pleasing to look at"
+   }
+  },
+  "lemma": "beau",
+  "lexical": {
+   "forms": "beau, bel, belle, beaux, belles"
+  },
+  "pos": "adjective",
+  "pronunciation": "/bo/",
+  "tl_simple": "Cela veut dire que quelque chose plaît beaucoup aux yeux, comme un joli paysage.",
+  "tl_standard": "Qui plaît à l'œil ou à l'esprit par sa forme, ses couleurs ou son harmonie."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La cuisine est à gauche de l'entrée.",
+  "glosses": {
+   "en": {
+    "simple": "left",
+    "standard": "left — on the opposite side from the right"
+   }
+  },
+  "lemma": "gauche",
+  "lexical": {
+   "forms": "gauche, gauches"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ɡoʃ/",
+  "tl_simple": "C'est le côté du cœur, opposé au côté où l'on écrit le plus souvent.",
+  "tl_standard": "Qui est du côté du cœur, opposé à droit."
+ }
+]

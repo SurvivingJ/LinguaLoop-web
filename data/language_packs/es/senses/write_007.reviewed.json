@@ -1,0 +1,469 @@
+[
+ {
+  "lemma": "medio",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ˈme.djo/",
+  "tl_simple": "Que es la mitad de una cosa.",
+  "tl_standard": "Que constituye la mitad de algo.",
+  "example": "Quiero medio kilo de manzanas.",
+  "glosses": {
+   "en": {
+    "simple": "half",
+    "standard": "half — one of two equal parts of something"
+   }
+  },
+  "lexical": {
+   "feminine": "media",
+   "plural": "medios"
+  }
+ },
+ {
+  "lemma": "partido",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/paɾ.ˈti.do/",
+  "tl_simple": "Un grupo de personas con las mismas ideas sobre cómo gobernar un país.",
+  "tl_standard": "Organización de personas con ideas comunes que busca llegar al gobierno de un país.",
+  "example": "Ese partido ganó las elecciones.",
+  "glosses": {
+   "en": {
+    "simple": "political party",
+    "standard": "political party — organisation that seeks to govern"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "partidos"
+  }
+ },
+ {
+  "lemma": "bajo",
+  "pos": "preposition",
+  "confidence": 0.94,
+  "pronunciation": "/ˈba.xo/",
+  "tl_simple": "Va antes de una cosa para decir que algo está debajo de ella.",
+  "tl_standard": "Preposición que indica que algo está en un lugar inferior a otro o cubierto por él.",
+  "example": "El gato duerme bajo la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "under; below",
+    "standard": "under; below — in a lower position than"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "bajo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈba.xo/",
+  "tl_simple": "Que tiene poca altura, como una mesa pequeña o una persona no muy alta.",
+  "tl_standard": "Que está a poca distancia del suelo o tiene poca altura.",
+  "example": "La mesa es baja y cómoda.",
+  "glosses": {
+   "en": {
+    "simple": "low; short",
+    "standard": "low; short — of little height"
+   }
+  },
+  "lexical": {
+   "feminine": "baja",
+   "plural": "bajos"
+  }
+ },
+ {
+  "lemma": "fuera",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfwe.ɾa/",
+  "tl_simple": "En un lugar que no está dentro de la casa o del sitio.",
+  "tl_standard": "Adverbio que indica un lugar exterior o la salida de un sitio cerrado.",
+  "example": "Los niños juegan fuera de la casa.",
+  "glosses": {
+   "en": {
+    "simple": "outside; out",
+    "standard": "outside; out — not inside a place"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "hacia",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈa.sja/",
+  "tl_simple": "Sirve para decir que alguien va en dirección a un lugar o a una persona.",
+  "tl_standard": "Preposición que indica dirección o movimiento en dirección a algo.",
+  "example": "Caminamos hacia el parque.",
+  "glosses": {
+   "en": {
+    "simple": "towards; toward",
+    "standard": "towards; toward — in the direction of"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sino",
+  "pos": "conjunction",
+  "confidence": 0.93,
+  "pronunciation": "/ˈsi.no/",
+  "tl_simple": "Va después de un no para decir la cosa verdadera: no es esto, es lo otro.",
+  "tl_standard": "Conjunción que, tras una negación, introduce lo que se afirma en lugar de lo negado.",
+  "example": "No es té, sino café.",
+  "glosses": {
+   "en": {
+    "simple": "but rather",
+    "standard": "but rather — after a negative, instead of what was denied"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "dar",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈdaɾ/",
+  "tl_simple": "Pasar una cosa a otra persona para que sea suya.",
+  "tl_standard": "Entregar algo a una persona para que lo tenga o lo reciba.",
+  "example": "Quiero dar un regalo a mi madre.",
+  "glosses": {
+   "en": {
+    "simple": "to give",
+    "standard": "to give; to hand over"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "dado",
+   "present_yo": "doy",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "grupo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈɡɾu.po/",
+  "tl_simple": "Varias personas o cosas juntas.",
+  "tl_standard": "Conjunto de personas o cosas reunidas o consideradas como una unidad.",
+  "example": "Un grupo de amigos va a la playa.",
+  "glosses": {
+   "en": {
+    "simple": "group",
+    "standard": "group — set of people or things together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "grupos"
+  }
+ },
+ {
+  "lemma": "hombre",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈom.bɾe/",
+  "tl_simple": "Una persona adulta, como un padre o un abuelo.",
+  "tl_standard": "Persona adulta de sexo masculino.",
+  "example": "Ese hombre trabaja en un banco.",
+  "glosses": {
+   "en": {
+    "simple": "man",
+    "standard": "man — adult male person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "hombres"
+  }
+ },
+ {
+  "lemma": "mujer",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/mu.ˈxeɾ/",
+  "tl_simple": "Una persona adulta, como una madre o una abuela.",
+  "tl_standard": "Persona adulta de sexo femenino.",
+  "example": "La mujer de la foto es mi profesora.",
+  "glosses": {
+   "en": {
+    "simple": "woman",
+    "standard": "woman — adult female person"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mujeres"
+  }
+ },
+ {
+  "lemma": "sistema",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/sis.ˈte.ma/",
+  "tl_simple": "Un conjunto de partes que trabajan juntas, como las piezas de una máquina.",
+  "tl_standard": "Conjunto de elementos relacionados que funcionan como un todo organizado.",
+  "example": "El sistema de trenes es muy bueno.",
+  "glosses": {
+   "en": {
+    "simple": "system",
+    "standard": "system — organised set of parts working together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "sistemas"
+  }
+ },
+ {
+  "lemma": "casi",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈka.si/",
+  "tl_simple": "Dice que algo está muy cerca de pasar o de ser verdad, pero todavía no.",
+  "tl_standard": "Adverbio que indica que algo está muy cerca de ocurrir o de completarse.",
+  "example": "Casi es la hora de comer.",
+  "glosses": {
+   "en": {
+    "simple": "almost; nearly",
+    "standard": "almost; nearly — very close to happening"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "fin",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈfin/",
+  "tl_simple": "El último momento de una cosa, cuando ya se acaba.",
+  "tl_standard": "Parte o momento en que algo termina.",
+  "example": "Al fin de la película, todos ríen.",
+  "glosses": {
+   "en": {
+    "simple": "end",
+    "standard": "end — point where something finishes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "fines"
+  }
+ },
+ {
+  "lemma": "noche",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈno.tʃe/",
+  "tl_simple": "La parte del día en que ya no hay sol y dormimos.",
+  "tl_standard": "Parte del día en que falta la luz del sol, entre la tarde y la mañana.",
+  "example": "Por la noche duermo ocho horas.",
+  "glosses": {
+   "en": {
+    "simple": "night; evening",
+    "standard": "night; evening — dark part of the day"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "noches"
+  }
+ },
+ {
+  "lemma": "nosotros",
+  "pos": "pronoun",
+  "confidence": 0.96,
+  "pronunciation": "/no.ˈso.tɾos/",
+  "tl_simple": "Palabra para hablar de mí y de otras personas juntas.",
+  "tl_standard": "Pronombre personal de primera persona del plural, para un grupo masculino o mixto que incluye a quien habla.",
+  "example": "Nosotros vivimos en esta ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "we",
+    "standard": "we — I and others, masculine or mixed group"
+   }
+  },
+  "lexical": {
+   "gender": "m/mixed",
+   "number": "pl",
+   "person": "1",
+   "feminine": "nosotras"
+  }
+ },
+ {
+  "lemma": "pasado",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/pa.ˈsa.do/",
+  "tl_simple": "Que ya fue antes de ahora, como la semana de antes de esta.",
+  "tl_standard": "Que ha ocurrido o ha quedado atrás en el tiempo.",
+  "example": "La semana pasada fuimos al mar.",
+  "glosses": {
+   "en": {
+    "simple": "last; past",
+    "standard": "last; past — just gone by in time"
+   }
+  },
+  "lexical": {
+   "feminine": "pasada",
+   "plural": "pasados"
+  }
+ },
+ {
+  "lemma": "presidente",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pɾe.si.ˈden.te/",
+  "tl_simple": "La persona más importante que manda en un país o en un grupo grande.",
+  "tl_standard": "Persona que está al frente de un país o de una organización.",
+  "example": "El presidente habla hoy en la radio.",
+  "glosses": {
+   "en": {
+    "simple": "president",
+    "standard": "president — head of a country or organisation"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "presidentes",
+   "feminine": "presidenta"
+  }
+ },
+ {
+  "lemma": "familia",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/fa.ˈmi.lja/",
+  "tl_simple": "Las personas cercanas como los padres, los hijos, los hermanos y los abuelos.",
+  "tl_standard": "Grupo de personas unidas por parentesco o que viven juntas.",
+  "example": "Mi familia vive en una casa pequeña.",
+  "glosses": {
+   "en": {
+    "simple": "family",
+    "standard": "family — parents, children and relatives"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "familias"
+  }
+ },
+ {
+  "lemma": "lado",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈla.do/",
+  "tl_simple": "Una de las partes de una cosa, a la izquierda o a la derecha.",
+  "tl_standard": "Parte lateral de algo o lugar situado junto a una cosa.",
+  "example": "La tienda está al lado de mi casa.",
+  "glosses": {
+   "en": {
+    "simple": "side",
+    "standard": "side — left or right part, or beside"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "lados"
+  }
+ },
+ {
+  "lemma": "ahí",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/a.ˈi/",
+  "tl_simple": "En ese lugar cerca de ti, no muy lejos de aquí.",
+  "tl_standard": "Adverbio que indica un lugar cercano a la persona que escucha.",
+  "example": "Tu libro está ahí, en la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "there",
+    "standard": "there — near the listener"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "dentro",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈden.tɾo/",
+  "tl_simple": "En el interior de una caja, una casa o un lugar.",
+  "tl_standard": "Adverbio que indica el interior de algo o de un lugar.",
+  "example": "El gato está dentro de la caja.",
+  "glosses": {
+   "en": {
+    "simple": "inside",
+    "standard": "inside — in the interior of a place or thing"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "aún",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/a.ˈun/",
+  "tl_simple": "Dice que una cosa sigue igual hasta ahora y no ha cambiado.",
+  "tl_standard": "Adverbio que indica que una situación continúa hasta el momento presente.",
+  "example": "Aún no tengo hambre.",
+  "glosses": {
+   "en": {
+    "simple": "still; yet",
+    "standard": "still; yet — continuing up to now"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "pueblo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpwe.blo/",
+  "tl_simple": "Un lugar pequeño con casas y calles, menor que una ciudad.",
+  "tl_standard": "Localidad pequeña con viviendas y calles, menor que una ciudad.",
+  "example": "Mis abuelos viven en un pueblo pequeño.",
+  "glosses": {
+   "en": {
+    "simple": "town; village",
+    "standard": "town; village — small place, not the people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "pueblos"
+  }
+ },
+ {
+  "lemma": "final",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/fi.ˈnal/",
+  "tl_simple": "Que es el último de todos y ya no hay más después.",
+  "tl_standard": "Que pone fin a algo o es el último de una serie.",
+  "example": "Es el examen final del curso.",
+  "glosses": {
+   "en": {
+    "simple": "final; last",
+    "standard": "final; last — coming at the end"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "finales"
+  }
+ }
+]

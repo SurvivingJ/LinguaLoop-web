@@ -1,0 +1,107 @@
+{
+ "ok": 15,
+ "fixed": 10,
+ "skipped": 0,
+ "items": {
+  "opinión": {
+   "v": "ok",
+   "note": "Opinion sense at full breadth; IPA and lexical correct."
+  },
+  "oportunidad": {
+   "v": "ok",
+   "note": "Opportunity/chance as one sense; correct."
+  },
+  "organización": {
+   "v": "fix",
+   "note": "tl_simple narrowed organisation to helping; broadened to people working together for a purpose."
+  },
+  "página": {
+   "v": "ok",
+   "note": "Dominant page sense taught; website sense left for companion."
+  },
+  "resultado": {
+   "v": "ok",
+   "note": "Result/outcome sense correct."
+  },
+  "santo": {
+   "v": "fix",
+   "note": "Example used noun sense (un santo) for adjective entry and gloss contained Spanish san; example now adjectival, gloss English-only, tl_simple trimmed to holy sense."
+  },
+  "valer": {
+   "v": "fix",
+   "note": "Removed Spanish vale from English gloss (OK sense left for companion); added stem_change none."
+  },
+  "acción": {
+   "v": "ok",
+   "note": "Action sense taught; finance share left for companion."
+  },
+  "arte": {
+   "v": "ok",
+   "note": "Art sense correct; el arte with feminine gender and plural artes recorded."
+  },
+  "condición": {
+   "v": "ok",
+   "note": "Requirement sense taught consistently."
+  },
+  "conocer": {
+   "v": "fix",
+   "note": "Removed joined meet-for-first-time sense from gloss; added stem_change none."
+  },
+  "noticia": {
+   "v": "fix",
+   "note": "Removed Spanish noticias from English gloss."
+  },
+  "plaza": {
+   "v": "ok",
+   "note": "Town square sense taught; seat/place left for companion."
+  },
+  "septiembre": {
+   "v": "ok",
+   "note": "September; no plural, as normal for month name."
+  },
+  "usar": {
+   "v": "fix",
+   "note": "Added missing stem_change none; use sense taught, wear left for companion."
+  },
+  "valor": {
+   "v": "ok",
+   "note": "Value/worth sense taught; courage left for companion."
+  },
+  "vivo": {
+   "v": "ok",
+   "note": "Alive sense taught; lively/bright left for companion."
+  },
+  "calidad": {
+   "v": "ok",
+   "note": "Quality sense correct."
+  },
+  "causa": {
+   "v": "fix",
+   "note": "Removed Spanish a causa de from English gloss."
+  },
+  "central": {
+   "v": "fix",
+   "note": "tl_simple only covered middle while gloss/standard included main; broadened tl_simple to both."
+  },
+  "director": {
+   "v": "ok",
+   "note": "Director/manager/headteacher breadth covered; feminine directora recorded."
+  },
+  "duda": {
+   "v": "fix",
+   "note": "Removed Spanish sin duda from English gloss."
+  },
+  "fecha": {
+   "v": "ok",
+   "note": "Date sense correct."
+  },
+  "feliz": {
+   "v": "ok",
+   "note": "Happy sense correct; seseo IPA."
+  },
+  "iglesia": {
+   "v": "fix",
+   "note": "tl_simple narrowed churchgoing to Sundays; removed that restriction."
+  }
+ }
+}

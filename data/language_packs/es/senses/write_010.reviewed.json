@@ -1,0 +1,492 @@
+[
+ {
+  "lemma": "tema",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈte.ma/",
+  "tl_simple": "Es la idea principal de la que habla un libro, una clase o una charla.",
+  "tl_standard": "Asunto o idea principal sobre la que trata un texto, una conversación o una obra.",
+  "example": "Hoy hablamos de un tema nuevo en clase.",
+  "glosses": {
+   "en": {
+    "simple": "topic; theme",
+    "standard": "topic; theme; subject — what something is about"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "temas"
+  }
+ },
+ {
+  "lemma": "vario",
+  "pos": "adjective",
+  "confidence": 0.88,
+  "pronunciation": "/ˈba.ɾjo/",
+  "tl_simple": "Dice que hay unas cuantas personas o cosas, y no solo una.",
+  "tl_standard": "En plural, que comprende un número indeterminado de personas o cosas distintas.",
+  "example": "Varios niños juegan en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "various; several",
+    "standard": "various; several — in the plural, more than one, not a fixed number"
+   }
+  },
+  "lexical": {
+   "forms": "varia, varios, varias"
+  }
+ },
+ {
+  "lemma": "mí",
+  "pos": "pronoun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈmi/",
+  "tl_simple": "Es la palabra que usas para hablar de ti después de palabras como para o de.",
+  "tl_standard": "Forma tónica del pronombre de primera persona que se usa tras una preposición.",
+  "example": "Este regalo es para mí.",
+  "glosses": {
+   "en": {
+    "simple": "me",
+    "standard": "me — stressed form used after prepositions"
+   }
+  },
+  "lexical": {
+   "person": "1",
+   "number": "sg",
+   "forms": {
+    "with_con": "conmigo"
+   }
+  }
+ },
+ {
+  "lemma": "nivel",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ni.ˈbel/",
+  "tl_simple": "Dice si algo está arriba o abajo, o si es mucho o poco.",
+  "tl_standard": "Grado o altura que alcanza una persona o cosa dentro de una escala o conjunto.",
+  "example": "El nivel del agua está muy bajo.",
+  "glosses": {
+   "en": {
+    "simple": "level",
+    "standard": "level; degree — position on a scale"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "niveles"
+  }
+ },
+ {
+  "lemma": "niño",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈni.ɲo/",
+  "tl_simple": "Es una persona pequeña que todavía no es grande.",
+  "tl_standard": "Persona que está en la niñez, especialmente un varón.",
+  "example": "El niño juega con su perro.",
+  "glosses": {
+   "en": {
+    "simple": "child; boy",
+    "standard": "child; boy — a young boy; in plural, children"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "niños",
+   "feminine": "niña"
+  }
+ },
+ {
+  "lemma": "seguro",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/se.ˈɡu.ɾo/",
+  "tl_simple": "Dice que sabes algo sin dudar.",
+  "tl_standard": "Que no ofrece duda o que está convencido de algo.",
+  "example": "Estoy seguro de que Ana viene hoy.",
+  "glosses": {
+   "en": {
+    "simple": "sure; certain",
+    "standard": "sure; certain — convinced, without doubt"
+   }
+  },
+  "lexical": {
+   "feminine": "segura",
+   "plural": "seguros"
+  }
+ },
+ {
+  "lemma": "juego",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈxwe.ɡo/",
+  "tl_simple": "Es una actividad divertida con reglas, como el fútbol o las cartas.",
+  "tl_standard": "Actividad recreativa con reglas en la que participan una o más personas.",
+  "example": "El juego empieza a las cinco.",
+  "glosses": {
+   "en": {
+    "simple": "game",
+    "standard": "game; play — a game or the activity of playing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "juegos"
+  }
+ },
+ {
+  "lemma": "llegar",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ʝe.ˈɡaɾ/",
+  "tl_simple": "Es venir a un lugar después de un viaje o un camino.",
+  "tl_standard": "Alcanzar el lugar al que se iba o presentarse en un sitio.",
+  "example": "Llegamos a casa a las ocho.",
+  "glosses": {
+   "en": {
+    "simple": "to arrive",
+    "standard": "to arrive; to get to — reach a place"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "stem_change": "none",
+   "present_yo": "llego",
+   "past_participle": "llegado"
+  }
+ },
+ {
+  "lemma": "mano",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈma.no/",
+  "tl_simple": "Es la parte del cuerpo al final del brazo, con cinco dedos.",
+  "tl_standard": "Parte del cuerpo humano situada al extremo del brazo, con cinco dedos, que sirve para agarrar.",
+  "example": "Tengo las manos frías.",
+  "glosses": {
+   "en": {
+    "simple": "hand",
+    "standard": "hand — part at the end of the arm"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "manos"
+  }
+ },
+ {
+  "lemma": "paso",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpa.so/",
+  "tl_simple": "Es el movimiento que haces con un pie al caminar.",
+  "tl_standard": "Movimiento de avanzar un pie al caminar, o distancia que se recorre con él.",
+  "example": "Da un paso hacia la puerta.",
+  "glosses": {
+   "en": {
+    "simple": "step",
+    "standard": "step; pace — one movement of the foot when walking"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "pasos"
+  }
+ },
+ {
+  "lemma": "posible",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/po.ˈsi.ble/",
+  "tl_simple": "Dice que algo puede pasar o se puede hacer.",
+  "tl_standard": "Que puede suceder o realizarse.",
+  "example": "Es posible llegar mañana.",
+  "glosses": {
+   "en": {
+    "simple": "possible",
+    "standard": "possible — that can happen or be done"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "posibles"
+  }
+ },
+ {
+  "lemma": "proyecto",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pɾo.ˈʝek.to/",
+  "tl_simple": "Es una idea o un plan de algo que quieres hacer.",
+  "tl_standard": "Plan o conjunto de ideas para realizar una obra o una actividad.",
+  "example": "Tenemos un proyecto nuevo en la escuela.",
+  "glosses": {
+   "en": {
+    "simple": "project; plan",
+    "standard": "project; plan — a planned piece of work"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "proyectos"
+  }
+ },
+ {
+  "lemma": "seguir",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/se.ˈɡiɾ/",
+  "tl_simple": "Es ir detrás de alguien o de algo.",
+  "tl_standard": "Ir detrás de una persona o cosa en la misma dirección.",
+  "example": "El perro sigue a la niña por la calle.",
+  "glosses": {
+   "en": {
+    "simple": "to follow",
+    "standard": "to follow — go behind someone or something"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "stem_change": "e>i",
+   "present_yo": "sigo",
+   "past_participle": "seguido"
+  }
+ },
+ {
+  "lemma": "uso",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈu.so/",
+  "tl_simple": "Dice para qué sirve una cosa o cómo se emplea.",
+  "tl_standard": "Acción de emplear una cosa para un fin determinado.",
+  "example": "El uso del teléfono está prohibido aquí.",
+  "glosses": {
+   "en": {
+    "simple": "use",
+    "standard": "use — the act of using something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "usos"
+  }
+ },
+ {
+  "lemma": "artículo",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/aɾ.ˈti.ku.lo/",
+  "tl_simple": "Es un texto corto en un diario o una revista sobre un tema.",
+  "tl_standard": "Texto escrito sobre un tema que se publica en un periódico o una revista.",
+  "example": "Leí un artículo sobre el mar.",
+  "glosses": {
+   "en": {
+    "simple": "article",
+    "standard": "article — a piece of writing in a newspaper or magazine"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "artículos"
+  }
+ },
+ {
+  "lemma": "cerca",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈseɾ.ka/",
+  "tl_simple": "Dice que algo está a poca distancia, no lejos.",
+  "tl_standard": "A poca distancia de un lugar o de una persona, generalmente con de.",
+  "example": "Mi casa está cerca de la escuela.",
+  "glosses": {
+   "en": {
+    "simple": "near; close",
+    "standard": "near; close — at a short distance, with de"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cierto",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ˈsjeɾ.to/",
+  "tl_simple": "Dice que algo es verdad y no es mentira.",
+  "tl_standard": "Que es verdadero o seguro y no ofrece duda.",
+  "example": "Es cierto que Ana viene mañana.",
+  "glosses": {
+   "en": {
+    "simple": "true; certain",
+    "standard": "true; certain — true, not in doubt"
+   }
+  },
+  "lexical": {
+   "feminine": "cierta",
+   "plural": "ciertos"
+  }
+ },
+ {
+  "lemma": "quién",
+  "pos": "pronoun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈkjen/",
+  "tl_simple": "Es la palabra que usas para preguntar por una persona.",
+  "tl_standard": "Pronombre interrogativo que pregunta por la identidad de una persona.",
+  "example": "¿Quién viene a la fiesta?",
+  "glosses": {
+   "en": {
+    "simple": "who",
+    "standard": "who — question word for a person"
+   }
+  },
+  "lexical": {
+   "plural": "quiénes"
+  }
+ },
+ {
+  "lemma": "razón",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ra.ˈson/",
+  "tl_simple": "Es el porqué de algo, la idea que explica una cosa.",
+  "tl_standard": "Motivo o causa que explica un hecho o una decisión.",
+  "example": "¿Cuál es la razón de tu visita?",
+  "glosses": {
+   "en": {
+    "simple": "reason",
+    "standard": "reason — the cause or motive for something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "razones"
+  }
+ },
+ {
+  "lemma": "todavía",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/to.da.ˈbi.a/",
+  "tl_simple": "Dice que algo sigue pasando ahora, o que no ha pasado hasta ahora.",
+  "tl_standard": "Indica que una situación continúa en el presente o que algo aún no ha ocurrido.",
+  "example": "Todavía vivo en la misma casa.",
+  "glosses": {
+   "en": {
+    "simple": "still; yet",
+    "standard": "still; yet — continuing now; in negatives, not yet"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "mayoría",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ma.ʝo.ˈɾi.a/",
+  "tl_simple": "Es la parte más grande de un grupo de personas o cosas.",
+  "tl_standard": "Parte mayor de un conjunto de personas o cosas.",
+  "example": "La mayoría de los niños come en casa.",
+  "glosses": {
+   "en": {
+    "simple": "majority; most",
+    "standard": "majority; most — the greater part of a group"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mayorías"
+  }
+ },
+ {
+  "lemma": "padre",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpa.dɾe/",
+  "tl_simple": "Es el hombre que tiene un hijo o una hija.",
+  "tl_standard": "Hombre que ha engendrado o cría a un hijo; en plural, el padre y la madre.",
+  "example": "Mi padre trabaja en un hospital.",
+  "glosses": {
+   "en": {
+    "simple": "father",
+    "standard": "father — in the plural, parents"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "padres"
+  }
+ },
+ {
+  "lemma": "salir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/sa.ˈliɾ/",
+  "tl_simple": "Es ir de dentro de un lugar a fuera.",
+  "tl_standard": "Pasar de dentro a fuera de un lugar, o partir de un sitio.",
+  "example": "Salimos de casa a las siete.",
+  "glosses": {
+   "en": {
+    "simple": "to go out; to leave",
+    "standard": "to go out; to leave; to come out — move from inside to outside"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "stem_change": "irregular",
+   "present_yo": "salgo",
+   "past_participle": "salido"
+  }
+ },
+ {
+  "lemma": "seguridad",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/se.ɡu.ɾi.ˈdad/",
+  "tl_simple": "Es estar sin peligro y sentirse tranquilo.",
+  "tl_standard": "Estado de estar libre de peligro, daño o riesgo.",
+  "example": "La seguridad de los niños es importante.",
+  "glosses": {
+   "en": {
+    "simple": "safety; security",
+    "standard": "safety; security — freedom from danger or risk"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "tierra",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtje.ra/",
+  "tl_simple": "Es el suelo donde caminas y donde crecen las plantas.",
+  "tl_standard": "Superficie sólida del planeta, suelo o terreno donde se cultiva o se vive.",
+  "example": "La tierra está seca hoy.",
+  "glosses": {
+   "en": {
+    "simple": "land; earth; soil",
+    "standard": "land; earth; soil; ground — the solid surface, not sea or sky"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tierras"
+  }
+ }
+]

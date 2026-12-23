@@ -1,0 +1,500 @@
+[
+ {
+  "lemma": "credito",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkre.di.to/",
+  "tl_simple": "È denaro che ricevi ora da una banca o da una persona e che devi ridare più avanti.",
+  "tl_standard": "Denaro prestato da una banca, un negozio o una persona, da restituire in seguito.",
+  "example": "La banca gli ha dato un credito per la casa.",
+  "glosses": {
+   "en": {
+    "simple": "credit; loan",
+    "standard": "credit; loan — money borrowed and repaid later"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "crediti"
+  }
+ },
+ {
+  "lemma": "straordinario",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/stra.or.di.ˈna.rjo/",
+  "tl_simple": "Dice che una cosa è molto speciale e fuori dal normale.",
+  "tl_standard": "Che esce dal comune per qualità, grandezza o intensità.",
+  "example": "Ha un talento straordinario per la musica.",
+  "glosses": {
+   "en": {
+    "simple": "extraordinary; exceptional",
+    "standard": "extraordinary; exceptional — far beyond the ordinary"
+   }
+  },
+  "lexical": {
+   "feminine": "straordinaria",
+   "plural_m": "straordinari",
+   "plural_f": "straordinarie"
+  }
+ },
+ {
+  "lemma": "comunicare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ko.mu.ni.ˈka.re/",
+  "tl_simple": "Far sapere a qualcuno una cosa con parole, gesti o messaggi.",
+  "tl_standard": "Trasmettere informazioni, idee o sentimenti a una o più persone.",
+  "example": "Comunichiamo ogni giorno con messaggi.",
+  "glosses": {
+   "en": {
+    "simple": "to communicate",
+    "standard": "to communicate; to convey — pass information or feelings to others"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "comunicato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "istruzione",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/is.trut.ˈtsjo.ne/",
+  "tl_simple": "È quello che impari studiando, a scuola o con un insegnante.",
+  "tl_standard": "Formazione e conoscenze acquisite attraverso lo studio e l'insegnamento.",
+  "example": "L'istruzione è importante per trovare lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "education",
+    "standard": "education; schooling — knowledge gained through study"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "zero",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈdzɛ.ro/",
+  "tl_simple": "È il numero che vuol dire niente, prima dell'uno.",
+  "tl_standard": "Numero che indica assenza di quantità e precede l'uno.",
+  "example": "Oggi ci sono zero gradi.",
+  "glosses": {
+   "en": {
+    "simple": "zero",
+    "standard": "zero — the number for no quantity"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "collegare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kol.le.ˈɡa.re/",
+  "tl_simple": "Unire due cose o due persone, per esempio con un filo o con un'idea.",
+  "tl_standard": "Mettere in relazione o in contatto due o più cose o persone.",
+  "example": "Collega il telefono al computer.",
+  "glosses": {
+   "en": {
+    "simple": "to connect; to link",
+    "standard": "to connect; to link — join two things or people"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "collegato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "trasferire",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/tras.fe.ˈri.re/",
+  "tl_simple": "Portare una persona o una cosa in un altro posto o in un altro lavoro.",
+  "tl_standard": "Spostare una persona o una cosa da un luogo o da un ufficio a un altro.",
+  "example": "La ditta trasferisce Marco a Roma.",
+  "glosses": {
+   "en": {
+    "simple": "to transfer; to move",
+    "standard": "to transfer; to move — send to another place or job"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "trasferito",
+   "irregular": false,
+   "present_io": "trasferisco"
+  }
+ },
+ {
+  "lemma": "possedere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pos.se.ˈde.re/",
+  "tl_simple": "Avere una cosa come tua, oppure avere una qualità o una capacità.",
+  "tl_standard": "Avere qualcosa in proprietà oppure avere una qualità, una conoscenza o una capacità.",
+  "example": "Possiede una piccola casa in campagna.",
+  "glosses": {
+   "en": {
+    "simple": "to own; to possess",
+    "standard": "to own; to possess — have property, a quality or an ability"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "posseduto",
+   "irregular": true,
+   "present_io": "possiedo"
+  }
+ },
+ {
+  "lemma": "considerazione",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/kon.si.de.rat.ˈtsjo.ne/",
+  "tl_simple": "È il pensiero attento che dai a una cosa.",
+  "tl_standard": "Attenzione e riflessione dedicate a qualcosa.",
+  "example": "Prendiamo in considerazione la sua idea.",
+  "glosses": {
+   "en": {
+    "simple": "consideration",
+    "standard": "consideration — careful thought before deciding"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "considerazioni"
+  }
+ },
+ {
+  "lemma": "addirittura",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/ad.di.rit.ˈtu.ra/",
+  "tl_simple": "Si usa per dire una cosa sorprendente, più grande di quanto pensi.",
+  "tl_standard": "Avverbio che sottolinea un fatto sorprendente o superiore alle attese.",
+  "example": "Ha corso addirittura per tre ore.",
+  "glosses": {
+   "en": {
+    "simple": "even; no less than",
+    "standard": "even; no less than — marks something surprising"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cento",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtʃɛn.to/",
+  "tl_simple": "È il numero di dieci volte dieci.",
+  "tl_standard": "Numero cardinale pari a dieci volte dieci.",
+  "example": "Ci sono cento persone in sala.",
+  "glosses": {
+   "en": {
+    "simple": "one hundred",
+    "standard": "one hundred — ten times ten"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "schifo",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈski.fo/",
+  "tl_simple": "È la sensazione molto brutta davanti a una cosa che non sopporti.",
+  "tl_standard": "Forte senso di repulsione verso qualcosa di sporco, cattivo o ripugnante.",
+  "example": "Questo odore mi fa schifo.",
+  "glosses": {
+   "en": {
+    "simple": "disgust",
+    "standard": "disgust — strong feeling of repulsion"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "lo"
+  }
+ },
+ {
+  "lemma": "sebbene",
+  "pos": "conjunction",
+  "confidence": 0.93,
+  "pronunciation": "/seb.ˈbɛ.ne/",
+  "tl_simple": "Si usa per dire due cose vere, anche se una sembra contraria all'altra.",
+  "tl_standard": "Congiunzione concessiva che introduce un fatto vero nonostante il quale vale quanto segue.",
+  "example": "Sebbene piova, usciamo lo stesso.",
+  "glosses": {
+   "en": {
+    "simple": "although; even though",
+    "standard": "although; even though — introduces a contrasting fact"
+   }
+  },
+  "lexical": {
+   "usage": "followed by the subjunctive"
+  }
+ },
+ {
+  "lemma": "super",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ˈsu.per/",
+  "tl_simple": "Dice che una cosa è molto buona o che piace moltissimo, in modo informale.",
+  "tl_standard": "Molto buono, in registro informale e senza cambiamenti di forma.",
+  "example": "È stata una festa super.",
+  "glosses": {
+   "en": {
+    "simple": "great; super",
+    "standard": "great; super — informal word for very good"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "tweet",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈtwit/",
+  "tl_simple": "È un messaggio pubblico scritto su Twitter o su X.",
+  "tl_standard": "Messaggio pubblicato su Twitter o X.",
+  "example": "Ha scritto un tweet sulla partita.",
+  "glosses": {
+   "en": {
+    "simple": "tweet",
+    "standard": "tweet — public message on social media"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "tweet",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "attesa",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/at.ˈte.sa/",
+  "tl_simple": "È il tempo prima che arrivi una persona o accada una cosa.",
+  "tl_standard": "Tempo trascorso aspettando che qualcosa accada o qualcuno arrivi.",
+  "example": "L'attesa del treno è stata lunga.",
+  "glosses": {
+   "en": {
+    "simple": "wait; waiting",
+    "standard": "wait; waiting — time spent until something happens"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "attese"
+  }
+ },
+ {
+  "lemma": "gamba",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈɡam.ba/",
+  "tl_simple": "È una delle parti lunghe del corpo con cui una persona o un animale si muove.",
+  "tl_standard": "Arto inferiore del corpo umano o animale.",
+  "example": "Mi fa male la gamba sinistra.",
+  "glosses": {
+   "en": {
+    "simple": "leg",
+    "standard": "leg — lower limb of a person or animal"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "gambe"
+  }
+ },
+ {
+  "lemma": "industriale",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/in.du.ˈstrja.le/",
+  "tl_simple": "Dice che una cosa riguarda le fabbriche e la produzione di beni.",
+  "tl_standard": "Relativo all'industria e alla produzione di beni in fabbrica.",
+  "example": "È una zona industriale della città.",
+  "glosses": {
+   "en": {
+    "simple": "industrial",
+    "standard": "industrial — relating to factories and production"
+   }
+  },
+  "lexical": {
+   "feminine": "industriale",
+   "plural_m": "industriali",
+   "plural_f": "industriali"
+  }
+ },
+ {
+  "lemma": "quadro",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkwa.dro/",
+  "tl_simple": "È un'immagine dipinta o disegnata.",
+  "tl_standard": "Opera di pittura o disegno.",
+  "example": "Quel quadro è di un pittore famoso.",
+  "glosses": {
+   "en": {
+    "simple": "painting; picture",
+    "standard": "painting; picture — work of painting or drawing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "quadri"
+  }
+ },
+ {
+  "lemma": "ordinare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/or.di.ˈna.re/",
+  "tl_simple": "Chiedere che ti diano una cosa o facciano un servizio per te, spesso pagando.",
+  "tl_standard": "Richiedere beni o servizi, di solito pagando.",
+  "example": "Ordino una pizza margherita.",
+  "glosses": {
+   "en": {
+    "simple": "to order",
+    "standard": "to order — ask for goods or a service, usually paying"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "ordinato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "medicina",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/me.di.ˈtʃi.na/",
+  "tl_simple": "È una cosa che prendi per guarire o per non ammalarti.",
+  "tl_standard": "Sostanza usata per curare o prevenire una malattia.",
+  "example": "Prendi questa medicina dopo cena.",
+  "glosses": {
+   "en": {
+    "simple": "medicine",
+    "standard": "medicine — substance used to treat or prevent illness"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "medicine"
+  }
+ },
+ {
+  "lemma": "lettura",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/let.ˈtu.ra/",
+  "tl_simple": "È guardare parole scritte e capirle, per studio o per piacere.",
+  "tl_standard": "Attività di guardare un testo scritto e comprenderne il significato.",
+  "example": "La lettura è il suo passatempo preferito.",
+  "glosses": {
+   "en": {
+    "simple": "reading",
+    "standard": "reading — activity of reading written texts"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "letture"
+  }
+ },
+ {
+  "lemma": "segnare",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/se.ˈɲa.re/",
+  "tl_simple": "Lasciare una traccia visibile su una cosa, per esempio con una penna.",
+  "tl_standard": "Fare un segno visibile su qualcosa per indicarlo o distinguerlo.",
+  "example": "Segna il punto giusto sulla mappa.",
+  "glosses": {
+   "en": {
+    "simple": "to mark",
+    "standard": "to mark — make a visible sign on something"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "segnato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "compiere",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈkom.pje.re/",
+  "tl_simple": "Fare fino in fondo una cosa importante o un dovere.",
+  "tl_standard": "Portare a termine un'azione, un dovere o un impegno.",
+  "example": "Ha compiuto il suo dovere.",
+  "glosses": {
+   "en": {
+    "simple": "to carry out; to fulfil",
+    "standard": "to carry out; to fulfil — complete a duty or action"
+   }
+  },
+  "lexical": {
+   "class": "-ire",
+   "auxiliary": "avere",
+   "past_participle": "compiuto",
+   "irregular": true,
+   "present_io": "compio"
+  }
+ },
+ {
+  "lemma": "taglio",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈtaʎ.ʎo/",
+  "tl_simple": "È una ferita o un'apertura fatta da un coltello, da forbici o da una cosa affilata.",
+  "tl_standard": "Incisione o ferita prodotta da uno strumento affilato.",
+  "example": "Ha un piccolo taglio sul dito.",
+  "glosses": {
+   "en": {
+    "simple": "cut",
+    "standard": "cut — incision or wound made by something sharp"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "tagli"
+  }
+ }
+]

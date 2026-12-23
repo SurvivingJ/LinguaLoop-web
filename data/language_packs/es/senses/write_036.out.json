@@ -1,0 +1,501 @@
+[
+ {
+  "lemma": "batalla",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ba.ˈta.ʝa/",
+  "tl_simple": "Es una lucha grande entre dos grupos que quieren ganar.",
+  "tl_standard": "Combate entre fuerzas armadas o grupos enfrentados.",
+  "example": "La batalla duró todo el día y nadie ganó.",
+  "glosses": {
+   "en": {
+    "simple": "battle",
+    "standard": "battle; armed fight between opposing groups"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "batallas"
+  }
+ },
+ {
+  "lemma": "café",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ka.ˈfe/",
+  "tl_simple": "Es una bebida caliente y oscura que se hace con granos molidos y agua.",
+  "tl_standard": "Bebida oscura y estimulante que se prepara con granos molidos y agua caliente.",
+  "example": "Cada mañana tomo un café con leche.",
+  "glosses": {
+   "en": {
+    "simple": "coffee",
+    "standard": "coffee — the drink, not the place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "cafés"
+  }
+ },
+ {
+  "lemma": "carácter",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ka.ˈɾak.teɾ/",
+  "tl_simple": "Es la forma de ser de una persona, por ejemplo si es tranquila o alegre.",
+  "tl_standard": "Conjunto de cualidades que definen la forma de ser de una persona.",
+  "example": "Ana tiene un carácter tranquilo y amable.",
+  "glosses": {
+   "en": {
+    "simple": "character; personality",
+    "standard": "character; personality — a person's nature"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "caracteres"
+  }
+ },
+ {
+  "lemma": "distinto",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/dis.ˈtin.to/",
+  "tl_simple": "Dice que una cosa no es igual a otra.",
+  "tl_standard": "Que no es igual a otra cosa; que se diferencia de ella.",
+  "example": "Este libro es distinto del que leí ayer.",
+  "glosses": {
+   "en": {
+    "simple": "different",
+    "standard": "different; distinct — not the same as another"
+   }
+  },
+  "lexical": {
+   "feminine": "distinta",
+   "plural": "distintos"
+  }
+ },
+ {
+  "lemma": "duro",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/ˈdu.ɾo/",
+  "tl_simple": "Dice que una cosa no es blanda y cuesta apretarla o cortarla.",
+  "tl_standard": "Que ofrece resistencia y no se deforma fácilmente al apretarlo.",
+  "example": "Esta piedra es muy dura y pesada.",
+  "glosses": {
+   "en": {
+    "simple": "hard",
+    "standard": "hard; solid and firm to the touch"
+   }
+  },
+  "lexical": {
+   "feminine": "dura",
+   "plural": "duros"
+  }
+ },
+ {
+  "lemma": "eh",
+  "pos": "interjection",
+  "confidence": 0.9,
+  "pronunciation": "/ˈe/",
+  "tl_simple": "Se dice para llamar a alguien o para mostrar sorpresa.",
+  "tl_standard": "Interjección usada para llamar la atención de alguien o expresar sorpresa.",
+  "example": "¡Eh, espera un momento!",
+  "glosses": {
+   "en": {
+    "simple": "hey; eh",
+    "standard": "hey; eh — used to call someone or show surprise"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "estación",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/es.ta.ˈsjon/",
+  "tl_simple": "Es el lugar donde paran los trenes o los autobuses para que suba y baje la gente.",
+  "tl_standard": "Lugar donde paran los trenes u otros transportes para recoger y dejar viajeros.",
+  "example": "El tren llega a la estación a las cinco.",
+  "glosses": {
+   "en": {
+    "simple": "station",
+    "standard": "station; transport station where trains stop"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "estaciones"
+  }
+ },
+ {
+  "lemma": "evento",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/e.ˈben.to/",
+  "tl_simple": "Es una actividad o celebración que se prepara para un día y un lugar.",
+  "tl_standard": "Acontecimiento organizado que reúne a personas en un lugar y momento determinados.",
+  "example": "El evento de mañana es en el parque central.",
+  "glosses": {
+   "en": {
+    "simple": "event",
+    "standard": "event; organised occasion"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "eventos"
+  }
+ },
+ {
+  "lemma": "francés",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/fɾan.ˈses/",
+  "tl_simple": "Es la lengua que se habla en Francia y en otros países.",
+  "tl_standard": "Lengua romance hablada en Francia y en otros países del mundo.",
+  "example": "Mi hermana estudia francés en la escuela.",
+  "glosses": {
+   "en": {
+    "simple": "French",
+    "standard": "French; the French language"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "independiente",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/in.de.pen.ˈdjen.te/",
+  "tl_simple": "Dice que una persona o un país puede decidir y vivir sin depender de otros.",
+  "tl_standard": "Que no depende de otra persona, grupo o país para decidir o actuar.",
+  "example": "Es una mujer independiente y vive sola.",
+  "glosses": {
+   "en": {
+    "simple": "independent",
+    "standard": "independent; free to decide for oneself"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "independientes"
+  }
+ },
+ {
+  "lemma": "ingreso",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/in.ˈɡɾe.so/",
+  "tl_simple": "Es el dinero que una persona recibe, por ejemplo por su trabajo.",
+  "tl_standard": "Cantidad de dinero que una persona o empresa recibe en un periodo.",
+  "example": "Su ingreso mensual alcanza para la casa.",
+  "glosses": {
+   "en": {
+    "simple": "income",
+    "standard": "income; money received, for example from work"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "ingresos"
+  }
+ },
+ {
+  "lemma": "intento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/in.ˈten.to/",
+  "tl_simple": "Es lo que hace una persona cuando trata de lograr algo.",
+  "tl_standard": "Acción de tratar de hacer o conseguir algo.",
+  "example": "En su primer intento, casi lo logra.",
+  "glosses": {
+   "en": {
+    "simple": "attempt",
+    "standard": "attempt; try at doing something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "intentos"
+  }
+ },
+ {
+  "lemma": "lunes",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈlu.nes/",
+  "tl_simple": "Es el día de la semana que viene después del domingo.",
+  "tl_standard": "Primer día laborable de la semana, entre el domingo y el martes.",
+  "example": "El lunes empiezo mi trabajo nuevo.",
+  "glosses": {
+   "en": {
+    "simple": "Monday",
+    "standard": "Monday; the day after Sunday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "lunes"
+  }
+ },
+ {
+  "lemma": "novia",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈno.bja/",
+  "tl_simple": "Es la mujer que tiene una relación de amor con otra persona, sin estar casada con ella.",
+  "tl_standard": "Mujer que mantiene una relación sentimental con otra persona sin estar casada con ella.",
+  "example": "Su novia vive en otra ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "girlfriend",
+    "standard": "girlfriend; female partner in a romantic relationship"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "novias",
+   "masculine": "novio"
+  }
+ },
+ {
+  "lemma": "ofrecer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/o.fɾe.ˈseɾ/",
+  "tl_simple": "Es decir a una persona que puede tomar algo o recibir tu ayuda.",
+  "tl_standard": "Presentar algo a alguien para que lo acepte o lo use.",
+  "example": "Te ofrezco un vaso de agua.",
+  "glosses": {
+   "en": {
+    "simple": "to offer",
+    "standard": "to offer; to present something for acceptance"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "ofrecido",
+   "irregular": true,
+   "present_yo": "ofrezco",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "operación",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/o.pe.ɾa.ˈsjon/",
+  "tl_simple": "Es el trabajo que hacen los médicos dentro del cuerpo de una persona enferma para curarla.",
+  "tl_standard": "Intervención médica en el cuerpo de un paciente para tratar una enfermedad o lesión.",
+  "example": "La operación salió bien y ya está en casa.",
+  "glosses": {
+   "en": {
+    "simple": "operation",
+    "standard": "operation; surgical procedure on a patient"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "operaciones"
+  }
+ },
+ {
+  "lemma": "papa",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈpa.pa/",
+  "tl_simple": "Es una verdura redonda que crece bajo la tierra y se come cocida o frita.",
+  "tl_standard": "Tubérculo comestible de una planta, muy usado como alimento en América Latina.",
+  "example": "Hoy comemos pollo con papas fritas.",
+  "glosses": {
+   "en": {
+    "simple": "potato",
+    "standard": "potato — the vegetable, in Latin American Spanish"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "papas"
+  }
+ },
+ {
+  "lemma": "perdón",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/peɾ.ˈdon/",
+  "tl_simple": "Es lo que pides cuando hiciste algo malo y quieres que la otra persona no se enoje contigo.",
+  "tl_standard": "Acción de perdonar una falta o de pedir que sea perdonada.",
+  "example": "Te pido perdón por llegar tarde.",
+  "glosses": {
+   "en": {
+    "simple": "forgiveness; pardon",
+    "standard": "forgiveness; pardon — asking to be forgiven"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "planta",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈplan.ta/",
+  "tl_simple": "Es un ser vivo que crece en la tierra y toma agua y luz para vivir.",
+  "tl_standard": "Ser vivo que crece en la tierra y produce su alimento con la luz del sol.",
+  "example": "Tengo una planta verde en la ventana.",
+  "glosses": {
+   "en": {
+    "simple": "plant",
+    "standard": "plant; living thing that grows in soil"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "plantas"
+  }
+ },
+ {
+  "lemma": "servir",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/seɾ.ˈbiɾ/",
+  "tl_simple": "Es dar comida o bebida a una persona, o ayudarla en lo que necesita.",
+  "tl_standard": "Atender a una persona dándole lo que pide o necesita.",
+  "example": "Mi hermano sirve la sopa en la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "to serve",
+    "standard": "to serve; to attend to someone's needs"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "servido",
+   "irregular": true,
+   "present_yo": "sirvo",
+   "stem_change": "e>i"
+  }
+ },
+ {
+  "lemma": "teoría",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/te.o.ˈɾi.a/",
+  "tl_simple": "Es una idea que trata de explicar por qué pasa algo.",
+  "tl_standard": "Conjunto de ideas que explica un fenómeno o una parte de la realidad.",
+  "example": "Su teoría explica por qué cambia el clima.",
+  "glosses": {
+   "en": {
+    "simple": "theory",
+    "standard": "theory; explanation of how something works"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "teorías"
+  }
+ },
+ {
+  "lemma": "baño",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈba.ɲo/",
+  "tl_simple": "Es el cuarto de la casa donde está el inodoro y donde te lavas.",
+  "tl_standard": "Cuarto de una casa destinado al aseo personal, con inodoro y lavabo.",
+  "example": "El baño está al final del pasillo.",
+  "glosses": {
+   "en": {
+    "simple": "bathroom",
+    "standard": "bathroom; room with a toilet and sink"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "baños"
+  }
+ },
+ {
+  "lemma": "característica",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.ɾak.te.ˈɾis.ti.ka/",
+  "tl_simple": "Es algo especial de una persona o cosa que la hace ser como es.",
+  "tl_standard": "Cualidad propia que distingue a una persona o cosa de otras.",
+  "example": "Una característica de esta ciudad es su río.",
+  "glosses": {
+   "en": {
+    "simple": "characteristic; feature",
+    "standard": "characteristic; feature that sets something apart"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "características"
+  }
+ },
+ {
+  "lemma": "compañero",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kom.pa.ˈɲe.ɾo/",
+  "tl_simple": "Es la persona que trabaja, estudia o pasa tiempo contigo.",
+  "tl_standard": "Persona que comparte con otra una actividad, un trabajo o un lugar.",
+  "example": "Mi compañero de clase me ayudó ayer.",
+  "glosses": {
+   "en": {
+    "simple": "colleague; companion",
+    "standard": "colleague; companion — someone you work or study with"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "compañeros",
+   "feminine": "compañera"
+  }
+ },
+ {
+  "lemma": "compra",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkom.pɾa/",
+  "tl_simple": "Pasa cuando pagas dinero por una cosa y te la quedas.",
+  "tl_standard": "Acción de adquirir un bien pagando su precio.",
+  "example": "La compra de la casa fue en marzo.",
+  "glosses": {
+   "en": {
+    "simple": "purchase",
+    "standard": "purchase; buying something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "compras"
+  }
+ }
+]

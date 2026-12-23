@@ -1,0 +1,490 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Quiero hablar contigo esta tarde.",
+  "glosses": {
+   "en": {
+    "simple": "to speak; to talk",
+    "standard": "to speak; to talk; to chat"
+   }
+  },
+  "lemma": "hablar",
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "hablado",
+   "present_yo": "hablo",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/a.ˈblaɾ/",
+  "tl_simple": "Decir cosas con la voz para otra persona.",
+  "tl_standard": "Expresar pensamientos o sentimientos con palabras habladas, solo o en conversación con otras personas."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Mi madre cocina muy bien.",
+  "glosses": {
+   "en": {
+    "simple": "mother",
+    "standard": "mother; mum — female parent"
+   }
+  },
+  "lemma": "madre",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "madres"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈma.dɾe/",
+  "tl_simple": "La mujer que tiene un niño o una niña.",
+  "tl_standard": "Mujer que ha tenido o adoptado un hijo o una hija."
+ },
+ {
+  "confidence": 0.94,
+  "example": "El señor García vive aquí cerca.",
+  "glosses": {
+   "en": {
+    "simple": "Mr; sir; gentleman",
+    "standard": "Mr; sir; gentleman — respectful address for a man"
+   }
+  },
+  "lemma": "señor",
+  "lexical": {
+   "article": "el",
+   "feminine": "señora",
+   "gender": "m",
+   "plural": "señores"
+  },
+  "pos": "noun",
+  "pronunciation": "/se.ˈɲoɾ/",
+  "tl_simple": "Una palabra amable para un hombre adulto.",
+  "tl_standard": "Tratamiento de respeto que se da a un hombre adulto, o el hombre al que se aplica."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Vivo cerca del centro de la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "centre; downtown",
+    "standard": "centre; center; downtown — middle part of a city"
+   }
+  },
+  "lemma": "centro",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "centros"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈsen.tɾo/",
+  "tl_simple": "La parte que está en el medio de una ciudad o de una cosa.",
+  "tl_standard": "Parte central de una ciudad, un lugar o una cosa, situada en el medio de todo lo demás."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Todos tenemos derecho a estudiar.",
+  "glosses": {
+   "en": {
+    "simple": "right",
+    "standard": "right — entitlement protected by law or custom"
+   }
+  },
+  "lemma": "derecho",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "derechos"
+  },
+  "pos": "noun",
+  "pronunciation": "/de.ˈɾe.tʃo/",
+  "tl_simple": "Algo que una persona puede hacer o tener porque es justo.",
+  "tl_standard": "Facultad que tiene una persona de hacer o exigir algo conforme a la justicia o a las normas."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Hace falta más agua aquí.",
+  "glosses": {
+   "en": {
+    "simple": "lack",
+    "standard": "lack; shortage — hacer falta: to be needed"
+   }
+  },
+  "lemma": "falta",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "faltas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfal.ta/",
+  "tl_simple": "Cuando no hay algo que se necesita.",
+  "tl_standard": "Ausencia o escasez de algo necesario, como en hacer falta, ser necesario."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Mi amigo Juan viene hoy a casa.",
+  "glosses": {
+   "en": {
+    "simple": "friend",
+    "standard": "friend — person one likes and trusts"
+   }
+  },
+  "lemma": "amigo",
+  "lexical": {
+   "article": "el",
+   "feminine": "amiga",
+   "gender": "m",
+   "plural": "amigos"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.ˈmi.go/",
+  "tl_simple": "Una persona que te quiere y pasa tiempo contigo.",
+  "tl_standard": "Persona con la que se tiene una relación de afecto y confianza."
+ },
+ {
+  "confidence": 0.94,
+  "example": "El cambio de hora es mañana.",
+  "glosses": {
+   "en": {
+    "simple": "change",
+    "standard": "change — en cambio: on the other hand"
+   }
+  },
+  "lemma": "cambio",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "cambios"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈkam.bjo/",
+  "tl_simple": "Cuando una cosa se vuelve diferente.",
+  "tl_standard": "Transformación o paso de una cosa a un estado diferente; en cambio expresa contraste."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Tengo una idea para el sábado.",
+  "glosses": {
+   "en": {
+    "simple": "idea",
+    "standard": "idea; thought; notion"
+   }
+  },
+  "lemma": "idea",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "ideas"
+  },
+  "pos": "noun",
+  "pronunciation": "/i.ˈde.a/",
+  "tl_simple": "Algo que piensas en tu cabeza.",
+  "tl_standard": "Representación mental de una cosa, un plan o una opinión que se forma en la mente."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La muerte de su abuelo fue triste.",
+  "glosses": {
+   "en": {
+    "simple": "death",
+    "standard": "death — end of life"
+   }
+  },
+  "lemma": "muerte",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "muertes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmweɾ.te/",
+  "tl_simple": "El fin de la vida de una persona o un animal.",
+  "tl_standard": "Fin de la vida de un ser vivo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Esta tarde vamos al parque.",
+  "glosses": {
+   "en": {
+    "simple": "afternoon; evening",
+    "standard": "afternoon; early evening — after midday"
+   }
+  },
+  "lemma": "tarde",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "tardes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtaɾ.de/",
+  "tl_simple": "La parte del día después de comer y antes de la noche.",
+  "tl_standard": "Parte del día comprendida entre el mediodía y el anochecer."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Llegué tarde a la escuela hoy.",
+  "glosses": {
+   "en": {
+    "simple": "late",
+    "standard": "late — after the expected time"
+   }
+  },
+  "lemma": "tarde",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈtaɾ.de/",
+  "tl_simple": "Después de la hora esperada.",
+  "tl_standard": "Después del momento previsto o conveniente."
+ },
+ {
+  "confidence": 0.96,
+  "example": "¿Tú quieres café o té?",
+  "glosses": {
+   "en": {
+    "simple": "you",
+    "standard": "you — informal singular subject"
+   }
+  },
+  "lemma": "tú",
+  "lexical": {
+   "number": "sg",
+   "person": "2"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈtu/",
+  "tl_simple": "La persona con la que hablo, cuando hay confianza.",
+  "tl_standard": "Pronombre que designa a la persona a la que se habla con confianza."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Tras la cena, salimos a caminar.",
+  "glosses": {
+   "en": {
+    "simple": "after; behind",
+    "standard": "after; behind; following"
+   }
+  },
+  "lemma": "tras",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ˈtɾas/",
+  "tl_simple": "Detrás de algo, o después de algo.",
+  "tl_standard": "Detrás de una cosa o a continuación de un hecho en el tiempo."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La luz pasa a través de la ventana.",
+  "glosses": {
+   "en": {
+    "simple": "through; across",
+    "standard": "through; across; by way of"
+   }
+  },
+  "lemma": "a través de",
+  "lexical": {},
+  "pos": "idiom",
+  "pronunciation": "/a tɾa.ˈbes de/",
+  "tl_simple": "Pasando por el medio, desde un lado hasta el otro.",
+  "tl_standard": "Pasando por el interior o de un lado a otro de algo."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Este mes estudio mucho español.",
+  "glosses": {
+   "en": {
+    "simple": "month",
+    "standard": "month — one of twelve parts of the year"
+   }
+  },
+  "lemma": "mes",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "meses"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmes/",
+  "tl_simple": "Una parte del año, como enero o febrero.",
+  "tl_standard": "Cada una de las doce partes en que se divide el año."
+ },
+ {
+  "confidence": 0.94,
+  "example": "En realidad, no tengo hambre.",
+  "glosses": {
+   "en": {
+    "simple": "reality",
+    "standard": "reality — en realidad: actually, in fact"
+   }
+  },
+  "lemma": "realidad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "realidades"
+  },
+  "pos": "noun",
+  "pronunciation": "/re.a.li.ˈdad/",
+  "tl_simple": "Lo que pasa de verdad, no en un sueño.",
+  "tl_standard": "Lo que existe o sucede de verdad; en realidad significa en verdad o de hecho."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El amor de una madre es grande.",
+  "glosses": {
+   "en": {
+    "simple": "love",
+    "standard": "love; affection"
+   }
+  },
+  "lemma": "amor",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "amores"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.ˈmoɾ/",
+  "tl_simple": "Un sentimiento muy fuerte de cariño por alguien.",
+  "tl_standard": "Sentimiento intenso de afecto y cariño hacia una persona o cosa."
+ },
+ {
+  "confidence": 0.92,
+  "example": "La tienda está frente a la plaza.",
+  "glosses": {
+   "en": {
+    "simple": "front",
+    "standard": "front — frente a: facing, opposite"
+   }
+  },
+  "lemma": "frente",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "frentes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfɾen.te/",
+  "tl_simple": "La parte que va primero, o el lado que mira hacia otra cosa.",
+  "tl_standard": "Parte delantera de una cosa, o posición de algo que mira hacia otra cosa y queda ante ella."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Incluso los niños quieren venir.",
+  "glosses": {
+   "en": {
+    "simple": "even; including",
+    "standard": "even; including; also"
+   }
+  },
+  "lemma": "incluso",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/in.ˈklu.so/",
+  "tl_simple": "También esa persona o cosa, aunque parezca raro o mucho.",
+  "tl_standard": "Adverbio que añade algo que se incluye o que sorprende por ser extremo."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Es una historia real, no un cuento.",
+  "glosses": {
+   "en": {
+    "simple": "real; actual",
+    "standard": "real; actual; genuine — not royal"
+   }
+  },
+  "lemma": "real",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "reales"
+  },
+  "pos": "adjective",
+  "pronunciation": "/re.ˈal/",
+  "tl_simple": "Que existe de verdad y no es inventado.",
+  "tl_standard": "Que existe verdaderamente o es como se dice, no imaginado ni falso."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Tengo cuatro libros en casa.",
+  "glosses": {
+   "en": {
+    "simple": "four",
+    "standard": "four — the number after three"
+   }
+  },
+  "lemma": "cuatro",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "numeral",
+  "pronunciation": "/ˈkwa.tɾo/",
+  "tl_simple": "El número que viene después del tres.",
+  "tl_standard": "Número que resulta de sumar uno al tres."
+ },
+ {
+  "confidence": 0.94,
+  "example": "El desarrollo del país es lento.",
+  "glosses": {
+   "en": {
+    "simple": "development",
+    "standard": "development; growth; progress"
+   }
+  },
+  "lemma": "desarrollo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "desarrollos"
+  },
+  "pos": "noun",
+  "pronunciation": "/de.sa.ˈro.ʝo/",
+  "tl_simple": "Cuando algo crece y se vuelve mejor o más grande.",
+  "tl_standard": "Proceso de crecimiento, avance o mejora de una persona, cosa o lugar."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Mi hijo tiene diez años.",
+  "glosses": {
+   "en": {
+    "simple": "son",
+    "standard": "son — hijos: children, sons and daughters"
+   }
+  },
+  "lemma": "hijo",
+  "lexical": {
+   "article": "el",
+   "feminine": "hija",
+   "gender": "m",
+   "plural": "hijos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈi.xo/",
+  "tl_simple": "El niño o el hombre de una madre o un padre.",
+  "tl_standard": "Persona respecto a su madre o su padre; en plural puede incluir también a las hijas."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La sociedad cambia con los años.",
+  "glosses": {
+   "en": {
+    "simple": "society",
+    "standard": "society — people living together"
+   }
+  },
+  "lemma": "sociedad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "sociedades"
+  },
+  "pos": "noun",
+  "pronunciation": "/so.sje.ˈdad/",
+  "tl_simple": "Todas las personas que viven juntas con unas reglas.",
+  "tl_standard": "Conjunto de personas que viven en un mismo lugar y comparten normas y costumbres."
+ }
+]

@@ -36,6 +36,13 @@ def test_plan(vocab, senses, extra, expected):
     assert mod.plan_meaning(Live(vocab, senses), _meaning(**extra)) == expected
 
 
+def test_two_new_meanings_of_one_word_get_different_ranks():
+    second = _meaning(extra=True, ja={'simple': 'a', 'standard': 'other'})
+    assert [r for _, _, r in mod.plan_pack(Live({}, {}), [_meaning(), second])] == [1, 2]
+    seen = Live({'本': 1}, {1: [_sense('x', 4)]})
+    assert [r for _, _, r in mod.plan_pack(seen, [_meaning(extra=True), second])] == [5, 6]
+
+
 def test_six_rows_per_meaning():
     rows = mod.sense_rows(_meaning(), 5, 2)
     keys = {(r['definition_language_id'], r['definition_level']) for r in rows}

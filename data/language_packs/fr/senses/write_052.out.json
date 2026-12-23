@@ -1,0 +1,515 @@
+[
+ {
+  "lemma": "nez",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ne/",
+  "tl_simple": "C'est la partie du visage, entre les yeux et la bouche, avec laquelle on sent les odeurs.",
+  "tl_standard": "Partie saillante du visage, entre le front et la bouche, qui sert à respirer et à sentir les odeurs.",
+  "example": "Son nez est rouge parce qu'il fait froid.",
+  "glosses": {
+   "en": {
+    "simple": "nose",
+    "standard": "nose — the part of the face used for smelling"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "nez"
+  }
+ },
+ {
+  "lemma": "occuper",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ɔ.ky.pe/",
+  "tl_simple": "Prendre une place ou un espace, comme un grand meuble dans une petite pièce.",
+  "tl_standard": "Prendre place dans un lieu ou remplir un espace ou un temps donné.",
+  "example": "Ce grand canapé occupe presque tout le salon.",
+  "glosses": {
+   "en": {
+    "simple": "to occupy; to take up",
+    "standard": "to occupy; to take up — to fill a place, space or time"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "occupé",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "profiter",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/pʁɔ.fi.te/",
+  "tl_simple": "Utiliser une bonne chose ou un bon moment pour en avoir le plaisir ou l'aide.",
+  "tl_standard": "Tirer avantage ou plaisir d'une chose, d'une occasion ou d'un moment favorable.",
+  "example": "Elle profite du beau temps pour marcher au bord de la mer.",
+  "glosses": {
+   "en": {
+    "simple": "to take advantage; to enjoy",
+    "standard": "to take advantage of; to enjoy; to benefit from — to make good use of something favourable"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "profité",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "revanche",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ʁə.vɑ̃ʃ/",
+  "tl_simple": "C'est ce qu'on fait quand on rend à quelqu'un le mal qu'il nous a fait.",
+  "tl_standard": "Action de rendre à quelqu'un le mal qu'il nous a fait, ou de gagner après une défaite.",
+  "example": "Il prépare sa revanche après cette défaite.",
+  "glosses": {
+   "en": {
+    "simple": "revenge",
+    "standard": "revenge — harming or beating someone back after a wrong or a defeat"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "revanches"
+  }
+ },
+ {
+  "lemma": "sauver",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/so.ve/",
+  "tl_simple": "Sortir une personne ou un animal d'un grand danger pour qu'il reste en vie.",
+  "tl_standard": "Tirer une personne ou un animal d'un danger grave et le mettre en sécurité.",
+  "example": "Les pompiers ont sauvé l'enfant de la maison en feu.",
+  "glosses": {
+   "en": {
+    "simple": "to save; to rescue",
+    "standard": "to save; to rescue — to bring someone out of serious danger"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "sauvé",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "scolaire",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/skɔ.lɛʁ/",
+  "tl_simple": "Ce mot parle de l'école et de ce qui s'y passe, comme les cours et les livres des élèves.",
+  "tl_standard": "Qui concerne l'école, l'enseignement ou la vie des élèves.",
+  "example": "L'année scolaire commence au début du mois de septembre.",
+  "glosses": {
+   "en": {
+    "simple": "school; academic",
+    "standard": "school; academic — relating to school, teaching or pupils"
+   }
+  },
+  "lexical": {
+   "feminine": "scolaire",
+   "masculine_plural": "scolaires",
+   "feminine_plural": "scolaires"
+  }
+ },
+ {
+  "lemma": "spécial",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/spe.sjal/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas comme les autres, qu'elle est différente ou faite pour une raison précise.",
+  "tl_standard": "Qui diffère de l'ordinaire ou qui est destiné à un usage ou à une occasion particulière.",
+  "example": "Elle a préparé un repas spécial pour l'anniversaire de sa mère.",
+  "glosses": {
+   "en": {
+    "simple": "special",
+    "standard": "special — different from the ordinary, or made for a particular purpose"
+   }
+  },
+  "lexical": {
+   "feminine": "spéciale",
+   "masculine_plural": "spéciaux",
+   "feminine_plural": "spéciales"
+  }
+ },
+ {
+  "lemma": "total",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/tɔ.tal/",
+  "tl_simple": "Ce mot dit qu'une chose est entière, sans aucune partie qui manque.",
+  "tl_standard": "Qui comprend la totalité de quelque chose, sans rien laisser de côté.",
+  "example": "Après la panne, il y avait un silence total dans la maison.",
+  "glosses": {
+   "en": {
+    "simple": "total; complete",
+    "standard": "total; complete; entire — covering the whole of something, with nothing left out"
+   }
+  },
+  "lexical": {
+   "feminine": "totale",
+   "masculine_plural": "totaux",
+   "feminine_plural": "totales"
+  }
+ },
+ {
+  "lemma": "troupe",
+  "pos": "noun",
+  "confidence": 0.91,
+  "pronunciation": "/tʁup/",
+  "tl_simple": "C'est un groupe de personnes qui travaillent ou voyagent ensemble, par exemple pour jouer une pièce de théâtre.",
+  "tl_standard": "Groupe organisé de personnes qui agissent ensemble, notamment des artistes ou des soldats.",
+  "example": "Une troupe de théâtre joue dans notre ville ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "troupe; troop; company",
+    "standard": "troupe; troop; company — an organised group of people acting together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "troupes"
+  }
+ },
+ {
+  "lemma": "télévision",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/te.le.vi.zjɔ̃/",
+  "tl_simple": "C'est l'écran dans le salon où l'on regarde des films et les nouvelles, et aussi ce qu'on y regarde.",
+  "tl_standard": "Appareil qui reçoit et montre des images et des sons diffusés de loin, et l'ensemble des programmes ainsi diffusés.",
+  "example": "Nous regardons la télévision après le dîner.",
+  "glosses": {
+   "en": {
+    "simple": "television",
+    "standard": "television — the set in the home and the programmes shown on it"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "télévisions"
+  }
+ },
+ {
+  "lemma": "accueil",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/a.kœj/",
+  "tl_simple": "C'est la façon dont on reçoit quelqu'un qui arrive, avec des mots gentils et un sourire.",
+  "tl_standard": "Manière de recevoir une personne qui arrive et de lui souhaiter la bienvenue.",
+  "example": "Merci pour votre accueil chaleureux, nous sommes très contents.",
+  "glosses": {
+   "en": {
+    "simple": "welcome; reception",
+    "standard": "welcome; reception — the way someone arriving is received"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "accueils"
+  }
+ },
+ {
+  "lemma": "bien",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/bjɛ̃/",
+  "tl_simple": "C'est une chose qui appartient à une personne et qui a de la valeur, comme une maison ou un terrain.",
+  "tl_standard": "Chose ou ensemble de choses qui appartiennent à une personne et ont une valeur.",
+  "example": "Cette maison est le bien le plus cher de la famille.",
+  "glosses": {
+   "en": {
+    "simple": "goods; property; asset",
+    "standard": "goods; property; asset — something valuable that belongs to a person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "biens"
+  }
+ },
+ {
+  "lemma": "cadeau",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ka.do/",
+  "tl_simple": "C'est une chose qu'on donne à quelqu'un pour lui faire plaisir, par exemple le jour de son anniversaire.",
+  "tl_standard": "Objet offert à quelqu'un pour lui faire plaisir, souvent lors d'une fête.",
+  "example": "Elle a reçu un beau cadeau pour son anniversaire.",
+  "glosses": {
+   "en": {
+    "simple": "gift; present",
+    "standard": "gift; present — something given to someone to please them"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "cadeaux"
+  }
+ },
+ {
+  "lemma": "cent",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/sɑ̃/",
+  "tl_simple": "C'est le nombre qu'on dit juste après quatre-vingt-dix-neuf quand on compte.",
+  "tl_standard": "Nombre cardinal qui suit quatre-vingt-dix-neuf et précède cent un.",
+  "example": "Il y a cent élèves dans cette école.",
+  "glosses": {
+   "en": {
+    "simple": "hundred",
+    "standard": "hundred — the number that comes after ninety-nine"
+   }
+  },
+  "lexical": {
+   "forms": "cents when multiplied exactly and not followed by another number"
+  }
+ },
+ {
+  "lemma": "colère",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ.lɛʁ/",
+  "tl_simple": "C'est le sentiment fort qu'on a quand quelque chose nous fâche beaucoup et qu'on a envie de crier.",
+  "tl_standard": "Sentiment violent de mécontentement contre une personne ou une chose qui nous a offensés.",
+  "example": "Sa colère est vite passée et elle a souri de nouveau.",
+  "glosses": {
+   "en": {
+    "simple": "anger",
+    "standard": "anger — the strong feeling of being very annoyed or offended"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "colères"
+  }
+ },
+ {
+  "lemma": "conduire",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.dɥiʁ/",
+  "tl_simple": "Faire avancer une voiture et la diriger sur la route.",
+  "tl_standard": "Diriger un véhicule en marche, notamment une automobile, sur la route.",
+  "example": "Elle conduit sa voiture avec prudence sous la pluie.",
+  "glosses": {
+   "en": {
+    "simple": "to drive",
+    "standard": "to drive — to control a vehicle moving along the road"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "conduit",
+   "irregular": true,
+   "present_je": "conduis",
+   "present_nous": "conduisons",
+   "present_ils": "conduisent"
+  }
+ },
+ {
+  "lemma": "dormir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/dɔʁ.miʁ/",
+  "tl_simple": "Être dans le sommeil, les yeux fermés, comme la nuit dans son lit.",
+  "tl_standard": "Être dans l'état de sommeil, en repos, les yeux fermés et sans conscience du monde extérieur.",
+  "example": "Le bébé dort tranquillement dans son lit.",
+  "glosses": {
+   "en": {
+    "simple": "to sleep",
+    "standard": "to sleep — to rest in sleep with the eyes closed"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "auxiliary": "avoir",
+   "past_participle": "dormi",
+   "irregular": true,
+   "present_je": "dors",
+   "present_nous": "dormons",
+   "present_ils": "dorment"
+  }
+ },
+ {
+  "lemma": "dépendre",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/de.pɑ̃dʁ/",
+  "tl_simple": "Ne pas pouvoir exister ou se décider seul, parce qu'une autre chose ou une autre personne décide.",
+  "tl_standard": "Être sous l'influence ou l'autorité d'une personne ou d'une chose, ou en résulter.",
+  "example": "Notre voyage dépend du temps qu'il fera demain.",
+  "glosses": {
+   "en": {
+    "simple": "to depend",
+    "standard": "to depend — to be decided or influenced by someone or something else"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "dépendu",
+   "irregular": false,
+   "present_je": "dépends",
+   "present_nous": "dépendons",
+   "present_ils": "dépendent"
+  }
+ },
+ {
+  "lemma": "excellent",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɛk.se.lɑ̃/",
+  "tl_simple": "Ce mot dit qu'une chose est très bonne, parmi les meilleures.",
+  "tl_standard": "Qui est d'une qualité supérieure, très bon dans son genre.",
+  "example": "Ce restaurant sert un excellent poisson.",
+  "glosses": {
+   "en": {
+    "simple": "excellent",
+    "standard": "excellent — extremely good, among the best of its kind"
+   }
+  },
+  "lexical": {
+   "feminine": "excellente",
+   "masculine_plural": "excellents",
+   "feminine_plural": "excellentes"
+  }
+ },
+ {
+  "lemma": "hasard",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/a.zaʁ/",
+  "tl_simple": "C'est ce qui fait arriver une chose sans qu'on l'ait voulu ni prévu, comme rencontrer un ami loin de chez soi.",
+  "tl_standard": "Cause imprévisible d'événements qui arrivent sans avoir été voulus ni prévus.",
+  "example": "Je l'ai rencontré par hasard à la gare.",
+  "glosses": {
+   "en": {
+    "simple": "chance; coincidence",
+    "standard": "chance; coincidence — what makes things happen without being planned or expected"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "hasards"
+  }
+ },
+ {
+  "lemma": "jaune",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ʒon/",
+  "tl_simple": "Ce mot dit la couleur du soleil et des bananes mûres.",
+  "tl_standard": "Qui est de la couleur du soleil, du citron ou de l'or.",
+  "example": "Elle porte une robe jaune très claire.",
+  "glosses": {
+   "en": {
+    "simple": "yellow",
+    "standard": "yellow — the colour of the sun, lemons or ripe bananas"
+   }
+  },
+  "lexical": {
+   "feminine": "jaune",
+   "masculine_plural": "jaunes",
+   "feminine_plural": "jaunes"
+  }
+ },
+ {
+  "lemma": "joli",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʒɔ.li/",
+  "tl_simple": "Ce mot dit qu'une personne ou une chose plaît aux yeux, qu'elle est agréable à regarder.",
+  "tl_standard": "Qui plaît par son aspect gracieux ou charmant.",
+  "example": "C'est un joli petit village près de la rivière.",
+  "glosses": {
+   "en": {
+    "simple": "pretty",
+    "standard": "pretty — pleasant and charming to look at"
+   }
+  },
+  "lexical": {
+   "feminine": "jolie",
+   "masculine_plural": "jolis",
+   "feminine_plural": "jolies"
+  }
+ },
+ {
+  "lemma": "longueur",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/lɔ̃.ɡœʁ/",
+  "tl_simple": "C'est la mesure d'une chose d'un bout à l'autre, dans le sens le plus grand.",
+  "tl_standard": "Dimension d'une chose mesurée d'une extrémité à l'autre, dans son sens le plus étendu.",
+  "example": "La longueur de la table est de deux mètres.",
+  "glosses": {
+   "en": {
+    "simple": "length",
+    "standard": "length — how long something is from one end to the other"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "longueurs"
+  }
+ },
+ {
+  "lemma": "minimum",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/mi.ni.mɔm/",
+  "tl_simple": "C'est la plus petite quantité ou le plus bas niveau possible ou permis.",
+  "tl_standard": "La plus petite quantité, valeur ou limite possible ou exigée.",
+  "example": "Il faut un minimum de sommeil pour rester en forme.",
+  "glosses": {
+   "en": {
+    "simple": "minimum",
+    "standard": "minimum — the smallest amount or lowest level possible or required"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "minimums"
+  }
+ },
+ {
+  "lemma": "mort",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/mɔʁ/",
+  "tl_simple": "On dit cela d'une personne ou d'un animal qui ne vit plus.",
+  "tl_standard": "Qui a cessé de vivre, en parlant d'un être vivant.",
+  "example": "Le poisson est mort ce matin.",
+  "glosses": {
+   "en": {
+    "simple": "dead",
+    "standard": "dead — no longer alive, of a person or an animal"
+   }
+  },
+  "lexical": {
+   "feminine": "morte",
+   "masculine_plural": "morts",
+   "feminine_plural": "mortes"
+  }
+ }
+]

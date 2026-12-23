@@ -1,0 +1,107 @@
+{
+ "ok": 9,
+ "fixed": 16,
+ "skipped": 0,
+ "items": {
+  "parfait": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "port": {
+   "v": "fix",
+   "note": "tl_simple widened to river ports, matching tl_standard; cargo-loading requirement dropped from tl_standard"
+  },
+  "professeur": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "transport": {
+   "v": "fix",
+   "note": "removed means-of-transport sense joined into tl_standard and its plural; taught sense is the carrying"
+  },
+  "vitesse": {
+   "v": "fix",
+   "note": "broadened beyond movement to how fast something happens; child definition recast"
+  },
+  "étranger": {
+   "v": "fix",
+   "note": "tl_simple widened to concerning another country, matching tl_standard"
+  },
+  "américain": {
+   "v": "fix",
+   "note": "tl_simple aligned with tl_standard (from the United States, not only coming from there)"
+  },
+  "cheveu": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "dollar": {
+   "v": "fix",
+   "note": "tl_simple corrected: a unit of money, not money in general"
+  },
+  "dossier": {
+   "v": "fix",
+   "note": "broadened beyond paper to electronic files; folder-storage requirement dropped from tl_standard"
+  },
+  "hiver": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "hôpital": {
+   "v": "fix",
+   "note": "tl_simple no longer requires doctors specifically"
+  },
+  "importance": {
+   "v": "fix",
+   "note": "removed requirement that it matter a lot; importance can be small"
+  },
+  "lutte": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "marine": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "ouvrir": {
+   "v": "fix",
+   "note": "tl_simple broadened beyond doors and boxes"
+  },
+  "pression": {
+   "v": "fix",
+   "note": "removed social-influence sense joined into tl_standard and gloss; taught sense is physical pressure"
+  },
+  "puissance": {
+   "v": "fix",
+   "note": "standard gloss aligned with engine example (force/effect, not only influencing others)"
+  },
+  "religion": {
+   "v": "fix",
+   "note": "tl_simple aligned with tl_standard by including practices"
+  },
+  "stade": {
+   "v": "fix",
+   "note": "tl_simple broadened beyond matches to sport and shows; 'très grand' softened"
+  },
+  "théâtre": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "volonté": {
+   "v": "fix",
+   "note": "narrowed to willpower shown in example, dropping wish sense and its plural"
+  },
+  "élève": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  },
+  "évolution": {
+   "v": "fix",
+   "note": "removed 'slow/gradual' requirement; evolution can be rapid"
+  },
+  "adorer": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all sound."
+  }
+ }
+}

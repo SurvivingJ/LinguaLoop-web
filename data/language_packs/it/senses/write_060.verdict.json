@@ -1,0 +1,107 @@
+{
+ "ok": 6,
+ "fixed": 19,
+ "skipped": 0,
+ "items": {
+  "rifiuto": {
+   "v": "fix",
+   "note": "Waste need not already be collected for disposal."
+  },
+  "mobile (noun)": {
+   "v": "fix",
+   "note": "Furniture is not only in a room or for sitting, sleeping or storage."
+  },
+  "mobile (adjective)": {
+   "v": "fix",
+   "note": "Aligned child definition with moving itself as well as being moved."
+  },
+  "verificare": {
+   "v": "fix",
+   "note": "Checking is not only looking; added present_io."
+  },
+  "ospite": {
+   "v": "fix",
+   "note": "A guest need not stay overnight; dinner and event guests included."
+  },
+  "sostanza": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "proveniente": {
+   "v": "fix",
+   "note": "People as well as things can come from a place or source."
+  },
+  "pesce": {
+   "v": "fix",
+   "note": "A fish need not be swimming; removed swimming as a defining requirement."
+  },
+  "ripresa": {
+   "v": "fix",
+   "note": "Corrected voiced s in pronunciation."
+  },
+  "resistenza": {
+   "v": "fix",
+   "note": "Broadened beyond a person pushing or wanting change; omitted plural belonging chiefly to other senses."
+  },
+  "amministrativo": {
+   "v": "fix",
+   "note": "Administrative matters are not only a person's work of managing."
+  },
+  "tassa": {
+   "v": "fix",
+   "note": "Taxes are also paid by businesses and not only for public services."
+  },
+  "fissare": {
+   "v": "fix",
+   "note": "Something set can later be changed; added present_io."
+  },
+  "castello": {
+   "v": "fix",
+   "note": "Removed large size and towers as requirements."
+  },
+  "esporre": {
+   "v": "fix",
+   "note": "Exhibiting need not be in a public place or visible to everyone; corrected open o."
+  },
+  "musicale": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "blu": {
+   "v": "fix",
+   "note": "Colour no longer defined by the sea."
+  },
+  "portata": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "pubblicità": {
+   "v": "fix",
+   "note": "Advertising also promotes services and ideas, not only selling things; omitted plural belonging to advertisements."
+  },
+  "tour": {
+   "v": "fix",
+   "note": "A tour need not be organised; removed joined guided-visit wording."
+  },
+  "venerdì": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "fianco": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "differente": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "pranzo": {
+   "v": "fix",
+   "note": "Lunch need not be the main meal."
+  },
+  "scoperta": {
+   "v": "fix",
+   "note": "A discovery need not be unknown to everyone beforehand."
+  }
+ }
+}

@@ -1,0 +1,464 @@
+[
+ {
+  "confidence": 0.9,
+  "example": "El libro de Ana está aquí.",
+  "glosses": {
+   "en": {
+    "simple": "of",
+    "standard": "of — possession or belonging"
+   }
+  },
+  "lemma": "de",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ˈde/",
+  "tl_simple": "Dice a quién pertenece una cosa.",
+  "tl_standard": "Preposición que indica posesión o pertenencia respecto a una persona o cosa."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La casa es grande.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — feminine singular"
+   }
+  },
+  "lemma": "la",
+  "lexical": {
+   "forms": {
+    "plural": "las"
+   },
+   "gender": "f",
+   "number": "sg"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈla/",
+  "tl_simple": "Va antes de palabras como casa cuando ya sabemos de cuál hablamos.",
+  "tl_standard": "Artículo determinado femenino singular que acompaña a un sustantivo ya conocido o identificado."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Creo que Ana viene hoy.",
+  "glosses": {
+   "en": {
+    "simple": "that",
+    "standard": "that — introduces a reported or thought clause"
+   }
+  },
+  "lemma": "que",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/ˈke/",
+  "tl_simple": "Une dos partes y presenta una idea dicha o pensada por alguien.",
+  "tl_standard": "Conjunción que introduce una oración subordinada dependiente de un verbo de decir o pensar."
+ },
+ {
+  "confidence": 0.93,
+  "example": "El libro que leo es nuevo.",
+  "glosses": {
+   "en": {
+    "simple": "who; which; that",
+    "standard": "which; that; who — relative and invariable"
+   }
+  },
+  "lemma": "que",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈke/",
+  "tl_simple": "Vuelve a hablar de la persona o cosa nombrada justo antes.",
+  "tl_standard": "Pronombre relativo invariable que retoma un antecedente de persona o cosa."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El perro duerme aquí.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — masculine singular"
+   }
+  },
+  "lemma": "el",
+  "lexical": {
+   "forms": {
+    "plural": "los"
+   },
+   "gender": "m",
+   "number": "sg"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈel/",
+  "tl_simple": "Va antes de palabras como perro cuando ya sabemos de cuál hablamos.",
+  "tl_standard": "Artículo determinado masculino singular que acompaña a un sustantivo ya conocido o identificado."
+ },
+ {
+  "confidence": 0.9,
+  "example": "El gato está en casa.",
+  "glosses": {
+   "en": {
+    "simple": "in",
+    "standard": "in — inside a place"
+   }
+  },
+  "lemma": "en",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ˈen/",
+  "tl_simple": "Dice que una cosa está dentro de un lugar.",
+  "tl_standard": "Preposición que indica el lugar interior donde está o sucede algo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ana y Luis vienen hoy.",
+  "glosses": {
+   "en": {
+    "simple": "and",
+    "standard": "and — joins words or clauses"
+   }
+  },
+  "lemma": "y",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/ˈi/",
+  "tl_simple": "Une dos palabras o dos ideas.",
+  "tl_standard": "Conjunción copulativa que une elementos u oraciones del mismo nivel."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Voy a Madrid mañana.",
+  "glosses": {
+   "en": {
+    "simple": "to",
+    "standard": "to — direction or destination"
+   }
+  },
+  "lemma": "a",
+  "lexical": {
+   "contraction": "al"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈa/",
+  "tl_simple": "Muestra el lugar hacia donde va alguien.",
+  "tl_standard": "Preposición que indica la dirección o el destino de un movimiento."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Los niños juegan fuera.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — masculine plural"
+   }
+  },
+  "lemma": "los",
+  "lexical": {
+   "forms": {
+    "singular": "el"
+   },
+   "gender": "m",
+   "number": "pl"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈlos/",
+  "tl_simple": "Va antes de palabras como perros cuando ya sabemos de cuáles hablamos.",
+  "tl_standard": "Artículo determinado masculino plural que acompaña a sustantivos ya conocidos o identificados."
+ },
+ {
+  "confidence": 0.95,
+  "example": "No quiero salir hoy.",
+  "glosses": {
+   "en": {
+    "simple": "not",
+    "standard": "not — placed before the verb"
+   }
+  },
+  "lemma": "no",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈno/",
+  "tl_simple": "Sirve para negar una acción o una idea.",
+  "tl_standard": "Adverbio de negación que se antepone al verbo para negar la acción."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Tengo un perro pequeño.",
+  "glosses": {
+   "en": {
+    "simple": "a",
+    "standard": "a; an — masculine singular"
+   }
+  },
+  "lemma": "un",
+  "lexical": {
+   "forms": {
+    "feminine": "una",
+    "plural": "unos"
+   },
+   "gender": "m",
+   "number": "sg"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈun/",
+  "tl_simple": "Va antes de palabras como perro para presentar algo nuevo.",
+  "tl_standard": "Artículo indeterminado masculino singular que presenta un sustantivo no identificado."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ana se lava las manos.",
+  "glosses": {
+   "en": {
+    "simple": "oneself",
+    "standard": "himself; herself; themselves — third-person reflexive"
+   }
+  },
+  "lemma": "se",
+  "lexical": {
+   "person": "3"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈse/",
+  "tl_simple": "Muestra que la acción vuelve hacia la misma persona.",
+  "tl_standard": "Pronombre reflexivo de tercera persona que indica que la acción recae sobre el sujeto."
+ },
+ {
+  "confidence": 0.9,
+  "example": "No salí por la lluvia.",
+  "glosses": {
+   "en": {
+    "simple": "because of",
+    "standard": "because of; for — introduces a cause or reason"
+   }
+  },
+  "lemma": "por",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ˈpoɾ/",
+  "tl_simple": "Explica la causa o el motivo de algo.",
+  "tl_standard": "Preposición que introduce la causa o el motivo de una acción o situación."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ana es una buena médica.",
+  "glosses": {
+   "en": {
+    "simple": "to be",
+    "standard": "to be — identity or characteristic, not state or place"
+   }
+  },
+  "lemma": "ser",
+  "lexical": {
+   "class": "irregular",
+   "present_yo": "soy",
+   "stem_change": "irregular"
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈseɾ/",
+  "tl_simple": "Dice cómo es una persona o una cosa.",
+  "tl_standard": "Verbo que expresa la identidad o las características esenciales del sujeto."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Las casas son grandes.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — feminine plural"
+   }
+  },
+  "lemma": "las",
+  "lexical": {
+   "forms": {
+    "singular": "la"
+   },
+   "gender": "f",
+   "number": "pl"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈlas/",
+  "tl_simple": "Va antes de palabras como casas cuando ya sabemos de cuáles hablamos.",
+  "tl_standard": "Artículo determinado femenino plural que acompaña a sustantivos ya conocidos o identificados."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Voy con Ana al parque.",
+  "glosses": {
+   "en": {
+    "simple": "with",
+    "standard": "with; together with"
+   }
+  },
+  "lemma": "con",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ˈkon/",
+  "tl_simple": "Dice que dos personas o cosas están juntas.",
+  "tl_standard": "Preposición que indica compañía o presencia conjunta."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Tengo una casa pequeña.",
+  "glosses": {
+   "en": {
+    "simple": "a",
+    "standard": "a; an — feminine singular"
+   }
+  },
+  "lemma": "una",
+  "lexical": {
+   "forms": {
+    "masculine": "un",
+    "plural": "unas"
+   },
+   "gender": "f",
+   "number": "sg"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈu.na/",
+  "tl_simple": "Va antes de palabras como casa para presentar algo nuevo.",
+  "tl_standard": "Artículo indeterminado femenino singular que presenta un sustantivo no identificado."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Estudio para aprender español.",
+  "glosses": {
+   "en": {
+    "simple": "in order to",
+    "standard": "for; in order to — introduces purpose"
+   }
+  },
+  "lemma": "para",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ˈpa.ɾa/",
+  "tl_simple": "Explica el fin o el objetivo de una acción.",
+  "tl_standard": "Preposición que introduce la finalidad u objetivo de una acción."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Veo a Luis y lo saludo.",
+  "glosses": {
+   "en": {
+    "simple": "him",
+    "standard": "him; it — masculine direct object"
+   }
+  },
+  "lemma": "lo",
+  "lexical": {
+   "forms": {
+    "plural": "los"
+   },
+   "gender": "m",
+   "number": "sg",
+   "person": "3"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈlo/",
+  "tl_simple": "Ocupa el lugar de un hombre o de algo como el libro ya nombrado.",
+  "tl_standard": "Pronombre personal átono de tercera persona masculina singular usado como complemento directo."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ana perdió su libro ayer.",
+  "glosses": {
+   "en": {
+    "simple": "his; her; their; your",
+    "standard": "his; her; its; their; your (formal) — owner is ambiguous"
+   }
+  },
+  "lemma": "su",
+  "lexical": {
+   "forms": {
+    "plural": "sus"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈsu/",
+  "tl_simple": "Dice que una cosa pertenece a otra persona.",
+  "tl_standard": "Determinante posesivo de tercera persona que indica pertenencia a él, ella, ellos, ellas o usted."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Corre como el viento.",
+  "glosses": {
+   "en": {
+    "simple": "like",
+    "standard": "like; as — introduces a comparison"
+   }
+  },
+  "lemma": "como",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈko.mo/",
+  "tl_simple": "Sirve para comparar una persona o cosa con otra.",
+  "tl_standard": "Adverbio que introduce una comparación de semejanza entre dos personas o cosas."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ana me llama cada día.",
+  "glosses": {
+   "en": {
+    "simple": "me",
+    "standard": "me; to me; myself — unstressed"
+   }
+  },
+  "lemma": "me",
+  "lexical": {
+   "number": "sg",
+   "person": "1"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈme/",
+  "tl_simple": "Habla de la persona que dice la frase cuando recibe la acción.",
+  "tl_standard": "Pronombre personal átono de primera persona singular que designa al hablante como complemento."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Quiero más agua, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "more",
+    "standard": "more — greater quantity or degree"
+   }
+  },
+  "lemma": "más",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈmas/",
+  "tl_simple": "Dice que hay una cantidad mayor.",
+  "tl_standard": "Adverbio comparativo que indica una cantidad o grado mayor."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Si llueve, me quedo en casa.",
+  "glosses": {
+   "en": {
+    "simple": "if",
+    "standard": "if — introduces a condition"
+   }
+  },
+  "lemma": "si",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/ˈsi/",
+  "tl_simple": "Presenta una condición para que algo pueda pasar.",
+  "tl_standard": "Conjunción que introduce una condición de la que depende otra acción."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Quiero ir, pero estoy cansado.",
+  "glosses": {
+   "en": {
+    "simple": "but",
+    "standard": "but; yet — introduces a limitation or contrast"
+   }
+  },
+  "lemma": "pero",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/ˈpe.ɾo/",
+  "tl_simple": "Une dos ideas cuando la segunda limita o cambia la primera.",
+  "tl_standard": "Conjunción adversativa que introduce una idea que limita o contradice la anterior."
+ }
+]

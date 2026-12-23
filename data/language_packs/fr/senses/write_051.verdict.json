@@ -1,0 +1,107 @@
+{
+ "ok": 7,
+ "fixed": 18,
+ "skipped": 0,
+ "items": {
+  "tv": {
+   "v": "fix",
+   "note": "Aligned to the programmes sense shown by the example; removed the joined set sense and its plural."
+  },
+  "urgence": {
+   "v": "fix",
+   "note": "Broadened beyond needing help to needing immediate action."
+  },
+  "accepter": {
+   "v": "fix",
+   "note": "Broadened beyond offers to receiving or admitting something without refusing it."
+  },
+  "agent": {
+   "v": "fix",
+   "note": "Removed the official-work requirement; an agent can act for a private business."
+  },
+  "agriculture": {
+   "v": "fix",
+   "note": "Broadened beyond food to other uses of crops and animals."
+  },
+  "améliorer": {
+   "v": "fix",
+   "note": "Corrected the child definition's grammar."
+  },
+  "auto": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "cancer": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "championnat": {
+   "v": "fix",
+   "note": "Removed the large-size requirement and broadened beyond sport."
+  },
+  "chasse": {
+   "v": "fix",
+   "note": "Broadened beyond people hunting."
+  },
+  "complet": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "complexe": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "concert": {
+   "v": "fix",
+   "note": "Removed the public requirement and included singing in the child definition."
+  },
+  "constitution": {
+   "v": "fix",
+   "note": "Removed the requirement that it fix citizens' rights."
+  },
+  "déclaration": {
+   "v": "fix",
+   "note": "Broadened beyond public or official statements."
+  },
+  "développer": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "forcément": {
+   "v": "fix",
+   "note": "Example replaced; tiredness after running is not inevitable."
+  },
+  "gérer": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "heureusement": {
+   "v": "fix",
+   "note": "Broadened to cover a bad outcome avoided by luck, matching the example."
+  },
+  "impact": {
+   "v": "fix",
+   "note": "Removed the strong/important requirement; an impact can be small."
+  },
+  "inscrire": {
+   "v": "fix",
+   "note": "Removed the joined write-down/record sense from the standard definition."
+  },
+  "joie": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "kilomètre": {
+   "v": "fix",
+   "note": "Removed the merely-typical villages illustration."
+  },
+  "local": {
+   "v": "fix",
+   "note": "Broadened beyond the place where one lives; local is relative to a particular place."
+  },
+  "métier": {
+   "v": "fix",
+   "note": "Removed the manual-or-technical restriction; a profession can be intellectual."
+  }
+ }
+}

@@ -1,0 +1,458 @@
+[
+  {
+    "lemma": "ancora",
+    "pos": "adverb",
+    "confidence": 0.95,
+    "pronunciation": "/an.ˈko.ra/",
+    "tl_simple": "Dice che una cosa continua come prima e non è finita.",
+    "tl_standard": "Avverbio che indica che una situazione continua nel presente senza essere finita.",
+    "example": "Marco è ancora a casa.",
+    "glosses": {
+      "en": {
+        "simple": "still",
+        "standard": "still; yet — continuing up to now"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "ancora",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈan.ko.ra/",
+    "tl_simple": "È una cosa pesante, spesso di metallo, che tiene ferma una barca nell'acqua.",
+    "tl_standard": "Strumento pesante, di solito di metallo, che si cala in acqua per tenere ferma un'imbarcazione.",
+    "example": "La barca è ferma con l'ancora.",
+    "glosses": {
+      "en": {
+        "simple": "anchor",
+        "standard": "anchor — for holding a boat in place"
+      }
+    },
+    "lexical": {
+      "article": "l'",
+      "gender": "f",
+      "plural": "ancore"
+    }
+  },
+  {
+    "lemma": "chi",
+    "pos": "pronoun",
+    "confidence": 0.93,
+    "pronunciation": "/ˈki/",
+    "tl_simple": "Si usa per fare una domanda su una persona.",
+    "tl_standard": "Pronome interrogativo usato per chiedere l'identità di una persona.",
+    "example": "Chi viene a cena stasera?",
+    "glosses": {
+      "en": {
+        "simple": "who",
+        "standard": "who — asking about a person"
+      }
+    },
+    "lexical": {
+      "invariable": true
+    }
+  },
+  {
+    "lemma": "giorno",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈdʒor.no/",
+    "tl_simple": "È il tempo che va da una mattina alla mattina dopo.",
+    "tl_standard": "Periodo di ventiquattro ore compreso tra una mezzanotte e la successiva.",
+    "example": "Oggi è un giorno di festa.",
+    "glosses": {
+      "en": {
+        "simple": "day",
+        "standard": "day — a period of twenty-four hours"
+      }
+    },
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "giorni"
+    }
+  },
+  {
+    "lemma": "trovare",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/tro.ˈva.re/",
+    "tl_simple": "Vuol dire scoprire dove sta una cosa o una persona.",
+    "tl_standard": "Verbo che indica lo scoprire dove si trova qualcuno o qualcosa, spesso dopo averlo cercato.",
+    "example": "Ho trovato le chiavi in cucina.",
+    "glosses": {
+      "en": {
+        "simple": "to find",
+        "standard": "to find; to locate"
+      }
+    },
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-are"
+    }
+  },
+  {
+    "lemma": "volta",
+    "pos": "noun",
+    "confidence": 0.93,
+    "pronunciation": "/ˈvɔl.ta/",
+    "tl_simple": "Dice uno dei momenti in cui succede una cosa.",
+    "tl_standard": "Ciascuna delle occasioni in cui un fatto si ripete o si presenta.",
+    "example": "Questa volta arrivo in orario.",
+    "glosses": {
+      "en": {
+        "simple": "time",
+        "standard": "time — an occasion, as in this time"
+      }
+    },
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "volte"
+    }
+  },
+  {
+    "lemma": "dare",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈda.re/",
+    "tl_simple": "Vuol dire mettere una cosa nelle mani di un'altra persona.",
+    "tl_standard": "Verbo che indica il consegnare qualcosa a qualcuno, in modo che lo riceva.",
+    "example": "Do il libro a Maria.",
+    "glosses": {
+      "en": {
+        "simple": "to give",
+        "standard": "to give; to hand over"
+      }
+    },
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-are",
+      "irregular": true
+    }
+  },
+  {
+    "lemma": "persona",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/per.ˈso.na/",
+    "tl_simple": "È un uomo, una donna o un bambino.",
+    "tl_standard": "Essere umano, considerato come individuo.",
+    "example": "C'è una persona alla porta.",
+    "glosses": {
+      "en": {
+        "simple": "person",
+        "standard": "person; individual"
+      }
+    },
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "persone"
+    }
+  },
+  {
+    "lemma": "tempo",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈtɛm.po/",
+    "tl_simple": "È quello che passa mentre facciamo le cose, come le ore e i giorni.",
+    "tl_standard": "Dimensione in cui gli eventi si succedono e che si misura in ore, giorni e anni.",
+    "example": "Non ho tempo per uscire oggi.",
+    "glosses": {
+      "en": {
+        "simple": "time",
+        "standard": "time — hours and days passing"
+      }
+    },
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "tempi"
+    }
+  },
+  {
+    "lemma": "senza",
+    "pos": "preposition",
+    "confidence": 0.95,
+    "pronunciation": "/ˈsɛn.tsa/",
+    "tl_simple": "Dice che una cosa manca o non c'è.",
+    "tl_standard": "Preposizione che indica assenza o mancanza di qualcosa o di qualcuno.",
+    "example": "Bevo il caffè senza zucchero.",
+    "glosses": {
+      "en": {
+        "simple": "without",
+        "standard": "without; lacking"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "pensare",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/pen.ˈsa.re/",
+    "tl_simple": "Vuol dire usare la testa per capire o ricordare le cose.",
+    "tl_standard": "Verbo che indica l'attività della mente che forma idee, giudizi o ricordi.",
+    "example": "Penso spesso alla mia famiglia.",
+    "glosses": {
+      "en": {
+        "simple": "to think",
+        "standard": "to think; to consider"
+      }
+    },
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-are"
+    }
+  },
+  {
+    "lemma": "quale",
+    "pos": "determiner",
+    "confidence": 0.93,
+    "pronunciation": "/ˈkwa.le/",
+    "tl_simple": "Si usa per chiedere di scegliere una cosa tra altre.",
+    "tl_standard": "Aggettivo interrogativo che chiede di identificare una cosa o una persona tra più possibilità.",
+    "example": "Quale libro vuoi leggere?",
+    "glosses": {
+      "en": {
+        "simple": "which",
+        "standard": "which; what — asking to identify one"
+      }
+    },
+    "lexical": {
+      "plural": "quali"
+    }
+  },
+  {
+    "lemma": "mai",
+    "pos": "adverb",
+    "confidence": 0.93,
+    "pronunciation": "/ˈmaj/",
+    "tl_simple": "Dice che una cosa non succede in nessun momento.",
+    "tl_standard": "Avverbio che indica che qualcosa non avviene in nessun momento.",
+    "example": "Non bevo mai il caffè la sera.",
+    "glosses": {
+      "en": {
+        "simple": "never",
+        "standard": "never; not ever"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "ogni",
+    "pos": "determiner",
+    "confidence": 0.93,
+    "pronunciation": "/ˈɔɲ.ɲi/",
+    "tl_simple": "Dice tutte le cose di un gruppo, una per una.",
+    "tl_standard": "Aggettivo indefinito invariabile che si riferisce a ciascun elemento di un insieme, considerato singolarmente.",
+    "example": "Ogni mattina bevo un caffè.",
+    "glosses": {
+      "en": {
+        "simple": "every",
+        "standard": "every; each — singular, invariable"
+      }
+    },
+    "lexical": {
+      "invariable": true,
+      "number": "sg"
+    }
+  },
+  {
+    "lemma": "parlare",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/par.ˈla.re/",
+    "tl_simple": "Vuol dire dire parole con la voce a qualcuno.",
+    "tl_standard": "Verbo che indica il comunicare con parole, esprimendo pensieri o informazioni.",
+    "example": "Parlo italiano con i miei amici.",
+    "glosses": {
+      "en": {
+        "simple": "to speak",
+        "standard": "to speak; to talk"
+      }
+    },
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-are"
+    }
+  },
+  {
+    "lemma": "primo",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/ˈpri.mo/",
+    "tl_simple": "Dice chi sta davanti a tutti gli altri in una fila o in una lista.",
+    "tl_standard": "Aggettivo ordinale che indica ciò che occupa il posto iniziale in una serie.",
+    "example": "Marco è il primo della fila.",
+    "glosses": {
+      "en": {
+        "simple": "first",
+        "standard": "first — before all the others in a series"
+      }
+    },
+    "lexical": {
+      "forms": "primo, prima, primi, prime"
+    }
+  },
+  {
+    "lemma": "tanto",
+    "pos": "determiner",
+    "confidence": 0.93,
+    "pronunciation": "/ˈtan.to/",
+    "tl_simple": "Dice che c'è una quantità molto grande di una cosa.",
+    "tl_standard": "Aggettivo indefinito che indica una quantità molto grande o superiore al normale.",
+    "example": "Ho tanto lavoro da fare oggi.",
+    "glosses": {
+      "en": {
+        "simple": "so much",
+        "standard": "so much; so many — a large quantity"
+      }
+    },
+    "lexical": {
+      "forms": "tanto, tanta, tanti, tante"
+    }
+  },
+  {
+    "lemma": "dove",
+    "pos": "adverb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈdo.ve/",
+    "tl_simple": "Si usa per chiedere in quale luogo sta una cosa o una persona.",
+    "tl_standard": "Avverbio interrogativo che chiede in quale luogo si trova o avviene qualcosa.",
+    "example": "Dove abiti adesso?",
+    "glosses": {
+      "en": {
+        "simple": "where",
+        "standard": "where — asking about a place"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "vita",
+    "pos": "noun",
+    "confidence": 0.93,
+    "pronunciation": "/ˈvi.ta/",
+    "tl_simple": "È il tempo in cui una persona o un animale è vivo.",
+    "tl_standard": "Periodo compreso tra la nascita e la morte di un essere vivente.",
+    "example": "La vita di mio nonno è stata lunga.",
+    "glosses": {
+      "en": {
+        "simple": "life",
+        "standard": "life — from birth to death"
+      }
+    },
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "vite"
+    }
+  },
+  {
+    "lemma": "secondo",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/se.ˈkon.do/",
+    "tl_simple": "Dice chi viene dopo il primo in una fila o in una lista.",
+    "tl_standard": "Aggettivo ordinale che indica ciò che occupa il posto dopo il primo in una serie.",
+    "example": "Abito al secondo piano.",
+    "glosses": {
+      "en": {
+        "simple": "second",
+        "standard": "second — after the first"
+      }
+    },
+    "lexical": {
+      "forms": "secondo, seconda, secondi, seconde"
+    }
+  },
+  {
+    "lemma": "secondo",
+    "pos": "preposition",
+    "confidence": 0.93,
+    "pronunciation": "/se.ˈkon.do/",
+    "tl_simple": "Dice chi ha detto una cosa o da dove viene un'idea.",
+    "tl_standard": "Preposizione che introduce la fonte di un'informazione, di un'opinione o di una regola.",
+    "example": "Secondo Marco, il treno è in ritardo.",
+    "glosses": {
+      "en": {
+        "simple": "according to",
+        "standard": "according to; in the view of"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "secondo",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/se.ˈkon.do/",
+    "tl_simple": "È una parte molto piccola di un minuto.",
+    "tl_standard": "Unità di misura del tempo, pari alla sessantesima parte di un minuto.",
+    "example": "Aspetta un secondo, arrivo subito.",
+    "glosses": {
+      "en": {
+        "simple": "second",
+        "standard": "second — unit of time"
+      }
+    },
+    "lexical": {
+      "article": "il",
+      "gender": "m",
+      "plural": "secondi"
+    }
+  },
+  {
+    "lemma": "no",
+    "pos": "adverb",
+    "confidence": 0.93,
+    "pronunciation": "/ˈnɔ/",
+    "tl_simple": "È la parola per rispondere in modo contrario o per rifiutare.",
+    "tl_standard": "Avverbio usato per dare una risposta negativa o per rifiutare qualcosa.",
+    "example": "«Vieni con noi?» «No, grazie.»",
+    "glosses": {
+      "en": {
+        "simple": "no",
+        "standard": "no — a negative answer"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "grande",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/ˈɡran.de/",
+    "tl_simple": "Dice che una cosa è molto più grossa del solito.",
+    "tl_standard": "Aggettivo che indica dimensioni notevolmente superiori a quelle normali.",
+    "example": "La casa di Anna è molto grande.",
+    "glosses": {
+      "en": {
+        "simple": "big",
+        "standard": "big; large — in size"
+      }
+    },
+    "lexical": {
+      "plural": "grandi"
+    }
+  },
+  {
+    "lemma": "già",
+    "pos": "adverb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈdʒa/",
+    "tl_simple": "Dice che una cosa è successa prima di adesso.",
+    "tl_standard": "Avverbio che indica che qualcosa è avvenuto prima del momento presente.",
+    "example": "Ho già mangiato, grazie.",
+    "glosses": {
+      "en": {
+        "simple": "already",
+        "standard": "already — before now"
+      }
+    },
+    "lexical": {}
+  }
+]

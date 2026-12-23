@@ -1,0 +1,499 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "La policía encontró un arma en el coche.",
+  "glosses": {
+   "en": {
+    "simple": "weapon; arm",
+    "standard": "weapon; arm — feminine noun, but used with the article for masculine nouns in the singular"
+   }
+  },
+  "lemma": "arma",
+  "lexical": {
+   "article": "el",
+   "gender": "f",
+   "plural": "armas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaɾ.ma/",
+  "tl_simple": "Es una cosa hecha para pelear o defenderse y puede herir a una persona.",
+  "tl_standard": "Instrumento destinado a atacar o a defenderse, capaz de herir o matar."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La comunicación con mi familia es fácil por teléfono.",
+  "glosses": {
+   "en": {
+    "simple": "communication",
+    "standard": "communication — exchange of information between people"
+   }
+  },
+  "lemma": "comunicación",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "comunicaciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/ko.mu.ni.ka.ˈsjon/",
+  "tl_simple": "Es cuando las personas se cuentan cosas hablando, escribiendo o con gestos.",
+  "tl_standard": "Acción de transmitir y recibir información, ideas o sentimientos entre personas."
+ },
+ {
+  "confidence": 0.88,
+  "example": "El congreso de médicos es en mayo.",
+  "glosses": {
+   "en": {
+    "simple": "congress; conference",
+    "standard": "congress; conference — large formal meeting on a shared topic"
+   }
+  },
+  "lemma": "congreso",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "congresos"
+  },
+  "pos": "noun",
+  "pronunciation": "/kon.ˈɡɾe.so/",
+  "tl_simple": "Es una reunión grande y formal de muchas personas para hablar de un tema.",
+  "tl_standard": "Reunión formal y numerosa de personas para tratar asuntos de un tema común."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La espera en la estación fue muy larga.",
+  "glosses": {
+   "en": {
+    "simple": "wait; waiting",
+    "standard": "wait; waiting — time spent until something happens"
+   }
+  },
+  "lemma": "espera",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "esperas"
+  },
+  "pos": "noun",
+  "pronunciation": "/es.ˈpe.ɾa/",
+  "tl_simple": "Es el tiempo que pasas hasta que llega algo o alguien.",
+  "tl_standard": "Tiempo que transcurre hasta que ocurre algo que se aguarda."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Quiero evitar el tráfico de la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "to avoid; to prevent",
+    "standard": "to avoid; to prevent — stop something from happening"
+   }
+  },
+  "lemma": "evitar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "evitado",
+   "present_yo": "evito",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/e.bi.ˈtaɾ/",
+  "tl_simple": "Es apartarse de algo que no quieres, o hacer que algo no pase.",
+  "tl_standard": "Impedir que algo ocurra o apartarse de algo que se quiere esquivar."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Finalmente, el tren llegó a la estación.",
+  "glosses": {
+   "en": {
+    "simple": "finally",
+    "standard": "finally; in the end — after a long wait"
+   }
+  },
+  "lemma": "finalmente",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/fi.nal.ˈmen.te/",
+  "tl_simple": "Se dice cuando algo pasa después de esperar mucho o de hacer otras cosas.",
+  "tl_standard": "Adverbio que indica que algo ocurre al final, después de esperar o de otros hechos."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Este libro es una buena fuente de información.",
+  "glosses": {
+   "en": {
+    "simple": "source",
+    "standard": "source — where something or information comes from"
+   }
+  },
+  "lemma": "fuente",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "fuentes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfwen.te/",
+  "tl_simple": "Es de donde viene una cosa o una noticia, como una persona, un libro o un lugar.",
+  "tl_standard": "Origen o procedencia de algo, como una información o un recurso."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Los niños juegan al fútbol en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "to play",
+    "standard": "to play — a game or a sport"
+   }
+  },
+  "lemma": "jugar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": true,
+   "past_participle": "jugado",
+   "present_yo": "juego",
+   "stem_change": "u>ue"
+  },
+  "pos": "verb",
+  "pronunciation": "/xu.ˈɡaɾ/",
+  "tl_simple": "Es divertirse con un juego o un deporte, solo o con otras personas.",
+  "tl_standard": "Participar en un juego o en un deporte con el fin de divertirse o competir."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El ministro de salud habló en la televisión.",
+  "glosses": {
+   "en": {
+    "simple": "minister",
+    "standard": "minister — member of a government in charge of an area"
+   }
+  },
+  "lemma": "ministro",
+  "lexical": {
+   "article": "el",
+   "feminine": "ministra",
+   "gender": "m",
+   "plural": "ministros"
+  },
+  "pos": "noun",
+  "pronunciation": "/mi.ˈnis.tɾo/",
+  "tl_simple": "Es una persona importante del gobierno que se encarga de un tema, como la salud o la educación.",
+  "tl_standard": "Miembro del gobierno encargado de dirigir un área de la administración del Estado."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Este producto es muy bueno para la piel.",
+  "glosses": {
+   "en": {
+    "simple": "product",
+    "standard": "product — thing made to be sold or used"
+   }
+  },
+  "lemma": "producto",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "productos"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɾo.ˈduk.to/",
+  "tl_simple": "Es una cosa que se hace para usarla o venderla.",
+  "tl_standard": "Cosa producida por el trabajo o la industria, generalmente para su venta o uso."
+ },
+ {
+  "confidence": 0.85,
+  "example": "No tiene ni siquiera un euro.",
+  "glosses": {
+   "en": {
+    "simple": "even",
+    "standard": "even — usually in the negative, meaning not even the smallest thing"
+   }
+  },
+  "lemma": "siquiera",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/si.ˈkje.ɾa/",
+  "tl_simple": "Se usa con no para decir que ni la cosa más pequeña o fácil pasa.",
+  "tl_standard": "Adverbio que, en frases negativas, refuerza la negación señalando lo mínimo que tampoco ocurre."
+ },
+ {
+  "confidence": 0.94,
+  "example": "En esa época no había teléfonos móviles.",
+  "glosses": {
+   "en": {
+    "simple": "era; period",
+    "standard": "era; period; time — a period with its own character"
+   }
+  },
+  "lemma": "época",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "épocas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈe.po.ka/",
+  "tl_simple": "Es un tiempo en la vida de un lugar o de una persona, con cosas propias de ese tiempo.",
+  "tl_standard": "Periodo de tiempo de cierta duración, con características propias que lo distinguen de otros."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Voy al banco a sacar dinero.",
+  "glosses": {
+   "en": {
+    "simple": "bank",
+    "standard": "bank — place where money is kept"
+   }
+  },
+  "lemma": "banco",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "bancos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈban.ko/",
+  "tl_simple": "Es el lugar donde la gente guarda su dinero y puede pedirlo cuando lo necesita.",
+  "tl_standard": "Institución que guarda el dinero de sus clientes y ofrece servicios financieros."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Es un cantante muy conocido en su país.",
+  "glosses": {
+   "en": {
+    "simple": "well-known",
+    "standard": "well-known; famous — recognised by many people"
+   }
+  },
+  "lemma": "conocido",
+  "lexical": {
+   "feminine": "conocida",
+   "plural": "conocidos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ko.no.ˈsi.do/",
+  "tl_simple": "Dice que mucha gente sabe quién es una persona o qué es una cosa.",
+  "tl_standard": "Que es sabido o reconocido por muchas personas."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Quiero conseguir un trabajo nuevo este año.",
+  "glosses": {
+   "en": {
+    "simple": "to get; to obtain",
+    "standard": "to get; to obtain — come to have something wanted"
+   }
+  },
+  "lemma": "conseguir",
+  "lexical": {
+   "class": "-ir",
+   "irregular": false,
+   "past_participle": "conseguido",
+   "present_yo": "consigo",
+   "stem_change": "e>i"
+  },
+  "pos": "verb",
+  "pronunciation": "/kon.se.ˈɡiɾ/",
+  "tl_simple": "Es llegar a tener una cosa que querías después de buscarla o pedirla.",
+  "tl_standard": "Llegar a obtener algo que se desea o se busca."
+ },
+ {
+  "confidence": 0.93,
+  "example": "La construcción de la escuela termina en junio.",
+  "glosses": {
+   "en": {
+    "simple": "construction",
+    "standard": "construction — building of houses and other structures"
+   }
+  },
+  "lemma": "construcción",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "construcciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/kons.tɾuk.ˈsjon/",
+  "tl_simple": "Es el trabajo de hacer casas, puentes y edificios.",
+  "tl_standard": "Acción y efecto de construir edificios u otras obras."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Tengo un corte pequeño en el dedo.",
+  "glosses": {
+   "en": {
+    "simple": "cut",
+    "standard": "cut — opening or mark made by something sharp"
+   }
+  },
+  "lemma": "corte",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "cortes"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈkoɾ.te/",
+  "tl_simple": "Es la abertura o la marca que queda cuando algo afilado divide una cosa.",
+  "tl_standard": "Abertura o marca producida por un instrumento afilado al dividir algo."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Cualquiera puede aprender a cocinar.",
+  "glosses": {
+   "en": {
+    "simple": "anyone; any one",
+    "standard": "anyone; anybody; any one — no matter which"
+   }
+  },
+  "lemma": "cualquiera",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "cualesquiera"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/kwal.ˈkje.ɾa/",
+  "tl_simple": "Se usa para hablar de una persona o cosa sin decir cuál, porque todas valen.",
+  "tl_standard": "Pronombre que designa a una persona o cosa indeterminada, sin importar cuál sea."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Trabajo en el departamento de ventas.",
+  "glosses": {
+   "en": {
+    "simple": "department",
+    "standard": "department — section of an organisation or government"
+   }
+  },
+  "lemma": "departamento",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "departamentos"
+  },
+  "pos": "noun",
+  "pronunciation": "/de.paɾ.ta.ˈmen.to/",
+  "tl_simple": "Es una parte de una empresa, una universidad o el gobierno que se encarga de un tema.",
+  "tl_standard": "Sección de una empresa, institución o administración encargada de un área determinada."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Tengo diez libros en mi cuarto.",
+  "glosses": {
+   "en": {
+    "simple": "ten",
+    "standard": "ten — cardinal number, invariable"
+   }
+  },
+  "lemma": "diez",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "numeral",
+  "pronunciation": "/ˈdjes/",
+  "tl_simple": "Es la cantidad que sigue al nueve cuando cuentas.",
+  "tl_standard": "Numeral cardinal que expresa la cantidad resultante de sumar nueve y uno."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Quiero la mitad del pastel, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "half",
+    "standard": "half — one of two equal parts"
+   }
+  },
+  "lemma": "mitad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "mitades"
+  },
+  "pos": "noun",
+  "pronunciation": "/mi.ˈtad/",
+  "tl_simple": "Es una de las dos partes iguales de una cosa.",
+  "tl_standard": "Cada una de las dos partes iguales en que se divide un todo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Mi oficina está cerca de la estación.",
+  "glosses": {
+   "en": {
+    "simple": "office",
+    "standard": "office — place where administrative work is done"
+   }
+  },
+  "lemma": "oficina",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "oficinas"
+  },
+  "pos": "noun",
+  "pronunciation": "/o.fi.ˈsi.na/",
+  "tl_simple": "Es un lugar donde las personas trabajan, por ejemplo con papeles o computadoras.",
+  "tl_standard": "Lugar donde se realiza trabajo administrativo o de gestión."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Todos los alumnos están presentes hoy.",
+  "glosses": {
+   "en": {
+    "simple": "present",
+    "standard": "present — here, in attendance"
+   }
+  },
+  "lemma": "presente",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "presentes"
+  },
+  "pos": "adjective",
+  "pronunciation": "/pɾe.ˈsen.te/",
+  "tl_simple": "Dice que una persona o una cosa está en un lugar en ese momento.",
+  "tl_standard": "Que se encuentra en un lugar o asiste a un acto en el momento de que se habla."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Trabaja en el sector de la salud.",
+  "glosses": {
+   "en": {
+    "simple": "sector",
+    "standard": "sector — part of an economy or area"
+   }
+  },
+  "lemma": "sector",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "sectores"
+  },
+  "pos": "noun",
+  "pronunciation": "/sek.ˈtoɾ/",
+  "tl_simple": "Es una parte de algo grande, como la economía de un país.",
+  "tl_standard": "Parte de un conjunto, como un área de la economía o una zona de un territorio."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Mi jefe es una persona muy seria.",
+  "glosses": {
+   "en": {
+    "simple": "serious",
+    "standard": "serious — not joking; grave in manner"
+   }
+  },
+  "lemma": "serio",
+  "lexical": {
+   "feminine": "seria",
+   "plural": "serios"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈse.ɾjo/",
+  "tl_simple": "Dice que una persona habla y actúa sin bromas, con mucha atención.",
+  "tl_standard": "Que actúa con formalidad y sin bromas."
+ }
+]

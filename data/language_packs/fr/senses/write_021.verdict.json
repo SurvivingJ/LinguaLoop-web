@@ -1,0 +1,107 @@
+{
+ "ok": 16,
+ "fixed": 9,
+ "skipped": 0,
+ "items": {
+  "présent": {
+   "v": "fix",
+   "note": "tl_simple over-narrowed to a person in a room; broadened to being at the place in question"
+  },
+  "réponse": {
+   "v": "fix",
+   "note": "tl_simple covered only questions; aligned with tl_standard by adding requests"
+  },
+  "réseau": {
+   "v": "fix",
+   "note": "tl_standard narrowed networks to communicating/circulating; broadened to connected elements or people"
+  },
+  "salle": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "texte": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "certain": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "appel": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "celles": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "contrôle": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "message": {
+   "v": "fix",
+   "note": "tl_simple narrowed a message to giving news; broadened to telling someone something"
+  },
+  "position": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "république": {
+   "v": "fix",
+   "note": "removed the requirement of chosen leaders / government in citizens' name; a republic is defined by having no hereditary head"
+  },
+  "succès": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "économique": {
+   "v": "fix",
+   "note": "removed the country-only narrowing from definitions and gloss; economic matters are not only national"
+  },
+  "chercher": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "activité": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "américain": {
+   "v": "fix",
+   "note": "tl_simple required coming from the United States; aligned with tl_standard (from or relating to)"
+  },
+  "association": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "carte": {
+   "v": "fix",
+   "note": "tl_standard listed only paying/playing/identifying uses; broadened to cards bearing information, words or pictures"
+  },
+  "création": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "devenir": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "euro": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "expérience": {
+   "v": "fix",
+   "note": "tl_simple required years of living; experience can be gained without years passing"
+  },
+  "fonction": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  },
+  "impression": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, IPA, glosses and lexical all correct."
+  }
+ }
+}

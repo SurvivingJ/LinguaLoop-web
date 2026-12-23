@@ -1,7 +1,7 @@
 ---
 title: Translation question check — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./translation-question-check.md
 last_updated: 2026-12-23
 dependencies:

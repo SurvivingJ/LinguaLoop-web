@@ -1,0 +1,480 @@
+[
+ {
+  "lemma": "necesario",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ne.se.ˈsa.ɾjo/",
+  "tl_simple": "Hace falta para que algo salga bien o pueda pasar.",
+  "tl_standard": "Que es imprescindible o hace falta para un fin o para que algo ocurra.",
+  "example": "Es necesario dormir bien cada noche.",
+  "glosses": {
+   "en": {
+    "simple": "necessary",
+    "standard": "necessary; needed — required for something"
+   }
+  },
+  "lexical": {
+   "feminine": "necesaria",
+   "plural": "necesarios"
+  }
+ },
+ {
+  "lemma": "pronto",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpɾon.to/",
+  "tl_simple": "Dentro de poco tiempo, sin esperar mucho.",
+  "tl_standard": "Adverbio que indica que algo ocurrirá dentro de poco tiempo.",
+  "example": "El tren llega pronto, en unos minutos.",
+  "glosses": {
+   "en": {
+    "simple": "soon",
+    "standard": "soon; shortly — in a little while"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cambiar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kam.ˈbjaɾ/",
+  "tl_simple": "Hacer que una cosa sea distinta, o pasar a ser distinto.",
+  "tl_standard": "Verbo que expresa pasar a ser distinto o hacer que algo sea distinto de como era.",
+  "example": "Quiero cambiar de trabajo este año.",
+  "glosses": {
+   "en": {
+    "simple": "to change",
+    "standard": "to change — become or make different"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "cambiado",
+   "present_yo": "cambio",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "civil",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/si.ˈbil/",
+  "tl_simple": "De la gente común de un país, no de los soldados.",
+  "tl_standard": "Que pertenece a la sociedad y a los ciudadanos, en contraste con lo militar.",
+  "example": "La población civil necesita ayuda.",
+  "glosses": {
+   "en": {
+    "simple": "civil; civilian",
+    "standard": "civil; civilian — of citizens, not the military"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "civiles"
+  }
+ },
+ {
+  "lemma": "hermano",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/eɾ.ˈma.no/",
+  "tl_simple": "Es un hijo de tu padre o de tu madre, como tú.",
+  "tl_standard": "Persona de sexo masculino que comparte con otra el padre, la madre o ambos.",
+  "example": "Mi hermano vive en otra ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "brother",
+    "standard": "brother; siblings in the plural — brothers and sisters together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "hermanos"
+  }
+ },
+ {
+  "lemma": "local",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/lo.ˈkal/",
+  "tl_simple": "De este lugar o de la gente que vive aquí cerca.",
+  "tl_standard": "Que pertenece a un lugar determinado o se refiere a él.",
+  "example": "Compramos pan en una tienda local.",
+  "glosses": {
+   "en": {
+    "simple": "local",
+    "standard": "local — of the place or area nearby"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "locales"
+  }
+ },
+ {
+  "lemma": "mar",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmaɾ/",
+  "tl_simple": "El agua salada muy grande que rodea la tierra.",
+  "tl_standard": "Masa de agua salada que cubre gran parte de la superficie de la Tierra.",
+  "example": "En verano nadamos en el mar.",
+  "glosses": {
+   "en": {
+    "simple": "sea",
+    "standard": "sea — large body of salt water"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "mares"
+  }
+ },
+ {
+  "lemma": "viaje",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbja.xe/",
+  "tl_simple": "Cuando vas de un lugar a otro para visitarlo o trabajar.",
+  "tl_standard": "Desplazamiento de una persona de un lugar a otro, por lo general lejos de su casa.",
+  "example": "Hicimos un viaje a la playa.",
+  "glosses": {
+   "en": {
+    "simple": "trip; journey",
+    "standard": "trip; journey — travelling from one place to another"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "viajes"
+  }
+ },
+ {
+  "lemma": "acerca",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/a.ˈseɾ.ka/",
+  "tl_simple": "Se usa con de para decir el tema del que se habla.",
+  "tl_standard": "Adverbio que, seguido de de, introduce el asunto o tema del que se trata.",
+  "example": "Hablamos acerca de la película.",
+  "glosses": {
+   "en": {
+    "simple": "about",
+    "standard": "about; concerning — on the subject of"
+   }
+  },
+  "lexical": {
+   "forms": "acerca de"
+  }
+ },
+ {
+  "lemma": "acá",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/a.ˈka/",
+  "tl_simple": "En este lugar, cerca de la persona que habla.",
+  "tl_standard": "Adverbio que indica el lugar donde está quien habla o hacia donde se viene.",
+  "example": "Ven acá, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "here",
+    "standard": "here; over here — near the speaker"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "alrededor",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/al.re.de.ˈdoɾ/",
+  "tl_simple": "Por todos los lados de una cosa o de un lugar.",
+  "tl_standard": "Adverbio que indica que algo rodea a una persona o cosa por todos lados.",
+  "example": "Hay árboles alrededor de la casa.",
+  "glosses": {
+   "en": {
+    "simple": "around",
+    "standard": "around — on all sides of something"
+   }
+  },
+  "lexical": {
+   "forms": "alrededor de"
+  }
+ },
+ {
+  "lemma": "campaña",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kam.ˈpa.ɲa/",
+  "tl_simple": "Un trabajo organizado de mucha gente para lograr algo.",
+  "tl_standard": "Conjunto de acciones organizadas durante un tiempo para conseguir un fin político, social o comercial.",
+  "example": "La campaña contra el tabaco empezó ayer.",
+  "glosses": {
+   "en": {
+    "simple": "campaign",
+    "standard": "campaign — organised effort for a political or social aim"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "campañas"
+  }
+ },
+ {
+  "lemma": "carrera",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ka.ˈre.ra/",
+  "tl_simple": "El trabajo de una persona durante muchos años y cómo va avanzando en él.",
+  "tl_standard": "Trayectoria profesional de una persona a lo largo de su vida laboral.",
+  "example": "Su carrera como médica duró muchos años.",
+  "glosses": {
+   "en": {
+    "simple": "career",
+    "standard": "career — a person's professional life and progress"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "carreras"
+  }
+ },
+ {
+  "lemma": "ejército",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/e.ˈxeɾ.si.to/",
+  "tl_simple": "Los soldados que defienden un país, sobre todo por tierra.",
+  "tl_standard": "Conjunto organizado de soldados que defiende un país, sobre todo por tierra.",
+  "example": "Su hijo entró en el ejército.",
+  "glosses": {
+   "en": {
+    "simple": "army",
+    "standard": "army — a country's organised land forces"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "ejércitos"
+  }
+ },
+ {
+  "lemma": "encima",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/en.ˈsi.ma/",
+  "tl_simple": "En la parte más alta de una cosa, sobre ella.",
+  "tl_standard": "Adverbio que indica una posición superior, sobre una persona o cosa.",
+  "example": "El libro está encima de la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "on top; above",
+    "standard": "on top; above — over something"
+   }
+  },
+  "lexical": {
+   "forms": "encima de"
+  }
+ },
+ {
+  "lemma": "interés",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/in.te.ˈɾes/",
+  "tl_simple": "Cuando algo te gusta y quieres saber más de ello.",
+  "tl_standard": "Atención o curiosidad que despierta una persona, cosa o asunto.",
+  "example": "Tiene mucho interés por la historia.",
+  "glosses": {
+   "en": {
+    "simple": "interest",
+    "standard": "interest — curiosity or attention towards something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "intereses"
+  }
+ },
+ {
+  "lemma": "mensaje",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/men.ˈsa.xe/",
+  "tl_simple": "Unas palabras que una persona envía a otra.",
+  "tl_standard": "Comunicación breve que se envía a una persona para informarle de algo.",
+  "example": "Te envié un mensaje esta mañana.",
+  "glosses": {
+   "en": {
+    "simple": "message",
+    "standard": "message — words sent to someone"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "mensajes"
+  }
+ },
+ {
+  "lemma": "negro",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈne.ɡɾo/",
+  "tl_simple": "Del color más oscuro, como la noche sin luz.",
+  "tl_standard": "Que es del color más oscuro, como el carbón o la noche.",
+  "example": "Lleva una camisa negra.",
+  "glosses": {
+   "en": {
+    "simple": "black",
+    "standard": "black — the darkest colour"
+   }
+  },
+  "lexical": {
+   "feminine": "negra",
+   "plural": "negros"
+  }
+ },
+ {
+  "lemma": "objetivo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ob.xe.ˈti.bo/",
+  "tl_simple": "Lo que una persona quiere lograr al final.",
+  "tl_standard": "Fin o meta que se pretende alcanzar con una acción o un plan.",
+  "example": "Mi objetivo es aprender español.",
+  "glosses": {
+   "en": {
+    "simple": "aim; objective",
+    "standard": "aim; objective; goal — what you want to achieve"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "objetivos"
+  }
+ },
+ {
+  "lemma": "popular",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/po.pu.ˈlaɾ/",
+  "tl_simple": "Que gusta a mucha gente o que mucha gente conoce.",
+  "tl_standard": "Que es conocido y apreciado por un gran número de personas.",
+  "example": "Es una cantante muy popular.",
+  "glosses": {
+   "en": {
+    "simple": "popular",
+    "standard": "popular — liked or known by many people"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "populares"
+  }
+ },
+ {
+  "lemma": "principio",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pɾin.ˈsi.pjo/",
+  "tl_simple": "La primera parte de algo, cuando empieza.",
+  "tl_standard": "Primera parte o momento inicial de una cosa, acción o periodo.",
+  "example": "Al principio no entendía nada.",
+  "glosses": {
+   "en": {
+    "simple": "beginning",
+    "standard": "beginning; start — the first part of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "principios"
+  }
+ },
+ {
+  "lemma": "provincia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pɾo.ˈbin.sja/",
+  "tl_simple": "Una parte grande de un país, con sus ciudades y pueblos.",
+  "tl_standard": "División territorial y administrativa de un país o región.",
+  "example": "Vive en una provincia del norte.",
+  "glosses": {
+   "en": {
+    "simple": "province",
+    "standard": "province — a large administrative part of a country"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "provincias"
+  }
+ },
+ {
+  "lemma": "red",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈred/",
+  "tl_simple": "Muchas cosas o personas unidas entre sí, como en internet.",
+  "tl_standard": "Conjunto de elementos o personas conectados entre sí para comunicarse o compartir algo.",
+  "example": "Compartió la foto en una red social.",
+  "glosses": {
+   "en": {
+    "simple": "network",
+    "standard": "network — people or things connected to each other"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "redes"
+  }
+ },
+ {
+  "lemma": "río",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈri.o/",
+  "tl_simple": "Agua que corre por la tierra hasta llegar al mar o a un lago.",
+  "tl_standard": "Corriente natural de agua que fluye por un cauce hasta desembocar en el mar o en un lago.",
+  "example": "El río pasa cerca del pueblo.",
+  "glosses": {
+   "en": {
+    "simple": "river",
+    "standard": "river — natural stream of water flowing to the sea"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "ríos"
+  }
+ },
+ {
+  "lemma": "ah",
+  "pos": "interjection",
+  "confidence": 0.93,
+  "pronunciation": "/ˈa/",
+  "tl_simple": "Lo dices cuando entiendes algo de repente o te sorprende.",
+  "tl_standard": "Interjección que expresa sorpresa, comprensión repentina o admiración.",
+  "example": "¡Ah, ahora entiendo!",
+  "glosses": {
+   "en": {
+    "simple": "ah; oh",
+    "standard": "ah; oh — surprise or sudden understanding"
+   }
+  },
+  "lexical": {}
+ }
+]

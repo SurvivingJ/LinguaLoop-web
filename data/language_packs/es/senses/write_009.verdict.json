@@ -1,0 +1,107 @@
+{
+ "ok": 19,
+ "fixed": 6,
+ "skipped": 0,
+ "items": {
+  "hablar": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "madre": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "señor": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "centro": {
+   "v": "fix",
+   "note": "tl_standard broadened from city/place to include centre of a thing, matching tl_simple and hint"
+  },
+  "derecho": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "falta": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "amigo": {
+   "v": "fix",
+   "note": "removed \"sin ser familia\" from tl_standard; a friend can also be family"
+  },
+  "cambio": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "idea": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "muerte": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "tarde (noun)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "tarde (adverb)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "tú": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "tras": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "a través de": {
+   "v": "fix",
+   "note": "tl_simple rewritten without \"de\", part of the lemma phrase"
+  },
+  "mes": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "realidad": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "amor": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "frente": {
+   "v": "fix",
+   "note": "tl_simple/tl_standard broadened so frente a (facing, as in example and gloss) is taught, not only front part"
+  },
+  "incluso": {
+   "v": "fix",
+   "note": "tl_simple made explicit: also that person/thing, even if surprising"
+  },
+  "real": {
+   "v": "fix",
+   "note": "lexical gender invariable added (real/reales for both genders)"
+  },
+  "cuatro": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "desarrollo": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "hijo": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  },
+  "sociedad": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical facts correct"
+  }
+ }
+}

@@ -1,0 +1,491 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "La pluie est la cause du retard du train.",
+  "glosses": {
+   "en": {
+    "simple": "cause; reason",
+    "standard": "cause; reason — what makes something happen"
+   }
+  },
+  "lemma": "cause",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "causes"
+  },
+  "pos": "noun",
+  "pronunciation": "/koz/",
+  "tl_simple": "C'est ce qui fait arriver quelque chose. La pluie peut mouiller toute la rue.",
+  "tl_standard": "Ce qui produit un effet ou explique pourquoi quelque chose arrive."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Dans ce temple, les gens prient leur dieu.",
+  "glosses": {
+   "en": {
+    "simple": "god",
+    "standard": "god; deity"
+   }
+  },
+  "lemma": "dieu",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "dieux"
+  },
+  "pos": "noun",
+  "pronunciation": "/djø/",
+  "tl_simple": "C'est un être très puissant que beaucoup de gens prient et respectent.",
+  "tl_standard": "Être supérieur et puissant, objet de croyance et de prière dans une religion."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Le système de chauffage ne marche plus.",
+  "glosses": {
+   "en": {
+    "simple": "system",
+    "standard": "system — organised set of parts or rules"
+   }
+  },
+  "lemma": "système",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "systèmes"
+  },
+  "pos": "noun",
+  "pronunciation": "/sis.tɛm/",
+  "tl_simple": "C'est un ensemble de choses qui travaillent ensemble, comme les pièces d'une machine.",
+  "tl_standard": "Ensemble organisé d'éléments qui fonctionnent ensemble selon des règles."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Le film dure deux heures.",
+  "glosses": {
+   "en": {
+    "simple": "hour",
+    "standard": "hour — unit of time of sixty minutes"
+   }
+  },
+  "lemma": "heure",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "heures"
+  },
+  "pos": "noun",
+  "pronunciation": "/œʁ/",
+  "tl_simple": "C'est un morceau de la journée qui dure soixante minutes.",
+  "tl_standard": "Durée de soixante minutes."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La gare est loin de la maison.",
+  "glosses": {
+   "en": {
+    "simple": "far",
+    "standard": "far; far away"
+   }
+  },
+  "lemma": "loin",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/lwɛ̃/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas près de nous et qu'il faut marcher longtemps pour y arriver.",
+  "tl_standard": "À une grande distance dans l'espace ou dans le temps."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il est possible de venir demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "possible",
+    "standard": "possible — able to happen or be done"
+   }
+  },
+  "lemma": "possible",
+  "lexical": {
+   "forms": "possible, possibles"
+  },
+  "pos": "adjective",
+  "pronunciation": "/pɔ.sibl/",
+  "tl_simple": "Ce mot dit qu'une chose peut arriver ou qu'on peut la faire.",
+  "tl_standard": "Qui peut arriver ou être fait, sans obstacle qui l'empêche."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ouvre la fenêtre pour faire entrer l'air frais.",
+  "glosses": {
+   "en": {
+    "simple": "air",
+    "standard": "air — what we breathe"
+   }
+  },
+  "lemma": "air",
+  "lexical": {
+   "article": "l'",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛʁ/",
+  "tl_simple": "C'est ce qu'on respire et qui remplit l'espace autour de nous.",
+  "tl_standard": "Mélange de gaz qui entoure la Terre et que les êtres vivants respirent."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La table est basse, les enfants y mangent bien.",
+  "glosses": {
+   "en": {
+    "simple": "low",
+    "standard": "low — not high, near the ground"
+   }
+  },
+  "lemma": "bas",
+  "lexical": {
+   "forms": "bas, basse, bas, basses",
+   "gender": "m",
+   "number": "sg"
+  },
+  "pos": "adjective",
+  "pronunciation": "/bɑ/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas haute et reste près du sol.",
+  "tl_standard": "Qui a peu de hauteur ou qui se trouve près du sol."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La fontaine est au centre de la place.",
+  "glosses": {
+   "en": {
+    "simple": "centre",
+    "standard": "centre; center — middle point"
+   }
+  },
+  "lemma": "centre",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "centres"
+  },
+  "pos": "noun",
+  "pronunciation": "/sɑ̃tʁ/",
+  "tl_simple": "C'est le milieu d'une chose, à égale distance des bords.",
+  "tl_standard": "Point ou partie situé au milieu d'un espace ou d'une chose."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Elle parle d'une façon très douce.",
+  "glosses": {
+   "en": {
+    "simple": "way; manner",
+    "standard": "way; manner — how something is done"
+   }
+  },
+  "lemma": "façon",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "façons"
+  },
+  "pos": "noun",
+  "pronunciation": "/fa.sɔ̃/",
+  "tl_simple": "C'est la manière de faire quelque chose, comme lentement ou avec soin.",
+  "tl_standard": "Manière particulière de faire quelque chose ou de se comporter."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Notre projet est de partir en vacances en été.",
+  "glosses": {
+   "en": {
+    "simple": "project; plan",
+    "standard": "project; plan — something intended and prepared"
+   }
+  },
+  "lemma": "projet",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "projets"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁɔ.ʒɛ/",
+  "tl_simple": "C'est quelque chose qu'on veut faire plus tard et qu'on prépare dans sa tête.",
+  "tl_standard": "Ce que l'on a l'intention de faire et que l'on prépare à l'avance."
+ },
+ {
+  "confidence": 0.96,
+  "example": "J'ai une bonne idée pour le cadeau de Marie.",
+  "glosses": {
+   "en": {
+    "simple": "idea",
+    "standard": "idea; thought"
+   }
+  },
+  "lemma": "idée",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "idées"
+  },
+  "pos": "noun",
+  "pronunciation": "/i.de/",
+  "tl_simple": "C'est une pensée qui vient dans la tête, comme un plan ou une image.",
+  "tl_standard": "Représentation ou pensée formée dans l'esprit."
+ },
+ {
+  "confidence": 0.97,
+  "example": "La nuit, les étoiles brillent dans le ciel.",
+  "glosses": {
+   "en": {
+    "simple": "night",
+    "standard": "night — dark part of the day"
+   }
+  },
+  "lemma": "nuit",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "nuits"
+  },
+  "pos": "noun",
+  "pronunciation": "/nɥi/",
+  "tl_simple": "C'est le moment sombre de la journée, quand le soleil n'est plus là et qu'on dort.",
+  "tl_standard": "Période sombre entre le coucher et le lever du soleil."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Merci pour ton conseil, il m'a beaucoup aidé.",
+  "glosses": {
+   "en": {
+    "simple": "advice",
+    "standard": "advice; piece of advice"
+   }
+  },
+  "lemma": "conseil",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "conseils"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔ̃.sɛj/",
+  "tl_simple": "C'est ce qu'une personne dit à une autre pour l'aider à bien choisir.",
+  "tl_standard": "Avis donné à quelqu'un pour l'aider à décider ou à agir."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il n'a pas assez d'argent pour acheter ce livre.",
+  "glosses": {
+   "en": {
+    "simple": "money",
+    "standard": "money — coins and notes used to pay"
+   }
+  },
+  "lemma": "argent",
+  "lexical": {
+   "article": "l'",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/aʁ.ʒɑ̃/",
+  "tl_simple": "Ce sont les pièces et les billets qu'on donne pour acheter des choses.",
+  "tl_standard": "Moyens de paiement, pièces et billets, utilisés pour acheter des biens."
+ },
+ {
+  "confidence": 0.92,
+  "example": "On fait un petit tour dans le parc après le repas.",
+  "glosses": {
+   "en": {
+    "simple": "trip; tour",
+    "standard": "trip; tour — short outing or circuit"
+   }
+  },
+  "lemma": "tour",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "tours"
+  },
+  "pos": "noun",
+  "pronunciation": "/tuʁ/",
+  "tl_simple": "C'est une petite promenade ou un trajet qui revient souvent au point de départ.",
+  "tl_standard": "Parcours ou déplacement, souvent court, qui ramène au point de départ."
+ },
+ {
+  "confidence": 0.94,
+  "example": "De la terrasse, la vue sur la mer est magnifique.",
+  "glosses": {
+   "en": {
+    "simple": "view",
+    "standard": "view — what can be seen from a place"
+   }
+  },
+  "lemma": "vue",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "vues"
+  },
+  "pos": "noun",
+  "pronunciation": "/vy/",
+  "tl_simple": "C'est ce qu'on voit depuis un endroit, comme la mer depuis une fenêtre.",
+  "tl_standard": "Ce que l'on voit depuis un lieu, paysage ou espace visible."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Le livre est sur la table, et le chat dort dessus.",
+  "glosses": {
+   "en": {
+    "simple": "on top",
+    "standard": "on top — on the upper surface of something"
+   }
+  },
+  "lemma": "dessus",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/də.sy/",
+  "tl_simple": "Ce mot dit qu'une chose est posée sur une autre.",
+  "tl_standard": "Sur la partie supérieure d'une chose."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Nous regardons un film drôle ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "film; movie",
+    "standard": "film; movie — story shown on a screen"
+   }
+  },
+  "lemma": "film",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "films"
+  },
+  "pos": "noun",
+  "pronunciation": "/film/",
+  "tl_simple": "C'est une histoire qu'on regarde sur un écran, au cinéma ou à la maison.",
+  "tl_standard": "Œuvre audiovisuelle qui raconte une histoire au moyen d'images en mouvement."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ce gâteau est meilleur que celui d'hier.",
+  "glosses": {
+   "en": {
+    "simple": "better; best",
+    "standard": "better; best — comparative and superlative of good"
+   }
+  },
+  "lemma": "meilleur",
+  "lexical": {
+   "forms": "meilleur, meilleure, meilleurs, meilleures",
+   "gender": "m",
+   "number": "sg"
+  },
+  "pos": "adjective",
+  "pronunciation": "/mɛ.jœʁ/",
+  "tl_simple": "Ce mot dit qu'une chose vaut plus que les autres, ou qu'elle est la première de toutes.",
+  "tl_standard": "Comparatif et superlatif de bon, qui indique une qualité supérieure."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Après le sport, tout son corps est fatigué.",
+  "glosses": {
+   "en": {
+    "simple": "body",
+    "standard": "body — physical whole of a person or animal"
+   }
+  },
+  "lemma": "corps",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "corps"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔʁ/",
+  "tl_simple": "C'est tout ce qui forme une personne ou un animal, de la tête aux pieds.",
+  "tl_standard": "Ensemble des parties physiques d'un être vivant."
+ },
+ {
+  "confidence": 0.95,
+  "example": "On mange, ensuite on va se promener.",
+  "glosses": {
+   "en": {
+    "simple": "then; next",
+    "standard": "then; next; afterwards"
+   }
+  },
+  "lemma": "ensuite",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/ɑ̃.sɥit/",
+  "tl_simple": "Ce mot dit ce qui vient après, quand une première chose est finie.",
+  "tl_standard": "Après cela, dans un second temps."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ce gâteau a la forme d'un cœur.",
+  "glosses": {
+   "en": {
+    "simple": "shape; form",
+    "standard": "shape; form — outer outline of a thing"
+   }
+  },
+  "lemma": "forme",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "formes"
+  },
+  "pos": "noun",
+  "pronunciation": "/fɔʁm/",
+  "tl_simple": "C'est le dessin extérieur d'une chose, comme rond, carré ou long.",
+  "tl_standard": "Aspect extérieur et contours d'un objet ou d'un être."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La tour est très haute.",
+  "glosses": {
+   "en": {
+    "simple": "high; tall",
+    "standard": "high; tall — of great height"
+   }
+  },
+  "lemma": "haut",
+  "lexical": {
+   "forms": "haut, haute, hauts, hautes",
+   "gender": "m",
+   "note": "h aspiré",
+   "number": "sg"
+  },
+  "pos": "adjective",
+  "pronunciation": "/o/",
+  "tl_simple": "Ce mot dit qu'une chose monte très loin du sol ou qu'une personne est grande.",
+  "tl_standard": "Qui a une grande hauteur ou qui se trouve loin du sol."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Il voulait partir; or, la porte était fermée.",
+  "glosses": {
+   "en": {
+    "simple": "now; yet",
+    "standard": "now; yet; however — introduces a new fact in an argument"
+   }
+  },
+  "lemma": "or",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ɔʁ/",
+  "tl_simple": "On met ce petit mot quand on raconte quelque chose et qu'un fait nouveau change la suite.",
+  "tl_standard": "Conjonction qui introduit un fait nouveau dans un récit ou un raisonnement."
+ }
+]

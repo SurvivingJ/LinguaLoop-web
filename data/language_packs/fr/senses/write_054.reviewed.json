@@ -1,0 +1,507 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Il est interdit de fumer dans le train.",
+  "glosses": {
+   "en": {
+    "simple": "forbidden; not allowed",
+    "standard": "forbidden; prohibited; not allowed — not permitted by a rule or law"
+   }
+  },
+  "lemma": "interdit",
+  "lexical": {
+   "feminine": "interdite",
+   "feminine_plural": "interdites",
+   "masculine_plural": "interdits"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ɛ̃.tɛʁ.di/",
+  "tl_simple": "Quand une chose est comme ça, on n'a pas le droit de la faire.",
+  "tl_standard": "Qui n'est pas permis par une règle ou par la loi."
+ },
+ {
+  "confidence": 0.88,
+  "example": "L'issue de la réunion reste incertaine.",
+  "glosses": {
+   "en": {
+    "simple": "outcome; result",
+    "standard": "outcome; result — how a matter or situation ends"
+   }
+  },
+  "lemma": "issue",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "issues"
+  },
+  "pos": "noun",
+  "pronunciation": "/i.sy/",
+  "tl_simple": "C'est la façon dont une chose se termine, bien ou mal.",
+  "tl_standard": "Manière dont se termine une affaire, une situation ou un conflit."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Elle a épousé un juif rencontré à Paris.",
+  "glosses": {
+   "en": {
+    "simple": "Jewish person; Jew",
+    "standard": "Jewish person; Jew — member of the Jewish people or follower of Judaism"
+   }
+  },
+  "lemma": "juif",
+  "lexical": {
+   "article": "le",
+   "feminine": "juive",
+   "gender": "m",
+   "plural": "juifs"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʒɥif/",
+  "tl_simple": "C'est une personne qui fait partie d'un peuple très ancien ou qui suit la religion de ce peuple.",
+  "tl_standard": "Personne qui appartient au peuple d'Israël ou qui pratique le judaïsme."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Il y a mille habitants dans ce village.",
+  "glosses": {
+   "en": {
+    "simple": "thousand",
+    "standard": "thousand; a thousand — ten times one hundred"
+   }
+  },
+  "lemma": "mille",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "numeral",
+  "pronunciation": "/mil/",
+  "tl_simple": "C'est un grand nombre : dix fois cent.",
+  "tl_standard": "Nombre cardinal égal à dix fois cent, qui ne change jamais de forme."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Je vais acheter du pain à la boulangerie.",
+  "glosses": {
+   "en": {
+    "simple": "bread",
+    "standard": "bread — baked food made from flour and water"
+   }
+  },
+  "lemma": "pain",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "pains"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɛ̃/",
+  "tl_simple": "C'est un aliment fait avec de la farine et de l'eau, cuit au four. On le mange souvent avec du beurre ou du fromage.",
+  "tl_standard": "Aliment préparé avec de la farine, de l'eau et souvent de la levure, puis cuit au four."
+ },
+ {
+  "confidence": 0.92,
+  "example": "La pratique du piano demande du temps.",
+  "glosses": {
+   "en": {
+    "simple": "practice",
+    "standard": "practice — the regular doing of an activity"
+   }
+  },
+  "lemma": "pratique",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "pratiques"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁa.tik/",
+  "tl_simple": "C'est le fait de faire une activité souvent, comme jouer du piano ou faire du sport.",
+  "tl_standard": "Fait d'exercer régulièrement une activité."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Le repas du soir est prêt.",
+  "glosses": {
+   "en": {
+    "simple": "meal",
+    "standard": "meal — food eaten at one time"
+   }
+  },
+  "lemma": "repas",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "repas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʁə.pa/",
+  "tl_simple": "C'est ce qu'on mange en une fois, seul ou avec d'autres personnes.",
+  "tl_standard": "Nourriture que l'on prend en une fois, ou moment où on la prend."
+ },
+ {
+  "confidence": 0.92,
+  "example": "La résistance des habitants a fait changer le projet.",
+  "glosses": {
+   "en": {
+    "simple": "resistance; opposition",
+    "standard": "resistance; opposition — refusing to accept or give in to something"
+   }
+  },
+  "lemma": "résistance",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʁe.zis.tɑ̃s/",
+  "tl_simple": "C'est le fait de ne pas accepter une chose et de s'y opposer.",
+  "tl_standard": "Action de s'opposer à une force, à une idée ou à un changement que l'on refuse."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ses amis la soutiennent dans ce moment difficile.",
+  "glosses": {
+   "en": {
+    "simple": "to support; to back",
+    "standard": "to support; to back; to uphold — to help or defend a person, cause or idea"
+   }
+  },
+  "lemma": "soutenir",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "irregular": true,
+   "past_participle": "soutenu",
+   "present_ils": "soutiennent",
+   "present_je": "soutiens",
+   "present_nous": "soutenons"
+  },
+  "pos": "verb",
+  "pronunciation": "/su.tə.niʁ/",
+  "tl_simple": "Aider une personne ou défendre une idée pour qu'elle continue ou réussisse.",
+  "tl_standard": "Apporter aide, appui ou défense à une personne, à une cause ou à une idée."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Elle termine son travail à six heures.",
+  "glosses": {
+   "en": {
+    "simple": "to finish; to end",
+    "standard": "to finish; to end; to complete — to bring something to its end"
+   }
+  },
+  "lemma": "terminer",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "terminé"
+  },
+  "pos": "verb",
+  "pronunciation": "/tɛʁ.mi.ne/",
+  "tl_simple": "Finir une chose, arriver à sa fin, comme un travail ou un repas.",
+  "tl_standard": "Mener une action, un travail ou une période jusqu'à sa fin."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ce vêtement est trop petit pour moi.",
+  "glosses": {
+   "en": {
+    "simple": "item of clothing; garment",
+    "standard": "item of clothing; garment — something worn on the body; the plural means clothes"
+   }
+  },
+  "lemma": "vêtement",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "vêtements"
+  },
+  "pos": "noun",
+  "pronunciation": "/vɛt.mɑ̃/",
+  "tl_simple": "C'est une chose que l'on porte sur le corps, comme un manteau, une robe ou un pantalon.",
+  "tl_standard": "Pièce d'habillement que l'on porte sur le corps."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Il monte sur une échelle pour peindre le mur.",
+  "glosses": {
+   "en": {
+    "simple": "ladder",
+    "standard": "ladder — frame with rungs for climbing up or down"
+   }
+  },
+  "lemma": "échelle",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "échelles"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.ʃɛl/",
+  "tl_simple": "C'est un objet avec des marches, qui aide à monter ou à descendre.",
+  "tl_standard": "Objet formé de deux montants reliés par des barreaux, servant à monter ou à descendre."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ce livre appartient à ma sœur.",
+  "glosses": {
+   "en": {
+    "simple": "to belong",
+    "standard": "to belong — to be owned by someone"
+   }
+  },
+  "lemma": "appartenir",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "government": "à",
+   "irregular": true,
+   "past_participle": "appartenu",
+   "present_ils": "appartiennent",
+   "present_je": "appartiens",
+   "present_nous": "appartenons"
+  },
+  "pos": "verb",
+  "pronunciation": "/a.paʁ.tə.niʁ/",
+  "tl_simple": "Être à une personne, comme un livre à son propriétaire.",
+  "tl_standard": "Être la propriété de quelqu'un."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Nous allons à l'aéroport en train.",
+  "glosses": {
+   "en": {
+    "simple": "airport",
+    "standard": "airport — place where planes take off and land"
+   }
+  },
+  "lemma": "aéroport",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "aéroports"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.e.ʁɔ.pɔʁ/",
+  "tl_simple": "C'est l'endroit où les avions arrivent et partent.",
+  "tl_standard": "Ensemble d'installations où les avions décollent et atterrissent."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Un bateau avance lentement sur le canal.",
+  "glosses": {
+   "en": {
+    "simple": "canal",
+    "standard": "canal — artificial waterway for boats or for carrying water"
+   }
+  },
+  "lemma": "canal",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "canaux"
+  },
+  "pos": "noun",
+  "pronunciation": "/ka.nal/",
+  "tl_simple": "C'est un chemin d'eau fait par les gens, pour faire passer des bateaux ou de l'eau.",
+  "tl_standard": "Voie d'eau artificielle creusée pour la navigation ou pour conduire l'eau."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Le comte vivait dans un grand château.",
+  "glosses": {
+   "en": {
+    "simple": "count",
+    "standard": "count — nobleman with a title below a marquis"
+   }
+  },
+  "lemma": "comte",
+  "lexical": {
+   "article": "le",
+   "feminine": "comtesse",
+   "gender": "m",
+   "plural": "comtes"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔ̃t/",
+  "tl_simple": "C'est un homme qui a un titre de noblesse important.",
+  "tl_standard": "Homme portant un titre de noblesse, au-dessous du marquis et au-dessus du vicomte."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ces trois pièces constituent tout l'appartement.",
+  "glosses": {
+   "en": {
+    "simple": "to make up; to constitute",
+    "standard": "to make up; to constitute; to form — to be the parts of a whole"
+   }
+  },
+  "lemma": "constituer",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "constitué"
+  },
+  "pos": "verb",
+  "pronunciation": "/kɔ̃s.ti.tɥe/",
+  "tl_simple": "Être une partie d'un ensemble, avec d'autres parties qui font le tout.",
+  "tl_standard": "Former un ensemble dont on est une partie, avec d'autres éléments."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Contrairement à son frère, elle aime se lever tôt.",
+  "glosses": {
+   "en": {
+    "simple": "contrary to; unlike",
+    "standard": "contrary to; unlike; in contrast to — in contrast with a person, thing or expectation"
+   }
+  },
+  "lemma": "contrairement",
+  "lexical": {
+   "construction": "contrairement à"
+  },
+  "pos": "adverb",
+  "pronunciation": "/kɔ̃.tʁɛʁ.mɑ̃/",
+  "tl_simple": "On dit ce mot pour montrer qu'une personne ou une chose n'est pas comme une autre.",
+  "tl_standard": "En contraste avec une personne, une chose ou ce qui était attendu; se construit avec à."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Son grand défaut, c'est d'être toujours en retard.",
+  "glosses": {
+   "en": {
+    "simple": "fault; flaw",
+    "standard": "fault; flaw; defect — an imperfection or bad quality"
+   }
+  },
+  "lemma": "défaut",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "défauts"
+  },
+  "pos": "noun",
+  "pronunciation": "/de.fo/",
+  "tl_simple": "C'est une mauvaise chose chez une personne, dans un objet ou dans une idée, comme être toujours en retard.",
+  "tl_standard": "Imperfection ou mauvaise qualité d'une personne, d'une chose ou d'une idée."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Elle a passé son enfance à la campagne.",
+  "glosses": {
+   "en": {
+    "simple": "childhood",
+    "standard": "childhood — the early years of a person's life"
+   }
+  },
+  "lemma": "enfance",
+  "lexical": {
+   "article": "l'",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɑ̃.fɑ̃s/",
+  "tl_simple": "C'est la première partie de la vie, quand on n'est pas encore grand.",
+  "tl_standard": "Période de la vie qui va de la naissance à l'adolescence."
+ },
+ {
+  "confidence": 0.94,
+  "example": "J'ai beaucoup d'estime pour mon professeur.",
+  "glosses": {
+   "en": {
+    "simple": "esteem; regard",
+    "standard": "esteem; regard; respect — a good opinion of someone's worth"
+   }
+  },
+  "lemma": "estime",
+  "lexical": {
+   "article": "l'",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛs.tim/",
+  "tl_simple": "C'est le bon avis que l'on a d'une personne et de ce qu'elle vaut.",
+  "tl_standard": "Opinion favorable que l'on a de la valeur ou des qualités d'une personne."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Le train arrive à la gare à midi.",
+  "glosses": {
+   "en": {
+    "simple": "station; railway station",
+    "standard": "station; railway station — place where trains stop for passengers"
+   }
+  },
+  "lemma": "gare",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "gares"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡaʁ/",
+  "tl_simple": "C'est l'endroit où les trains arrivent et partent, et où les voyageurs attendent.",
+  "tl_standard": "Lieu et installations où les trains s'arrêtent pour faire monter et descendre les voyageurs."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Les enfants mangent une glace au chocolat.",
+  "glosses": {
+   "en": {
+    "simple": "ice cream",
+    "standard": "ice cream — frozen sweet dessert made with milk, cream or fruit"
+   }
+  },
+  "lemma": "glace",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "glaces"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡlas/",
+  "tl_simple": "C'est un aliment froid et sucré, fait avec du lait, de la crème ou des fruits, que l'on mange surtout quand il fait chaud.",
+  "tl_standard": "Préparation sucrée et glacée, à base de lait, de crème ou de fruits, servie comme dessert."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La ville a rendu hommage aux soldats morts.",
+  "glosses": {
+   "en": {
+    "simple": "tribute; homage",
+    "standard": "tribute; homage — a show of respect or admiration for someone"
+   }
+  },
+  "lemma": "hommage",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "hommages"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɔ.maʒ/",
+  "tl_simple": "C'est une façon de montrer son respect pour une personne, souvent après sa mort ou pour son travail.",
+  "tl_standard": "Marque de respect ou d'admiration rendue à une personne ou à son œuvre."
+ },
+ {
+  "confidence": 0.94,
+  "example": "L'humanité doit protéger la planète.",
+  "glosses": {
+   "en": {
+    "simple": "humanity; mankind",
+    "standard": "humanity; mankind; humankind — all human beings together"
+   }
+  },
+  "lemma": "humanité",
+  "lexical": {
+   "article": "l'",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/y.ma.ni.te/",
+  "tl_simple": "Ce sont toutes les personnes qui vivent ou ont vécu sur la terre.",
+  "tl_standard": "Ensemble des êtres humains."
+ }
+]

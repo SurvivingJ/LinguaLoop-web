@@ -1,0 +1,107 @@
+{
+ "ok": 18,
+ "fixed": 7,
+ "skipped": 0,
+ "items": {
+  "de": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "la": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "le (determiner)": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "le (pronoun)": {
+   "v": "fix",
+   "note": "tl_simple used grammar term 'nom'; rewritten in child register."
+  },
+  "et": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "les": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "être": {
+   "v": "fix",
+   "note": "gloss standard added second sense 'to exist'; narrowed to 'to be'."
+  },
+  "en (preposition)": {
+   "v": "fix",
+   "note": "sense narrowed to countries only; broadened to hinted in/to before countries and seasons."
+  },
+  "en (pronoun)": {
+   "v": "fix",
+   "note": "tl_simple unnatural ('une partie d'elle'); rewritten plainly."
+  },
+  "des": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "un": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "à": {
+   "v": "fix",
+   "note": "sense narrowed to destination only; broadened to hinted to/at/in for places and times."
+  },
+  "que (conjunction)": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "que (pronoun)": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "pas": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "une": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "il": {
+   "v": "fix",
+   "note": "tl_simple used grammar term 'nom'; rewritten in child register."
+  },
+  "pour": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "dans": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "je": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "qui": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "ce (determiner)": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "ce (pronoun)": {
+   "v": "fix",
+   "note": "lexical forms 'c' before être' imprecise (ce sera); corrected to before a vowel."
+  },
+  "sur": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "par": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  }
+ }
+}

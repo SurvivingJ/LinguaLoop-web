@@ -1,0 +1,508 @@
+[
+ {
+  "lemma": "sguardo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɡwar.do/",
+  "tl_simple": "È il modo in cui una persona guarda qualcuno o qualcosa.",
+  "tl_standard": "Atto o modo di guardare, direzione degli occhi verso qualcuno o qualcosa.",
+  "example": "Il suo sguardo era triste e stanco.",
+  "glosses": {
+   "en": {
+    "simple": "look; glance; gaze",
+    "standard": "look; glance; gaze — the way someone looks at a person or thing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "lo",
+   "plural": "sguardi"
+  }
+ },
+ {
+  "lemma": "alternativa",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/al.ter.na.ˈti.va/",
+  "tl_simple": "È un'altra scelta possibile, diversa da quella che avevi in mente.",
+  "tl_standard": "Possibilità di scelta diversa da quella principale o già considerata.",
+  "example": "Se piove, abbiamo un'alternativa per domani.",
+  "glosses": {
+   "en": {
+    "simple": "alternative",
+    "standard": "alternative — another possible choice"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "alternative"
+  }
+ },
+ {
+  "lemma": "divertente",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/di.ver.ˈtɛn.te/",
+  "tl_simple": "Fa ridere o fa passare il tempo in modo piacevole.",
+  "tl_standard": "Che diverte, fa ridere o rende piacevole il tempo.",
+  "example": "È un film molto divertente.",
+  "glosses": {
+   "en": {
+    "simple": "fun; funny; entertaining",
+    "standard": "fun; funny; entertaining — making people laugh or enjoy themselves"
+   }
+  },
+  "lexical": {
+   "feminine": "divertente",
+   "plural_m": "divertenti",
+   "plural_f": "divertenti"
+  }
+ },
+ {
+  "lemma": "giudizio",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/dʒu.ˈdit.tsjo/",
+  "tl_simple": "È quello che una persona pensa di una persona o di una cosa.",
+  "tl_standard": "Valutazione o opinione formata su una persona, un fatto o una cosa.",
+  "example": "A mio giudizio, è una buona idea.",
+  "glosses": {
+   "en": {
+    "simple": "judgement; opinion",
+    "standard": "judgement; opinion — what someone thinks after considering something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "giudizi"
+  }
+ },
+ {
+  "lemma": "indossare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/in.dos.ˈsa.re/",
+  "tl_simple": "Vuol dire avere vestiti o scarpe sul corpo.",
+  "tl_standard": "Portare sul corpo un capo di abbigliamento, scarpe o un accessorio.",
+  "example": "Oggi indossa una camicia rossa.",
+  "glosses": {
+   "en": {
+    "simple": "to wear",
+    "standard": "to wear — of clothes, shoes or accessories"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "indossato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "rappresentante",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/rap.pre.zen.ˈtan.te/",
+  "tl_simple": "È una persona che agisce o parla per altre persone o per un gruppo.",
+  "tl_standard": "Persona che agisce o parla per conto di altre persone, di un gruppo o di un'azienda.",
+  "example": "Lei è la rappresentante degli studenti.",
+  "glosses": {
+   "en": {
+    "simple": "representative",
+    "standard": "representative — a person who acts or speaks for others"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "il/la",
+   "plural": "rappresentanti",
+   "feminine": "rappresentante"
+  }
+ },
+ {
+  "lemma": "bilancio",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/bi.ˈlan.tʃo/",
+  "tl_simple": "È un piano che dice quanti soldi entrano e quanti escono in un periodo.",
+  "tl_standard": "Piano delle entrate e delle spese previste di una persona, un'azienda o uno Stato.",
+  "example": "Abbiamo preparato il bilancio per il prossimo anno.",
+  "glosses": {
+   "en": {
+    "simple": "budget",
+    "standard": "budget — a plan of money coming in and going out"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "bilanci"
+  }
+ },
+ {
+  "lemma": "piangere",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpjan.dʒe.re/",
+  "tl_simple": "Vuol dire far uscire lacrime dagli occhi, di solito per tristezza o per una forte emozione.",
+  "tl_standard": "Versare lacrime, di solito per dolore, tristezza o forte emozione.",
+  "example": "Il bambino piange perché ha fame.",
+  "glosses": {
+   "en": {
+    "simple": "to cry; to weep",
+    "standard": "to cry; to weep — to shed tears, usually from sadness"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "pianto",
+   "irregular": true,
+   "present_io": "piango"
+  }
+ },
+ {
+  "lemma": "agenzia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.dʒen.ˈtsi.a/",
+  "tl_simple": "È un'organizzazione che offre un servizio, per esempio viaggi o notizie.",
+  "tl_standard": "Organizzazione o ufficio che fornisce servizi o rappresenta altre aziende o persone.",
+  "example": "Ho prenotato il volo in un'agenzia di viaggi.",
+  "glosses": {
+   "en": {
+    "simple": "agency",
+    "standard": "agency — an organisation that provides a service"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "agenzie"
+  }
+ },
+ {
+  "lemma": "simbolo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈsim.bo.lo/",
+  "tl_simple": "È un segno o una cosa che rappresenta un'idea o un valore.",
+  "tl_standard": "Segno, oggetto o immagine che rappresenta un'idea, un valore o una cosa.",
+  "example": "La colomba è un simbolo di pace.",
+  "glosses": {
+   "en": {
+    "simple": "symbol",
+    "standard": "symbol — a sign or object standing for an idea"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "simboli"
+  }
+ },
+ {
+  "lemma": "ritirare",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ri.ti.ˈra.re/",
+  "tl_simple": "Vuol dire prendere indietro una cosa che avevi dato, o toglierla da un luogo.",
+  "tl_standard": "Prendere indietro o togliere qualcosa da dove era stato messo o dato.",
+  "example": "Ha ritirato i soldi dalla banca.",
+  "glosses": {
+   "en": {
+    "simple": "to withdraw; to take back",
+    "standard": "to withdraw; to take back — to take something back or remove it"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "ritirato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "fattore",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fat.ˈto.re/",
+  "tl_simple": "È una delle cose che influiscono su un risultato o su una situazione.",
+  "tl_standard": "Elemento che contribuisce a produrre un risultato o a influenzare una situazione.",
+  "example": "Il tempo è un fattore importante.",
+  "glosses": {
+   "en": {
+    "simple": "factor",
+    "standard": "factor — one of the things that influences a result"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "fattori"
+  }
+ },
+ {
+  "lemma": "specifico",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/spe.ˈtʃi.fi.ko/",
+  "tl_simple": "Dice che una cosa è proprio quella, e non un'altra in generale.",
+  "tl_standard": "Che riguarda una cosa precisa e determinata, non le cose in generale.",
+  "example": "Cerco un libro specifico per l'esame.",
+  "glosses": {
+   "en": {
+    "simple": "specific",
+    "standard": "specific — relating to one particular thing"
+   }
+  },
+  "lexical": {
+   "feminine": "specifica",
+   "plural_m": "specifici",
+   "plural_f": "specifiche"
+  }
+ },
+ {
+  "lemma": "appuntamento",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ap.pun.ta.ˈmen.to/",
+  "tl_simple": "È un incontro deciso prima, a un'ora precisa.",
+  "tl_standard": "Incontro fissato in anticipo, a un luogo e a un'ora stabiliti.",
+  "example": "Ho un appuntamento dal dentista domani.",
+  "glosses": {
+   "en": {
+    "simple": "appointment",
+    "standard": "appointment — a meeting arranged in advance"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "appuntamenti"
+  }
+ },
+ {
+  "lemma": "nascita",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnaʃ.ʃi.ta/",
+  "tl_simple": "È il momento in cui un bambino o un animale viene al mondo.",
+  "tl_standard": "Momento in cui un essere vivente viene al mondo.",
+  "example": "La nascita del bambino è a maggio.",
+  "glosses": {
+   "en": {
+    "simple": "birth",
+    "standard": "birth — the moment a baby or animal is born"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "nascite"
+  }
+ },
+ {
+  "lemma": "insegnante",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/in.seɲ.ˈɲan.te/",
+  "tl_simple": "È una persona che aiuta gli studenti a imparare, di solito a scuola.",
+  "tl_standard": "Persona che insegna una materia, di solito in una scuola.",
+  "example": "La nostra insegnante di italiano è brava.",
+  "glosses": {
+   "en": {
+    "simple": "teacher",
+    "standard": "teacher — a person who teaches, usually at school"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "l'",
+   "plural": "insegnanti",
+   "feminine": "insegnante"
+  }
+ },
+ {
+  "lemma": "giungere",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ˈdʒun.dʒe.re/",
+  "tl_simple": "Vuol dire arrivare in un luogo, in modo un po' formale.",
+  "tl_standard": "Arrivare in un luogo o a un punto, detto in modo formale.",
+  "example": "Siamo giunti a casa tardi.",
+  "glosses": {
+   "en": {
+    "simple": "to arrive; to reach",
+    "standard": "to arrive; to reach — formal word for arriving somewhere"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "essere",
+   "past_participle": "giunto",
+   "irregular": true,
+   "present_io": "giungo"
+  }
+ },
+ {
+  "lemma": "scherzare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/skɛr.ˈtsa.re/",
+  "tl_simple": "Vuol dire dire o fare cose divertenti per gioco, senza parlare sul serio.",
+  "tl_standard": "Dire o fare cose divertenti per gioco, senza intenzione seria.",
+  "example": "Stavo scherzando, non è vero.",
+  "glosses": {
+   "en": {
+    "simple": "to joke; to kid",
+    "standard": "to joke; to kid — to say funny things, not seriously"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "scherzato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "piatto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpjat.to/",
+  "tl_simple": "È un oggetto basso e poco profondo dove si mette il cibo per mangiare.",
+  "tl_standard": "Oggetto poco profondo usato per servire o mangiare il cibo.",
+  "example": "Metti il piatto sul tavolo, per favore.",
+  "glosses": {
+   "en": {
+    "simple": "plate",
+    "standard": "plate — a shallow object used for serving or eating food"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "piatti"
+  }
+ },
+ {
+  "lemma": "piatto",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpjat.to/",
+  "tl_simple": "Dice che una cosa non ha parti alte o basse.",
+  "tl_standard": "Che ha una superficie senza rilievi o avvallamenti.",
+  "example": "La strada è larga e piatta.",
+  "glosses": {
+   "en": {
+    "simple": "flat",
+    "standard": "flat — level, with no raised or lowered parts"
+   }
+  },
+  "lexical": {
+   "feminine": "piatta",
+   "plural_m": "piatti",
+   "plural_f": "piatte"
+  }
+ },
+ {
+  "lemma": "letteratura",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/let.te.ra.ˈtu.ra/",
+  "tl_simple": "Sono le opere scritte, come romanzi, poesie e testi per il teatro.",
+  "tl_standard": "Insieme delle opere scritte, in particolare romanzi, poesie e teatro.",
+  "example": "Studia letteratura italiana all'università.",
+  "glosses": {
+   "en": {
+    "simple": "literature",
+    "standard": "literature — written works such as novels and poems"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "letterature"
+  }
+ },
+ {
+  "lemma": "album",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈal.bum/",
+  "tl_simple": "È una raccolta di canzoni messe insieme e pubblicate insieme.",
+  "tl_standard": "Raccolta di brani musicali pubblicati insieme.",
+  "example": "Ascolto il nuovo album del gruppo.",
+  "glosses": {
+   "en": {
+    "simple": "album",
+    "standard": "album — a collection of songs released together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "album"
+  }
+ },
+ {
+  "lemma": "caccia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkat.tʃa/",
+  "tl_simple": "È l'attività di cercare animali selvatici per prenderli o ucciderli.",
+  "tl_standard": "Attività di cercare, inseguire e catturare o uccidere animali selvatici.",
+  "example": "La caccia è vietata in questo parco.",
+  "glosses": {
+   "en": {
+    "simple": "hunting",
+    "standard": "hunting — chasing and catching wild animals"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cacce"
+  }
+ },
+ {
+  "lemma": "certamente",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tʃer.ta.ˈmen.te/",
+  "tl_simple": "Si usa per dire che una cosa è sicura, senza dubbi.",
+  "tl_standard": "Avverbio che esprime sicurezza o accordo pieno con ciò che si dice.",
+  "example": "Certamente, vengo con te domani.",
+  "glosses": {
+   "en": {
+    "simple": "certainly; of course",
+    "standard": "certainly; of course — used to say something is sure or agreed"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "frattempo",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/fra.ˈtɛm.po/",
+  "tl_simple": "È il tempo che passa tra una cosa e un'altra.",
+  "tl_standard": "Periodo di tempo compreso tra un fatto e un altro.",
+  "example": "Nel frattempo, preparo il caffè.",
+  "glosses": {
+   "en": {
+    "simple": "meantime",
+    "standard": "meantime — the time between one thing and another"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ }
+]

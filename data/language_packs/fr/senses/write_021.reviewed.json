@@ -1,0 +1,508 @@
+[
+ {
+  "lemma": "présent",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/pʁe.zɑ̃/",
+  "tl_simple": "C'est être là, à l'endroit dont on parle, et pas ailleurs.",
+  "tl_standard": "Qui se trouve en un lieu au moment dont on parle, par opposition à absent.",
+  "example": "Tous les élèves sont présents ce matin.",
+  "glosses": {
+   "en": {
+    "simple": "present",
+    "standard": "present; in attendance — being there, not absent"
+   }
+  },
+  "lexical": {
+   "feminine": "présente",
+   "plural": "présents",
+   "feminine_plural": "présentes"
+  }
+ },
+ {
+  "lemma": "réponse",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʁe.pɔ̃s/",
+  "tl_simple": "C'est ce qu'on dit ou ce qu'on écrit après une question ou quand on nous demande quelque chose.",
+  "tl_standard": "Ce qui est dit ou écrit en retour d'une question ou d'une demande.",
+  "example": "J'attends ta réponse depuis hier.",
+  "glosses": {
+   "en": {
+    "simple": "answer; reply",
+    "standard": "answer; reply; response — what is said or written back"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "réponses"
+  }
+ },
+ {
+  "lemma": "réseau",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.zo/",
+  "tl_simple": "C'est un ensemble de choses liées entre elles, comme des ordinateurs ou des routes.",
+  "tl_standard": "Ensemble d'éléments ou de personnes reliés entre eux.",
+  "example": "Le réseau de bus couvre toute la ville.",
+  "glosses": {
+   "en": {
+    "simple": "network",
+    "standard": "network — connected system of people, computers or routes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "réseaux"
+  }
+ },
+ {
+  "lemma": "salle",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/sal/",
+  "tl_simple": "C'est une pièce dans une maison ou un bâtiment, où l'on peut entrer et rester.",
+  "tl_standard": "Espace intérieur d'un bâtiment, fermé par des murs.",
+  "example": "La salle est pleine de monde ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "room; hall",
+    "standard": "room; hall — indoor space in a building"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "salles"
+  }
+ },
+ {
+  "lemma": "texte",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/tɛkst/",
+  "tl_simple": "Ce sont des mots écrits ensemble, comme dans un livre ou une lettre.",
+  "tl_standard": "Ensemble de mots écrits qui forment un tout, comme un article, une lettre ou un récit.",
+  "example": "Je lis le texte deux fois pour bien le comprendre.",
+  "glosses": {
+   "en": {
+    "simple": "text",
+    "standard": "text — written words forming a whole"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "textes"
+  }
+ },
+ {
+  "lemma": "certain",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/sɛʁ.tɛ̃/",
+  "tl_simple": "Ce mot dit qu'on est sûr de quelque chose, sans aucun doute.",
+  "tl_standard": "Qui est sûr et ne laisse aucun doute.",
+  "example": "Je suis certain de son adresse.",
+  "glosses": {
+   "en": {
+    "simple": "certain; sure",
+    "standard": "certain; sure — without any doubt"
+   }
+  },
+  "lexical": {
+   "feminine": "certaine",
+   "plural": "certains",
+   "feminine_plural": "certaines"
+  }
+ },
+ {
+  "lemma": "appel",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/a.pɛl/",
+  "tl_simple": "C'est quand on demande à quelqu'un de venir, ou quand on lui téléphone.",
+  "tl_standard": "Action de demander à quelqu'un de venir ou de lui parler, notamment au téléphone.",
+  "example": "J'ai reçu un appel de ma sœur hier soir.",
+  "glosses": {
+   "en": {
+    "simple": "call; phone call",
+    "standard": "call; phone call — asking someone to come or speak"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "appels"
+  }
+ },
+ {
+  "lemma": "celles",
+  "pos": "pronoun",
+  "confidence": 0.93,
+  "pronunciation": "/sɛl/",
+  "tl_simple": "Ce petit mot sert à parler de plusieurs filles ou de plusieurs choses déjà nommées, comme des pommes.",
+  "tl_standard": "Pronom démonstratif féminin pluriel qui désigne des personnes ou des choses déjà mentionnées.",
+  "example": "Ces robes sont jolies, mais celles de Marie sont plus belles.",
+  "glosses": {
+   "en": {
+    "simple": "those ones; the ones",
+    "standard": "those ones; the ones — feminine plural, already mentioned"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "number": "pl",
+   "masculine": "ceux",
+   "singular": "celle"
+  }
+ },
+ {
+  "lemma": "contrôle",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kɔ̃.tʁol/",
+  "tl_simple": "C'est quand on regarde quelque chose avec soin pour voir si tout est en ordre.",
+  "tl_standard": "Vérification faite pour s'assurer que quelque chose est correct, en règle ou en bon état.",
+  "example": "Le contrôle des billets commence dans le train.",
+  "glosses": {
+   "en": {
+    "simple": "check; inspection",
+    "standard": "check; inspection — looking carefully to make sure all is in order"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "contrôles"
+  }
+ },
+ {
+  "lemma": "message",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/me.saʒ/",
+  "tl_simple": "C'est ce qu'on écrit ou ce qu'on dit à quelqu'un pour lui dire quelque chose.",
+  "tl_standard": "Information écrite ou orale transmise à une personne.",
+  "example": "Elle m'a laissé un message sur mon téléphone.",
+  "glosses": {
+   "en": {
+    "simple": "message",
+    "standard": "message — information sent or left for someone"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "messages"
+  }
+ },
+ {
+  "lemma": "position",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/po.zi.sjɔ̃/",
+  "tl_simple": "C'est l'endroit où se trouve une personne ou une chose.",
+  "tl_standard": "Lieu où se trouve une personne ou une chose par rapport aux autres.",
+  "example": "La position du village est facile à trouver sur la carte.",
+  "glosses": {
+   "en": {
+    "simple": "position; location",
+    "standard": "position; location — where someone or something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "positions"
+  }
+ },
+ {
+  "lemma": "république",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʁe.py.blik/",
+  "tl_simple": "C'est un pays qui n'a pas de roi ou de reine comme chef.",
+  "tl_standard": "État dont le chef n'est pas un souverain héréditaire.",
+  "example": "La France est une république depuis longtemps.",
+  "glosses": {
+   "en": {
+    "simple": "republic",
+    "standard": "republic — state without a king or queen as head"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "républiques"
+  }
+ },
+ {
+  "lemma": "succès",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/syk.sɛ/",
+  "tl_simple": "C'est le bon résultat de quelque chose qu'on a essayé de faire.",
+  "tl_standard": "Résultat heureux d'une action, d'un projet ou d'une œuvre.",
+  "example": "Son nouveau livre a beaucoup de succès.",
+  "glosses": {
+   "en": {
+    "simple": "success",
+    "standard": "success — the good result of an effort"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "succès"
+  }
+ },
+ {
+  "lemma": "économique",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/e.ko.no.mik/",
+  "tl_simple": "Ce mot parle de l'argent, du travail, des magasins et des usines.",
+  "tl_standard": "Qui concerne la production, l'achat, la vente et l'argent.",
+  "example": "La situation économique du pays s'améliore.",
+  "glosses": {
+   "en": {
+    "simple": "economic",
+    "standard": "economic — relating to money, trade and work"
+   }
+  },
+  "lexical": {
+   "feminine": "économique",
+   "plural": "économiques",
+   "feminine_plural": "économiques"
+  }
+ },
+ {
+  "lemma": "chercher",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ʃɛʁ.ʃe/",
+  "tl_simple": "C'est essayer de trouver une personne ou une chose qu'on ne voit pas.",
+  "tl_standard": "Essayer de trouver une personne ou une chose.",
+  "example": "Je cherche mes clés partout dans la maison.",
+  "glosses": {
+   "en": {
+    "simple": "to look for; to search for",
+    "standard": "to look for; to search for — try to find someone or something"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "cherché",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "activité",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ak.ti.vi.te/",
+  "tl_simple": "C'est quelque chose qu'on fait, comme jouer, travailler ou faire du sport.",
+  "tl_standard": "Ce que fait une personne, comme un travail, un jeu ou un sport.",
+  "example": "Les enfants ont une activité sportive le mercredi.",
+  "glosses": {
+   "en": {
+    "simple": "activity",
+    "standard": "activity — something a person does"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "activités"
+  }
+ },
+ {
+  "lemma": "américain",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/a.me.ʁi.kɛ̃/",
+  "tl_simple": "Ce mot dit qu'une personne ou une chose vient des États-Unis ou a un lien avec ce pays.",
+  "tl_standard": "Qui vient des États-Unis ou qui concerne ce pays.",
+  "example": "Il regarde un film américain ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "American",
+    "standard": "American — from or relating to the United States"
+   }
+  },
+  "lexical": {
+   "feminine": "américaine",
+   "plural": "américains",
+   "feminine_plural": "américaines"
+  }
+ },
+ {
+  "lemma": "association",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.so.sja.sjɔ̃/",
+  "tl_simple": "C'est un groupe de personnes qui se réunissent pour faire quelque chose ensemble, comme aider les autres ou faire du sport.",
+  "tl_standard": "Groupe de personnes réunies autour d'un but commun, par exemple aider, jouer ou défendre une idée.",
+  "example": "Elle travaille pour une association qui aide les enfants.",
+  "glosses": {
+   "en": {
+    "simple": "association; club",
+    "standard": "association; club; society — group with a shared aim"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "associations"
+  }
+ },
+ {
+  "lemma": "carte",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kaʁt/",
+  "tl_simple": "C'est un petit rectangle plat, souvent en papier épais ou en plastique, avec des mots ou des dessins dessus.",
+  "tl_standard": "Petit rectangle plat de papier épais ou de plastique, portant des informations, des mots ou des images.",
+  "example": "Je paie avec ma carte à la boulangerie.",
+  "glosses": {
+   "en": {
+    "simple": "card",
+    "standard": "card — small flat piece of stiff paper or plastic"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cartes"
+  }
+ },
+ {
+  "lemma": "création",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kʁe.a.sjɔ̃/",
+  "tl_simple": "C'est le fait de faire quelque chose de nouveau qui n'existait pas avant.",
+  "tl_standard": "Action de faire exister quelque chose de nouveau.",
+  "example": "La création de ce parc a pris deux ans.",
+  "glosses": {
+   "en": {
+    "simple": "creation",
+    "standard": "creation — making something new exist"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "créations"
+  }
+ },
+ {
+  "lemma": "devenir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/də.və.niʁ/",
+  "tl_simple": "C'est commencer à être autre chose, comme un enfant qui grandit et qui est un jour un adulte.",
+  "tl_standard": "Passer d'un état à un autre, commencer à être différent.",
+  "example": "Elle veut devenir médecin plus tard.",
+  "glosses": {
+   "en": {
+    "simple": "to become",
+    "standard": "to become — start to be something different"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "être",
+   "past_participle": "devenu",
+   "irregular": true,
+   "present_je": "deviens",
+   "present_nous": "devenons",
+   "present_ils": "deviennent"
+  }
+ },
+ {
+  "lemma": "euro",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ø.ʁo/",
+  "tl_simple": "C'est l'argent qu'on utilise en France et dans beaucoup de pays d'Europe pour payer.",
+  "tl_standard": "Monnaie utilisée en France et dans de nombreux pays d'Europe.",
+  "example": "Ce café coûte trois euros.",
+  "glosses": {
+   "en": {
+    "simple": "euro",
+    "standard": "euro — money used in France and much of Europe"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "euros"
+  }
+ },
+ {
+  "lemma": "expérience",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ɛks.pe.ʁjɑ̃s/",
+  "tl_simple": "C'est ce qu'on apprend en faisant les choses et en vivant.",
+  "tl_standard": "Connaissance que l'on acquiert en pratiquant une activité ou en vivant des événements.",
+  "example": "Elle a beaucoup d'expérience dans ce travail.",
+  "glosses": {
+   "en": {
+    "simple": "experience",
+    "standard": "experience — knowledge gained by doing and living"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "expériences"
+  }
+ },
+ {
+  "lemma": "fonction",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/fɔ̃k.sjɔ̃/",
+  "tl_simple": "C'est le rôle d'une personne ou d'une chose, ce qu'elle doit faire.",
+  "tl_standard": "Rôle rempli par une personne ou une chose, tâche qui lui revient.",
+  "example": "La fonction du cœur est de faire circuler le sang.",
+  "glosses": {
+   "en": {
+    "simple": "function; role",
+    "standard": "function; role — what a person or thing is meant to do"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "fonctions"
+  }
+ },
+ {
+  "lemma": "impression",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɛ̃.pʁe.sjɔ̃/",
+  "tl_simple": "C'est l'idée ou le sentiment que quelque chose nous donne.",
+  "tl_standard": "Sentiment ou opinion que fait naître une personne, un lieu ou un événement.",
+  "example": "Ma première impression de la ville est très bonne.",
+  "glosses": {
+   "en": {
+    "simple": "impression",
+    "standard": "impression — feeling or opinion something gives you"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "impressions"
+  }
+ }
+]

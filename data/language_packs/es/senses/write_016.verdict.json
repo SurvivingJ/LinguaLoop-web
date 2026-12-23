@@ -1,0 +1,107 @@
+{
+ "ok": 18,
+ "fixed": 7,
+ "skipped": 0,
+ "items": {
+  "estudio": {
+   "v": "fix",
+   "note": "Standard gloss contained Spanish 'estudios = studies, education' and tl_standard joined the education sense; narrowed to the study activity with an English-only gloss."
+  },
+  "modo": {
+   "v": "fix",
+   "note": "Standard gloss contained the Spanish phrase 'de modo que = so that'; replaced with an English clarifier, keeping the way/manner sense."
+  },
+  "mirar": {
+   "v": "fix",
+   "note": "Added missing lexical stem_change: none (regular -ar verb)."
+  },
+  "abril": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "campo": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "internet": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "joven": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "plan": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "región": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "significar": {
+   "v": "fix",
+   "note": "Added missing lexical stem_change: none (regular -ar verb in the present)."
+  },
+  "comunidad": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "dirección": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "investigación": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "junio": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "partir": {
+   "v": "fix",
+   "note": "Standard gloss contained the Spanish phrase 'a partir de = from, starting'; replaced with an English clarifier and added missing stem_change: none."
+  },
+  "película": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "república": {
+   "v": "fix",
+   "note": "tl_simple said the people elect their leaders (democracy, not republic); recast to the elected head of state and no king, matching tl_standard."
+  },
+  "resto": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "vuelta": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "consejo": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "dónde": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "mercado": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "movimiento": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "noviembre": {
+   "v": "ok",
+   "note": "Checked against hint: one sense at full breadth, child-register tl_simple without lemma or grammar terms, gloss lengths, seseo IPA and lexical facts all correct."
+  },
+  "papel": {
+   "v": "fix",
+   "note": "tl_simple required the material to be white; paper need not be white, so the colour restriction was removed."
+  }
+ }
+}

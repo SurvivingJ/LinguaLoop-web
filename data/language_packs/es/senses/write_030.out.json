@@ -1,0 +1,508 @@
+[
+ {
+  "lemma": "presentar",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/pɾe.sen.ˈtaɾ/",
+  "tl_simple": "Es decir el nombre de una persona para que otros la conozcan.",
+  "tl_standard": "Hacer que una persona conozca a otra diciendo su nombre y quién es.",
+  "example": "Te presento a mi hermana Ana.",
+  "glosses": {
+   "en": {
+    "simple": "to introduce",
+    "standard": "to introduce — one person to another"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "presentado",
+   "irregular": false,
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "recordar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/re.koɾ.ˈdaɾ/",
+  "tl_simple": "Es tener en la cabeza algo que pasó antes.",
+  "tl_standard": "Traer a la memoria algo pasado o algo que se sabía.",
+  "example": "Recuerdo bien la casa de mi abuela.",
+  "glosses": {
+   "en": {
+    "simple": "to remember",
+    "standard": "to remember — keep or bring back in the mind"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "recordado",
+   "irregular": true,
+   "present_yo": "recuerdo",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "venta",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈben.ta/",
+  "tl_simple": "Es cuando alguien da una cosa y recibe dinero por ella.",
+  "tl_standard": "Acción de entregar un producto o servicio a cambio de dinero.",
+  "example": "La venta de la casa fue en marzo.",
+  "glosses": {
+   "en": {
+    "simple": "sale",
+    "standard": "sale — selling something for money"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "ventas"
+  }
+ },
+ {
+  "lemma": "confianza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈfjan.sa/",
+  "tl_simple": "Es creer que una persona es buena y va a hacer lo que dice.",
+  "tl_standard": "Seguridad que se siente en una persona o cosa por creer que es honrada o capaz.",
+  "example": "Tengo mucha confianza en mi amiga.",
+  "glosses": {
+   "en": {
+    "simple": "trust",
+    "standard": "trust — belief that someone is honest or able"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "creación",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɾe.a.ˈsjon/",
+  "tl_simple": "Es hacer algo nuevo que antes no existía.",
+  "tl_standard": "Acción de producir algo nuevo, como una obra, un producto o una organización.",
+  "example": "La creación de la empresa llevó dos años.",
+  "glosses": {
+   "en": {
+    "simple": "creation",
+    "standard": "creation — making something new"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "creaciones"
+  }
+ },
+ {
+  "lemma": "destino",
+  "pos": "noun",
+  "confidence": 0.87,
+  "pronunciation": "/des.ˈti.no/",
+  "tl_simple": "Es el lugar al que va una persona en un viaje.",
+  "tl_standard": "Lugar al que se dirige una persona o una cosa.",
+  "example": "Nuestro destino final es una ciudad pequeña.",
+  "glosses": {
+   "en": {
+    "simple": "destination",
+    "standard": "destination — the place someone is travelling to"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "destinos"
+  }
+ },
+ {
+  "lemma": "especie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/es.ˈpe.sje/",
+  "tl_simple": "Es un grupo de animales o plantas que son del mismo tipo.",
+  "tl_standard": "Grupo de seres vivos con características comunes que pueden tener hijos entre sí.",
+  "example": "Hay muchas especies de pájaros en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "species",
+    "standard": "species — a group of similar living things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "especies"
+  }
+ },
+ {
+  "lemma": "esposa",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/es.ˈpo.sa/",
+  "tl_simple": "Es la mujer que está casada con una persona.",
+  "tl_standard": "Mujer unida a otra persona por matrimonio.",
+  "example": "Su esposa trabaja en un hospital.",
+  "glosses": {
+   "en": {
+    "simple": "wife",
+    "standard": "wife — a married woman"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "esposas",
+   "masculine": "esposo"
+  }
+ },
+ {
+  "lemma": "hambre",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈam.bɾe/",
+  "tl_simple": "Es la sensación de necesitar comer.",
+  "tl_standard": "Sensación que aparece cuando el cuerpo necesita alimento.",
+  "example": "Tengo hambre porque no comí hoy.",
+  "glosses": {
+   "en": {
+    "simple": "hunger",
+    "standard": "hunger — the need to eat; feminine, but takes the masculine-looking article in the singular"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "legal",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/le.ˈɡal/",
+  "tl_simple": "Es algo que la ley permite hacer.",
+  "tl_standard": "Que está permitido o regulado por la ley.",
+  "example": "Es legal vender este producto aquí.",
+  "glosses": {
+   "en": {
+    "simple": "legal",
+    "standard": "legal — allowed by law"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "legales"
+  }
+ },
+ {
+  "lemma": "obtener",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ob.te.ˈneɾ/",
+  "tl_simple": "Es llegar a tener algo que se quiere o se necesita.",
+  "tl_standard": "Conseguir algo que se desea o se busca.",
+  "example": "Quiere obtener un trabajo mejor.",
+  "glosses": {
+   "en": {
+    "simple": "to obtain; to get",
+    "standard": "to obtain; to get — come to have something wanted"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "obtenido",
+   "irregular": true,
+   "present_yo": "obtengo",
+   "stem_change": "e>ie"
+  }
+ },
+ {
+  "lemma": "pedir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pe.ˈdiɾ/",
+  "tl_simple": "Es decir a alguien que quieres algo o que haga algo.",
+  "tl_standard": "Solicitar a una persona que dé algo o que haga algo.",
+  "example": "Voy a pedir ayuda a mi vecino.",
+  "glosses": {
+   "en": {
+    "simple": "to ask for",
+    "standard": "to ask for — request something from someone"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "pedido",
+   "irregular": true,
+   "present_yo": "pido",
+   "stem_change": "e>i"
+  }
+ },
+ {
+  "lemma": "perro",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈpe.ro/",
+  "tl_simple": "Es un animal que vive con las personas y ladra.",
+  "tl_standard": "Animal doméstico de cuatro patas, conocido por su olfato y su cercanía a las personas.",
+  "example": "El perro duerme cerca de la puerta.",
+  "glosses": {
+   "en": {
+    "simple": "dog",
+    "standard": "dog — a common domestic animal"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "perros",
+   "feminine": "perra"
+  }
+ },
+ {
+  "lemma": "propuesta",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pɾo.ˈpwes.ta/",
+  "tl_simple": "Es una idea que una persona ofrece para que otros la piensen.",
+  "tl_standard": "Idea o plan que se presenta a otras personas para su consideración.",
+  "example": "Su propuesta es abrir la tienda los domingos.",
+  "glosses": {
+   "en": {
+    "simple": "proposal",
+    "standard": "proposal — an idea or plan offered to others"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "propuestas"
+  }
+ },
+ {
+  "lemma": "responsabilidad",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/res.pon.sa.bi.li.ˈdad/",
+  "tl_simple": "Es tener que cuidar de algo y responder si sale mal.",
+  "tl_standard": "Obligación de hacerse cargo de algo y de responder por las consecuencias.",
+  "example": "Cuidar a los niños es una gran responsabilidad.",
+  "glosses": {
+   "en": {
+    "simple": "responsibility",
+    "standard": "responsibility — a duty to take care of something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "responsabilidades"
+  }
+ },
+ {
+  "lemma": "reunión",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/re.u.ˈnjon/",
+  "tl_simple": "Es cuando varias personas se juntan para hablar de algo.",
+  "tl_standard": "Encuentro de varias personas para tratar un asunto.",
+  "example": "La reunión empieza a las diez.",
+  "glosses": {
+   "en": {
+    "simple": "meeting",
+    "standard": "meeting — people gathering to talk about something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "reuniones"
+  }
+ },
+ {
+  "lemma": "revista",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/re.ˈbis.ta/",
+  "tl_simple": "Es un libro fino con textos y fotos que sale cada semana o cada mes.",
+  "tl_standard": "Publicación periódica con artículos y fotografías sobre temas variados.",
+  "example": "Compré una revista de deportes en la estación.",
+  "glosses": {
+   "en": {
+    "simple": "magazine",
+    "standard": "magazine — a periodical with articles and photos"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "revistas"
+  }
+ },
+ {
+  "lemma": "solución",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/so.lu.ˈsjon/",
+  "tl_simple": "Es la manera de arreglar un problema.",
+  "tl_standard": "Respuesta o medio con el que se resuelve un problema o una dificultad.",
+  "example": "Buscamos una solución para este problema.",
+  "glosses": {
+   "en": {
+    "simple": "solution",
+    "standard": "solution — a way of solving a problem"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "soluciones"
+  }
+ },
+ {
+  "lemma": "territorio",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/te.ri.ˈto.ɾjo/",
+  "tl_simple": "Es una parte de tierra que pertenece a un país o a un grupo.",
+  "tl_standard": "Extensión de tierra que pertenece a un Estado o está bajo su control.",
+  "example": "Este territorio pertenece a otro país.",
+  "glosses": {
+   "en": {
+    "simple": "territory",
+    "standard": "territory — land belonging to a country or group"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "territorios"
+  }
+ },
+ {
+  "lemma": "viernes",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈbjeɾ.nes/",
+  "tl_simple": "Es el día de la semana que viene después del jueves.",
+  "tl_standard": "Quinto día de la semana, entre el jueves y el sábado.",
+  "example": "El viernes no trabajo.",
+  "glosses": {
+   "en": {
+    "simple": "Friday",
+    "standard": "Friday — the day after Thursday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "viernes"
+  }
+ },
+ {
+  "lemma": "aplicación",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/a.pli.ka.ˈsjon/",
+  "tl_simple": "Es un programa que se usa en el teléfono o en la computadora.",
+  "tl_standard": "Programa informático diseñado para realizar una tarea en un teléfono o computadora.",
+  "example": "Uso una aplicación para aprender idiomas.",
+  "glosses": {
+   "en": {
+    "simple": "app",
+    "standard": "app — a program on a phone or computer"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "aplicaciones"
+  }
+ },
+ {
+  "lemma": "aumento",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/aw.ˈmen.to/",
+  "tl_simple": "Es cuando algo se hace más grande o hay más cantidad.",
+  "tl_standard": "Crecimiento de la cantidad, el tamaño o el valor de algo.",
+  "example": "Hubo un aumento de precios este mes.",
+  "glosses": {
+   "en": {
+    "simple": "increase",
+    "standard": "increase — a rise in amount or size"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "aumentos"
+  }
+ },
+ {
+  "lemma": "cama",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈka.ma/",
+  "tl_simple": "Es el mueble donde dormimos por la noche.",
+  "tl_standard": "Mueble plano y blando sobre el que una persona se acuesta para dormir.",
+  "example": "Mi cama está cerca de la ventana.",
+  "glosses": {
+   "en": {
+    "simple": "bed",
+    "standard": "bed — furniture for sleeping on"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "camas"
+  }
+ },
+ {
+  "lemma": "ciencia",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈsjen.sja/",
+  "tl_simple": "Es el estudio de cómo funciona el mundo, con pruebas y experimentos.",
+  "tl_standard": "Conjunto de conocimientos sobre el mundo obtenidos mediante observación y experimentos.",
+  "example": "La ciencia ayuda a curar enfermedades.",
+  "glosses": {
+   "en": {
+    "simple": "science",
+    "standard": "science — knowledge gained by observation and experiments"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "ciencias"
+  }
+ },
+ {
+  "lemma": "distancia",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/dis.ˈtan.sja/",
+  "tl_simple": "Es cuánto espacio hay entre dos lugares o dos cosas.",
+  "tl_standard": "Espacio que separa dos puntos, lugares o cosas.",
+  "example": "La distancia entre las dos ciudades es grande.",
+  "glosses": {
+   "en": {
+    "simple": "distance",
+    "standard": "distance — the space between two places or things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "distancias"
+  }
+ }
+]

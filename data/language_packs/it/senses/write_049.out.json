@@ -1,0 +1,510 @@
+[
+ {
+  "lemma": "spirito",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈspi.ri.to/",
+  "tl_simple": "È la parte dentro una persona che pensa, sente e vuole, e che non si vede.",
+  "tl_standard": "Parte immateriale dell'uomo, sede del pensiero, dei sentimenti e della volontà.",
+  "example": "Ha uno spirito curioso e aperto.",
+  "glosses": {
+   "en": {
+    "simple": "spirit",
+    "standard": "spirit; mind — the inner, unseen part of a person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "spiriti"
+  }
+ },
+ {
+  "lemma": "elettorale",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/e.let.to.ˈra.le/",
+  "tl_simple": "Riguarda il momento in cui la gente sceglie chi deve comandare il paese o la città.",
+  "tl_standard": "Relativo alle elezioni e alle attività che le preparano o le accompagnano.",
+  "example": "La campagna elettorale comincia domani.",
+  "glosses": {
+   "en": {
+    "simple": "electoral",
+    "standard": "electoral — connected with elections"
+   }
+  },
+  "lexical": {
+   "feminine": "elettorale",
+   "plural_m": "elettorali",
+   "plural_f": "elettorali"
+  }
+ },
+ {
+  "lemma": "decreto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/de.ˈkre.to/",
+  "tl_simple": "È una decisione ufficiale di chi comanda, scritta su un foglio, che tutti devono seguire.",
+  "tl_standard": "Atto ufficiale con cui un'autorità stabilisce una norma o una decisione.",
+  "example": "Il governo ha firmato un nuovo decreto.",
+  "glosses": {
+   "en": {
+    "simple": "decree",
+    "standard": "decree — an official order from an authority"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "decreti"
+  }
+ },
+ {
+  "lemma": "miliardo",
+  "pos": "numeral",
+  "confidence": 0.95,
+  "pronunciation": "/mi.ˈljar.do/",
+  "tl_simple": "È un numero grandissimo: mille volte un milione.",
+  "tl_standard": "Numero pari a mille milioni.",
+  "example": "Quel ponte è costato più di un miliardo.",
+  "glosses": {
+   "en": {
+    "simple": "billion",
+    "standard": "billion — a thousand million"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "plural": "miliardi",
+   "note": "used with di before a noun"
+  }
+ },
+ {
+  "lemma": "accompagnare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ak.kom.paɲ.ˈɲa.re/",
+  "tl_simple": "Vuol dire andare insieme a una persona, per stare con lei o per portarla in un posto.",
+  "tl_standard": "Andare insieme a qualcuno, restandogli vicino o conducendolo in un luogo.",
+  "example": "Ti accompagno a casa in macchina.",
+  "glosses": {
+   "en": {
+    "simple": "to accompany; to go with",
+    "standard": "to accompany; to go with; to take someone somewhere"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "accompagnato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "missione",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/mis.ˈsjo.ne/",
+  "tl_simple": "È un lavoro importante che una persona deve fare per conto di altri.",
+  "tl_standard": "Compito importante affidato a una persona o a un gruppo da parte di un'autorità o di un'organizzazione.",
+  "example": "La sua missione è aiutare i bambini del villaggio.",
+  "glosses": {
+   "en": {
+    "simple": "mission",
+    "standard": "mission — an important task someone is sent to do"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "missioni"
+  }
+ },
+ {
+  "lemma": "comportamento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kom.por.ta.ˈmen.to/",
+  "tl_simple": "È il modo in cui una persona agisce e tratta gli altri ogni giorno.",
+  "tl_standard": "Insieme delle azioni e degli atteggiamenti con cui una persona si pone verso gli altri e l'ambiente.",
+  "example": "Il suo comportamento a scuola è migliorato.",
+  "glosses": {
+   "en": {
+    "simple": "behaviour",
+    "standard": "behaviour — the way a person acts"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "comportamenti"
+  }
+ },
+ {
+  "lemma": "trarre",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/ˈtrar.re/",
+  "tl_simple": "Vuol dire prendere qualcosa di utile da una situazione, da un libro o da un'esperienza.",
+  "tl_standard": "Ricavare un vantaggio, un insegnamento o una conclusione da qualcosa.",
+  "example": "Da questa esperienza ho tratto una lezione importante.",
+  "glosses": {
+   "en": {
+    "simple": "to derive; to get",
+    "standard": "to derive; to draw — to get something useful from something"
+   }
+  },
+  "lexical": {
+   "class": "-rre",
+   "auxiliary": "avere",
+   "past_participle": "tratto",
+   "irregular": true,
+   "present_io": "traggo"
+  }
+ },
+ {
+  "lemma": "cellulare",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/tʃel.lu.ˈla.re/",
+  "tl_simple": "È un piccolo telefono che si porta in tasca e si usa anche fuori casa.",
+  "tl_standard": "Telefono portatile che funziona senza fili e si può usare ovunque.",
+  "example": "Ho dimenticato il cellulare a casa.",
+  "glosses": {
+   "en": {
+    "simple": "mobile phone; cellphone",
+    "standard": "mobile phone; cellphone — a phone you carry with you"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "cellulari"
+  }
+ },
+ {
+  "lemma": "significato",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/siɲ.ɲi.fi.ˈka.to/",
+  "tl_simple": "È quello che una parola, un gesto o una cosa vuole dire.",
+  "tl_standard": "Contenuto che una parola, un segno o un gesto esprime e comunica.",
+  "example": "Non conosco il significato di questa parola.",
+  "glosses": {
+   "en": {
+    "simple": "meaning",
+    "standard": "meaning; significance — what something expresses"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "significati"
+  }
+ },
+ {
+  "lemma": "acquistare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ak.kwis.ˈta.re/",
+  "tl_simple": "Vuol dire prendere una cosa e pagarla per farla diventare tua.",
+  "tl_standard": "Ottenere la proprietà di un bene pagandone il prezzo.",
+  "example": "Abbiamo acquistato una casa vicino al mare.",
+  "glosses": {
+   "en": {
+    "simple": "to buy; to purchase",
+    "standard": "to buy; to purchase — to get something by paying for it"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "acquistato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "manifestazione",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ma.ni.fes.tat.ˈtsjo.ne/",
+  "tl_simple": "È quando tante persone vanno in strada insieme per dire che non sono d'accordo con qualcosa.",
+  "tl_standard": "Raduno pubblico di persone che esprimono insieme una protesta o una richiesta.",
+  "example": "Migliaia di persone hanno partecipato alla manifestazione.",
+  "glosses": {
+   "en": {
+    "simple": "demonstration; protest",
+    "standard": "demonstration; protest march — people gathering publicly to protest"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "manifestazioni"
+  }
+ },
+ {
+  "lemma": "spalla",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈspal.la/",
+  "tl_simple": "È la parte del corpo dove il braccio si attacca, vicino al collo.",
+  "tl_standard": "Parte superiore del corpo compresa tra il collo e l'inizio del braccio.",
+  "example": "Mi fa male la spalla destra.",
+  "glosses": {
+   "en": {
+    "simple": "shoulder",
+    "standard": "shoulder — where the arm joins the body"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "spalle"
+  }
+ },
+ {
+  "lemma": "corrente",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kor.ˈrɛn.te/",
+  "tl_simple": "È acqua, aria o elettricità che si muove in una direzione.",
+  "tl_standard": "Movimento continuo di acqua, aria o elettricità in una certa direzione.",
+  "example": "La corrente del fiume è molto forte.",
+  "glosses": {
+   "en": {
+    "simple": "current",
+    "standard": "current — flowing water, air or electricity"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "correnti"
+  }
+ },
+ {
+  "lemma": "corrente",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/kor.ˈrɛn.te/",
+  "tl_simple": "Vuol dire di adesso, di questo tempo, non del passato.",
+  "tl_standard": "Che è in corso o in vigore nel tempo presente.",
+  "example": "Nel mese corrente ci sono molte feste.",
+  "glosses": {
+   "en": {
+    "simple": "current",
+    "standard": "current; present-day — happening or in force now"
+   }
+  },
+  "lexical": {
+   "feminine": "corrente",
+   "plural_m": "correnti",
+   "plural_f": "correnti"
+  }
+ },
+ {
+  "lemma": "volume",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/vo.ˈlu.me/",
+  "tl_simple": "È quanto spazio occupa una cosa, o quanta ce n'è.",
+  "tl_standard": "Quantità di spazio occupata da un corpo o quantità complessiva di qualcosa.",
+  "example": "Il volume delle vendite è aumentato quest'anno.",
+  "glosses": {
+   "en": {
+    "simple": "volume; amount",
+    "standard": "volume; amount — how much space or quantity there is"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "volumi"
+  }
+ },
+ {
+  "lemma": "osservare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/os.ser.ˈva.re/",
+  "tl_simple": "Vuol dire guardare una cosa o una persona con molta attenzione, per capire com'è.",
+  "tl_standard": "Guardare con attenzione e per un certo tempo per conoscere o controllare.",
+  "example": "I bambini osservano le stelle dal giardino.",
+  "glosses": {
+   "en": {
+    "simple": "to observe; to watch",
+    "standard": "to observe; to watch carefully"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "osservato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "attore",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/at.ˈto.re/",
+  "tl_simple": "È una persona che recita in un film o in teatro, facendo la parte di un altro.",
+  "tl_standard": "Artista che interpreta un personaggio in uno spettacolo teatrale o cinematografico.",
+  "example": "Quell'attore è famoso in tutto il mondo.",
+  "glosses": {
+   "en": {
+    "simple": "actor",
+    "standard": "actor — a person who performs in plays or films"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "attori",
+   "feminine": "attrice"
+  }
+ },
+ {
+  "lemma": "concorrere",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/kon.ˈkor.re.re/",
+  "tl_simple": "Vuol dire cercare di vincere o di ottenere qualcosa insieme ad altre persone che vogliono la stessa cosa.",
+  "tl_standard": "Partecipare insieme ad altri a una gara o a una selezione per ottenere un premio o un posto.",
+  "example": "Molti giovani concorrono per quel posto di lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "to compete",
+    "standard": "to compete — to try to win against others"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "concorso",
+   "irregular": true,
+   "present_io": "concorro"
+  }
+ },
+ {
+  "lemma": "benissimo",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/be.ˈnis.si.mo/",
+  "tl_simple": "È un modo di dire che una cosa è fatta in modo ottimo.",
+  "tl_standard": "In modo eccellente, con risultati ottimi.",
+  "example": "Parla italiano benissimo.",
+  "glosses": {
+   "en": {
+    "simple": "very well",
+    "standard": "very well; excellently"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "club",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈklub/",
+  "tl_simple": "È un gruppo di persone che si incontrano spesso perché amano la stessa cosa.",
+  "tl_standard": "Associazione di persone riunite da un interesse comune, sportivo o ricreativo.",
+  "example": "È membro di un club di tennis.",
+  "glosses": {
+   "en": {
+    "simple": "club",
+    "standard": "club — a group of people with a shared interest"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "club",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "crescita",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkreʃ.ʃi.ta/",
+  "tl_simple": "È quando una persona, una pianta o una cosa diventa più grande o più forte con il tempo.",
+  "tl_standard": "Aumento graduale delle dimensioni, della quantità o dello sviluppo di qualcosa.",
+  "example": "La crescita della città è stata molto rapida.",
+  "glosses": {
+   "en": {
+    "simple": "growth",
+    "standard": "growth — gradual increase in size or development"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "crescite"
+  }
+ },
+ {
+  "lemma": "limitare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/li.mi.ˈta.re/",
+  "tl_simple": "Vuol dire mettere un confine a qualcosa, così non può andare oltre.",
+  "tl_standard": "Contenere entro certi confini, riducendo la quantità, l'estensione o la libertà di qualcosa.",
+  "example": "Dobbiamo limitare l'uso della macchina.",
+  "glosses": {
+   "en": {
+    "simple": "to limit; to restrict",
+    "standard": "to limit; to restrict — to keep within bounds"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "limitato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "generazione",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/dʒe.ne.rat.ˈtsjo.ne/",
+  "tl_simple": "Sono tutte le persone nate più o meno negli stessi anni, come i genitori o i figli.",
+  "tl_standard": "Insieme delle persone nate in uno stesso periodo, considerate rispetto a quelle prima e dopo.",
+  "example": "I giovani di questa generazione usano molto il telefono.",
+  "glosses": {
+   "en": {
+    "simple": "generation",
+    "standard": "generation — people born around the same time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "generazioni"
+  }
+ },
+ {
+  "lemma": "istituzione",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/is.ti.tut.ˈtsjo.ne/",
+  "tl_simple": "È un'organizzazione importante, come una scuola, un ospedale o un ufficio dello Stato, che dura nel tempo.",
+  "tl_standard": "Ente o organizzazione stabile, pubblica o privata, con funzioni riconosciute dalla società.",
+  "example": "La scuola è un'istituzione importante per la città.",
+  "glosses": {
+   "en": {
+    "simple": "institution",
+    "standard": "institution — an established public or private organisation"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "istituzioni"
+  }
+ }
+]

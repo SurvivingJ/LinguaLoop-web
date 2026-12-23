@@ -1,0 +1,506 @@
+[
+ {
+  "lemma": "costituzione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.sti.tut.ˈtsjo.ne/",
+  "tl_simple": "È l'insieme delle regole più importanti di un Paese. Dice come funziona lo Stato e quali diritti hanno le persone.",
+  "tl_standard": "Legge fondamentale di uno Stato, che ne stabilisce l'ordinamento e i diritti e i doveri dei cittadini.",
+  "example": "La costituzione protegge la libertà di parola.",
+  "glosses": {
+   "en": {
+    "simple": "constitution",
+    "standard": "constitution — the fundamental law of a state"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "costituzioni"
+  }
+ },
+ {
+  "lemma": "saltare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/sal.ˈta.re/",
+  "tl_simple": "Vuol dire staccare i piedi da terra con una spinta del corpo e poi ricadere giù.",
+  "tl_standard": "Staccarsi da terra con una spinta delle gambe, sollevandosi in aria e ricadendo.",
+  "example": "Il gatto salta sul tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "to jump",
+    "standard": "to jump; to leap — leave the ground with a push of the legs"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "both",
+   "past_participle": "saltato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "trasporto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/tras.ˈpɔr.to/",
+  "tl_simple": "È il modo in cui le persone o le cose vanno da un luogo a un altro, per esempio in treno o in autobus.",
+  "tl_standard": "Spostamento di persone o merci da un luogo a un altro.",
+  "example": "Il trasporto pubblico in città è molto usato.",
+  "glosses": {
+   "en": {
+    "simple": "transport",
+    "standard": "transport; transportation — moving people or goods from place to place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "trasporti"
+  }
+ },
+ {
+  "lemma": "volo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvo.lo/",
+  "tl_simple": "È il viaggio o il movimento in aria di un aereo, di un uccello o di un altro mezzo.",
+  "tl_standard": "Spostamento in aria compiuto da un aereo, un uccello o un altro mezzo.",
+  "example": "Il volo per Roma parte in ritardo.",
+  "glosses": {
+   "en": {
+    "simple": "flight",
+    "standard": "flight — movement or a journey through the air"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "voli"
+  }
+ },
+ {
+  "lemma": "confine",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈfi.ne/",
+  "tl_simple": "È la linea che divide un territorio da quello vicino, o una parte da un'altra.",
+  "tl_standard": "Linea che separa due territori, due Stati o due parti vicine.",
+  "example": "Vivono vicino al confine con la Francia.",
+  "glosses": {
+   "en": {
+    "simple": "border; boundary",
+    "standard": "border; boundary — the line separating two areas or territories"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "confini"
+  }
+ },
+ {
+  "lemma": "confermare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kon.fer.ˈma.re/",
+  "tl_simple": "Vuol dire dire che una cosa è vera o che va bene così com'era stato detto.",
+  "tl_standard": "Dichiarare vero o valido qualcosa, o ribadire una decisione o un impegno già presi.",
+  "example": "Puoi confermare l'appuntamento di domani?",
+  "glosses": {
+   "en": {
+    "simple": "to confirm",
+    "standard": "to confirm — say that something is true or still valid"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "confermato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "esprimere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/e.ˈspri.me.re/",
+  "tl_simple": "Vuol dire far capire agli altri quello che pensi o che senti, con le parole o con i gesti.",
+  "tl_standard": "Manifestare pensieri, sentimenti o opinioni con parole, gesti o altri mezzi.",
+  "example": "Non riesce a esprimere quello che prova.",
+  "glosses": {
+   "en": {
+    "simple": "to express",
+    "standard": "to express — show thoughts or feelings in words or gestures"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "espresso",
+   "irregular": true,
+   "present_io": "esprimo"
+  }
+ },
+ {
+  "lemma": "chiuso",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkju.zo/",
+  "tl_simple": "Si dice di una cosa che non è aperta, come una porta, un libro o un negozio.",
+  "tl_standard": "Che non è aperto.",
+  "example": "La domenica il negozio è chiuso.",
+  "glosses": {
+   "en": {
+    "simple": "closed; shut",
+    "standard": "closed; shut — not open"
+   }
+  },
+  "lexical": {
+   "feminine": "chiusa",
+   "plural_m": "chiusi",
+   "plural_f": "chiuse"
+  }
+ },
+ {
+  "lemma": "violenza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/vjo.ˈlɛn.tsa/",
+  "tl_simple": "È quando si usa la forza o si fa paura a qualcuno per fargli del male o per rovinare le cose.",
+  "tl_standard": "Uso della forza, fisica o psicologica, per recare danno a persone o cose o per costringere qualcuno.",
+  "example": "La violenza non risolve mai i problemi.",
+  "glosses": {
+   "en": {
+    "simple": "violence",
+    "standard": "violence — physical or psychological force used to harm or coerce"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "violenze"
+  }
+ },
+ {
+  "lemma": "valle",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈval.le/",
+  "tl_simple": "È una zona di terra bassa tra montagne o colline, dove spesso scorre un fiume.",
+  "tl_standard": "Depressione del terreno compresa tra rilievi, spesso percorsa da un corso d'acqua.",
+  "example": "Nella valle ci sono piccoli paesi e prati verdi.",
+  "glosses": {
+   "en": {
+    "simple": "valley",
+    "standard": "valley — low land between mountains or hills, often with a river"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "valli"
+  }
+ },
+ {
+  "lemma": "pubblicazione",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/pub.bli.kat.ˈtsjo.ne/",
+  "tl_simple": "È l'atto di far uscire un libro, un giornale o un testo in rete perché tutti possano leggerlo.",
+  "tl_standard": "Atto di rendere pubblico un libro, un giornale o un altro testo, anche in rete.",
+  "example": "La pubblicazione del libro è prevista a maggio.",
+  "glosses": {
+   "en": {
+    "simple": "publication",
+    "standard": "publication — the act of issuing a work to the public"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "pubblicazioni"
+  }
+ },
+ {
+  "lemma": "passato",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pas.ˈsa.to/",
+  "tl_simple": "È il tempo che è già andato via, quello di ieri e degli anni prima di oggi.",
+  "tl_standard": "Il tempo già trascorso e gli avvenimenti che vi sono accaduti.",
+  "example": "Non puoi cambiare il passato.",
+  "glosses": {
+   "en": {
+    "simple": "past",
+    "standard": "the past — time that has already gone by"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "passato",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/pas.ˈsa.to/",
+  "tl_simple": "Si dice di un giorno o di un anno che è già finito, come la settimana prima di questa.",
+  "tl_standard": "Che appartiene al tempo già trascorso.",
+  "example": "La settimana passata siamo andati al mare.",
+  "glosses": {
+   "en": {
+    "simple": "past; last",
+    "standard": "past; last — belonging to time that has already gone"
+   }
+  },
+  "lexical": {
+   "feminine": "passata",
+   "plural_m": "passati",
+   "plural_f": "passate"
+  }
+ },
+ {
+  "lemma": "silenzio",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/si.ˈlɛn.tsjo/",
+  "tl_simple": "È quando non si sente nessun rumore e nessuno parla.",
+  "tl_standard": "Assenza di rumori e di voci.",
+  "example": "In biblioteca c'è un grande silenzio.",
+  "glosses": {
+   "en": {
+    "simple": "silence",
+    "standard": "silence — absence of noise and voices"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "silenzi"
+  }
+ },
+ {
+  "lemma": "fede",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈfe.de/",
+  "tl_simple": "È credere in Dio o in qualcosa di importante anche senza poterlo vedere o toccare.",
+  "tl_standard": "Credenza in Dio o in una religione, o ferma convinzione in qualcosa.",
+  "example": "La sua fede lo aiuta nei momenti difficili.",
+  "glosses": {
+   "en": {
+    "simple": "faith",
+    "standard": "faith — belief in God or a religion, or firm conviction"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "convincere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈvin.tʃe.re/",
+  "tl_simple": "Vuol dire far credere una cosa a una persona o farle decidere di fare qualcosa, con buone ragioni.",
+  "tl_standard": "Indurre qualcuno ad accettare un'idea o a fare qualcosa con argomenti persuasivi.",
+  "example": "Non riesco a convincere mio fratello.",
+  "glosses": {
+   "en": {
+    "simple": "to convince; to persuade",
+    "standard": "to convince; to persuade — make someone accept an idea with good reasons"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "convinto",
+   "irregular": true,
+   "present_io": "convinco"
+  }
+ },
+ {
+  "lemma": "vacanza",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/va.ˈkan.tsa/",
+  "tl_simple": "È il periodo in cui non si va a scuola o al lavoro e ci si riposa o si viaggia.",
+  "tl_standard": "Periodo di riposo dal lavoro o dalla scuola, spesso trascorso viaggiando.",
+  "example": "Quest'estate andiamo in vacanza al mare.",
+  "glosses": {
+   "en": {
+    "simple": "holiday; vacation",
+    "standard": "holiday; vacation — time away from work or school for rest"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "vacanze"
+  }
+ },
+ {
+  "lemma": "fiume",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfju.me/",
+  "tl_simple": "È tanta acqua che scorre sempre nella stessa direzione, fino al mare, a un lago o a un altro corso d'acqua.",
+  "tl_standard": "Corso d'acqua naturale che scorre in un letto fino a sfociare nel mare, in un lago o in un altro corso d'acqua.",
+  "example": "Il fiume passa vicino alla città.",
+  "glosses": {
+   "en": {
+    "simple": "river",
+    "standard": "river — a natural stream of water flowing in a channel"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "fiumi"
+  }
+ },
+ {
+  "lemma": "aspetto",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/a.ˈspɛt.to/",
+  "tl_simple": "È una parte di una cosa o di un problema, vista da un certo punto di vista.",
+  "tl_standard": "Lato o elemento particolare di una questione, considerato da un certo punto di vista.",
+  "example": "Questo aspetto del problema è molto importante.",
+  "glosses": {
+   "en": {
+    "simple": "aspect",
+    "standard": "aspect — one side or element of a matter, seen from a viewpoint"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "aspetti"
+  }
+ },
+ {
+  "lemma": "festival",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈfɛ.sti.val/",
+  "tl_simple": "È una manifestazione pubblica dedicata a musica, film, cibo o altre cose, con eventi per tanta gente.",
+  "tl_standard": "Manifestazione pubblica dedicata a musica, cinema, cibo o altri temi, con una serie di eventi.",
+  "example": "Il festival del cinema attira molti visitatori.",
+  "glosses": {
+   "en": {
+    "simple": "festival",
+    "standard": "festival — a public event series devoted to music, film, food or another theme"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "festival"
+  }
+ },
+ {
+  "lemma": "messa",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmɛs.sa/",
+  "tl_simple": "È la cerimonia più importante della religione cattolica, che si celebra in chiesa.",
+  "tl_standard": "Celebrazione liturgica centrale della religione cattolica, compiuta in chiesa.",
+  "example": "La domenica mattina vanno a messa.",
+  "glosses": {
+   "en": {
+    "simple": "Mass",
+    "standard": "Mass — the central Catholic church service"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "messe"
+  }
+ },
+ {
+  "lemma": "test",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtɛst/",
+  "tl_simple": "È una prova con domande o esercizi che serve a capire quanto sai o come stai.",
+  "tl_standard": "Prova o esame usato per misurare conoscenze, capacità o condizioni di salute.",
+  "example": "Devo fare un test di inglese domani.",
+  "glosses": {
+   "en": {
+    "simple": "test",
+    "standard": "test — an examination measuring knowledge, ability or health"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "test"
+  }
+ },
+ {
+  "lemma": "tentativo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ten.ta.ˈti.vo/",
+  "tl_simple": "È quando provi a fare una cosa, anche se non sai se ci riuscirai.",
+  "tl_standard": "Prova o sforzo compiuto per raggiungere uno scopo, senza certezza di riuscita.",
+  "example": "Al primo tentativo non ci è riuscito.",
+  "glosses": {
+   "en": {
+    "simple": "attempt",
+    "standard": "attempt — an effort to achieve something, without certainty of success"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "tentativi"
+  }
+ },
+ {
+  "lemma": "braccio",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbrat.tʃo/",
+  "tl_simple": "È la parte del corpo che va dalla spalla alla mano e che usi per prendere le cose.",
+  "tl_standard": "Arto superiore del corpo umano, dalla spalla alla mano.",
+  "example": "Mi fa male il braccio destro.",
+  "glosses": {
+   "en": {
+    "simple": "arm",
+    "standard": "arm — the upper limb from shoulder to hand"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "braccia"
+  }
+ },
+ {
+  "lemma": "pressione",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pres.ˈsjo.ne/",
+  "tl_simple": "È la forza con cui una cosa spinge contro un'altra, come l'aria dentro una ruota.",
+  "tl_standard": "Forza esercitata da un corpo o da un fluido su una superficie.",
+  "example": "Controlla la pressione delle gomme.",
+  "glosses": {
+   "en": {
+    "simple": "pressure",
+    "standard": "pressure — force exerted by a body or fluid on a surface"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "pressioni"
+  }
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "doc": "temps.noun.json",
+ "verdict": "fixed",
+ "fatal": 3,
+ "minor": 2,
+ "notes": [
+  "A level_6: 'Le temps est bleu et sans nuages' invoked the weather sense (and ciel is the blue expanse), so it was not a clean wrong use of the time sense; replaced with a vehicle misuse (un vélo).",
+  "B level_6: 'Mon temps préféré de l'année est l'été' is defensible in the period sense of temps, and its explanation denied that; replaced.",
+  "A/B independence: B level_6 repeated A's fois-counting and clock-time traps (2 of 3 wrong sentences), over the 25% sharing limit; B's wrong sentences rewritten as livre/sandwich/musée misuses.",
+  "Minor: B level_3 distractor bruit was arguably construable ('it takes noise/sound exposure'); replaced with pain.",
+  "Minor: B level_7 explanation stated the beaucoup de rule absolutely (beaucoup des + specific set exists); scoped to indefinite quantity.",
+  "Core, level_1 (no pure homophones; IPA claims true), level_3 A, level_4 invariable-spelling items, level_7 items, synonym/antonym (durée/période) and preposition items solved cleanly and left unchanged."
+ ]
+}
