@@ -1,0 +1,330 @@
+{
+ "core": {
+  "definition": "Magnitud en la que se suceden los hechos y que se mide en horas, días o años.",
+  "forms": [
+   "tiempo",
+   "tiempos"
+  ],
+  "pos": "noun",
+  "primary_collocate": null,
+  "pronunciation": "/ˈtjem.po/",
+  "register": "neutral",
+  "sentences": [
+   {
+    "target_word": "tiempo",
+    "text": "Hoy no tengo tiempo para cocinar."
+   },
+   {
+    "target_word": "tiempo",
+    "text": "Hace mucho tiempo que no veo a mi hermano."
+   },
+   {
+    "target_word": "tiempos",
+    "text": "En tiempos de mi abuela, la gente escribía cartas."
+   },
+   {
+    "target_word": "tiempo",
+    "text": "Necesito más tiempo para terminar el trabajo."
+   },
+   {
+    "target_word": "tiempo",
+    "text": "El tiempo pasa muy rápido cuando estoy con amigos."
+   },
+   {
+    "target_word": "tiempos",
+    "text": "Fueron tiempos difíciles para toda la familia."
+   },
+   {
+    "target_word": "tiempo",
+    "text": "¿Tienes tiempo para hablar conmigo ahora?"
+   },
+   {
+    "target_word": "tiempo",
+    "text": "Con el tiempo, vas a aprender muchas palabras nuevas."
+   },
+   {
+    "target_word": "tiempos",
+    "text": "En aquellos tiempos no había teléfonos en casa."
+   },
+   {
+    "target_word": "tiempo",
+    "text": "Dedica mucho tiempo a leer libros en español."
+   }
+  ]
+ },
+ "lemma": "tiempo",
+ "pos": "noun",
+ "sense_hint": "tiempo: duración, las horas y los días que pasan",
+ "variants": {
+  "A": {
+   "level_1": {
+    "declined": "no_minimal_pairs"
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: hace mucho tiempo que means it has been a long time since I last saw my brother.",
+      "is_correct": true,
+      "text": "tiempo"
+     },
+     {
+      "explanation": "semantic: dinero means money; hace mucho dinero que no veo does not express how long ago something happened.",
+      "is_correct": false,
+      "text": "dinero"
+     },
+     {
+      "explanation": "semantic: trabajo means work; a length of time since seeing someone is measured with tiempo, not trabajo.",
+      "is_correct": false,
+      "text": "trabajo"
+     },
+     {
+      "explanation": "semantic: libro means book; hace mucho libro que no veo cannot mean it has been a long time.",
+      "is_correct": false,
+      "text": "libro"
+     }
+    ],
+    "sentence_index": 1
+   },
+   "level_4": {
+    "base_form": "tiempo",
+    "form_label": "plural",
+    "options": [
+     {
+      "explanation": "Correct: plural, matching fueron and difíciles, for a period in the past.",
+      "is_correct": true,
+      "text": "tiempos"
+     },
+     {
+      "explanation": "This is the singular; fueron and difíciles need a plural noun here.",
+      "is_correct": false,
+      "text": "tiempo"
+     },
+     {
+      "explanation": "tiempas is not a form of tiempo; this masculine noun in -o forms its plural in -os.",
+      "is_correct": false,
+      "text": "tiempas"
+     },
+     {
+      "explanation": "tiempes is not a Spanish form; the plural of tiempo is tiempos.",
+      "is_correct": false,
+      "text": "tiempes"
+     }
+    ],
+    "sentence_index": 5
+   },
+   "level_6": {
+    "correct_sentence_index": 4,
+    "sentence_index": 4,
+    "wrong_sentences": [
+     {
+      "explanation": "Clock time is asked with hora: ¿Qué hora es? Tiempo means duration here and cannot ask what o'clock it is.",
+      "text": "¿Qué tiempo es? Son las tres."
+     },
+     {
+      "explanation": "An occasion is una vez: la primera vez que fui. Tiempo names duration, not one occasion.",
+      "text": "El primer tiempo que fui a Madrid, visité muchos museos."
+     },
+     {
+      "explanation": "Rain is expressed with the verb alone: llueve desde la mañana. Tiempo cannot be the subject that rains.",
+      "text": "El tiempo llueve desde la mañana y las calles están mojadas."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     1,
+     7
+    ],
+    "corrected_sentence": "Hace mucho tiempo que no veo a mi hermano.",
+    "error_description": "The structure is hace + tiempo + que; desde does not belong in it.",
+    "incorrect_sentence": "Hace mucho tiempo desde que no veo a mi hermano.",
+    "sentence_index": 1
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: en tiempos de means in the days of, as in en tiempos de mi abuela.",
+      "is_correct": true,
+      "text": "en"
+     },
+     {
+      "explanation": "a tiempos de mi abuela is not used; the fixed phrase for a past era is en tiempos de.",
+      "is_correct": false,
+      "text": "a"
+     },
+     {
+      "explanation": "con tiempos de would mean with times of my grandmother, which does not locate the era.",
+      "is_correct": false,
+      "text": "con"
+     },
+     {
+      "explanation": "sin tiempos de mi abuela would mean without my grandmother’s times; it does not locate the era. Spanish uses en tiempos de.",
+      "is_correct": false,
+      "text": "sin"
+     }
+    ],
+    "sentence": "___ tiempos de mi abuela, la gente escribía cartas.",
+    "sentence_index": 2
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: un periodo is a stretch or period of time, close in meaning to tiempo as duration.",
+      "is_correct": true,
+      "text": "periodo"
+     },
+     {
+      "explanation": "lugar means place; it names where something is, not how long it lasts.",
+      "is_correct": false,
+      "text": "lugar"
+     },
+     {
+      "explanation": "persona means person; it is not a word for a stretch of time.",
+      "is_correct": false,
+      "text": "persona"
+     },
+     {
+      "explanation": "comida means food or a meal; it has no time meaning.",
+      "is_correct": false,
+      "text": "comida"
+     }
+    ]
+   }
+  },
+  "B": {
+   "level_1": {
+    "declined": "no_minimal_pairs"
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: tener tiempo para hablar asks whether you have time available to talk now.",
+      "is_correct": true,
+      "text": "tiempo"
+     },
+     {
+      "explanation": "semantic: coche means car; having a car is not what para hablar conmigo ahora asks about.",
+      "is_correct": false,
+      "text": "coche"
+     },
+     {
+      "explanation": "semantic: perro means dog; a dog is not the free time needed for a conversation.",
+      "is_correct": false,
+      "text": "perro"
+     },
+     {
+      "explanation": "semantic: sombrero means hat; a hat cannot be the time available to talk.",
+      "is_correct": false,
+      "text": "sombrero"
+     }
+    ],
+    "sentence_index": 6
+   },
+   "level_4": {
+    "base_form": "tiempo",
+    "form_label": "singular",
+    "options": [
+     {
+      "explanation": "Correct: singular, after más, for an amount of time to finish the work.",
+      "is_correct": true,
+      "text": "tiempo"
+     },
+     {
+      "explanation": "This is the plural, used for periods or eras; más tiempo here is an uncounted amount, singular.",
+      "is_correct": false,
+      "text": "tiempos"
+     },
+     {
+      "explanation": "tiempa is not a form of tiempo; the noun is masculine and ends in -o.",
+      "is_correct": false,
+      "text": "tiempa"
+     },
+     {
+      "explanation": "tiempe is not a Spanish noun form; the singular is tiempo.",
+      "is_correct": false,
+      "text": "tiempe"
+     }
+    ],
+    "sentence_index": 3
+   },
+   "level_6": {
+    "correct_sentence_index": 9,
+    "sentence_index": 9,
+    "wrong_sentences": [
+     {
+      "explanation": "Frequency is expressed with cada semana or de vez en cuando; cada tiempo does not mean every so often.",
+      "text": "Cada tiempo voy al mercado los sábados por la mañana."
+     },
+     {
+      "explanation": "An occasion is una vez: es la última vez que te lo digo. Tiempo means duration, not one occasion.",
+      "text": "Es el último tiempo que te lo digo, escúchame bien."
+     },
+     {
+      "explanation": "Sunshine is expressed as hace sol, with no subject; el tiempo cannot be the subject of hace sol.",
+      "text": "El tiempo hace sol hoy y vamos a la playa."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     0,
+     3
+    ],
+    "corrected_sentence": "No tengo mucho tiempo para salir hoy.",
+    "error_description": "Tiempo is masculine, so the quantifier must be mucho, not mucha.",
+    "incorrect_sentence": "No tengo mucha tiempo para salir hoy.",
+    "sentence_index": 0
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: en aquellos tiempos means in those days, locating events in a past period.",
+      "is_correct": true,
+      "text": "en"
+     },
+     {
+      "explanation": "de aquellos tiempos would mean of those times and cannot open the sentence as a time setting.",
+      "is_correct": false,
+      "text": "de"
+     },
+     {
+      "explanation": "contra aquellos tiempos would mean against those times; it cannot set the scene in that period. Spanish uses en aquellos tiempos.",
+      "is_correct": false,
+      "text": "contra"
+     },
+     {
+      "explanation": "sin aquellos tiempos means without those times, the opposite of setting the scene in that period.",
+      "is_correct": false,
+      "text": "sin"
+     }
+    ],
+    "sentence": "___ aquellos tiempos no había teléfonos en casa.",
+    "sentence_index": 8
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: duración is how long something lasts, the same idea as tiempo in this sense.",
+      "is_correct": true,
+      "text": "duración"
+     },
+     {
+      "explanation": "distancia means distance in space; it measures how far, not how long.",
+      "is_correct": false,
+      "text": "distancia"
+     },
+     {
+      "explanation": "silencio means silence; it says nothing about a stretch of time.",
+      "is_correct": false,
+      "text": "silencio"
+     },
+     {
+      "explanation": "velocidad means speed; something can be fast or slow within a tiempo, but speed is not time itself.",
+      "is_correct": false,
+      "text": "velocidad"
+     }
+    ]
+   }
+  }
+ }
+}

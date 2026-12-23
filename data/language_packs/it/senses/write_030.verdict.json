@@ -1,0 +1,107 @@
+{
+ "ok": 17,
+ "fixed": 8,
+ "skipped": 0,
+ "items": {
+  "figlia": {
+   "v": "fix",
+   "note": "tl_simple required both a mother and a father; broadened and added masculine counterpart figlio"
+  },
+  "errore": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "aumentare": {
+   "v": "fix",
+   "note": "tl_simple 'quantità più alta' unnatural; changed to più grande"
+  },
+  "romano (adjective)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "romano (noun)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "settore": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "calcio": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "web": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "lontano (adjective)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "lontano (adverb)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "fuoco": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "fermare": {
+   "v": "fix",
+   "note": "tl_standard added 'o ad agire' beyond simple/gloss sense; aligned to stop moving"
+  },
+  "totale (adjective)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "totale (noun)": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "mantenere": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "eccetera": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "sesso": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "campagna": {
+   "v": "fix",
+   "note": "tl_simple required trees, merely typical; removed"
+  },
+  "definire": {
+   "v": "fix",
+   "note": "verb class format normalised to -ire (isc)"
+  },
+  "internet": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "personaggio": {
+   "v": "fix",
+   "note": "character need not be a person; broadened tl_simple and standard gloss to invented figure"
+  },
+  "ridere": {
+   "v": "fix",
+   "note": "added present_io rido for irregular verb"
+  },
+  "spesa": {
+   "v": "fix",
+   "note": "example referred to goods bought, not the buying; replaced, and removed plural spese (expense sense)"
+  },
+  "conseguenza": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  },
+  "finale": {
+   "v": "ok",
+   "note": "checked against hint; sense, definitions, example, glosses, IPA and lexical correct"
+  }
+ }
+}

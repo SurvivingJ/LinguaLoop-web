@@ -1,0 +1,486 @@
+[
+ {
+  "lemma": "nazionale",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/nat.tsjo.ˈna.le/",
+  "tl_simple": "Dice che una cosa è di tutto un paese, non di una sola città.",
+  "tl_standard": "Aggettivo che si riferisce a una nazione o a tutto lo Stato.",
+  "example": "La squadra nazionale gioca domani sera.",
+  "glosses": {
+   "en": {
+    "simple": "national",
+    "standard": "national; nationwide"
+   }
+  },
+  "lexical": {
+   "feminine": "nazionale",
+   "plural_f": "nazionali",
+   "plural_m": "nazionali"
+  }
+ },
+ {
+  "lemma": "morire",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/mo.ˈri.re/",
+  "tl_simple": "Vuol dire smettere di vivere, quando il corpo non funziona più.",
+  "tl_standard": "Verbo che indica la fine della vita di una persona, un animale o una pianta.",
+  "example": "Le piante muoiono senza acqua.",
+  "glosses": {
+   "en": {
+    "simple": "to die",
+    "standard": "to die; to pass away"
+   }
+  },
+  "lexical": {
+   "auxiliary": "essere",
+   "class": "-ire",
+   "irregular": true,
+   "past_participle": "morto",
+   "present_yo": "muoio"
+  }
+ },
+ {
+  "lemma": "scuola",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈskwɔ.la/",
+  "tl_simple": "È il posto dove i bambini vanno a imparare a leggere e a scrivere.",
+  "tl_standard": "Istituzione o edificio in cui si insegna ai bambini e ai ragazzi.",
+  "example": "I bambini vanno a scuola la mattina.",
+  "glosses": {
+   "en": {
+    "simple": "school",
+    "standard": "school — building or institution"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "scuole"
+  }
+ },
+ {
+  "lemma": "possibile",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/pos.ˈsi.bi.le/",
+  "tl_simple": "Dice che una cosa si può fare o può succedere.",
+  "tl_standard": "Aggettivo che indica ciò che può accadere o essere fatto.",
+  "example": "È possibile arrivare in treno?",
+  "glosses": {
+   "en": {
+    "simple": "possible",
+    "standard": "possible; feasible"
+   }
+  },
+  "lexical": {
+   "feminine": "possibile",
+   "plural_f": "possibili",
+   "plural_m": "possibili"
+  }
+ },
+ {
+  "lemma": "quasi",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkwa.zi/",
+  "tl_simple": "Dice che manca pochissimo per arrivare a una cosa o a un numero.",
+  "tl_standard": "Avverbio che indica che qualcosa è vicino a compiersi o a un certo grado, ma non del tutto.",
+  "example": "Sono quasi arrivato a casa.",
+  "glosses": {
+   "en": {
+    "simple": "almost",
+    "standard": "almost; nearly"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sì",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈsi/",
+  "tl_simple": "È la parola che dici quando sei d'accordo o quando una cosa è vera.",
+  "tl_standard": "Avverbio con cui si risponde affermativamente a una domanda o si esprime accordo.",
+  "example": "«Vieni domani?» «Sì, vengo volentieri.»",
+  "glosses": {
+   "en": {
+    "simple": "yes",
+    "standard": "yes — affirmative answer"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "mezzo",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈmɛd.dzo/",
+  "tl_simple": "È una cosa che usi per andare da un posto a un altro, come un autobus o un treno.",
+  "tl_standard": "Strumento o veicolo usato per spostarsi o per ottenere qualcosa.",
+  "example": "L'autobus è un mezzo comodo per la città.",
+  "glosses": {
+   "en": {
+    "simple": "means; vehicle",
+    "standard": "means; means of transport; way"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "mezzi"
+  }
+ },
+ {
+  "lemma": "mezzo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmɛd.dzo/",
+  "tl_simple": "Dice che una cosa è divisa in due parti uguali e ne prendi una.",
+  "tl_standard": "Aggettivo che indica la metà di una quantità o di una misura.",
+  "example": "Ho mangiato mezza mela a colazione.",
+  "glosses": {
+   "en": {
+    "simple": "half",
+    "standard": "half — one of two equal parts"
+   }
+  },
+  "lexical": {
+   "feminine": "mezza",
+   "plural_f": "mezze",
+   "plural_m": "mezzi"
+  }
+ },
+ {
+  "lemma": "governo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡo.ˈvɛr.no/",
+  "tl_simple": "Sono le persone che guidano un paese e decidono le regole per tutti.",
+  "tl_standard": "Organo che dirige uno Stato e ne amministra gli affari pubblici.",
+  "example": "Il governo ha deciso nuove regole.",
+  "glosses": {
+   "en": {
+    "simple": "government",
+    "standard": "government; administration"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "governi"
+  }
+ },
+ {
+  "lemma": "trattare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/trat.ˈta.re/",
+  "tl_simple": "Vuol dire occuparsi di una cosa o comportarsi con una persona in un certo modo.",
+  "tl_standard": "Verbo che indica l'occuparsi di un argomento o il comportarsi verso qualcuno in un determinato modo.",
+  "example": "Questo articolo tratta un tema importante.",
+  "glosses": {
+   "en": {
+    "simple": "to treat; to deal with",
+    "standard": "to treat; to deal with; to handle"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are"
+  }
+ },
+ {
+  "lemma": "libro",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈli.bro/",
+  "tl_simple": "È fatto di tante pagine con parole e storie da leggere.",
+  "tl_standard": "Insieme di pagine stampate o scritte, rilegate insieme, che si legge.",
+  "example": "Leggo un libro prima di dormire.",
+  "glosses": {
+   "en": {
+    "simple": "book",
+    "standard": "book; volume"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "libri"
+  }
+ },
+ {
+  "lemma": "pubblicare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pub.bli.ˈka.re/",
+  "tl_simple": "Vuol dire far uscire un libro o una notizia perché tutti possano leggerli.",
+  "tl_standard": "Verbo che indica il rendere pubblico un testo, una notizia o un'opera, stampandola o diffondendola.",
+  "example": "Ha pubblicato un nuovo romanzo.",
+  "glosses": {
+   "en": {
+    "simple": "to publish",
+    "standard": "to publish; to release"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are"
+  }
+ },
+ {
+  "lemma": "alto",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈal.to/",
+  "tl_simple": "Dice che una persona o una cosa va molto in su, più delle altre.",
+  "tl_standard": "Aggettivo che indica una grande altezza o statura.",
+  "example": "Mio fratello è molto alto.",
+  "glosses": {
+   "en": {
+    "simple": "tall; high",
+    "standard": "tall; high; lofty"
+   }
+  },
+  "lexical": {
+   "feminine": "alta",
+   "plural_f": "alte",
+   "plural_m": "alti"
+  }
+ },
+ {
+  "lemma": "settimana",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/set.ti.ˈma.na/",
+  "tl_simple": "È un tempo di sette giorni, da lunedì a domenica.",
+  "tl_standard": "Periodo di sette giorni consecutivi.",
+  "example": "La prossima settimana vado a Roma.",
+  "glosses": {
+   "en": {
+    "simple": "week",
+    "standard": "week — seven days"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "settimane"
+  }
+ },
+ {
+  "lemma": "lavorare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/la.vo.ˈra.re/",
+  "tl_simple": "Vuol dire fare un mestiere o un'attività per guadagnare soldi.",
+  "tl_standard": "Verbo che indica lo svolgere un'attività o una professione.",
+  "example": "Mia madre lavora in un ospedale.",
+  "glosses": {
+   "en": {
+    "simple": "to work",
+    "standard": "to work; to labour"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are"
+  }
+ },
+ {
+  "lemma": "studio",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈstu.djo/",
+  "tl_simple": "È il tempo in cui leggi e impari le cose per la scuola o per un esame.",
+  "tl_standard": "Attività di apprendimento di una materia o di preparazione a un esame.",
+  "example": "Lo studio richiede tempo e pazienza.",
+  "glosses": {
+   "en": {
+    "simple": "study",
+    "standard": "study; studying"
+   }
+  },
+  "lexical": {
+   "article": "lo",
+   "gender": "m",
+   "plural": "studi"
+  }
+ },
+ {
+  "lemma": "servizio",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ser.ˈvit.tsjo/",
+  "tl_simple": "È un aiuto che una persona o un'azienda dà agli altri, spesso per soldi.",
+  "tl_standard": "Prestazione offerta da una persona, un'azienda o un ente per soddisfare un bisogno.",
+  "example": "Questo albergo offre un buon servizio.",
+  "glosses": {
+   "en": {
+    "simple": "service",
+    "standard": "service; assistance"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "servizi"
+  }
+ },
+ {
+  "lemma": "società",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/so.tʃe.ˈta/",
+  "tl_simple": "Sono tutte le persone che vivono insieme in un paese, con le loro regole e abitudini.",
+  "tl_standard": "Insieme organizzato di persone che vivono in una comunità con istituzioni e regole comuni.",
+  "example": "La società cambia con il tempo.",
+  "glosses": {
+   "en": {
+    "simple": "society",
+    "standard": "society; community"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "società"
+  }
+ },
+ {
+  "lemma": "ragazza",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ra.ˈɡat.tsa/",
+  "tl_simple": "È una femmina giovane, non più bambina ma non ancora donna adulta.",
+  "tl_standard": "Persona giovane di sesso femminile.",
+  "example": "Quella ragazza studia medicina.",
+  "glosses": {
+   "en": {
+    "simple": "girl",
+    "standard": "girl; young woman"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "ragazze"
+  }
+ },
+ {
+  "lemma": "generale",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/dʒe.ne.ˈra.le/",
+  "tl_simple": "Dice che una cosa vale per tutti o riguarda tutto insieme, non una parte sola.",
+  "tl_standard": "Aggettivo che riguarda tutti o l'insieme, senza entrare nei particolari.",
+  "example": "È un problema generale, non solo tuo.",
+  "glosses": {
+   "en": {
+    "simple": "general",
+    "standard": "general; overall"
+   }
+  },
+  "lexical": {
+   "feminine": "generale",
+   "plural_f": "generali",
+   "plural_m": "generali"
+  }
+ },
+ {
+  "lemma": "nulla",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnul.la/",
+  "tl_simple": "Vuol dire nessuna cosa, proprio zero cose.",
+  "tl_standard": "Pronome che indica l'assenza totale di cose.",
+  "example": "Non ho visto nulla in giardino.",
+  "glosses": {
+   "en": {
+    "simple": "nothing",
+    "standard": "nothing; not anything"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "bambino",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bam.ˈbi.no/",
+  "tl_simple": "È un maschio molto piccolo, nei primi anni della vita.",
+  "tl_standard": "Persona nei primi anni di vita, di sesso maschile.",
+  "example": "Il bambino gioca nel parco.",
+  "glosses": {
+   "en": {
+    "simple": "child; little boy",
+    "standard": "child; small boy; kid"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "bambini"
+  }
+ },
+ {
+  "lemma": "cambiare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kam.ˈbja.re/",
+  "tl_simple": "Vuol dire diventare diverso o rendere una cosa diversa da prima.",
+  "tl_standard": "Verbo che indica il diventare diverso o il rendere diverso qualcosa.",
+  "example": "Il tempo cambia spesso in montagna.",
+  "glosses": {
+   "en": {
+    "simple": "to change",
+    "standard": "to change; to alter"
+   }
+  },
+  "lexical": {
+   "auxiliary": "both",
+   "class": "-are"
+  }
+ },
+ {
+  "lemma": "centro",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʃɛn.tro/",
+  "tl_simple": "È la parte in mezzo a una cosa o a una città.",
+  "tl_standard": "Parte centrale di qualcosa o zona centrale di una città.",
+  "example": "Abito vicino al centro della città.",
+  "glosses": {
+   "en": {
+    "simple": "centre",
+    "standard": "centre; center — middle part"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "centri"
+  }
+ },
+ {
+  "lemma": "circa",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʃir.ka/",
+  "tl_simple": "Dice che un numero o un tempo non è esatto, ma è vicino a quello vero.",
+  "tl_standard": "Avverbio che indica approssimazione rispetto a una quantità, un tempo o una misura.",
+  "example": "Arrivo circa alle otto di sera.",
+  "glosses": {
+   "en": {
+    "simple": "about; approximately",
+    "standard": "about; approximately; roughly"
+   }
+  },
+  "lexical": {}
+ }
+]

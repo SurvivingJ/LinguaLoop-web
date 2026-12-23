@@ -1,0 +1,507 @@
+[
+ {
+  "lemma": "disparaître",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/dis.pa.ʁɛtʁ/",
+  "tl_simple": "Quand une personne ou une chose n'est plus là et qu'on ne la voit plus.",
+  "tl_standard": "Cesser d'être visible ou présent, ne plus se trouver quelque part.",
+  "example": "Le soleil a disparu derrière les nuages.",
+  "glosses": {
+   "en": {
+    "simple": "to disappear",
+    "standard": "to disappear; to vanish — to stop being seen or present"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "disparu",
+   "irregular": true,
+   "present_je": "disparais",
+   "present_nous": "disparaissons",
+   "present_ils": "disparaissent"
+  }
+ },
+ {
+  "lemma": "douleur",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/du.lœʁ/",
+  "tl_simple": "C'est quand une partie du corps fait mal, par exemple après un coup ou quand on est malade.",
+  "tl_standard": "Sensation pénible ressentie dans une partie du corps, souvent due à une blessure ou une maladie.",
+  "example": "Il a une douleur au dos depuis hier.",
+  "glosses": {
+   "en": {
+    "simple": "pain; ache",
+    "standard": "pain; ache — unpleasant feeling in a part of the body"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "douleurs"
+  }
+ },
+ {
+  "lemma": "décès",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.sɛ/",
+  "tl_simple": "C'est le moment où une personne meurt. On emploie ce mot dans les papiers officiels.",
+  "tl_standard": "Mort d'une personne, terme employé surtout dans la langue officielle ou administrative.",
+  "example": "La mairie a annoncé le décès de l'ancien maire.",
+  "glosses": {
+   "en": {
+    "simple": "death",
+    "standard": "death — formal or official word for a person's death"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "décès"
+  }
+ },
+ {
+  "lemma": "démocratie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.mɔ.kʁa.si/",
+  "tl_simple": "C'est quand les gens d'un pays choisissent leurs chefs en votant et peuvent dire ce qu'ils pensent.",
+  "tl_standard": "Régime politique dans lequel le pouvoir appartient au peuple, qui choisit ses dirigeants par des élections.",
+  "example": "Dans une démocratie, les citoyens votent librement.",
+  "glosses": {
+   "en": {
+    "simple": "democracy",
+    "standard": "democracy — system where the people choose leaders by voting"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "démocraties"
+  }
+ },
+ {
+  "lemma": "espagnol",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɛs.pa.ɲɔl/",
+  "tl_simple": "Ce mot parle de l'Espagne, le pays au sud de la France, ou des gens qui y vivent.",
+  "tl_standard": "Relatif à l'Espagne ou à ses habitants.",
+  "example": "Elle aime la musique espagnole et la cuisine du Sud.",
+  "glosses": {
+   "en": {
+    "simple": "Spanish",
+    "standard": "Spanish — relating to Spain or its people"
+   }
+  },
+  "lexical": {
+   "feminine": "espagnole",
+   "masculine_plural": "espagnols",
+   "feminine_plural": "espagnoles"
+  }
+ },
+ {
+  "lemma": "faim",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/fɛ̃/",
+  "tl_simple": "C'est quand le ventre est vide et qu'on a envie de manger.",
+  "tl_standard": "Besoin de manger, sensation qui pousse à prendre de la nourriture.",
+  "example": "J'ai très faim, je vais manger un sandwich.",
+  "glosses": {
+   "en": {
+    "simple": "hunger",
+    "standard": "hunger — the need or desire to eat"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "formule",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/fɔʁ.myl/",
+  "tl_simple": "C'est une phrase ou une suite de signes qu'on utilise toujours de la même façon, par exemple en mathématiques.",
+  "tl_standard": "Expression ou ensemble de signes dont la forme est fixée et qui sert à exprimer une règle, un calcul ou une idée.",
+  "example": "Le professeur écrit une formule au tableau.",
+  "glosses": {
+   "en": {
+    "simple": "formula",
+    "standard": "formula — fixed expression, signs or wording used for a rule or calculation"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "formules"
+  }
+ },
+ {
+  "lemma": "lait",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/lɛ/",
+  "tl_simple": "C'est le liquide blanc que donnent les vaches et d'autres animaux pour leurs petits.",
+  "tl_standard": "Liquide blanc produit par les femelles des mammifères pour nourrir leurs petits, aussi consommé par les humains.",
+  "example": "Elle met du lait dans son café le matin.",
+  "glosses": {
+   "en": {
+    "simple": "milk",
+    "standard": "milk — white liquid from cows and other mammals"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "lune",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/lyn/",
+  "tl_simple": "C'est l'objet rond qui tourne autour de la Terre et qu'on voit souvent dans le ciel la nuit.",
+  "tl_standard": "Satellite naturel de la Terre, visible dans le ciel surtout la nuit et dont l'aspect change au cours du mois.",
+  "example": "La lune éclaire le jardin ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "moon",
+    "standard": "moon — natural satellite that goes round the Earth"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "lunes"
+  }
+ },
+ {
+  "lemma": "marquer",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/maʁ.ke/",
+  "tl_simple": "Faire un signe sur quelque chose, ou laisser une trace qu'on peut voir.",
+  "tl_standard": "Faire ou laisser une trace, un signe visible sur quelque chose.",
+  "example": "Il marque son nom sur le cahier.",
+  "glosses": {
+   "en": {
+    "simple": "to mark",
+    "standard": "to mark — to make or leave a visible sign or trace"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "marqué",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "office",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ɔ.fis/",
+  "tl_simple": "C'est un bureau ou un service qui aide le public, par exemple les visiteurs d'une ville.",
+  "tl_standard": "Organisme ou service chargé d'une tâche d'intérêt public, par exemple l'accueil des visiteurs.",
+  "example": "L'office de tourisme est près de la gare.",
+  "glosses": {
+   "en": {
+    "simple": "office; agency",
+    "standard": "office; agency — public service body, such as one for tourists"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "offices"
+  }
+ },
+ {
+  "lemma": "peinture",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/pɛ̃.tyʁ/",
+  "tl_simple": "C'est une image faite avec des couleurs sur un mur, du papier ou une toile.",
+  "tl_standard": "Œuvre d'art réalisée en appliquant des couleurs sur une surface, comme une toile.",
+  "example": "Cette peinture montre la mer et des bateaux.",
+  "glosses": {
+   "en": {
+    "simple": "painting",
+    "standard": "painting — picture made with colours on a surface"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "peintures"
+  }
+ },
+ {
+  "lemma": "printemps",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/pʁɛ̃.tɑ̃/",
+  "tl_simple": "C'est la saison après l'hiver, quand les fleurs poussent et qu'il fait moins froid.",
+  "tl_standard": "Saison qui suit l'hiver et précède l'été, marquée par le retour des fleurs et de la douceur.",
+  "example": "Au printemps, les arbres deviennent verts.",
+  "glosses": {
+   "en": {
+    "simple": "spring",
+    "standard": "spring — the season after winter and before summer"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "printemps"
+  }
+ },
+ {
+  "lemma": "profit",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pʁɔ.fi/",
+  "tl_simple": "C'est ce qu'on gagne en plus, par exemple de l'argent quand on vend quelque chose.",
+  "tl_standard": "Gain ou avantage que l'on retire d'une activité, d'une vente ou d'une situation.",
+  "example": "Le magasin a fait un profit cette année.",
+  "glosses": {
+   "en": {
+    "simple": "profit; benefit",
+    "standard": "profit; benefit — gain or advantage obtained from something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "profits"
+  }
+ },
+ {
+  "lemma": "restaurant",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʁɛs.tɔ.ʁɑ̃/",
+  "tl_simple": "C'est un lieu où l'on va manger et où l'on paie pour le repas.",
+  "tl_standard": "Établissement où l'on sert des repas aux clients contre paiement.",
+  "example": "Nous dînons dans un petit restaurant ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "restaurant",
+    "standard": "restaurant — place where meals are served to customers"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "restaurants"
+  }
+ },
+ {
+  "lemma": "retourner",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ʁə.tuʁ.ne/",
+  "tl_simple": "Aller de nouveau dans un lieu où l'on était déjà avant.",
+  "tl_standard": "Aller de nouveau dans un lieu que l'on avait quitté.",
+  "example": "Elle retourne chez elle après le travail.",
+  "glosses": {
+   "en": {
+    "simple": "to return; to go back",
+    "standard": "to return; to go back — to go again to a place left earlier"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "both",
+   "past_participle": "retourné",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "température",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/tɑ̃.pe.ʁa.tyʁ/",
+  "tl_simple": "C'est à quel point il fait chaud ou froid, dehors ou dans le corps.",
+  "tl_standard": "Degré de chaleur ou de froid d'un lieu, d'un corps ou d'une substance.",
+  "example": "La température baisse pendant la nuit.",
+  "glosses": {
+   "en": {
+    "simple": "temperature",
+    "standard": "temperature — how hot or cold something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "températures"
+  }
+ },
+ {
+  "lemma": "véhicule",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ve.i.kyl/",
+  "tl_simple": "C'est ce qui sert à transporter des gens ou des choses d'un lieu à un autre, comme une voiture.",
+  "tl_standard": "Moyen de transport servant à déplacer des personnes ou des marchandises.",
+  "example": "Ce véhicule transporte des enfants à l'école.",
+  "glosses": {
+   "en": {
+    "simple": "vehicle",
+    "standard": "vehicle — means of transport for people or goods"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "véhicules"
+  }
+ },
+ {
+  "lemma": "apporter",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/a.pɔʁ.te/",
+  "tl_simple": "Prendre quelque chose avec soi et le donner ou le laisser à un endroit ou à une personne.",
+  "tl_standard": "Prendre quelque chose avec soi pour le remettre à quelqu'un ou le déposer quelque part.",
+  "example": "Apporte ton livre demain, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "to bring",
+    "standard": "to bring — to carry something with you to a place or person"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "apporté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "balle",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/bal/",
+  "tl_simple": "C'est un petit objet rond qu'on lance et qu'on attrape dans certains jeux.",
+  "tl_standard": "Petit objet sphérique utilisé dans divers jeux et sports, que l'on lance, frappe ou attrape.",
+  "example": "Les enfants lancent la balle dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "ball",
+    "standard": "ball — small round object used in games"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "balles"
+  }
+ },
+ {
+  "lemma": "barre",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/baʁ/",
+  "tl_simple": "C'est un long morceau dur et droit, souvent en métal ou en bois.",
+  "tl_standard": "Longue pièce rigide et droite, généralement en métal ou en bois.",
+  "example": "Il tient une barre de métal dans la main.",
+  "glosses": {
+   "en": {
+    "simple": "bar; rod",
+    "standard": "bar; rod — long straight rigid piece, often metal or wood"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "barres"
+  }
+ },
+ {
+  "lemma": "bibliothèque",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/bi.bli.jɔ.tɛk/",
+  "tl_simple": "C'est un lieu où l'on peut lire des livres et souvent les emprunter pour les emporter chez soi.",
+  "tl_standard": "Lieu ou établissement où des livres sont conservés et mis à la disposition du public pour la lecture ou l'emprunt.",
+  "example": "Je vais à la bibliothèque pour emprunter un roman.",
+  "glosses": {
+   "en": {
+    "simple": "library",
+    "standard": "library — place where books are kept for reading or borrowing"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "bibliothèques"
+  }
+ },
+ {
+  "lemma": "climat",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kli.ma/",
+  "tl_simple": "C'est le temps qu'il fait en général dans un lieu pendant l'année, chaud, froid, sec ou humide.",
+  "tl_standard": "Ensemble des conditions de température, de pluie et de vent habituelles dans une région.",
+  "example": "Le climat de cette région est doux en hiver.",
+  "glosses": {
+   "en": {
+    "simple": "climate",
+    "standard": "climate — the usual weather conditions in a region"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "climats"
+  }
+ },
+ {
+  "lemma": "conflit",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.fli/",
+  "tl_simple": "C'est une situation où des personnes ou des groupes s'opposent parce qu'ils ne veulent pas la même chose.",
+  "tl_standard": "Opposition forte entre des personnes, des groupes ou des pays, pouvant mener à des affrontements.",
+  "example": "Le conflit entre les deux pays dure depuis des mois.",
+  "glosses": {
+   "en": {
+    "simple": "conflict",
+    "standard": "conflict — strong opposition between people, groups or countries"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "conflits"
+  }
+ },
+ {
+  "lemma": "essentiel",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/e.sɑ̃.sjɛl/",
+  "tl_simple": "Ce mot dit qu'une chose est très importante et qu'on ne peut pas s'en passer.",
+  "tl_standard": "Qui est très important et indispensable, dont on ne peut pas se passer.",
+  "example": "L'eau est essentielle pour vivre.",
+  "glosses": {
+   "en": {
+    "simple": "essential",
+    "standard": "essential — very important and impossible to do without"
+   }
+  },
+  "lexical": {
+   "feminine": "essentielle",
+   "masculine_plural": "essentiels",
+   "feminine_plural": "essentielles"
+  }
+ }
+]

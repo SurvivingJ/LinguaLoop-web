@@ -1,0 +1,107 @@
+{
+ "ok": 4,
+ "fixed": 21,
+ "skipped": 0,
+ "items": {
+  "indígena": {
+   "v": "fix",
+   "note": "Child definition broadened beyond people/groups to animals and plants native to a place."
+  },
+  "infantil": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "mexicano": {
+   "v": "fix",
+   "note": "Child definition simplified and broadened to a man from Mexico or with its nationality, not defined by birth or geography."
+  },
+  "moneda": {
+   "v": "fix",
+   "note": "Removed merely-typical small size from child definition and gloss; coin sense kept, currency excluded."
+  },
+  "motor": {
+   "v": "fix",
+   "note": "Broadened beyond being a part of a machine/car to a machine that makes something move or work."
+  },
+  "nacer": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "occidental": {
+   "v": "fix",
+   "note": "Standard definition aligned to the geographic west sense, dropping the joined Western-countries sense."
+  },
+  "permanente": {
+   "v": "fix",
+   "note": "Removed the long-duration and no-change requirements; permanent is not merely temporary and need not be unchanging."
+  },
+  "prácticamente": {
+   "v": "fix",
+   "note": "Pronunciation stress moved to -mente per pack convention; standard definition aligned to almost completely, dropping the in-practice sense."
+  },
+  "punta": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "traducción": {
+   "v": "fix",
+   "note": "Standard definition and gloss aligned to the act of translating, dropping the joined resulting-text sense."
+  },
+  "tráfico": {
+   "v": "fix",
+   "note": "Child definition aligned with the standard: the movement of vehicles, not the vehicles themselves."
+  },
+  "ángel": {
+   "v": "fix",
+   "note": "Removed the requirement that an angel be good; aligned with the messenger sense in the standard definition."
+  },
+  "adentro": {
+   "v": "fix",
+   "note": "Glosses aligned to inside generally, dropping the narrower indoors sense."
+  },
+  "caliente": {
+   "v": "fix",
+   "note": "Broadened to cover warm as well as hot; removed the odd al calor wording from the standard definition."
+  },
+  "cariño": {
+   "v": "fix",
+   "note": "Removed the intensity and treating-with-tenderness requirements; broadened beyond people to animals and places."
+  },
+  "chino": {
+   "v": "fix",
+   "note": "Removed writing-system and number-of-speakers requirements from the child definition; gloss clarifier recast positively. Language sense kept, person excluded."
+  },
+  "constitucional": {
+   "v": "fix",
+   "note": "Standard definition and gloss aligned to the conforming sense shown in the example, dropping the joined relating-to sense."
+  },
+  "controlar": {
+   "v": "fix",
+   "note": "Lexical completed with present_yo controlo. Control sense kept, check excluded."
+  },
+  "coronel": {
+   "v": "fix",
+   "note": "Broadened beyond the army and removed the requirement to command a regiment."
+  },
+  "disfrutar": {
+   "v": "fix",
+   "note": "Child definition broadened beyond activities/places and removed the joy requirement; lexical completed with present_yo disfruto."
+  },
+  "entero": {
+   "v": "ok",
+   "note": "Checked against hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "excepto": {
+   "v": "fix",
+   "note": "Grammar term removed from the standard definition; broadened beyond people/things to moments."
+  },
+  "filosofía": {
+   "v": "fix",
+   "note": "Child definition aligned to the discipline studied, not thinking in general; plural omitted as it belongs to schools/personal philosophies, not the discipline sense."
+  },
+  "licencia": {
+   "v": "fix",
+   "note": "Broadened beyond an official paper document to permission to do or use something; joined document sense dropped. Licence sense kept, leave/degree excluded."
+  }
+ }
+}

@@ -1,0 +1,510 @@
+[
+ {
+  "lemma": "electoral",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/e.lek.to.ˈɾal/",
+  "tl_simple": "Dice que una cosa tiene que ver con el momento en que la gente elige a sus líderes con votos.",
+  "tl_standard": "Relativo a las elecciones en las que los ciudadanos eligen a sus representantes.",
+  "example": "La campaña electoral empieza mañana.",
+  "glosses": {
+   "en": {
+    "simple": "electoral",
+    "standard": "electoral — relating to an election"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "electorales"
+  }
+ },
+ {
+  "lemma": "hogar",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/o.ˈɡaɾ/",
+  "tl_simple": "Es la casa donde vive una persona, con las personas y las cosas de su vida diaria.",
+  "tl_standard": "Vivienda y vida familiar de una persona, considerada como su lugar propio.",
+  "example": "Quiero volver a mi hogar esta noche.",
+  "glosses": {
+   "en": {
+    "simple": "home",
+    "standard": "home; household"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "hogares"
+  }
+ },
+ {
+  "lemma": "mando",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈman.do/",
+  "tl_simple": "Es el poder de decir a otras personas qué deben hacer y de que te obedezcan.",
+  "tl_standard": "Autoridad o poder para dirigir a personas o a una organización y dar órdenes.",
+  "example": "La capitana tiene el mando del equipo.",
+  "glosses": {
+   "en": {
+    "simple": "command",
+    "standard": "command; authority in charge"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "mandos"
+  }
+ },
+ {
+  "lemma": "niña",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈni.ɲa/",
+  "tl_simple": "Es una chica joven que todavía no es una mujer adulta.",
+  "tl_standard": "Persona de sexo femenino de poca edad, que aún no ha llegado a la edad adulta.",
+  "example": "La niña juega en el parque con su hermano.",
+  "glosses": {
+   "en": {
+    "simple": "girl",
+    "standard": "girl; little girl"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "niñas",
+   "masculine": "niño"
+  }
+ },
+ {
+  "lemma": "recibir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/re.si.ˈbiɾ/",
+  "tl_simple": "Es cuando algo llega a ti porque otra persona te lo da o te lo manda.",
+  "tl_standard": "Tomar o aceptar algo que otra persona entrega, envía o comunica.",
+  "example": "Mañana voy a recibir una carta de Ana.",
+  "glosses": {
+   "en": {
+    "simple": "to receive",
+    "standard": "to receive; to get — something sent or given"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "recibido",
+   "irregular": false,
+   "present_yo": "recibo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "rojo",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ˈro.xo/",
+  "tl_simple": "Es el color de la sangre y de muchas manzanas maduras.",
+  "tl_standard": "Del color de la sangre o de las fresas maduras.",
+  "example": "Ella lleva un vestido rojo hoy.",
+  "glosses": {
+   "en": {
+    "simple": "red",
+    "standard": "red — colour"
+   }
+  },
+  "lexical": {
+   "feminine": "roja",
+   "plural": "rojos"
+  }
+ },
+ {
+  "lemma": "similar",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/si.mi.ˈlaɾ/",
+  "tl_simple": "Dice que dos cosas se parecen mucho, pero no son iguales del todo.",
+  "tl_standard": "Que se parece a otra persona o cosa en algunas características, sin ser igual.",
+  "example": "Tu casa es similar a la mía.",
+  "glosses": {
+   "en": {
+    "simple": "similar",
+    "standard": "similar; alike"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "similares"
+  }
+ },
+ {
+  "lemma": "venir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/be.ˈniɾ/",
+  "tl_simple": "Es llegar a un lugar, sobre todo donde está la persona que habla.",
+  "tl_standard": "Moverse o llegar hasta el lugar donde está quien habla o a un lugar determinado.",
+  "example": "¿Puedes venir a mi casa mañana?",
+  "glosses": {
+   "en": {
+    "simple": "to come",
+    "standard": "to come — move towards the speaker"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "venido",
+   "irregular": true,
+   "present_yo": "vengo",
+   "stem_change": "e>ie"
+  }
+ },
+ {
+  "lemma": "argentino",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/aɾ.xen.ˈti.no/",
+  "tl_simple": "Dice que una persona o cosa es de Argentina o tiene que ver con ese país.",
+  "tl_standard": "Natural de Argentina o relativo a este país sudamericano.",
+  "example": "Mi amigo argentino vive en Buenos Aires.",
+  "glosses": {
+   "en": {
+    "simple": "Argentine",
+    "standard": "Argentine — from or relating to Argentina"
+   }
+  },
+  "lexical": {
+   "feminine": "argentina",
+   "plural": "argentinos"
+  }
+ },
+ {
+  "lemma": "azul",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/a.ˈsul/",
+  "tl_simple": "Es el color del cielo en un día claro y del mar.",
+  "tl_standard": "Del color del cielo despejado o del mar en calma.",
+  "example": "El coche azul es de mi hermana.",
+  "glosses": {
+   "en": {
+    "simple": "blue",
+    "standard": "blue — colour"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "azules"
+  }
+ },
+ {
+  "lemma": "carne",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkaɾ.ne/",
+  "tl_simple": "Es la parte blanda del cuerpo de un animal que muchas personas comen como comida.",
+  "tl_standard": "Alimento que procede de la parte muscular de un animal.",
+  "example": "No como carne los lunes.",
+  "glosses": {
+   "en": {
+    "simple": "meat",
+    "standard": "meat — animal flesh eaten as food"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "carnes"
+  }
+ },
+ {
+  "lemma": "cumplir",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/kum.ˈpliɾ/",
+  "tl_simple": "Es hacer realidad una promesa o seguir una regla hasta el final.",
+  "tl_standard": "Hacer o llevar a cabo lo prometido, lo debido o lo establecido por una norma.",
+  "example": "Quiero cumplir mi promesa esta semana.",
+  "glosses": {
+   "en": {
+    "simple": "to fulfil",
+    "standard": "to fulfil; to carry out — a promise or duty"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "cumplido",
+   "irregular": false,
+   "present_yo": "cumplo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "discurso",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/dis.ˈkuɾ.so/",
+  "tl_simple": "Son las palabras que una persona dice delante de un grupo en un acto o una reunión.",
+  "tl_standard": "Intervención oral formal dirigida a un público sobre un tema determinado.",
+  "example": "La presidenta dio un discurso breve ayer.",
+  "glosses": {
+   "en": {
+    "simple": "speech",
+    "standard": "speech — a formal talk to an audience"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "discursos"
+  }
+ },
+ {
+  "lemma": "encantar",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/en.kan.ˈtaɾ/",
+  "tl_simple": "Dice que una cosa te gusta muchísimo y te hace muy feliz.",
+  "tl_standard": "Gustar muchísimo a una persona o causarle un gran placer.",
+  "example": "Me encanta la música de esta ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "to love; to delight",
+    "standard": "to love; to delight — the thing loved is the subject"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "encantado",
+   "irregular": false,
+   "stem_change": "none",
+   "construction": "me encanta + noun"
+  }
+ },
+ {
+  "lemma": "entrevista",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/en.tɾe.ˈbis.ta/",
+  "tl_simple": "Es una conversación en la que una persona hace preguntas a otra para conocerla o saber cosas.",
+  "tl_standard": "Conversación formal en la que una persona hace preguntas a otra, por ejemplo para un trabajo o para un medio de comunicación.",
+  "example": "Tengo una entrevista de trabajo mañana.",
+  "glosses": {
+   "en": {
+    "simple": "interview",
+    "standard": "interview — formal questions and answers"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "entrevistas"
+  }
+ },
+ {
+  "lemma": "estudiar",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/es.tu.ˈdjaɾ/",
+  "tl_simple": "Es dedicar tiempo a aprender un tema, por ejemplo leyendo o practicando.",
+  "tl_standard": "Dedicar tiempo y esfuerzo a aprender una materia o a preparar un examen o una actividad.",
+  "example": "Estudio español en casa cada noche.",
+  "glosses": {
+   "en": {
+    "simple": "to study",
+    "standard": "to study; to learn — a subject"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "estudiado",
+   "irregular": false,
+   "present_yo": "estudio",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "expresión",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/eks.pɾe.ˈsjon/",
+  "tl_simple": "Es la manera de mostrar lo que piensas o sientes con palabras, con la cara o con arte.",
+  "tl_standard": "Manifestación de pensamientos o sentimientos mediante palabras, gestos, el rostro u otras formas.",
+  "example": "La expresión de su cara era de sorpresa.",
+  "glosses": {
+   "en": {
+    "simple": "expression",
+    "standard": "expression — of feelings or ideas"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "expresiones"
+  }
+ },
+ {
+  "lemma": "extraño",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/eks.ˈtɾa.ɲo/",
+  "tl_simple": "Dice que una cosa es rara y no es como las cosas normales que conocemos.",
+  "tl_standard": "Que resulta raro, poco habitual o difícil de entender.",
+  "example": "Escuché un ruido extraño anoche.",
+  "glosses": {
+   "en": {
+    "simple": "strange",
+    "standard": "strange; odd — unusual"
+   }
+  },
+  "lexical": {
+   "feminine": "extraña",
+   "plural": "extraños"
+  }
+ },
+ {
+  "lemma": "flor",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈfloɾ/",
+  "tl_simple": "Es la parte de una planta que produce semillas y que a menudo tiene colores bonitos.",
+  "tl_standard": "Parte de una planta que contiene los órganos de reproducción y suele tener pétalos de colores.",
+  "example": "Esta flor amarilla huele muy bien.",
+  "glosses": {
+   "en": {
+    "simple": "flower",
+    "standard": "flower — part of a plant"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "flores"
+  }
+ },
+ {
+  "lemma": "funcionar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/fun.sjo.ˈnaɾ/",
+  "tl_simple": "Dice que una máquina o un plan hace bien el trabajo que debe hacer.",
+  "tl_standard": "Realizar una máquina, un sistema o una organización la actividad para la que está hecha, de manera correcta.",
+  "example": "La máquina no funciona bien hoy.",
+  "glosses": {
+   "en": {
+    "simple": "to work",
+    "standard": "to work; to function — of a machine or system"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "funcionado",
+   "irregular": false,
+   "present_yo": "funciono",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "increíble",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/in.kɾe.ˈi.ble/",
+  "tl_simple": "Dice que una cosa es tan buena o tan rara que casi no puedes creerla.",
+  "tl_standard": "Tan extraordinario, bueno o sorprendente que resulta difícil de creer.",
+  "example": "Fue un viaje increíble para todos.",
+  "glosses": {
+   "en": {
+    "simple": "incredible",
+    "standard": "incredible; amazing"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "increíbles"
+  }
+ },
+ {
+  "lemma": "inicio",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/i.ˈni.sjo/",
+  "tl_simple": "Es el momento o la parte primera de una cosa, antes de todo lo demás.",
+  "tl_standard": "Comienzo o primera parte de algo en el tiempo o en el espacio.",
+  "example": "El inicio del curso es en septiembre.",
+  "glosses": {
+   "en": {
+    "simple": "start; beginning",
+    "standard": "start; beginning — first part"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "inicios"
+  }
+ },
+ {
+  "lemma": "juez",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈxwes/",
+  "tl_simple": "Es la persona que escucha un caso en un tribunal y decide quién tiene razón según la ley.",
+  "tl_standard": "Persona con autoridad para juzgar y decidir en un tribunal conforme a la ley.",
+  "example": "La jueza escuchó a las dos partes.",
+  "glosses": {
+   "en": {
+    "simple": "judge",
+    "standard": "judge — in a court of law"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "jueces",
+   "feminine": "jueza"
+  }
+ },
+ {
+  "lemma": "maestro",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ma.ˈes.tɾo/",
+  "tl_simple": "Es la persona que enseña a alumnos, sobre todo niños, en una escuela.",
+  "tl_standard": "Persona que enseña en una escuela, especialmente a niños de educación primaria.",
+  "example": "El maestro ayuda a sus alumnos cada día.",
+  "glosses": {
+   "en": {
+    "simple": "teacher",
+    "standard": "teacher — especially in primary school"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "maestros",
+   "feminine": "maestra"
+  }
+ },
+ {
+  "lemma": "marco",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈmaɾ.ko/",
+  "tl_simple": "Es el borde que rodea un cuadro, una ventana o una puerta y lo sostiene o lo protege.",
+  "tl_standard": "Pieza o estructura que rodea y sostiene algo, como un cuadro, una ventana o una puerta.",
+  "example": "El marco de la foto es de madera.",
+  "glosses": {
+   "en": {
+    "simple": "frame",
+    "standard": "frame — around a picture or door"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "marcos"
+  }
+ }
+]

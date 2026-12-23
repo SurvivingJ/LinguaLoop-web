@@ -1,0 +1,506 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Il negozio è sul lato destro della strada.",
+  "glosses": {
+   "en": {
+    "simple": "side",
+    "standard": "side — one part or face of a thing or place"
+   }
+  },
+  "lemma": "lato",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "lati"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈla.to/",
+  "tl_simple": "È una delle parti di una cosa, a destra o a sinistra. Una scatola ne ha più di uno.",
+  "tl_standard": "Parte o faccia di un oggetto, di un luogo o di una figura, rispetto alle altre parti."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Questo anello è d'oro.",
+  "glosses": {
+   "en": {
+    "simple": "gold",
+    "standard": "gold — precious yellow metal"
+   }
+  },
+  "lemma": "oro",
+  "lexical": {
+   "article": "l'",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɔ.ro/",
+  "tl_simple": "È un metallo giallo che vale molti soldi. Ci fanno anelli e collane.",
+  "tl_standard": "Metallo prezioso di colore giallo, usato per gioielli, monete e oggetti di valore."
+ },
+ {
+  "confidence": 0.96,
+  "example": "La lavatrice non funziona più.",
+  "glosses": {
+   "en": {
+    "simple": "to work; to function",
+    "standard": "to work; to function; to operate — said of a machine or system"
+   }
+  },
+  "lemma": "funzionare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "funzionato"
+  },
+  "pos": "verb",
+  "pronunciation": "/fun.tsjo.ˈna.re/",
+  "tl_simple": "Vuol dire che una macchina o una cosa fa bene il suo lavoro. Se premi il bottone e la luce si accende, va tutto bene.",
+  "tl_standard": "Essere in attività e svolgere regolarmente il proprio compito, detto di macchine, sistemi o servizi."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Mi piace il suo stile semplice e pulito.",
+  "glosses": {
+   "en": {
+    "simple": "style",
+    "standard": "style — characteristic way of doing or making something"
+   }
+  },
+  "lemma": "stile",
+  "lexical": {
+   "article": "lo",
+   "gender": "m",
+   "plural": "stili"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈsti.le/",
+  "tl_simple": "È il modo in cui una persona fa una cosa, per esempio come si veste o come scrive.",
+  "tl_standard": "Modo caratteristico in cui una persona si esprime, si veste o crea qualcosa."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ogni utente ha una password personale.",
+  "glosses": {
+   "en": {
+    "simple": "user",
+    "standard": "user — person who uses a service or a computer system"
+   }
+  },
+  "lemma": "utente",
+  "lexical": {
+   "article": "l'",
+   "gender": "m/f",
+   "plural": "utenti",
+   "feminine": "utente"
+  },
+  "pos": "noun",
+  "pronunciation": "/u.ˈtɛn.te/",
+  "tl_simple": "È una persona che usa un servizio, un programma o un sito.",
+  "tl_standard": "Persona che utilizza un servizio pubblico o uno strumento informatico."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Lavoro in ufficio dal lunedì al venerdì.",
+  "glosses": {
+   "en": {
+    "simple": "office",
+    "standard": "office — room or place where people work at desks"
+   }
+  },
+  "lemma": "ufficio",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "uffici"
+  },
+  "pos": "noun",
+  "pronunciation": "/uf.ˈfi.tʃo/",
+  "tl_simple": "È la stanza o il posto dove le persone lavorano a una scrivania.",
+  "tl_standard": "Locale o insieme di locali dove si svolge un lavoro amministrativo o professionale."
+ },
+ {
+  "confidence": 0.96,
+  "example": "È nato in una famiglia povera.",
+  "glosses": {
+   "en": {
+    "simple": "poor",
+    "standard": "poor — having little money"
+   }
+  },
+  "lemma": "povero",
+  "lexical": {
+   "feminine": "povera",
+   "plural_f": "povere",
+   "plural_m": "poveri"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈpɔ.ve.ro/",
+  "tl_simple": "Dice di chi ha pochi soldi e vive con difficoltà, per esempio una persona o una famiglia.",
+  "tl_standard": "Che ha scarsi mezzi economici e vive in condizioni di bisogno."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Aiuta i poveri del suo quartiere.",
+  "glosses": {
+   "en": {
+    "simple": "poor person",
+    "standard": "poor person; the poor — someone with little money"
+   }
+  },
+  "lemma": "povero",
+  "lexical": {
+   "article": "il",
+   "feminine": "povera",
+   "gender": "m",
+   "plural": "poveri"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpɔ.ve.ro/",
+  "tl_simple": "È una persona che ha pochi soldi e vive con difficoltà.",
+  "tl_standard": "Persona che ha scarsi mezzi economici e vive in condizioni di bisogno."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Qual è la funzione di questo bottone?",
+  "glosses": {
+   "en": {
+    "simple": "function",
+    "standard": "function; purpose — the job something is meant to do"
+   }
+  },
+  "lemma": "funzione",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "funzioni"
+  },
+  "pos": "noun",
+  "pronunciation": "/fun.ˈtsjo.ne/",
+  "tl_simple": "È il lavoro che una cosa o una persona deve fare. Per esempio, il cuore serve a mandare il sangue nel corpo.",
+  "tl_standard": "Compito o scopo specifico che una cosa, una persona o una parte del corpo svolge."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Evita di uscire quando piove forte.",
+  "glosses": {
+   "en": {
+    "simple": "to avoid",
+    "standard": "to avoid; to keep away from — not meet or not let something happen"
+   }
+  },
+  "lemma": "evitare",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "evitato"
+  },
+  "pos": "verb",
+  "pronunciation": "/e.vi.ˈta.re/",
+  "tl_simple": "Vuol dire stare lontano da una cosa o da una persona, o fare in modo che una cosa brutta non succeda.",
+  "tl_standard": "Fare in modo di non incontrare, non fare o non subire qualcosa di spiacevole o dannoso."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Tratta tutti con molto riguardo.",
+  "glosses": {
+   "en": {
+    "simple": "respect; consideration",
+    "standard": "respect; consideration; regard — care shown towards someone"
+   }
+  },
+  "lemma": "riguardo",
+  "lexical": {
+   "article": "il",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ri.ˈɡwar.do/",
+  "tl_simple": "È il rispetto e la cura che mostri verso una persona. Chi parla piano con gli anziani ne ha molto.",
+  "tl_standard": "Sentimento di rispetto e considerazione verso qualcuno, mostrato con attenzione e cortesia."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Non comprendo questa frase difficile.",
+  "glosses": {
+   "en": {
+    "simple": "to understand",
+    "standard": "to understand; to grasp — get the meaning of something"
+   }
+  },
+  "lemma": "comprendere",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ere",
+   "irregular": true,
+   "past_participle": "compreso",
+   "present_io": "comprendo"
+  },
+  "pos": "verb",
+  "pronunciation": "/kom.ˈprɛn.de.re/",
+  "tl_simple": "Vuol dire capire bene una cosa, per esempio le parole di una persona o un problema difficile.",
+  "tl_standard": "Capire il significato di qualcosa o le ragioni di un fatto o di un comportamento."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ho pagato tramite carta di credito.",
+  "glosses": {
+   "en": {
+    "simple": "through; by means of",
+    "standard": "through; by means of; via — using something as the way"
+   }
+  },
+  "lemma": "tramite",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/ˈtra.mi.te/",
+  "tl_simple": "Dice con quale mezzo fai una cosa. Per esempio, paghi con la carta o mandi una lettera con la posta.",
+  "tl_standard": "Preposizione che indica il mezzo o l'intermediario attraverso cui si compie un'azione."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Il sindaco ha fatto un breve discorso.",
+  "glosses": {
+   "en": {
+    "simple": "speech; talk",
+    "standard": "speech; talk — words spoken to a group of people"
+   }
+  },
+  "lemma": "discorso",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "discorsi"
+  },
+  "pos": "noun",
+  "pronunciation": "/dis.ˈkor.so/",
+  "tl_simple": "Sono le parole che una persona dice davanti ad altre persone, per esempio a una festa o in una riunione.",
+  "tl_standard": "Insieme di parole pronunciate in pubblico su un argomento, davanti a un gruppo di persone."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Visitiamo un antico castello sul lago.",
+  "glosses": {
+   "en": {
+    "simple": "ancient; old",
+    "standard": "ancient; old — from a very long time ago"
+   }
+  },
+  "lemma": "antico",
+  "lexical": {
+   "feminine": "antica",
+   "plural_f": "antiche",
+   "plural_m": "antichi"
+  },
+  "pos": "adjective",
+  "pronunciation": "/an.ˈti.ko/",
+  "tl_simple": "Dice di una cosa di molto tempo fa, per esempio un castello o una città di mille anni fa.",
+  "tl_standard": "Che appartiene a un'epoca molto lontana nel tempo o esiste da moltissimo tempo."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Non toccare gli oggetti sul tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "object; thing",
+    "standard": "object; item; thing — something you can touch"
+   }
+  },
+  "lemma": "oggetto",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "oggetti"
+  },
+  "pos": "noun",
+  "pronunciation": "/od.ˈdʒɛt.to/",
+  "tl_simple": "È una cosa che puoi toccare, per esempio una penna, una sedia o un telefono.",
+  "tl_standard": "Cosa materiale, in genere di dimensioni contenute, che si può toccare e usare."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Una folla numerosa aspettava fuori dal teatro.",
+  "glosses": {
+   "en": {
+    "simple": "numerous; many",
+    "standard": "numerous; many — large in number"
+   }
+  },
+  "lemma": "numeroso",
+  "lexical": {
+   "feminine": "numerosa",
+   "plural_f": "numerose",
+   "plural_m": "numerosi"
+  },
+  "pos": "adjective",
+  "pronunciation": "/nu.me.ˈro.zo/",
+  "tl_simple": "Dice che le persone o le cose sono tante, in gran numero.",
+  "tl_standard": "Che è formato da molti elementi o si presenta in grande quantità."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La prima scena del film è molto bella.",
+  "glosses": {
+   "en": {
+    "simple": "scene",
+    "standard": "scene — part of a play or film"
+   }
+  },
+  "lemma": "scena",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "scene"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃɛ.na/",
+  "tl_simple": "È una parte di un film o di uno spettacolo a teatro. In una di queste parti, le persone parlano e fanno qualcosa.",
+  "tl_standard": "Parte di un'opera teatrale o di un film in cui si svolge un'azione in un luogo e in un tempo."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ritengo che sia una buona idea.",
+  "glosses": {
+   "en": {
+    "simple": "to consider; to believe",
+    "standard": "to consider; to believe; to think — hold an opinion"
+   }
+  },
+  "lemma": "ritenere",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ere",
+   "irregular": true,
+   "past_participle": "ritenuto",
+   "present_io": "ritengo"
+  },
+  "pos": "verb",
+  "pronunciation": "/ri.te.ˈne.re/",
+  "tl_simple": "Vuol dire pensare che una cosa è vera o giusta. Per esempio, pensi che un'idea è buona e lo dici agli altri.",
+  "tl_standard": "Considerare qualcosa in un certo modo o essere dell'opinione che qualcosa sia vero."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Preferisco i prodotti naturali.",
+  "glosses": {
+   "en": {
+    "simple": "natural",
+    "standard": "natural — from nature, not made by people"
+   }
+  },
+  "lemma": "naturale",
+  "lexical": {
+   "feminine": "naturale",
+   "plural_f": "naturali",
+   "plural_m": "naturali"
+  },
+  "pos": "adjective",
+  "pronunciation": "/na.tu.ˈra.le/",
+  "tl_simple": "Dice di una cosa che viene dalla terra, dalle piante o dagli animali, e non è fatta dalle persone in fabbrica.",
+  "tl_standard": "Che appartiene alla natura o ne proviene, senza interventi artificiali dell'uomo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Lo scopo del viaggio è visitare Roma.",
+  "glosses": {
+   "en": {
+    "simple": "purpose; aim",
+    "standard": "purpose; aim; goal — what you want to achieve"
+   }
+  },
+  "lemma": "scopo",
+  "lexical": {
+   "article": "lo",
+   "gender": "m",
+   "plural": "scopi"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈskɔ.po/",
+  "tl_simple": "È la cosa che vuoi ottenere quando fai qualcosa. Studi tanto perché vuoi passare l'esame: quello è il tuo fine.",
+  "tl_standard": "Fine o risultato che ci si propone di raggiungere con un'azione."
+ },
+ {
+  "confidence": 0.96,
+  "example": "A scuola ci sono regole precise.",
+  "glosses": {
+   "en": {
+    "simple": "rule",
+    "standard": "rule — something that says how to behave or do things"
+   }
+  },
+  "lemma": "regola",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "regole"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈrɛ.ɡo.la/",
+  "tl_simple": "È una cosa che dice come ci si deve comportare, per esempio a scuola o in un gioco.",
+  "tl_standard": "Norma che stabilisce come ci si deve comportare o come si deve fare qualcosa."
+ },
+ {
+  "confidence": 0.94,
+  "example": "L'azienda assume dieci nuovi lavoratori.",
+  "glosses": {
+   "en": {
+    "simple": "to hire; to take on",
+    "standard": "to hire; to take on; to employ — give someone a job"
+   }
+  },
+  "lemma": "assumere",
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ere",
+   "irregular": true,
+   "past_participle": "assunto",
+   "present_io": "assumo"
+  },
+  "pos": "verb",
+  "pronunciation": "/as.ˈsu.me.re/",
+  "tl_simple": "Vuol dire prendere una persona a lavorare per te o per la tua azienda e pagarla.",
+  "tl_standard": "Prendere qualcuno alle proprie dipendenze con un contratto di lavoro."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Di che materiale è questa sedia?",
+  "glosses": {
+   "en": {
+    "simple": "material",
+    "standard": "material — substance something is made of"
+   }
+  },
+  "lemma": "materiale",
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "materiali"
+  },
+  "pos": "noun",
+  "pronunciation": "/ma.te.ˈrja.le/",
+  "tl_simple": "È la sostanza con cui è fatta una cosa, per esempio il legno, la plastica o il vetro.",
+  "tl_standard": "Sostanza o insieme di sostanze con cui è fatto un oggetto o si realizza qualcosa."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Il terremoto ha causato gravi danni materiali.",
+  "glosses": {
+   "en": {
+    "simple": "material; physical",
+    "standard": "material; physical — concrete and touchable, not an idea"
+   }
+  },
+  "lemma": "materiale",
+  "lexical": {
+   "feminine": "materiale",
+   "plural_f": "materiali",
+   "plural_m": "materiali"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ma.te.ˈrja.le/",
+  "tl_simple": "Dice di una cosa vera che si può toccare, non di un'idea o di un sentimento.",
+  "tl_standard": "Che riguarda le cose concrete e tangibili, in opposizione a ciò che è spirituale o ideale."
+ }
+]

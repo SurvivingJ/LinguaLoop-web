@@ -1,0 +1,107 @@
+{
+ "ok": 5,
+ "fixed": 20,
+ "skipped": 0,
+ "items": {
+  "bonito": {
+   "v": "fix",
+   "note": "Removed \"gusta mucho\" intensity and aligned child definition with sight-or-sound standard; gloss now includes nice."
+  },
+  "breve": {
+   "v": "fix",
+   "note": "Broadened child definition beyond few words to short length generally."
+  },
+  "capítulo": {
+   "v": "fix",
+   "note": "Broadened beyond books to a part of a series, matching the hinted episode sense."
+  },
+  "cliente": {
+   "v": "fix",
+   "note": "Removed the requirement to pay; a client may simply use a service."
+  },
+  "cumpleaños": {
+   "v": "fix",
+   "note": "Removed the requirement to celebrate; it is the date itself."
+  },
+  "decidir": {
+   "v": "fix",
+   "note": "Removed the requirement to think first; a decision can be immediate."
+  },
+  "defender": {
+   "v": "fix",
+   "note": "Broadened child definition beyond a person intending harm to protecting a person, thing or idea from attack or danger."
+  },
+  "evidencia": {
+   "v": "fix",
+   "note": "Evidence need not prove conclusively; softened to supporting the truth, and dropped \"proof\" from gloss."
+  },
+  "firma": {
+   "v": "fix",
+   "note": "A signature can be a mark, not only a name, and identifies as well as approves."
+  },
+  "guardia": {
+   "v": "ok",
+   "note": "Guard as a person kept; police-officer and watch/duty senses excluded."
+  },
+  "juventud": {
+   "v": "ok",
+   "note": "Youth as a period of life kept; young-people sense excluded, plural rightly omitted."
+  },
+  "martes": {
+   "v": "fix",
+   "note": "Removed \"segundo día\", which depends on where the week starts."
+  },
+  "navidad": {
+   "v": "ok",
+   "note": "Christmas festival sense kept."
+  },
+  "probable": {
+   "v": "fix",
+   "note": "\"Casi seguro\" overstates likelihood; aligned definitions to having good grounds to expect it."
+  },
+  "producir": {
+   "v": "fix",
+   "note": "Broadened child definition beyond new things from a factory or field."
+  },
+  "responder": {
+   "v": "fix",
+   "note": "Broadened beyond spoken replies to written answers and messages."
+  },
+  "sencillo": {
+   "v": "fix",
+   "note": "Broadened beyond easy to do or understand to not having many parts or complications."
+  },
+  "señal": {
+   "v": "fix",
+   "note": "Broadened child definition beyond warning or showing the way to showing or warning of something generally."
+  },
+  "superficie": {
+   "v": "ok",
+   "note": "Surface sense kept; area sense excluded."
+  },
+  "temprano": {
+   "v": "fix",
+   "note": "Broadened beyond the start of the day to early in a period generally."
+  },
+  "tradición": {
+   "v": "fix",
+   "note": "Removed the many-years requirement and the community restriction; transmission over time is the core."
+  },
+  "universo": {
+   "v": "ok",
+   "note": "Checked clean."
+  },
+  "valle": {
+   "v": "fix",
+   "note": "A valley can lie between hills and need not be flat."
+  },
+  "viento": {
+   "v": "fix",
+   "note": "Removed the requirement to feel it on the face."
+  },
+  "colección": {
+   "v": "fix",
+   "note": "Removed the stored-together, ordered and hobby requirements."
+  }
+ }
+}

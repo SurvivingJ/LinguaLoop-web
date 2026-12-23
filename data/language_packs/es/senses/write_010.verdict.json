@@ -1,0 +1,107 @@
+{
+ "ok": 19,
+ "fixed": 6,
+ "skipped": 0,
+ "items": {
+  "tema": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "vario": {
+   "v": "fix",
+   "note": "Gloss/definition now mark that several/various is the plural use (varios), not singular vario."
+  },
+  "mí": {
+   "v": "fix",
+   "note": "Removed con from tl_simple: con mí is wrong, the form is conmigo (already in lexical)."
+  },
+  "nivel": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "niño": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "seguro": {
+   "v": "fix",
+   "note": "Split joined senses: taught sure/certain only; safe (lugar seguro) needs a companion sense. Example/glosses aligned."
+  },
+  "juego": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "llegar": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "mano": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "paso": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "posible": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "proyecto": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "seguir": {
+   "v": "fix",
+   "note": "Split joined senses: taught follow only; continue/keep on (seguir + gerund) needs a companion sense."
+  },
+  "uso": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "artículo": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "cerca": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "cierto": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "quién": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "razón": {
+   "v": "fix",
+   "note": "Example used tener razón while taught sense was reason; example and standard definition now stay on reason."
+  },
+  "todavía": {
+   "v": "fix",
+   "note": "Definitions now cover both still and todavía no = not yet, matching the gloss."
+  },
+  "mayoría": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "padre": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "salir": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "seguridad": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "tierra": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  }
+ }
+}

@@ -1,0 +1,496 @@
+[
+ {
+  "lemma": "commento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kom.ˈmɛn.to/",
+  "tl_simple": "Le parole che dici o scrivi per dire che cosa pensi di una cosa.",
+  "tl_standard": "Osservazione o giudizio espresso a voce o per iscritto su un fatto, un'opera o un'idea.",
+  "example": "Ho letto il tuo commento sul libro.",
+  "glosses": {
+   "en": {
+    "simple": "comment",
+    "standard": "comment; remark"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "commenti"
+  }
+ },
+ {
+  "lemma": "tema",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtɛ.ma/",
+  "tl_simple": "La cosa di cui si parla o si scrive.",
+  "tl_standard": "Argomento centrale di un discorso, di uno scritto o di un'opera.",
+  "example": "Il tema della lezione è la storia di Roma.",
+  "glosses": {
+   "en": {
+    "simple": "theme; topic",
+    "standard": "theme; topic; subject"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "temi"
+  }
+ },
+ {
+  "lemma": "facile",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfa.tʃi.le/",
+  "tl_simple": "Che si fa senza fatica e senza problemi.",
+  "tl_standard": "Che si può fare o capire senza grande fatica.",
+  "example": "Questo esercizio è molto facile.",
+  "glosses": {
+   "en": {
+    "simple": "easy",
+    "standard": "easy — not hard to do or understand"
+   }
+  },
+  "lexical": {
+   "feminine": "facile",
+   "plural_m": "facili",
+   "plural_f": "facili"
+  }
+ },
+ {
+  "lemma": "provincia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pro.ˈvin.tʃa/",
+  "tl_simple": "Una parte di un paese, con tante città e paesi dentro.",
+  "tl_standard": "Parte del territorio di uno Stato, con una città principale e un'amministrazione propria.",
+  "example": "La provincia di Verona è in Veneto.",
+  "glosses": {
+   "en": {
+    "simple": "province",
+    "standard": "province — administrative district of a country"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "province"
+  }
+ },
+ {
+  "lemma": "mondiale",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/mon.ˈdja.le/",
+  "tl_simple": "Che riguarda tutto il mondo o tutti i paesi.",
+  "tl_standard": "Che si riferisce a tutto il mondo o avviene in molti paesi.",
+  "example": "È un problema mondiale.",
+  "glosses": {
+   "en": {
+    "simple": "worldwide",
+    "standard": "worldwide; global"
+   }
+  },
+  "lexical": {
+   "feminine": "mondiale",
+   "plural_m": "mondiali",
+   "plural_f": "mondiali"
+  }
+ },
+ {
+  "lemma": "piazza",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpjat.tsa/",
+  "tl_simple": "Uno spazio aperto in una città, con case o negozi intorno.",
+  "tl_standard": "Spazio pubblico aperto in un centro abitato, circondato da edifici e strade.",
+  "example": "Ci incontriamo in piazza alle cinque.",
+  "glosses": {
+   "en": {
+    "simple": "square",
+    "standard": "square — open public space in a town"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "piazze"
+  }
+ },
+ {
+  "lemma": "breve",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈbrɛ.ve/",
+  "tl_simple": "Che dura poco tempo o è lungo poco.",
+  "tl_standard": "Di corta durata o di piccola lunghezza.",
+  "example": "Ho fatto una breve pausa.",
+  "glosses": {
+   "en": {
+    "simple": "short; brief",
+    "standard": "short; brief — lasting a short time"
+   }
+  },
+  "lexical": {
+   "feminine": "breve",
+   "plural_m": "brevi",
+   "plural_f": "brevi"
+  }
+ },
+ {
+  "lemma": "ah",
+  "pos": "interjection",
+  "confidence": 0.92,
+  "pronunciation": "/ˈa/",
+  "tl_simple": "Si dice quando si è sorpresi o quando si capisce una cosa all'improvviso.",
+  "tl_standard": "Esclamazione che esprime sorpresa, meraviglia o improvvisa comprensione.",
+  "example": "Ah, ora capisco tutto!",
+  "glosses": {
+   "en": {
+    "simple": "ah!; oh!",
+    "standard": "ah!; oh! — cry of surprise or sudden understanding"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "gennaio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/dʒen.ˈna.jo/",
+  "tl_simple": "Il primo mese dell'anno, dopo dicembre.",
+  "tl_standard": "Primo mese dell'anno, che viene dopo dicembre e prima di febbraio.",
+  "example": "A gennaio fa molto freddo.",
+  "glosses": {
+   "en": {
+    "simple": "January",
+    "standard": "January — first month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "né",
+  "pos": "conjunction",
+  "confidence": 0.93,
+  "pronunciation": "/ˈne/",
+  "tl_simple": "Una piccola parola per dire che due cose non sono vere o non si vogliono.",
+  "tl_standard": "Congiunzione che unisce due negazioni, spesso ripetuta davanti a ciascuna.",
+  "example": "Non voglio né tè né caffè.",
+  "glosses": {
+   "en": {
+    "simple": "nor; neither",
+    "standard": "nor; neither — joins two negations, often repeated"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "online",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/on.ˈlain/",
+  "tl_simple": "Che si fa con il computer, usando la rete.",
+  "tl_standard": "Che avviene o è disponibile attraverso la rete, tramite un computer o un telefono.",
+  "example": "Ho comprato il biglietto online.",
+  "glosses": {
+   "en": {
+    "simple": "online",
+    "standard": "online — on the internet"
+   }
+  },
+  "lexical": {
+   "feminine": "online",
+   "plural_m": "online",
+   "plural_f": "online",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "genitore",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/dʒe.ni.ˈto.re/",
+  "tl_simple": "La mamma o il papà di una persona.",
+  "tl_standard": "Ciascuno dei due che hanno generato o crescono un figlio: il padre o la madre.",
+  "example": "I miei genitori vivono a Napoli.",
+  "glosses": {
+   "en": {
+    "simple": "parent",
+    "standard": "parent — mother or father"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "genitori",
+   "feminine": "genitrice"
+  }
+ },
+ {
+  "lemma": "ascoltare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/as.kol.ˈta.re/",
+  "tl_simple": "Stare attento ai suoni o alle parole di qualcuno.",
+  "tl_standard": "Prestare attenzione a suoni, parole o musica per sentirli bene.",
+  "example": "Ascolto la radio ogni mattina.",
+  "glosses": {
+   "en": {
+    "simple": "to listen to",
+    "standard": "to listen to — pay attention to what you hear"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "ascoltato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "ottimo",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɔt.ti.mo/",
+  "tl_simple": "Molto buono, il migliore possibile.",
+  "tl_standard": "Di qualità eccellente, molto buono.",
+  "example": "Questo ristorante è ottimo.",
+  "glosses": {
+   "en": {
+    "simple": "excellent",
+    "standard": "excellent; very good"
+   }
+  },
+  "lexical": {
+   "feminine": "ottima",
+   "plural_m": "ottimi",
+   "plural_f": "ottime"
+  }
+ },
+ {
+  "lemma": "produzione",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/pro.du.ˈtsjo.ne/",
+  "tl_simple": "Fare cose nuove, per esempio in una fabbrica o per un film.",
+  "tl_standard": "Attività di fabbricare beni o realizzare opere, film e spettacoli.",
+  "example": "La produzione di auto è aumentata.",
+  "glosses": {
+   "en": {
+    "simple": "production",
+    "standard": "production — making goods or works"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "produzioni"
+  }
+ },
+ {
+  "lemma": "caro",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈka.ro/",
+  "tl_simple": "Che costa molti soldi.",
+  "tl_standard": "Che ha un prezzo alto e costa molto.",
+  "example": "Questo albergo è troppo caro.",
+  "glosses": {
+   "en": {
+    "simple": "expensive",
+    "standard": "expensive; costly"
+   }
+  },
+  "lexical": {
+   "feminine": "cara",
+   "plural_m": "cari",
+   "plural_f": "care"
+  }
+ },
+ {
+  "lemma": "sede",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈsɛ.de/",
+  "tl_simple": "Il posto principale dove lavora una ditta o un gruppo.",
+  "tl_standard": "Luogo in cui si trova l'ufficio principale di un'azienda, un ente o un'associazione.",
+  "example": "La sede della ditta è a Milano.",
+  "glosses": {
+   "en": {
+    "simple": "headquarters",
+    "standard": "headquarters; main office"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sedi"
+  }
+ },
+ {
+  "lemma": "professore",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pro.fes.ˈso.re/",
+  "tl_simple": "Una persona che insegna in una scuola o all'università.",
+  "tl_standard": "Insegnante di una scuola secondaria o docente universitario.",
+  "example": "Il professore spiega la lezione.",
+  "glosses": {
+   "en": {
+    "simple": "teacher; professor",
+    "standard": "teacher; professor — teaches at school or university"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "professori",
+   "feminine": "professoressa"
+  }
+ },
+ {
+  "lemma": "relativo",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/re.la.ˈti.vo/",
+  "tl_simple": "Che non è vero sempre e per tutti, ma dipende dalle cose intorno.",
+  "tl_standard": "Che vale solo in rapporto a qualcosa e non in modo assoluto.",
+  "example": "La felicità è una cosa relativa.",
+  "glosses": {
+   "en": {
+    "simple": "relative",
+    "standard": "relative — not absolute, depending on other things"
+   }
+  },
+  "lexical": {
+   "feminine": "relativa",
+   "plural_m": "relativi",
+   "plural_f": "relative"
+  }
+ },
+ {
+  "lemma": "membro",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈmɛm.bro/",
+  "tl_simple": "Una persona che fa parte di un gruppo o di una squadra.",
+  "tl_standard": "Persona che appartiene a un gruppo, un'associazione o un organo collegiale.",
+  "example": "È un membro del club di lettura.",
+  "glosses": {
+   "en": {
+    "simple": "member",
+    "standard": "member — person belonging to a group"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "membri"
+  }
+ },
+ {
+  "lemma": "superiore",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/su.pe.ˈrjo.re/",
+  "tl_simple": "Che sta più in alto o vale di più degli altri.",
+  "tl_standard": "Che è più alto, più importante o di qualità migliore rispetto ad altro.",
+  "example": "Abitiamo al piano superiore.",
+  "glosses": {
+   "en": {
+    "simple": "upper; higher",
+    "standard": "upper; higher; superior"
+   }
+  },
+  "lexical": {
+   "feminine": "superiore",
+   "plural_m": "superiori",
+   "plural_f": "superiori"
+  }
+ },
+ {
+  "lemma": "dedicare",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/de.di.ˈka.re/",
+  "tl_simple": "Dare il proprio tempo o le proprie forze a una cosa o a una persona.",
+  "tl_standard": "Consacrare tempo, energie o un'opera a qualcuno o a qualcosa.",
+  "example": "Dedica molto tempo allo studio.",
+  "glosses": {
+   "en": {
+    "simple": "to devote; to dedicate",
+    "standard": "to devote; to dedicate — give time or work to someone"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "dedicato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "ok",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/ok.ˈkɛi/",
+  "tl_simple": "Si dice per dire di sì o che va bene così.",
+  "tl_standard": "Espressione di assenso o approvazione: va bene, d'accordo.",
+  "example": "Ok, ci vediamo domani.",
+  "glosses": {
+   "en": {
+    "simple": "OK; all right",
+    "standard": "OK; all right — expressing agreement"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "occasione",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ok.ka.ˈzjo.ne/",
+  "tl_simple": "Un momento buono per fare una cosa che vuoi.",
+  "tl_standard": "Circostanza favorevole che permette di fare qualcosa.",
+  "example": "È una buona occasione per imparare.",
+  "glosses": {
+   "en": {
+    "simple": "opportunity",
+    "standard": "opportunity; chance"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "occasioni"
+  }
+ },
+ {
+  "lemma": "crescere",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ˈkreʃ.ʃe.re/",
+  "tl_simple": "Diventare più grande, più alto o più forte con il tempo.",
+  "tl_standard": "Aumentare di dimensione o di età con il passare del tempo.",
+  "example": "I bambini crescono in fretta.",
+  "glosses": {
+   "en": {
+    "simple": "to grow; to grow up",
+    "standard": "to grow; to grow up — become bigger or older"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "essere",
+   "past_participle": "cresciuto",
+   "irregular": true,
+   "present_io": "cresco"
+  }
+ }
+]

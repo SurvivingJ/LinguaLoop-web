@@ -1,0 +1,107 @@
+{
+ "ok": 17,
+ "fixed": 8,
+ "skipped": 0,
+ "items": {
+  "lato": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "oro": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "funzionare": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "stile": {
+   "v": "fix",
+   "note": "Removed epoch from standard definition to match taught sense breadth."
+  },
+  "utente": {
+   "v": "fix",
+   "note": "Added feminine counterpart (same form)."
+  },
+  "ufficio": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "povero (adjective)": {
+   "v": "fix",
+   "note": "Widened child definition beyond a single person."
+  },
+  "povero (noun)": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "funzione": {
+   "v": "fix",
+   "note": "Child definition now covers a person as well as a thing, matching standard."
+  },
+  "evitare": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "riguardo": {
+   "v": "fix",
+   "note": "Removed plural riguardi, which belongs to the regards sense."
+  },
+  "comprendere": {
+   "v": "fix",
+   "note": "Added present_io for irregular verb."
+  },
+  "tramite": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "discorso": {
+   "v": "fix",
+   "note": "Standard definition narrowed to public speech; dropped conversation/talk sense."
+  },
+  "antico": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "oggetto": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "numeroso": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "scena": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "ritenere": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "naturale": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "scopo": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "regola": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "assumere": {
+   "v": "fix",
+   "note": "Added present_io for irregular verb."
+  },
+  "materiale (noun)": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "materiale (adjective)": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  }
+ }
+}

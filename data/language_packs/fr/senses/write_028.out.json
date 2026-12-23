@@ -1,0 +1,498 @@
+[
+ {
+  "lemma": "expliquer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ɛk.spli.ke/",
+  "tl_simple": "C'est dire une chose lentement et clairement, pour que l'autre comprenne bien.",
+  "tl_standard": "Faire comprendre quelque chose en donnant des détails ou des raisons.",
+  "example": "Le professeur explique la leçon aux enfants.",
+  "glosses": {
+   "en": {
+    "simple": "to explain",
+    "standard": "to explain; to make clear — help someone understand"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "expliqué",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "fête",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛt/",
+  "tl_simple": "C'est un moment joyeux où des amis se réunissent pour manger, danser et s'amuser.",
+  "tl_standard": "Réunion joyeuse de personnes qui célèbrent un événement.",
+  "example": "Samedi, nous faisons une fête pour l'anniversaire de Marie.",
+  "glosses": {
+   "en": {
+    "simple": "party",
+    "standard": "party; celebration — joyful gathering with other people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "fêtes"
+  }
+ },
+ {
+  "lemma": "maître",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/mɛtʁ/",
+  "tl_simple": "C'est la personne qui aide les petits enfants à apprendre, dans leur classe.",
+  "tl_standard": "Personne qui enseigne aux enfants dans une école primaire.",
+  "example": "Le maître lit une histoire aux enfants de la classe.",
+  "glosses": {
+   "en": {
+    "simple": "primary-school teacher",
+    "standard": "primary-school teacher; schoolmaster — teaches young children"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "maîtres",
+   "feminine": "maîtresse"
+  }
+ },
+ {
+  "lemma": "personnel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pɛʁ.sɔ.nɛl/",
+  "tl_simple": "Ce sont toutes les personnes qui travaillent dans un magasin, une école ou un bureau.",
+  "tl_standard": "Ensemble des personnes employées dans une entreprise ou un service.",
+  "example": "Le personnel de l'hôtel est très gentil.",
+  "glosses": {
+   "en": {
+    "simple": "staff",
+    "standard": "staff; personnel; employees — people who work in a place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "preuve",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pʁœv/",
+  "tl_simple": "C'est une chose qui montre que ce que l'on dit est vrai.",
+  "tl_standard": "Élément qui établit qu'un fait est vrai ou qu'une affirmation est juste.",
+  "example": "Tu as une preuve de ce que tu dis ?",
+  "glosses": {
+   "en": {
+    "simple": "proof; evidence",
+    "standard": "proof; evidence — something that shows a fact is true"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "preuves"
+  }
+ },
+ {
+  "lemma": "prison",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pʁi.zɔ̃/",
+  "tl_simple": "C'est un grand bâtiment fermé où des personnes doivent rester enfermées et ne peuvent pas sortir librement.",
+  "tl_standard": "Établissement où sont enfermées les personnes condamnées ou en attente de jugement.",
+  "example": "Il a passé deux ans en prison.",
+  "glosses": {
+   "en": {
+    "simple": "prison; jail",
+    "standard": "prison; jail — place where people are kept locked up"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "prisons"
+  }
+ },
+ {
+  "lemma": "proposer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/pʁɔ.po.ze/",
+  "tl_simple": "C'est dire une idée aux autres pour voir si elle leur plaît, ou offrir quelque chose.",
+  "tl_standard": "Présenter une idée, un plan ou une offre à quelqu'un pour qu'il l'accepte ou non.",
+  "example": "Je te propose de venir dîner chez nous samedi.",
+  "glosses": {
+   "en": {
+    "simple": "to suggest; to offer",
+    "standard": "to propose; to suggest; to offer — put forward for consideration"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "proposé",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "vendredi",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/vɑ̃.dʁə.di/",
+  "tl_simple": "C'est le jour de la semaine juste avant samedi.",
+  "tl_standard": "Jour de la semaine qui suit jeudi et précède samedi.",
+  "example": "Nous partons en vacances vendredi matin.",
+  "glosses": {
+   "en": {
+    "simple": "Friday",
+    "standard": "Friday — the day before Saturday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "vendredis"
+  }
+ },
+ {
+  "lemma": "éducation",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/e.dy.ka.sjɔ̃/",
+  "tl_simple": "C'est tout ce qu'un enfant apprend à l'école et à la maison pour bien grandir.",
+  "tl_standard": "Formation de l'esprit et du caractère d'une personne, notamment par l'enseignement.",
+  "example": "L'éducation des enfants est très importante.",
+  "glosses": {
+   "en": {
+    "simple": "education",
+    "standard": "education; upbringing — learning and formation of character"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "éducations"
+  }
+ },
+ {
+  "lemma": "adresse",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.dʁɛs/",
+  "tl_simple": "Ce sont les mots et les chiffres qui disent où habite une personne ou où on peut lui écrire.",
+  "tl_standard": "Indication du lieu où habite une personne ou où l'on peut lui écrire.",
+  "example": "Écris ton adresse sur cette enveloppe.",
+  "glosses": {
+   "en": {
+    "simple": "address",
+    "standard": "address — where someone lives or can be written to"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "adresses"
+  }
+ },
+ {
+  "lemma": "apprendre",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/a.pʁɑ̃dʁ/",
+  "tl_simple": "C'est découvrir de nouvelles choses et les garder dans sa tête, comme des mots ou des chansons.",
+  "tl_standard": "Acquérir des connaissances ou un savoir-faire par l'étude ou la pratique.",
+  "example": "Les enfants apprennent à lire à l'école.",
+  "glosses": {
+   "en": {
+    "simple": "to learn",
+    "standard": "to learn — gain knowledge or a skill"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "appris",
+   "irregular": true,
+   "present_je": "apprends",
+   "present_nous": "apprenons",
+   "present_ils": "apprennent"
+  }
+ },
+ {
+  "lemma": "attaque",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.tak/",
+  "tl_simple": "C'est quand des personnes ou des animaux se jettent sur quelqu'un pour lui faire du mal.",
+  "tl_standard": "Action violente menée contre une personne, un groupe ou un lieu.",
+  "example": "L'attaque a eu lieu pendant la nuit.",
+  "glosses": {
+   "en": {
+    "simple": "attack",
+    "standard": "attack; assault — violent action against someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "attaques"
+  }
+ },
+ {
+  "lemma": "avance",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/a.vɑ̃s/",
+  "tl_simple": "C'est le temps ou la distance que l'on a de plus que les autres, quand on est devant eux.",
+  "tl_standard": "Écart favorable par rapport à un horaire ou à un concurrent, qui place devant.",
+  "example": "Notre équipe a deux minutes d'avance sur les autres.",
+  "glosses": {
+   "en": {
+    "simple": "head start; lead",
+    "standard": "head start; lead — being ahead of others or of schedule"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "avances"
+  }
+ },
+ {
+  "lemma": "ceci",
+  "pos": "pronoun",
+  "confidence": 0.92,
+  "pronunciation": "/sə.si/",
+  "tl_simple": "On dit ce petit mot pour montrer une chose qui est près de nous.",
+  "tl_standard": "Pronom démonstratif qui désigne une chose proche de la personne qui parle.",
+  "example": "Ceci est à moi, ne le touche pas.",
+  "glosses": {
+   "en": {
+    "simple": "this",
+    "standard": "this — points to a thing near the speaker"
+   }
+  },
+  "lexical": {
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "court",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kuʁ/",
+  "tl_simple": "Ce mot dit qu'une chose ne va pas très loin d'un bout à l'autre, comme un petit chemin.",
+  "tl_standard": "Adjectif qui indique une faible longueur.",
+  "example": "Elle porte une jupe courte.",
+  "glosses": {
+   "en": {
+    "simple": "short",
+    "standard": "short — small in length"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "courte",
+   "plural": "courts",
+   "feminine_plural": "courtes"
+  }
+ },
+ {
+  "lemma": "dos",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/do/",
+  "tl_simple": "C'est la partie du corps derrière nous, entre le cou et les jambes.",
+  "tl_standard": "Partie postérieure du corps humain, du cou jusqu'aux reins.",
+  "example": "J'ai mal au dos après le sport.",
+  "glosses": {
+   "en": {
+    "simple": "back",
+    "standard": "back — rear part of the body"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "dos"
+  }
+ },
+ {
+  "lemma": "endroit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɑ̃.dʁwa/",
+  "tl_simple": "C'est un lieu précis, comme un coin de jardin ou une place dans une pièce.",
+  "tl_standard": "Lieu déterminé, partie d'un espace où se trouve quelqu'un ou quelque chose.",
+  "example": "C'est un endroit calme pour lire.",
+  "glosses": {
+   "en": {
+    "simple": "place; spot",
+    "standard": "place; spot — a particular location"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "endroits"
+  }
+ },
+ {
+  "lemma": "essayer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/e.se.je/",
+  "tl_simple": "C'est faire quelque chose pour voir si on peut réussir, même si c'est difficile.",
+  "tl_standard": "Tenter de faire quelque chose ou de réussir une action.",
+  "example": "Essaie de finir ton travail avant le dîner.",
+  "glosses": {
+   "en": {
+    "simple": "to try",
+    "standard": "to try; to attempt — make an effort to do something"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "essayé",
+   "irregular": false,
+   "present_je": "essaie"
+  }
+ },
+ {
+  "lemma": "exactement",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɡ.zak.tə.mɑ̃/",
+  "tl_simple": "Ce mot dit que c'est tout à fait vrai ou juste, sans aucune différence.",
+  "tl_standard": "Adverbe qui indique une conformité totale, sans écart ni approximation.",
+  "example": "C'est exactement ce que je voulais dire.",
+  "glosses": {
+   "en": {
+    "simple": "exactly",
+    "standard": "exactly; precisely — in a completely accurate way"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "grave",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ɡʁav/",
+  "tl_simple": "Ce mot dit qu'une chose est très sérieuse et peut faire beaucoup de mal ou de peine.",
+  "tl_standard": "Adjectif qui indique qu'une situation est sérieuse et peut avoir des conséquences importantes.",
+  "example": "C'est une maladie grave, il faut voir un médecin.",
+  "glosses": {
+   "en": {
+    "simple": "serious; grave",
+    "standard": "serious; grave — important and possibly dangerous"
+   }
+  },
+  "lexical": {
+   "feminine": "grave",
+   "plural": "graves",
+   "feminine_plural": "graves"
+  }
+ },
+ {
+  "lemma": "huit",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ɥit/",
+  "tl_simple": "C'est le nombre après sept. On compte : sept, puis ce nombre.",
+  "tl_standard": "Nombre cardinal qui suit sept et précède neuf dans la suite des nombres.",
+  "example": "Il y a huit chaises autour de la table.",
+  "glosses": {
+   "en": {
+    "simple": "eight",
+    "standard": "eight — the number after seven"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "lumière",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ly.mjɛʁ/",
+  "tl_simple": "C'est ce qui nous permet de voir quand le soleil brille ou quand une lampe est allumée.",
+  "tl_standard": "Rayonnement qui rend les objets visibles à l'œil.",
+  "example": "Éteins la lumière avant de dormir.",
+  "glosses": {
+   "en": {
+    "simple": "light",
+    "standard": "light — what makes things visible"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "lumières"
+  }
+ },
+ {
+  "lemma": "média",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/me.dja/",
+  "tl_simple": "Ce sont les journaux, la radio, la télévision et les sites qui donnent les nouvelles.",
+  "tl_standard": "Ensemble des moyens de communication qui diffusent des informations au public.",
+  "example": "Les médias parlent beaucoup de cette histoire.",
+  "glosses": {
+   "en": {
+    "simple": "media",
+    "standard": "media — press, radio, television and news sites"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "médias"
+  }
+ },
+ {
+  "lemma": "régime",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ʁe.ʒim/",
+  "tl_simple": "C'est une façon de manger choisie pour la santé, par exemple avec moins de sucre ou de sel.",
+  "tl_standard": "Ensemble de règles alimentaires suivies pour la santé ou pour perdre du poids.",
+  "example": "Elle suit un régime sans sucre depuis un mois.",
+  "glosses": {
+   "en": {
+    "simple": "diet",
+    "standard": "diet — controlled way of eating for health"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "régimes"
+  }
+ },
+ {
+  "lemma": "toutefois",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/tut.fwa/",
+  "tl_simple": "On dit ce mot pour ajouter une idée différente de celle qu'on vient de dire.",
+  "tl_standard": "Adverbe qui introduit une restriction ou une opposition à ce qui précède.",
+  "example": "Il pleut ; toutefois, nous sortirons quand même.",
+  "glosses": {
+   "en": {
+    "simple": "however; nevertheless",
+    "standard": "however; nevertheless — despite what was just said"
+   }
+  },
+  "lexical": {}
+ }
+]

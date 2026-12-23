@@ -1,0 +1,505 @@
+[
+ {
+  "lemma": "musulman",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/my.zyl.mɑ̃/",
+  "tl_simple": "Qui suit la religion de l'islam ou qui concerne cette religion.",
+  "tl_standard": "Qui concerne l'islam ou les personnes qui pratiquent cette religion.",
+  "example": "Sa famille musulmane fête la fin du ramadan.",
+  "glosses": {
+   "en": {
+    "simple": "Muslim",
+    "standard": "Muslim — relating to Islam or to people who follow it"
+   }
+  },
+  "lexical": {
+   "feminine": "musulmane",
+   "masculine_plural": "musulmans",
+   "feminine_plural": "musulmanes"
+  }
+ },
+ {
+  "lemma": "numérique",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/ny.me.ʁik/",
+  "tl_simple": "Qui est fait, gardé ou lu avec des ordinateurs, des téléphones ou internet.",
+  "tl_standard": "Qui concerne les technologies informatiques et les données traitées par ordinateur.",
+  "example": "Elle lit un livre numérique sur sa tablette.",
+  "glosses": {
+   "en": {
+    "simple": "digital",
+    "standard": "digital — using computers, phones or the internet"
+   }
+  },
+  "lexical": {
+   "feminine": "numérique",
+   "masculine_plural": "numériques",
+   "feminine_plural": "numériques"
+  }
+ },
+ {
+  "lemma": "phrase",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fʁaz/",
+  "tl_simple": "C'est ce que l'on dit ou écrit pour donner une idée complète.",
+  "tl_standard": "Ensemble organisé de mots qui exprime une idée complète.",
+  "example": "Écris une phrase courte sur ton cahier.",
+  "glosses": {
+   "en": {
+    "simple": "sentence",
+    "standard": "sentence — a complete group of words expressing an idea"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "phrases"
+  }
+ },
+ {
+  "lemma": "pointe",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pwɛ̃t/",
+  "tl_simple": "C'est le bout fin d'une chose, comme celui d'un crayon.",
+  "tl_standard": "Extrémité fine d'un objet.",
+  "example": "La pointe du crayon est cassée.",
+  "glosses": {
+   "en": {
+    "simple": "tip; point",
+    "standard": "tip; point — the thin end of something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "pointes"
+  }
+ },
+ {
+  "lemma": "professionnel",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/pʁɔ.fe.sjɔ.nɛl/",
+  "tl_simple": "Qui concerne le travail d'une personne.",
+  "tl_standard": "Qui concerne une activité exercée comme métier.",
+  "example": "Il cherche un conseil professionnel pour son entreprise.",
+  "glosses": {
+   "en": {
+    "simple": "professional",
+    "standard": "professional — relating to a person's work or job"
+   }
+  },
+  "lexical": {
+   "feminine": "professionnelle",
+   "masculine_plural": "professionnels",
+   "feminine_plural": "professionnelles"
+  }
+ },
+ {
+  "lemma": "proposition",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pʁɔ.po.zi.sjɔ̃/",
+  "tl_simple": "C'est une idée que l'on présente aux autres pour en parler ou la choisir.",
+  "tl_standard": "Idée ou projet présenté à quelqu'un pour être accepté ou discuté.",
+  "example": "Sa proposition de partir plus tôt plaît à tout le monde.",
+  "glosses": {
+   "en": {
+    "simple": "proposal; suggestion",
+    "standard": "proposal; suggestion — an idea put forward for others to consider"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "propositions"
+  }
+ },
+ {
+  "lemma": "publication",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/py.bli.ka.sjɔ̃/",
+  "tl_simple": "C'est un texte, une image ou un livre que l'on montre ou donne au public.",
+  "tl_standard": "Texte, image ou ouvrage mis à la disposition du public.",
+  "example": "Cette publication paraît chaque semaine dans les kiosques.",
+  "glosses": {
+   "en": {
+    "simple": "publication",
+    "standard": "publication — a text, image or book made available to the public"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "publications"
+  }
+ },
+ {
+  "lemma": "secours",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/sə.kuʁ/",
+  "tl_simple": "C'est l'aide que l'on donne à une personne en danger ou en difficulté.",
+  "tl_standard": "Aide apportée à une personne en danger ou en difficulté.",
+  "example": "On envoie des secours aux villages touchés par l'inondation.",
+  "glosses": {
+   "en": {
+    "simple": "help; rescue; aid",
+    "standard": "help; rescue; aid — assistance given to someone in danger or difficulty"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "secours"
+  }
+ },
+ {
+  "lemma": "sommet",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/sɔ.mɛ/",
+  "tl_simple": "C'est la partie la plus haute d'une montagne ou d'une chose.",
+  "tl_standard": "Point le plus élevé d'une montagne, d'un bâtiment ou d'un objet.",
+  "example": "Nous avons marché jusqu'au sommet de la colline.",
+  "glosses": {
+   "en": {
+    "simple": "summit; top; peak",
+    "standard": "summit; top; peak — the highest point of a mountain or thing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "sommets"
+  }
+ },
+ {
+  "lemma": "électrique",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/e.lɛk.tʁik/",
+  "tl_simple": "Qui concerne l'électricité, qui en fait ou qui marche grâce à elle.",
+  "tl_standard": "Qui concerne l'électricité, la produit ou fonctionne grâce à elle.",
+  "example": "Ils ont acheté une voiture électrique.",
+  "glosses": {
+   "en": {
+    "simple": "electric; electrical",
+    "standard": "electric; electrical — relating to, producing or powered by electricity"
+   }
+  },
+  "lexical": {
+   "feminine": "électrique",
+   "masculine_plural": "électriques",
+   "feminine_plural": "électriques"
+  }
+ },
+ {
+  "lemma": "arabe",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/a.ʁab/",
+  "tl_simple": "Qui concerne un grand peuple qui vit surtout au Proche-Orient et en Afrique du Nord, et sa culture.",
+  "tl_standard": "Qui concerne les Arabes, leurs pays et leur culture.",
+  "example": "Il voyage dans un pays arabe cet été.",
+  "glosses": {
+   "en": {
+    "simple": "Arab",
+    "standard": "Arab — relating to Arab peoples, countries and culture"
+   }
+  },
+  "lexical": {
+   "feminine": "arabe",
+   "masculine_plural": "arabes",
+   "feminine_plural": "arabes"
+  }
+ },
+ {
+  "lemma": "augmenter",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/oɡ.mɑ̃.te/",
+  "tl_simple": "Rendre une quantité plus grande, ou devenir plus grand.",
+  "tl_standard": "Rendre plus grand en nombre, en taille ou en valeur, ou devenir plus grand.",
+  "example": "Le magasin a augmenté ses prix ce mois-ci.",
+  "glosses": {
+   "en": {
+    "simple": "to increase; to raise",
+    "standard": "to increase; to raise — to make something larger, or to become larger"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "augmenté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "bar",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/baʁ/",
+  "tl_simple": "C'est un lieu où l'on peut boire un café ou une autre boisson.",
+  "tl_standard": "Établissement où l'on sert des boissons à consommer sur place.",
+  "example": "Nous nous retrouvons au bar près de la gare.",
+  "glosses": {
+   "en": {
+    "simple": "bar; pub",
+    "standard": "bar; pub — a place where drinks are served to customers"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "bars"
+  }
+ },
+ {
+  "lemma": "blague",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/blaɡ/",
+  "tl_simple": "C'est ce que l'on dit ou fait pour faire rire les autres.",
+  "tl_standard": "Paroles ou action destinées à faire rire.",
+  "example": "Il raconte toujours la même blague à ses amis.",
+  "glosses": {
+   "en": {
+    "simple": "joke",
+    "standard": "joke — something said or done to make people laugh"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "blagues"
+  }
+ },
+ {
+  "lemma": "champion",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʃɑ̃.pjɔ̃/",
+  "tl_simple": "C'est la personne ou l'équipe qui a gagné et qui garde le premier titre.",
+  "tl_standard": "Personne ou équipe détentrice d'un titre remporté en compétition.",
+  "example": "Elle est championne de tennis depuis l'an dernier.",
+  "glosses": {
+   "en": {
+    "simple": "champion",
+    "standard": "champion — the holder of a title won in a competition"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "champions",
+   "feminine": "championne"
+  }
+ },
+ {
+  "lemma": "chute",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʃyt/",
+  "tl_simple": "C'est le fait de tomber par terre ou de descendre.",
+  "tl_standard": "Action de tomber ou de descendre.",
+  "example": "Sa chute dans l'escalier lui a fait mal au bras.",
+  "glosses": {
+   "en": {
+    "simple": "fall; drop",
+    "standard": "fall; drop — the act of falling or dropping"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "chutes"
+  }
+ },
+ {
+  "lemma": "compétition",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.pe.ti.sjɔ̃/",
+  "tl_simple": "C'est une épreuve où plusieurs personnes ou équipes essaient de gagner.",
+  "tl_standard": "Épreuve organisée où des concurrents cherchent à l'emporter sur les autres.",
+  "example": "La compétition de natation commence demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "competition; contest",
+    "standard": "competition; contest — an organised event in which people try to win"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "compétitions"
+  }
+ },
+ {
+  "lemma": "crime",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kʁim/",
+  "tl_simple": "C'est une action très grave contre la loi, comme tuer une personne.",
+  "tl_standard": "Infraction très grave punie par la loi, notamment un meurtre.",
+  "example": "La police cherche qui a commis ce crime.",
+  "glosses": {
+   "en": {
+    "simple": "crime",
+    "standard": "crime — a very serious offence against the law"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "crimes"
+  }
+ },
+ {
+  "lemma": "croix",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kʁwa/",
+  "tl_simple": "C'est une forme avec deux lignes qui se coupent.",
+  "tl_standard": "Figure formée de deux lignes qui se coupent.",
+  "example": "Elle porte une petite croix en or.",
+  "glosses": {
+   "en": {
+    "simple": "cross",
+    "standard": "cross — a shape made of two lines crossing each other"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "croix"
+  }
+ },
+ {
+  "lemma": "description",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/dɛs.kʁip.sjɔ̃/",
+  "tl_simple": "C'est ce que l'on dit ou écrit pour montrer comment est une personne, un lieu ou une chose.",
+  "tl_standard": "Présentation des traits d'une personne, d'un lieu ou d'une chose.",
+  "example": "Sa description de la maison est très claire.",
+  "glosses": {
+   "en": {
+    "simple": "description",
+    "standard": "description — words that say what someone or something is like"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "descriptions"
+  }
+ },
+ {
+  "lemma": "difficulté",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/di.fi.kyl.te/",
+  "tl_simple": "C'est un problème qui rend une chose dure à faire.",
+  "tl_standard": "Obstacle ou problème qui rend une action difficile.",
+  "example": "Il a eu une difficulté avec son ordinateur ce matin.",
+  "glosses": {
+   "en": {
+    "simple": "difficulty; problem",
+    "standard": "difficulty; problem — something that makes an action hard to do"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "difficultés"
+  }
+ },
+ {
+  "lemma": "dépense",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.pɑ̃s/",
+  "tl_simple": "C'est l'argent que l'on donne pour acheter ou payer quelque chose.",
+  "tl_standard": "Somme d'argent utilisée pour acheter ou payer quelque chose.",
+  "example": "Cette dépense est trop grande pour notre budget.",
+  "glosses": {
+   "en": {
+    "simple": "expense; spending",
+    "standard": "expense; spending — money paid out for something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "dépenses"
+  }
+ },
+ {
+  "lemma": "efficace",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/e.fi.kas/",
+  "tl_simple": "Qui donne le résultat que l'on veut.",
+  "tl_standard": "Qui produit l'effet attendu.",
+  "example": "Ce médicament est efficace contre la douleur.",
+  "glosses": {
+   "en": {
+    "simple": "effective",
+    "standard": "effective — producing the wanted result"
+   }
+  },
+  "lexical": {
+   "feminine": "efficace",
+   "masculine_plural": "efficaces",
+   "feminine_plural": "efficaces"
+  }
+ },
+ {
+  "lemma": "fiche",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/fiʃ/",
+  "tl_simple": "C'est un papier ou un écran où l'on écrit des informations sur une personne ou une chose.",
+  "tl_standard": "Carte, feuille ou écran portant des renseignements organisés sur une personne ou un sujet.",
+  "example": "Remplis cette fiche avec ton nom et ton adresse.",
+  "glosses": {
+   "en": {
+    "simple": "card; form; record sheet",
+    "standard": "card; form — a sheet or screen holding information about someone or something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "fiches"
+  }
+ },
+ {
+  "lemma": "garçon",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ɡaʁ.sɔ̃/",
+  "tl_simple": "C'est un enfant, pas une fille.",
+  "tl_standard": "Enfant de sexe masculin.",
+  "example": "Le garçon joue au ballon dans le parc.",
+  "glosses": {
+   "en": {
+    "simple": "boy",
+    "standard": "boy — a male child"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "garçons",
+   "feminine": "fille"
+  }
+ }
+]

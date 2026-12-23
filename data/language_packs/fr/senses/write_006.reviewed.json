@@ -1,0 +1,472 @@
+[
+ {
+  "lemma": "homme",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ɔm/",
+  "tl_simple": "C'est une grande personne, pas une femme et pas un enfant.",
+  "tl_standard": "Personne adulte de sexe masculin.",
+  "example": "Cet homme travaille dans un bureau.",
+  "glosses": {
+   "en": {
+    "simple": "man",
+    "standard": "man; adult male"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "hommes"
+  }
+ },
+ {
+  "lemma": "ici",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/i.si/",
+  "tl_simple": "Ce mot dit que c'est l'endroit où nous sommes.",
+  "tl_standard": "Adverbe qui désigne le lieu où se trouve la personne qui parle.",
+  "example": "Viens ici, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "here",
+    "standard": "here — in this place"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "chose",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʃoz/",
+  "tl_simple": "C'est un objet, ou ce dont on parle sans dire son nom.",
+  "tl_standard": "Objet ou réalité que l'on désigne sans la nommer précisément.",
+  "example": "Il y a une chose étrange sur la table.",
+  "glosses": {
+   "en": {
+    "simple": "thing",
+    "standard": "thing; object — unnamed item"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "choses"
+  }
+ },
+ {
+  "lemma": "devoir",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/də.vwaʁ/",
+  "tl_simple": "Cela dit qu'il faut faire une action, même si on ne veut pas.",
+  "tl_standard": "Verbe qui exprime l'obligation de faire quelque chose.",
+  "example": "Je dois partir à huit heures.",
+  "glosses": {
+   "en": {
+    "simple": "must; to have to",
+    "standard": "must; to have to; to be obliged to"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "past_participle": "dû",
+   "present_forms": "je dois, nous devons, ils doivent"
+  }
+ },
+ {
+  "lemma": "cas",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ka/",
+  "tl_simple": "C'est une situation précise, comme quand un enfant tombe malade.",
+  "tl_standard": "Situation particulière ou exemple précis auquel une règle peut s'appliquer.",
+  "example": "Dans ce cas, il faut appeler le médecin.",
+  "glosses": {
+   "en": {
+    "simple": "case",
+    "standard": "case; instance — a particular situation"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "cas"
+  }
+ },
+ {
+  "lemma": "partie",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/paʁ.ti/",
+  "tl_simple": "C'est un morceau d'un ensemble plus grand, comme une tranche de gâteau.",
+  "tl_standard": "Portion d'un tout divisé ou considéré en plusieurs éléments.",
+  "example": "Une partie du livre parle de Paris.",
+  "glosses": {
+   "en": {
+    "simple": "part",
+    "standard": "part; portion — part of a whole"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "parties"
+  }
+ },
+ {
+  "lemma": "car",
+  "pos": "conjunction",
+  "confidence": 0.94,
+  "pronunciation": "/kaʁ/",
+  "tl_simple": "Ce mot donne la raison de ce qu'on vient de dire.",
+  "tl_standard": "Conjonction qui introduit la raison ou l'explication de ce qui précède.",
+  "example": "Je reste à la maison, car il pleut beaucoup.",
+  "glosses": {
+   "en": {
+    "simple": "because",
+    "standard": "because; for — gives the reason"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "mal",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/mal/",
+  "tl_simple": "Cela dit qu'une action est faite sans soin, ou qu'une personne ne se sent pas bien.",
+  "tl_standard": "Adverbe qui indique qu'une action est accomplie de façon insatisfaisante ou qu'un état est mauvais.",
+  "example": "Il se sent mal aujourd'hui.",
+  "glosses": {
+   "en": {
+    "simple": "badly; not well",
+    "standard": "badly; poorly; unwell — in a bad way or state"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "fin",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛ̃/",
+  "tl_simple": "C'est le dernier moment d'une histoire ou d'une journée.",
+  "tl_standard": "Moment ou point où quelque chose se termine.",
+  "example": "À la fin du film, tout le monde sourit.",
+  "glosses": {
+   "en": {
+    "simple": "end",
+    "standard": "end; ending — final point"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "fins"
+  }
+ },
+ {
+  "lemma": "mieux",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/mjø/",
+  "tl_simple": "On dit cela quand une action donne un plus bon résultat qu'avant, ou quand on se sent plus en forme.",
+  "tl_standard": "Adverbe comparatif qui indique une manière plus satisfaisante ou un état meilleur.",
+  "example": "Elle parle mieux français chaque mois.",
+  "glosses": {
+   "en": {
+    "simple": "better",
+    "standard": "better — in a better way"
+   }
+  },
+  "lexical": {
+   "comparative_of": "bien"
+  }
+ },
+ {
+  "lemma": "pendant",
+  "pos": "preposition",
+  "confidence": 0.94,
+  "pronunciation": "/pɑ̃.dɑ̃/",
+  "tl_simple": "Cela dit que l'action se passe dans le temps dont on parle, comme les vacances ou la nuit.",
+  "tl_standard": "Préposition qui indique la durée ou le moment au cours duquel une action se déroule.",
+  "example": "Pendant les vacances, nous allons à la mer.",
+  "glosses": {
+   "en": {
+    "simple": "during; for",
+    "standard": "during; for — over a length of time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "petit",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/pə.ti/",
+  "tl_simple": "On dit cela pour une chose qui n'est pas grande, comme une souris.",
+  "tl_standard": "Qui a une taille ou des dimensions inférieures à la moyenne.",
+  "example": "Le petit chat dort sous la chaise.",
+  "glosses": {
+   "en": {
+    "simple": "small; little",
+    "standard": "small; little — of small size"
+   }
+  },
+  "lexical": {
+   "forms": "petit, petite, petits, petites",
+   "gender": "m",
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "puis",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/pɥi/",
+  "tl_simple": "Ce mot dit ce qui arrive après, dans l'ordre des actions.",
+  "tl_standard": "Adverbe qui marque la succession d'une action après une autre.",
+  "example": "Il mange, puis il va se coucher.",
+  "glosses": {
+   "en": {
+    "simple": "then",
+    "standard": "then; next — after that"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "année",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.ne/",
+  "tl_simple": "C'est le temps de janvier à décembre, avec les quatre saisons, ou un temps aussi long.",
+  "tl_standard": "Période de douze mois du calendrier, de janvier à décembre, ou durée équivalente.",
+  "example": "Cette année, nous partons en Italie.",
+  "glosses": {
+   "en": {
+    "simple": "year",
+    "standard": "year — calendar year or full duration"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "années"
+  }
+ },
+ {
+  "lemma": "cet",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/sɛt/",
+  "tl_simple": "On met ce mot devant un mot comme arbre ou hôtel pour montrer de quoi on parle.",
+  "tl_standard": "Déterminant démonstratif masculin singulier employé devant un nom commençant par une voyelle ou un h muet.",
+  "example": "Cet arbre est très vieux.",
+  "glosses": {
+   "en": {
+    "simple": "this; that",
+    "standard": "this; that — masculine singular before a vowel sound"
+   }
+  },
+  "lexical": {
+   "forms": "ce, cet, cette, ces",
+   "gender": "m",
+   "number": "sg"
+  }
+ },
+ {
+  "lemma": "elles",
+  "pos": "pronoun",
+  "confidence": 0.96,
+  "pronunciation": "/ɛl/",
+  "tl_simple": "Ce mot parle de plusieurs femmes ou filles qui font une action.",
+  "tl_standard": "Pronom personnel sujet de troisième personne du féminin pluriel.",
+  "example": "Elles habitent près de la gare.",
+  "glosses": {
+   "en": {
+    "simple": "they",
+    "standard": "they — feminine plural subject"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "number": "pl",
+   "person": "3"
+  }
+ },
+ {
+  "lemma": "plusieurs",
+  "pos": "determiner",
+  "confidence": 0.94,
+  "pronunciation": "/ply.zjœʁ/",
+  "tl_simple": "Ce mot dit qu'il y en a plus qu'un, mais pas beaucoup.",
+  "tl_standard": "Déterminant qui indique un nombre indéfini supérieur à un, sans être très grand.",
+  "example": "Plusieurs enfants jouent dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "several",
+    "standard": "several — more than one, not many"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "number": "pl"
+  }
+ },
+ {
+  "lemma": "pourquoi",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/puʁ.kwa/",
+  "tl_simple": "On pose une question avec ce mot pour connaître la raison.",
+  "tl_standard": "Adverbe interrogatif qui demande la cause ou la raison de quelque chose.",
+  "example": "Pourquoi est-ce que tu pleures ?",
+  "glosses": {
+   "en": {
+    "simple": "why",
+    "standard": "why — for what reason"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ville",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vil/",
+  "tl_simple": "C'est un endroit avec des maisons, des rues et des magasins, plus grand qu'un village.",
+  "tl_standard": "Agglomération où vivent des habitants, avec des rues, des commerces et des services.",
+  "example": "Paris est une grande ville.",
+  "glosses": {
+   "en": {
+    "simple": "city; town",
+    "standard": "city; town — built-up place with streets and shops"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "villes"
+  }
+ },
+ {
+  "lemma": "moment",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/mɔ.mɑ̃/",
+  "tl_simple": "C'est un temps très court, comme quand on cligne des yeux.",
+  "tl_standard": "Court espace de temps ou instant précis dans une durée.",
+  "example": "Attends un moment, je reviens.",
+  "glosses": {
+   "en": {
+    "simple": "moment",
+    "standard": "moment; instant — short time"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "moments"
+  }
+ },
+ {
+  "lemma": "place",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/plas/",
+  "tl_simple": "C'est l'endroit où une personne peut s'asseoir ou où une chose se trouve.",
+  "tl_standard": "Espace occupé ou réservé pour une personne ou une chose, notamment pour s'asseoir.",
+  "example": "Cette place est libre, tu peux t'asseoir.",
+  "glosses": {
+   "en": {
+    "simple": "place; seat",
+    "standard": "place; seat; space — spot for a person or thing"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "places"
+  }
+ },
+ {
+  "lemma": "mois",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/mwa/",
+  "tl_simple": "C'est une partie de l'année, comme janvier ou juin.",
+  "tl_standard": "Chacune des douze divisions de l'année du calendrier.",
+  "example": "Le mois de juin est souvent chaud.",
+  "glosses": {
+   "en": {
+    "simple": "month",
+    "standard": "month — one of twelve in a year"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "mois"
+  }
+ },
+ {
+  "lemma": "vers",
+  "pos": "preposition",
+  "confidence": 0.92,
+  "pronunciation": "/vɛʁ/",
+  "tl_simple": "Ce mot montre la direction où l'on va, par exemple en direction de la gare.",
+  "tl_standard": "Préposition qui indique la direction d'un déplacement ou l'orientation en direction d'un point.",
+  "example": "Elle marche vers la gare.",
+  "glosses": {
+   "en": {
+    "simple": "towards",
+    "standard": "towards; toward — in the direction of"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "histoire",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/is.twaʁ/",
+  "tl_simple": "C'est ce qui s'est passé autrefois, avant notre naissance.",
+  "tl_standard": "Étude des événements du passé d'un pays ou d'un peuple.",
+  "example": "Il étudie l'histoire de France à l'école.",
+  "glosses": {
+   "en": {
+    "simple": "history",
+    "standard": "history — study of the past"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "savoir",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/sa.vwaʁ/",
+  "tl_simple": "Cela veut dire avoir une réponse dans la tête, ou pouvoir faire une action comme nager.",
+  "tl_standard": "Verbe qui indique la connaissance d'un fait ou la capacité apprise de faire quelque chose.",
+  "example": "Je sais nager depuis l'été dernier.",
+  "glosses": {
+   "en": {
+    "simple": "to know",
+    "standard": "to know — a fact, or how to do something"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "past_participle": "su",
+   "present_forms": "je sais, nous savons, ils savent"
+  }
+ }
+]

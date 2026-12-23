@@ -1,0 +1,508 @@
+[
+ {
+  "lemma": "contenir",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃t.niʁ/",
+  "tl_simple": "Avoir quelque chose à l'intérieur, comme une boîte pleine de livres.",
+  "tl_standard": "Renfermer quelque chose en soi, à l'intérieur de ses limites.",
+  "example": "Cette boîte contient tous mes vieux livres.",
+  "glosses": {
+   "en": {
+    "simple": "to contain",
+    "standard": "to contain — to hold something inside"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "contenu",
+   "irregular": true,
+   "present_je": "contiens",
+   "present_nous": "contenons",
+   "present_ils": "contiennent"
+  }
+ },
+ {
+  "lemma": "dessin",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.sɛ̃/",
+  "tl_simple": "Une image faite avec des lignes, par exemple au crayon ou au stylo.",
+  "tl_standard": "Image formée de lignes tracées à la main, au crayon, à l'encre ou en couleur.",
+  "example": "L'enfant montre son dessin à sa mère.",
+  "glosses": {
+   "en": {
+    "simple": "drawing",
+    "standard": "drawing — a picture made with lines by hand"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "dessins"
+  }
+ },
+ {
+  "lemma": "duc",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/dyk/",
+  "tl_simple": "Un homme de très haute noblesse, avec un titre très important.",
+  "tl_standard": "Homme de la plus haute noblesse, qui porte un titre juste au-dessous de celui de prince royal.",
+  "example": "Le duc vivait dans un grand château près de la ville.",
+  "glosses": {
+   "en": {
+    "simple": "duke",
+    "standard": "duke — a man of the highest noble rank"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "ducs",
+   "feminine": "duchesse"
+  }
+ },
+ {
+  "lemma": "déclarer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/de.kla.ʁe/",
+  "tl_simple": "Dire quelque chose clairement et ouvertement.",
+  "tl_standard": "Dire ou annoncer clairement quelque chose.",
+  "example": "Le ministre va déclarer sa décision demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "to declare; to state",
+    "standard": "to declare; to state — to say or announce something clearly"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "déclaré",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "défaite",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.fɛt/",
+  "tl_simple": "Ce qui arrive quand on perd un jeu, un match ou une bataille.",
+  "tl_standard": "Résultat d'une lutte, d'un match ou d'une élection que l'on a perdu.",
+  "example": "L'équipe accepte sa défaite avec calme.",
+  "glosses": {
+   "en": {
+    "simple": "defeat",
+    "standard": "defeat — losing a match, battle or contest"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "défaites"
+  }
+ },
+ {
+  "lemma": "finance",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/fi.nɑ̃s/",
+  "tl_simple": "L'argent d'une personne, d'une ville ou d'un pays, et la façon de le gérer.",
+  "tl_standard": "Ensemble des questions d'argent et de sa gestion, pour un État, une entreprise ou une personne.",
+  "example": "Ses finances sont meilleures cette année.",
+  "glosses": {
+   "en": {
+    "simple": "finance; finances",
+    "standard": "finance; finances — money and how it is managed"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "finances",
+   "usage": "usually plural"
+  }
+ },
+ {
+  "lemma": "fédération",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fe.de.ʁa.sjɔ̃/",
+  "tl_simple": "Un groupe formé par plusieurs groupes qui travaillent ensemble.",
+  "tl_standard": "Regroupement d'associations, de clubs ou d'États unis sous une même organisation.",
+  "example": "La fédération organise le championnat chaque année.",
+  "glosses": {
+   "en": {
+    "simple": "federation",
+    "standard": "federation — a union of groups or states under one organisation"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "fédérations"
+  }
+ },
+ {
+  "lemma": "huile",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ɥil/",
+  "tl_simple": "Un liquide gras que l'on utilise par exemple pour cuire les aliments ou pour les machines.",
+  "tl_standard": "Liquide gras tiré de plantes, d'animaux ou du pétrole, employé en cuisine ou pour les machines.",
+  "example": "Mets un peu d'huile dans la poêle chaude.",
+  "glosses": {
+   "en": {
+    "simple": "oil",
+    "standard": "oil — a fatty liquid used in cooking or machines"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "huiles"
+  }
+ },
+ {
+  "lemma": "inquiet",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɛ̃.kjɛ/",
+  "tl_simple": "On dit cela quand on a peur que quelque chose de mal arrive.",
+  "tl_standard": "Qui ressent de la crainte ou de l'angoisse devant un danger possible.",
+  "example": "Elle est inquiète pour son fils malade.",
+  "glosses": {
+   "en": {
+    "simple": "worried; anxious",
+    "standard": "worried; anxious — fearing that something bad may happen"
+   }
+  },
+  "lexical": {
+   "feminine": "inquiète",
+   "masculine_plural": "inquiets",
+   "feminine_plural": "inquiètes"
+  }
+ },
+ {
+  "lemma": "littérature",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/li.te.ʁa.tyʁ/",
+  "tl_simple": "Les livres, les histoires et les poèmes que les écrivains créent.",
+  "tl_standard": "Ensemble des œuvres écrites d'un pays ou d'une époque, romans, poésie et théâtre.",
+  "example": "Elle étudie la littérature à l'université.",
+  "glosses": {
+   "en": {
+    "simple": "literature",
+    "standard": "literature — written works such as novels, poetry and plays"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "littératures"
+  }
+ },
+ {
+  "lemma": "métro",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/me.tʁo/",
+  "tl_simple": "Un train qui roule dans une grande ville et s'arrête souvent.",
+  "tl_standard": "Chemin de fer urbain, souvent souterrain, qui transporte les voyageurs dans une grande ville.",
+  "example": "Je prends le métro pour aller au travail.",
+  "glosses": {
+   "en": {
+    "simple": "underground; metro; subway",
+    "standard": "underground; metro; subway — an urban railway, often below ground"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "métros"
+  }
+ },
+ {
+  "lemma": "placer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pla.se/",
+  "tl_simple": "Mettre une personne ou une chose à un endroit précis.",
+  "tl_standard": "Mettre quelqu'un ou quelque chose à une place déterminée.",
+  "example": "Place les assiettes sur la table, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "to place; to put",
+    "standard": "to place; to put — to put something in a particular position"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "placé",
+   "irregular": false,
+   "present_je": "place",
+   "present_nous": "plaçons"
+  }
+ },
+ {
+  "lemma": "relativement",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/ʁə.la.tiv.mɑ̃/",
+  "tl_simple": "Assez, mais pas complètement, quand on compare avec autre chose.",
+  "tl_standard": "À un certain degré, par comparaison avec autre chose.",
+  "example": "Ce livre est relativement facile à lire.",
+  "glosses": {
+   "en": {
+    "simple": "relatively; fairly",
+    "standard": "relatively; fairly — to a moderate degree by comparison"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "rivière",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʁi.vjɛʁ/",
+  "tl_simple": "Une eau naturelle qui coule à travers les terres.",
+  "tl_standard": "Cours d'eau naturel qui coule à travers les terres.",
+  "example": "Les enfants jouent au bord de la rivière.",
+  "glosses": {
+   "en": {
+    "simple": "river",
+    "standard": "river — a natural stream of water flowing across the land"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "rivières"
+  }
+ },
+ {
+  "lemma": "robe",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʁɔb/",
+  "tl_simple": "Un vêtement d'une seule pièce que l'on porte, souvent par les femmes et les filles.",
+  "tl_standard": "Vêtement féminin d'une seule pièce qui couvre le haut du corps et descend plus ou moins bas.",
+  "example": "Elle porte une robe rouge pour la fête.",
+  "glosses": {
+   "en": {
+    "simple": "dress",
+    "standard": "dress — a one-piece garment, usually worn by women"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "robes"
+  }
+ },
+ {
+  "lemma": "réalisation",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ʁe.a.li.za.sjɔ̃/",
+  "tl_simple": "Le fait de mener à bien un projet ou de créer une œuvre.",
+  "tl_standard": "Action de mener à bien un projet, une œuvre ou un plan.",
+  "example": "La réalisation de ce pont a pris trois ans.",
+  "glosses": {
+   "en": {
+    "simple": "production; completion",
+    "standard": "production; completion — carrying out a project or work"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "réalisations"
+  }
+ },
+ {
+  "lemma": "salaire",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sa.lɛʁ/",
+  "tl_simple": "L'argent que l'on reçoit régulièrement pour son travail.",
+  "tl_standard": "Somme d'argent versée régulièrement à une personne pour le travail qu'elle fait.",
+  "example": "Son salaire arrive à la fin du mois.",
+  "glosses": {
+   "en": {
+    "simple": "salary; wage",
+    "standard": "salary; wage — money paid regularly for work"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "salaires"
+  }
+ },
+ {
+  "lemma": "traduction",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tʁa.dyk.sjɔ̃/",
+  "tl_simple": "Le fait de dire ou d'écrire la même chose dans une autre langue.",
+  "tl_standard": "Action de passer un texte d'une langue à une autre.",
+  "example": "La traduction de ce roman a pris deux ans.",
+  "glosses": {
+   "en": {
+    "simple": "translation",
+    "standard": "translation — rendering a text in another language"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "traductions"
+  }
+ },
+ {
+  "lemma": "tranquille",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/tʁɑ̃.kil/",
+  "tl_simple": "Calme, sans agitation ni dérangement.",
+  "tl_standard": "Qui est calme, paisible et sans agitation.",
+  "example": "Ce petit village est très tranquille le soir.",
+  "glosses": {
+   "en": {
+    "simple": "quiet; calm; peaceful",
+    "standard": "quiet; calm; peaceful — calm and undisturbed"
+   }
+  },
+  "lexical": {
+   "feminine": "tranquille",
+   "masculine_plural": "tranquilles",
+   "feminine_plural": "tranquilles"
+  }
+ },
+ {
+  "lemma": "trente",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/tʁɑ̃t/",
+  "tl_simple": "C'est le nombre que l'on dit juste après vingt-neuf quand on compte.",
+  "tl_standard": "Nombre cardinal qui suit vingt-neuf et précède trente et un.",
+  "example": "Il y a trente élèves dans notre classe.",
+  "glosses": {
+   "en": {
+    "simple": "thirty",
+    "standard": "thirty — the number after twenty-nine"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "vérifier",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ve.ʁi.fje/",
+  "tl_simple": "Examiner bien une chose pour être sûr de ce qu'elle est ou de ce qu'elle vaut.",
+  "tl_standard": "Examiner quelque chose pour s'assurer de son exactitude, de sa vérité ou de son état.",
+  "example": "Vérifie ton travail avant de le donner au professeur.",
+  "glosses": {
+   "en": {
+    "simple": "to check; to verify",
+    "standard": "to check; to verify — to examine something to make sure it is correct"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "vérifié",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "écriture",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/e.kʁi.tyʁ/",
+  "tl_simple": "La façon de tracer les lettres avec la main.",
+  "tl_standard": "Manière de tracer les lettres à la main.",
+  "example": "Son écriture est petite mais très claire.",
+  "glosses": {
+   "en": {
+    "simple": "handwriting",
+    "standard": "handwriting — the way letters are formed by hand"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "épreuve",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/e.pʁœv/",
+  "tl_simple": "Un examen ou un travail que l'on fait pour montrer ce que l'on sait.",
+  "tl_standard": "Examen ou exercice destiné à évaluer les connaissances ou les capacités d'une personne.",
+  "example": "L'épreuve de mathématiques commence à neuf heures.",
+  "glosses": {
+   "en": {
+    "simple": "test; exam paper",
+    "standard": "test; exam paper — an examination of knowledge or ability"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "épreuves"
+  }
+ },
+ {
+  "lemma": "étoile",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/e.twal/",
+  "tl_simple": "Un astre très lointain qui donne sa propre lumière, comme le Soleil.",
+  "tl_standard": "Corps céleste qui produit sa propre lumière et semble un point brillant dans le ciel.",
+  "example": "Une étoile brille au-dessus de la montagne.",
+  "glosses": {
+   "en": {
+    "simple": "star",
+    "standard": "star — a celestial body that gives out its own light"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "étoiles"
+  }
+ },
+ {
+  "lemma": "académie",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/a.ka.de.mi/",
+  "tl_simple": "Un groupe officiel de personnes très savantes qui travaillent sur les arts ou les sciences.",
+  "tl_standard": "Institution officielle qui réunit des spécialistes des arts, des lettres ou des sciences.",
+  "example": "Elle a été élue à l'académie l'année dernière.",
+  "glosses": {
+   "en": {
+    "simple": "academy",
+    "standard": "academy — an official body of specialists in arts or sciences"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "académies"
+  }
+ }
+]

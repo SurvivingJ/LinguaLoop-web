@@ -1,0 +1,491 @@
+[
+ {
+  "confidence": 0.97,
+  "example": "La clase empieza a las nueve.",
+  "glosses": {
+   "en": {
+    "simple": "to begin; to start",
+    "standard": "to begin; to start — to do the first part of something"
+   }
+  },
+  "lemma": "empezar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "empezado",
+   "present_yo": "empiezo",
+   "stem_change": "e>ie"
+  },
+  "pos": "verb",
+  "pronunciation": "/em.pe.ˈsaɾ/",
+  "tl_simple": "Es hacer la primera parte de algo. Antes no pasaba y ahora sí pasa.",
+  "tl_standard": "Dar principio a una acción, una actividad o un proceso."
+ },
+ {
+  "confidence": 0.97,
+  "example": "No entiendo esta palabra.",
+  "glosses": {
+   "en": {
+    "simple": "to understand",
+    "standard": "to understand — to know what someone or something means"
+   }
+  },
+  "lemma": "entender",
+  "lexical": {
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "entendido",
+   "present_yo": "entiendo",
+   "stem_change": "e>ie"
+  },
+  "pos": "verb",
+  "pronunciation": "/en.ten.ˈdeɾ/",
+  "tl_simple": "Es saber bien qué quiere decir una persona o una idea.",
+  "tl_standard": "Comprender el significado de algo o lo que una persona quiere decir."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Hay fuego en la chimenea.",
+  "glosses": {
+   "en": {
+    "simple": "fire",
+    "standard": "fire — flames that burn and give heat and light"
+   }
+  },
+  "lemma": "fuego",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "fuegos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfwe.ɡo/",
+  "tl_simple": "Es lo que quema y da luz y calor. Sale cuando algo arde.",
+  "tl_standard": "Fenómeno producido por la combustión, con llamas, luz y calor."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ayer perdí las llaves en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "to lose",
+    "standard": "to lose — to stop having something, or not win"
+   }
+  },
+  "lemma": "perder",
+  "lexical": {
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "perdido",
+   "present_yo": "pierdo",
+   "stem_change": "e>ie"
+  },
+  "pos": "verb",
+  "pronunciation": "/peɾ.ˈdeɾ/",
+  "tl_simple": "Es dejar de tener algo que tenías, o no ganar en un juego.",
+  "tl_standard": "Dejar de tener algo que se poseía, o ser vencido en una competición."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La silla está en una posición incómoda.",
+  "glosses": {
+   "en": {
+    "simple": "position",
+    "standard": "position — the place or posture of someone or something"
+   }
+  },
+  "lemma": "posición",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "posiciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/po.si.ˈsjon/",
+  "tl_simple": "Es el lugar donde está una persona o una cosa, o cómo está puesto su cuerpo.",
+  "tl_standard": "Lugar o postura que ocupa una persona o una cosa respecto a otras."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Hay comida suficiente para todos.",
+  "glosses": {
+   "en": {
+    "simple": "enough; sufficient",
+    "standard": "enough; sufficient — as much as is needed"
+   }
+  },
+  "lemma": "suficiente",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "suficientes"
+  },
+  "pos": "adjective",
+  "pronunciation": "/su.fi.ˈsjen.te/",
+  "tl_simple": "Quiere decir que hay bastante de algo. No hace falta más.",
+  "tl_standard": "Que alcanza la cantidad o el grado que se necesita."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El título del libro es muy largo.",
+  "glosses": {
+   "en": {
+    "simple": "title",
+    "standard": "title — the name of a book, film or song"
+   }
+  },
+  "lemma": "título",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "títulos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈti.tu.lo/",
+  "tl_simple": "Es el nombre de un libro, una película o una canción.",
+  "tl_standard": "Nombre que se da a una obra, como un libro, una película o una canción."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Actualmente vivo en una ciudad pequeña.",
+  "glosses": {
+   "en": {
+    "simple": "currently; at present",
+    "standard": "currently; at present — now, not actually"
+   }
+  },
+  "lemma": "actualmente",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ak.twal.ˈmen.te/",
+  "tl_simple": "Quiere decir ahora, en este momento de la vida.",
+  "tl_standard": "En el tiempo presente, en la época en que se habla."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Recibí una llamada de mi hermana.",
+  "glosses": {
+   "en": {
+    "simple": "phone call",
+    "standard": "phone call — a conversation by telephone"
+   }
+  },
+  "lemma": "llamada",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "llamadas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʝa.ˈma.da/",
+  "tl_simple": "Es cuando hablas con una persona por teléfono.",
+  "tl_standard": "Comunicación que se establece entre dos personas por teléfono."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Mi mamá cocina muy bien.",
+  "glosses": {
+   "en": {
+    "simple": "mum; mom",
+    "standard": "mum; mom — an affectionate word for mother"
+   }
+  },
+  "lemma": "mamá",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "mamás"
+  },
+  "pos": "noun",
+  "pronunciation": "/ma.ˈma/",
+  "tl_simple": "Es una forma cariñosa de llamar a la madre de una persona.",
+  "tl_standard": "Madre, en el lenguaje familiar y cariñoso."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Su participación en la clase es importante.",
+  "glosses": {
+   "en": {
+    "simple": "participation",
+    "standard": "participation — taking part in an activity"
+   }
+  },
+  "lemma": "participación",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "participaciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/paɾ.ti.si.pa.ˈsjon/",
+  "tl_simple": "Es cuando una persona toma parte en una actividad.",
+  "tl_standard": "Acción de tomar parte en una actividad, un acto o un asunto."
+ },
+ {
+  "confidence": 0.98,
+  "example": "El médico analiza la sangre del paciente.",
+  "glosses": {
+   "en": {
+    "simple": "blood",
+    "standard": "blood — the red liquid inside the body"
+   }
+  },
+  "lemma": "sangre",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈsan.ɡɾe/",
+  "tl_simple": "Es el líquido rojo que va por dentro del cuerpo.",
+  "tl_standard": "Líquido rojo que circula por el cuerpo y lleva oxígeno a sus partes."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La violencia nunca es la respuesta.",
+  "glosses": {
+   "en": {
+    "simple": "violence",
+    "standard": "violence — behaviour that hurts people physically or emotionally"
+   }
+  },
+  "lemma": "violencia",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/bjo.ˈlen.sja/",
+  "tl_simple": "Es cuando una persona hace daño a otra con golpes o con palabras muy feas.",
+  "tl_standard": "Uso de la fuerza o de palabras hirientes para dañar o dominar a alguien."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mi auto es rojo y pequeño.",
+  "glosses": {
+   "en": {
+    "simple": "car",
+    "standard": "car — the usual word in much of Latin America"
+   }
+  },
+  "lemma": "auto",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "autos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaw.to/",
+  "tl_simple": "Es un vehículo con motor y cuatro ruedas que lleva a pocas personas por las calles y las carreteras.",
+  "tl_standard": "Vehículo con motor y cuatro ruedas para llevar a pocas personas por carretera."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Escribí una carta para mi amiga.",
+  "glosses": {
+   "en": {
+    "simple": "letter",
+    "standard": "letter — a written message sent to someone"
+   }
+  },
+  "lemma": "carta",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "cartas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈkaɾ.ta/",
+  "tl_simple": "Es un mensaje escrito en papel que se envía a otra persona.",
+  "tl_standard": "Escrito que una persona envía a otra para comunicarse con ella."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Todo ciudadano tiene derechos y deberes.",
+  "glosses": {
+   "en": {
+    "simple": "citizen",
+    "standard": "citizen — a person who belongs to a country"
+   }
+  },
+  "lemma": "ciudadano",
+  "lexical": {
+   "article": "el",
+   "feminine": "ciudadana",
+   "gender": "m",
+   "plural": "ciudadanos"
+  },
+  "pos": "noun",
+  "pronunciation": "/sju.da.ˈda.no/",
+  "tl_simple": "Es una persona que pertenece a un país y tiene derechos allí.",
+  "tl_standard": "Persona que pertenece a un país y tiene los derechos y deberes de ese país."
+ },
+ {
+  "confidence": 0.96,
+  "example": "¿Cuál es tu color favorito?",
+  "glosses": {
+   "en": {
+    "simple": "which; what",
+    "standard": "which one; what — used to ask for identification or a choice"
+   }
+  },
+  "lemma": "cuál",
+  "lexical": {
+   "plural": "cuáles"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈkwal/",
+  "tl_simple": "Sirve para preguntar qué persona o qué cosa es, o para saber un dato como un nombre.",
+  "tl_standard": "Palabra que se usa para preguntar por la identidad o la elección de una persona o cosa."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Probablemente lloverá mañana.",
+  "glosses": {
+   "en": {
+    "simple": "probably",
+    "standard": "probably — very likely, but not completely certain"
+   }
+  },
+  "lemma": "probablemente",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/pɾo.ba.ble.ˈmen.te/",
+  "tl_simple": "Quiere decir que algo casi seguro va a pasar, pero no es seguro del todo.",
+  "tl_standard": "Con mucha probabilidad, aunque sin completa seguridad."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Este tren es muy rápido.",
+  "glosses": {
+   "en": {
+    "simple": "fast; quick",
+    "standard": "fast; quick — moving or happening in a short time"
+   }
+  },
+  "lemma": "rápido",
+  "lexical": {
+   "feminine": "rápida",
+   "plural": "rápidos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈra.pi.do/",
+  "tl_simple": "Quiere decir que algo se mueve o pasa en poco tiempo.",
+  "tl_standard": "Que se mueve, actúa o sucede con mucha velocidad o en poco tiempo."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Solamente quiero un café.",
+  "glosses": {
+   "en": {
+    "simple": "only; just",
+    "standard": "only; just — nothing or nobody else"
+   }
+  },
+  "lemma": "solamente",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/so.la.ˈmen.te/",
+  "tl_simple": "Quiere decir que es eso y nada más que eso.",
+  "tl_standard": "Únicamente, sin que haya nada ni nadie más."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Esta área de la ciudad es muy tranquila.",
+  "glosses": {
+   "en": {
+    "simple": "area",
+    "standard": "area — a part of a place or surface"
+   }
+  },
+  "lemma": "área",
+  "lexical": {
+   "article": "el",
+   "gender": "f",
+   "plural": "áreas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈa.ɾe.a/",
+  "tl_simple": "Es una parte de un sitio, como un trozo de un mapa o de una ciudad.",
+  "tl_standard": "Parte delimitada de un lugar, una superficie o un territorio."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La banda toca música en la plaza.",
+  "glosses": {
+   "en": {
+    "simple": "band",
+    "standard": "band — a group of people who play music together"
+   }
+  },
+  "lemma": "banda",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "bandas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈban.da/",
+  "tl_simple": "Es un grupo de personas que tocan música juntas.",
+  "tl_standard": "Grupo de músicos que tocan juntos, sobre todo música popular."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Los niños van al colegio por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "school",
+    "standard": "school — the usual word in Spain"
+   }
+  },
+  "lemma": "colegio",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "colegios"
+  },
+  "pos": "noun",
+  "pronunciation": "/ko.ˈle.xjo/",
+  "tl_simple": "Es un lugar donde los niños y los jóvenes aprenden con maestros.",
+  "tl_standard": "Centro donde se enseña a niños y jóvenes en los niveles básicos."
+ },
+ {
+  "confidence": 0.96,
+  "example": "El contenido de la caja es frágil.",
+  "glosses": {
+   "en": {
+    "simple": "content; contents",
+    "standard": "content; contents — what is inside something"
+   }
+  },
+  "lemma": "contenido",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "contenidos"
+  },
+  "pos": "noun",
+  "pronunciation": "/kon.te.ˈni.do/",
+  "tl_simple": "Es lo que hay dentro de algo, como las ideas de un libro o las cosas de una caja.",
+  "tl_standard": "Lo que está dentro de algo, o las ideas y temas que trata una obra."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Fue una decisión difícil para ella.",
+  "glosses": {
+   "en": {
+    "simple": "decision",
+    "standard": "decision — a choice made after thinking"
+   }
+  },
+  "lemma": "decisión",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "decisiones"
+  },
+  "pos": "noun",
+  "pronunciation": "/de.si.ˈsjon/",
+  "tl_simple": "Es lo que eliges después de pensar qué hacer.",
+  "tl_standard": "Elección que se hace después de pensar entre varias posibilidades."
+ }
+]

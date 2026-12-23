@@ -1,0 +1,510 @@
+[
+ {
+  "lemma": "valere",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/va.ˈlɛ.re/",
+  "tl_simple": "Dice quanti soldi servono per comprare una cosa, o quanto una cosa è importante.",
+  "tl_standard": "Avere un certo prezzo o una certa importanza per le persone.",
+  "example": "Questa casa vale molti soldi.",
+  "glosses": {
+   "en": {
+    "simple": "to be worth",
+    "standard": "to be worth — in money or importance"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "essere",
+   "past_participle": "valso",
+   "irregular": true,
+   "present_io": "valgo"
+  }
+ },
+ {
+  "lemma": "indicare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/in.di.ˈka.re/",
+  "tl_simple": "Mostrare una cosa o una persona, così gli altri la guardano.",
+  "tl_standard": "Mostrare o segnalare qualcosa, spesso con la mano o con un segno.",
+  "example": "Puoi indicarmi la stazione sulla mappa?",
+  "glosses": {
+   "en": {
+    "simple": "to point out",
+    "standard": "to point out; to indicate; to show"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "indicato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "incontro",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/in.ˈkon.tro/",
+  "tl_simple": "Quando due o più persone si vedono e parlano insieme.",
+  "tl_standard": "Il vedersi di due o più persone, per caso o perché deciso prima.",
+  "example": "Domani ho un incontro con il direttore.",
+  "glosses": {
+   "en": {
+    "simple": "meeting",
+    "standard": "meeting; encounter — planned or by chance"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "incontri"
+  }
+ },
+ {
+  "lemma": "inizio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/i.ˈnit.tsjo/",
+  "tl_simple": "La prima parte di una cosa, quando comincia.",
+  "tl_standard": "La parte iniziale di qualcosa, il momento in cui comincia.",
+  "example": "All'inizio del film ero triste.",
+  "glosses": {
+   "en": {
+    "simple": "beginning",
+    "standard": "beginning; start — the first part of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "inizi"
+  }
+ },
+ {
+  "lemma": "centrale",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/tʃen.ˈtra.le/",
+  "tl_simple": "Che sta in mezzo, lontano dai lati, o che è molto importante.",
+  "tl_standard": "Che si trova al centro di un luogo o è il più importante in qualcosa.",
+  "example": "Abito in una zona centrale della città.",
+  "glosses": {
+   "en": {
+    "simple": "central",
+    "standard": "central; in the middle; main"
+   }
+  },
+  "lexical": {
+   "feminine": "centrale",
+   "plural_m": "centrali",
+   "plural_f": "centrali"
+  }
+ },
+ {
+  "lemma": "centrale",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/tʃen.ˈtra.le/",
+  "tl_simple": "Un posto con grandi macchine che producono elettricità.",
+  "tl_standard": "Impianto industriale che produce energia elettrica e la manda alle case e alle fabbriche.",
+  "example": "La centrale vicino al fiume produce elettricità.",
+  "glosses": {
+   "en": {
+    "simple": "power station",
+    "standard": "power station; power plant — makes electricity"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "centrali"
+  }
+ },
+ {
+  "lemma": "presto",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈprɛ.sto/",
+  "tl_simple": "Tra poco tempo, non tra molto.",
+  "tl_standard": "Tra breve tempo, in un momento vicino a quello presente.",
+  "example": "Torno a casa presto, tra dieci minuti.",
+  "glosses": {
+   "en": {
+    "simple": "soon",
+    "standard": "soon; shortly — in a short time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "colpa",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkol.pa/",
+  "tl_simple": "Quando una cosa va male per quello che una persona ha fatto.",
+  "tl_standard": "Responsabilità di un fatto negativo o di un errore.",
+  "example": "Non è colpa tua se piove.",
+  "glosses": {
+   "en": {
+    "simple": "fault",
+    "standard": "fault; blame — responsibility for something bad"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "colpe"
+  }
+ },
+ {
+  "lemma": "avvenire",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/av.ve.ˈni.re/",
+  "tl_simple": "Quando una cosa succede davvero.",
+  "tl_standard": "Succedere o accadere, detto di un fatto o di un evento.",
+  "example": "L'incidente è avvenuto ieri sera.",
+  "glosses": {
+   "en": {
+    "simple": "to happen",
+    "standard": "to happen; to occur; to take place"
+   }
+  },
+  "lexical": {
+   "class": "-ire",
+   "auxiliary": "essere",
+   "past_participle": "avvenuto",
+   "irregular": true,
+   "note": "mostly third person only"
+  }
+ },
+ {
+  "lemma": "riconoscere",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ri.ko.ˈnoʃ.ʃe.re/",
+  "tl_simple": "Sapere chi è una persona o che cosa è una cosa, perché l'hai già vista.",
+  "tl_standard": "Identificare una persona o una cosa già conosciuta in passato.",
+  "example": "Ti ho riconosciuto subito dalla voce.",
+  "glosses": {
+   "en": {
+    "simple": "to recognise",
+    "standard": "to recognise; to identify — from having seen before"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "riconosciuto",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "fonte",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈfon.te/",
+  "tl_simple": "Il posto o la persona da cui viene una cosa o una notizia.",
+  "tl_standard": "Origine da cui proviene qualcosa, per esempio una notizia o un'informazione.",
+  "example": "Qual è la fonte di questa notizia?",
+  "glosses": {
+   "en": {
+    "simple": "source",
+    "standard": "source; origin — where something comes from"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "fonti"
+  }
+ },
+ {
+  "lemma": "confronto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈfron.to/",
+  "tl_simple": "Quando guardi due cose insieme per vedere come sono diverse o uguali.",
+  "tl_standard": "Esame di due o più cose messe vicine per vedere somiglianze e differenze.",
+  "example": "Il confronto tra i due prezzi è facile.",
+  "glosses": {
+   "en": {
+    "simple": "comparison",
+    "standard": "comparison — looking at two things together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "confronti"
+  }
+ },
+ {
+  "lemma": "lettera",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈlɛt.te.ra/",
+  "tl_simple": "Parole scritte e mandate a una persona.",
+  "tl_standard": "Messaggio scritto mandato a una persona.",
+  "example": "Ho ricevuto una lettera da mia sorella.",
+  "glosses": {
+   "en": {
+    "simple": "letter",
+    "standard": "letter — a written message sent to someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "lettere"
+  }
+ },
+ {
+  "lemma": "documento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/do.ku.ˈmen.to/",
+  "tl_simple": "Una cosa scritta importante con informazioni, su carta o sul computer.",
+  "tl_standard": "Testo scritto, su carta o in forma elettronica, che contiene informazioni o prova un fatto.",
+  "example": "Devo portare un documento all'ufficio.",
+  "glosses": {
+   "en": {
+    "simple": "document",
+    "standard": "document — written information, on paper or electronic"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "documenti"
+  }
+ },
+ {
+  "lemma": "codice",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈkɔ.di.tʃe/",
+  "tl_simple": "Numeri o lettere che servono per riconoscere una cosa o entrare in un posto.",
+  "tl_standard": "Serie di numeri o lettere usata per identificare qualcosa o per entrare in un sistema.",
+  "example": "Non ricordo il codice della porta.",
+  "glosses": {
+   "en": {
+    "simple": "code",
+    "standard": "code — numbers or letters used to identify or gain access"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "codici"
+  }
+ },
+ {
+  "lemma": "mamma",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈmam.ma/",
+  "tl_simple": "Parola affettuosa per la madre di una persona.",
+  "tl_standard": "Parola affettuosa e familiare per indicare la propria madre.",
+  "example": "La mamma cucina la pasta stasera.",
+  "glosses": {
+   "en": {
+    "simple": "mum; mom",
+    "standard": "mum; mom; mummy — informal word for mother"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mamme",
+   "masculine": "papà"
+  }
+ },
+ {
+  "lemma": "aggiungere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ad.ˈdʒun.dʒe.re/",
+  "tl_simple": "Mettere una cosa in più insieme alle altre.",
+  "tl_standard": "Mettere qualcosa in più insieme ad altro, o dire qualcosa in più.",
+  "example": "Puoi aggiungere un po' di sale?",
+  "glosses": {
+   "en": {
+    "simple": "to add",
+    "standard": "to add; to put in more; to add on"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "aggiunto",
+   "irregular": true,
+   "present_io": "aggiungo"
+  }
+ },
+ {
+  "lemma": "moglie",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈmɔʎ.ʎe/",
+  "tl_simple": "La donna sposata con qualcuno.",
+  "tl_standard": "Donna sposata, considerata rispetto alla persona con cui è sposata.",
+  "example": "Sua moglie lavora in un ospedale.",
+  "glosses": {
+   "en": {
+    "simple": "wife",
+    "standard": "wife — a married woman, in relation to her spouse"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mogli",
+   "masculine": "marito"
+  }
+ },
+ {
+  "lemma": "sbagliare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/zbaʎ.ˈʎa.re/",
+  "tl_simple": "Fare una cosa non giusta.",
+  "tl_standard": "Commettere un errore o scegliere la cosa non giusta.",
+  "example": "Ho sbagliato strada e sono arrivato tardi.",
+  "glosses": {
+   "en": {
+    "simple": "to make a mistake",
+    "standard": "to make a mistake; to get something wrong"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "sbagliato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "soluzione",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/so.lut.ˈtsjo.ne/",
+  "tl_simple": "La risposta giusta a un problema.",
+  "tl_standard": "Modo di risolvere un problema o risposta corretta a una questione.",
+  "example": "Abbiamo trovato una soluzione semplice.",
+  "glosses": {
+   "en": {
+    "simple": "solution",
+    "standard": "solution; answer — to a problem"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "soluzioni"
+  }
+ },
+ {
+  "lemma": "scorso",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈskor.so/",
+  "tl_simple": "Che è già passato, come la settimana prima di questa.",
+  "tl_standard": "Appena passato, detto di un periodo di tempo vicino al presente.",
+  "example": "L'anno scorso sono andato in Italia.",
+  "glosses": {
+   "en": {
+    "simple": "last; past",
+    "standard": "last; past — just gone by, of time"
+   }
+  },
+  "lexical": {
+   "feminine": "scorsa",
+   "plural_m": "scorsi",
+   "plural_f": "scorse"
+  }
+ },
+ {
+  "lemma": "sala",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈsa.la/",
+  "tl_simple": "Una stanza di una casa o di un edificio, spesso grande.",
+  "tl_standard": "Stanza, spesso ampia, di una casa o di un edificio pubblico.",
+  "example": "La sala è piena di gente.",
+  "glosses": {
+   "en": {
+    "simple": "hall; room",
+    "standard": "hall; large room — in a house or public building"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sale"
+  }
+ },
+ {
+  "lemma": "repubblica",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/re.ˈpub.bli.ka/",
+  "tl_simple": "Un paese dove le persone scelgono chi comanda e non c'è un re.",
+  "tl_standard": "Stato in cui il capo è scelto dai cittadini e non è un re o una regina.",
+  "example": "L'Italia è una repubblica.",
+  "glosses": {
+   "en": {
+    "simple": "republic",
+    "standard": "republic — a country with an elected head of state"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "repubbliche"
+  }
+ },
+ {
+  "lemma": "partecipare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/par.te.tʃi.ˈpa.re/",
+  "tl_simple": "Essere in un'attività insieme ad altre persone e fare la tua parte.",
+  "tl_standard": "Prendere parte a un'attività, a un evento o a una discussione con altre persone.",
+  "example": "Vuoi partecipare alla festa domani?",
+  "glosses": {
+   "en": {
+    "simple": "to take part",
+    "standard": "to take part; to participate — in an activity or event"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "partecipato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "canzone",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kan.ˈtso.ne/",
+  "tl_simple": "Parole con la musica, che una persona canta.",
+  "tl_standard": "Composizione musicale con parole, fatta per essere cantata.",
+  "example": "Questa canzone mi piace molto.",
+  "glosses": {
+   "en": {
+    "simple": "song",
+    "standard": "song — words sung to music"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "canzoni"
+  }
+ }
+]

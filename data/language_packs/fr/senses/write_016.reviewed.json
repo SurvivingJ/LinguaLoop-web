@@ -1,0 +1,493 @@
+[
+ {
+  "lemma": "fond",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/fɔ̃/",
+  "tl_simple": "C'est la partie la plus basse ou la plus loin d'une chose, comme quand on cherche un jouet dans une boîte.",
+  "tl_standard": "Partie la plus basse ou la plus éloignée d'un lieu ou d'un objet.",
+  "example": "Les clés sont au fond du sac.",
+  "glosses": {
+   "en": {
+    "simple": "bottom; back",
+    "standard": "bottom; back; background — the lowest or farthest part"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "fonds"
+  }
+ },
+ {
+  "lemma": "mec",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mɛk/",
+  "tl_simple": "C'est un homme ou un garçon, quand on parle avec des amis.",
+  "tl_standard": "Homme ou garçon, dans la langue familière.",
+  "example": "Ce mec habite près de chez moi.",
+  "glosses": {
+   "en": {
+    "simple": "guy; bloke",
+    "standard": "guy; bloke; lad — informal word for a man or boy"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "mecs",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "mesure",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/mə.zyʁ/",
+  "tl_simple": "C'est la taille ou la quantité d'une chose, comme quand on regarde combien elle est longue.",
+  "tl_standard": "Dimension ou quantité d'une chose déterminée en la mesurant.",
+  "example": "Prends la mesure de la fenêtre avant d'acheter.",
+  "glosses": {
+   "en": {
+    "simple": "measurement; size",
+    "standard": "measurement; measure — size or quantity found by measuring"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mesures"
+  }
+ },
+ {
+  "lemma": "ouais",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/wɛ/",
+  "tl_simple": "On dit ce mot à un ami pour répondre oui, sans faire attention à bien parler.",
+  "tl_standard": "Forme familière de oui, employée surtout à l'oral.",
+  "example": "Tu viens demain ? Ouais, bien sûr.",
+  "glosses": {
+   "en": {
+    "simple": "yeah",
+    "standard": "yeah; yep — informal yes"
+   }
+  },
+  "lexical": {
+   "register": "informal",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "pourtant",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/puʁ.tɑ̃/",
+  "tl_simple": "On dit ce mot quand la suite surprend, parce qu'on attendait autre chose.",
+  "tl_standard": "Adverbe qui introduit un fait contraire à ce que la phrase précédente laissait attendre.",
+  "example": "Il pleut, pourtant les enfants jouent dehors.",
+  "glosses": {
+   "en": {
+    "simple": "yet; however",
+    "standard": "yet; however; still — despite what came before"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "d'abord",
+  "pos": "idiom",
+  "confidence": 0.95,
+  "pronunciation": "/da.bɔʁ/",
+  "tl_simple": "On dit ces mots pour commencer par la première chose, avant les autres.",
+  "tl_standard": "Locution qui indique ce qui vient en premier, avant le reste.",
+  "example": "D'abord, je bois un café, puis je pars.",
+  "glosses": {
+   "en": {
+    "simple": "first; first of all",
+    "standard": "first; first of all — before anything else"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "envie",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɑ̃.vi/",
+  "tl_simple": "C'est quand on veut très fort quelque chose, comme un gâteau ou une promenade.",
+  "tl_standard": "Désir de faire ou d'avoir quelque chose.",
+  "example": "J'ai envie d'une glace au chocolat.",
+  "glosses": {
+   "en": {
+    "simple": "desire; wish",
+    "standard": "desire; wish; urge — feeling of wanting to do or have something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "envies",
+   "pattern": "avoir envie de + nom ou infinitif"
+  }
+ },
+ {
+  "lemma": "gars",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɡa/",
+  "tl_simple": "C'est un garçon ou un jeune homme, quand on parle avec des amis.",
+  "tl_standard": "Garçon ou jeune homme, dans la langue familière.",
+  "example": "Les gars jouent au foot dans le parc.",
+  "glosses": {
+   "en": {
+    "simple": "guy; lad",
+    "standard": "guy; lad; boy — informal word for a boy or young man"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "gars",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "laquelle",
+  "pos": "pronoun",
+  "confidence": 0.93,
+  "pronunciation": "/la.kɛl/",
+  "tl_simple": "On pose une question avec ce mot pour choisir entre plusieurs personnes ou choses, comme une robe rouge ou une robe bleue.",
+  "tl_standard": "Pronom interrogatif féminin singulier qui demande de choisir entre plusieurs personnes ou choses.",
+  "example": "Laquelle de ces robes préfères-tu ?",
+  "glosses": {
+   "en": {
+    "simple": "which one",
+    "standard": "which one — feminine singular, for choosing between things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "number": "sg",
+   "forms": "lequel, laquelle, lesquels, lesquelles"
+  }
+ },
+ {
+  "lemma": "octobre",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ɔk.tɔbʁ/",
+  "tl_simple": "C'est le mois de l'automne qui vient après septembre et avant novembre.",
+  "tl_standard": "Dixième mois de l'année, entre septembre et novembre.",
+  "example": "Mon anniversaire est en octobre.",
+  "glosses": {
+   "en": {
+    "simple": "October",
+    "standard": "October — the tenth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "siècle",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sjɛkl/",
+  "tl_simple": "C'est un temps très long de cent ans.",
+  "tl_standard": "Période de cent ans.",
+  "example": "Ce château a été construit il y a des siècles.",
+  "glosses": {
+   "en": {
+    "simple": "century",
+    "standard": "century — a period of a hundred years"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "siècles"
+  }
+ },
+ {
+  "lemma": "sortir",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/sɔʁ.tiʁ/",
+  "tl_simple": "C'est quitter une maison ou un lieu pour aller dehors.",
+  "tl_standard": "Quitter un lieu pour aller à l'extérieur.",
+  "example": "Nous sortons après le dîner.",
+  "glosses": {
+   "en": {
+    "simple": "to go out; to come out",
+    "standard": "to go out; to come out — leave a place for the outside"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "auxiliary": "both",
+   "past_participle": "sorti",
+   "irregular": true,
+   "present_je": "sors",
+   "present_nous": "sortons",
+   "auxiliary_note": "avoir when transitive, as in sortir la poubelle"
+  }
+ },
+ {
+  "lemma": "terme",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/tɛʁm/",
+  "tl_simple": "C'est un mot que l'on utilise pour parler d'une chose précise.",
+  "tl_standard": "Mot employé pour désigner une chose, surtout dans un domaine particulier.",
+  "example": "Je ne connais pas ce terme médical.",
+  "glosses": {
+   "en": {
+    "simple": "term; word",
+    "standard": "term; word — word used for something in a particular field"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "termes"
+  }
+ },
+ {
+  "lemma": "voiture",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/vwa.tyʁ/",
+  "tl_simple": "C'est une machine avec des roues qui roule sur la route et qui porte des gens.",
+  "tl_standard": "Véhicule à moteur qui roule sur la route et transporte des personnes.",
+  "example": "Ma voiture est garée devant la maison.",
+  "glosses": {
+   "en": {
+    "simple": "car",
+    "standard": "car — motor vehicle for carrying people on roads"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "voitures"
+  }
+ },
+ {
+  "lemma": "frère",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/fʁɛʁ/",
+  "tl_simple": "C'est un garçon ou un homme qui a les mêmes parents que toi.",
+  "tl_standard": "Garçon ou homme qui a les mêmes parents qu'une autre personne.",
+  "example": "Mon frère habite à Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "brother",
+    "standard": "brother — son of the same parents"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "frères",
+   "feminine": "sœur"
+  }
+ },
+ {
+  "lemma": "avril",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/a.vʁil/",
+  "tl_simple": "C'est le mois du printemps qui vient après mars et avant mai.",
+  "tl_standard": "Quatrième mois de l'année, entre mars et mai.",
+  "example": "Les fleurs arrivent en avril.",
+  "glosses": {
+   "en": {
+    "simple": "April",
+    "standard": "April — the fourth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "janvier",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʒɑ̃.vje/",
+  "tl_simple": "C'est le premier mois de l'année, juste après décembre.",
+  "tl_standard": "Premier mois de l'année, qui suit décembre.",
+  "example": "Il fait froid en janvier.",
+  "glosses": {
+   "en": {
+    "simple": "January",
+    "standard": "January — the first month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "population",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pɔ.py.la.sjɔ̃/",
+  "tl_simple": "Ce sont toutes les personnes qui vivent dans un pays ou une ville.",
+  "tl_standard": "Ensemble des habitants d'un pays, d'une région ou d'une ville.",
+  "example": "La population de cette ville grandit vite.",
+  "glosses": {
+   "en": {
+    "simple": "population",
+    "standard": "population — all the people living in a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "populations"
+  }
+ },
+ {
+  "lemma": "roi",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʁwa/",
+  "tl_simple": "C'est l'homme qui est à la tête d'un pays, souvent parce que son père l'était avant lui.",
+  "tl_standard": "Homme qui règne sur un pays, souvent par naissance.",
+  "example": "Le roi habite dans un grand château.",
+  "glosses": {
+   "en": {
+    "simple": "king",
+    "standard": "king — man who rules a country"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "rois",
+   "feminine": "reine"
+  }
+ },
+ {
+  "lemma": "action",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ak.sjɔ̃/",
+  "tl_simple": "C'est quelque chose que l'on fait, comme aider un ami.",
+  "tl_standard": "Fait de faire quelque chose.",
+  "example": "Ton action a aidé beaucoup de gens.",
+  "glosses": {
+   "en": {
+    "simple": "action",
+    "standard": "action; act — something that is done"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "actions"
+  }
+ },
+ {
+  "lemma": "club",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/klœb/",
+  "tl_simple": "C'est un groupe de personnes qui font la même chose ensemble, comme du sport.",
+  "tl_standard": "Groupe de personnes réunies par une activité ou un intérêt commun.",
+  "example": "Je fais partie d'un club de football.",
+  "glosses": {
+   "en": {
+    "simple": "club",
+    "standard": "club — group of people joined by a shared activity"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "clubs"
+  }
+ },
+ {
+  "lemma": "culture",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kyl.tyʁ/",
+  "tl_simple": "Ce sont les histoires, la musique, les fêtes et les habitudes des gens d'un pays.",
+  "tl_standard": "Ensemble des connaissances, des arts et des habitudes de vie d'un peuple.",
+  "example": "J'aime la culture de ce pays.",
+  "glosses": {
+   "en": {
+    "simple": "culture",
+    "standard": "culture — the arts, knowledge and way of life of a people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cultures"
+  }
+ },
+ {
+  "lemma": "cœur",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/kœʁ/",
+  "tl_simple": "C'est la partie du corps dans la poitrine qui fait circuler le sang.",
+  "tl_standard": "Organe situé dans la poitrine qui envoie le sang dans tout le corps.",
+  "example": "Son cœur bat très vite après la course.",
+  "glosses": {
+   "en": {
+    "simple": "heart",
+    "standard": "heart — the organ that pumps blood round the body"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "cœurs"
+  }
+ },
+ {
+  "lemma": "difficile",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/di.fi.sil/",
+  "tl_simple": "On dit cela quand quelque chose demande beaucoup d'effort et ne se fait pas facilement.",
+  "tl_standard": "Qui demande beaucoup d'effort et ne se fait pas aisément.",
+  "example": "Cet exercice est difficile pour moi.",
+  "glosses": {
+   "en": {
+    "simple": "difficult; hard",
+    "standard": "difficult; hard — needing a lot of effort"
+   }
+  },
+  "lexical": {
+   "feminine": "difficile",
+   "plural": "difficiles"
+  }
+ },
+ {
+  "lemma": "malgré",
+  "pos": "preposition",
+  "confidence": 0.94,
+  "pronunciation": "/mal.ɡʁe/",
+  "tl_simple": "On met ce mot avant une chose qui ne change rien au résultat, comme la pluie quand on sort quand même.",
+  "tl_standard": "Préposition qui indique qu'une chose n'empêche pas le fait exprimé.",
+  "example": "Malgré la pluie, nous sortons nous promener.",
+  "glosses": {
+   "en": {
+    "simple": "despite; in spite of",
+    "standard": "despite; in spite of — without being stopped by something"
+   }
+  },
+  "lexical": {}
+ }
+]

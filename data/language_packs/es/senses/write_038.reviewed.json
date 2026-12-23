@@ -1,0 +1,488 @@
+[
+ {
+  "lemma": "crítica",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkɾi.ti.ka/",
+  "tl_simple": "Lo que una persona dice o escribe cuando cree que algo está mal o puede ser mejor.",
+  "tl_standard": "Juicio desfavorable que señala los defectos o errores de una persona, una obra o una acción.",
+  "example": "Su crítica del plan fue muy dura.",
+  "glosses": {
+   "en": {
+    "simple": "criticism",
+    "standard": "criticism — pointing out faults or errors"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "críticas"
+  }
+ },
+ {
+  "lemma": "demanda",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/de.ˈman.da/",
+  "tl_simple": "Lo mucho que la gente quiere comprar o usar una cosa.",
+  "tl_standard": "Cantidad de un bien o servicio que la gente quiere comprar o usar.",
+  "example": "La demanda de casas es muy alta.",
+  "glosses": {
+   "en": {
+    "simple": "demand",
+    "standard": "demand — how much people want to buy or use"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "diverso",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/di.ˈbeɾ.so/",
+  "tl_simple": "Dice que hay varias cosas y que no son iguales entre sí.",
+  "tl_standard": "Que son varios y diferentes entre sí.",
+  "example": "Hay diversos colores en la tienda.",
+  "glosses": {
+   "en": {
+    "simple": "various; diverse",
+    "standard": "various; diverse; several different"
+   }
+  },
+  "lexical": {
+   "feminine": "diversa",
+   "plural": "diversos"
+  }
+ },
+ {
+  "lemma": "jugador",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/xu.ɡa.ˈdoɾ/",
+  "tl_simple": "Una persona que participa en un deporte o en un juego.",
+  "tl_standard": "Persona que participa en un deporte o en un juego.",
+  "example": "Es un buen jugador de fútbol.",
+  "glosses": {
+   "en": {
+    "simple": "player",
+    "standard": "player — in a sport or a game"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "jugadores",
+   "feminine": "jugadora"
+  }
+ },
+ {
+  "lemma": "luna",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈlu.na/",
+  "tl_simple": "La cosa grande que se ve en el cielo y cambia de forma durante el mes.",
+  "tl_standard": "Satélite natural de la Tierra.",
+  "example": "La luna se ve grande esta noche.",
+  "glosses": {
+   "en": {
+    "simple": "moon",
+    "standard": "moon — the Earth's natural satellite"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "personaje",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/peɾ.so.ˈna.xe/",
+  "tl_simple": "Una figura inventada que aparece en un cuento, una película o una obra.",
+  "tl_standard": "Figura ficticia que interviene en una historia, una película o una obra de teatro.",
+  "example": "Mi personaje favorito es valiente.",
+  "glosses": {
+   "en": {
+    "simple": "character",
+    "standard": "character — a figure in a story or film"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "personajes"
+  }
+ },
+ {
+  "lemma": "piso",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈpi.so/",
+  "tl_simple": "Una vivienda dentro de un edificio, con sus propias habitaciones.",
+  "tl_standard": "Vivienda situada en una planta de un edificio.",
+  "example": "Viven en un piso cerca del centro.",
+  "glosses": {
+   "en": {
+    "simple": "flat; apartment",
+    "standard": "flat; apartment — a home in a building, mainly in Spain"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "pisos"
+  }
+ },
+ {
+  "lemma": "recién",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/re.ˈsjen/",
+  "tl_simple": "Dice que algo pasó hace muy poco tiempo, casi ahora.",
+  "tl_standard": "Adverbio que indica que algo ocurrió hace muy poco tiempo.",
+  "example": "El pan está recién hecho.",
+  "glosses": {
+   "en": {
+    "simple": "recently; just",
+    "standard": "recently; just — a very short time ago"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "reina",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈrei.na/",
+  "tl_simple": "La mujer que manda en un país o está casada con su rey.",
+  "tl_standard": "Mujer que reina en un país o esposa del rey.",
+  "example": "La reina vive en un palacio.",
+  "glosses": {
+   "en": {
+    "simple": "queen",
+    "standard": "queen — a female ruler or a king's wife"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "reinas",
+   "masculine": "rey"
+  }
+ },
+ {
+  "lemma": "representar",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/re.pɾe.sen.ˈtaɾ/",
+  "tl_simple": "Hablar o actuar en nombre de otras personas o de un grupo.",
+  "tl_standard": "Actuar en nombre de una persona, un grupo o un país.",
+  "example": "Ella representa a su país.",
+  "glosses": {
+   "en": {
+    "simple": "to represent",
+    "standard": "to represent — to act or speak for others"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "representado",
+   "irregular": false,
+   "stem_change": "none",
+   "present_yo": "represento"
+  }
+ },
+ {
+  "lemma": "salvo",
+  "pos": "preposition",
+  "confidence": 0.93,
+  "pronunciation": "/ˈsal.bo/",
+  "tl_simple": "Dice que una persona o una cosa queda fuera de lo que se dice de las demás.",
+  "tl_standard": "Preposición que excluye a una persona o cosa de lo afirmado para el resto.",
+  "example": "Todos vinieron salvo Ana.",
+  "glosses": {
+   "en": {
+    "simple": "except",
+    "standard": "except — leaving one person or thing out"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sábado",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈsa.ba.do/",
+  "tl_simple": "El día de la semana que viene después del viernes.",
+  "tl_standard": "Sexto día de la semana, entre el viernes y el domingo.",
+  "example": "El sábado vamos al parque.",
+  "glosses": {
+   "en": {
+    "simple": "Saturday",
+    "standard": "Saturday — the day after Friday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "sábados"
+  }
+ },
+ {
+  "lemma": "velocidad",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/be.lo.si.ˈdad/",
+  "tl_simple": "Lo rápido que se mueve o pasa algo.",
+  "tl_standard": "Rapidez con la que se mueve una persona o una cosa, o con la que ocurre algo.",
+  "example": "El coche va a gran velocidad.",
+  "glosses": {
+   "en": {
+    "simple": "speed",
+    "standard": "speed — how fast something moves or happens"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "velocidades"
+  }
+ },
+ {
+  "lemma": "visión",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/bi.ˈsjon/",
+  "tl_simple": "La capacidad de ver con los ojos.",
+  "tl_standard": "Capacidad de percibir las cosas con los ojos.",
+  "example": "Su visión es muy buena.",
+  "glosses": {
+   "en": {
+    "simple": "vision",
+    "standard": "vision — the ability to see"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "alcalde",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/al.ˈkal.de/",
+  "tl_simple": "La persona que manda en el gobierno de una ciudad o un pueblo.",
+  "tl_standard": "Persona que preside el gobierno de una ciudad o un municipio.",
+  "example": "El alcalde abrió la nueva plaza.",
+  "glosses": {
+   "en": {
+    "simple": "mayor",
+    "standard": "mayor — head of a town or city government"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "alcaldes",
+   "feminine": "alcaldesa"
+  }
+ },
+ {
+  "lemma": "altura",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/al.ˈtu.ɾa/",
+  "tl_simple": "Lo alto que es una persona o una cosa, o lo lejos que está del suelo.",
+  "tl_standard": "Distancia vertical de una persona o cosa respecto al suelo, o su medida de alto.",
+  "example": "La altura de la torre es enorme.",
+  "glosses": {
+   "en": {
+    "simple": "height; altitude",
+    "standard": "height; altitude — how tall or how high up something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "alturas"
+  }
+ },
+ {
+  "lemma": "candidato",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kan.di.ˈda.to/",
+  "tl_simple": "Una persona que quiere conseguir un trabajo, un cargo o un premio.",
+  "tl_standard": "Persona que aspira a un cargo, un empleo o un premio.",
+  "example": "Es candidato a presidente.",
+  "glosses": {
+   "en": {
+    "simple": "candidate",
+    "standard": "candidate — for a job, a post or a prize"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "candidatos",
+   "feminine": "candidata"
+  }
+ },
+ {
+  "lemma": "competencia",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kom.pe.ˈten.sja/",
+  "tl_simple": "Cuando varias personas o empresas intentan ganar o ser mejores que las demás.",
+  "tl_standard": "Rivalidad entre personas o empresas que buscan el mismo fin.",
+  "example": "Hay mucha competencia entre las tiendas.",
+  "glosses": {
+   "en": {
+    "simple": "competition",
+    "standard": "competition — rivalry for the same goal"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "debajo",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/de.ˈba.xo/",
+  "tl_simple": "En un lugar más bajo que otra cosa.",
+  "tl_standard": "Adverbio que indica una posición inferior respecto a otra cosa.",
+  "example": "El gato duerme debajo de la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "underneath; below",
+    "standard": "underneath; below — in a lower position"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "facultad",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/fa.kul.ˈtad/",
+  "tl_simple": "La parte de una universidad donde se estudia una materia, como medicina o derecho.",
+  "tl_standard": "Centro de una universidad dedicado a una rama de estudios.",
+  "example": "Estudia en la facultad de medicina.",
+  "glosses": {
+   "en": {
+    "simple": "faculty",
+    "standard": "faculty — a division of a university"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "facultades"
+  }
+ },
+ {
+  "lemma": "generación",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/xe.ne.ɾa.ˈsjon/",
+  "tl_simple": "Todas las personas que nacieron más o menos en los mismos años.",
+  "tl_standard": "Conjunto de personas nacidas en una misma época.",
+  "example": "Mi generación usa mucho el móvil.",
+  "glosses": {
+   "en": {
+    "simple": "generation",
+    "standard": "generation — people born around the same time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "generaciones"
+  }
+ },
+ {
+  "lemma": "gestión",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/xes.ˈtjon/",
+  "tl_simple": "El trabajo de organizar y dirigir una empresa, un proyecto o un asunto.",
+  "tl_standard": "Acción de organizar y administrar una empresa, un asunto o un proyecto.",
+  "example": "La gestión del hotel es buena.",
+  "glosses": {
+   "en": {
+    "simple": "management",
+    "standard": "management; administration — organising and running things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "menudo",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/me.ˈnu.do/",
+  "tl_simple": "Dice que una persona o una cosa es muy pequeña.",
+  "tl_standard": "De tamaño muy pequeño.",
+  "example": "Tiene las manos menudas.",
+  "glosses": {
+   "en": {
+    "simple": "small; slight",
+    "standard": "small; slight — very small in size"
+   }
+  },
+  "lexical": {
+   "feminine": "menuda",
+   "plural": "menudos"
+  }
+ },
+ {
+  "lemma": "presupuesto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pɾe.su.ˈpwes.to/",
+  "tl_simple": "El plan del dinero que se va a recibir y gastar durante un tiempo.",
+  "tl_standard": "Plan de ingresos y gastos previsto para un fin o en un periodo.",
+  "example": "El presupuesto del viaje es bajo.",
+  "glosses": {
+   "en": {
+    "simple": "budget",
+    "standard": "budget — a plan for income and spending"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "presupuestos"
+  }
+ },
+ {
+  "lemma": "querido",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ke.ˈɾi.do/",
+  "tl_simple": "Dice que una persona nos importa mucho y le tenemos mucho cariño.",
+  "tl_standard": "Que es muy amado o apreciado por alguien.",
+  "example": "Mi querida abuela vive cerca.",
+  "glosses": {
+   "en": {
+    "simple": "dear; beloved",
+    "standard": "dear; beloved — much loved"
+   }
+  },
+  "lexical": {
+   "feminine": "querida",
+   "plural": "queridos"
+  }
+ }
+]

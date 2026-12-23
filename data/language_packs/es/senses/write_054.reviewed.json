@@ -1,0 +1,493 @@
+[
+ {
+  "lemma": "dueño",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈdwe.ɲo/",
+  "tl_simple": "Persona que tiene algo como suyo y puede decidir sobre eso.",
+  "tl_standard": "Persona que posee una cosa o tiene derecho sobre ella y puede disponer de ella.",
+  "example": "El dueño de la tienda abre temprano cada día.",
+  "glosses": {
+   "en": {
+    "simple": "owner",
+    "standard": "owner — person who possesses something and can decide over it"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "dueños",
+   "feminine": "dueña"
+  }
+ },
+ {
+  "lemma": "editorial",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/e.di.to.ˈɾjal/",
+  "tl_simple": "Empresa que prepara libros, revistas u otros textos y los publica para que la gente los lea.",
+  "tl_standard": "Empresa dedicada a preparar y publicar libros, revistas u otros textos.",
+  "example": "La editorial publicará su primera novela este año.",
+  "glosses": {
+   "en": {
+    "simple": "publishing house",
+    "standard": "publishing house — company that prepares and publishes books"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "editoriales"
+  }
+ },
+ {
+  "lemma": "labor",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/la.ˈboɾ/",
+  "tl_simple": "Trabajo o tarea que hace una persona, a veces con mucho esfuerzo.",
+  "tl_standard": "Trabajo o actividad que realiza una persona, especialmente si exige esfuerzo o dedicación.",
+  "example": "Su labor en el hospital ayuda a muchos enfermos.",
+  "glosses": {
+   "en": {
+    "simple": "work; labour",
+    "standard": "work; labour — activity done with effort or dedication"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "labores"
+  }
+ },
+ {
+  "lemma": "lluvia",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈʝu.bja/",
+  "tl_simple": "Agua que cae del cielo en gotas cuando hay nubes.",
+  "tl_standard": "Agua que cae de las nubes a la tierra en forma de gotas.",
+  "example": "La lluvia mojó las calles durante la noche.",
+  "glosses": {
+   "en": {
+    "simple": "rain",
+    "standard": "rain — water falling from clouds in drops"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "lluvias"
+  }
+ },
+ {
+  "lemma": "marido",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ma.ˈɾi.do/",
+  "tl_simple": "Hombre que está casado con una persona.",
+  "tl_standard": "Hombre casado respecto de la persona con la que contrajo matrimonio.",
+  "example": "Su marido cocina los domingos para la familia.",
+  "glosses": {
+   "en": {
+    "simple": "husband",
+    "standard": "husband — married man, in relation to his spouse"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "maridos",
+   "feminine": "esposa"
+  }
+ },
+ {
+  "lemma": "mostrar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/mos.ˈtɾaɾ/",
+  "tl_simple": "Dejar que otra persona vea algo o dárselo a conocer.",
+  "tl_standard": "Poner algo a la vista de otra persona o darlo a conocer.",
+  "example": "Quiero mostrarte las fotos de mi viaje.",
+  "glosses": {
+   "en": {
+    "simple": "to show",
+    "standard": "to show; to display — let someone see something"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "mostrado",
+   "irregular": false,
+   "present_yo": "muestro",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "oeste",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/o.ˈes.te/",
+  "tl_simple": "Lado contrario al este, hacia donde se pone el sol.",
+  "tl_standard": "Punto cardinal opuesto al este, situado hacia donde se pone el Sol.",
+  "example": "El pueblo está al oeste de la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "west",
+    "standard": "west — direction where the sun sets"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "poder",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/po.ˈdeɾ/",
+  "tl_simple": "Fuerza o capacidad para mandar o hacer que algo pase.",
+  "tl_standard": "Capacidad o facultad de mandar, influir en otros o hacer algo.",
+  "example": "El poder del gobierno tiene límites claros.",
+  "glosses": {
+   "en": {
+    "simple": "power",
+    "standard": "power — ability to command or influence others"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "poderes"
+  }
+ },
+ {
+  "lemma": "ser",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈseɾ/",
+  "tl_simple": "Persona, animal o planta que vive.",
+  "tl_standard": "Ente vivo, especialmente una persona.",
+  "example": "Todo ser vivo necesita agua para vivir.",
+  "glosses": {
+   "en": {
+    "simple": "being; living being",
+    "standard": "being; living being — a person, animal or plant that lives"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "seres"
+  }
+ },
+ {
+  "lemma": "suma",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈsu.ma/",
+  "tl_simple": "Cantidad total que resulta cuando juntas varios números o cantidades.",
+  "tl_standard": "Cantidad total que se obtiene al reunir o añadir varias cantidades.",
+  "example": "La suma de los gastos es muy alta.",
+  "glosses": {
+   "en": {
+    "simple": "sum; total",
+    "standard": "sum; total — amount obtained by adding quantities"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sumas"
+  }
+ },
+ {
+  "lemma": "tasa",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈta.sa/",
+  "tl_simple": "Número que compara una cantidad con otra, por ejemplo cuánto crece algo.",
+  "tl_standard": "Relación entre dos cantidades que permite medir una proporción o un cambio.",
+  "example": "La tasa de desempleo bajó este año.",
+  "glosses": {
+   "en": {
+    "simple": "rate",
+    "standard": "rate — proportion or change measured against another quantity"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tasas"
+  }
+ },
+ {
+  "lemma": "tranquilo",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/tɾan.ˈki.lo/",
+  "tl_simple": "Que está en calma, sin agitación.",
+  "tl_standard": "Que está en calma, sin agitación.",
+  "example": "Es un barrio tranquilo para vivir con niños.",
+  "glosses": {
+   "en": {
+    "simple": "calm; quiet",
+    "standard": "calm; quiet — in calm, without agitation"
+   }
+  },
+  "lexical": {
+   "feminine": "tranquila",
+   "plural": "tranquilos"
+  }
+ },
+ {
+  "lemma": "universal",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/u.ni.beɾ.ˈsal/",
+  "tl_simple": "Que es para todas las personas o vale en todas partes.",
+  "tl_standard": "Que pertenece o se extiende a todo el mundo o a todas las personas.",
+  "example": "La música es un lenguaje universal.",
+  "glosses": {
+   "en": {
+    "simple": "universal",
+    "standard": "universal — for all people or the whole world"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "universales"
+  }
+ },
+ {
+  "lemma": "usado",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/u.ˈsa.do/",
+  "tl_simple": "Que alguien ya utilizó antes y no es nuevo.",
+  "tl_standard": "Que ya ha sido utilizado y no es nuevo.",
+  "example": "Compré un coche usado en buen estado.",
+  "glosses": {
+   "en": {
+    "simple": "used; second-hand",
+    "standard": "used; second-hand — already used and no longer new"
+   }
+  },
+  "lexical": {
+   "feminine": "usada",
+   "plural": "usados"
+  }
+ },
+ {
+  "lemma": "vivienda",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/bi.ˈbjen.da/",
+  "tl_simple": "Lugar hecho para que viva una persona o un grupo, como una casa.",
+  "tl_standard": "Lugar o construcción destinado a que vivan en él personas.",
+  "example": "Buscan una vivienda cerca de la escuela.",
+  "glosses": {
+   "en": {
+    "simple": "dwelling; home",
+    "standard": "dwelling; home — place made for people to live in"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "viviendas"
+  }
+ },
+ {
+  "lemma": "absolutamente",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ab.so.lu.ta.ˈmen.te/",
+  "tl_simple": "De manera total y completa.",
+  "tl_standard": "De manera total y completa, sin excepción.",
+  "example": "Estoy absolutamente seguro de mi respuesta.",
+  "glosses": {
+   "en": {
+    "simple": "absolutely; completely",
+    "standard": "absolutely; completely — totally, without exception"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "alegría",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.le.ˈɡɾi.a/",
+  "tl_simple": "Sentimiento de estar contento y feliz.",
+  "tl_standard": "Sentimiento de placer y satisfacción.",
+  "example": "Su llegada nos llenó de alegría.",
+  "glosses": {
+   "en": {
+    "simple": "joy; happiness",
+    "standard": "joy; happiness — feeling of pleasure and contentment"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "alegrías"
+  }
+ },
+ {
+  "lemma": "amistad",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.mis.ˈtad/",
+  "tl_simple": "Relación de cariño y confianza entre personas.",
+  "tl_standard": "Relación de afecto y confianza entre dos o más personas.",
+  "example": "Su amistad empezó en la escuela primaria.",
+  "glosses": {
+   "en": {
+    "simple": "friendship",
+    "standard": "friendship — affection and trust between people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "amistades"
+  }
+ },
+ {
+  "lemma": "anteriormente",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/an.te.ɾjor.ˈmen.te/",
+  "tl_simple": "Antes de ahora o antes de otro momento del que hablamos.",
+  "tl_standard": "En un tiempo anterior al momento presente o al hecho del que se habla.",
+  "example": "Anteriormente vivía en una ciudad pequeña.",
+  "glosses": {
+   "en": {
+    "simple": "previously; before",
+    "standard": "previously; before — at an earlier time than now"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cero",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈse.ɾo/",
+  "tl_simple": "Número que va antes del uno y expresa que no hay cantidad.",
+  "tl_standard": "Numeral que expresa la ausencia de cantidad o un punto de una escala.",
+  "example": "Hoy hace cero grados en la montaña.",
+  "glosses": {
+   "en": {
+    "simple": "zero",
+    "standard": "zero — number expressing no quantity, or a point on a scale"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "concierto",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kon.ˈsjeɾ.to/",
+  "tl_simple": "Acto en el que se toca o se canta música para un público.",
+  "tl_standard": "Actuación musical ante un público.",
+  "example": "Fuimos a un concierto de rock anoche.",
+  "glosses": {
+   "en": {
+    "simple": "concert",
+    "standard": "concert — musical performance for an audience"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "conciertos"
+  }
+ },
+ {
+  "lemma": "considerado",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/kon.si.de.ˈɾa.do/",
+  "tl_simple": "Que piensa en los demás y trata de no hacerles daño ni molestarlos.",
+  "tl_standard": "Que tiene en cuenta los sentimientos y necesidades de otras personas.",
+  "example": "Es muy considerado con sus vecinos mayores.",
+  "glosses": {
+   "en": {
+    "simple": "considerate; thoughtful",
+    "standard": "considerate; thoughtful — mindful of other people's feelings"
+   }
+  },
+  "lexical": {
+   "feminine": "considerada",
+   "plural": "considerados"
+  }
+ },
+ {
+  "lemma": "correr",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ko.ˈreɾ/",
+  "tl_simple": "Moverse con las piernas más rápido que al caminar.",
+  "tl_standard": "Desplazarse a pie más rápido que caminando, con una fase en la que ningún pie toca el suelo.",
+  "example": "Me gusta correr en el parque por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "to run",
+    "standard": "to run — move on foot faster than walking"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "corrido",
+   "irregular": false,
+   "present_yo": "corro",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "descripción",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/des.kɾip.ˈsjon/",
+  "tl_simple": "Palabras que cuentan cómo es alguien o algo.",
+  "tl_standard": "Explicación con palabras de cómo es alguien o algo.",
+  "example": "Su descripción del pueblo era muy clara.",
+  "glosses": {
+   "en": {
+    "simple": "description",
+    "standard": "description — words telling what someone or something is like"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "descripciones"
+  }
+ },
+ {
+  "lemma": "evolución",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/e.bo.lu.ˈsjon/",
+  "tl_simple": "Cambio de algo con el paso del tiempo.",
+  "tl_standard": "Desarrollo y cambio de algo a lo largo del tiempo.",
+  "example": "La evolución de su negocio fue lenta pero constante.",
+  "glosses": {
+   "en": {
+    "simple": "evolution; development",
+    "standard": "evolution; development — change over time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "evoluciones"
+  }
+ }
+]

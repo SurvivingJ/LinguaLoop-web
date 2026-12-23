@@ -1,0 +1,107 @@
+{
+ "ok": 19,
+ "fixed": 6,
+ "skipped": 0,
+ "items": {
+  "francese (adjective)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "francese (noun)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "contenere": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "contenuto": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "popolo": {
+   "v": "fix",
+   "note": "tl_simple over-narrowed to people of a country sharing same history; broadened to people of a country or community"
+  },
+  "atto": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "carta": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "febbraio": {
+   "v": "fix",
+   "note": "months are bare/gender-only; removed article"
+  },
+  "ieri": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "neanche": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "polizia": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "veramente": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "mente": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "movimento": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "felice": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "vivo": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "intendere": {
+   "v": "fix",
+   "note": "irregular verb missing present_io; added intendo"
+  },
+  "aprire": {
+   "v": "fix",
+   "note": "over-narrowed to door/window/lid; broadened definitions to opening generally, added present_io apro"
+  },
+  "dimostrare": {
+   "v": "fix",
+   "note": "over-narrowed to proving truth; hint is show/demonstrate, broadened definitions and glosses"
+  },
+  "bisognare": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "succedere": {
+   "v": "fix",
+   "note": "irregular verb missing present_io; added succedo"
+  },
+  "fronte": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "interno (adjective)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "interno (noun)": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "messaggio": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}
