@@ -7868,3 +7868,6 @@ The prompt migration is live (judge versions zh 4, en 3, ja 4) and all 843 live 
 
 ## [2026-12-23] fix | Traditional copies of the repaired Chinese questions
 The repair above left the Traditional copy (`content.hant`) of 475 Chinese questions unchanged, so 15 had no right answer among their options for Traditional readers, for about the length of the runs. Copies rebuilt and read back the same day: 843 of 843 correct in both scripts. The check now rebuilds the copy itself. Also: the test `app` fixture patches `app.SupabaseFactory`, so its result no longer depends on test order.
+
+## [2026-12-23] deploy | Translation question check, sign-in and security fixes
+Merged to `main` (3a0bdd1d) and deployed; health, login page and CI checked afterwards. First nightly check: 2026-12-24 04:40 UTC. **Open:** whether the live OpenRouter key works, since the job has nothing to check until questions are added. Seen in the database log, older than this deploy: `refresh_practice_time_estimates()` fails (`round(double precision, integer)` does not exist, 04:05 UTC) and `knowledge_frame_bands()` times out (04:25 UTC).
