@@ -432,3 +432,9 @@ Owner: "Build the fixes for task 1374."
 Owner: "Fix task 1376. Fix task 1378."
 - **TASK-1376:** the converter now works word by word and by meaning. Of 389,304 stored pieces of text, about 10,400 were converted wrongly and 52,100 were old or missing; all rewritten. Simplified text is unchanged.
 - **TASK-1378:** three wrong tones in two tests corrected, and the rule behind them. The task had wrongly listed 干预, whose stored tone was right.
+
+## [2026-12-23] update | TASK-1373 and TASK-1377 built, not live yet
+Owner: "Apply the task 1377 change. Use option 1 for task 1373."
+- **Built and tested:** `migrations/ladder_priority_ring_weakness.sql` (weakness is the average gap over the current ring's skills; ties go to the longest waiting) and `migrations/frame_bands_cache_clear_where.sql`, each with a rollback. `tests/test_ladder_priority.py`.
+- **Not live:** Supabase asked its own confirmation question and it was not answered in time. The live functions were checked afterwards: unchanged.
+- **Found:** TASK-1379 (a maintenance session can hold only two words).

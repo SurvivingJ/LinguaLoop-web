@@ -12,8 +12,8 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 107 |
-| `[~]` Started | 19 |
-| `[?]` Waiting for a decision, a device, data or money | 77 |
+| `[~]` Started | 21 |
+| `[?]` Waiting for a decision, a device, data or money | 76 |
 | `[x]` Done, in files that still have open work | 303 |
 | Won't do or replaced | 6 |
 
@@ -22,14 +22,14 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
-| TASK-1373 | "Weakest word first" does not work for Chinese and Japanese. The fix is planned; the database change needs a yes. |
+| TASK-1373 | "Weakest word first" does not work for Chinese and Japanese. Built and tested; the database change is approved but not live yet. |
 | TASK-1237 | One written migration is not live, so model-written explanations are lost at every restart. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1379** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1380** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -181,14 +181,15 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 7 of 11 done
+[[tasklist/fixes-2026-12-22.tasks]] · 7 of 12 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1370 | Migration notes say "pending" for migrations that are live | [ ] To do | XS |  |
-| TASK-1373 | "Weakest word first" does not work for words without collocation | [?] Waiting | S | plan ready; owner's approval |
+| TASK-1373 | "Weakest word first" does not work for words without collocation | [~] Started | S | built; migration not live yet |
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1377 | The quarantine list cannot be written through the API | [ ] To do | XS | a database change: owner's yes |
+| TASK-1377 | The quarantine list cannot be written through the API | [~] Started | XS | built; migration not live yet |
+| TASK-1379 | A maintenance session can repeat one word many times | [ ] To do | S | the limit per word is the owner\'s choice |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done
