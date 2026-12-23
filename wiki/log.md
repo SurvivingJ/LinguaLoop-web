@@ -420,3 +420,10 @@ Owner: "Yes apply the two db changes. Then fix task 1372. Then plan out how to f
 - **TASK-1372:** 72 ladder words lacked an exercise; 68 are fixed. New `scripts/fill_ladder_gaps.py` ([[scripts/exercises]]); new ladder rows leave out a skill that has no exercise.
 - **TASK-1373:** planned, not built. Counting only the word's own skills is not enough; the plan uses the average gap over the current ring's skills.
 - **Found:** TASK-1374 (four dictionary faults), TASK-1375 (live generation failing since November), TASK-1376 (a wrong traditional conversion).
+
+## [2026-12-22] update | Four ladder words with a wrong dictionary entry repaired (TASK-1374)
+Owner: "Build the fixes for task 1374."
+- **Live** (`migrations/sense_fixes_task_1374.sql`): 干 has a second sense "dry", used by 12 tests; ソフト is split into "software" and "soft"; 中国 (ja) is marked a name and is off the ladder.
+- **坐在** is split into 坐 + 在, in 26 stored tests and in every new one.
+- **Exercises** written, judged and live for 干 "dry", 干 "to do" and ソフト "software".
+- **Found:** TASK-1377 (the quarantine list cannot be written through the API), TASK-1378 (wrong tone for 干 in four tests).

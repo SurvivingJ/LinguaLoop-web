@@ -76,3 +76,14 @@ def test_split_unlinked_makes_unlinked_compounds_clickable():
 def test_best_split_never_returns_the_word_itself():
     assert z._best_split('几星期') == ['几', '星期']
     assert z._best_split('换衣服') == ['换', '衣服']
+
+
+def test_zuo_zai_is_two_words():
+    """TASK-1374: 坐在 is 坐 + 在; as one entry it taught the meaning of 坐."""
+    assert words('他坐在沙发上。')[:3] == ['他', '坐', '在']
+
+
+def test_retire_script_only_takes_listed_words():
+    from scripts import retire_zh_fake_words as r
+    with pytest.raises(SystemExit):
+        r.plan(None, {'印刷术'})
