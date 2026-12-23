@@ -87,6 +87,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | Script | Page |
 |---|---|
 | `_common.py` | [[scripts/operations]] |
+| `apply_ja_jlpt_pack.py` | [[scripts/vocabulary-and-senses]] |
 | `archive_llm_calls.py` | [[scripts/operations]] |
 | `audit_ja_variant_duplicates.py` | [[scripts/vocabulary-and-senses]] |
 | `audit_kana_fragments.py` | [[scripts/vocabulary-and-senses]] |
