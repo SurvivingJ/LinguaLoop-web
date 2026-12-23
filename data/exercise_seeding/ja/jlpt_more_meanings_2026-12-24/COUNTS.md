@@ -5,9 +5,9 @@
 | N5 | 179 | 298 | 298 |
 | N4 | 161 | 255 | 255 |
 | N3 | 412 | 602 | 602 |
-| N2 | 182 | 235 | 73 |
+| N2 | 182 | 235 | 88 |
 | N1 | 71 | 86 | 0 |
-| All | 1,005 | 1,476 | 1,228 |
+| All | 1,005 | 1,476 | 1,243 |
 
 ## What each step must report
 
@@ -17,5 +17,5 @@
 | `verify.sql` before | `pack_meanings = 0` |
 | `meanings --apply` | `Wrote 1476 meanings (8856 rows)` |
 | `verify.sql` after | `pack_meanings = 1476`, `pack_rows = 8856` |
-| `exercises` | `'to upload': 1228`, 13 batches |
-| after the upload | `ja_senses_with_core` up by 1228, `ja_asset_rows` up by 8596 |
+| `exercises` | `'to upload': 1243`, 13 batches |
+| after the upload | `ja_senses_with_core` up by 1243, `ja_asset_rows` up by 8701 |
