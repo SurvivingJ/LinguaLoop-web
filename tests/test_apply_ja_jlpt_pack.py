@@ -57,7 +57,15 @@ def test_slim_drops_prompts_only():
     assert mod.slim(item)['variants']['A'] == {'p2': {'levels': [3]}, 'typed': {'x': {'sentence_index': 2}}}
 
 
-def test_pack_files_are_whole():
+@pytest.mark.parametrize('name, ref', [
+    ('jlpt_gaps_2026-12-23', 'claude-code:jlpt-pack v1'),
+    ('jlpt_more_meanings_2026-12-24', 'claude-code:jlpt-more-meanings v1'),
+])
+def test_pack_files_are_whole(name, ref, monkeypatch):
+    monkeypatch.setattr(mod, 'PACK', mod.PACK)
+    monkeypatch.setattr(mod, 'SOURCE_REF', mod.SOURCE_REF)
+    mod.use_pack(name)
+    assert mod.SOURCE_REF == ref
     meanings = mod.read_jsonl('meanings.jsonl')
     assert meanings
     keys = [(m['lemma'], m['ja']['standard']) for m in meanings]
