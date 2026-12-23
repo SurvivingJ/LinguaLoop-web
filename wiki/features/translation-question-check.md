@@ -1,7 +1,7 @@
 ---
 title: Translation question check
 type: feature
-status: in-progress
+status: complete
 tech_page: ./translation-question-check.tech.md
 last_updated: 2026-12-23
 open_questions:
