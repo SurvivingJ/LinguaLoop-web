@@ -337,6 +337,8 @@ def app(mock_supabase, monkeypatch):
     MockDimSvc = MagicMock(name='DimensionService')
     MockDimSvcApp = MagicMock(name='app.DimensionService')
     monkeypatch.setattr('services.supabase_factory.SupabaseFactory', MockFactory)
+    # app.py holds its own reference, real or mock depending on which test imported it first.
+    monkeypatch.setattr('app.SupabaseFactory', MockFactory)
     monkeypatch.setattr('services.supabase_factory.get_supabase',
                         MagicMock(name='get_supabase', return_value=mock_supabase))
     monkeypatch.setattr('services.supabase_factory.get_supabase_admin',

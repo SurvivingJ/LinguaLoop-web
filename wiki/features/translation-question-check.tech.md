@@ -23,6 +23,8 @@ breaking_change_risk: low
 - **Reads** active `exercises` of type `tl_nl_translation` whose `tags.translation_check.version` is not `CHECK_VERSION`.
 - **Writes** `tags.translation_check = {version, result, faults}`; `result` is `passed`, `repaired` or `unrepaired`.
 - **Content** through `store.write_sense(update_contents, expected_version)`, one write per word. A `ContentWriteConflict` leaves the word for the next run.
+- Chinese content also holds a Traditional copy (`hant`), which Traditional readers are served. Every content change rebuilds it; its sentence is kept when the Simplified sentence did not change, because some were corrected by hand.
+- A write gives every exercise of the word a new `content_version`, so explanation files written for the old version ([[decisions/ADR-064-exercise-explanations-generated-once-and-cached]]) stop being used. None existed for these words on 2026-12-23; check before raising `CHECK_VERSION`.
 - Never writes `is_active`. See [[database/schema.tech]].
 
 Raise `CHECK_VERSION` to have every question checked again.

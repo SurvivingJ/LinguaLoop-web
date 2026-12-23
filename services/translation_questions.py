@@ -41,6 +41,8 @@ from services.exercise_generation.judges.translation_uniqueness import (
 )
 from services.llm_service import call_llm
 from services.prompt_service import get_template_config
+from services.vocabulary_ladder.script_converter import ScriptConverter
+from services.vocabulary_ladder.script_serving import MIRROR_KEY
 
 logger = logging.getLogger(__name__)
 
@@ -163,6 +165,28 @@ def _write_new_options(db, content: dict, language_id: int, answer: str | None,
     return answer, wrong
 
 
+def _with_mirror(db, content: dict, old: dict, language_id: int) -> dict:
+    """``content`` with its Traditional copy (``hant``) made afresh from it.
+
+    Learners who read Traditional are served that copy, so an old one would pair
+    the new options with the old answer. The old copy's sentence is kept when
+    the sentence did not change: some were corrected by hand. When no copy can
+    be made it is left out, and those learners get the Simplified text.
+    """
+    fresh = {k: v for k, v in content.items() if k != MIRROR_KEY}
+    if language_id not in language_registry.ids_with('traditional_variants'):
+        return fresh
+    try:
+        mirror = ScriptConverter.from_db(db).convert_content(fresh)
+    except Exception as exc:
+        logger.warning('translation check: no Traditional copy made: %s', exc)
+        return fresh
+    kept = _clean((old.get(MIRROR_KEY) or {}).get('tl_sentence'))
+    if kept and _clean(old.get('tl_sentence')) == fresh['tl_sentence']:
+        mirror['tl_sentence'] = kept
+    return {**fresh, MIRROR_KEY: mirror}
+
+
 def check_question(db, content: dict, language_id: int) -> Result:
     """Check one question's content and repair it when it fails.
 
@@ -180,7 +204,8 @@ def check_question(db, content: dict, language_id: int) -> Result:
             db, question['tl_sentence'], question['correct_nl'], _wrong_options(question),
             language_id, question['nl_language'])
         if not verdict.faults:
-            return Result(PASSED, question if question != content else None)
+            changed = question != content
+            return Result(PASSED, _with_mirror(db, question, content, language_id) if changed else None)
         faults, keep_answer = verdict.faults, verdict.answer_ok
 
     nl_code = question['nl_language'] if question['nl_language'] != tl_code \
@@ -199,10 +224,10 @@ def check_question(db, content: dict, language_id: int) -> Result:
         answer = written
         good += [o for o in verdict.good_options if _key(o) not in {_key(g) for g in good}]
         if len(good) >= MIN_WRONG_OPTIONS:
-            return Result(REPAIRED, {
+            return Result(REPAIRED, _with_mirror(db, {
                 **question, 'correct_nl': answer, 'nl_language': nl_code,
                 'options': [answer, *good[:MAX_WRONG_OPTIONS]],
-            }, faults)
+            }, content, language_id), faults)
     return Result(UNREPAIRED, None, faults)
 
 

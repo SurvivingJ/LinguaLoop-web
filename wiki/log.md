@@ -7865,3 +7865,6 @@ Owner: keep the 843 live "pick the translation" questions on, build out the unus
 
 ## [2026-12-23] update | Translation question check: live questions repaired
 The prompt migration is live (judge versions zh 4, en 3, ja 4) and all 843 live questions have been checked, twice: the first run kept options that differed only in tense, so the rule was tightened (`CHECK_VERSION` 2) and everything checked again. All 843 are still on. 7 questions the model kept passing were rewritten on a manual reading. One slow upload ended the second run early; a failed upload now skips that word (`storage_failed`). **Not live:** the code, so the nightly job. Spec: [[features/translation-question-check]].
+
+## [2026-12-23] fix | Traditional copies of the repaired Chinese questions
+The repair above left the Traditional copy (`content.hant`) of 475 Chinese questions unchanged, so 15 had no right answer among their options for Traditional readers, for about the length of the runs. Copies rebuilt and read back the same day: 843 of 843 correct in both scripts. The check now rebuilds the copy itself. Also: the test `app` fixture patches `app.SupabaseFactory`, so its result no longer depends on test order.

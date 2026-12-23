@@ -10,6 +10,8 @@ from services.exercise_generation.judges.base import JudgeUnavailable
 from services.exercise_generation.judges.translation_uniqueness import (
     OptionVerdict, QuestionVerdict, UnreadableVerdict,
 )
+from services.vocabulary_ladder.script_converter import ScriptConverter
+from services.vocabulary_ladder.script_serving import VARIANT_TRADITIONAL, select_script_fields
 
 ZH, EN = 1, 2
 ZH_Q = {'tl_sentence': '他昨天买了一本书。', 'correct_nl': 'He bought a book yesterday.',
@@ -42,6 +44,7 @@ def model(monkeypatch):
         return out
 
     monkeypatch.setattr(tq, 'check_translation_question', check)
+    monkeypatch.setattr(tq.ScriptConverter, 'from_db', lambda db: ScriptConverter({}))
     monkeypatch.setattr(tq, 'call_llm', call)
     monkeypatch.setattr(tq, 'get_template_config', lambda *a: {
         'template': '{tl_sentence}|{nl_language}|{correct_translation}',
@@ -263,3 +266,49 @@ def test_a_failed_upload_skips_that_word_and_the_run_carries_on(world, model, mo
     assert written == [2]
     assert (counts['storage_failed'], counts['passed']) == (1, 1)
     assert set(world.db.updates) == {'b'}
+
+
+# --- the Traditional copy ------------------------------------------------------
+
+def served(content):
+    return select_script_fields(content, VARIANT_TRADITIONAL, ZH)
+
+
+def with_old_copy(content):
+    return {**content, 'hant': {**content, 'tl_sentence': '他昨天買了一本書。', 'correct_nl': 'An old answer.',
+                                'options': ['An old answer.', 'Old b.', 'Old c.']}}
+
+
+def test_a_repair_also_replaces_the_traditional_copy(model):
+    old = with_old_copy(ZH_Q)
+    model.bad_answers = {ZH_Q['correct_nl']}
+    model.rewrites = [{'answer': 'He bought a book yesterday, it is said.',
+                       'wrong': ['He sold a book yesterday.', 'She bought a book yesterday.']}]
+    new = tq.check_question(None, old, ZH).content
+    out = served(new)
+    assert out['options'] == new['options'] and out['correct_nl'] in out['options']
+    assert '買' in out['tl_sentence'] and 'hant' not in new['hant']
+
+
+def test_a_tidied_question_gets_a_new_traditional_copy(model):
+    new = tq.check_question(None, with_old_copy({**ZH_Q, 'tl_sentence': '他**昨天**买了一本书。'}), ZH).content
+    assert new['hant']['options'] == new['options'] and '*' not in new['hant']['tl_sentence']
+
+
+def test_a_traditional_sentence_corrected_by_hand_is_kept(model):
+    old = {**ZH_Q, 'tl_sentence': '先铺一层**干**树叶。',
+           'hant': {**ZH_Q, 'tl_sentence': '先鋪一層**乾**樹葉。'}}
+    assert tq.check_question(None, old, ZH).content['hant']['tl_sentence'] == '先鋪一層乾樹葉。'
+
+
+def test_an_old_copy_is_dropped_when_a_new_one_cannot_be_made(model, monkeypatch):
+    def broken(db):
+        raise RuntimeError('no converter')
+    monkeypatch.setattr(tq.ScriptConverter, 'from_db', broken)
+    new = tq.check_question(None, with_old_copy({**ZH_Q, 'tl_sentence': '他**昨天**买了一本书。'}), ZH).content
+    assert 'hant' not in new and served(new)['options'] == new['options']
+
+
+def test_english_questions_get_no_traditional_copy(model):
+    model.rewrites = [{'answer': '时间就是金钱。', 'wrong': ['时间就是生命。', '金钱买不到时间。']}]
+    assert 'hant' not in tq.check_question(None, EN_COPY, EN).content
