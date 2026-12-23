@@ -1,4 +1,4 @@
-# Missing HSK words: meanings for 849 Chinese words (not uploaded)
+# Missing HSK words: meanings for 1142 Chinese words (not uploaded)
 
 Meanings for words on the official HSK 3.0 list (November 2025) that had none in the app: a simple and a standard Chinese definition,
 one example sentence, a short and a full English gloss, and the reading. **Nothing in `rows/` is in the database.** Upload it with the
@@ -12,8 +12,8 @@ steps below. 175 other words from the same work are already live; do not upload 
 | HSK 4 | 90 | 90 | 0 | 0 |
 | HSK 5 | 171 | 0 | 171 | 0 |
 | HSK 6 | 384 | 0 | 384 | 0 |
-| HSK 7 to 9 | 3248 | 0 | 293 | 2955 |
-| Total | 3979 | 175 | 849 | 2955 |
+| HSK 7 to 9 | 3248 | 0 | 586 | 2662 |
+| Total | 3979 | 175 | 1142 | 2662 |
 
 | File | What it is |
 |---|---|
@@ -33,7 +33,7 @@ steps below. 175 other words from the same work are already live; do not upload 
   someone has started this upload: the steps can be repeated safely, they overwrite the same rows.
 - If a word gained a meaning since 23 December, `upload_senses.py` would replace it. The last query in `verify.sql` lists such words; take their
   lines out of `rows/` first, and run `build_upload.py` again.
-- The database's stop line is 480 MB. It was at 359 MB on 23 December. This pack adds roughly 7 MB (about 7 KB a word, measured on the
+- The database's stop line is 480 MB. It was at 359 MB on 23 December. This pack adds roughly 9 MB (about 7 KB a word, measured on the
   existing rows), before any exercises. Another pack may use the same room.
 
 ## Upload (nothing is written without `--apply`)
@@ -45,12 +45,12 @@ Set `P=data/sense_seeding/zh_hsk`.
    python scripts/load_vocab_list.py --input $P/worklist.json --language zh
    python scripts/load_vocab_list.py --input $P/worklist.json --language zh --apply --out $P/vocab_ids.json
    ```
-2. Build the batches. It must end with `17 batches of up to 50`.
+2. Build the batches. It must end with `23 batches of up to 50`.
    ```
    python $P/build_upload.py --vocab-ids $P/vocab_ids.json
    ```
 3. Chinese definitions. Run once as it stands (dry run), then again with `--apply` added. Each batch reports how many it wrote, with 0 failed;
-   the total is 849. With `--apply` it also makes one embedding per word with the app's embedding key (well under a cent in all).
+   the total is 1142. With `--apply` it also makes one embedding per word with the app's embedding key (well under a cent in all).
    ```
    for f in $P/upload/senses/batch_???.json; do python scripts/upload_senses.py --source-model claude-code:hsk-pack --batch-file $f --senses-file ${f%.json}.senses.json || break; done
    ```
@@ -61,7 +61,7 @@ Set `P=data/sense_seeding/zh_hsk`.
 5. Readings: run `pronunciations.sql` in the Supabase SQL editor. Step 3 guesses each reading by code; this puts in the checked one, which
    matters for words with several readings and for 儿 endings.
 6. Traditional forms: `python scripts/backfill_hant_mirrors.py --target lemmas` (dry run), then the same with `--apply`.
-7. Run `verify.sql` again: `pack_words = 849`, `pack_rows = 3396`, `incomplete_words = 0`, `no_reading = 0`.
+7. Run `verify.sql` again: `pack_words = 1142`, `pack_rows = 4568`, `incomplete_words = 0`, `no_reading = 0`.
 
 The meanings show to learners as soon as steps 3 and 4 have run. Words need exercises before they can be practised.
 
