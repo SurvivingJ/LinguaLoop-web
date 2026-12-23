@@ -94,8 +94,6 @@ def build():
     stack.enter_context(patch("services.supabase_factory.get_supabase_admin", return_value=mock_supabase))
     dim1 = stack.enter_context(patch("services.dimension_service.DimensionService"))
     dim2 = stack.enter_context(patch("app.DimensionService"))
-    stack.enter_context(patch("app.ServiceFactory"))
-    stack.enter_context(patch("app.R2Service"))
     stack.enter_context(patch("app.AuthService"))
     mock_factory.initialize = MagicMock()
     mock_factory.get_anon_client.return_value = mock_supabase

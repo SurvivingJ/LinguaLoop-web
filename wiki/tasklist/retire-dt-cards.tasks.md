@@ -25,7 +25,7 @@ was parked ("leave parked for now").
 **Depends On:** TASK-1207
 
 **Description:**
-Since 2026-12-18 no code reads or writes `dt_card` (4 rows) or `dt_card_review` (0 rows). Export the rows to `data/backups/` (like `dt_legacy_passages_2026-11-17.json`), drop both tables in one migration with a rollback that recreates them from `migrations/dt_cards.sql`, and remove the code that still names them. The one-off `data_fix_dt_cards_cross_language_20261123.sql` (deletes cards 11 and 12; listed in `migrations/PENDING-2026-11-23.md`) becomes moot and is archived instead of applied. **Nothing here is run without the owner's go-ahead**; the script and the migration are written with a dry-run default.
+Since 2026-12-18 no code reads or writes `dt_card` (4 rows) or `dt_card_review` (0 rows). Export the rows to a file outside the repository (`data/backups/` is git-ignored; learner rows are never committed), drop both tables in one migration with a rollback that recreates them from `migrations/dt_cards.sql`, and remove the code that still names them. The one-off `data_fix_dt_cards_cross_language_20261123.sql` (deletes cards 11 and 12; listed in `migrations/PENDING-2026-11-23.md`) becomes moot and is archived instead of applied. **Nothing here is run without the owner's go-ahead**; the script and the migration are written with a dry-run default.
 
 **Acceptance Criteria:**
 - [ ] The owner approves the drop

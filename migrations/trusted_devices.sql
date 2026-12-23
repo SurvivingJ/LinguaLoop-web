@@ -3,8 +3,9 @@
 -- One row per (device, generation) — the device is a chain of rows that share
 -- a stable device_id and differ in token_hash. Rotation inserts a new row and
 -- marks the previous row revoked with reason 'rotated'. Reuse of a 'rotated'
--- token at any point in the chain is evidence of theft: the application
--- revokes every active row for that user (reuse detection — OAuth 2.0 BCP).
+-- token more than five minutes after its rotation is evidence of theft: the
+-- application revokes every active row of that device (reuse detection — OAuth
+-- 2.0 BCP). The user's other devices stay signed in.
 --
 -- Storage model:
 --   * token_hash holds sha256(opaque random token); the raw token is never
@@ -53,7 +54,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS trusted_devices_token_hash_idx
     ON public.trusted_devices (token_hash);
 
 -- Used by the future settings UI (list a user's active devices) and by
--- revoke_all_for_user during reuse-detection cleanup.
+-- reuse-detection cleanup (services/device_service.py).
 CREATE INDEX IF NOT EXISTS trusted_devices_user_active_idx
     ON public.trusted_devices (user_id)
     WHERE revoked_at IS NULL;

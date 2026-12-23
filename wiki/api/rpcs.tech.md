@@ -109,10 +109,10 @@ OTP passwordless login. `auth_bp.auth_service` (`AuthService`) and `auth_bp.devi
 |---|---|---|---|---|---|
 | POST | `/api/auth/send-otp` | `auth.send_otp` | none; limit 5/min, 20/h per IP and 3/10 min, 10/day per email | `{email, is_registration?}` → Supabase Auth OTP. `400` bad email or failed send. | `login.js` |
 | POST | `/api/auth/verify-otp` | `auth.verify_otp` | none; 10/min, 60/h per IP and 10/10 min per email | `{email, otp_code, remember_device?}` → `{success, user{id,email,emailVerified,subscriptionTier,totalTestsTaken,totalTestsGenerated,hasSeenWelcome}, jwt_token, remembered}`; sets the refresh cookie (persistent only when `remember_device`) and, if remembered, the device cookie. Creates the `users` row on first login (`AuthService._get_user_data`; no token grant is attempted since 2026-11-23, and `tokenBalance` was removed from the payload, TASK-1210). | `login.js` |
-| POST | `/api/auth/refresh-token` | `auth.refresh_token` | none (cookie); 60/min per IP | Reads the refresh cookie, rotates it, returns `{success, jwt_token}`. `400` no cookie, `401` rejected. | `base.js` |
-| POST | `/api/auth/device-restore` | `auth.device_restore` | none (device cookie); 30/min per IP | Validates and rotates the trusted-device cookie, mints a session (`mint_session_for_user`), returns the user and `jwt_token`; `401` clears the device cookie. `503` when the device service is missing. | `base.js` |
+| POST | `/api/auth/refresh-token` | `auth.refresh_token` | none (cookie); 60/min per IP | Reads the refresh cookie, rotates it, returns `{success, jwt_token}`. `400` no cookie, `401` rejected, `503` the sign-in service could not be asked (the browser keeps the session and tries again later). | `base.js` |
+| POST | `/api/auth/device-restore` | `auth.device_restore` | none (device cookie); 30/min per IP | Checks the trusted-device cookie, mints a session (`mint_session_for_user`), and only then rotates the cookie; returns the user and `jwt_token`. `401` clears the device cookie. `503` when the check or the minting could not be done: cookie untouched, device still remembered. A token rotated less than 5 minutes ago is still accepted (second tab, lost answer); later reuse revokes that device only. | `base.js` |
 | GET | `/api/auth/profile` | `auth.get_profile` | JWT | `AuthService.get_user_profile` (reads `users`). `404` when no row. | `login.js` |
-| POST | `/api/auth/logout` | `auth.logout` | JWT | Revokes the device row, signs the session out (not for the batch identity), clears both cookies. | `base.js` |
+| POST | `/api/auth/logout` | `auth.logout` | JWT | Revokes every active row of the device, signs the session out (not for the batch identity), clears both cookies. | `base.js` |
 
 ## `/api/welcome` — [routes/welcome.py](../../routes/welcome.py)
 
@@ -129,7 +129,7 @@ New-learner welcome ([[features/welcome-flow.tech]]). In the repo 2026-12-22, no
 
 | Method | Path | Handler | Auth | Reaches | Client |
 |---|---|---|---|---|---|
-| GET | `/api/tests/` | `catalog.get_tests_with_ratings` | JWT | `list_tests_with_ratings` (`tests`, `test_skill_ratings`); `language_id?`, `difficulty?`, `limit` (default 50) | `test-list.js` (`/api/tests?...`; strict slashes are off, so the path without the trailing slash reaches this route) |
+| GET | `/api/tests/` | `catalog.get_tests_with_ratings` | JWT | `list_tests_with_ratings` (`tests`, `test_skill_ratings`); `language_id?`, `difficulty?`, `limit` (default 50, held between 1 and 200) | `test-list.js` (`/api/tests?...`; strict slashes are off, so the path without the trailing slash reaches this route) |
 | GET | `/api/tests/<slug>` | `catalog.get_test` | **optional** | `TestService.get_test_by_slug`; with a token and a pending dictation slot the transcript is blanked; without a token the answer is `Cache-Control: private, max-age=60` | `test-preview.js` |
 | GET | `/api/tests/test/<identifier>` | `catalog.get_test_with_ratings` | **optional** | `get_test_content` (in-process TTL cache of `tests`, `questions`, `dim_word_senses`) plus `test_skill_ratings` and per-user reads; slug or UUID; `?mode=dictation` or a pending dictation slot withholds `transcript` and `vocab_token_map`; returns `test_data, questions_data, skill_ratings, vocab_token_map, definitions` and the pinyin/pitch/furigana payloads when present | yes |
 | GET | `/api/tests/random` | `catalog.get_random_test` | JWT | RPC `get_recommended_test(p_user_id, p_language_id)`; `404` when empty | `test-list.js` |
@@ -174,7 +174,7 @@ No `/api/payments/*` route exists. `routes/payments.py`, its blueprint registrat
 
 | Method | Path | Handler | Auth | Notes | Client |
 |---|---|---|---|---|---|
-| POST | `/api/reports/submit` | `reports.submit_report` | JWT | `{report_category, description (≥ 10 chars), current_page?, test_id?, test_type?, user_agent?, screen_resolution?}`; category ∈ `test_answer_incorrect, test_load_error, website_crash, improvement_idea, audio_quality, other`; inserts `user_reports` (status `pending`); `201 {report_id}` | yes |
+| POST | `/api/reports/submit` | `reports.submit_report` | JWT | `{report_category, description (10 to 5,000 chars), current_page?, test_id?, test_type?, user_agent?, screen_resolution?}`; category ∈ `test_answer_incorrect, test_load_error, website_crash, improvement_idea, audio_quality, other`; the page and browser fields are cut to 500 characters or fewer; 5 a minute and 30 a day per learner; inserts `user_reports` (status `pending`); `201 {report_id}` | yes |
 
 ## `/api/vocabulary` — [routes/vocabulary.py](../../routes/vocabulary.py)
 
@@ -216,6 +216,8 @@ All `@jwt_required`; the engine is `PracticeSessionService` (`services/practice_
 | POST | `/api/practice/intro/complete` | `practice.complete_intro_words` | new-word drill (ADR-040): `intro_drill.complete_word` per word (1–40) → RPC `intro_commit_word`; the server recounts, the client's "passed" is never read | yes |
 
 ### `POST /api/practice/attempt` — the recording path
+
+`user_response`, when sent, must be an object of at most 8,000 characters as JSON (`400` otherwise).
 
 Body: `exercise_id` (required; ids starting `virtual-` return `{virtual:true}` without a write), `is_correct` (required), `user_response?`, `time_taken_ms?` (clamped), `expected_seconds?`, `session_mode?` (`acquisition`\|`maintenance`), `language_id?`, `tail`/`is_tail?`, `exercise_context?` (`standard`\|`gate`\|`stress_test`), `is_speed_round?`, `timed_out?`. Gate or stress markers are refused (`400`: they go through `/api/vocab-dojo/*`).
 

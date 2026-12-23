@@ -110,7 +110,3 @@ class EmbeddingService:
         """
         results = self.embed_batch([text])
         return results[0] if results else []
-
-    def reset_call_count(self) -> None:
-        """Reset the API call counter."""
-        self.api_call_count = 0

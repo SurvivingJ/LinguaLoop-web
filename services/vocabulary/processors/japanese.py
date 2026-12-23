@@ -244,11 +244,3 @@ class JapaneseProcessor(BaseLanguageProcessor):
             reading = getattr(word.feature, "kanaBase", None) or word.feature.kana
             parts.append(reading or word.surface)
         return _to_hiragana(''.join(parts))
-
-    def is_ready(self) -> bool:
-        try:
-            self._get_tagger()
-            return True
-        except Exception as e:
-            logger.error(f"Japanese processor not ready: {e}")
-            return False

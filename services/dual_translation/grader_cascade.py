@@ -27,7 +27,6 @@ import os
 from typing import Optional
 
 from services import language_registry
-from services.dictation.tokenizer import normalize as _dictation_normalize
 from services.dimension_service import DimensionService
 from services.dual_translation import prompts, provider_errors, explainer
 from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS, grade_tier0, _normalize_l2
@@ -936,18 +935,9 @@ def _char_fold_l2(ch: str, language_code: str) -> str:
     """Width/kana/case fold for one character (TASK-634 (2)): the same tier0
     _normalize_l2 (NFKC + kata2hira for JA) the deterministic pre-pass uses, plus
     casefold so a capitalised EN echo matches its lower-case source. Deliberately
-    does NOT strip punctuation/diacritics — that heavier fold is only for the
-    diff-token relocation (_char_fold_diff), not for verifying model-reported
-    forms, which should stay punctuation-faithful."""
+    does NOT strip punctuation/diacritics: model-reported forms should stay
+    punctuation-faithful."""
     return _normalize_l2(ch, language_code).casefold()
-
-
-def _char_fold_diff(ch: str, language_code: str) -> str:
-    """Full fold for one character (TASK-634 (3)): tier0 _normalize_l2 followed by
-    the dictation normalize (lower/diacritic/punct strip) — the exact pipeline that
-    produced the tier-0 diff tokens, so a raw char folds to the same form those
-    tokens carry and a token can be located back in the raw text."""
-    return _dictation_normalize(_normalize_l2(ch, language_code))
 
 
 def _valid_span(span) -> Optional[list[int]]:
@@ -1021,40 +1011,3 @@ def _enum_index(enum_values, slug) -> int:
         return list(enum_values).index(slug)
     except ValueError:
         return -1
-
-
-def _judgment_band(judgments, dim: str, reproduction: str) -> Optional[int]:
-    """The Verifier's band for one judged dimension, or None if the judgment lacks
-    a valid evidence span or a usable band (§4: discarded → dimension missing →
-    renormalized). Returning None here is what stops an evidence-free judgment from
-    silently pulling the overall toward a full mark."""
-    j = judgments.get(dim) if isinstance(judgments, dict) else None
-    if not isinstance(j, dict):
-        return None
-    if not _has_valid_evidence(j.get("evidence_spans"), reproduction):
-        return None
-    band = j.get("band")
-    if isinstance(band, bool):
-        return None
-    try:
-        value = float(band)
-    except (TypeError, ValueError):
-        return None
-    if not (1 <= value <= MAX_BAND):
-        return None
-    return int(round(value))
-
-
-def _has_valid_evidence(spans, reproduction: str) -> bool:
-    """True iff `spans` has at least one well-formed, in-bounds [start,end] into
-    the learner text — the mandatory-evidence gate for a judgment (§4)."""
-    if not isinstance(spans, list) or not spans:
-        return False
-    n = len(reproduction or "")
-    for span in spans:
-        v = _valid_span(span)
-        if v is not None and v[1] <= n:
-            return True
-    return False
-
-

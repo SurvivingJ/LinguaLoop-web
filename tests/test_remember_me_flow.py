@@ -117,12 +117,13 @@ class TestRememberMe_BackendHappyPath:
         from routes.auth import auth_bp
 
         fake_device_service = MagicMock()
-        fake_device_service.restore_from_token.return_value = {
+        fake_device_service.check_token.return_value = {
             'user_id': 'user-abc',
             'user_email': 'jamesccmcb@gmail.com',
-            'new_raw_token': 'new-rotated-raw-token',
-            'expires_at': datetime.now(timezone.utc) + timedelta(days=180),
+            'row': {'id': 'row-1'},
         }
+        fake_device_service.rotate.return_value = (
+            'new-rotated-raw-token', datetime.now(timezone.utc) + timedelta(days=180))
         auth_bp.device_service = fake_device_service
 
         fake_auth_service = MagicMock()
@@ -168,7 +169,7 @@ class TestRememberMe_BackendHappyPath:
         from routes.auth import auth_bp
 
         fake_device_service = MagicMock()
-        fake_device_service.restore_from_token.return_value = None
+        fake_device_service.check_token.return_value = None
         auth_bp.device_service = fake_device_service
 
         client.set_cookie(
