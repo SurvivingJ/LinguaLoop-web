@@ -1,5 +1,5 @@
 from supabase import Client
-from gotrue.errors import AuthApiError
+from gotrue.errors import AuthApiError, AuthError, AuthRetryableError
 from datetime import datetime, timezone
 from typing import Dict, Optional
 import logging
@@ -10,6 +10,15 @@ from services.supabase_factory import get_supabase_admin, get_supabase_auth
 # The users columns sign-in and device-restore read (nothing else leaves the table).
 USER_COLUMNS = ('id, email, email_verified, total_tests_taken, total_tests_generated, '
                 'has_seen_welcome, created_at, last_login')
+
+
+def _is_unavailable(exc: Exception) -> bool:
+    """True when GoTrue could not answer (network, 5xx, rate limit), as opposed
+    to refusing the credential."""
+    if isinstance(exc, AuthRetryableError) or not isinstance(exc, AuthError):
+        return True
+    status = getattr(exc, 'status', None) or 0
+    return status == 429 or status >= 500
 
 
 class AuthService:
@@ -123,8 +132,6 @@ class AuthService:
                 - error/message: Error details (if failed)
         """
         try:
-            self.logger.info(f"Verifying OTP for {email}")
-
             # Auth-flow client: a successful verify_otp makes the client adopt the
             # user's session, so it must never be the shared data client.
             response = self.auth_client.auth.verify_otp({
@@ -139,7 +146,7 @@ class AuthService:
                 # Get complete user data from users table
                 user_data = self._get_user_data(response.user.id, email)
 
-                self.logger.info(f"OTP verification successful for {email}")
+                self.logger.info(f"OTP verification successful for user {response.user.id}")
 
                 return {
                     'success': True,
@@ -149,7 +156,7 @@ class AuthService:
                     'session': response.session
                 }
             else:
-                self.logger.warning(f"OTP verification failed - no user or session for {email}")
+                self.logger.warning("OTP verification failed - no user or session")
                 return {
                     'success': False,
                     'error': 'Invalid or expired OTP',
@@ -157,14 +164,14 @@ class AuthService:
                 }
 
         except AuthApiError as e:
-            self.logger.warning(f"OTP verification rejected for {email}: {e}")
+            self.logger.warning(f"OTP verification rejected: {e}")
             return {
                 'success': False,
                 'error': 'Invalid or expired OTP',
                 'message': 'Invalid or expired OTP'
             }
         except Exception as e:
-            self.logger.error(f"OTP verification error for {email}: {e}")
+            self.logger.error(f"OTP verification error: {e}")
             return {
                 'success': False,
                 'error': 'Verification failed. Please try again.',
@@ -347,8 +354,10 @@ class AuthService:
                 self.logger.warning("Session refresh failed - no session returned")
                 return {'success': False, 'error': 'Failed to refresh session'}
         except Exception as e:
-            self.logger.error(f'Token refresh error: {e}')
-            return {'success': False, 'error': 'Failed to refresh session'}
+            unavailable = _is_unavailable(e)
+            self.logger.error('Token refresh error (unavailable=%s): %s', unavailable, e)
+            return {'success': False, 'error': 'Failed to refresh session',
+                    'unavailable': unavailable}
 
     def get_user_profile(self, user_id: str) -> Dict:
         """Get user profile"""

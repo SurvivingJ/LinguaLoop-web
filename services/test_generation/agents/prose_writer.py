@@ -133,7 +133,3 @@ class ProseWriter:
             f"(target: {word_count_min}-{word_count_max} words)"
         )
         return prose
-
-    def reset_call_count(self) -> None:
-        """Reset the API call counter."""
-        self.api_call_count = 0

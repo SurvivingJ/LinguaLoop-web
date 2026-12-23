@@ -83,11 +83,3 @@ class ChineseProcessor(BaseLanguageProcessor):
             # collisions were evaluated and rejected as out of scope for zh.
             result.append((word, word_stripped if word_stripped else word, is_content, ''))
         return result
-
-    def is_ready(self) -> bool:
-        try:
-            self._get_tagger()
-            return True
-        except Exception as e:
-            logger.error(f"Chinese processor not ready: {e}")
-            return False

@@ -114,6 +114,7 @@ def clear_auth_cache():
     with _auth_cache_lock:
         _auth_cache.clear()
         _revoked_tokens.clear()
+        _rejections.clear()
 
 
 # Tokens signed out through this process. A JWT stays cryptographically valid
@@ -157,6 +158,35 @@ def _is_revoked(key):
         return True
 
 
+# ============================================================================
+# Bound on rejected tokens that cost a GoTrue call
+# ============================================================================
+# Tokens we cannot check locally are sent to GoTrue. Anyone can invent those, so
+# each address gets a budget of rejections; past it, no call is made until the
+# window ends. Valid tokens never count.
+_REJECT_WINDOW_SECONDS = 60.0
+_REJECT_LIMIT = 30
+_REJECT_MAX_ADDRESSES = 10_000
+_rejections: dict = {}
+
+
+def _over_reject_budget(ip):
+    with _auth_cache_lock:
+        started, count = _rejections.get(ip, (0.0, 0))
+        return count >= _REJECT_LIMIT and time.time() - started < _REJECT_WINDOW_SECONDS
+
+
+def _count_rejection(ip):
+    now = time.time()
+    with _auth_cache_lock:
+        started, count = _rejections.get(ip, (now, 0))
+        if now - started >= _REJECT_WINDOW_SECONDS:
+            started, count = now, 0
+        if ip not in _rejections and len(_rejections) >= _REJECT_MAX_ADDRESSES:
+            _rejections.pop(next(iter(_rejections)))
+        _rejections[ip] = (started, count + 1)
+
+
 def _token_alg(token):
     """The JWT header's `alg`, or None. Unverified; used only for routing."""
     try:
@@ -197,8 +227,9 @@ def _verify_locally(token, secret):
 # ============================================================================
 # Supabase signs user access tokens with the project's asymmetric key (ES256).
 # The public keys are published at <SUPABASE_URL>/auth/v1/.well-known/jwks.json;
-# PyJWKClient keeps the set for JWKS_CACHE_SECONDS (default 3600) and refetches
-# once when a token names a key id it has not seen (key rotation). Checked:
+# PyJWKClient keeps the set for JWKS_CACHE_SECONDS (default 3600). A token naming a
+# key id it has not seen triggers a refetch (key rotation), at most one per 30 s; a
+# key id still missing is refused here, so inventing ids costs no GoTrue call. Checked:
 # signature, exp, aud=authenticated, iss=<SUPABASE_URL>/auth/v1, role.
 #
 # Trade-off (owner's decision, 2026-12-11): a session signed out server-side
@@ -251,8 +282,8 @@ def _verify_with_jwks(token):
     """Verify an ES256/RS256 Supabase access token against the project JWKS.
 
     Returns claims, or None when the token is invalid or expired. Raises
-    ``JwksUnavailable`` when the key set cannot be fetched or names no key for
-    the token (the caller then asks GoTrue).
+    ``JwksUnavailable`` when the key set cannot be fetched (the caller then asks
+    GoTrue).
     """
     import jwt
     client = _get_jwks_client()
@@ -260,10 +291,9 @@ def _verify_with_jwks(token):
         raise JwksUnavailable('SUPABASE_URL not set')
     try:
         signing_key = client.get_signing_key_from_jwt(token)
-    except jwt.PyJWKClientError as e:
-        # Connection errors and "no matching kid" both land here.
+    except jwt.PyJWKClientConnectionError as e:
         raise JwksUnavailable(str(e)) from e
-    except jwt.PyJWTError as e:  # malformed header
+    except jwt.PyJWTError as e:  # malformed header, or no key with that id
         logger.warning('Local JWT verification failed: %s', type(e).__name__)
         return None
     try:
@@ -311,6 +341,21 @@ def _get_supabase_admin():
 # ============================================================================
 
 def _authenticate(token):
+    """Resolve a bearer token to Supabase claims, once per request.
+
+    The rate limiter and the route's decorator both ask. Successes come from the
+    validation cache the second time; a rejection is remembered on the request.
+    """
+    rejected = g.get('_rejected_token')
+    if rejected and rejected[0] == token:
+        return None, rejected[1]
+    claims, err = _check_token(token)
+    if err:
+        g._rejected_token = (token, err)
+    return claims, err
+
+
+def _check_token(token):
     """Resolve a bearer token to Supabase claims.
 
     Returns ``(claims, error_response)``:
@@ -365,9 +410,13 @@ def _authenticate(token):
             _auth_cache_put(cache_key, claims, token)
             return claims, None
 
+    ip = request.remote_addr
+    if _over_reject_budget(ip):
+        return None, (jsonify({'error': 'Too many requests. Please try again later.'}), 429)
     try:
         user_response = _get_supabase_client().auth.get_user(token)
         if not user_response or not user_response.user:
+            _count_rejection(ip)
             return None, (jsonify({'error': 'Invalid or expired token'}), 401)
         user = user_response.user
         claims = {
@@ -382,6 +431,7 @@ def _authenticate(token):
         _auth_cache_put(cache_key, claims, token)
         return claims, None
     except AuthApiError as e:
+        _count_rejection(ip)
         logger.warning('Auth API error: %s', e.message)
         return None, (jsonify({'error': 'Invalid or expired token'}), 401)
     except AuthRetryableError as e:

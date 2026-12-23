@@ -2,7 +2,7 @@
 title: "Scripts: Exercises"
 type: overview
 status: complete
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # Scripts: Exercises
@@ -117,6 +117,18 @@ Adds Traditional script to Chinese words and exercises (6,480 words had none on 
 
 ```bash
 python scripts/backfill_hant_mirrors.py --target lemmas --apply
+```
+
+## `check_translation_questions.py`
+
+Checks "pick the translation" questions and rewrites the unfair ones; never switches one off. The nightly job does 100 a night; use this for a backlog. `--report` keeps the text before and after. See [[features/translation-question-check]].
+
+- **Writes:** exercise content, `exercises.tags`
+- **Cost:** LLM, about three calls a question; none in dollars with `--provider claude_cli`
+- **Options:** `[--apply] [--dry-run] [--limit LIMIT] [--language {zh,en,ja}] [--workers WORKERS] [--provider {openrouter,claude_cli}] [--retry-unrepaired] [--report REPORT]`
+
+```bash
+python scripts/check_translation_questions.py --limit 10 --provider claude_cli --report translation_check.jsonl
 ```
 
 ## `validate_collocates.py`

@@ -57,6 +57,9 @@ ENDPOINT_LIMITS = {
     'auth.device_restore': (('30 per minute', client_ip),),
     'auth.refresh_token': (('60 per minute', client_ip),),
 
+    # Free text stored as sent (length capped in the route).
+    'reports.submit_report': (('5 per minute; 30 per day', user_or_ip),),
+
     # LLM-backed or otherwise expensive, per user.
     'word_list_import.submit': (('5 per hour; 20 per day', user_or_ip),),
     'dual_translation.submit': (('10 per minute; 120 per hour', user_or_ip),),

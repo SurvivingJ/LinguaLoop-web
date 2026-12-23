@@ -124,7 +124,3 @@ Return ONLY valid JSON in this exact format:
         """Determine if translation is needed for a language (non-English)."""
         english_codes = ['en', 'en-us', 'en-gb', 'english']
         return language_code.lower() not in english_codes
-
-    def reset_call_count(self) -> None:
-        """Reset the API call counter."""
-        self.api_call_count = 0

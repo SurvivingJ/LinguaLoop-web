@@ -5,8 +5,11 @@ long-lived refresh credentials, stores only their SHA-256 hashes in the
 trusted_devices table, and rotates them on every successful restore.
 
 A rotated token presented later is treated as evidence of theft (OAuth 2.0
-BCP refresh-token rotation pattern): the whole user's device family is
-revoked and the user is forced to re-authenticate via OTP.
+BCP refresh-token rotation pattern): every token of that device is revoked and
+that device must sign in by OTP again. The user's other devices are separate
+token families and stay signed in. Within REPLAY_GRACE of the rotation the old
+token is still accepted: two tabs renewing at once, or an answer lost on the
+way, look exactly like that.
 
 The raw token never persists anywhere server-side beyond the in-memory call
 that sets it on the HTTP response cookie.
@@ -19,7 +22,7 @@ import logging
 import os
 import re
 import secrets
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Dict, Optional, Tuple
 
 from supabase import Client, create_client
@@ -33,6 +36,8 @@ REVOKE_REASON_LOGOUT = 'logout'
 REVOKE_REASON_REUSE = 'reuse_detected'
 REVOKE_REASON_EXPIRED = 'expired'
 REVOKE_REASON_ROTATED = 'rotated'
+
+REPLAY_GRACE = timedelta(minutes=5)
 
 
 def _hash_token(raw_token: str) -> bytes:
@@ -127,40 +132,29 @@ class DeviceService:
         return raw_token, expires_at
 
     # -----------------------------------------------------------------------
-    # Restore (silent re-auth on later visits)
+    # Restore (silent re-auth on later visits): check, mint a session, rotate
     # -----------------------------------------------------------------------
-    def restore_from_token(
-        self,
-        raw_token: str,
-        user_agent: Optional[str] = None,
-        ip: Optional[str] = None,
-    ) -> Optional[Dict]:
-        """Validate, rotate, and return a fresh token.
+    # The caller mints the session between the two steps, so a sign-in service
+    # that is down or rate limited leaves the presented token untouched and the
+    # browser can simply try again.
+    def check_token(self, raw_token: str) -> Optional[Dict]:
+        """Validate a presented token without changing it.
 
-        Returns dict with keys {user_id, user_email, new_raw_token, expires_at}
-        on success, or None on any failure (bad token, expired, revoked,
-        reuse detected).
+        Returns {user_id, user_email, row} when the token may restore a
+        session, None when it may not (unknown, expired, revoked, reused).
+        Database errors propagate: "could not check" is not "invalid".
         """
         if not raw_token:
             return None
 
-        token_hash = _hash_token(raw_token)
-        try:
-            rows = (
-                self.supabase_admin.table('trusted_devices')
-                .select('*')
-                .eq('token_hash', self._encode_bytea(token_hash))
-                .limit(1)
-                .execute()
-                .data
-            )
-        except Exception as e:
-            # Most likely cause: trusted_devices migration not applied. Treat
-            # any DB failure as a bad token so the user is bounced to /login
-            # cleanly instead of getting a 500.
-            logger.error('device-restore: token lookup failed: %s', e)
-            return None
-
+        rows = (
+            self.supabase_admin.table('trusted_devices')
+            .select('*')
+            .eq('token_hash', self._encode_bytea(_hash_token(raw_token)))
+            .limit(1)
+            .execute()
+            .data
+        )
         if not rows:
             logger.info('device-restore: no row matches incoming token hash')
             return None
@@ -168,94 +162,108 @@ class DeviceService:
         row = rows[0]
         user_id = row['user_id']
 
-        # --- Reuse detection -------------------------------------------------
-        # A token that was rotated should never be presented again. If it is,
-        # treat the entire user as compromised.
         if row.get('revoked_reason') == REVOKE_REASON_ROTATED:
-            logger.warning(
-                'device-restore: REUSE DETECTED for user %s — revoking all devices',
-                user_id,
-            )
-            self.revoke_all_for_user(user_id, REVOKE_REASON_REUSE)
-            return None
-
-        # --- Already revoked for another reason -----------------------------
-        if row.get('revoked_at'):
+            if not self._is_benign_replay(row):
+                logger.warning(
+                    'device-restore: REUSE DETECTED for user %s, revoking device %s',
+                    user_id, row['device_id'],
+                )
+                self._revoke_device(row['device_id'], REVOKE_REASON_REUSE)
+                return None
+        elif row.get('revoked_at'):
             logger.info(
                 'device-restore: token already revoked (reason=%s)',
                 row.get('revoked_reason'),
             )
             return None
 
-        # --- Expired --------------------------------------------------------
-        expires_at = self._parse_ts(row['expires_at'])
-        if expires_at <= _now():
+        if self._parse_ts(row['expires_at']) <= _now():
             self._mark_revoked(row['id'], REVOKE_REASON_EXPIRED)
             logger.info('device-restore: token expired for user %s', user_id)
             return None
 
-        # --- Happy path: rotate ---------------------------------------------
-        # 1. Insert new row in the same chain with a fresh token + sliding TTL.
+        user_email = self._get_user_email(user_id)
+        if not user_email:
+            logger.error('device-restore: no email found for user %s', user_id)
+            return None
+
+        return {'user_id': user_id, 'user_email': user_email, 'row': row}
+
+    def rotate(
+        self,
+        row: Dict,
+        user_agent: Optional[str] = None,
+        ip: Optional[str] = None,
+    ) -> Tuple[str, datetime]:
+        """Replace a token accepted by check_token. Returns (raw_token, expires_at)."""
         new_raw_token = secrets.token_urlsafe(48)
         new_expires = _new_expires_at()
-        new_row = {
+        self.supabase_admin.table('trusted_devices').insert({
             'device_id': row['device_id'],
-            'user_id': user_id,
+            'user_id': row['user_id'],
             'token_hash': self._encode_bytea(_hash_token(new_raw_token)),
             'generation': int(row['generation']) + 1,
             'device_label': row.get('device_label') or parse_device_label(user_agent),
             'user_agent': (user_agent or row.get('user_agent') or '')[:1000] or None,
             'ip_hash': self._encode_bytea(_hash_ip(ip)) or row.get('ip_hash'),
             'expires_at': new_expires.isoformat(),
-        }
-        self.supabase_admin.table('trusted_devices').insert(new_row).execute()
-
-        # 2. Mark the presented row revoked-with-reason='rotated'. From here
-        #    on, replaying the old token will trip reuse detection.
-        self._mark_revoked(row['id'], REVOKE_REASON_ROTATED)
-
-        # 3. Look up the email for session minting.
-        user_email = self._get_user_email(user_id)
-        if not user_email:
-            logger.error('device-restore: no email found for user %s', user_id)
-            return None
-
-        return {
-            'user_id': user_id,
-            'user_email': user_email,
-            'new_raw_token': new_raw_token,
-            'expires_at': new_expires,
-        }
+        }).execute()
+        # A replay inside the grace period keeps its first revoked_at, so
+        # repeating it cannot extend the period.
+        if not row.get('revoked_at'):
+            self._mark_revoked(row['id'], REVOKE_REASON_ROTATED)
+        return new_raw_token, new_expires
 
     # -----------------------------------------------------------------------
     # Revoke helpers
     # -----------------------------------------------------------------------
     def revoke_by_raw_token(self, raw_token: str, reason: str = REVOKE_REASON_LOGOUT) -> None:
-        """Revoke the row matching a raw token. Used on logout."""
+        """Revoke the device a raw token belongs to. Used on logout.
+
+        The whole chain goes, because two tabs renewing together leave two
+        live tokens for one device.
+        """
         if not raw_token:
             return
-        token_hash = _hash_token(raw_token)
         try:
-            self.supabase_admin.table('trusted_devices').update({
-                'revoked_at': _now().isoformat(),
-                'revoked_reason': reason,
-            }).eq('token_hash', self._encode_bytea(token_hash)).is_('revoked_at', 'null').execute()
+            rows = (
+                self.supabase_admin.table('trusted_devices')
+                .select('device_id')
+                .eq('token_hash', self._encode_bytea(_hash_token(raw_token)))
+                .limit(1)
+                .execute()
+                .data
+            )
+            if rows:
+                self._revoke_device(rows[0]['device_id'], reason)
         except Exception as e:
             logger.warning('revoke_by_raw_token failed: %s', e)
-
-    def revoke_all_for_user(self, user_id: str, reason: str) -> None:
-        """Mark every unrevoked row for a user as revoked."""
-        try:
-            self.supabase_admin.table('trusted_devices').update({
-                'revoked_at': _now().isoformat(),
-                'revoked_reason': reason,
-            }).eq('user_id', user_id).is_('revoked_at', 'null').execute()
-        except Exception as e:
-            logger.error('revoke_all_for_user(%s) failed: %s', user_id, e)
 
     # -----------------------------------------------------------------------
     # Internals
     # -----------------------------------------------------------------------
+    def _is_benign_replay(self, row: Dict) -> bool:
+        """A just-rotated token whose device is still signed in: a second tab,
+        or a browser that never received the answer carrying the new cookie."""
+        if _now() - self._parse_ts(row['revoked_at']) > REPLAY_GRACE:
+            return False
+        return bool(
+            self.supabase_admin.table('trusted_devices')
+            .select('id')
+            .eq('device_id', row['device_id'])
+            .is_('revoked_at', 'null')
+            .limit(1)
+            .execute()
+            .data
+        )
+
+    def _revoke_device(self, device_id: str, reason: str) -> None:
+        """Revoke every live token of one device."""
+        self.supabase_admin.table('trusted_devices').update({
+            'revoked_at': _now().isoformat(),
+            'revoked_reason': reason,
+        }).eq('device_id', device_id).is_('revoked_at', 'null').execute()
+
     def _mark_revoked(self, row_id: str, reason: str) -> None:
         self.supabase_admin.table('trusted_devices').update({
             'revoked_at': _now().isoformat(),

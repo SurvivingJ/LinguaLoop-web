@@ -91,7 +91,3 @@ class BaseAgent:
         content = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False)
         logger.debug(f"{self.name} received response: {len(content)} chars")
         return content
-
-    def reset_call_count(self) -> None:
-        """Reset the API call counter."""
-        self.api_call_count = 0

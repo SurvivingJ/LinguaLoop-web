@@ -135,7 +135,8 @@ def test_verify_otp_failure_does_not_echo_the_exception(service):
 
 def test_refresh_failure_does_not_echo_the_exception(service):
     service._clients.auth.auth.refresh_session.side_effect = RuntimeError('secret-internal-detail')
-    assert service.refresh_session('rt') == {'success': False, 'error': 'Failed to refresh session'}
+    assert service.refresh_session('rt') == {
+        'success': False, 'error': 'Failed to refresh session', 'unavailable': True}
 
 
 # -- middleware ---------------------------------------------------------------

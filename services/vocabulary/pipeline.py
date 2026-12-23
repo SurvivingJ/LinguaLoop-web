@@ -95,29 +95,6 @@ class VocabularyExtractionPipeline:
         """
         return self._get_processor(language_code)
 
-    def kana_reading(self, text: str, language_code: str) -> str:
-        """Dictionary-form reading (hiragana) for ``text``, or '' if the
-        processor for ``language_code`` doesn't expose one.
-
-        Currently only ``JapaneseProcessor`` implements ``reading_for`` —
-        this is the homophone-family lookup key used to catch a kana-derived
-        lemma colliding with an unrelated word (see japanese.py docstring).
-        Chinese/English have no analogous ambiguity in this pipeline, so the
-        dispatch is a plain ``hasattr`` rather than adding a no-op method to
-        every processor.
-        """
-        if not text:
-            return ''
-        processor = self._get_processor(language_code)
-        reading_fn = getattr(processor, "reading_for", None)
-        if reading_fn is None:
-            return ''
-        try:
-            return reading_fn(text)
-        except Exception as e:
-            logger.warning("kana_reading failed for %r (%s): %s", text, language_code, e)
-            return ''
-
     def extract(self, text: str, language_code: str) -> list[str]:
         """
         Extract vocabulary from text.
@@ -359,19 +336,3 @@ class VocabularyExtractionPipeline:
         """
         processor = self._get_processor(language_code)
         return processor.tokenize_full(text)
-
-    def health_check(self) -> dict[str, bool]:
-        """
-        Check all registered language processors are ready.
-
-        Returns:
-            Dict mapping language_code → ready status
-        """
-        results = {}
-        for code, cls in _PROCESSOR_CLASSES.items():
-            try:
-                processor = self._get_processor(code)
-                results[code] = processor.is_ready()
-            except Exception:
-                results[code] = False
-        return results
