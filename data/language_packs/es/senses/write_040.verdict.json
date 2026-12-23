@@ -1,0 +1,107 @@
+{
+ "ok": 10,
+ "fixed": 15,
+ "skipped": 0,
+ "items": {
+  "cárcel": {
+   "v": "fix",
+   "note": "Child definition no longer requires prisoners to have done something wrong, covering those awaiting trial."
+  },
+  "digital": {
+   "v": "fix",
+   "note": "Removed the false 'not with paper' requirement; digital things can be printed or shown on paper."
+  },
+  "distrito": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "familiar": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "fundación": {
+   "v": "fix",
+   "note": "Broadened beyond social, cultural or scientific purposes to a foundation's purpose generally."
+  },
+  "ganado": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "histórico": {
+   "v": "fix",
+   "note": "Aligned to the historical sense only, dropping the joined 'historic/important' sense from definitions and glosses."
+  },
+  "intención": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "junta": {
+   "v": "fix",
+   "note": "Child definition broadened beyond a company or club to any organisation."
+  },
+  "listo": {
+   "v": "fix",
+   "note": "Broadened beyond a person starting or leaving, so a thing ready for use also counts."
+  },
+  "máximo": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "ocasión": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "piedra": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "privado": {
+   "v": "fix",
+   "note": "Broadened beyond one person or a small group; something private need only not be public."
+  },
+  "propósito": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "regla": {
+   "v": "fix",
+   "note": "Broadened beyond a game or place to rules generally, including rules of conduct or language."
+  },
+  "secretario": {
+   "v": "fix",
+   "note": "Removed merely-typical letter-writing from the child definition."
+  },
+  "sede": {
+   "v": "fix",
+   "note": "Child definition aligned with the standard: a headquarters is a main place, not a main city."
+  },
+  "soldado": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "técnica": {
+   "v": "fix",
+   "note": "A technique need not be good or skilful; removed that requirement from both definitions and the gloss."
+  },
+  "aeropuerto": {
+   "v": "ok",
+   "note": "Checked against the hint; sense, breadth, pronunciation, glosses and lexical facts are correct."
+  },
+  "ay": {
+   "v": "fix",
+   "note": "Glosses aligned with the taught pain sense, dropping the joined surprise sense."
+  },
+  "cadena": {
+   "v": "fix",
+   "note": "Child definition broadened beyond fastening or closing, matching the bicycle-chain example."
+  },
+  "capitán": {
+   "v": "fix",
+   "note": "Broadened beyond a ship or soldiers to the person in charge of a group generally."
+  },
+  "continuación": {
+   "v": "fix",
+   "note": "Broadened beyond a sequel-like part to continuation generally, in definitions and gloss."
+  }
+ }
+}

@@ -1,0 +1,504 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "El parlamento aprobó la nueva ley ayer.",
+  "glosses": {
+   "en": {
+    "simple": "parliament",
+    "standard": "parliament — elected body that makes laws"
+   }
+  },
+  "lemma": "parlamento",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "parlamentos"
+  },
+  "pos": "noun",
+  "pronunciation": "/paɾ.la.ˈmen.to/",
+  "tl_simple": "Es el grupo de personas elegidas para hablar y hacer las leyes de un país o una región.",
+  "tl_standard": "Institución formada por los representantes elegidos de un país o una región, que debate y aprueba las leyes."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Me duele el pecho cuando corro mucho.",
+  "glosses": {
+   "en": {
+    "simple": "chest",
+    "standard": "chest — front of the upper body"
+   }
+  },
+  "lemma": "pecho",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "pechos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpe.tʃo/",
+  "tl_simple": "Es la parte de delante del cuerpo, entre el cuello y la barriga.",
+  "tl_standard": "Parte anterior del tronco, entre el cuello y el abdomen."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Hubo una pelea entre dos alumnos en el patio.",
+  "glosses": {
+   "en": {
+    "simple": "fight; quarrel",
+    "standard": "fight; quarrel — angry clash with words or blows"
+   }
+  },
+  "lemma": "pelea",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "peleas"
+  },
+  "pos": "noun",
+  "pronunciation": "/pe.ˈle.a/",
+  "tl_simple": "Es cuando dos o más personas se enfrentan con palabras feas o con golpes.",
+  "tl_standard": "Enfrentamiento entre dos o más personas, con palabras o con golpes."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Habla español perfectamente.",
+  "glosses": {
+   "en": {
+    "simple": "perfectly",
+    "standard": "perfectly — completely, without any fault"
+   }
+  },
+  "lemma": "perfectamente",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/peɾ.fek.ta.ˈmen.te/",
+  "tl_simple": "De una manera completa o sin ningún error.",
+  "tl_standard": "De manera completa y sin defectos ni errores."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Este casco protege tu cabeza.",
+  "glosses": {
+   "en": {
+    "simple": "to protect",
+    "standard": "to protect — keep safe from harm"
+   }
+  },
+  "lemma": "proteger",
+  "lexical": {
+   "class": "-er",
+   "irregular": true,
+   "past_participle": "protegido",
+   "present_yo": "protejo",
+   "stem_change": "irregular"
+  },
+  "pos": "verb",
+  "pronunciation": "/pɾo.te.ˈxeɾ/",
+  "tl_simple": "Cuidar a una persona o una cosa para que nada malo le pase.",
+  "tl_standard": "Defender o cuidar a una persona o cosa frente a un peligro o daño."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Queremos reducir el gasto de agua.",
+  "glosses": {
+   "en": {
+    "simple": "to reduce",
+    "standard": "to reduce — make smaller or less"
+   }
+  },
+  "lemma": "reducir",
+  "lexical": {
+   "class": "-ir",
+   "irregular": true,
+   "past_participle": "reducido",
+   "present_yo": "reduzco",
+   "stem_change": "irregular"
+  },
+  "pos": "verb",
+  "pronunciation": "/re.du.ˈsiɾ/",
+  "tl_simple": "Hacer que algo sea más pequeño o menos que antes.",
+  "tl_standard": "Disminuir la cantidad, el tamaño o la intensidad de algo."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Mi hija empieza la secundaria este año.",
+  "glosses": {
+   "en": {
+    "simple": "secondary school",
+    "standard": "secondary school — schooling after primary school"
+   }
+  },
+  "lemma": "secundaria",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "secundarias"
+  },
+  "pos": "noun",
+  "pronunciation": "/se.kun.ˈda.ɾja/",
+  "tl_simple": "Es la escuela de los jóvenes, después de los años de niños pequeños.",
+  "tl_standard": "Centro de enseñanza posterior a la primaria y anterior a los estudios superiores."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Sintió un toque suave en el hombro.",
+  "glosses": {
+   "en": {
+    "simple": "touch",
+    "standard": "touch — brief contact with something"
+   }
+  },
+  "lemma": "toque",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "toques"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈto.ke/",
+  "tl_simple": "Es el contacto corto con algo, por ejemplo con una mano.",
+  "tl_standard": "Acción breve de tocar algo, por ejemplo con la mano o los dedos."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mi tío vive cerca de nuestra casa.",
+  "glosses": {
+   "en": {
+    "simple": "uncle",
+    "standard": "uncle — parent's brother or aunt's husband"
+   }
+  },
+  "lemma": "tío",
+  "lexical": {
+   "article": "el",
+   "feminine": "tía",
+   "gender": "m",
+   "plural": "tíos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈti.o/",
+  "tl_simple": "Es un hermano de tu madre o de tu padre, o el esposo de una hermana de ellos.",
+  "tl_standard": "Hermano de uno de los padres, o esposo de una hermana de uno de ellos."
+ },
+ {
+  "confidence": 0.87,
+  "example": "Baja el volumen, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "volume",
+    "standard": "volume — loudness of a sound"
+   }
+  },
+  "lemma": "volumen",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "volúmenes"
+  },
+  "pos": "noun",
+  "pronunciation": "/bo.ˈlu.men/",
+  "tl_simple": "Es lo fuerte o lo bajo que suena algo.",
+  "tl_standard": "Intensidad de un sonido, como la de una voz o una música."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Trabaja en el ámbito de la salud.",
+  "glosses": {
+   "en": {
+    "simple": "field; sphere",
+    "standard": "field; sphere; scope — area of activity or concern"
+   }
+  },
+  "lemma": "ámbito",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "ámbitos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈam.bi.to/",
+  "tl_simple": "Es el campo o el tema dentro del que pasa o se hace algo.",
+  "tl_standard": "Campo de actividad o tema dentro del cual se desarrolla algo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Los dos países firmaron una alianza.",
+  "glosses": {
+   "en": {
+    "simple": "alliance",
+    "standard": "alliance — agreement to act together"
+   }
+  },
+  "lemma": "alianza",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "alianzas"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.ˈljan.sa/",
+  "tl_simple": "Es un acuerdo entre personas o países para actuar juntos.",
+  "tl_standard": "Acuerdo entre personas, grupos o países para actuar juntos con un fin común."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La policía investiga la amenaza.",
+  "glosses": {
+   "en": {
+    "simple": "threat",
+    "standard": "threat — warning of future harm"
+   }
+  },
+  "lemma": "amenaza",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "amenazas"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.me.ˈna.sa/",
+  "tl_simple": "Es una señal o unas palabras que anuncian un daño o algo malo.",
+  "tl_standard": "Anuncio o señal de un daño o peligro futuro."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Es el campeón del torneo.",
+  "glosses": {
+   "en": {
+    "simple": "champion",
+    "standard": "champion — winner of a competition"
+   }
+  },
+  "lemma": "campeón",
+  "lexical": {
+   "article": "el",
+   "feminine": "campeona",
+   "gender": "m",
+   "plural": "campeones"
+  },
+  "pos": "noun",
+  "pronunciation": "/kam.pe.ˈon/",
+  "tl_simple": "Es la persona o el equipo que gana una competición.",
+  "tl_standard": "Persona o equipo que vence en una competición."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Visitamos un castillo en la montaña.",
+  "glosses": {
+   "en": {
+    "simple": "castle",
+    "standard": "castle — fortified building with walls and towers"
+   }
+  },
+  "lemma": "castillo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "castillos"
+  },
+  "pos": "noun",
+  "pronunciation": "/kas.ˈti.ʝo/",
+  "tl_simple": "Es un edificio fuerte, con muros altos, hecho para defenderse y vivir dentro.",
+  "tl_standard": "Edificio fortificado, generalmente grande y con muros y torres, construido para defenderse y vivir en él."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Fue un esfuerzo colectivo de todo el equipo.",
+  "glosses": {
+   "en": {
+    "simple": "collective",
+    "standard": "collective — of or by a whole group"
+   }
+  },
+  "lemma": "colectivo",
+  "lexical": {
+   "feminine": "colectiva",
+   "plural": "colectivos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ko.lek.ˈti.bo/",
+  "tl_simple": "Dice que algo es de todo un grupo o se hace entre varias personas.",
+  "tl_standard": "Que pertenece a un grupo de personas o se hace entre todas ellas."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Es un problema complejo.",
+  "glosses": {
+   "en": {
+    "simple": "complex",
+    "standard": "complex — made of many parts; hard to understand"
+   }
+  },
+  "lemma": "complejo",
+  "lexical": {
+   "feminine": "compleja",
+   "plural": "complejos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/kom.ˈple.xo/",
+  "tl_simple": "Dice que algo tiene muchas partes relacionadas y puede ser difícil de entender o de hacer.",
+  "tl_standard": "Que está formado por muchas partes relacionadas y puede resultar difícil de entender o resolver."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La conexión de internet es lenta hoy.",
+  "glosses": {
+   "en": {
+    "simple": "connection",
+    "standard": "connection — link between things, people or systems"
+   }
+  },
+  "lemma": "conexión",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "conexiones"
+  },
+  "pos": "noun",
+  "pronunciation": "/ko.nek.ˈsjon/",
+  "tl_simple": "Es la unión o la relación entre dos cosas, personas o aparatos.",
+  "tl_standard": "Unión o relación entre dos o más cosas, personas o sistemas."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El menú consiste en sopa, carne y fruta.",
+  "glosses": {
+   "en": {
+    "simple": "to consist",
+    "standard": "to consist — be made up of parts"
+   }
+  },
+  "lemma": "consistir",
+  "lexical": {
+   "class": "-ir",
+   "irregular": false,
+   "past_participle": "consistido",
+   "present_yo": "consisto",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/kon.sis.ˈtiɾ/",
+  "tl_simple": "Estar formado por varias partes.",
+  "tl_standard": "Estar formado o compuesto por determinadas partes o elementos."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Fue una fiesta muy divertida.",
+  "glosses": {
+   "en": {
+    "simple": "fun; entertaining",
+    "standard": "fun; entertaining — enjoyable and amusing"
+   }
+  },
+  "lemma": "divertido",
+  "lexical": {
+   "feminine": "divertida",
+   "plural": "divertidos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/di.beɾ.ˈti.do/",
+  "tl_simple": "Dice que algo o alguien hace pasar un buen rato y da alegría.",
+  "tl_standard": "Que produce alegría y hace pasar un rato agradable."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Esta fotografía es de mi familia.",
+  "glosses": {
+   "en": {
+    "simple": "photograph",
+    "standard": "photograph — picture taken with a camera"
+   }
+  },
+  "lemma": "fotografía",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "fotografías"
+  },
+  "pos": "noun",
+  "pronunciation": "/fo.to.ɡɾa.ˈfi.a/",
+  "tl_simple": "Es una imagen que se hace con una cámara.",
+  "tl_standard": "Imagen obtenida con una cámara que reproduce personas, lugares o cosas."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Estás loco si saltas desde ahí.",
+  "glosses": {
+   "en": {
+    "simple": "crazy; mad",
+    "standard": "crazy; mad — acting without sense or judgement"
+   }
+  },
+  "lemma": "loco",
+  "lexical": {
+   "feminine": "loca",
+   "plural": "locos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈlo.ko/",
+  "tl_simple": "Dice que una persona piensa o actúa sin sentido o sin cuidado.",
+  "tl_standard": "Que actúa sin juicio o de manera muy extraña e imprudente."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Hay un límite de velocidad en esta calle.",
+  "glosses": {
+   "en": {
+    "simple": "limit",
+    "standard": "limit — furthest point or maximum allowed"
+   }
+  },
+  "lemma": "límite",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "límites"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈli.mi.te/",
+  "tl_simple": "Es el punto o la línea donde algo termina o no puede pasar.",
+  "tl_standard": "Punto o línea que marca el fin de algo o lo máximo permitido."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Es una mezcla de colores.",
+  "glosses": {
+   "en": {
+    "simple": "mixture; blend",
+    "standard": "mixture; blend — combination of different things"
+   }
+  },
+  "lemma": "mezcla",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "mezclas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmes.kla/",
+  "tl_simple": "Es algo hecho al juntar dos o más cosas distintas.",
+  "tl_standard": "Conjunto formado al unir dos o más sustancias o elementos distintos."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El autobús para en la esquina.",
+  "glosses": {
+   "en": {
+    "simple": "to stop",
+    "standard": "to stop — cease moving or doing something"
+   }
+  },
+  "lemma": "parar",
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "parado",
+   "present_yo": "paro",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/pa.ˈɾaɾ/",
+  "tl_simple": "Dejar de moverse o de hacer algo, o hacer que algo deje de moverse.",
+  "tl_standard": "Detener un movimiento o una acción, o dejar de realizarla."
+ }
+]

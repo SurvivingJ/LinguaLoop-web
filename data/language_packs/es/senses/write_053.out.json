@@ -1,0 +1,509 @@
+[
+ {
+  "lemma": "alcance",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/al.ˈkan.se/",
+  "tl_simple": "Hasta dónde llega el efecto o la importancia de algo.",
+  "tl_standard": "Extensión o importancia que tiene una cosa o el efecto que produce.",
+  "example": "Todavía no conocemos el alcance del problema.",
+  "glosses": {
+   "en": {
+    "simple": "scope; extent",
+    "standard": "scope; extent; reach — how far an effect or importance goes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "alcances"
+  }
+ },
+ {
+  "lemma": "anual",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/a.ˈnwal/",
+  "tl_simple": "Que pasa una vez cada año o dura un año.",
+  "tl_standard": "Que ocurre una vez al año o que dura un año.",
+  "example": "La reunión anual será en marzo.",
+  "glosses": {
+   "en": {
+    "simple": "annual; yearly",
+    "standard": "annual; yearly — happening once a year or lasting a year"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "anuales"
+  }
+ },
+ {
+  "lemma": "archivo",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/aɾ.ˈtʃi.bo/",
+  "tl_simple": "Conjunto de datos guardado en una computadora o en papel.",
+  "tl_standard": "Conjunto ordenado de documentos o datos guardado en papel o en una computadora.",
+  "example": "Guarda el archivo en tu computadora.",
+  "glosses": {
+   "en": {
+    "simple": "file",
+    "standard": "file — documents or data stored on paper or a computer"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "archivos"
+  }
+ },
+ {
+  "lemma": "aumentar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/aw.men.ˈtaɾ/",
+  "tl_simple": "Hacer que algo sea mayor en cantidad, o llegar a ser mayor.",
+  "tl_standard": "Hacer mayor la cantidad, el tamaño o la intensidad de algo, o crecer en ellos.",
+  "example": "Los precios aumentaron este mes.",
+  "glosses": {
+   "en": {
+    "simple": "to increase",
+    "standard": "to increase; to raise — make or become greater in amount or size"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "aumentado",
+   "irregular": false,
+   "present_yo": "aumento",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "cerrar",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/se.ˈraɾ/",
+  "tl_simple": "Mover una parte para tapar una abertura o dejar de estar abierto.",
+  "tl_standard": "Juntar las partes de algo para que no quede abierto, o dejar de estar abierto al público.",
+  "example": "Cierra la puerta, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "to close; to shut",
+    "standard": "to close; to shut — move something so it is no longer open"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "cerrado",
+   "irregular": true,
+   "present_yo": "cierro",
+   "stem_change": "e>ie"
+  }
+ },
+ {
+  "lemma": "continuar",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ti.ˈnwaɾ/",
+  "tl_simple": "Seguir haciendo algo sin parar, o seguir existiendo.",
+  "tl_standard": "Seguir haciendo una cosa o seguir en el mismo estado sin interrumpirse.",
+  "example": "Quiero continuar estudiando español.",
+  "glosses": {
+   "en": {
+    "simple": "to continue",
+    "standard": "to continue; to carry on — keep doing something without stopping"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "continuado",
+   "irregular": true,
+   "present_yo": "continúo",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "cuello",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkwe.ʝo/",
+  "tl_simple": "Parte del cuerpo que une la cabeza con el resto y permite moverla.",
+  "tl_standard": "Parte del cuerpo que une la cabeza con el tronco.",
+  "example": "Me duele el cuello después de dormir mal.",
+  "glosses": {
+   "en": {
+    "simple": "neck",
+    "standard": "neck — the part of the body joining the head to the trunk"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "cuellos"
+  }
+ },
+ {
+  "lemma": "definitivamente",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/de.fi.ni.ti.ba.ˈmen.te/",
+  "tl_simple": "Con toda seguridad, sin ninguna duda.",
+  "tl_standard": "De manera segura y sin duda alguna.",
+  "example": "Definitivamente, es una buena idea.",
+  "glosses": {
+   "en": {
+    "simple": "definitely",
+    "standard": "definitely; certainly — without any doubt at all"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "dictadura",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/dik.ta.ˈdu.ɾa/",
+  "tl_simple": "Forma de gobernar un país en la que una persona o un grupo tiene todo el poder y la gente no puede elegir.",
+  "tl_standard": "Sistema de gobierno en el que una persona o un grupo concentra todo el poder sin elecciones libres.",
+  "example": "El país vivió muchos años bajo una dictadura.",
+  "glosses": {
+   "en": {
+    "simple": "dictatorship",
+    "standard": "dictatorship — rule by one person or group with all the power"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "dictaduras"
+  }
+ },
+ {
+  "lemma": "década",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈde.ka.da/",
+  "tl_simple": "Tiempo de diez años.",
+  "tl_standard": "Periodo de diez años seguidos.",
+  "example": "La ciudad cambió mucho en una década.",
+  "glosses": {
+   "en": {
+    "simple": "decade",
+    "standard": "decade — a period of ten years"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "décadas"
+  }
+ },
+ {
+  "lemma": "establecer",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/es.ta.ble.ˈseɾ/",
+  "tl_simple": "Crear algo nuevo para que exista y funcione, como una empresa o una regla.",
+  "tl_standard": "Crear o fundar una cosa, o fijar una regla o una condición.",
+  "example": "La empresa estableció una oficina en la ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "to establish; to set up",
+    "standard": "to establish; to set up; to lay down — create something or fix a rule"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "establecido",
+   "irregular": true,
+   "present_yo": "establezco",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "famoso",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/fa.ˈmo.so/",
+  "tl_simple": "Que mucha gente conoce.",
+  "tl_standard": "Que es muy conocido por mucha gente.",
+  "example": "Es un cantante famoso en todo el país.",
+  "glosses": {
+   "en": {
+    "simple": "famous",
+    "standard": "famous; well known — known by very many people"
+   }
+  },
+  "lexical": {
+   "feminine": "famosa",
+   "plural": "famosos",
+   "plural_feminine": "famosas"
+  }
+ },
+ {
+  "lemma": "gato",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈɡa.to/",
+  "tl_simple": "Animal pequeño de cuatro patas, con cola larga y uñas que puede esconder.",
+  "tl_standard": "Mamífero doméstico pequeño de cuatro patas, cola larga y uñas retráctiles.",
+  "example": "El gato duerme en el sofá.",
+  "glosses": {
+   "en": {
+    "simple": "cat",
+    "standard": "cat — a small domestic animal with four legs and a long tail"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "gatos",
+   "feminine": "gata"
+  }
+ },
+ {
+  "lemma": "gay",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡai/",
+  "tl_simple": "Que siente amor o deseo por personas de su mismo sexo.",
+  "tl_standard": "Que siente atracción amorosa o sexual por personas de su mismo sexo.",
+  "example": "Mi hermano es gay y vive con su pareja.",
+  "glosses": {
+   "en": {
+    "simple": "gay",
+    "standard": "gay — attracted to people of the same sex"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "gais"
+  }
+ },
+ {
+  "lemma": "lectura",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/lek.ˈtu.ɾa/",
+  "tl_simple": "Acción de mirar palabras escritas y entender lo que dicen, en voz alta o en silencio.",
+  "tl_standard": "Acción de leer un texto escrito, en voz alta o en silencio.",
+  "example": "La lectura es su pasatiempo favorito.",
+  "glosses": {
+   "en": {
+    "simple": "reading",
+    "standard": "reading — looking at written words and understanding them"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "lecturas"
+  }
+ },
+ {
+  "lemma": "oír",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/o.ˈiɾ/",
+  "tl_simple": "Recibir sonidos, como la voz de una persona o la música.",
+  "tl_standard": "Percibir sonidos, como la voz o la música, por medio de las orejas.",
+  "example": "¿Puedes oír la música desde aquí?",
+  "glosses": {
+   "en": {
+    "simple": "to hear",
+    "standard": "to hear — perceive sounds, such as a voice or music"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "oído",
+   "irregular": true,
+   "present_yo": "oigo",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "porqué",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/poɾ.ˈke/",
+  "tl_simple": "La causa o la explicación de algo que pasa.",
+  "tl_standard": "Causa o razón por la que ocurre una cosa.",
+  "example": "No entiendo el porqué de su enojo.",
+  "glosses": {
+   "en": {
+    "simple": "reason why; cause",
+    "standard": "reason why; cause — the explanation for something that happens"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "porqués"
+  }
+ },
+ {
+  "lemma": "príncipe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpɾin.si.pe/",
+  "tl_simple": "Hijo de un rey o de una reina, o hombre de una familia real.",
+  "tl_standard": "Hijo del rey o de la reina, o miembro masculino de una familia real.",
+  "example": "El príncipe visitó la escuela con su madre.",
+  "glosses": {
+   "en": {
+    "simple": "prince",
+    "standard": "prince — a son of a king or queen, or a male royal"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "príncipes",
+   "feminine": "princesa"
+  }
+ },
+ {
+  "lemma": "tiro",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈti.ɾo/",
+  "tl_simple": "Acción de disparar un arma, o el sonido y el golpe que produce.",
+  "tl_standard": "Disparo hecho con un arma de fuego.",
+  "example": "Se oyó un tiro en la calle.",
+  "glosses": {
+   "en": {
+    "simple": "shot",
+    "standard": "shot; gunshot — firing a gun, or the sound it makes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "tiros"
+  }
+ },
+ {
+  "lemma": "torno",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈtoɾ.no/",
+  "tl_simple": "Máquina que hace girar una pieza para darle forma cortándola.",
+  "tl_standard": "Máquina que hace girar una pieza de material para darle forma con una herramienta de corte.",
+  "example": "El carpintero usa un torno para hacer patas de mesa.",
+  "glosses": {
+   "en": {
+    "simple": "lathe",
+    "standard": "lathe — a machine that spins material so it can be shaped"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "tornos"
+  }
+ },
+ {
+  "lemma": "abuela",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/a.ˈbwe.la/",
+  "tl_simple": "Madre de tu madre o de tu padre.",
+  "tl_standard": "Madre del padre o de la madre de una persona.",
+  "example": "Mi abuela vive cerca de nuestra casa.",
+  "glosses": {
+   "en": {
+    "simple": "grandmother",
+    "standard": "grandmother — the mother of your mother or father"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "abuelas",
+   "masculine": "abuelo"
+  }
+ },
+ {
+  "lemma": "carretera",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.re.ˈte.ɾa/",
+  "tl_simple": "Camino ancho hecho para que pasen los coches.",
+  "tl_standard": "Vía ancha construida para el paso de vehículos entre lugares.",
+  "example": "La carretera va de la ciudad al pueblo.",
+  "glosses": {
+   "en": {
+    "simple": "road; highway",
+    "standard": "road; highway — a wide way built for cars to travel on"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "carreteras"
+  }
+ },
+ {
+  "lemma": "caída",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ka.ˈi.da/",
+  "tl_simple": "Movimiento de una persona o cosa que va hacia abajo hasta llegar al suelo.",
+  "tl_standard": "Acción de caer una persona o una cosa hacia abajo.",
+  "example": "Su caída de la bicicleta le dejó una herida.",
+  "glosses": {
+   "en": {
+    "simple": "fall",
+    "standard": "fall — a movement down to the ground by a person or thing"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "caídas"
+  }
+ },
+ {
+  "lemma": "cola",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈko.la/",
+  "tl_simple": "Parte larga que sale de la parte de atrás del cuerpo de muchos animales.",
+  "tl_standard": "Parte larga y flexible que sale de la parte posterior del cuerpo de muchos animales.",
+  "example": "El perro mueve la cola cuando está contento.",
+  "glosses": {
+   "en": {
+    "simple": "tail",
+    "standard": "tail — the long part at the back of many animals' bodies"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "colas"
+  }
+ },
+ {
+  "lemma": "disposición",
+  "pos": "noun",
+  "confidence": 0.87,
+  "pronunciation": "/dis.po.si.ˈsjon/",
+  "tl_simple": "Manera en que varias cosas están colocadas unas junto a otras.",
+  "tl_standard": "Manera ordenada en que están colocadas las cosas o las partes de algo.",
+  "example": "Me gusta la disposición de los muebles en la sala.",
+  "glosses": {
+   "en": {
+    "simple": "arrangement; layout",
+    "standard": "arrangement; layout — the way things are placed in order"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "disposiciones"
+  }
+ }
+]

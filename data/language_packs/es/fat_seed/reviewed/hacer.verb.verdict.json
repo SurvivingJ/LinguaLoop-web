@@ -1,0 +1,12 @@
+{
+ "doc": "hacer.verb.json",
+ "verdict": "fixed",
+ "fatal": 1,
+ "minor": 2,
+ "notes": [
+  "Fatal: B preposition_selection distractor 'de' also fit ('la tarea de la tarde' = the afternoon homework); replaced with 'bajo', which cannot mark time of day.",
+  "Minor: A level_1 distractor 'hace' is a form of the same lemma differing in both final segment and stress; replaced with 'asir' /a.ˈsiɾ/, a real word one sound (/i/ vs /e/) from hacer. B level_1 (ayer/pacer/yacer) kept: each is a real word exactly one sound away, so no decline needed.",
+  "Minor: A preposition_selection 'para' explanation was imprecise (para + infinitive does express purpose); rewrote to require a destination and distinguish it from voy a + infinitive. Normalized IPA syllable dots in level_1 explanations to profile format.",
+  "All other items solved clean: core sentences natural in the do/make sense; level_3/level_4 only marked option fits; level_6 wrong sentences are genuine calques (cometer un error, tomar una decisión, cepillarse los dientes, sonreír, prestar atención, tener un sueño) and not correct in another sense; level_7 single hacer errors; realizar/deshacer relations correct with no distractor relation; A/B shared distractors 0%."
+ ]
+}

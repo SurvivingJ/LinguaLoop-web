@@ -1,0 +1,489 @@
+[
+ {
+  "lemma": "precio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpɾe.sjo/",
+  "tl_simple": "Es el dinero que pagas cuando compras una cosa.",
+  "tl_standard": "Cantidad de dinero que se paga por un producto o un servicio.",
+  "example": "El precio del pan subió otra vez.",
+  "glosses": {
+   "en": {
+    "simple": "price",
+    "standard": "price — amount paid for something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "precios"
+  }
+ },
+ {
+  "lemma": "respuesta",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/res.ˈpwes.ta/",
+  "tl_simple": "Lo que dices cuando alguien te hace una pregunta.",
+  "tl_standard": "Lo que se dice o se escribe para contestar a una pregunta o a un mensaje.",
+  "example": "Todavía espero su respuesta al correo.",
+  "glosses": {
+   "en": {
+    "simple": "answer; reply",
+    "standard": "answer; reply; response"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "respuestas"
+  }
+ },
+ {
+  "lemma": "seis",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈsejs/",
+  "tl_simple": "La cantidad que sigue al cinco cuando cuentas.",
+  "tl_standard": "Numeral cardinal que expresa la cantidad resultante de sumar cinco y uno.",
+  "example": "Tengo seis libros en la mochila.",
+  "glosses": {
+   "en": {
+    "simple": "six",
+    "standard": "six — cardinal number, invariable"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "simplemente",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/sim.ple.ˈmen.te/",
+  "tl_simple": "Dice que es solo eso, sin nada más.",
+  "tl_standard": "Solamente, sin otra cosa; de manera sencilla y sin complicaciones.",
+  "example": "Simplemente quiero un vaso de agua.",
+  "glosses": {
+   "en": {
+    "simple": "simply; just",
+    "standard": "simply; just; merely — only that"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ellas",
+  "pos": "pronoun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈe.ʝas/",
+  "tl_simple": "Palabra para hablar de varias mujeres o niñas sin nombrarlas.",
+  "tl_standard": "Pronombre personal de tercera persona del plural para un grupo femenino.",
+  "example": "Ellas llegan mañana por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "they",
+    "standard": "they — feminine group, third person plural"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "number": "pl",
+   "person": "3"
+  }
+ },
+ {
+  "lemma": "ustedes",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/us.ˈte.des/",
+  "tl_simple": "Palabra para hablar con varias personas a la vez.",
+  "tl_standard": "Pronombre personal de segunda persona del plural, formal en España y general en América Latina.",
+  "example": "¿Ustedes quieren café o té?",
+  "glosses": {
+   "en": {
+    "simple": "you (plural)",
+    "standard": "you — plural, formal in Spain, general in Latin America"
+   }
+  },
+  "lexical": {
+   "gender": "mixed",
+   "number": "pl",
+   "person": "2"
+  }
+ },
+ {
+  "lemma": "agosto",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/a.ˈɡos.to/",
+  "tl_simple": "El mes del año que viene después de julio.",
+  "tl_standard": "Octavo mes del año, entre julio y septiembre.",
+  "example": "En agosto hace mucho calor aquí.",
+  "glosses": {
+   "en": {
+    "simple": "August",
+    "standard": "August — the eighth month"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "agostos"
+  }
+ },
+ {
+  "lemma": "aun",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈawn/",
+  "tl_simple": "Se usa para decir que algo es verdad también en el caso más difícil o raro.",
+  "tl_standard": "Adverbio que significa incluso y destaca un caso extremo o inesperado.",
+  "example": "Aun así, quiero intentarlo otra vez.",
+  "glosses": {
+   "en": {
+    "simple": "even",
+    "standard": "even — as in even so; not aún, still"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cargo",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkaɾ.ɡo/",
+  "tl_simple": "Es el trabajo o el puesto que una persona tiene en una empresa o en un gobierno.",
+  "tl_standard": "Puesto o función que una persona desempeña en una organización o institución.",
+  "example": "Ana tiene un cargo importante en la empresa.",
+  "glosses": {
+   "en": {
+    "simple": "post; position",
+    "standard": "post; position; office — also in the phrase for in charge of"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "cargos"
+  }
+ },
+ {
+  "lemma": "comida",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.ˈmi.da/",
+  "tl_simple": "Lo que las personas y los animales toman para vivir, como el pan o la fruta.",
+  "tl_standard": "Alimento o conjunto de alimentos que se toman en una ocasión o en general.",
+  "example": "La comida de este restaurante es muy buena.",
+  "glosses": {
+   "en": {
+    "simple": "food; meal",
+    "standard": "food; meal; lunch — what is eaten"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "comidas"
+  }
+ },
+ {
+  "lemma": "enero",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/e.ˈne.ɾo/",
+  "tl_simple": "El primer mes del año, antes de febrero.",
+  "tl_standard": "Primer mes del año, entre diciembre y febrero.",
+  "example": "En enero empieza el año nuevo.",
+  "glosses": {
+   "en": {
+    "simple": "January",
+    "standard": "January — the first month"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "eneros"
+  }
+ },
+ {
+  "lemma": "experiencia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/eks.pe.ˈɾjen.sja/",
+  "tl_simple": "Lo que aprendes cuando haces algo muchas veces o vives algo.",
+  "tl_standard": "Conocimiento o práctica que se adquiere al hacer algo o al vivir una situación.",
+  "example": "Tiene mucha experiencia como profesora.",
+  "glosses": {
+   "en": {
+    "simple": "experience",
+    "standard": "experience — knowledge gained from practice"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "experiencias"
+  }
+ },
+ {
+  "lemma": "jefe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈxe.fe/",
+  "tl_simple": "La persona que manda en un grupo o en un lugar de trabajo.",
+  "tl_standard": "Persona que dirige un grupo, una empresa o una organización y da las órdenes.",
+  "example": "Mi jefe llega a las nueve.",
+  "glosses": {
+   "en": {
+    "simple": "boss; chief",
+    "standard": "boss; chief; head — person in charge"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "jefes",
+   "feminine": "jefa"
+  }
+ },
+ {
+  "lemma": "leer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/le.ˈeɾ/",
+  "tl_simple": "Mirar las letras de un libro y entender lo que dicen.",
+  "tl_standard": "Pasar la vista por un texto escrito para entender su significado.",
+  "example": "Me gusta leer antes de dormir.",
+  "glosses": {
+   "en": {
+    "simple": "to read",
+    "standard": "to read — books, texts, signs"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "llamar",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ʝa.ˈmaɾ/",
+  "tl_simple": "Hablar con una persona por teléfono o decir su nombre en voz alta para que venga.",
+  "tl_standard": "Comunicarse con alguien por teléfono o pedirle que venga diciendo su nombre.",
+  "example": "Te llamo cuando llegue a casa.",
+  "glosses": {
+   "en": {
+    "simple": "to call",
+    "standard": "to call; to phone — reflexive form means to be called"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "miembro",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈmjem.bɾo/",
+  "tl_simple": "Una persona que forma parte de un grupo, un club o un equipo.",
+  "tl_standard": "Persona que forma parte de una comunidad, organización o grupo.",
+  "example": "Es miembro del club de lectura.",
+  "glosses": {
+   "en": {
+    "simple": "member",
+    "standard": "member — person belonging to a group"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "miembros"
+  }
+ },
+ {
+  "lemma": "pena",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈpe.na/",
+  "tl_simple": "La tristeza que sientes cuando pasa algo malo o ves sufrir a alguien.",
+  "tl_standard": "Sentimiento de tristeza o compasión ante un sufrimiento o una desgracia.",
+  "example": "Me da pena verlo tan triste.",
+  "glosses": {
+   "en": {
+    "simple": "pity; sorrow",
+    "standard": "pity; sorrow; grief — with valer, to be worth it"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "penas"
+  }
+ },
+ {
+  "lemma": "producción",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pɾo.duk.ˈsjon/",
+  "tl_simple": "Cuando una fábrica o una persona hace cosas para vender o usar.",
+  "tl_standard": "Proceso de fabricar o crear bienes, o cantidad de bienes fabricados.",
+  "example": "La producción de coches bajó este año.",
+  "glosses": {
+   "en": {
+    "simple": "production",
+    "standard": "production — making goods, or amount made"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "producciones"
+  }
+ },
+ {
+  "lemma": "siglo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈsi.ɡlo/",
+  "tl_simple": "Un tiempo muy largo de cien años.",
+  "tl_standard": "Periodo de cien años.",
+  "example": "Vivimos en el siglo veintiuno.",
+  "glosses": {
+   "en": {
+    "simple": "century",
+    "standard": "century — a period of a hundred years"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "siglos"
+  }
+ },
+ {
+  "lemma": "cabo",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈka.bo/",
+  "tl_simple": "La parte final de una cosa larga, como una cuerda o un camino.",
+  "tl_standard": "Extremo o parte final de algo.",
+  "example": "Al cabo de una semana, volvió a casa.",
+  "glosses": {
+   "en": {
+    "simple": "end",
+    "standard": "end; tip — in phrases meaning after and to carry out"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "cabos"
+  }
+ },
+ {
+  "lemma": "común",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ko.ˈmun/",
+  "tl_simple": "Que pertenece a varias personas o que varias personas comparten.",
+  "tl_standard": "Que pertenece o se refiere a varias personas o cosas a la vez.",
+  "example": "Tenemos un amigo común en Madrid.",
+  "glosses": {
+   "en": {
+    "simple": "common; shared",
+    "standard": "common; shared — belonging to several people"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "comunes"
+  }
+ },
+ {
+  "lemma": "economía",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/e.ko.no.ˈmi.a/",
+  "tl_simple": "El dinero y el trabajo de un país, y cómo la gente compra y vende.",
+  "tl_standard": "Sistema de producción, comercio y consumo de bienes y servicios de un país o región.",
+  "example": "La economía del país crece poco a poco.",
+  "glosses": {
+   "en": {
+    "simple": "economy",
+    "standard": "economy; economics — money, work and trade of a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "economías"
+  }
+ },
+ {
+  "lemma": "espacio",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/es.ˈpa.sjo/",
+  "tl_simple": "El lugar libre que hay para poner cosas o para moverse.",
+  "tl_standard": "Lugar o extensión disponible para contener algo o moverse en él.",
+  "example": "No hay espacio para otra silla.",
+  "glosses": {
+   "en": {
+    "simple": "space; room",
+    "standard": "space; room — free area available"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "espacios"
+  }
+ },
+ {
+  "lemma": "febrero",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/fe.ˈbɾe.ɾo/",
+  "tl_simple": "El segundo mes del año, después de enero.",
+  "tl_standard": "Segundo mes del año, entre enero y marzo.",
+  "example": "En febrero hace frío en esta ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "February",
+    "standard": "February — the second month"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "febreros"
+  }
+ },
+ {
+  "lemma": "necesitar",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ne.se.si.ˈtaɾ/",
+  "tl_simple": "Querer algo porque te hace falta de verdad.",
+  "tl_standard": "Tener necesidad de algo o de alguien para un fin.",
+  "example": "Necesito ayuda con esta caja.",
+  "glosses": {
+   "en": {
+    "simple": "to need",
+    "standard": "to need; to require"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "stem_change": "none"
+  }
+ }
+]

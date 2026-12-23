@@ -1,0 +1,378 @@
+{
+ "core": {
+  "definition": "Verbo que expresa la realización de una acción o la creación de algo.",
+  "forms": [
+   "hacer",
+   "hago",
+   "haces",
+   "hace",
+   "hacemos",
+   "hacen",
+   "hecho",
+   "haciendo"
+  ],
+  "pos": "verb",
+  "primary_collocate": null,
+  "pronunciation": "/a.ˈseɾ/",
+  "register": "neutral",
+  "sentences": [
+   {
+    "target_word": "hago",
+    "text": "Yo hago la tarea por la tarde, después de la escuela."
+   },
+   {
+    "target_word": "haces",
+    "text": "¿Qué haces los fines de semana con tu familia?"
+   },
+   {
+    "target_word": "hace",
+    "text": "Mi madre hace una sopa de verduras muy rica."
+   },
+   {
+    "target_word": "hacemos",
+    "text": "Nosotros hacemos ejercicio en el parque todas las mañanas."
+   },
+   {
+    "target_word": "hacen",
+    "text": "Los niños hacen un dibujo para su maestra."
+   },
+   {
+    "target_word": "hacer",
+    "text": "Todavía tengo muchas cosas que hacer hoy en casa."
+   },
+   {
+    "target_word": "hecho",
+    "text": "Ya he hecho las compras para toda la semana."
+   },
+   {
+    "target_word": "haciendo",
+    "text": "Mi hermano está haciendo mucho ruido en la cocina."
+   },
+   {
+    "target_word": "hacer",
+    "text": "Para la cena voy a hacer arroz con pollo."
+   },
+   {
+    "target_word": "hacen",
+    "text": "Ellos hacen pan en casa los domingos."
+   }
+  ]
+ },
+ "lemma": "hacer",
+ "pos": "verb",
+ "sense_hint": "hacer: realizar una acción o crear algo",
+ "variants": {
+  "A": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /a.ˈseɾ/, with silent h and stress on the last syllable.",
+      "is_correct": true,
+      "text": "hacer"
+     },
+     {
+      "explanation": "azar is /a.ˈsaɾ/: it has /a/ where hacer has /e/ in the stressed syllable.",
+      "is_correct": false,
+      "text": "azar"
+     },
+     {
+      "explanation": "nacer is /na.ˈseɾ/: it adds an initial /n/ that hacer does not have, since the h is silent.",
+      "is_correct": false,
+      "text": "nacer"
+     },
+     {
+      "explanation": "asir is /a.ˈsiɾ/: it has /i/ where hacer has /e/ in the stressed syllable.",
+      "is_correct": false,
+      "text": "asir"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: hacer una sopa means to make a soup, which is what the mother prepares.",
+      "is_correct": true,
+      "text": "hace"
+     },
+     {
+      "explanation": "semantic: duerme means sleeps; a person cannot sleep a soup.",
+      "is_correct": false,
+      "text": "duerme"
+     },
+     {
+      "explanation": "semantic: lee means reads; a soup is food to prepare, not a text to read.",
+      "is_correct": false,
+      "text": "lee"
+     },
+     {
+      "explanation": "semantic: escucha means listens to; a soup makes no sound to listen to and is not prepared by listening.",
+      "is_correct": false,
+      "text": "escucha"
+     }
+    ],
+    "sentence_index": 2
+   },
+   "level_4": {
+    "base_form": "hacer",
+    "form_label": "presente, yo",
+    "options": [
+     {
+      "explanation": "Correct: the yo form of hacer is irregular hago, with a g before the -o ending.",
+      "is_correct": true,
+      "text": "hago"
+     },
+     {
+      "explanation": "haco is not a form of hacer; the yo form changes the c to g: hago.",
+      "is_correct": false,
+      "text": "haco"
+     },
+     {
+      "explanation": "haces is the tú form; the speaker is talking about himself or herself, so yo hago is needed.",
+      "is_correct": false,
+      "text": "haces"
+     },
+     {
+      "explanation": "hace is the él/ella/usted form; the speaker needs the yo form hago.",
+      "is_correct": false,
+      "text": "hace"
+     }
+    ],
+    "sentence_index": 0
+   },
+   "level_6": {
+    "correct_sentence_index": 2,
+    "sentence_index": 2,
+    "wrong_sentences": [
+     {
+      "explanation": "Spanish says cometer un error; hacer un error is an English calque of make a mistake.",
+      "text": "Ayer hice un error en el examen de matemáticas."
+     },
+     {
+      "explanation": "Spanish says tomar una decisión; hacer una decisión copies English make a decision.",
+      "text": "Ella hizo una decisión importante sobre su trabajo."
+     },
+     {
+      "explanation": "Spanish says cepillarse or lavarse los dientes; hacer los dientes copies English do my teeth.",
+      "text": "Siempre hago mis dientes antes de dormir."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     0,
+     2
+    ],
+    "corrected_sentence": "Ya he hecho las compras para toda la semana.",
+    "error_description": "The past participle of hacer is irregular hecho, not hacido; after he the participle hecho is required.",
+    "incorrect_sentence": "Ya he hacido las compras para toda la semana.",
+    "sentence_index": 6
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: ir a + infinitive expresses a near future plan, voy a hacer.",
+      "is_correct": true,
+      "text": "a"
+     },
+     {
+      "explanation": "voy de hacer is not used; ir takes a before an infinitive for a planned action.",
+      "is_correct": false,
+      "text": "de"
+     },
+     {
+      "explanation": "voy en hacer is not used; en does not link ir to an infinitive here.",
+      "is_correct": false,
+      "text": "en"
+     },
+     {
+      "explanation": "voy para hacer is not the planned-future construction; para + infinitive expresses purpose and would need a destination, as in voy a la cocina para hacer arroz.",
+      "is_correct": false,
+      "text": "para"
+     }
+    ],
+    "sentence": "Para la cena voy ___ hacer arroz con pollo.",
+    "sentence_index": 8
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: realizar is a synonym of hacer in the sense of carrying out an action or task.",
+      "is_correct": true,
+      "text": "realizar"
+     },
+     {
+      "explanation": "dormir means to sleep; it is neither a synonym nor an opposite of hacer.",
+      "is_correct": false,
+      "text": "dormir"
+     },
+     {
+      "explanation": "comer means to eat; it does not mean to do or make, nor the opposite.",
+      "is_correct": false,
+      "text": "comer"
+     },
+     {
+      "explanation": "leer means to read; it has no synonym or antonym relation to hacer.",
+      "is_correct": false,
+      "text": "leer"
+     }
+    ]
+   }
+  },
+  "B": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /a.ˈseɾ/, beginning with a vowel sound because the h is silent.",
+      "is_correct": true,
+      "text": "hacer"
+     },
+     {
+      "explanation": "ayer is /a.ˈʝeɾ/: it has /ʝ/ where hacer has /s/ in the stressed syllable.",
+      "is_correct": false,
+      "text": "ayer"
+     },
+     {
+      "explanation": "pacer is /pa.ˈseɾ/: it adds an initial /p/ that hacer does not have.",
+      "is_correct": false,
+      "text": "pacer"
+     },
+     {
+      "explanation": "yacer is /ʝa.ˈseɾ/: it begins with /ʝ/, while hacer begins with the vowel /a/.",
+      "is_correct": false,
+      "text": "yacer"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: hacer un dibujo means to make or draw a picture, which the children produce for their teacher.",
+      "is_correct": true,
+      "text": "hacen"
+     },
+     {
+      "explanation": "semantic: comen means eat; a drawing is something children create, not food they eat.",
+      "is_correct": false,
+      "text": "comen"
+     },
+     {
+      "explanation": "semantic: beben means drink; a drawing is not a liquid and cannot be drunk.",
+      "is_correct": false,
+      "text": "beben"
+     },
+     {
+      "explanation": "semantic: cantan means sing; a drawing is made with pencils, not sung.",
+      "is_correct": false,
+      "text": "cantan"
+     }
+    ],
+    "sentence_index": 4
+   },
+   "level_4": {
+    "base_form": "hacer",
+    "form_label": "participio pasado",
+    "options": [
+     {
+      "explanation": "Correct: hecho is the irregular past participle of hacer, used after he in he hecho.",
+      "is_correct": true,
+      "text": "hecho"
+     },
+     {
+      "explanation": "hacido is a regularised invention; hacer does not form its participle with -ido.",
+      "is_correct": false,
+      "text": "hacido"
+     },
+     {
+      "explanation": "haciendo is the gerund, used with estar; after he the past participle hecho is required.",
+      "is_correct": false,
+      "text": "haciendo"
+     },
+     {
+      "explanation": "hago is the present yo form; after he only the past participle can follow.",
+      "is_correct": false,
+      "text": "hago"
+     }
+    ],
+    "sentence_index": 6
+   },
+   "level_6": {
+    "correct_sentence_index": 9,
+    "sentence_index": 9,
+    "wrong_sentences": [
+     {
+      "explanation": "Spanish uses the verb sonreír, or esbozar una sonrisa; hacer una sonrisa copies English make a smile.",
+      "text": "Ella hace una sonrisa cuando me ve en la calle."
+     },
+     {
+      "explanation": "Spanish says prestar atención; hacer atención copies English pay attention with the wrong verb.",
+      "text": "Yo hago atención en clase cuando habla el profesor."
+     },
+     {
+      "explanation": "Spanish says tener un sueño or soñar; hacer un sueño copies English have a dream with the wrong verb.",
+      "text": "Anoche hice un sueño muy extraño con mi casa."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     1,
+     4
+    ],
+    "corrected_sentence": "Nosotros hacemos ejercicio en el parque todas las mañanas.",
+    "error_description": "With nosotros the present form is hacemos; hacen belongs to ellos, ellas or ustedes.",
+    "incorrect_sentence": "Nosotros hacen ejercicio en el parque todas las mañanas.",
+    "sentence_index": 3
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: por la tarde is the fixed expression for in the afternoon.",
+      "is_correct": true,
+      "text": "por"
+     },
+     {
+      "explanation": "bajo la tarde would mean under the afternoon; it cannot mark the time of day here.",
+      "is_correct": false,
+      "text": "bajo"
+     },
+     {
+      "explanation": "con la tarde would mean with the afternoon; it cannot mark when the homework is done.",
+      "is_correct": false,
+      "text": "con"
+     },
+     {
+      "explanation": "sin la tarde would mean without the afternoon; it cannot mark the time of day.",
+      "is_correct": false,
+      "text": "sin"
+     }
+    ],
+    "sentence": "Yo hago la tarea ___ la tarde, después de la escuela.",
+    "sentence_index": 0
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: deshacer means to undo, the opposite of hacer in the sense of making something.",
+      "is_correct": true,
+      "text": "deshacer"
+     },
+     {
+      "explanation": "viajar means to travel; it is neither a synonym nor an opposite of hacer.",
+      "is_correct": false,
+      "text": "viajar"
+     },
+     {
+      "explanation": "cantar means to sing; it does not mean to do or make, nor the opposite.",
+      "is_correct": false,
+      "text": "cantar"
+     },
+     {
+      "explanation": "escuchar means to listen; it has no synonym or antonym relation to hacer.",
+      "is_correct": false,
+      "text": "escuchar"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,499 @@
+[
+ {
+  "lemma": "física",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfi.si.ka/",
+  "tl_simple": "Es el estudio de cosas como la luz, el calor y cómo se mueven los objetos.",
+  "tl_standard": "Ciencia que estudia la materia, la energía y las leyes que rigen los fenómenos naturales.",
+  "example": "Mi hermana estudia física en la universidad.",
+  "glosses": {
+   "en": {
+    "simple": "physics",
+    "standard": "physics — the science of matter and energy"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "impuesto",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/im.ˈpwes.to/",
+  "tl_simple": "Es el dinero que la gente y las empresas pagan al gobierno.",
+  "tl_standard": "Cantidad de dinero que las personas y las empresas deben pagar al Estado según la ley.",
+  "example": "Cada año pagamos un impuesto por la casa.",
+  "glosses": {
+   "en": {
+    "simple": "tax",
+    "standard": "tax — money paid to the government"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "impuestos"
+  }
+ },
+ {
+  "lemma": "inmediatamente",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/in.me.dja.ta.ˈmen.te/",
+  "tl_simple": "Quiere decir ahora mismo, sin esperar nada de tiempo.",
+  "tl_standard": "Adverbio que indica que algo ocurre en el mismo momento, sin ninguna demora.",
+  "example": "Llamó al médico inmediatamente.",
+  "glosses": {
+   "en": {
+    "simple": "immediately",
+    "standard": "immediately; at once; right away"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "jueves",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈxwe.bes/",
+  "tl_simple": "Es el día de la semana que viene después del miércoles y antes del viernes.",
+  "tl_standard": "Día de la semana comprendido entre el miércoles y el viernes.",
+  "example": "El jueves tenemos clase de español.",
+  "glosses": {
+   "en": {
+    "simple": "Thursday",
+    "standard": "Thursday — the day after Wednesday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "jueves"
+  }
+ },
+ {
+  "lemma": "medicina",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/me.di.ˈsi.na/",
+  "tl_simple": "Es algo que tomas cuando estás enfermo para curarte o sentirte mejor, o para no enfermar.",
+  "tl_standard": "Sustancia que se toma o se aplica para curar, aliviar o prevenir una enfermedad.",
+  "example": "Toma esta medicina dos veces al día.",
+  "glosses": {
+   "en": {
+    "simple": "medicine",
+    "standard": "medicine — a substance taken to treat illness"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "medicinas"
+  }
+ },
+ {
+  "lemma": "mío",
+  "pos": "pronoun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈmi.o/",
+  "tl_simple": "Dice que una cosa pertenece a la persona que habla.",
+  "tl_standard": "Pronombre posesivo que indica que algo pertenece a la persona que habla.",
+  "example": "Ese libro es mío, no de Ana.",
+  "glosses": {
+   "en": {
+    "simple": "mine",
+    "standard": "mine — belonging to me"
+   }
+  },
+  "lexical": {
+   "person": "1",
+   "number": "sg",
+   "feminine": "mía",
+   "plural": "míos",
+   "feminine_plural": "mías"
+  }
+ },
+ {
+  "lemma": "novela",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/no.ˈbe.la/",
+  "tl_simple": "Es una historia larga e inventada que se cuenta en un libro.",
+  "tl_standard": "Obra literaria en prosa que narra una historia ficticia extensa con personajes y trama.",
+  "example": "Estoy leyendo una novela de amor.",
+  "glosses": {
+   "en": {
+    "simple": "novel",
+    "standard": "novel — a long work of fiction"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "novelas"
+  }
+ },
+ {
+  "lemma": "oh",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/ˈo/",
+  "tl_simple": "Es un sonido que hacemos cuando sentimos sorpresa u otra emoción fuerte.",
+  "tl_standard": "Interjección que expresa sorpresa u otra emoción repentina.",
+  "example": "¡Oh, qué casa tan bonita!",
+  "glosses": {
+   "en": {
+    "simple": "oh!",
+    "standard": "oh! — expresses surprise or another strong feeling"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "permiso",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/peɾ.ˈmi.so/",
+  "tl_simple": "Es cuando te dejan hacer algo.",
+  "tl_standard": "Autorización para hacer algo, dada por una persona o una autoridad.",
+  "example": "Pedí permiso para salir temprano.",
+  "glosses": {
+   "en": {
+    "simple": "permission",
+    "standard": "permission — being allowed to do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "permisos"
+  }
+ },
+ {
+  "lemma": "presentación",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pɾe.sen.ta.ˈsjon/",
+  "tl_simple": "Es cuando muestras o explicas algo a otras personas.",
+  "tl_standard": "Exposición oral o visual de un tema ante un público.",
+  "example": "Mañana hago una presentación en el trabajo.",
+  "glosses": {
+   "en": {
+    "simple": "presentation",
+    "standard": "presentation — a talk showing or explaining something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "presentaciones"
+  }
+ },
+ {
+  "lemma": "puente",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈpwen.te/",
+  "tl_simple": "Es una construcción que permite cruzar por encima de un río, una calle o un valle.",
+  "tl_standard": "Construcción que une dos puntos separados por un río, un valle u otro obstáculo para poder cruzarlo.",
+  "example": "Cruzamos el puente a pie.",
+  "glosses": {
+   "en": {
+    "simple": "bridge",
+    "standard": "bridge — structure for crossing over something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "puentes"
+  }
+ },
+ {
+  "lemma": "reconocimiento",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/re.ko.no.si.ˈmjen.to/",
+  "tl_simple": "Es cuando la gente valora algo bueno que una persona ha hecho.",
+  "tl_standard": "Valoración del mérito o la importancia de una persona o una obra.",
+  "example": "Recibió un reconocimiento por su trabajo.",
+  "glosses": {
+   "en": {
+    "simple": "recognition",
+    "standard": "recognition — acknowledgement of merit"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "reconocimientos"
+  }
+ },
+ {
+  "lemma": "regreso",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/re.ˈɡɾe.so/",
+  "tl_simple": "Es la vuelta a un lugar o a una situación de antes.",
+  "tl_standard": "Acción de volver a un lugar o a una situación anterior.",
+  "example": "Esperamos tu regreso el lunes.",
+  "glosses": {
+   "en": {
+    "simple": "return",
+    "standard": "return; comeback — coming back"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "regresos"
+  }
+ },
+ {
+  "lemma": "representante",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/re.pɾe.sen.ˈtan.te/",
+  "tl_simple": "Es una persona que habla o actúa en nombre de otras personas.",
+  "tl_standard": "Persona elegida o designada para actuar en nombre de un grupo, una empresa o un país.",
+  "example": "Es el representante de los estudiantes.",
+  "glosses": {
+   "en": {
+    "simple": "representative",
+    "standard": "representative — a person acting for others"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "representantes",
+   "feminine": "representante"
+  }
+ },
+ {
+  "lemma": "rosa",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈro.sa/",
+  "tl_simple": "Es una flor que crece en una planta que a menudo tiene espinas.",
+  "tl_standard": "Flor del rosal, formada por pétalos dispuestos en capas.",
+  "example": "Le regalé una rosa roja.",
+  "glosses": {
+   "en": {
+    "simple": "rose",
+    "standard": "rose — the flower, often red"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "rosas"
+  }
+ },
+ {
+  "lemma": "subir",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/su.ˈbiɾ/",
+  "tl_simple": "Es ir hacia un lugar más alto, como por unas escaleras o una montaña.",
+  "tl_standard": "Moverse o desplazarse hacia un lugar más alto que el de partida.",
+  "example": "Subimos a la montaña por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "to go up; to climb",
+    "standard": "to go up; to climb; to ascend"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "subido",
+   "irregular": false,
+   "present_yo": "subo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "tren",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtɾen/",
+  "tl_simple": "Es un vehículo largo que viaja sobre raíles y lleva personas o cosas.",
+  "tl_standard": "Vehículo formado por vagones unidos que circula sobre raíles para transportar personas o mercancías.",
+  "example": "El tren llega a las ocho.",
+  "glosses": {
+   "en": {
+    "simple": "train",
+    "standard": "train — rail vehicle with carriages"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "trenes"
+  }
+ },
+ {
+  "lemma": "utilizar",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/u.ti.li.ˈsaɾ/",
+  "tl_simple": "Es emplear una cosa para hacer algo o para conseguir un resultado.",
+  "tl_standard": "Emplear una cosa, un medio o un método para un fin determinado.",
+  "example": "Utilizo el teléfono para trabajar.",
+  "glosses": {
+   "en": {
+    "simple": "to use",
+    "standard": "to use; to utilise; to make use of"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "utilizado",
+   "irregular": false,
+   "present_yo": "utilizo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "víctima",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈbik.ti.ma/",
+  "tl_simple": "Es una persona que sufre un daño o muere por un accidente, un delito o una desgracia.",
+  "tl_standard": "Persona que sufre un daño o muere a causa de un accidente, un delito o un desastre.",
+  "example": "La víctima del accidente está en el hospital.",
+  "glosses": {
+   "en": {
+    "simple": "victim",
+    "standard": "victim — feminine form even for a man"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "víctimas"
+  }
+ },
+ {
+  "lemma": "bebé",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/be.ˈbe/",
+  "tl_simple": "Es una persona recién nacida o de muy poca edad.",
+  "tl_standard": "Niño o niña recién nacido o de muy corta edad.",
+  "example": "El bebé duerme en su cama.",
+  "glosses": {
+   "en": {
+    "simple": "baby",
+    "standard": "baby — a very young child"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "bebés",
+   "feminine": "bebé"
+  }
+ },
+ {
+  "lemma": "beneficio",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/be.ne.ˈfi.sjo/",
+  "tl_simple": "Es algo bueno que una persona recibe o consigue de una cosa o una situación.",
+  "tl_standard": "Ventaja o provecho que se obtiene de algo.",
+  "example": "El ejercicio tiene muchos beneficios para la salud.",
+  "glosses": {
+   "en": {
+    "simple": "benefit",
+    "standard": "benefit; advantage — something good gained"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "beneficios"
+  }
+ },
+ {
+  "lemma": "categoría",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.te.ɡo.ˈɾi.a/",
+  "tl_simple": "Es un grupo donde ponemos cosas o personas que son parecidas en algo.",
+  "tl_standard": "Clase o grupo en el que se ordenan personas o cosas según rasgos comunes.",
+  "example": "Hay varias categorías en el concurso.",
+  "glosses": {
+   "en": {
+    "simple": "category",
+    "standard": "category; class — a group of similar things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "categorías"
+  }
+ },
+ {
+  "lemma": "claramente",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/kla.ɾa.ˈmen.te/",
+  "tl_simple": "Quiere decir de una manera fácil de ver o de entender, sin dudas.",
+  "tl_standard": "Adverbio que indica que algo se percibe o se entiende con facilidad y sin confusión.",
+  "example": "Explicó el problema claramente.",
+  "glosses": {
+   "en": {
+    "simple": "clearly",
+    "standard": "clearly; plainly — in an easy-to-understand way"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "concurso",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈkuɾ.so/",
+  "tl_simple": "Es una prueba donde varias personas intentan ganar un premio o conseguir un puesto.",
+  "tl_standard": "Prueba en la que varias personas participan para obtener un premio o un puesto.",
+  "example": "Ganó el concurso de cocina.",
+  "glosses": {
+   "en": {
+    "simple": "contest; competition",
+    "standard": "contest; competition — event with a prize for the winner"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "concursos"
+  }
+ },
+ {
+  "lemma": "decreto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/de.ˈkɾe.to/",
+  "tl_simple": "Es una decisión oficial de una autoridad que hay que cumplir.",
+  "tl_standard": "Decisión oficial de una autoridad, especialmente del gobierno, con fuerza de norma.",
+  "example": "El gobierno publicó un decreto nuevo.",
+  "glosses": {
+   "en": {
+    "simple": "decree",
+    "standard": "decree — an official government order"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "decretos"
+  }
+ }
+]
