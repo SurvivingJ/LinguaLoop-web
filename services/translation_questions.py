@@ -46,7 +46,7 @@ logger = logging.getLogger(__name__)
 
 EXERCISE_TYPE = 'tl_nl_translation'
 TAG = 'translation_check'
-CHECK_VERSION = 1            # raise it to have every question checked again
+CHECK_VERSION = 2            # raise it to have every question checked again
 
 MIN_WRONG_OPTIONS = 2
 MAX_WRONG_OPTIONS = 3

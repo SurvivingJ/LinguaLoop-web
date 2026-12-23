@@ -43,12 +43,12 @@ def ask(monkeypatch):
 
 def reply(*options, answer_ok=True):
     return {'answer_ok': answer_ok, **{
-        str(i): {'rating': rating, 'natural': natural, 'reason': 'r'}
+        str(i): {'rating': rating, 'tense_only': False, 'natural': natural, 'reason': 'r'}
         for i, (rating, natural) in enumerate(options, 1)}}
 
 
 @pytest.mark.parametrize('rating,fault', [
-    (5, None), (4, None), (3, 'also_correct'), (2, 'also_correct'), (1, 'also_correct')])
+    (5, None), (4, 'also_correct'), (3, 'also_correct'), (2, 'also_correct'), (1, 'also_correct')])
 def test_a_high_rating_keeps_the_option_and_a_low_one_faults_it(ask, rating, fault):
     assert ask(reply((rating, True)), wrong=['a']).options[0].fault == fault
 
@@ -57,6 +57,12 @@ def test_an_option_that_gives_itself_away_is_a_fault(ask):
     verdict = ask(reply((5, False), (5, True)))
     assert verdict.faults == ['giveaway']
     assert verdict.good_options == ['b']
+
+
+def test_an_option_that_only_changes_the_tense_is_a_fault_whatever_its_rating(ask):
+    answer = reply((5, True), (5, True))
+    answer['1']['tense_only'] = True
+    assert ask(answer).faults == ['tense_only']
 
 
 def test_a_wrong_answer_is_a_fault_even_when_the_options_are_good(ask):
@@ -71,7 +77,8 @@ def test_the_prompt_names_the_sentence_answer_language_and_every_option(ask):
 @pytest.mark.parametrize('bad', [
     reply((5, True)),                                                    # option 2 missing
     {'answer_ok': True, '1': {'rating': 5}, '2': {'rating': 5}},          # the older reply shape
-    {'1': {'rating': 5, 'natural': True}, '2': {'rating': 5, 'natural': True}},
+    {k: v for k, v in reply((5, True), (5, True)).items() if k != 'answer_ok'},
+    {'answer_ok': True, '1': {'rating': 5, 'natural': True}, '2': {'rating': 5, 'natural': True}},
     reply(('high', True), (5, True)),
     reply((9, True), (5, True)),
 ])

@@ -32,7 +32,7 @@ def model(monkeypatch):
     def check(db, sentence, answer, wrong, language_id, nl):
         m.checks.append((sentence, answer, tuple(wrong), nl))
         return QuestionVerdict(answer not in m.bad_answers, tuple(
-            OptionVerdict(o, m.bad.get(o, 5), True) for o in wrong), 'm', 3)
+            OptionVerdict(o, m.bad.get(o, 5), False, True) for o in wrong), 'm', 3)
 
     def call(prompt, **kwargs):
         m.asked.append(prompt)

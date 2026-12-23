@@ -29,7 +29,7 @@ Raise `CHECK_VERSION` to have every question checked again.
 
 ## API / RPC Surface
 ### `check_translation_question(db, tl_sentence, correct_translation, wrong_options, language_id, nl_language_code): QuestionVerdict`
-- **Returns:** `answer_ok`, and per option `rating` (5 = good wrong option, 1 = also correct) and `natural`. An option is kept at `rating >= 4` and `natural`.
+- **Returns:** `answer_ok`, and per option `rating` (5 = good wrong option, 1 = also correct), `tense_only` (same statement at another time) and `natural`. An option is kept only when it is rated 5, not `tense_only`, and `natural`.
 - **Errors:** `JudgeUnavailable` (no reply), `UnreadableVerdict` (a verdict is missing). Neither is a pass.
 
 ### `check_question(db, content, language_id): Result`
@@ -42,6 +42,8 @@ Raise `CHECK_VERSION` to have every question checked again.
 1. **Decision:** repair questions, never hide them. **Rationale:** owner's instruction, 2026-12-23. **Alternatives rejected:** switching off all 843.
 2. **Decision:** a nightly sweep, not a check at the point of writing. **Rationale:** no code writes these questions today, and a sweep covers any source.
 3. **Decision:** no fail-open path. **Rationale:** the old check kept every option when the model was down, which looks like a pass.
+
+4. **Decision:** keep only options rated 5, and ask about tense separately (check version 2). **Rationale:** the first live run kept options rated 4, and 36 of the 58 questions it passed failed the stricter rule; read by hand, many differed only in tense. **Cost:** some fair options are rewritten too.
 
 ## Security Considerations
 No learner input and no learner data reach the prompts.

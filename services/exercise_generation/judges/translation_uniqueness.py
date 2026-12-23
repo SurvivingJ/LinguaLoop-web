@@ -2,7 +2,7 @@
 
 A multiple-choice translation question works only when the keyed answer is a
 right translation, every other option is a wrong one, and no option gives
-itself away. One model call answers all three, per question:
+itself away. One model call answers all of this, per question:
 
 * ``answer_ok``: the keyed answer is an accurate translation of the sentence.
 * ``rating`` per wrong option, 1-5, in the direction of *keep*:
@@ -13,6 +13,8 @@ itself away. One model call answers all three, per question:
   Writing it the intuitive way round would keep exactly the options this check
   exists to remove, and the question would still look well formed, so the
   direction is asserted in tests/test_translation_uniqueness_judge.py.
+* ``tense_only`` per wrong option: true when it says the same thing at another
+  time. The rating alone let many of these through, so it is asked separately.
 * ``natural`` per wrong option: false when the option is ungrammatical,
   contradicts itself or is in the wrong language, so that a learner can rule it
   out without reading the sentence.
@@ -41,9 +43,10 @@ logger = logging.getLogger(__name__)
 
 _cfg_cache: dict[int, dict] = {}                 # language_id -> cfg dict
 
-# A wrong option must be rated at least this. 3 is "arguable", and a learner
-# should not be marked wrong for an arguable choice.
-MIN_RATING = 4
+# A wrong option must be rated at least this. A learner should lose the mark only
+# for something clearly wrong; most options rated 4 were close rewordings when
+# read by hand (2026-12-23).
+MIN_RATING = 5
 
 
 class UnreadableVerdict(ValueError):
@@ -54,6 +57,7 @@ class UnreadableVerdict(ValueError):
 class OptionVerdict:
     text: str
     rating: float
+    tense_only: bool
     natural: bool
     reason: str = ''
 
@@ -61,6 +65,8 @@ class OptionVerdict:
     def fault(self) -> str | None:
         if self.rating < MIN_RATING:
             return 'also_correct'
+        if self.tense_only:
+            return 'tense_only'
         return None if self.natural else 'giveaway'
 
 
@@ -113,7 +119,7 @@ def _read_option(result: dict, number: int, text: str) -> OptionVerdict:
         raise UnreadableVerdict(f'no rating for option {number}') from None
     if not 1 <= rating <= 5:
         raise UnreadableVerdict(f'rating {rating} for option {number} is not 1-5')
-    return OptionVerdict(text, rating, _as_bool(entry.get('natural')),
+    return OptionVerdict(text, rating, _as_bool(entry.get('tense_only')), _as_bool(entry.get('natural')),
                          str(entry.get('reason') or '')[:200])
 
 
