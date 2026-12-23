@@ -83,6 +83,7 @@ If the pool empties before `target_minutes` is reached, the engine falls through
 
 - Practice sessions are free (no token cost), consistent with current Vocab Dojo and Exercises behavior.
 - Only first attempts update family confidence and BKT. Retries update FSRS scheduling but not confidence (unchanged from current).
+  Built 2026-12-23, not live yet (TASK-1381): the ladder counts the first answer to an exercise on each day; BKT still counts only the first ever.
 - All gate / stress-test mechanics from [[decisions/ADR-005-momentum-bands]] are preserved verbatim: ring clears, cross-session advancement, ring demotion on ≥ 3 consecutive failures, FSRS graduation.
 - A graduated word is owned by FSRS for scheduling. Mastered words appear in Maintenance via their FSRS due date; they appear in Acquisition only if they re-enter the `relearning` state.
 

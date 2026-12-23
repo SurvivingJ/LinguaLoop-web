@@ -156,6 +156,7 @@ All exercise assets are still generated once per word and cached permanently in 
 
 - A word can be in exactly one `word_state` at a time: `new`, `active`, `gated`, `pre_mastery`, `relearning`, or `mastered`.
 - Only first attempts move family confidence. Retries on the same exercise within a session affect FSRS scheduling but not BKT or family confidence.
+  Built 2026-12-23, not live yet (TASK-1381): the first answer to an exercise on each day counts, so a word with few exercises can still climb.
 - Once mastered, a word's `review_due_at` is `NULL` — FSRS owns it from here.
 - A lapse keeps the word's `gates_passed` flags: graduation is a path the learner has walked, even after a regression.
 - Ring demotion resets only the exit gate of the dropped-into ring. A demotion from R3 to R2 invalidates Gate A but leaves Gate B intact; the learner re-earns Gate A but skips Gate B when they climb back.

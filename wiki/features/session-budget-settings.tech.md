@@ -563,6 +563,7 @@ $$;
   "overdue and not done" is simply "still in the past".
 - **Due now** (`due_items`): the same two sources with `due_date <= p_date` and
   `review_due_at < v_local_start + interval '1 day'` (overdue plus due today).
+- **Built 2026-12-23, not live yet (TASK-1380):** `item_seconds` becomes the learner's average seconds per practice exercise, last 90 days, without the new-word drill (`learner_exercise_speed.sql`); `build_daily_session` keeps `new_word_minutes` for one new word before reviews (`daily_new_word_reserve.sql`).
 - `item_seconds = review_item_seconds(...)`; `overdue_minutes = overdue_items * item_seconds / 60`;
   `due_minutes = due_items * item_seconds / 60`.
 - **Threshold T** (minutes) = `REVIEW_BACKLOG_THRESHOLD_DAYS * GREATEST(REVIEW_ALLOWANCE_FLOOR_MIN, review_target_minutes / 7.0)`,

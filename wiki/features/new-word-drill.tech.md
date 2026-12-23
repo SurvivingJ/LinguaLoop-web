@@ -320,3 +320,9 @@ Compare words admitted after rollout with words admitted in the 60 days before:
 - cold-recall correctness at stages 2/3/4 (a direct 1-, 1- and 2-day retention curve);
 - minutes per word to graduation from intro, and words graduated per week.
 Script: `scripts/eval_new_word_drill.py` → `wiki/evaluations/new-word-drill-<date>.md`. Two learners: treat as a sanity check, not a significance test.
+
+## Block length (TASK-1380, 2026-12-23)
+
+A planned `acquisition` block (not a tail round) teaches `max(1, round(minutes / minutes per new word))` brand-new
+words (`new_words_for_minutes`, `block_for_session(max_new=…)`). `_fit_beside_new_words` then keeps only the ordinary
+exercises that fit in the remaining time. Drill reviews are not capped.

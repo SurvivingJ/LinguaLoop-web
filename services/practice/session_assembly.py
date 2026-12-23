@@ -32,6 +32,23 @@ def _lacks_content(item: Any) -> bool:
         and item.get('content') is None
 
 
+def _fit_beside_new_words(
+    payload: Dict[str, Any], block: Dict[str, Any], minutes: int, minutes_per_word: float,
+) -> None:
+    """Keep only the exercises that fit in the block's time beside its new words."""
+    new_words = sum(1 for w in block['words'] if w['stage'] == 1)
+    if not new_words:
+        return
+    left = (minutes - new_words * minutes_per_word) * 60
+    kept = []
+    for item in payload.get('items') or []:
+        if left <= 0:
+            break
+        kept.append(item)
+        left -= item.get('expected_seconds') or 45
+    payload['items'] = kept
+
+
 class SessionAssemblyMixin:
     """Session retrieval for PracticeSessionService (expects ``self.db``)."""
 
@@ -219,8 +236,16 @@ class SessionAssemblyMixin:
             if intro_ids and payload.get('items'):
                 payload['items'] = [i for i in payload['items']
                                     if i.get('sense_id') not in intro_ids]
-            block = intro_drill.block_for_session(self, user_id, language_id, mode,
-                                                  gloss_lang=nl_language_id)
+            # A planned new-word block holds the words its minutes were planned
+            # for; the rest of today's quota is offered after the session (tail).
+            planned = mode == 'acquisition' and not tail
+            mpnw = _plan.get_minutes_per_new_word(db, language_id) if planned else 0
+            block = intro_drill.block_for_session(
+                self, user_id, language_id, mode, gloss_lang=nl_language_id,
+                max_new=intro_drill.new_words_for_minutes(target_minutes, mpnw)
+                if planned else None)
+            if block and planned:
+                _fit_beside_new_words(payload, block, target_minutes, mpnw)
             if block:
                 payload['intro_drill'] = block
                 if payload.get('no_content_reason'):

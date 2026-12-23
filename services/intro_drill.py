@@ -441,14 +441,23 @@ def stage1_slots(service, user_id: str, language_id: int) -> int:
     return max(0, int(state['effective']) - int(state['started_today']))
 
 
+def new_words_for_minutes(minutes: float, minutes_per_word: float) -> int:
+    """How many new words a planned block of this length teaches: at least one."""
+    return max(1, round(minutes / minutes_per_word))
+
+
 def block_for_session(service, user_id: str, language_id: int, mode: str,
-                      gloss_lang: Optional[int] = None) -> Optional[dict]:
+                      gloss_lang: Optional[int] = None,
+                      max_new: Optional[int] = None) -> Optional[dict]:
+    """The drill words of one practice request; ``max_new`` caps the brand-new ones."""
     db = service.db
     today = _today(db, user_id, language_id)
     rows = due_rows(db, user_id, language_id, today)
     if not rows:
         return None
     slots = stage1_slots(service, user_id, language_id) if mode in ('acquisition', 'auto') else 0
+    if max_new is not None:
+        slots = min(slots, max_new)
     return build_block(db, user_id, language_id, select_block_rows(rows, mode, slots),
                        gloss_lang=gloss_lang)
 

@@ -11,9 +11,9 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 107 |
-| `[~]` Started | 19 |
-| `[?]` Waiting for a decision, a device, data or money | 77 |
+| `[ ]` To do | 106 |
+| `[~]` Started | 21 |
+| `[?]` Waiting for a decision, a device, data or money | 76 |
 | `[x]` Done, in files that still have open work | 306 |
 | Won't do or replaced | 6 |
 
@@ -22,7 +22,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
-| TASK-1381 | Ladder words cannot move up: they need 4 right answers a skill and have fewer unused exercises. A fix is proposed. |
+| TASK-1381, TASK-1380 | Built, but three migrations are not live. Until then ladder words cannot move up and new words get no time. |
 | TASK-1237 | One written migration is not live, so model-written explanations are lost at every restart. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
@@ -187,8 +187,8 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |---|---|---|---|---|
 | TASK-1370 | Migration notes say "pending" for migrations that are live | [ ] To do | XS |  |
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1380 | New words never fit inside the daily session | [?] Waiting | S | owner decision |
-| TASK-1381 | Ladder words run out of unused exercises before they can move up | [ ] To do | S |  |
+| TASK-1380 | New words never fit inside the daily session | [~] Started | S | built; apply migration 1, deploy, apply migration 2 |
+| TASK-1381 | Ladder words run out of unused exercises before they can move up | [~] Started | S | built; apply the migration |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

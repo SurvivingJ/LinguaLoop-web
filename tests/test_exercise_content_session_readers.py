@@ -530,7 +530,7 @@ def test_a_session_request_makes_at_most_two_hydrate_calls(monkeypatch):
     monkeypatch.setattr(intro_drill, 'route_untaught',
                         lambda *a, **k: {'admitted': [], 'deferred': []})
     monkeypatch.setattr(intro_drill, 'block_for_session',
-                        lambda svc, u, lang, mode, gloss_lang=None: intro_drill.build_block(
+                        lambda svc, u, lang, mode, gloss_lang=None, **k: intro_drill.build_block(
                             svc.db, u, lang, _ladder_rows(41), gloss_lang=gloss_lang))
     fake = FakeHydrate({'x1': {'q': 'one'}, 'x2': {'q': 'two'}, 'e1': {'q': 'e'}})
     monkeypatch.setattr(store, 'hydrate', fake)

@@ -452,3 +452,9 @@ Owner: "Yes fix task 1379 first. We should be able to review extra and reduce th
 
 ## [2026-12-23] query | How to fix TASK-1380 and TASK-1381
 Both tasks corrected with measurements: none of the owner's 56 due words has enough unused exercises to move up the ladder (TASK-1381), and an exercise takes about 13 seconds, not 4 or 45 (TASK-1380). Fixes proposed, nothing built.
+
+## [2026-12-23] update | Words can climb on seen exercises; one new word a day (TASK-1381, TASK-1380)
+Owner: "Build option 1 for task 1381. Build both for task 1380."
+- **Built and tried on the owner's plan (rolled back):** `ladder_first_answer_each_day`, `learner_exercise_speed`, `daily_new_word_reserve`, each with a rollback.
+- **Not live:** the first apply waited for a confirmation that did not come; the live functions are unchanged. `daily_new_word_reserve` must wait for the deploy.
+- **App (next deploy):** a planned new-word block holds only the words its minutes allow.
