@@ -1,0 +1,514 @@
+[
+ {
+  "lemma": "hermana",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/eɾ.ˈma.na/",
+  "tl_simple": "Es la hija de tu padre o de tu madre, como tú. Puede ser mayor o menor que tú.",
+  "tl_standard": "Mujer o niña que es hija de al menos uno de los padres de otra persona.",
+  "example": "Mi hermana vive en otra ciudad.",
+  "glosses": {
+   "en": {
+    "simple": "sister",
+    "standard": "sister — a daughter of your father or mother"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "hermanas",
+   "masculine": "hermano"
+  }
+ },
+ {
+  "lemma": "incluir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/in.klu.ˈiɾ/",
+  "tl_simple": "Es hacer que una cosa o una persona forme parte de algo.",
+  "tl_standard": "Hacer que una persona o cosa forme parte de un conjunto o de una lista.",
+  "example": "El precio incluye el desayuno.",
+  "glosses": {
+   "en": {
+    "simple": "to include",
+    "standard": "to include — to make something part of a whole"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "incluido",
+   "irregular": true,
+   "present_yo": "incluyo",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "líder",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈli.deɾ/",
+  "tl_simple": "Es la persona que guía o dirige a un grupo.",
+  "tl_standard": "Persona que encabeza o dirige un grupo, una organización o un movimiento.",
+  "example": "La líder del equipo habló con todos.",
+  "glosses": {
+   "en": {
+    "simple": "leader",
+    "standard": "leader — a person who heads or guides a group"
+   }
+  },
+  "lexical": {
+   "article": "el/la",
+   "gender": "m/f",
+   "plural": "líderes",
+   "feminine": "líder"
+  }
+ },
+ {
+  "lemma": "militar",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/mi.li.ˈtaɾ/",
+  "tl_simple": "Es una persona que forma parte de las fuerzas armadas de un país.",
+  "tl_standard": "Persona que forma parte de las fuerzas armadas de un país.",
+  "example": "Su hermano es militar y vive lejos.",
+  "glosses": {
+   "en": {
+    "simple": "soldier",
+    "standard": "soldier; service member — a member of a country's armed forces"
+   }
+  },
+  "lexical": {
+   "article": "el/la",
+   "gender": "m/f",
+   "plural": "militares",
+   "feminine": "militar"
+  }
+ },
+ {
+  "lemma": "rato",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈra.to/",
+  "tl_simple": "Es un tiempo corto, como unos minutos o un poco más.",
+  "tl_standard": "Periodo breve de tiempo.",
+  "example": "Espera un rato, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "a while; a short time",
+    "standard": "a while; a short time — a brief period, often a few minutes"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "ratos"
+  }
+ },
+ {
+  "lemma": "tribunal",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/tɾi.bu.ˈnal/",
+  "tl_simple": "Son los jueces que escuchan un caso y deciden según la ley.",
+  "tl_standard": "Órgano de justicia que juzga casos y dicta decisiones según la ley.",
+  "example": "El tribunal decidió a favor de la familia.",
+  "glosses": {
+   "en": {
+    "simple": "court",
+    "standard": "court — a body of justice that hears and decides cases"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "tribunales"
+  }
+ },
+ {
+  "lemma": "ésta",
+  "pos": "pronoun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈes.ta/",
+  "tl_simple": "Habla de una mujer o de una cosa como una casa, que está cerca.",
+  "tl_standard": "Pronombre demostrativo femenino singular que designa una persona o cosa cercana.",
+  "example": "Hay dos casas; ésta es la mía.",
+  "glosses": {
+   "en": {
+    "simple": "this one",
+    "standard": "this one — feminine singular, for someone or something near"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "number": "sg",
+   "masculine": "éste",
+   "plural": "éstas"
+  }
+ },
+ {
+  "lemma": "acabar",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/a.ka.ˈbaɾ/",
+  "tl_simple": "Es llegar al final de algo o hacer la última parte.",
+  "tl_standard": "Terminar algo o llegar a su final.",
+  "example": "Acabo el trabajo a las seis.",
+  "glosses": {
+   "en": {
+    "simple": "to finish; to end",
+    "standard": "to finish; to end — to reach or bring to the end"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "acabado",
+   "irregular": false,
+   "stem_change": "none",
+   "present_yo": "acabo"
+  }
+ },
+ {
+  "lemma": "amar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/a.ˈmaɾ/",
+  "tl_simple": "Es sentir un cariño muy fuerte por una persona o una cosa.",
+  "tl_standard": "Sentir un afecto profundo por una persona o una cosa.",
+  "example": "Ama a su familia con todo su corazón.",
+  "glosses": {
+   "en": {
+    "simple": "to love",
+    "standard": "to love — to feel deep affection for someone or something"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "amado",
+   "irregular": false,
+   "stem_change": "none",
+   "present_yo": "amo"
+  }
+ },
+ {
+  "lemma": "barrio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈba.rjo/",
+  "tl_simple": "Es una parte de una ciudad o pueblo donde vive gente.",
+  "tl_standard": "Parte de una ciudad o pueblo con características propias y vida vecinal.",
+  "example": "Vivo en un barrio tranquilo cerca del río.",
+  "glosses": {
+   "en": {
+    "simple": "neighbourhood; neighborhood",
+    "standard": "neighbourhood; neighborhood — a district of a town or city"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "barrios"
+  }
+ },
+ {
+  "lemma": "ciento",
+  "pos": "numeral",
+  "confidence": 0.94,
+  "pronunciation": "/ˈsjen.to/",
+  "tl_simple": "Es la cantidad que sigue al noventa y nueve cuando cuentas.",
+  "tl_standard": "Numeral cardinal que expresa diez veces diez.",
+  "example": "Tengo ciento cincuenta libros en casa.",
+  "glosses": {
+   "en": {
+    "simple": "hundred",
+    "standard": "hundred — ten times ten; shortens before a noun"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "before_noun": "cien"
+   }
+  }
+ },
+ {
+  "lemma": "comercial",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ko.meɾ.ˈsjal/",
+  "tl_simple": "Tiene que ver con comprar y vender cosas o servicios.",
+  "tl_standard": "Relativo al comercio y a la compraventa de bienes o servicios.",
+  "example": "Es un centro comercial muy grande.",
+  "glosses": {
+   "en": {
+    "simple": "commercial",
+    "standard": "commercial — relating to buying and selling"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "comerciales"
+  }
+ },
+ {
+  "lemma": "copa",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈko.pa/",
+  "tl_simple": "Es un vaso con pie, para beber vino u otra bebida.",
+  "tl_standard": "Vaso con pie y tallo, usado para beber vino u otras bebidas.",
+  "example": "Sirvió el vino en una copa grande.",
+  "glosses": {
+   "en": {
+    "simple": "wine glass",
+    "standard": "wine glass; stemmed glass — a glass with a stem, for wine"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "copas"
+  }
+ },
+ {
+  "lemma": "cuyo",
+  "pos": "determiner",
+  "confidence": 0.92,
+  "pronunciation": "/ˈku.ʝo/",
+  "tl_simple": "Dice de quién o de qué es algo, dentro de una frase más larga.",
+  "tl_standard": "Determinante relativo que expresa posesión o pertenencia.",
+  "example": "Es la escritora cuyo libro leí ayer.",
+  "glosses": {
+   "en": {
+    "simple": "whose",
+    "standard": "whose — relative, showing who or what something belongs to"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "feminine": "cuya",
+    "plural": "cuyos",
+    "feminine_plural": "cuyas"
+   }
+  }
+ },
+ {
+  "lemma": "exterior",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/eks.te.ˈɾjoɾ/",
+  "tl_simple": "Está fuera o en la parte de fuera de algo.",
+  "tl_standard": "Que está fuera o en la parte externa de algo.",
+  "example": "La pared exterior es de piedra.",
+  "glosses": {
+   "en": {
+    "simple": "outer; exterior",
+    "standard": "outer; exterior — on or towards the outside"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "exteriores"
+  }
+ },
+ {
+  "lemma": "habitante",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.bi.ˈtan.te/",
+  "tl_simple": "Es una persona que vive en un lugar.",
+  "tl_standard": "Persona que vive habitualmente en un lugar.",
+  "example": "La ciudad tiene muchos habitantes.",
+  "glosses": {
+   "en": {
+    "simple": "inhabitant; resident",
+    "standard": "inhabitant; resident — a person who lives in a place"
+   }
+  },
+  "lexical": {
+   "article": "el/la",
+   "gender": "m/f",
+   "plural": "habitantes",
+   "feminine": "habitante"
+  }
+ },
+ {
+  "lemma": "honor",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/o.ˈnoɾ/",
+  "tl_simple": "Es actuar bien y merecer el respeto de los demás.",
+  "tl_standard": "Cualidad moral que lleva a actuar bien y a merecer respeto.",
+  "example": "Defendió su honor con la verdad.",
+  "glosses": {
+   "en": {
+    "simple": "honour; honor",
+    "standard": "honour; honor — a moral quality that deserves respect"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "institución",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ins.ti.tu.ˈsjon/",
+  "tl_simple": "Es una organización, como una escuela, un banco o un museo.",
+  "tl_standard": "Organización establecida con un fin determinado, como enseñar o prestar un servicio.",
+  "example": "La universidad es una institución muy antigua.",
+  "glosses": {
+   "en": {
+    "simple": "institution",
+    "standard": "institution — an established organisation with a public purpose"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "instituciones"
+  }
+ },
+ {
+  "lemma": "mejorar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/me.xo.ˈɾaɾ/",
+  "tl_simple": "Es hacerse mejor o hacer que algo sea mejor.",
+  "tl_standard": "Hacer mejor algo o llegar a estar en mejor estado.",
+  "example": "Quiero mejorar mi español este año.",
+  "glosses": {
+   "en": {
+    "simple": "to improve",
+    "standard": "to improve — to make or become better"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "mejorado",
+   "irregular": false,
+   "stem_change": "none",
+   "present_yo": "mejoro"
+  }
+ },
+ {
+  "lemma": "oficial",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/o.fi.ˈsjal/",
+  "tl_simple": "Es una persona con un cargo de mando en las fuerzas armadas o la policía.",
+  "tl_standard": "Persona que ocupa un puesto de mando en las fuerzas armadas o en la policía.",
+  "example": "La oficial dio las órdenes al grupo.",
+  "glosses": {
+   "en": {
+    "simple": "officer",
+    "standard": "officer — a person with a rank of command"
+   }
+  },
+  "lexical": {
+   "article": "el/la",
+   "gender": "m/f",
+   "plural": "oficiales",
+   "feminine": "oficial"
+  }
+ },
+ {
+  "lemma": "parque",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈpaɾ.ke/",
+  "tl_simple": "Es un lugar con árboles y zonas verdes donde la gente puede pasear y descansar.",
+  "tl_standard": "Terreno con árboles y zonas verdes para pasear y descansar.",
+  "example": "Los niños juegan en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "park",
+    "standard": "park — a green area for walking and resting"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "parques"
+  }
+ },
+ {
+  "lemma": "triste",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈtɾis.te/",
+  "tl_simple": "Puede decir que una persona siente pena o que algo da pena.",
+  "tl_standard": "Que siente pena o que produce pena.",
+  "example": "Hoy estoy triste porque llueve.",
+  "glosses": {
+   "en": {
+    "simple": "sad",
+    "standard": "sad — feeling sorrow or causing sorrow"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "tristes"
+  }
+ },
+ {
+  "lemma": "contrato",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈtɾa.to/",
+  "tl_simple": "Es un acuerdo formal entre dos o más partes, muchas veces escrito y firmado.",
+  "tl_standard": "Acuerdo formal entre dos o más partes, a menudo escrito, que crea obligaciones.",
+  "example": "Firmé el contrato ayer por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "contract",
+    "standard": "contract — a formal agreement, often written and signed"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "contratos"
+  }
+ },
+ {
+  "lemma": "debate",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/de.ˈba.te/",
+  "tl_simple": "Es una conversación en la que varias personas dan opiniones diferentes sobre un tema.",
+  "tl_standard": "Discusión formal en la que se exponen opiniones distintas sobre un asunto.",
+  "example": "El debate sobre la ciudad fue muy largo.",
+  "glosses": {
+   "en": {
+    "simple": "debate",
+    "standard": "debate — a formal discussion of differing opinions"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "debates"
+  }
+ },
+ {
+  "lemma": "diseño",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/di.ˈse.ɲo/",
+  "tl_simple": "Es la forma o el plan de cómo se hace una cosa, como un vestido o una casa.",
+  "tl_standard": "Forma, plan o dibujo según el cual se crea una cosa.",
+  "example": "Me gusta el diseño de esta silla.",
+  "glosses": {
+   "en": {
+    "simple": "design",
+    "standard": "design — the plan or form by which something is made"
+   }
+  },
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "diseños"
+  }
+ }
+]

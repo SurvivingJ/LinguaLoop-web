@@ -1,0 +1,521 @@
+[
+ {
+  "lemma": "surprise",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/syʁ.pʁiz/",
+  "tl_simple": "C'est quand quelque chose arrive sans que tu l'attendes. Tu peux être content ou très étonné.",
+  "tl_standard": "Événement ou chose inattendue qui provoque de l'étonnement.",
+  "example": "Quelle belle surprise, tu es venu me voir !",
+  "glosses": {
+   "en": {
+    "simple": "surprise",
+    "standard": "surprise; unexpected event — something you did not expect"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "surprises"
+  }
+ },
+ {
+  "lemma": "vent",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/vɑ̃/",
+  "tl_simple": "C'est l'air qui bouge dehors. Il peut pousser les feuilles et les nuages.",
+  "tl_standard": "Air en mouvement dans l'atmosphère.",
+  "example": "Le vent souffle fort aujourd'hui.",
+  "glosses": {
+   "en": {
+    "simple": "wind",
+    "standard": "wind — air moving outside"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "vents"
+  }
+ },
+ {
+  "lemma": "acte",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/akt/",
+  "tl_simple": "C'est quelque chose qu'une personne fait, un geste ou une action.",
+  "tl_standard": "Action accomplie par une personne.",
+  "example": "Sauver ce chien était un bel acte.",
+  "glosses": {
+   "en": {
+    "simple": "act; deed",
+    "standard": "act; deed — something a person does"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "actes"
+  }
+ },
+ {
+  "lemma": "bouche",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/buʃ/",
+  "tl_simple": "C'est la partie du visage qui sert à manger, à boire et à parler.",
+  "tl_standard": "Ouverture du visage qui sert à manger, à boire et à parler.",
+  "example": "Ouvre la bouche, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "mouth",
+    "standard": "mouth — opening in the face for eating and speaking"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "bouches"
+  }
+ },
+ {
+  "lemma": "capacité",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ka.pa.si.te/",
+  "tl_simple": "C'est le pouvoir de faire quelque chose, parce qu'on sait le faire ou qu'on en a la force.",
+  "tl_standard": "Aptitude ou pouvoir de faire quelque chose.",
+  "example": "Elle a la capacité de courir très longtemps.",
+  "glosses": {
+   "en": {
+    "simple": "ability",
+    "standard": "ability; capacity to do something — power to do it"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "capacités"
+  }
+ },
+ {
+  "lemma": "centrale",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/sɑ̃.tʁal/",
+  "tl_simple": "C'est une grande usine qui fabrique l'électricité pour les maisons et les villes.",
+  "tl_standard": "Usine qui produit de l'électricité.",
+  "example": "La centrale est près de la rivière.",
+  "glosses": {
+   "en": {
+    "simple": "power station",
+    "standard": "power station; power plant — factory that makes electricity"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "centrales"
+  }
+ },
+ {
+  "lemma": "chaud",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ʃo/",
+  "tl_simple": "Cela dit que la température est haute, comme le soleil en été ou une soupe qui brûle presque les doigts.",
+  "tl_standard": "Qui a une température élevée.",
+  "example": "Attention, la soupe est très chaude.",
+  "glosses": {
+   "en": {
+    "simple": "hot; warm",
+    "standard": "hot; warm — high in temperature"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "chaude",
+   "plural": "chauds",
+   "feminine_plural": "chaudes"
+  }
+ },
+ {
+  "lemma": "contexte",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.tɛkst/",
+  "tl_simple": "Ce sont les choses autour d'une phrase ou d'une histoire, qui aident à bien comprendre.",
+  "tl_standard": "Ensemble des circonstances qui entourent un fait ou un texte et aident à le comprendre.",
+  "example": "Dans ce contexte, ta phrase est claire.",
+  "glosses": {
+   "en": {
+    "simple": "context",
+    "standard": "context — circumstances around something that help explain it"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "contextes"
+  }
+ },
+ {
+  "lemma": "dessous",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/də.su/",
+  "tl_simple": "Cela dit qu'une chose est sous une autre, plus bas qu'elle.",
+  "tl_standard": "En position inférieure, sous quelque chose.",
+  "example": "Le chat se cache dessous.",
+  "glosses": {
+   "en": {
+    "simple": "underneath; below",
+    "standard": "underneath; below — in a lower position"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "extérieur",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ɛɡ.ze.ʁjœʁ/",
+  "tl_simple": "Cela dit qu'une chose est dehors, pas dedans, comme le côté d'une maison qu'on voit de la rue.",
+  "tl_standard": "Qui se trouve dehors ou qui concerne le dehors.",
+  "example": "Le mur extérieur de la maison est blanc.",
+  "glosses": {
+   "en": {
+    "simple": "outside; external",
+    "standard": "outside; external — on or from the outer side"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "extérieure",
+   "plural": "extérieurs",
+   "feminine_plural": "extérieures"
+  }
+ },
+ {
+  "lemma": "gueule",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ɡœl/",
+  "tl_simple": "C'est la partie de la tête d'un animal avec laquelle il mange. Pour une personne, c'est un mot pas très poli.",
+  "tl_standard": "Bouche d'un animal, et mot familier pour la bouche d'une personne.",
+  "example": "Le chien ouvre grand la gueule.",
+  "glosses": {
+   "en": {
+    "simple": "gob; mouth",
+    "standard": "mouth of an animal; gob — informal for a person's mouth"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "gueules",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "hauteur",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/o.tœʁ/",
+  "tl_simple": "C'est combien une chose est haute, du sol jusqu'en haut.",
+  "tl_standard": "Distance verticale du bas jusqu'au sommet de quelque chose.",
+  "example": "La hauteur de la porte est de deux mètres.",
+  "glosses": {
+   "en": {
+    "simple": "height",
+    "standard": "height — distance from the bottom to the top"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "hauteurs"
+  }
+ },
+ {
+  "lemma": "naissance",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/nɛ.sɑ̃s/",
+  "tl_simple": "C'est le moment où un bébé arrive au monde et commence à vivre.",
+  "tl_standard": "Moment où un enfant vient au monde.",
+  "example": "La naissance du bébé a rendu tout le monde heureux.",
+  "glosses": {
+   "en": {
+    "simple": "birth",
+    "standard": "birth — moment when a baby is born"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "naissances"
+  }
+ },
+ {
+  "lemma": "naître",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/nɛtʁ/",
+  "tl_simple": "Cela veut dire arriver au monde comme un bébé et commencer à vivre.",
+  "tl_standard": "Venir au monde, commencer à vivre.",
+  "example": "Mon petit frère est né en été.",
+  "glosses": {
+   "en": {
+    "simple": "to be born",
+    "standard": "to be born — come into the world as a baby"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "être",
+   "past_participle": "né",
+   "irregular": true,
+   "present_je": "nais",
+   "present_nous": "naissons",
+   "present_ils": "naissent"
+  }
+ },
+ {
+  "lemma": "opposition",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɔ.po.zi.sjɔ̃/",
+  "tl_simple": "C'est quand des personnes ne sont pas d'accord et disent non à une idée ou à un plan.",
+  "tl_standard": "Désaccord ou résistance contre une idée, un plan ou un pouvoir.",
+  "example": "Il y a une forte opposition à ce projet.",
+  "glosses": {
+   "en": {
+    "simple": "opposition",
+    "standard": "opposition — disagreement with or resistance to something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "oppositions"
+  }
+ },
+ {
+  "lemma": "processus",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pʁo.se.sys/",
+  "tl_simple": "Ce sont les étapes qui se suivent pour arriver à un résultat.",
+  "tl_standard": "Suite d'étapes qui mènent à un résultat.",
+  "example": "Le processus prend plusieurs semaines.",
+  "glosses": {
+   "en": {
+    "simple": "process",
+    "standard": "process — series of steps leading to a result"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "processus"
+  }
+ },
+ {
+  "lemma": "recevoir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁə.sə.vwaʁ/",
+  "tl_simple": "Cela veut dire qu'on te donne quelque chose et qu'il devient à toi, comme une lettre ou un cadeau.",
+  "tl_standard": "Obtenir quelque chose qui est donné ou envoyé.",
+  "example": "J'ai reçu ta lettre hier.",
+  "glosses": {
+   "en": {
+    "simple": "to receive; to get",
+    "standard": "to receive; to get — be given something"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "reçu",
+   "irregular": true,
+   "present_je": "reçois",
+   "present_nous": "recevons",
+   "present_ils": "reçoivent"
+  }
+ },
+ {
+  "lemma": "rencontrer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁɑ̃.kɔ̃.tʁe/",
+  "tl_simple": "Cela veut dire voir une personne et être avec elle, souvent pour la première fois ou après longtemps.",
+  "tl_standard": "Se trouver avec une personne, par hasard ou après un rendez-vous.",
+  "example": "J'ai rencontré Marie au marché.",
+  "glosses": {
+   "en": {
+    "simple": "to meet",
+    "standard": "to meet — come across or get together with someone"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "rencontré",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "rire",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ʁiʁ/",
+  "tl_simple": "Cela veut dire faire un bruit joyeux avec la bouche quand quelque chose est drôle.",
+  "tl_standard": "Exprimer la joie par un bruit de la bouche et du visage.",
+  "example": "Les enfants rient dans le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "to laugh",
+    "standard": "to laugh — make a happy sound when amused"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "ri",
+   "irregular": true,
+   "present_je": "ris",
+   "present_nous": "rions",
+   "present_ils": "rient"
+  }
+ },
+ {
+  "lemma": "réaliser",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ʁe.a.li.ze/",
+  "tl_simple": "Cela veut dire faire vraiment une chose qu'on avait dans la tête, comme un beau projet.",
+  "tl_standard": "Mettre en œuvre un projet ou atteindre un but.",
+  "example": "Elle a réalisé son rêve de voyager.",
+  "glosses": {
+   "en": {
+    "simple": "to carry out; to achieve",
+    "standard": "to carry out; to achieve — make a plan happen"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "réalisé",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "salut",
+  "pos": "interjection",
+  "confidence": 0.94,
+  "pronunciation": "/sa.ly/",
+  "tl_simple": "On dit ce petit mot à un ami quand on le voit, pour être gentil.",
+  "tl_standard": "Mot familier que l'on dit à quelqu'un que l'on connaît pour le saluer.",
+  "example": "Salut, comment vas-tu ?",
+  "glosses": {
+   "en": {
+    "simple": "hi; hello",
+    "standard": "hi; hello — informal greeting to a friend"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "sœur",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/sœʁ/",
+  "tl_simple": "C'est une fille ou une femme qui a la même maman ou le même papa que toi.",
+  "tl_standard": "Fille ou femme qui a les mêmes parents, ou l'un des deux, qu'une autre personne.",
+  "example": "Ma sœur habite à Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "sister",
+    "standard": "sister; female sibling — daughter of the same parent or parents"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sœurs",
+   "masculine": "frère"
+  }
+ },
+ {
+  "lemma": "vin",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/vɛ̃/",
+  "tl_simple": "C'est une boisson pour les grandes personnes, faite avec du raisin.",
+  "tl_standard": "Boisson alcoolisée faite avec du jus de raisin fermenté.",
+  "example": "Mon père boit un verre de vin rouge.",
+  "glosses": {
+   "en": {
+    "simple": "wine",
+    "standard": "wine — alcoholic drink made from grapes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "vins"
+  }
+ },
+ {
+  "lemma": "actuel",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ak.tɥɛl/",
+  "tl_simple": "Cela dit qu'une chose est de maintenant, du moment présent, pas du passé.",
+  "tl_standard": "Qui concerne le moment présent.",
+  "example": "Le président actuel est jeune.",
+  "glosses": {
+   "en": {
+    "simple": "current; present-day",
+    "standard": "current; present-day — of the present time, not actual"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "actuelle",
+   "plural": "actuels",
+   "feminine_plural": "actuelles"
+  }
+ },
+ {
+  "lemma": "approche",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/a.pʁɔʃ/",
+  "tl_simple": "C'est la façon de commencer à s'occuper d'un problème ou d'une question.",
+  "tl_standard": "Manière d'aborder un sujet ou un problème.",
+  "example": "Son approche du problème est simple.",
+  "glosses": {
+   "en": {
+    "simple": "approach",
+    "standard": "approach — way of dealing with something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "approches"
+  }
+ }
+]

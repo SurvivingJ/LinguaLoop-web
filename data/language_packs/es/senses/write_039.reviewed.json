@@ -1,0 +1,510 @@
+[
+ {
+  "lemma": "sonar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/so.ˈnaɾ/",
+  "tl_simple": "Una cosa hace un ruido o una música que puedes oír.",
+  "tl_standard": "Producir un sonido audible o emitir una señal sonora.",
+  "example": "El teléfono suena en la cocina.",
+  "glosses": {
+   "en": {
+    "simple": "to sound; to ring",
+    "standard": "to sound; to ring — make a noise or be heard"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "sonado",
+   "irregular": false,
+   "present_yo": "sueno",
+   "stem_change": "o>ue"
+  }
+ },
+ {
+  "lemma": "suponer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/su.po.ˈneɾ/",
+  "tl_simple": "Piensas que algo es verdad aunque no lo sabes seguro.",
+  "tl_standard": "Considerar algo como verdadero sin tener certeza completa de ello.",
+  "example": "Supongo que Ana viene mañana.",
+  "glosses": {
+   "en": {
+    "simple": "to suppose; to assume",
+    "standard": "to suppose; to assume — think something true without certainty"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "supuesto",
+   "irregular": true,
+   "present_yo": "supongo",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "abogado",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/a.bo.ˈɡa.do/",
+  "tl_simple": "Es una persona que ayuda a la gente con las leyes o habla por ella ante un juez.",
+  "tl_standard": "Persona titulada que asesora en asuntos legales o representa a clientes ante los tribunales.",
+  "example": "Mi hermana es abogada en Madrid.",
+  "glosses": {
+   "en": {
+    "simple": "lawyer",
+    "standard": "lawyer; attorney — advises people and represents them in court"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "abogados",
+   "feminine": "abogada"
+  }
+ },
+ {
+  "lemma": "abrir",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/a.ˈbɾiɾ/",
+  "tl_simple": "Haces que una puerta, una caja, los ojos u otra cosa deje de estar cerrada.",
+  "tl_standard": "Hacer que algo cerrado deje de estarlo, dejando libre el paso o el interior.",
+  "example": "Abre la ventana, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "to open",
+    "standard": "to open — make something closed no longer closed"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "abierto",
+   "irregular": true,
+   "present_yo": "abro",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "andar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/an.ˈdaɾ/",
+  "tl_simple": "Te mueves de un lugar a otro con los pies, sin correr.",
+  "tl_standard": "Moverse de un lugar a otro dando pasos, sin correr.",
+  "example": "Andamos hasta la plaza cada tarde.",
+  "glosses": {
+   "en": {
+    "simple": "to walk",
+    "standard": "to walk — move on foot, not run"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "andado",
+   "irregular": true,
+   "present_yo": "ando",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "antiguo",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/an.ˈti.ɡwo/",
+  "tl_simple": "Dice que una cosa es de hace mucho tiempo.",
+  "tl_standard": "Que existe o procede de un tiempo muy pasado.",
+  "example": "Visitamos un castillo muy antiguo.",
+  "glosses": {
+   "en": {
+    "simple": "old; ancient",
+    "standard": "old; ancient — from long ago, not new"
+   }
+  },
+  "lexical": {
+   "feminine": "antigua",
+   "plural": "antiguos",
+   "plural_feminine": "antiguas"
+  }
+ },
+ {
+  "lemma": "bastar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bas.ˈtaɾ/",
+  "tl_simple": "Algo es todo lo que se necesita y no hace falta más.",
+  "tl_standard": "Ser suficiente algo para un fin o una necesidad.",
+  "example": "Con dos horas basta para terminar.",
+  "glosses": {
+   "en": {
+    "simple": "to be enough",
+    "standard": "to be enough — be all that is needed"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "bastado",
+   "irregular": false,
+   "stem_change": "none",
+   "present_yo": "basto"
+  }
+ },
+ {
+  "lemma": "carga",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈkaɾ.ɡa/",
+  "tl_simple": "Son las cosas que lleva un camión, un barco, un avión o una persona.",
+  "tl_standard": "Conjunto de mercancías o peso que se transporta.",
+  "example": "El camión lleva una carga pesada.",
+  "glosses": {
+   "en": {
+    "simple": "load; cargo",
+    "standard": "load; cargo — goods carried by a vehicle or person"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cargas"
+  }
+ },
+ {
+  "lemma": "cita",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈsi.ta/",
+  "tl_simple": "Es una hora y un lugar que dos o más personas acuerdan para verse.",
+  "tl_standard": "Encuentro acordado entre dos o más personas en un lugar y una hora determinados.",
+  "example": "Tengo una cita con el médico mañana.",
+  "glosses": {
+   "en": {
+    "simple": "appointment",
+    "standard": "appointment — an arranged time to meet someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "citas"
+  }
+ },
+ {
+  "lemma": "consumo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kon.ˈsu.mo/",
+  "tl_simple": "Es la cantidad de algo que se usa o se gasta, como comida, agua o energía.",
+  "tl_standard": "Cantidad de un bien o recurso que se utiliza o se gasta.",
+  "example": "El consumo de agua baja en invierno.",
+  "glosses": {
+   "en": {
+    "simple": "consumption",
+    "standard": "consumption — amount of something used"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "contexto",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kon.ˈteks.to/",
+  "tl_simple": "Son las cosas que pasan alrededor de un hecho o de unas palabras y ayudan a entenderlos.",
+  "tl_standard": "Conjunto de circunstancias que rodean un hecho o un mensaje y ayudan a interpretarlo.",
+  "example": "En este contexto, la palabra es clara.",
+  "glosses": {
+   "en": {
+    "simple": "context",
+    "standard": "context — surrounding facts that help explain something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "contextos"
+  }
+ },
+ {
+  "lemma": "correo",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ko.ˈre.o/",
+  "tl_simple": "Son las cartas y los paquetes que una persona envía a otra.",
+  "tl_standard": "Conjunto de cartas y paquetes que se envían y se reciben.",
+  "example": "El correo llega por la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "mail; post",
+    "standard": "mail; post — letters and parcels sent to people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "correos"
+  }
+ },
+ {
+  "lemma": "ejercicio",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/e.xeɾ.ˈsi.sjo/",
+  "tl_simple": "Es una actividad que haces para practicar algo o cuidar tu cuerpo.",
+  "tl_standard": "Actividad realizada para practicar una habilidad o mantener el cuerpo en forma.",
+  "example": "Hago ejercicio en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "exercise",
+    "standard": "exercise — activity done to practise or keep fit"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "ejercicios"
+  }
+ },
+ {
+  "lemma": "elegir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/e.le.ˈxiɾ/",
+  "tl_simple": "Escoges una cosa o una persona entre varias.",
+  "tl_standard": "Seleccionar a una persona o cosa entre varias opciones.",
+  "example": "Elige un libro de la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "to choose; to elect",
+    "standard": "to choose; to elect — pick one from several options"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "elegido",
+   "irregular": true,
+   "present_yo": "elijo",
+   "stem_change": "e>i"
+  }
+ },
+ {
+  "lemma": "figura",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/fi.ˈɡu.ɾa/",
+  "tl_simple": "Es la forma visible que tiene una cosa, una persona o un animal.",
+  "tl_standard": "Forma exterior visible de un cuerpo.",
+  "example": "La figura del caballo es de madera.",
+  "glosses": {
+   "en": {
+    "simple": "figure; shape",
+    "standard": "figure; shape — visible form of something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "figuras"
+  }
+ },
+ {
+  "lemma": "genial",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/xe.ˈnjal/",
+  "tl_simple": "Una persona o una cosa es muy buena y produce mucha admiración o agrado.",
+  "tl_standard": "Que es excelente o produce gran admiración y agrado.",
+  "example": "Es una idea genial para la fiesta.",
+  "glosses": {
+   "en": {
+    "simple": "great; brilliant",
+    "standard": "great; brilliant — very good and pleasing"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "geniales"
+  }
+ },
+ {
+  "lemma": "menor",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/me.ˈnoɾ/",
+  "tl_simple": "Es una persona que todavía no tiene la edad de un adulto según la ley.",
+  "tl_standard": "Persona que no ha alcanzado la edad legal de adulto.",
+  "example": "Un menor no puede entrar solo.",
+  "glosses": {
+   "en": {
+    "simple": "minor",
+    "standard": "minor — a person below the legal adult age"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "menores",
+   "feminine": "menor"
+  }
+ },
+ {
+  "lemma": "municipal",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/mu.ni.si.ˈpal/",
+  "tl_simple": "Una cosa es de una ciudad o un pueblo o de su gobierno local.",
+  "tl_standard": "Perteneciente o relativo a una población o a su administración local.",
+  "example": "La biblioteca municipal abre temprano.",
+  "glosses": {
+   "en": {
+    "simple": "municipal",
+    "standard": "municipal — of a town or city and its local government"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "municipales"
+  }
+ },
+ {
+  "lemma": "nueve",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈnwe.be/",
+  "tl_simple": "Es la cantidad que sigue al ocho cuando cuentas.",
+  "tl_standard": "Numeral cardinal que expresa la cantidad resultante de sumar uno a ocho.",
+  "example": "Tengo nueve libros en casa.",
+  "glosses": {
+   "en": {
+    "simple": "nine",
+    "standard": "nine — cardinal number after eight"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "objeto",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ob.ˈxe.to/",
+  "tl_simple": "Es una cosa que puedes ver o tocar.",
+  "tl_standard": "Cosa material que se puede ver o tocar.",
+  "example": "Hay un objeto raro en la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "object; thing",
+    "standard": "object; thing — something you can see or touch"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "objetos"
+  }
+ },
+ {
+  "lemma": "publicación",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pu.bli.ka.ˈsjon/",
+  "tl_simple": "Es un libro, una revista u otro contenido que se pone a disposición de la gente.",
+  "tl_standard": "Obra escrita, impresa o digital que se pone a disposición del público.",
+  "example": "La publicación sale cada mes.",
+  "glosses": {
+   "en": {
+    "simple": "publication",
+    "standard": "publication — a written or digital work made public"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "publicaciones"
+  }
+ },
+ {
+  "lemma": "tratamiento",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/tɾa.ta.ˈmjen.to/",
+  "tl_simple": "Son los cuidados que recibe una persona enferma para curar o aliviar su enfermedad.",
+  "tl_standard": "Conjunto de cuidados y medios empleados para curar o aliviar una enfermedad.",
+  "example": "El tratamiento dura dos semanas.",
+  "glosses": {
+   "en": {
+    "simple": "treatment",
+    "standard": "treatment — medical care given to a sick person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "tratamientos"
+  }
+ },
+ {
+  "lemma": "villa",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈbi.ʝa/",
+  "tl_simple": "Es una población pequeña donde vive gente, con sus calles.",
+  "tl_standard": "Población pequeña, generalmente mayor que una aldea.",
+  "example": "Mi abuela vive en una villa tranquila.",
+  "glosses": {
+   "en": {
+    "simple": "small town",
+    "standard": "small town — a small populated place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "villas"
+  }
+ },
+ {
+  "lemma": "calor",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ka.ˈloɾ/",
+  "tl_simple": "Sientes que el aire o una cosa está muy caliente.",
+  "tl_standard": "Sensación producida por una temperatura alta.",
+  "example": "Hoy hace mucho calor en la calle.",
+  "glosses": {
+   "en": {
+    "simple": "heat; warmth",
+    "standard": "heat; warmth — feeling produced by a high temperature"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "conciencia",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/kon.ˈsjen.sja/",
+  "tl_simple": "Es la voz dentro de ti que te dice si algo está bien o mal.",
+  "tl_standard": "Sentido interior que permite juzgar la bondad o maldad de los propios actos.",
+  "example": "Su conciencia no lo deja dormir.",
+  "glosses": {
+   "en": {
+    "simple": "conscience",
+    "standard": "conscience — inner sense of right and wrong"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "conciencias"
+  }
+ }
+]

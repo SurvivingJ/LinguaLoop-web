@@ -1,0 +1,514 @@
+[
+ {
+  "lemma": "esso",
+  "pos": "pronoun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈes.so/",
+  "tl_simple": "Indica un uomo, un animale o una cosa già nominati, in modo formale e scritto.",
+  "tl_standard": "Pronome personale di terza persona singolare maschile, usato soprattutto nello scritto formale per riprendere una persona o una cosa già nominata.",
+  "example": "Questo libro è vecchio, ma esso è ancora utile.",
+  "glosses": {
+   "en": {
+    "simple": "it; he",
+    "standard": "it; he — masculine singular, formal written use"
+   }
+  },
+  "lexical": {
+   "forms": "esso, essa",
+   "gender": "m",
+   "number": "sg",
+   "person": "3",
+   "stressed": true
+  }
+ },
+ {
+  "lemma": "facilmente",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/fa.tʃil.ˈmen.te/",
+  "tl_simple": "In modo semplice, senza fatica.",
+  "tl_standard": "Senza difficoltà, con poca fatica.",
+  "example": "Ha superato l'esame facilmente.",
+  "glosses": {
+   "en": {
+    "simple": "easily",
+    "standard": "easily; with little effort"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "ricordo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ri.ˈkɔr.do/",
+  "tl_simple": "È una cosa del passato che hai ancora in mente.",
+  "tl_standard": "Immagine o pensiero di una persona o di un fatto del passato che resta nella mente.",
+  "example": "Ho un bel ricordo della nostra vacanza.",
+  "glosses": {
+   "en": {
+    "simple": "memory",
+    "standard": "memory; recollection — something from the past kept in mind"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "ricordi"
+  }
+ },
+ {
+  "lemma": "sentenza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/sen.ˈtɛn.tsa/",
+  "tl_simple": "È la decisione di un giudice in un processo.",
+  "tl_standard": "Decisione con cui un giudice o un tribunale conclude un processo.",
+  "example": "Il giudice ha letto la sentenza in aula.",
+  "glosses": {
+   "en": {
+    "simple": "sentence; ruling",
+    "standard": "sentence; ruling; judgement — a court's final decision"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sentenze"
+  }
+ },
+ {
+  "lemma": "uguale",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/u.ˈɡwa.le/",
+  "tl_simple": "Che è come un'altra cosa o persona, senza differenze importanti.",
+  "tl_standard": "Che non presenta differenze rilevanti rispetto a un'altra cosa o persona, o ha lo stesso valore.",
+  "example": "I due bicchieri sono uguali.",
+  "glosses": {
+   "en": {
+    "simple": "equal; the same",
+    "standard": "equal; the same — with no relevant difference or of the same value"
+   }
+  },
+  "lexical": {
+   "feminine": "uguale",
+   "plural_m": "uguali",
+   "plural_f": "uguali"
+  }
+ },
+ {
+  "lemma": "soffrire",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/sof.ˈfri.re/",
+  "tl_simple": "Provare dolore nel corpo o nell'animo.",
+  "tl_standard": "Provare dolore fisico o morale.",
+  "example": "Soffre molto per il mal di schiena.",
+  "glosses": {
+   "en": {
+    "simple": "to suffer",
+    "standard": "to suffer — to feel pain in body or mind"
+   }
+  },
+  "lexical": {
+   "class": "-ire",
+   "auxiliary": "avere",
+   "past_participle": "sofferto",
+   "irregular": true,
+   "present_io": "soffro"
+  }
+ },
+ {
+  "lemma": "triste",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈtri.ste/",
+  "tl_simple": "Chi si sente giù e senza gioia, o ciò che fa sentire così.",
+  "tl_standard": "Che prova tristezza, la mostra o la provoca.",
+  "example": "Oggi Marco è triste perché il suo cane è malato.",
+  "glosses": {
+   "en": {
+    "simple": "sad",
+    "standard": "sad; unhappy — feeling or causing sorrow"
+   }
+  },
+  "lexical": {
+   "feminine": "triste",
+   "plural_m": "tristi",
+   "plural_f": "tristi"
+  }
+ },
+ {
+  "lemma": "inserire",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/in.se.ˈri.re/",
+  "tl_simple": "Mettere una cosa dentro un'altra.",
+  "tl_standard": "Introdurre una cosa in un luogo, in un oggetto o in un insieme.",
+  "example": "Inserisci la moneta nella macchinetta.",
+  "glosses": {
+   "en": {
+    "simple": "to insert; to put in",
+    "standard": "to insert; to put in — to place something inside another thing"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "inserito",
+   "irregular": false,
+   "present_io": "inserisco"
+  }
+ },
+ {
+  "lemma": "insegnare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/in.seɲ.ˈɲa.re/",
+  "tl_simple": "Aiutare una persona a imparare una cosa.",
+  "tl_standard": "Far apprendere a qualcuno una materia, un'abilità o un modo di fare.",
+  "example": "Mia madre insegna inglese a scuola.",
+  "glosses": {
+   "en": {
+    "simple": "to teach",
+    "standard": "to teach — to help someone learn something"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "insegnato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "albero",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈal.be.ro/",
+  "tl_simple": "È una pianta con un tronco e rami.",
+  "tl_standard": "Pianta perenne con un tronco legnoso da cui partono rami.",
+  "example": "In giardino c'è un albero molto vecchio.",
+  "glosses": {
+   "en": {
+    "simple": "tree",
+    "standard": "tree — a plant with a trunk and branches"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "alberi"
+  }
+ },
+ {
+  "lemma": "proprietario",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pro.prje.ˈta.rjo/",
+  "tl_simple": "È la persona a cui appartiene qualcosa.",
+  "tl_standard": "Persona che possiede un bene, una casa o un'attività.",
+  "example": "Il proprietario del negozio è molto gentile.",
+  "glosses": {
+   "en": {
+    "simple": "owner",
+    "standard": "owner — the person who owns something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "proprietari",
+   "feminine": "proprietaria"
+  }
+ },
+ {
+  "lemma": "incidente",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/in.tʃi.ˈdɛn.te/",
+  "tl_simple": "È un fatto improvviso che può fare danni o male a qualcuno.",
+  "tl_standard": "Fatto improvviso e non voluto che può causare danni o ferite, per esempio uno scontro tra veicoli.",
+  "example": "C'è stato un incidente in autostrada stamattina.",
+  "glosses": {
+   "en": {
+    "simple": "accident",
+    "standard": "accident — a sudden unintended event that may cause harm"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "incidenti"
+  }
+ },
+ {
+  "lemma": "cervello",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/tʃer.ˈvɛl.lo/",
+  "tl_simple": "È la parte dentro la testa che ci aiuta a pensare, ricordare e muoverci.",
+  "tl_standard": "Organo nella testa coinvolto nel pensiero, nella memoria e nei movimenti del corpo.",
+  "example": "Il cervello umano è molto complesso.",
+  "glosses": {
+   "en": {
+    "simple": "brain",
+    "standard": "brain — the organ in the head involved in thought and memory"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "cervelli"
+  }
+ },
+ {
+  "lemma": "abitare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/a.bi.ˈta.re/",
+  "tl_simple": "Vivere in una casa o in un luogo.",
+  "tl_standard": "Avere la propria dimora in un luogo e viverci.",
+  "example": "Abito a Melbourne da due anni.",
+  "glosses": {
+   "en": {
+    "simple": "to live; to reside",
+    "standard": "to live; to reside — to have your home in a place"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "abitato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "traffico",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtraf.fi.ko/",
+  "tl_simple": "Sono i veicoli che circolano per le strade.",
+  "tl_standard": "Insieme dei veicoli che circolano lungo le strade di un luogo.",
+  "example": "A quest'ora c'è molto traffico in città.",
+  "glosses": {
+   "en": {
+    "simple": "traffic",
+    "standard": "traffic — the vehicles using the roads"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il"
+  }
+ },
+ {
+  "lemma": "montagna",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mon.ˈtaɲ.ɲa/",
+  "tl_simple": "È una parte molto alta della terra, più alta di una collina.",
+  "tl_standard": "Grande rilievo della superficie terrestre, molto più alto del terreno intorno.",
+  "example": "D'estate andiamo in montagna a camminare.",
+  "glosses": {
+   "en": {
+    "simple": "mountain",
+    "standard": "mountain — a very high part of the land"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "montagne"
+  }
+ },
+ {
+  "lemma": "cena",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtʃe.na/",
+  "tl_simple": "È il pasto che si mangia la sera.",
+  "tl_standard": "Pasto della sera.",
+  "example": "La cena è pronta, venite a tavola.",
+  "glosses": {
+   "en": {
+    "simple": "dinner; supper",
+    "standard": "dinner; supper — the evening meal"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "cene"
+  }
+ },
+ {
+  "lemma": "impedire",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/im.pe.ˈdi.re/",
+  "tl_simple": "Fare in modo che una cosa non succeda o che una persona non la faccia.",
+  "tl_standard": "Rendere impossibile un'azione o non permettere a qualcuno di compierla.",
+  "example": "La pioggia ci ha impedito di uscire.",
+  "glosses": {
+   "en": {
+    "simple": "to prevent; to stop",
+    "standard": "to prevent; to stop — to make something impossible"
+   }
+  },
+  "lexical": {
+   "class": "-ire (isc)",
+   "auxiliary": "avere",
+   "past_participle": "impedito",
+   "irregular": false,
+   "present_io": "impedisco"
+  }
+ },
+ {
+  "lemma": "ciascuno",
+  "pos": "determiner",
+  "confidence": 0.94,
+  "pronunciation": "/tʃa.ˈsku.no/",
+  "tl_simple": "Vuol dire ogni persona o cosa di un gruppo, presa una alla volta.",
+  "tl_standard": "Che si riferisce a ogni singolo elemento di un gruppo, preso uno per uno.",
+  "example": "Ciascuno studente ha il suo libro.",
+  "glosses": {
+   "en": {
+    "simple": "each; every",
+    "standard": "each; every — every single one in a group"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "ciascuna"
+  }
+ },
+ {
+  "lemma": "ciascuno",
+  "pos": "pronoun",
+  "confidence": 0.94,
+  "pronunciation": "/tʃa.ˈsku.no/",
+  "tl_simple": "Vuol dire ogni persona o cosa di un gruppo, una alla volta.",
+  "tl_standard": "Ogni persona o cosa di un gruppo, considerata singolarmente.",
+  "example": "Ciascuno di noi ha portato qualcosa da mangiare.",
+  "glosses": {
+   "en": {
+    "simple": "each one; everyone",
+    "standard": "each one; everyone — every one in a group"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "ciascuna"
+  }
+ },
+ {
+  "lemma": "appartenere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ap.par.te.ˈne.re/",
+  "tl_simple": "Essere di una persona o far parte di un gruppo.",
+  "tl_standard": "Essere proprietà di qualcuno oppure far parte di un gruppo o di una categoria.",
+  "example": "Questo libro appartiene a mia sorella.",
+  "glosses": {
+   "en": {
+    "simple": "to belong",
+    "standard": "to belong — to be owned by someone or part of a group"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "essere",
+   "past_participle": "appartenuto",
+   "irregular": true,
+   "present_io": "appartengo"
+  }
+ },
+ {
+  "lemma": "causare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kau.ˈza.re/",
+  "tl_simple": "Fare succedere una cosa, spesso brutta.",
+  "tl_standard": "Essere la ragione per cui qualcosa accade o si produce.",
+  "example": "L'incidente ha causato lunghe code.",
+  "glosses": {
+   "en": {
+    "simple": "to cause",
+    "standard": "to cause — to make something happen"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "causato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "intervista",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/in.ter.ˈvi.sta/",
+  "tl_simple": "È un incontro in cui una persona fa domande a un'altra.",
+  "tl_standard": "Colloquio in cui una persona pone domande a un'altra per ottenere informazioni o valutarne le capacità.",
+  "example": "Domani ho un'intervista per un nuovo lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "interview",
+    "standard": "interview — a meeting where someone asks questions"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "interviste"
+  }
+ },
+ {
+  "lemma": "ringraziare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/rin.ɡrat.ˈtsja.re/",
+  "tl_simple": "Dire grazie a una persona per qualcosa di buono che ha fatto o dato.",
+  "tl_standard": "Esprimere riconoscenza a qualcuno per qualcosa ricevuto o fatto.",
+  "example": "Voglio ringraziare tutti per l'aiuto.",
+  "glosses": {
+   "en": {
+    "simple": "to thank",
+    "standard": "to thank — to express gratitude to someone"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "ringraziato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "democratico",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/de.mo.ˈkra.ti.ko/",
+  "tl_simple": "Che fa partecipare le persone alle decisioni, per esempio con il voto.",
+  "tl_standard": "Che si fonda sulla partecipazione delle persone alle decisioni che le riguardano, di solito attraverso elezioni libere.",
+  "example": "L'Italia è un paese democratico.",
+  "glosses": {
+   "en": {
+    "simple": "democratic",
+    "standard": "democratic — based on people taking part in decisions"
+   }
+  },
+  "lexical": {
+   "feminine": "democratica",
+   "plural_m": "democratici",
+   "plural_f": "democratiche"
+  }
+ }
+]

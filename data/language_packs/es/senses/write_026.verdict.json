@@ -1,0 +1,107 @@
+{
+ "ok": 20,
+ "fixed": 5,
+ "skipped": 0,
+ "items": {
+  "dolor": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "efecto": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "isla": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "izquierda": {
+   "v": "ok",
+   "note": "ok: left side, politics excluded"
+  },
+  "mente": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "odio": {
+   "v": "ok",
+   "note": "ok: plural omitted, uncountable"
+  },
+  "presencia": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "profesor": {
+   "v": "ok",
+   "note": "ok: teacher, professor excluded"
+  },
+  "quizás": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "respeto": {
+   "v": "fix",
+   "note": "fix: child definition over-narrowed respect to not harming"
+  },
+  "ropa": {
+   "v": "ok",
+   "note": "ok: plural omitted, uncountable"
+  },
+  "totalmente": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "versión": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "chico": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "cielo": {
+   "v": "ok",
+   "note": "ok: sky, heaven excluded"
+  },
+  "cine": {
+   "v": "ok",
+   "note": "ok: cinema venue"
+  },
+  "cuestión": {
+   "v": "ok",
+   "note": "ok: matter/issue, not a question"
+  },
+  "escribir": {
+   "v": "fix",
+   "note": "fix: added present_yo escribo for complete verb lexical"
+  },
+  "formación": {
+   "v": "ok",
+   "note": "ok: training sense, plural omitted"
+  },
+  "importancia": {
+   "v": "fix",
+   "note": "fix: child definition required helping/affecting many people"
+  },
+  "industria": {
+   "v": "fix",
+   "note": "fix: child definition narrowed industry to large factories; broadened to goods/services"
+  },
+  "canal": {
+   "v": "fix",
+   "note": "fix: broadened channel beyond television to online services"
+  },
+  "cultural": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "derecha": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "económico": {
+   "v": "ok",
+   "note": "ok: economic, cheap excluded"
+  }
+ }
+}

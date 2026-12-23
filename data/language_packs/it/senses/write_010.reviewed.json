@@ -1,0 +1,493 @@
+[
+ {
+  "lemma": "entrare",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/en.ˈtra.re/",
+  "tl_simple": "Andare dentro un posto.",
+  "tl_standard": "Passare dall'esterno all'interno di un luogo o di un ambiente.",
+  "example": "Entra pure, la porta è aperta.",
+  "glosses": {
+   "en": {
+    "simple": "to enter; to go in",
+    "standard": "to enter; to go in; to come in"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "essere",
+   "past_participle": "entrato"
+  }
+ },
+ {
+  "lemma": "comunque",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/ko.ˈmun.kwe/",
+  "tl_simple": "Vuol dire che una cosa succede lo stesso, anche se c'è un problema.",
+  "tl_standard": "In ogni caso, nonostante quanto è stato detto o è successo.",
+  "example": "Piove, ma esco comunque.",
+  "glosses": {
+   "en": {
+    "simple": "anyway; however",
+    "standard": "anyway; however; in any case"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "comune",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ko.ˈmu.ne/",
+  "tl_simple": "È di tutti, non solo di una persona.",
+  "tl_standard": "Che appartiene a più persone o è condiviso da un gruppo.",
+  "example": "Abbiamo un amico comune.",
+  "glosses": {
+   "en": {
+    "simple": "common; shared",
+    "standard": "common; shared; belonging to everyone"
+   }
+  },
+  "lexical": {
+   "feminine": "comune",
+   "plural_m": "comuni",
+   "plural_f": "comuni"
+  }
+ },
+ {
+  "lemma": "comune",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ko.ˈmu.ne/",
+  "tl_simple": "È il gruppo di persone che governa una città o un paese. È anche il palazzo dove lavorano.",
+  "tl_standard": "Ente che amministra una città o un paese e la sede dei suoi uffici.",
+  "example": "Devo andare in comune per un documento.",
+  "glosses": {
+   "en": {
+    "simple": "municipality; town hall",
+    "standard": "municipality; town hall; city council"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "comuni"
+  }
+ },
+ {
+  "lemma": "sito",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈsi.to/",
+  "tl_simple": "È un posto su internet dove leggi pagine e guardi foto.",
+  "tl_standard": "Insieme di pagine su internet, raggiungibile con un indirizzo.",
+  "example": "Ho trovato l'orario sul sito della scuola.",
+  "glosses": {
+   "en": {
+    "simple": "website; site",
+    "standard": "website; web site; site"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "siti"
+  }
+ },
+ {
+  "lemma": "diritto",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/di.ˈrit.to/",
+  "tl_simple": "È una cosa che puoi fare o avere perché la legge o le regole lo permettono.",
+  "tl_standard": "Facoltà di fare o pretendere qualcosa, riconosciuta dalla legge o dalla morale.",
+  "example": "Ogni bambino ha diritto all'istruzione.",
+  "glosses": {
+   "en": {
+    "simple": "right",
+    "standard": "right; entitlement — what a person may legally or morally claim"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "diritti"
+  }
+ },
+ {
+  "lemma": "diritto",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/di.ˈrit.to/",
+  "tl_simple": "Vuol dire andare sempre avanti, senza girare.",
+  "tl_standard": "In linea retta, senza deviare né a destra né a sinistra.",
+  "example": "Vai sempre diritto e arrivi alla stazione.",
+  "glosses": {
+   "en": {
+    "simple": "straight ahead",
+    "standard": "straight ahead; straight on"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "davvero",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/dav.ˈve.ro/",
+  "tl_simple": "Lo dici quando una cosa è vera e vuoi che gli altri ci credano.",
+  "tl_standard": "In modo vero e certo, senza finzione.",
+  "example": "Questo film è davvero bello.",
+  "glosses": {
+   "en": {
+    "simple": "really; truly",
+    "standard": "really; truly; for real"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "iniziare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/i.ni.ˈtsja.re/",
+  "tl_simple": "Cominciare a fare una cosa.",
+  "tl_standard": "Dare inizio a qualcosa o avere inizio.",
+  "example": "La lezione inizia alle nove.",
+  "glosses": {
+   "en": {
+    "simple": "to begin; to start",
+    "standard": "to begin; to start — of an activity or event"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "both",
+   "past_participle": "iniziato"
+  }
+ },
+ {
+  "lemma": "politica",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/po.ˈli.ti.ka/",
+  "tl_simple": "È il lavoro di chi governa un paese e decide le regole per tutti.",
+  "tl_standard": "Attività di governo di uno Stato e di partecipazione alla vita pubblica.",
+  "example": "Mio padre segue la politica in televisione.",
+  "glosses": {
+   "en": {
+    "simple": "politics",
+    "standard": "politics; public affairs"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "tale",
+  "pos": "determiner",
+  "confidence": 0.92,
+  "pronunciation": "/ˈta.le/",
+  "tl_simple": "Serve a dire che una cosa è proprio di quel tipo.",
+  "tl_standard": "Di quella specie o qualità, così fatto.",
+  "example": "Non ho mai visto un tale traffico.",
+  "glosses": {
+   "en": {
+    "simple": "such; such a",
+    "standard": "such; such a; of that kind"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "number": "sg",
+   "plural": "tali"
+  }
+ },
+ {
+  "lemma": "lei",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlɛi/",
+  "tl_simple": "Parla di una donna o di una ragazza. Lo usi anche per parlare in modo gentile con una persona grande.",
+  "tl_standard": "Pronome per una donna o ragazza; usato anche come forma di cortesia.",
+  "example": "Lei abita vicino a noi.",
+  "glosses": {
+   "en": {
+    "simple": "she; her; you (formal)",
+    "standard": "she; her; you — formal address to one person"
+   }
+  },
+  "lexical": {
+   "person": "3",
+   "number": "sg",
+   "gender": "f",
+   "formal_use": "Lei"
+  }
+ },
+ {
+  "lemma": "video",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈvi.de.o/",
+  "tl_simple": "Sono immagini che si muovono e che guardi sul telefono o sul computer.",
+  "tl_standard": "Registrazione di immagini in movimento, da guardare su uno schermo.",
+  "example": "Ti mando un video del mare.",
+  "glosses": {
+   "en": {
+    "simple": "video",
+    "standard": "video; video clip"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "video",
+   "plural_type": "invariable"
+  }
+ },
+ {
+  "lemma": "ragazzo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ra.ˈgat.tso/",
+  "tl_simple": "È un bambino grande o un giovane uomo.",
+  "tl_standard": "Maschio giovane, dall'infanzia alla giovinezza.",
+  "example": "Quel ragazzo va a scuola con me.",
+  "glosses": {
+   "en": {
+    "simple": "boy; young man",
+    "standard": "boy; young man; lad"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "ragazzi",
+   "feminine": "ragazza"
+  }
+ },
+ {
+  "lemma": "aspettare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/a.spet.ˈta.re/",
+  "tl_simple": "Stare in un posto finché una persona o una cosa arriva.",
+  "tl_standard": "Attendere l'arrivo di qualcuno o qualcosa.",
+  "example": "Aspetto il treno alla stazione.",
+  "glosses": {
+   "en": {
+    "simple": "to wait for; to wait",
+    "standard": "to wait for; to wait; to await"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "aspettato"
+  }
+ },
+ {
+  "lemma": "forza",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfɔr.tsa/",
+  "tl_simple": "È la capacità di fare cose difficili con il corpo o con la mente.",
+  "tl_standard": "Capacità fisica o morale di agire, resistere o vincere una resistenza.",
+  "example": "Serve molta forza per aprire questa porta.",
+  "glosses": {
+   "en": {
+    "simple": "strength; force",
+    "standard": "strength; force; power"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "forze"
+  }
+ },
+ {
+  "lemma": "importante",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/im.por.ˈtan.te/",
+  "tl_simple": "È una cosa che conta molto e a cui devi fare attenzione.",
+  "tl_standard": "Che ha grande valore o conseguenze e merita attenzione.",
+  "example": "È una riunione importante per il lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "important",
+    "standard": "important; significant"
+   }
+  },
+  "lexical": {
+   "feminine": "importante",
+   "plural_m": "importanti",
+   "plural_f": "importanti"
+  }
+ },
+ {
+  "lemma": "ultimo",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈul.ti.mo/",
+  "tl_simple": "È quello che viene dopo tutti gli altri, alla fine, o quello più nuovo.",
+  "tl_standard": "Che viene dopo tutti gli altri o è il più recente.",
+  "example": "Prendo l'ultimo treno della sera.",
+  "glosses": {
+   "en": {
+    "simple": "last; latest",
+    "standard": "last; latest; final"
+   }
+  },
+  "lexical": {
+   "feminine": "ultima",
+   "plural_m": "ultimi",
+   "plural_f": "ultime"
+  }
+ },
+ {
+  "lemma": "idea",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/i.ˈdɛ.a/",
+  "tl_simple": "È un pensiero nuovo che ti viene in mente.",
+  "tl_standard": "Pensiero o immagine che si forma nella mente.",
+  "example": "Ho un'idea per il fine settimana.",
+  "glosses": {
+   "en": {
+    "simple": "idea",
+    "standard": "idea; notion"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "idee"
+  }
+ },
+ {
+  "lemma": "sistema",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/si.ˈstɛ.ma/",
+  "tl_simple": "È un insieme di parti che lavorano insieme in un certo modo.",
+  "tl_standard": "Insieme ordinato di elementi collegati che funzionano come un tutto.",
+  "example": "Il sistema dei treni funziona bene.",
+  "glosses": {
+   "en": {
+    "simple": "system",
+    "standard": "system; set of parts working together"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "sistemi"
+  }
+ },
+ {
+  "lemma": "migliore",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/miʎ.ˈʎo.re/",
+  "tl_simple": "È più buono o più bravo degli altri.",
+  "tl_standard": "Più buono, più bravo o più adatto rispetto ad altri o a tutti.",
+  "example": "Questo è il migliore ristorante della città.",
+  "glosses": {
+   "en": {
+    "simple": "better; best",
+    "standard": "better; best — comparative and superlative forms"
+   }
+  },
+  "lexical": {
+   "irregular": true,
+   "feminine": "migliore",
+   "plural_m": "migliori",
+   "plural_f": "migliori"
+  }
+ },
+ {
+  "lemma": "dato",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈda.to/",
+  "tl_simple": "È un'informazione, per esempio un numero.",
+  "tl_standard": "Elemento di informazione, per esempio un numero, usato per conoscere o decidere.",
+  "example": "Questo dato è importante per la ricerca.",
+  "glosses": {
+   "en": {
+    "simple": "piece of data; fact",
+    "standard": "piece of data; fact; datum"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "dati"
+  }
+ },
+ {
+  "lemma": "data",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈda.ta/",
+  "tl_simple": "È il giorno, il mese e l'anno in cui succede una cosa.",
+  "tl_standard": "Indicazione del giorno, mese e anno in cui qualcosa avviene.",
+  "example": "Qual è la data di oggi?",
+  "glosses": {
+   "en": {
+    "simple": "date",
+    "standard": "date; calendar date"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "date"
+  }
+ },
+ {
+  "lemma": "corso",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkor.so/",
+  "tl_simple": "È un insieme di lezioni per imparare una cosa.",
+  "tl_standard": "Serie di lezioni su una materia, per imparare o prepararsi.",
+  "example": "Seguo un corso di italiano online.",
+  "glosses": {
+   "en": {
+    "simple": "course",
+    "standard": "course; class — a series of lessons"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "corsi"
+  }
+ },
+ {
+  "lemma": "esempio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/e.ˈzɛm.pjo/",
+  "tl_simple": "È una cosa che mostri per far capire meglio un'idea.",
+  "tl_standard": "Caso concreto che serve a chiarire o dimostrare qualcosa.",
+  "example": "Ti faccio un esempio facile.",
+  "glosses": {
+   "en": {
+    "simple": "example",
+    "standard": "example; instance"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "esempi"
+  }
+ }
+]

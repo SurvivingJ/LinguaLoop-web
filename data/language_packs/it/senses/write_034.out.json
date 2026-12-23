@@ -1,0 +1,502 @@
+[
+ {
+  "lemma": "capitale",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ka.pi.ˈta.le/",
+  "tl_simple": "La città più importante di un paese, dove sta il governo.",
+  "tl_standard": "Città in cui ha sede il governo di uno Stato e che ne è il centro politico principale.",
+  "example": "Roma è la capitale d'Italia.",
+  "glosses": {
+   "en": {
+    "simple": "capital city",
+    "standard": "capital city — seat of government"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "capitali"
+  }
+ },
+ {
+  "lemma": "capitale",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/ka.pi.ˈta.le/",
+  "tl_simple": "Più importante di tutti gli altri, quello che conta di più.",
+  "tl_standard": "Che ha un'importanza fondamentale e sta al primo posto rispetto agli altri.",
+  "example": "È il problema capitale della città.",
+  "glosses": {
+   "en": {
+    "simple": "main; principal",
+    "standard": "main; principal; chief"
+   }
+  },
+  "lexical": {
+   "feminine": "capitale",
+   "plural_m": "capitali",
+   "plural_f": "capitali"
+  }
+ },
+ {
+  "lemma": "pregare",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/pre.ˈɡa.re/",
+  "tl_simple": "Parlare con Dio, in silenzio o ad alta voce, per chiedere aiuto o dire grazie.",
+  "tl_standard": "Rivolgersi a Dio o a una divinità con parole di richiesta, lode o ringraziamento.",
+  "example": "La sera prega prima di dormire.",
+  "glosses": {
+   "en": {
+    "simple": "to pray",
+    "standard": "to pray; to say a prayer"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "pregato"
+  }
+ },
+ {
+  "lemma": "controllare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/kon.trol.ˈla.re/",
+  "tl_simple": "Guardare una cosa con attenzione per vedere se va tutto bene.",
+  "tl_standard": "Esaminare con attenzione qualcosa per verificarne lo stato o la correttezza.",
+  "example": "Controllo sempre le chiavi prima di uscire.",
+  "glosses": {
+   "en": {
+    "simple": "to check",
+    "standard": "to check; to inspect"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "controllato"
+  }
+ },
+ {
+  "lemma": "giornale",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/dʒor.ˈna.le/",
+  "tl_simple": "Una raccolta di notizie nuove, su carta o sullo schermo, che esce ogni giorno o ogni settimana.",
+  "tl_standard": "Pubblicazione periodica, cartacea o digitale, che riporta notizie e articoli di attualità.",
+  "example": "Compro il giornale ogni mattina.",
+  "glosses": {
+   "en": {
+    "simple": "newspaper",
+    "standard": "newspaper; daily paper"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "giornali"
+  }
+ },
+ {
+  "lemma": "attivo",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/at.ˈti.vo/",
+  "tl_simple": "Che fa molte cose e si muove tanto, senza stare fermo a lungo.",
+  "tl_standard": "Che agisce, si muove o è in funzione, invece di restare fermo o inattivo.",
+  "example": "Marco è un bambino molto attivo.",
+  "glosses": {
+   "en": {
+    "simple": "active",
+    "standard": "active; energetic"
+   }
+  },
+  "lexical": {
+   "feminine": "attiva",
+   "plural_m": "attivi",
+   "plural_f": "attive"
+  }
+ },
+ {
+  "lemma": "accettare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/at.tʃet.ˈta.re/",
+  "tl_simple": "Dire di sì a una cosa che qualcuno ti offre o ti propone.",
+  "tl_standard": "Accogliere o approvare qualcosa che viene offerto, proposto o richiesto.",
+  "example": "Ha accettato il nuovo lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "to accept",
+    "standard": "to accept; to agree to take"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "accettato"
+  }
+ },
+ {
+  "lemma": "difesa",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/di.ˈfe.sa/",
+  "tl_simple": "Ciò che fai per proteggere te stesso o altre persone da un pericolo.",
+  "tl_standard": "Azione o insieme di mezzi con cui si protegge qualcuno o qualcosa da un attacco o un pericolo.",
+  "example": "La difesa della città era molto forte.",
+  "glosses": {
+   "en": {
+    "simple": "defence; defense",
+    "standard": "defence; defense; protection"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "difese"
+  }
+ },
+ {
+  "lemma": "banca",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaŋ.ka/",
+  "tl_simple": "Il luogo dove le persone tengono i soldi e possono prenderli quando servono.",
+  "tl_standard": "Istituto che custodisce denaro, concede prestiti e offre servizi di pagamento.",
+  "example": "La banca è vicino a casa mia.",
+  "glosses": {
+   "en": {
+    "simple": "bank",
+    "standard": "bank — place that keeps money"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "banche"
+  }
+ },
+ {
+  "lemma": "brutto",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈbrut.to/",
+  "tl_simple": "Che non è bello da vedere e non piace agli occhi.",
+  "tl_standard": "Che ha un aspetto sgradevole e non risulta bello a guardarsi.",
+  "example": "Quel palazzo è davvero brutto.",
+  "glosses": {
+   "en": {
+    "simple": "ugly",
+    "standard": "ugly; unpleasant to look at"
+   }
+  },
+  "lexical": {
+   "feminine": "brutta",
+   "plural_m": "brutti",
+   "plural_f": "brutte"
+  }
+ },
+ {
+  "lemma": "accadere",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ak.ka.ˈde.re/",
+  "tl_simple": "Succede quando una cosa avviene davvero, per esempio quando cade un bicchiere.",
+  "tl_standard": "Avvenire o verificarsi, detto di un fatto o di un evento.",
+  "example": "Non so che cosa è accaduto ieri.",
+  "glosses": {
+   "en": {
+    "simple": "to happen",
+    "standard": "to happen; to occur"
+   }
+  },
+  "lexical": {
+   "auxiliary": "essere",
+   "class": "-ere",
+   "irregular": false,
+   "past_participle": "accaduto",
+   "note": "third person only"
+  }
+ },
+ {
+  "lemma": "costituire",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/kos.ti.tu.ˈi.re/",
+  "tl_simple": "Essere le parti che insieme fanno una cosa intera.",
+  "tl_standard": "Formare un insieme, essendone le parti o gli elementi che lo compongono.",
+  "example": "I bambini costituiscono gran parte della classe.",
+  "glosses": {
+   "en": {
+    "simple": "to form; to make up",
+    "standard": "to constitute; to form; to make up"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ire (isc)",
+   "irregular": false,
+   "past_participle": "costituito",
+   "present_io": "costituisco"
+  }
+ },
+ {
+  "lemma": "guidare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ɡwi.ˈda.re/",
+  "tl_simple": "Far andare una macchina o un altro veicolo, tenendo il volante e scegliendo la strada.",
+  "tl_standard": "Condurre un veicolo facendolo muovere e dirigendone la marcia.",
+  "example": "Guida la macchina con molta attenzione.",
+  "glosses": {
+   "en": {
+    "simple": "to drive",
+    "standard": "to drive a vehicle"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "guidato"
+  }
+ },
+ {
+  "lemma": "canale",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ka.ˈna.le/",
+  "tl_simple": "Uno dei programmi che puoi scegliere alla televisione, con un suo numero.",
+  "tl_standard": "Stazione televisiva o radiofonica che trasmette programmi su una determinata frequenza.",
+  "example": "Cambia canale, questo programma è noioso.",
+  "glosses": {
+   "en": {
+    "simple": "channel",
+    "standard": "channel — on television or radio"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "canali"
+  }
+ },
+ {
+  "lemma": "fortuna",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/for.ˈtu.na/",
+  "tl_simple": "Quando le cose vanno bene per caso, senza che tu faccia niente di speciale.",
+  "tl_standard": "Caso favorevole che fa riuscire bene le cose senza merito o sforzo particolare.",
+  "example": "Ha avuto molta fortuna all'esame.",
+  "glosses": {
+   "en": {
+    "simple": "luck",
+    "standard": "luck; good fortune"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "strano",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈstra.no/",
+  "tl_simple": "Diverso dal solito, in un modo che sorprende e non si capisce bene.",
+  "tl_standard": "Che è insolito e diverso dal normale, tanto da sorprendere o incuriosire.",
+  "example": "Ho sentito un rumore strano.",
+  "glosses": {
+   "en": {
+    "simple": "strange",
+    "standard": "strange; odd; unusual"
+   }
+  },
+  "lexical": {
+   "feminine": "strana",
+   "plural_m": "strani",
+   "plural_f": "strane"
+  }
+ },
+ {
+  "lemma": "grosso",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈɡrɔs.so/",
+  "tl_simple": "Molto grande, più del solito.",
+  "tl_standard": "Di grandi dimensioni, volume o spessore rispetto alla misura normale.",
+  "example": "Ha un cane grosso e buono.",
+  "glosses": {
+   "en": {
+    "simple": "big; large",
+    "standard": "big; large — of great size"
+   }
+  },
+  "lexical": {
+   "feminine": "grossa",
+   "plural_m": "grossi",
+   "plural_f": "grosse"
+  }
+ },
+ {
+  "lemma": "contratto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kon.ˈtrat.to/",
+  "tl_simple": "Un accordo tra due o più persone, spesso scritto, con promesse da rispettare.",
+  "tl_standard": "Accordo giuridico tra due o più parti che crea diritti e obblighi reciproci.",
+  "example": "Ha firmato il contratto di lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "contract",
+    "standard": "contract; formal agreement"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "contratti"
+  }
+ },
+ {
+  "lemma": "tecnica",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtɛk.ni.ka/",
+  "tl_simple": "Un modo speciale di fare una cosa, imparato con l'esercizio.",
+  "tl_standard": "Insieme di regole e procedimenti pratici per eseguire bene un'attività o un'arte.",
+  "example": "Usa una tecnica nuova per disegnare.",
+  "glosses": {
+   "en": {
+    "simple": "technique",
+    "standard": "technique; method of doing something"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "tecniche"
+  }
+ },
+ {
+  "lemma": "mostrare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/mos.ˈtra.re/",
+  "tl_simple": "Far vedere una cosa a qualcuno.",
+  "tl_standard": "Far vedere qualcosa a qualcuno, presentandolo alla sua vista.",
+  "example": "Mi mostra le foto del viaggio.",
+  "glosses": {
+   "en": {
+    "simple": "to show",
+    "standard": "to show; to display"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "mostrato"
+  }
+ },
+ {
+  "lemma": "organizzare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/or.ɡa.nid.ˈdza.re/",
+  "tl_simple": "Preparare una cosa con ordine, decidendo chi fa che cosa e quando.",
+  "tl_standard": "Preparare e coordinare un'attività disponendo persone, mezzi e tempi in modo ordinato.",
+  "example": "Organizziamo una festa per sabato.",
+  "glosses": {
+   "en": {
+    "simple": "to organise; to organize",
+    "standard": "to organise; to organize; to arrange"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "irregular": false,
+   "past_participle": "organizzato"
+  }
+ },
+ {
+  "lemma": "tedesco",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/te.ˈdes.ko/",
+  "tl_simple": "Della Germania o delle persone che vivono lì.",
+  "tl_standard": "Relativo alla Germania, ai suoi abitanti o alla loro lingua e cultura.",
+  "example": "Mi piace la birra tedesca.",
+  "glosses": {
+   "en": {
+    "simple": "German",
+    "standard": "German — from Germany"
+   }
+  },
+  "lexical": {
+   "feminine": "tedesca",
+   "plural_m": "tedeschi",
+   "plural_f": "tedesche"
+  }
+ },
+ {
+  "lemma": "tedesco",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/te.ˈdes.ko/",
+  "tl_simple": "La lingua che si parla in Germania e in altri paesi vicini.",
+  "tl_standard": "Lingua germanica parlata soprattutto in Germania, Austria e parte della Svizzera.",
+  "example": "Studio il tedesco a scuola.",
+  "glosses": {
+   "en": {
+    "simple": "German",
+    "standard": "German — the language"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "beh",
+  "pos": "interjection",
+  "confidence": 0.92,
+  "pronunciation": "/ˈbɛ/",
+  "tl_simple": "Si dice quando non sai bene che cosa rispondere o stai ancora pensando.",
+  "tl_standard": "Parola che si dice per esprimere esitazione, dubbio o incertezza prima di rispondere.",
+  "example": "Beh, non lo so proprio.",
+  "glosses": {
+   "en": {
+    "simple": "well...",
+    "standard": "well... — hesitation or uncertainty"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "direttamente",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/di.ret.ta.ˈmen.te/",
+  "tl_simple": "Senza fermarsi in mezzo e senza giri strani, subito al punto o al luogo.",
+  "tl_standard": "In modo diretto, senza intermediari, deviazioni o fermate intermedie.",
+  "example": "Vado direttamente a casa dopo il lavoro.",
+  "glosses": {
+   "en": {
+    "simple": "directly",
+    "standard": "directly — without stopping or anyone in between"
+   }
+  },
+  "lexical": {}
+ }
+]

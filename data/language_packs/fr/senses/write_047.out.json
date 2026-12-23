@@ -1,0 +1,499 @@
+[
+ {
+  "lemma": "régulièrement",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.ɡy.ljɛʁ.mɑ̃/",
+  "tl_simple": "On fait une chose comme ça quand on la fait souvent, à des moments qui reviennent.",
+  "tl_standard": "Adverbe qui indique qu'une action se répète à des intervalles habituels.",
+  "example": "Elle va régulièrement à la piscine le samedi.",
+  "glosses": {
+   "en": {
+    "simple": "regularly",
+    "standard": "regularly — again and again, at the usual times"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "star",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/staʁ/",
+  "tl_simple": "C'est une personne très connue, par exemple une chanteuse ou un acteur que tout le monde regarde.",
+  "tl_standard": "Personne célèbre, notamment dans le cinéma, la musique ou le sport.",
+  "example": "Cette star de cinéma habite à Paris.",
+  "glosses": {
+   "en": {
+    "simple": "star; celebrity",
+    "standard": "star; celebrity — a very famous performer or sports person, said of a man or a woman"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "stars",
+   "feminine": "star"
+  }
+ },
+ {
+  "lemma": "structure",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/stʁyk.tyʁ/",
+  "tl_simple": "C'est la façon dont les parties d'une chose sont mises ensemble pour la tenir ou l'organiser.",
+  "tl_standard": "Ensemble organisé des parties d'un bâtiment, d'un texte ou d'un système.",
+  "example": "La structure du pont est en métal.",
+  "glosses": {
+   "en": {
+    "simple": "structure",
+    "standard": "structure — the way the parts of something are arranged or held together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "structures"
+  }
+ },
+ {
+  "lemma": "tiers",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/tjɛʁ/",
+  "tl_simple": "C'est une des trois parties égales d'une chose qu'on a coupée en trois.",
+  "tl_standard": "Chacune des trois parties égales d'un tout.",
+  "example": "Il a mangé un tiers du gâteau.",
+  "glosses": {
+   "en": {
+    "simple": "third",
+    "standard": "third — one of three equal parts of a whole"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "tiers"
+  }
+ },
+ {
+  "lemma": "étape",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/e.tap/",
+  "tl_simple": "C'est une partie d'un voyage ou d'un travail, avant de passer à la partie suivante.",
+  "tl_standard": "Partie d'un parcours ou d'un processus, entre un début et la suite.",
+  "example": "La première étape du voyage est Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "stage; step",
+    "standard": "stage; step; leg — one part of a journey or process"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "étapes"
+  }
+ },
+ {
+  "lemma": "ajouter",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/a.ʒu.te/",
+  "tl_simple": "Mettre une chose en plus avec les autres, ou dire encore quelque chose après le reste.",
+  "tl_standard": "Mettre une chose en plus, ou joindre un élément à un ensemble.",
+  "example": "Ajoute un peu de sel à la soupe.",
+  "glosses": {
+   "en": {
+    "simple": "to add",
+    "standard": "to add — to put something extra with the rest"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "ajouté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "avantage",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.vɑ̃.taʒ/",
+  "tl_simple": "C'est ce qui aide une personne et la met dans une meilleure situation que les autres.",
+  "tl_standard": "Ce qui favorise une personne ou lui donne une supériorité sur d'autres.",
+  "example": "Parler deux langues est un grand avantage.",
+  "glosses": {
+   "en": {
+    "simple": "advantage",
+    "standard": "advantage — something that puts you in a better position than others"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "avantages"
+  }
+ },
+ {
+  "lemma": "bataille",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ba.taj/",
+  "tl_simple": "C'est un grand combat entre deux groupes de soldats pendant une guerre.",
+  "tl_standard": "Combat important entre des forces armées pendant une guerre.",
+  "example": "La bataille a duré toute la journée.",
+  "glosses": {
+   "en": {
+    "simple": "battle",
+    "standard": "battle — a large fight between armed forces in a war"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "batailles"
+  }
+ },
+ {
+  "lemma": "boîte",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/bwat/",
+  "tl_simple": "C'est une chose dure avec des côtés et souvent un couvercle, pour mettre des objets dedans.",
+  "tl_standard": "Récipient rigide, souvent avec un couvercle, destiné à contenir des objets.",
+  "example": "Les biscuits sont dans une boîte rouge.",
+  "glosses": {
+   "en": {
+    "simple": "box; tin",
+    "standard": "box; tin; can — a hard container, often with a lid, for keeping things in"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "boîtes"
+  }
+ },
+ {
+  "lemma": "capital",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ka.pi.tal/",
+  "tl_simple": "C'est l'argent et les biens qu'une personne ou une entreprise possède.",
+  "tl_standard": "Ensemble de l'argent et des biens possédés par une personne ou une entreprise.",
+  "example": "Il faut un capital important pour ouvrir ce magasin.",
+  "glosses": {
+   "en": {
+    "simple": "capital",
+    "standard": "capital — the money and assets a person or business owns"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "capitaux"
+  }
+ },
+ {
+  "lemma": "certes",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/sɛʁt/",
+  "tl_simple": "On dit ce mot pour dire qu'une chose est vraie, avant d'ajouter une idée qui va un peu contre elle.",
+  "tl_standard": "Adverbe qui reconnaît un fait comme vrai, souvent avant une réserve ou une objection.",
+  "example": "Certes, ce sac est cher, mais il est de bonne qualité.",
+  "glosses": {
+   "en": {
+    "simple": "admittedly",
+    "standard": "admittedly — used to acknowledge a point before qualifying it"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "cheval",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʃə.val/",
+  "tl_simple": "C'est un grand animal à quatre pattes et au long cou, qu'on peut monter pour se déplacer.",
+  "tl_standard": "Grand mammifère domestique à quatre pattes, monté ou utilisé pour tirer des charges.",
+  "example": "Le cheval court dans le champ.",
+  "glosses": {
+   "en": {
+    "simple": "horse",
+    "standard": "horse — a large four-legged animal people ride or use for pulling loads"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "chevaux",
+   "feminine": "jument"
+  }
+ },
+ {
+  "lemma": "conséquence",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ̃.se.kɑ̃s/",
+  "tl_simple": "C'est ce qui arrive après une action, à cause de cette action.",
+  "tl_standard": "Résultat produit par une action ou par un fait antérieur.",
+  "example": "La pluie a eu une conséquence simple: le match est annulé.",
+  "glosses": {
+   "en": {
+    "simple": "consequence",
+    "standard": "consequence — a result that follows from an action or event"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "conséquences"
+  }
+ },
+ {
+  "lemma": "dangereux",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/dɑ̃ʒ.ʁø/",
+  "tl_simple": "Ce mot dit qu'une chose ou un endroit peut faire très mal ou causer un accident.",
+  "tl_standard": "Qui présente un risque de blessure, d'accident ou de dommage grave.",
+  "example": "Cette route est dangereuse en hiver.",
+  "glosses": {
+   "en": {
+    "simple": "dangerous",
+    "standard": "dangerous — likely to cause injury, an accident or serious harm"
+   }
+  },
+  "lexical": {
+   "feminine": "dangereuse",
+   "masculine_plural": "dangereux",
+   "feminine_plural": "dangereuses"
+  }
+ },
+ {
+  "lemma": "danse",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/dɑ̃s/",
+  "tl_simple": "C'est quand on bouge le corps en rythme avec la musique, seul ou avec d'autres personnes.",
+  "tl_standard": "Art ou activité qui consiste à bouger le corps en rythme, souvent sur de la musique.",
+  "example": "Elle prend des cours de danse le mercredi.",
+  "glosses": {
+   "en": {
+    "simple": "dance; dancing",
+    "standard": "dance; dancing — moving the body in rhythm, usually to music"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "danses"
+  }
+ },
+ {
+  "lemma": "document",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/dɔ.ky.mɑ̃/",
+  "tl_simple": "C'est un papier ou un fichier qui donne des informations importantes et qu'on garde.",
+  "tl_standard": "Écrit ou fichier qui contient des informations et peut servir de preuve.",
+  "example": "Ce document explique les règles de l'école.",
+  "glosses": {
+   "en": {
+    "simple": "document",
+    "standard": "document — a written or electronic record containing information"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "documents"
+  }
+ },
+ {
+  "lemma": "défendre",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/de.fɑ̃dʁ/",
+  "tl_simple": "Protéger une personne ou un endroit contre quelqu'un qui veut leur faire du mal.",
+  "tl_standard": "Protéger une personne, un lieu ou une idée contre une attaque ou une critique.",
+  "example": "Les soldats défendent la ville.",
+  "glosses": {
+   "en": {
+    "simple": "to defend",
+    "standard": "to defend — to protect someone or something against attack"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "défendu",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "exercice",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɛɡ.zɛʁ.sis/",
+  "tl_simple": "C'est un travail qu'on fait pour apprendre ou pour entraîner son corps ou son esprit.",
+  "tl_standard": "Activité d'entraînement ou tâche destinée à apprendre et à progresser.",
+  "example": "Fais cet exercice de calcul avant demain.",
+  "glosses": {
+   "en": {
+    "simple": "exercise",
+    "standard": "exercise — a task or activity done to learn or to train the body or mind"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "exercices"
+  }
+ },
+ {
+  "lemma": "institut",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɛ̃s.ti.ty/",
+  "tl_simple": "C'est un lieu ou un groupe organisé où des personnes étudient ou font des recherches.",
+  "tl_standard": "Établissement consacré à l'enseignement, à la recherche ou à une activité spécialisée.",
+  "example": "Elle travaille dans un institut de recherche.",
+  "glosses": {
+   "en": {
+    "simple": "institute",
+    "standard": "institute — an organisation for study, research or a specialised activity"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "instituts"
+  }
+ },
+ {
+  "lemma": "intervention",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ɛ̃.tɛʁ.vɑ̃.sjɔ̃/",
+  "tl_simple": "C'est quand une personne ou un groupe agit pour aider, arrêter un problème ou changer une situation.",
+  "tl_standard": "Action d'intervenir dans une situation pour la modifier, l'aider ou y mettre fin.",
+  "example": "L'intervention des pompiers a sauvé la maison.",
+  "glosses": {
+   "en": {
+    "simple": "intervention",
+    "standard": "intervention — action taken to change a situation or help in it"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "interventions"
+  }
+ },
+ {
+  "lemma": "local",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/lɔ.kal/",
+  "tl_simple": "C'est une pièce ou un bâtiment où des personnes travaillent ou font une activité.",
+  "tl_standard": "Pièce ou bâtiment affecté à une activité, notamment commerciale ou professionnelle.",
+  "example": "Ils cherchent un local pour leur magasin.",
+  "glosses": {
+   "en": {
+    "simple": "premises",
+    "standard": "premises; rooms — a room or building used for work or an activity"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "locaux"
+  }
+ },
+ {
+  "lemma": "logique",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/lɔ.ʒik/",
+  "tl_simple": "Ce mot dit qu'une idée suit bien les autres et qu'on peut la comprendre sans trou bizarre.",
+  "tl_standard": "Qui suit un raisonnement cohérent et conforme au bon sens.",
+  "example": "Ta réponse est logique et facile à suivre.",
+  "glosses": {
+   "en": {
+    "simple": "logical",
+    "standard": "logical — following a clear, sensible line of reasoning"
+   }
+  },
+  "lexical": {
+   "feminine": "logique",
+   "masculine_plural": "logiques",
+   "feminine_plural": "logiques"
+  }
+ },
+ {
+  "lemma": "millier",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/mi.lje/",
+  "tl_simple": "C'est environ mille choses ou mille personnes, sans dire le nombre exact.",
+  "tl_standard": "Quantité d'environ mille unités, sans nombre exact.",
+  "example": "Un millier de personnes sont venues au concert.",
+  "glosses": {
+   "en": {
+    "simple": "thousand",
+    "standard": "thousand; thousands — about a thousand, without an exact number"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "milliers"
+  }
+ },
+ {
+  "lemma": "monter",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/mɔ̃.te/",
+  "tl_simple": "Aller vers le haut, par exemple par un escalier ou vers le sommet d'une montagne.",
+  "tl_standard": "Aller vers le haut ou se déplacer vers un lieu plus élevé.",
+  "example": "Nous allons monter jusqu'au sommet.",
+  "glosses": {
+   "en": {
+    "simple": "to go up",
+    "standard": "to go up; to climb — to move towards a higher place"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "both",
+   "past_participle": "monté",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "palais",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pa.lɛ/",
+  "tl_simple": "C'est une très grande maison magnifique où habite ou habitait un roi ou une personne très importante.",
+  "tl_standard": "Résidence vaste et somptueuse d'un souverain ou d'un personnage important.",
+  "example": "Le palais du roi est au bord de la rivière.",
+  "glosses": {
+   "en": {
+    "simple": "palace",
+    "standard": "palace — the large, splendid home of a king or other important person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "palais"
+  }
+ }
+]

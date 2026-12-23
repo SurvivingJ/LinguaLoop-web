@@ -1,0 +1,503 @@
+[
+ {
+  "lemma": "bonito",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/bo.ˈni.to/",
+  "tl_simple": "Algo es así cuando se ve o se oye bien y resulta agradable.",
+  "tl_standard": "Que resulta agradable y atractivo para la vista o el oído.",
+  "example": "Tu vestido nuevo es muy bonito.",
+  "glosses": {
+   "en": {
+    "simple": "pretty; lovely; nice",
+    "standard": "pretty; lovely; nice — pleasant to see or hear"
+   }
+  },
+  "lexical": {
+   "feminine": "bonita",
+   "plural": "bonitos"
+  }
+ },
+ {
+  "lemma": "breve",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbɾe.be/",
+  "tl_simple": "Algo es así cuando dura poco tiempo o es corto.",
+  "tl_standard": "Que tiene poca duración o extensión.",
+  "example": "La reunión fue breve y clara.",
+  "glosses": {
+   "en": {
+    "simple": "brief; short",
+    "standard": "brief; short — of little duration or length"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "breves"
+  }
+ },
+ {
+  "lemma": "capítulo",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ka.ˈpi.tu.lo/",
+  "tl_simple": "Es una parte de un libro o de una serie, separada de las otras partes.",
+  "tl_standard": "Cada una de las partes principales en que se divide un libro o una serie.",
+  "example": "Leo un capítulo cada noche.",
+  "glosses": {
+   "en": {
+    "simple": "chapter; episode",
+    "standard": "chapter; episode — part of a book or series"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "capítulos"
+  }
+ },
+ {
+  "lemma": "cliente",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kli.ˈen.te/",
+  "tl_simple": "Es una persona que compra algo o usa un servicio.",
+  "tl_standard": "Persona que compra en un comercio o utiliza los servicios de un profesional o una empresa.",
+  "example": "La cliente espera en la puerta.",
+  "glosses": {
+   "en": {
+    "simple": "client; customer",
+    "standard": "client; customer — person who buys or pays for services"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "clientes",
+   "feminine": "cliente"
+  }
+ },
+ {
+  "lemma": "cumpleaños",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kum.ple.ˈa.ɲos/",
+  "tl_simple": "Es el día del año en que se recuerda el nacimiento de una persona.",
+  "tl_standard": "Aniversario del día en que nació una persona.",
+  "example": "Hoy es el cumpleaños de mi hermana.",
+  "glosses": {
+   "en": {
+    "simple": "birthday",
+    "standard": "birthday — anniversary of the day someone was born"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "cumpleaños"
+  }
+ },
+ {
+  "lemma": "decidir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/de.si.ˈdiɾ/",
+  "tl_simple": "Es elegir qué hacer o qué cosa tomar.",
+  "tl_standard": "Tomar una determinación sobre algo.",
+  "example": "Mañana voy a decidir qué estudiar.",
+  "glosses": {
+   "en": {
+    "simple": "to decide",
+    "standard": "to decide; to make up one's mind"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "decidido",
+   "irregular": false,
+   "present_yo": "decido",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "defender",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/de.fen.ˈdeɾ/",
+  "tl_simple": "Es proteger a una persona, una cosa o una idea de un ataque o un peligro.",
+  "tl_standard": "Proteger a una persona, un lugar o una idea frente a un ataque o un peligro.",
+  "example": "El perro defiende la casa.",
+  "glosses": {
+   "en": {
+    "simple": "to defend",
+    "standard": "to defend; to protect from attack"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "defendido",
+   "irregular": false,
+   "present_yo": "defiendo",
+   "stem_change": "e>ie"
+  }
+ },
+ {
+  "lemma": "evidencia",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/e.bi.ˈden.sja/",
+  "tl_simple": "Es algo que ayuda a mostrar que una cosa es verdad.",
+  "tl_standard": "Prueba o indicio que apoya la verdad de un hecho.",
+  "example": "No hay evidencia de ese robo.",
+  "glosses": {
+   "en": {
+    "simple": "evidence",
+    "standard": "evidence — facts or signs that support something being true"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "evidencias"
+  }
+ },
+ {
+  "lemma": "firma",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈfiɾ.ma/",
+  "tl_simple": "Es la marca o el nombre que una persona pone en un papel para mostrar que es suyo o que acepta lo que dice.",
+  "tl_standard": "Trazo, nombre o signo que una persona pone en un documento para identificarse o darlo por válido.",
+  "example": "Pon tu firma al final del papel.",
+  "glosses": {
+   "en": {
+    "simple": "signature",
+    "standard": "signature — mark or name put on a document to identify or approve it"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "firmas"
+  }
+ },
+ {
+  "lemma": "guardia",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈɡwaɾ.dja/",
+  "tl_simple": "Es una persona que protege un lugar o a otra persona y mira que todo esté bien.",
+  "tl_standard": "Persona encargada de vigilar y proteger un lugar o a otras personas.",
+  "example": "La guardia está en la entrada del banco.",
+  "glosses": {
+   "en": {
+    "simple": "guard",
+    "standard": "guard — person who watches and protects a place"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "guardias",
+   "feminine": "guardia"
+  }
+ },
+ {
+  "lemma": "juventud",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/xu.ben.ˈtud/",
+  "tl_simple": "Es la parte de la vida en que una persona es joven.",
+  "tl_standard": "Periodo de la vida entre la niñez y la edad adulta.",
+  "example": "En su juventud viajó mucho.",
+  "glosses": {
+   "en": {
+    "simple": "youth",
+    "standard": "youth — period between childhood and adulthood"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "martes",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈmaɾ.tes/",
+  "tl_simple": "Es el día de la semana que viene después del lunes.",
+  "tl_standard": "Día de la semana entre el lunes y el miércoles.",
+  "example": "El martes tengo clase de música.",
+  "glosses": {
+   "en": {
+    "simple": "Tuesday",
+    "standard": "Tuesday — day after Monday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "martes"
+  }
+ },
+ {
+  "lemma": "navidad",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/na.bi.ˈdad/",
+  "tl_simple": "Es la fiesta cristiana de diciembre que recuerda el nacimiento de Jesús.",
+  "tl_standard": "Fiesta cristiana que celebra el nacimiento de Jesucristo, el veinticinco de diciembre.",
+  "example": "Pasamos la Navidad con la familia.",
+  "glosses": {
+   "en": {
+    "simple": "Christmas",
+    "standard": "Christmas — Christian festival in December"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "navidades"
+  }
+ },
+ {
+  "lemma": "probable",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/pɾo.ˈba.ble/",
+  "tl_simple": "Algo es así cuando hay buenas razones para pensar que pasará o que es verdad.",
+  "tl_standard": "Que tiene bastantes posibilidades de suceder o de ser verdad.",
+  "example": "Es probable que llueva mañana.",
+  "glosses": {
+   "en": {
+    "simple": "probable; likely",
+    "standard": "probable; likely — expected to happen or be true"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "probables"
+  }
+ },
+ {
+  "lemma": "producir",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/pɾo.du.ˈsiɾ/",
+  "tl_simple": "Es hacer o crear algo, como objetos, comida o energía.",
+  "tl_standard": "Crear, fabricar o generar algo.",
+  "example": "Esta fábrica produce zapatos.",
+  "glosses": {
+   "en": {
+    "simple": "to produce",
+    "standard": "to produce; to make or create something"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "producido",
+   "irregular": true,
+   "present_yo": "produzco",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "responder",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/res.pon.ˈdeɾ/",
+  "tl_simple": "Es decir o escribir algo después de una pregunta o un mensaje.",
+  "tl_standard": "Contestar a una pregunta o a lo que alguien ha dicho o escrito.",
+  "example": "¿Puedes responder a mi pregunta?",
+  "glosses": {
+   "en": {
+    "simple": "to answer; to reply",
+    "standard": "to answer; to reply; to respond"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "past_participle": "respondido",
+   "irregular": false,
+   "present_yo": "respondo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "sencillo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/sen.ˈsi.ʝo/",
+  "tl_simple": "Algo es así cuando no tiene muchas partes ni es difícil de entender o hacer.",
+  "tl_standard": "Que no es complicado y se hace o se entiende con facilidad.",
+  "example": "Este ejercicio es muy sencillo.",
+  "glosses": {
+   "en": {
+    "simple": "simple; easy",
+    "standard": "simple; easy — not complicated"
+   }
+  },
+  "lexical": {
+   "feminine": "sencilla",
+   "plural": "sencillos"
+  }
+ },
+ {
+  "lemma": "señal",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/se.ˈɲal/",
+  "tl_simple": "Es algo que muestra o avisa de otra cosa.",
+  "tl_standard": "Indicio, aviso o gesto que comunica una información o advierte de algo.",
+  "example": "La señal indica que no se puede pasar.",
+  "glosses": {
+   "en": {
+    "simple": "sign; signal",
+    "standard": "sign; signal — something that gives information or a warning"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "señales"
+  }
+ },
+ {
+  "lemma": "superficie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/su.peɾ.ˈfi.sje/",
+  "tl_simple": "Es la parte de fuera de una cosa, la que se puede tocar o ver.",
+  "tl_standard": "Parte externa de un cuerpo o de un objeto.",
+  "example": "La superficie de la mesa está limpia.",
+  "glosses": {
+   "en": {
+    "simple": "surface",
+    "standard": "surface — outer part of something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "superficies"
+  }
+ },
+ {
+  "lemma": "temprano",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tem.ˈpɾa.no/",
+  "tl_simple": "Dice que algo pasa antes de la hora normal o al principio de un tiempo.",
+  "tl_standard": "Antes del momento habitual o previsto, o en la primera parte de un periodo.",
+  "example": "Mañana me levanto temprano.",
+  "glosses": {
+   "en": {
+    "simple": "early",
+    "standard": "early — before the usual time or at the start of a period"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "tradición",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tɾa.di.ˈsjon/",
+  "tl_simple": "Es una costumbre que pasa de unas personas a otras con el tiempo.",
+  "tl_standard": "Costumbre o práctica transmitida de generación en generación.",
+  "example": "En mi familia hay una tradición de cenar juntos.",
+  "glosses": {
+   "en": {
+    "simple": "tradition",
+    "standard": "tradition — custom passed down over time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tradiciones"
+  }
+ },
+ {
+  "lemma": "universo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/u.ni.ˈbeɾ.so/",
+  "tl_simple": "Es todo lo que existe: las estrellas, los planetas y el espacio.",
+  "tl_standard": "Conjunto de todo lo que existe, incluidos los astros y el espacio.",
+  "example": "El universo es muy grande.",
+  "glosses": {
+   "en": {
+    "simple": "universe",
+    "standard": "universe — everything that exists"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "universos"
+  }
+ },
+ {
+  "lemma": "valle",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈba.ʝe/",
+  "tl_simple": "Es la tierra baja que está entre montañas o colinas.",
+  "tl_standard": "Terreno bajo situado entre montañas o alturas.",
+  "example": "El río pasa por el valle.",
+  "glosses": {
+   "en": {
+    "simple": "valley",
+    "standard": "valley — low land between mountains or hills"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "valles"
+  }
+ },
+ {
+  "lemma": "viento",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈbjen.to/",
+  "tl_simple": "Es el aire cuando se mueve.",
+  "tl_standard": "Corriente de aire producida en la atmósfera.",
+  "example": "Hoy hace mucho viento en la playa.",
+  "glosses": {
+   "en": {
+    "simple": "wind",
+    "standard": "wind — moving air"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "vientos"
+  }
+ },
+ {
+  "lemma": "colección",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.lek.ˈsjon/",
+  "tl_simple": "Es un grupo de cosas de la misma clase reunidas juntas.",
+  "tl_standard": "Conjunto de cosas de una misma clase reunidas.",
+  "example": "Tiene una colección de monedas antiguas.",
+  "glosses": {
+   "en": {
+    "simple": "collection",
+    "standard": "collection — set of things of the same kind brought together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "colecciones"
+  }
+ }
+]

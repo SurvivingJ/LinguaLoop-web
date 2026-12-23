@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "journée": {
+   "v": "ok",
+   "note": "Whole-day/daytime sense taught cleanly."
+  },
+  "nord": {
+   "v": "fix",
+   "note": "Removed misleading cold-side definition; now top of map, opposite south."
+  },
+  "école": {
+   "v": "fix",
+   "note": "Broadened child definition beyond children learning to read and count."
+  },
+  "moyen": {
+   "v": "fix",
+   "note": "Removed joined les moyens = resources sense and French words from English gloss."
+  },
+  "ordre": {
+   "v": "fix",
+   "note": "Broadened tidy-only sense to arrangement/sequence; removed plural belonging to other senses."
+  },
+  "but": {
+   "v": "ok",
+   "note": "Goal/aim sense only; sport sense excluded, silent t correct."
+  },
+  "cinq": {
+   "v": "ok",
+   "note": "Correct sense, IPA and invariable form."
+  },
+  "manière": {
+   "v": "ok",
+   "note": "Way/manner sense clean."
+  },
+  "mars": {
+   "v": "fix",
+   "note": "Removed article; month is used bare, as in en mars."
+  },
+  "pierre": {
+   "v": "ok",
+   "note": "Stone sense clean."
+  },
+  "sujet": {
+   "v": "ok",
+   "note": "Subject/topic sense clean."
+  },
+  "truc": {
+   "v": "ok",
+   "note": "Informal thing/stuff sense and register correct."
+  },
+  "enfant": {
+   "v": "ok",
+   "note": "Child sense, m/f gender correct."
+  },
+  "rue": {
+   "v": "ok",
+   "note": "Street sense clean."
+  },
+  "ministre": {
+   "v": "ok",
+   "note": "Minister sense, m/f gender correct."
+  },
+  "parfois": {
+   "v": "fix",
+   "note": "Added invariable form to empty lexical."
+  },
+  "quelle": {
+   "v": "fix",
+   "note": "Removed French example from English standard gloss."
+  },
+  "sud": {
+   "v": "fix",
+   "note": "Removed misleading warm-side definition; now bottom of map, opposite north."
+  },
+  "super": {
+   "v": "ok",
+   "note": "Informal great/brilliant, invariable correct."
+  },
+  "sûr": {
+   "v": "ok",
+   "note": "Sure/certain sense only; safe excluded, forms correct."
+  },
+  "vidéo": {
+   "v": "fix",
+   "note": "Removed 'short film' narrowing; a video need not be short."
+  },
+  "livre": {
+   "v": "ok",
+   "note": "Book sense clean."
+  },
+  "art": {
+   "v": "ok",
+   "note": "Art sense clean."
+  },
+  "beau": {
+   "v": "fix",
+   "note": "Removed joined fine-weather sense and French forms from English gloss."
+  },
+  "gauche": {
+   "v": "fix",
+   "note": "Removed French phrase from English standard gloss."
+  }
+ }
+}

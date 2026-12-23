@@ -1,0 +1,455 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Tenemos el mismo libro en casa.",
+  "glosses": {
+   "en": {
+    "simple": "same",
+    "standard": "same; identical"
+   }
+  },
+  "lemma": "mismo",
+  "lexical": {
+   "forms": "misma, mismos, mismas"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈmis.mo/",
+  "tl_simple": "Dice que dos cosas son iguales en todo y no hay ninguna diferencia entre ellas.",
+  "tl_standard": "Adjetivo que indica que dos personas o cosas son idénticas o no presentan diferencia alguna."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ana llega siempre a tiempo.",
+  "glosses": {
+   "en": {
+    "simple": "always",
+    "standard": "always; at all times"
+   }
+  },
+  "lemma": "siempre",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈsjem.pɾe/",
+  "tl_simple": "Dice que algo pasa todas las veces, en todos los momentos.",
+  "tl_standard": "Adverbio que indica que algo ocurre en todo momento o en todas las ocasiones."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Cada niño tiene su mochila.",
+  "glosses": {
+   "en": {
+    "simple": "each",
+    "standard": "each; every — taken one by one"
+   }
+  },
+  "lemma": "cada",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈka.da/",
+  "tl_simple": "Habla de una persona o cosa por separado, una por una, sin dejar ninguna fuera.",
+  "tl_standard": "Determinante distributivo que se refiere a los elementos de un conjunto tomados uno a uno."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Comemos y después salimos a caminar.",
+  "glosses": {
+   "en": {
+    "simple": "afterwards",
+    "standard": "afterwards; later; after that"
+   }
+  },
+  "lemma": "después",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/des.ˈpwes/",
+  "tl_simple": "Dice que algo pasa más tarde, cuando otra cosa ya terminó.",
+  "tl_standard": "Adverbio que indica un momento posterior a otro ya mencionado o conocido."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Hay mucha gente en el parque.",
+  "glosses": {
+   "en": {
+    "simple": "people",
+    "standard": "people — persons in general"
+   }
+  },
+  "lemma": "gente",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈxen.te/",
+  "tl_simple": "Muchas personas juntas, o las personas en general.",
+  "tl_standard": "Conjunto de personas reunidas o consideradas en general."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Quiero viajar por todo el mundo.",
+  "glosses": {
+   "en": {
+    "simple": "world",
+    "standard": "world; Earth — the planet and its peoples"
+   }
+  },
+  "lemma": "mundo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "mundos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmun.do/",
+  "tl_simple": "El planeta donde vivimos, con todos sus países y mares.",
+  "tl_standard": "Planeta Tierra considerado con todos los países, pueblos y elementos que lo forman."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mañana voy a la escuela en autobús.",
+  "glosses": {
+   "en": {
+    "simple": "to go",
+    "standard": "to go; to head — move toward a destination"
+   }
+  },
+  "lemma": "ir",
+  "lexical": {
+   "class": "irregular",
+   "present_yo": "voy",
+   "stem_change": "irregular"
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈiɾ/",
+  "tl_simple": "Moverse de un lugar a otro lugar.",
+  "tl_standard": "Moverse de un lugar a otro o dirigirse hacia un destino."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Les di las llaves a mis padres.",
+  "glosses": {
+   "en": {
+    "simple": "to them",
+    "standard": "to them; to you (plural) — indirect-object pronoun"
+   }
+  },
+  "lemma": "les",
+  "lexical": {
+   "number": "pl",
+   "person": "3"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈles/",
+  "tl_simple": "Palabra corta que dice a qué personas llega algo, cuando son varias.",
+  "tl_standard": "Pronombre átono plural que señala a las personas destinatarias o afectadas por la acción, sean ellos o ustedes."
+ },
+ {
+  "confidence": 0.94,
+  "example": "¿Tienes otro lápiz para mí?",
+  "glosses": {
+   "en": {
+    "simple": "another",
+    "standard": "another; other — a different one"
+   }
+  },
+  "lemma": "otro",
+  "lexical": {
+   "forms": "otra, otros, otras"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈo.tɾo/",
+  "tl_simple": "Dice que es una persona o cosa diferente de la que ya nombramos.",
+  "tl_standard": "Determinante que indica una persona o cosa distinta de la ya mencionada o conocida."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Muchas gracias por tu ayuda.",
+  "glosses": {
+   "en": {
+    "simple": "thank you",
+    "standard": "thank you; thanks — expression of gratitude"
+   }
+  },
+  "lemma": "gracias",
+  "lexical": {},
+  "pos": "interjection",
+  "pronunciation": "/ˈɡɾa.sjas/",
+  "tl_simple": "Lo dices cuando alguien te ayuda o te da algo y quieres mostrar que lo agradeces.",
+  "tl_standard": "Expresión que se usa para manifestar agradecimiento por un favor, un regalo o una atención."
+ },
+ {
+  "confidence": 0.95,
+  "example": "¿Qué es esa cosa roja?",
+  "glosses": {
+   "en": {
+    "simple": "thing",
+    "standard": "thing — something not named precisely"
+   }
+  },
+  "lemma": "cosa",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "cosas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈko.sa/",
+  "tl_simple": "Cualquier objeto del que hablamos, sin decir su nombre.",
+  "tl_standard": "Entidad u objeto cualquiera al que se hace referencia sin nombrarlo con precisión."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Viven en una casa grande.",
+  "glosses": {
+   "en": {
+    "simple": "big",
+    "standard": "big; large — in size"
+   }
+  },
+  "lemma": "grande",
+  "lexical": {
+   "forms": "grandes"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈɡɾan.de/",
+  "tl_simple": "Que tiene un tamaño mucho mayor que lo normal.",
+  "tl_standard": "Que tiene un tamaño considerable o mayor que el habitual."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Hoy hace menos calor que ayer.",
+  "glosses": {
+   "en": {
+    "simple": "less",
+    "standard": "less; fewer — smaller in amount or number"
+   }
+  },
+  "lemma": "menos",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈme.nos/",
+  "tl_simple": "Dice que hay una cantidad más pequeña que antes o que en otro caso.",
+  "tl_standard": "Adverbio que indica una cantidad o un grado inferior en una comparación."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Nunca tomo café por la noche.",
+  "glosses": {
+   "en": {
+    "simple": "never",
+    "standard": "never; not ever"
+   }
+  },
+  "lemma": "nunca",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈnun.ka/",
+  "tl_simple": "Dice que algo no pasa en ningún momento.",
+  "tl_standard": "Adverbio que niega que algo ocurra en cualquier momento."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Es una persona muy amable.",
+  "glosses": {
+   "en": {
+    "simple": "person",
+    "standard": "person; human being"
+   }
+  },
+  "lemma": "persona",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "personas"
+  },
+  "pos": "noun",
+  "pronunciation": "/peɾ.ˈso.na/",
+  "tl_simple": "Un ser humano, como tú o como yo.",
+  "tl_standard": "Ser humano considerado como individuo."
+ },
+ {
+  "confidence": 0.93,
+  "example": "No comas tanto pan.",
+  "glosses": {
+   "en": {
+    "simple": "so much",
+    "standard": "so much; so many — a very large amount"
+   }
+  },
+  "lemma": "tanto",
+  "lexical": {
+   "forms": "tanta, tantos, tantas"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈtan.to/",
+  "tl_simple": "Dice que hay una cantidad muy grande de algo.",
+  "tl_standard": "Determinante que expresa una cantidad muy elevada de algo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Antes vivía cerca de aquí.",
+  "glosses": {
+   "en": {
+    "simple": "before",
+    "standard": "before; earlier — at an earlier time"
+   }
+  },
+  "lemma": "antes",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈan.tes/",
+  "tl_simple": "Dice que algo pasa en un momento anterior a otro.",
+  "tl_standard": "Adverbio que indica un momento anterior a otro ya mencionado o conocido."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Tengo poco tiempo hoy.",
+  "glosses": {
+   "en": {
+    "simple": "little",
+    "standard": "little; few; not much — a small amount or number"
+   }
+  },
+  "lemma": "poco",
+  "lexical": {
+   "forms": "poca, pocos, pocas"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈpo.ko/",
+  "tl_simple": "Dice que hay una cantidad pequeña de algo.",
+  "tl_standard": "Determinante que expresa una cantidad pequeña de algo."
+ },
+ {
+  "confidence": 0.92,
+  "example": "El trabajo de Ana es cuidar niños.",
+  "glosses": {
+   "en": {
+    "simple": "work",
+    "standard": "work — regular activity done for pay"
+   }
+  },
+  "lemma": "trabajo",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "trabajos"
+  },
+  "pos": "noun",
+  "pronunciation": "/tɾa.ˈba.xo/",
+  "tl_simple": "La actividad que una persona hace cada día para ganar dinero.",
+  "tl_standard": "Actividad que una persona realiza, normalmente de forma habitual, para obtener ingresos."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Durante la clase, escucha con atención.",
+  "glosses": {
+   "en": {
+    "simple": "during",
+    "standard": "during — in the course of a period"
+   }
+  },
+  "lemma": "durante",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/du.ˈɾan.te/",
+  "tl_simple": "Dice que algo pasa en el tiempo en que otra cosa también pasa.",
+  "tl_standard": "Preposición que indica el periodo de tiempo en el que ocurre algo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ellos juegan al fútbol los sábados.",
+  "glosses": {
+   "en": {
+    "simple": "they",
+    "standard": "they — masculine or mixed group, third person plural"
+   }
+  },
+  "lemma": "ellos",
+  "lexical": {
+   "gender": "m/mixed",
+   "number": "pl",
+   "person": "3"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈe.ʝos/",
+  "tl_simple": "Palabra para hablar de varios hombres, o de un grupo con hombres y mujeres, sin nombrarlos.",
+  "tl_standard": "Pronombre personal de tercera persona del plural para un grupo masculino o mixto."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Este lugar es muy tranquilo.",
+  "glosses": {
+   "en": {
+    "simple": "place",
+    "standard": "place; spot — a particular location"
+   }
+  },
+  "lemma": "lugar",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "lugares"
+  },
+  "pos": "noun",
+  "pronunciation": "/lu.ˈɡaɾ/",
+  "tl_simple": "Un sitio o espacio donde está o pasa algo.",
+  "tl_standard": "Espacio o sitio determinado donde se encuentra alguien o algo o donde ocurre algo."
+ },
+ {
+  "confidence": 0.93,
+  "example": "No creo esa historia.",
+  "glosses": {
+   "en": {
+    "simple": "to believe",
+    "standard": "to believe — accept something as true"
+   }
+  },
+  "lemma": "creer",
+  "lexical": {
+   "class": "-er",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/kɾe.ˈeɾ/",
+  "tl_simple": "Pensar que algo es verdad.",
+  "tl_standard": "Considerar verdadero algo que no se ha comprobado de forma directa."
+ },
+ {
+  "confidence": 0.95,
+  "example": "¿Cómo llegas a la escuela?",
+  "glosses": {
+   "en": {
+    "simple": "how",
+    "standard": "how — asking about manner"
+   }
+  },
+  "lemma": "cómo",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈko.mo/",
+  "tl_simple": "Palabra para preguntar de qué manera pasa algo.",
+  "tl_standard": "Adverbio interrogativo que pregunta por la manera en que ocurre o se hace algo."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Es un hecho que la Tierra gira.",
+  "glosses": {
+   "en": {
+    "simple": "fact",
+    "standard": "fact — something real that can be checked"
+   }
+  },
+  "lemma": "hecho",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "hechos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈe.tʃo/",
+  "tl_simple": "Algo real que se puede comprobar.",
+  "tl_standard": "Suceso o situación real que puede comprobarse."
+ }
+]

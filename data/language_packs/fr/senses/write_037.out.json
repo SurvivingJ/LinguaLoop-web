@@ -1,0 +1,501 @@
+[
+ {
+  "lemma": "rapide",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʁa.pid/",
+  "tl_simple": "Quand une chose va très vite, on dit qu'elle est comme ça.",
+  "tl_standard": "Qui se déplace ou se fait en très peu de temps.",
+  "example": "Ce train est très rapide.",
+  "glosses": {
+   "en": {
+    "simple": "fast; quick",
+    "standard": "fast; quick — moving or happening in very little time"
+   }
+  },
+  "lexical": {
+   "feminine": "rapide",
+   "plural_m": "rapides",
+   "plural_f": "rapides"
+  }
+ },
+ {
+  "lemma": "réunion",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.y.njɔ̃/",
+  "tl_simple": "C'est quand des personnes se retrouvent ensemble pour parler et décider des choses.",
+  "tl_standard": "Rencontre de plusieurs personnes pour discuter ou décider ensemble.",
+  "example": "La réunion commence à dix heures.",
+  "glosses": {
+   "en": {
+    "simple": "meeting",
+    "standard": "meeting — people coming together to talk or decide"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "réunions"
+  }
+ },
+ {
+  "lemma": "révolution",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ʁe.vɔ.ly.sjɔ̃/",
+  "tl_simple": "C'est un très grand changement qui arrive vite, souvent quand le peuple renverse ceux qui dirigent le pays.",
+  "tl_standard": "Changement profond et soudain, souvent politique, qui renverse l'ordre établi.",
+  "example": "La révolution a changé le pays pour toujours.",
+  "glosses": {
+   "en": {
+    "simple": "revolution",
+    "standard": "revolution — a sudden, deep change, often political"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "révolutions"
+  }
+ },
+ {
+  "lemma": "tableau",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ta.blo/",
+  "tl_simple": "C'est une image faite avec des couleurs, que l'on accroche souvent au mur.",
+  "tl_standard": "Œuvre peinte sur une surface, destinée à être regardée.",
+  "example": "Ce tableau montre un village près de la mer.",
+  "glosses": {
+   "en": {
+    "simple": "painting; picture",
+    "standard": "painting; picture — an image made with colours"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "tableaux"
+  }
+ },
+ {
+  "lemma": "tendance",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/tɑ̃.dɑ̃s/",
+  "tl_simple": "C'est le sens dans lequel les choses changent peu à peu, comme une mode que de plus en plus de gens suivent.",
+  "tl_standard": "Direction générale dans laquelle quelque chose évolue peu à peu.",
+  "example": "La tendance est aux voitures électriques.",
+  "glosses": {
+   "en": {
+    "simple": "trend",
+    "standard": "trend — the general direction in which things are changing"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tendances"
+  }
+ },
+ {
+  "lemma": "vingt",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/vɛ̃/",
+  "tl_simple": "C'est le nombre qui vient après dix-neuf quand on compte.",
+  "tl_standard": "Nombre cardinal qui suit dix-neuf et précède vingt et un.",
+  "example": "Il y a vingt élèves dans la classe.",
+  "glosses": {
+   "en": {
+    "simple": "twenty",
+    "standard": "twenty — the number after nineteen"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "atteindre",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/a.tɛ̃dʁ/",
+  "tl_simple": "C'est arriver jusqu'à un endroit ou jusqu'au but que l'on voulait.",
+  "tl_standard": "Arriver jusqu'à un lieu, un niveau ou un objectif visé.",
+  "example": "Elle veut atteindre le sommet de la montagne.",
+  "glosses": {
+   "en": {
+    "simple": "to reach; to achieve",
+    "standard": "to reach; to achieve — to get to a place, level or goal"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "atteint",
+   "irregular": true,
+   "present_je": "atteins",
+   "present_nous": "atteignons",
+   "present_ils": "atteignent"
+  }
+ },
+ {
+  "lemma": "boulot",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/bu.lo/",
+  "tl_simple": "C'est le travail que l'on fait chaque jour pour gagner sa vie. C'est un mot familier.",
+  "tl_standard": "Travail ou emploi, dans la langue familière.",
+  "example": "Je commence un nouveau boulot lundi.",
+  "glosses": {
+   "en": {
+    "simple": "work; job",
+    "standard": "work; job — informal word for one's work or employment"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "boulots",
+   "register": "informal"
+  }
+ },
+ {
+  "lemma": "bébé",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/be.be/",
+  "tl_simple": "C'est un enfant qui vient de naître et qui est encore tout petit.",
+  "tl_standard": "Très jeune enfant, dans les premiers mois ou les premières années de sa vie.",
+  "example": "Le bébé dort dans les bras de sa mère.",
+  "glosses": {
+   "en": {
+    "simple": "baby",
+    "standard": "baby — a very young child, in the first months or years"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "bébés"
+  }
+ },
+ {
+  "lemma": "choisir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʃwa.ziʁ/",
+  "tl_simple": "C'est prendre une chose plutôt qu'une autre, après avoir réfléchi.",
+  "tl_standard": "Prendre une personne ou une chose de préférence à d'autres.",
+  "example": "Tu dois choisir entre le thé et le café.",
+  "glosses": {
+   "en": {
+    "simple": "to choose",
+    "standard": "to choose — to pick one person or thing rather than others"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "auxiliary": "avoir",
+   "past_participle": "choisi",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "communication",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ.my.ni.ka.sjɔ̃/",
+  "tl_simple": "C'est quand des personnes se parlent ou s'envoient des messages pour se comprendre.",
+  "tl_standard": "Échange d'informations ou de messages entre des personnes.",
+  "example": "La communication entre les deux équipes est difficile.",
+  "glosses": {
+   "en": {
+    "simple": "communication",
+    "standard": "communication — exchanging information or messages with others"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "communications"
+  }
+ },
+ {
+  "lemma": "côte",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kot/",
+  "tl_simple": "C'est le bord de la mer, là où la terre rencontre l'eau.",
+  "tl_standard": "Bord de la mer ou de l'océan, là où la terre rencontre l'eau.",
+  "example": "Nous passons nos vacances sur la côte.",
+  "glosses": {
+   "en": {
+    "simple": "coast",
+    "standard": "coast — the edge of the land beside the sea"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "côtes"
+  }
+ },
+ {
+  "lemma": "finir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/fi.niʁ/",
+  "tl_simple": "C'est arriver au bout de quelque chose que l'on faisait.",
+  "tl_standard": "Mener quelque chose jusqu'à son terme ou arriver à son terme.",
+  "example": "Je vais finir mon travail avant le dîner.",
+  "glosses": {
+   "en": {
+    "simple": "to finish",
+    "standard": "to finish — to bring something to its end"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "auxiliary": "avoir",
+   "past_participle": "fini",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "goût",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɡu/",
+  "tl_simple": "C'est ce que l'on sent dans la bouche quand on mange ou boit quelque chose.",
+  "tl_standard": "Saveur d'un aliment ou d'une boisson, perçue dans la bouche.",
+  "example": "Ce fromage a un goût très fort.",
+  "glosses": {
+   "en": {
+    "simple": "taste; flavour",
+    "standard": "taste; flavour — what food or drink tastes like in the mouth"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "goûts"
+  }
+ },
+ {
+  "lemma": "humain",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/y.mɛ̃/",
+  "tl_simple": "Ce mot dit qu'une chose concerne les personnes, comme le corps ou la voix.",
+  "tl_standard": "Qui concerne les êtres humains ou leur appartient.",
+  "example": "Le corps humain est très complexe.",
+  "glosses": {
+   "en": {
+    "simple": "human",
+    "standard": "human — relating to people or belonging to them"
+   }
+  },
+  "lexical": {
+   "feminine": "humaine",
+   "plural_m": "humains",
+   "plural_f": "humaines"
+  }
+ },
+ {
+  "lemma": "madame",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ma.dam/",
+  "tl_simple": "On dit ce mot pour parler poliment à une femme ou d'une femme.",
+  "tl_standard": "Titre de politesse employé pour s'adresser à une femme ou parler d'elle.",
+  "example": "Bonjour, madame, comment allez-vous ?",
+  "glosses": {
+   "en": {
+    "simple": "madam; Mrs; Ms",
+    "standard": "madam; Mrs; Ms — polite title or word for a woman"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mesdames",
+   "masculine": "monsieur"
+  }
+ },
+ {
+  "lemma": "parlement",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/paʁ.lə.mɑ̃/",
+  "tl_simple": "C'est le groupe de personnes choisies pour faire les lois d'un pays.",
+  "tl_standard": "Assemblée des représentants élus qui votent les lois d'un pays.",
+  "example": "Le parlement vote une nouvelle loi.",
+  "glosses": {
+   "en": {
+    "simple": "parliament",
+    "standard": "parliament — the elected assembly that makes a country's laws"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "parlements"
+  }
+ },
+ {
+  "lemma": "peau",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/po/",
+  "tl_simple": "C'est ce qui couvre tout le corps d'une personne ou d'un animal.",
+  "tl_standard": "Enveloppe souple qui recouvre le corps d'une personne ou d'un animal.",
+  "example": "Sa peau est douce et chaude.",
+  "glosses": {
+   "en": {
+    "simple": "skin",
+    "standard": "skin — the soft covering of a person's or animal's body"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "peaux"
+  }
+ },
+ {
+  "lemma": "surface",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/syʁ.fas/",
+  "tl_simple": "C'est le dessus d'une chose, la partie que l'on peut toucher ou voir.",
+  "tl_standard": "Partie extérieure ou supérieure d'une chose, que l'on peut voir ou toucher.",
+  "example": "La surface de la table est lisse.",
+  "glosses": {
+   "en": {
+    "simple": "surface",
+    "standard": "surface — the outer or top part of something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "surfaces"
+  }
+ },
+ {
+  "lemma": "uniquement",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/y.nik.mɑ̃/",
+  "tl_simple": "Ce mot dit qu'il n'y a que cette chose-là et rien d'autre.",
+  "tl_standard": "Seulement, à l'exclusion de toute autre chose.",
+  "example": "Ce magasin vend uniquement des livres.",
+  "glosses": {
+   "en": {
+    "simple": "only; solely",
+    "standard": "only; solely — this and nothing else at all"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "vendre",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/vɑ̃dʁ/",
+  "tl_simple": "C'est donner une chose à quelqu'un qui paie pour l'avoir.",
+  "tl_standard": "Céder une chose à quelqu'un en échange d'argent.",
+  "example": "Ils veulent vendre leur maison.",
+  "glosses": {
+   "en": {
+    "simple": "to sell",
+    "standard": "to sell — to give something in exchange for money"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "vendu",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "victime",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/vik.tim/",
+  "tl_simple": "C'est une personne qui a été blessée ou qui a beaucoup souffert à cause d'un accident ou d'une mauvaise action.",
+  "tl_standard": "Personne qui subit un dommage, un accident ou une agression.",
+  "example": "La victime de l'accident va mieux.",
+  "glosses": {
+   "en": {
+    "simple": "victim",
+    "standard": "victim — a person harmed by an accident or attack, feminine form even for a man"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "victimes"
+  }
+ },
+ {
+  "lemma": "épisode",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/e.pi.zod/",
+  "tl_simple": "C'est une partie d'une histoire à la télévision, que l'on regarde en une fois.",
+  "tl_standard": "Partie d'une série télévisée ou radiophonique diffusée en une fois.",
+  "example": "Le dernier épisode passe ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "episode",
+    "standard": "episode — one part of a television or radio series"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "épisodes"
+  }
+ },
+ {
+  "lemma": "évidemment",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/e.vi.da.mɑ̃/",
+  "tl_simple": "Ce mot dit que c'est clair et que tout le monde peut le comprendre facilement.",
+  "tl_standard": "De manière évidente, sans aucun doute possible.",
+  "example": "Évidemment, je suis d'accord avec toi.",
+  "glosses": {
+   "en": {
+    "simple": "obviously; of course",
+    "standard": "obviously; of course — clearly, without any possible doubt"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "allemand",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/al.mɑ̃/",
+  "tl_simple": "Ce mot dit qu'une chose vient d'Allemagne ou concerne ce pays et ses habitants.",
+  "tl_standard": "Qui vient d'Allemagne ou qui concerne ce pays et ses habitants.",
+  "example": "Elle lit un journal allemand chaque matin.",
+  "glosses": {
+   "en": {
+    "simple": "German",
+    "standard": "German — from Germany or relating to that country and its people"
+   }
+  },
+  "lexical": {
+   "feminine": "allemande",
+   "plural_m": "allemands",
+   "plural_f": "allemandes"
+  }
+ }
+]

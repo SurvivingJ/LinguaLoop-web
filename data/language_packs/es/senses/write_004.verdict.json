@@ -1,0 +1,107 @@
+{
+ "ok": 18,
+ "fixed": 7,
+ "skipped": 0,
+ "items": {
+  "mismo": {
+   "v": "ok",
+   "note": "Same/identical sense, forms and IPA correct."
+  },
+  "siempre": {
+   "v": "ok",
+   "note": "Definition, gloss, example and IPA correct."
+  },
+  "cada": {
+   "v": "ok",
+   "note": "Distributive each/every sense; invariable is correct."
+  },
+  "después": {
+   "v": "ok",
+   "note": "Afterwards/later adverb sense and stress correct."
+  },
+  "gente": {
+   "v": "fix",
+   "note": "Removed plural gentes: rare collective with a different flavour; the people sense is taught as singular la gente."
+  },
+  "mundo": {
+   "v": "ok",
+   "note": "World/Earth sense, gender, plural and IPA correct."
+  },
+  "ir": {
+   "v": "ok",
+   "note": "Irregular class, present_yo voy and IPA correct."
+  },
+  "les": {
+   "v": "fix",
+   "note": "Added the ustedes (plural you) use from the hint to the standard definition and gloss; person 3 is the grammatical form."
+  },
+  "otro": {
+   "v": "ok",
+   "note": "Another/other sense and full form set correct."
+  },
+  "gracias": {
+   "v": "fix",
+   "note": "tl_simple defined gratitude as joy/affection; rewrote it as thanking for help or a gift."
+  },
+  "cosa": {
+   "v": "ok",
+   "note": "Thing sense, gender, plural and IPA correct."
+  },
+  "grande": {
+   "v": "ok",
+   "note": "Narrowed to big in size, one sense; grandes correct."
+  },
+  "menos": {
+   "v": "fix",
+   "note": "Gloss missed fewer for countable nouns; added it."
+  },
+  "nunca": {
+   "v": "ok",
+   "note": "Never sense, gloss, example and IPA correct."
+  },
+  "persona": {
+   "v": "ok",
+   "note": "Person sense; feminine la persona with plural personas correct."
+  },
+  "tanto": {
+   "v": "ok",
+   "note": "So much/so many sense and form set correct."
+  },
+  "antes": {
+   "v": "ok",
+   "note": "Before/earlier sense and IPA correct."
+  },
+  "poco": {
+   "v": "fix",
+   "note": "Gloss missed few for countable nouns; added it."
+  },
+  "trabajo": {
+   "v": "ok",
+   "note": "Coherent paid work/job sense; gender, plural and IPA correct."
+  },
+  "durante": {
+   "v": "ok",
+   "note": "During sense and tap r in IPA correct."
+  },
+  "ellos": {
+   "v": "fix",
+   "note": "Lexical gender m alone contradicted the mixed-group sense; recorded as m/mixed."
+  },
+  "lugar": {
+   "v": "ok",
+   "note": "Place sense, gender, plural lugares and IPA correct."
+  },
+  "creer": {
+   "v": "ok",
+   "note": "Believe sense; -er class with no present stem change correct."
+  },
+  "cómo": {
+   "v": "ok",
+   "note": "How (manner) question sense and IPA correct."
+  },
+  "hecho": {
+   "v": "fix",
+   "note": "tl_simple narrowed fact to something that already happened; a fact can be a present state, as in the example."
+  }
+ }
+}

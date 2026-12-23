@@ -1,0 +1,491 @@
+[
+ {
+  "lemma": "plutôt",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/ply.to/",
+  "tl_simple": "Ce mot dit ce qu'on choisit quand on ne veut pas l'autre chose.",
+  "tl_standard": "Adverbe qui marque une préférence ou un choix entre deux possibilités.",
+  "example": "Je vais plutôt rester à la maison.",
+  "glosses": {
+   "en": {
+    "simple": "rather",
+    "standard": "rather; preferably — marks a choice"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "chef",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʃɛf/",
+  "tl_simple": "C'est la personne qui commande les autres au travail.",
+  "tl_standard": "Personne qui dirige un groupe, un service ou une entreprise.",
+  "example": "Notre chef arrive à neuf heures.",
+  "glosses": {
+   "en": {
+    "simple": "boss; chief",
+    "standard": "boss; chief; head — person in charge"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "chefs"
+  }
+ },
+ {
+  "lemma": "fort",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/fɔʁ/",
+  "tl_simple": "On dit cela d'une personne qui a beaucoup de force dans le corps.",
+  "tl_standard": "Qui a beaucoup de force physique ou qui résiste bien.",
+  "example": "Il est très fort et porte la table.",
+  "glosses": {
+   "en": {
+    "simple": "strong",
+    "standard": "strong; sturdy — having much physical force"
+   }
+  },
+  "lexical": {
+   "feminine": "forte",
+   "masculine_plural": "forts",
+   "feminine_plural": "fortes"
+  }
+ },
+ {
+  "lemma": "public",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/py.blik/",
+  "tl_simple": "On dit cela d'un lieu ou d'une chose pour tout le monde.",
+  "tl_standard": "Qui concerne tout le monde ou qui est ouvert à tous.",
+  "example": "Ce parc public est près de la gare.",
+  "glosses": {
+   "en": {
+    "simple": "public",
+    "standard": "public; open to everyone"
+   }
+  },
+  "lexical": {
+   "feminine": "publique",
+   "masculine_plural": "publics",
+   "feminine_plural": "publiques"
+  }
+ },
+ {
+  "lemma": "tard",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/taʁ/",
+  "tl_simple": "Ce mot dit qu'une chose se passe après l'heure prévue.",
+  "tl_standard": "Adverbe qui indique qu'une action a lieu après le moment attendu ou habituel.",
+  "example": "Le train arrive tard ce soir.",
+  "glosses": {
+   "en": {
+    "simple": "late",
+    "standard": "late; at a late hour"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "arriver",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/a.ʁi.ve/",
+  "tl_simple": "Ce mot dit qu'on vient enfin à l'endroit où on voulait aller.",
+  "tl_standard": "Parvenir au lieu où l'on se rendait, au terme d'un déplacement.",
+  "example": "Nous arrivons à Paris demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "to arrive",
+    "standard": "to arrive; to reach a place"
+   }
+  },
+  "lexical": {
+   "auxiliary": "être",
+   "class": "-er",
+   "past_participle": "arrivé"
+  }
+ },
+ {
+  "lemma": "main",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mɛ̃/",
+  "tl_simple": "C'est la partie du corps au bout du bras, avec les doigts.",
+  "tl_standard": "Partie du corps humain située au bout du bras et terminée par les doigts.",
+  "example": "Elle lève la main pour répondre.",
+  "glosses": {
+   "en": {
+    "simple": "hand",
+    "standard": "hand — end part of the arm"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "mains"
+  }
+ },
+ {
+  "lemma": "terre",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/tɛʁ/",
+  "tl_simple": "C'est le sol sous nos pieds, dehors, où poussent les plantes.",
+  "tl_standard": "Surface du sol, notamment celle où l'on marche et où poussent les plantes.",
+  "example": "Les enfants jouent sur la terre du jardin.",
+  "glosses": {
+   "en": {
+    "simple": "ground; land",
+    "standard": "ground; land — surface underfoot"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "terres"
+  }
+ },
+ {
+  "lemma": "titre",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ti.tʁ/",
+  "tl_simple": "Ce sont les mots écrits en haut d'un livre ou d'un film pour le nommer.",
+  "tl_standard": "Nom donné à un livre, un film ou un article, écrit en tête de l'ouvrage.",
+  "example": "Le titre du film est très court.",
+  "glosses": {
+   "en": {
+    "simple": "title",
+    "standard": "title; heading — name of a work"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "titres"
+  }
+ },
+ {
+  "lemma": "matin",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ma.tɛ̃/",
+  "tl_simple": "C'est le début du jour, quand on se lève et qu'il fait clair.",
+  "tl_standard": "Première partie du jour, du lever du soleil jusqu'à midi environ.",
+  "example": "Je bois un café le matin.",
+  "glosses": {
+   "en": {
+    "simple": "morning",
+    "standard": "morning — early part of the day"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "matins"
+  }
+ },
+ {
+  "lemma": "mise",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/miz/",
+  "tl_simple": "Ce mot parle du moment où on met une chose à sa place ou en ordre.",
+  "tl_standard": "Action de placer quelque chose dans un lieu ou dans un état donné.",
+  "example": "La mise à jour du téléphone prend du temps.",
+  "glosses": {
+   "en": {
+    "simple": "putting; placing",
+    "standard": "putting; placing; setting up"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "mises"
+  }
+ },
+ {
+  "lemma": "plan",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/plɑ̃/",
+  "tl_simple": "C'est une idée préparée à l'avance pour savoir quoi faire.",
+  "tl_standard": "Projet ou ensemble d'étapes préparé à l'avance pour atteindre un but.",
+  "example": "Nous avons un plan pour le week-end.",
+  "glosses": {
+   "en": {
+    "simple": "plan",
+    "standard": "plan; scheme — steps prepared in advance"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "plans"
+  }
+ },
+ {
+  "lemma": "saison",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sɛ.zɔ̃/",
+  "tl_simple": "C'est une des quatre parties de l'année, comme l'été ou l'hiver.",
+  "tl_standard": "Chacune des quatre périodes de l'année, marquée par un temps et une lumière propres.",
+  "example": "L'automne est ma saison préférée.",
+  "glosses": {
+   "en": {
+    "simple": "season",
+    "standard": "season — one of four parts of the year"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "saisons"
+  }
+ },
+ {
+  "lemma": "type",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/tip/",
+  "tl_simple": "Ce mot dit à quelle famille de choses une chose appartient.",
+  "tl_standard": "Catégorie de choses qui partagent les mêmes caractères principaux.",
+  "example": "Quel type de musique aimes-tu ?",
+  "glosses": {
+   "en": {
+    "simple": "type; kind",
+    "standard": "type; kind; sort"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "types"
+  }
+ },
+ {
+  "lemma": "afin",
+  "pos": "preposition",
+  "confidence": 0.93,
+  "pronunciation": "/a.fɛ̃/",
+  "tl_simple": "On met ces mots avant une action pour dire le but qu'on cherche.",
+  "tl_standard": "Préposition, dans afin de suivi d'un infinitif, qui introduit le but visé.",
+  "example": "Il travaille afin de payer ses études.",
+  "glosses": {
+   "en": {
+    "simple": "in order to",
+    "standard": "in order to; so as to"
+   }
+  },
+  "lexical": {
+   "forms": "afin de + infinitive"
+  }
+ },
+ {
+  "lemma": "ah",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/a/",
+  "tl_simple": "On dit ce petit cri quand on est surpris ou content.",
+  "tl_standard": "Interjection qui exprime la surprise, la joie ou l'étonnement.",
+  "example": "Ah, te voilà enfin !",
+  "glosses": {
+   "en": {
+    "simple": "ah!; oh!",
+    "standard": "ah!; oh! — cry of surprise or joy"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "aide",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛd/",
+  "tl_simple": "C'est ce qu'on donne à une personne qui ne peut pas faire seule.",
+  "tl_standard": "Soutien apporté à une personne qui en a besoin pour accomplir une tâche.",
+  "example": "Merci pour ton aide précieuse.",
+  "glosses": {
+   "en": {
+    "simple": "help; aid",
+    "standard": "help; aid; assistance"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "aides"
+  }
+ },
+ {
+  "lemma": "choix",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʃwa/",
+  "tl_simple": "C'est le moment où on décide entre deux choses ou plus.",
+  "tl_standard": "Décision par laquelle on retient une possibilité parmi plusieurs.",
+  "example": "Tu as fait un bon choix.",
+  "glosses": {
+   "en": {
+    "simple": "choice",
+    "standard": "choice; selection"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "choix"
+  }
+ },
+ {
+  "lemma": "long",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/lɔ̃/",
+  "tl_simple": "On dit cela d'une chose qui va loin d'un bout à l'autre.",
+  "tl_standard": "Qui a une grande étendue d'une extrémité à l'autre.",
+  "example": "Le couloir est très long.",
+  "glosses": {
+   "en": {
+    "simple": "long",
+    "standard": "long — extending far end to end"
+   }
+  },
+  "lexical": {
+   "feminine": "longue",
+   "masculine_plural": "longs",
+   "feminine_plural": "longues"
+  }
+ },
+ {
+  "lemma": "retour",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁə.tuʁ/",
+  "tl_simple": "C'est le moment où on revient à l'endroit d'où on est parti.",
+  "tl_standard": "Action de revenir au lieu d'où l'on était parti.",
+  "example": "Le retour à la maison prend une heure.",
+  "glosses": {
+   "en": {
+    "simple": "return",
+    "standard": "return; way back"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "retours"
+  }
+ },
+ {
+  "lemma": "situation",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/si.tɥa.sjɔ̃/",
+  "tl_simple": "C'est comment les choses sont pour une personne à un moment donné.",
+  "tl_standard": "Ensemble des circonstances dans lesquelles une personne ou une chose se trouve.",
+  "example": "La situation est difficile en ce moment.",
+  "glosses": {
+   "en": {
+    "simple": "situation",
+    "standard": "situation; circumstances"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "situations"
+  }
+ },
+ {
+  "lemma": "vite",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/vit/",
+  "tl_simple": "Ce mot dit qu'on fait une chose sans perdre de temps.",
+  "tl_standard": "Adverbe qui indique qu'une action se fait rapidement, sans lenteur.",
+  "example": "Viens vite, le train part !",
+  "glosses": {
+   "en": {
+    "simple": "quickly; fast",
+    "standard": "quickly; fast; swiftly"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "œil",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/œj/",
+  "tl_simple": "C'est la partie du visage qui sert à voir.",
+  "tl_standard": "Organe de la vue, situé sur le visage.",
+  "example": "Elle a un œil bleu et l'autre vert.",
+  "glosses": {
+   "en": {
+    "simple": "eye",
+    "standard": "eye — organ of sight"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "yeux"
+  }
+ },
+ {
+  "lemma": "amour",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.muʁ/",
+  "tl_simple": "C'est un sentiment très fort pour une personne qu'on aime beaucoup.",
+  "tl_standard": "Sentiment profond d'attachement et d'affection pour une personne.",
+  "example": "Son amour pour elle est sincère.",
+  "glosses": {
+   "en": {
+    "simple": "love",
+    "standard": "love; deep affection"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "base",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/baz/",
+  "tl_simple": "C'est la partie du bas qui tient tout le reste.",
+  "tl_standard": "Partie inférieure d'un ensemble, qui le soutient et sur laquelle il repose.",
+  "example": "La base de la tour est très large.",
+  "glosses": {
+   "en": {
+    "simple": "base; basis",
+    "standard": "base; basis; foundation"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "bases"
+  }
+ }
+]

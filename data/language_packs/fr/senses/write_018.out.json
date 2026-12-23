@@ -1,0 +1,502 @@
+[
+ {
+  "lemma": "plaisir",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ple.ziʁ/",
+  "tl_simple": "C'est le bon sentiment quand on fait quelque chose que l'on aime, comme manger un gâteau.",
+  "tl_standard": "Sentiment agréable que l'on éprouve quand quelque chose nous rend heureux ou nous fait du bien.",
+  "example": "C'est un vrai plaisir de te voir.",
+  "glosses": {
+   "en": {
+    "simple": "pleasure",
+    "standard": "pleasure; enjoyment — a pleasant, happy feeling"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "plaisirs"
+  }
+ },
+ {
+  "lemma": "rencontre",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʁɑ̃.kɔ̃tʁ/",
+  "tl_simple": "C'est quand des personnes se voient et parlent ensemble, souvent pour la première fois.",
+  "tl_standard": "Moment où des personnes se trouvent ensemble et font connaissance ou échangent.",
+  "example": "Notre première rencontre a eu lieu à Paris.",
+  "glosses": {
+   "en": {
+    "simple": "meeting; encounter",
+    "standard": "meeting; encounter — coming together with someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "rencontres"
+  }
+ },
+ {
+  "lemma": "six",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/sis/",
+  "tl_simple": "C'est le nombre qui vient après cinq et avant sept.",
+  "tl_standard": "Nombre entier qui suit cinq et précède sept.",
+  "example": "Elle a six chats à la maison.",
+  "glosses": {
+   "en": {
+    "simple": "six",
+    "standard": "six — the number after five"
+   }
+  },
+  "lexical": {
+   "forms": "/si/ before a consonant, /siz/ in liaison"
+  }
+ },
+ {
+  "lemma": "demain",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/də.mɛ̃/",
+  "tl_simple": "C'est le jour qui vient après aujourd'hui.",
+  "tl_standard": "Le jour qui suit le jour présent.",
+  "example": "Nous partons demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "tomorrow",
+    "standard": "tomorrow — the day after today"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "août",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/u/",
+  "tl_simple": "C'est un mois de l'été, entre juillet et septembre.",
+  "tl_standard": "Huitième mois de l'année, situé entre juillet et septembre.",
+  "example": "En août, nous allons à la mer.",
+  "glosses": {
+   "en": {
+    "simple": "August",
+    "standard": "August — the eighth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "août"
+  }
+ },
+ {
+  "lemma": "blanc",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/blɑ̃/",
+  "tl_simple": "C'est la couleur de la neige et du lait.",
+  "tl_standard": "De la couleur de la neige ou du lait, sans aucune autre couleur.",
+  "example": "Elle porte une robe blanche.",
+  "glosses": {
+   "en": {
+    "simple": "white",
+    "standard": "white — the colour of snow or milk"
+   }
+  },
+  "lexical": {
+   "feminine": "blanche",
+   "plural": "blancs",
+   "feminine_plural": "blanches"
+  }
+ },
+ {
+  "lemma": "classe",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/klas/",
+  "tl_simple": "C'est un groupe d'enfants qui apprennent ensemble avec un maître ou une maîtresse.",
+  "tl_standard": "Groupe d'élèves qui suivent ensemble les mêmes cours.",
+  "example": "Il y a vingt élèves dans ma classe.",
+  "glosses": {
+   "en": {
+    "simple": "class",
+    "standard": "class — a group of pupils learning together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "classes"
+  }
+ },
+ {
+  "lemma": "commencer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/kɔ.mɑ̃.se/",
+  "tl_simple": "C'est faire le premier pas d'une chose, comme ouvrir un livre pour lire la première page.",
+  "tl_standard": "Se mettre à faire quelque chose ou en faire le début.",
+  "example": "Le film commence à huit heures.",
+  "glosses": {
+   "en": {
+    "simple": "to begin; to start",
+    "standard": "to begin; to start — to do the first part of something"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "commencé",
+   "present_je": "commence",
+   "forms": "nous commençons"
+  }
+ },
+ {
+  "lemma": "comprendre",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/kɔ̃.pʁɑ̃dʁ/",
+  "tl_simple": "C'est savoir ce que veut dire une chose, comme quand un ami explique un jeu.",
+  "tl_standard": "Saisir le sens de quelque chose, d'une idée ou de ce que dit quelqu'un.",
+  "example": "Je ne comprends pas cette phrase.",
+  "glosses": {
+   "en": {
+    "simple": "to understand",
+    "standard": "to understand — to grasp the meaning of something"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "compris",
+   "present_je": "comprends",
+   "present_nous": "comprenons",
+   "present_ils": "comprennent"
+  }
+ },
+ {
+  "lemma": "demander",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/də.mɑ̃.de/",
+  "tl_simple": "C'est parler à une personne pour savoir quelque chose ou pour avoir quelque chose.",
+  "tl_standard": "S'adresser à quelqu'un pour obtenir une réponse ou quelque chose.",
+  "example": "Elle demande l'heure à un passant.",
+  "glosses": {
+   "en": {
+    "simple": "to ask; to ask for",
+    "standard": "to ask; to ask for — to request an answer or a thing"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "demandé",
+   "present_je": "demande"
+  }
+ },
+ {
+  "lemma": "formation",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fɔʁ.ma.sjɔ̃/",
+  "tl_simple": "C'est le temps où l'on apprend un travail, avec des cours et de la pratique.",
+  "tl_standard": "Enseignement et apprentissage qui préparent à un métier ou à une activité.",
+  "example": "Elle suit une formation pour devenir infirmière.",
+  "glosses": {
+   "en": {
+    "simple": "training",
+    "standard": "training — learning the skills for a job"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "formations"
+  }
+ },
+ {
+  "lemma": "liste",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/list/",
+  "tl_simple": "C'est une suite de mots écrits les uns sous les autres, comme les choses à acheter.",
+  "tl_standard": "Suite de noms ou de choses écrits les uns après les autres.",
+  "example": "J'ai écrit la liste des courses.",
+  "glosses": {
+   "en": {
+    "simple": "list",
+    "standard": "list — names or things written in a row"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "listes"
+  }
+ },
+ {
+  "lemma": "photo",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/fɔ.to/",
+  "tl_simple": "C'est une image que l'on fait avec un appareil ou un téléphone pour garder un souvenir.",
+  "tl_standard": "Image obtenue avec un appareil qui capte la lumière, montrant des personnes ou des lieux.",
+  "example": "Voici une photo de mes enfants.",
+  "glosses": {
+   "en": {
+    "simple": "photo; photograph",
+    "standard": "photo; photograph — a picture taken with a camera"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "photos"
+  }
+ },
+ {
+  "lemma": "rôle",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʁol/",
+  "tl_simple": "C'est la personne que joue un acteur dans un film ou une pièce.",
+  "tl_standard": "Personnage qu'un acteur joue dans une pièce, un film ou une histoire.",
+  "example": "Elle joue le rôle d'une reine.",
+  "glosses": {
+   "en": {
+    "simple": "role; part",
+    "standard": "role; part — the character an actor plays"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "rôles"
+  }
+ },
+ {
+  "lemma": "attention",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.tɑ̃.sjɔ̃/",
+  "tl_simple": "C'est quand on regarde et écoute bien, sans penser à autre chose.",
+  "tl_standard": "Fait de concentrer son esprit sur quelque chose et de prendre soin d'éviter un danger.",
+  "example": "Fais attention en traversant la rue.",
+  "glosses": {
+   "en": {
+    "simple": "attention; care",
+    "standard": "attention; care — concentration, or being careful"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "bout",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/bu/",
+  "tl_simple": "C'est la partie qui termine une chose, comme la fin d'une rue ou le haut d'un bâton.",
+  "tl_standard": "Extrémité d'une chose, partie où elle se termine.",
+  "example": "La maison est au bout de la rue.",
+  "glosses": {
+   "en": {
+    "simple": "end; tip",
+    "standard": "end; tip — the far end of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "bouts"
+  }
+ },
+ {
+  "lemma": "condition",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ̃.di.sjɔ̃/",
+  "tl_simple": "C'est une chose qu'il faut faire ou avoir avant de pouvoir faire autre chose.",
+  "tl_standard": "Chose nécessaire pour que quelque chose soit possible ou permis.",
+  "example": "Tu peux venir, à condition de finir tes devoirs.",
+  "glosses": {
+   "en": {
+    "simple": "condition",
+    "standard": "condition — something that must happen first"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "conditions"
+  }
+ },
+ {
+  "lemma": "esprit",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɛs.pʁi/",
+  "tl_simple": "C'est la partie de nous qui pense, qui imagine et qui se souvient.",
+  "tl_standard": "Partie de l'être humain qui pense, raisonne et imagine.",
+  "example": "Cette idée m'est venue à l'esprit.",
+  "glosses": {
+   "en": {
+    "simple": "mind",
+    "standard": "mind — the part of us that thinks"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "esprits"
+  }
+ },
+ {
+  "lemma": "espérer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛs.pe.ʁe/",
+  "tl_simple": "C'est penser que quelque chose de bien va arriver, et le vouloir très fort.",
+  "tl_standard": "Souhaiter qu'une chose bonne arrive et croire qu'elle est possible.",
+  "example": "J'espère te voir bientôt.",
+  "glosses": {
+   "en": {
+    "simple": "to hope",
+    "standard": "to hope — to want and expect something good"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "espéré",
+   "present_je": "espère",
+   "present_nous": "espérons"
+  }
+ },
+ {
+  "lemma": "garde",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ɡaʁd/",
+  "tl_simple": "C'est le fait de veiller sur une personne ou une chose pour la protéger.",
+  "tl_standard": "Action de veiller sur quelqu'un ou quelque chose pour le protéger ou le conserver.",
+  "example": "Les enfants sont sous la garde de leur grand-mère.",
+  "glosses": {
+   "en": {
+    "simple": "guard; keeping",
+    "standard": "guard; keeping; custody — watching over someone or something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "gardes"
+  }
+ },
+ {
+  "lemma": "internet",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɛ̃.tɛʁ.nɛt/",
+  "tl_simple": "C'est le grand réseau qui relie les ordinateurs du monde entier.",
+  "tl_standard": "Réseau mondial qui relie les ordinateurs et permet d'échanger des informations.",
+  "example": "Je cherche cette adresse sur internet.",
+  "glosses": {
+   "en": {
+    "simple": "internet",
+    "standard": "internet — the worldwide computer network"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "intérieur",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ɛ̃.te.ʁjœʁ/",
+  "tl_simple": "Cela dit qu'une chose est dedans, pas dehors, comme la poche d'un manteau.",
+  "tl_standard": "Situé dans la partie interne de quelque chose.",
+  "example": "Il y a une poche intérieure dans ce sac.",
+  "glosses": {
+   "en": {
+    "simple": "interior; inner; inside",
+    "standard": "interior; inner; inside — located within something"
+   }
+  },
+  "lexical": {
+   "feminine": "intérieure",
+   "plural": "intérieurs",
+   "feminine_plural": "intérieures"
+  }
+ },
+ {
+  "lemma": "intérêt",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɛ̃.te.ʁɛ/",
+  "tl_simple": "C'est quand une chose attire notre attention et que l'on veut en savoir plus.",
+  "tl_standard": "Attention et curiosité que l'on porte à quelque chose.",
+  "example": "Elle montre beaucoup d'intérêt pour la musique.",
+  "glosses": {
+   "en": {
+    "simple": "interest",
+    "standard": "interest — attention and curiosity about something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "intérêts"
+  }
+ },
+ {
+  "lemma": "mouvement",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/muv.mɑ̃/",
+  "tl_simple": "C'est quand une chose bouge ou change de place.",
+  "tl_standard": "Fait de bouger, de se déplacer ou de changer de position.",
+  "example": "Il a fait un petit mouvement de la main.",
+  "glosses": {
+   "en": {
+    "simple": "movement",
+    "standard": "movement — moving or changing position"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "mouvements"
+  }
+ },
+ {
+  "lemma": "noir",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/nwaʁ/",
+  "tl_simple": "C'est la couleur de la nuit quand il n'y a pas de lumière.",
+  "tl_standard": "De la couleur la plus sombre, celle de la nuit sans lumière.",
+  "example": "Il porte un pantalon noir.",
+  "glosses": {
+   "en": {
+    "simple": "black",
+    "standard": "black — the darkest colour, like night"
+   }
+  },
+  "lexical": {
+   "feminine": "noire",
+   "plural": "noirs",
+   "feminine_plural": "noires"
+  }
+ }
+]
