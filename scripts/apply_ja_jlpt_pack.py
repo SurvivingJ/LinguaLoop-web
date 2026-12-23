@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the Japanese JLPT gap pack (data/exercise_seeding/ja/jlpt_gaps_2026-12-23/).
+"""Apply a Japanese JLPT pack: data/exercise_seeding/ja/jlpt_gaps_2026-12-23/, or another with --pack.
 
 The pack was written while its words were not in the database, so it names words, not ids.
 This script finds or creates the live ids. It adds only: it never changes or deletes a row.
@@ -31,9 +31,20 @@ bootstrap()
 logger = logging.getLogger(__name__)
 
 JA, EN, ZH = 3, 2, 1
-PACK = os.path.join(ROOT, 'data/exercise_seeding/ja/jlpt_gaps_2026-12-23')
+PACKS = os.path.join(ROOT, 'data/exercise_seeding/ja')
+PACK = os.path.join(PACKS, 'jlpt_gaps_2026-12-23')
 SOURCE_REF = 'claude-code:jlpt-pack v1'
 CHUNK = 100
+
+
+def use_pack(name: str) -> None:
+    """Work on another pack folder. Its pack.json names the source_ref its rows get."""
+    global PACK, SOURCE_REF
+    PACK = os.path.join(PACKS, name)
+    about = os.path.join(PACK, 'pack.json')
+    if os.path.exists(about):
+        with open(about, encoding='utf-8') as fh:
+            SOURCE_REF = json.load(fh)['source_ref']
 
 
 def read_jsonl(name: str) -> list[dict]:
@@ -258,10 +269,14 @@ def cmd_status(db, args) -> int:
 def main() -> int:
     parser = base_parser(description=__doc__)
     parser.add_argument('step', choices=['status', 'meanings', 'exercises'])
-    parser.add_argument('--out', default=os.path.join(PACK, '07_upload'),
-                        help='exercises: folder for the upload batches')
+    parser.add_argument('--pack', default=os.path.basename(PACK),
+                        help='folder name of the pack under data/exercise_seeding/ja')
+    parser.add_argument('--out', help='exercises: folder for the upload batches '
+                                      '(07_upload in the pack folder if not given)')
     parser.add_argument('--batch-size', type=int, default=100)
     args = parser.parse_args()
+    use_pack(args.pack)
+    args.out = args.out or os.path.join(PACK, '07_upload')
     return {'status': cmd_status, 'meanings': cmd_meanings,
             'exercises': cmd_exercises}[args.step](admin_db(), args)
 
