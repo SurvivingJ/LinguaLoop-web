@@ -7,7 +7,7 @@ nothing is shown to learners: judging, render and audio come later (see the pack
 
     status             what is live and what is still to do (reads only)
     write  [--apply]   store the sets whose meaning is live and has no exercise content yet
-    judging --out DIR  list the stored sets that have no questions yet as run folders for
+    judging --out DIR  list the stored sets (and those of already_loaded.csv) that have no questions yet as run folders for
                        scripts/exercise_stage_runner.py (local files; the database is only read)
 
 All steps can be run again after a stop. A meaning that already has exercise content or rendered
@@ -214,10 +214,18 @@ def cmd_write(db, args) -> int:
     return 0
 
 
+def read_already_loaded() -> list[dict]:
+    """Meanings whose content was in the database before this pack, still without questions."""
+    with open(os.path.join(PACK, 'already_loaded.csv'), encoding='utf-8') as fh:
+        return [{**r, 'sense_id': int(r['sense_id'])} for r in csv.DictReader(fh)]
+
+
 def cmd_judging(db, args) -> int:
     found, _ = resolve(db, [e for e in read_index() if not args.level or e['level'] in args.level])
     ids = [s['id'] for _, s in found]
-    stored: set[int] = set()
+    stored: set[int] = {e['sense_id'] for e in read_already_loaded()
+                        if not args.level or e['level'] in args.level}
+    ids += sorted(stored)
     rendered: set[int] = set()
     for part in chunks(ids):
         stored |= {r['sense_id'] for r in (db.table('word_assets').select('sense_id')

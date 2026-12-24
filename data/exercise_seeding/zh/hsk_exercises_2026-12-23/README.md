@@ -1,7 +1,7 @@
 # HSK exercise pack: Chinese exercise sets that the app does not have yet
 
 Exercise content for words of the official HSK list (2021 standard, levels 1 to 9) that had no exercises on 2026-12-23. Nothing in
-this folder is in the database yet. `COUNTS.md` has the numbers per level and what is still to be written.
+this folder is in the database yet. `COUNTS.md` has the numbers per level and the few entries left out.
 
 One set covers one meaning of a word: ten example sentences, and two versions (A and B) of the questions. The questions are choosing the
 word by sound, filling a gap, finding the wrong use, fixing a wrong sentence, choosing the sentence partner, and synonyms or antonyms where a
@@ -12,6 +12,7 @@ true pair exists. Sentences are in Chinese and all explanations are in English.
 | `stored_sets.csv` | Sets written and reviewed in November 2026 but never uploaded: live `sense_id`, word, level, definition. Their content is in `../archive/payload_all_writes.tar.gz` and `payload_restored_writes.tar.gz` |
 | `corrections.jsonl` | Corrected parts that replace the archived ones, from a second reading on 2026-12-23 |
 | `new_sets.jsonl` | Sets written for this pack, whole. `definition` names the meaning where it had no live id yet |
+| `already_loaded.csv` | Meanings whose content has been in the database since October but never got questions. Nothing to upload: the `judging` step below picks them up with the rest |
 | `COUNTS.md` | Counts per level, and the numbers each step must report |
 | `verify.sql`, `undo.sql` | Read-only counts; and the way back |
 

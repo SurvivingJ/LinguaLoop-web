@@ -1,6 +1,8 @@
 """scripts/apply_zh_hsk_exercises.py finds live meanings, never overwrites, and its pack is whole."""
 
 import copy
+import json
+from types import SimpleNamespace
 
 from scripts import apply_zh_hsk_exercises as mod
 
@@ -89,3 +91,13 @@ def test_stored_sets_pass_the_app_checks():
     broken = copy.deepcopy(next(iter(sets.values())))
     broken['prompt2_exercises_A']['level_3']['options'].pop()
     assert mod.problems(broken)
+
+
+def test_judging_includes_content_that_was_already_loaded(tmp_path, monkeypatch):
+    monkeypatch.setattr(mod, 'read_index', lambda: [])
+    loaded = mod.read_already_loaded()
+    done = loaded[0]['sense_id']
+    args = SimpleNamespace(level=None, limit=None, out=str(tmp_path), batch_size=1000)
+    assert mod.cmd_judging(DB(exercises=[{'id': 'x', 'word_sense_id': done}]), args) == 0
+    listed = json.loads((tmp_path / 'run_001/07_upload/batch_001.exercises.json').read_text())
+    assert {r['sense_id'] for r in listed} == {e['sense_id'] for e in loaded} - {done}
