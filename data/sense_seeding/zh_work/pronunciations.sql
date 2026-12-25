@@ -324,7 +324,20 @@ from dim_vocabulary v,
 ('负债率','fù zhài lǜ (fu4 zhai4 lü4)'),
 ('资金链','zī jīn liàn (zi1 jin1 lian4)'),
 ('周转率','zhōu zhuǎn lǜ (zhou1 zhuan3 lü4)'),
-('坏账','huài zhàng (huai4 zhang4)')
+('坏账','huài zhàng (huai4 zhang4)'),
+('不良贷款','bù liáng dài kuǎn (bu4 liang2 dai4 kuan3)'),
+('质押','zhì yā (zhi4 ya1)'),
+('按揭','àn jiē (an4 jie1)'),
+('众筹','zhòng chóu (zhong4 chou2)'),
+('天使投资','tiān shǐ tóu zī (tian1 shi3 tou2 zi1)'),
+('估值','gū zhí (gu1 zhi2)'),
+('兼并','jiān bìng (jian1 bing4)'),
+('尽职调查','jìn zhí diào chá (jin4 zhi2 diao4 cha2)'),
+('清算','qīng suàn (qing1 suan4)'),
+('注资','zhù zī (zhu4 zi1)'),
+('独角兽','dú jiǎo shòu (du2 jiao3 shou4)'),
+('孵化器','fū huà qì (fu1 hua4 qi4)'),
+('内幕交易','nèi mù jiāo yì (nei4 mu4 jiao1 yi4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
