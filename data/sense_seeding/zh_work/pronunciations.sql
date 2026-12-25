@@ -245,7 +245,19 @@ from dim_vocabulary v,
 ('做多','zuò duō (zuo4 duo1)'),
 ('做空','zuò kōng (zuo4 kong1)'),
 ('多头','duō tóu (duo1 tou2)'),
-('空头','kōng tóu (kong1 tou2)')
+('空头','kōng tóu (kong1 tou2)'),
+('开盘','kāi pán (kai1 pan2)'),
+('收盘','shōu pán (shou1 pan2)'),
+('涨停','zhǎng tíng (zhang3 ting2)'),
+('跌停','diē tíng (die1 ting2)'),
+('止损','zhǐ sǔn (zhi3 sun3)'),
+('止盈','zhǐ yíng (zhi3 ying2)'),
+('仓位','cāng wèi (cang1 wei4)'),
+('建仓','jiàn cāng (jian4 cang1)'),
+('平仓','píng cāng (ping2 cang1)'),
+('持仓','chí cāng (chi2 cang1)'),
+('加仓','jiā cāng (jia1 cang1)'),
+('减仓','jiǎn cāng (jian3 cang1)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
