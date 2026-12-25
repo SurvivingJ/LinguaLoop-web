@@ -230,6 +230,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `verify_placement_rpcs.py` | [[scripts/calibration-and-placement]] |
 | `verify_zh_tone_variants.py` | [[scripts/calibration-and-placement]] |
 | `word_upload_queue.py` | [[scripts/vocabulary-and-senses]] |
+| `write_explanations_headless.py` | [[scripts/exercises]] |
 
 ## Related Pages
 - [[overview/project.tech]]

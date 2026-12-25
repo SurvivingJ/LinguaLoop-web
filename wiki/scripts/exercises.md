@@ -144,6 +144,18 @@ Checks each word's main collocate against frequency data and tags it; `--repair`
 python scripts/validate_collocates.py --language en
 ```
 
+## `write_explanations_headless.py`
+
+Writes, checks and uploads explanations with headless Claude (no hosted model API). Sonnet writes; Opus answers each exercise blind; Opus reviews the text, and reviews it again after each fix until nothing major is left. A word is uploaded only when all its exercises pass. Stages: `prepare`, `run` (resumable), `report`, `upload`. `hold.json` and `accept.json` in the run directory record a person's decisions.
+
+- **Writes:** Local files; explanation files in Storage with `upload --apply`
+- **Cost:** Claude subscription
+- **Options:** `{prepare,run,report,upload} --run-dir RUN_DIR [--language {en,ja,zh}] [--on-ladder] [--sense-ids SENSE_IDS] [--workers WORKERS] [--limit LIMIT] [--apply]`
+
+```bash
+python scripts/write_explanations_headless.py prepare --run-dir data/exercise_explanations/run1 --language zh --on-ladder
+```
+
 ## `prewrite_exercise_explanations.py`
 
 Writes "why is this wrong" explanations ahead of time through the normal model route. Resumes by skipping files that exist; `--max-cost-usd` limits spend.
