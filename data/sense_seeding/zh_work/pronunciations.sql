@@ -363,7 +363,19 @@ from dim_vocabulary v,
 ('投资银行','tóu zī yín háng (tou2 zi1 yin2 hang2)'),
 ('商业银行','shāng yè yín háng (shang1 ye4 yin2 hang2)'),
 ('研报','yán bào (yan2 bao4)'),
-('招股说明书','zhāo gǔ shuō míng shū (zhao1 gu3 shuo1 ming2 shu1)')
+('招股说明书','zhāo gǔ shuō míng shū (zhao1 gu3 shuo1 ming2 shu1)'),
+('路演','lù yǎn (lu4 yan3)'),
+('承销','chéng xiāo (cheng2 xiao1)'),
+('配股','pèi gǔ (pei4 gu3)'),
+('增发','zēng fā (zeng1 fa1)'),
+('回购','huí gòu (hui2 gou4)'),
+('质押率','zhì yā lǜ (zhi4 ya1 lü4)'),
+('融券','róng quàn (rong2 quan4)'),
+('解禁','jiě jìn (jie3 jin4)'),
+('重仓','zhòng cāng (zhong4 cang1)'),
+('轻仓','qīng cāng (qing1 cang1)'),
+('盘整','pán zhěng (pan2 zheng3)'),
+('回调','huí tiáo (hui2 tiao2)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
