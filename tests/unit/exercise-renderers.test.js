@@ -956,6 +956,25 @@ describe('word-option explanations (particle, word form, synonym / antonym)', ()
     expect(feedback).toEqual([{ ok: true, expl: '' }]);
   });
 
+  it('shows the form asked for, never the base form', () => {
+    R().dispatch(
+      'morphology_slot',
+      { exercise_id: 'm-note' },
+      {
+        base_form: '合う',
+        form_label: '辞書形',
+        form_instruction: 'Change to: dictionary form',
+        correct_answer: '合う',
+        options: ['合う', '合えば'],
+        sentence_with_blank: '場所に___服を着ていきます。',
+      },
+      ''
+    );
+    expect(card.querySelector('.ex-note').textContent).toBe('Change to: dictionary form');
+    expect(card.textContent).not.toContain('Base form');
+    expect(card.textContent).not.toContain('辞書形');
+  });
+
   it('gives every synonym / antonym option a plain gloss', () => {
     R().dispatch(
       'synonym_antonym_match',

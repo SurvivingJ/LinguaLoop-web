@@ -62,7 +62,7 @@ EXERCISE_FIELDS = {
     'jumbled_sentence': ['chunks', 'correct_ordering', 'original_sentence'],
     'definition_match': ['word', 'options', 'correct_definition', 'pronunciation'],
     'particle_selection': ['sentence_with_blank', 'options', 'correct_answer', 'original_sentence', 'nl'],
-    'morphology_slot': ['sentence_with_blank', 'options', 'correct_answer', 'explanation', 'original_sentence', 'form_label'],
+    'morphology_slot': ['sentence_with_blank', 'options', 'correct_answer', 'explanation', 'original_sentence', 'form_instruction'],
     'synonym_antonym_match': ['word', 'options', 'correct_answer', 'relation', 'nl'],
 }
 EXERCISE_GROUP = {
@@ -262,8 +262,9 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
         from services.vocabulary_ladder import definition_serving
         definition_serving.localise(db, rows, language_id=language_id,
                                     nl_language_id=nl_language_id, sense_key='word_sense_id')
-    from services.vocabulary_ladder import typed_definition
+    from services.vocabulary_ladder import form_names, typed_definition
     typed_definition.attach(db, rows, nl_language_id=nl_language_id, sense_key='word_sense_id')
+    form_names.attach(rows, nl_language_id=nl_language_id)
     return group_exercises(rows)
 
 
