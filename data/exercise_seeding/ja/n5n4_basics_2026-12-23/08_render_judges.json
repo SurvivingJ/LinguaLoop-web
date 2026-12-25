@@ -19344,8 +19344,8 @@
           "reason": "主読みはかえで"
         },
         "9": {
-          "verdict": "keep",
-          "reason": "一モーラ差"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "10": {
           "verdict": "reject",
@@ -19556,8 +19556,8 @@
           "reason": "異体の難読表記"
         },
         "2": {
-          "verdict": "keep",
-          "reason": "四股・一モーラ差"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "3": {
           "verdict": "keep",
@@ -19696,8 +19696,8 @@
       "status": "ok",
       "answer": {
         "1": {
-          "verdict": "keep",
-          "reason": "一モーラ差・俗語"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "2": {
           "verdict": "keep",
@@ -20852,16 +20852,16 @@
           "reason": "一モーラ差"
         },
         "2": {
-          "verdict": "keep",
-          "reason": "一モーラ差・俗語"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "3": {
           "verdict": "keep",
           "reason": "一モーラ差"
         },
         "4": {
-          "verdict": "keep",
-          "reason": "一モーラ差"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "5": {
           "verdict": "keep",
@@ -22832,8 +22832,8 @@
           "reason": "一モーラ差"
         },
         "3": {
-          "verdict": "keep",
-          "reason": "一モーラ差"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "4": {
           "verdict": "keep",
@@ -25316,8 +25316,8 @@
           "reason": "二箇所の差"
         },
         "6": {
-          "verdict": "keep",
-          "reason": "一モーラ差"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "7": {
           "verdict": "keep",
@@ -26452,8 +26452,8 @@
           "reason": "一モーラ差"
         },
         "2": {
-          "verdict": "keep",
-          "reason": "一モーラ差"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "3": {
           "verdict": "keep",
@@ -28780,8 +28780,8 @@
           "reason": "ほん/かん"
         },
         "6": {
-          "verdict": "keep",
-          "reason": "ほん/がん"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "7": {
           "verdict": "keep",
@@ -31452,8 +31452,8 @@
           "reason": "よこ/べこ"
         },
         "4": {
-          "verdict": "keep",
-          "reason": "よこ/しこ"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "5": {
           "verdict": "reject",
@@ -31652,8 +31652,8 @@
           "reason": "そば/そしゅ"
         },
         "6": {
-          "verdict": "keep",
-          "reason": "そば/うば"
+          "verdict": "reject",
+          "reason": "owner: unsuitable"
         },
         "7": {
           "verdict": "keep",
@@ -35718,6 +35718,134 @@
         "3": {
           "verdict": "reject",
           "reason": "意味が類義"
+        }
+      }
+    },
+    "0845aeca78f8efa7544d": {
+      "sense_id": 52862,
+      "variant": null,
+      "part": null,
+      "status": "ok",
+      "answer": {
+        "1": {
+          "rating": 5,
+          "reason": "汗の誤用、注記と一致"
+        },
+        "2": {
+          "rating": 5,
+          "reason": "乗る対象が誤り、一致"
+        },
+        "3": {
+          "rating": 5,
+          "reason": "帰る先が誤り、一致"
+        }
+      }
+    },
+    "939da4797ee18dfe31ae": {
+      "sense_id": 52862,
+      "variant": null,
+      "part": null,
+      "status": "ok",
+      "answer": {
+        "1": {
+          "rating": 5,
+          "reason": "閉める対象が誤り、一致"
+        },
+        "2": {
+          "rating": 5,
+          "reason": "読む対象が誤り、一致"
+        },
+        "3": {
+          "rating": 5,
+          "reason": "借りる対象が誤り、一致"
+        }
+      }
+    },
+    "7191378dbb63ee0b619f": {
+      "sense_id": 131586,
+      "variant": null,
+      "part": null,
+      "status": "ok",
+      "answer": {
+        "1": {
+          "rating": 5,
+          "reason": "なるとの混同、一致"
+        },
+        "2": {
+          "rating": 3,
+          "reason": "入る用法は正しく矛盾のみ"
+        },
+        "3": {
+          "rating": 5,
+          "reason": "着るの誤用、注記と一致"
+        }
+      }
+    },
+    "072f815a38728e44af0f": {
+      "sense_id": 132504,
+      "variant": null,
+      "part": null,
+      "status": "ok",
+      "answer": {
+        "1": {
+          "verdict": "keep",
+          "reason": "Height is unrelated to a red face."
+        },
+        "2": {
+          "verdict": "keep",
+          "reason": "A price cannot be measured from a flushed face."
+        },
+        "3": {
+          "verdict": "keep",
+          "reason": "Mountain height makes no sense here."
+        }
+      }
+    },
+    "4c8e9bc75c61a361fd7e": {
+      "sense_id": 36287,
+      "variant": null,
+      "part": null,
+      "status": "ok",
+      "answer": {
+        "1": {
+          "verdict": "reject",
+          "reason": "難字で初学者に不適"
+        },
+        "2": {
+          "verdict": "reject",
+          "reason": "読みがていで二箇所差"
+        },
+        "3": {
+          "verdict": "reject",
+          "reason": "読みがあいだ/まで別"
+        },
+        "4": {
+          "verdict": "reject",
+          "reason": "数字・モーラも不一致"
+        },
+        "5": {
+          "verdict": "reject",
+          "reason": "稀語で初学者に不適"
+        },
+        "6": {
+          "verdict": "keep",
+          "reason": "一モーラ差：ぶん/じゅん"
+        },
+        "7": {
+          "verdict": "keep",
+          "reason": "一モーラ差：ぶん/ウォン"
+        },
+        "8": {
+          "verdict": "reject",
+          "reason": "稀な表記で不適"
+        },
+        "9": {
+          "verdict": "reject",
+          "reason": "二箇所が異なる"
+        },
+        "10": {
+          "verdict": "reject",
+          "reason": "難字・読みも揺れる"
         }
       }
     }
