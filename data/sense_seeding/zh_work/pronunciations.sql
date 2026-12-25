@@ -298,7 +298,21 @@ from dim_vocabulary v,
 ('复利','fù lì (fu4 li4)'),
 ('单利','dān lì (dan1 li4)'),
 ('现值','xiàn zhí (xian4 zhi2)'),
-('净现值','jìng xiàn zhí (jing4 xian4 zhi2)')
+('净现值','jìng xiàn zhí (jing4 xian4 zhi2)'),
+('贴现','tiē xiàn (tie1 xian4)'),
+('贴现率','tiē xiàn lǜ (tie1 xian4 lü4)'),
+('内部收益率','nèi bù shōu yì lǜ (nei4 bu4 shou1 yi4 lü4)'),
+('现金流','xiàn jīn liú (xian4 jin1 liu2)'),
+('自由现金流','zì yóu xiàn jīn liú (zi4 you2 xian4 jin1 liu2)'),
+('资产负债表','zī chǎn fù zhài biǎo (zi1 chan3 fu4 zhai4 biao3)'),
+('利润表','lì rùn biǎo (li4 run4 biao3)'),
+('现金流量表','xiàn jīn liú liàng biǎo (xian4 jin1 liu2 liang4 biao3)'),
+('财务报表','cái wù bào biǎo (cai2 wu4 bao4 biao3)'),
+('财报','cái bào (cai2 bao4)'),
+('应收账款','yīng shōu zhàng kuǎn (ying1 shou1 zhang4 kuan3)'),
+('应付账款','yīng fù zhàng kuǎn (ying1 fu4 zhang4 kuan3)'),
+('固定资产','gù dìng zī chǎn (gu4 ding4 zi1 chan3)'),
+('无形资产','wú xíng zī chǎn (wu2 xing2 zi1 chan3)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
