@@ -66,7 +66,19 @@ from dim_vocabulary v,
 ('云端','yún duān (yun2 duan1)'),
 ('云计算','yún jì suàn (yun2 ji4 suan4)'),
 ('离线','lí xiàn (li2 xian4)'),
-('批处理','pī chǔ lǐ (pi1 chu3 li3)')
+('批处理','pī chǔ lǐ (pi1 chu3 li3)'),
+('工作流','gōng zuò liú (gong1 zuo4 liu2)'),
+('数据湖','shù jù hú (shu4 ju4 hu2)'),
+('神经网络','shén jīng wǎng luò (shen2 jing1 wang3 luo4)'),
+('深度学习','shēn dù xué xí (shen1 du4 xue2 xi2)'),
+('爬虫','pá chóng (pa2 chong2)'),
+('小计','xiǎo jì (xiao3 ji4)'),
+('峰值','fēng zhí (feng1 zhi2)'),
+('极值','jí zhí (ji2 zhi2)'),
+('逻辑回归','luó jí huí guī (luo2 ji2 hui2 gui1)'),
+('决策树','jué cè shù (jue2 ce4 shu4)'),
+('查重','chá chóng (cha2 chong2)'),
+('打标签','dǎ biāo qiān (da3 biao1 qian1)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
