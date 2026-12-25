@@ -4,6 +4,8 @@ import copy
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from scripts import apply_zh_hsk_exercises as mod
 
 
@@ -63,7 +65,16 @@ def test_taken_by_content_or_by_questions():
     assert mod.taken(db, [5, 6, 7]) == {5, 6}
 
 
-def test_new_sets_are_whole():
+@pytest.fixture(autouse=True)
+def _hsk_pack():
+    yield
+    mod.use_pack('hsk')
+
+
+@pytest.mark.parametrize('pack', sorted(mod.PACKS))
+def test_new_sets_are_whole(pack):
+    mod.use_pack(pack)
+    assert {e['level'] for e in mod.read_index()} <= set(mod.PACKS[pack][2])
     seen = set()
     for row in mod.read_new():
         key = (row['word'], row.get('sense_id'), row.get('definition'))

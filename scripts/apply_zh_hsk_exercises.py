@@ -33,12 +33,24 @@ bootstrap()
 logger = logging.getLogger(__name__)
 
 ZH = 1
-PACK = os.path.join(ROOT, 'data/exercise_seeding/zh/hsk_exercises_2026-12-23')
+PACKS = {  # --pack: (folder, label stored with every row, the pack's levels)
+    'hsk': ('hsk_exercises_2026-12-23', 'claude-code:hsk-exercise-pack v1', ('1', '2', '3', '4', '5', '6', '7-9')),
+    'work': ('work_words_2026-12-25', 'claude-code:work-exercise-pack v1', ('data', 'economics', 'finance')),
+}
 ARCHIVES = ('payload_all', 'payload_restored')  # the second replaces parts of the first
-MODEL = 'claude-code:hsk-exercise-pack v1'
 ASSET_TYPES = ('prompt1_core',) + tuple(
     f'{kind}_{v}' for v in 'AB' for kind in ('prompt2_exercises', 'prompt3_transforms', 'llm_types'))
 CHUNK = 100
+
+
+def use_pack(name: str) -> None:
+    """Point the script at one of PACKS."""
+    global PACK, MODEL
+    folder, MODEL, _ = PACKS[name]
+    PACK = os.path.join(ROOT, 'data/exercise_seeding/zh', folder)
+
+
+use_pack('hsk')
 
 
 def chunks(items: list, size: int = CHUNK):
@@ -46,10 +58,17 @@ def chunks(items: list, size: int = CHUNK):
         yield items[i:i + size]
 
 
+def read_csv(name: str) -> list[dict]:
+    path = os.path.join(PACK, name)
+    if not os.path.exists(path):  # only the hsk pack has csv files
+        return []
+    with open(path, encoding='utf-8', newline='') as fh:
+        return list(csv.DictReader(fh))
+
+
 def read_index() -> list[dict]:
-    """Every set of the pack, most basic HSK level first: word, level, sense_id or definition."""
-    with open(os.path.join(PACK, 'stored_sets.csv'), encoding='utf-8', newline='') as fh:
-        rows = [{**r, 'sense_id': int(r['sense_id']), 'stored': True} for r in csv.DictReader(fh)]
+    """Every set of the pack, most basic level first: word, level, sense_id or definition."""
+    rows = [{**r, 'sense_id': int(r['sense_id']), 'stored': True} for r in read_csv('stored_sets.csv')]
     rows += [{**{k: v for k, v in r.items() if k != 'assets'}, 'stored': False} for r in read_new()]
     return sorted(rows, key=lambda r: r['level'])
 
@@ -165,7 +184,7 @@ def plan(db, args) -> list[tuple[dict, dict]]:
                        ('to write', [e for e, _ in todo])):
         by = Counter(r['level'] for r in rows)
         logger.info('%-30s %5d   %s', name, len(rows),
-                    ', '.join(f'HSK {k}: {by[k]}' for k in sorted(by)))
+                    ', '.join(f'{k}: {by[k]}' for k in sorted(by)))
     if missing:
         logger.info('  not live, for example: %s', ' '.join(e['word'] for e in missing[:12]))
     return todo
@@ -216,8 +235,7 @@ def cmd_write(db, args) -> int:
 
 def read_already_loaded() -> list[dict]:
     """Meanings whose content was in the database before this pack, still without questions."""
-    with open(os.path.join(PACK, 'already_loaded.csv'), encoding='utf-8') as fh:
-        return [{**r, 'sense_id': int(r['sense_id'])} for r in csv.DictReader(fh)]
+    return [{**r, 'sense_id': int(r['sense_id'])} for r in read_csv('already_loaded.csv')]
 
 
 def cmd_judging(db, args) -> int:
@@ -256,12 +274,17 @@ def cmd_status(db, args) -> int:
 def main() -> int:
     parser = base_parser(description=__doc__)
     parser.add_argument('step', choices=['status', 'write', 'judging'])
-    parser.add_argument('--level', action='append', choices=['1', '2', '3', '4', '5', '6', '7-9'],
-                        help='only this HSK level (can be given more than once)')
+    parser.add_argument('--pack', choices=sorted(PACKS), default='hsk',
+                        help='hsk: words of the HSK list; work: data analyst, economics and finance words')
+    parser.add_argument('--level', action='append', choices=[lv for p in PACKS.values() for lv in p[2]],
+                        help='only this HSK level, or topic of the work pack (can be given more than once)')
     parser.add_argument('--limit', type=int, default=None, help='at most this many sets')
     parser.add_argument('--out', default='/tmp/hsk_judging', help='judging: folder for the run folders')
     parser.add_argument('--batch-size', type=int, default=100, help='judging: senses per run folder')
     args = parser.parse_args()
+    use_pack(args.pack)
+    if set(args.level or ()) - set(PACKS[args.pack][2]):
+        parser.error(f'levels of --pack {args.pack}: {", ".join(PACKS[args.pack][2])}')
     return {'status': cmd_status, 'write': cmd_write,
             'judging': cmd_judging}[args.step](admin_db(), args)
 
