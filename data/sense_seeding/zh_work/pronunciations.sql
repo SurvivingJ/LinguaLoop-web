@@ -135,7 +135,21 @@ from dim_vocabulary v,
 ('可支配收入','kě zhī pèi shōu rù (ke3 zhi1 pei4 shou1 ru4)'),
 ('消费者物价指数','xiāo fèi zhě wù jià zhǐ shù (xiao1 fei4 zhe3 wu4 jia4 zhi3 shu4)'),
 ('采购经理指数','cǎi gòu jīng lǐ zhǐ shù (cai3 gou4 jing1 li3 zhi3 shu4)'),
-('外需','wài xū (wai4 xu1)')
+('外需','wài xū (wai4 xu1)'),
+('逆差','nì chā (ni4 cha1)'),
+('贸易顺差','mào yì shùn chā (mao4 yi4 shun4 cha1)'),
+('贸易逆差','mào yì nì chā (mao4 yi4 ni4 cha1)'),
+('贸易壁垒','mào yì bì lěi (mao4 yi4 bi4 lei3)'),
+('贸易战','mào yì zhàn (mao4 yi4 zhan4)'),
+('配额','pèi é (pei4 e2)'),
+('反倾销','fǎn qīng xiāo (fan3 qing1 xiao1)'),
+('出口退税','chū kǒu tuì shuì (chu1 kou3 tui4 shui4)'),
+('外汇储备','wài huì chǔ bèi (wai4 hui4 chu3 bei4)'),
+('国际收支','guó jì shōu zhī (guo2 ji4 shou1 zhi1)'),
+('货币政策','huò bì zhèng cè (huo4 bi4 zheng4 ce4)'),
+('财政政策','cái zhèng zhèng cè (cai2 zheng4 zheng4 ce4)'),
+('财政赤字','cái zhèng chì zì (cai2 zheng4 chi4 zi4)'),
+('国债','guó zhài (guo2 zhai4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
