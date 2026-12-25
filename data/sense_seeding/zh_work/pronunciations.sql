@@ -284,7 +284,21 @@ from dim_vocabulary v,
 ('爆仓','bào cāng (bao4 cang1)'),
 ('敞口','chǎng kǒu (chang3 kou3)'),
 ('风险偏好','fēng xiǎn piān hào (feng1 xian3 pian1 hao4)'),
-('系统性风险','xì tǒng xìng fēng xiǎn (xi4 tong3 xing4 feng1 xian3)')
+('系统性风险','xì tǒng xìng fēng xiǎn (xi4 tong3 xing4 feng1 xian3)'),
+('风险管理','fēng xiǎn guǎn lǐ (feng1 xian3 guan3 li3)'),
+('投资组合','tóu zī zǔ hé (tou2 zi1 zu3 he2)'),
+('资产配置','zī chǎn pèi zhì (zi1 chan3 pei4 zhi4)'),
+('分散投资','fēn sàn tóu zī (fen1 san4 tou2 zi1)'),
+('夏普比率','xià pǔ bǐ lǜ (xia4 pu3 bi3 lü4)'),
+('贝塔系数','bèi tǎ xì shù (bei4 ta3 xi4 shu4)'),
+('回撤','huí chè (hui2 che4)'),
+('波动率','bō dòng lǜ (bo1 dong4 lü4)'),
+('回报率','huí bào lǜ (hui2 bao4 lü4)'),
+('年化','nián huà (nian2 hua4)'),
+('复利','fù lì (fu4 li4)'),
+('单利','dān lì (dan1 li4)'),
+('现值','xiàn zhí (xian4 zhi2)'),
+('净现值','jìng xiàn zhí (jing4 xian4 zhi2)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
