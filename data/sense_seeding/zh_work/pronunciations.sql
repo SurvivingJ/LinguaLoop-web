@@ -92,7 +92,18 @@ from dim_vocabulary v,
 ('甲方','jiǎ fāng (jia3 fang1)'),
 ('乙方','yǐ fāng (yi3 fang1)'),
 ('外包','wài bāo (wai4 bao1)'),
-('投标','tóu biāo (tou2 biao1)')
+('投标','tóu biāo (tou2 biao1)'),
+('竞品','jìng pǐn (jing4 pin3)'),
+('竞品分析','jìng pǐn fēn xī (jing4 pin3 fen1 xi1)'),
+('用户体验','yòng hù tǐ yàn (yong4 hu4 ti3 yan4)'),
+('产品经理','chǎn pǐn jīng lǐ (chan3 pin3 jing1 li3)'),
+('客单价','kè dān jià (ke4 dan1 jia4)'),
+('成交额','chéng jiāo é (cheng2 jiao1 e2)'),
+('毛利率','máo lì lǜ (mao2 li4 lü4)'),
+('国内生产总值','guó nèi shēng chǎn zǒng zhí (guo2 nei4 sheng1 chan3 zong3 zhi2)'),
+('宏观经济','hóng guān jīng jì (hong2 guan1 jing1 ji4)'),
+('微观经济','wēi guān jīng jì (wei1 guan1 jing1 ji4)'),
+('宏观调控','hóng guān tiáo kòng (hong2 guan1 tiao2 kong4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
