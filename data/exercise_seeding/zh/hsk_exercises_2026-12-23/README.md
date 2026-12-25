@@ -58,8 +58,8 @@ filled in on empty fields stay.
 
 ## Known limits
 
-- The November sets passed a review by a second model then. On 2026-12-23 the gap-filling options of all of them were read again, and the
-  wrong-use and wrong-sentence questions of about 900. About 7% needed a correction. The others can still hold a wrong answer that is
-  not quite wrong; stage 8 is the next check.
+- The November sets passed a review by a second model then. For this pack all of them were read once more (gap-filling options, wrong-use and
+  wrong-sentence questions), by one reader, on 2026-12-23 to 25. About 9% needed a correction. Some wrong answers are plainly silly rather than
+  tempting; they are safe but easy. Stage 8 is the next check.
 - Sets in `new_sets.jsonl` had one writer and no second reader. They pass the app's own validators, run offline.
 - One meaning per word. A word with several meanings has exercises for its first one only.

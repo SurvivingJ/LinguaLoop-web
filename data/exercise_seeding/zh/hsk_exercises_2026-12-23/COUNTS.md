@@ -20,4 +20,4 @@ Sets in this pack, by HSK level (2021 standard). One set covers one meaning: ten
 
 - `status` right away: 6,337 in the pack, of which 3,969 belong to words of `data/sense_seeding/zh_hsk/` and need that pack uploaded first.
 - `write --apply`: 7 `word_assets` rows per set, 44,359 in all.
-- 113 of the November sets carry corrections made for this pack (`corrections.jsonl`). 4 were left out as unsound: 酒店、破、大夫、前途.
+- 145 of the November sets carry corrections made for this pack (`corrections.jsonl`). 4 were left out as unsound: 酒店、破、大夫、前途.
