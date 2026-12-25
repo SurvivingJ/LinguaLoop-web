@@ -1,0 +1,85 @@
+"""The definition shown with a cloze_typed blank (typed_definition)."""
+
+from types import SimpleNamespace
+
+from services import prestudy
+from services.vocabulary_ladder import typed_definition
+
+
+class _Query:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def __getattr__(self, name):
+        return lambda *a, **k: self
+
+    def execute(self):
+        return SimpleNamespace(data=self.rows)
+
+
+class _Db:
+    """Returns the sense rows first, then the gloss rows."""
+
+    def __init__(self, senses, glosses=()):
+        self.results = [list(senses), list(glosses)]
+        self.reads = 0
+
+    def table(self, name):
+        rows = self.results[self.reads]
+        self.reads += 1
+        return _Query(rows)
+
+
+def _sense(definition, *, sense_id=11, language_id=1):
+    return {'id': sense_id, 'vocab_id': 5, 'sense_rank': 1,
+            'definition_level': 'standard', 'definition': definition,
+            'dim_vocabulary': {'language_id': language_id}}
+
+
+def _item(**content):
+    content.setdefault('sentence_with_blank', '我喜欢___。')
+    return {'exercise_type': 'cloze_typed', 'sense_id': 11, 'content': content}
+
+
+def test_attaches_the_definition_without_touching_the_stored_content():
+    stored = {'word': '猫', 'answer': {'accepted': ['猫']}}
+    items = [{'exercise_type': 'cloze_typed', 'sense_id': 11, 'content': stored}]
+    typed_definition.attach(_Db([_sense('一种小动物')]), items, nl_language_id=None)
+    assert items[0]['content']['word_definition'] == '一种小动物'
+    assert 'word_definition' not in stored
+
+
+def test_prefers_the_learners_definition_language():
+    gloss = {'vocab_id': 5, 'sense_rank': 1, 'definition_level': 'standard',
+             'definition': 'a small pet that purrs'}
+    items = [_item(word='猫')]
+    typed_definition.attach(_Db([_sense('一种小动物')], [gloss]), items, nl_language_id=2)
+    assert items[0]['content']['word_definition'] == 'a small pet that purrs'
+
+
+def test_hides_the_answer_inside_the_definition():
+    items = [_item(word='run', target_word='ran', answer={'accepted': ['ran', 'run']})]
+    typed_definition.attach(
+        _Db([_sense('To run: you Ran, running fast.', language_id=2)]), items,
+        nl_language_id=None)
+    assert items[0]['content']['word_definition'] == 'To ～: you ～, running fast.'
+
+
+def test_no_typed_blank_reads_nothing():
+    db = _Db([])
+    items = [{'exercise_type': 'cloze_completion', 'sense_id': 11, 'content': {}}]
+    typed_definition.attach(db, items, nl_language_id=2)
+    assert db.reads == 0 and items[0]['content'] == {}
+
+
+def test_a_failed_read_still_serves_the_item():
+    items = [_item(word='猫')]
+    typed_definition.attach(object(), items, nl_language_id=2)
+    assert 'word_definition' not in items[0]['content']
+
+
+def test_prestudy_sends_the_definition_to_the_page():
+    row = {'id': 1, 'exercise_type': 'cloze_typed', 'content': {
+        'sentence_with_blank': '___', 'answer': {'accepted': ['猫']},
+        'word_definition': '一种小动物'}}
+    assert prestudy.trim_exercise(row)['c']['word_definition'] == '一种小动物'

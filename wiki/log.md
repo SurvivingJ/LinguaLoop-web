@@ -7881,3 +7881,8 @@ Owner asked for the meanings and exercises the JLPT lists still lack, first in t
 ## [2026-12-25] fix | Listening audio still blocked on the live site
 Reported: audio does not load for listening tests. The live `Content-Security-Policy` allowed `media-src` only for the bucket's `r2.dev` address (the server's `R2_PUBLIC_URL`), while all stored test and exercise audio URLs are on `audio.linguadojo.com`; the 2026-12-22 fix assumed the two were the same host. `web/security.py` now allows both. Checked: all 998 active test recordings are in the bucket; in Chromium the live policy blocks a real recording and the new one plays it (recording fetched from `audio.linguadojo.com` itself; 100 randomly sampled test recordings there answered 200 `audio/mpeg`). **Not live** until deployed. Setting `R2_PUBLIC_URL` to `https://audio.linguadojo.com` on the server also fixes it. Page updated: [[decisions/ADR-084-csp-enforced-and-access-token-storage]].
 
+## [2026-12-25] change | Type-the-word blanks show the word's meaning
+Owner: "Type in (fill in) the blank exercises need to show the definition of the word to be typed
+in". `cloze_typed` now carries the meaning in daily and practice sessions, checkpoint and final
+tests, and pre-study (see [[features/practice-engine.tech]]). No schema or content change. Code and
+tests only; not deployed, not run in a live session. Grammar and measure-word drills unchanged.

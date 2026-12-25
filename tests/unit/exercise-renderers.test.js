@@ -118,6 +118,22 @@ describe('dispatch routing', () => {
     card.remove();
   });
 
+  it('shows the meaning of the word to type under a cloze_typed blank', () => {
+    R().dispatch(
+      'cloze_typed',
+      {},
+      {
+        sentence_with_blank: 'I ___ to the store.',
+        word_definition: 'moved on foot <fast>',
+        answer: { accepted: ['ran'] },
+      },
+      ''
+    );
+    const note = card.querySelector('.ex-note--def');
+    expect(note.textContent).toBe('moved on foot <fast>');
+    expect(card.querySelector('#ctInput')).not.toBeNull();
+  });
+
   it('renders something into the card for a cloze_completion exercise', () => {
     R().dispatch(
       'cloze_completion',

@@ -305,6 +305,9 @@ const ExRenderers = (function () {
       typeBadge('fa-keyboard', fmtType('cloze_typed'), ex.cefr_level) +
       `<div class="exercise-instruction">${instruction}</div>` +
       `<div class="exercise-prompt ex-tl">${prompt}</div>` +
+      (c.word_definition
+        ? `<div class="ex-note ex-note--def">${escHtml(c.word_definition)}</div>`
+        : '') +
       `<input type="text" class="exercise-input-area ex-tl" id="ctInput" autocomplete="off" ` +
       `autocorrect="off" autocapitalize="off" spellcheck="false" ` +
       `${isIme ? 'inputmode="text" ' : ''}` +
