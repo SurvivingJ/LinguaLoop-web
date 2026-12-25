@@ -3,7 +3,16 @@
 update dim_word_senses s set pronunciation = p.pron
 from dim_vocabulary v,
 (values
-
+('数据分析师','shù jù fēn xī shī (shu4 ju4 fen1 xi1 shi1)'),
+('数据集','shù jù jí (shu4 ju4 ji2)'),
+('数据源','shù jù yuán (shu4 ju4 yuan2)'),
+('数据清洗','shù jù qīng xǐ (shu4 ju4 qing1 xi3)'),
+('数据可视化','shù jù kě shì huà (shu4 ju4 ke3 shi4 hua4)'),
+('数据挖掘','shù jù wā jué (shu4 ju4 wa1 jue2)'),
+('数据治理','shù jù zhì lǐ (shu4 ju4 zhi4 li3)'),
+('主键','zhǔ jiàn (zhu3 jian4)'),
+('外键','wài jiàn (wai4 jian4)'),
+('看板','kàn bǎn (kan4 ban3)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;

@@ -1,4 +1,4 @@
-# Chinese for work: meanings for 0 data, economics and finance words (not uploaded)
+# Chinese for work: meanings for 10 data, economics and finance words (not uploaded)
 
 Words that a data analyst meets at work, and the terms of economics and finance, that are **not** on the official HSK list and had no meaning in
 the app on 25 December 2026: a simple and a standard Chinese definition, one example sentence, a short and a full English gloss, and the reading.
@@ -7,10 +7,10 @@ the app on 25 December 2026: a simple and a standard Chinese definition, one exa
 
 | Topic | New words with meanings | Exercise sets |
 |---|---|---|
-| Data analyst (`data`) | 0 | 27 |
+| Data analyst (`data`) | 10 | 42 |
 | Economics (`economics`) | 0 | 0 |
 | Finance (`finance`) | 0 | 0 |
-| Total | 0 | 27 |
+| Total | 10 | 42 |
 
 More sets than new words: some words had a meaning in the app already and only lacked exercises.
 
@@ -36,11 +36,11 @@ Set `P=data/sense_seeding/zh_work`.
    python scripts/load_vocab_list.py --input $P/worklist.json --language zh
    python scripts/load_vocab_list.py --input $P/worklist.json --language zh --apply --out $P/vocab_ids.json
    ```
-2. Build the batches. It must end with `0 batches of up to 50`.
+2. Build the batches. It must end with `1 batches of up to 50`.
    ```
    python $P/build_upload.py --vocab-ids $P/vocab_ids.json
    ```
-3. Chinese definitions. Dry run as it stands, then again with `--apply`. The total is 0, with 0 failed.
+3. Chinese definitions. Dry run as it stands, then again with `--apply`. The total is 10, with 0 failed.
    ```
    for f in $P/upload/senses/batch_???.json; do python scripts/upload_senses.py --source-model claude-code:work-pack --batch-file $f --senses-file ${f%.json}.senses.json || break; done
    ```
@@ -50,7 +50,7 @@ Set `P=data/sense_seeding/zh_work`.
    ```
 5. Readings: run `pronunciations.sql` in the Supabase SQL editor.
 6. Traditional forms: `python scripts/backfill_hant_mirrors.py --target lemmas` (dry run), then with `--apply`.
-7. Run `verify.sql` again: `pack_words = 0`, `pack_rows = 0`, `incomplete_words = 0`, `no_reading = 0`.
+7. Run `verify.sql` again: `pack_words = 10`, `pack_rows = 40`, `incomplete_words = 0`, `no_reading = 0`.
 
 The meanings show to learners as soon as steps 3 and 4 have run.
 
