@@ -2834,5 +2834,34 @@
     }
    ]
   }
+ },
+ {
+  "id": "680a53e0-6f76-47ad-85a1-84908f44d81a",
+  "word_sense_id": 37077,
+  "language_id": 3,
+  "content_version": 11533,
+  "attempt_count": 0,
+  "is_active": true,
+  "content": {
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "日本は食の種類が多いので、外国からの観光客に人気がある。"
+    },
+    {
+     "error_description": "名詞『食』の語形を誤って『食べ』にしている。『食べ』は動詞の連用形で、『食の種類』の名詞の位置には使えない。",
+     "is_correct": false,
+     "text": "この地域は食べの種類が多いので、旅行者にも人気がある。"
+    },
+    {
+     "is_correct": true,
+     "text": "農家の人たちが、私たちの食を毎日支えてくれている。"
+    },
+    {
+     "is_correct": true,
+     "text": "戦争中は、食に困る人がたくさんいた。"
+    }
+   ]
+  }
  }
 ]
