@@ -12,7 +12,19 @@ from dim_vocabulary v,
 ('数据治理','shù jù zhì lǐ (shu4 ju4 zhi4 li3)'),
 ('主键','zhǔ jiàn (zhu3 jian4)'),
 ('外键','wài jiàn (wai4 jian4)'),
-('看板','kàn bǎn (kan4 ban3)')
+('看板','kàn bǎn (kan4 ban3)'),
+('饼图','bǐng tú (bing3 tu2)'),
+('散点图','sǎn diǎn tú (san3 dian3 tu2)'),
+('热力图','rè lì tú (re4 li4 tu2)'),
+('直方图','zhí fāng tú (zhi2 fang1 tu2)'),
+('箱线图','xiāng xiàn tú (xiang1 xian4 tu2)'),
+('平均值','píng jūn zhí (ping2 jun1 zhi2)'),
+('众数','zhòng shù (zhong4 shu4)'),
+('百分位','bǎi fēn wèi (bai3 fen1 wei4)'),
+('分位数','fēn wèi shù (fen1 wei4 shu4)'),
+('增幅','zēng fú (zeng1 fu2)'),
+('降幅','jiàng fú (jiang4 fu2)'),
+('留存率','liú cún lǜ (liu2 cun2 lü4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
