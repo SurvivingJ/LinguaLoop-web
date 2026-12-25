@@ -467,3 +467,6 @@ The three `PENDING-*.md` sheets are marked as applied and moved to `migrations/a
 
 ## [2026-12-23] update | TASK-1237 count corrected
 Owner: "I feel like I have a bunch of explanations written and stored". Right: 11,389 files in Storage (10,486 ja, 903 zh), and most Chinese "pick the sentence" items carry English notes in their own content, which the first count missed. Items on ladder words that still need an explanation: 673, not 1,106.
+
+## [2026-12-25] update | TASK-1237 pilot
+Owner said yes to a 20-word trial. 40 Chinese "spot the error" items explained by headless Claude and reviewed in a separate call; local files only, nothing uploaded.
