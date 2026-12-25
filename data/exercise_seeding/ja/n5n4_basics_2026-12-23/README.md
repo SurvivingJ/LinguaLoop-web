@@ -1,7 +1,14 @@
-# N5 and N4 basics: exercises for 181 Japanese meanings (not uploaded yet)
+# N5 and N4 basics: exercises for 181 Japanese meanings (uploaded and judged, not rendered)
 
 Exercise content for 181 basic meanings (N5: 104, N4: 77) that had none: 10 example sentences each and two sets of
-questions, 1,252 in all. The meanings themselves went live in `dim_word_senses` on 2026-12-23. The exercises have **not** been uploaded.
+questions, 1,252 in all. The meanings themselves went live in `dim_word_senses` on 2026-12-23. The exercises have **not** been rendered.
+
+**Status, 2026-12-25.** The 1,267 `word_assets` rows are uploaded, so do not upload again. Stage 8 judging is done and saved in
+`08_render_judges.json`. Embeddings are not done (the OpenRouter key had expired). Before `render`, two things that
+`requirements.txt` does not provide must be present, or those questions are silently left out and the render cannot be repeated:
+
+- the spaCy model `ja_core_news_sm` (3.8.0), for the jumbled-sentence questions;
+- `data/content_builds/phonetic_trie/ja_mora_trie.pkl`, built by `python scripts/build_ja_mora_trie.py`, for the listening questions.
 
 | File | What it is |
 |---|---|
