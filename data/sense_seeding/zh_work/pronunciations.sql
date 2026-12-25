@@ -78,7 +78,21 @@ from dim_vocabulary v,
 ('逻辑回归','luó jí huí guī (luo2 ji2 hui2 gui1)'),
 ('决策树','jué cè shù (jue2 ce4 shu4)'),
 ('查重','chá chóng (cha2 chong2)'),
-('打标签','dǎ biāo qiān (da3 biao1 qian1)')
+('打标签','dǎ biāo qiān (da3 biao1 qian1)'),
+('索引','suǒ yǐn (suo3 yin3)'),
+('报错','bào cuò (bao4 cuo4)'),
+('宕机','dàng jī (dang4 ji1)'),
+('异步','yì bù (yi4 bu4)'),
+('工单','gōng dān (gong1 dan1)'),
+('立项','lì xiàng (li4 xiang4)'),
+('述职','shù zhí (shu4 zhi2)'),
+('远程办公','yuǎn chéng bàn gōng (yuan3 cheng2 ban4 gong1)'),
+('调休','tiáo xiū (tiao2 xiu1)'),
+('会议纪要','huì yì jì yào (hui4 yi4 ji4 yao4)'),
+('甲方','jiǎ fāng (jia3 fang1)'),
+('乙方','yǐ fāng (yi3 fang1)'),
+('外包','wài bāo (wai4 bao1)'),
+('投标','tóu biāo (tou2 biao1)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
