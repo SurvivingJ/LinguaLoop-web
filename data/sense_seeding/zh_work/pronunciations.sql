@@ -399,7 +399,20 @@ from dim_vocabulary v,
 ('销户','xiāo hù (xiao1 hu4)'),
 ('征信','zhēng xìn (zheng1 xin4)'),
 ('贷款利率','dài kuǎn lì lǜ (dai4 kuan3 li4 lü4)'),
-('利差','lì chā (li4 cha1)')
+('利差','lì chā (li4 cha1)'),
+('盈亏平衡','yíng kuī píng héng (ying2 kui1 ping2 heng2)'),
+('盈余','yíng yú (ying2 yu2)'),
+('盈亏','yíng kuī (ying2 kui1)'),
+('投资回报率','tóu zī huí bào lǜ (tou2 zi1 hui2 bao4 lü4)'),
+('股东大会','gǔ dōng dà huì (gu3 dong1 da4 hui4)'),
+('首席执行官','shǒu xí zhí xíng guān (shou3 xi2 zhi2 xing2 guan1)'),
+('首席财务官','shǒu xí cái wù guān (shou3 xi2 cai2 wu4 guan1)'),
+('财年','cái nián (cai2 nian2)'),
+('季报','jì bào (ji4 bao4)'),
+('超预期','chāo yù qī (chao1 yu4 qi1)'),
+('盈利预测','yíng lì yù cè (ying2 li4 yu4 ce4)'),
+('短期借款','duǎn qī jiè kuǎn (duan3 qi1 jie4 kuan3)'),
+('长期借款','cháng qī jiè kuǎn (chang2 qi1 jie4 kuan3)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
