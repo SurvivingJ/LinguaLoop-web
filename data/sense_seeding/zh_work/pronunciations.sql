@@ -38,7 +38,21 @@ from dim_vocabulary v,
 ('机器学习','jī qì xué xí (ji1 qi4 xue2 xi2)'),
 ('训练集','xùn liàn jí (xun4 lian4 ji2)'),
 ('测试集','cè shì jí (ce4 shi4 ji2)'),
-('过拟合','guò nǐ hé (guo4 ni3 he2)')
+('过拟合','guò nǐ hé (guo4 ni3 he2)'),
+('召回率','zhào huí lǜ (zhao4 hui2 lü4)'),
+('原假设','yuán jiǎ shè (yuan2 jia3 she4)'),
+('正态分布','zhèng tài fēn bù (zheng4 tai4 fen1 bu4)'),
+('异常值','yì cháng zhí (yi4 chang2 zhi2)'),
+('缺失值','quē shī zhí (que1 shi1 zhi2)'),
+('埋点','mái diǎn (mai2 dian3)'),
+('定时任务','dìng shí rèn wu (ding4 shi2 ren4 wu5)'),
+('需求文档','xū qiú wén dàng (xu1 qiu2 wen2 dang4)'),
+('排期','pái qī (pai2 qi1)'),
+('复盘','fù pán (fu4 pan2)'),
+('跨部门','kuà bù mén (kua4 bu4 men2)'),
+('业务方','yè wù fāng (ye4 wu4 fang1)'),
+('导出','dǎo chū (dao3 chu1)'),
+('导入','dǎo rù (dao3 ru4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
