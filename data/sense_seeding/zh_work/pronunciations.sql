@@ -212,7 +212,18 @@ from dim_vocabulary v,
 ('储蓄率','chǔ xù lǜ (chu3 xu4 lü4)'),
 ('消费升级','xiāo fèi shēng jí (xiao1 fei4 sheng1 ji2)'),
 ('消费降级','xiāo fèi jiàng jí (xiao1 fei4 jiang4 ji2)'),
-('救市','jiù shì (jiu4 shi4)')
+('救市','jiù shì (jiu4 shi4)'),
+('产能','chǎn néng (chan3 neng2)'),
+('产能过剩','chǎn néng guò shèng (chan3 neng2 guo4 sheng4)'),
+('去库存','qù kù cún (qu4 ku4 cun2)'),
+('去杠杆','qù gàng gǎn (qu4 gang4 gan3)'),
+('进出口','jìn chū kǒu (jin4 chu1 kou3)'),
+('贸易额','mào yì é (mao4 yi4 e2)'),
+('大宗商品','dà zōng shāng pǐn (da4 zong1 shang1 pin3)'),
+('第三产业','dì sān chǎn yè (di4 san1 chan3 ye4)'),
+('理性人','lǐ xìng rén (li3 xing4 ren2)'),
+('博弈论','bó yì lùn (bo2 yi4 lun4)'),
+('囚徒困境','qiú tú kùn jìng (qiu2 tu2 kun4 jing4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
