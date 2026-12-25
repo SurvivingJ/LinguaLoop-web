@@ -1,0 +1,514 @@
+{
+ "2e779f23": {
+  "id": "2e779f23-6f91-4012-b1cb-1531f93c5c4a",
+  "new": [
+   {
+    "n": 1,
+    "text": "妹妹每天晚上都要抱着泰迪熊睡觉。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "3808b6e5": {
+  "id": "3808b6e5-83b1-40ee-8606-40cd39968940",
+  "new": [
+   {
+    "n": 3,
+    "text": "为了节约能源，请大家离开房间时随手关灯。",
+    "corrected": null,
+    "error": null
+   },
+   {
+    "n": 4,
+    "text": "石油是一种很能源，总有一天会用完。",
+    "corrected": "石油是一种能源，总有一天会用完。",
+    "error": "“能源”是名词，不能用程度副词“很”修饰，应去掉“很”。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "74258af4": {
+  "id": "74258af4-95ec-441b-8fa9-280e56e2f5b3",
+  "new": [
+   {
+    "n": 1,
+    "text": "这里的土壤很肥沃，适合种蔬菜。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "27c5bc95": {
+  "id": "27c5bc95-dc58-4b00-be45-dd779ac660b7",
+  "new": [
+   {
+    "n": 3,
+    "text": "下雨天路上很堵，我一般坐地铁上班。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "622d72af": {
+  "id": "622d72af-ada9-42d7-96b8-20df6df0a232",
+  "new": [
+   {
+    "n": 4,
+    "text": "祖母は年を取って、食を細くなった。",
+    "corrected": "祖母は年を取って、食が細くなった。",
+    "error": "「細くなる」は自動詞的な表現なので、「食を」ではなく「食が」とするのが正しい。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "f22fd888": {
+  "id": "f22fd888-8b9b-40c7-b042-de2bce535db0",
+  "new": [
+   {
+    "n": 1,
+    "text": "我家的热水器是用太阳能加热的。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "985b961a": {
+  "id": "985b961a-6825-4715-b727-7f112a4bbdd2",
+  "new": [
+   {
+    "n": 3,
+    "text": "冬天到了，山里的那只熊开始冬眠了。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "56d77108": {
+  "id": "56d77108-4b0d-4826-aaed-764e8545fc87",
+  "new": [
+   {
+    "n": 4,
+    "text": "今天外面很冷，出门的时候记得多穿点衣服。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "a3984ce1": {
+  "id": "a3984ce1-c1bd-451e-aeef-444cc7c65281",
+  "new": [
+   {
+    "n": 4,
+    "text": "奶奶缝的针脚很细密，几乎看不出来。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "c4b27359": {
+  "id": "c4b27359-bac0-4034-8203-9eecb7535a2a",
+  "new": [
+   {
+    "n": 4,
+    "text": "爷爷每天早上都海边散步。",
+    "corrected": "爷爷每天早上都在海边散步。",
+    "error": "“海边”前缺少介词“在”，处所名词不能直接放在动词“散步”前作状语，应说“在海边散步”。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "2a4fca66": {
+  "id": "2a4fca66-ec82-4516-8777-ea43a681a4e9",
+  "new": [
+   {
+    "n": 1,
+    "text": "开幕仪式将于明天上午九点在体育馆举行。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "ecd7d1ae": {
+  "id": "ecd7d1ae-fcd6-48b6-aa7c-07c0e2eed15e",
+  "new": [
+   {
+    "n": 3,
+    "text": "超市里的可降解垃圾袋卖得很好。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "1913506a": {
+  "id": "1913506a-45a1-4fa6-a4d1-cd3efebb3dec",
+  "new": [
+   {
+    "n": 1,
+    "text": "经过讨论，公司最后采用了小王提出的方案。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "7a2fb4dc": {
+  "id": "7a2fb4dc-fc29-491d-9a60-6b8c465cc102",
+  "new": [
+   {
+    "n": 3,
+    "text": "这把椅子是塑料的，很轻，孩子也搬得动。",
+    "corrected": null,
+    "error": null
+   },
+   {
+    "n": 4,
+    "text": "去超市买菜时，妈妈总是自己带袋子，很少用塑料袋。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "24161ffb": {
+  "id": "24161ffb-0724-4cbe-b903-66612cd15d88",
+  "new": [
+   {
+    "n": 4,
+    "text": "孩子们拿着风车在公园里跑来跑去。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "3aea8e7d": {
+  "id": "3aea8e7d-b3af-4566-bd5d-24533b000a57",
+  "new": [
+   {
+    "n": 3,
+    "text": "他打电话告诉我，明天的会议改到下午三点了。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "d6601341": {
+  "id": "d6601341-fd78-4f6e-818e-702980fc1599",
+  "new": [
+   {
+    "n": 4,
+    "text": "我从小就了养成节约用水的习惯。",
+    "corrected": "我从小就养成了节约用水的习惯。",
+    "error": "“了”应放在动词“养成”之后，不能放在副词“就”和动词之间。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "c3c2a5a3": {
+  "id": "c3c2a5a3-08cd-4e3a-992e-49429dc9e12e",
+  "new": [
+   {
+    "n": 4,
+    "text": "吃了几天药以后，他脖子上的包慢慢变小了。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "6dc17350": {
+  "id": "6dc17350-fbb9-4ef5-a39b-c426d9781853",
+  "new": [
+   {
+    "n": 1,
+    "text": "我们班来了一位新同学，大家都很喜欢她。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "7a937bb6": {
+  "id": "7a937bb6-c023-49e8-aa15-51d9a648d01e",
+  "new": [
+   {
+    "n": 4,
+    "text": "咖啡洒在沙发上，很快就把渗入了布料里。",
+    "corrected": "咖啡洒在沙发上，很快就渗入了布料里。",
+    "error": "“把”字后面缺少宾语，而且“渗入”不能用于“把”字句，应删去“把”。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "3fa6e737": {
+  "id": "3fa6e737-f145-4cc7-a4b6-456a81b04364",
+  "new": [
+   {
+    "n": 3,
+    "text": "这个地区的农业很发达，盛产水果和蔬菜。",
+    "corrected": null,
+    "error": null
+   },
+   {
+    "n": 4,
+    "text": "今年雨水太少，对当地的农业影响很大。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "320d380d": {
+  "id": "320d380d-ec86-4443-89fb-537e1db62a67",
+  "new": [
+   {
+    "n": 3,
+    "text": "我家附近有一个公园，我每天早上都去那里跑步。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "4708926e": {
+  "id": "4708926e-4ae3-4802-8efc-7aad4e90d932",
+  "new": [
+   {
+    "n": 4,
+    "text": "吃完晚饭以后，他就开始写作业了。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "8668212f": {
+  "id": "8668212f-526a-4abb-9443-0ecb33149f79",
+  "new": [
+   {
+    "n": 2,
+    "text": "我刚买的面包怎么不见了？是不是你吃了？",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "8fa8196c": {
+  "id": "8fa8196c-29ea-4a38-98dc-7e54ac97e397",
+  "new": [
+   {
+    "n": 4,
+    "text": "我周末喜欢做户外运动，比如爬山和骑自行车。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "e1094fd0": {
+  "id": "e1094fd0-a92a-4255-a8ce-99868317bdc4",
+  "new": [
+   {
+    "n": 1,
+    "text": "教室に学生が十います。",
+    "corrected": "教室に学生が十人います。",
+    "error": "人を数えるときは助数詞「人」が必要なので、「十」ではなく「十人」としなければならない。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "6cb53b6e": {
+  "id": "6cb53b6e-1620-4fce-a3a3-299c3612b3b0",
+  "new": [
+   {
+    "n": 3,
+    "text": "松鼠把过冬吃的松果都储存树洞里了。",
+    "corrected": "松鼠把过冬吃的松果都储存在树洞里了。",
+    "error": "“储存”后面缺少介词“在”，应为“储存在树洞里”。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "7fbf8f8e": {
+  "id": "7fbf8f8e-69ea-4261-b69a-3d0a49bc0190",
+  "new": [
+   {
+    "n": 3,
+    "text": "这只裙子的颜色很漂亮，我想买下来送给妹妹。",
+    "corrected": "这条裙子的颜色很漂亮，我想买下来送给妹妹。",
+    "error": "量词使用错误，“裙子”的量词应该用“条”，不能用“只”。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "6b622d44": {
+  "id": "6b622d44-9baa-4f60-bb98-8116089cd772",
+  "new": [
+   {
+    "n": 4,
+    "text": "父は車に釣りの道具を積んだ。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "eb6971a5": {
+  "id": "eb6971a5-fd63-4696-993d-ff02c42e6158",
+  "new": [
+   {
+    "n": 1,
+    "text": "这双鞋的质量太差，穿了两天就坏了。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "e95b0837": {
+  "id": "e95b0837-bac7-446a-9457-5ed2b717f45c",
+  "new": [
+   {
+    "n": 2,
+    "text": "绿灯亮了，我们过马路吧。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "6eeee9f5": {
+  "id": "6eeee9f5-242d-4aa0-bbea-fb66d5b076d1",
+  "new": [
+   {
+    "n": 3,
+    "text": "妈妈把锅擦得干干净净，锅底闪闪发光。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "2b770d24": {
+  "id": "2b770d24-9fd4-45db-bdc9-379e9f32ec76",
+  "new": [
+   {
+    "n": 2,
+    "text": "搬到南方以后，她很快就习惯了那里的生活。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "dcec0924": {
+  "id": "dcec0924-5151-40f3-b51e-6b9e741bc0d9",
+  "new": [
+   {
+    "n": 2,
+    "text": "吃饭的时候别着急，慢慢吃，小心烫。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "114e10ad": {
+  "id": "114e10ad-b25b-4067-ba27-4c507a5d406c",
+  "new": [
+   {
+    "n": 2,
+    "text": "当地政府们决定重修这条老街。",
+    "corrected": "当地政府决定重修这条老街。",
+    "error": "“们”只能用在指人的名词或代词后面，不能用在“政府”这样的机构名词后面，应删去“们”。"
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "2ceb3642": {
+  "id": "2ceb3642-3741-4d5a-b439-67e3c09383f5",
+  "new": [
+   {
+    "n": 3,
+    "text": "老师经常鼓励学生在课堂上多提问题。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "ef76572a": {
+  "id": "ef76572a-dbb3-44a5-b429-4290af84d598",
+  "new": [
+   {
+    "n": 4,
+    "text": "生日那天，爸爸送给我一只可爱的泰迪熊。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ },
+ "b7ebdb84": {
+  "id": "b7ebdb84-9767-4477-a229-9af523676b9b",
+  "new": [
+   {
+    "n": 1,
+    "text": "这个国家的能源主要依靠进口。",
+    "corrected": null,
+    "error": null
+   }
+  ],
+  "tries": 1,
+  "ok": true
+ }
+}

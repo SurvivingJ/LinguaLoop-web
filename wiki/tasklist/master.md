@@ -23,7 +23,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
 | TASK-1380 | New words get no time in the daily session until the branch is deployed and `daily_new_word_reserve` is applied. |
-| TASK-1382 | 38 exercises on words being studied are faulty: some mark a right answer wrong. Replace them or switch them off. |
+| TASK-1382 | 5 of the 38 faulty exercises are left: replacing them means replacing 5 older explanation files. One more Japanese item is doubtful. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
@@ -168,7 +168,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
-| TASK-1237 | Explanations for the items that have none | [~] Started | M | 585 of 673 live; the rest waits for TASK-1382 |
+| TASK-1237 | Explanations for the items that have none | [~] Started | M | 660 of 673 live; 13 wait for TASK-1382 |
 | TASK-1238 | English glosses for Chinese words that have none | [ ] To do | L |  |
 | TASK-1240 | Serialise new-word admission per (user, language) | [ ] To do | M |  |
 | TASK-1241 | Prestudy spot-the-error / pick-the-sentence show per-option explanations | [ ] To do | S |  |
@@ -187,7 +187,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
 | TASK-1380 | New words never fit inside the daily session | [~] Started | S | half live; deploy, then apply `daily_new_word_reserve` |
-| TASK-1382 | 38 exercises on ladder words are faulty | [?] Waiting | M | the owner: replace or switch off |
+| TASK-1382 | 38 exercises on ladder words are faulty | [?] Waiting | M | 33 replaced; the owner: replacing 5 older explanation files, and one doubtful item |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

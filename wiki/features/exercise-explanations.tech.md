@@ -154,7 +154,7 @@ none (TASK-1246). Cold file GETs from the US take ~1–1.8 s; with 6 readers a r
 distinct senses can pass the 3 s budget, and those items are then served by the job's re-read,
 not a model ([[evaluations/explanation-storage-2026-11-27]] "Serving check").
 
-**2026-12-25 (TASK-1237):** `scripts/write_explanations_headless.py` writes files with headless Claude and uploads only what passes a blind answer, repeated review and automatic checks. zh now has 225 `p2` files, for words on a ladder.
+**2026-12-25 (TASK-1237):** `scripts/write_explanations_headless.py` writes files with headless Claude and uploads only what passes a blind answer, repeated review and automatic checks. zh now has 253 `p2` files, for words on a ladder.
 
 ## 4. Word-option types (2026-11-27, ADR-064 amendment 2)
 

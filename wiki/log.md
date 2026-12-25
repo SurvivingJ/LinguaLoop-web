@@ -473,3 +473,6 @@ Owner said yes to a 20-word trial. 40 Chinese "spot the error" items explained b
 
 ## [2026-12-25] update | TASK-1237: 585 explanations live; TASK-1382 opened
 673 written and checked by headless Claude; 243 files uploaded and read back. 38 faulty exercises found, which hold back 36 words (88 items).
+
+## [2026-12-25] update | TASK-1382: 33 of 38 faulty exercises replaced live; 660 explanations live
+New sentences for the faulty ones, blind-tested and reviewed, written in place (31 words). 30 more explanation files (75 items) uploaded and read back. 13 items wait: 5 words with an older `o1` file, and 食 (one doubtful item).
