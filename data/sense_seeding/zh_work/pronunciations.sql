@@ -349,7 +349,21 @@ from dim_vocabulary v,
 ('本金','běn jīn (ben3 jin1)'),
 ('手续费','shǒu xù fèi (shou3 xu4 fei4)'),
 ('数字货币','shù zì huò bì (shu4 zi4 huo4 bi4)'),
-('加密货币','jiā mì huò bì (jia1 mi4 huo4 bi4)')
+('加密货币','jiā mì huò bì (jia1 mi4 huo4 bi4)'),
+('区块链','qū kuài liàn (qu1 kuai4 lian4)'),
+('移动支付','yí dòng zhī fù (yi2 dong4 zhi1 fu4)'),
+('普惠金融','pǔ huì jīn róng (pu3 hui4 jin1 rong2)'),
+('避险','bì xiǎn (bi4 xian3)'),
+('头寸','tóu cùn (tou2 cun4)'),
+('清偿','qīng cháng (qing1 chang2)'),
+('净资产','jìng zī chǎn (jing4 zi1 chan3)'),
+('资本市场','zī běn shì chǎng (zi1 ben3 shi4 chang3)'),
+('资本充足率','zī běn chōng zú lǜ (zi1 ben3 chong1 zu2 lü4)'),
+('投行','tóu háng (tou2 hang2)'),
+('投资银行','tóu zī yín háng (tou2 zi1 yin2 hang2)'),
+('商业银行','shāng yè yín háng (shang1 ye4 yin2 hang2)'),
+('研报','yán bào (yan2 bao4)'),
+('招股说明书','zhāo gǔ shuō míng shū (zhao1 gu3 shuo1 ming2 shu1)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
