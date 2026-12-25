@@ -149,7 +149,21 @@ from dim_vocabulary v,
 ('货币政策','huò bì zhèng cè (huo4 bi4 zheng4 ce4)'),
 ('财政政策','cái zhèng zhèng cè (cai2 zheng4 zheng4 ce4)'),
 ('财政赤字','cái zhèng chì zì (cai2 zheng4 chi4 zi4)'),
-('国债','guó zhài (guo2 zhai4)')
+('国债','guó zhài (guo2 zhai4)'),
+('央行','yāng háng (yang1 hang2)'),
+('基准利率','jī zhǔn lì lǜ (ji1 zhun3 li4 lü4)'),
+('加息','jiā xī (jia1 xi1)'),
+('降息','jiàng xī (jiang4 xi1)'),
+('存款准备金率','cún kuǎn zhǔn bèi jīn lǜ (cun2 kuan3 zhun3 bei4 jin1 lü4)'),
+('降准','jiàng zhǔn (jiang4 zhun3)'),
+('量化宽松','liàng huà kuān sōng (liang4 hua4 kuan1 song1)'),
+('货币供应量','huò bì gōng yìng liàng (huo4 bi4 gong1 ying4 liang4)'),
+('公开市场操作','gōng kāi shì chǎng cāo zuò (gong1 kai1 shi4 chang3 cao1 zuo4)'),
+('税率','shuì lǜ (shui4 lü4)'),
+('增值税','zēng zhí shuì (zeng1 zhi2 shui4)'),
+('所得税','suǒ dé shuì (suo3 de2 shui4)'),
+('个人所得税','gè rén suǒ dé shuì (ge4 ren2 suo3 de2 shui4)'),
+('消费税','xiāo fèi shuì (xiao1 fei4 shui4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
