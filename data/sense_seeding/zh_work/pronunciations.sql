@@ -172,7 +172,21 @@ from dim_vocabulary v,
 ('国有化','guó yǒu huà (guo2 you3 hua4)'),
 ('国有企业','guó yǒu qǐ yè (guo2 you3 qi3 ye4)'),
 ('国企','guó qǐ (guo2 qi3)'),
-('民营企业','mín yíng qǐ yè (min2 ying2 qi3 ye4)')
+('民营企业','mín yíng qǐ yè (min2 ying2 qi3 ye4)'),
+('民企','mín qǐ (min2 qi3)'),
+('产业结构','chǎn yè jié gòu (chan3 ye4 jie2 gou4)'),
+('产业升级','chǎn yè shēng jí (chan3 ye4 sheng1 ji2)'),
+('城镇化','chéng zhèn huà (cheng2 zhen4 hua4)'),
+('数字经济','shù zì jīng jì (shu4 zi4 jing1 ji4)'),
+('实体经济','shí tǐ jīng jì (shi2 ti3 jing1 ji4)'),
+('虚拟经济','xū nǐ jīng jì (xu1 ni3 jing1 ji4)'),
+('共享经济','gòng xiǎng jīng jì (gong4 xiang3 jing1 ji4)'),
+('平台经济','píng tái jīng jì (ping2 tai2 jing1 ji4)'),
+('零工经济','líng gōng jīng jì (ling2 gong1 jing1 ji4)'),
+('金融危机','jīn róng wēi jī (jin1 rong2 wei1 ji1)'),
+('债务危机','zhài wù wēi jī (zhai4 wu4 wei1 ji1)'),
+('软着陆','ruǎn zhuó lù (ruan3 zhuo2 lu4)'),
+('硬着陆','yìng zhuó lù (ying4 zhuo2 lu4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
