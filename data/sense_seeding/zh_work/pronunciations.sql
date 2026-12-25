@@ -199,7 +199,20 @@ from dim_vocabulary v,
 ('地方债','dì fāng zhài (di4 fang1 zhai4)'),
 ('自由贸易','zì yóu mào yì (zi4 you2 mao4 yi4)'),
 ('保护主义','bǎo hù zhǔ yì (bao3 hu4 zhu3 yi4)'),
-('市场准入','shì chǎng zhǔn rù (shi4 chang3 zhun3 ru4)')
+('市场准入','shì chǎng zhǔn rù (shi4 chang3 zhun3 ru4)'),
+('营商环境','yíng shāng huán jìng (ying2 shang1 huan2 jing4)'),
+('中等收入陷阱','zhōng děng shōu rù xiàn jǐng (zhong1 deng3 shou1 ru4 xian4 jing3)'),
+('购买力','gòu mǎi lì (gou4 mai3 li4)'),
+('购买力平价','gòu mǎi lì píng jià (gou4 mai3 li4 ping2 jia4)'),
+('名义利率','míng yì lì lǜ (ming2 yi4 li4 lü4)'),
+('实际利率','shí jì lì lǜ (shi2 ji4 li4 lü4)'),
+('恩格尔系数','ēn gé ěr xì shù (en1 ge2 er3 xi4 shu4)'),
+('总需求','zǒng xū qiú (zong3 xu1 qiu2)'),
+('总供给','zǒng gōng jǐ (zong3 gong1 ji3)'),
+('储蓄率','chǔ xù lǜ (chu3 xu4 lü4)'),
+('消费升级','xiāo fèi shēng jí (xiao1 fei4 sheng1 ji2)'),
+('消费降级','xiāo fèi jiàng jí (xiao1 fei4 jiang4 ji2)'),
+('救市','jiù shì (jiu4 shi4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
