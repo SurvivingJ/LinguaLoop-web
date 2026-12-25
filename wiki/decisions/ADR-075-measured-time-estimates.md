@@ -84,6 +84,8 @@ stored medians once it had enough samples.
   have no stored median. The patched copy in `measured_time_estimates.sql` carries the same expression, so it still
   fails and changes nothing. It was left unfixed on purpose: a working job would start feeding stored medians into
   the planner's test minutes, which the owner asked to leave alone (TASK-1305 asks for the decision).
+  **Repaired and live 2026-12-23** without the test half (`migrations/nightly_time_estimates_and_frame_bands.sql`),
+  so test minutes are still not measured; that part of the question stays open.
 - At the first run the planner's measured values are 0.33 min per 10-card block (52 reviews, 2 s a card) and 1.54
   min per translation passage (**8 samples, exactly the minimum**). Both come from the owner's account, so one
   learner's pace decides them until more accounts have history.

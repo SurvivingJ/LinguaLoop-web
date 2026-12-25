@@ -7886,3 +7886,9 @@ Owner: "Fix both testing first." `migrations/nightly_time_estimates_and_frame_ba
 - `refresh_practice_time_estimates()` never finished (type error). Repaired without its test-minutes half, which waits on TASK-1305. Trial on live data, rolled back: minutes per new Japanese word 3.0 -> 1.22, tomorrow's plan unchanged.
 - `knowledge_frame_bands()` took 3-9 s against an 8 s limit. With two small indexes: 0.33 s on live data, same answer on staging. The last saved answer is kept for when a count runs out of time.
 - **Live so far:** the two indexes `idx_dim_word_senses_later_sense` and `idx_cal_anchor_pool_frame`, and a spare one, `idx_dim_word_senses_first_sense`, to be dropped. The functions are unchanged: a confirmation in Supabase went unanswered.
+
+## [2026-12-25] fix | Two nightly database faults: live and checked
+Owner said yes. Applied 2026-12-23; the live bodies match `migrations/nightly_time_estimates_and_frame_bands.sql`. The spare index was dropped 2026-12-25.
+- Live checks: the word-pool count takes 0.2 s and matches the old one (49 groups, 43,787 words); the saved answer is served when the count runs out of time (trial, rolled back).
+- First real run, 2026-12-24: 6 snapshots written; minutes per new Japanese word now 1.22 (was the preset 3).
+- **Open: nightly jobs are skipped when the app is not awake.** The database log for 2026-12-25 shows no app requests between 03:50:04 and 04:36:15 UTC, then the start-up queries, so the 04:00-04:30 jobs did not run. Start-up queries recur about hourly. The likely cause is app sleeping on the host, not checked there. Knowledge snapshots are missing for 8 of 32 days since 2026-11-24; 2026-12-23 was the slow count, the other causes are not known.
