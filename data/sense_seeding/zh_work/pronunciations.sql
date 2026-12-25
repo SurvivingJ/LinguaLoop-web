@@ -412,7 +412,21 @@ from dim_vocabulary v,
 ('超预期','chāo yù qī (chao1 yu4 qi1)'),
 ('盈利预测','yíng lì yù cè (ying2 li4 yu4 ce4)'),
 ('短期借款','duǎn qī jiè kuǎn (duan3 qi1 jie4 kuan3)'),
-('长期借款','cháng qī jiè kuǎn (chang2 qi1 jie4 kuan3)')
+('长期借款','cháng qī jiè kuǎn (chang2 qi1 jie4 kuan3)'),
+('预付款','yù fù kuǎn (yu4 fu4 kuan3)'),
+('尾款','wěi kuǎn (wei3 kuan3)'),
+('订金','dìng jīn (ding4 jin1)'),
+('融资租赁','róng zī zū lìn (rong2 zi1 zu1 lin4)'),
+('过桥贷款','guò qiáo dài kuǎn (guo4 qiao2 dai4 kuan3)'),
+('可转债','kě zhuǎn zhài (ke3 zhuan3 zhai4)'),
+('国库券','guó kù quàn (guo2 ku4 quan4)'),
+('信用债','xìn yòng zhài (xin4 yong4 zhai4)'),
+('违约率','wéi yuē lǜ (wei2 yue1 lü4)'),
+('主权债务','zhǔ quán zhài wù (zhu3 quan2 zhai4 wu4)'),
+('兑付','duì fù (dui4 fu4)'),
+('刚性兑付','gāng xìng duì fù (gang1 xing4 dui4 fu4)'),
+('开源节流','kāi yuán jié liú (kai1 yuan2 jie2 liu2)'),
+('量入为出','liàng rù wéi chū (liang4 ru4 wei2 chu1)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
