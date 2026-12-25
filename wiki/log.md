@@ -7875,6 +7875,12 @@ Merged to `main` (3a0bdd1d) and deployed; health, login page and CI checked afte
 ## [2026-12-23] content | Exercises for 181 basic N5/N4 Japanese meanings stored in the repo, not uploaded
 Owner asked for the missing N5/N4 senses and exercises, then for the exercises to be merged here so another service can upload them. The 181 meanings (15 new words, 79 extra meanings, 87 reworded) are live since today; the old wording is in `backup.n5n4_meanings_20261223`. Their exercises (1,252 questions, live sense ids) are in `data/exercise_seeding/ja/n5n4_basics_2026-12-23/`, in the `upload_exercises.py` batch format, with the upload steps in its README. An offline run of the uploader and of `prepare --stage 8` accepted all 181. No exercise rows were written to the database. Still to do after the upload: embeddings, stage 8 judging, render, audio.
 
+## [2026-12-23] deploy | Translation question check, sign-in and security fixes
+Merged to `main` (3a0bdd1d) and deployed; health, login page and CI checked afterwards. First nightly check: 2026-12-24 04:40 UTC. **Open:** whether the live OpenRouter key works, since the job has nothing to check until questions are added. Seen in the database log, older than this deploy: `refresh_practice_time_estimates()` fails (`round(double precision, integer)` does not exist, 04:05 UTC) and `knowledge_frame_bands()` times out (04:25 UTC).
+
+## [2026-12-23] content | JLPT gap pack for Japanese: meanings and exercises, stored in the repo
+Owner asked for the meanings and exercises the JLPT lists still lack, first in the database, then as a pack here for another service to upload. 247 N1 meanings had gone in by then (`source_ref = 'claude-code:jlpt-n1 v1'`). The rest is in `data/exercise_seeding/ja/jlpt_gaps_2026-12-23/`; `scripts/apply_ja_jlpt_pack.py` ties it to live ids. It reuses the N1 and N2 sets staged in `data/exercise_seeding/ja/archive/` in November. Counts are in the pack's `COUNTS.md`.
+
 ## [2026-12-23] fix | Two nightly database faults: repair tested, functions not live yet
 Owner: "Fix both testing first." `migrations/nightly_time_estimates_and_frame_bands.sql`, with a rollback.
 - `refresh_practice_time_estimates()` never finished (type error). Repaired without its test-minutes half, which waits on TASK-1305. Trial on live data, rolled back: minutes per new Japanese word 3.0 -> 1.22, tomorrow's plan unchanged.

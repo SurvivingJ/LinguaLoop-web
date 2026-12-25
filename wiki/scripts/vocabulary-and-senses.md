@@ -2,7 +2,7 @@
 title: "Scripts: Vocabulary and senses"
 type: overview
 status: complete
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # Scripts: Vocabulary and senses
@@ -21,6 +21,18 @@ Creates dictionary rows for a word list (a JLPT level, say) through the shared w
 
 ```bash
 python scripts/load_vocab_list.py --input words.json --language ja --apply
+```
+
+## `apply_ja_jlpt_pack.py`
+
+Applies the Japanese JLPT gap pack (`data/exercise_seeding/ja/jlpt_gaps_2026-12-23/`), whose README has the full order. `status` counts, `meanings` creates the missing words and definitions, `exercises` writes upload batches with live sense ids for `upload_exercises.py`. It only adds rows and can be run again after a stop.
+
+- **Writes:** `dim_vocabulary`, `dim_word_senses` (`meanings --apply`); local files (`exercises`)
+- **Cost:** None
+- **Options:** `{status,meanings,exercises} [--apply] [--dry-run] [--out OUT] [--batch-size BATCH_SIZE]`
+
+```bash
+python scripts/apply_ja_jlpt_pack.py meanings
 ```
 
 ## `export_sense_seed_worklist.py`
