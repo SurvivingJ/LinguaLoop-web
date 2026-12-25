@@ -24,7 +24,21 @@ from dim_vocabulary v,
 ('分位数','fēn wèi shù (fen1 wei4 shu4)'),
 ('增幅','zēng fú (zeng1 fu2)'),
 ('降幅','jiàng fú (jiang4 fu2)'),
-('留存率','liú cún lǜ (liu2 cun2 lü4)')
+('留存率','liú cún lǜ (liu2 cun2 lü4)'),
+('复购率','fù gòu lǜ (fu4 gou4 lü4)'),
+('活跃用户','huó yuè yòng hù (huo2 yue4 yong4 hu4)'),
+('日活','rì huó (ri4 huo2)'),
+('月活','yuè huó (yue4 huo2)'),
+('用户画像','yòng hù huà xiàng (yong4 hu4 hua4 xiang4)'),
+('基线','jī xiàn (ji1 xian4)'),
+('回归分析','huí guī fēn xī (hui2 gui1 fen1 xi1)'),
+('线性回归','xiàn xìng huí guī (xian4 xing4 hui2 gui1)'),
+('聚类','jù lèi (ju4 lei4)'),
+('预测模型','yù cè mó xíng (yu4 ce4 mo2 xing2)'),
+('机器学习','jī qì xué xí (ji1 qi4 xue2 xi2)'),
+('训练集','xùn liàn jí (xun4 lian4 ji2)'),
+('测试集','cè shì jí (ce4 shi4 ji2)'),
+('过拟合','guò nǐ hé (guo4 ni3 he2)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;

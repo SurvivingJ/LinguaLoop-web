@@ -1,0 +1,15 @@
+lemma|pos|pinyin|zh_simple|zh_standard|example|en_simple|en_standard
+复购率|n|fu4 gou4 lü4|买过的人里再来买的人占多少。|指一段时间内再次购买的顾客占全部购买顾客的比例。|这家店的复购率高达六成。|repurchase rate|repurchase rate; the share of customers who buy again within a period
+活跃用户|n|huo2 yue4 yong4 hu4|常常使用产品的人。|指在一定时间内打开或使用过某个产品的用户。|这个应用有两百万活跃用户。|active user|active user; someone who has used a product within a given period
+日活|n|ri4 huo2|一天里使用产品的人数。|“日活跃用户数”的简称，指一天之内使用过某个产品的用户人数。|这个应用的日活超过一百万。|daily active users (DAU)|daily active users; the number of people who use a product in one day
+月活|n|yue4 huo2|一个月里使用产品的人数。|“月活跃用户数”的简称，指一个月之内使用过某个产品的用户人数。|公司去年的月活突破了一亿。|monthly active users (MAU)|monthly active users; the number of people who use a product in one month
+用户画像|n|yong4 hu4 hua4 xiang4|用数据说明用户是什么样的人。|根据用户的年龄、地区、习惯和购买记录等数据，概括出来的一类用户的特点。|我们先做用户画像，再设计广告。|user profile; persona|user profile; a description of a type of user built from data on age, place, habits and purchases
+基线|n|ji1 xian4|用来比较的开始时的水平。|指在改变或实验之前测得的、用来与以后结果进行比较的水平。|我们把上个月的数据当作基线。|baseline|baseline; the level measured before a change, used to compare later results with
+回归分析|n|hui2 gui1 fen1 xi1|看一个数怎样随别的数变化的方法。|统计学中研究因变量与一个或多个自变量之间数量关系的方法，常用来解释和预测。|我们用回归分析预测房价。|regression analysis|regression analysis; a statistical method that estimates how one variable changes with others
+线性回归|n|xian4 xing4 hui2 gui1|用一条直线表示两种数的关系。|用直线（一次）关系来描述因变量与自变量之间联系的回归方法。|线性回归是最简单的预测模型。|linear regression|linear regression; regression that describes the relation between variables as a straight line
+聚类|n|ju4 lei4|把相像的数据分到一起。|按照相似程度把数据自动分成若干组，使同组的数据尽量相像的方法。|我们用聚类把客户分成四组。|clustering|clustering; a method that automatically groups similar data together
+预测模型|n|yu4 ce4 mo2 xing2|用过去的数据猜以后的工具。|根据历史数据建立的、用来估计未来情况或未知结果的数学模型。|我们建了一个销量预测模型。|predictive model|predictive model; a model built on past data to estimate what will happen
+机器学习|n|ji1 qi4 xue2 xi2|让电脑从数据里自己学会做事。|让计算机从数据中自动找出规律，并用来预测或判断的技术。|机器学习需要大量数据。|machine learning|machine learning; methods by which computers find patterns in data and use them to predict or decide
+训练集|n|xun4 lian4 ji2|用来教模型的那部分数据。|机器学习中用来让模型学习规律的那一部分数据。|八成数据放进训练集。|training set|training set; the part of the data that a model learns from
+测试集|n|ce4 shi4 ji2|用来检查模型好不好的数据。|机器学习中不参加训练、专门用来检验模型效果的那一部分数据。|模型在测试集上的准确率是九成。|test set|test set; data kept apart from training and used only to check how well a model works
+过拟合|n|guo4 ni3 he2|模型只记住旧数据，不会看新数据。|指模型对训练数据记得过细，把偶然的细节也当成规律，因而在新数据上效果很差。|这个模型出现了过拟合。|overfitting|overfitting; when a model learns the training data too closely and does badly on new data
