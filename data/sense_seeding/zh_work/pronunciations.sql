@@ -375,7 +375,20 @@ from dim_vocabulary v,
 ('重仓','zhòng cāng (zhong4 cang1)'),
 ('轻仓','qīng cāng (qing1 cang1)'),
 ('盘整','pán zhěng (pan2 zheng3)'),
-('回调','huí tiáo (hui2 tiao2)')
+('回调','huí tiáo (hui2 tiao2)'),
+('支撑位','zhī chēng wèi (zhi1 cheng1 wei4)'),
+('阻力位','zǔ lì wèi (zu3 li4 wei4)'),
+('成交量','chéng jiāo liàng (cheng2 jiao1 liang4)'),
+('换手率','huàn shǒu lǜ (huan4 shou3 lü4)'),
+('换手','huàn shǒu (huan4 shou3)'),
+('基本面','jī běn miàn (ji1 ben3 mian4)'),
+('技术面','jì shù miàn (ji4 shu4 mian4)'),
+('利好','lì hǎo (li4 hao3)'),
+('利空','lì kōng (li4 kong1)'),
+('量化交易','liàng huà jiāo yì (liang4 hua4 jiao1 yi4)'),
+('高频交易','gāo pín jiāo yì (gao1 pin2 jiao1 yi4)'),
+('算法交易','suàn fǎ jiāo yì (suan4 fa3 jiao1 yi4)'),
+('回测','huí cè (hui2 ce4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
