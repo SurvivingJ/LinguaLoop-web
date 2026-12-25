@@ -388,7 +388,18 @@ from dim_vocabulary v,
 ('量化交易','liàng huà jiāo yì (liang4 hua4 jiao1 yi4)'),
 ('高频交易','gāo pín jiāo yì (gao1 pin2 jiao1 yi4)'),
 ('算法交易','suàn fǎ jiāo yì (suan4 fa3 jiao1 yi4)'),
-('回测','huí cè (hui2 ce4)')
+('回测','huí cè (hui2 ce4)'),
+('因子','yīn zǐ (yin1 zi3)'),
+('多因子模型','duō yīn zǐ mó xíng (duo1 yin1 zi3 mo2 xing2)'),
+('风控','fēng kòng (feng1 kong4)'),
+('压力测试','yā lì cè shì (ya1 li4 ce4 shi4)'),
+('流动比率','liú dòng bǐ lǜ (liu2 dong4 bi3 lü4)'),
+('速动比率','sù dòng bǐ lǜ (su4 dong4 bi3 lü4)'),
+('对账','duì zhàng (dui4 zhang4)'),
+('销户','xiāo hù (xiao1 hu4)'),
+('征信','zhēng xìn (zheng1 xin4)'),
+('贷款利率','dài kuǎn lì lǜ (dai4 kuan3 li4 lü4)'),
+('利差','lì chā (li4 cha1)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;

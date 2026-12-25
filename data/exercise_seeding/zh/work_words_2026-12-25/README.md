@@ -1,4 +1,4 @@
-# Chinese for work: 430 exercise sets for data, economics and finance words
+# Chinese for work: 442 exercise sets for data, economics and finance words
 
 The same kind of pack as `../hsk_exercises_2026-12-23/`, for words outside the HSK list. Nothing here is in the database yet.
 
@@ -6,17 +6,17 @@ The same kind of pack as `../hsk_exercises_2026-12-23/`, for words outside the H
 |---|---|---|
 | Data analyst (`data`) | 97 | 129 |
 | Economics (`economics`) | 129 | 136 |
-| Finance (`finance`) | 160 | 165 |
-| Total | 386 | 430 |
+| Finance (`finance`) | 171 | 177 |
+| Total | 397 | 442 |
 
 One set covers one meaning: ten example sentences and two versions of the questions. Everything the HSK exercise pack's README says about the
 later steps, database size and undo holds here too, with `--pack work` added to every call of the script.
 
 1. **Meanings first:** upload `data/sense_seeding/zh_work/` as its README says.
-2. **Look:** `python scripts/apply_zh_hsk_exercises.py status --pack work` must show 430 in the pack. Run `verify.sql`.
+2. **Look:** `python scripts/apply_zh_hsk_exercises.py status --pack work` must show 442 in the pack. Run `verify.sql`.
 3. **Dry run:** `python scripts/apply_zh_hsk_exercises.py write --pack work`. It checks every set with the app's own validators.
-4. **Write:** the same with `--apply`. `--level data`, `--level economics` or `--level finance` writes one topic. In all 3,010 `word_assets` rows.
-5. Run `verify.sql` again: `pack_sets = 430`, `pack_rows = 3010`.
+4. **Write:** the same with `--apply`. `--level data`, `--level economics` or `--level finance` writes one topic. In all 3,094 `word_assets` rows.
+5. Run `verify.sql` again: `pack_sets = 442`, `pack_rows = 3094`.
 
 Learners see nothing new after this. Embeddings, judging (`judging --pack work --out /tmp/work_judging`), render and audio follow as in the HSK pack.
 

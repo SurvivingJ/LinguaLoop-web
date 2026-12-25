@@ -1,4 +1,4 @@
-# Chinese for work: meanings for 386 data, economics and finance words (not uploaded)
+# Chinese for work: meanings for 397 data, economics and finance words (not uploaded)
 
 Words that a data analyst meets at work, and the terms of economics and finance, that are **not** on the official HSK list and had no meaning in
 the app on 25 December 2026: a simple and a standard Chinese definition, one example sentence, a short and a full English gloss, and the reading.
@@ -9,8 +9,8 @@ the app on 25 December 2026: a simple and a standard Chinese definition, one exa
 |---|---|---|
 | Data analyst (`data`) | 97 | 129 |
 | Economics (`economics`) | 129 | 136 |
-| Finance (`finance`) | 160 | 165 |
-| Total | 386 | 430 |
+| Finance (`finance`) | 171 | 177 |
+| Total | 397 | 442 |
 
 More sets than new words: some words had a meaning in the app already and only lacked exercises.
 
@@ -40,7 +40,7 @@ Set `P=data/sense_seeding/zh_work`.
    ```
    python $P/build_upload.py --vocab-ids $P/vocab_ids.json
    ```
-3. Chinese definitions. Dry run as it stands, then again with `--apply`. The total is 386, with 0 failed.
+3. Chinese definitions. Dry run as it stands, then again with `--apply`. The total is 397, with 0 failed.
    ```
    for f in $P/upload/senses/batch_???.json; do python scripts/upload_senses.py --source-model claude-code:work-pack --batch-file $f --senses-file ${f%.json}.senses.json || break; done
    ```
@@ -50,7 +50,7 @@ Set `P=data/sense_seeding/zh_work`.
    ```
 5. Readings: run `pronunciations.sql` in the Supabase SQL editor.
 6. Traditional forms: `python scripts/backfill_hant_mirrors.py --target lemmas` (dry run), then with `--apply`.
-7. Run `verify.sql` again: `pack_words = 386`, `pack_rows = 1544`, `incomplete_words = 0`, `no_reading = 0`.
+7. Run `verify.sql` again: `pack_words = 397`, `pack_rows = 1588`, `incomplete_words = 0`, `no_reading = 0`.
 
 The meanings show to learners as soon as steps 3 and 4 have run.
 
