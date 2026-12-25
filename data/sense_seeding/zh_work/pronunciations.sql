@@ -257,7 +257,20 @@ from dim_vocabulary v,
 ('平仓','píng cāng (ping2 cang1)'),
 ('持仓','chí cāng (chi2 cang1)'),
 ('加仓','jiā cāng (jia1 cang1)'),
-('减仓','jiǎn cāng (jian3 cang1)')
+('减仓','jiǎn cāng (jian3 cang1)'),
+('抄底','chāo dǐ (chao1 di3)'),
+('套牢','tào láo (tao4 lao2)'),
+('割肉','gē ròu (ge1 rou4)'),
+('散户','sǎn hù (san3 hu4)'),
+('机构投资者','jī gòu tóu zī zhě (ji1 gou4 tou2 zi1 zhe3)'),
+('券商','quàn shāng (quan4 shang1)'),
+('证券交易所','zhèng quàn jiāo yì suǒ (zheng4 quan4 jiao1 yi4 suo3)'),
+('基金经理','jī jīn jīng lǐ (ji1 jin1 jing1 li3)'),
+('公募基金','gōng mù jī jīn (gong1 mu4 ji1 jin1)'),
+('私募基金','sī mù jī jīn (si1 mu4 ji1 jin1)'),
+('对冲基金','duì chōng jī jīn (dui4 chong1 ji1 jin1)'),
+('指数基金','zhǐ shù jī jīn (zhi3 shu4 ji1 jin1)'),
+('净值','jìng zhí (jing4 zhi2)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
