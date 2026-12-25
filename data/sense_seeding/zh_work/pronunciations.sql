@@ -186,7 +186,20 @@ from dim_vocabulary v,
 ('金融危机','jīn róng wēi jī (jin1 rong2 wei1 ji1)'),
 ('债务危机','zhài wù wēi jī (zhai4 wu4 wei1 ji1)'),
 ('软着陆','ruǎn zhuó lù (ruan3 zhuo2 lu4)'),
-('硬着陆','yìng zhuó lù (ying4 zhuo2 lu4)')
+('硬着陆','yìng zhuó lù (ying4 zhuo2 lu4)'),
+('景气','jǐng qì (jing3 qi4)'),
+('疲软','pí ruǎn (pi2 ruan3)'),
+('回暖','huí nuǎn (hui2 nuan3)'),
+('先行指标','xiān xíng zhǐ biāo (xian1 xing2 zhi3 biao1)'),
+('滞后指标','zhì hòu zhǐ biāo (zhi4 hou4 zhi3 biao1)'),
+('挤出效应','jǐ chū xiào yìng (ji3 chu1 xiao4 ying4)'),
+('乘数效应','chéng shù xiào yìng (cheng2 shu4 xiao4 ying4)'),
+('决算','jué suàn (jue2 suan4)'),
+('专项债','zhuān xiàng zhài (zhuan1 xiang4 zhai4)'),
+('地方债','dì fāng zhài (di4 fang1 zhai4)'),
+('自由贸易','zì yóu mào yì (zi4 you2 mao4 yi4)'),
+('保护主义','bǎo hù zhǔ yì (bao3 hu4 zhu3 yi4)'),
+('市场准入','shì chǎng zhǔn rù (shi4 chang3 zhun3 ru4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
