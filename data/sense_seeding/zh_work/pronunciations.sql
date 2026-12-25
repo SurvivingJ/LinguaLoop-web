@@ -124,7 +124,18 @@ from dim_vocabulary v,
 ('公共物品','gōng gòng wù pǐn (gong1 gong4 wu4 pin3)'),
 ('市场失灵','shì chǎng shī líng (shi4 chang3 shi1 ling2)'),
 ('信息不对称','xìn xī bù duì chèn (xin4 xi1 bu4 dui4 chen4)'),
-('道德风险','dào dé fēng xiǎn (dao4 de2 feng1 xian3)')
+('道德风险','dào dé fēng xiǎn (dao4 de2 feng1 xian3)'),
+('逆向选择','nì xiàng xuǎn zé (ni4 xiang4 xuan3 ze2)'),
+('寡头','guǎ tóu (gua3 tou2)'),
+('完全竞争','wán quán jìng zhēng (wan2 quan2 jing4 zheng1)'),
+('生产要素','shēng chǎn yào sù (sheng1 chan3 yao4 su4)'),
+('就业率','jiù yè lǜ (jiu4 ye4 lü4)'),
+('人口红利','rén kǒu hóng lì (ren2 kou3 hong2 li4)'),
+('基尼系数','jī ní xì shù (ji1 ni2 xi4 shu4)'),
+('可支配收入','kě zhī pèi shōu rù (ke3 zhi1 pei4 shou1 ru4)'),
+('消费者物价指数','xiāo fèi zhě wù jià zhǐ shù (xiao1 fei4 zhe3 wu4 jia4 zhi3 shu4)'),
+('采购经理指数','cǎi gòu jīng lǐ zhǐ shù (cai3 gou4 jing1 li3 zhi3 shu4)'),
+('外需','wài xū (wai4 xu1)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
