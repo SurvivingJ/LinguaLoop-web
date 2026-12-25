@@ -1357,7 +1357,8 @@
       });
     } else if (t === 'cloze_typed') {
       const ph = T('prestudy.typed_placeholder_' + (LANGCODE[S.test.language_id] || 'en'));
-      B.innerHTML = `${head}${sub}<div class="ps-ctx ld-tl" lang="${lang}">${blankify(c.sentence_with_blank)}</div>
+      const meaning = c.word_definition ? `<p class="ps-note">${esc(c.word_definition)}</p>` : '';
+      B.innerHTML = `${head}${sub}<div class="ps-ctx ld-tl" lang="${lang}">${blankify(c.sentence_with_blank)}</div>${meaning}
         <form id="psTypedForm" class="ps-form"><input id="psTyped" class="form-control ps-input ps-cjk" type="text" autocomplete="off" spellcheck="false" lang="${lang}" placeholder="${esc(ph)}" aria-label="${esc(T('prestudy.ex_cloze_typed'))}"></form><div id="psReveal" class="ps-revealwrap"></div>`;
       const norm = (x) =>
         String(x)

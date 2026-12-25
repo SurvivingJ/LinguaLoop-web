@@ -54,7 +54,8 @@ logger = logging.getLogger(__name__)
 # renderer needs, and which practice round (use / judge) it belongs to.
 EXERCISE_FIELDS = {
     'cloze_completion': ['sentence_with_blank', 'options', 'correct_answer', 'explanation', 'original_sentence'],
-    'cloze_typed': ['sentence_with_blank', 'answer', 'original_sentence', 'target_word'],
+    'cloze_typed': ['sentence_with_blank', 'answer', 'original_sentence', 'target_word',
+                    'word_definition'],
     'semantic_discrimination': ['sentences', 'explanation', 'target_word'],
     'spot_incorrect_sentence': ['sentences'],
     'tl_nl_translation': ['tl_sentence', 'options', 'correct_nl'],
@@ -247,7 +248,8 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
     call fills ``content`` (rows whose content cannot be found are dropped).
 
     ``nl_language_id``: the learner's definition language; definition_match
-    options are rebuilt in it, or the item dropped (definition_serving)."""
+    options are rebuilt in it, or the item dropped (definition_serving).
+    cloze_typed items get the word's definition (typed_definition)."""
     rows: list[dict] = []
     columns = store.select_columns('id, word_sense_id, exercise_type, {content}, ladder_level')
     for part in _chunks(sense_ids):
@@ -260,6 +262,8 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
         from services.vocabulary_ladder import definition_serving
         definition_serving.localise(db, rows, language_id=language_id,
                                     nl_language_id=nl_language_id, sense_key='word_sense_id')
+    from services.vocabulary_ladder import typed_definition
+    typed_definition.attach(db, rows, nl_language_id=nl_language_id, sense_key='word_sense_id')
     return group_exercises(rows)
 
 

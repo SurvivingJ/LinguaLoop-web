@@ -7877,3 +7877,9 @@ Merged to `main` (3a0bdd1d) and deployed; health, login page and CI checked afte
 
 ## [2026-12-23] content | JLPT gap pack for Japanese: meanings and exercises, stored in the repo
 Owner asked for the meanings and exercises the JLPT lists still lack, first in the database, then as a pack here for another service to upload. 247 N1 meanings had gone in by then (`source_ref = 'claude-code:jlpt-n1 v1'`). The rest is in `data/exercise_seeding/ja/jlpt_gaps_2026-12-23/`; `scripts/apply_ja_jlpt_pack.py` ties it to live ids. It reuses the N1 and N2 sets staged in `data/exercise_seeding/ja/archive/` in November. Counts are in the pack's `COUNTS.md`.
+
+## [2026-12-25] change | Type-the-word blanks show the word's meaning
+Owner: "Type in (fill in) the blank exercises need to show the definition of the word to be typed
+in". `cloze_typed` now carries the meaning in daily and practice sessions, checkpoint and final
+tests, and pre-study (see [[features/practice-engine.tech]]). No schema or content change. Code and
+tests only; not deployed, not run in a live session. Grammar and measure-word drills unchanged.
