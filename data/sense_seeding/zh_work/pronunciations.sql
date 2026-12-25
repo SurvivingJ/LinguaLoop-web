@@ -163,7 +163,16 @@ from dim_vocabulary v,
 ('增值税','zēng zhí shuì (zeng1 zhi2 shui4)'),
 ('所得税','suǒ dé shuì (suo3 de2 shui4)'),
 ('个人所得税','gè rén suǒ dé shuì (ge4 ren2 suo3 de2 shui4)'),
-('消费税','xiāo fèi shuì (xiao1 fei4 shui4)')
+('消费税','xiāo fèi shuì (xiao1 fei4 shui4)'),
+('房产税','fáng chǎn shuì (fang2 chan3 shui4)'),
+('转移支付','zhuǎn yí zhī fù (zhuan3 yi2 zhi1 fu4)'),
+('社会保障','shè huì bǎo zhàng (she4 hui4 bao3 zhang4)'),
+('最低工资','zuì dī gōng zī (zui4 di1 gong1 zi1)'),
+('私有化','sī yǒu huà (si1 you3 hua4)'),
+('国有化','guó yǒu huà (guo2 you3 hua4)'),
+('国有企业','guó yǒu qǐ yè (guo2 you3 qi3 ye4)'),
+('国企','guó qǐ (guo2 qi3)'),
+('民营企业','mín yíng qǐ yè (min2 ying2 qi3 ye4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
