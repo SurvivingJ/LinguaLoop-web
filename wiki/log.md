@@ -470,3 +470,6 @@ Owner: "I feel like I have a bunch of explanations written and stored". Right: 1
 
 ## [2026-12-25] update | TASK-1237 pilot
 Owner said yes to a 20-word trial. 40 Chinese "spot the error" items explained by headless Claude and reviewed in a separate call; local files only, nothing uploaded.
+
+## [2026-12-25] update | TASK-1237: 585 explanations live; TASK-1382 opened
+673 written and checked by headless Claude; 243 files uploaded and read back. 38 faulty exercises found, which hold back 36 words (88 items).

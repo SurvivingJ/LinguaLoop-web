@@ -13,7 +13,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 |--------|-------|
 | `[ ]` To do | 105 |
 | `[~]` Started | 21 |
-| `[?]` Waiting for a decision, a device, data or money | 75 |
+| `[?]` Waiting for a decision, a device, data or money | 76 |
 | `[x]` Done, in files that still have open work | 308 |
 | Won't do or replaced | 6 |
 
@@ -23,13 +23,13 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
 | TASK-1380 | New words get no time in the daily session until the branch is deployed and `daily_new_word_reserve` is applied. |
-| TASK-1237 | Chinese "spot the error" items have no English explanations (most "pick the sentence" items do). A 20-word pilot is ready to read. |
+| TASK-1382 | 38 exercises on words being studied are faulty: some mark a right answer wrong. Replace them or switch them off. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1382** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1383** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -168,7 +168,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
-| TASK-1237 | Explanations for the items that have none | [~] Started | M | the owner reads the 20-word pilot |
+| TASK-1237 | Explanations for the items that have none | [~] Started | M | 585 of 673 live; the rest waits for TASK-1382 |
 | TASK-1238 | English glosses for Chinese words that have none | [ ] To do | L |  |
 | TASK-1240 | Serialise new-word admission per (user, language) | [ ] To do | M |  |
 | TASK-1241 | Prestudy spot-the-error / pick-the-sentence show per-option explanations | [ ] To do | S |  |
@@ -181,12 +181,13 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 12 of 14 done
+[[tasklist/fixes-2026-12-22.tasks]] · 12 of 15 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
 | TASK-1380 | New words never fit inside the daily session | [~] Started | S | half live; deploy, then apply `daily_new_word_reserve` |
+| TASK-1382 | 38 exercises on ladder words are faulty | [?] Waiting | M | the owner: replace or switch off |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done
@@ -402,7 +403,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1338 | Swap loudness detection for the Silero VAD model, if TASK-1336 shows false starts or cut-offs | [ ] To do | M | (conditional) |
 
 ### Sentence translations
-[[tasklist/test-sentence-references.tasks]] · 12 of 14 done
+[[tasklist/test-sentence-references.tasks]] · 12 of 15 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|

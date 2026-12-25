@@ -361,7 +361,7 @@ def review(item: dict, entries: list[dict], found: list[dict]) -> list[dict]:
 {brief}
 </brief>
 
-Notes and corrected sentences inside the brief can themselves be wrong. This is the writer's text, shown to the learner after answering:
+Notes and corrected sentences inside the brief can themselves be wrong. A bad corrected sentence is reported with field "correction" and a fix, also when it comes from the brief. This is the writer's text, shown to the learner after answering:
 
 <text>
 {body}
