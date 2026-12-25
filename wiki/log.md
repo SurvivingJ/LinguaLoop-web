@@ -7881,5 +7881,24 @@ Owner asked for the meanings and exercises the JLPT lists still lack, first in t
 ## [2026-12-23] content | HSK exercise pack for Chinese, stored in the repo
 Exercise sets for official HSK words that had none, in `data/exercise_seeding/zh/hsk_exercises_2026-12-23/`, for another service to upload. It takes the sets written and reviewed in November that were never uploaded, corrects about 9% of them after a second reading, and adds newly written sets. `scripts/apply_zh_hsk_exercises.py` ties them to live ids and never overwrites. Counts are in the pack's `COUNTS.md`. The meanings came first, in `data/sense_seeding/zh_hsk/`.
 
+## [2026-12-25] fix | Listening audio still blocked on the live site
+Reported: audio does not load for listening tests. The live `Content-Security-Policy` allowed `media-src` only for the bucket's `r2.dev` address (the server's `R2_PUBLIC_URL`), while all stored test and exercise audio URLs are on `audio.linguadojo.com`; the 2026-12-22 fix assumed the two were the same host. `web/security.py` now allows both. Checked: all 998 active test recordings are in the bucket; in Chromium the live policy blocks a real recording and the new one plays it (recording fetched from `audio.linguadojo.com` itself; 100 randomly sampled test recordings there answered 200 `audio/mpeg`). **Not live** until deployed. Setting `R2_PUBLIC_URL` to `https://audio.linguadojo.com` on the server also fixes it. Page updated: [[decisions/ADR-084-csp-enforced-and-access-token-storage]].
+
+## [2026-12-25] change | Type-the-word blanks show the word's meaning
+Owner: "Type in (fill in) the blank exercises need to show the definition of the word to be typed
+in". `cloze_typed` now carries the meaning in daily and practice sessions, checkpoint and final
+tests, and pre-study (see [[features/practice-engine.tech]]). No schema or content change. Code and
+tests only; not deployed, not run in a live session. Grammar and measure-word drills unchanged.
+
+## [2026-12-25] change | Word-form exercises name the form in the learner's language
+Owner: the conjugation exercise should not show the dictionary form (often the answer), only which
+form to change to, in the definition language. `morphology_slot` items no longer show "Base form".
+At serve time `services/vocabulary_ladder/form_names.py` turns the stored `form_label` (390
+spellings live, nearly all Japanese) into "Change to: …" in English, Chinese or Japanese
+(`users.native_language_id`), for daily and practice sessions, the new-word block, gate and stress
+batteries, and pre-study. 活用 and 派生 name no form, so those items (76 of 2,717) show no line; a
+new label the table does not know also shows none. No schema or content change. Unit tests only;
+not deployed, not run in a live session.
+
 ## [2026-12-25] content | Chinese words for work (data analyst, economics, finance)
 469 exercise sets and 424 new meanings for words a data analyst, economist or finance worker needs, for another service to upload. Meanings in `data/sense_seeding/zh_work/`, exercises in `data/exercise_seeding/zh/work_words_2026-12-25/`, each README with order, checks and undo. `scripts/apply_zh_hsk_exercises.py --pack work` ties the sets to live ids. Nothing was written to the database.

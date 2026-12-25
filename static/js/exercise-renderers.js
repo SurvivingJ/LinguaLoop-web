@@ -305,6 +305,9 @@ const ExRenderers = (function () {
       typeBadge('fa-keyboard', fmtType('cloze_typed'), ex.cefr_level) +
       `<div class="exercise-instruction">${instruction}</div>` +
       `<div class="exercise-prompt ex-tl">${prompt}</div>` +
+      (c.word_definition
+        ? `<div class="ex-note ex-note--def">${escHtml(c.word_definition)}</div>`
+        : '') +
       `<input type="text" class="exercise-input-area ex-tl" id="ctInput" autocomplete="off" ` +
       `autocorrect="off" autocapitalize="off" spellcheck="false" ` +
       `${isIme ? 'inputmode="text" ' : ''}` +
@@ -1277,11 +1280,10 @@ const ExRenderers = (function () {
       '___',
       '<span class="blank ld-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'
     );
-    if (c.base_form || c.form_label) {
-      prompt += `<div class="ex-note">Base form: <strong>${escHtml(c.base_form)}</strong>`;
-      if (c.form_label) prompt += ` &mdash; fill in the <em>${escHtml(c.form_label)}</em>`;
-      prompt += '</div>';
-    }
+    // The form asked for, in the learner's definition language
+    // (services/vocabulary_ladder/form_names.py). Never the base form: it is
+    // often the answer.
+    prompt += noteHTML([escHtml(c.form_instruction || '')]);
     const why = wordOptionExplanations(ex, c, 'wrong');
     mcq(
       'Morphology Slot',

@@ -778,22 +778,23 @@ class SessionAssemblyMixin:
         ``nl_language_id`` (the learner's definition language): definition_match
         items are rebuilt with options in that language, or dropped when they
         cannot be shown in it (definition_serving). Its one lookup runs while
-        the content is fetched.
+        the content is fetched. cloze_typed items get the word's definition in
+        that language (typed_definition), looked up the same way.
 
         Returns the hydration report, or None when there was nothing to do or
         hydration failed.
         """
         from services import exercise_explanations
-        from services.vocabulary_ladder import definition_serving
+        from services.vocabulary_ladder import definition_serving, form_names, typed_definition
         items = payload.get('items')
         if not isinstance(items, list) or not items:
             return None
         before = len(items)
-        # The two lookups read only ids and types, so they run while the
+        # The lookups read only ids and types, so they run while the
         # content is fetched (and ``items`` is edited by hydrate).
         snapshot = list(items)
         report: Optional[store.HydrationReport] = None
-        hydrated, prepared, explained = run_parallel(
+        hydrated, prepared, explained, defined = run_parallel(
             _settled(lambda: store.hydrate(
                 items, language_id=language_id, id_key='exercise_id',
                 sense_key='sense_id')),
@@ -803,6 +804,8 @@ class SessionAssemblyMixin:
             _settled(lambda: exercise_explanations.prefetch(
                 self.db, snapshot, language_id=language_id,
                 nl_language_id=nl_language_id)),
+            _settled(lambda: typed_definition.prepare(
+                self.db, snapshot, nl_language_id=nl_language_id)),
         )
         try:
             report = _unwrap(hydrated)
@@ -823,6 +826,9 @@ class SessionAssemblyMixin:
                 pool=None, meanings={}) if definition_serving._wants_localising(
                     language_id, nl_language_id) else None
         definition_serving.apply(plan, items)
+        typed_definition.apply(_unwrap(defined), items)
+        # The word form a morphology_slot asks for, in the learner's language.
+        form_names.attach(items, nl_language_id=nl_language_id)
         # Spot-the-error feedback in the learner's language (ADR-064): attach
         # what is cached, start writing what is not.
         exercise_explanations.prepare_items(

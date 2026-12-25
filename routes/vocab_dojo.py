@@ -5,11 +5,26 @@ from flask import Blueprint, g
 import logging
 
 from middleware.auth import jwt_required as supabase_jwt_required
+from routes.common import get_db
 from utils.responses import api_errors, ApiResponse, api_success, bad_request
 from utils.validation import json_body
 
 logger = logging.getLogger(__name__)
 vocab_dojo_bp = Blueprint("vocab_dojo", __name__)
+
+
+def _add_serve_time_notes(exercises: list[dict]) -> None:
+    """Add what is shown in the learner's language: the meaning of the word each
+    typed blank asks for, and the form each morphology_slot asks for."""
+    from services.vocabulary.gloss_lookup import get_user_definition_language_id
+    from services.vocabulary_ladder import form_names, typed_definition
+    wanted = {typed_definition.TYPE, form_names.TYPE}
+    if not any(e.get('exercise_type') in wanted for e in exercises):
+        return
+    db = get_db()
+    nl_language_id = get_user_definition_language_id(db, g.current_user_id)
+    typed_definition.attach(db, exercises, nl_language_id=nl_language_id)
+    form_names.attach(exercises, nl_language_id=nl_language_id)
 
 
 @vocab_dojo_bp.route('/gate', methods=['POST'])
@@ -43,6 +58,7 @@ def start_gate() -> ApiResponse:
     exercises = service.assemble_gate(
         g.current_user_id, int(sense_id), int(language_id), gate_name
     )
+    _add_serve_time_notes(exercises)
 
     from services.vocabulary_ladder import battery_token
     return api_success({
@@ -136,6 +152,7 @@ def start_stress_test() -> ApiResponse:
     exercises = service.assemble_stress_test(
         g.current_user_id, int(sense_id), int(language_id)
     )
+    _add_serve_time_notes(exercises)
 
     from services.vocabulary_ladder import battery_token
     return api_success({

@@ -3,7 +3,7 @@ title: Offline test bundles — Technical Specification
 type: feature-tech
 status: complete
 prose_page: offline-test-bundles.md
-last_updated: 2026-11-27
+last_updated: 2026-12-25
 dependencies:
   - "services/test_generation/orchestrator.py (_generate_test, _export_record, _persist_test, persist_exported_test)"
   - "scripts/export_offline_tests.py"
@@ -151,3 +151,4 @@ covers `LLM_FORCE_PROVIDER`.
 | `data/offline_tests/zh-2026-11-28-hsk79b/` | 2026-11-28 | 250 (1,245 questions, 250 topics) | second zh HSK 7–9 set: tiers 5–6, same `--prose-note`, `:v2` variant slots (`--variant 2 --angle-offset 4`), excluding both earlier zh bundles; assigned T5 71 / T6 179; seeded ELO 1512–1827, median 1660; no passage, hash or id shared with earlier zh bundles; 0.73 MB xz; not uploaded |
 | `data/offline_tests/ja-2026-11-28-n2n1/` | 2026-11-28 | 251 (1,193 questions, 165 topics) | ja aimed at JLPT N2–N1: tiers 4–6, `--prose-note` asking for newspaper/essay register, kanji beyond N3 and N2/N1 grammar (～にもかかわらず, ～に伴い, ～をめぐって …), `:v3` variant slots (`--variant 3 --angle-offset 6`) excluding both earlier ja bundles; assigned T4 14 / T5 132 / T6 105; seeded ELO 1358–1727, median 1525; 214/251 passages use at least one of ten listed N2/N1 patterns; 0.91 MB xz; not uploaded |
 | `data/offline_tests/it-2026-11-28/` | 2026-11-28 | 250 (1,225 questions, 166 topics) | **Italian, a language the app does not have yet** (see “Content-language overlay”): tiers 1–6; assigned T1 27 / T2 64 / T3 25 / T4 44 / T5 52 / T6 38; seeded ELO 1028–1681, median 1357 (by target tier 1120 → 1573); passages 56–339 words median by tier; `language_id` null; voices it-IT-ElsaNeural / it-IT-DiegoNeural; prompts in `prompts/`; 0.26 MB xz; **not uploadable until Italian is added to the app** |
+| `data/offline_tests/zh-2026-12-25-news/` | 2026-12-25 | 100 (500 questions, 100 topics) | zh listening, authored directly as news reports (59) and editorials (41) on economics 36 / finance 34 / data 30, not made with `export_offline_tests.py`; T4 20 / T5 45 / T6 35; mean passage 419 / 491 / 735 characters; new topics, so its `topics.sql` must run before even the dry run; seeded ELO null until `retier_tests_with_jev.py`; upload steps in its README; not uploaded |
