@@ -1,0 +1,35 @@
+diff --git a/services/test_generation/database_client.py b/services/test_generation/database_client.py
+index cef6bec1..dac69123 100644
+--- a/services/test_generation/database_client.py
++++ b/services/test_generation/database_client.py
+@@ -138,6 +138,7 @@ class GeneratedQuestion:
+     answer: str
+     question_type_id: Optional[int] = None
+     distractor_types: Optional[List[str]] = None
++    answer_explanation: Optional[str] = None
+     # Pre-set by callers that need to reference the row UUID before insert
+     # (e.g. orchestrator writing generation_review_queue rows).
+     # If None, insert_questions generates a fresh uuid4().
+@@ -836,6 +837,8 @@ class TestDatabaseClient:
+                 row['question_type_id'] = q.question_type_id
+             if q.distractor_types:
+                 row['distractor_types'] = q.distractor_types
++            if q.answer_explanation:
++                row['answer_explanation'] = q.answer_explanation
+             rows.append(row)
+ 
+         response = self.client.table('questions') \
+diff --git a/services/test_generation/orchestrator.py b/services/test_generation/orchestrator.py
+index 39e24087..b2d2c8b7 100644
+--- a/services/test_generation/orchestrator.py
++++ b/services/test_generation/orchestrator.py
+@@ -1048,7 +1048,8 @@ class TestGenerationOrchestrator:
+                 choices=q['choices'],
+                 answer=q['answer'],
+                 question_type_id=type_id,
+-                distractor_types=q.get('distractor_types')
++                distractor_types=q.get('distractor_types'),
++                answer_explanation=q.get('explanation'),
+             ))
+         self.db.insert_questions(db_questions)
+ 
