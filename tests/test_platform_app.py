@@ -161,6 +161,15 @@ def test_csp_allows_audio_from_the_storage_host(client):
     assert f'{audio.scheme}://{audio.netloc}' in media_src.split()
 
 
+def test_csp_allows_stored_audio_when_uploads_use_another_host(client, monkeypatch):
+    """Stored URLs keep their host when R2_PUBLIC_URL points elsewhere."""
+    monkeypatch.setattr(Config, 'R2_PUBLIC_URL', 'https://pub-example.r2.dev')
+    policy = client.get('/login').headers['Content-Security-Policy']
+    media_src = next(d for d in policy.split('; ') if d.startswith('media-src '))
+    assert media_src == ("media-src 'self' https://audio.linguadojo.com "
+                         "https://pub-example.r2.dev")
+
+
 def test_csp_nonce_is_fresh_per_request(client):
     a = _nonce(client.get('/login').headers['Content-Security-Policy'])
     b = _nonce(client.get('/login').headers['Content-Security-Policy'])
