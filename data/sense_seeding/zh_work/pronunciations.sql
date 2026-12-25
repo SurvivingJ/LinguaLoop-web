@@ -103,7 +103,18 @@ from dim_vocabulary v,
 ('国内生产总值','guó nèi shēng chǎn zǒng zhí (guo2 nei4 sheng1 chan3 zong3 zhi2)'),
 ('宏观经济','hóng guān jīng jì (hong2 guan1 jing1 ji4)'),
 ('微观经济','wēi guān jīng jì (wei1 guan1 jing1 ji4)'),
-('宏观调控','hóng guān tiáo kòng (hong2 guan1 tiao2 kong4)')
+('宏观调控','hóng guān tiáo kòng (hong2 guan1 tiao2 kong4)'),
+('通胀','tōng zhàng (tong1 zhang4)'),
+('通货紧缩','tōng huò jǐn suō (tong1 huo4 jin3 suo1)'),
+('通缩','tōng suō (tong1 suo1)'),
+('滞胀','zhì zhàng (zhi4 zhang4)'),
+('经济衰退','jīng jì shuāi tuì (jing1 ji4 shuai1 tui4)'),
+('经济复苏','jīng jì fù sū (jing1 ji4 fu4 su1)'),
+('经济周期','jīng jì zhōu qī (jing1 ji4 zhou1 qi1)'),
+('供给侧','gōng jǐ cè (gong1 ji3 ce4)'),
+('供求关系','gōng qiú guān xi (gong1 qiu2 guan1 xi5)'),
+('供过于求','gōng guò yú qiú (gong1 guo4 yu2 qiu2)'),
+('价格弹性','jià gé tán xìng (jia4 ge2 tan2 xing4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
