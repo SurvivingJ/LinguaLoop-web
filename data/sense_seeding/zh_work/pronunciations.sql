@@ -232,7 +232,20 @@ from dim_vocabulary v,
 ('股息','gǔ xī (gu3 xi1)'),
 ('上市公司','shàng shì gōng sī (shang4 shi4 gong1 si1)'),
 ('退市','tuì shì (tui4 shi4)'),
-('市盈率','shì yíng lǜ (shi4 ying2 lü4)')
+('市盈率','shì yíng lǜ (shi4 ying2 lü4)'),
+('市净率','shì jìng lǜ (shi4 jing4 lü4)'),
+('每股收益','měi gǔ shōu yì (mei3 gu3 shou1 yi4)'),
+('净资产收益率','jìng zī chǎn shōu yì lǜ (jing4 zi1 chan3 shou1 yi4 lü4)'),
+('牛市','niú shì (niu2 shi4)'),
+('熊市','xióng shì (xiong2 shi4)'),
+('大盘','dà pán (da4 pan2)'),
+('蓝筹股','lán chóu gǔ (lan2 chou2 gu3)'),
+('成长股','chéng zhǎng gǔ (cheng2 zhang3 gu3)'),
+('价值投资','jià zhí tóu zī (jia4 zhi2 tou2 zi1)'),
+('做多','zuò duō (zuo4 duo1)'),
+('做空','zuò kōng (zuo4 kong1)'),
+('多头','duō tóu (duo1 tou2)'),
+('空头','kōng tóu (kong1 tou2)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
