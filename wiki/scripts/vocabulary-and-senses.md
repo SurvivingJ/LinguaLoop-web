@@ -35,6 +35,18 @@ Applies the Japanese JLPT gap pack (`data/exercise_seeding/ja/jlpt_gaps_2026-12-
 python scripts/apply_ja_jlpt_pack.py meanings
 ```
 
+## `apply_zh_hsk_exercises.py`
+
+Applies the Chinese HSK exercise pack (`data/exercise_seeding/zh/hsk_exercises_2026-12-23/`), whose README has the full order. `status` counts, `write` stores the sets of live meanings that have no exercise content, `judging` lists the stored sets as run folders for `exercise_stage_runner.py`. It never overwrites and can be run again after a stop. `--pack work` does the same for the words for work (data analyst, economics, finance) in `data/exercise_seeding/zh/work_words_2026-12-25/`; their meanings are in `data/sense_seeding/zh_work/`. The default is `--pack hsk`.
+
+- **Writes:** `word_assets`; empty `semantic_class`, IPA and word-form fields of `dim_vocabulary` and `dim_word_senses` (`write --apply`); local files (`judging`)
+- **Cost:** None
+- **Options:** `{status,write,judging} [--apply] [--dry-run] [--level {1,2,3,4,5,6,7-9}] [--limit LIMIT] [--out OUT] [--batch-size BATCH_SIZE]`
+
+```bash
+python scripts/apply_zh_hsk_exercises.py write --level 1
+```
+
 ## `export_sense_seed_worklist.py`
 
 Step 1 of batch-sense-generation: writes batches of words with no simple definition, for Claude Code to define.

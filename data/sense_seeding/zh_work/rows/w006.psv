@@ -1,0 +1,15 @@
+lemma|pos|pinyin|zh_simple|zh_standard|example|en_simple|en_standard
+召回率|n|zhao4 hui2 lü4|该找出来的里，真的找出来了多少。|机器学习中指所有真正符合条件的对象里，被模型正确找出来的比例。|这个模型的召回率只有六成。|recall|recall; the share of all true cases that a model manages to find
+原假设|n|yuan2 jia3 she4|检验前先当作对的说法。|假设检验中先假定成立、等待用数据来判断是否拒绝的说法，通常是“没有差别”。|原假设是两组没有差别。|null hypothesis|null hypothesis; the statement, usually "no difference", that a test sets out to reject
+正态分布|n|zheng4 tai4 fen1 bu4|中间多、两边少，像钟一样的分布。|统计学中一种中间高、两边低、左右对称的常见分布，图形像一口钟。|人的身高大致符合正态分布。|normal distribution|normal distribution; the common bell-shaped spread of values around the mean
+异常值|n|yi4 chang2 zhi2|跟别的数差得特别远的数。|指一组数据中与其他数值明显不同的数值，可能是错误，也可能是特殊情况。|图上最右边的点是异常值。|outlier|outlier; a value far away from the rest, which may be an error or a special case
+缺失值|n|que1 shi1 zhi2|该有却没有的数据。|指数据表中应该有内容却空着的部分。|年龄这一列有很多缺失值。|missing value|missing value; a place in a data set where a value should be but is not
+埋点|n|mai2 dian3|在网页或软件里放代码，记下用户做了什么。|在网页或应用程序中加入代码，用来记录用户点击、浏览等行为，以便收集和分析数据。|新页面上线前要加埋点。|event tracking|event tracking; code placed in a page or app to record what users click and view
+定时任务|n|ding4 shi2 ren4 wu5|到了时间电脑自己做的工作。|指设定好时间后，由计算机系统自动按时运行的程序或工作。|定时任务每天凌晨两点运行。|scheduled job|scheduled job; a program that a system runs by itself at set times
+需求文档|n|xu1 qiu2 wen2 dang4|写清楚要做什么的文件。|说明一个项目或功能要达到什么目的、有哪些具体要求的书面文件。|产品经理写了一份需求文档。|requirements document|requirements document; a written account of what a project or feature must do
+排期|n|pai2 qi1|哪天做什么的安排。|指对工作、演出、广告等的时间作出的安排。|这个需求的排期在下个月。|schedule; timeline|schedule; timeline; the plan of when each piece of work will be done
+复盘|v|fu4 pan2|事情做完后，回头看哪里好、哪里不好。|原指下棋后重摆一遍棋局；现多指工作结束后回顾过程，总结经验和问题。|项目结束后，我们一起复盘。|to review (after the fact)|to review a finished piece of work to see what went well and what did not; originally to replay a game of chess
+跨部门|a|kua4 bu4 men2|由几个部门一起做的。|涉及或需要两个以上部门共同参加、配合的。|这是一个跨部门的项目。|cross-department|cross-department; involving two or more departments
+业务方|n|ye4 wu4 fang1|提出需要、使用结果的那个部门。|公司内部向技术或数据团队提出需求并使用其成果的部门或人员。|业务方想知道销量为什么下降。|business side; stakeholder|business side; the department that asks a technical or data team for work and uses the result
+导出|v|dao3 chu1|把数据从系统里拿出来，存成文件。|指把软件或系统中的数据、文件转换成一定格式并保存到外部。|请把数据导出成表格。|to export (data)|to export; to save data or files out of a program or system
+导入|v|dao3 ru4|把外面的文件放进系统里。|指把外部的数据、文件读进软件或系统。|请把这张表导入数据库。|to import (data)|to import; to bring data or files into a program or system

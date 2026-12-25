@@ -7878,6 +7878,12 @@ Merged to `main` (3a0bdd1d) and deployed; health, login page and CI checked afte
 ## [2026-12-23] content | JLPT gap pack for Japanese: meanings and exercises, stored in the repo
 Owner asked for the meanings and exercises the JLPT lists still lack, first in the database, then as a pack here for another service to upload. 247 N1 meanings had gone in by then (`source_ref = 'claude-code:jlpt-n1 v1'`). The rest is in `data/exercise_seeding/ja/jlpt_gaps_2026-12-23/`; `scripts/apply_ja_jlpt_pack.py` ties it to live ids. It reuses the N1 and N2 sets staged in `data/exercise_seeding/ja/archive/` in November. Counts are in the pack's `COUNTS.md`.
 
+## [2026-12-23] content | HSK exercise pack for Chinese, stored in the repo
+Exercise sets for official HSK words that had none, in `data/exercise_seeding/zh/hsk_exercises_2026-12-23/`, for another service to upload. It takes the sets written and reviewed in November that were never uploaded, corrects about 9% of them after a second reading, and adds newly written sets. `scripts/apply_zh_hsk_exercises.py` ties them to live ids and never overwrites. Counts are in the pack's `COUNTS.md`. The meanings came first, in `data/sense_seeding/zh_hsk/`.
+
+## [2026-12-25] content | Chinese words for work (data analyst, economics, finance)
+469 exercise sets and 424 new meanings for words a data analyst, economist or finance worker needs, for another service to upload. Meanings in `data/sense_seeding/zh_work/`, exercises in `data/exercise_seeding/zh/work_words_2026-12-25/`, each README with order, checks and undo. `scripts/apply_zh_hsk_exercises.py --pack work` ties the sets to live ids. Nothing was written to the database.
+
 ## [2026-12-25] fix | Listening audio still blocked on the live site
 Reported: audio does not load for listening tests. The live `Content-Security-Policy` allowed `media-src` only for the bucket's `r2.dev` address (the server's `R2_PUBLIC_URL`), while all stored test and exercise audio URLs are on `audio.linguadojo.com`; the 2026-12-22 fix assumed the two were the same host. `web/security.py` now allows both. Checked: all 998 active test recordings are in the bucket; in Chromium the live policy blocks a real recording and the new one plays it (recording fetched from `audio.linguadojo.com` itself; 100 randomly sampled test recordings there answered 200 `audio/mpeg`). **Not live** until deployed. Setting `R2_PUBLIC_URL` to `https://audio.linguadojo.com` on the server also fixes it. Page updated: [[decisions/ADR-084-csp-enforced-and-access-token-storage]].
 
