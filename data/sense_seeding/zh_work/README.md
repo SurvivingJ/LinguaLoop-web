@@ -7,10 +7,10 @@ the app on 25 December 2026: a simple and a standard Chinese definition, one exa
 
 | Topic | New words with meanings | Exercise sets |
 |---|---|---|
-| Data analyst (`data`) | 0 | 12 |
+| Data analyst (`data`) | 0 | 27 |
 | Economics (`economics`) | 0 | 0 |
 | Finance (`finance`) | 0 | 0 |
-| Total | 0 | 12 |
+| Total | 0 | 27 |
 
 More sets than new words: some words had a meaning in the app already and only lacked exercises.
 
