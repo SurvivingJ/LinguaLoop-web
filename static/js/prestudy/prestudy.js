@@ -1320,7 +1320,8 @@
       });
     };
     if (t === 'cloze_completion' || t === 'particle_selection' || t === 'morphology_slot') {
-      mc(blankify(c.sentence_with_blank), shuffle(c.options), c.correct_answer, () => ({
+      const form = c.form_instruction ? `<p class="ps-note">${esc(c.form_instruction)}</p>` : '';
+      mc(blankify(c.sentence_with_blank) + form, shuffle(c.options), c.correct_answer, () => ({
         detail: c.explanation || '',
         shown: c.original_sentence,
       }));

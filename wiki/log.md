@@ -7886,3 +7886,13 @@ Owner: "Type in (fill in) the blank exercises need to show the definition of the
 in". `cloze_typed` now carries the meaning in daily and practice sessions, checkpoint and final
 tests, and pre-study (see [[features/practice-engine.tech]]). No schema or content change. Code and
 tests only; not deployed, not run in a live session. Grammar and measure-word drills unchanged.
+
+## [2026-12-25] change | Word-form exercises name the form in the learner's language
+Owner: the conjugation exercise should not show the dictionary form (often the answer), only which
+form to change to, in the definition language. `morphology_slot` items no longer show "Base form".
+At serve time `services/vocabulary_ladder/form_names.py` turns the stored `form_label` (390
+spellings live, nearly all Japanese) into "Change to: …" in English, Chinese or Japanese
+(`users.native_language_id`), for daily and practice sessions, the new-word block, gate and stress
+batteries, and pre-study. 活用 and 派生 name no form, so those items (76 of 2,717) show no line; a
+new label the table does not know also shows none. No schema or content change. Unit tests only;
+not deployed, not run in a live session.
