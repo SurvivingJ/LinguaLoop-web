@@ -114,7 +114,17 @@ from dim_vocabulary v,
 ('供给侧','gōng jǐ cè (gong1 ji3 ce4)'),
 ('供求关系','gōng qiú guān xi (gong1 qiu2 guan1 xi5)'),
 ('供过于求','gōng guò yú qiú (gong1 guo4 yu2 qiu2)'),
-('价格弹性','jià gé tán xìng (jia4 ge2 tan2 xing4)')
+('价格弹性','jià gé tán xìng (jia4 ge2 tan2 xing4)'),
+('边际成本','biān jì chéng běn (bian1 ji4 cheng2 ben3)'),
+('边际效益','biān jì xiào yì (bian1 ji4 xiao4 yi4)'),
+('边际效用','biān jì xiào yòng (bian1 ji4 xiao4 yong4)'),
+('机会成本','jī huì chéng běn (ji1 hui4 cheng2 ben3)'),
+('沉没成本','chén mò chéng běn (chen2 mo4 cheng2 ben3)'),
+('比较优势','bǐ jiào yōu shì (bi3 jiao4 you1 shi4)'),
+('公共物品','gōng gòng wù pǐn (gong1 gong4 wu4 pin3)'),
+('市场失灵','shì chǎng shī líng (shi4 chang3 shi1 ling2)'),
+('信息不对称','xìn xī bù duì chèn (xin4 xi1 bu4 dui4 chen4)'),
+('道德风险','dào dé fēng xiǎn (dao4 de2 feng1 xian3)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
