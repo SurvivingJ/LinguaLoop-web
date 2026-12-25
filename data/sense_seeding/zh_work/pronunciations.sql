@@ -270,7 +270,21 @@ from dim_vocabulary v,
 ('私募基金','sī mù jī jīn (si1 mu4 ji1 jin1)'),
 ('对冲基金','duì chōng jī jīn (dui4 chong1 ji1 jin1)'),
 ('指数基金','zhǐ shù jī jīn (zhi3 shu4 ji1 jin1)'),
-('净值','jìng zhí (jing4 zhi2)')
+('净值','jìng zhí (jing4 zhi2)'),
+('收益率','shōu yì lǜ (shou1 yi4 lü4)'),
+('收益率曲线','shōu yì lǜ qū xiàn (shou1 yi4 lü4 qu1 xian4)'),
+('票面利率','piào miàn lì lǜ (piao4 mian4 li4 lü4)'),
+('信用评级','xìn yòng píng jí (xin4 yong4 ping2 ji2)'),
+('期货','qī huò (qi1 huo4)'),
+('期权','qī quán (qi1 quan2)'),
+('衍生品','yǎn shēng pǐn (yan3 sheng1 pin3)'),
+('互换','hù huàn (hu4 huan4)'),
+('套利','tào lì (tao4 li4)'),
+('保证金','bǎo zhèng jīn (bao3 zheng4 jin1)'),
+('爆仓','bào cāng (bao4 cang1)'),
+('敞口','chǎng kǒu (chang3 kou3)'),
+('风险偏好','fēng xiǎn piān hào (feng1 xian3 pian1 hao4)'),
+('系统性风险','xì tǒng xìng fēng xiǎn (xi4 tong3 xing4 feng1 xian3)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
