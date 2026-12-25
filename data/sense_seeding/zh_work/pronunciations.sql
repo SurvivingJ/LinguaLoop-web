@@ -223,7 +223,16 @@ from dim_vocabulary v,
 ('第三产业','dì sān chǎn yè (di4 san1 chan3 ye4)'),
 ('理性人','lǐ xìng rén (li3 xing4 ren2)'),
 ('博弈论','bó yì lùn (bo2 yi4 lun4)'),
-('囚徒困境','qiú tú kùn jìng (qiu2 tu2 kun4 jing4)')
+('囚徒困境','qiú tú kùn jìng (qiu2 tu2 kun4 jing4)'),
+('搭便车','dā biàn chē (da1 bian4 che1)'),
+('价格歧视','jià gé qí shì (jia4 ge2 qi2 shi4)'),
+('税负','shuì fù (shui4 fu4)'),
+('减税','jiǎn shuì (jian3 shui4)'),
+('逃税','táo shuì (tao2 shui4)'),
+('股息','gǔ xī (gu3 xi1)'),
+('上市公司','shàng shì gōng sī (shang4 shi4 gong1 si1)'),
+('退市','tuì shì (tui4 shi4)'),
+('市盈率','shì yíng lǜ (shi4 ying2 lü4)')
 ) p(lemma, pron)
 where v.language_id = 1 and v.lemma = p.lemma and s.vocab_id = v.id
   and s.source_ref like 'claude-code:work-pack%' and s.pronunciation is distinct from p.pron;
