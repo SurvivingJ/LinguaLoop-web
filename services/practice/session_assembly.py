@@ -13,6 +13,7 @@ from services.day_boundary import (
     DEFAULT_TIMEZONE, local_today_iso, plan_row, plan_today_iso, remember_plan_row,
 )
 from services.practice.constants import (
+    DEFAULT_EXPECTED_SECONDS,
     EXTRA_NEW_WORDS_MAX,
     EXTRA_REVIEW_ITEMS,
     EXTRA_REVIEW_RECENT_MINUTES,
@@ -144,6 +145,12 @@ class SessionAssemblyMixin:
             'nl': lambda: get_user_definition_language_id(db, user_id),
         }
         reads['intro_ids'] = lambda: intro_drill.intro_sense_ids(db, user_id)
+        # A block this short rarely reaches the session floor, so its maintenance
+        # pool is nearly always asked for: ask now (_apply_session_floor).
+        if mode in ('acquisition', 'auto') and \
+                target_minutes * 60 < PRACTICE_SESSION_MIN_ITEMS * DEFAULT_EXPECTED_SECONDS:
+            reads['floor'] = lambda: self._practice_session_rpc(
+                user_id, language_id, 'maintenance', target_minutes)
         if language_id in script_serving.SCRIPT_VARIANT_LANGUAGES:
             reads['preferences'] = lambda: self._exercise_preferences(user_id)
         fetched = dict(zip(reads, run_parallel(*[_settled(r) for r in reads.values()])))
@@ -193,6 +200,7 @@ class SessionAssemblyMixin:
             try:
                 self._apply_session_floor(
                     payload, user_id, language_id, target_minutes,
+                    fetched=fetched.get('floor'),
                 )
             except Exception as e:
                 logger.warning(
@@ -633,6 +641,7 @@ class SessionAssemblyMixin:
         user_id: str,
         language_id: int,
         target_minutes: int,
+        fetched=None,
     ) -> None:
         """Top a short session up to PRACTICE_SESSION_MIN_ITEMS, in place.
 
@@ -647,6 +656,9 @@ class SessionAssemblyMixin:
         telemetry. Does nothing when the RPC already returned enough, and does
         nothing when the RPC reported no content at all — an empty session with
         a ``no_content_reason`` is a real state the FE has a nudge for.
+
+        ``fetched`` is the ``(data, error)`` of the maintenance call when the
+        caller has already made it.
         """
         items = payload.get('items') or []
         if len(items) >= PRACTICE_SESSION_MIN_ITEMS:
@@ -662,7 +674,7 @@ class SessionAssemblyMixin:
             # Ask for the full budget rather than the deficit: the RPC
             # spends minutes, and a two-minute request comes back with two
             # items regardless of how much review is actually due.
-            data = self._practice_session_rpc(
+            data = _unwrap(fetched) if fetched is not None else self._practice_session_rpc(
                 user_id, language_id, 'maintenance', target_minutes)
         except Exception as e:
             logger.warning('session floor maintenance call failed: %s', e)

@@ -3,7 +3,7 @@ title: Pinyin Tone Trainer — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./pinyin-trainer.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "tests table (pinyin_payload JSONB column)"
   - "dim_test_types (pinyin row, id=11)"
@@ -35,7 +35,7 @@ Payload Generation (admin-triggered or automatic on test creation):
 
 Game Serving (user-facing):
   /test/{slug}/pinyin          → renders test_pinyin.html template
-  GET /api/tests/test/{slug}   → returns test_data + pinyin_payload
+  GET /api/tests/test/{slug}?mode=pinyin   → returns test_data + pinyin_payload
   POST /api/tests/{slug}/submit-pinyin → grade + ELO update via process_pinyin_submission()
 ```
 
@@ -89,11 +89,11 @@ Each element in the `pinyin_payload` JSON array:
 - **Auth:** JWT required (checked client-side)
 - **Returns:** Rendered `test_pinyin.html` template, a 34-line shell; the game itself is `static/js/session/players/pinyin.js`, mounted by `static/js/pages/test-pinyin.js`
 
-### `GET /api/tests/test/{slug}` (existing, enhanced)
+### `GET /api/tests/test/{slug}?mode=pinyin` (existing, enhanced)
 
 - **Purpose:** Fetch test content including pinyin payload
 - **Handler:** `get_test_with_ratings` in `routes/tests/catalog.py` (adds `pinyin_payload` to the response when present)
-- **Enhancement:** For Chinese tests, includes `pinyin_payload` in response if present
+- **Enhancement:** For Chinese tests, `?mode=pinyin` includes `pinyin_payload` in the response if present. Without the mode it is not sent: it can be 130 KB and only this trainer reads it
 - **Returns:** `{test_data, questions_data, skill_ratings, pinyin_payload?}`
 
 ### `POST /api/tests/{slug}/submit-pinyin`

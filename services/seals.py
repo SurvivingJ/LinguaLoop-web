@@ -23,6 +23,7 @@ import unicodedata
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
+from services.concurrency import run_parallel
 from services.day_boundary import local_date, resolve_zone
 
 logger = logging.getLogger(__name__)
@@ -188,12 +189,22 @@ def month_seals(db, user_id: str, language_id: int, month_start: date, tz_name: 
     last = month_start.replace(day=n_days)
     first_iso, last_iso = month_start.isoformat(), last.isoformat()
 
-    loads = (db.table('daily_test_loads').select('load_date, completed_blocks, completed_test_ids')
-             .eq('user_id', user_id).eq('language_id', language_id)
-             .gte('load_date', first_iso).lte('load_date', last_iso).execute().data or [])
-    rounds = (db.table('user_exercise_sessions').select('load_date, completed_ids')
-              .eq('user_id', user_id).eq('language_id', language_id)
-              .gte('load_date', first_iso).lte('load_date', last_iso).execute().data or [])
+    start_utc, end_utc = _utc_bounds(month_start, last, zone)
+    loads, rounds, words = (rows or [] for rows in run_parallel(
+        lambda: db.table('daily_test_loads')
+        .select('load_date, completed_blocks, completed_test_ids')
+        .eq('user_id', user_id).eq('language_id', language_id)
+        .gte('load_date', first_iso).lte('load_date', last_iso).execute().data,
+        lambda: db.table('user_exercise_sessions').select('load_date, completed_ids')
+        .eq('user_id', user_id).eq('language_id', language_id)
+        .gte('load_date', first_iso).lte('load_date', last_iso).execute().data,
+        lambda: db.table('user_vocabulary_knowledge')
+        .select('sense_id, p_known, status, created_at, last_evidence_at')
+        .eq('user_id', user_id).eq('language_id', language_id)
+        .or_(f'and(created_at.gte.{start_utc},created_at.lt.{end_utc}),'
+             f'and(last_evidence_at.gte.{start_utc},last_evidence_at.lt.{end_utc})')
+        .limit(_WORD_ROW_LIMIT).execute().data,
+    ))
 
     kind: Dict[str, str] = {}
     for load in loads:
@@ -206,13 +217,6 @@ def month_seals(db, user_id: str, language_id: int, month_start: date, tz_name: 
         if r.get('completed_ids'):
             kind.setdefault(str(r.get('load_date'))[:10], 'part')
 
-    start_utc, end_utc = _utc_bounds(month_start, last, zone)
-    words = (db.table('user_vocabulary_knowledge')
-             .select('sense_id, p_known, status, created_at, last_evidence_at')
-             .eq('user_id', user_id).eq('language_id', language_id)
-             .or_(f'and(created_at.gte.{start_utc},created_at.lt.{end_utc}),'
-                  f'and(last_evidence_at.gte.{start_utc},last_evidence_at.lt.{end_utc})')
-             .limit(_WORD_ROW_LIMIT).execute().data or [])
     month_days = {(month_start + timedelta(days=i)).isoformat() for i in range(n_days)}
     # A word first met on a day with no other record still means the learner studied.
     for r in words:

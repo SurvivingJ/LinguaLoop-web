@@ -15,20 +15,31 @@ Scope rules, chosen so a cached value can never be stale:
 * A GET that writes something a cached value depends on must call
   ``invalidate`` (e.g. admitting new ladder words changes the new-word state).
 
+* ``services.concurrency.run_parallel`` hands the cache to the pool threads it
+  uses (``carry``), so a read made beside others is seen by later steps and the
+  other way round. Two calls of one batch may still both load the same key, and
+  a load that overlaps an ``invalidate`` in the same batch can store the older
+  value: never batch a write with a read of what it changes.
+
 Outside a request (scripts, scheduler, tests without a request context) every
 call goes straight to the loader.
 """
 
 from __future__ import annotations
 
+import threading
 from typing import Any, Callable, Hashable
 
 from flask import g, has_request_context, request
 
 _MISSING = object()
+_carried = threading.local()   # .store: the request's cache, on a pool thread
 
 
 def _store():
+    carried = getattr(_carried, 'store', None)
+    if carried is not None:
+        return carried
     if not has_request_context() or request.method not in ('GET', 'HEAD'):
         return None
     store = getattr(g, '_request_cache', None)
@@ -36,6 +47,27 @@ def _store():
         store = {}
         g._request_cache = store
     return store
+
+
+def active() -> bool:
+    """Whether values are kept: a read made only to fill the cache is wasted
+    outside a GET request."""
+    return _store() is not None
+
+
+def carry(fn: Callable[[], Any]) -> Callable[[], Any]:
+    """``fn``, seeing this request's cache when it runs on another thread."""
+    store = _store()
+    if store is None:
+        return fn
+
+    def run():
+        _carried.store = store
+        try:
+            return fn()
+        finally:
+            _carried.store = None
+    return run
 
 
 def memo(key: Hashable, loader: Callable[[], Any], *, cache_none: bool = True) -> Any:
@@ -75,11 +107,9 @@ def peek(key: Hashable, default: Any = _MISSING) -> Any:
 
 def invalidate(*prefix: Any) -> None:
     """Drop every cached entry whose key is a tuple starting with ``prefix``."""
-    if not has_request_context():
-        return
-    store = getattr(g, '_request_cache', None)
+    store = _store()
     if not store:
         return
     n = len(prefix)
-    for key in [k for k in store if isinstance(k, tuple) and k[:n] == prefix]:
+    for key in [k for k in list(store) if isinstance(k, tuple) and k[:n] == prefix]:
         store.pop(key, None)

@@ -3,7 +3,7 @@ title: Pitch Accent Trainer — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./pitch-accent-trainer.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "pyopenjtalk (Python NLP, MIT — provides NJD per-word accent extraction)"
   - "Migration: add_pitch_accent_mode.sql (dim_test_types + tests.pitch_payload + skill rating backfill)"
@@ -146,7 +146,7 @@ Key invariants:
 
 ### `GET /api/tests/test/<identifier>` enhancement
 
-For Japanese tests, the response includes a `pitch_payload` key alongside the existing `pinyin_payload` (for Chinese tests). The select column list was extended to include both. No new endpoint; just an additive field.
+For Japanese tests, `?mode=pitch_accent` adds a `pitch_payload` key to the response (and `furigana_payload`); without the mode `pitch_payload` is not sent. The select column list was extended to include both. No new endpoint; just an additive field.
 
 ## Service Specification
 

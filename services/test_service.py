@@ -459,7 +459,7 @@ class TestService:
     # DAILY TEST LOAD
     # -------------------------------------------------------------------------
 
-    def get_or_create_daily_load(self, user_id: str, language_id: int) -> Dict:
+    def get_or_create_daily_load(self, user_id: str, language_id: int, also: Tuple = ()) -> Dict:
         """
         Today's daily test load, built from the learner's study plan on first use.
 
@@ -467,7 +467,9 @@ class TestService:
         build_daily_session (Tier C resolver — see [[features/study-plans.tech]])
         writes the row, which is read back and enriched.
 
-        Returns dict with load_date, tests (enriched), and progress.
+        Returns dict with load_date, tests (enriched), and progress. ``also``
+        are callables run beside the read of the tests' details, once the row
+        exists; their results are discarded (they fill the request cache).
 
         Raises StudyPlanRequired when the learner has no user_study_plans row
         for the language, and DailyLoadUnavailable when the plan's day cannot
@@ -498,7 +500,7 @@ class TestService:
         # GET /api/study-session reads this same row again for its targets
         # and completed blocks; hand it over (latency 2026-11, ADR-043 B).
         request_cache.put(daily_load_row_key(user_id, language_id, today), existing)
-        return self._enrich_daily_load(existing)
+        return run_parallel(lambda: self._enrich_daily_load(existing), *also)[0]
 
     def _today_load_row(self, user_id: str, language_id: int, today: str) -> Optional[Dict]:
         rows = self.admin.table('daily_test_loads')\

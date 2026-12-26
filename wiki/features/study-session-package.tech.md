@@ -3,7 +3,7 @@ title: Study Session Package (services/study_session) — Technical Specificatio
 type: feature-tech
 status: complete
 prose_page: ./study-session-package.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "services/study_session/queue.py (pure composition) and services/study_session/session.py (reads / writes)"
   - "routes/study_session.py (blueprint study_session_bp, /api/study-session)"
@@ -48,11 +48,11 @@ POST /api/study-session/complete-block  {language_id, block_id}
 | `NoDailyLoad(LookupError)`, `InvalidBlockId(ValueError)` | raised by `complete_block`; `InvalidBlockId.valid_ids` |
 | `minutes_per_new_word(db, language_id) -> float` | `_plan.get_minutes_per_new_word`, falls back to `Config.NEW_WORD_MINUTES_DEFAULT` (3.0) |
 | `_attempt(fn) -> (value, error)` | runs one read, never raises |
-| `_daily_load_with_intake(db, user, language, test_service, practice_service)` | `get_or_create_daily_load`; then `practice_service.admit_daily_new_words`; if `needs_rebuild` and `STUDY_PLAN_ENABLED`: `StudyPlanService(db).rebuild_today` ONCE, invalidates `new_word_state` and `daily_load_row` caches and re-reads the load. Intake failure is logged, never fatal |
+| `_daily_load_with_intake(db, user, language, test_service, practice_service)` | `get_or_create_daily_load` (on a GET, with `also=` the new-word state, read beside the tests' details into the request cache); then `practice_service.admit_daily_new_words`; if `needs_rebuild` and `STUDY_PLAN_ENABLED`: `StudyPlanService(db).rebuild_today` ONCE, invalidates `new_word_state` and `daily_load_row` caches and re-reads the load. Intake failure is logged, never fatal |
 | `_today_load_row(db, user, language, today)` | today's `daily_test_loads` row, memoised under `daily_load_row_key` |
 | `due_followup_count(db, user, language, today)` | `len(prestudy.due_followup_senses(..., limit=PRESTUDY_FOLLOWUPS_PER_SESSION))`, 0 on failure |
 | `intro_review_minutes(n_intro, n_followups)` | `max(1, ceil((n_intro * 4 * INTRO_ITEM_SECONDS + n_followups * 30) / 60))`, 0 if both zero |
-| `_session_reads(...)` | concurrent reads (`run_parallel`), each `(value, error)`: `prestudy_plans` (`prestudy.plan_for_tests`), `speed_round` (`has_enough_mastered`), `intro_due` + `followups_due`, `mpnw`, `dt_repair_due` (`repair_service.count_due`). Runs outside the request context, so it reads nothing from the request cache |
+| `_session_reads(...)` | concurrent reads (`run_parallel`), each `(value, error)`: `prestudy_plans` (`prestudy.plan_for_tests`), `speed_round` (`has_enough_mastered`), `intro_due` + `followups_due`, `new_words` (the new-word state, then `mpnw`), `dt_repair_due` (`repair_service.count_due`). Runs outside the request context; the request cache reaches it through `run_parallel` |
 | `_speed_round_offered`, `_with_prestudy`, `_intro_reviews_status`, `with_intro_reviews`, `_dt_repair_status`, `with_dt_repair`, `_governor_and_tail` | decorators over the queue (below); each is best effort |
 | `build_study_session(db, user, language, today, *, test_service, practice_service, mpnw)` | the GET payload |
 | `complete_block(db, user, language, today, block_id) -> List[str]` | validates and appends to `completed_blocks`; raises `NoDailyLoad` / `InvalidBlockId` |
@@ -66,7 +66,7 @@ Functions: `next_incomplete_index`, `_stable_seed` (sha256 of `user:load_date`, 
 ## Queue composition (`build_study_session`)
 
 1. `_daily_load_with_intake` -> `tests`; `load_row` -> `targets = daily_session_targets`, `completed_blocks`; `load_date = daily_load.load_date or today`.
-2. `state_outcome` = `practice_service.new_word_state(...)` (usually already in the request cache).
+2. `state_outcome` = `practice_service.new_word_state(...)`, read in step 4 (from the request cache, or again beside the other reads when the intake admitted words).
 3. `intro_status` = `queue.intro_reviews_status(build_practice_chunks(...), targets, completed_blocks, enabled=intro_drill.ENABLED)`; `dt_repair_status` likewise.
 4. `_session_reads`: the speed round is skipped when `'practice'` is in `targets.excluded_modules`; intro counts only when `intro_status == 'check'`; `mpnw` only when a new-word state exists; DT-repair count only when status is `check`.
 5. `build_session_queue(tests, targets, completed_blocks, user_id, load_date, speed_round_available)`: items are `kind='test'` (`id, slug, test_type, title, elo_rating, slot_type, is_completed`); order = flashcards first, then `_interleave_practice(round_robin(tests), practice_chunks + dual_translation items)`, then the bonus speed round (`is_bonus`) last. Deterministic per `(user, load_date)`.

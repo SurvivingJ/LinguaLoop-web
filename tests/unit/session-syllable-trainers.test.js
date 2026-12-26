@@ -115,7 +115,7 @@ describe('pinyin player', () => {
     stubFetch(PINYIN, { user_elo_change: { change: 7 } });
     const ctx = await start(mountPinyin, { slug: 'p1' });
     const q = (id) => container.querySelector('#' + id);
-    expect(window.authFetch).toHaveBeenCalledWith('/api/tests/test/p1');
+    expect(window.authFetch).toHaveBeenCalledWith('/api/tests/test/p1?mode=pinyin');
     expect(q('testTitle').textContent).toBe('Tones');
     expect(container.querySelectorAll('.char-token')).toHaveLength(3);
     expect(container.querySelector('.char-token.current').dataset.index).toBe('0');
@@ -395,7 +395,7 @@ describe('standalone pages (ctx.standalone)', () => {
     expect(container.querySelector('style')).toBeNull();
     expect(container.querySelector('#errorState a.btn-danger').getAttribute('href')).toBe('/tests');
     expect(ctx.standalone.prepare).toHaveBeenCalledTimes(1);
-    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/p9']);
+    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/p9?mode=pinyin']);
 
     key('ArrowRight'); // wrong
     expect(container.querySelector('.error-pinyin').textContent).toBe('ní (你好)');
@@ -474,7 +474,7 @@ describe('standalone pages (ctx.standalone)', () => {
     await startStandalone(mountPitch, ctx);
 
     expect(container.querySelector('#errorState a.btn-danger').getAttribute('href')).toBe('/tests');
-    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/j9']);
+    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/j9?mode=pitch_accent']);
     expect(container.querySelector('.word-token[data-index="3"] .word-surface').title).toBe(
       'No accent data'
     );

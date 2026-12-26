@@ -15,13 +15,13 @@ import {
 } from '../dom.js';
 import { prefetchJson, takePrefetch } from '../prefetch.js';
 
-const testUrl = (slug) => `/api/tests/test/${slug}`;
+// `mode` ('pinyin' | 'pitch_accent') asks for that drill's payload; without it
+// the server sends none (TEST_OPEN_PAYLOADS in routes/tests/catalog.py).
+const testUrl = (slug, mode) => `/api/tests/test/${slug}?mode=${mode}`;
 
-/** Session prefetch hook for both trainers: the test payload is static. */
-export function prefetchTest(item) {
-  if (!item || !item.slug) return null;
-  return prefetchJson(testUrl(item.slug));
-}
+/** Session prefetch hook of a trainer: the test payload is static. */
+export const prefetchTest = (mode) => (item) =>
+  item && item.slug ? prefetchJson(testUrl(item.slug, mode)) : null;
 
 /** 'excellent' | 'good' | 'fair' | 'poor' for an accuracy percentage. */
 export function gradeFor(accuracy) {
@@ -90,12 +90,13 @@ export function applyLocalKeys(root) {
 }
 
 /**
- * createTrainer(container, ctx, { tokenClass, errorHideIds })
+ * createTrainer(container, ctx, { testMode, tokenClass, errorHideIds })
+ *   testMode      the drill's `?mode=` when opening the test
  *   tokenClass    class of a passage token element ('char-token', 'word-token')
  *   errorHideIds  sections hidden when the player fails to load
  *   ctx.standalone  { daily, prepare() } when mounted by mountTestPage
  */
-export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
+export function createTrainer(container, ctx, { testMode, tokenClass, errorHideIds }) {
   const standalone = ctx.standalone || null;
   const frame = ctx.frame || null;
   const state = {
@@ -155,7 +156,7 @@ export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
   async function fetchTest(loadFailedMessage) {
     const pre = await takePrefetch(ctx.item);
     if (pre) return pre.data;
-    const resp = await window.authFetch(testUrl(state.slug));
+    const resp = await window.authFetch(testUrl(state.slug, testMode));
     if (!resp.ok) throw new Error(loadFailedMessage(resp));
     return resp.json();
   }

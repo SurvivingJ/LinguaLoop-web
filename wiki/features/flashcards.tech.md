@@ -30,7 +30,7 @@ Routes are in `routes/flashcards.py` (blueprint `/api/flashcards`). The learner-
 ### `GET /api/flashcards/due`
 - **Purpose:** Fetch cards due for review
 - **Auth:** JWT required
-- **Query:** `language_id`
+- **Query:** `language_id`; `limit` (default 500, 1 to 1000). A daily-session block asks for its own number of cards (`players/flashcards.js`), the `/flashcards` page for all
 - **Returns:** Array of flashcard objects with word sense details. `next_days` is `[again, hard, good, easy]`, the days until the card returns for each rating (`fsrs.next_gaps`), shown under the rating buttons on the page and in the session player
 
 ### `POST /api/flashcards/review`

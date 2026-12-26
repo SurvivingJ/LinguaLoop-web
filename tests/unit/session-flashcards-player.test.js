@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mount } from '../../static/js/session/players/flashcards.js';
+import { mount, prefetch } from '../../static/js/session/players/flashcards.js';
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
@@ -54,6 +54,16 @@ async function setup(item = { kind: 'flashcards', cards: 15 }) {
   };
   return { c, ctx, rate };
 }
+
+describe('flashcards player: loading', () => {
+  it("asks for the block's own cards only, prefetched or not", async () => {
+    await setup({ kind: 'flashcards', cards: 10 });
+    expect(window.authFetch).toHaveBeenCalledWith('/api/flashcards/due?language_id=2&limit=10');
+    window.authFetch.mockClear();
+    await prefetch({ kind: 'flashcards', cards: 10 }, { languageId: 2, current: null });
+    expect(window.authFetch).toHaveBeenCalledWith('/api/flashcards/due?language_id=2&limit=10');
+  });
+});
 
 describe('flashcards player: unavailable state', () => {
   it('links "Open page" to the working /flashcards route', async () => {
@@ -124,7 +134,9 @@ describe('flashcards player', () => {
   it('shows when each rating brings the card back, from its own schedule', async () => {
     window.authFetch = vi.fn(async () => ({
       ok: true,
-      json: async () => ({ data: { cards: [{ ...CARDS[0], next_days: [1, 15, 29, 67] }, CARDS[1]] } }),
+      json: async () => ({
+        data: { cards: [{ ...CARDS[0], next_days: [1, 15, 29, 67] }, CARDS[1]] },
+      }),
     }));
     const { c } = await setup();
     const gaps = () => [...c.querySelectorAll('.fc-rate small')].map((n) => n.textContent);
@@ -149,7 +161,10 @@ describe('flashcards player', () => {
   });
 
   it('an empty deck completes the block', async () => {
-    window.authFetch = vi.fn(async () => ({ ok: true, json: async () => ({ data: { cards: [] } }) }));
+    window.authFetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ data: { cards: [] } }),
+    }));
     const { ctx } = await setup();
     expect(ctx.onComplete).toHaveBeenCalledWith({ reviewed: 0 });
   });

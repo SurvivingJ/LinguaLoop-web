@@ -708,9 +708,10 @@ def apply(plan: Optional[Plan], items: list[dict], *, sense_key: str = 'sense_id
     return dropped
 
 
-def localise(db, items: list[dict], *, language_id: Optional[int], nl_language_id: Optional[int],
-             sense_key: str = 'sense_id', type_key: str = 'exercise_type') -> int:
-    """``prepare`` then ``apply``, for callers with hydrated items in hand."""
+def safe_plan(db, items: list[dict], *, language_id: Optional[int], nl_language_id: Optional[int],
+              sense_key: str = 'sense_id', type_key: str = 'exercise_type') -> Optional[Plan]:
+    """``prepare`` that never raises: a failed lookup gives a plan that only
+    keeps items the learner cannot read out."""
     try:
         plan = prepare(db, items, language_id=language_id, nl_language_id=nl_language_id,
                        sense_key=sense_key, type_key=type_key)
@@ -721,4 +722,12 @@ def localise(db, items: list[dict], *, language_id: Optional[int], nl_language_i
         # Could not prepare (lookup failed): still keep unreadable items out.
         plan = Plan(language_id=int(language_id), nl_language_id=int(nl_language_id),
                     pool=None, meanings={})
+    return plan
+
+
+def localise(db, items: list[dict], *, language_id: Optional[int], nl_language_id: Optional[int],
+             sense_key: str = 'sense_id', type_key: str = 'exercise_type') -> int:
+    """``prepare`` then ``apply``, for callers with hydrated items in hand."""
+    plan = safe_plan(db, items, language_id=language_id, nl_language_id=nl_language_id,
+                     sense_key=sense_key, type_key=type_key)
     return apply(plan, items, sense_key=sense_key, type_key=type_key)

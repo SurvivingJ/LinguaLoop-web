@@ -10,7 +10,7 @@
 import { T, escapeHtml } from '../dom.js';
 import { createTrainer, prefetchTest, applyLocalKeys } from './_syllable_trainer.js';
 
-export const prefetch = prefetchTest;
+export const prefetch = prefetchTest('pitch_accent');
 
 const CLASS_INFO = {
   heiban: { key: 'pitch.class.heiban', arrow: '←', desc: 'pitch.class.heiban_desc' },
@@ -44,6 +44,7 @@ function renderFuriganaToken(tok) {
 
 export function mount(container, ctx) {
   const trainer = createTrainer(container, ctx, {
+    testMode: 'pitch_accent',
     tokenClass: 'word-token',
     errorHideIds: ['paHeader', 'passageContainer', 'controlsHint', 'touchArea'],
   });

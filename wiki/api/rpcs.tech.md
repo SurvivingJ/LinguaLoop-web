@@ -3,7 +3,7 @@ title: API — Technical Specification
 type: api-tech
 status: complete
 prose_page: ./rpcs.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "Flask app factory `create_app()` in `app.py`, wired by the `web/` package (see [[features/web-package.tech]])"
   - "19 route modules in `routes/` (the `routes/tests/` package is one of them; see [[features/routes-tests-package.tech]])"
@@ -131,7 +131,7 @@ New-learner welcome ([[features/welcome-flow.tech]]). In the repo 2026-12-22, no
 |---|---|---|---|---|---|
 | GET | `/api/tests/` | `catalog.get_tests_with_ratings` | JWT | `list_tests_with_ratings` (`tests`, `test_skill_ratings`); `language_id?`, `difficulty?`, `limit` (default 50, held between 1 and 200) | `test-list.js` (`/api/tests?...`; strict slashes are off, so the path without the trailing slash reaches this route) |
 | GET | `/api/tests/<slug>` | `catalog.get_test` | **optional** | `TestService.get_test_by_slug`; with a token and a pending dictation slot the transcript is blanked; without a token the answer is `Cache-Control: private, max-age=60` | `test-preview.js` |
-| GET | `/api/tests/test/<identifier>` | `catalog.get_test_with_ratings` | **optional** | `get_test_content` (in-process TTL cache of `tests`, `questions`, `dim_word_senses`) plus `test_skill_ratings` and per-user reads; slug or UUID; `?mode=dictation` or a pending dictation slot withholds `transcript` and `vocab_token_map`; returns `test_data, questions_data, skill_ratings, vocab_token_map, definitions` and the pinyin/pitch/furigana payloads when present | yes |
+| GET | `/api/tests/test/<identifier>` | `catalog.get_test_with_ratings` | **optional** | `get_test_content` (in-process TTL cache of `tests`, `questions`, `dim_word_senses`) plus `test_skill_ratings` and per-user reads; slug or UUID; `?mode=dictation` or a pending dictation slot withholds `transcript` and `vocab_token_map`; returns `test_data, questions_data, skill_ratings, vocab_token_map, definitions` and the payloads the mode reads (`TEST_OPEN_PAYLOADS`: `?mode=pinyin`, `?mode=pitch_accent`; furigana by default) | yes |
 | GET | `/api/tests/random` | `catalog.get_random_test` | JWT | RPC `get_recommended_test(p_user_id, p_language_id)`; `404` when empty | `test-list.js` |
 | GET | `/api/tests/recommended` | `catalog.get_recommended_tests` | JWT | RPC `get_recommended_tests(p_user_id, p_language_id)` | `test-list.js` |
 | GET | `/api/tests/daily-load` | `catalog.get_daily_load` | JWT | `TestService.get_or_create_daily_load` (`daily_test_loads`; builds the day with `build_daily_session`; `409 STUDY_PLAN_REQUIRED` with no plan) | yes |
@@ -188,7 +188,7 @@ All `@jwt_required`; `language_id` routes use `require_language_id` (`400` when 
 
 | Method | Path | Handler | Reaches | Client |
 |---|---|---|---|---|
-| GET | `/api/flashcards/due?language_id=` | `flashcards.get_due_cards` | `user_flashcards` joined to `dim_word_senses`/`dim_vocabulary`, `due_date ≤ today` or `state = 'new'`; Chinese pronunciation as tone-marked pinyin; `{cards, total}`; each card carries `next_days`, the days until it returns after Again / Hard / Good / Easy | yes |
+| GET | `/api/flashcards/due?language_id=&limit=` | `flashcards.get_due_cards` | `user_flashcards` joined to `dim_word_senses`/`dim_vocabulary`, `due_date ≤ today` or `state = 'new'`; Chinese pronunciation as tone-marked pinyin; `{cards, total}`; each card carries `next_days`, the days until it returns after Again / Hard / Good / Easy | yes |
 | POST | `/api/flashcards/review` | `flashcards.submit_review` | `{card_id, rating 1–4}`; `services.vocabulary.fsrs.schedule_review`, update `user_flashcards`, then BKT through `update_from_word_test` (rating ≥ 3 counts as correct; RPC `update_vocabulary_from_word_test`); with `client_event_id` and `active_ms`, `credit_study_time` (kind `flashcard`) | yes |
 
 ## `/api/vocab-dojo` — [routes/vocab_dojo.py](../../routes/vocab_dojo.py)

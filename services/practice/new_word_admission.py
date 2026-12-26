@@ -7,9 +7,9 @@ import logging
 import threading
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
-from services.concurrency import run_parallel
+from services.concurrency import read_chunks, run_parallel
 from services import study_plan_service as _plan
 from services.day_boundary import local_date, local_day_start_utc, plan_row, plan_today_iso
 from services.practice.constants import (
@@ -111,7 +111,7 @@ class NewWordAdmissionMixin:
                 subscribed = self._subscribed_sense_ids(user_id)
                 fresh = self._nominate_new_words(
                     user_id, language_id, want, subscribed)
-                if fresh and self._insert_ladder_rows(user_id, fresh, language_id):
+                if self._admit(user_id, language_id, fresh):
                     admitted = list(fresh)
             except Exception as e:
                 logger.warning(
@@ -357,17 +357,8 @@ class NewWordAdmissionMixin:
         if want <= 0:
             return empty
 
-        def _servable_pool():
-            # Side effect only: asks for exercises for subscribed-but-unservable
-            # rows. No longer gates intake and target_active_pool is not read.
-            try:
-                self._eligible_ladder_count(user_id, language_id)
-            except Exception as e:
-                logger.warning('eligible ladder count failed (non-fatal): %s', e)
-
         # Read the supply flag BEFORE set_new_words_shortfall flips it. The
-        # daily session has usually read today's row already this request; a
-        # pool thread cannot see the request cache, so it is handed over here.
+        # daily session has usually read today's row already this request.
         from services import request_cache
         from services.test_service import daily_load_row_key
         today_iso = plan_today_iso(self.db, user_id, language_id)
@@ -380,11 +371,12 @@ class NewWordAdmissionMixin:
             supply_flags = lambda: self._today_supply_flags(user_id, language_id, today_iso)  # noqa: E731
         else:
             supply_flags = lambda: self._supply_flags_of(cached_row)  # noqa: E731
-        _, (prior_checked, planned_in_budget, checked_e), subscribed = run_parallel(
-            _servable_pool,
-            supply_flags,
-            lambda: self._subscribed_sense_ids(user_id),
-        )
+        (prior_checked, planned_in_budget, checked_e), (subscribed, eligible), *evidence = \
+            run_parallel(
+                supply_flags,
+                lambda: self._ladder_senses(user_id, language_id),
+                *self._nomination_reads(user_id, language_id),
+            )
         # A supply check is only valid for the E it was made under. A mid-day
         # quota change (settings edit, governor level change) makes it stale:
         # treat the day as unchecked so the rebuild flag can fire once more.
@@ -392,9 +384,10 @@ class NewWordAdmissionMixin:
         if prior_checked and checked_e is not None and checked_e != new_today:
             prior_checked = False
 
-        fresh = self._nominate_new_words(user_id, language_id, want, subscribed)
+        fresh = self._nominate_new_words(
+            user_id, language_id, want, subscribed, evidence=evidence)
 
-        inserted = bool(fresh) and self._insert_ladder_rows(user_id, fresh, language_id)
+        inserted = self._admit(user_id, language_id, fresh, eligible=eligible)
         if fresh and not inserted:
             return empty
         admitted = list(fresh) if inserted else []
@@ -489,34 +482,27 @@ class NewWordAdmissionMixin:
 
     def _nominate_new_words(
         self, user_id: str, language_id: int, want: int, exclude: set,
+        evidence: Optional[list] = None,
     ) -> List[int]:
-        """Nominate and gate senses for today's intake, best queue first.
+        """Nominate senses for today's intake, best queue first.
 
         Order (decided 2026-10-13): Queue A1 (unknowns from recent tests and
         word quizzes) -> Queue A2 (calibration wrongs; one wrong answer is
         enough) -> Queue B (lookahead cohorts, empty until built). A later queue
-        is consulted only if the earlier ones did not fill ``want``. Every queue
-        goes through ``_gate_and_admit``. No frequency-based cold-start queue.
+        is consulted only if the earlier ones did not fill ``want``. No
+        frequency-based cold-start queue. ``evidence``: the results of
+        ``_nomination_reads`` when the caller has already made them.
         """
         admitted: List[int] = []
         taken = set(exclude)
 
-        recent, wrong_by_question, ledger, rows, pledger = run_parallel(
-            lambda: self._recent_test_sense_ids(user_id, language_id),
-            lambda: self._wrong_answer_sense_counts(user_id),
-            lambda: self._calibration_ledger(user_id, language_id),
-            lambda: self._evidence_rows(user_id, language_id),
-            lambda: self._placement_ledger(user_id, language_id),
-        )
-        a1 = [
-            c for c in self._evidence_candidates(
-                user_id, language_id, recency_first=True,
-                wrong_by_question=wrong_by_question, ledger=ledger, rows=rows,
-                placement_written=pledger['written'])
-            if c['sense_id'] in recent and c['sense_id'] not in taken
-        ]
-        admitted += self._gate_and_admit(
-            [c['sense_id'] for c in a1], want, language_id)
+        recent, wrong_by_question, ledger, rows, (pledger, native) = (
+            evidence or run_parallel(*self._nomination_reads(user_id, language_id)))
+        a1 = self._evidence_candidates(
+            user_id, language_id, recency_first=True,
+            wrong_by_question=wrong_by_question, ledger=ledger, rows=rows,
+            placement_written=pledger['written'], among=recent - taken)
+        admitted += [c['sense_id'] for c in a1][:want]
         taken.update(admitted)
 
         if len(admitted) < want:
@@ -526,19 +512,32 @@ class NewWordAdmissionMixin:
             # the meaning but not the reading (zh: also not the tones) form A2r.
             # A2r alternates with A2 in one ranked list.
             p_a2, p_a2r = self._placement_candidates(
-                user_id, language_id, taken | set(a2), pledger)
+                user_id, language_id, taken | set(a2), pledger, native=native)
             ranked = _interleave(a2 + [s for s in p_a2 if s not in a2], p_a2r)
-            got = self._gate_and_admit(
-                ranked, want - len(admitted), language_id)
+            got = ranked[:want - len(admitted)]
             admitted += got
             taken.update(got)
 
         if len(admitted) < want:
-            b = self._nominate_from_lookahead(
+            admitted += self._nominate_from_lookahead(
                 user_id, language_id, want - len(admitted), taken)
-            admitted += self._gate_and_admit(
-                b, want - len(admitted), language_id)
         return admitted[:want]
+
+    def _nomination_reads(self, user_id: str, language_id: int) -> list:
+        """The independent reads ``_nominate_new_words`` ranks from, as
+        callables for one ``run_parallel`` batch."""
+        def placement():
+            pledger = self._placement_ledger(user_id, language_id)
+            vocab_ids = sorted(set(pledger['a2']) | set(pledger['a2r']))
+            return pledger, self._native_rank1_senses(vocab_ids, language_id)
+
+        return [
+            lambda: self._recent_test_sense_ids(user_id, language_id),
+            lambda: self._wrong_answer_sense_counts(user_id),
+            lambda: self._calibration_ledger(user_id, language_id),
+            lambda: self._evidence_rows(user_id, language_id),
+            placement,
+        ]
 
     def _nominate_from_lookahead(
         self, user_id: str, language_id: int, want: int, exclude: set,
@@ -549,32 +548,42 @@ class NewWordAdmissionMixin:
         """
         return []
 
-    def _gate_and_admit(
-        self, candidates: List[int], want: int, language_id: int,
-    ) -> List[int]:
-        """Admit the first ``want`` ranked candidates.
+    def _admit(
+        self, user_id: str, language_id: int, fresh: List[int],
+        eligible: Sequence[int] = (),
+    ) -> bool:
+        """Put ``fresh`` on the ladder; True if the insert landed.
 
-        Intro session 1 needs no ladder exercises (gloss + sentence +
-        reading), so admission does not wait for exercise supply; admitted
-        senses with fewer than LADDER_MIN_EXERCISES_PER_SENSE active
-        exercises are queued for generation (capped by
-        DEMAND_GENERATION_MAX_PER_CALL). Supply is read for the admitted
-        senses alone.
+        Beside it, exercises are requested for the words short of them: those
+        being admitted (intro session 1 needs only gloss, sentence and reading,
+        so admission does not wait for supply) and the ``eligible`` ones, already
+        subscribed and getting nothing for it.
         """
-        if not candidates or want <= 0:
-            return []
-        admitted = candidates[:want]
-        supplied = self._senses_with_supply(admitted, language_id)
-        starved = [sid for sid in admitted if sid not in supplied]
-        if starved:
-            logger.info(
-                'ladder intake: %d of %d admitted sense(s) for lang=%s have '
-                'fewer than %d active exercises; queued for generation',
-                len(starved), len(admitted), language_id,
-                LADDER_MIN_EXERCISES_PER_SENSE,
-            )
-            self._request_generation(starved, language_id)
-        return admitted
+        inserted, _, _ = run_parallel(
+            lambda: bool(fresh) and self._insert_ladder_rows(user_id, fresh, language_id),
+            lambda: self._request_missing_exercises(fresh, language_id),
+            lambda: self._request_missing_exercises(eligible, language_id),
+        )
+        return inserted
+
+    def _request_missing_exercises(self, sense_ids: Sequence[int], language_id: int) -> None:
+        """Queue generation for those of ``sense_ids`` with too few exercises,
+        at most DEMAND_GENERATION_MAX_PER_CALL of them. Never raises."""
+        if not sense_ids:
+            return
+        try:
+            supplied = self._senses_with_supply(sense_ids, language_id)
+            starved = [sid for sid in sense_ids if sid not in supplied]
+            if starved:
+                logger.info(
+                    'ladder intake: %d of %d sense(s) for lang=%s have fewer '
+                    'than %d active exercises; queued for generation',
+                    len(starved), len(sense_ids), language_id,
+                    LADDER_MIN_EXERCISES_PER_SENSE,
+                )
+                self._request_generation(starved[:DEMAND_GENERATION_MAX_PER_CALL], language_id)
+        except Exception as e:
+            logger.warning('exercise supply check failed (non-fatal): %s', e)
 
     def _recent_test_sense_ids(self, user_id: str, language_id: int) -> set:
         """Senses carried by tests the learner took in the recent window.
@@ -716,30 +725,31 @@ class NewWordAdmissionMixin:
         if not wrong:
             return []
 
-        vetoed: set = set()
-        try:
-            for start in range(0, len(wrong), SUPPLY_GATE_CHUNK):
-                chunk = wrong[start:start + SUPPLY_GATE_CHUNK]
-                resp = (
-                    self.db.table('user_vocabulary_knowledge')
-                    .select('sense_id, status')
-                    .eq('user_id', user_id)
-                    .in_('sense_id', chunk)
-                    .execute()
-                )
-                vetoed.update(
-                    r['sense_id'] for r in (resp.data or [])
-                    if r.get('status') in ('known', 'probably_known')
-                )
-        except Exception as e:
-            logger.warning('calibration status veto read failed: %s', e)
+        vetoed, frequency = run_parallel(
+            lambda: self._already_known(user_id, wrong),
+            lambda: self._sense_frequency(wrong),
+        )
+        if vetoed is None:
             return []          # fail closed: cannot confirm the words are not known
 
         remaining = [sid for sid in wrong if sid not in vetoed]
-        frequency = self._sense_frequency(remaining)
         remaining.sort(key=lambda s: ledger[s]['last_at'], reverse=True)
         remaining.sort(key=lambda s: frequency.get(s, 0.0), reverse=True)
         return remaining
+
+    def _already_known(self, user_id: str, sense_ids: List[int]) -> Optional[set]:
+        """Those of ``sense_ids`` the learner knows or probably knows; None when
+        the read failed."""
+        try:
+            rows = read_chunks(
+                lambda chunk: self.db.table('user_vocabulary_knowledge')
+                .select('sense_id, status').eq('user_id', user_id)
+                .in_('sense_id', chunk).execute().data,
+                sense_ids, SUPPLY_GATE_CHUNK)
+        except Exception as e:
+            logger.warning('known-word veto read failed: %s', e)
+            return None
+        return {r['sense_id'] for r in rows if r.get('status') in ('known', 'probably_known')}
 
     # -- vocabulary placement evidence (TASK-1081, ADR-059) -----------------
 
@@ -818,17 +828,20 @@ class NewWordAdmissionMixin:
 
     def _placement_candidates(
         self, user_id: str, language_id: int, exclude: set, pledger: Dict[str, Dict[int, Any]],
+        native: Optional[Dict[int, int]] = None,
     ) -> tuple:
         """(A2 placement senses, A2r senses): native rank-1 senses within
         CALIBRATION_EVIDENCE_MAX_AGE_DAYS, not excluded, not 'known' / 'probably_known'; each queue
-        ranked by Zipf then recency. Fails closed (empty) when the status veto cannot be read."""
+        ranked by Zipf then recency. Fails closed (empty) when the status veto cannot be read.
+        ``native``: ``_native_rank1_senses`` of the ledger's words when already read."""
         cutoff = (datetime.now(timezone.utc)
                   - timedelta(days=CALIBRATION_EVIDENCE_MAX_AGE_DAYS)).isoformat()
         fresh = {k: {v: at for v, at in pledger.get(k, {}).items() if at >= cutoff} for k in ('a2', 'a2r')}
         vids = sorted(set(fresh['a2']) | set(fresh['a2r']))
         if not vids:
             return [], []
-        native = self._native_rank1_senses(vids, language_id)
+        if native is None:
+            native = self._native_rank1_senses(vids, language_id)
         missing = [v for v in vids if v not in native]
         if missing:
             logger.info('placement admission: %d words have no native rank-1 sense', len(missing))
@@ -839,18 +852,12 @@ class NewWordAdmissionMixin:
                 if sid is not None and sid not in exclude:
                     sense_at[k][sid] = at
         allsids = list(set(sense_at['a2']) | set(sense_at['a2r']))
-        vetoed: set = set()
-        try:
-            for start in range(0, len(allsids), SUPPLY_GATE_CHUNK):
-                chunk = allsids[start:start + SUPPLY_GATE_CHUNK]
-                resp = (self.db.table('user_vocabulary_knowledge').select('sense_id, status')
-                        .eq('user_id', user_id).in_('sense_id', chunk).execute())
-                vetoed.update(r['sense_id'] for r in (resp.data or [])
-                              if r.get('status') in ('known', 'probably_known'))
-        except Exception as e:
-            logger.warning('placement status veto read failed: %s', e)
+        vetoed, frequency = run_parallel(
+            lambda: self._already_known(user_id, allsids),
+            lambda: self._sense_frequency(allsids),
+        )
+        if vetoed is None:
             return [], []
-        frequency = self._sense_frequency(allsids)
         out = []
         for k in ('a2', 'a2r'):
             lst = [s for s in sense_at[k] if s not in vetoed]
@@ -861,60 +868,35 @@ class NewWordAdmissionMixin:
 
     # -- pool state ----------------------------------------------------
 
-    def _eligible_ladder_count(self, user_id: str, language_id: int) -> int:
-        """Eligible ladder rows this language can actually *serve*.
-
-        Not a row count. A subscribed sense with no exercises behind it cannot
-        produce a practice item, but it still occupies a pool slot, so counting
-        it keeps the floor satisfied while the learner is served nothing. That
-        is not hypothetical: the one live ladder holds 24 rows of which 3 are
-        servable, and against a floor of 15 a raw row count returns "already
-        full" forever. The supply gate alone would have stopped *new* dead rows
-        without ever unblocking the learner who already has 21.
-
-        A row whose exercises are later deactivated stops counting and the
-        floor tops up around it. The dead row is inert rather than harmful, and
-        growth is bounded by LADDER_TOPUP_MAX_PER_CALL and the floor itself.
+    def _ladder_senses(self, user_id: str, language_id: int) -> tuple:
+        """``(subscribed, eligible)`` in one read: every sense already on this
+        user's ladder in any state, and those in a servable state whose word is
+        in this language.
 
         ``user_word_ladder`` has no language_id column of its own (a learner
-        studying two languages would otherwise get intake suppressed for a
-        brand-new language by an eligible word left over in another) — go
-        through the embedded dim_word_senses -> dim_vocabulary join instead,
-        same pattern as vocabulary_ladder.speed_round.mastered_sense_ids.
+        studying two languages would otherwise ask for this language's
+        exercises for a word of the other), so the word's language comes from
+        the embedded dim_word_senses -> dim_vocabulary join.
         """
-        existing = (
-            self.db.table('user_word_ladder')
-            .select(
-                'sense_id, '
-                'dim_word_senses!inner(dim_vocabulary!inner(language_id))'
-            )
-            .eq('user_id', user_id)
-            .in_('word_state', LADDER_ELIGIBLE_STATES)
-            .eq('dim_word_senses.dim_vocabulary.language_id', language_id)
-            .limit(LADDER_SUBSCRIBED_ROW_LIMIT)
-            .execute()
-        )
-        sense_ids = [
-            row['sense_id'] for row in (existing.data or [])
-            if row.get('sense_id') is not None
+        try:
+            rows = (
+                self.db.table('user_word_ladder')
+                .select('sense_id, word_state, dim_word_senses(dim_vocabulary(language_id))')
+                .eq('user_id', user_id)
+                .limit(LADDER_SUBSCRIBED_ROW_LIMIT)
+                .execute()
+            ).data or []
+        except Exception as e:
+            # Fail closed, as _subscribed_sense_ids does.
+            logger.error('could not read existing ladder rows: %s', e)
+            raise
+        rows = [r for r in rows if r.get('sense_id') is not None]
+        return {r['sense_id'] for r in rows}, [
+            r['sense_id'] for r in rows
+            if r.get('word_state') in LADDER_ELIGIBLE_STATES
+            and ((r.get('dim_word_senses') or {}).get('dim_vocabulary') or {})
+            .get('language_id') == int(language_id)
         ]
-        if not sense_ids:
-            return 0
-        servable = self._senses_with_supply(sense_ids, language_id)
-        if len(servable) < len(sense_ids):
-            logger.info(
-                'ladder pool for user=%s lang=%s: %d eligible row(s), %d '
-                'servable — %d subscribed sense(s) have fewer than %d active '
-                'exercises and do not hold a pool slot',
-                user_id, language_id, len(sense_ids), len(servable),
-                len(sense_ids) - len(servable), LADDER_MIN_EXERCISES_PER_SENSE,
-            )
-            # These are the strongest demand-driven generation candidates
-            # there are: the learner is already subscribed and getting nothing.
-            self._request_generation(
-                [s for s in sense_ids if s not in servable], language_id,
-            )
-        return len(servable)
 
     def _subscribed_sense_ids(self, user_id: str) -> set:
         """Every sense already on this user's ladder, in any state."""
@@ -959,35 +941,29 @@ class NewWordAdmissionMixin:
         """
         if not sense_ids:
             return set()
-        covered: set = set()
-        ids = list(sense_ids)
-        for start in range(0, len(ids), SUPPLY_GATE_CHUNK):
-            chunk = ids[start:start + SUPPLY_GATE_CHUNK]
-            try:
-                resp = (
-                    self.db.table('exercises')
-                    .select('word_sense_id')
-                    .in_('word_sense_id', chunk)
-                    .eq('language_id', language_id)
-                    .eq('is_active', True)
-                    .limit(SUPPLY_GATE_ROW_LIMIT)
-                    .execute()
-                )
-            except Exception as e:
-                logger.error(
-                    'supply lookup failed; treating all as starved: %s', e
-                )
-                return set()
-            counts: Dict[int, int] = {}
-            for row in (resp.data or []):
-                sid = row.get('word_sense_id')
-                if sid is not None:
-                    counts[sid] = counts.get(sid, 0) + 1
-            covered.update(
-                sid for sid, n in counts.items()
-                if n >= LADDER_MIN_EXERCISES_PER_SENSE
-            )
-        return covered
+
+        def counted(chunk):
+            return (
+                self.db.table('exercises')
+                .select('word_sense_id')
+                .in_('word_sense_id', chunk)
+                .eq('language_id', language_id)
+                .eq('is_active', True)
+                .limit(SUPPLY_GATE_ROW_LIMIT)
+                .execute()
+            ).data
+
+        try:
+            rows = read_chunks(counted, list(sense_ids), SUPPLY_GATE_CHUNK)
+        except Exception as e:
+            logger.error('supply lookup failed; treating all as starved: %s', e)
+            return set()
+        counts: Dict[int, int] = {}
+        for row in rows:
+            sid = row.get('word_sense_id')
+            if sid is not None:
+                counts[sid] = counts.get(sid, 0) + 1
+        return {sid for sid, n in counts.items() if n >= LADDER_MIN_EXERCISES_PER_SENSE}
 
     # -- Queue A: evidence (T4.2) --------------------------------------
 
@@ -1002,34 +978,15 @@ class NewWordAdmissionMixin:
         pending/running rows, so a sense nominated on every session request is
         queued once.
 
-        Bounded per call by DEMAND_GENERATION_MAX_PER_CALL: at current coverage
-        (~3% of tested senses have exercises) an unbounded pass would enqueue
-        the learner's whole vocabulary history on the first request.
-
         Best-effort. A queue that cannot be written must not stop a session
-        being served — the learner still gets the senses that passed the gate.
+        being served.
         """
         if not sense_ids:
             return 0
-        try:
-            from services.vocabulary_ladder import queue_drain
-        except Exception as e:
-            logger.warning('demand-driven generation unavailable: %s', e)
-            return 0
-
-        queued = 0
-        for sense_id in sense_ids[:DEMAND_GENERATION_MAX_PER_CALL]:
-            try:
-                if queue_drain.enqueue(
-                    self.db, sense_id, language_id,
-                    queue_drain.REASON_SUBSCRIBE_TOPUP,
-                    detail={'source': 'evidence_queue'},
-                ):
-                    queued += 1
-            except Exception as e:
-                logger.warning(
-                    'could not queue sense %s for generation: %s', sense_id, e
-                )
+        from services.vocabulary_ladder import queue_drain
+        queued = queue_drain.enqueue_many(
+            self.db, sense_ids, language_id, queue_drain.REASON_SUBSCRIBE_TOPUP,
+            detail={'source': 'evidence_queue'})
         if queued:
             logger.info(
                 'demand-driven generation: queued %d starved sense(s) for '
@@ -1070,6 +1027,7 @@ class NewWordAdmissionMixin:
         ledger: Optional[Dict[int, Dict[str, Any]]] = None,
         rows: Optional[List[Dict[str, Any]]] = None,
         placement_written: Optional[Dict[int, int]] = None,
+        among: Optional[set] = None,
     ) -> List[Dict[str, Any]]:
         """Ranked test / word-quiz evidence nominations (Queue A1), best first.
 
@@ -1080,7 +1038,8 @@ class NewWordAdmissionMixin:
 
         ``recency_first`` ranks most-recent ``last_evidence_at`` first, then wrong
         count, then frequency; the default is wrong count, then recency, then
-        frequency.
+        frequency. ``among`` keeps only those senses, before their frequencies
+        are read.
         """
         # The three reads, unless the caller has already made them.
         if wrong_by_question is None:
@@ -1138,6 +1097,8 @@ class NewWordAdmissionMixin:
                 'sense_id': sid, 'wrongs': n, 'last_evidence_at': '',
             }
 
+        if among is not None:
+            candidates = {sid: c for sid, c in candidates.items() if sid in among}
         if not candidates:
             return []
 
@@ -1196,27 +1157,19 @@ class NewWordAdmissionMixin:
         """sense_id -> Zipf frequency of its lemma (higher is more frequent)."""
         if not sense_ids:
             return {}
-        out: Dict[int, float] = {}
-        for start in range(0, len(sense_ids), SUPPLY_GATE_CHUNK):
-            chunk = sense_ids[start:start + SUPPLY_GATE_CHUNK]
-            try:
-                resp = (
-                    self.db.table('dim_word_senses')
-                    .select('id, dim_vocabulary!inner(frequency_rank)')
-                    .in_('id', chunk)
-                    .execute()
-                )
-            except Exception as e:
-                # Frequency is only a tie-break; losing it degrades ordering,
-                # not correctness.
-                logger.warning('sense frequency lookup failed: %s', e)
-                return out
-            for row in (resp.data or []):
-                vocab = row.get('dim_vocabulary') or {}
-                rank = vocab.get('frequency_rank')
-                if rank is not None:
-                    out[row['id']] = float(rank)
-        return out
+        try:
+            rows = read_chunks(
+                lambda chunk: self.db.table('dim_word_senses')
+                .select('id, dim_vocabulary!inner(frequency_rank)')
+                .in_('id', chunk).execute().data,
+                list(sense_ids), SUPPLY_GATE_CHUNK)
+        except Exception as e:
+            # Frequency is only a tie-break; losing it degrades ordering,
+            # not correctness.
+            logger.warning('sense frequency lookup failed: %s', e)
+            return {}
+        ranks = {r['id']: (r.get('dim_vocabulary') or {}).get('frequency_rank') for r in rows}
+        return {sid: float(rank) for sid, rank in ranks.items() if rank is not None}
 
     # -- subscription --------------------------------------------------
 
@@ -1224,7 +1177,7 @@ class NewWordAdmissionMixin:
         """Seed ladder rows for ``sense_ids``. True if the insert landed.
 
         ``user_word_ladder`` has no language_id column (see
-        _eligible_ladder_count) — including one here makes the whole insert
+        _ladder_senses) — including one here makes the whole insert
         fail against PostgREST's schema cache.
         """
         now = datetime.now(timezone.utc).isoformat()

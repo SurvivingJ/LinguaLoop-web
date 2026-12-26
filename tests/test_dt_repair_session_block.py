@@ -51,7 +51,7 @@ def _build(monkeypatch, targets, completed=(), count=2):
             raise count
         return count
     monkeypatch.setattr(repair_service, "count_due", count_due)
-    test_service = SimpleNamespace(get_or_create_daily_load=lambda u, l: {'tests': [], 'load_date': '2026-11-14'})
+    test_service = SimpleNamespace(get_or_create_daily_load=lambda u, l, also=(): {'tests': [], 'load_date': '2026-11-14'})
     practice = SimpleNamespace(admit_daily_new_words=lambda u, l: {'admitted': [], 'needs_rebuild': False},
                                new_word_state=lambda u, l: None)
     query = SimpleNamespace(execute=lambda: SimpleNamespace(data=[

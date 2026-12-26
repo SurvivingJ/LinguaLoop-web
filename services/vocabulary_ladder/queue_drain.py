@@ -120,26 +120,35 @@ def enqueue_coverage_gaps(db=None, language_id: int | None = None,
 
 def enqueue(db, sense_id: int, language_id: int, reason: str,
             detail: dict | None = None) -> bool:
-    """Queue one sense.
+    """Queue one sense; False when it is already waiting or could not be queued.
 
     Used by the subscription top-up path (a learner subscribed to a sense with
     no assets) and by the batch runner when a sense fails outright.
     """
+    return enqueue_many(db, [sense_id], language_id, reason, detail) == 1
+
+
+def enqueue_many(db, sense_ids: list[int], language_id: int, reason: str,
+                 detail: dict | None = None) -> int:
+    """Queue the senses not already waiting, in two calls however many there
+    are; returns how many were queued (0 when the write fails)."""
     db = db or get_supabase_admin()
-    if _open_queue_sense_ids(db, [sense_id]):
-        return False
+    waiting = _open_queue_sense_ids(db, sense_ids)
+    rows = [{
+        'sense_id': sense_id,
+        'language_id': language_id,
+        'reason': reason,
+        'status': STATUS_PENDING,
+        'detail': detail or {},
+    } for sense_id in sense_ids if sense_id not in waiting]
+    if not rows:
+        return 0
     try:
-        db.table('generation_queue').insert({
-            'sense_id': sense_id,
-            'language_id': language_id,
-            'reason': reason,
-            'status': STATUS_PENDING,
-            'detail': detail or {},
-        }).execute()
-        return True
+        db.table('generation_queue').insert(rows).execute()
+        return len(rows)
     except Exception as exc:
-        logger.warning('enqueue failed for sense %s: %s', sense_id, exc)
-        return False
+        logger.warning('enqueue failed for senses %s: %s', [r['sense_id'] for r in rows], exc)
+        return 0
 
 
 def _open_queue_sense_ids(db, sense_ids: list[int]) -> set[int]:
