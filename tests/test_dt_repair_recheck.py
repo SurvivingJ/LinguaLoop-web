@@ -89,6 +89,34 @@ def test_call_failed(monkeypatch, logged):
     assert res["status"] == "call_failed" and logged == ["call_failed"]
 
 
+def test_a_refused_call_keeps_the_provider_message(monkeypatch, logged):
+    class AuthenticationError(Exception):
+        status_code = 401
+    res = _run(monkeypatch, FakeModel(exc=AuthenticationError("Error code: 401 - API key expired.")))
+    assert res["error"] == "AuthenticationError: Error code: 401 - API key expired."
+    row = recheck.failure_row(res, submission_id=7, l2_code="en")
+    assert row["submission_id"] == 7 and row["flow"] == "repair_recheck" and row["role"] == "primary"
+    assert row["status"] == "call_failed" and row["error"] == res["error"]
+    assert row["model_slug"] == Config.DT_SINGLE_CALL_MODEL and row["prompt_version"]
+
+
+def test_failure_rows_fit_the_table(monkeypatch, logged):
+    """dt_grading_call: three failure statuses, error <= 300, raw_response <= 4000, model set."""
+    class APITimeoutError(Exception):
+        pass
+    cases = [
+        (_run(monkeypatch, FakeModel(exc=APITimeoutError("x" * 900))), "call_failed", "timeout: "),
+        (_run(monkeypatch, FakeModel("y" * 9000)), "malformed_json", "JSONDecodeError"),
+        (_run(monkeypatch, FakeModel({"nope": 1})), "malformed_shape", "shape"),
+        (_run(monkeypatch, FakeModel(_payload()), l2="es"), "call_failed", "unsupported: "),
+    ]
+    for res, status, prefix in cases:
+        row = recheck.failure_row(res, submission_id=7, l2_code="en")
+        assert row["status"] == status and row["error"].startswith(prefix)
+        assert len(row["error"]) <= 300 and len(row["raw_response"] or "") <= 4000
+        assert row["model_slug"]
+
+
 def test_malformed(monkeypatch, logged):
     assert _run(monkeypatch, FakeModel("not json"))["status"] == "malformed"
     assert _run(monkeypatch, FakeModel({"nope": 1}))["status"] == "malformed"

@@ -3,7 +3,7 @@ title: Database Schema — Technical Specification
 type: schema-tech
 status: complete
 prose_page: ../database/schema.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "Supabase PostgreSQL"
   - "pgvector extension"
@@ -1703,7 +1703,7 @@ The grade of a submission (at most one per submission). Written by `routes/dual_
 Columns: `id` bigint NN identity, `submission_id` bigint NN, `scores` jsonb NN, `overall_band` smallint NN (CHECK 1..4), `diff` jsonb NN, `grader_trace` jsonb NN, `created_at` timestamptz default `now()`. UNIQUE `submission_id`; FK `submission_id` -> `dt_submission(id)` ON DELETE CASCADE.
 
 #### `dt_grading_call`
-One row per LLM grading call (primary, fallback or shadow) with cost, latency and parse outcome. Inserted by `routes/dual_translation.py`; created by `migrations/dt_grading_assets.sql`. No application reader (analysis scripts only).
+One row per LLM grading call (primary, fallback or shadow) with cost, latency and parse outcome. Inserted by `routes/dual_translation.py` (first grading, every attempt) and, for failed re-checks only, by `services/dual_translation/repair/service.py` (`flow='repair_recheck'`); created by `migrations/dt_grading_assets.sql`. No application reader (analysis scripts only).
 
 | Column | Type | Null | Default |
 |---|---|---|---|

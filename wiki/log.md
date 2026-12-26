@@ -534,3 +534,9 @@ Five wiki pages clashed: kept the reorganised pages, added main's new entries (t
 
 ## [2026-12-26] fix | TASK-1384: quick right answers count as Good; real times on the rating buttons
 Owner: "Prepare the change". A right exercise answer in under 5 seconds counted as Easy, which since TASK-1371 meant gaps of 6, 48 and 325 days; it is now Good (2, 7, 21 days). The flashcard buttons show each card's own next gap (`next_days`) instead of fixed times. A style error in one test file had kept CI from running the Python tests since 23 December; fixed. No database change. Pages updated: 4.
+
+## [2026-12-26] fix | Keep the reason a translation re-check failed
+Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had failed with nothing stored but `call_failed`; the provider's message was only in the server log.
+- **Code:** a failed sentence check or drill check now writes a `dt_grading_call` row (`flow='repair_recheck'`) with the error. No migration. [[features/dt-guided-self-repair.tech]] §6.1.
+- **Look:** `select created_at, flow, status, error from dt_grading_call where status <> 'ok' order by id desc;`
+- **Open:** why OpenRouter refuses the live server's calls (key expiry, credit or key limit) is for the owner to check.
