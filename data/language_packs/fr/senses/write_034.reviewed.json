@@ -1,0 +1,511 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Ton travail est parfait, il n'y a aucune faute.",
+  "glosses": {
+   "en": {
+    "simple": "perfect",
+    "standard": "perfect — with no fault or mistake at all"
+   }
+  },
+  "lemma": "parfait",
+  "lexical": {
+   "feminine": "parfaite",
+   "feminine_plural": "parfaites",
+   "gender": "m",
+   "number": "sg",
+   "plural": "parfaits"
+  },
+  "pos": "adjective",
+  "pronunciation": "/paʁ.fɛ/",
+  "tl_simple": "Quelque chose comme ça n'a aucun défaut. Tout est exactement comme on le veut.",
+  "tl_standard": "Qui ne présente aucun défaut et répond entièrement à ce que l'on attend."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Les bateaux rentrent au port le soir.",
+  "glosses": {
+   "en": {
+    "simple": "port; harbour",
+    "standard": "port; harbour — place where ships arrive and leave"
+   }
+  },
+  "lemma": "port",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "ports"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɔʁ/",
+  "tl_simple": "C'est un endroit au bord de la mer ou d'une rivière où les bateaux arrivent et partent.",
+  "tl_standard": "Lieu aménagé au bord de la mer ou d'un cours d'eau où les bateaux arrivent et partent."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Le professeur explique la leçon à la classe.",
+  "glosses": {
+   "en": {
+    "simple": "teacher",
+    "standard": "teacher — person who teaches, at school or university"
+   }
+  },
+  "lemma": "professeur",
+  "lexical": {
+   "article": "le",
+   "feminine": "professeure",
+   "gender": "m",
+   "plural": "professeurs"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁɔ.fe.sœʁ/",
+  "tl_simple": "C'est une personne qui aide les élèves à apprendre, à l'école ou à l'université.",
+  "tl_standard": "Personne qui enseigne une matière dans un établissement scolaire ou universitaire."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Le transport des colis prend deux jours.",
+  "glosses": {
+   "en": {
+    "simple": "transport",
+    "standard": "transport — carrying people or goods from place to place"
+   }
+  },
+  "lemma": "transport",
+  "lexical": {
+   "article": "le",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/tʁɑ̃s.pɔʁ/",
+  "tl_simple": "C'est le fait de porter des gens ou des choses d'un endroit à un autre.",
+  "tl_standard": "Action de déplacer des personnes ou des marchandises d'un lieu à un autre."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La voiture roule à grande vitesse sur la route.",
+  "glosses": {
+   "en": {
+    "simple": "speed",
+    "standard": "speed — how fast something moves or happens"
+   }
+  },
+  "lemma": "vitesse",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "vitesses"
+  },
+  "pos": "noun",
+  "pronunciation": "/vi.tɛs/",
+  "tl_simple": "C'est à quel point quelque chose va vite ou lentement.",
+  "tl_standard": "Rapidité avec laquelle quelque chose se déplace ou se fait."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Il lit un journal étranger chaque matin.",
+  "glosses": {
+   "en": {
+    "simple": "foreign",
+    "standard": "foreign — from another country"
+   }
+  },
+  "lemma": "étranger",
+  "lexical": {
+   "feminine": "étrangère",
+   "feminine_plural": "étrangères",
+   "gender": "m",
+   "number": "sg",
+   "plural": "étrangers"
+  },
+  "pos": "adjective",
+  "pronunciation": "/e.tʁɑ̃.ʒe/",
+  "tl_simple": "Cela concerne un autre pays, pas le pays où l'on vit.",
+  "tl_standard": "Qui vient d'un autre pays ou qui concerne un pays autre que le sien."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Mon voisin est un Américain de Chicago.",
+  "glosses": {
+   "en": {
+    "simple": "American",
+    "standard": "American — a person from the United States"
+   }
+  },
+  "lemma": "américain",
+  "lexical": {
+   "article": "l'",
+   "feminine": "américaine",
+   "gender": "m",
+   "plural": "américains"
+  },
+  "pos": "noun",
+  "pronunciation": "/a.me.ʁi.kɛ̃/",
+  "tl_simple": "C'est une personne des États-Unis.",
+  "tl_standard": "Personne originaire des États-Unis ou qui en a la nationalité."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Elle a un cheveu blanc sur la tête.",
+  "glosses": {
+   "en": {
+    "simple": "hair",
+    "standard": "hair — one strand on the head; usually spoken of in the plural"
+   }
+  },
+  "lemma": "cheveu",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "cheveux"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃə.vø/",
+  "tl_simple": "C'est une des choses fines qui poussent sur la tête.",
+  "tl_standard": "Poil fin qui pousse sur le crâne humain, le plus souvent considéré avec l'ensemble de ceux de la tête."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ce livre coûte dix dollars.",
+  "glosses": {
+   "en": {
+    "simple": "dollar",
+    "standard": "dollar — unit of money used in the United States and elsewhere"
+   }
+  },
+  "lemma": "dollar",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "dollars"
+  },
+  "pos": "noun",
+  "pronunciation": "/dɔ.laʁ/",
+  "tl_simple": "C'est une unité d'argent, comme aux États-Unis et dans quelques autres pays.",
+  "tl_standard": "Unité monétaire utilisée notamment aux États-Unis, au Canada et en Australie."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Elle a mis les papiers dans le dossier.",
+  "glosses": {
+   "en": {
+    "simple": "file; folder",
+    "standard": "file; folder of documents on a person or subject"
+   }
+  },
+  "lemma": "dossier",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "dossiers"
+  },
+  "pos": "noun",
+  "pronunciation": "/do.sje/",
+  "tl_simple": "C'est un ensemble de papiers ou de pages sur une personne ou un sujet, aussi sur un ordinateur.",
+  "tl_standard": "Ensemble de documents réunis sur une personne ou une affaire."
+ },
+ {
+  "confidence": 0.96,
+  "example": "En hiver, il fait froid et il neige parfois.",
+  "glosses": {
+   "en": {
+    "simple": "winter",
+    "standard": "winter — coldest season of the year"
+   }
+  },
+  "lemma": "hiver",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "hivers"
+  },
+  "pos": "noun",
+  "pronunciation": "/i.vɛʁ/",
+  "tl_simple": "C'est la saison la plus froide de l'année, après l'automne.",
+  "tl_standard": "Saison la plus froide de l'année, entre l'automne et le printemps."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Son père est à l'hôpital depuis lundi.",
+  "glosses": {
+   "en": {
+    "simple": "hospital",
+    "standard": "hospital — place where sick or injured people are treated"
+   }
+  },
+  "lemma": "hôpital",
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "hôpitaux"
+  },
+  "pos": "noun",
+  "pronunciation": "/o.pi.tal/",
+  "tl_simple": "C'est un endroit où l'on soigne les gens malades ou blessés.",
+  "tl_standard": "Établissement où l'on soigne les malades et les blessés et où l'on peut rester pour recevoir des soins."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ce travail a une grande importance pour nous.",
+  "glosses": {
+   "en": {
+    "simple": "importance",
+    "standard": "importance — how much something matters"
+   }
+  },
+  "lemma": "importance",
+  "lexical": {
+   "article": "l'",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛ̃.pɔʁ.tɑ̃s/",
+  "tl_simple": "C'est à quel point une chose compte pour les gens.",
+  "tl_standard": "Mesure de la valeur, du rôle ou des effets d'une chose."
+ },
+ {
+  "confidence": 0.92,
+  "example": "La lutte contre la maladie demande du temps.",
+  "glosses": {
+   "en": {
+    "simple": "struggle; fight",
+    "standard": "struggle; fight — effort against someone or something difficult"
+   }
+  },
+  "lemma": "lutte",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "luttes"
+  },
+  "pos": "noun",
+  "pronunciation": "/lyt/",
+  "tl_simple": "C'est un effort difficile contre une personne ou contre un problème.",
+  "tl_standard": "Effort soutenu contre un adversaire, une difficulté ou une situation que l'on veut changer."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Son frère travaille dans la marine depuis cinq ans.",
+  "glosses": {
+   "en": {
+    "simple": "navy",
+    "standard": "navy — a country's military ships and the people who serve on them"
+   }
+  },
+  "lemma": "marine",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "marines"
+  },
+  "pos": "noun",
+  "pronunciation": "/ma.ʁin/",
+  "tl_simple": "Ce sont les bateaux de guerre d'un pays et les gens qui travaillent dessus.",
+  "tl_standard": "Ensemble des forces armées d'un pays qui opèrent sur la mer, avec leurs navires et leur personnel."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Peux-tu ouvrir la fenêtre, s'il te plaît ?",
+  "glosses": {
+   "en": {
+    "simple": "to open",
+    "standard": "to open — make something no longer closed"
+   }
+  },
+  "lemma": "ouvrir",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-ir",
+   "irregular": true,
+   "past_participle": "ouvert",
+   "present_ils": "ouvrent",
+   "present_je": "ouvre",
+   "present_nous": "ouvrons"
+  },
+  "pos": "verb",
+  "pronunciation": "/u.vʁiʁ/",
+  "tl_simple": "C'est faire qu'une chose n'est plus fermée.",
+  "tl_standard": "Faire passer quelque chose de l'état fermé à l'état ouvert, ou donner accès à un lieu ou un contenu."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Il y a trop de pression dans les pneus.",
+  "glosses": {
+   "en": {
+    "simple": "pressure",
+    "standard": "pressure — force pushing on a surface"
+   }
+  },
+  "lemma": "pression",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "pressions"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁe.sjɔ̃/",
+  "tl_simple": "C'est une force qui pousse sur quelque chose.",
+  "tl_standard": "Force exercée sur une surface par un poids, un gaz ou un liquide."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ce moteur a une grande puissance.",
+  "glosses": {
+   "en": {
+    "simple": "power; strength",
+    "standard": "power; strength — force or ability to produce an effect"
+   }
+  },
+  "lemma": "puissance",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "puissances"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɥi.sɑ̃s/",
+  "tl_simple": "C'est la force qu'une personne, un pays ou une machine peut utiliser.",
+  "tl_standard": "Capacité d'agir, de produire un effet ou d'imposer sa volonté, chez une personne, un État ou une machine."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sa religion est importante dans sa vie de tous les jours.",
+  "glosses": {
+   "en": {
+    "simple": "religion",
+    "standard": "religion — system of beliefs about life, death and what is sacred"
+   }
+  },
+  "lemma": "religion",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "religions"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʁə.li.ʒjɔ̃/",
+  "tl_simple": "C'est un ensemble d'idées et de pratiques sur la vie, la mort et ce qui est sacré.",
+  "tl_standard": "Ensemble de croyances et de pratiques concernant le sacré, la vie et la mort, partagé par une communauté."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Le match a lieu dans un grand stade.",
+  "glosses": {
+   "en": {
+    "simple": "stadium",
+    "standard": "stadium — large place for sports matches and big shows"
+   }
+  },
+  "lemma": "stade",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "stades"
+  },
+  "pos": "noun",
+  "pronunciation": "/stad/",
+  "tl_simple": "C'est un grand endroit avec des places tout autour, pour regarder du sport ou un spectacle.",
+  "tl_standard": "Grand terrain entouré de gradins où se déroulent des matchs et d'autres manifestations devant un public nombreux."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Nous allons au théâtre samedi soir.",
+  "glosses": {
+   "en": {
+    "simple": "theatre",
+    "standard": "theatre — building where plays are performed for an audience"
+   }
+  },
+  "lemma": "théâtre",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "théâtres"
+  },
+  "pos": "noun",
+  "pronunciation": "/te.atʁ/",
+  "tl_simple": "C'est un endroit où des acteurs jouent des histoires devant des gens.",
+  "tl_standard": "Bâtiment ou salle où des acteurs jouent des pièces devant un public."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Avec de la volonté, tu peux réussir.",
+  "glosses": {
+   "en": {
+    "simple": "will; determination",
+    "standard": "will; determination — firm wish to do something and keep going"
+   }
+  },
+  "lemma": "volonté",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/vɔ.lɔ̃.te/",
+  "tl_simple": "C'est la force qui pousse à faire quelque chose et à ne pas abandonner.",
+  "tl_standard": "Force intérieure qui pousse à décider et à continuer malgré les difficultés."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Chaque élève a un livre sur sa table.",
+  "glosses": {
+   "en": {
+    "simple": "pupil; student",
+    "standard": "pupil; student — person learning at school with a teacher"
+   }
+  },
+  "lemma": "élève",
+  "lexical": {
+   "article": "l'",
+   "feminine": "élève",
+   "gender": "m/f",
+   "plural": "élèves"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.lɛv/",
+  "tl_simple": "C'est une personne qui apprend avec un professeur, souvent à l'école.",
+  "tl_standard": "Personne qui reçoit l'enseignement d'un professeur, le plus souvent dans une école ou un collège."
+ },
+ {
+  "confidence": 0.92,
+  "example": "L'évolution de la ville est lente mais claire.",
+  "glosses": {
+   "en": {
+    "simple": "evolution; development",
+    "standard": "evolution; development — change that happens over time"
+   }
+  },
+  "lemma": "évolution",
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "évolutions"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.vɔ.ly.sjɔ̃/",
+  "tl_simple": "C'est un changement qui se fait avec le temps.",
+  "tl_standard": "Transformation progressive d'une chose, d'une situation ou d'un être vivant au fil du temps."
+ },
+ {
+  "confidence": 0.95,
+  "example": "J'adore le chocolat chaud en hiver.",
+  "glosses": {
+   "en": {
+    "simple": "to love; to adore",
+    "standard": "to love very much; to adore — stronger than simple liking"
+   }
+  },
+  "lemma": "adorer",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "adoré"
+  },
+  "pos": "verb",
+  "pronunciation": "/a.dɔ.ʁe/",
+  "tl_simple": "C'est aimer quelque chose ou quelqu'un très, très fort.",
+  "tl_standard": "Aimer avec une très grande intensité, bien plus qu'un simple goût ou une simple affection."
+ }
+]

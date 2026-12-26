@@ -1,0 +1,500 @@
+[
+ {
+  "lemma": "pago",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpa.ɡo/",
+  "tl_simple": "Es el dinero que se da por algo que se compra o por un trabajo.",
+  "tl_standard": "Entrega de una cantidad de dinero debida por un bien, un servicio o una obligación.",
+  "example": "El pago de la casa es cada mes.",
+  "glosses": {
+   "en": {
+    "simple": "payment",
+    "standard": "payment — money given for something owed"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "pagos"
+  }
+ },
+ {
+  "lemma": "protección",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pɾo.tek.ˈsjon/",
+  "tl_simple": "Es lo que se hace para que una persona o una cosa esté segura y no sufra daño.",
+  "tl_standard": "Acción o conjunto de medidas que resguardan a alguien o algo de un peligro o daño.",
+  "example": "Los niños necesitan protección y cariño.",
+  "glosses": {
+   "en": {
+    "simple": "protection",
+    "standard": "protection — keeping someone or something safe from harm"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "publicar",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pu.bli.ˈkaɾ/",
+  "tl_simple": "Es hacer que un libro, una foto o una noticia llegue a mucha gente.",
+  "tl_standard": "Dar a conocer un texto, una imagen o una información poniéndolos al alcance del público.",
+  "example": "Ana va a publicar su primer libro.",
+  "glosses": {
+   "en": {
+    "simple": "to publish",
+    "standard": "to publish — to make a text or image available to the public"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "publicado",
+   "irregular": false,
+   "present_yo": "publico",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "sala",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈsa.la/",
+  "tl_simple": "Es una parte grande de una casa o de un edificio donde la gente se reúne o espera.",
+  "tl_standard": "Habitación amplia de una casa o de un edificio destinada a reuniones, esperas o actividades comunes.",
+  "example": "Esperamos en la sala hasta las tres.",
+  "glosses": {
+   "en": {
+    "simple": "room; hall",
+    "standard": "room; hall — a large room for meeting or waiting"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "salas"
+  }
+ },
+ {
+  "lemma": "señora",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/se.ˈɲo.ɾa/",
+  "tl_simple": "Es una mujer adulta, dicha con respeto.",
+  "tl_standard": "Mujer adulta, nombrada con respeto.",
+  "example": "La señora de la tienda es muy amable.",
+  "glosses": {
+   "en": {
+    "simple": "lady",
+    "standard": "lady — an adult woman, spoken of with respect"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "señoras",
+   "masculine": "señor"
+  }
+ },
+ {
+  "lemma": "sueño",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈswe.ɲo/",
+  "tl_simple": "Son las historias e imágenes que vemos en la mente mientras dormimos.",
+  "tl_standard": "Representaciones e historias que aparecen en la mente durante el dormir.",
+  "example": "Anoche tuve un sueño muy raro.",
+  "glosses": {
+   "en": {
+    "simple": "dream",
+    "standard": "dream — images and stories seen while asleep"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "sueños"
+  }
+ },
+ {
+  "lemma": "teléfono",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/te.ˈle.fo.no/",
+  "tl_simple": "Es un aparato que sirve para hablar con una persona que está lejos.",
+  "tl_standard": "Aparato que permite hablar a distancia con otra persona mediante una red de comunicación.",
+  "example": "Mi teléfono está sobre la mesa.",
+  "glosses": {
+   "en": {
+    "simple": "telephone; phone",
+    "standard": "telephone; phone — a device for speaking to someone far away"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "teléfonos"
+  }
+ },
+ {
+  "lemma": "transporte",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/tɾans.ˈpoɾ.te/",
+  "tl_simple": "Es la forma de llevar a las personas o las cosas de un lugar a otro.",
+  "tl_standard": "Sistema o medio usado para trasladar personas o mercancías de un lugar a otro.",
+  "example": "El autobús es un transporte barato.",
+  "glosses": {
+   "en": {
+    "simple": "transport",
+    "standard": "transport — a way of carrying people or goods from place to place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "transportes"
+  }
+ },
+ {
+  "lemma": "usuario",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/u.ˈswa.ɾjo/",
+  "tl_simple": "Es una persona que usa un servicio, una máquina o una página de internet.",
+  "tl_standard": "Persona que utiliza un servicio, un aparato o un sistema.",
+  "example": "Cada usuario tiene su propia clave.",
+  "glosses": {
+   "en": {
+    "simple": "user",
+    "standard": "user — a person who uses a service or system"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "usuarios",
+   "feminine": "usuaria"
+  }
+ },
+ {
+  "lemma": "acto",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈak.to/",
+  "tl_simple": "Es algo que una persona hace.",
+  "tl_standard": "Acción realizada por una persona, considerada en sí misma.",
+  "example": "Ayudar a un vecino es un acto bueno.",
+  "glosses": {
+   "en": {
+    "simple": "act",
+    "standard": "act — something that a person does"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "actos"
+  }
+ },
+ {
+  "lemma": "animal",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.ni.ˈmal/",
+  "tl_simple": "Es un ser vivo como un perro, un pájaro o un pez.",
+  "tl_standard": "Ser vivo que se alimenta de otros seres vivos y, en general, puede desplazarse.",
+  "example": "El caballo es un animal grande y fuerte.",
+  "glosses": {
+   "en": {
+    "simple": "animal",
+    "standard": "animal — a living being such as a dog, bird or fish"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "animales"
+  }
+ },
+ {
+  "lemma": "asociación",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.so.sja.ˈsjon/",
+  "tl_simple": "Es un grupo de personas que se juntan para hacer algo en común.",
+  "tl_standard": "Agrupación de personas unidas de forma estable para un fin común.",
+  "example": "La asociación de vecinos se reúne hoy.",
+  "glosses": {
+   "en": {
+    "simple": "association",
+    "standard": "association — a group of people joined for a shared purpose"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "asociaciones"
+  }
+ },
+ {
+  "lemma": "completo",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/kom.ˈple.to/",
+  "tl_simple": "Dice que algo tiene todas sus partes y no le falta nada.",
+  "tl_standard": "Que tiene todos los elementos o partes que debe tener, sin que falte ninguno.",
+  "example": "El informe está completo y claro.",
+  "glosses": {
+   "en": {
+    "simple": "complete",
+    "standard": "complete — having all its parts, with nothing missing"
+   }
+  },
+  "lexical": {
+   "feminine": "completa",
+   "plural": "completos",
+   "feminine_plural": "completas"
+  }
+ },
+ {
+  "lemma": "cuidado",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kwi.ˈda.do/",
+  "tl_simple": "Es la atención que se pone para que algo salga bien o para que nadie sufra daño.",
+  "tl_standard": "Atención y esmero puestos en hacer algo bien o en atender a una persona o cosa.",
+  "example": "El cuidado de los niños es un trabajo importante.",
+  "glosses": {
+   "en": {
+    "simple": "care",
+    "standard": "care — attention given to doing something well or looking after someone"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "cuidados"
+  }
+ },
+ {
+  "lemma": "deseo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.ˈse.o/",
+  "tl_simple": "Es las ganas de tener algo o de que pase algo.",
+  "tl_standard": "Sentimiento de querer tener, hacer o que ocurra algo.",
+  "example": "Su deseo es viajar a Japón.",
+  "glosses": {
+   "en": {
+    "simple": "desire; wish",
+    "standard": "desire; wish — a feeling of wanting something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "deseos"
+  }
+ },
+ {
+  "lemma": "detrás",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/de.ˈtɾas/",
+  "tl_simple": "Dice que una cosa está en la parte de atrás de otra.",
+  "tl_standard": "En la parte posterior de algo o en un lugar más alejado que el punto de referencia.",
+  "example": "El gato está detrás de la puerta.",
+  "glosses": {
+   "en": {
+    "simple": "behind",
+    "standard": "behind — at the back of something"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "directamente",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/di.ɾek.ta.ˈmen.te/",
+  "tl_simple": "Dice que algo se hace sin pasar por otra persona o por otro lugar.",
+  "tl_standard": "De manera inmediata, sin intermediarios ni rodeos.",
+  "example": "Habla directamente con la directora.",
+  "glosses": {
+   "en": {
+    "simple": "directly",
+    "standard": "directly — without anyone or anything in between"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "doctor",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/dok.ˈtoɾ/",
+  "tl_simple": "Va antes del nombre de una persona que cura a los enfermos o que estudió muchísimo.",
+  "tl_standard": "Título de respeto que se da a un médico o a quien ha alcanzado el grado académico más alto.",
+  "example": "El doctor Ruiz trabaja en el hospital.",
+  "glosses": {
+   "en": {
+    "simple": "doctor",
+    "standard": "doctor — a title of respect used before a name"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "doctores",
+   "feminine": "doctora"
+  }
+ },
+ {
+  "lemma": "edición",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/e.di.ˈsjon/",
+  "tl_simple": "Es cada versión de un libro que sale a la venta.",
+  "tl_standard": "Cada una de las versiones publicadas de una obra, con sus cambios respecto a las anteriores.",
+  "example": "Esta edición del libro tiene dibujos nuevos.",
+  "glosses": {
+   "en": {
+    "simple": "edition",
+    "standard": "edition — one published version of a book or work"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "ediciones"
+  }
+ },
+ {
+  "lemma": "escuchar",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/es.ku.ˈtʃaɾ/",
+  "tl_simple": "Es poner atención a un sonido o a lo que dice una persona.",
+  "tl_standard": "Prestar atención a un sonido, una voz o unas palabras para percibirlos.",
+  "example": "Me gusta escuchar música en el coche.",
+  "glosses": {
+   "en": {
+    "simple": "to listen",
+    "standard": "to listen — to pay attention to a sound or voice"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "escuchado",
+   "irregular": false,
+   "present_yo": "escucho",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "informe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/in.ˈfoɾ.me/",
+  "tl_simple": "Es un texto que cuenta lo que se sabe o lo que pasó sobre un tema.",
+  "tl_standard": "Documento o exposición que presenta datos y conclusiones sobre un asunto.",
+  "example": "El informe del mes está listo.",
+  "glosses": {
+   "en": {
+    "simple": "report",
+    "standard": "report — a document giving facts about a subject"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "informes"
+  }
+ },
+ {
+  "lemma": "material",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ma.te.ˈɾjal/",
+  "tl_simple": "Es de lo que está hecha una cosa, como la madera o el vidrio.",
+  "tl_standard": "Sustancia o conjunto de sustancias de las que está hecho un objeto.",
+  "example": "La mesa es de un material muy duro.",
+  "glosses": {
+   "en": {
+    "simple": "material",
+    "standard": "material — the substance that something is made of"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "materiales"
+  }
+ },
+ {
+  "lemma": "metro",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈme.tɾo/",
+  "tl_simple": "Es un tren que va bajo la tierra y lleva a la gente por la ciudad.",
+  "tl_standard": "Ferrocarril urbano, en gran parte subterráneo, que transporta pasajeros dentro de una ciudad.",
+  "example": "Voy al trabajo en metro cada día.",
+  "glosses": {
+   "en": {
+    "simple": "underground; subway",
+    "standard": "underground; subway — a city railway, mostly under the ground"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "metros"
+  }
+ },
+ {
+  "lemma": "pareja",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/pa.ˈɾe.xa/",
+  "tl_simple": "Es la persona con la que alguien tiene una relación de amor.",
+  "tl_standard": "Persona con la que otra mantiene una relación sentimental estable.",
+  "example": "Mi pareja y yo vivimos en Madrid.",
+  "glosses": {
+   "en": {
+    "simple": "partner",
+    "standard": "partner — the person someone is in a romantic relationship with"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "parejas"
+  }
+ },
+ {
+  "lemma": "perfecto",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/peɾ.ˈfek.to/",
+  "tl_simple": "Dice que algo está tan bien que no se puede mejorar.",
+  "tl_standard": "Que no tiene ningún defecto y reúne todas las cualidades deseables.",
+  "example": "El día fue perfecto para pasear.",
+  "glosses": {
+   "en": {
+    "simple": "perfect",
+    "standard": "perfect — so good that it cannot be improved"
+   }
+  },
+  "lexical": {
+   "feminine": "perfecta",
+   "plural": "perfectos",
+   "feminine_plural": "perfectas"
+  }
+ }
+]

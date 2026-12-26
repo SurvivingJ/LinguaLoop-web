@@ -1,0 +1,482 @@
+[
+ {
+  "lemma": "clase",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈkla.se/",
+  "tl_simple": "Es el tiempo en que un profesor enseña algo a un grupo.",
+  "tl_standard": "Sesión o periodo de enseñanza de una materia, normalmente con un profesor y un grupo de alumnos.",
+  "example": "Hoy tenemos clase de español a las diez.",
+  "glosses": {
+   "en": {
+    "simple": "class; lesson",
+    "standard": "class; lesson — a teaching session with a teacher"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "clases"
+  }
+ },
+ {
+  "lemma": "cuánto",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkwan.to/",
+  "tl_simple": "Se usa para preguntar por una cantidad o un número.",
+  "tl_standard": "Palabra interrogativa que pregunta por la cantidad o el número de algo.",
+  "example": "¿Cuánto cuesta este libro?",
+  "glosses": {
+   "en": {
+    "simple": "how much; how many",
+    "standard": "how much; how many — in questions about quantity"
+   }
+  },
+  "lexical": {
+   "forms": "cuánta, cuántos, cuántas"
+  }
+ },
+ {
+  "lemma": "ello",
+  "pos": "pronoun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈe.ʝo/",
+  "tl_simple": "Es una palabra formal para hablar de una idea o de una cosa ya dicha, después de palabras como por o de.",
+  "tl_standard": "Pronombre neutro formal que se refiere a una idea o cosa ya mencionada, usado tras preposición.",
+  "example": "Hablamos de ello ayer por la tarde.",
+  "glosses": {
+   "en": {
+    "simple": "it",
+    "standard": "it — neuter, formal, after a preposition"
+   }
+  },
+  "lexical": {
+   "gender": "neuter"
+  }
+ },
+ {
+  "lemma": "largo",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈlaɾ.ɣo/",
+  "tl_simple": "Dice que una cosa mide mucho de un lado al otro o dura mucho tiempo.",
+  "tl_standard": "Que tiene mucha longitud o una duración considerable.",
+  "example": "El río es muy largo.",
+  "glosses": {
+   "en": {
+    "simple": "long",
+    "standard": "long — in length or duration"
+   }
+  },
+  "lexical": {
+   "feminine": "larga",
+   "plural": "largos"
+  }
+ },
+ {
+  "lemma": "ninguno",
+  "pos": "determiner",
+  "confidence": 0.93,
+  "pronunciation": "/nin.ˈɣu.no/",
+  "tl_simple": "Dice que no hay ni una sola persona o cosa de un grupo.",
+  "tl_standard": "Determinante que expresa la ausencia total de personas o cosas de un tipo.",
+  "example": "No tengo ningún problema hoy.",
+  "glosses": {
+   "en": {
+    "simple": "none; not any",
+    "standard": "none; not any; no — ningún before a masculine noun"
+   }
+  },
+  "lexical": {
+   "forms": "ningún, ninguna"
+  }
+ },
+ {
+  "lemma": "orden",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈoɾ.ðen/",
+  "tl_simple": "Es la forma de poner las cosas una después de otra, cada una en su sitio.",
+  "tl_standard": "Disposición de las cosas o de los hechos en una secuencia o según una regla.",
+  "example": "Pon los libros en orden, por favor.",
+  "glosses": {
+   "en": {
+    "simple": "order; sequence",
+    "standard": "order; sequence — arrangement, el orden (not a command)"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "órdenes"
+  }
+ },
+ {
+  "lemma": "puesto",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈpwes.to/",
+  "tl_simple": "Es el trabajo o el lugar que una persona tiene en una empresa.",
+  "tl_standard": "Empleo o cargo que una persona ocupa en una organización.",
+  "example": "Ana tiene un puesto importante en la empresa.",
+  "glosses": {
+   "en": {
+    "simple": "job; post; position",
+    "standard": "job; post; position — a role in an organization"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "puestos"
+  }
+ },
+ {
+  "lemma": "realmente",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/re.al.ˈmen.te/",
+  "tl_simple": "Dice que algo es verdad de verdad, no solo en apariencia.",
+  "tl_standard": "Adverbio que afirma que algo es cierto o que ocurre en realidad.",
+  "example": "Estoy realmente cansado hoy.",
+  "glosses": {
+   "en": {
+    "simple": "really; actually",
+    "standard": "really; actually; truly — in reality"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "alto",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈal.to/",
+  "tl_simple": "Dice que una persona o una cosa mide mucho hacia arriba.",
+  "tl_standard": "Que tiene mucha altura o está a gran distancia del suelo.",
+  "example": "Mi hermano es muy alto.",
+  "glosses": {
+   "en": {
+    "simple": "tall; high",
+    "standard": "tall; high — of people, buildings or places"
+   }
+  },
+  "lexical": {
+   "feminine": "alta",
+   "plural": "altos"
+  }
+ },
+ {
+  "lemma": "demás",
+  "pos": "determiner",
+  "confidence": 0.92,
+  "pronunciation": "/de.ˈmas/",
+  "tl_simple": "Habla de las otras personas o cosas de un grupo, las que no nombramos.",
+  "tl_standard": "Determinante que se refiere al resto de las personas o cosas de un conjunto.",
+  "example": "Los demás estudiantes llegan mañana.",
+  "glosses": {
+   "en": {
+    "simple": "the rest; the others",
+    "standard": "the rest; the others; the remaining — los demás"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "diferente",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/di.fe.ˈɾen.te/",
+  "tl_simple": "Dice que una cosa no es igual a otra.",
+  "tl_standard": "Que no es igual a otra persona o cosa con la que se compara.",
+  "example": "Este libro es diferente del otro.",
+  "glosses": {
+   "en": {
+    "simple": "different",
+    "standard": "different; distinct — not the same as another"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "diferentes"
+  }
+ },
+ {
+  "lemma": "español",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/es.pa.ˈɲol/",
+  "tl_simple": "Es la lengua que se habla en España y en muchos países de América.",
+  "tl_standard": "Lengua romance hablada en España y en gran parte de América Latina.",
+  "example": "Estudio español todos los días.",
+  "glosses": {
+   "en": {
+    "simple": "Spanish",
+    "standard": "Spanish — the language"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el"
+  }
+ },
+ {
+  "lemma": "junto",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ˈxun.to/",
+  "tl_simple": "Dice que dos o más personas o cosas están en el mismo lugar o hacen algo en grupo.",
+  "tl_standard": "Que está con otras personas o cosas en el mismo lugar o en la misma actividad.",
+  "example": "Vamos a comer juntos mañana.",
+  "glosses": {
+   "en": {
+    "simple": "together",
+    "standard": "together — in the same place or group"
+   }
+  },
+  "lexical": {
+   "feminine": "junta",
+   "plural": "juntos"
+  }
+ },
+ {
+  "lemma": "lista",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlis.ta/",
+  "tl_simple": "Es un papel o una nota con nombres o cosas escritos uno debajo de otro.",
+  "tl_standard": "Relación escrita de personas o cosas, normalmente en orden.",
+  "example": "Hice una lista de compras para hoy.",
+  "glosses": {
+   "en": {
+    "simple": "list",
+    "standard": "list — written set of names or things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "listas"
+  }
+ },
+ {
+  "lemma": "medio",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈme.ðjo/",
+  "tl_simple": "Es algo que sirve para hacer una cosa o para comunicar ideas a mucha gente.",
+  "tl_standard": "Recurso o canal que sirve para realizar algo o para transmitir información.",
+  "example": "La radio es un medio de comunicación importante.",
+  "glosses": {
+   "en": {
+    "simple": "means; medium",
+    "standard": "means; medium — medios de comunicación: the media"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "medios"
+  }
+ },
+ {
+  "lemma": "personal",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/peɾ.so.ˈnal/",
+  "tl_simple": "Dice que algo es de una persona y solo para ella.",
+  "tl_standard": "Que pertenece a una persona en particular o se refiere a su vida privada.",
+  "example": "Este es mi teléfono personal.",
+  "glosses": {
+   "en": {
+    "simple": "personal",
+    "standard": "personal; private — of a particular person"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "personales"
+  }
+ },
+ {
+  "lemma": "total",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/to.ˈtal/",
+  "tl_simple": "Dice que algo es todo, sin que falte ninguna parte.",
+  "tl_standard": "Que comprende la totalidad de algo, sin excepción.",
+  "example": "El precio total es muy alto.",
+  "glosses": {
+   "en": {
+    "simple": "total; whole",
+    "standard": "total; whole; complete — all of it"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "totales"
+  }
+ },
+ {
+  "lemma": "tratar",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/tɾa.ˈtaɾ/",
+  "tl_simple": "Es la forma de actuar con una persona, bien o mal.",
+  "tl_standard": "Actuar o comportarse de una determinada manera con una persona.",
+  "example": "Ella trata muy bien a sus estudiantes.",
+  "glosses": {
+   "en": {
+    "simple": "to treat",
+    "standard": "to treat — to behave towards a person"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "tratado",
+   "present_yo": "trato"
+  }
+ },
+ {
+  "lemma": "video",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbi.ðe.o/",
+  "tl_simple": "Es una grabación con imágenes que se mueven y sonido, para ver en una pantalla.",
+  "tl_standard": "Grabación de imágenes en movimiento con sonido que se reproduce en una pantalla.",
+  "example": "Vimos un video muy divertido ayer.",
+  "glosses": {
+   "en": {
+    "simple": "video",
+    "standard": "video — recording with moving images"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "videos"
+  }
+ },
+ {
+  "lemma": "web",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈweb/",
+  "tl_simple": "Es una página o un lugar en internet con información para leer o usar.",
+  "tl_standard": "Sitio o página de internet que ofrece información o servicios.",
+  "example": "Busqué la información en la web.",
+  "glosses": {
+   "en": {
+    "simple": "web; website",
+    "standard": "web; website — a site on the internet"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "webs"
+  }
+ },
+ {
+  "lemma": "base",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈba.se/",
+  "tl_simple": "Es la parte de abajo que sostiene algo, o la idea principal de algo.",
+  "tl_standard": "Parte inferior que sostiene algo o fundamento principal de una cosa.",
+  "example": "La base de la mesa es de madera.",
+  "glosses": {
+   "en": {
+    "simple": "base; basis",
+    "standard": "base; basis; foundation"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "bases"
+  }
+ },
+ {
+  "lemma": "camino",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.ˈmi.no/",
+  "tl_simple": "Es por donde van las personas o los coches para llegar a un lugar.",
+  "tl_standard": "Vía o ruta por la que se va de un lugar a otro.",
+  "example": "Este camino va al pueblo.",
+  "glosses": {
+   "en": {
+    "simple": "road; path; way",
+    "standard": "road; path; way — route to a place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "caminos"
+  }
+ },
+ {
+  "lemma": "empresa",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/em.ˈpɾe.sa/",
+  "tl_simple": "Es un grupo de personas que trabajan juntas para vender algo o dar un servicio.",
+  "tl_standard": "Organización que realiza una actividad comercial o industrial.",
+  "example": "Mi hermana trabaja en una empresa grande.",
+  "glosses": {
+   "en": {
+    "simple": "company; firm",
+    "standard": "company; firm; business"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "empresas"
+  }
+ },
+ {
+  "lemma": "especial",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/es.pe.ˈsjal/",
+  "tl_simple": "Dice que algo no es normal y es diferente de lo demás.",
+  "tl_standard": "Que se distingue de lo común o normal por alguna cualidad.",
+  "example": "Hoy es un día especial para mí.",
+  "glosses": {
+   "en": {
+    "simple": "special",
+    "standard": "special — different from the ordinary"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "especiales"
+  }
+ },
+ {
+  "lemma": "hola",
+  "pos": "interjection",
+  "confidence": 0.97,
+  "pronunciation": "/ˈo.la/",
+  "tl_simple": "Se dice al llegar o al ver a una persona para saludarla.",
+  "tl_standard": "Interjección usada como saludo al encontrarse con alguien.",
+  "example": "¡Hola! ¿Cómo estás hoy?",
+  "glosses": {
+   "en": {
+    "simple": "hello; hi",
+    "standard": "hello; hi — a greeting"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ }
+]

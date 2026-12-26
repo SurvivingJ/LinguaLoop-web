@@ -1,0 +1,505 @@
+[
+ {
+  "lemma": "peggio",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpɛd.dʒo/",
+  "tl_simple": "Dice che una cosa va male più di prima o più di un'altra.",
+  "tl_standard": "In modo più cattivo o con un risultato più negativo rispetto a prima o a qualcos'altro.",
+  "example": "Oggi sto peggio di ieri.",
+  "glosses": {
+   "en": {
+    "simple": "worse",
+    "standard": "worse; more badly — in a more negative way"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "purtroppo",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/pur.ˈtrɔp.po/",
+  "tl_simple": "Si dice con dispiacere quando succede una cosa brutta o sfortunata.",
+  "tl_standard": "Con dispiacere, per sfortuna, a causa di un fatto negativo.",
+  "example": "Purtroppo oggi piove e restiamo a casa.",
+  "glosses": {
+   "en": {
+    "simple": "unfortunately",
+    "standard": "unfortunately — sadly, because of bad luck"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "voto",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈvɔ.to/",
+  "tl_simple": "È la scelta che una persona esprime quando un gruppo deve decidere qualcosa.",
+  "tl_standard": "Scelta espressa da un cittadino in un'elezione o da un membro di un gruppo in una decisione comune.",
+  "example": "Ho dato il mio voto a Maria.",
+  "glosses": {
+   "en": {
+    "simple": "vote",
+    "standard": "vote; ballot — a choice made in an election"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "voti"
+  }
+ },
+ {
+  "lemma": "diretto",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/di.ˈrɛt.to/",
+  "tl_simple": "Va verso una persona o un luogo senza passare da altri.",
+  "tl_standard": "Che va o arriva a destinazione senza deviazioni o intermediari.",
+  "example": "C'è un volo diretto per Roma.",
+  "glosses": {
+   "en": {
+    "simple": "direct",
+    "standard": "direct; straight — without stops or intermediaries"
+   }
+  },
+  "lexical": {
+   "feminine": "diretta",
+   "plural_m": "diretti",
+   "plural_f": "dirette"
+  }
+ },
+ {
+  "lemma": "diretto",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/di.ˈrɛt.to/",
+  "tl_simple": "È un treno che va da una città a un'altra senza cambiare treno.",
+  "tl_standard": "Treno che collega due stazioni senza che i viaggiatori debbano cambiare convoglio.",
+  "example": "Prendo il diretto per Milano alle otto.",
+  "glosses": {
+   "en": {
+    "simple": "direct train",
+    "standard": "direct train — no change of train needed"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "diretti"
+  }
+ },
+ {
+  "lemma": "consentire",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/kon.sen.ˈti.re/",
+  "tl_simple": "Lasciare che una cosa succeda o che una persona la faccia.",
+  "tl_standard": "Dare il permesso di fare qualcosa o lasciare che accada.",
+  "example": "Il direttore consente ai dipendenti di uscire prima.",
+  "glosses": {
+   "en": {
+    "simple": "allow; permit",
+    "standard": "allow; permit — give permission for something"
+   }
+  },
+  "lexical": {
+   "class": "-ire",
+   "auxiliary": "avere",
+   "past_participle": "consentito",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "permesso",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/per.ˈmes.so/",
+  "tl_simple": "È il sì di una persona che può dire se una cosa si può fare o no.",
+  "tl_standard": "Autorizzazione a fare qualcosa data da chi ne ha il diritto o il potere.",
+  "example": "Ho il permesso di uscire prima oggi.",
+  "glosses": {
+   "en": {
+    "simple": "permission",
+    "standard": "permission — being allowed to do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "permessi"
+  }
+ },
+ {
+  "lemma": "lega",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈle.ɡa/",
+  "tl_simple": "È un gruppo di squadre o di persone unite per uno scopo comune.",
+  "tl_standard": "Associazione di persone, squadre o gruppi uniti da uno scopo comune.",
+  "example": "La nostra squadra gioca in una lega locale.",
+  "glosses": {
+   "en": {
+    "simple": "league",
+    "standard": "league; association — group united for a common purpose"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "leghe"
+  }
+ },
+ {
+  "lemma": "spagnolo",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/spaɲ.ˈɲɔ.lo/",
+  "tl_simple": "Viene dalla Spagna o riguarda quel paese e la sua gente.",
+  "tl_standard": "Che appartiene alla Spagna o è proprio della Spagna e dei suoi abitanti.",
+  "example": "Mi piace molto la cucina spagnola.",
+  "glosses": {
+   "en": {
+    "simple": "Spanish",
+    "standard": "Spanish — from or relating to Spain"
+   }
+  },
+  "lexical": {
+   "feminine": "spagnola",
+   "plural_m": "spagnoli",
+   "plural_f": "spagnole"
+  }
+ },
+ {
+  "lemma": "spagnolo",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/spaɲ.ˈɲɔ.lo/",
+  "tl_simple": "È la lingua che si parla in Spagna e in molti paesi dell'America Latina.",
+  "tl_standard": "Lingua romanza parlata in Spagna e in gran parte dell'America Latina.",
+  "example": "Studio lo spagnolo da due anni.",
+  "glosses": {
+   "en": {
+    "simple": "Spanish",
+    "standard": "Spanish — the language, not a person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "lo"
+  }
+ },
+ {
+  "lemma": "nave",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈna.ve/",
+  "tl_simple": "È una barca molto grande che viaggia sull'acqua e porta persone o cose.",
+  "tl_standard": "Grande imbarcazione che trasporta persone o merci sul mare o sui fiumi.",
+  "example": "La nave arriva al porto domani mattina.",
+  "glosses": {
+   "en": {
+    "simple": "ship",
+    "standard": "ship; vessel — large boat for sea travel"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "navi"
+  }
+ },
+ {
+  "lemma": "capello",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ka.ˈpel.lo/",
+  "tl_simple": "È uno dei fili sottili che crescono sulla pelle, soprattutto sulla testa.",
+  "tl_standard": "Filo sottile che cresce sulla pelle, soprattutto sulla testa.",
+  "example": "Hai un capello sulla giacca.",
+  "glosses": {
+   "en": {
+    "simple": "hair",
+    "standard": "hair — one strand on the head or body"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "capelli"
+  }
+ },
+ {
+  "lemma": "combattere",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kom.ˈbat.te.re/",
+  "tl_simple": "Lottare con forza contro una persona, un gruppo o un problema.",
+  "tl_standard": "Lottare con le armi o con altri mezzi contro un nemico, un pericolo o un'ingiustizia.",
+  "example": "I soldati combattono per difendere la città.",
+  "glosses": {
+   "en": {
+    "simple": "fight; combat",
+    "standard": "fight; combat — struggle against an enemy or problem"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "combattuto",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "dettaglio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/det.ˈtaʎ.ʎo/",
+  "tl_simple": "È una piccola parte o una piccola informazione di una cosa o di una storia.",
+  "tl_standard": "Elemento particolare e minuto di un insieme, di un fatto o di una descrizione.",
+  "example": "Raccontami ogni dettaglio della giornata.",
+  "glosses": {
+   "en": {
+    "simple": "detail",
+    "standard": "detail — one small particular fact or part"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "dettagli"
+  }
+ },
+ {
+  "lemma": "tentare",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ten.ˈta.re/",
+  "tl_simple": "Provare a fare una cosa o a ottenere qualcosa.",
+  "tl_standard": "Fare uno sforzo per riuscire in qualcosa o per ottenere un risultato.",
+  "example": "Tenta di aprire la porta con questa chiave.",
+  "glosses": {
+   "en": {
+    "simple": "try; attempt",
+    "standard": "try; attempt — make an effort to do something"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "tentato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "bloccare",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/blok.ˈka.re/",
+  "tl_simple": "Fermare una persona o una cosa, o impedire che qualcosa si usi.",
+  "tl_standard": "Impedire il movimento, il passaggio o l'uso di qualcuno o qualcosa.",
+  "example": "Un albero caduto blocca la strada.",
+  "glosses": {
+   "en": {
+    "simple": "block",
+    "standard": "block — stop movement, passage or use"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "bloccato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "medio",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈmɛ.djo/",
+  "tl_simple": "Sta in mezzo, o non è né grande né piccolo.",
+  "tl_standard": "Che si trova in una posizione o a un livello intermedio tra due estremi.",
+  "example": "È un uomo di altezza media.",
+  "glosses": {
+   "en": {
+    "simple": "medium; average",
+    "standard": "medium; average; middle — neither large nor small"
+   }
+  },
+  "lexical": {
+   "feminine": "media",
+   "plural_m": "medi",
+   "plural_f": "medie"
+  }
+ },
+ {
+  "lemma": "ampio",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈam.pjo/",
+  "tl_simple": "È molto grande o ha molto spazio, e non è stretto o piccolo.",
+  "tl_standard": "Che ha grande estensione, molto spazio o comprende molte cose.",
+  "example": "La cucina è ampia e luminosa.",
+  "glosses": {
+   "en": {
+    "simple": "wide; spacious",
+    "standard": "wide; spacious; extensive — large in size or extent"
+   }
+  },
+  "lexical": {
+   "feminine": "ampia",
+   "plural_m": "ampi",
+   "plural_f": "ampie"
+  }
+ },
+ {
+  "lemma": "vendita",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈven.di.ta/",
+  "tl_simple": "È quando qualcuno dà una cosa o un servizio e riceve soldi in cambio.",
+  "tl_standard": "Cessione di un bene o di un servizio a un compratore in cambio di un prezzo in denaro.",
+  "example": "La vendita della casa è domani.",
+  "glosses": {
+   "en": {
+    "simple": "sale; selling",
+    "standard": "sale; selling — giving something in exchange for money"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "vendite"
+  }
+ },
+ {
+  "lemma": "scrittore",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/skrit.ˈto.re/",
+  "tl_simple": "È una persona che scrive libri, storie o altri testi.",
+  "tl_standard": "Persona che compone testi scritti, soprattutto opere letterarie come romanzi o racconti.",
+  "example": "Questo scrittore ha pubblicato molti romanzi.",
+  "glosses": {
+   "en": {
+    "simple": "writer",
+    "standard": "writer; author — person who writes books or other texts"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "lo",
+   "plural": "scrittori",
+   "feminine": "scrittrice"
+  }
+ },
+ {
+  "lemma": "collega",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/kol.ˈlɛ.ɡa/",
+  "tl_simple": "È una persona che lavora con te o fa il tuo stesso lavoro.",
+  "tl_standard": "Persona che svolge la stessa professione o lavora nella stessa organizzazione.",
+  "example": "La mia collega arriva alle nove.",
+  "glosses": {
+   "en": {
+    "simple": "colleague",
+    "standard": "colleague; co-worker — person you work with"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "il/la",
+   "plural": "colleghi",
+   "plural_f": "colleghe"
+  }
+ },
+ {
+  "lemma": "cattivo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/kat.ˈti.vo/",
+  "tl_simple": "Non è buono: può essere brutto, fare male o funzionare male.",
+  "tl_standard": "Che ha qualità negative, è spiacevole o dannoso, o non è come dovrebbe essere.",
+  "example": "È un cattivo esempio per i bambini.",
+  "glosses": {
+   "en": {
+    "simple": "bad",
+    "standard": "bad — poor, unpleasant or harmful"
+   }
+  },
+  "lexical": {
+   "feminine": "cattiva",
+   "plural_m": "cattivi",
+   "plural_f": "cattive"
+  }
+ },
+ {
+  "lemma": "abitante",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/a.bi.ˈtan.te/",
+  "tl_simple": "È una persona che vive in un paese, in una città o in un luogo.",
+  "tl_standard": "Persona che risiede stabilmente in un luogo, come una città o un paese.",
+  "example": "Ogni abitante del paese conosce la piazza.",
+  "glosses": {
+   "en": {
+    "simple": "inhabitant; resident",
+    "standard": "inhabitant; resident — person who lives in a place"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "l'",
+   "plural": "abitanti"
+  }
+ },
+ {
+  "lemma": "muovere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmwɔ.ve.re/",
+  "tl_simple": "Far cambiare posto a una cosa o a una parte del corpo.",
+  "tl_standard": "Spostare qualcosa o cambiare la posizione di una parte del corpo.",
+  "example": "Muovi la sedia vicino al tavolo.",
+  "glosses": {
+   "en": {
+    "simple": "move",
+    "standard": "move — change the position of something"
+   }
+  },
+  "lexical": {
+   "class": "-ere",
+   "auxiliary": "avere",
+   "past_participle": "mosso",
+   "irregular": true,
+   "present_io": "muovo"
+  }
+ },
+ {
+  "lemma": "analisi",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.ˈna.li.zi/",
+  "tl_simple": "È uno studio attento di una cosa, parte per parte, per capirla bene.",
+  "tl_standard": "Esame accurato di qualcosa nei suoi elementi per comprenderne la natura o le cause.",
+  "example": "L'analisi del testo richiede tempo.",
+  "glosses": {
+   "en": {
+    "simple": "analysis",
+    "standard": "analysis — careful study of parts to understand"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "analisi"
+  }
+ }
+]

@@ -1,0 +1,462 @@
+[
+  {
+    "confidence": 0.95,
+    "example": "Vieni a cena da noi domani?",
+    "glosses": {
+      "en": {
+        "simple": "to come",
+        "standard": "to come; to arrive — toward the speaker or listener"
+      }
+    },
+    "lemma": "venire",
+    "lexical": {
+      "auxiliary": "essere",
+      "class": "-ire",
+      "irregular": true
+    },
+    "pos": "verb",
+    "pronunciation": "/ve.ˈni.re/",
+    "tl_simple": "Vuol dire arrivare in un posto dove sta chi parla o chi ascolta.",
+    "tl_standard": "Verbo che indica il muoversi verso il luogo di chi parla o di chi ascolta."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Il gatto è tra due sedie.",
+    "glosses": {
+      "en": {
+        "simple": "between",
+        "standard": "between; among"
+      }
+    },
+    "lemma": "tra",
+    "lexical": {},
+    "pos": "preposition",
+    "pronunciation": "/ˈtra/",
+    "tl_simple": "Dice che una cosa sta in mezzo a due o più cose.",
+    "tl_standard": "Preposizione che indica la posizione in mezzo a due o più persone o cose."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Prima mangio, poi studio.",
+    "glosses": {
+      "en": {
+        "simple": "before",
+        "standard": "before; earlier; beforehand"
+      }
+    },
+    "lemma": "prima",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈpri.ma/",
+    "tl_simple": "Dice che una cosa succede in un momento più presto di un'altra.",
+    "tl_standard": "Avverbio che indica che un'azione avviene in un momento anteriore a un altro."
+  },
+  {
+    "confidence": 0.92,
+    "example": "Loro abitano vicino alla scuola.",
+    "glosses": {
+      "en": {
+        "simple": "they",
+        "standard": "they; them — stressed form"
+      }
+    },
+    "lemma": "loro",
+    "lexical": {
+      "number": "pl",
+      "person": "3",
+      "stressed": true
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈlo.ro/",
+    "tl_simple": "Si usa per parlare di un gruppo di persone, con più forza.",
+    "tl_standard": "Pronome personale tonico di terza persona plurale che indica un gruppo di persone già nominate."
+  },
+  {
+    "confidence": 0.94,
+    "example": "La loro casa è grande.",
+    "glosses": {
+      "en": {
+        "simple": "their",
+        "standard": "their — invariable, used with the article"
+      }
+    },
+    "lemma": "loro",
+    "lexical": {
+      "invariable": true,
+      "number": "pl",
+      "person": "3"
+    },
+    "pos": "determiner",
+    "pronunciation": "/ˈlo.ro/",
+    "tl_simple": "Dice che una cosa è di un gruppo di persone.",
+    "tl_standard": "Aggettivo possessivo di terza persona plurale che indica ciò che appartiene a un gruppo di persone."
+  },
+  {
+    "confidence": 0.97,
+    "example": "Ho due sorelle.",
+    "glosses": {
+      "en": {
+        "simple": "two",
+        "standard": "two — invariable numeral"
+      }
+    },
+    "lemma": "due",
+    "lexical": {
+      "invariable": true
+    },
+    "pos": "numeral",
+    "pronunciation": "/ˈdu.e/",
+    "tl_simple": "Vuol dire uno più uno.",
+    "tl_standard": "Numerale cardinale che indica una quantità pari a uno più uno."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Aspetto da un'ora.",
+    "glosses": {
+      "en": {
+        "simple": "hour",
+        "standard": "hour — sixty minutes"
+      }
+    },
+    "lemma": "ora",
+    "lexical": {
+      "article": "la",
+      "gender": "f",
+      "plural": "ore"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈɔ.ra/",
+    "tl_simple": "È un pezzo di tempo lungo sessanta minuti.",
+    "tl_standard": "Unità di misura del tempo pari a sessanta minuti."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Ora devo andare a casa.",
+    "glosses": {
+      "en": {
+        "simple": "now",
+        "standard": "now; at present"
+      }
+    },
+    "lemma": "ora",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈɔ.ra/",
+    "tl_simple": "Dice che una cosa succede in questo momento.",
+    "tl_standard": "Avverbio che indica il momento presente in cui si parla."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Ho comprato un telefono nuovo.",
+    "glosses": {
+      "en": {
+        "simple": "new",
+        "standard": "new; recent"
+      }
+    },
+    "lemma": "nuovo",
+    "lexical": {
+      "feminine": "nuova",
+      "plural_f": "nuove",
+      "plural_m": "nuovi"
+    },
+    "pos": "adjective",
+    "pronunciation": "/ˈnwɔ.vo/",
+    "tl_simple": "Dice che una cosa non c'era prima o è arrivata da poco.",
+    "tl_standard": "Aggettivo che indica qualcosa che non esisteva prima o che è recente."
+  },
+  {
+    "confidence": 0.9,
+    "example": "Fallo così, con calma.",
+    "glosses": {
+      "en": {
+        "simple": "like this",
+        "standard": "like this; so; thus — manner"
+      }
+    },
+    "lemma": "così",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ko.ˈsi/",
+    "tl_simple": "Si usa per mostrare in che modo si fa una cosa.",
+    "tl_standard": "Avverbio che indica il modo in cui avviene un'azione, con riferimento a quanto mostrato o detto."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Dopo cena guardiamo un film.",
+    "glosses": {
+      "en": {
+        "simple": "after",
+        "standard": "after — following in time"
+      }
+    },
+    "lemma": "dopo",
+    "lexical": {},
+    "pos": "preposition",
+    "pronunciation": "/ˈdo.po/",
+    "tl_simple": "Dice che una cosa viene quando un'altra è finita.",
+    "tl_standard": "Preposizione che indica posteriorità nel tempo rispetto a un momento o a un evento."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Ora studio, dopo esco.",
+    "glosses": {
+      "en": {
+        "simple": "afterwards",
+        "standard": "afterwards; later"
+      }
+    },
+    "lemma": "dopo",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈdo.po/",
+    "tl_simple": "Dice che una cosa succede più tardi, quando un'altra è finita.",
+    "tl_standard": "Avverbio che indica un momento successivo a quello di cui si parla."
+  },
+  {
+    "confidence": 0.92,
+    "example": "Abbiamo la stessa età.",
+    "glosses": {
+      "en": {
+        "simple": "same",
+        "standard": "the same; equal"
+      }
+    },
+    "lemma": "stesso",
+    "lexical": {
+      "feminine": "stessa",
+      "plural_f": "stesse",
+      "plural_m": "stessi"
+    },
+    "pos": "adjective",
+    "pronunciation": "/ˈstes.so/",
+    "tl_simple": "Dice che due cose sono uguali e non diverse.",
+    "tl_standard": "Aggettivo che indica uguaglianza con una persona o cosa già nominata."
+  },
+  {
+    "confidence": 0.9,
+    "example": "Sono proprio stanco oggi.",
+    "glosses": {
+      "en": {
+        "simple": "really",
+        "standard": "really; truly"
+      }
+    },
+    "lemma": "proprio",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈprɔ.prjo/",
+    "tl_simple": "Si usa per dare più forza a quello che si dice.",
+    "tl_standard": "Avverbio che rafforza il significato di un aggettivo o di un'affermazione."
+  },
+  {
+    "confidence": 0.92,
+    "example": "Ognuno ha la propria stanza.",
+    "glosses": {
+      "en": {
+        "simple": "own",
+        "standard": "one's own — belonging to the subject"
+      }
+    },
+    "lemma": "proprio",
+    "lexical": {
+      "feminine": "propria",
+      "plural_f": "proprie",
+      "plural_m": "propri"
+    },
+    "pos": "adjective",
+    "pronunciation": "/ˈprɔ.prjo/",
+    "tl_simple": "Dice che una cosa è di una persona e non di altri.",
+    "tl_standard": "Aggettivo possessivo che indica ciò che appartiene al soggetto della frase."
+  },
+  {
+    "confidence": 0.95,
+    "example": "La nostra casa è piccola.",
+    "glosses": {
+      "en": {
+        "simple": "our",
+        "standard": "our — first person plural"
+      }
+    },
+    "lemma": "nostro",
+    "lexical": {
+      "feminine": "nostra",
+      "number": "pl",
+      "person": "1",
+      "plural_f": "nostre",
+      "plural_m": "nostri"
+    },
+    "pos": "determiner",
+    "pronunciation": "/ˈnɔ.stro/",
+    "tl_simple": "Dice che una cosa è mia e di altre persone con me.",
+    "tl_standard": "Aggettivo possessivo di prima persona plurale che indica ciò che appartiene a chi parla e ad altri."
+  },
+  {
+    "confidence": 0.9,
+    "example": "Vuoi del pane? Ne prendo un po'.",
+    "glosses": {
+      "en": {
+        "simple": "some",
+        "standard": "some; a quantity of it or them"
+      }
+    },
+    "lemma": "ne",
+    "lexical": {
+      "clitic": true,
+      "invariable": true
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈne/",
+    "tl_simple": "Si usa per parlare di una parte di una cosa già nominata.",
+    "tl_standard": "Pronome atono partitivo che indica una parte o una quantità di qualcosa già nominato."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Mangio e poi vado a letto.",
+    "glosses": {
+      "en": {
+        "simple": "then",
+        "standard": "then; afterwards; next"
+      }
+    },
+    "lemma": "poi",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈpɔi/",
+    "tl_simple": "Dice che una cosa succede dopo un'altra cosa.",
+    "tl_standard": "Avverbio che indica che un'azione segue un'altra nel tempo."
+  },
+  {
+    "confidence": 0.94,
+    "example": "Lei è sempre gentile.",
+    "glosses": {
+      "en": {
+        "simple": "always",
+        "standard": "always; all the time"
+      }
+    },
+    "lemma": "sempre",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈsɛm.pre/",
+    "tl_simple": "Dice che una cosa succede tutte le volte o in ogni momento.",
+    "tl_standard": "Avverbio che indica che qualcosa avviene in ogni momento o in ogni occasione."
+  },
+  {
+    "confidence": 0.93,
+    "example": "So dove abita Marco.",
+    "glosses": {
+      "en": {
+        "simple": "to know",
+        "standard": "to know — a fact, not by acquaintance"
+      }
+    },
+    "lemma": "sapere",
+    "lexical": {
+      "auxiliary": "avere",
+      "class": "-ere",
+      "irregular": true
+    },
+    "pos": "verb",
+    "pronunciation": "/sa.ˈpe.re/",
+    "tl_simple": "Vuol dire avere una notizia o un fatto nella testa.",
+    "tl_standard": "Verbo che indica l'avere conoscenza di un fatto, di una notizia o di una verità."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Vieni con me al mercato.",
+    "glosses": {
+      "en": {
+        "simple": "me",
+        "standard": "me — stressed form, after prepositions"
+      }
+    },
+    "lemma": "me",
+    "lexical": {
+      "number": "sg",
+      "person": "1",
+      "stressed": true
+    },
+    "pos": "pronoun",
+    "pronunciation": "/ˈme/",
+    "tl_simple": "È la parola forte per parlare di chi parla, dopo parole come con o per.",
+    "tl_standard": "Pronome personale tonico di prima persona singolare, usato dopo una preposizione."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Marco parla bene l'italiano.",
+    "glosses": {
+      "en": {
+        "simple": "well",
+        "standard": "well; properly; nicely"
+      }
+    },
+    "lemma": "bene",
+    "lexical": {},
+    "pos": "adverb",
+    "pronunciation": "/ˈbɛ.ne/",
+    "tl_simple": "Dice che una cosa è fatta in un modo buono e giusto.",
+    "tl_standard": "Avverbio che indica che un'azione è compiuta in modo soddisfacente."
+  },
+  {
+    "confidence": 0.88,
+    "example": "Bisogna scegliere il bene.",
+    "glosses": {
+      "en": {
+        "simple": "good",
+        "standard": "good; the good — opposite of evil"
+      }
+    },
+    "lemma": "bene",
+    "lexical": {
+      "article": "il",
+      "gender": "m"
+    },
+    "pos": "noun",
+    "pronunciation": "/ˈbɛ.ne/",
+    "tl_simple": "È ciò che è giusto e buono per le persone.",
+    "tl_standard": "Ciò che è moralmente giusto e desiderabile, contrapposto al male."
+  },
+  {
+    "confidence": 0.93,
+    "example": "Quanti libri hai?",
+    "glosses": {
+      "en": {
+        "simple": "how much",
+        "standard": "how much; how many"
+      }
+    },
+    "lemma": "quanto",
+    "lexical": {
+      "feminine": "quanta",
+      "plural_f": "quante",
+      "plural_m": "quanti"
+    },
+    "pos": "determiner",
+    "pronunciation": "/ˈkwan.to/",
+    "tl_simple": "Si usa per chiedere il numero o la quantità di una cosa.",
+    "tl_standard": "Aggettivo interrogativo che chiede la quantità o il numero di qualcosa."
+  },
+  {
+    "confidence": 0.95,
+    "example": "Il tuo cane è simpatico.",
+    "glosses": {
+      "en": {
+        "simple": "your",
+        "standard": "your — singular informal"
+      }
+    },
+    "lemma": "tuo",
+    "lexical": {
+      "feminine": "tua",
+      "number": "sg",
+      "person": "2",
+      "plural_f": "tue",
+      "plural_m": "tuoi"
+    },
+    "pos": "determiner",
+    "pronunciation": "/ˈtu.o/",
+    "tl_simple": "Dice che una cosa è della persona a cui parli.",
+    "tl_standard": "Aggettivo possessivo di seconda persona singolare che indica ciò che appartiene a chi ascolta."
+  }
+]

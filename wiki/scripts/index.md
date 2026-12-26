@@ -12,8 +12,8 @@ Every command-line script we keep, what it is for and how to run it. All 142 fil
 | Page | Files | Covers |
 |---|---|---|
 | [[scripts/tests-and-topics]] | 16 | Making topics and comprehension tests, building tests offline, and repairing what is attached to a test: sentences, embeddings, tiers, answer choices. |
-| [[scripts/vocabulary-and-senses]] | 25 | The dictionary: words, two-level definitions, glosses in other languages, embeddings, readings, and the links between a test and its words. |
-| [[scripts/exercises]] | 28 | Word assets and vocabulary-ladder exercises: building them with hosted models or in a Claude Code session, audio, explanations, measure words and counters, and the lookup files the exercises need. |
+| [[scripts/vocabulary-and-senses]] | 27 | The dictionary: words, two-level definitions, glosses in other languages, embeddings, readings, and the links between a test and its words. |
+| [[scripts/exercises]] | 29 | Word assets and vocabulary-ladder exercises: building them with hosted models or in a Claude Code session, audio, explanations, measure words and counters, and the lookup files the exercises need. |
 | [[scripts/reading-aids-and-zh-text]] | 8 | Pinyin, furigana and pitch for tests, and the tools for fixing Chinese word splitting in stored tests. |
 | [[scripts/calibration-and-placement]] | 9 | The pool of words used to estimate vocabulary size, its cached wrong answers, and the checks to run after changing the SQL behind it. |
 | [[scripts/dual-translation]] | 9 | Grading, error profiles, grading data, and the native-language reference sentences. |
@@ -87,6 +87,8 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | Script | Page |
 |---|---|
 | `_common.py` | [[scripts/operations]] |
+| `apply_ja_jlpt_pack.py` | [[scripts/vocabulary-and-senses]] |
+| `apply_zh_hsk_exercises.py` | [[scripts/vocabulary-and-senses]] |
 | `archive_llm_calls.py` | [[scripts/operations]] |
 | `audit_ja_variant_duplicates.py` | [[scripts/vocabulary-and-senses]] |
 | `audit_kana_fragments.py` | [[scripts/vocabulary-and-senses]] |
@@ -136,6 +138,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `calibration_also_correct_report.py` | [[scripts/calibration-and-placement]] |
 | `calibration_estimator_bias.py` | [[scripts/calibration-and-placement]] |
 | `check_language.py` | [[scripts/drills-and-languages]] |
+| `check_translation_questions.py` | [[scripts/exercises]] |
 | `cleanup_classifier_data.py` | [[scripts/exercises]] |
 | `distractor_gold.py` | [[scripts/evaluation]] |
 | `dt_gold_seed_helper.py` | [[scripts/dual-translation]] |

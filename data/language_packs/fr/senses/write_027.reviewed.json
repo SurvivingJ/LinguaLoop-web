@@ -1,0 +1,491 @@
+[
+ {
+  "lemma": "modèle",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/mɔ.dɛl/",
+  "tl_simple": "C'est une chose ou une personne que l'on regarde pour faire pareil.",
+  "tl_standard": "Chose ou personne qui sert d'exemple à suivre ou à reproduire.",
+  "example": "Ce dessin est un bon modèle pour les enfants.",
+  "glosses": {
+   "en": {
+    "simple": "model",
+    "standard": "model; pattern — example to copy or follow"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "modèles"
+  }
+ },
+ {
+  "lemma": "obtenir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɔp.tə.niʁ/",
+  "tl_simple": "Cela veut dire arriver à avoir quelque chose que l'on voulait.",
+  "tl_standard": "Recevoir ou parvenir à avoir ce que l'on cherche ou demande.",
+  "example": "Elle veut obtenir un bon travail.",
+  "glosses": {
+   "en": {
+    "simple": "to obtain; to get",
+    "standard": "to obtain; to get; to receive — succeed in having something"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "past_participle": "obtenu",
+   "present_je": "obtiens",
+   "present_nous": "obtenons",
+   "present_ils": "obtiennent",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "paix",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pɛ/",
+  "tl_simple": "C'est un temps calme, sans guerre ni dispute, où les gens vivent tranquilles.",
+  "tl_standard": "État calme sans guerre ni conflit entre des personnes ou des pays.",
+  "example": "Tout le monde veut la paix dans le monde.",
+  "glosses": {
+   "en": {
+    "simple": "peace",
+    "standard": "peace — calm time without war or conflict"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "solution",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sɔ.ly.sjɔ̃/",
+  "tl_simple": "C'est une façon de régler un problème.",
+  "tl_standard": "Moyen ou réponse qui permet de résoudre un problème ou une difficulté.",
+  "example": "Nous cherchons une solution simple.",
+  "glosses": {
+   "en": {
+    "simple": "solution",
+    "standard": "solution; answer — way of solving a problem"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "solutions"
+  }
+ },
+ {
+  "lemma": "rappeler",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/ʁa.pə.le/",
+  "tl_simple": "C'est dire à quelqu'un une chose importante pour qu'il ne l'oublie pas.",
+  "tl_standard": "Faire revenir à l'esprit de quelqu'un une chose qu'il ne doit pas oublier.",
+  "example": "Je vais te rappeler la date du voyage.",
+  "glosses": {
+   "en": {
+    "simple": "to remind",
+    "standard": "to remind — make someone remember something"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "past_participle": "rappelé",
+   "present_je": "rappelle",
+   "irregular": false,
+   "present_ils": "rappellent"
+  }
+ },
+ {
+  "lemma": "tandis que",
+  "pos": "conjunction",
+  "confidence": 0.93,
+  "pronunciation": "/tɑ̃.di kə/",
+  "tl_simple": "On met ces mots entre deux idées différentes pour les comparer.",
+  "tl_standard": "Conjonction qui oppose deux faits ou deux idées présentés ensemble.",
+  "example": "Elle aime le thé, tandis que je préfère le café.",
+  "glosses": {
+   "en": {
+    "simple": "whereas; while",
+    "standard": "whereas; while — introduces a contrasting fact"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "actuellement",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ak.tɥɛl.mɑ̃/",
+  "tl_simple": "Ce mot parle du moment présent, de ce qui se passe maintenant.",
+  "tl_standard": "Adverbe qui indique que quelque chose a lieu au moment présent.",
+  "example": "Actuellement, elle travaille à Paris.",
+  "glosses": {
+   "en": {
+    "simple": "currently; at present",
+    "standard": "currently; at present; now — not actually"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "assemblée",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/a.sɑ̃.ble/",
+  "tl_simple": "C'est quand des personnes sont réunies pour parler et décider ensemble.",
+  "tl_standard": "Réunion de personnes rassemblées pour discuter ou prendre des décisions.",
+  "example": "L'assemblée commence à dix heures.",
+  "glosses": {
+   "en": {
+    "simple": "assembly; meeting",
+    "standard": "assembly; meeting — people gathered to discuss or decide"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "assemblées"
+  }
+ },
+ {
+  "lemma": "bande",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/bɑ̃d/",
+  "tl_simple": "C'est un groupe de personnes ou d'animaux qui vont ensemble.",
+  "tl_standard": "Groupe de personnes ou d'animaux liés entre eux qui agissent ou vivent ensemble.",
+  "example": "Il sort avec sa bande d'amis.",
+  "glosses": {
+   "en": {
+    "simple": "group; gang",
+    "standard": "group; gang; bunch — people or animals together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "bandes"
+  }
+ },
+ {
+  "lemma": "commune",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kɔ.myn/",
+  "tl_simple": "C'est le territoire d'une ville ou d'un village, avec les gens qui y vivent.",
+  "tl_standard": "Territoire d'une ville ou d'un village administré par un maire et un conseil.",
+  "example": "Notre commune a une nouvelle école.",
+  "glosses": {
+   "en": {
+    "simple": "municipality; commune",
+    "standard": "municipality; commune — town or village area with its own council"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "communes"
+  }
+ },
+ {
+  "lemma": "contrat",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ̃.tʁa/",
+  "tl_simple": "C'est un accord entre des personnes qui promettent chacune de faire quelque chose.",
+  "tl_standard": "Accord entre des personnes ou des organisations qui s'engagent à faire ou à donner quelque chose.",
+  "example": "Elle a signé un contrat de travail.",
+  "glosses": {
+   "en": {
+    "simple": "contract",
+    "standard": "contract; agreement — binding promise between people or organisations"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "contrats"
+  }
+ },
+ {
+  "lemma": "faux",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/fo/",
+  "tl_simple": "Ce mot dit qu'une chose n'est pas vraie.",
+  "tl_standard": "Adjectif qui indique qu'une chose n'est pas vraie ou ne correspond pas à la réalité.",
+  "example": "Cette histoire est fausse.",
+  "glosses": {
+   "en": {
+    "simple": "false; wrong",
+    "standard": "false; wrong; untrue — not matching reality"
+   }
+  },
+  "lexical": {
+   "feminine": "fausse",
+   "masculine_plural": "faux",
+   "feminine_plural": "fausses"
+  }
+ },
+ {
+  "lemma": "international",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ɛ̃.tɛʁ.na.sjɔ.nal/",
+  "tl_simple": "Ce mot parle de plusieurs pays ensemble.",
+  "tl_standard": "Adjectif qui concerne plusieurs pays ou les relations entre eux.",
+  "example": "C'est un grand aéroport international.",
+  "glosses": {
+   "en": {
+    "simple": "international",
+    "standard": "international — involving several countries"
+   }
+  },
+  "lexical": {
+   "feminine": "internationale",
+   "masculine_plural": "internationaux",
+   "feminine_plural": "internationales"
+  }
+ },
+ {
+  "lemma": "note",
+  "pos": "noun",
+  "confidence": 0.87,
+  "pronunciation": "/nɔt/",
+  "tl_simple": "C'est le nombre ou la lettre que l'on donne pour dire si un travail est bon ou mauvais.",
+  "tl_standard": "Évaluation, souvent en nombre ou en lettre, donnée pour juger un travail ou une prestation.",
+  "example": "Elle a une très bonne note en maths.",
+  "glosses": {
+   "en": {
+    "simple": "mark; grade",
+    "standard": "mark; grade — score judging work or a performance"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "notes"
+  }
+ },
+ {
+  "lemma": "suffire",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/sy.fiʁ/",
+  "tl_simple": "Cela veut dire que c'est assez, sans besoin de plus.",
+  "tl_standard": "Être assez pour répondre à un besoin ou permettre quelque chose.",
+  "example": "Un petit sac va suffire pour le voyage.",
+  "glosses": {
+   "en": {
+    "simple": "to be enough",
+    "standard": "to be enough; to suffice — be as much as is needed"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-re",
+   "past_participle": "suffi",
+   "present_je": "suffis",
+   "present_nous": "suffisons",
+   "present_ils": "suffisent",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "total",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tɔ.tal/",
+  "tl_simple": "C'est le nombre que l'on obtient quand on met toutes les parties ensemble.",
+  "tl_standard": "Somme obtenue en additionnant toutes les parties d'un ensemble.",
+  "example": "Le total est écrit en bas de la page.",
+  "glosses": {
+   "en": {
+    "simple": "total",
+    "standard": "total; sum — amount after adding everything"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "totaux"
+  }
+ },
+ {
+  "lemma": "tôt",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/to/",
+  "tl_simple": "Ce mot dit que quelque chose arrive de bonne heure ou avant le moment attendu.",
+  "tl_standard": "Adverbe qui indique qu'une chose a lieu de bonne heure ou avant le moment attendu.",
+  "example": "Demain, nous partons très tôt.",
+  "glosses": {
+   "en": {
+    "simple": "early",
+    "standard": "early — at an early time or before expected"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "vol",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/vɔl/",
+  "tl_simple": "C'est le déplacement dans l'air, comme celui d'un avion entre deux villes.",
+  "tl_standard": "Déplacement dans l'air, en particulier voyage effectué en avion.",
+  "example": "Notre vol part dans une heure.",
+  "glosses": {
+   "en": {
+    "simple": "flight",
+    "standard": "flight — journey through the air, especially by plane"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "vols"
+  }
+ },
+ {
+  "lemma": "élément",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/e.le.mɑ̃/",
+  "tl_simple": "C'est une partie d'un ensemble, comme une pièce dans un grand jeu.",
+  "tl_standard": "Partie qui entre dans la composition d'un ensemble.",
+  "example": "Chaque élément de la machine a son rôle.",
+  "glosses": {
+   "en": {
+    "simple": "element; item",
+    "standard": "element; item; part — one piece of a whole"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "éléments"
+  }
+ },
+ {
+  "lemma": "avenir",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/av.niʁ/",
+  "tl_simple": "C'est le temps après aujourd'hui, celui que l'on ne connaît pas encore.",
+  "tl_standard": "Temps qui reste à venir après le moment présent.",
+  "example": "Elle pense souvent à son avenir.",
+  "glosses": {
+   "en": {
+    "simple": "future",
+    "standard": "future — time that is still to come"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'"
+  }
+ },
+ {
+  "lemma": "critique",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/kʁi.tik/",
+  "tl_simple": "C'est un avis qui montre les défauts d'une chose ou d'une personne.",
+  "tl_standard": "Jugement qui souligne les défauts d'une personne, d'une œuvre ou d'une action.",
+  "example": "Il n'aime pas les critiques de son travail.",
+  "glosses": {
+   "en": {
+    "simple": "criticism",
+    "standard": "criticism — judgement pointing out faults"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "critiques"
+  }
+ },
+ {
+  "lemma": "dehors",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/də.ɔʁ/",
+  "tl_simple": "Ce mot dit qu'une personne ou une chose n'est pas à l'intérieur d'un lieu, mais à l'extérieur.",
+  "tl_standard": "Adverbe qui indique qu'une chose se trouve à l'extérieur d'un lieu.",
+  "example": "Les enfants jouent dehors après l'école.",
+  "glosses": {
+   "en": {
+    "simple": "outside",
+    "standard": "outside; outdoors — not inside a place"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "directement",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/di.ʁɛk.tə.mɑ̃/",
+  "tl_simple": "Ce mot dit que l'on fait une chose sans détour, sans passer par quelqu'un d'autre.",
+  "tl_standard": "Adverbe qui indique qu'une action se fait sans intermédiaire ni détour.",
+  "example": "Va directement à la maison après le travail.",
+  "glosses": {
+   "en": {
+    "simple": "directly; straight",
+    "standard": "directly; straight — without detour or intermediary"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "discours",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/dis.kuʁ/",
+  "tl_simple": "Ce sont les paroles qu'une personne dit devant un groupe pour expliquer ses idées.",
+  "tl_standard": "Paroles prononcées devant un public pour présenter des idées ou convaincre.",
+  "example": "Le maire a fait un discours devant la foule.",
+  "glosses": {
+   "en": {
+    "simple": "speech; address",
+    "standard": "speech; address — talk given to an audience"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "discours"
+  }
+ },
+ {
+  "lemma": "dur",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/dyʁ/",
+  "tl_simple": "Ce mot dit qu'une chose est solide et difficile à casser ou à enfoncer.",
+  "tl_standard": "Adjectif qui décrit une matière solide qui résiste à la pression.",
+  "example": "Ce pain est trop dur.",
+  "glosses": {
+   "en": {
+    "simple": "hard",
+    "standard": "hard; firm — solid and not soft"
+   }
+  },
+  "lexical": {
+   "feminine": "dure",
+   "masculine_plural": "durs",
+   "feminine_plural": "dures"
+  }
+ }
+]

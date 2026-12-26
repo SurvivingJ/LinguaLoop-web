@@ -17,6 +17,7 @@ The Content-Security-Policy was report-only and allowed `'unsafe-inline'` script
 3. ~~`CSP_MODE` = `enforce` | `report` | `off`~~ **Removed 2026-12-19** (owner: no environment switch between new and old code). The policy is always enforced; the rollback is a code revert.
 4. The access token stays in Web Storage until the httpOnly-cookie session lands (owner: "can come later").
 5. **Added 2026-12-22:** `media-src 'self' <origin of Config.R2_PUBLIC_URL>`. The enforced policy had no `media-src`, so `default-src 'self'` made browsers refuse every audio file on `audio.linguadojo.com` (tests, exercises, shadowing clips). The zero-violation browser check did not exercise audio playback.
+6. **Amended 2026-12-25:** `media-src` names two origins: `Config.STORED_AUDIO_URL` (`https://audio.linguadojo.com`, the host in every stored audio URL) and `Config.R2_PUBLIC_URL`. The live server sets `R2_PUBLIC_URL` to the bucket's `r2.dev` address, so point 5 alone allowed only that host and every stored recording stayed blocked.
 
 ## Threat model
 - **XSS** is what reads Web Storage. With no inline script allowed and scripts only from this origin, an HTML-injection bug can no longer run script; a script would have to be served from our own origin. The remaining exposure is a script-gadget or a compromised first-party file.

@@ -428,6 +428,9 @@ Owner: "Build the fixes for task 1374."
 - **Exercises** written, judged and live for 干 "dry", 干 "to do" and ソフト "software".
 - **Found:** TASK-1377 (the quarantine list cannot be written through the API), TASK-1378 (wrong tone for 干 in four tests).
 
+## [2026-12-22] update | Audit follow-up: history rewrite, sign-in fixes, dead code removed, load test
+Owner asked for these after the codebase audit. **Git history rewritten on GitHub:** the 2026-11-17 dual-translation backup (test-account rows) is gone from every branch; 772 commits and 94 branches got new ids, so older clones must be re-cloned. Old pull requests still reference the old commits until GitHub support purges them. **Repo, not deployed:** device sign-in mints before it rotates and forgives a repeat within 5 minutes; an unreachable sign-in service answers `503` and no longer signs learners out; bad tokens are cheap to refuse; reports, answers and the test list have size limits; emails are out of the logs; 13 packages upgraded. **Removed as unused:** `services/r2_service.py`, `services/ai_service.py`, `services/service_factory.py`, `services/exercise_generation/run_exercise_generation.py` and helpers nothing called. **Kept for an owner decision:** `judges/translation_uniqueness.py`, a finished check that nothing runs. **Load test:** [[evaluations/load-test-2026-12-22]]. No database change.
+
 ## [2026-12-23] update | Traditional Chinese copies and the tone of 干 corrected (TASK-1376, TASK-1378)
 Owner: "Fix task 1376. Fix task 1378."
 - **TASK-1376:** the converter now works word by word and by meaning. Of 389,304 stored pieces of text, about 10,400 were converted wrongly and 52,100 were old or missing; all rewritten. Simplified text is unchanged.
@@ -468,6 +471,27 @@ The three `PENDING-*.md` sheets are marked as applied and moved to `migrations/a
 ## [2026-12-23] update | TASK-1237 count corrected
 Owner: "I feel like I have a bunch of explanations written and stored". Right: 11,389 files in Storage (10,486 ja, 903 zh), and most Chinese "pick the sentence" items carry English notes in their own content, which the first count missed. Items on ladder words that still need an explanation: 673, not 1,106.
 
+## [2026-12-23] update | Translation question check built and connected
+Owner: keep the 843 live "pick the translation" questions on, build out the unused check and make sure it is used. The check now also catches a wrong answer key, options that give themselves away and copied sentences (at least 250 of the 354 English ones), and questions that fail are rewritten and checked again. Runs nightly at 04:40 UTC and from `scripts/check_translation_questions.py`. **Not live:** the prompt migration `migrations/translation_question_check_prompts.sql`, the deploy and the first full run wait for the owner. Spec: [[features/translation-question-check]].
+
+## [2026-12-23] update | Translation question check: live questions repaired
+The prompt migration is live (judge versions zh 4, en 3, ja 4) and all 843 live questions have been checked, twice: the first run kept options that differed only in tense, so the rule was tightened (`CHECK_VERSION` 2) and everything checked again. All 843 are still on. 7 questions the model kept passing were rewritten on a manual reading. One slow upload ended the second run early; a failed upload now skips that word (`storage_failed`). **Not live:** the code, so the nightly job. Spec: [[features/translation-question-check]].
+
+## [2026-12-23] fix | Traditional copies of the repaired Chinese questions
+The repair above left the Traditional copy (`content.hant`) of 475 Chinese questions unchanged, so 15 had no right answer among their options for Traditional readers, for about the length of the runs. Copies rebuilt and read back the same day: 843 of 843 correct in both scripts. The check now rebuilds the copy itself. Also: the test `app` fixture patches `app.SupabaseFactory`, so its result no longer depends on test order.
+
+## [2026-12-23] content | Exercises for 181 basic N5/N4 Japanese meanings stored in the repo, not uploaded
+Owner asked for the missing N5/N4 senses and exercises, then for the exercises to be merged here so another service can upload them. The 181 meanings (15 new words, 79 extra meanings, 87 reworded) are live since today; the old wording is in `backup.n5n4_meanings_20261223`. Their exercises (1,252 questions, live sense ids) are in `data/exercise_seeding/ja/n5n4_basics_2026-12-23/`, in the `upload_exercises.py` batch format, with the upload steps in its README. An offline run of the uploader and of `prepare --stage 8` accepted all 181. No exercise rows were written to the database. Still to do after the upload: embeddings, stage 8 judging, render, audio.
+
+## [2026-12-23] deploy | Translation question check, sign-in and security fixes
+Merged to `main` (3a0bdd1d) and deployed; health, login page and CI checked afterwards. First nightly check: 2026-12-24 04:40 UTC. **Open:** whether the live OpenRouter key works, since the job has nothing to check until questions are added. Seen in the database log, older than this deploy: `refresh_practice_time_estimates()` fails (`round(double precision, integer)` does not exist, 04:05 UTC) and `knowledge_frame_bands()` times out (04:25 UTC).
+
+## [2026-12-23] content | JLPT gap pack for Japanese: meanings and exercises, stored in the repo
+Owner asked for the meanings and exercises the JLPT lists still lack, first in the database, then as a pack here for another service to upload. 247 N1 meanings had gone in by then (`source_ref = 'claude-code:jlpt-n1 v1'`). The rest is in `data/exercise_seeding/ja/jlpt_gaps_2026-12-23/`; `scripts/apply_ja_jlpt_pack.py` ties it to live ids. It reuses the N1 and N2 sets staged in `data/exercise_seeding/ja/archive/` in November. Counts are in the pack's `COUNTS.md`.
+
+## [2026-12-23] content | HSK exercise pack for Chinese, stored in the repo
+Exercise sets for official HSK words that had none, in `data/exercise_seeding/zh/hsk_exercises_2026-12-23/`, for another service to upload. It takes the sets written and reviewed in November that were never uploaded, corrects about 9% of them after a second reading, and adds newly written sets. `scripts/apply_zh_hsk_exercises.py` ties them to live ids and never overwrites. Counts are in the pack's `COUNTS.md`. The meanings came first, in `data/sense_seeding/zh_hsk/`.
+
 ## [2026-12-25] update | TASK-1237 pilot
 Owner said yes to a 20-word trial. 40 Chinese "spot the error" items explained by headless Claude and reviewed in a separate call; local files only, nothing uploaded.
 
@@ -480,5 +504,30 @@ New sentences for the faulty ones, blind-tested and reviewed, written in place (
 ## [2026-12-25] update | TASK-1382 done; TASK-1383 opened
 Last 6 faulty or doubtful items replaced live, 5 older `o1` files restamped, last 13 explanations uploaded: all 673 live. Found that many files of 2026-11-27 are not served because their version stamp is old (115 items on words being studied).
 
+## [2026-12-25] fix | Listening audio still blocked on the live site
+Reported: audio does not load for listening tests. The live `Content-Security-Policy` allowed `media-src` only for the bucket's `r2.dev` address (the server's `R2_PUBLIC_URL`), while all stored test and exercise audio URLs are on `audio.linguadojo.com`; the 2026-12-22 fix assumed the two were the same host. `web/security.py` now allows both. Checked: all 998 active test recordings are in the bucket; in Chromium the live policy blocks a real recording and the new one plays it (recording fetched from `audio.linguadojo.com` itself; 100 randomly sampled test recordings there answered 200 `audio/mpeg`). **Not live** until deployed. Setting `R2_PUBLIC_URL` to `https://audio.linguadojo.com` on the server also fixes it. Page updated: [[decisions/ADR-084-csp-enforced-and-access-token-storage]].
+
+## [2026-12-25] change | Type-the-word blanks show the word's meaning
+Owner: "Type in (fill in) the blank exercises need to show the definition of the word to be typed
+in". `cloze_typed` now carries the meaning in daily and practice sessions, checkpoint and final
+tests, and pre-study (see [[features/practice-engine.tech]]). No schema or content change. Code and
+tests only; not deployed, not run in a live session. Grammar and measure-word drills unchanged.
+
+## [2026-12-25] change | Word-form exercises name the form in the learner's language
+Owner: the conjugation exercise should not show the dictionary form (often the answer), only which
+form to change to, in the definition language. `morphology_slot` items no longer show "Base form".
+At serve time `services/vocabulary_ladder/form_names.py` turns the stored `form_label` (390
+spellings live, nearly all Japanese) into "Change to: …" in English, Chinese or Japanese
+(`users.native_language_id`), for daily and practice sessions, the new-word block, gate and stress
+batteries, and pre-study. 活用 and 派生 name no form, so those items (76 of 2,717) show no line; a
+new label the table does not know also shows none. No schema or content change. Unit tests only;
+not deployed, not run in a live session.
+
+## [2026-12-25] content | Chinese words for work (data analyst, economics, finance)
+469 exercise sets and 424 new meanings for words a data analyst, economist or finance worker needs, for another service to upload. Meanings in `data/sense_seeding/zh_work/`, exercises in `data/exercise_seeding/zh/work_words_2026-12-25/`, each README with order, checks and undo. `scripts/apply_zh_hsk_exercises.py --pack work` ties the sets to live ids. Nothing was written to the database.
+
 ## [2026-12-26] update | TASK-1383: explanations follow the question, not the version
 Owner: "Change the apps rule". A content write now marks an exercise only when its question changes, and an explanation is hidden only by that mark (ADR-064 amendment). Read-only check on live data: 7,407 older entries all fit; the 196 hidden items on ladder words all show under the new rule. Needs a deploy. Also fixed: a language map in `scripts/write_explanations_headless.py` that failed `test_language_registry`.
+
+## [2026-12-26] merge | origin/main into the wiki and explanations branch
+Five wiki pages clashed: kept the reorganised pages, added main's new entries (translation question check, load test), put the log entries of both in date order. Links to two deleted service files in the May code review became plain text. Python 7,836 and browser-side 1,889 tests pass with main's new package versions.

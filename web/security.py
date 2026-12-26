@@ -13,8 +13,9 @@ from config import Config
 # (style attributes are everywhere; a later step). Bootstrap, Font Awesome and
 # Bootstrap Icons are self-hosted under static/vendor/; the only third party
 # left is Google Fonts. Audio (tests, exercises, shadowing clips) is served from
-# the R2 public host, so media-src names it; without that, default-src 'self'
-# makes the browser refuse every clip.
+# R2, so media-src names both the host stored in the database's audio URLs and
+# the R2 public host new uploads are given (R2_PUBLIC_URL); the two can differ,
+# and the browser refuses every clip from a host that is not named.
 #
 # The policy is always enforced on HTML responses: there is no switch to report-only or off.
 
@@ -25,6 +26,8 @@ def _origin(url: str) -> str:
 
 
 def csp_policy(nonce: str) -> str:
+    audio_hosts = " ".join(dict.fromkeys(
+        _origin(url) for url in (Config.STORED_AUDIO_URL, Config.R2_PUBLIC_URL)))
     return "; ".join([
         "default-src 'self'",
         f"script-src 'self' 'nonce-{nonce}'",
@@ -32,7 +35,7 @@ def csp_policy(nonce: str) -> str:
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' data: https://fonts.gstatic.com",
         "img-src 'self' data: https:",
-        f"media-src 'self' {_origin(Config.R2_PUBLIC_URL)}",
+        f"media-src 'self' {audio_hosts}",
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",

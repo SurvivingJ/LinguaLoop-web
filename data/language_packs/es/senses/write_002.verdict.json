@@ -1,0 +1,107 @@
+{
+ "ok": 16,
+ "fixed": 9,
+ "skipped": 0,
+ "items": {
+  "te": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "o": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "mi": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "le": {
+   "v": "fix",
+   "note": "Gloss narrowed to \"to her\"; restored to him/her and formal to you."
+  },
+  "este": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "todo": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "ya": {
+   "v": "fix",
+   "note": "tl_simple described any past event; narrowed to already done by now."
+  },
+  "haber": {
+   "v": "fix",
+   "note": "Added IPA syllable dot; simplified definition without claiming present relevance."
+  },
+  "cuando": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "yo": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "sin": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "estar": {
+   "v": "fix",
+   "note": "tl_simple used está, a form of the lemma; rewrote it and added IPA syllable dot."
+  },
+  "tu": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "muy": {
+   "v": "fix",
+   "note": "tl_simple was unnatural (\"cualidad grande en cantidad\"); rewrote in child register."
+  },
+  "sobre": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "también": {
+   "v": "fix",
+   "note": "Added IPA syllable dot before stressed syllable."
+  },
+  "eso": {
+   "v": "fix",
+   "note": "Definitions called eso simply far away; corrected to medial/previously mentioned demonstrative."
+  },
+  "tener": {
+   "v": "fix",
+   "note": "Added IPA syllable dot before stressed syllable."
+  },
+  "nos": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "porque": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "qué": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "así": {
+   "v": "fix",
+   "note": "Added IPA syllable dot before stressed syllable."
+  },
+  "año": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "dos": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  },
+  "bien": {
+   "v": "ok",
+   "note": "Checked against hint, profile and shape rules; no change needed."
+  }
+ }
+}

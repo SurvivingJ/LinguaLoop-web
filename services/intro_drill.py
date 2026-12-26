@@ -362,6 +362,8 @@ def _block_exercises(db, language_id: int, sids: List[int], gloss_lang: Optional
     # item that cannot be shown in it is dropped like a missing one.
     definition_serving.localise(db, ex_rows, language_id=int(language_id),
                                 nl_language_id=gloss_lang, sense_key='word_sense_id')
+    from services.vocabulary_ladder import form_names
+    form_names.attach(ex_rows, nl_language_id=gloss_lang)
     # Spot-the-error feedback in the learner's language (ADR-064).
     from services import exercise_explanations
     exercise_explanations.prepare_items(db, ex_rows, language_id=int(language_id),

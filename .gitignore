@@ -101,6 +101,5 @@ data/idioms/_run/
 data/offline_tests/*/shards/
 
 # DB backups contain live table rows (user ids, learner text) — local/object
-# storage only, never git. (One 2026-11-17 backup is already tracked; removing
-# it from history is a separate decision.)
+# storage only, never git.
 data/backups/

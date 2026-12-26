@@ -1,0 +1,514 @@
+[
+ {
+  "lemma": "bord",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bɔʁ/",
+  "tl_simple": "C'est le côté d'une chose, là où elle se termine.",
+  "tl_standard": "Partie extrême qui limite une surface ou un objet.",
+  "example": "Ne mets pas ton verre sur le bord de la table.",
+  "glosses": {
+   "en": {
+    "simple": "edge; side",
+    "standard": "edge; side; rim — the outer limit of a surface"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "bords"
+  }
+ },
+ {
+  "lemma": "contraire",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ̃.tʁɛʁ/",
+  "tl_simple": "C'est une chose complètement différente d'une autre, comme le chaud et le froid.",
+  "tl_standard": "Chose opposée à une autre, qui en est l'inverse.",
+  "example": "Le froid est le contraire du chaud.",
+  "glosses": {
+   "en": {
+    "simple": "opposite",
+    "standard": "opposite; contrary — the reverse of something"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "contraires"
+  }
+ },
+ {
+  "lemma": "courant",
+  "pos": "adjective",
+  "confidence": 0.88,
+  "pronunciation": "/ku.ʁɑ̃/",
+  "tl_simple": "Ce mot dit qu'une chose se voit souvent et n'a rien de spécial.",
+  "tl_standard": "Adjectif qui qualifie ce qui est ordinaire et répandu dans l'usage.",
+  "example": "C'est un prénom très courant en France.",
+  "glosses": {
+   "en": {
+    "simple": "common; ordinary",
+    "standard": "common; ordinary; everyday — seen or used often"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "courante",
+   "plural": "courants",
+   "feminine_plural": "courantes"
+  }
+ },
+ {
+  "lemma": "faute",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fot/",
+  "tl_simple": "C'est quand on se trompe ou quand on fait quelque chose de mal.",
+  "tl_standard": "Erreur commise par ignorance, maladresse ou négligence.",
+  "example": "J'ai fait une faute dans mon devoir.",
+  "glosses": {
+   "en": {
+    "simple": "mistake; fault",
+    "standard": "mistake; fault; error — something done wrongly"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "fautes"
+  }
+ },
+ {
+  "lemma": "finale",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fi.nal/",
+  "tl_simple": "C'est la dernière partie d'un jeu ou d'un sport, celle qui décide qui gagne.",
+  "tl_standard": "Dernière épreuve d'une compétition, qui désigne le vainqueur.",
+  "example": "Notre équipe joue la finale dimanche.",
+  "glosses": {
+   "en": {
+    "simple": "final",
+    "standard": "final — last match or round of a competition"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "finales"
+  }
+ },
+ {
+  "lemma": "heureux",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ø.ʁø/",
+  "tl_simple": "Ce mot dit qu'une personne se sent bien et contente dans son cœur.",
+  "tl_standard": "Adjectif qui qualifie une personne qui éprouve du bonheur ou de la satisfaction.",
+  "example": "Elle est heureuse avec ses amis.",
+  "glosses": {
+   "en": {
+    "simple": "happy",
+    "standard": "happy; glad — feeling pleasure or contentment"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "heureuse",
+   "plural": "heureux",
+   "feminine_plural": "heureuses"
+  }
+ },
+ {
+  "lemma": "impossible",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ɛ̃.pɔ.sibl/",
+  "tl_simple": "Ce mot dit qu'on ne peut pas faire une chose, même en essayant très fort.",
+  "tl_standard": "Adjectif qui qualifie ce qui ne peut pas se faire ou arriver.",
+  "example": "Il est impossible de voler sans ailes.",
+  "glosses": {
+   "en": {
+    "simple": "impossible",
+    "standard": "impossible — that cannot be done or happen"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "impossible",
+   "plural": "impossibles",
+   "feminine_plural": "impossibles"
+  }
+ },
+ {
+  "lemma": "joueur",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʒwœʁ/",
+  "tl_simple": "C'est une personne qui participe à un match ou à un jeu avec d'autres.",
+  "tl_standard": "Personne qui participe à un jeu ou à un sport.",
+  "example": "Ce joueur marque beaucoup de buts.",
+  "glosses": {
+   "en": {
+    "simple": "player",
+    "standard": "player — person who takes part in a game or sport"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "joueurs",
+   "feminine": "joueuse"
+  }
+ },
+ {
+  "lemma": "nécessaire",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ne.se.sɛʁ/",
+  "tl_simple": "Ce mot dit qu'on a vraiment besoin d'une chose pour faire quelque chose.",
+  "tl_standard": "Adjectif qui qualifie ce dont on ne peut pas se passer.",
+  "example": "Il est nécessaire de dormir chaque nuit.",
+  "glosses": {
+   "en": {
+    "simple": "necessary",
+    "standard": "necessary; needed — that cannot be done without"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "nécessaire",
+   "plural": "nécessaires",
+   "feminine_plural": "nécessaires"
+  }
+ },
+ {
+  "lemma": "porter",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/pɔʁ.te/",
+  "tl_simple": "Ce mot dit qu'on tient une chose dans ses bras ou sur son dos pour l'emmener quelque part.",
+  "tl_standard": "Verbe qui indique le fait de tenir et de transporter quelque chose ou quelqu'un.",
+  "example": "Je porte les sacs jusqu'à la voiture.",
+  "glosses": {
+   "en": {
+    "simple": "to carry",
+    "standard": "to carry — hold and move something to another place"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "porté"
+  }
+ },
+ {
+  "lemma": "samedi",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/sam.di/",
+  "tl_simple": "C'est le jour de la semaine après le vendredi et avant le dimanche.",
+  "tl_standard": "Sixième jour de la semaine, entre le vendredi et le dimanche.",
+  "example": "Nous allons au marché samedi matin.",
+  "glosses": {
+   "en": {
+    "simple": "Saturday",
+    "standard": "Saturday — day of the week after Friday"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "samedis"
+  }
+ },
+ {
+  "lemma": "sang",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/sɑ̃/",
+  "tl_simple": "C'est le liquide rouge qui coule dans notre corps et qui nous fait vivre.",
+  "tl_standard": "Liquide rouge qui circule dans le corps et apporte l'oxygène aux organes.",
+  "example": "Il y a un peu de sang sur son doigt.",
+  "glosses": {
+   "en": {
+    "simple": "blood",
+    "standard": "blood — red liquid that flows through the body"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "second",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/sə.ɡɔ̃/",
+  "tl_simple": "Ce mot dit qu'une chose vient juste après la première, quand il y en a deux.",
+  "tl_standard": "Adjectif qui indique le rang qui suit le premier, dans une série de deux.",
+  "example": "C'est le second enfant de la famille.",
+  "glosses": {
+   "en": {
+    "simple": "second",
+    "standard": "second — next after the first, of two"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "seconde",
+   "plural": "seconds",
+   "feminine_plural": "secondes"
+  }
+ },
+ {
+  "lemma": "style",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/stil/",
+  "tl_simple": "C'est la façon particulière dont une personne s'habille, parle ou fait les choses.",
+  "tl_standard": "Manière particulière d'agir, de s'exprimer ou de créer, propre à une personne.",
+  "example": "J'aime le style de cette chanteuse.",
+  "glosses": {
+   "en": {
+    "simple": "style",
+    "standard": "style; manner — characteristic way of doing something"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "styles"
+  }
+ },
+ {
+  "lemma": "sérieux",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/se.ʁjø/",
+  "tl_simple": "Ce mot dit qu'une chose compte beaucoup et qu'on ne doit pas en rire.",
+  "tl_standard": "Adjectif qui qualifie ce qui est grave, important et sans légèreté.",
+  "example": "C'est un problème sérieux pour la ville.",
+  "glosses": {
+   "en": {
+    "simple": "serious",
+    "standard": "serious; grave — important and not to be joked about"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "number": "sg",
+   "feminine": "sérieuse",
+   "plural": "sérieux",
+   "feminine_plural": "sérieuses"
+  }
+ },
+ {
+  "lemma": "terrain",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/tɛ.ʁɛ̃/",
+  "tl_simple": "C'est un morceau de terre, par exemple pour construire une maison ou faire pousser des plantes.",
+  "tl_standard": "Étendue de terre délimitée, destinée à un usage particulier.",
+  "example": "Ils ont acheté un terrain près de la rivière.",
+  "glosses": {
+   "en": {
+    "simple": "land; ground",
+    "standard": "land; ground; plot — a piece of earth"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "terrains"
+  }
+ },
+ {
+  "lemma": "église",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/e.ɡliz/",
+  "tl_simple": "C'est un bâtiment où les chrétiens se réunissent pour prier.",
+  "tl_standard": "Bâtiment où les chrétiens se réunissent pour le culte.",
+  "example": "L'église du village est très ancienne.",
+  "glosses": {
+   "en": {
+    "simple": "church",
+    "standard": "church — building where Christians worship"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "églises"
+  }
+ },
+ {
+  "lemma": "créer",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kʁe.e/",
+  "tl_simple": "Ce mot dit qu'on fait une chose nouvelle qui n'existait pas avant.",
+  "tl_standard": "Verbe qui indique le fait de produire quelque chose de nouveau.",
+  "example": "Ils créent un nouveau jeu pour les enfants.",
+  "glosses": {
+   "en": {
+    "simple": "to create",
+    "standard": "to create — make something new that did not exist"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "créé",
+   "present_je": "crée"
+  }
+ },
+ {
+  "lemma": "décision",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.si.zjɔ̃/",
+  "tl_simple": "C'est le choix qu'on fait après avoir réfléchi.",
+  "tl_standard": "Choix arrêté après réflexion, qui engage à agir d'une certaine manière.",
+  "example": "C'est une décision difficile pour nous.",
+  "glosses": {
+   "en": {
+    "simple": "decision",
+    "standard": "decision; choice — something settled after thinking"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "décisions"
+  }
+ },
+ {
+  "lemma": "défense",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/de.fɑ̃s/",
+  "tl_simple": "C'est ce qu'on fait pour protéger une personne ou un endroit contre un danger.",
+  "tl_standard": "Action de protéger quelqu'un ou quelque chose contre une attaque ou un danger.",
+  "example": "La défense du pays est importante.",
+  "glosses": {
+   "en": {
+    "simple": "defence",
+    "standard": "defence; defense; protection — protecting against attack"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "défenses"
+  }
+ },
+ {
+  "lemma": "désormais",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/de.zɔʁ.mɛ/",
+  "tl_simple": "Ce mot dit que quelque chose commence maintenant et va continuer après.",
+  "tl_standard": "Adverbe qui indique qu'une situation vaut à partir du moment présent.",
+  "example": "Désormais, je vais au travail à vélo.",
+  "glosses": {
+   "en": {
+    "simple": "from now on",
+    "standard": "from now on; henceforth — starting at the present moment"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "frais",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/fʁɛ/",
+  "tl_simple": "C'est l'argent qu'on paie pour un service ou pour faire quelque chose.",
+  "tl_standard": "Dépenses engagées pour un service, un déplacement ou une opération.",
+  "example": "Qui paie les frais de transport ?",
+  "glosses": {
+   "en": {
+    "simple": "costs; expenses",
+    "standard": "costs; expenses; fees — money paid for a service, plural"
+   }
+  },
+  "lexical": {
+   "article": "les",
+   "gender": "m",
+   "number": "pl",
+   "plural": "frais"
+  }
+ },
+ {
+  "lemma": "hôtel",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/o.tɛl/",
+  "tl_simple": "C'est un bâtiment où l'on paie pour dormir quand on voyage.",
+  "tl_standard": "Établissement qui loue des chambres aux voyageurs pour un séjour temporaire.",
+  "example": "Nous dormons dans un hôtel près de la gare.",
+  "glosses": {
+   "en": {
+    "simple": "hotel",
+    "standard": "hotel — place where travellers pay to sleep"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "hôtels"
+  }
+ },
+ {
+  "lemma": "instant",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛ̃s.tɑ̃/",
+  "tl_simple": "C'est un moment très court, comme le temps d'un clin d'œil.",
+  "tl_standard": "Moment très bref, petite partie du temps.",
+  "example": "Attends un instant, je reviens.",
+  "glosses": {
+   "en": {
+    "simple": "moment; instant",
+    "standard": "moment; instant — a very short time"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "instants"
+  }
+ },
+ {
+  "lemma": "majorité",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ma.ʒɔ.ʁi.te/",
+  "tl_simple": "C'est le plus grand nombre de personnes dans un groupe.",
+  "tl_standard": "Plus grand nombre, partie la plus nombreuse d'un groupe.",
+  "example": "La majorité des élèves aime ce jeu.",
+  "glosses": {
+   "en": {
+    "simple": "majority",
+    "standard": "majority — the greater part or number"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "majorités"
+  }
+ }
+]

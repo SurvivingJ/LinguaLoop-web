@@ -1,0 +1,490 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Viajamos al sur del país en verano.",
+  "glosses": {
+   "en": {
+    "simple": "south",
+    "standard": "south; the south"
+   }
+  },
+  "lemma": "sur",
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈsuɾ/",
+  "tl_simple": "Si miras un mapa, es el lado de abajo.",
+  "tl_standard": "Punto cardinal opuesto al norte, hacia donde se orienta la parte inferior de un mapa."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mi hermana trabaja en un hospital.",
+  "glosses": {
+   "en": {
+    "simple": "to work",
+    "standard": "to work; to have a job"
+   }
+  },
+  "lemma": "trabajar",
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "trabajado",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/tɾa.ba.ˈxaɾ/",
+  "tl_simple": "Hacer una tarea o tener un empleo para ganar dinero o lograr algo.",
+  "tl_standard": "Realizar una actividad o desempeñar un empleo, normalmente a cambio de un salario."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Mi abuela tiene noventa años de edad.",
+  "glosses": {
+   "en": {
+    "simple": "age",
+    "standard": "age; years of life — how old someone is"
+   }
+  },
+  "lemma": "edad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "edades"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.ˈdad/",
+  "tl_simple": "Dice cuántos años tiene una persona o una cosa.",
+  "tl_standard": "Tiempo que ha vivido una persona o que lleva existiendo una cosa desde su origen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Pienso mucho en el futuro de mis hijos.",
+  "glosses": {
+   "en": {
+    "simple": "future",
+    "standard": "future; the time to come"
+   }
+  },
+  "lemma": "futuro",
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/fu.ˈtu.ɾo/",
+  "tl_simple": "Es el tiempo que todavía no llega, después de hoy.",
+  "tl_standard": "Tiempo posterior al presente, que aún no ha sucedido."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Todos buscan justicia para las víctimas.",
+  "glosses": {
+   "en": {
+    "simple": "justice",
+    "standard": "justice; fairness under the law"
+   }
+  },
+  "lemma": "justicia",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/xus.ˈti.sja/",
+  "tl_simple": "Es tratar a cada persona como merece, con reglas iguales para todos.",
+  "tl_standard": "Principio por el que se da a cada uno lo que le corresponde según la ley o la equidad."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La libertad de expresión es un derecho.",
+  "glosses": {
+   "en": {
+    "simple": "freedom; liberty",
+    "standard": "freedom; liberty — being able to choose for oneself"
+   }
+  },
+  "lemma": "libertad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "libertades"
+  },
+  "pos": "noun",
+  "pronunciation": "/li.beɾ.ˈtad/",
+  "tl_simple": "Es poder vivir y elegir sin que otros decidan por ti.",
+  "tl_standard": "Facultad de actuar, pensar y elegir sin imposiciones ni ataduras."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Voy a pesar las maletas antes del viaje.",
+  "glosses": {
+   "en": {
+    "simple": "to weigh",
+    "standard": "to weigh; to have a certain weight; to measure the weight of"
+   }
+  },
+  "lemma": "pesar",
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "pesado",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/pe.ˈsaɾ/",
+  "tl_simple": "Medir cuántos kilos tiene una cosa o una persona, o decir cuántos kilos tiene.",
+  "tl_standard": "Determinar el peso de una persona o cosa, o tener un peso determinado."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Yo no fumo y mi hermano tampoco.",
+  "glosses": {
+   "en": {
+    "simple": "neither; not either",
+    "standard": "neither; not either — adds a second negation"
+   }
+  },
+  "lemma": "tampoco",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/tam.ˈpo.ko/",
+  "tl_simple": "Se usa para añadir un no a otro no anterior.",
+  "tl_standard": "Adverbio que añade una negación a otra negación ya expresada."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Mi casa está allá, cerca del río.",
+  "glosses": {
+   "en": {
+    "simple": "over there",
+    "standard": "over there; way over there — farther away"
+   }
+  },
+  "lemma": "allá",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/a.ˈʝa/",
+  "tl_simple": "Dice que algo está lejos, en aquel lugar.",
+  "tl_standard": "Adverbio que indica un lugar alejado del hablante, más lejos que allí."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Necesito una cantidad pequeña de azúcar.",
+  "glosses": {
+   "en": {
+    "simple": "amount; quantity",
+    "standard": "amount; quantity; how much there is"
+   }
+  },
+  "lemma": "cantidad",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "cantidades"
+  },
+  "pos": "noun",
+  "pronunciation": "/kan.ti.ˈdad/",
+  "tl_simple": "Dice cuánto hay de una cosa.",
+  "tl_standard": "Número o medida de lo que hay de algo."
+ },
+ {
+  "confidence": 0.96,
+  "example": "El corazón le late muy rápido.",
+  "glosses": {
+   "en": {
+    "simple": "heart",
+    "standard": "heart — organ that pumps blood"
+   }
+  },
+  "lemma": "corazón",
+  "lexical": {
+   "article": "el",
+   "gender": "m",
+   "plural": "corazones"
+  },
+  "pos": "noun",
+  "pronunciation": "/ko.ɾa.ˈson/",
+  "tl_simple": "Es la parte del cuerpo que mueve la sangre y late en el pecho.",
+  "tl_standard": "Órgano muscular situado en el pecho que impulsa la sangre por el cuerpo."
+ },
+ {
+  "confidence": 0.96,
+  "example": "En diciembre hace frío aquí.",
+  "glosses": {
+   "en": {
+    "simple": "December",
+    "standard": "December — last month of the year"
+   }
+  },
+  "lemma": "diciembre",
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/di.ˈsjem.bɾe/",
+  "tl_simple": "Es el último mes del año, después de noviembre.",
+  "tl_standard": "Duodécimo y último mes del año."
+ },
+ {
+  "confidence": 0.94,
+  "example": "¿Existen los fantasmas de verdad?",
+  "glosses": {
+   "en": {
+    "simple": "to exist",
+    "standard": "to exist; to be real or present"
+   }
+  },
+  "lemma": "existir",
+  "lexical": {
+   "class": "-ir",
+   "past_participle": "existido",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/ek.sis.ˈtiɾ/",
+  "tl_simple": "Es estar en el mundo, ser real.",
+  "tl_standard": "Tener realidad o estar presente en el mundo."
+ },
+ {
+  "confidence": 0.95,
+  "example": "En la pared hay una imagen del mar.",
+  "glosses": {
+   "en": {
+    "simple": "image; picture",
+    "standard": "image; picture; visual representation"
+   }
+  },
+  "lemma": "imagen",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "imágenes"
+  },
+  "pos": "noun",
+  "pronunciation": "/i.ˈma.xen/",
+  "tl_simple": "Es un dibujo o una foto que muestra cómo es algo.",
+  "tl_standard": "Representación visual de una persona, un objeto o una escena."
+ },
+ {
+  "confidence": 0.93,
+  "example": "No importa si llegamos un poco tarde.",
+  "glosses": {
+   "en": {
+    "simple": "to matter",
+    "standard": "to matter; to be important to someone"
+   }
+  },
+  "lemma": "importar",
+  "lexical": {
+   "class": "-ar",
+   "past_participle": "importado",
+   "stem_change": "none"
+  },
+  "pos": "verb",
+  "pronunciation": "/im.poɾ.ˈtaɾ/",
+  "tl_simple": "Dice que algo es importante para una persona.",
+  "tl_standard": "Tener importancia o interés para alguien."
+ },
+ {
+  "confidence": 0.95,
+  "example": "El viento viene del norte.",
+  "glosses": {
+   "en": {
+    "simple": "north",
+    "standard": "north; the north"
+   }
+  },
+  "lemma": "norte",
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈnoɾ.te/",
+  "tl_simple": "Si miras un mapa, es el lado de arriba.",
+  "tl_standard": "Punto cardinal opuesto al sur, hacia donde se orienta la parte superior de un mapa."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mi cumpleaños es en octubre.",
+  "glosses": {
+   "en": {
+    "simple": "October",
+    "standard": "October — tenth month of the year"
+   }
+  },
+  "lemma": "octubre",
+  "lexical": {
+   "article": "el",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ok.ˈtu.bɾe/",
+  "tl_simple": "Es el mes que viene después de septiembre y antes de noviembre.",
+  "tl_standard": "Décimo mes del año."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Es un problema político muy serio.",
+  "glosses": {
+   "en": {
+    "simple": "political",
+    "standard": "political — relating to government and public affairs"
+   }
+  },
+  "lemma": "político",
+  "lexical": {
+   "feminine": "política",
+   "plural": "políticos"
+  },
+  "pos": "adjective",
+  "pronunciation": "/po.ˈli.ti.ko/",
+  "tl_simple": "Tiene que ver con el gobierno y con cómo se organiza un país.",
+  "tl_standard": "Relativo al gobierno, al Estado o a los asuntos públicos."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La razón principal es el precio.",
+  "glosses": {
+   "en": {
+    "simple": "main; principal",
+    "standard": "main; principal; most important"
+   }
+  },
+  "lemma": "principal",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "principales"
+  },
+  "pos": "adjective",
+  "pronunciation": "/pɾin.si.ˈpal/",
+  "tl_simple": "Es lo más importante o lo primero entre varias cosas.",
+  "tl_standard": "Que es el más importante o el primero en importancia."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Desde la ventana hay una vista preciosa.",
+  "glosses": {
+   "en": {
+    "simple": "view",
+    "standard": "view; sight — what can be seen from a place"
+   }
+  },
+  "lemma": "vista",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "vistas"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈbis.ta/",
+  "tl_simple": "Es lo que se ve desde un lugar.",
+  "tl_standard": "Paisaje o conjunto de cosas que se ven desde un punto determinado."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Quiero volver a casa temprano.",
+  "glosses": {
+   "en": {
+    "simple": "to return; to go back",
+    "standard": "to return; to go back; to come back"
+   }
+  },
+  "lemma": "volver",
+  "lexical": {
+   "class": "-er",
+   "past_participle": "vuelto",
+   "present_yo": "vuelvo",
+   "stem_change": "o>ue"
+  },
+  "pos": "verb",
+  "pronunciation": "/bol.ˈbeɾ/",
+  "tl_simple": "Ir otra vez al lugar de donde saliste.",
+  "tl_standard": "Ir de nuevo al lugar del que se había salido; regresar."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Tiene una voz muy suave.",
+  "glosses": {
+   "en": {
+    "simple": "voice",
+    "standard": "voice — sound made when speaking or singing"
+   }
+  },
+  "lemma": "voz",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "voces"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈbos/",
+  "tl_simple": "Es el sonido que sale de tu boca cuando hablas o cantas.",
+  "tl_standard": "Sonido producido por las cuerdas vocales al hablar o cantar."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La situación actual es difícil.",
+  "glosses": {
+   "en": {
+    "simple": "current; present-day",
+    "standard": "current; present-day — existing now"
+   }
+  },
+  "lemma": "actual",
+  "lexical": {
+   "gender": "invariable",
+   "plural": "actuales"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ak.ˈtwal/",
+  "tl_simple": "Es lo que pasa o existe ahora, en este momento.",
+  "tl_standard": "Que existe o sucede en el tiempo presente."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ambos hermanos estudian medicina.",
+  "glosses": {
+   "en": {
+    "simple": "both",
+    "standard": "both — the two together"
+   }
+  },
+  "lemma": "ambos",
+  "lexical": {
+   "feminine": "ambas",
+   "gender": "m",
+   "number": "pl"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈam.bos/",
+  "tl_simple": "Dice que son los dos, uno y el otro.",
+  "tl_standard": "Determina a dos personas o cosas tomadas juntas."
+ },
+ {
+  "confidence": 0.9,
+  "example": "La elección será el próximo domingo.",
+  "glosses": {
+   "en": {
+    "simple": "election",
+    "standard": "election — voting to choose representatives"
+   }
+  },
+  "lemma": "elección",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "elecciones"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.lek.ˈsjon/",
+  "tl_simple": "Es cuando la gente vota para elegir a sus gobernantes.",
+  "tl_standard": "Proceso por el que los ciudadanos votan para escoger a sus representantes."
+ }
+]

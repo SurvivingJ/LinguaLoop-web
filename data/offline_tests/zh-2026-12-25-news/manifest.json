@@ -1,0 +1,45 @@
+{
+  "format": "lingualoop-offline-tests",
+  "record_version": 1,
+  "language": "zh",
+  "built_at": "2026-12-25T13:00:00+00:00",
+  "tests": 100,
+  "questions": 500,
+  "topics": 100,
+  "assigned_tiers": {
+    "4": 20,
+    "5": 45,
+    "6": 35
+  },
+  "subjects": {
+    "economics": 36,
+    "finance": 34,
+    "data": 30
+  },
+  "kinds": {
+    "report": 59,
+    "editorial": 41
+  },
+  "seeded_elo": {
+    "min": null,
+    "median": null,
+    "max": null
+  },
+  "generation_models": {
+    "claude-authored-2026-12-25-news": 100
+  },
+  "failed_slots": 0,
+  "file": "tests.jsonl.xz",
+  "sha256": "1aeb7922bff931764874289df083197866b5e03817af2709e5646d16022ac28e",
+  "uncompressed_bytes": 555803,
+  "compressed_bytes": 144276,
+  "needs_first": "topics.sql",
+  "not_included": [
+    "audio (made at upload)",
+    "vocabulary linking (made at upload)",
+    "passage_embedding",
+    "pinyin payloads (batch_generate_pinyin.py after upload)",
+    "test_sentences (build_test_sentences.py after upload)",
+    "tier assessment and seeded ELO (retier_tests_with_jev.py after upload)"
+  ]
+}

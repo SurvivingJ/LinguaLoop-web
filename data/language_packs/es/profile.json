@@ -1,0 +1,810 @@
+{
+ "code": "es",
+ "name": "Spanish",
+ "native_name": "Español",
+ "proposed_language_id": 5,
+ "variety": "Contemporary standard Spanish as taught for DELE and SIELE: neutral pan-Hispanic written standard, seseo in pronunciation, tú and usted for address with vosotros recognised as the Peninsular plural, written accents by the standard rule.",
+ "learner": "An adult English speaker (no other Romance language assumed) at CEFR A1 to C2; explanations and glosses are in English.",
+ "text": {
+  "allowed_regex": "^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ,.;:?!()\"«»–¡¿-]+$",
+  "forbidden_regex": "[0-9]",
+  "punctuation": " ,.;:?!()\"«»–¡¿",
+  "token_joiner": " ",
+  "casefold_tokens": true,
+  "length_unit": "words",
+  "sentence_min": 3,
+  "sentence_max": 22,
+  "romanisation": null
+ },
+ "pronunciation": {
+  "format": "IPA",
+  "rule": "Broad IPA between slashes with the primary stress mark before the stressed syllable and a dot between the other syllables, seseo (c/z before e/i as /s/), b/v as /b/: /teˈle.fo.no/, /ˈka.sa/, /ko.ˈmeɾ/. stress_position is generated from the stress mark, so an entry without it cannot be used."
+ },
+ "levels": {
+  "scheme": "CEFR (as used by DELE and SIELE and the Plan curricular del Instituto Cervantes)",
+  "bands": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1",
+   "C2"
+  ],
+  "drill_levels": {
+   "1": "A1-A2 words; one clause of 4 to 9 words; presente, pretérito perfecto, simple imperatives; no subordinate clause",
+   "2": "B1 words; 7 to 14 words, at most one subordinate or coordinated clause; imperfecto, futuro, condicional, object pronouns, reflexives, present subjunctive in common triggers",
+   "3": "B2 words; 10 to 22 words, two clauses; imperfecto de subjuntivo, si clauses, passive and se constructions, reported speech, combined pronouns"
+  }
+ },
+ "gloss_languages": [
+  "en"
+ ],
+ "tts_voices": [
+  "es-ES-ElviraNeural",
+  "es-MX-DaliaNeural"
+ ],
+ "nlp": {
+  "tokeniser": "spaCy es_core_news_lg (es_core_news_md where memory is tight)",
+  "lemmatiser": "spaCy es_core_news_lg lemmatiser with its part-of-speech tags; simplemma only as the fallback used for the candidate list",
+  "notes": "Normalise text to NFC before anything else. Enclitic pronouns attach to infinitives, gerunds and imperatives (verlo, dímelo, levantándose): strip them by rule before lemmatising, and lemmatise reflexive verbs to the infinitive in -se only when the lexicon lists the verb that way. Contractions al and del are one token; map to a/de + el for government checks and never count as vocabulary."
+ },
+ "ladder": [
+  {
+   "type_code": "phonetic_recognition",
+   "ladder_level": 1,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": "Distractors differ in what English ears miss: b/v, ll/y, r/rr, ñ/n, silent h, and stressed vowel (papa/papá). Every option is spelled differently from the headword."
+  },
+  {
+   "type_code": "definition_match",
+   "ladder_level": 2,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "cloze_completion",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Blank is a content word; distractors are same-pos words that fit the grammar but not the meaning, plus ser/estar and por/para traps where the sense allows."
+  },
+  {
+   "type_code": "cloze_typed",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "cloze_asset"
+   ],
+   "note": "Typed answer must match the lemma or an accepted inflected form; accents are required where they distinguish words (si/sí, el/él)."
+  },
+  {
+   "type_code": "morphology_slot",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "morph_forms>=2",
+    "inflecting_pos"
+   ],
+   "note": "Slot tests gender/number agreement, verb person/tense, and stem changes (e>ie, o>ue, e>i) in the taught sense."
+  },
+  {
+   "type_code": "collocation_gap_fill",
+   "ladder_level": 5,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property",
+    "concrete"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "Gap is the collocate of a light-verb phrase (tener hambre, hacer caso, dar miedo); distractors are the English-calque verbs."
+  },
+  {
+   "type_code": "semantic_discrimination",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_definition"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "synonym_antonym_match",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "sense_embedding"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "spot_incorrect_sentence",
+   "ladder_level": 7,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "One error only, in the taught sense and pos: wrong preposition, ser/estar swap, agreement slip, or a false-friend use."
+  },
+  {
+   "type_code": "collocation_repair",
+   "ladder_level": 8,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property",
+    "concrete"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "Repair replaces the calqued collocate with the Spanish one; the rest of the sentence stays fixed."
+  },
+  {
+   "type_code": "jumbled_sentence",
+   "ladder_level": 9,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Tiles cut at phrase boundaries; clitic pronouns stay attached to their verb tile so placement is not the tested point unless the topic is clitics."
+  },
+  {
+   "type_code": "word_family",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "morph_forms>=2"
+   ],
+   "note": "Family members share the root with regular suffixes (-ción, -mente, -ero, -dad); distractors are lookalike roots."
+  },
+  {
+   "type_code": "tl_nl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss",
+    "false_friends_dict"
+   ],
+   "note": "English options include the false-friend meaning (actual = current, embarazada = pregnant) as the main trap."
+  },
+  {
+   "type_code": "nl_tl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss",
+    "false_friends_dict"
+   ],
+   "note": "Spanish options include the calque a learner would produce from English word order or preposition choice."
+  },
+  {
+   "type_code": "text_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "listening_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "timed_speed_round",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "hanzi_to_pinyin",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "pinyin_to_hanzi",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "tone_id_word",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "kanji_to_reading",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "reading_to_kanji",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "classifier_match",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "counter_match",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "particle_selection",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no Spanish/French analogue."
+  },
+  {
+   "type_code": "stress_position",
+   "ladder_level": 1,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "pronunciation",
+    "tts"
+   ],
+   "note": "Stress is phonemic and written accents mark exceptions; options are the same word with stress on different syllables, read by TTS."
+  },
+  {
+   "type_code": "article_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract"
+   ],
+   "requires": [
+    "noun_gender_dict"
+   ],
+   "note": "Choose el/la/los/las or un/una for the noun in a short phrase; opaque -e nouns and exceptions (el problema, la mano, el agua) are learned word by word."
+  },
+  {
+   "type_code": "conjugation_form",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action"
+   ],
+   "requires": [
+    "verb_conjugation_dict"
+   ],
+   "note": "Produce the named person/tense form; irregular stems (tengo, salgo, conozco) and stem changes are the tested point."
+  },
+  {
+   "type_code": "government_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action",
+    "property",
+    "abstract"
+   ],
+   "requires": [
+    "verb_government_dict"
+   ],
+   "note": "Choose the preposition the verb/adjective governs (pensar en, soñar con, depender de), including verbs that take none where English has one (buscar, esperar)."
+  },
+  {
+   "type_code": "preposition_selection",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Sentence with one preposition blanked; options are the prepositions learners confuse here (por/para, en/a/de, con/sin), exactly one acceptable."
+  }
+ ],
+ "unique_features": [
+  {
+   "key": "noun_gender_and_articles",
+   "title": "Gender of nouns and the form of the article",
+   "why": "Every noun has a gender English does not prepare the learner for; the article depends on gender and number, opaque -e nouns and exceptions (el problema, la mano, el agua) must be learned word by word.",
+   "delivered_by": "dictionary",
+   "dictionary": "noun_gender"
+  },
+  {
+   "key": "ser_estar",
+   "title": "ser against estar",
+   "why": "Two verbs for English be, split by identity/characteristic against state/location; the choice is lexical as much as grammatical and changes meaning with adjectives (ser listo / estar listo).",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "por_para",
+   "title": "por against para",
+   "why": "Two prepositions for English for, split by cause/exchange/duration against purpose/destination/deadline; a top error source at every level.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "past_tense_choice",
+   "title": "Preterite against imperfect",
+   "why": "Completed events against background, habit and description; English simple past covers both, so the choice must be taught as aspect, not time.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "subjunctive",
+   "title": "The subjunctive and mood choice",
+   "why": "Wishes, doubt, emotion, impersonal judgement and future time clauses take subjunctive where English keeps indicative; triggers and sequence of tenses are a B1-B2 wall.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "clitic_pronouns",
+   "title": "Clitic pronouns and their placement",
+   "why": "me/te/lo/la/le/nos/los/les attach before conjugated verbs and after infinitives/gerunds/imperatives, with le lo becoming se lo; placement errors are constant.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "gustar_type_verbs",
+   "title": "gustar-type verbs",
+   "why": "The liked thing is the subject and the person an indirect object (me gusta el café, me gustan los libros); agreement runs backwards for English speakers.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "verb_conjugation",
+   "title": "Verb conjugation and stem changes",
+   "why": "Three classes, stem changes (e>ie, o>ue, e>i), irregular yo forms (tengo, salgo, conozco) and fully irregular ser/ir; forms must be drilled to reflex.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_conjugation"
+  },
+  {
+   "key": "preposition_government",
+   "title": "Preposition government",
+   "why": "Verbs govern fixed prepositions (pensar en, soñar con, depender de) or none where English has one (buscar, esperar, escuchar); learned per verb.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_government"
+  },
+  {
+   "key": "light_verb_collocations",
+   "title": "Light-verb collocations",
+   "why": "tener hambre/sed/miedo, hacer caso, dar miedo: the verb is chosen by the noun and often differs from the English calque.",
+   "delivered_by": "dictionary",
+   "dictionary": "collocations"
+  },
+  {
+   "key": "false_friends",
+   "title": "False friends with English",
+   "why": "actual (current), embarazada (pregnant), constipado (having a cold), éxito (success): lookalikes that betray at every level.",
+   "delivered_by": "dictionary",
+   "dictionary": "false_friends"
+  },
+  {
+   "key": "formal_address",
+   "title": "tú / vosotros against usted / ustedes",
+   "why": "Formal address uses third-person verb forms; vosotros is Peninsular and recognised but not produced in Latin American varieties.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "stress_and_accents",
+   "title": "Stress and written accents",
+   "why": "Stress is phonemic (papa/papá, si/sí) and written accents follow explicit rules; exercises are generated from the IPA stress mark.",
+   "delivered_by": "generator"
+  }
+ ],
+ "dictionaries": [
+  {
+   "key": "noun_gender",
+   "title": "Nouns: gender, articles and plural",
+   "unit": "one noun with one gender",
+   "target": 2000,
+   "unique": [
+    "lemma",
+    "gender"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "lemma": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "gender": [
+     "m",
+     "f"
+    ],
+    "art_def_sg": [
+     "el",
+     "la"
+    ],
+    "art_indef_sg": [
+     "un",
+     "una"
+    ],
+    "gender_cue": [
+     "regular",
+     "suffix",
+     "e_ending",
+     "exception",
+     "other"
+    ],
+    "plural?": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "art_def_pl?": [
+     "los",
+     "las"
+    ],
+    "plural_type": [
+     "regular",
+     "spelling",
+     "invariable",
+     "irregular",
+     "accent_shift"
+    ],
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "verb_conjugation",
+   "title": "Verbs: class, stem changes and key forms",
+   "unit": "one verb",
+   "target": 600,
+   "unique": [
+    "lemma"
+   ],
+   "source_pos": "verb",
+   "fields": {
+    "lemma": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "class": [
+     "-ar",
+     "-er",
+     "-ir",
+     "reflexive",
+     "irregular"
+    ],
+    "stem_change": [
+     "none",
+     "e>ie",
+     "o>ue",
+     "e>i",
+     "u>ue",
+     "irregular"
+    ],
+    "past_participle": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "gerund": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "present_yo": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "preterite_yo": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "future_yo": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "subjunctive_yo": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "irregular_in": {
+     "regex": ".*"
+    },
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "verb_government",
+   "title": "Verb/adjective + preposition government",
+   "unit": "one head with one complement pattern",
+   "target": 350,
+   "unique": [
+    "head",
+    "complement"
+   ],
+   "source_pos": "verb",
+   "fields": {
+    "head": {
+     "regex": ".+"
+    },
+    "head_pos": [
+     "verb",
+     "adjective",
+     "noun"
+    ],
+    "complement": {
+     "regex": ".+"
+    },
+    "preposition": [
+     "a",
+     "de",
+     "en",
+     "con",
+     "por",
+     "para",
+     "sin",
+     "sobre",
+     "none"
+    ],
+    "differs_from_english": [
+     true,
+     false
+    ],
+    "english_calque?": {
+     "regex": ".*"
+    },
+    "en_pattern": {
+     "regex": ".+"
+    },
+    "example": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "collocations",
+   "title": "Light-verb and fixed collocations",
+   "unit": "one node with one collocate",
+   "target": 500,
+   "unique": [
+    "node",
+    "collocate"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "node": {
+     "regex": ".+"
+    },
+    "node_pos": [
+     "noun",
+     "verb",
+     "adjective"
+    ],
+    "collocate": {
+     "regex": ".+"
+    },
+    "pattern": {
+     "regex": ".+"
+    },
+    "phrase": {
+     "regex": ".+"
+    },
+    "wrong_collocates": {
+     "regex": ".+"
+    },
+    "calque?": {
+     "regex": ".*"
+    },
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  {
+   "key": "false_friends",
+   "title": "False friends with English",
+   "unit": "one lemma",
+   "target": 200,
+   "unique": [
+    "lemma",
+    "pos"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "lemma": {
+     "regex": "^[a-záéíóúüñ]+$"
+    },
+    "pos": [
+     "noun",
+     "verb",
+     "adjective",
+     "adverb"
+    ],
+    "en_lookalike": {
+     "regex": ".+"
+    },
+    "en_meaning": {
+     "regex": ".+"
+    },
+    "es_for_lookalike": {
+     "regex": ".+"
+    },
+    "kind": [
+     "total",
+     "partial",
+     "register"
+    ],
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ]
+   }
+  }
+ ],
+ "targets": {
+  "lexicon": 5000,
+  "senses": 5000,
+  "grammar_items": 9000,
+  "grammar_topics": 36,
+  "fat_seed_documents": 5000,
+  "dictionary_rows": 3650
+ }
+}

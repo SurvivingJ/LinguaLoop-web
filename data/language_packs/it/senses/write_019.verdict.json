@@ -1,0 +1,107 @@
+{
+ "ok": 19,
+ "fixed": 6,
+ "skipped": 0,
+ "items": {
+  "mandare": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "ciao": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "immagine": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "semplice": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "permettere": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "maggio": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "ufficiale": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "raggiungere": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "mare": {
+   "v": "fix",
+   "note": "Removed seaside from standard gloss; taught sense is sea, seaside is the andare al mare use."
+  },
+  "simile": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "rosso": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "giornata": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "esperienza": {
+   "v": "fix",
+   "note": "Removed plural esperienze, which belongs to the lived-event sense, not know-how."
+  },
+  "controllo": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "rappresentare": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "fondo": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "chiaro (adjective)": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "chiaro (adverb)": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "internazionale": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "interesse": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "favore": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, gloss, IPA and lexical facts correct."
+  },
+  "cominciare": {
+   "v": "fix",
+   "note": "Broadened tl_simple to cover intransitive beginning, matching the example."
+  },
+  "fatto": {
+   "v": "fix",
+   "note": "Narrowed joined fact/event senses to fact in definitions and gloss."
+  },
+  "nemmeno": {
+   "v": "fix",
+   "note": "Corrected IPA to /nem.ˈme.no/ (double m); removed neither/nor second use from gloss."
+  },
+  "ormai": {
+   "v": "fix",
+   "note": "Corrected IPA to /or.ˈmai/; broadened definitions/gloss beyond irreversible/too late to by now/by then."
+  }
+ }
+}

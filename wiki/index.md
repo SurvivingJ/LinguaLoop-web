@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-22 · Pages: 396
+Last updated: 2026-12-26 · Pages: 399
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -36,6 +36,7 @@ How the wiki is laid out: a plain-English page and, beside it, a `tech` page wit
 - [[features/flashcards]] · [[features/flashcards.tech|tech]]: Spaced repetition with FSRS
 - [[features/vocabulary-knowledge]] · [[features/vocabulary-knowledge.tech|tech]]: How sure the system is that you know a word
 - [[features/word-upload-queue]] · [[features/word-upload-queue.tech|tech]]: Learners' own words
+- [[features/translation-question-check]] · [[features/translation-question-check.tech|tech]]: Nightly check and repair of "pick the translation" questions
 - [[features/exercise-explanations]] · [[features/exercise-explanations.tech|tech]]: Why each option is right or wrong
 - [[features/exercise-generation-v2]]: The design of the exercise set
 - [[features/exercise-generation-prompts]]: The prompts that write exercises
@@ -203,6 +204,7 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 
 Newest first. They record what was true on their date and are not updated.
 
+- [[evaluations/load-test-2026-12-22]]: Realistic journeys at 200 to 1,000 learners against a staging copy
 - [[evaluations/database-audit-2026-12-22]]: Database audit — speed, data shared, storage size (2026-12-22)
 - [[evaluations/answer-length-distractors-2026-12-13]]: Questions whose right answer is clearly the longest choice: live count and rewrite trial
 - [[evaluations/italian-pack-pilot-2026-11-28]]: Italian content pack — pilot run of the new-language swarm

@@ -3,7 +3,7 @@ title: Practice Engine — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./practice-engine.md
-last_updated: 2026-12-23
+last_updated: 2026-12-25
 dependencies:
   - "migrations/phase12_dim_practice_modes.sql — dim_practice_modes seed"
   - "migrations/phase12_user_exercise_sessions_columns.sql — adds mode + target_minutes columns"
@@ -555,6 +555,16 @@ fallback and the `EXERCISE_CONTENT_SOURCE` / `_WRITE` / `_DB_FALLBACK` / `_SHADO
   selects `'exercise_type, {content}, language_id, word_sense_id'` and hydrates with
   `drop_missing=False`; missing content keeps the client's verdict (fails open, as a failed
   lookup did).
+
+### Meaning shown with a typed blank (2026-12-25)
+
+Every `cloze_typed` item is served with `content.word_definition`, the meaning of the word to
+type (`services/vocabulary_ladder/typed_definition.py`): the exercise's sense, in the learner's
+definition language where an `llm_gloss` row exists, otherwise in the word's own language, with
+the lemma and accepted answers masked (`mask_headword`). It is added at serve time and not stored.
+Callers: `_hydrate_items` (daily and practice sessions; the read runs beside the hydrate),
+`routes/vocab_dojo.py` (gate and stress batteries) and `prestudy._load_exercises`. The new-word
+drill already showed the gloss. A failed read is logged and the item is served without it.
 
 ### Learner-language preparation in `_hydrate_items` (2026-11-26)
 

@@ -1,0 +1,500 @@
+[
+ {
+  "lemma": "francese",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/fran.ˈtʃe.ze/",
+  "tl_simple": "Viene dalla Francia o riguarda quel paese.",
+  "tl_standard": "Che viene dalla Francia o la riguarda.",
+  "example": "Mi piace molto la cucina francese.",
+  "glosses": {
+   "en": {
+    "simple": "French",
+    "standard": "French — from or relating to France"
+   }
+  },
+  "lexical": {
+   "feminine": "francese",
+   "plural_m": "francesi",
+   "plural_f": "francesi"
+  }
+ },
+ {
+  "lemma": "francese",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fran.ˈtʃe.ze/",
+  "tl_simple": "È la lingua che si parla soprattutto in Francia.",
+  "tl_standard": "Lingua romanza parlata soprattutto in Francia e in altri paesi.",
+  "example": "Studio il francese da due anni.",
+  "glosses": {
+   "en": {
+    "simple": "French",
+    "standard": "French — the language, not a person"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "contenere",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/kon.te.ˈne.re/",
+  "tl_simple": "Avere dentro di sé una cosa, come una scatola con dentro le scarpe.",
+  "tl_standard": "Avere qualcosa dentro di sé; racchiudere.",
+  "example": "Questa scatola contiene molti libri.",
+  "glosses": {
+   "en": {
+    "simple": "to contain",
+    "standard": "to contain; to hold — have inside"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ere",
+   "past_participle": "contenuto",
+   "irregular": true,
+   "present_io": "contengo"
+  }
+ },
+ {
+  "lemma": "contenuto",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kon.te.ˈnu.to/",
+  "tl_simple": "È ciò che sta dentro una scatola, una borsa o un libro.",
+  "tl_standard": "Ciò che è racchiuso in un recipiente, in un testo o in un'opera.",
+  "example": "Il contenuto della scatola è fragile.",
+  "glosses": {
+   "en": {
+    "simple": "content",
+    "standard": "content; contents — what is inside"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "contenuti"
+  }
+ },
+ {
+  "lemma": "popolo",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈpɔ.po.lo/",
+  "tl_simple": "Sono tutte le persone che vivono in un paese e condividono la stessa storia.",
+  "tl_standard": "Insieme delle persone che formano una comunità o una nazione.",
+  "example": "Il popolo italiano vota ogni cinque anni.",
+  "glosses": {
+   "en": {
+    "simple": "people",
+    "standard": "people; nation — all the people of a country"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "popoli"
+  }
+ },
+ {
+  "lemma": "atto",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈat.to/",
+  "tl_simple": "È una cosa che una persona fa, buona o cattiva.",
+  "tl_standard": "Azione compiuta da una persona.",
+  "example": "Aiutare gli altri è un atto di gentilezza.",
+  "glosses": {
+   "en": {
+    "simple": "act",
+    "standard": "act; deed — something someone does"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "atti"
+  }
+ },
+ {
+  "lemma": "carta",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkar.ta/",
+  "tl_simple": "È un materiale sottile su cui si scrive e si disegna.",
+  "tl_standard": "Materiale sottile ottenuto da fibre vegetali, usato per scrivere, stampare o avvolgere.",
+  "example": "Scrivo il mio nome su un foglio di carta.",
+  "glosses": {
+   "en": {
+    "simple": "paper",
+    "standard": "paper — material for writing or wrapping"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "febbraio",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/feb.ˈbra.jo/",
+  "tl_simple": "È il secondo mese dell'anno. Viene dopo gennaio e prima di marzo.",
+  "tl_standard": "Secondo mese dell'anno, compreso tra gennaio e marzo.",
+  "example": "A febbraio fa ancora molto freddo.",
+  "glosses": {
+   "en": {
+    "simple": "February",
+    "standard": "February — the second month of the year"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m"
+  }
+ },
+ {
+  "lemma": "ieri",
+  "pos": "adverb",
+  "confidence": 0.98,
+  "pronunciation": "/ˈjɛ.ri/",
+  "tl_simple": "Nel giorno prima di oggi.",
+  "tl_standard": "Nel giorno che precede quello presente.",
+  "example": "Ieri ho visto un bel film.",
+  "glosses": {
+   "en": {
+    "simple": "yesterday",
+    "standard": "yesterday — the day before today"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "neanche",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/ne.ˈan.ke/",
+  "tl_simple": "Dice che nemmeno la cosa più piccola o più facile è successa.",
+  "tl_standard": "Avverbio che rafforza una negazione, indicando che neppure il caso minimo si verifica.",
+  "example": "Non ha neanche salutato.",
+  "glosses": {
+   "en": {
+    "simple": "not even",
+    "standard": "not even — strengthens a negative statement"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "polizia",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/po.li.ˈtsi.a/",
+  "tl_simple": "Sono le persone che proteggono la gente e fanno rispettare le leggi.",
+  "tl_standard": "Forza pubblica incaricata di mantenere l'ordine e far rispettare le leggi.",
+  "example": "La polizia è arrivata subito dopo la chiamata.",
+  "glosses": {
+   "en": {
+    "simple": "police",
+    "standard": "police — the force that enforces the law"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "veramente",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ve.ra.ˈmen.te/",
+  "tl_simple": "Si dice per dire che una cosa è proprio vera o molto forte.",
+  "tl_standard": "Avverbio che rafforza un'affermazione: in modo vero e certo.",
+  "example": "Questo film è veramente bello.",
+  "glosses": {
+   "en": {
+    "simple": "really",
+    "standard": "really; truly — in fact, certainly"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "mente",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmen.te/",
+  "tl_simple": "È la parte di noi che pensa, ricorda e immagina.",
+  "tl_standard": "Facoltà di pensare, ricordare e ragionare.",
+  "example": "Ha una mente molto veloce.",
+  "glosses": {
+   "en": {
+    "simple": "mind",
+    "standard": "mind — the part that thinks and remembers"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "menti"
+  }
+ },
+ {
+  "lemma": "movimento",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/mo.vi.ˈmen.to/",
+  "tl_simple": "È quando una persona o una cosa si sposta o cambia posto.",
+  "tl_standard": "Spostamento o cambiamento di posizione di un corpo.",
+  "example": "Il movimento delle onde è continuo.",
+  "glosses": {
+   "en": {
+    "simple": "movement",
+    "standard": "movement; motion — changing position"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "movimenti"
+  }
+ },
+ {
+  "lemma": "felice",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/fe.ˈli.tʃe/",
+  "tl_simple": "Si dice di una persona contenta, che si sente bene.",
+  "tl_standard": "Che prova gioia e contentezza.",
+  "example": "Oggi sono molto felice.",
+  "glosses": {
+   "en": {
+    "simple": "happy",
+    "standard": "happy; glad — feeling joy and contentment"
+   }
+  },
+  "lexical": {
+   "feminine": "felice",
+   "plural_m": "felici",
+   "plural_f": "felici"
+  }
+ },
+ {
+  "lemma": "vivo",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvi.vo/",
+  "tl_simple": "Si dice di una persona o di un animale che non è morto.",
+  "tl_standard": "Che è in vita; non morto.",
+  "example": "Il pesce è ancora vivo.",
+  "glosses": {
+   "en": {
+    "simple": "alive",
+    "standard": "alive; living — not dead"
+   }
+  },
+  "lexical": {
+   "feminine": "viva",
+   "plural_m": "vivi",
+   "plural_f": "vive"
+  }
+ },
+ {
+  "lemma": "intendere",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/in.ˈtɛn.de.re/",
+  "tl_simple": "Avere in testa di fare una cosa e volerla fare davvero.",
+  "tl_standard": "Avere intenzione di fare qualcosa.",
+  "example": "Intendo partire domani mattina.",
+  "glosses": {
+   "en": {
+    "simple": "to intend",
+    "standard": "to intend; to plan — have in mind to do"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ere",
+   "past_participle": "inteso",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "aprire",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/a.ˈpri.re/",
+  "tl_simple": "Spostare una porta, una finestra o un coperchio così si può entrare o guardare dentro.",
+  "tl_standard": "Rimuovere ciò che chiude un passaggio o un recipiente, rendendolo accessibile.",
+  "example": "Puoi aprire la finestra, per favore?",
+  "glosses": {
+   "en": {
+    "simple": "to open",
+    "standard": "to open — make a door, window or container accessible"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-ire",
+   "past_participle": "aperto",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "dimostrare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/di.mos.ˈtra.re/",
+  "tl_simple": "Far vedere con chiarezza che una cosa è vera.",
+  "tl_standard": "Provare la verità di qualcosa con fatti o ragionamenti.",
+  "example": "Devi dimostrare di avere ragione.",
+  "glosses": {
+   "en": {
+    "simple": "to demonstrate",
+    "standard": "to demonstrate; to prove — show clearly that something is true"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avere",
+   "class": "-are",
+   "past_participle": "dimostrato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "bisognare",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/bi.zoɲ.ˈɲa.re/",
+  "tl_simple": "Si dice quando una cosa è necessaria e si deve fare.",
+  "tl_standard": "Essere necessario; occorrere.",
+  "example": "Bisogna partire presto domani.",
+  "glosses": {
+   "en": {
+    "simple": "to be necessary",
+    "standard": "to be necessary; to need to — used impersonally"
+   }
+  },
+  "lexical": {
+   "auxiliary": "essere",
+   "class": "-are",
+   "past_participle": "bisognato",
+   "irregular": false,
+   "note": "impersonal, third person only"
+  }
+ },
+ {
+  "lemma": "succedere",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/sut.ˈtʃɛ.de.re/",
+  "tl_simple": "Avvenire, come quando una cosa capita all'improvviso.",
+  "tl_standard": "Accadere, avvenire.",
+  "example": "Che cosa è successo ieri sera?",
+  "glosses": {
+   "en": {
+    "simple": "to happen",
+    "standard": "to happen; to occur — take place"
+   }
+  },
+  "lexical": {
+   "auxiliary": "essere",
+   "class": "-ere",
+   "past_participle": "successo",
+   "irregular": true
+  }
+ },
+ {
+  "lemma": "fronte",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈfron.te/",
+  "tl_simple": "È la parte della faccia sopra gli occhi.",
+  "tl_standard": "Parte superiore del volto, sopra le sopracciglia.",
+  "example": "Ha una fronte alta e larga.",
+  "glosses": {
+   "en": {
+    "simple": "forehead",
+    "standard": "forehead — part of the face above the eyes"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "fronti"
+  }
+ },
+ {
+  "lemma": "interno",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/in.ˈtɛr.no/",
+  "tl_simple": "Si dice di una cosa che sta dentro, non fuori.",
+  "tl_standard": "Che si trova dentro qualcosa o ne fa parte.",
+  "example": "La porta interna è chiusa.",
+  "glosses": {
+   "en": {
+    "simple": "internal",
+    "standard": "internal; inner — inside, not outside"
+   }
+  },
+  "lexical": {
+   "feminine": "interna",
+   "plural_m": "interni",
+   "plural_f": "interne"
+  }
+ },
+ {
+  "lemma": "interno",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/in.ˈtɛr.no/",
+  "tl_simple": "È la parte di dentro di una casa o di un edificio.",
+  "tl_standard": "Parte interna di un edificio o di uno spazio.",
+  "example": "L'interno della casa è molto luminoso.",
+  "glosses": {
+   "en": {
+    "simple": "interior",
+    "standard": "interior; inside — the inner part of a building"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "interni"
+  }
+ },
+ {
+  "lemma": "messaggio",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/mes.ˈsad.dʒo/",
+  "tl_simple": "Sono parole che una persona manda a un'altra, per esempio con il telefono.",
+  "tl_standard": "Comunicazione scritta o orale inviata a qualcuno.",
+  "example": "Ti ho mandato un messaggio ieri.",
+  "glosses": {
+   "en": {
+    "simple": "message",
+    "standard": "message — words sent to someone"
+   }
+  },
+  "lexical": {
+   "article": "il",
+   "gender": "m",
+   "plural": "messaggi"
+  }
+ }
+]

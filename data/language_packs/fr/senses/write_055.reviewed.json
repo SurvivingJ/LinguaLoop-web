@@ -1,0 +1,513 @@
+[
+ {
+  "confidence": 0.94,
+  "example": "J'ai entendu une bonne info à la radio ce matin.",
+  "glosses": {
+   "en": {
+    "simple": "info; news item",
+    "standard": "info; news item — a piece of news or information, in informal speech"
+   }
+  },
+  "lemma": "info",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "infos",
+   "register": "informal"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛ̃.fo/",
+  "tl_simple": "C'est quelque chose qu'on apprend sur une personne, une chose ou un fait.",
+  "tl_standard": "Renseignement ou nouvelle que l'on apprend sur une personne, une chose ou un fait."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ce livre sur les animaux intéresse beaucoup les enfants.",
+  "glosses": {
+   "en": {
+    "simple": "to interest",
+    "standard": "to interest — to attract someone's attention or curiosity"
+   }
+  },
+  "lemma": "intéresser",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "intéressé"
+  },
+  "pos": "verb",
+  "pronunciation": "/ɛ̃.te.ʁe.se/",
+  "tl_simple": "Donner envie à quelqu'un de regarder, d'écouter ou de savoir quelque chose.",
+  "tl_standard": "Éveiller l'attention ou la curiosité de quelqu'un pour une chose."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ils cherchent un logement près de leur travail.",
+  "glosses": {
+   "en": {
+    "simple": "housing; accommodation",
+    "standard": "housing; accommodation — a place where someone lives"
+   }
+  },
+  "lemma": "logement",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "logements"
+  },
+  "pos": "noun",
+  "pronunciation": "/lɔʒ.mɑ̃/",
+  "tl_simple": "C'est un endroit où l'on peut vivre, comme une maison ou un appartement.",
+  "tl_standard": "Lieu où une personne peut habiter, comme une maison ou un appartement."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La salle peut recevoir un maximum de cent personnes.",
+  "glosses": {
+   "en": {
+    "simple": "maximum",
+    "standard": "maximum — the greatest amount or number possible or allowed"
+   }
+  },
+  "lemma": "maximum",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "maximums"
+  },
+  "pos": "noun",
+  "pronunciation": "/mak.si.mɔm/",
+  "tl_simple": "C'est la plus grande quantité ou le plus grand nombre possible ou permis.",
+  "tl_standard": "La plus grande valeur, quantité ou limite qu'une chose peut atteindre."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Les enfants courent sur la piste du stade.",
+  "glosses": {
+   "en": {
+    "simple": "track; trail",
+    "standard": "track; trail — a path or prepared course for travel or sport"
+   }
+  },
+  "lemma": "piste",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "pistes"
+  },
+  "pos": "noun",
+  "pronunciation": "/pist/",
+  "tl_simple": "C'est un chemin ou une surface faite pour passer, courir ou faire un sport.",
+  "tl_standard": "Chemin ou surface aménagée pour passer ou pour une activité comme la course ou le ski."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Les enfants jouent sur la plage près de la mer.",
+  "glosses": {
+   "en": {
+    "simple": "beach",
+    "standard": "beach — the sandy or pebbly shore of the sea, a lake or a river"
+   }
+  },
+  "lemma": "plage",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "plages"
+  },
+  "pos": "noun",
+  "pronunciation": "/plaʒ/",
+  "tl_simple": "C'est le bord de la mer, d'un lac ou d'une rivière, souvent couvert de sable.",
+  "tl_standard": "Bord de la mer, d'un lac ou d'une rivière, formé de sable ou de galets."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Le policier aide les enfants à traverser la rue.",
+  "glosses": {
+   "en": {
+    "simple": "police officer",
+    "standard": "police officer — a person whose job is to enforce the law and keep order"
+   }
+  },
+  "lemma": "policier",
+  "lexical": {
+   "article": "le",
+   "feminine": "policière",
+   "feminine_plural": "policières",
+   "gender": "m",
+   "plural": "policiers"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɔ.li.sje/",
+  "tl_simple": "C'est une personne dont le travail est de garder les gens en sécurité et de faire respecter les lois.",
+  "tl_standard": "Personne chargée de maintenir l'ordre public et de faire respecter les lois."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Le président a beaucoup de pouvoir dans le pays.",
+  "glosses": {
+   "en": {
+    "simple": "power",
+    "standard": "power — authority or ability to act, decide or control others"
+   }
+  },
+  "lemma": "pouvoir",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "pouvoirs"
+  },
+  "pos": "noun",
+  "pronunciation": "/pu.vwaʁ/",
+  "tl_simple": "C'est la capacité de faire ou de décider des choses, parfois en commandant aux autres.",
+  "tl_standard": "Capacité ou autorité de faire ou de décider quelque chose, notamment en commandant aux autres."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Il faut suivre la procédure pour demander ce papier.",
+  "glosses": {
+   "en": {
+    "simple": "procedure",
+    "standard": "procedure — the set of steps to follow to do something"
+   }
+  },
+  "lemma": "procédure",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "procédures"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁɔ.se.dyʁ/",
+  "tl_simple": "Ce sont les étapes à suivre pour arriver à faire quelque chose.",
+  "tl_standard": "Ensemble des étapes à suivre pour accomplir une démarche ou une tâche."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Cette usine produit des voitures pour tout le pays.",
+  "glosses": {
+   "en": {
+    "simple": "to produce",
+    "standard": "to produce — to make or create goods or something else"
+   }
+  },
+  "lemma": "produire",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "irregular": true,
+   "past_participle": "produit",
+   "present_ils": "produisent",
+   "present_je": "produis",
+   "present_nous": "produisons"
+  },
+  "pos": "verb",
+  "pronunciation": "/pʁɔ.dɥiʁ/",
+  "tl_simple": "Faire ou créer quelque chose, comme des voitures, de la nourriture ou de l'électricité.",
+  "tl_standard": "Fabriquer, créer ou fournir quelque chose par un travail ou une activité."
+ },
+ {
+  "confidence": 0.95,
+  "example": "La proximité du magasin rend la vie plus facile.",
+  "glosses": {
+   "en": {
+    "simple": "proximity; closeness",
+    "standard": "proximity; closeness — the state of being near something or someone"
+   }
+  },
+  "lemma": "proximité",
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁɔk.si.mi.te/",
+  "tl_simple": "C'est le fait d'être près de quelque chose ou de quelqu'un.",
+  "tl_standard": "État de ce qui est proche dans l'espace, le temps ou les relations."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Donne-moi une réponse précise, s'il te plaît.",
+  "glosses": {
+   "en": {
+    "simple": "precise; exact",
+    "standard": "precise; exact — exact and detailed, with the right details"
+   }
+  },
+  "lemma": "précis",
+  "lexical": {
+   "feminine": "précise",
+   "feminine_plural": "précises",
+   "masculine_plural": "précis"
+  },
+  "pos": "adjective",
+  "pronunciation": "/pʁe.si/",
+  "tl_simple": "Qui donne les choses exactement, avec les bons détails et sans être vague.",
+  "tl_standard": "Exact et détaillé, sans imprécision, dans ce qui est dit, montré ou mesuré."
+ },
+ {
+  "confidence": 0.94,
+  "example": "La banque lui a accordé un prêt pour acheter sa maison.",
+  "glosses": {
+   "en": {
+    "simple": "loan",
+    "standard": "loan — money or something lent to someone who must return it"
+   }
+  },
+  "lemma": "prêt",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "prêts"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁɛ/",
+  "tl_simple": "C'est de l'argent ou une chose qu'on laisse à quelqu'un pour un temps, et qu'il doit rendre après.",
+  "tl_standard": "Argent ou bien laissé à quelqu'un pour un temps, à charge de le rendre."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Elle va signer le contrat demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "to sign",
+    "standard": "to sign — to write your name on a document, for example to approve it"
+   }
+  },
+  "lemma": "signer",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "signé"
+  },
+  "pos": "verb",
+  "pronunciation": "/si.ɲe/",
+  "tl_simple": "Écrire son nom sur un papier ou un document, par exemple pour montrer qu'on est d'accord.",
+  "tl_standard": "Écrire son nom sur un document, notamment pour l'approuver ou s'engager."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Descends à la prochaine station de métro.",
+  "glosses": {
+   "en": {
+    "simple": "station",
+    "standard": "station — a place where trains, underground trains or buses stop"
+   }
+  },
+  "lemma": "station",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "stations"
+  },
+  "pos": "noun",
+  "pronunciation": "/sta.sjɔ̃/",
+  "tl_simple": "C'est l'endroit où un train, un métro ou un bus s'arrête pour laisser monter et descendre les gens.",
+  "tl_standard": "Lieu d'arrêt aménagé pour les trains, le métro ou d'autres transports en commun."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Leur stratégie a permis de gagner le match.",
+  "glosses": {
+   "en": {
+    "simple": "strategy",
+    "standard": "strategy — a plan prepared in advance to reach a goal"
+   }
+  },
+  "lemma": "stratégie",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "stratégies"
+  },
+  "pos": "noun",
+  "pronunciation": "/stʁa.te.ʒi/",
+  "tl_simple": "C'est un plan pensé à l'avance pour réussir quelque chose.",
+  "tl_standard": "Plan d'ensemble préparé à l'avance pour atteindre un objectif."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Cette boîte a un grand volume et contient beaucoup de livres.",
+  "glosses": {
+   "en": {
+    "simple": "volume",
+    "standard": "volume — the amount of space something takes up or holds"
+   }
+  },
+  "lemma": "volume",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "volumes"
+  },
+  "pos": "noun",
+  "pronunciation": "/vɔ.lym/",
+  "tl_simple": "C'est la place que prend une chose dans l'espace.",
+  "tl_standard": "Espace occupé par un corps ou quantité contenue dans un récipient."
+ },
+ {
+  "confidence": 0.95,
+  "example": "L'égalité entre les femmes et les hommes est importante.",
+  "glosses": {
+   "en": {
+    "simple": "equality",
+    "standard": "equality — being equal, especially in rights and chances"
+   }
+  },
+  "lemma": "égalité",
+  "lexical": {
+   "article": "l'",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/e.ɡa.li.te/",
+  "tl_simple": "C'est quand tout le monde est traité de la même façon, avec les mêmes droits et les mêmes chances.",
+  "tl_standard": "Fait d'être égaux, notamment en droits et en chances."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Les enfants boivent de l'eau après le sport.",
+  "glosses": {
+   "en": {
+    "simple": "to drink",
+    "standard": "to drink — to swallow a liquid such as water or milk"
+   }
+  },
+  "lemma": "boire",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "irregular": true,
+   "past_participle": "bu",
+   "present_ils": "boivent",
+   "present_je": "bois",
+   "present_nous": "buvons"
+  },
+  "pos": "verb",
+  "pronunciation": "/bwaʁ/",
+  "tl_simple": "Mettre un liquide dans sa bouche et l'avaler, comme de l'eau ou du lait.",
+  "tl_standard": "Avaler un liquide."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Le chômage augmente dans la région cette année.",
+  "glosses": {
+   "en": {
+    "simple": "unemployment",
+    "standard": "unemployment — the situation of people who want work but cannot find it"
+   }
+  },
+  "lemma": "chômage",
+  "lexical": {
+   "article": "le",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃo.maʒ/",
+  "tl_simple": "C'est quand des gens veulent travailler mais ne trouvent pas de travail.",
+  "tl_standard": "Situation où des personnes sans emploi en cherchent un."
+ },
+ {
+  "confidence": 0.97,
+  "example": "J'ai perdu la clé de la maison.",
+  "glosses": {
+   "en": {
+    "simple": "key",
+    "standard": "key — an object used to open or lock a door or a lock"
+   }
+  },
+  "lemma": "clé",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "clés"
+  },
+  "pos": "noun",
+  "pronunciation": "/kle/",
+  "tl_simple": "C'est un objet qui sert à ouvrir ou fermer une porte, un coffre ou une serrure.",
+  "tl_standard": "Instrument qui sert à ouvrir ou fermer une serrure."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Son comportement en classe est très calme.",
+  "glosses": {
+   "en": {
+    "simple": "behaviour",
+    "standard": "behaviour — the way a person or animal acts and reacts"
+   }
+  },
+  "lemma": "comportement",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "comportements"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔ̃.pɔʁ.tə.mɑ̃/",
+  "tl_simple": "C'est la façon dont une personne ou un animal agit et réagit.",
+  "tl_standard": "Manière d'agir et de réagir d'une personne ou d'un animal dans une situation donnée."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Les médecins se retrouvent au congrès cette semaine.",
+  "glosses": {
+   "en": {
+    "simple": "congress; conference",
+    "standard": "congress; conference — a meeting of people in the same field"
+   }
+  },
+  "lemma": "congrès",
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "congrès"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔ̃.ɡʁɛ/",
+  "tl_simple": "C'est une réunion où des gens du même travail ou qui s'intéressent au même sujet parlent ensemble.",
+  "tl_standard": "Réunion de personnes d'une même profession ou d'un même domaine pour discuter de sujets communs."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ils ont acheté une belle demeure à la campagne.",
+  "glosses": {
+   "en": {
+    "simple": "residence; dwelling",
+    "standard": "residence; dwelling — the house where a person lives"
+   }
+  },
+  "lemma": "demeure",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "demeures",
+   "register": "formal"
+  },
+  "pos": "noun",
+  "pronunciation": "/də.mœʁ/",
+  "tl_simple": "C'est la maison où une personne vit.",
+  "tl_standard": "Habitation, maison où une personne réside."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Nous avons eu une longue discussion sur le projet.",
+  "glosses": {
+   "en": {
+    "simple": "discussion",
+    "standard": "discussion — an exchange of ideas on a subject, spoken or written"
+   }
+  },
+  "lemma": "discussion",
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "discussions"
+  },
+  "pos": "noun",
+  "pronunciation": "/dis.ky.sjɔ̃/",
+  "tl_simple": "C'est quand deux personnes ou plus parlent ou écrivent ensemble et donnent leurs idées sur un sujet.",
+  "tl_standard": "Échange de paroles ou d'écrits et d'idées entre plusieurs personnes sur un sujet donné."
+ }
+]

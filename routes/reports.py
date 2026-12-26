@@ -19,6 +19,10 @@ VALID_CATEGORIES = [
     'other'
 ]
 
+MAX_DESCRIPTION_CHARS = 5000    # templates/base.html #reportDescription has the same maxlength
+# Browser-supplied context: cut to size rather than refuse the report.
+CONTEXT_LIMITS = {'current_page': 500, 'test_type': 50, 'user_agent': 500, 'screen_resolution': 50}
+
 
 @reports_bp.route('/submit', methods=['POST'])
 @supabase_jwt_required
@@ -29,22 +33,25 @@ def submit_report() -> ApiResponse:
 
     data = json_body()
     category = data.get('report_category')
-    description = data.get('description', '').strip()
+    description = str(data.get('description') or '').strip()
 
     if category not in VALID_CATEGORIES:
         return bad_request("Invalid category")
     if len(description) < 10:
         return bad_request("Description too short")
+    if len(description) > MAX_DESCRIPTION_CHARS:
+        return bad_request(f"Description must be {MAX_DESCRIPTION_CHARS} characters or fewer")
+    context = {k: str(data[k])[:n] if data.get(k) else None for k, n in CONTEXT_LIMITS.items()}
 
     result = get_db().table('user_reports').insert({
         'user_id': user_id,
         'report_category': category,
         'description': description,
-        'current_page': data.get('current_page', ''),
+        'current_page': context['current_page'] or '',
         'test_id': data.get('test_id'),
-        'test_type': data.get('test_type'),
-        'user_agent': data.get('user_agent', ''),
-        'screen_resolution': data.get('screen_resolution', ''),
+        'test_type': context['test_type'],
+        'user_agent': context['user_agent'] or '',
+        'screen_resolution': context['screen_resolution'] or '',
         'status': 'pending'
     }).execute()
 

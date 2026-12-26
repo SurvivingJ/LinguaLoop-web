@@ -65,7 +65,7 @@ grading.
 - **Short tests.** A transcript with fewer than two sentences gets references but no Produce
   window; the preview still uses the sentences.
 - **Existing passages.** The old fixed passages and their stored references were retired and
-  deleted on 2026-11-17 by owner decision (backup in `data/backups/`), so there is nothing left to
+  deleted on 2026-11-17 by owner decision (the backup is held by the owner, not in the repository), so there is nothing left to
   retire. The ordinary dual-translation page now builds its
   passages from sentence references too.
 - **Reviewer time, not money, is the cost.** About one author turn per test per language and one

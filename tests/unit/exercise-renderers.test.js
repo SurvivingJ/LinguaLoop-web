@@ -118,6 +118,22 @@ describe('dispatch routing', () => {
     card.remove();
   });
 
+  it('shows the meaning of the word to type under a cloze_typed blank', () => {
+    R().dispatch(
+      'cloze_typed',
+      {},
+      {
+        sentence_with_blank: 'I ___ to the store.',
+        word_definition: 'moved on foot <fast>',
+        answer: { accepted: ['ran'] },
+      },
+      ''
+    );
+    const note = card.querySelector('.ex-note--def');
+    expect(note.textContent).toBe('moved on foot <fast>');
+    expect(card.querySelector('#ctInput')).not.toBeNull();
+  });
+
   it('renders something into the card for a cloze_completion exercise', () => {
     R().dispatch(
       'cloze_completion',
@@ -938,6 +954,25 @@ describe('word-option explanations (particle, word form, synonym / antonym)', ()
     expect(noteFor('扱った').textContent).toContain('past form');
     expect(noteFor('扱って').textContent).toContain('“He treated it fairly for us.”');
     expect(feedback).toEqual([{ ok: true, expl: '' }]);
+  });
+
+  it('shows the form asked for, never the base form', () => {
+    R().dispatch(
+      'morphology_slot',
+      { exercise_id: 'm-note' },
+      {
+        base_form: '合う',
+        form_label: '辞書形',
+        form_instruction: 'Change to: dictionary form',
+        correct_answer: '合う',
+        options: ['合う', '合えば'],
+        sentence_with_blank: '場所に___服を着ていきます。',
+      },
+      ''
+    );
+    expect(card.querySelector('.ex-note').textContent).toBe('Change to: dictionary form');
+    expect(card.textContent).not.toContain('Base form');
+    expect(card.textContent).not.toContain('辞書形');
   });
 
   it('gives every synonym / antonym option a plain gloss', () => {

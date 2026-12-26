@@ -111,8 +111,7 @@ SPLIT_GENERATORS = {4: MorphologySlotGenerator, 8: CollocationRepairGenerator}
 def all_senses_for_language(db, language_id: int) -> list[int]:
     """Every dim_word_senses id whose word belongs to this language.
 
-    Two hops: dim_word_senses has no language_id, so vocab is resolved first
-    (the same shape run_exercise_generation.run_vocabulary_batch uses).
+    Two hops: dim_word_senses has no language_id, so vocab is resolved first.
     """
     vocab_ids: list[int] = []
     vocab_ids.extend(r['id'] for r in paginate(lambda: db.table('dim_vocabulary').select('id')

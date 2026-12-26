@@ -72,11 +72,3 @@ class EnglishProcessor(BaseLanguageProcessor):
             is_content = token.pos_ in _CONTENT_POS and not token.is_stop
             result.append((token.text_with_ws, lemma.lower().strip(), is_content, ''))
         return result
-
-    def is_ready(self) -> bool:
-        try:
-            self._get_nlp()
-            return True
-        except Exception as e:
-            logger.error(f"English processor not ready: {e}")
-            return False

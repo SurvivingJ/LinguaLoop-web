@@ -1,7 +1,7 @@
 """TASK-1012 — the render insert funnels go through ``store.write_sense`` (ADR-049 §4).
 
 ``LadderExerciseRenderer.render_all`` is the insert path of the admin
-upload/render routes, word-list import, ``run_exercise_generation``,
+upload/render routes, word-list import,
 ``scripts/upload_exercises.py``, ``scripts/run_content_build.py`` and
 ``scripts/render_existing_assets.py`` (ADR-049 Appendix A row 14), and
 ``scripts/exercise_stage_runner.py cmd_render`` is the staged-CSV / fat-seed

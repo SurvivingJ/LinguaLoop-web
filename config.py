@@ -398,7 +398,10 @@ class Config:
     R2_SECRET_ACCESS_KEY = os.environ.get('R2_SECRET_ACCESS_KEY')
     R2_ACCOUNT_ID = os.environ.get('R2_ACCOUNT_ID')
     R2_BUCKET_NAME = os.environ.get('R2_BUCKET_NAME', 'linguadojoaudio')
-    R2_PUBLIC_URL = os.environ.get('R2_PUBLIC_URL', 'https://audio.linguadojo.com')
+    # The host in the audio URLs stored in the database (tests, exercises). The
+    # CSP allows it whatever R2_PUBLIC_URL a deployment sets.
+    STORED_AUDIO_URL = 'https://audio.linguadojo.com'
+    R2_PUBLIC_URL = os.environ.get('R2_PUBLIC_URL', STORED_AUDIO_URL)
 
     # ==========================================================================
     # HELPER METHODS

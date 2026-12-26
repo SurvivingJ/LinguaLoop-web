@@ -1,0 +1,512 @@
+[
+ {
+  "lemma": "établissement",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.ta.blis.mɑ̃/",
+  "tl_simple": "C'est un lieu ou un groupe organisé qui accueille des gens pour travailler, apprendre ou recevoir des soins.",
+  "tl_standard": "Institution ou lieu organisé où l'on exerce une activité, comme une école ou un hôpital.",
+  "example": "Cet établissement accueille deux cents élèves.",
+  "glosses": {
+   "en": {
+    "simple": "establishment; institution",
+    "standard": "establishment; institution — an organised place or body such as a school or hospital"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "établissements"
+  }
+ },
+ {
+  "lemma": "anniversaire",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.ni.vɛʁ.sɛʁ/",
+  "tl_simple": "C'est le jour où l'on fête la date de ta naissance, chaque année.",
+  "tl_standard": "Jour de l'année où l'on célèbre la date de naissance d'une personne.",
+  "example": "Joyeux anniversaire, tu as dix ans aujourd'hui !",
+  "glosses": {
+   "en": {
+    "simple": "birthday",
+    "standard": "birthday — yearly celebration of the day someone was born"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "anniversaires"
+  }
+ },
+ {
+  "lemma": "café",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ka.fe/",
+  "tl_simple": "C'est une boisson sombre au goût fort, souvent bue chaude le matin.",
+  "tl_standard": "Boisson faite à partir de grains torréfiés et moulus infusés dans l'eau.",
+  "example": "Je bois un café sans sucre le matin.",
+  "glosses": {
+   "en": {
+    "simple": "coffee",
+    "standard": "coffee — drink made from roasted, ground beans"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "cafés"
+  }
+ },
+ {
+  "lemma": "chat",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ʃa/",
+  "tl_simple": "C'est un petit animal à quatre pattes qui miaule et aime dormir au soleil.",
+  "tl_standard": "Petit mammifère domestique à griffes rétractiles, élevé pour sa compagnie.",
+  "example": "Le chat dort sur le canapé.",
+  "glosses": {
+   "en": {
+    "simple": "cat",
+    "standard": "cat — small domestic animal kept as a pet"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "chats",
+   "feminine": "chatte"
+  }
+ },
+ {
+  "lemma": "chiffre",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ʃifʁ/",
+  "tl_simple": "C'est un signe que l'on écrit pour dire combien il y a de choses, comme le signe pour trois.",
+  "tl_standard": "Signe écrit servant à représenter une quantité dans un système de numération.",
+  "example": "Écris le premier chiffre de ton âge.",
+  "glosses": {
+   "en": {
+    "simple": "digit; figure",
+    "standard": "digit; figure — written symbol used to show a quantity"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "chiffres"
+  }
+ },
+ {
+  "lemma": "coin",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kwɛ̃/",
+  "tl_simple": "C'est l'endroit pointu où deux côtés se rencontrent.",
+  "tl_standard": "Angle formé par la rencontre de deux côtés, de deux murs ou de deux rues.",
+  "example": "La boulangerie est au coin de la rue.",
+  "glosses": {
+   "en": {
+    "simple": "corner",
+    "standard": "corner — angle where two sides or streets meet"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "coins"
+  }
+ },
+ {
+  "lemma": "identité",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/i.dɑ̃.ti.te/",
+  "tl_simple": "C'est ce qui dit qui tu es, comme ton nom et ta date de naissance.",
+  "tl_standard": "Ensemble des éléments qui permettent de reconnaître une personne et de la distinguer des autres.",
+  "example": "On lui a demandé son identité à l'entrée.",
+  "glosses": {
+   "en": {
+    "simple": "identity",
+    "standard": "identity — who a person is, as shown by name and details"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "plural": "identités"
+  }
+ },
+ {
+  "lemma": "intéressant",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ɛ̃.te.ʁe.sɑ̃/",
+  "tl_simple": "Cela donne envie de regarder, d'écouter ou d'apprendre plus.",
+  "tl_standard": "Qui retient l'attention et éveille la curiosité.",
+  "example": "Ce livre est très intéressant.",
+  "glosses": {
+   "en": {
+    "simple": "interesting",
+    "standard": "interesting — holding the attention and arousing curiosity"
+   }
+  },
+  "lexical": {
+   "feminine": "intéressante",
+   "plural": "intéressants",
+   "feminine_plural": "intéressantes"
+  }
+ },
+ {
+  "lemma": "lancer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/lɑ̃.se/",
+  "tl_simple": "On jette quelque chose loin de soi avec la main ou une machine.",
+  "tl_standard": "Jeter ou projeter quelque chose avec force dans une direction.",
+  "example": "Elle lance la balle à son frère.",
+  "glosses": {
+   "en": {
+    "simple": "to throw; to launch",
+    "standard": "to throw; to launch — send something through the air with force"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "lancé",
+   "irregular": false,
+   "present_je": "lance",
+   "present_nous": "lançons"
+  }
+ },
+ {
+  "lemma": "largement",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/laʁ.ʒə.mɑ̃/",
+  "tl_simple": "Cela veut dire en grande partie, presque entièrement.",
+  "tl_standard": "Dans une grande mesure, pour la plus grande part.",
+  "example": "Son succès est largement mérité.",
+  "glosses": {
+   "en": {
+    "simple": "largely",
+    "standard": "largely — to a great extent, for the most part"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "moindre",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/mwɛ̃dʁ/",
+  "tl_simple": "C'est plus petit ou moins important que les autres.",
+  "tl_standard": "Plus petit en quantité ou en importance, ou le plus petit de tous.",
+  "example": "Il n'a pas la moindre idée.",
+  "glosses": {
+   "en": {
+    "simple": "lesser; least",
+    "standard": "lesser; least — smaller in amount or importance than others"
+   }
+  },
+  "lexical": {
+   "feminine": "moindre",
+   "plural": "moindres",
+   "feminine_plural": "moindres"
+  }
+ },
+ {
+  "lemma": "parcours",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/paʁ.kuʁ/",
+  "tl_simple": "C'est le chemin que l'on suit pour aller d'un endroit à un autre.",
+  "tl_standard": "Trajet suivi pour aller d'un point à un autre, ou distance ainsi parcourue.",
+  "example": "Le parcours passe par la forêt.",
+  "glosses": {
+   "en": {
+    "simple": "route; journey",
+    "standard": "route; journey — path followed from one place to another"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "parcours"
+  }
+ },
+ {
+  "lemma": "parfaitement",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/paʁ.fɛt.mɑ̃/",
+  "tl_simple": "C'est fait sans aucune faute, ou tout à fait.",
+  "tl_standard": "D'une manière parfaite, sans défaut, ou entièrement.",
+  "example": "Elle parle parfaitement le français.",
+  "glosses": {
+   "en": {
+    "simple": "perfectly",
+    "standard": "perfectly — without fault, or completely"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "partage",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/paʁ.taʒ/",
+  "tl_simple": "C'est quand on donne une part de ce que l'on a à d'autres personnes.",
+  "tl_standard": "Action de diviser quelque chose entre plusieurs personnes ou de le mettre en commun.",
+  "example": "Le partage du gâteau a rendu tout le monde content.",
+  "glosses": {
+   "en": {
+    "simple": "sharing",
+    "standard": "sharing — dividing something among several people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "partages"
+  }
+ },
+ {
+  "lemma": "pont",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pɔ̃/",
+  "tl_simple": "C'est une construction qui permet de traverser une rivière ou une route.",
+  "tl_standard": "Ouvrage construit au-dessus d'un cours d'eau ou d'une voie pour permettre le passage.",
+  "example": "Nous traversons le pont à pied.",
+  "glosses": {
+   "en": {
+    "simple": "bridge",
+    "standard": "bridge — structure built over water or a road for crossing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "ponts"
+  }
+ },
+ {
+  "lemma": "protéger",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/pʁɔ.te.ʒe/",
+  "tl_simple": "On garde quelqu'un ou quelque chose à l'abri du danger.",
+  "tl_standard": "Mettre quelqu'un ou quelque chose à l'abri d'un danger ou d'un mal.",
+  "example": "Ce casque protège ta tête.",
+  "glosses": {
+   "en": {
+    "simple": "to protect",
+    "standard": "to protect — keep someone or something safe from harm"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "protégé",
+   "irregular": false,
+   "present_je": "protège",
+   "present_nous": "protégeons"
+  }
+ },
+ {
+  "lemma": "préférer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/pʁe.fe.ʁe/",
+  "tl_simple": "On aime une chose plus qu'une autre et on la choisit.",
+  "tl_standard": "Aimer mieux une personne ou une chose qu'une autre.",
+  "example": "Je préfère le thé au café.",
+  "glosses": {
+   "en": {
+    "simple": "to prefer",
+    "standard": "to prefer — like one thing more than another"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "préféré",
+   "irregular": false,
+   "present_je": "préfère",
+   "present_nous": "préférons"
+  }
+ },
+ {
+  "lemma": "remettre",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ʁə.mɛtʁ/",
+  "tl_simple": "On met de nouveau une chose à la place où elle était avant.",
+  "tl_standard": "Mettre de nouveau une chose à sa place ou dans son état antérieur.",
+  "example": "Remets le livre sur l'étagère.",
+  "glosses": {
+   "en": {
+    "simple": "to put back",
+    "standard": "to put back — return something to its former place"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "remis",
+   "irregular": true,
+   "present_je": "remets",
+   "present_nous": "remettons",
+   "present_ils": "remettent"
+  }
+ },
+ {
+  "lemma": "responsabilité",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʁɛs.pɔ̃.sa.bi.li.te/",
+  "tl_simple": "C'est le devoir de répondre de ce que l'on fait ou de s'occuper de quelque chose.",
+  "tl_standard": "Obligation de répondre de ses actes ou d'assumer une tâche dont on a la charge.",
+  "example": "C'est sa responsabilité de fermer la porte.",
+  "glosses": {
+   "en": {
+    "simple": "responsibility",
+    "standard": "responsibility — duty to answer for one's actions or a task"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "responsabilités"
+  }
+ },
+ {
+  "lemma": "scientifique",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/sjɑ̃.ti.fik/",
+  "tl_simple": "Cela concerne l'étude du monde par des expériences et des observations.",
+  "tl_standard": "Qui concerne la science ou repose sur ses méthodes d'observation et d'expérience.",
+  "example": "Elle fait une expérience scientifique.",
+  "glosses": {
+   "en": {
+    "simple": "scientific",
+    "standard": "scientific — relating to science and its methods"
+   }
+  },
+  "lexical": {
+   "feminine": "scientifique",
+   "plural": "scientifiques",
+   "feminine_plural": "scientifiques"
+  }
+ },
+ {
+  "lemma": "somme",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sɔm/",
+  "tl_simple": "C'est le total que l'on obtient en ajoutant des quantités, souvent de l'argent.",
+  "tl_standard": "Total obtenu en additionnant des quantités, notamment une quantité d'argent.",
+  "example": "Il a payé une grosse somme pour la maison.",
+  "glosses": {
+   "en": {
+    "simple": "sum; amount",
+    "standard": "sum; amount — total, especially a quantity of money"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sommes"
+  }
+ },
+ {
+  "lemma": "tirer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ti.ʁe/",
+  "tl_simple": "On attire quelque chose vers soi en le tenant fort.",
+  "tl_standard": "Exercer une traction sur quelque chose pour le déplacer vers soi.",
+  "example": "Tire la porte vers toi.",
+  "glosses": {
+   "en": {
+    "simple": "to pull",
+    "standard": "to pull — draw something towards oneself with force"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "tiré",
+   "irregular": false,
+   "present_je": "tire",
+   "present_nous": "tirons"
+  }
+ },
+ {
+  "lemma": "violence",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vjɔ.lɑ̃s/",
+  "tl_simple": "C'est quand on fait mal à quelqu'un ou on casse des choses avec force.",
+  "tl_standard": "Usage de la force pour blesser une personne ou détruire des biens.",
+  "example": "La violence ne règle aucun problème.",
+  "glosses": {
+   "en": {
+    "simple": "violence",
+    "standard": "violence — use of force to hurt people or damage things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "voire",
+  "pos": "adverb",
+  "confidence": 0.91,
+  "pronunciation": "/vwaʁ/",
+  "tl_simple": "Ce petit mot ajoute une idée encore plus forte, comme quand on dit : fatigué, et même épuisé.",
+  "tl_standard": "Mot qui renforce une affirmation en ajoutant un élément plus fort, au sens de et même.",
+  "example": "Il est fatigué, voire épuisé.",
+  "glosses": {
+   "en": {
+    "simple": "even; indeed",
+    "standard": "even; indeed — introducing a stronger additional point"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "élevé",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/el.ve/",
+  "tl_simple": "C'est très haut ou très grand en quantité, comme un prix qui coûte beaucoup.",
+  "tl_standard": "D'un niveau ou d'une quantité très supérieur à la moyenne.",
+  "example": "Le prix de cette maison est très élevé.",
+  "glosses": {
+   "en": {
+    "simple": "high",
+    "standard": "high — at a level well above the average"
+   }
+  },
+  "lexical": {
+   "feminine": "élevée",
+   "plural": "élevés",
+   "feminine_plural": "élevées"
+  }
+ }
+]

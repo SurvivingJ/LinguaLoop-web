@@ -1,0 +1,469 @@
+[
+ {
+  "confidence": 0.93,
+  "example": "On parle français ici.",
+  "glosses": {
+   "en": {
+    "simple": "one",
+    "standard": "one; people in general — often means we in everyday speech"
+   }
+  },
+  "lemma": "on",
+  "lexical": {
+   "function": "subject",
+   "number": "sg",
+   "person": "third"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ɔ̃/",
+  "tl_simple": "Ce petit mot parle des gens en général, sans dire qui exactement.",
+  "tl_standard": "Pronom sujet indéfini qui désigne les gens en général sans les identifier."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Je ne sais pas.",
+  "glosses": {
+   "en": {
+    "simple": "not",
+    "standard": "not — paired with a second negative word after the verb"
+   }
+  },
+  "lemma": "ne",
+  "lexical": {
+   "elided_form": "n'"
+  },
+  "pos": "particle",
+  "pronunciation": "/nə/",
+  "tl_simple": "Ce petit mot aide à dire non, avec un autre mot comme pas.",
+  "tl_standard": "Particule de négation placée avant le verbe, employée avec pas, plus ou jamais."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Je veux plus de temps.",
+  "glosses": {
+   "en": {
+    "simple": "more",
+    "standard": "more — greater quantity or degree in a comparison"
+   }
+  },
+  "lemma": "plus",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/plys/",
+  "tl_simple": "Ce mot dit qu'il y a davantage de quelque chose.",
+  "tl_standard": "Adverbe comparatif qui indique une quantité ou un degré supérieur."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Je viens avec Marie.",
+  "glosses": {
+   "en": {
+    "simple": "with",
+    "standard": "with; together with"
+   }
+  },
+  "lemma": "avec",
+  "lexical": {},
+  "pos": "preposition",
+  "pronunciation": "/a.vɛk/",
+  "tl_simple": "Ce mot dit que deux personnes ou deux choses sont ensemble.",
+  "tl_standard": "Préposition qui indique l'accompagnement ou la présence simultanée."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Je veux sortir, mais il pleut.",
+  "glosses": {
+   "en": {
+    "simple": "but",
+    "standard": "but; yet — introduces a contrast"
+   }
+  },
+  "lemma": "mais",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/mɛ/",
+  "tl_simple": "Ce mot annonce une idée contraire à celle d'avant.",
+  "tl_standard": "Conjonction de coordination qui introduit une opposition ou une restriction."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Elle se lave les mains.",
+  "glosses": {
+   "en": {
+    "simple": "oneself",
+    "standard": "himself; herself; itself; themselves — reflexive"
+   }
+  },
+  "lemma": "se",
+  "lexical": {
+   "elided_form": "s'",
+   "person": "third"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/sə/",
+  "tl_simple": "Ce petit mot dit que l'action revient vers la personne qui la fait.",
+  "tl_standard": "Pronom réfléchi de troisième personne qui renvoie au sujet du verbe."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Vous êtes très gentil, monsieur.",
+  "glosses": {
+   "en": {
+    "simple": "you",
+    "standard": "you — formal singular address"
+   }
+  },
+  "lemma": "vous",
+  "lexical": {
+   "function": "subject",
+   "number": "sg",
+   "person": "second",
+   "register": "formal"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/vu/",
+  "tl_simple": "Ce mot sert à parler poliment à une seule personne.",
+  "tl_standard": "Pronom sujet de deuxième personne employé pour s'adresser poliment à une personne."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ça, c'est mon livre.",
+  "glosses": {
+   "en": {
+    "simple": "that",
+    "standard": "that; it — informal demonstrative"
+   }
+  },
+  "lemma": "ça",
+  "lexical": {
+   "register": "informal"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/sa/",
+  "tl_simple": "Ce mot montre une chose dont on parle, sans la nommer.",
+  "tl_standard": "Pronom démonstratif familier qui désigne une chose ou une situation déjà évoquée."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Tu viens avec moi demain ?",
+  "glosses": {
+   "en": {
+    "simple": "you",
+    "standard": "you — informal singular"
+   }
+  },
+  "lemma": "tu",
+  "lexical": {
+   "function": "subject",
+   "number": "sg",
+   "person": "second",
+   "register": "informal"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ty/",
+  "tl_simple": "Ce mot sert à parler à un ami ou à un enfant.",
+  "tl_standard": "Pronom sujet de deuxième personne du singulier employé dans un contexte familier."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Elle habite à Paris.",
+  "glosses": {
+   "en": {
+    "simple": "she",
+    "standard": "she — subject pronoun for a woman or girl"
+   }
+  },
+  "lemma": "elle",
+  "lexical": {
+   "function": "subject",
+   "gender": "f",
+   "number": "sg",
+   "person": "third"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ɛl/",
+  "tl_simple": "Ce mot parle d'une femme ou d'une fille dont on connaît déjà le nom.",
+  "tl_standard": "Pronom sujet de troisième personne du singulier qui désigne une femme ou une fille."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Paul cherche son livre.",
+  "glosses": {
+   "en": {
+    "simple": "his",
+    "standard": "his; her; its — before a masculine singular noun, or a feminine singular noun beginning with a vowel sound"
+   }
+  },
+  "lemma": "son",
+  "lexical": {
+   "forms": "son, sa, ses",
+   "gender": "m",
+   "number": "sg",
+   "person": "third"
+  },
+  "pos": "determiner",
+  "pronunciation": "/sɔ̃/",
+  "tl_simple": "Ce mot dit qu'une chose, comme un livre, est à lui ou à elle.",
+  "tl_standard": "Déterminant possessif de troisième personne employé devant un nom masculin singulier, ou devant un nom féminin singulier commençant par une voyelle ou un h muet."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Tu veux du thé ou du café ?",
+  "glosses": {
+   "en": {
+    "simple": "or",
+    "standard": "or — presents a choice or alternative"
+   }
+  },
+  "lemma": "ou",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/u/",
+  "tl_simple": "Ce mot laisse choisir entre deux choses.",
+  "tl_standard": "Conjonction de coordination qui présente une alternative ou un choix."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Si tu viens, on mange ensemble.",
+  "glosses": {
+   "en": {
+    "simple": "if",
+    "standard": "if — introduces a condition"
+   }
+  },
+  "lemma": "si",
+  "lexical": {},
+  "pos": "conjunction",
+  "pronunciation": "/si/",
+  "tl_simple": "Ce mot dit qu'une chose peut arriver dans un certain cas.",
+  "tl_standard": "Conjonction qui introduit une condition dont dépend la réalisation d'un fait."
+ },
+ {
+  "confidence": 0.96,
+  "example": "J'ai un petit chien.",
+  "glosses": {
+   "en": {
+    "simple": "to have",
+    "standard": "to have; to own"
+   }
+  },
+  "lemma": "avoir",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "past_participle": "eu"
+  },
+  "pos": "verb",
+  "pronunciation": "/a.vwaʁ/",
+  "tl_simple": "Ce mot dit qu'une chose est à toi ou fait partie de ta vie.",
+  "tl_standard": "Verbe qui indique la possession ou la relation d'une personne avec quelque chose."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Il a mangé tout le gâteau.",
+  "glosses": {
+   "en": {
+    "simple": "whole",
+    "standard": "whole; entire — before a singular noun"
+   }
+  },
+  "lemma": "tout",
+  "lexical": {
+   "forms": "tout, toute, tous, toutes",
+   "gender": "m",
+   "number": "sg"
+  },
+  "pos": "determiner",
+  "pronunciation": "/tu/",
+  "tl_simple": "Ce mot dit qu'on parle d'une chose entière, sans en laisser une partie.",
+  "tl_standard": "Déterminant qui désigne la totalité d'une chose considérée comme un ensemble."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Tout va bien aujourd'hui.",
+  "glosses": {
+   "en": {
+    "simple": "everything",
+    "standard": "everything; all things"
+   }
+  },
+  "lemma": "tout",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "pronoun",
+  "pronunciation": "/tu/",
+  "tl_simple": "Ce mot parle de chaque chose, sans rien laisser de côté.",
+  "tl_standard": "Pronom indéfini qui désigne l'ensemble des choses sans exception."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Nous habitons à Lyon.",
+  "glosses": {
+   "en": {
+    "simple": "we",
+    "standard": "we — subject pronoun including the speaker"
+   }
+  },
+  "lemma": "nous",
+  "lexical": {
+   "function": "subject",
+   "number": "pl",
+   "person": "first"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/nu/",
+  "tl_simple": "Ce mot parle de moi avec d'autres personnes.",
+  "tl_standard": "Pronom sujet de première personne du pluriel qui inclut la personne qui parle."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Je fais mes devoirs le soir.",
+  "glosses": {
+   "en": {
+    "simple": "to do",
+    "standard": "to do — carry out an action or task"
+   }
+  },
+  "lemma": "faire",
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "irregular",
+   "past_participle": "fait"
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛʁ/",
+  "tl_simple": "Ce mot dit qu'une personne s'occupe d'une tâche.",
+  "tl_standard": "Verbe qui indique l'accomplissement d'une action ou d'une tâche."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Il chante comme un oiseau.",
+  "glosses": {
+   "en": {
+    "simple": "like",
+    "standard": "like; as — introduces a comparison"
+   }
+  },
+  "lemma": "comme",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/kɔm/",
+  "tl_simple": "Ce mot compare une personne ou une chose à une autre.",
+  "tl_standard": "Adverbe qui introduit une comparaison de ressemblance entre deux éléments."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Elle chante très bien.",
+  "glosses": {
+   "en": {
+    "simple": "well",
+    "standard": "well — in a good or correct way"
+   }
+  },
+  "lemma": "bien",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/bjɛ̃/",
+  "tl_simple": "Ce mot dit qu'une chose est faite de la bonne façon.",
+  "tl_standard": "Adverbe qui indique une manière satisfaisante ou correcte d'agir."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ils habitent à Paris.",
+  "glosses": {
+   "en": {
+    "simple": "they",
+    "standard": "they — masculine or mixed group"
+   }
+  },
+  "lemma": "ils",
+  "lexical": {
+   "function": "subject",
+   "gender": "m",
+   "number": "pl",
+   "person": "third"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/il/",
+  "tl_simple": "Ce mot parle d'un groupe avec au moins un homme ou un garçon.",
+  "tl_standard": "Pronom sujet de troisième personne du pluriel employé pour un groupe masculin ou mixte."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Cette maison est grande.",
+  "glosses": {
+   "en": {
+    "simple": "this",
+    "standard": "this; that — feminine singular demonstrative"
+   }
+  },
+  "lemma": "cette",
+  "lexical": {
+   "forms": "ce, cet, cette, ces",
+   "gender": "f",
+   "number": "sg"
+  },
+  "pos": "determiner",
+  "pronunciation": "/sɛt/",
+  "tl_simple": "Ce mot montre une chose, comme une maison, dont on parle.",
+  "tl_standard": "Déterminant démonstratif féminin singulier qui désigne une personne ou une chose précise."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Paul aime sa sœur.",
+  "glosses": {
+   "en": {
+    "simple": "his",
+    "standard": "his; her; its — before a feminine singular noun beginning with a consonant sound"
+   }
+  },
+  "lemma": "sa",
+  "lexical": {
+   "forms": "son, sa, ses",
+   "gender": "f",
+   "number": "sg",
+   "person": "third"
+  },
+  "pos": "determiner",
+  "pronunciation": "/sa/",
+  "tl_simple": "Ce mot dit qu'une chose, comme une maison, est à lui ou à elle.",
+  "tl_standard": "Déterminant possessif de troisième personne employé devant un nom féminin singulier commençant par une consonne ou un h aspiré."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Nous avons le même livre.",
+  "glosses": {
+   "en": {
+    "simple": "same",
+    "standard": "same — identical or exactly alike"
+   }
+  },
+  "lemma": "même",
+  "lexical": {
+   "forms": "même, mêmes"
+  },
+  "pos": "adjective",
+  "pronunciation": "/mɛm/",
+  "tl_simple": "Ce mot dit que deux choses ne sont pas différentes.",
+  "tl_standard": "Adjectif qui indique l'identité ou la ressemblance exacte entre deux éléments."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Elle a même dansé hier soir.",
+  "glosses": {
+   "en": {
+    "simple": "even",
+    "standard": "even — adds a surprising or extreme case"
+   }
+  },
+  "lemma": "même",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/mɛm/",
+  "tl_simple": "Ce mot ajoute une chose étonnante à ce qu'on vient de dire.",
+  "tl_standard": "Adverbe qui renchérit sur un fait en ajoutant un élément inattendu."
+ }
+]

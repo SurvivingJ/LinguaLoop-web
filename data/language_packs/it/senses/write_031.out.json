@@ -1,0 +1,503 @@
+[
+ {
+  "lemma": "finale",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fi.ˈna.le/",
+  "tl_simple": "È l'ultima partita di una gara, quella che decide chi vince.",
+  "tl_standard": "Ultima partita di una competizione, che assegna la vittoria o il titolo.",
+  "example": "La finale si gioca domenica sera.",
+  "glosses": {
+   "en": {
+    "simple": "final",
+    "standard": "final — the last match that decides the winner"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "finali"
+  }
+ },
+ {
+  "lemma": "cane",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈka.ne/",
+  "tl_simple": "È un animale con quattro zampe che vive spesso con le persone e può abbaiare.",
+  "tl_standard": "Mammifero domestico a quattro zampe, tenuto come animale da compagnia, da guardia o da lavoro.",
+  "example": "Il cane dorme vicino alla porta.",
+  "glosses": {
+   "en": {
+    "simple": "dog",
+    "standard": "dog — domestic animal kept as a companion or for work"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "il",
+   "plural": "cani",
+   "feminine": "cagna"
+  }
+ },
+ {
+  "lemma": "maniera",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ma.ˈnjɛ.ra/",
+  "tl_simple": "È il modo in cui una persona fa una cosa.",
+  "tl_standard": "Modo particolare in cui si compie un'azione o si presenta qualcosa.",
+  "example": "Parla in maniera calma e gentile.",
+  "glosses": {
+   "en": {
+    "simple": "way; manner",
+    "standard": "way; manner — how something is done"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "maniere"
+  }
+ },
+ {
+  "lemma": "obiettivo",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ob.bjet.ˈti.vo/",
+  "tl_simple": "È una cosa che vuoi raggiungere e per cui lavori.",
+  "tl_standard": "Risultato che ci si propone di raggiungere con le proprie azioni.",
+  "example": "Il suo obiettivo è imparare l'italiano.",
+  "glosses": {
+   "en": {
+    "simple": "goal; objective",
+    "standard": "goal; objective; aim — what you want to reach"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "obiettivi"
+  }
+ },
+ {
+  "lemma": "obiettivo",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ob.bjet.ˈti.vo/",
+  "tl_simple": "Vuol dire che guardi solo i fatti, senza lasciare che i tuoi sentimenti decidano.",
+  "tl_standard": "Che si fonda sui fatti e non su opinioni o sentimenti personali.",
+  "example": "Serve un giudizio obiettivo sui fatti.",
+  "glosses": {
+   "en": {
+    "simple": "objective",
+    "standard": "objective; impartial — based on facts, not feelings"
+   }
+  },
+  "lexical": {
+   "feminine": "obiettiva",
+   "plural_m": "obiettivi",
+   "plural_f": "obiettive"
+  }
+ },
+ {
+  "lemma": "costa",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkɔ.sta/",
+  "tl_simple": "È la terra vicino al mare, dove la terra finisce e comincia l'acqua.",
+  "tl_standard": "Striscia di terra che si affaccia sul mare o su un lago.",
+  "example": "La costa è piena di piccole spiagge.",
+  "glosses": {
+   "en": {
+    "simple": "coast",
+    "standard": "coast; coastline — land beside the sea"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "coste"
+  }
+ },
+ {
+  "lemma": "lista",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈli.sta/",
+  "tl_simple": "È un insieme di parole o nomi scritti uno sotto l'altro.",
+  "tl_standard": "Elenco scritto di nomi, cose o voci disposti in successione.",
+  "example": "Ho fatto la lista della spesa.",
+  "glosses": {
+   "en": {
+    "simple": "list",
+    "standard": "list — names or things written one after another"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "liste"
+  }
+ },
+ {
+  "lemma": "culturale",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/kul.tu.ˈra.le/",
+  "tl_simple": "Riguarda le cose che un popolo crea e impara, come l'arte, i libri e le tradizioni.",
+  "tl_standard": "Che riguarda la cultura di un popolo, le sue arti, conoscenze e tradizioni.",
+  "example": "La città ha una vita culturale ricca.",
+  "glosses": {
+   "en": {
+    "simple": "cultural",
+    "standard": "cultural — relating to art, books and traditions"
+   }
+  },
+  "lexical": {
+   "feminine": "culturale",
+   "plural_m": "culturali",
+   "plural_f": "culturali"
+  }
+ },
+ {
+  "lemma": "età",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/e.ˈta/",
+  "tl_simple": "Dice quanti anni ha una persona o una cosa.",
+  "tl_standard": "Numero di anni vissuti da una persona o trascorsi dalla creazione di una cosa.",
+  "example": "A che età hai cominciato a lavorare?",
+  "glosses": {
+   "en": {
+    "simple": "age",
+    "standard": "age — how many years old someone or something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "qua",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈkwa/",
+  "tl_simple": "Vuol dire in questo posto, vicino a chi parla.",
+  "tl_standard": "Avverbio che indica il luogo in cui si trova chi parla o un punto vicino a lui.",
+  "example": "Vieni qua, per favore.",
+  "glosses": {
+   "en": {
+    "simple": "here",
+    "standard": "here; over here — in this place, near the speaker"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "università",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/u.ni.ver.si.ˈta/",
+  "tl_simple": "È una scuola per adulti, dove si studiano materie come la medicina o le lingue e si prende una laurea.",
+  "tl_standard": "Istituzione di istruzione superiore che offre corsi di studio e rilascia lauree.",
+  "example": "Mia sorella studia all'università.",
+  "glosses": {
+   "en": {
+    "simple": "university",
+    "standard": "university — where adults study for a degree"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "l'",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "famoso",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/fa.ˈmo.zo/",
+  "tl_simple": "Vuol dire che molte persone conoscono il tuo nome.",
+  "tl_standard": "Che è conosciuto da moltissime persone per le proprie qualità o opere.",
+  "example": "È un cantante famoso in tutto il mondo.",
+  "glosses": {
+   "en": {
+    "simple": "famous",
+    "standard": "famous; well known — known by many people"
+   }
+  },
+  "lexical": {
+   "feminine": "famosa",
+   "plural_m": "famosi",
+   "plural_f": "famose"
+  }
+ },
+ {
+  "lemma": "capitare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ka.pi.ˈta.re/",
+  "tl_simple": "Vuol dire che una cosa succede a una persona.",
+  "tl_standard": "Accadere a qualcuno, spesso in modo imprevisto o per caso.",
+  "example": "A volte mi capita di arrivare tardi.",
+  "glosses": {
+   "en": {
+    "simple": "to happen",
+    "standard": "to happen — to occur to someone, often by chance"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "essere",
+   "past_participle": "capitato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "studente",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/stu.ˈdɛn.te/",
+  "tl_simple": "È una persona che impara in una scuola o all'università.",
+  "tl_standard": "Persona che frequenta una scuola o un corso per istruirsi.",
+  "example": "Lo studente legge un libro in biblioteca.",
+  "glosses": {
+   "en": {
+    "simple": "student",
+    "standard": "student — person who studies at a school or university"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "lo",
+   "plural": "studenti",
+   "feminine": "studentessa"
+  }
+ },
+ {
+  "lemma": "natura",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/na.ˈtu.ra/",
+  "tl_simple": "Sono gli alberi, gli animali, i fiumi e tutto ciò che non è fatto dalle persone.",
+  "tl_standard": "Insieme degli esseri viventi e dei fenomeni del mondo fisico non creati dall'uomo.",
+  "example": "Amo stare in mezzo alla natura.",
+  "glosses": {
+   "en": {
+    "simple": "nature",
+    "standard": "nature — plants, animals and the natural world"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la"
+  }
+ },
+ {
+  "lemma": "stampa",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈstam.pa/",
+  "tl_simple": "Sono i giornali e le persone che scrivono le notizie per tutti.",
+  "tl_standard": "Insieme dei giornali e dei mezzi che diffondono notizie e opinioni al pubblico.",
+  "example": "La stampa parla molto di questa storia.",
+  "glosses": {
+   "en": {
+    "simple": "the press",
+    "standard": "the press; newspapers and news media collectively"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "stampe"
+  }
+ },
+ {
+  "lemma": "tirare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ti.ˈra.re/",
+  "tl_simple": "Vuol dire prendere una cosa e farla venire verso di te con la mano.",
+  "tl_standard": "Spostare qualcosa verso di sé afferrandolo e esercitando una forza.",
+  "example": "Il cane tira la corda con la bocca.",
+  "glosses": {
+   "en": {
+    "simple": "to pull",
+    "standard": "to pull; to draw towards you"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "tirato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "dieci",
+  "pos": "numeral",
+  "confidence": 0.97,
+  "pronunciation": "/ˈdjɛ.tʃi/",
+  "tl_simple": "È il numero dopo il nove e prima dell'undici.",
+  "tl_standard": "Numerale cardinale che indica una quantità pari a nove più uno.",
+  "example": "Ci sono dieci sedie in cucina.",
+  "glosses": {
+   "en": {
+    "simple": "ten",
+    "standard": "ten — the number after nine"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "mostra",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmɔ.stra/",
+  "tl_simple": "È quando quadri o oggetti speciali sono messi in un luogo perché le persone possano vederli.",
+  "tl_standard": "Esposizione pubblica e temporanea di opere d'arte o di oggetti di interesse.",
+  "example": "La mostra di foto è aperta fino a domenica.",
+  "glosses": {
+   "en": {
+    "simple": "exhibition",
+    "standard": "exhibition; show — display of art or objects for the public"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "mostre"
+  }
+ },
+ {
+  "lemma": "studiare",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/stu.ˈdja.re/",
+  "tl_simple": "Vuol dire leggere e pensare per imparare una cosa.",
+  "tl_standard": "Applicarsi con impegno per apprendere una materia o preparare un esame.",
+  "example": "Studio l'italiano ogni sera.",
+  "glosses": {
+   "en": {
+    "simple": "to study",
+    "standard": "to study; to learn about a subject"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "studiato",
+   "irregular": false
+  }
+ },
+ {
+  "lemma": "destra",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈdɛ.stra/",
+  "tl_simple": "È il lato del corpo della mano che la maggior parte delle persone usa per scrivere.",
+  "tl_standard": "Lato del corpo o dello spazio opposto a quello sinistro.",
+  "example": "La banca è sulla destra, dopo il ponte.",
+  "glosses": {
+   "en": {
+    "simple": "right; right-hand side",
+    "standard": "the right; the right-hand side — opposite of the left"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "destre"
+  }
+ },
+ {
+  "lemma": "successivo",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/sut.tʃes.ˈsi.vo/",
+  "tl_simple": "Vuol dire quello che viene subito dopo.",
+  "tl_standard": "Che viene immediatamente dopo nel tempo o in una serie ordinata.",
+  "example": "Il giorno successivo siamo partiti presto.",
+  "glosses": {
+   "en": {
+    "simple": "next; following",
+    "standard": "next; following — coming immediately after"
+   }
+  },
+  "lexical": {
+   "feminine": "successiva",
+   "plural_m": "successivi",
+   "plural_f": "successive"
+  }
+ },
+ {
+  "lemma": "guida",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈɡwi.da/",
+  "tl_simple": "È una persona che accompagna altre persone e mostra loro un luogo, spiegando le cose importanti.",
+  "tl_standard": "Persona che accompagna visitatori mostrando e illustrando luoghi di interesse.",
+  "example": "La guida ci ha mostrato il museo.",
+  "glosses": {
+   "en": {
+    "simple": "guide",
+    "standard": "guide — person who shows visitors around a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "guide"
+  }
+ },
+ {
+  "lemma": "ricco",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈrik.ko/",
+  "tl_simple": "Vuol dire che una persona ha molti soldi e molte cose di valore.",
+  "tl_standard": "Che possiede molto denaro e beni di grande valore.",
+  "example": "È un uomo ricco, con tre case.",
+  "glosses": {
+   "en": {
+    "simple": "rich",
+    "standard": "rich; wealthy — having a lot of money"
+   }
+  },
+  "lexical": {
+   "feminine": "ricca",
+   "plural_m": "ricchi",
+   "plural_f": "ricche"
+  }
+ },
+ {
+  "lemma": "formare",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/for.ˈma.re/",
+  "tl_simple": "Vuol dire mettere insieme persone o cose per creare qualcosa di nuovo.",
+  "tl_standard": "Creare o costituire qualcosa unendo elementi o persone.",
+  "example": "I bambini hanno formato un cerchio.",
+  "glosses": {
+   "en": {
+    "simple": "to form",
+    "standard": "to form; to create; to make up"
+   }
+  },
+  "lexical": {
+   "class": "-are",
+   "auxiliary": "avere",
+   "past_participle": "formato",
+   "irregular": false
+  }
+ }
+]

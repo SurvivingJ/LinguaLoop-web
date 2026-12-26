@@ -1,0 +1,499 @@
+[
+ {
+  "lemma": "nature",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/na.tyʁ/",
+  "tl_simple": "Ce sont les arbres, les animaux, les rivières et tout ce qui existe sans que les gens le fabriquent.",
+  "tl_standard": "Ensemble des êtres et des choses du monde qui ne sont pas créés par l'activité humaine.",
+  "example": "Les enfants aiment jouer dans la nature.",
+  "glosses": {
+   "en": {
+    "simple": "nature",
+    "standard": "nature — the natural world of plants, animals and land"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "natures"
+  }
+ },
+ {
+  "lemma": "simplement",
+  "pos": "adverb",
+  "confidence": 0.88,
+  "pronunciation": "/sɛ̃.plə.mɑ̃/",
+  "tl_simple": "Ce mot dit qu'on veut une seule chose, sans rien ajouter d'autre.",
+  "tl_standard": "Adverbe qui limite une action ou une demande à l'essentiel, sans rien de plus.",
+  "example": "Je veux simplement un verre d'eau.",
+  "glosses": {
+   "en": {
+    "simple": "just; simply",
+    "standard": "just; simply — only, with nothing more added"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "travers",
+  "pos": "preposition",
+  "confidence": 0.93,
+  "pronunciation": "/tʁa.vɛʁ/",
+  "tl_simple": "On met ce petit mot avec à quand on passe d'un côté à l'autre d'une chose.",
+  "tl_standard": "Mot employé avec à pour indiquer le passage d'un côté à l'autre d'un espace ou d'une matière.",
+  "example": "Le chat passe à travers la fenêtre ouverte.",
+  "glosses": {
+   "en": {
+    "simple": "across; through",
+    "standard": "across; through — from one side to the other"
+   }
+  },
+  "lexical": {
+   "construction": "à travers",
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "annonce",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/a.nɔ̃s/",
+  "tl_simple": "C'est un message que l'on donne à beaucoup de gens pour leur apprendre une nouvelle.",
+  "tl_standard": "Message public qui fait connaître une nouvelle, un événement ou une décision.",
+  "example": "L'annonce du concert a rendu les enfants heureux.",
+  "glosses": {
+   "en": {
+    "simple": "announcement",
+    "standard": "announcement; notice — a public message giving news"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "annonces"
+  }
+ },
+ {
+  "lemma": "arrêter",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/a.ʁe.te/",
+  "tl_simple": "Ce mot dit qu'on fait cesser une chose qui bouge ou qui continue.",
+  "tl_standard": "Faire cesser le mouvement ou le déroulement de quelque chose.",
+  "example": "Arrête la voiture devant la maison.",
+  "glosses": {
+   "en": {
+    "simple": "to stop",
+    "standard": "to stop — to make something cease moving or continuing"
+   }
+  },
+  "lexical": {
+   "auxiliary": "avoir",
+   "class": "-er",
+   "irregular": false,
+   "past_participle": "arrêté"
+  }
+ },
+ {
+  "lemma": "bientôt",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/bjɛ̃.to/",
+  "tl_simple": "Ce mot dit qu'une chose va arriver dans peu de temps.",
+  "tl_standard": "Adverbe qui indique qu'un événement aura lieu dans un avenir proche.",
+  "example": "Le train arrive bientôt.",
+  "glosses": {
+   "en": {
+    "simple": "soon",
+    "standard": "soon — in a short time from now"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "chemin",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʃə.mɛ̃/",
+  "tl_simple": "C'est une petite route où l'on marche pour aller d'un endroit à un autre.",
+  "tl_standard": "Voie étroite que l'on suit pour se rendre d'un lieu à un autre.",
+  "example": "Le chemin monte vers le village.",
+  "glosses": {
+   "en": {
+    "simple": "path; way",
+    "standard": "path; way; track — a narrow route to walk along"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "chemins"
+  }
+ },
+ {
+  "lemma": "demi",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/də.mi/",
+  "tl_simple": "Ce mot dit qu'on prend une des deux parts égales d'une chose coupée en deux.",
+  "tl_standard": "Adjectif qui indique la moitié d'une quantité, d'une durée ou d'une mesure.",
+  "example": "J'attends le bus depuis une demi-heure.",
+  "glosses": {
+   "en": {
+    "simple": "half",
+    "standard": "half — one of two equal parts of something"
+   }
+  },
+  "lexical": {
+   "feminine": "demie",
+   "feminine_plural": "demies",
+   "gender": "m",
+   "note": "unchanged before a noun, agrees after it",
+   "plural": "demis"
+  }
+ },
+ {
+  "lemma": "directeur",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/di.ʁɛk.tœʁ/",
+  "tl_simple": "C'est la personne qui commande les autres dans une école ou dans un lieu de travail.",
+  "tl_standard": "Personne qui dirige une école, un service ou une entreprise.",
+  "example": "Le directeur de l'école parle aux parents.",
+  "glosses": {
+   "en": {
+    "simple": "director; head",
+    "standard": "director; manager; head — person in charge of an organisation"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "feminine": "directrice",
+   "gender": "m",
+   "plural": "directeurs"
+  }
+ },
+ {
+  "lemma": "espace",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ɛs.pas/",
+  "tl_simple": "C'est la place libre où l'on peut mettre des choses ou bouger sans être serré.",
+  "tl_standard": "Place libre disponible pour contenir des choses ou permettre un mouvement.",
+  "example": "Il y a assez d'espace pour deux chaises.",
+  "glosses": {
+   "en": {
+    "simple": "space; room",
+    "standard": "space; room — free area available for things or movement"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "m",
+   "plural": "espaces"
+  }
+ },
+ {
+  "lemma": "liberté",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/li.bɛʁ.te/",
+  "tl_simple": "C'est quand une personne peut choisir ce qu'elle fait sans qu'on l'en empêche.",
+  "tl_standard": "État d'une personne qui peut agir et choisir selon sa volonté, sans contrainte injuste.",
+  "example": "Les oiseaux vivent en liberté dans le ciel.",
+  "glosses": {
+   "en": {
+    "simple": "freedom; liberty",
+    "standard": "freedom; liberty — being able to choose and act freely"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "libertés"
+  }
+ },
+ {
+  "lemma": "mariage",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ma.ʁjaʒ/",
+  "tl_simple": "C'est quand deux personnes décident de vivre ensemble comme mari et femme, ou comme deux époux.",
+  "tl_standard": "Union légale de deux personnes qui s'engagent à vivre ensemble comme époux.",
+  "example": "Ils fêtent dix ans de mariage.",
+  "glosses": {
+   "en": {
+    "simple": "marriage",
+    "standard": "marriage — the legal union of two spouses"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "mariages"
+  }
+ },
+ {
+  "lemma": "organisation",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ɔʁ.ɡa.ni.za.sjɔ̃/",
+  "tl_simple": "C'est un groupe de personnes qui travaillent ensemble pour un même but.",
+  "tl_standard": "Groupe structuré de personnes réunies pour poursuivre un but commun.",
+  "example": "Cette organisation aide les enfants pauvres.",
+  "glosses": {
+   "en": {
+    "simple": "organisation",
+    "standard": "organisation; organization — a structured group with a shared aim"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "organisations"
+  }
+ },
+ {
+  "lemma": "passage",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/pa.saʒ/",
+  "tl_simple": "C'est le moment où une personne ou une chose va d'un endroit à un autre en traversant un lieu.",
+  "tl_standard": "Action de traverser un lieu ou de passer d'un endroit à un autre.",
+  "example": "Le passage du train fait beaucoup de bruit.",
+  "glosses": {
+   "en": {
+    "simple": "passing; passage",
+    "standard": "passing; passage — the act of going through a place"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "passages"
+  }
+ },
+ {
+  "lemma": "présence",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pʁe.zɑ̃s/",
+  "tl_simple": "C'est le fait qu'une personne est là, dans un endroit, avec les autres.",
+  "tl_standard": "Fait d'être présent dans un lieu ou auprès de quelqu'un.",
+  "example": "Sa présence rend la fête plus joyeuse.",
+  "glosses": {
+   "en": {
+    "simple": "presence",
+    "standard": "presence — the fact of being in a place"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "présences"
+  }
+ },
+ {
+  "lemma": "sein",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sɛ̃/",
+  "tl_simple": "C'est une des deux parties rondes sur la poitrine d'une femme.",
+  "tl_standard": "Chacune des deux parties arrondies de la poitrine d'une femme.",
+  "example": "La mère donne le sein à son bébé.",
+  "glosses": {
+   "en": {
+    "simple": "breast",
+    "standard": "breast — one of the two rounded parts of a woman's chest"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "seins"
+  }
+ },
+ {
+  "lemma": "sort",
+  "pos": "noun",
+  "confidence": 0.91,
+  "pronunciation": "/sɔʁ/",
+  "tl_simple": "C'est ce qui arrive à une personne dans sa vie, comme si c'était déjà décidé pour elle.",
+  "tl_standard": "Ensemble des événements qui marquent la vie d'une personne, souvent vus comme inévitables.",
+  "example": "Il accepte son sort sans se plaindre.",
+  "glosses": {
+   "en": {
+    "simple": "fate; lot",
+    "standard": "fate; lot; destiny — what befalls a person in life"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "sorts"
+  }
+ },
+ {
+  "lemma": "zone",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/zon/",
+  "tl_simple": "C'est une partie d'un endroit, avec des limites que l'on peut montrer sur une carte.",
+  "tl_standard": "Partie délimitée d'un territoire ou d'un espace.",
+  "example": "Cette zone de la ville est très calme.",
+  "glosses": {
+   "en": {
+    "simple": "zone; area",
+    "standard": "zone; area — a delimited part of a place"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "zones"
+  }
+ },
+ {
+  "lemma": "économie",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/e.kɔ.nɔ.mi/",
+  "tl_simple": "C'est tout l'argent, le travail et les choses à vendre dans un pays.",
+  "tl_standard": "Ensemble des activités de production, d'échange et de consommation d'un pays ou d'une région.",
+  "example": "L'économie du pays va mieux cette année.",
+  "glosses": {
+   "en": {
+    "simple": "economy",
+    "standard": "economy — a country's production, trade and money system"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "bureau",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/by.ʁo/",
+  "tl_simple": "C'est la pièce où une personne travaille, souvent assise devant une table avec un ordinateur.",
+  "tl_standard": "Pièce ou lieu destiné au travail intellectuel ou administratif.",
+  "example": "Elle travaille dans un bureau au centre-ville.",
+  "glosses": {
+   "en": {
+    "simple": "office",
+    "standard": "office — a room or place where people work"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "bureaux"
+  }
+ },
+ {
+  "lemma": "compagnie",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kɔ̃.pa.ɲi/",
+  "tl_simple": "C'est un groupe de personnes qui travaillent ensemble pour vendre des choses ou des services.",
+  "tl_standard": "Entreprise ou société qui exerce une activité commerciale ou industrielle.",
+  "example": "Il travaille pour une grande compagnie.",
+  "glosses": {
+   "en": {
+    "simple": "company",
+    "standard": "company; firm — a business organisation"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "compagnies"
+  }
+ },
+ {
+  "lemma": "entrée",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɑ̃.tʁe/",
+  "tl_simple": "C'est l'endroit par où l'on passe pour aller dans une maison ou dans un bâtiment.",
+  "tl_standard": "Lieu ou ouverture par lesquels on accède à l'intérieur d'un bâtiment.",
+  "example": "L'entrée de l'école est devant le jardin.",
+  "glosses": {
+   "en": {
+    "simple": "entrance; entry",
+    "standard": "entrance; entry — the way into a building"
+   }
+  },
+  "lexical": {
+   "article": "l'",
+   "gender": "f",
+   "plural": "entrées"
+  }
+ },
+ {
+  "lemma": "pied",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pje/",
+  "tl_simple": "C'est la partie du corps au bout de la jambe, celle qui touche le sol quand on marche.",
+  "tl_standard": "Partie terminale de la jambe, qui repose sur le sol et sert à marcher.",
+  "example": "Il a mal au pied gauche.",
+  "glosses": {
+   "en": {
+    "simple": "foot",
+    "standard": "foot — the part at the end of the leg used for walking"
+   }
+  },
+  "lexical": {
+   "article": "le",
+   "gender": "m",
+   "plural": "pieds"
+  }
+ },
+ {
+  "lemma": "presse",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/pʁɛs/",
+  "tl_simple": "Ce sont les journaux et les journalistes qui racontent les nouvelles chaque jour.",
+  "tl_standard": "Ensemble des journaux, des médias d'information et des journalistes.",
+  "example": "La presse parle de ce match depuis hier.",
+  "glosses": {
+   "en": {
+    "simple": "press; media",
+    "standard": "press; media — newspapers and news journalists collectively"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f"
+  }
+ },
+ {
+  "lemma": "prise",
+  "pos": "noun",
+  "confidence": 0.84,
+  "pronunciation": "/pʁiz/",
+  "tl_simple": "C'est la façon dont on tient une chose fermement avec la main pour qu'elle ne tombe pas.",
+  "tl_standard": "Action de saisir quelque chose, ou manière de le tenir fermement.",
+  "example": "Sa prise sur la corde est très forte.",
+  "glosses": {
+   "en": {
+    "simple": "grip; hold",
+    "standard": "grip; hold — a firm grasp on something"
+   }
+  },
+  "lexical": {
+   "article": "la",
+   "gender": "f",
+   "plural": "prises"
+  }
+ }
+]

@@ -1,0 +1,1149 @@
+{
+ "language": "ja",
+ "language_id": 3,
+ "batch": 1,
+ "stage": "core",
+ "count": 181,
+ "answer_contract": {
+  "top_level": {
+   "1": "pos",
+   "2": "semantic_class",
+   "3": "definition",
+   "4": "primary_collocate",
+   "5": "pronunciation",
+   "6": "ipa",
+   "7": "syllable_count",
+   "8": "sentences",
+   "9": "morphological_forms",
+   "10": "register",
+   "11": "sense_fingerprint"
+  },
+  "sentences": {
+   "1": "text",
+   "2": "target_word",
+   "3": "source",
+   "4": "complexity_tier",
+   "5": "furigana"
+  },
+  "morphological_forms": {
+   "1": "form",
+   "2": "label"
+  }
+ },
+ "validation": {
+  "sentences_required": 10,
+  "pos_set": [
+   "代名詞",
+   "副詞",
+   "助動詞",
+   "助詞",
+   "動詞",
+   "名詞",
+   "形容詞",
+   "形状詞",
+   "感動詞",
+   "接尾辞",
+   "接続詞",
+   "接頭辞",
+   "連体詞"
+  ],
+  "semantic_class_set": [
+   "abstract",
+   "action",
+   "concrete",
+   "function",
+   "proper",
+   "property"
+  ],
+  "min_morphological_forms": 0,
+  "ipa_required": false
+ },
+ "items": [
+  {
+   "sense_id": 35045,
+   "lemma": "掛かる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 35517,
+   "lemma": "貿易",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 35521,
+   "lemma": "輸入",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 35589,
+   "lemma": "以外",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36283,
+   "lemma": "もっと",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36287,
+   "lemma": "分",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36317,
+   "lemma": "起きる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36491,
+   "lemma": "猫",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36493,
+   "lemma": "眠い",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36555,
+   "lemma": "口",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36841,
+   "lemma": "台所",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 36991,
+   "lemma": "危険",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 37417,
+   "lemma": "以上",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 37573,
+   "lemma": "上手",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 37627,
+   "lemma": "旨い",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 37729,
+   "lemma": "万",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 38041,
+   "lemma": "ガラス",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 38201,
+   "lemma": "ビル",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 38391,
+   "lemma": "遣る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 38497,
+   "lemma": "段々",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 38717,
+   "lemma": "置く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 38951,
+   "lemma": "アジア",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 39421,
+   "lemma": "入る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52150,
+   "lemma": "バター",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52242,
+   "lemma": "具合",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52418,
+   "lemma": "準備",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52484,
+   "lemma": "娘",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52522,
+   "lemma": "親",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52862,
+   "lemma": "血",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52880,
+   "lemma": "履く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 52882,
+   "lemma": "靴",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 99736,
+   "lemma": "休む",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 99876,
+   "lemma": "米",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 104886,
+   "lemma": "アフリカ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 104906,
+   "lemma": "通る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105050,
+   "lemma": "試合",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105080,
+   "lemma": "おかしい",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105082,
+   "lemma": "変",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105086,
+   "lemma": "いただく",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105140,
+   "lemma": "味噌",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105228,
+   "lemma": "アメリカ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105348,
+   "lemma": "承知",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105400,
+   "lemma": "払う",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105402,
+   "lemma": "焼ける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105426,
+   "lemma": "回す",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105518,
+   "lemma": "急",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105796,
+   "lemma": "さあ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105842,
+   "lemma": "醤油",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105896,
+   "lemma": "それから",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105954,
+   "lemma": "どうも",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105956,
+   "lemma": "十日",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 105988,
+   "lemma": "並べる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 106034,
+   "lemma": "半",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 124838,
+   "lemma": "見つける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 124854,
+   "lemma": "御腹",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 124956,
+   "lemma": "か月",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 124962,
+   "lemma": "一杯",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 125114,
+   "lemma": "撮る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 125432,
+   "lemma": "ママ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126448,
+   "lemma": "会",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126450,
+   "lemma": "隣",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126472,
+   "lemma": "六",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126478,
+   "lemma": "語",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126550,
+   "lemma": "着く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126556,
+   "lemma": "見つかる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126572,
+   "lemma": "さつ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126590,
+   "lemma": "クラス",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 126610,
+   "lemma": "直す",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 128796,
+   "lemma": "橋",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 128822,
+   "lemma": "急度",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129096,
+   "lemma": "ある",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129118,
+   "lemma": "うち",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129128,
+   "lemma": "おもちゃ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129172,
+   "lemma": "しっかり",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129182,
+   "lemma": "する",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129198,
+   "lemma": "つける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129214,
+   "lemma": "とても",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129224,
+   "lemma": "ない",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129228,
+   "lemma": "なぜ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129230,
+   "lemma": "なる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129264,
+   "lemma": "みんな",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129272,
+   "lemma": "もらう",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129280,
+   "lemma": "よう",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129312,
+   "lemma": "カバン",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 129836,
+   "lemma": "初め",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 130242,
+   "lemma": "式",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 130748,
+   "lemma": "漬ける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131472,
+   "lemma": "する",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131484,
+   "lemma": "ある",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131490,
+   "lemma": "ある",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131544,
+   "lemma": "十日",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131586,
+   "lemma": "入る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131610,
+   "lemma": "つける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131664,
+   "lemma": "起きる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131688,
+   "lemma": "さあ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131730,
+   "lemma": "休む",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131748,
+   "lemma": "掛かる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131784,
+   "lemma": "遣る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131814,
+   "lemma": "以上",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131892,
+   "lemma": "おかしい",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131910,
+   "lemma": "一杯",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131922,
+   "lemma": "急",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 131958,
+   "lemma": "通る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132012,
+   "lemma": "いただく",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132036,
+   "lemma": "直す",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132060,
+   "lemma": "旨い",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132096,
+   "lemma": "回す",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132102,
+   "lemma": "鳴る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132108,
+   "lemma": "本",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132114,
+   "lemma": "寄る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132120,
+   "lemma": "おき",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132126,
+   "lemma": "まま",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132132,
+   "lemma": "ここ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132138,
+   "lemma": "ごみ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132144,
+   "lemma": "用",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132150,
+   "lemma": "すり",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132156,
+   "lemma": "学部",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132162,
+   "lemma": "区",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132168,
+   "lemma": "柔らかい",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132174,
+   "lemma": "階",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132180,
+   "lemma": "個",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132186,
+   "lemma": "歳",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132192,
+   "lemma": "匹",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132198,
+   "lemma": "枚",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132204,
+   "lemma": "杯",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132210,
+   "lemma": "円",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132216,
+   "lemma": "時",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132222,
+   "lemma": "月",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132228,
+   "lemma": "日",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132234,
+   "lemma": "人",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132240,
+   "lemma": "年",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132246,
+   "lemma": "方",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132252,
+   "lemma": "電気",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132258,
+   "lemma": "出口",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132264,
+   "lemma": "飴",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132270,
+   "lemma": "鍵",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132276,
+   "lemma": "先",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132282,
+   "lemma": "横",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132288,
+   "lemma": "道",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132294,
+   "lemma": "そば",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132300,
+   "lemma": "大変",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132306,
+   "lemma": "高い",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132312,
+   "lemma": "低い",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132318,
+   "lemma": "遅い",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132324,
+   "lemma": "薄い",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132330,
+   "lemma": "入れる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132336,
+   "lemma": "返す",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132342,
+   "lemma": "開く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132348,
+   "lemma": "聞く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132354,
+   "lemma": "消す",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132360,
+   "lemma": "出す",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132366,
+   "lemma": "出る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132372,
+   "lemma": "呼ぶ",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132378,
+   "lemma": "切る",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132384,
+   "lemma": "掛ける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132390,
+   "lemma": "掛ける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132396,
+   "lemma": "掛ける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132402,
+   "lemma": "引く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132408,
+   "lemma": "引く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132414,
+   "lemma": "飲む",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132420,
+   "lemma": "吸う",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132426,
+   "lemma": "違う",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132432,
+   "lemma": "勤める",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132438,
+   "lemma": "教える",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132444,
+   "lemma": "上げる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132450,
+   "lemma": "軒",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132456,
+   "lemma": "テキスト",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132462,
+   "lemma": "試験",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132468,
+   "lemma": "空気",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132474,
+   "lemma": "立てる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132480,
+   "lemma": "止める",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132486,
+   "lemma": "過ぎる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132492,
+   "lemma": "点",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132498,
+   "lemma": "受ける",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132504,
+   "lemma": "熱",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132510,
+   "lemma": "間",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132516,
+   "lemma": "線",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132522,
+   "lemma": "落ちる",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132528,
+   "lemma": "落とす",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132534,
+   "lemma": "夢",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  },
+  {
+   "sense_id": 132540,
+   "lemma": "付く",
+   "corpus_sentences": [],
+   "tests_referencing": 0
+  }
+ ]
+}

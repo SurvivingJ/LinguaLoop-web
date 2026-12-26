@@ -1,0 +1,357 @@
+{
+ "lemma": "prendere",
+ "pos": "verb",
+ "sense_hint": "prendere: afferrare qualcosa e portarlo con sé",
+ "core": {
+  "definition": "Afferrare qualcosa e portarlo con sé.",
+  "pos": "verb",
+  "register": "neutral",
+  "pronunciation": "/ˈprɛn.de.re/",
+  "forms": [
+   "prendere",
+   "prendo",
+   "prendi",
+   "prende",
+   "prendiamo",
+   "prendete",
+   "prendono",
+   "preso"
+  ],
+  "primary_collocate": null,
+  "sentences": [
+   {
+    "text": "Prendo le chiavi dalla tavola e vado via.",
+    "target_word": "Prendo"
+   },
+   {
+    "text": "Marco prende il libro dallo scaffale e lo apre.",
+    "target_word": "prende"
+   },
+   {
+    "text": "Hai preso la giacca per uscire? Fuori fa freddo.",
+    "target_word": "preso"
+   },
+   {
+    "text": "Prendiamo le borse e usciamo insieme.",
+    "target_word": "Prendiamo"
+   },
+   {
+    "text": "Prima di partire, prendi il passaporto dal cassetto.",
+    "target_word": "prendi"
+   },
+   {
+    "text": "I bambini prendono i quaderni dagli zaini.",
+    "target_word": "prendono"
+   },
+   {
+    "text": "Per favore, prendete le vostre cose e seguitemi.",
+    "target_word": "prendete"
+   },
+   {
+    "text": "Ho preso un ombrello perché pioveva forte.",
+    "target_word": "preso"
+   },
+   {
+    "text": "Vuoi prendere questa scatola e portarla in cucina?",
+    "target_word": "prendere"
+   },
+   {
+    "text": "La mamma prende il bambino in braccio e lo calma.",
+    "target_word": "prende"
+   }
+  ]
+ },
+ "variants": {
+  "A": {
+   "level_1": {
+    "options": [
+     {
+      "text": "prendere",
+      "is_correct": true,
+      "explanation": "Correct: this is the headword, /ˈprɛn.de.re/, with /pr/ at the start."
+     },
+     {
+      "text": "pendere",
+      "is_correct": false,
+      "explanation": "pendere means to hang or lean; it lacks the /r/ after the /p/ in prendere."
+     },
+     {
+      "text": "premere",
+      "is_correct": false,
+      "explanation": "premere means to press; it has /m/ where prendere has /nd/."
+     },
+     {
+      "text": "rendere",
+      "is_correct": false,
+      "explanation": "rendere means to give back; it starts with /r/ and has no /p/."
+     }
+    ]
+   },
+   "level_3": {
+    "sentence_index": 0,
+    "options": [
+     {
+      "text": "Prendo",
+      "is_correct": true,
+      "explanation": "Correct: prendo means I take, so the speaker picks up the keys and leaves."
+     },
+     {
+      "text": "Mangio",
+      "is_correct": false,
+      "explanation": "semantic: mangio means I eat; keys are picked up, not eaten."
+     },
+     {
+      "text": "Bevo",
+      "is_correct": false,
+      "explanation": "semantic: bevo means I drink; you cannot drink a set of keys."
+     },
+     {
+      "text": "Scrivo",
+      "is_correct": false,
+      "explanation": "semantic: scrivo means I write; keys cannot be written from the table."
+     }
+    ]
+   },
+   "level_4": {
+    "sentence_index": 3,
+    "base_form": "prendere",
+    "form_label": "noi, presente",
+    "options": [
+     {
+      "text": "Prendiamo",
+      "is_correct": true,
+      "explanation": "Correct: prendiamo is the noi form, matching usciamo in the same sentence."
+     },
+     {
+      "text": "Prendo",
+      "is_correct": false,
+      "explanation": "Prendo is the io form; usciamo shows the subject is noi, we."
+     },
+     {
+      "text": "Prendono",
+      "is_correct": false,
+      "explanation": "Prendono is the loro form, for they; the sentence says usciamo, we go out."
+     },
+     {
+      "text": "Prendete",
+      "is_correct": false,
+      "explanation": "Prendete is the voi form, for you plural; usciamo needs noi."
+     }
+    ]
+   },
+   "level_6": {
+    "sentence_index": 1,
+    "correct_sentence_index": 1,
+    "wrong_sentences": [
+     {
+      "text": "Dopo cena prendiamo una passeggiata nel parco.",
+      "explanation": "A walk is something you do: fare una passeggiata. Prendere is for picking something up, not for going for a walk."
+     },
+     {
+      "text": "Marco prende una domanda al professore.",
+      "explanation": "You ask a question with fare una domanda; prendere would mean physically taking the question."
+     },
+     {
+      "text": "Prendo attenzione a quello che dici.",
+      "explanation": "Paying attention is fare attenzione or prestare attenzione; prendere attenzione is an English calque."
+     }
+    ]
+   },
+   "level_7": {
+    "sentence_index": 0,
+    "incorrect_sentence": "Ho prenduto le chiavi dalla tavola.",
+    "corrected_sentence": "Ho preso le chiavi dalla tavola.",
+    "error_description": "The past participle of prendere is irregular: preso, not prenduto.",
+    "correct_sentence_indices": [
+     0,
+     7
+    ]
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "text": "afferrare",
+      "is_correct": true,
+      "explanation": "Correct: afferrare means to grasp or seize, the same core action as prendere here."
+     },
+     {
+      "text": "guardare",
+      "is_correct": false,
+      "explanation": "Guardare means to look at something, without picking it up."
+     },
+     {
+      "text": "ascoltare",
+      "is_correct": false,
+      "explanation": "Ascoltare means to listen; it involves no grasping or carrying."
+     },
+     {
+      "text": "cucinare",
+      "is_correct": false,
+      "explanation": "Cucinare means to cook, which is unrelated to taking hold of something."
+     }
+    ]
+   },
+   "preposition_selection": {
+    "sentence_index": 9,
+    "sentence": "La mamma prende il bambino ___ braccio e lo calma.",
+    "options": [
+     {
+      "text": "in",
+      "is_correct": true,
+      "explanation": "Correct: prendere in braccio is the fixed phrase for picking a child up into your arms."
+     },
+     {
+      "text": "a",
+      "is_correct": false,
+      "explanation": "Prendere a braccio is not used; the phrase for holding a child is in braccio."
+     },
+     {
+      "text": "da",
+      "is_correct": false,
+      "explanation": "Da braccio would suggest movement away from an arm, not lifting the child up."
+     },
+     {
+      "text": "con",
+      "is_correct": false,
+      "explanation": "Con braccio is not a phrase; Italian says in braccio for in someone's arms."
+     }
+    ]
+   }
+  },
+  "B": {
+   "level_1": {
+    "declined": "no_minimal_pairs"
+   },
+   "level_3": {
+    "sentence_index": 2,
+    "options": [
+     {
+      "text": "preso",
+      "is_correct": true,
+      "explanation": "Correct: hai preso la giacca means you have taken your jacket, ready to go out."
+     },
+     {
+      "text": "mangiato",
+      "is_correct": false,
+      "explanation": "semantic: hai mangiato means you have eaten; a jacket is worn, not eaten."
+     },
+     {
+      "text": "letto",
+      "is_correct": false,
+      "explanation": "semantic: hai letto means you have read; you cannot read a jacket."
+     },
+     {
+      "text": "bevuto",
+      "is_correct": false,
+      "explanation": "semantic: hai bevuto means you have drunk; a jacket is not a drink."
+     }
+    ]
+   },
+   "level_4": {
+    "sentence_index": 5,
+    "base_form": "prendere",
+    "form_label": "loro, presente",
+    "options": [
+     {
+      "text": "prendono",
+      "is_correct": true,
+      "explanation": "Correct: prendono is the loro form, matching the plural subject i bambini."
+     },
+     {
+      "text": "prende",
+      "is_correct": false,
+      "explanation": "Prende is the lui/lei form for one person; i bambini is plural."
+     },
+     {
+      "text": "prendiamo",
+      "is_correct": false,
+      "explanation": "Prendiamo means we take; the subject here is i bambini, they."
+     },
+     {
+      "text": "prendete",
+      "is_correct": false,
+      "explanation": "Prendete is the voi form, used when speaking to a group, not about i bambini."
+     }
+    ]
+   },
+   "level_6": {
+    "sentence_index": 8,
+    "correct_sentence_index": 8,
+    "wrong_sentences": [
+     {
+      "text": "Domani Maria prende un esame di storia.",
+      "explanation": "A student sits an exam with dare or sostenere un esame; prendere un esame is an English calque."
+     },
+     {
+      "text": "Prendiamo cura del giardino ogni settimana.",
+      "explanation": "Looking after something is prendersi cura di or occuparsi di; prendere cura without the reflexive si is wrong."
+     },
+     {
+      "text": "Stasera prendo una telefonata a mia sorella.",
+      "explanation": "Making a phone call is fare una telefonata; prendere is for picking something up, not calling."
+     }
+    ]
+   },
+   "level_7": {
+    "sentence_index": 2,
+    "incorrect_sentence": "Sono preso la giacca e sono uscito.",
+    "corrected_sentence": "Ho preso la giacca e sono uscito.",
+    "error_description": "Prendere takes the auxiliary avere in the passato prossimo: ho preso, not sono preso.",
+    "correct_sentence_indices": [
+     2,
+     7
+    ]
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "text": "lasciare",
+      "is_correct": true,
+      "explanation": "Correct: lasciare means to leave or let go, the opposite of taking hold of something."
+     },
+     {
+      "text": "leggere",
+      "is_correct": false,
+      "explanation": "Leggere means to read; it is neither a synonym nor an opposite of prendere."
+     },
+     {
+      "text": "bere",
+      "is_correct": false,
+      "explanation": "Bere means to drink, an unrelated action."
+     },
+     {
+      "text": "dormire",
+      "is_correct": false,
+      "explanation": "Dormire means to sleep; it has no opposite relation to taking something."
+     }
+    ]
+   },
+   "preposition_selection": {
+    "sentence_index": 2,
+    "sentence": "Hai preso la giacca ___ uscire? Fuori fa freddo.",
+    "options": [
+     {
+      "text": "per",
+      "is_correct": true,
+      "explanation": "Correct: per plus the infinitive gives the purpose: you took the jacket in order to go out."
+     },
+     {
+      "text": "di",
+      "is_correct": false,
+      "explanation": "Di uscire after giacca is not used to state the purpose of taking it."
+     },
+     {
+      "text": "su",
+      "is_correct": false,
+      "explanation": "Su means on or about; su uscire does not express purpose."
+     },
+     {
+      "text": "tra",
+      "is_correct": false,
+      "explanation": "Tra means between or among; it cannot introduce the purpose uscire here."
+     }
+    ]
+   }
+  }
+ }
+}

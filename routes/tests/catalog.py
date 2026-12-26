@@ -130,7 +130,7 @@ def get_tests_with_ratings():
     """Get tests list with ELO ratings for filtering/preview."""
     language_id_param = request.args.get('language_id')
     difficulty = request.args.get('difficulty')
-    limit = request.args.get('limit', 50, type=int) or 50
+    limit = max(1, min(request.args.get('limit', 50, type=int) or 50, 200))
 
     tests_with_ratings = list_tests_with_ratings(
         get_db(),

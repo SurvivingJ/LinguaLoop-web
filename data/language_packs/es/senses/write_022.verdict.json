@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "arma": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "comunicación": {
+   "v": "fix",
+   "note": "Broadened tl_simple beyond speaking/writing to include other ways of conveying things."
+  },
+  "congreso": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "espera": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "evitar": {
+   "v": "fix",
+   "note": "tl_simple covered only avoiding, not preventing; broadened to cover both hinted uses."
+  },
+  "finalmente": {
+   "v": "fix",
+   "note": "Removed the enumeration (\"lastly in a list\") use from tl_simple, keeping the in-the-end sense."
+  },
+  "fuente": {
+   "v": "fix",
+   "note": "tl_simple allowed only a place or person as source, excluding the example (a book); broadened."
+  },
+  "jugar": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "ministro": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "producto": {
+   "v": "fix",
+   "note": "tl_simple required making in a factory or by hand; broadened to anything made for use or sale."
+  },
+  "siquiera": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "época": {
+   "v": "fix",
+   "note": "Removed \"largo\" (an época can be a season) and the history-only gloss clarifier."
+  },
+  "banco": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "conocido": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "conseguir": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "construcción": {
+   "v": "fix",
+   "note": "tl_simple called bridges \"otros edificios\"; reworded the list."
+  },
+  "corte": {
+   "v": "fix",
+   "note": "Broadened from wound-only to the opening/mark a sharp instrument leaves, matching the cut sense."
+  },
+  "cualquiera": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "departamento": {
+   "v": "fix",
+   "note": "tl_simple limited departments to companies/offices; added university/government and broadened gloss."
+  },
+  "diez": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "mitad": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "oficina": {
+   "v": "fix",
+   "note": "Removed merely-typical seated-at-desks requirement from tl_simple and gloss."
+  },
+  "presente": {
+   "v": "fix",
+   "note": "tl_simple allowed only a person to be present; added things."
+  },
+  "sector": {
+   "v": "ok",
+   "note": "Checked against hint; sense, definitions, example, glosses, IPA and lexical all correct."
+  },
+  "serio": {
+   "v": "fix",
+   "note": "Removed second sense (a serious/important matter) smuggled into tl_standard; taught sense is a person's manner."
+  }
+ }
+}

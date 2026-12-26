@@ -1,249 +1,114 @@
-"""TASK-525 — the tl_nl uniqueness judge.
+"""The translation question check: what counts as fair, and that no outage counts as a pass.
 
-The eval scored tl_nl at 0% accept. The translations were fine; the distractors
-were also-correct, so a learner who chose right could be marked wrong. This
-judge drops those options and blocks the item when too few survive.
-
-The single most important thing under test is the **rating orientation**. The
-Likert scale runs in the direction of keep (5 = ideal distractor, 1 =
-also-correct), matching every other ladder judge so ``likert_to_verdict``
-applies with no negation. Written the intuitive way round the judge would keep
-exactly what it exists to remove, and the item would still look well-formed —
-so the direction is asserted here rather than trusted to the prompt.
-
-LLM-free and DB-free: the template and ``call_llm`` boundary are monkeypatched.
+The rating runs in the direction of keep (5 = good wrong option, 1 = also
+correct). Read the other way round, the check would keep exactly the options it
+exists to remove, so the direction is asserted here.
 """
+
+import re
+from pathlib import Path
 
 import pytest
 
-from services.exercise_generation.judges import translation_uniqueness as tumod
-from services.exercise_generation.judges.translation_uniqueness import (
-    MIN_SURVIVING_DISTRACTORS,
-    filter_translation_distractors,
-    judge_translation_item,
-)
+from services.exercise_generation.judges import translation_uniqueness as judge
+from services.exercise_generation.judges.base import JudgeUnavailable
 
-LANG_ZH, LANG_EN, LANG_JA = 1, 2, 3
-
-_TEMPLATE = (
-    'src={tl_sentence} key={correct_translation} nl={nl_language}\n'
-    '{candidates_numbered}'
-)
-
-TL = '我每天早上都喝咖啡。'
-KEY = 'I drink coffee every morning.'
+ZH = 1
+SENTENCE, ANSWER = '我每天早上都喝咖啡。', 'I drink coffee every morning.'
+MIGRATION = Path(__file__).parent.parent / 'migrations' / 'translation_question_check_prompts.sql'
 
 
-@pytest.fixture(autouse=True)
-def _clear_cfg_cache():
-    tumod._cfg_cache.clear()
-    yield
-    tumod._cfg_cache.clear()
+@pytest.fixture()
+def ask(monkeypatch):
+    """Call the check with a fixed model reply; returns (verdict, prompt)."""
+    judge._cfg_cache.clear()
+    monkeypatch.setattr(judge, 'log_judge_verdict', lambda **kw: None)
+    monkeypatch.setattr(judge, 'get_template_config', lambda db, task, lang: {
+        'template': '{tl_sentence}|{correct_translation}|{nl_language}|{candidates_numbered}',
+        'model': 'm', 'provider': 'openrouter', 'version': 3})
+    prompts = []
+
+    def _ask(reply, wrong=('a', 'b')):
+        def call(prompt, **kwargs):
+            prompts.append(prompt)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        monkeypatch.setattr(judge, 'call_llm', call)
+        return judge.check_translation_question(None, SENTENCE, ANSWER, list(wrong), ZH, 'en')
+    _ask.prompts = prompts
+    yield _ask
+    judge._cfg_cache.clear()
 
 
-def _patch(monkeypatch, reply, template=_TEMPLATE, raises=None):
-    """Wire the judge to a fixed reply; returns the captured prompt list."""
-    prompts: list[str] = []
-
-    def _cfg(db, task_name, language_id):
-        if isinstance(template, Exception):
-            raise template
-        return {'template': template, 'model': 'test-model',
-                'provider': 'openrouter', 'version': 1}
-
-    def _call(prompt, **kwargs):
-        prompts.append(prompt)
-        if raises:
-            raise raises
-        return reply
-
-    monkeypatch.setattr(tumod, 'get_template_config', _cfg)
-    monkeypatch.setattr(tumod, 'call_llm', _call)
-    monkeypatch.setattr(tumod, 'log_judge_verdict', lambda **kw: None)
-    return prompts
+def reply(*options, answer_ok=True):
+    return {'answer_ok': answer_ok, **{
+        str(i): {'rating': rating, 'tense_only': False, 'natural': natural, 'reason': 'r'}
+        for i, (rating, natural) in enumerate(options, 1)}}
 
 
-def _ratings(**by_index):
-    """Build a judge reply: _ratings(**{'1': 5, '2': 1})."""
-    return {k: {'rating': v, 'reason': 'because'} for k, v in by_index.items()}
+@pytest.mark.parametrize('rating,fault', [
+    (5, None), (4, 'also_correct'), (3, 'also_correct'), (2, 'also_correct'), (1, 'also_correct')])
+def test_a_high_rating_keeps_the_option_and_a_low_one_faults_it(ask, rating, fault):
+    assert ask(reply((rating, True)), wrong=['a']).options[0].fault == fault
 
 
-# ---------------------------------------------------------------------------
-# Rating orientation — the thing that must never silently flip
-# ---------------------------------------------------------------------------
-
-def test_rating_five_keeps_the_distractor(monkeypatch):
-    """5 = clearly NOT an acceptable translation = an ideal distractor."""
-    _patch(monkeypatch, _ratings(**{'1': 5}))
-
-    kept, meta = filter_translation_distractors(
-        None, TL, KEY, ['I eat bread every evening.'], LANG_ZH, 'en')
-
-    assert kept == ['I eat bread every evening.']
-    assert meta['rejected'] == 0
+def test_an_option_that_gives_itself_away_is_a_fault(ask):
+    verdict = ask(reply((5, False), (5, True)))
+    assert verdict.faults == ['giveaway']
+    assert verdict.good_options == ['b']
 
 
-def test_rating_one_drops_the_distractor(monkeypatch):
-    """1 = a fully acceptable rendering = also-correct = must go.
-
-    This is the planted-defect case from the AC.
-    """
-    _patch(monkeypatch, _ratings(**{'1': 1}))
-    planted = 'Every morning I have coffee.'      # a valid rendering of TL
-
-    kept, meta = filter_translation_distractors(
-        None, TL, KEY, [planted], LANG_ZH, 'en')
-
-    assert kept == []
-    assert meta['rejected'] == 1
-    assert meta['rejected_items'] == [planted]
+def test_an_option_that_only_changes_the_tense_is_a_fault_whatever_its_rating(ask):
+    answer = reply((5, True), (5, True))
+    answer['1']['tense_only'] = True
+    assert ask(answer).faults == ['tense_only']
 
 
-@pytest.mark.parametrize('rating,expect_kept', [
-    (5, True), (4, True), (3, True), (2, False), (1, False),
+def test_a_wrong_answer_is_a_fault_even_when_the_options_are_good(ask):
+    assert ask(reply((5, True), (5, True), answer_ok=False)).faults == ['wrong_answer']
+
+
+def test_the_prompt_names_the_sentence_answer_language_and_every_option(ask):
+    ask(reply((5, True), (5, True)))
+    assert ask.prompts == [f'{SENTENCE}|{ANSWER}|English|1. a\n2. b']
+
+
+@pytest.mark.parametrize('bad', [
+    reply((5, True)),                                                    # option 2 missing
+    {'answer_ok': True, '1': {'rating': 5}, '2': {'rating': 5}},          # the older reply shape
+    {k: v for k, v in reply((5, True), (5, True)).items() if k != 'answer_ok'},
+    {'answer_ok': True, '1': {'rating': 5, 'natural': True}, '2': {'rating': 5, 'natural': True}},
+    reply(('high', True), (5, True)),
+    reply((9, True), (5, True)),
 ])
-def test_the_full_scale_runs_in_the_keep_direction(monkeypatch, rating, expect_kept):
-    _patch(monkeypatch, _ratings(**{'1': rating}))
-
-    kept, _ = filter_translation_distractors(None, TL, KEY, ['x'], LANG_ZH, 'en')
-
-    assert bool(kept) is expect_kept
+def test_an_incomplete_reply_is_never_a_pass(ask, bad):
+    with pytest.raises(judge.UnreadableVerdict):
+        ask(bad)
 
 
-def test_mixed_batch_drops_only_the_also_correct_options(monkeypatch):
-    _patch(monkeypatch, _ratings(**{'1': 5, '2': 1, '3': 4}))
-
-    kept, meta = filter_translation_distractors(
-        None, TL, KEY, ['wrong-a', 'also-right', 'wrong-b'], LANG_ZH, 'en')
-
-    assert kept == ['wrong-a', 'wrong-b']
-    assert meta['rejected_items'] == ['also-right']
+@pytest.mark.parametrize('bad', [RuntimeError('key expired'), ['not', 'a', 'dict']])
+def test_an_outage_is_never_a_pass(ask, bad):
+    with pytest.raises(JudgeUnavailable):
+        ask(bad)
 
 
-# ---------------------------------------------------------------------------
-# Prompt assembly
-# ---------------------------------------------------------------------------
-
-def test_candidates_are_numbered_from_one(monkeypatch):
-    prompts = _patch(monkeypatch, _ratings(**{'1': 5, '2': 5}))
-
-    filter_translation_distractors(None, TL, KEY, ['alpha', 'beta'], LANG_ZH, 'en')
-
-    assert '1. alpha' in prompts[0]
-    assert '2. beta' in prompts[0]
+def _templates():
+    found = re.findall(r"VALUES \('(\w+)', (\d), \d, true.*?\$PROMPT\$(.*?)\$PROMPT\$",
+                       MIGRATION.read_text(encoding='utf-8'), re.S)
+    return {(task, int(lang)): text for task, lang, text in found}
 
 
-def test_the_source_sentence_and_key_reach_the_prompt(monkeypatch):
-    prompts = _patch(monkeypatch, _ratings(**{'1': 5}))
-
-    filter_translation_distractors(None, TL, KEY, ['x'], LANG_ZH, 'en')
-
-    assert TL in prompts[0]
-    assert KEY in prompts[0]
-    assert 'nl=en' in prompts[0]
+def test_the_migration_has_both_prompts_for_each_language():
+    assert set(_templates()) == {(task, lang) for lang in (1, 2, 3) for task in (
+        'translation_uniqueness_judge', 'tl_nl_translation_generation')}
 
 
-def test_a_missing_key_translation_is_labelled_not_blank(monkeypatch):
-    prompts = _patch(monkeypatch, _ratings(**{'1': 5}))
-
-    filter_translation_distractors(None, TL, '', ['x'], LANG_ZH, 'en')
-
-    assert '(none provided)' in prompts[0]
-
-
-# ---------------------------------------------------------------------------
-# Whole-item verdict
-# ---------------------------------------------------------------------------
-
-def test_item_survives_with_enough_unique_distractors(monkeypatch):
-    _patch(monkeypatch, _ratings(**{'1': 5, '2': 5}))
-
-    kept, outcome, _ = judge_translation_item(
-        None, TL, KEY, ['a', 'b'], LANG_ZH, 'en')
-
-    assert outcome.verdict == 'accept'
-    assert len(kept) == 2
-    assert outcome.confidence == 2.0
-
-
-def test_item_is_blocked_when_too_few_distractors_survive(monkeypatch):
-    """AC: 'Block items with <2 surviving distractors'."""
-    _patch(monkeypatch, _ratings(**{'1': 5, '2': 1, '3': 1}))
-
-    kept, outcome, _ = judge_translation_item(
-        None, TL, KEY, ['a', 'b', 'c'], LANG_ZH, 'en')
-
-    assert len(kept) < MIN_SURVIVING_DISTRACTORS
-    assert outcome.verdict == 'reject'
-    assert 'blocked' in outcome.reason
-
-
-def test_the_block_threshold_is_two():
-    assert MIN_SURVIVING_DISTRACTORS == 2
-
-
-# ---------------------------------------------------------------------------
-# Fail-open
-# ---------------------------------------------------------------------------
-
-def test_llm_failure_keeps_every_distractor(monkeypatch):
-    _patch(monkeypatch, None, raises=RuntimeError('502 from provider'))
-
-    kept, meta = filter_translation_distractors(
-        None, TL, KEY, ['a', 'b'], LANG_ZH, 'en')
-
-    assert kept == ['a', 'b']
-    assert meta['rejected'] == 0
-
-
-def test_template_failure_keeps_every_distractor(monkeypatch):
-    _patch(monkeypatch, None, template=LookupError('no such prompt'))
-
-    kept, _ = filter_translation_distractors(None, TL, KEY, ['a'], LANG_ZH, 'en')
-
-    assert kept == ['a']
-
-
-def test_non_dict_response_keeps_every_distractor(monkeypatch):
-    _patch(monkeypatch, ['not', 'a', 'dict'])
-
-    kept, _ = filter_translation_distractors(None, TL, KEY, ['a'], LANG_ZH, 'en')
-
-    assert kept == ['a']
-
-
-def test_a_missing_per_candidate_verdict_never_manufactures_a_reject(monkeypatch):
-    _patch(monkeypatch, _ratings(**{'1': 1}))     # says nothing about candidate 2
-
-    kept, _ = filter_translation_distractors(
-        None, TL, KEY, ['also-right', 'unjudged'], LANG_ZH, 'en')
-
-    assert kept == ['unjudged']
-
-
-def test_an_unparseable_rating_keeps_the_distractor(monkeypatch):
-    _patch(monkeypatch, {'1': {'rating': 'very high'}})
-
-    kept, _ = filter_translation_distractors(None, TL, KEY, ['a'], LANG_ZH, 'en')
-
-    assert kept == ['a']
-
-
-def test_no_distractors_is_not_an_error(monkeypatch):
-    prompts = _patch(monkeypatch, {})
-
-    kept, meta = filter_translation_distractors(None, TL, KEY, [], LANG_ZH, 'en')
-
-    assert kept == []
-    assert meta['rejected'] == 0
-    assert prompts == [], 'no LLM spend with nothing to judge'
-
-
-def test_capability_matrix_points_translation_types_at_this_judge():
-    """The matrix reserved the judge_key; make sure it still matches."""
-    from services.vocabulary_ladder.config import CAPABILITY_MATRIX
-
-    keys = {cap['judge_key'] for cap in CAPABILITY_MATRIX
-            if cap['type_code'] in ('tl_nl_translation', 'nl_tl_translation')}
-
-    assert keys == {'translation_uniqueness'}
+@pytest.mark.parametrize('key', sorted(_templates()))
+def test_each_prompt_fills_in(key):
+    values = {'tl_sentence': '<S>', 'correct_translation': '<A>', 'nl_language': '<L>'}
+    if key[0] == 'translation_uniqueness_judge':
+        values['candidates_numbered'] = '<C>'
+    text = _templates()[key].format(**values)
+    assert all(v in text for v in values.values())
+    assert '{"answer' in text and '{{' not in text

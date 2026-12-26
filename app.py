@@ -16,8 +16,6 @@ import os
 # Internal imports
 from config import Config
 from services import language_registry
-from services.service_factory import ServiceFactory
-from services.r2_service import R2Service
 from services.auth_service import AuthService
 from services.device_service import DeviceService
 from services.dimension_service import DimensionService
@@ -193,40 +191,6 @@ def _initialize_services(app, config_class=Config):
         app.auth_service = None
         app.device_service = None
 
-    try:
-        service_factory = ServiceFactory(config_class)
-        app.openai_service = service_factory.openai_service if config_class.OPENAI_API_KEY else None
-        app.logger.info(f"OpenAI service: {'enabled' if app.openai_service else 'disabled'}")
-    except Exception as e:
-        app.logger.error(f"Service factory error: {e}")
-        app.openai_service = None
-
-    try:
-        app.r2_service = R2Service(config_class) if config_class.R2_ACCESS_KEY_ID else None
-        app.logger.info(f"R2 service: {'enabled' if app.r2_service else 'disabled'}")
-    except Exception as e:
-        app.logger.error(f"R2 service error: {e}")
-        app.r2_service = None
-
-    # Vocabulary extraction pipeline
-    try:
-        if app.openai_service and app.supabase_service:
-            from services.vocabulary import VocabularyExtractionPipeline
-            from services.test_generation.database_client import TestDatabaseClient
-
-            vocab_db = TestDatabaseClient()
-            app.vocab_pipeline = VocabularyExtractionPipeline(
-                openai_client=app.openai_service.client,
-                db_client=vocab_db,
-            )
-            app.logger.info("Vocabulary extraction pipeline initialized")
-        else:
-            app.vocab_pipeline = None
-            app.logger.warning("Vocabulary pipeline disabled (missing OpenAI or Supabase)")
-    except Exception as e:
-        app.logger.error(f"Vocabulary pipeline error: {e}")
-        app.vocab_pipeline = None
-
 
 def _initialize_scheduler(app):
     """Start the background scheduler (jobs are declared in web/scheduler.py)."""
@@ -277,11 +241,8 @@ def _register_core_routes(app):
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "version": "2.2.0",
             "services": {
-                "openai": app.openai_service is not None,
                 "supabase": app.supabase is not None,
-                "auth": app.auth_service is not None,
-                "r2": app.r2_service is not None,
-                "vocabulary": app.vocab_pipeline is not None
+                "auth": app.auth_service is not None
             }
         })
     

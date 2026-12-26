@@ -66,7 +66,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Either (a) delete the class and reuse the dict-based code from `routes/payments.py`, or (b) keep it as the canonical service, switch all access to `package['price_cents']` / `package['tokens']` / etc., and route the new webhook handler through it.
 
 ### CR-03 — `AIService.moderate_content` fails OPEN on any moderation error
-- **File:** [services/ai_service.py:292-300](../../services/ai_service.py#L292-L300)
+- **File:** services/ai_service.py:292-300 (file since removed)
 - **Evidence:**
   ```python
   except Exception as e:
@@ -126,7 +126,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** `return PaymentService(get_supabase(), config.STRIPE_SECRET_KEY)` using the factory. Or — given CR-02 — delete the factory function along with the class.
 
 ### HI-04 — `r2_service.upload_from_url` is unbounded and SSRF-prone
-- **File:** [services/r2_service.py:336-356](../../services/r2_service.py#L336-L356)
+- **File:** services/r2_service.py:336-356 (file since removed)
 - **Evidence:** `response = requests.get(url, stream=True)` — no `timeout=`, no URL scheme/host validation.
 - **Why it matters:** An operator or any caller that passes a user-controlled URL can hang the worker forever (no timeout) or hit internal services (no scheme allowlist). Even if currently admin-only, this is the kind of helper that grows callers.
 - **Fix:**
@@ -213,7 +213,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Push the increment into a `process_stripe_payment` RPC that does `UPDATE user_tokens SET purchased_tokens = purchased_tokens + p_tokens` (atomic). The RPC is already referenced in [[api/rpcs.tech]] line 286/390.
 
 ### ME-09 — `raise Exception(...)` swallows original traceback chain
-- **Files:** [services/ai_service.py:87-90](../../services/ai_service.py#L87-L90), [113-115](../../services/ai_service.py#L113-L115), `services/payment_service.py:107-109` (file since removed), `184-186` (file since removed), `225-227` (file since removed), `310-312` (file since removed), `353-355` (file since removed) — and others.
+- **Files:** services/ai_service.py:87-90 (file since removed), 113-115 (file since removed), `services/payment_service.py:107-109` (file since removed), `184-186` (file since removed), `225-227` (file since removed), `310-312` (file since removed), `353-355` (file since removed) — and others.
 - **Pattern:** `raise Exception(f"X failed: {e}")` — loses the original traceback chain; the caller sees a generic `Exception` and can't differentiate (e.g., transient network vs. schema violation).
 - **Fix:** `raise RuntimeError("X failed") from e` preserves the chain and lets pyflakes / sentry stitch the original exception. Bare `raise Exception(...)` is also flagged by most linters.
 
@@ -228,7 +228,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Pick one (recommend keeping `'jp'` since it's pervasive) and have ALL public helpers accept both for one release before deprecating `'ja'`.
 
 ### ME-12 — `_validate_question_structure` in `services/ai_service.py` is dead code
-- **File:** [services/ai_service.py:182-223](../../services/ai_service.py#L182-L223)
+- **File:** services/ai_service.py:182-223 (file since removed)
 - **Evidence:** Defined on the LEGACY `AIService` class; not called from any sibling method, and no callers found in `Grep` of the codebase.
 - **Why it matters:** 42 lines of dead branching logic. The fact that the LEGACY marker is at line 1 and major methods still live in this file makes it hard to tell what's safe to delete.
 - **Fix:** Delete the method along with the eventual `AIService` retirement (see HI-03 / CR-02). Inventory the entire file: which methods (`generate_audio`, `moderate_content`, `generate_transcript`, `generate_questions`) are still called and which are vestigial.
@@ -263,7 +263,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Module-level lazy-init `_TAGGER = None` + `_get_tagger()`.
 
 ### LO-06 — `R2Service.__init__` `getattr` fallback is dead code
-- **File:** [services/r2_service.py:22-23](../../services/r2_service.py#L22-L23)
+- **File:** services/r2_service.py:22-23 (file since removed)
 - **Evidence:** `getattr(config, 'R2_BUCKET_NAME', 'linguadojoaudio')` — `Config` always defines `R2_BUCKET_NAME` ([config.py:205](../../config.py#L205)), so the default path is unreachable.
 - **Fix:** `config.R2_BUCKET_NAME` direct access; let it `AttributeError` early if someone passes a non-Config.
 
@@ -303,7 +303,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Consolidation:** see HI-01.
 
 ### RD-03 — Audio generation has two paths: `ai_service.AIService.generate_audio` (legacy) and `test_generation/agents/audio_synthesizer.py`
-- **Files:** [services/ai_service.py:225-250](../../services/ai_service.py#L225-L250) (legacy OpenAI TTS → R2), `services/test_generation/agents/audio_synthesizer.py` (newer pipeline; not read in this pass).
+- **Files:** services/ai_service.py:225-250 (file since removed) (legacy OpenAI TTS → R2), `services/test_generation/agents/audio_synthesizer.py` (newer pipeline; not read in this pass).
 - **Why it matters:** Two divergent code paths for the same operation (TTS + R2 upload). Risk: one gets a fix the other doesn't.
 - **Proposed consolidation:** Confirm `AIService.generate_audio` callers; migrate them to `AudioSynthesizer` or vice versa. Delete the loser.
 
@@ -313,7 +313,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
   - This also pairs naturally with HI-08's fail-fast vs. fail-soft decision.
 
 ### RD-05 — Tenacity retry decorators duplicated in `llm_service.py` and `ai_service.py`
-- **Files:** [services/llm_service.py:199-212](../../services/llm_service.py#L199-L212) (`@retry` on `call_llm`), [services/ai_service.py:19-26](../../services/ai_service.py#L19-L26) (`_retry_api` on `AIService.generate_audio`).
+- **Files:** [services/llm_service.py:199-212](../../services/llm_service.py#L199-L212) (`@retry` on `call_llm`), services/ai_service.py:19-26 (file since removed) (`_retry_api` on `AIService.generate_audio`).
 - **Why it matters:** Two slightly different retry policies (same parameters, different log loggers). Single source of truth would prevent drift.
 - **Consolidation:** Move the `_retry_api` decorator into a shared `services.llm_retry` module imported by both, or — given AIService is LEGACY — delete `ai_service.py`'s copy as part of the AIService retirement (CR-02 / HI-03).
 

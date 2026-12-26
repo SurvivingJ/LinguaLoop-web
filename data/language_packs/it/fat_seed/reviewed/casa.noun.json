@@ -1,0 +1,377 @@
+{
+ "core": {
+  "definition": "Edificio o parte di edificio in cui una persona abita.",
+  "forms": [
+   "casa",
+   "case"
+  ],
+  "pos": "noun",
+  "primary_collocate": null,
+  "pronunciation": "/ˈka.sa/",
+  "register": "neutral",
+  "sentences": [
+   {
+    "target_word": "casa",
+    "text": "La mia casa è vicino al mare."
+   },
+   {
+    "target_word": "casa",
+    "text": "Torno a casa verso le sette, perché finisco tardi di lavorare."
+   },
+   {
+    "target_word": "case",
+    "text": "In questa strada ci sono molte case vecchie e basse."
+   },
+   {
+    "target_word": "casa",
+    "text": "Abbiamo comprato una casa piccola con un giardino dietro."
+   },
+   {
+    "target_word": "case",
+    "text": "Le case in montagna hanno i tetti coperti di neve."
+   },
+   {
+    "target_word": "casa",
+    "text": "Stasera resto a casa e guardo un film con mia sorella."
+   },
+   {
+    "target_word": "casa",
+    "text": "La casa dei miei genitori è lontana dal centro."
+   },
+   {
+    "target_word": "casa",
+    "text": "Quando piove, i bambini giocano in casa tutto il pomeriggio."
+   },
+   {
+    "target_word": "case",
+    "text": "In città le case nuove costano molto più di quelle vecchie."
+   },
+   {
+    "target_word": "casa",
+    "text": "Dopo il viaggio, eravamo felici di tornare a casa nostra."
+   }
+  ]
+ },
+ "lemma": "casa",
+ "pos": "noun",
+ "sense_hint": "casa: edificio in cui una persona abita",
+ "variants": {
+  "A": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /ˈka.sa/, with a single /s/ between the two vowels.",
+      "is_correct": true,
+      "text": "casa"
+     },
+     {
+      "explanation": "cosa has /ɔ/ in the first syllable where casa has /a/; the two words differ by one vowel.",
+      "is_correct": false,
+      "text": "cosa"
+     },
+     {
+      "explanation": "cassa has a long double /ss/ where casa has a single short /s/; consonant length changes the word.",
+      "is_correct": false,
+      "text": "cassa"
+     },
+     {
+      "explanation": "cara has /r/ where casa has /s/; the other sounds are the same.",
+      "is_correct": false,
+      "text": "cara"
+     },
+     {
+      "explanation": "cala has /l/ where casa has /s/; the other sounds are the same.",
+      "is_correct": false,
+      "text": "cala"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: case are houses, and houses in the mountains have roofs covered in snow.",
+      "is_correct": true,
+      "text": "case"
+     },
+     {
+      "explanation": "semantic: canzoni means songs; songs do not have roofs (tetti) covered in snow.",
+      "is_correct": false,
+      "text": "canzoni"
+     },
+     {
+      "explanation": "semantic: cravatte means ties; ties are clothing and do not have roofs.",
+      "is_correct": false,
+      "text": "cravatte"
+     },
+     {
+      "explanation": "semantic: candele means candles; candles do not have roofs covered in snow.",
+      "is_correct": false,
+      "text": "candele"
+     }
+    ],
+    "sentence_index": 4
+   },
+   "level_4": {
+    "base_form": "casa",
+    "form_label": "plurale",
+    "options": [
+     {
+      "explanation": "Correct: plural, matching le and the plural verb hanno.",
+      "is_correct": true,
+      "text": "case"
+     },
+     {
+      "explanation": "This is the singular; le and hanno need a plural noun.",
+      "is_correct": false,
+      "text": "casa"
+     },
+     {
+      "explanation": "casi is the plural of caso, meaning cases or chances; casa is feminine and its plural ends in -e.",
+      "is_correct": false,
+      "text": "casi"
+     },
+     {
+      "explanation": "casse, with double s, is the plural of cassa, a crate or till; casa has a single s and the plural case.",
+      "is_correct": false,
+      "text": "casse"
+     }
+    ],
+    "sentence_index": 4
+   },
+   "level_6": {
+    "correct_sentence_index": 0,
+    "sentence_index": 0,
+    "wrong_sentences": [
+     {
+      "explanation": "What opens a door is una chiave, a key; casa is the house itself and cannot be used to unlock its door.",
+      "text": "Per aprire la porta ho usato la casa nuova."
+     },
+     {
+      "explanation": "The day of a birthday is la data; casa means house and cannot name a date.",
+      "text": "La casa del mio compleanno è a giugno."
+     },
+     {
+      "explanation": "A doctor gives una medicina for a fever; casa is a building, not something you take when you are ill.",
+      "text": "Il medico mi ha dato una casa per la febbre."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     0,
+     3
+    ],
+    "corrected_sentence": "Abbiamo comprato una casa piccola con un giardino dietro.",
+    "error_description": "Casa is feminine, so the indefinite article must be una, not un.",
+    "incorrect_sentence": "Abbiamo comprato un casa piccola con un giardino dietro.",
+    "sentence_index": 3
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: lontano takes da for the place something is far from, here fused with il as dal centro.",
+      "is_correct": true,
+      "text": "dal"
+     },
+     {
+      "explanation": "al centro means to or at the centre; with lontana, far, Italian needs da, the point you measure the distance from.",
+      "is_correct": false,
+      "text": "al"
+     },
+     {
+      "explanation": "nel centro means inside the centre, which contradicts lontana; distance from a place is lontano da.",
+      "is_correct": false,
+      "text": "nel"
+     },
+     {
+      "explanation": "sul centro would put the house on top of the centre; far from a place is lontano da, here dal.",
+      "is_correct": false,
+      "text": "sul"
+     }
+    ],
+    "sentence": "La casa dei miei genitori è lontana ___ centro.",
+    "sentence_index": 6
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: abitazione means a dwelling, the same as casa in the sense of the place where someone lives.",
+      "is_correct": true,
+      "text": "abitazione"
+     },
+     {
+      "explanation": "strada means street; a house may stand on a street, but the street is not the house.",
+      "is_correct": false,
+      "text": "strada"
+     },
+     {
+      "explanation": "giardino means garden; it is the outdoor space by a house, not the house itself.",
+      "is_correct": false,
+      "text": "giardino"
+     },
+     {
+      "explanation": "tetto means roof; it is one part of a casa, not a synonym for the whole building.",
+      "is_correct": false,
+      "text": "tetto"
+     }
+    ]
+   }
+  },
+  "B": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /ˈka.sa/, ending in the vowel /a/.",
+      "is_correct": true,
+      "text": "casa"
+     },
+     {
+      "explanation": "cava has /v/ where casa has /s/; the other sounds are the same.",
+      "is_correct": false,
+      "text": "cava"
+     },
+     {
+      "explanation": "casca adds an extra /k/ after the /s/, giving /ˈkas.ka/ instead of /ˈka.sa/.",
+      "is_correct": false,
+      "text": "casca"
+     },
+     {
+      "explanation": "cana has /n/ where casa has /s/; the other sounds are the same.",
+      "is_correct": false,
+      "text": "cana"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: casa is a house, and a small house can have a garden behind it.",
+      "is_correct": true,
+      "text": "casa"
+     },
+     {
+      "explanation": "semantic: canzone means song; a song cannot have a garden behind it.",
+      "is_correct": false,
+      "text": "canzone"
+     },
+     {
+      "explanation": "semantic: chiave means key; a key is a small object and does not come with a garden behind it.",
+      "is_correct": false,
+      "text": "chiave"
+     },
+     {
+      "explanation": "semantic: causa means a cause; a cause is not a building and cannot have a garden behind it.",
+      "is_correct": false,
+      "text": "causa"
+     }
+    ],
+    "sentence_index": 3
+   },
+   "level_4": {
+    "base_form": "casa",
+    "form_label": "singolare",
+    "options": [
+     {
+      "explanation": "Correct: singular, matching una and the singular adjective piccola.",
+      "is_correct": true,
+      "text": "casa"
+     },
+     {
+      "explanation": "This is the plural; una and piccola need a singular noun.",
+      "is_correct": false,
+      "text": "case"
+     },
+     {
+      "explanation": "caso is a different, masculine word meaning case or chance; after una the noun for house is casa.",
+      "is_correct": false,
+      "text": "caso"
+     },
+     {
+      "explanation": "cassa, with double s, means a crate or till; the house word has a single s, casa.",
+      "is_correct": false,
+      "text": "cassa"
+     }
+    ],
+    "sentence_index": 3
+   },
+   "level_6": {
+    "correct_sentence_index": 5,
+    "sentence_index": 5,
+    "wrong_sentences": [
+     {
+      "explanation": "What you read in a newspaper is una notizia or una storia; casa is a building and cannot be read.",
+      "text": "Ho letto una casa interessante sul giornale."
+     },
+     {
+      "explanation": "A maths lesson is una lezione; casa means house, so la casa di matematica does not name a lesson.",
+      "text": "La casa di matematica comincia alle nove."
+     },
+     {
+      "explanation": "What you lose and need to start a car is le chiavi, the keys; le case are houses and do not belong to a car.",
+      "text": "Ho perso le case della macchina e non posso partire."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     2,
+     8
+    ],
+    "corrected_sentence": "In questa strada ci sono molte case vecchie e basse.",
+    "error_description": "After molte the noun must be plural: case, not casa.",
+    "incorrect_sentence": "In questa strada ci sono molte casa vecchie e basse.",
+    "sentence_index": 2
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: felice takes di before an infinitive, as in felice di tornare, happy to come back home.",
+      "is_correct": true,
+      "text": "di"
+     },
+     {
+      "explanation": "a + infinitive follows verbs like andare or cominciare; after felice Italian uses di, felice di tornare.",
+      "is_correct": false,
+      "text": "a"
+     },
+     {
+      "explanation": "per + infinitive states a purpose, in order to; being happy about returning home is felice di tornare.",
+      "is_correct": false,
+      "text": "per"
+     },
+     {
+      "explanation": "con means with and cannot link felice to an infinitive; the pattern is felice di + infinitive.",
+      "is_correct": false,
+      "text": "con"
+     }
+    ],
+    "sentence": "Dopo il viaggio, eravamo felici ___ tornare a casa nostra.",
+    "sentence_index": 9
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: dimora is a more formal word for a dwelling, the place where someone lives, like casa.",
+      "is_correct": true,
+      "text": "dimora"
+     },
+     {
+      "explanation": "quartiere means neighbourhood; it is the area around a casa, not the house itself.",
+      "is_correct": false,
+      "text": "quartiere"
+     },
+     {
+      "explanation": "porta means door; it is the entrance to a casa, not a synonym for the building.",
+      "is_correct": false,
+      "text": "porta"
+     },
+     {
+      "explanation": "finestra means window; it is one part of a casa, not another word for the whole house.",
+      "is_correct": false,
+      "text": "finestra"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -29,6 +29,24 @@
    ],
    "tip": "Can you add 'ever' to the English and no date? Then た + ことがある."
   },
+  {"id":"pt-naikotogaaru",
+   "rule":"[ない form] + ことがある means 'sometimes don't': now and then the action does not happen.",
+   "explain":"Take the plain negative and add ことがあります: 食べないことがあります 'I sometimes don't eat'. It describes something that is usual otherwise, but fails now and then. ときどき can be added in front, and も can replace が for a softer tone: 来ないこともあります.\n\nThe tense is what separates it from the pattern you already know. 食べたことがあります is about your life so far: 'I have eaten it before'. 食べることがあります is 'I sometimes eat it', and 食べないことがあります is its negative partner.\n\nWith potential verbs it becomes 'sometimes can't': 眠れないことがあります. Do not confuse it with 食べたことがありません, which means 'I have never eaten it'.",
+   "patterns":["[verb, ない form] + ことがある","[verb, ない form] + こともある","[potential, ない form] + ことがある (sometimes can't)"],
+   "examples":[
+    {"jp":"朝[あさ]ご飯[はん]を{食[た]べないことがあります}。","en":"I sometimes don't eat breakfast."},
+    {"jp":"バスが{来[こ]ないことがある}。","en":"The bus sometimes doesn't come."},
+    {"jp":"夜[よる]、{眠[ねむ]れないことがあります}。","en":"I sometimes can't sleep at night."},
+    {"jp":"父[ちち]は日曜日[にちようび]も{休[やす]まないことがあります}。","en":"My father sometimes doesn't rest even on Sundays."},
+    {"jp":"忙[いそが]しいと、電話[でんわ]に{出[で]ないことがあります}。","en":"When I am busy, I sometimes don't answer the phone."}],
+   "contrast":[
+    {"vs":"ないことがある vs たことがない","note":"食べないことがある: sometimes I don't. 食べたことがない: I never have."},
+    {"vs":"ないことがある vs ないことにする","note":"ないことにする is a decision: 'I have decided not to'."}],
+   "mistakes":[
+    {"bad":"朝[あさ]ご飯[はん]を{食[た]べなかったことがあります}。毎週[まいしゅう]です。","good":"朝[あさ]ご飯[はん]を{食[た]べないことがあります}。毎週[まいしゅう]です。","note":"For something that happens now and then use the plain ない form."},
+    {"bad":"ときどき、宿題[しゅくだい]を{しませんことがあります}。","good":"ときどき、宿題[しゅくだい]を{しないことがあります}。","note":"Before こと use the plain form, not ません."}],
+   "tip":"Read ことがある as 'there are times when': there are times when I don't."},
+
   {
    "id": "pt-teiru",
    "rule": "Te-form + いる: an action in progress, the state a change has left behind, or a habit; which one depends on the verb.",
@@ -222,6 +240,24 @@
     {"bad": "やっと雨[あめ]が降[ふ]り{終[お]わりました}。", "good": "やっと雨[あめ]が{やみました}。", "note": "終わる needs an action with a natural end; rain stops with やむ."}
    ],
    "tip": "Start, burst, keep, finish: 始める, 出す, 続ける, 終わる on the masu-stem."
-  }
+  },
+
+  {"id":"pt-mama",
+   "rule":"まま keeps a state unchanged while something else happens: 電気をつけたまま寝た.",
+   "explain":"まま freezes a state. Put the past form in front when the state came from an action: 電気をつけたまま寝ました 'I fell asleep with the light on'. Put the ない form in front when something is still undone: 朝ご飯を食べないまま出かけた 'I left without having eaten'.\n\nNouns take の: 昔のまま 'as it was long ago', 生のまま 'raw'. The fixed そのまま means 'as it is'. い adjectives go straight in front: 温かいまま 'while still warm'.\n\nOften the sentence hints that the state is odd or careless, as with shoes in the house. That is the difference from ながら, which joins two actions you do at the same time: 音楽を聞きながら勉強する.",
+   "patterns":["[verb, た form] + まま","[verb, ない form] + まま","[noun] + の + まま","[い adjective] + まま"],
+   "examples":[
+    {"jp":"窓[まど]を開[あ]けた{まま}寝[ね]ました。","en":"I slept with the window open."},
+    {"jp":"くつをはいた{まま}入[はい]ってはいけません。","en":"You must not come in with your shoes on."},
+    {"jp":"この村[むら]は昔[むかし]の{まま}です。","en":"This village is as it was long ago."},
+    {"jp":"名前[なまえ]を書[か]かない{まま}出[だ]しました。","en":"I handed it in without writing my name."},
+    {"jp":"その{まま}でいいですよ。","en":"It is fine as it is."}],
+   "contrast":[
+    {"vs":"まま vs ながら","note":"ながら is two actions at once. まま is one state that stays while another action happens."},
+    {"vs":"まま vs ないで","note":"食べないで行く is just 'go without eating'. 食べないまま行く stresses that it was left undone."}],
+   "mistakes":[
+    {"bad":"電気[でんき]をつける{まま}寝[ね]ました。","good":"電気[でんき]をつけた{まま}寝[ね]ました。","note":"Before まま the action is in the た form."},
+    {"bad":"昔[むかし]{まま}の町[まち]です。","good":"昔[むかし]の{まま}の町[まち]です。","note":"A noun takes の before まま."}],
+   "tip":"Ask what was left on, open, worn or undone. That goes in front of まま."}
  ]
 }

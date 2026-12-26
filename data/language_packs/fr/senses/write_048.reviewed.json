@@ -1,0 +1,514 @@
+[
+ {
+  "lemma": "passant",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pa.sɑ̃/",
+  "tl_simple": "C'est une personne qui passe dans un lieu, par exemple dans la rue.",
+  "tl_standard": "Personne qui passe à pied dans un lieu.",
+  "example": "Un passant m'a indiqué le chemin de la gare.",
+  "glosses": {
+   "en": {
+    "simple": "passer-by",
+    "standard": "passer-by — person who walks past a place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "passants",
+   "feminine": "passante",
+   "feminine_plural": "passantes"
+  }
+ },
+ {
+  "lemma": "principalement",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/pʁɛ̃.si.pal.mɑ̃/",
+  "tl_simple": "On dit cela quand une chose est la plus importante ou la plus fréquente.",
+  "tl_standard": "Pour la plus grande part, ou avant le reste.",
+  "example": "Il mange principalement des légumes.",
+  "glosses": {
+   "en": {
+    "simple": "mainly",
+    "standard": "mainly; chiefly — above all, for the most part"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "reprendre",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/ʁə.pʁɑ̃dʁ/",
+  "tl_simple": "C'est récupérer une chose que l'on avait donnée, prêtée ou laissée à quelqu'un.",
+  "tl_standard": "Récupérer ce que l'on avait donné, prêté ou laissé.",
+  "example": "Je vais reprendre mon livre chez Paul demain.",
+  "glosses": {
+   "en": {
+    "simple": "to take back",
+    "standard": "to take back; to take again — recover something given or left"
+   }
+  },
+  "lexical": {
+   "class": "-re",
+   "auxiliary": "avoir",
+   "past_participle": "repris",
+   "irregular": true,
+   "present_je": "reprends",
+   "present_nous": "reprenons",
+   "present_ils": "reprennent"
+  }
+ },
+ {
+  "lemma": "revoir",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁə.vwaʁ/",
+  "tl_simple": "C'est rencontrer ou regarder encore une personne ou une chose déjà vue.",
+  "tl_standard": "Voir de nouveau une personne ou une chose déjà vue.",
+  "example": "Je suis content de te revoir après les vacances.",
+  "glosses": {
+   "en": {
+    "simple": "to see again",
+    "standard": "to see again — meet or look at once more"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "revu",
+   "irregular": true,
+   "present_je": "revois",
+   "present_nous": "revoyons",
+   "present_ils": "revoient"
+  }
+ },
+ {
+  "lemma": "récemment",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.sa.mɑ̃/",
+  "tl_simple": "Ce mot dit que c'est arrivé il y a peu de temps, pas il y a longtemps.",
+  "tl_standard": "Adverbe qui situe un fait dans un passé proche.",
+  "example": "Elle a récemment déménagé dans un nouvel appartement.",
+  "glosses": {
+   "en": {
+    "simple": "recently",
+    "standard": "recently — a short time ago, not long ago"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "sentiment",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/sɑ̃.ti.mɑ̃/",
+  "tl_simple": "C'est ce que l'on ressent dans son cœur, comme la joie, la peur ou l'amour.",
+  "tl_standard": "État affectif ou émotion que l'on éprouve.",
+  "example": "Il a un sentiment de joie quand il voit sa famille.",
+  "glosses": {
+   "en": {
+    "simple": "feeling",
+    "standard": "feeling; sentiment — emotion that someone experiences"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "sentiments"
+  }
+ },
+ {
+  "lemma": "soin",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/swɛ̃/",
+  "tl_simple": "C'est l'attention que l'on donne à une personne ou à une chose pour qu'elle aille bien.",
+  "tl_standard": "Attention portée à quelqu'un ou à quelque chose pour s'en occuper ou le protéger.",
+  "example": "Il range ses livres avec beaucoup de soin.",
+  "glosses": {
+   "en": {
+    "simple": "care",
+    "standard": "care; attention — looking after someone or something well"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "statistique",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/sta.tis.tik/",
+  "tl_simple": "Ce sont des nombres qui montrent combien de fois quelque chose arrive ou combien il y en a.",
+  "tl_standard": "Ensemble de données chiffrées recueillies sur un sujet.",
+  "example": "Les statistiques montrent que les prix augmentent.",
+  "glosses": {
+   "en": {
+    "simple": "statistics",
+    "standard": "statistics; figures — numbers describing a subject"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "statistiques",
+   "usage": "usually plural (les statistiques) in this sense"
+  }
+ },
+ {
+  "lemma": "statut",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sta.ty/",
+  "tl_simple": "C'est la situation d'une personne dans un groupe ou dans la société.",
+  "tl_standard": "Situation juridique ou sociale d'une personne ou d'un organisme.",
+  "example": "Elle a obtenu le statut de réfugiée en France.",
+  "glosses": {
+   "en": {
+    "simple": "status",
+    "standard": "status — legal or social position"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "statuts"
+  }
+ },
+ {
+  "lemma": "sélection",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/se.lɛk.sjɔ̃/",
+  "tl_simple": "C'est le fait de choisir certaines personnes ou certaines choses parmi d'autres.",
+  "tl_standard": "Action de choisir des personnes ou des choses parmi un ensemble.",
+  "example": "La sélection des candidats aura lieu demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "selection",
+    "standard": "selection — choosing some from a larger group"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "sélections"
+  }
+ },
+ {
+  "lemma": "sûrement",
+  "pos": "adverb",
+  "confidence": 0.88,
+  "pronunciation": "/syʁ.mɑ̃/",
+  "tl_simple": "Ce mot dit que l'on pense que quelque chose est vrai ou va arriver, presque sans aucun doute.",
+  "tl_standard": "Adverbe qui exprime une forte probabilité ou une quasi-certitude.",
+  "example": "Il va sûrement pleuvoir cet après-midi.",
+  "glosses": {
+   "en": {
+    "simple": "probably; surely",
+    "standard": "probably; surely — almost certainly, in all likelihood"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "tente",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/tɑ̃t/",
+  "tl_simple": "C'est un abri en tissu que l'on monte pour dormir ou se protéger dehors.",
+  "tl_standard": "Abri transportable en toile tendue, monté pour dormir ou s'abriter.",
+  "example": "Nous avons dormi sous une tente près du lac.",
+  "glosses": {
+   "en": {
+    "simple": "tent",
+    "standard": "tent — portable cloth shelter used outdoors"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "tentes"
+  }
+ },
+ {
+  "lemma": "vivant",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/vi.vɑ̃/",
+  "tl_simple": "Ce mot dit qu'une personne, un animal ou une plante n'est pas mort.",
+  "tl_standard": "Qui est en vie, par opposition à ce qui est mort.",
+  "example": "Le poisson est encore vivant dans l'eau.",
+  "glosses": {
+   "en": {
+    "simple": "alive; living",
+    "standard": "alive; living — not dead, still in life"
+   }
+  },
+  "lexical": {
+   "feminine": "vivante",
+   "masculine_plural": "vivants",
+   "feminine_plural": "vivantes"
+  }
+ },
+ {
+  "lemma": "web",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/wɛb/",
+  "tl_simple": "C'est l'ensemble des pages et des sites que l'on peut visiter en ligne.",
+  "tl_standard": "Ensemble des pages et services accessibles sur le réseau informatique mondial.",
+  "example": "On trouve beaucoup d'informations sur le web.",
+  "glosses": {
+   "en": {
+    "simple": "the web; internet",
+    "standard": "the web; internet — pages and sites reached online"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le"
+  }
+ },
+ {
+  "lemma": "baisse",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/bɛs/",
+  "tl_simple": "C'est quand un prix, un nombre ou un niveau devient plus petit qu'avant.",
+  "tl_standard": "Diminution d'un prix, d'une quantité ou d'un niveau.",
+  "example": "La baisse des prix aide les familles.",
+  "glosses": {
+   "en": {
+    "simple": "drop; fall",
+    "standard": "drop; fall; decrease — becoming lower or smaller"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "baisses"
+  }
+ },
+ {
+  "lemma": "collège",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ.lɛʒ/",
+  "tl_simple": "C'est l'école où vont les enfants après l'école primaire, avant le lycée.",
+  "tl_standard": "Établissement d'enseignement secondaire qui accueille les élèves après l'école primaire.",
+  "example": "Ma fille entre au collège cette année.",
+  "glosses": {
+   "en": {
+    "simple": "secondary school",
+    "standard": "secondary school; middle school — school after primary, before high school"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "collèges"
+  }
+ },
+ {
+  "lemma": "construire",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ̃s.tʁɥiʁ/",
+  "tl_simple": "C'est faire une maison, un pont ou une autre chose en assemblant des pièces ou des matériaux.",
+  "tl_standard": "Assembler des matériaux pour élever un bâtiment ou fabriquer un ouvrage.",
+  "example": "Ils vont construire une nouvelle école dans le quartier.",
+  "glosses": {
+   "en": {
+    "simple": "to build",
+    "standard": "to build; to construct — make a building or structure"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "auxiliary": "avoir",
+   "past_participle": "construit",
+   "irregular": true,
+   "present_je": "construis",
+   "present_nous": "construisons",
+   "present_ils": "construisent"
+  }
+ },
+ {
+  "lemma": "domicile",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/dɔ.mi.sil/",
+  "tl_simple": "C'est l'endroit où une personne habite normalement, sa maison ou son appartement.",
+  "tl_standard": "Lieu où une personne habite habituellement.",
+  "example": "Il a changé de domicile le mois dernier.",
+  "glosses": {
+   "en": {
+    "simple": "home; residence",
+    "standard": "home; residence — place where someone normally lives"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "domiciles"
+  }
+ },
+ {
+  "lemma": "effort",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/e.fɔʁ/",
+  "tl_simple": "C'est l'énergie que l'on met pour essayer de faire quelque chose.",
+  "tl_standard": "Énergie physique ou mentale dépensée pour accomplir quelque chose.",
+  "example": "Elle a fait un grand effort pour finir son travail.",
+  "glosses": {
+   "en": {
+    "simple": "effort",
+    "standard": "effort — energy used in trying to do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "efforts"
+  }
+ },
+ {
+  "lemma": "employé",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɑ̃.plwa.je/",
+  "tl_simple": "C'est une personne qui travaille pour quelqu'un d'autre ou pour une organisation et reçoit un salaire.",
+  "tl_standard": "Personne salariée qui travaille pour un employeur.",
+  "example": "Chaque employé reçoit sa paie à la fin du mois.",
+  "glosses": {
+   "en": {
+    "simple": "employee",
+    "standard": "employee — person paid to work for someone else"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "employés",
+   "feminine": "employée",
+   "feminine_plural": "employées"
+  }
+ },
+ {
+  "lemma": "examen",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɛɡ.za.mɛ̃/",
+  "tl_simple": "C'est une épreuve où l'on répond à des questions ou fait des exercices pour montrer ce que l'on sait.",
+  "tl_standard": "Épreuve destinée à vérifier les connaissances ou les aptitudes d'un candidat.",
+  "example": "Elle a réussi son examen de mathématiques.",
+  "glosses": {
+   "en": {
+    "simple": "exam",
+    "standard": "exam; examination — test of knowledge or ability"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "examens"
+  }
+ },
+ {
+  "lemma": "moteur",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mɔ.tœʁ/",
+  "tl_simple": "C'est la machine qui produit le mouvement d'une voiture, d'un bateau ou d'un autre appareil.",
+  "tl_standard": "Machine qui transforme une énergie en mouvement pour faire fonctionner un véhicule ou un appareil.",
+  "example": "Le moteur de la voiture fait un bruit bizarre.",
+  "glosses": {
+   "en": {
+    "simple": "engine; motor",
+    "standard": "engine; motor — machine that makes a vehicle move"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "le",
+   "plural": "moteurs"
+  }
+ },
+ {
+  "lemma": "officiel",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ɔ.fi.sjɛl/",
+  "tl_simple": "Ce mot dit qu'une chose est annoncée ou reconnue par une autorité.",
+  "tl_standard": "Qui émane d'une autorité reconnue ou qui est formellement établi par elle.",
+  "example": "Le résultat officiel sera annoncé demain matin.",
+  "glosses": {
+   "en": {
+    "simple": "official",
+    "standard": "official — formally recognised by an authority"
+   }
+  },
+  "lexical": {
+   "feminine": "officielle",
+   "masculine_plural": "officiels",
+   "feminine_plural": "officielles"
+  }
+ },
+ {
+  "lemma": "ouvrage",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/u.vʁaʒ/",
+  "tl_simple": "C'est une œuvre écrite qu'une personne a produite, par exemple un livre.",
+  "tl_standard": "Œuvre écrite produite par un auteur, notamment un livre ou une publication.",
+  "example": "Elle a publié un ouvrage sur l'histoire de sa ville.",
+  "glosses": {
+   "en": {
+    "simple": "work; book",
+    "standard": "work; book — written publication by an author"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "l'",
+   "plural": "ouvrages"
+  }
+ },
+ {
+  "lemma": "partager",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/paʁ.ta.ʒe/",
+  "tl_simple": "C'est donner une partie de ce que l'on a à une autre personne, ou utiliser une chose ensemble.",
+  "tl_standard": "Donner une partie de quelque chose à quelqu'un ou l'utiliser avec d'autres personnes.",
+  "example": "Les enfants partagent leurs jouets avec leurs amis.",
+  "glosses": {
+   "en": {
+    "simple": "to share",
+    "standard": "to share — give part of something to others"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "auxiliary": "avoir",
+   "past_participle": "partagé",
+   "irregular": false,
+   "present_je": "partage",
+   "present_nous": "partageons"
+  }
+ }
+]

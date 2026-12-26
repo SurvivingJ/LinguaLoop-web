@@ -1,0 +1,503 @@
+[
+ {
+  "lemma": "poesía",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/po.e.ˈsi.a/",
+  "tl_simple": "Son escritos con palabras bonitas y mucho ritmo, que cuentan sentimientos.",
+  "tl_standard": "Arte de expresar sentimientos e ideas con palabras elegidas por su belleza y su ritmo.",
+  "example": "Me gusta leer poesía por la noche.",
+  "glosses": {
+   "en": {
+    "simple": "poetry",
+    "standard": "poetry; verse — writing in lines with rhythm"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "poesías"
+  }
+ },
+ {
+  "lemma": "preferir",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/pɾe.fe.ˈɾiɾ/",
+  "tl_simple": "Querer una cosa más que otra y elegirla.",
+  "tl_standard": "Querer o elegir una cosa antes que otra u otras.",
+  "example": "Prefiero el té al café.",
+  "glosses": {
+   "en": {
+    "simple": "to prefer",
+    "standard": "to prefer — like or choose one thing over another"
+   }
+  },
+  "lexical": {
+   "class": "-ir",
+   "irregular": false,
+   "past_participle": "preferido",
+   "present_yo": "prefiero",
+   "stem_change": "e>ie"
+  }
+ },
+ {
+  "lemma": "raza",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈra.sa/",
+  "tl_simple": "Es un grupo de personas o animales con rasgos parecidos, que pasan de padres a hijos.",
+  "tl_standard": "Grupo de personas o animales con caracteres comunes que se transmiten por herencia.",
+  "example": "Mi perro es de una raza pequeña.",
+  "glosses": {
+   "en": {
+    "simple": "race; breed",
+    "standard": "race; breed — group with inherited common traits"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "razas"
+  }
+ },
+ {
+  "lemma": "reacción",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/re.ak.ˈsjon/",
+  "tl_simple": "Es lo que una persona hace o siente después de algo que pasa.",
+  "tl_standard": "Respuesta de una persona ante un hecho, una noticia o un cambio.",
+  "example": "Su reacción fue de mucha alegría.",
+  "glosses": {
+   "en": {
+    "simple": "reaction",
+    "standard": "reaction; response — what someone does or feels after something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "reacciones"
+  }
+ },
+ {
+  "lemma": "salón",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/sa.ˈlon/",
+  "tl_simple": "Es la parte de una casa donde la familia se sienta, habla y descansa.",
+  "tl_standard": "Habitación principal de una casa, donde se recibe a las visitas y se pasa el tiempo en familia.",
+  "example": "El sofá está en el salón.",
+  "glosses": {
+   "en": {
+    "simple": "living room",
+    "standard": "living room; lounge — main room of a house"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "salones"
+  }
+ },
+ {
+  "lemma": "traer",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/tra.ˈeɾ/",
+  "tl_simple": "Llevar una cosa o a una persona hasta el lugar donde está quien habla.",
+  "tl_standard": "Llevar algo o a alguien al lugar donde está la persona que habla.",
+  "example": "¿Puedes traer pan cuando vuelvas?",
+  "glosses": {
+   "en": {
+    "simple": "to bring",
+    "standard": "to bring — carry something to where the speaker is"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "irregular": true,
+   "past_participle": "traído",
+   "present_yo": "traigo",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "árbol",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈaɾ.bol/",
+  "tl_simple": "Es una planta grande con un tronco duro y ramas con hojas.",
+  "tl_standard": "Planta de tronco leñoso y elevado que se ramifica a cierta altura del suelo.",
+  "example": "Hay un árbol grande en el jardín.",
+  "glosses": {
+   "en": {
+    "simple": "tree",
+    "standard": "tree — tall plant with a woody trunk"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "árboles"
+  }
+ },
+ {
+  "lemma": "útil",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈu.til/",
+  "tl_simple": "Dice que una cosa sirve bien y ayuda a hacer algo.",
+  "tl_standard": "Que sirve para un fin o produce un provecho.",
+  "example": "Este cuchillo es muy útil en la cocina.",
+  "glosses": {
+   "en": {
+    "simple": "useful",
+    "standard": "useful; handy — serving a purpose well"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "útiles"
+  }
+ },
+ {
+  "lemma": "vosotros",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/bo.ˈso.tɾos/",
+  "tl_simple": "Se usa en España para hablar con dos o más amigos o personas de confianza.",
+  "tl_standard": "Pronombre de segunda persona del plural usado en España en el trato de confianza.",
+  "example": "¿Vosotros queréis café o té?",
+  "glosses": {
+   "en": {
+    "simple": "you",
+    "standard": "you — informal plural, used in Spain"
+   }
+  },
+  "lexical": {
+   "person": "2",
+   "number": "pl",
+   "feminine": "vosotras"
+  }
+ },
+ {
+  "lemma": "amplio",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈam.pljo/",
+  "tl_simple": "Que tiene mucho espacio o llega muy lejos.",
+  "tl_standard": "Que tiene mucha extensión o espacio.",
+  "example": "La casa tiene un jardín amplio.",
+  "glosses": {
+   "en": {
+    "simple": "wide; spacious",
+    "standard": "wide; spacious; ample — with a lot of room or extent"
+   }
+  },
+  "lexical": {
+   "feminine": "amplia",
+   "plural": "amplios"
+  }
+ },
+ {
+  "lemma": "bosque",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈbos.ke/",
+  "tl_simple": "Es un lugar con muchos árboles juntos.",
+  "tl_standard": "Terreno poblado de árboles y plantas.",
+  "example": "Caminamos por el bosque toda la mañana.",
+  "glosses": {
+   "en": {
+    "simple": "forest",
+    "standard": "forest; wood — land covered with trees"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "bosques"
+  }
+ },
+ {
+  "lemma": "denuncia",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/de.ˈnun.sja/",
+  "tl_simple": "Es el aviso que una persona da a la policía cuando pasa algo malo o contra la ley.",
+  "tl_standard": "Comunicación formal a una autoridad de un hecho ilegal o de un delito.",
+  "example": "Puso una denuncia en la comisaría.",
+  "glosses": {
+   "en": {
+    "simple": "report to the police",
+    "standard": "complaint; report — formal report of a crime to the authorities"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "denuncias"
+  }
+ },
+ {
+  "lemma": "desarrollar",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/de.sa.ro.ˈʝaɾ/",
+  "tl_simple": "Hacer que una cosa crezca o mejore poco a poco.",
+  "tl_standard": "Hacer crecer o progresar algo, como una idea, un plan o una capacidad.",
+  "example": "Quiere desarrollar su idea con calma.",
+  "glosses": {
+   "en": {
+    "simple": "to develop",
+    "standard": "to develop — make something grow or progress"
+   }
+  },
+  "lexical": {
+   "class": "-ar",
+   "irregular": false,
+   "past_participle": "desarrollado",
+   "present_yo": "desarrollo",
+   "stem_change": "none"
+  }
+ },
+ {
+  "lemma": "factor",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fak.ˈtoɾ/",
+  "tl_simple": "Es una de las cosas que ayuda a que algo pase o cambie.",
+  "tl_standard": "Elemento o causa que influye en un resultado.",
+  "example": "El precio es un factor importante.",
+  "glosses": {
+   "en": {
+    "simple": "factor",
+    "standard": "factor — element that influences a result"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "factores"
+  }
+ },
+ {
+  "lemma": "fase",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfa.se/",
+  "tl_simple": "Es una de las partes de un cambio o de un trabajo que pasa poco a poco.",
+  "tl_standard": "Cada uno de los estados sucesivos de un proceso o de un cambio.",
+  "example": "El plan está en su primera fase.",
+  "glosses": {
+   "en": {
+    "simple": "phase; stage",
+    "standard": "phase; stage — one step in a process"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "fases"
+  }
+ },
+ {
+  "lemma": "ideal",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/i.de.ˈal/",
+  "tl_simple": "Dice que una cosa es perfecta, como en un sueño.",
+  "tl_standard": "Que reúne todas las cualidades deseables; perfecto en su clase.",
+  "example": "Es el lugar ideal para descansar.",
+  "glosses": {
+   "en": {
+    "simple": "ideal",
+    "standard": "ideal; perfect — the best possible"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "ideales"
+  }
+ },
+ {
+  "lemma": "ilegal",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/i.le.ˈɡal/",
+  "tl_simple": "Dice que una cosa va contra la ley y no se puede hacer.",
+  "tl_standard": "Que es contrario a la ley.",
+  "example": "Vender eso aquí es ilegal.",
+  "glosses": {
+   "en": {
+    "simple": "illegal",
+    "standard": "illegal; unlawful — against the law"
+   }
+  },
+  "lexical": {
+   "gender": "invariable",
+   "plural": "ilegales"
+  }
+ },
+ {
+  "lemma": "imperio",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/im.ˈpe.ɾjo/",
+  "tl_simple": "Es un país muy grande, o varios países, con un solo jefe muy poderoso.",
+  "tl_standard": "Estado gobernado por un emperador, a menudo formado por varios territorios.",
+  "example": "El imperio duró muchos siglos.",
+  "glosses": {
+   "en": {
+    "simple": "empire",
+    "standard": "empire — state ruled by an emperor"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "imperios"
+  }
+ },
+ {
+  "lemma": "jornada",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/xoɾ.ˈna.da/",
+  "tl_simple": "Es el tiempo que una persona trabaja en un día.",
+  "tl_standard": "Tiempo de trabajo durante un día.",
+  "example": "Su jornada empieza muy temprano.",
+  "glosses": {
+   "en": {
+    "simple": "working day",
+    "standard": "working day — hours worked in one day"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "jornadas"
+  }
+ },
+ {
+  "lemma": "nacimiento",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/na.si.ˈmjen.to/",
+  "tl_simple": "Es el momento en que un bebé sale del cuerpo de su madre y empieza a vivir.",
+  "tl_standard": "Momento en que una persona viene al mundo.",
+  "example": "Celebran el nacimiento de su hija.",
+  "glosses": {
+   "en": {
+    "simple": "birth",
+    "standard": "birth — moment a baby is born"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "nacimientos"
+  }
+ },
+ {
+  "lemma": "participante",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/paɾ.ti.si.ˈpan.te/",
+  "tl_simple": "Es una persona que toma parte en un juego, una clase o una actividad con otros.",
+  "tl_standard": "Persona que toma parte en una actividad, un acto o una competición.",
+  "example": "Cada participante recibió un diploma.",
+  "glosses": {
+   "en": {
+    "simple": "participant",
+    "standard": "participant — person who takes part in something"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "el/la",
+   "plural": "participantes",
+   "feminine": "participante"
+  }
+ },
+ {
+  "lemma": "patrimonio",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/pa.tɾi.ˈmo.njo/",
+  "tl_simple": "Son las cosas y el dinero que una persona o una familia tiene.",
+  "tl_standard": "Conjunto de bienes y derechos que pertenecen a una persona o a una institución.",
+  "example": "Su patrimonio creció con los años.",
+  "glosses": {
+   "en": {
+    "simple": "assets; wealth",
+    "standard": "assets; patrimony — property and money someone owns"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "el",
+   "plural": "patrimonios"
+  }
+ },
+ {
+  "lemma": "pertenecer",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/peɾ.te.ne.ˈseɾ/",
+  "tl_simple": "Ser de una persona o formar parte de un grupo.",
+  "tl_standard": "Ser propiedad de alguien o formar parte de un conjunto o grupo.",
+  "example": "Este libro pertenece a la biblioteca.",
+  "glosses": {
+   "en": {
+    "simple": "to belong",
+    "standard": "to belong — be owned by, or be part of a group"
+   }
+  },
+  "lexical": {
+   "class": "-er",
+   "irregular": true,
+   "past_participle": "pertenecido",
+   "present_yo": "pertenezco",
+   "stem_change": "irregular"
+  }
+ },
+ {
+  "lemma": "pese a",
+  "pos": "preposition",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpe.se a/",
+  "tl_simple": "Dice que algo pasa igual, aunque hay un problema o una dificultad.",
+  "tl_standard": "A pesar de una dificultad u obstáculo.",
+  "example": "Pese a la lluvia, salimos a caminar.",
+  "glosses": {
+   "en": {
+    "simple": "despite; in spite of",
+    "standard": "despite; in spite of — even though something is against it"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "pieza",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpje.sa/",
+  "tl_simple": "Es una de las partes que forman una cosa completa.",
+  "tl_standard": "Cada una de las partes que componen un todo.",
+  "example": "Falta una pieza del juego.",
+  "glosses": {
+   "en": {
+    "simple": "piece; part",
+    "standard": "piece; part — one of the parts of a whole"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "la",
+   "plural": "piezas"
+  }
+ }
+]

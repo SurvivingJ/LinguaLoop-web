@@ -17,6 +17,7 @@ The FE materialises the actual battery by calling the existing
 """
 
 from flask import Blueprint, request, g
+import json
 import logging
 
 from middleware.auth import jwt_required as supabase_jwt_required
@@ -27,6 +28,9 @@ from utils.validation import json_body, require_language_id
 
 logger = logging.getLogger(__name__)
 practice_bp = Blueprint("practice", __name__)
+
+# The stored answer is a few short fields; the longest so far is about 150 characters.
+MAX_USER_RESPONSE_CHARS = 8000
 
 
 # ---------------------------------------------------------------------------
@@ -174,6 +178,12 @@ def submit_practice_attempt() -> ApiResponse:
 
     if 'is_correct' not in data:
         return bad_request("is_correct required")
+
+    user_response = data.get('user_response')
+    if user_response is not None and not isinstance(user_response, dict):
+        return bad_request("user_response must be an object")
+    if user_response and len(json.dumps(user_response, ensure_ascii=False)) > MAX_USER_RESPONSE_CHARS:
+        return bad_request("user_response is too large")
 
     # Virtual items have no DB row — accept silently for FE simplicity.
     if str(exercise_id).startswith('virtual-'):
