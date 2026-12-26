@@ -271,18 +271,6 @@ class Config:
     # Per-process cache of knowledge_report_summary per (user, language), seconds; 0 = off.
     KNOWLEDGE_SUMMARY_CACHE_SECONDS = _env_int('KNOWLEDGE_SUMMARY_CACHE_SECONDS', 180)
 
-    # Dual Translation — cross-worker grading claim. Default ON. Gates every
-    # read/write of dt_submission.grading_claimed_at / grading_claim_token
-    # (migrations/dt_grading_claim.sql): before grading, a submit atomically
-    # claims the submission, so a duplicate submit on another worker waits
-    # for the stored grade instead of paying the grader twice. Safe if the
-    # migration is missing, like DT_GRADING_ASSET_COLUMNS: the claim update
-    # fails, the problem is logged once, and submits fall back to the
-    # in-process lock alone (routes/dual_translation.py, _try_claim) until
-    # the columns are probed again. Apply the migration to get the
-    # cross-worker protection; export DT_GRADING_CLAIM=false to skip it.
-    DT_GRADING_CLAIM = os.environ.get('DT_GRADING_CLAIM', 'True').lower() == 'true'
-
     # Billing enforcement (billing TASK-980/997, ADR-055). Off: gated features
     # log `entitlement_shadow_deny` and serve. Flipped by billing's rollout only,
     # and not for the knowledge report's word-by-word view before its Pro launch

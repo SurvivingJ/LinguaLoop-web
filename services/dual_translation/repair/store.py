@@ -193,6 +193,12 @@ def release_check_lock(db, item_id: int) -> None:
     db.table("dt_repair_item").update({"check_lock_until": None}).eq("id", item_id).execute()
 
 
+# ── dt_grading_call ─────────────────────────────────────────────────────────
+
+def insert_grading_call(db, row: dict) -> None:
+    db.table("dt_grading_call").insert(row).execute()
+
+
 # ── dt_repair_event ─────────────────────────────────────────────────────────
 
 def insert_event(db, row: dict) -> Optional[dict]:

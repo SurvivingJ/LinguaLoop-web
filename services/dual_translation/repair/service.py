@@ -993,6 +993,17 @@ def check(db, user_id: str, item_id: int, body: dict) -> dict:
             logger.warning("dt_repair: releasing the check lock of item %s failed: %s", item_id, exc)
 
 
+def _record_failure(db, item: dict, ctx: dict, rc: dict) -> None:
+    """Keep why a re-check failed (a ``dt_grading_call`` row under the item's
+    submission). Best-effort: it never changes what the learner gets."""
+    try:
+        store.insert_grading_call(
+            db, recheck.failure_row(rc, submission_id=item["submission_id"], l2_code=ctx["l2"]))
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("dt_repair: storing the failure of item %s's re-check failed: %s (%s)",
+                       item.get("id"), exc, rc.get("error"))
+
+
 def _do_check(db, item, ctx, surface, text, ccid, body) -> dict:
     current = _current_text(item, ctx)
     if normalize_text(text) == normalize_text(current):
@@ -1033,6 +1044,7 @@ def _do_check(db, item, ctx, surface, text, ccid, body) -> dict:
         }
         if rc.get("status") != recheck.STATUS_OK:
             reason = "timeout" if rc.get("status") == recheck.STATUS_TIMEOUT else "call_failed"
+            _record_failure(db, item, ctx, rc)
             store.update_item(db, item["id"], fields)
             _event(db, item, surface, "revision_checked", body, text=text, result="error",
                    client_check_id=ccid, result_detail={"r": reason, "s": rc.get("status")}, **call_fields)
@@ -1280,6 +1292,7 @@ def _do_drill_check(db, item: dict, ctx: dict, surface: str, text: str) -> dict:
     state["calls"] += 1
     if rc.get("status") != recheck.STATUS_OK:
         state["errors"] += 1
+        _record_failure(db, item, ctx, rc)
         _save_drill_state(db, item, state)
         return _drill_check_response(item, "error", state, over=state["errors"] >= 2 or state["calls"] >= cap)
     state["errors"] = 0

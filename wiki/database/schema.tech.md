@@ -3,7 +3,7 @@ title: Database Schema — Technical Specification
 type: schema-tech
 status: complete
 prose_page: ../database/schema.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "Supabase PostgreSQL"
   - "pgvector extension"
@@ -1694,6 +1694,8 @@ One learner reproduction of a passage. Written by `routes/dual_translation.py` (
 | `created_at` | timestamptz | | `now()` |
 | `correction_style` | text | | CHECK `direct_metalinguistic`,`flag_only` |
 | `skipped_at` | timestamptz | | |
+| `grading_claimed_at` | timestamptz | | set while a submit is grading |
+| `grading_claim_token` | text | | the holder of that claim |
 
 FKs: `user_id` -> `users(id)`, `passage_id` -> `dt_passage(id)`, `l1_language_id` -> `dim_languages(id)`. Indexes: `idx_dt_submission_passage (passage_id)`, `idx_dt_submission_user (user_id)`, `idx_dt_submission_user_idempotency (user_id, idempotency_key) WHERE idempotency_key IS NOT NULL` (not unique).
 
@@ -1703,7 +1705,7 @@ The grade of a submission (at most one per submission). Written by `routes/dual_
 Columns: `id` bigint NN identity, `submission_id` bigint NN, `scores` jsonb NN, `overall_band` smallint NN (CHECK 1..4), `diff` jsonb NN, `grader_trace` jsonb NN, `created_at` timestamptz default `now()`. UNIQUE `submission_id`; FK `submission_id` -> `dt_submission(id)` ON DELETE CASCADE.
 
 #### `dt_grading_call`
-One row per LLM grading call (primary, fallback or shadow) with cost, latency and parse outcome. Inserted by `routes/dual_translation.py`; created by `migrations/dt_grading_assets.sql`. No application reader (analysis scripts only).
+One row per LLM grading call (primary, fallback or shadow) with cost, latency and parse outcome. Inserted by `routes/dual_translation.py` (first grading, every attempt) and, for failed re-checks only, by `services/dual_translation/repair/service.py` (`flow='repair_recheck'`); created by `migrations/dt_grading_assets.sql`. No application reader (analysis scripts only).
 
 | Column | Type | Null | Default |
 |---|---|---|---|
