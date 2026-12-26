@@ -1,4 +1,4 @@
-# Chinese news tests: meanings for 1,126 words (not uploaded)
+# Chinese news tests: meanings for 1,200 words (not uploaded)
 
 Words used in the 100 tests of `data/offline_tests/zh-2026-12-25-news/` that had no meaning in the app on 26 December 2026 and are in neither
 `../zh_hsk/` nor `../zh_work/`: a simple and a standard Chinese definition, one example sentence, a short and a full English gloss, and the
@@ -7,12 +7,12 @@ reading. **Nothing here is in the database.** Upload it with the steps below, be
 
 | Topic of the tests | New words with meanings | Exercise sets |
 |---|---|---|
-| Economics (`economics`) | 472 | 655 |
-| Finance (`finance`) | 407 | 522 |
-| Data (`data`) | 247 | 335 |
-| Total | 1,126 | 1,512 |
+| Economics (`economics`) | 509 | 779 |
+| Finance (`finance`) | 422 | 590 |
+| Data (`data`) | 269 | 402 |
+| Total | 1,200 | 1,771 |
 
-More sets than new words: 386 words had a meaning in the app already and only lacked exercises. A word used under two topics is counted once.
+More sets than new words: 570 words had a meaning in the app already and only lacked exercises, and 函 takes its meaning from the HSK pack. A word used under two topics is counted once.
 
 | File | What it is |
 |---|---|
@@ -26,7 +26,7 @@ More sets than new words: 386 words had a meaning in the app already and only la
 - Run from the repository root with the app's Python packages and its usual Supabase service settings in the environment. No keys are stored here.
 - Run `verify.sql`. It must return `pack_words = 0` and `pack_rows = 0`. If not, someone has started: the steps can be repeated safely.
 - The last query in `verify.sql` lists words that gained a meaning since. Take their blocks out of `src/` and build again, because step 3 would replace it.
-- The database's stop line is 480 MB (373 MB on 26 December). This pack's meanings add about 8 MB (7 KB a word).
+- The database's stop line is 480 MB (373 MB on 26 December). This pack's meanings add about 9 MB (7 KB a word).
 
 ## Upload (nothing is written without `--apply`)
 
@@ -37,11 +37,11 @@ Set `P=data/sense_seeding/zh_news`.
    python scripts/load_vocab_list.py --input $P/worklist.json --language zh
    python scripts/load_vocab_list.py --input $P/worklist.json --language zh --apply --out $P/vocab_ids.json
    ```
-2. Build the batches. It must end with `23 batches of up to 50`.
+2. Build the batches. It must end with `24 batches of up to 50`.
    ```
    python $P/build_upload.py --vocab-ids $P/vocab_ids.json
    ```
-3. Chinese definitions. Dry run as it stands, then again with `--apply`. The total is 1,126, with 0 failed.
+3. Chinese definitions. Dry run as it stands, then again with `--apply`. The total is 1,200, with 0 failed.
    ```
    for f in $P/upload/senses/batch_???.json; do python scripts/upload_senses.py --source-model claude-code:news-pack --batch-file $f --senses-file ${f%.json}.senses.json || break; done
    ```
@@ -51,7 +51,7 @@ Set `P=data/sense_seeding/zh_news`.
    ```
 5. Readings: run `pronunciations.sql` in the Supabase SQL editor.
 6. Traditional forms: `python scripts/backfill_hant_mirrors.py --target lemmas` (dry run), then with `--apply`.
-7. Run `verify.sql` again: `pack_words = 1126`, `pack_rows = 4504`, `incomplete_words = 0`, `no_reading = 0`.
+7. Run `verify.sql` again: `pack_words = 1200`, `pack_rows = 4800`, `incomplete_words = 0`, `no_reading = 0`.
 
 The meanings show to learners as soon as steps 3 and 4 have run.
 
