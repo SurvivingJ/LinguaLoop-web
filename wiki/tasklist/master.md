@@ -12,9 +12,9 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 105 |
-| `[~]` Started | 21 |
+| `[~]` Started | 20 |
 | `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 310 |
+| `[x]` Done, in files that still have open work | 311 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -22,7 +22,6 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
-| TASK-1380 | New words get no time in the daily session until the branch is deployed and `daily_new_word_reserve` is applied. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
@@ -185,7 +184,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1380 | New words never fit inside the daily session | [~] Started | S | half live; deploy, then apply `daily_new_word_reserve` |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done
