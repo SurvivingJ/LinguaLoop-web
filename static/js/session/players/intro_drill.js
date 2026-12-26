@@ -253,7 +253,7 @@ export function gradeReading(input, word, lang) {
   if (!rd || !String(input).trim()) return false;
   if (hasPinyin(lang)) {
     if (!LP || !rd.numbered) return norm(input) === norm(rd.shown);
-    const pi = LP.parsePinyinInput(input);
+    const pi = LP.parsePinyinInput(input, rd.numbered);
     return LP.gradeZh(pi.segs, pi.tones, rd.numbered, word.lemma).ok;
   }
   if (LP) return LP.gradeJa(input, rd.shown).ok;

@@ -496,6 +496,23 @@
     ゔ: 'vu',
   };
   const KANA_Y = { ゃ: 'ya', ゅ: 'yu', ょ: 'yo' };
+  // Loanword combinations with a small vowel (フォ = fo, ティ = ti).
+  const KANA_V = { ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o' };
+  const KANA_V_HEAD = {
+    ふ: 'f',
+    ゔ: 'v',
+    て: 't',
+    で: 'd',
+    と: 't',
+    ど: 'd',
+    う: 'w',
+    し: 'sh',
+    ち: 'ch',
+    じ: 'j',
+    つ: 'ts',
+    く: 'kw',
+    ぐ: 'gw',
+  };
   function kataToHira(s) {
     return s.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
   }
@@ -511,6 +528,11 @@
       }
       if (c === 'ー') {
         out += out.slice(-1);
+        continue;
+      }
+      if (KANA_V_HEAD[c] && KANA_V[n]) {
+        out += KANA_V_HEAD[c] + KANA_V[n];
+        i++;
         continue;
       }
       if (KANA[c] && n && KANA_Y[n]) {
@@ -553,18 +575,27 @@
       .replace(/zi/g, 'ji')
       .replace(/dzu|du/g, 'zu')
       .replace(/nn([aiueo])/g, 'n$1')
+      .replace(/m(?=[bpm])/g, 'n') // shimbun = shinbun
+      .replace(/tch/g, 'cch') // matcha = maccha
       .replace(/^wo$/, 'o');
     return r.replace(/ou/g, 'oo');
   }
   function gradeJa(input, kana) {
     const u = String(input).trim();
     if (!u) return { ok: false };
-    if (/[\u3040-\u30ff]/.test(u))
+    const want = normRomaji(kanaToRomaji(kana));
+    if (/[\u3040-\u30ff]/.test(u)) {
+      const typed = kataToHira(u).replace(/\s/g, '');
+      const ref = kataToHira(kana).replace(/\s/g, '');
+      // A long mark may be written out as its vowel: こうひい for コーヒー.
       return {
-        ok: kataToHira(u).replace(/\s/g, '') === kataToHira(kana).replace(/\s/g, ''),
+        ok: typed === ref || (ref.includes('ー') && normRomaji(kanaToRomaji(typed)) === want),
         mode: 'kana',
       };
-    return { ok: normRomaji(u) === normRomaji(kanaToRomaji(kana)), mode: 'romaji' };
+    }
+    // A hyphen separates syllables (tou-kyou) or marks a long vowel (ko-hi-).
+    const long = u.replace(/([aiueo])-/gi, '$1$1');
+    return { ok: normRomaji(u) === want || normRomaji(long) === want, mode: 'romaji' };
   }
   const TONE_MARKS = {
     ā: ['a', 1],
@@ -605,14 +636,46 @@
           : { seg: x, tone: null };
       });
   }
-  function parsePinyinInput(u) {
-    let s = String(u).toLowerCase().trim().replace(/u:/g, 'v');
+  // The typed letters cut at the reference's syllables, so the standard joined
+  // spelling (yìnshuāshù, yin4shua1shu4) reads like the spaced one. Null when
+  // the letters differ or a space or tone number stands inside a syllable.
+  function alignToReference(s, hasMarks, numbered) {
+    const ref = pinyinSyllables(numbered);
+    let letters = '';
+    const cuts = new Set(),
+      digits = {},
+      marks = {};
+    for (const [, mark, digit, sep, letter] of s.matchAll(/<(\d)>|([0-5])|([\s'’-]+)|(.)/gu)) {
+      if (mark) marks[letters.length] = +mark;
+      else if (digit) digits[letters.length] = +digit || 5;
+      else if (sep) cuts.add(letters.length);
+      else letters += letter;
+    }
+    if (letters !== ref.map((r) => r.seg).join('')) return null;
+    const ends = new Set([0]);
+    const tones = [];
+    let from = 0;
+    for (const r of ref) {
+      const to = from + r.seg.length;
+      ends.add(to);
+      let tone = digits[to] || null;
+      for (let i = from + 1; tone == null && i <= to; i++) tone = marks[i] || null;
+      tones.push(tone == null && hasMarks ? 5 : tone);
+      from = to;
+    }
+    if (![...cuts, ...Object.keys(digits).map(Number)].every((at) => ends.has(at))) return null;
+    return { segs: ref.map((r) => r.seg), tones: tones.every((t) => t != null) ? tones : null };
+  }
+  function parsePinyinInput(u, numbered) {
+    let s = String(u).normalize('NFC').toLowerCase().trim().replace(/u:/g, 'v');
     let hasMarks = false;
     s = s.replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/g, (c) => {
       const [v, t] = TONE_MARKS[c];
       if (t) hasMarks = true;
       return v + (t ? '<' + t + '>' : '');
     });
+    const aligned = numbered ? alignToReference(s, hasMarks, numbered) : null;
+    if (aligned) return aligned;
     const parts = s.split(/[\s'’-]+/).filter(Boolean);
     const segs = [],
       ts = [];
@@ -694,7 +757,7 @@
   }
   function gradeReading(input, rp) {
     if (hasPinyin(S.test.language_id)) {
-      const pi = parsePinyinInput(input);
+      const pi = parsePinyinInput(input, rp.numbered);
       return gradeZh(pi.segs, pi.tones, rp.numbered, rp.hanzi).ok;
     }
     return gradeJa(input, rp.shown).ok;
@@ -709,7 +772,7 @@
     const typed = raw.replace(/u:/g, 'v').replace(/U:/g, 'V');
     // the same check gradeReading runs for a Chinese test
     const accepted = (c) => {
-      const pi = parsePinyinInput(c);
+      const pi = parsePinyinInput(c, rp.numbered);
       return gradeZh(pi.segs, pi.tones, rp.numbered, rp.hanzi).ok;
     };
     for (const c of typed === raw ? [raw] : [typed, raw]) {
@@ -727,7 +790,8 @@
     const rp = readingParts(D.senses[sid]);
     if (!rp) return false;
     if (hasPinyin(S.test.language_id)) return !!rp.numbered;
-    return hasFurigana(S.test.language_id);
+    // A word written in kana is its own reading: nothing to ask.
+    return hasFurigana(S.test.language_id) && !/^[\u3040-\u30ff]+$/.test(rp.hanzi || '');
   }
 
   // ---------- preview ----------
@@ -1839,7 +1903,7 @@
         answer(g.ok, v, { detail: g.ok && g.mode === 'romaji' ? T('prestudy.romaji_ok') : '' });
         return;
       }
-      const pi = parsePinyinInput(v);
+      const pi = parsePinyinInput(v, it.numbered);
       const g = gradeZh(pi.segs, pi.tones, it.numbered, it.prompt);
       if (pi.tones != null || !g.segOk) {
         answer(g.ok, v, {

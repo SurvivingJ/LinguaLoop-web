@@ -21,10 +21,9 @@
 --    graded submission is answered from dt_grade before any claim, and an
 --    open one has nobody grading it.
 --
--- Safe to apply before or after deploying the code that uses it: without
--- the columns the claim update fails, the app logs it once and falls back
--- to the in-process lock alone (Config.DT_GRADING_CLAIM), probing again
--- every 600 s — so applying this migration needs no restart.
+-- Apply before deploying code that has no DT_GRADING_CLAIM setting
+-- (2026-12-26): it claims on every submit. Until the columns exist each
+-- claim fails with a warning in the log and the submit is graded without it.
 -- Rollback: migrations/dt_grading_claim_rollback.sql
 
 ALTER TABLE public.dt_submission

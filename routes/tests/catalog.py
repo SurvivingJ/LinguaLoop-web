@@ -77,7 +77,14 @@ def get_recommended_tests():
         'p_language_id': language_id
     }).execute()
 
-    return api_success(data={"recommended_tests": result.data or []})
+    # One entry per passage, the skill closest to the learner's level first:
+    # reading a passage and then listening to it tests memory, not listening.
+    tests, seen = [], set()
+    for row in result.data or []:
+        if row.get('test_id') not in seen:
+            seen.add(row.get('test_id'))
+            tests.append(row)
+    return api_success(data={"recommended_tests": tests})
 
 
 @tests_bp.route('/daily-load', methods=['GET'])

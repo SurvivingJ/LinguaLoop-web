@@ -75,6 +75,7 @@ from typing import Any, Iterable, Optional, Union
 from config import Config
 from services import explanation_files, language_registry
 from services.exercise_content import question
+from services.vocabulary_ladder.item_faults import learner_note, tidy_notes
 
 logger = logging.getLogger(__name__)
 
@@ -262,7 +263,7 @@ def stored_entries(sents: list[dict], nl_language_id: int,
         return None
     if _FAMILY.get(_LANG.get(nl_language_id, ('',))[0]) != 'latin':
         return None
-    notes = [_clean(s.get('explanation'), _CAP['explanation']) for s in sents]
+    notes = [_clean(learner_note(s.get('explanation')), _CAP['explanation']) for s in sents]
     if not all(notes) or any(_script_family(n) != 'latin' for n in notes):
         return None
     return [{'text': str(s.get('text')).strip(), 'is_correct': s.get('is_correct') is not False,
@@ -291,7 +292,7 @@ def _aligned(payload: Any, sents: list[dict],
 
 def _attach(content: dict, entries: list[dict], nl_language_id: int) -> None:
     content['option_explanations'] = [
-        {'meaning': e.get('meaning') or '', 'explanation': e.get('explanation') or '',
+        {'meaning': e.get('meaning') or '', 'explanation': learner_note(e.get('explanation')),
          'correction': e.get('correction') or None}
         for e in entries
     ]
@@ -312,7 +313,8 @@ def _system(tl: str, nl: str) -> str:
 
 _TAIL = ('Quote {tl} words in {tl} script. Everything else in {nl}. Plain text, no markdown. '
          'Do not begin an explanation with a verdict such as "Correct" or "Wrong": the app '
-         'shows the verdict.\n\n')
+         'shows the verdict. Write to the learner: never mention a teacher\'s note, the '
+         'exercise, the item or its options being borderline.\n\n')
 _ALSO_GRAMMATICAL = ('If a wrong option would also be grammatical, say how it would change the '
                      'meaning and why the sentence calls for the correct one.')
 
@@ -867,6 +869,7 @@ def _prepare(db, items, language_id, nl_language_id, id_key, type_key, warm_limi
             continue
         etype = item.get(type_key)
         eid, content = item.get(id_key), item.get('content')
+        tidy_notes(content)
         sents = sentences_of(content, etype)
         if not eid or sents is None:
             continue

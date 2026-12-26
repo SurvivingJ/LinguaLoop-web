@@ -90,6 +90,17 @@ export async function prefetch(item) {
   return res;
 }
 
+/** The order a question's options are shown in (stored positions, shuffled):
+ *  the stored order often puts the right answer first. */
+export function optionOrder(n, rng = Math.random) {
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
 export function mount(container, ctx) {
   const mode = ctx.item.test_type === 'listening' ? 'listening' : 'reading';
 
@@ -106,6 +117,7 @@ export function mount(container, ctx) {
     startTime: null,
     isSubmitted: false,
     audioElement: null,
+    audioPlayed: false, // a listening test is submitted only once its audio has played
     playbackSpeed: 1.0,
     furiganaPayload: null,
     furiganaEnabled: false,
@@ -217,10 +229,13 @@ export function mount(container, ctx) {
     state.vocabTokenMap = payload.vocab_token_map || [];
     state.definitions = payload.definitions || {};
     state.furiganaPayload = payload.furigana_payload || null;
+    const choicesOf = (qd) =>
+      Array.isArray(qd.choices) ? qd.choices : JSON.parse(qd.choices || '[]');
     state.questions = payload.questions_data.map((qd) => ({
       id: qd.id,
       text: qd.question_text,
-      choices: Array.isArray(qd.choices) ? qd.choices : JSON.parse(qd.choices || '[]'),
+      choices: choicesOf(qd),
+      order: optionOrder(choicesOf(qd).length), // kept for the attempt, so a re-render does not move the options
       // Answer key + explanation are NOT in the pre-submit payload (TASK-882);
       // they arrive in the submit response's question_results.
       correctAnswer: null,
@@ -516,9 +531,10 @@ export function mount(container, ctx) {
             <p class="ld-eyebrow rl-q__eyebrow"><span>${T('test.question_of', { current: index + 1, total: state.questions.length }, `Question ${index + 1} of ${state.questions.length}`)}</span>${isAnswered && !state.isSubmitted ? answeredMark() : ''}</p>
             <h3 class="ld-qtext rl-q__text" id="question-${index}-text"${langAttr}>${textHtml}</h3>
             <div class="answer-options rl-opts" id="answers-${index}" role="radiogroup" aria-labelledby="question-${index}-text">
-                ${question.choices
-                  .map((choice, choiceIndex) => {
-                    const choiceLetter = String.fromCharCode(65 + choiceIndex);
+                ${question.order
+                  .map((choiceIndex, shownAt) => {
+                    const choice = question.choices[choiceIndex];
+                    const choiceLetter = String.fromCharCode(65 + shownAt);
                     const isSelected = selectedAnswer === choice;
                     const choiceFuri =
                       (qFuri && qFuri.choices && qFuri.choices[choiceIndex]) || null;
@@ -624,6 +640,15 @@ export function mount(container, ctx) {
         playBtn.innerHTML = '<i class="fas fa-play"></i>';
       }
     });
+    // A recording that cannot be loaded must not lock the learner out.
+    const heard = () => {
+      if (state.audioPlayed) return;
+      state.audioPlayed = true;
+      updateProgress();
+    };
+    on(audio, 'playing', heard);
+    on(audio, 'error', heard);
+    if (audio.error) state.audioPlayed = true;
     on(audio, 'timeupdate', () => {
       const progress = (audio.currentTime / audio.duration) * 100;
       progressFill.style.width = `${progress}%`;
@@ -760,7 +785,17 @@ export function mount(container, ctx) {
     );
     // Submit stays locked until every question has an answer. After submit
     // the same id is the finish button, which must stay enabled.
-    if (!state.isSubmitted) q('submitBtn').disabled = answered < total;
+    if (!state.isSubmitted) {
+      const unheard = state.mode === 'listening' && !state.audioPlayed;
+      q('submitBtn').disabled = answered < total || unheard;
+      if (unheard && answered >= total) {
+        q('progressText').textContent = T(
+          'test.play_audio_first',
+          null,
+          'Play the audio before you submit.'
+        );
+      }
+    }
   }
 
   function confirmSubmit() {

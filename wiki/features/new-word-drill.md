@@ -3,7 +3,7 @@ title: New-Word Drill (criterion-based intro sessions)
 type: feature
 status: complete
 tech_page: ./new-word-drill.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-26
 open_questions:
   - "ANSWERED 2026-11-09: schedule = Option B (successive relearning), targets 5 / 3 / 2 / 2 counted correct answers, +1 when the cold recall that opens sessions 2–4 is missed."
   - "ANSWERED 2026-11-09: new_words_per_day default raised to 10 (was 5)."
@@ -88,8 +88,8 @@ session's target by one.
   once in a test but were never taught. If it does, that word starts the drill at session 1 right
   away, in every mode, and is not shown as an ordinary exercise. "Never taught" means: not on the
   ladder, never answered an exercise right, and the app thinks you probably don't know it yet.
-  At most 5 such words per practice round; any more are held back and drilled when they come up
-  again. See [[decisions/ADR-046-untaught-words-start-the-drill]].
+  These words use up today's new words like any other, at most 5 per practice round; any more are
+  held back and drilled when they come up again on a later day. While new words are paused, none start. See [[decisions/ADR-046-untaught-words-start-the-drill]].
 
 ### How much time it takes
 

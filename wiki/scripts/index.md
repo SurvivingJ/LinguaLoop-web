@@ -153,6 +153,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `export_tests_missing_senses.py` | [[scripts/vocabulary-and-senses]] |
 | `fat_seed_runner.py` | [[scripts/exercises]] |
 | `fill_ladder_gaps.py` | [[scripts/exercises]] |
+| `find_faulty_exercises.py` | [[scripts/exercises]] |
 | `fit_tier_thresholds.py` | [[scripts/evaluation]] |
 | `fix_cjk_transcript_spaces.py` | [[scripts/reading-aids-and-zh-text]] |
 | `generate_classifier_curation.py` | [[scripts/exercises]] |

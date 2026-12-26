@@ -65,15 +65,19 @@ export function buildRunSheet({
   const maint = queue.filter((q) => isPlannedPractice(q, 'maintenance'));
   const maintLeft = maint.filter((q) => !q.is_completed);
   if (wordStats ? wordStats.reviews_due > 0 || maint.length : maint.length) {
+    // The planned blocks can finish with words still due. The row then keeps
+    // its count as optional work instead of claiming the reviews are done.
+    const finished = maint.length > 0 && maintLeft.length === 0;
+    const stillDue = wordStats ? num(wordStats.reviews_due) > 0 : false;
     rows.push({
       id: 'review',
       count: wordStats ? num(wordStats.reviews_due) : null,
       minutes: maint.length ? sumMinutes(maintLeft) : null,
       progress: pct(maint.length - maintLeft.length, maint.length),
-      done: maint.length > 0 && maintLeft.length === 0,
-      // Words are due but today's plan has no review block: they are only offered
-      // after the session ("Keep going"), so they must not count toward it.
-      optional: maint.length === 0,
+      done: finished && !stillDue,
+      // Words are due but today's plan has no review block (left): they are only
+      // offered after the session ("Keep going"), so they must not count toward it.
+      optional: maint.length === 0 || (finished && stillDue),
     });
   }
 

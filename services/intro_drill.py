@@ -154,6 +154,19 @@ def bypasses_quota(row: dict) -> bool:
     return False
 
 
+def pending_untaught(rows: List[dict]) -> int:
+    """Never-taught words already routed into the drill (``route_untaught``) whose
+    first session is not done: they hold new-word slots although nothing is
+    counted as started yet."""
+    n = 0
+    for r in rows:
+        history = r.get('intro_history') or []
+        if (r.get('intro_stage') or 1) == 1 and not any(e.get('stage') for e in history):
+            n += any(e.get('event') == 'overload' and e.get('source') == UNTAUGHT_SOURCE
+                     for e in history)
+    return n
+
+
 def prestudy_queued(row: dict) -> bool:
     return any(e.get('event') == 'queued' and e.get('source') == 'prestudy'
                for e in row.get('intro_history') or [])
@@ -271,6 +284,15 @@ def _blank(sentence: str, lemma: str) -> Optional[str]:
     if sentence and lemma and lemma in sentence:
         return sentence.replace(lemma, '＿＿＿', 1)
     return None
+
+
+_KANA_WORD = re.compile(r'[\u3040-\u30ff]+')
+
+
+def asks_reading(lemma: str, lang: str, reading: Optional[dict]) -> bool:
+    """Whether "type the reading" is a question about this word: a Japanese word
+    written in kana is its own reading."""
+    return reading is not None and not (lang == 'ja' and _KANA_WORD.fullmatch(lemma))
 
 
 def word_formats(stage: int, lang: str, has_reading: bool, has_sentence: bool,
@@ -416,7 +438,7 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
         rd = _reading(s, lang)
         sent = _blank(ex, s['lemma'])
         groups = by_sense.get(sid, {})
-        formats = word_formats(stage, lang, rd is not None, sent is not None, set(groups))
+        formats = word_formats(stage, lang, asks_reading(s['lemma'], lang, rd), sent is not None, set(groups))
         words.append({
             'sense_id': sid, 'stage': stage, 'target': INTRO_TARGETS[stage], 'pos': s.get('pos'),
             'cap': INTRO_ITEM_CAPS[stage], 'cold': stage >= 2,
@@ -457,7 +479,9 @@ def block_for_session(service, user_id: str, language_id: int, mode: str,
     rows = due_rows(db, user_id, language_id, today)
     if not rows:
         return None
-    slots = stage1_slots(service, user_id, language_id) if mode in ('acquisition', 'auto') else 0
+    slots = 0
+    if mode in ('acquisition', 'auto'):
+        slots = max(0, stage1_slots(service, user_id, language_id) - pending_untaught(rows))
     if max_new is not None:
         slots = min(slots, max_new)
     return build_block(db, user_id, language_id, select_block_rows(rows, mode, slots),
@@ -718,9 +742,9 @@ def _fresh_ladder_columns() -> dict:
 # correct exercise answer ever, and knowledge below this (or no knowledge row).
 # Words known from tests or placement (p_known >= 0.5) are not pulled back.
 UNTAUGHT_MAX_P_KNOWN = 0.5
-# Never-taught words drilled per practice request. More than this are dropped
-# from the request instead of being served plain; they are drilled when the
-# engine picks them again.
+# Never-taught words drilled per practice request, within what is left of today's
+# new-word quota. More than this are dropped from the request instead of being
+# served plain; they are drilled when the engine picks them again.
 UNTAUGHT_MAX_PER_SESSION = 5
 UNTAUGHT_SOURCE = 'practice'
 
@@ -759,20 +783,33 @@ def drillable_sense_ids(db, user_id: str, sense_ids: List[int]) -> set:
     return {int(sid) for sid, s in senses.items() if s.get('lemma') and _gloss(s, gloss_lang)[0]}
 
 
-def route_untaught(db, user_id: str, language_id: int, payload: dict) -> dict:
+def _untaught_room(service, user_id: str, language_id: int) -> int:
+    """How many never-taught words may start the drill now: what is left of today's
+    new-word quota, at most UNTAUGHT_MAX_PER_SESSION. A learner without a study plan
+    has no quota, only the cap."""
+    if not service.new_word_state(user_id, language_id):
+        return UNTAUGHT_MAX_PER_SESSION
+    waiting = pending_untaught(due_rows(service.db, user_id, language_id,
+                                        _today(service.db, user_id, language_id)))
+    left = stage1_slots(service, user_id, language_id) - waiting
+    return max(0, min(UNTAUGHT_MAX_PER_SESSION, left))
+
+
+def route_untaught(service, user_id: str, language_id: int, payload: dict) -> dict:
     """Take never-taught words out of a practice payload and start their drill.
 
     The practice engine can pick a word the learner met once (in a test) but
     was never taught, and serve it as an ordinary ladder exercise. Such a word
     is admitted to intro session 1 instead, due today, with an ``overload``
-    history entry (source ``practice``) so every mode serves it now, past the
-    new-word quota, and the review governor counts it. Its items are removed
+    history entry (source ``practice``) so every mode serves it now and the
+    review governor counts it. It takes one of today's new-word slots. Its items are removed
     from ``payload['items']``; the caller builds the intro block afterwards.
 
     Words with no gloss stay as ordinary items (the drill cannot build them).
-    Never-taught words over UNTAUGHT_MAX_PER_SESSION are removed from the
-    payload and not admitted. Returns {'admitted': [...], 'deferred': [...]}.
+    Never-taught words over ``_untaught_room`` are removed from the payload and
+    not admitted; the engine picks them again on a later day. Returns {'admitted': [...], 'deferred': [...]}.
     """
+    db = service.db
     out: Dict[str, List[int]] = {'admitted': [], 'deferred': []}
     items = payload.get('items') or []
     cand = [int(i['sense_id']) for i in items
@@ -783,7 +820,8 @@ def route_untaught(db, user_id: str, language_id: int, payload: dict) -> dict:
         return out
     ok = drillable_sense_ids(db, user_id, untaught)
     drill = [s for s in untaught if s in ok]
-    admit, deferred = drill[:UNTAUGHT_MAX_PER_SESSION], drill[UNTAUGHT_MAX_PER_SESSION:]
+    room = _untaught_room(service, user_id, language_id) if drill else 0
+    admit, deferred = drill[:room], drill[room:]
     if admit:
         today = _today(db, user_id, language_id).isoformat()
         now = datetime.now(timezone.utc).isoformat()

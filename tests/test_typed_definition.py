@@ -2,8 +2,18 @@
 
 from types import SimpleNamespace
 
+import pytest
+
 from services import prestudy
-from services.vocabulary_ladder import typed_definition
+from services.vocabulary_ladder import definition_serving, typed_definition
+
+
+@pytest.fixture(autouse=True)
+def _no_cached_glosses():
+    """A gloss pool left by another test would answer instead of the fake database."""
+    definition_serving.reset_cache()
+    yield
+    definition_serving.reset_cache()
 
 
 class _Query:

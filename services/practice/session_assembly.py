@@ -221,7 +221,7 @@ class SessionAssemblyMixin:
         # in a test, never drilled) starts the drill at session 1 instead of
         # being served as an ordinary exercise (ADR-046).
         try:
-            routed = intro_drill.route_untaught(self.db, user_id, language_id, payload)
+            routed = intro_drill.route_untaught(self, user_id, language_id, payload)
             if routed['admitted'] or routed['deferred']:
                 payload['untaught_routed'] = routed
         except Exception as e:
@@ -250,6 +250,9 @@ class SessionAssemblyMixin:
                 payload['intro_drill'] = block
                 if payload.get('no_content_reason'):
                     payload['no_content_reason'] = None
+            elif not payload.get('items') and payload.get('untaught_routed'):
+                # Only words held back for a later day: the block is finished.
+                payload['no_content_reason'] = 'all_complete'
         except Exception as e:
             logger.warning(
                 'intro drill block failed (non-fatal) for user=%s lang=%s: %s',
@@ -469,7 +472,7 @@ class SessionAssemblyMixin:
             try:
                 from services import intro_drill
                 before = len(payload['items'])
-                intro_drill.route_untaught(self.db, user_id, language_id, payload)
+                intro_drill.route_untaught(self, user_id, language_id, payload)
                 # routed words are counted below as drill words instead
                 payload['extra']['reviews_served'] -= before - len(payload['items'])
             except Exception as e:

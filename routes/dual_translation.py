@@ -112,15 +112,9 @@ _submit_locks_guard = threading.Lock()
 # it ever is, correctness still holds (dt_grade.submission_id UNIQUE +
 # the transactional save), only the double-pay returns for that submit.
 # The in-process lock stays: it wakes a same-process waiter the moment the
-# holder finishes (no polling), and it is the only guard while the claim
-# columns are unavailable (migration not yet applied — see _try_claim).
+# holder finishes (no polling).
 _CLAIM_LEASE_S = 600
 _CLAIM_POLL_S = 1.0
-# While the claim columns are missing they are treated as unavailable for
-# this long (logged once per process), so applying the migration needs no
-# restart.
-_CLAIM_COLUMN_RETRY_S = 600
-_claim_columns_state = {'unavailable_until': 0.0, 'logged': False}
 
 
 # ============================================================================
@@ -341,7 +335,7 @@ def submit(submission_id: int) -> ApiResponse:
         # Claim-before-grade across workers: win the submission's grading
         # claim, or wait for the worker that holds it (its stored grade is
         # then served like a cached re-submit). claim_token is None when
-        # the claim is unavailable (columns missing / disabled) or the
+        # the claim is unavailable (the database call failed) or the
         # wait ran out — grading then proceeds as it did before the claim
         # existed, guarded by the in-process lock and the save transaction.
         claim_token, claim_cached = _claim_or_wait(db, submission_id)
@@ -618,28 +612,6 @@ def _submit_lock_waiters(submission_id: int) -> int:
         return entry[1] if entry else 0
 
 
-def _claim_usable() -> bool:
-    return (Config.DT_GRADING_CLAIM
-            and time.monotonic() >= _claim_columns_state['unavailable_until'])
-
-
-def _claim_columns_failed(error: Exception) -> None:
-    """Record that a statement naming the claim columns failed because they
-    do not exist yet (migration not applied): claim attempts pause for
-    _CLAIM_COLUMN_RETRY_S and the problem is logged once per process,
-    Submits meanwhile fall back to the
-    in-process lock alone — the pre-claim behaviour."""
-    _claim_columns_state['unavailable_until'] = time.monotonic() + _CLAIM_COLUMN_RETRY_S
-    if not _claim_columns_state['logged']:
-        _claim_columns_state['logged'] = True
-        logger.error(
-            "DT grading-claim columns unavailable (%s). Is "
-            "migrations/dt_grading_claim.sql applied? Submits still grade, "
-            "guarded by the in-process lock only; retrying every %d s. "
-            "Logged once per process.", error, _CLAIM_COLUMN_RETRY_S,
-        )
-
-
 def _try_claim(db, submission_id: int, token: str) -> str:
     """One atomic claim attempt -> 'claimed' | 'held' | 'unavailable'.
 
@@ -647,13 +619,11 @@ def _try_claim(db, submission_id: int, token: str) -> str:
     claim only while it is empty, or while it is stale (older than the
     lease) — so exactly one worker wins however many race. 'held' means
     another worker's fresh claim is in place. 'unavailable' means the
-    claim cannot be used right now (disabled, columns missing, or the
-    update/read did not produce a usable answer): the caller grades
+    claim cannot be used right now (the update/read did not produce a
+    usable answer): the caller grades
     without it, as submits did before the claim existed. A claim failure
     must never fail the submit itself — correctness never depended on it
     (dt_grade.submission_id is UNIQUE and the save is one transaction)."""
-    if not _claim_usable():
-        return 'unavailable'
     now = datetime.now(timezone.utc)
     values = {'grading_claimed_at': now.isoformat(), 'grading_claim_token': token}
     cutoff = (now - timedelta(seconds=_CLAIM_LEASE_S)).isoformat()
@@ -669,11 +639,8 @@ def _try_claim(db, submission_id: int, token: str) -> str:
                            .lt('grading_claimed_at', cutoff)
                            .execute().data)
         except Exception as e:
-            if _looks_like_missing_relation(e):
-                _claim_columns_failed(e)
-            else:
-                logger.warning("DT grading claim for submission %s failed, "
-                               "grading without it: %s", submission_id, e)
+            logger.warning("DT grading claim for submission %s failed, "
+                           "grading without it: %s", submission_id, e)
             return 'unavailable'
         if claimed:
             return 'claimed' if isinstance(claimed, list) else 'unavailable'
@@ -684,11 +651,8 @@ def _try_claim(db, submission_id: int, token: str) -> str:
                     .select('grading_claimed_at, grading_claim_token')
                     .eq('id', submission_id).limit(1).execute().data)
         except Exception as e:
-            if _looks_like_missing_relation(e):
-                _claim_columns_failed(e)
-            else:
-                logger.warning("DT grading claim read for submission %s failed, "
-                               "grading without it: %s", submission_id, e)
+            logger.warning("DT grading claim read for submission %s failed, "
+                           "grading without it: %s", submission_id, e)
             return 'unavailable'
         if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict):
             # The submission row was read moments ago; no usable row here

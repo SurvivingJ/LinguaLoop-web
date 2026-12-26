@@ -18,6 +18,7 @@ from uuid import uuid4
 from services import language_registry
 from services.exercise_content import store
 from services.supabase_factory import get_supabase_admin
+from services.vocabulary_ladder import item_faults
 from services.vocabulary_ladder.exercise_caps import apply_caps, log_dropped
 from services.vocabulary_ladder.config import (
     COLLOCATION_LEVELS, LADDER_LEVELS, compute_active_levels,
@@ -837,6 +838,14 @@ class LadderExerciseRenderer:
             o.get('text', '') for o in options_data
             if not o.get('is_correct') and o.get('text')
         ]
+        # The item asks for a form of one word: another word's form as an
+        # option (売り for 要る) turns it into a vocabulary question.
+        foreign = item_faults.other_word_options(base_form, correct_form, distractors) \
+            if language_registry.code_of(language_id) == 'ja' else []
+        if foreign:
+            logger.info("L4 morphology_slot options %r are forms of another word than %r "
+                        "for sense %s; skipping variant", foreign, base_form, sense_id)
+            return None
         option_list = [correct_form] + distractors[:3]
         random.shuffle(option_list)
 
@@ -946,7 +955,9 @@ class LadderExerciseRenderer:
         pairs = [(ws.get('text', ''), ws.get('explanation', '')) for ws in wrong_sents]
         outcomes = judge_wrong_sentences(self.db, target_word, pairs, language_id)
         kept_wrong = [
-            ws for ws, o in zip(wrong_sents, outcomes) if o.verdict != 'reject'
+            ws for ws, o in zip(wrong_sents, outcomes)
+            # its own note can call a "wrong" sentence right
+            if o.verdict != 'reject' and not item_faults.admits_correct(ws.get('explanation'))
         ]
         rejected_items = [
             ws.get('text', '') for ws, o in zip(wrong_sents, outcomes)
@@ -974,13 +985,14 @@ class LadderExerciseRenderer:
                 'text': ws.get('text', ''),
                 'is_correct': False,
                 # Per-option note, shown beside that option after answering.
-                'explanation': ws.get('explanation', ''),
+                'explanation': item_faults.learner_note(ws.get('explanation')),
             })
 
         random.shuffle(all_sentences)
 
         # Collect explanations for the kept wrong sentences only.
-        explanation_parts = [ws.get('explanation', '') for ws in kept_wrong if ws.get('explanation')]
+        explanation_parts = [n for n in (item_faults.learner_note(ws.get('explanation'))
+                                         for ws in kept_wrong) if n]
         explanation = ' '.join(explanation_parts) if explanation_parts else ''
 
         return {

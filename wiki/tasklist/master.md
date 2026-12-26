@@ -12,7 +12,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 105 |
-| `[~]` Started | 21 |
+| `[~]` Started | 22 |
 | `[?]` Waiting for a decision, a device, data or money | 75 |
 | `[x]` Done, in files that still have open work | 310 |
 | Won't do or replaced | 6 |
@@ -28,7 +28,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1385** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1386** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -180,12 +180,13 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 13 of 16 done
+[[tasklist/fixes-2026-12-22.tasks]] · 15 of 18 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
 | TASK-1380 | New words never fit inside the daily session | [~] Started | S | half live; deploy, then apply `daily_new_word_reserve` |
+| TASK-1385 | Ten bugs found by using the app as a learner | [~] Started | M | code done; apply `dt_grading_claim.sql` before the deploy, then switch off the other faulty exercises |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

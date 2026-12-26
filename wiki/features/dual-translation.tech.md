@@ -3,7 +3,7 @@ title: Dual Translation — Technical Specification (Feature 1: Grading)
 type: feature-tech
 status: complete
 prose_page: ./dual-translation.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 open_questions:
   - "OPEN (owner): production grades with two free models that failed the gold-set check ([[evaluations/dt-free-grader-goldset-2026-11-23]]). Revert the defaults to the validated pair? See the status note in [[decisions/ADR-044-dt-single-call-generative-grader]]."
   - "PARKED (owner, 2026-12-18: 'leave parked for now'): [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 2, choosing the /next window in SQL (the RPC still returns every candidate test's sentences, about 176 KB for zh)."
@@ -704,6 +704,12 @@ The only edits it makes to this route file are the submit hook (`repair.hooks.af
 and its items in one transaction under a per-submission lock; an existing session is returned as it is and gets items only
 while it has none (`hooks._recreate_items` still heals sessions stored before ADR-061 without items, through the same
 function).
+
+**Claim before grading (2026-12-26).** Between steps 2 and 4 `submit()` claims the row (`_claim_or_wait`;
+`dt_submission.grading_claimed_at` / `grading_claim_token`, `migrations/dt_grading_claim.sql`), so a double submit on the
+other worker waits for the stored grade. There is no setting and no "columns missing" mode: a claim that fails for any
+reason is logged and the submit is graded without it. The paragraph below describes submits without the claim, which is
+how it works until the migration is applied.
 
 **Known limit (cost only).** `Procfile` starts `gunicorn wsgi:app --workers 2 --worker-class gthread --threads 8`. The
 in-process `_SubmissionLock` makes a second submit in the same process wait and find the stored grade, but a double

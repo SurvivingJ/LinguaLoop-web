@@ -3,7 +3,7 @@ title: Exercise Explanations in the Learner's Language — Technical Specificati
 type: feature-tech
 status: in-progress
 prose_page: exercise-explanations.md
-last_updated: 2026-11-27
+last_updated: 2026-12-26
 dependencies:
   - "services/exercise_explanations.py (new)"
   - "services/vocabulary_ladder/definition_serving.py (new)"
@@ -227,3 +227,7 @@ version/cap, memory-only without the table, in-flight de-duplication, pending/un
 unavailable, route); `tests/unit/exercise-renderers.test.js` "renderSpotSentence explanations".
 Live checks 2026-11-26: 251/251 ja and 106/160 zh sampled definition items rebuilt in English
 (no key-term overlap); 人間 spot item explained end to end in 7.8 s, 0.6 s from memory.
+
+## Wording and faulty items (2026-12-26)
+
+`services/vocabulary_ladder/item_faults.py` holds pure rules. `learner_note` takes a reviewer's verdict ("Borderline: …", "intended wrong only by design") out of a note and keeps the reason; it runs on the item's own notes (`tidy_notes`, also for test prestudy items), on stored explanations when they are attached, and when an item is rendered. `admits_correct` finds a "wrong" sentence whose note calls it right ("natural **for** 生徒" names the word that fits and does not count) and `other_word_options` finds Japanese word-form options that are other words: the renderer does not build such a variant. For items already live: `scripts/find_faulty_exercises.py` ([[scripts/exercises]]).

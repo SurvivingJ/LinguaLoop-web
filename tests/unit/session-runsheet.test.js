@@ -69,14 +69,23 @@ describe('buildRunSheet', () => {
     q[3].is_completed = true; // the review chunk
     const s = buildRunSheet({
       queue: q,
-      wordStats: stats({ reviews_due: 4, new_words_started: 4, new_words_left: 6 }),
+      wordStats: stats({ reviews_due: 0, new_words_started: 4, new_words_left: 6 }),
       testMinutes: 12,
     });
-    expect(row(s, 'review')).toMatchObject({ count: 4, progress: 100, done: true, minutes: 0 });
+    expect(row(s, 'review')).toMatchObject({ count: 0, progress: 100, done: true, minutes: 0 });
     expect(row(s, 'learn')).toMatchObject({ count: 6, progress: 40, done: false });
     expect(row(s, 'tests')).toMatchObject({ count: 1, progress: 50, minutes: 6 });
     // the header counts session items (like the in-run progress strip), not rows
     expect([s.done, s.total]).toEqual([2, 7]);
+  });
+
+  it('does not call reviews done while words are still due', () => {
+    const q = queue();
+    q[3].is_completed = true; // the only review chunk
+    const s = buildRunSheet({ queue: q, wordStats: stats({ reviews_due: 5 }) });
+    expect(row(s, 'review')).toMatchObject({ count: 5, done: false, optional: true });
+    const html = renderRunSheet(s, { t: (k, p, f) => f, esc: (x) => x });
+    expect(html).toContain('Optional · after your session');
   });
 
   it('marks learn done only when the quota is met and its chunks are finished', () => {

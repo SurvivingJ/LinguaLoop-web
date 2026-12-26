@@ -17,7 +17,7 @@ beforeAll(async () => {
 });
 
 const grade = (input, numbered, hanzi) => {
-  const p = L.parsePinyinInput(input);
+  const p = L.parsePinyinInput(input, numbered);
   return L.gradeZh(p.segs, p.tones, numbered, hanzi).ok;
 };
 
@@ -41,5 +41,59 @@ describe('gradeZh with sandhi', () => {
   it('without the word, only third-tone sandhi applies', () => {
     expect(grade('ni2 hao3', 'ni3 hao3')).toBe(true);
     expect(grade('yi2 ding4', 'yi1 ding4')).toBe(false);
+  });
+});
+
+describe('joined pinyin', () => {
+  it.each([
+    ['yìnshuāshù', 'yin4 shua1 shu4', true],
+    ['yin4shua1shu4', 'yin4 shua1 shu4', true],
+    ['Yìn shuā shù', 'yin4 shua1 shu4', true],
+    ['yìn shuāshù', 'yin4 shua1 shu4', true],
+    ['yìnshuāshù'.normalize('NFD'), 'yin4 shua1 shu4', true],
+    ['jin1shu3', 'jin1 shu3', true],
+    ['jin1shu4', 'jin1 shu3', false],
+    ['yínshuāshù', 'yin4 shua1 shu4', false],
+    ['yin4shuashu4', 'yin4 shua1 shu4', false],
+    ['yinshuashu', 'yin4 shua1 shu4', false],
+    ['péngyou', 'peng2 you5', true],
+    ['nǚ’ér', 'nü3 er2', true],
+    ['nu:3er2', 'nü3 er2', true],
+    ['xī’ān', 'xi1 an1', true],
+    ['xīān', 'xi1 an1', true],
+    ['xiān', 'xi1 an1', false], // one syllable
+    ['xi1an1', 'xian1', false],
+    ['fǎngān', 'fang1 an4', false],
+  ])('%s for %s -> %s', (input, numbered, ok) => {
+    expect(grade(input, numbered)).toBe(ok);
+  });
+
+  it('cuts toneless input at the syllables, for the tone buttons', () => {
+    const p = L.parsePinyinInput('yinshuashu', 'yin4 shua1 shu4');
+    expect(p).toEqual({ segs: ['yin', 'shua', 'shu'], tones: null });
+    expect(L.gradeZh(p.segs, p.tones, 'yin4 shua1 shu4').segOk).toBe(true);
+  });
+});
+
+describe('gradeJa', () => {
+  it.each([
+    ['pafoomansu', 'パフォーマンス', true],
+    ['pafōmansu', 'パフォーマンス', true],
+    ['pafo-mansu', 'パフォーマンス', true],
+    ['ko-hi-', 'コーヒー', true],
+    ['こうひい', 'コーヒー', true],
+    ['コーヒー', 'コーヒー', true],
+    ['pa-ti-', 'パーティー', true],
+    ['chekku', 'チェック', true],
+    ['shimbun', 'しんぶん', true],
+    ['shinbun', 'しんぶん', true],
+    ['matcha', 'まっちゃ', true],
+    ['tou-kyou', 'とうきょう', true],
+    ['tōkyō', 'とうきょう', true],
+    ['tokyo', 'とうきょう', false], // vowel length is part of the reading
+    ['おうさか', 'おおさか', false],
+    ['shimbum', 'しんぶん', false],
+  ])('%s for %s -> %s', (input, kana, ok) => {
+    expect(L.gradeJa(input, kana).ok).toBe(ok);
   });
 });

@@ -42,6 +42,17 @@ taken out of the ordinary items and starts the drill at intro session 1, today:
 - Once session 1 is finished the word counts as started today in `ladder_new_word_state`, so it
   takes one of today's new-word slots in acquisition (later brand-new words wait).
 
+### Amendment (2026-12-26): inside the daily quota
+
+Never-taught words now count against today's new-word quota. At most 5 per request start the drill,
+and never more than the quota has left; the rest are held back, still not served plain. Words routed
+but not yet drilled hold their slot, so two requests, or a routed and a brand-new batch in one
+request, cannot add up past the quota. Reason: a day planned with 5 new words drilled 15 (5 planned,
+5 routed in the new-word block, 5 more in the review block). The owner asked for all bugs of that
+review to be fixed. The first alternative below was rejected because the *mode's* quota is 0
+in Practice; this uses the *day's*, so the words are taught as soon as there is room. A learner
+without a study plan has no quota and keeps the cap of 5.
+
 ## Consequences
 
 - No word reaches the learner as a hard exercise before it has been taught.

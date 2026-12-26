@@ -258,6 +258,9 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
                           .eq('is_active', True).in_('word_sense_id', part)
                           .in_('exercise_type', list(EXERCISE_FIELDS)).order('id'))
     store.hydrate(rows, language_id=language_id)
+    from services.vocabulary_ladder.item_faults import tidy_notes
+    for row in rows:
+        tidy_notes(row.get('content'))
     if nl_language_id:
         from services.vocabulary_ladder import definition_serving
         definition_serving.localise(db, rows, language_id=language_id,
