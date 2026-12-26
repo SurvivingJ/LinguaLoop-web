@@ -3,7 +3,7 @@ title: Practice Package (services/practice) — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./practice-package.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "services/practice_session_service.py (composition and import point)"
   - "services/practice/{session_assembly,attempt_recording,new_word_admission,constants}.py"
@@ -33,7 +33,7 @@ routes/tests/prestudy.py ─┘── get_practice_session_service()  (singleton
    ┌────────────────────────────────┼─────────────────────────────────┐
    session_assembly.py        attempt_recording.py            new_word_admission.py
    (get_session,              (record_attempt_with_updates,   (new_word_state, admit_daily_new_words,
-    get_extra_round, floor,    record_prestudy_exercise_      _nominate_new_words, _gate_and_admit,
+    get_extra_round, floor,    record_prestudy_exercise_      _nominate_new_words, _admit,
     follow-ups, ordering,      attempt, record_speed_round_   _insert_ladder_rows, _admit_extra_new_words)
     hydration)                 attempt, FSRS)
                       \________ constants.py (tunables, _settled / _unwrap) ________/
@@ -85,7 +85,7 @@ Error returns (dict with `error` and `code`): `invalid_mode` / `E_MODE`, `target
 
 1. **Intake pre-step** (modes `acquisition`, `auto`): `_maybe_top_up_ladder` -> `admit_daily_new_words(...)['admitted']`; the result is returned as `cold_subscribed` when non-empty. Exceptions are logged and ignored.
 2. **Parallel reads** (`run_parallel` of `_settled` callables): the `get_practice_session` RPC (always; args `p_user_id, p_language_id, p_mode, p_target_minutes, p_user_theta` plus `**store.rpc_content_args()` = `p_include_content: false`); `prestudy.due_followup_senses(db, user, language, today, limit=PRESTUDY_FOLLOWUPS_PER_SESSION)` when `mode` is `maintenance` or `auto` and not `tail`; `intro_drill.intro_sense_ids` when the drill is enabled; `_exercise_preferences` when the language is in `script_serving.SCRIPT_VARIANT_LANGUAGES` (`(1,)`, Chinese).
-3. **Floor** (`acquisition`, `auto`): `_apply_session_floor`. If fewer than 20 items and not an empty session, calls the RPC again with `mode='maintenance'` and the same minutes, appends up to the deficit of items with unseen `exercise_id`, sets each `mode='maintenance'`, adds `floor_backfilled`, clears `no_content_reason`.
+3. **Floor** (`acquisition`, `auto`): `_apply_session_floor`. If fewer than 20 items and not an empty session, calls the RPC again with `mode='maintenance'` and the same minutes, appends up to the deficit of items with unseen `exercise_id`, sets each `mode='maintenance'`, adds `floor_backfilled`, clears `no_content_reason`. When `target_minutes * 60 < PRACTICE_SESSION_MIN_ITEMS * DEFAULT_EXPECTED_SECONDS` (under 15 minutes) the second call is made in step 2, beside the first.
 4. **Prestudy follow-ups** (`maintenance`, `auto`, not tail): `_inject_prestudy_followups`: one exercise per due sense not already in the session (lowest `ladder_level` active exercise), item fields `mode='maintenance'`, `prestudy_followup=True`, `content_version`; marks `served_at` via `prestudy.mark_followups`.
 5. **New-word drill** (when `intro_drill.ENABLED`): `route_untaught` (ADR-046; sets `untaught_routed`), drop items whose sense is an intro sense, `block_for_session` -> `payload['intro_drill']` (clears `no_content_reason`).
 6. **Ordering**: `_order_items`: acquisition items grouped by sense and sorted so never-attempted admitted words come first in admission order (`new_word_state.unstarted_sense_ids`); maintenance items most overdue first (earliest `user_flashcards.due_date` / `user_word_ladder.review_due_at`; two parallel reads).
@@ -116,10 +116,10 @@ Public: `new_word_state(user_id, language_id)`, `admit_daily_new_words(user_id, 
 Reads the plan row (`day_boundary.plan_row`): `new_words_per_day` (npd), `weekday_shape`, `timezone`, `excluded_modules`. Quota `Q = _plan.new_words_for_day(npd, weekday weight)`. One call to bundle RPC `new_word_state_inputs(p_user_id, p_language_id, p_date, p_day_start, p_with_governor)` through `optional_rpc.call_bundle`. Governor skipped (`level: normal`) when `'practice'` is in `excluded_modules`. `E = _plan.effective_new_words(Q, level)`. Returns `{timezone, excluded, quota, effective, level, governor, unstarted, started_today, unstarted_sense_ids}` or `None` (no plan row, failed read; never cached; callers admit nothing). `request_cache.invalidate('new_word_state', user_id)` after any write to `user_word_ladder`.
 
 #### Admission (`_admit_daily_new_words`)
-`want_raw = E - (unstarted + started_today)`; `want = min(max(want_raw, 0), 12)`; nothing if `E <= 0` or `want <= 0`. In parallel: `_eligible_ladder_count` (side effect: generation requests for subscribed-but-unservable senses), `_today_supply_flags` (reads `daily_test_loads.daily_session_targets`: `new_words_supply_checked`, `new_words_in_budget`, `new_words_supply_checked_e`; a check made under a different E counts as unchecked), `_subscribed_sense_ids`. Then `_nominate_new_words`, `_insert_ladder_rows` (insert failure returns empty), `set_new_words_shortfall(p_user_id, p_language_id, p_date, p_shortfall = max(0, want_raw - admitted), p_checked_e = E)`; `needs_rebuild` is true once per day when Tier C planned more in-budget words than `min(E, unstarted + started_today + admitted)` can serve. Never raises.
+`want_raw = E - (unstarted + started_today)`; `want = min(max(want_raw, 0), 12)`; nothing if `E <= 0` or `want <= 0`. In parallel: `_ladder_senses` (one read of `user_word_ladder`: all subscribed senses, and the eligible ones of this language), the nomination reads below, `_today_supply_flags` (reads `daily_test_loads.daily_session_targets`: `new_words_supply_checked`, `new_words_in_budget`, `new_words_supply_checked_e`; a check made under a different E counts as unchecked). Then `_nominate_new_words`, `_admit` (insert failure returns empty), `set_new_words_shortfall(p_user_id, p_language_id, p_date, p_shortfall = max(0, want_raw - admitted), p_checked_e = E)`; `needs_rebuild` is true once per day when Tier C planned more in-budget words than `min(E, unstarted + started_today + admitted)` can serve. Never raises.
 
 #### Nomination queues (`_nominate_new_words`)
-Reads in parallel: `_recent_test_sense_ids`, `_wrong_answer_sense_counts`, `_calibration_ledger`, `_evidence_rows`, `_placement_ledger`. Order, each queue consulted only if earlier ones left `want` unmet, every queue through `_gate_and_admit`:
+`_nomination_reads`, in parallel: `_recent_test_sense_ids`, `_wrong_answer_sense_counts`, `_calibration_ledger`, `_evidence_rows`, `_placement_ledger`. Order, each queue consulted only if earlier ones left `want` unmet. Frequencies are read only for the candidates that can still be chosen (A1: recent-test senses not already subscribed), and the known-status veto is read beside them (`_already_known`, `None` on failure):
 
 | Queue | Source | Rule | Known / probably_known veto |
 |---|---|---|---|
@@ -130,19 +130,19 @@ Reads in parallel: `_recent_test_sense_ids`, `_wrong_answer_sense_counts`, `_cal
 
 Placement (ADR-059, [[features/vocab-placement]]): `_placement_ledger` reads `calibration_responses` of sessions with `mode='placement'`, the learner's word language and `bkt_applied_at` set (scored items only, no probes), and returns `{'a2': {vocab_id: last_at}, 'a2r': {...}, 'written': {sense_id: n}}`; placement words map to the word's own-language rank-1 `standard` sense (`_native_rank1_senses`). Placement evidence writes raise `evidence_count` on the anchor row, so A1 subtracts `written` to avoid counting them as test evidence. Fails soft to empty dicts.
 
-#### Supply gate (`_gate_and_admit(candidates, want, language_id)`)
-`head = candidates[:max(want * 20, want)]`.
-- **New-word drill** (always on): `admitted = head[:want]`; `supplied = _senses_with_supply(admitted, language_id)`; `starved = admitted - supplied`. The supply check therefore reads only the admitted senses: **one `exercises` query for any batch size** (chunked at 100; the cap on a daily call is 12, an extra round 10). Previously it ran over the whole overfetched head (2 queries at 10 words, 3 at 15). Starved words are still admitted and sent to generation.
-- **Drill off**: `supplied = _senses_with_supply(head)`; `admitted = head ∩ supplied`; `starved = head - supplied`.
+#### Admission and supply (`_admit(user_id, language_id, fresh, eligible=())`)
+Every nominated word is admitted, whatever its supply: intro session 1 needs no exercises. Three steps run beside each other: `_insert_ladder_rows(fresh)`, `_request_missing_exercises(fresh)` and `_request_missing_exercises(eligible)` (subscribed words that cannot be served yet).
+- `_request_missing_exercises`: one `exercises` read for the senses (`_senses_with_supply`, chunked at 100), then `_request_generation` for those without enough, at most `DEMAND_GENERATION_MAX_PER_CALL` (5) per call. Never raises.
 - `_senses_with_supply`: a sense passes with >= 3 active exercises in the learner's language; fails closed (returns empty on a read error).
-- `_request_generation(starved, language_id)` enqueues up to 5 per call in `generation_queue` through `queue_drain.enqueue(... REASON_SUBSCRIBE_TOPUP, detail={'source': 'evidence_queue'})`; best effort.
-Returns `admitted[:want]`.
+- `_request_generation` writes `generation_queue` through `queue_drain.enqueue_many(... REASON_SUBSCRIBE_TOPUP, detail={'source': 'evidence_queue'})`: one select and one insert for the batch; best effort.
+
+The number of calls is held by `tests/test_session_load_round_trips.py` ([[evaluations/latency-2026-12-26]]).
 
 `_insert_ladder_rows` inserts `user_word_ladder` rows (`word_state='new'`, ring 1, `family_confidence` 0.10 in six families, `review_due_at = now`), with `intro_drill.new_intro_fields(today)` when the drill is enabled; it invalidates `new_word_state` in a `finally`. `_admit_extra_new_words` ignores the quota and writes no shortfall; it uses already admitted unstarted words first, nominates `want = n - len(unstarted)` more, and promotes never-started `word_state='new'` rows into intro session 1.
 
 ## Database Impact
 
-Tables read and written are listed under dependencies; schema in [[database/schema.tech]], RPC contracts in [[api/rpcs.tech]] and [[database/rpcs.tech]]. Writes from this package: `user_word_ladder` (insert, intro promotion), `daily_test_loads` via `set_new_words_shortfall`, `generation_queue` via `enqueue`, `exercise_attempts`/`exercises`/`user_vocabulary_knowledge`/ladder/ledger/plan via `record_exercise_attempt`, `user_flashcards` (FSRS), `prestudy_followups` (`served_at`).
+Tables read and written are listed under dependencies; schema in [[database/schema.tech]], RPC contracts in [[api/rpcs.tech]] and [[database/rpcs.tech]]. Writes from this package: `user_word_ladder` (insert, intro promotion), `daily_test_loads` via `set_new_words_shortfall`, `generation_queue` via `enqueue_many`, `exercise_attempts`/`exercises`/`user_vocabulary_knowledge`/ladder/ledger/plan via `record_exercise_attempt`, `user_flashcards` (FSRS), `prestudy_followups` (`served_at`).
 
 ## API / RPC Surface
 

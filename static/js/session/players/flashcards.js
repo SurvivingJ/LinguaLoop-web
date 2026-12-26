@@ -8,7 +8,7 @@
 // c_cards_per_block). A session holds several blocks, spread between the tests.
 //
 // Reuses the existing standalone endpoints unchanged:
-//   GET  /api/flashcards/due?language_id=L   -> { cards: [...], total }
+//   GET  /api/flashcards/due?language_id=L&limit=N   -> { cards: [...], total }
 //   POST /api/flashcards/review              -> { next_due, new_state, ... }
 // The block's own completion is persisted by the controller via
 // POST /api/study-session/complete-block, which is also what credits the
@@ -18,16 +18,19 @@ import { T, escapeHtml as esc, toastSaveFailed } from '../dom.js';
 import { createSaveQueue } from '../save_queue.js';
 import { prefetchJson, takePrefetch } from '../prefetch.js';
 
-const dueUrl = (languageId) => `/api/flashcards/due?language_id=${encodeURIComponent(languageId)}`;
+const cardLimit = (item) => (item && item.cards) || 15;
+// Only the block's own cards: the whole due list can be hundreds.
+const dueUrl = (languageId, item) =>
+  `/api/flashcards/due?language_id=${encodeURIComponent(languageId)}&limit=${cardLimit(item)}`;
 
 /**
- * Session prefetch hook: the due list, unless a flashcards block is running
+ * Session prefetch hook: the block's cards, unless a flashcards block is running
  * (its reviews change what is due).
  */
 export function prefetch(item, ctx) {
   const current = ctx && ctx.current;
   if (current && current.kind === 'flashcards') return null;
-  return prefetchJson(dueUrl(ctx && ctx.languageId));
+  return prefetchJson(dueUrl(ctx && ctx.languageId, item));
 }
 
 // FSRS ratings, matching routes/flashcards.py (1=again .. 4=easy).
@@ -75,7 +78,7 @@ function gapText(card, rating) {
 }
 
 export function mount(container, ctx) {
-  const limit = (ctx.item && ctx.item.cards) || 15;
+  const limit = cardLimit(ctx.item);
   const state = { cards: [], index: 0, revealed: false, reviewed: 0, destroyed: false };
   const timer = newTimer();
   // One id per card showing, reused if the same review is ever re-sent.
@@ -126,7 +129,7 @@ export function mount(container, ctx) {
       const pre = await takePrefetch(ctx.item);
       let payload = pre && pre.data;
       if (!pre) {
-        const res = await window.authFetch(dueUrl(ctx.languageId));
+        const res = await window.authFetch(dueUrl(ctx.languageId, ctx.item));
         payload = await res.json();
         if (!res.ok) throw new Error(`due fetch failed (${res.status})`);
       }

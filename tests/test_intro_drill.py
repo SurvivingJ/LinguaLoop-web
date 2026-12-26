@@ -137,6 +137,8 @@ class _Q:
         return self
 
     def eq(self, k, v):
+        if '.' in k:                      # a column of an embedded table
+            return self
         self.filters.append(lambda r: r.get(k) == v)
         return self
 
@@ -316,7 +318,7 @@ def test_daily_session_counts_due_reviews_for_the_learners_local_day(monkeypatch
     import services.vocabulary_ladder.speed_round as sr
     monkeypatch.setattr(sr, 'get_speed_round_composer',
                         lambda: SimpleNamespace(has_enough_mastered=lambda u, l: False))
-    test_service = SimpleNamespace(get_or_create_daily_load=lambda u, l: {
+    test_service = SimpleNamespace(get_or_create_daily_load=lambda u, l, also=(): {
         'tests': [], 'load_date': '2026-11-09'})
     practice = SimpleNamespace(
         admit_daily_new_words=lambda u, l: {'admitted': [], 'needs_rebuild': False},
@@ -350,7 +352,6 @@ def untaught_db(monkeypatch):
     ]
     monkeypatch.setattr(idr, '_today', lambda *_a: date(2026, 11, 15))
     monkeypatch.setattr(idr, 'drillable_sense_ids', lambda _db, _u, sids: {s for s in sids if s != 15})
-    monkeypatch.setattr(idr, '_language_sense_ids', lambda _db, sids, _l: set(sids))
     return d
 
 

@@ -8,7 +8,7 @@
 import { T, nativeName, escapeHtml } from '../dom.js';
 import { createTrainer, prefetchTest, applyLocalKeys } from './_syllable_trainer.js';
 
-export const prefetch = prefetchTest;
+export const prefetch = prefetchTest('pinyin');
 
 function applyToneMark(syllable, tone) {
   const TONE_TABLE = {
@@ -34,6 +34,7 @@ function applyToneMark(syllable, tone) {
 
 export function mount(container, ctx) {
   const trainer = createTrainer(container, ctx, {
+    testMode: 'pinyin',
     tokenClass: 'char-token',
     errorHideIds: ['pinyinHeader', 'passageContainer', 'controlsHint', 'touchArea'],
   });

@@ -102,7 +102,6 @@ def test_nomination_reads_the_calibration_ledger_once():
     s._evidence_rows = lambda u, lang: counts.update(rows=counts['rows'] + 1) or []
     s._recent_test_sense_ids = lambda u, lang: set()
     s._sense_frequency = lambda ids: {}
-    s._gate_and_admit = lambda candidates, want, lang: list(candidates)[:want]
     s.db.table.return_value.select.return_value.eq.return_value.in_.return_value \
         .execute.return_value.data = []
     assert s._nominate_new_words('u', 1, 3, set()) == [5]      # queue A2 used the same ledger

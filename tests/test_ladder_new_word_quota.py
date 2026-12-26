@@ -383,9 +383,9 @@ def test_starved_nominations_reach_generation(governor, monkeypatch):
     from services.vocabulary_ladder import queue_drain
     queued = []
     monkeypatch.setattr(
-        queue_drain, 'enqueue',
-        lambda db, sense_id, language_id, reason, detail=None: (
-            queued.append(sense_id) or True),
+        queue_drain, 'enqueue_many',
+        lambda db, sense_ids, language_id, reason, detail=None: (
+            queued.extend(sense_ids) or len(sense_ids)),
     )
     db = QuotaDB(npd=5, evidence=_missed([1, 2]), supply={1: 0, 2: 0})
     # Intro session 1 needs no exercises: starved words are admitted and

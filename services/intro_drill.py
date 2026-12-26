@@ -25,6 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
 from services import language_registry, placement_tones
+from services.concurrency import run_parallel
 from services.exercise_content import store
 
 logger = logging.getLogger(__name__)
@@ -186,22 +187,15 @@ def _today(db, user_id: str, language_id: int) -> date:
     return plan_today(db, user_id, language_id)
 
 
-def _language_sense_ids(db, sense_ids: List[int], language_id: int) -> set:
-    if not sense_ids:
-        return set()
-    rows = db.table('dim_word_senses').select('id, dim_vocabulary!inner(language_id)') \
-        .in_('id', sense_ids).eq('dim_vocabulary.language_id', language_id).execute().data or []
-    return {int(r['id']) for r in rows}
-
-
 def due_rows(db, user_id: str, language_id: int, today: date) -> List[dict]:
     """Intro rows of this language due today (stage-1 quota not applied)."""
     rows = db.table('user_word_ladder').select(
-        'sense_id, intro_stage, intro_due_date, intro_history, created_at'
+        'sense_id, intro_stage, intro_due_date, intro_history, created_at, '
+        'dim_word_senses!inner(dim_vocabulary!inner(language_id))'
     ).eq('user_id', user_id).eq('word_state', 'intro') \
+        .eq('dim_word_senses.dim_vocabulary.language_id', language_id) \
         .lte('intro_due_date', today.isoformat()).limit(500).execute().data or []
-    keep = _language_sense_ids(db, [int(r['sense_id']) for r in rows], language_id)
-    return [r for r in rows if int(r['sense_id']) in keep]
+    return [{k: v for k, v in r.items() if k != 'dim_word_senses'} for r in rows]
 
 
 def intro_sense_ids(db, user_id: str) -> set:
@@ -368,29 +362,13 @@ def _distractor_pool(db, language_id: int, gloss_lang: Optional[int], near_ids: 
     return out[:n]
 
 
-def _block_exercises(db, language_id: int, sids: List[int], gloss_lang: Optional[int]) -> List[dict]:
-    """The block words' ladder exercises, with content, ready for the learner."""
-    from services.vocabulary_ladder import definition_serving
-    ex_rows = list(
+def _block_exercise_rows(db, sids: List[int]) -> List[dict]:
+    """The block words' ladder exercises, without content."""
+    return list(
         db.table('exercises')
         .select(store.select_columns('id, word_sense_id, exercise_type, {content}, ladder_level'))
         .eq('is_active', True).in_('word_sense_id', sids).in_('exercise_type', list(EX_GROUPS))
         .limit(400).execute().data or [])
-    # ADR-049: the block's own hydrate call (the session's item list has its
-    # own). An exercise whose content cannot be found is dropped here, so the
-    # word is drilled with the formats it still has.
-    store.hydrate(ex_rows, language_id=int(language_id))
-    # definition_match options in the learner's language (2026-11-26); an
-    # item that cannot be shown in it is dropped like a missing one.
-    definition_serving.localise(db, ex_rows, language_id=int(language_id),
-                                nl_language_id=gloss_lang, sense_key='word_sense_id')
-    from services.vocabulary_ladder import form_names
-    form_names.attach(ex_rows, nl_language_id=gloss_lang)
-    # Spot-the-error feedback in the learner's language (ADR-064).
-    from services import exercise_explanations
-    exercise_explanations.prepare_items(db, ex_rows, language_id=int(language_id),
-                                        nl_language_id=gloss_lang, id_key='id')
-    return ex_rows
 
 
 def build_block(db, user_id: str, language_id: int, rows: List[dict],
@@ -398,26 +376,38 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
     """The ``intro_drill`` payload for the selected rows (None when empty).
 
     ``gloss_lang``: the learner's definition language when the caller already
-    has it (else it is read). The three reads below depend only on the words
-    and that language, so they run concurrently.
+    has it (else it is read). The reads below depend only on the words, their
+    exercise rows and that language, so all but the rows run concurrently.
     """
     if not rows:
         return None
-    from services import prestudy
-    from services.concurrency import run_parallel
+    from services import exercise_explanations, prestudy
+    from services.vocabulary_ladder import definition_serving, form_names
     from services.vocabulary.gloss_lookup import get_user_definition_language_id
     lang = LANG_CODE.get(int(language_id), 'en')
     if gloss_lang is None:
         gloss_lang = get_user_definition_language_id(db, user_id)
     sids = [int(r['sense_id']) for r in rows]
-    # Resolved on the request thread: _today reads the plan through the
-    # per-request cache, which a pool thread cannot see.
     block_id = f"intro-{_today(db, user_id, language_id).isoformat()}"
-    senses, ex_rows, pool = run_parallel(
+    ex_rows = _block_exercise_rows(db, sids)
+    snapshot = list(ex_rows)      # hydrate edits ex_rows while the others read it
+    serving = {'language_id': int(language_id), 'nl_language_id': gloss_lang}
+    # ADR-049: the block's own hydrate call (the session's item list has its
+    # own). An exercise whose content cannot be found is dropped, so the word
+    # is drilled with the formats it still has.
+    _, plan, explained, senses, pool = run_parallel(
+        lambda: store.hydrate(ex_rows, language_id=int(language_id)),
+        lambda: definition_serving.safe_plan(db, snapshot, sense_key='word_sense_id', **serving),
+        lambda: exercise_explanations.prefetch(db, snapshot, id_key='id', **serving),
         lambda: prestudy._load_senses(db, sids, gloss_lang),
-        lambda: _block_exercises(db, language_id, sids, gloss_lang),
         lambda: _distractor_pool(db, language_id, gloss_lang, sids, set(sids)),
     )
+    # definition_match options in the learner's language (2026-11-26); an
+    # item that cannot be shown in it is dropped like a missing one.
+    definition_serving.apply(plan, ex_rows, sense_key='word_sense_id')
+    form_names.attach(ex_rows, nl_language_id=gloss_lang)
+    # Spot-the-error feedback in the learner's language (ADR-064).
+    exercise_explanations.prepare_items(db, ex_rows, id_key='id', prefetched=explained, **serving)
     by_sense: Dict[int, Dict[str, list]] = {}
     for e in ex_rows:
         by_sense.setdefault(int(e['word_sense_id']), {}).setdefault(EX_GROUPS[e['exercise_type']], []).append({
@@ -476,12 +466,14 @@ def block_for_session(service, user_id: str, language_id: int, mode: str,
     """The drill words of one practice request; ``max_new`` caps the brand-new ones."""
     db = service.db
     today = _today(db, user_id, language_id)
-    rows = due_rows(db, user_id, language_id, today)
+    new_words = mode in ('acquisition', 'auto')
+    rows, slots = run_parallel(
+        lambda: due_rows(db, user_id, language_id, today),
+        lambda: stage1_slots(service, user_id, language_id) if new_words else 0,
+    )
     if not rows:
         return None
-    slots = 0
-    if mode in ('acquisition', 'auto'):
-        slots = max(0, stage1_slots(service, user_id, language_id) - pending_untaught(rows))
+    slots = max(0, slots - pending_untaught(rows))
     if max_new is not None:
         slots = min(slots, max_new)
     return build_block(db, user_id, language_id, select_block_rows(rows, mode, slots),
@@ -754,16 +746,19 @@ def untaught_sense_ids(db, user_id: str, sense_ids: List[int]) -> List[int]:
     sids = list(dict.fromkeys(int(s) for s in sense_ids if s is not None))
     if not sids:
         return []
-    on_ladder = {int(r['sense_id']) for r in db.table('user_word_ladder').select('sense_id')
-                 .eq('user_id', user_id).in_('sense_id', sids).execute().data or []}
-    rest = [s for s in sids if s not in on_ladder]
-    if not rest:
-        return []
-    know = {int(k['sense_id']): k for k in db.table('user_vocabulary_knowledge')
-            .select('sense_id, p_known, word_test_correct')
-            .eq('user_id', user_id).in_('sense_id', rest).execute().data or []}
+    ladder, knowledge = run_parallel(
+        lambda: db.table('user_word_ladder').select('sense_id')
+        .eq('user_id', user_id).in_('sense_id', sids).execute().data or [],
+        lambda: db.table('user_vocabulary_knowledge')
+        .select('sense_id, p_known, word_test_correct')
+        .eq('user_id', user_id).in_('sense_id', sids).execute().data or [],
+    )
+    on_ladder = {int(r['sense_id']) for r in ladder}
+    know = {int(k['sense_id']): k for k in knowledge}
     out = []
-    for s in rest:
+    for s in sids:
+        if s in on_ladder:
+            continue
         k = know.get(s)
         if k is not None and (int(k.get('word_test_correct') or 0) > 0
                               or float(k.get('p_known') or 0) >= UNTAUGHT_MAX_P_KNOWN):
@@ -818,9 +813,11 @@ def route_untaught(service, user_id: str, language_id: int, payload: dict) -> di
     untaught = untaught_sense_ids(db, user_id, cand)
     if not untaught:
         return out
-    ok = drillable_sense_ids(db, user_id, untaught)
+    ok, room = run_parallel(
+        lambda: drillable_sense_ids(db, user_id, untaught),
+        lambda: _untaught_room(service, user_id, language_id),
+    )
     drill = [s for s in untaught if s in ok]
-    room = _untaught_room(service, user_id, language_id) if drill else 0
     admit, deferred = drill[:room], drill[room:]
     if admit:
         today = _today(db, user_id, language_id).isoformat()

@@ -487,6 +487,21 @@ class TestOpenRoutes:
         body = app.test_client().get('/api/tests/test/s?mode=dictation').get_json()
         assert 'transcript' not in body['test_data']
 
+    @pytest.mark.parametrize('query, sent', [
+        ('', {'furigana_payload'}),
+        ('?mode=reading', {'furigana_payload'}),
+        ('?mode=pinyin', {'pinyin_payload'}),
+        ('?mode=pitch_accent', {'pitch_payload', 'furigana_payload'}),
+        ('?mode=dictation', set()),
+    ])
+    def test_open_sends_only_the_payloads_the_mode_reads(self, app, query, sent):
+        app.supabase_service = self._db([])
+        columns = ('pinyin_payload', 'pitch_payload', 'furigana_payload')
+        app.supabase_service.rows['tests'][0].update({c: [c] for c in columns})
+        body = app.test_client().get(f'/api/tests/test/s{query}').get_json()
+        assert {c for c in columns if c in body} == sent
+        assert not set(columns) & set(body['test_data'])
+
     def test_unknown_non_uuid_identifier_is_404(self, app):
         app.supabase_service = FakeDB({'tests': []})
         assert app.test_client().get('/api/tests/test/nope').status_code == 404

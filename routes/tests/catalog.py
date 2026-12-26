@@ -23,6 +23,14 @@ from .blueprint import tests_bp
 
 logger = logging.getLogger("routes.tests")
 
+#: The payload columns GET /test/<id> sends for each ``?mode=``. Reading and
+#: listening (no mode) read furigana only.
+TEST_OPEN_PAYLOADS = {
+    'pinyin': ('pinyin_payload',),
+    'pitch_accent': ('pitch_payload', 'furigana_payload'),
+    'dictation': (),
+}
+
 
 def normalize_audio_url(test_data):
     """Ensure test_data['audio_url'] is a full URL, falling back to slug-based CDN URL."""
@@ -237,12 +245,12 @@ def get_test_with_ratings(identifier):
 
     normalize_audio_url(test)
 
-    # Pop pinyin payload (only present for Chinese tests)
-    pinyin_payload = test.pop('pinyin_payload', None)
-    # Pop pitch accent payload (only present for Japanese tests)
-    pitch_payload = test.pop('pitch_payload', None)
-    # Pop furigana payload (only present for Japanese tests)
-    furigana_payload = test.pop('furigana_payload', None)
+    # The per-character payloads are the largest part of a test (100 KB and
+    # more), so each page gets only the ones it reads. Chinese tests have the
+    # first, Japanese tests the other two.
+    payloads = {column: test.pop(column, None)
+                for column in ('pinyin_payload', 'pitch_payload', 'furigana_payload')}
+    wanted = TEST_OPEN_PAYLOADS.get(mode, ('furigana_payload',))
 
     # Load definitions for vocab token map sense IDs
     token_map = test.pop('vocab_token_map', None) or []
@@ -284,12 +292,7 @@ def get_test_with_ratings(identifier):
         "vocab_token_map": token_map,
         "definitions": definitions,
     }
-    if pinyin_payload is not None:
-        response_data["pinyin_payload"] = pinyin_payload
-    if pitch_payload is not None:
-        response_data["pitch_payload"] = pitch_payload
-    if furigana_payload is not None:
-        response_data["furigana_payload"] = furigana_payload
+    response_data.update({c: payloads[c] for c in wanted if payloads[c] is not None})
 
     response = api_success(data=response_data)
     return response if optional_user_id else _public_cacheable(response)

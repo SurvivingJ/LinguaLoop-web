@@ -3,7 +3,7 @@ title: The Tests Route Package — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./routes-tests-package.md
-last_updated: 2026-11-23
+last_updated: 2026-12-26
 dependencies:
   - "tables: tests, questions, test_attempts, test_skill_ratings, user_skill_ratings, daily_test_loads, dim_word_senses, test_sentences, test_sentence_references, prestudy_sessions, exercises, exercise_attempts, flagged_inputs, users"
   - "RPCs: process_test_submission, process_dictation_submission, process_pinyin_submission, process_pitch_accent_submission, get_recommended_test, get_recommended_tests, apply_attempt_timing_and_progress, credit_study_time, update_vocabulary_from_word_tests_batch"
@@ -63,7 +63,7 @@ Reads: `tests`, `questions`, `dim_word_senses` (through the cached content), `te
 - `normalize_audio_url(test_data)`: an `audio_url` without `http` becomes `Config.get_audio_url(<slug part>)`; empty falls back to the slug-based CDN URL.
 - `GET /` `get_tests_with_ratings` (JWT): `list_tests_with_ratings(db, language_id?, difficulty?, limit=50)`.
 - `GET /<slug>` `get_test` (optional auth): `get_test_service().get_test_by_slug`; `404` unknown; with a valid token and `TestService.has_pending_dictation_slot` the `transcript` is `''`; without a token the response is `Cache-Control: private, max-age=60` (`_public_cacheable`).
-- `GET /test/<identifier>` `get_test_with_ratings` (optional auth): slug or UUID; `get_test_content(db, identifier, also=(ratings, dictation_pending, definition-language))` runs the per-user reads concurrently with whatever the content cache lacks; `?mode=dictation` or a pending dictation slot removes `transcript` and `vocab_token_map`; builds `definitions` per sense with the learner's definition language (`apply_definition_language_preference`), Chinese readings as tone-marked pinyin (`display_pronunciation`); response `{test_data, questions_data, skill_ratings, vocab_token_map, definitions, pinyin_payload?, pitch_payload?, furigana_payload?}`.
+- `GET /test/<identifier>` `get_test_with_ratings` (optional auth): slug or UUID; `get_test_content(db, identifier, also=(ratings, dictation_pending, definition-language))` runs the per-user reads concurrently with whatever the content cache lacks; `?mode=dictation` or a pending dictation slot removes `transcript` and `vocab_token_map`; builds `definitions` per sense with the learner's definition language (`apply_definition_language_preference`), Chinese readings as tone-marked pinyin (`display_pronunciation`); response `{test_data, questions_data, skill_ratings, vocab_token_map, definitions, ...payloads}`. `TEST_OPEN_PAYLOADS` says which payload columns each mode gets, when the test has them: `?mode=pinyin` `pinyin_payload`; `?mode=pitch_accent` `pitch_payload` and `furigana_payload`; `?mode=dictation` none; otherwise `furigana_payload`.
 - `GET /random`, `GET /recommended`: RPCs `get_recommended_test` and `get_recommended_tests(p_user_id, p_language_id)`; `language_id` via `parse_language_id` (`400` invalid); random answers `404` when empty. Recommended returns `{recommended_tests}`.
 - `GET /daily-load`, `POST /daily-load/complete`: `get_or_create_daily_load(user_id, language_id)`; `mark_daily_test_complete(user_id, language_id, test_id)` (`400 No attempt recorded today for this test` on `NoMatchingAttemptError`).
 - `GET /history`: `attempts.list_test_history(db, db, user_id, language_id?, test_type_id?, limit ≤ 100 (25), offset ≥ 0)` → `{tests: [...]}`.

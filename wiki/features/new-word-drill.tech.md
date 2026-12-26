@@ -9,7 +9,7 @@ dependencies:
   - "table: exercise_attempts (source column from migrations/prestudy_workflow.sql; new source value 'intro')"
   - "table: user_study_plans.new_words_per_day (default 5 → 10)"
   - "RPC: get_practice_session, ladder_new_word_state, ladder_record_attempt"
-  - "service: services/practice/new_word_admission.py (admit_daily_new_words, _gate_and_admit, _insert_ladder_rows; see [[features/practice-package.tech]])"
+  - "service: services/practice/new_word_admission.py (admit_daily_new_words, _admit, _insert_ladder_rows; see [[features/practice-package.tech]])"
   - "service: services/intro_drill.py (state machine, block builder, admit_prestudy, route_untaught, restart_if_demoted)"
   - "service: services/prestudy.py, routes/tests/prestudy.py prestudy evidence route"
   - "RPC: intro_commit_word (live); intro_due_words and intro_complete_session were planned and never built"
@@ -56,10 +56,8 @@ account). Where the build differs from the plan above, **this section wins**:
 6. **Extra rounds:** "new words" in an extra round are served as an intro block (session 1).
 7. **Admission:** all three insert paths (`_insert_ladder_rows`, `LadderService.init_ladder`,
    prestudy) create intro rows; the 3-exercise supply gate no longer rejects words while the drill is
-   on (starved words are still sent to generation). Since 2026-11-23 `_gate_and_admit` runs the
-   supply check **only on the senses it admits** (`head[:want]`): one query for any batch size (it
-   used to read the whole overfetched head: 2 queries at 10 words, 3 at 15). With the drill off the
-   gate still checks the whole head and admits only senses that pass. See the admission section of
+   on (starved words are still sent to generation). `_admit` reads the supply
+   **only of the senses it admits**, in one query for any batch size. See the admission section of
    [[features/practice-package.tech]].
 8. **Ring-2 restart:** first hooked in `LadderService.record_attempt`. Superseded: Practice attempts
    now move the ladder ([[decisions/ADR-041-practice-moves-the-ladder]]): the `record_exercise_attempt`
@@ -265,6 +263,8 @@ and offered with the "Learn new words" prompt (`static/js/session/tail.js` `spli
 Content is built by `services/intro_drill.build_block(db, user_id, language_id, due)` reusing
 `prestudy._load_senses`, `_load_exercises`, `trim_exercise`, `group_exercises`. Distractors:
 other due/known senses of the same language and part of speech (prestudy's rule without a passage).
+Its reads (exercises with content, senses, gloss plan, explanations, distractor pool) run side by side;
+`due_rows` filters by language inside the same `user_word_ladder` query.
 
 ### `POST /api/practice/intro/complete`
 - **Body:** `{block_id, results:[{sense_id, stage, target, counted, items, cold_correct, formats, passed}], attempts:[{sense_id, format, exercise_id?, correct, idk, first, ms, given}], active_ms, client_event_id}`
