@@ -30,6 +30,7 @@ from services import language_registry
 from services.dimension_service import DimensionService
 from services.dual_translation import prompts, provider_errors, explainer
 from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS, grade_tier0, _normalize_l2
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -215,7 +216,8 @@ def classify_target_words(
             continue
         seen.add(sense_id)
         mine = [t for t in surfaces if t[0] == sense_id]
-        lemma = lemmas.get(sense_id) or lemmas.get(str(sense_id))
+        headword = lemmas.get(sense_id) or lemmas.get(str(sense_id))
+        lemma = shown(headword, language_registry.id_of(l2_code))
         in_gold = mine[0][1] if mine else None
         row = {
             "sense_id": sense_id,
@@ -240,8 +242,10 @@ def classify_target_words(
             if err is not None:
                 overlap = (surface, err)
                 break
-        lemma_norm = _target_norm(lemma, l2_code) if lemma else ""
-        if lemma_norm and lemma_norm in repro_norm:
+        # Either spelling of a Japanese word counts, but する or ある would match
+        # inside other words.
+        spellings = [headword] if lemma == headword or len(lemma) < 3 else [headword, lemma]
+        if any(n and n in repro_norm for n in (_target_norm(w or "", l2_code) for w in spellings)):
             # The lemma was retrieved; a typed error on the same gold span says
             # the form was wrong (and names how), so it outranks the bare lemma
             # match for the evidence row.

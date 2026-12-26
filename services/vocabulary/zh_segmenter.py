@@ -17,6 +17,10 @@ Checking every jieba word against CC-CEDICT was measured and rejected: 863
 words in our tests are in jieba's dictionary but not CC-CEDICT, and most are
 fine for learners (打哈欠, 水资源, 可持续性). Single characters are never
 re-split. Deterministic.
+
+One more kind is split without a list: phrases that grammar builds afresh each
+time and no dictionary has as a word (每一件 "every one", 很慢 "very slow", 时会
+from 洗涤时会脱落, 看着 "watching"): ``is_grammar_phrase``.
 """
 
 from __future__ import annotations
@@ -90,9 +94,67 @@ def is_unverified_guess(word: str) -> bool:
     return w not in known_words()
 
 
+_DEGREE = frozenset('很太最更较')
+_NEGATION = frozenset('不没')
+_NUMBER = frozenset('一二两三四五六七八九十百千万几半数')
+_EACH = frozenset('每某各这那')
+# Everyday measure words only: 里, 座, 角, 等 and others mostly make names and
+# terms (五里河, 三角翼).
+_MEASURE = frozenset('个件条只本张块朵盏辆段顿句名位杯瓶把双支枝棵家份篇封秒')
+_NAME_TAGS = ('nr', 'ns', 'nt', 'nz', 'i')
+_ASPECT = frozenset('着过了')
+# Words that only do grammar: pronouns, auxiliaries, adverbs, prepositions,
+# conjunctions, and 时 after a clause.
+_GRAMMAR = frozenset('是会能要可在有了着过的得就都也又才只还再很最更越太不没时'
+                     '我你他她它们这那从把被给向对跟和与或但而则仍常总亦应若让')
+
+
+def is_grammar_phrase(word: str) -> bool:
+    """True for a phrase jieba's dictionary lists but nobody looks up: adverb +
+    adjective (很慢), 不/没 + verb or adjective (不难), number or determiner +
+    measure word (每一件, 两条线), only grammatical words (时会, 是从), or
+    verb + 着/过/了 (看着). Never a word of CC-CEDICT or the allow-list, which
+    holds the reviewed exceptions (不敢, 更何况). Numbers and pronouns jieba
+    does not tag as content (一个) are never vocabulary and stay whole."""
+    w = word.strip()
+    if len(w) < 2 or w in known_words() or not is_content_tag(_tag(w)):
+        return False
+    known = known_words()
+
+    def tagged(piece, *tags):
+        return (len(piece) == 1 or piece in known) and _tag(piece).startswith(tags)
+
+    if w[0] in _DEGREE and tagged(w[1:], 'a'):
+        return True
+    if w[0] in _NEGATION and len(w) == 2 and tagged(w[1:], 'a', 'v'):
+        return True
+    if w[-1] in _ASPECT and tagged(w[:-1], 'v'):
+        return True
+    if all(ch in _GRAMMAR for ch in w):
+        return True
+    start = 1 if w[0] in _EACH else 0
+    end = start
+    while end < len(w) and w[end] in _NUMBER:
+        end += 1
+    if not 0 < end < len(w) or w[end] not in _MEASURE or _tag(w).startswith(_NAME_TAGS):
+        return False
+    noun = w[end + 1:].removeprefix('钟') if w[end] == '秒' else w[end + 1:]
+    return not noun or tagged(noun, 'n', 'v')
+
+
+def _tag(word: str) -> str:
+    import jieba.posseg as pseg
+    return pos_overrides().get(word) or pseg.dt.word_tag_tab.get(word) or 'x'
+
+
+def is_not_a_word(word: str) -> bool:
+    """A fragment or phrase that must not be taught: reviewed, or by the rule."""
+    return word.strip() in forced_splits() or is_grammar_phrase(word)
+
+
 def _needs_split(word: str) -> bool:
     w = word.strip()
-    return len(w) >= 2 and (w in forced_splits() or is_unverified_guess(w))
+    return len(w) >= 2 and (is_not_a_word(w) or is_unverified_guess(w))
 
 
 def _max_match(word: str) -> list[str]:

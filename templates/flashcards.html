@@ -59,7 +59,6 @@
 
                         <div class="flashcard-content">
                             <div class="flashcard-word ld-tl" id="frontWord"></div>
-                            <div class="flashcard-pronunciation" id="frontPronunciation"></div>
                             <div class="flashcard-audio-prompt" id="frontAudio" style="display: none;">
                                 <button class="flashcard-audio-btn" id="playAudioBtn" type="button" data-i18n-aria="flashcards.tap_to_listen" aria-label="Tap to listen">
                                     <i class="fas fa-volume-up" aria-hidden="true"></i>
@@ -77,7 +76,10 @@
                         </div>
 
                         <div class="flashcard-content">
+                            <div class="flashcard-pronunciation" id="backPronunciation"></div>
                             <div class="flashcard-answer" id="backAnswer"></div>
+                            <div class="ld-muted" id="backNote" data-i18n="flashcards.not_translated" hidden>This meaning is not translated yet:</div>
+                            <div class="ld-tl" id="backUntranslated" hidden></div>
                             <div class="flashcard-context ld-tl" id="backContext"></div>
                         </div>
                     </div>

@@ -97,6 +97,11 @@ describe('grading and items', () => {
   it('English recall is case- and space-insensitive', () => {
     expect(gradeRecall('  Apple ', { lemma: 'apple' }, 'en')).toBe(true);
     expect(gradeRecall('appel', { lemma: 'apple' }, 'en')).toBe(false);
+    // A Japanese word is right in its usual spelling and in its dictionary one.
+    const word = { lemma: 'とても', headword: '迚も' };
+    expect(gradeRecall('とても', word, 'ja')).toBe(true);
+    expect(gradeRecall('迚も', word, 'ja')).toBe(true);
+    expect(gradeRecall('でも', word, 'ja')).toBe(false);
   });
 
   it('builds MC options that include the right answer once', () => {

@@ -14,6 +14,7 @@ from services.test_service import (
     TestService, NoMatchingAttemptError, get_test_service,
     get_test_content, get_test_skill_ratings, list_tests_with_ratings,
 )
+from services.vocabulary.usual_spelling import shown
 from utils.responses import (
     api_errors, api_success, bad_request, not_found, unauthorized,
 )
@@ -264,7 +265,7 @@ def get_test_with_ratings(identifier):
         for sense, gloss_row in zip(sense_rows, gloss_rows):
             vocab = sense.get('dim_vocabulary') or {}
             definitions[str(sense['id'])] = {
-                'word': vocab.get('lemma', ''),
+                'word': shown(vocab.get('lemma', ''), vocab.get('language_id')),
                 'definition': gloss_row['definition'],
                 'definition_language_id': gloss_row['definition_language_id'],
                 'definition_is_gloss': gloss_row['definition_is_gloss'],

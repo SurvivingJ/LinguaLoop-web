@@ -32,6 +32,12 @@ Routes are in `routes/flashcards.py` (blueprint `/api/flashcards`). The learner-
 - **Auth:** JWT required
 - **Query:** `language_id`
 - **Returns:** Array of flashcard objects with word sense details. `next_days` is `[again, hard, good, easy]`, the days until the card returns for each rating (`fsrs.next_gaps`), shown under the rating buttons on the page and in the session player
+- **Card fields built at serving**, from the one joined read plus the in-memory gloss pool:
+  - `lemma` — `usual_spelling.shown` ([[decisions/ADR-092-japanese-usual-spelling-on-screen]])
+  - `definition`, `definition_language_id`, `definition_is_gloss`; `definition_untranslated` is true when the learner's language was wanted and this `(vocab_id, sense_rank)` has no gloss; `main_gloss` is then the gloss of the word's rank-1 meaning, or null. The players label both (`flashcards.main_meaning`, `flashcards.not_translated`)
+  - `example_sentence` — the card's own, else the sense's, else empty: only one for which `services/vocabulary/example_sentences.py` `contains_word` is true
+  - `audio_url` — stored on the card. `_auto_create_flashcards` copies it from the word's `phonetic_recognition` exercise (`services/vocabulary/word_audio.py`); `scripts/fill_flashcard_audio.py` fills older cards
+- **Not returned:** cards whose sense is in `calibration_anchor_blocklist` (an anti-join in the same read). `due_card_count` in `services/study_session/session.py` uses the same filter, and no new card is made for such a sense
 
 ### `POST /api/flashcards/review`
 - **Purpose:** Submit review result and reschedule card

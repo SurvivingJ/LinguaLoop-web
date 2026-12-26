@@ -29,6 +29,7 @@ from typing import Optional
 
 from services import language_registry
 from services.supabase_factory import get_supabase_admin
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -197,6 +198,9 @@ def build_items(user_id: str, session: dict, count: int = 1) -> dict:
 
     payload = resp.data if isinstance(resp.data, dict) else {}
     items = payload.get('items') or []
+    if mode == MODE_DEFINITION:
+        for item in items:
+            item['lemma'] = shown(item.get('lemma'), session['word_language_id'])
     built = int(payload.get('built') or 0)
     skipped = int(payload.get('skipped') or 0)
     filled = int(payload.get('filled') or 0)

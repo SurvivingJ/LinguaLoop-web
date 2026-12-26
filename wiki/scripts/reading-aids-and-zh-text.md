@@ -61,11 +61,11 @@ python scripts/build_zh_pos_overrides.py --dry-run
 
 ## `retire_zh_fake_words.py`
 
-Run after adding a non-word to `data/lexicon/zh_split_words.txt`: takes it out of stored tests, questions, exercises and placement. Writes a backup first; `--restore` undoes it. `--words` limits the run to the words you just added; without it the run also cleans older words of the list from newer tests.
+Run after adding a non-word to `data/lexicon/zh_split_words.txt`, or after changing the grammar-phrase rule (`zh_segmenter.is_grammar_phrase`: 时会, 每一件): takes such words out of stored tests, questions, exercises and placement. Writes a backup first; `--restore` undoes it. `--words` limits the run to the words you just added; without it the run also cleans older words of the list from newer tests. `--list` prints every word with its tests and exercises. Words a learner uploaded or watches are left alone. To keep a word, add it to `data/lexicon/zh_extra_words.txt`.
 
 - **Writes:** `tests`, `test_sentences`, `questions`, exercises, `calibration_anchor_blocklist`
 - **Cost:** None
-- **Options:** `[--words A,B] [--apply] [--dry-run] [--restore BACKUP]`
+- **Options:** `[--words A,B] [--list] [--apply] [--dry-run] [--restore BACKUP]`
 
 ```bash
 python scripts/retire_zh_fake_words.py

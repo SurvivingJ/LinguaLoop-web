@@ -16,6 +16,7 @@ from services.concurrency import read_chunks
 from services.optional_rpc import call_bundle
 from services.vocabulary import knowledge_report
 from services.vocabulary.gloss_lookup import get_user_definition_language_id
+from services.vocabulary.usual_spelling import shown
 from services.vocabulary.word_lists import WordList
 
 logger = logging.getLogger(__name__)
@@ -79,7 +80,7 @@ def _reading(language_id: int, reading: Optional[str], pronunciation: Optional[s
 
 
 def _word(language_id: int, row: Mapping) -> dict:
-    return {'vocab_id': row['vocab_id'], 'word': row.get('lemma'), 'gloss': row.get('gloss'),
+    return {'vocab_id': row['vocab_id'], 'word': shown(row.get('lemma'), language_id), 'gloss': row.get('gloss'),
             'reading': _reading(language_id, row.get('reading'), row.get('pronunciation'))}
 
 
@@ -105,7 +106,7 @@ def _new_words(db, language_id: int, definition_language_id: int, vocab_ids: lis
                 + (0 if s.get('definition_level') == 'simple' else 1))
         if s.get('definition') and (v not in gloss or rank < gloss[v][0]):
             gloss[v] = (rank, s['definition'])
-    return [{'vocab_id': v, 'word': lemmas[v]['lemma'], 'gloss': gloss.get(v, (0, None))[1],
+    return [{'vocab_id': v, 'word': shown(lemmas[v]['lemma'], language_id), 'gloss': gloss.get(v, (0, None))[1],
              'reading': _reading(language_id, lemmas[v].get('reading'), pronunciation.get(v))}
             for v in vocab_ids if v in lemmas]
 

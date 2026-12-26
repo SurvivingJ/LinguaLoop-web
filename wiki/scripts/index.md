@@ -128,6 +128,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `build_exercise_gen_reference_set.py` | [[scripts/evaluation]] |
 | `build_gloss_pool_files.py` | [[scripts/exercises]] |
 | `build_ja_mora_trie.py` | [[scripts/exercises]] |
+| `build_ja_usual_spelling.py` | [[scripts/vocabulary-and-senses]] |
 | `build_language_registry_js.py` | [[scripts/drills-and-languages]] |
 | `build_test_sentences.py` | [[scripts/tests-and-topics]] |
 | `build_theme_tokens.py` | [[scripts/operations]] |
@@ -152,6 +153,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `export_sense_seed_worklist.py` | [[scripts/vocabulary-and-senses]] |
 | `export_tests_missing_senses.py` | [[scripts/vocabulary-and-senses]] |
 | `fat_seed_runner.py` | [[scripts/exercises]] |
+| `fill_flashcard_audio.py` | [[scripts/vocabulary-and-senses]] |
 | `fill_ladder_gaps.py` | [[scripts/exercises]] |
 | `find_faulty_exercises.py` | [[scripts/exercises]] |
 | `fit_tier_thresholds.py` | [[scripts/evaluation]] |

@@ -20,6 +20,8 @@ import logging
 import unicodedata
 from typing import Any, Dict, List, Optional
 
+from services.vocabulary.usual_spelling import shown
+
 logger = logging.getLogger(__name__)
 
 CJK_LANGUAGE_IDS = {1, 3}
@@ -80,7 +82,7 @@ def _knowledge(db, user_id: str, language_id: int) -> List[Dict[str, Any]]:
             .limit(_WORD_LIMIT).execute().data or [])
 
 
-def _senses(db, sense_ids: List[int]) -> Dict[int, Dict[str, Any]]:
+def _senses(db, sense_ids: List[int], language_id: int) -> Dict[int, Dict[str, Any]]:
     out: Dict[int, Dict[str, Any]] = {}
     for part in _chunks(sense_ids):
         rows = (db.table('dim_word_senses')
@@ -91,7 +93,7 @@ def _senses(db, sense_ids: List[int]) -> Dict[int, Dict[str, Any]]:
             if isinstance(voc, list):
                 voc = voc[0] if voc else {}
             out[int(r['id'])] = {
-                'lemma': voc.get('lemma'),
+                'lemma': shown(voc.get('lemma'), language_id),
                 'reading': voc.get('reading') or r.get('pronunciation') or '',
                 'definition': r.get('definition') or '',
             }
@@ -121,7 +123,7 @@ def build_tree(db, user_id: str, language_id: int) -> Dict[str, Any]:
                 'rootless': 0}
 
     know = _knowledge(db, user_id, language_id)
-    senses = _senses(db, sorted({int(k['sense_id']) for k in know if k.get('sense_id')}))
+    senses = _senses(db, sorted({int(k['sense_id']) for k in know if k.get('sense_id')}), language_id)
 
     # One entry per written word: several senses of 生 are one blossom, at its best stage.
     by_lemma: Dict[str, Dict[str, Any]] = {}

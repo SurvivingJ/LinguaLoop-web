@@ -30,6 +30,7 @@ from services.practice.constants import (
     SUPPLY_GATE_ROW_LIMIT,
     WRONG_ANSWER_ROW_LIMIT,
 )
+from services.vocabulary.sense_quarantine import quarantined_sense_ids
 
 logger = logging.getLogger(__name__)
 
@@ -552,7 +553,9 @@ class NewWordAdmissionMixin:
     def _gate_and_admit(
         self, candidates: List[int], want: int, language_id: int,
     ) -> List[int]:
-        """Admit the first ``want`` ranked candidates.
+        """Admit the first ``want`` ranked candidates that are not quarantined
+        (a wrong dictionary row, or not a word: a wrong answer in the word check
+        could still nominate one).
 
         Intro session 1 needs no ladder exercises (gloss + sentence +
         reading), so admission does not wait for exercise supply; admitted
@@ -563,7 +566,10 @@ class NewWordAdmissionMixin:
         """
         if not candidates or want <= 0:
             return []
-        admitted = candidates[:want]
+        blocked = quarantined_sense_ids(self.db, candidates)
+        admitted = [sid for sid in candidates if sid not in blocked][:want]
+        if not admitted:
+            return []
         supplied = self._senses_with_supply(admitted, language_id)
         starved = [sid for sid in admitted if sid not in supplied]
         if starved:

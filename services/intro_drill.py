@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional
 
 from services import language_registry, placement_tones
 from services.exercise_content import store
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -362,7 +363,7 @@ def _distractor_pool(db, language_id: int, gloss_lang: Optional[int], near_ids: 
         if r['id'] in exclude or not lemma or not r.get('definition') or lemma in seen:
             continue
         seen.add(lemma)
-        out.append({'lemma': lemma, 'def': r['definition'],
+        out.append({'lemma': shown(lemma, language_id), 'def': r['definition'],
                     'pos': (r.get('dim_vocabulary') or {}).get('part_of_speech')})
     random.Random(sum(near_ids)).shuffle(out)
     return out[:n]
@@ -370,6 +371,7 @@ def _distractor_pool(db, language_id: int, gloss_lang: Optional[int], near_ids: 
 
 def _block_exercises(db, language_id: int, sids: List[int], gloss_lang: Optional[int]) -> List[dict]:
     """The block words' ladder exercises, with content, ready for the learner."""
+    from services.vocabulary import usual_spelling
     from services.vocabulary_ladder import definition_serving
     ex_rows = list(
         db.table('exercises')
@@ -386,6 +388,7 @@ def _block_exercises(db, language_id: int, sids: List[int], gloss_lang: Optional
                                 nl_language_id=gloss_lang, sense_key='word_sense_id')
     from services.vocabulary_ladder import form_names
     form_names.attach(ex_rows, nl_language_id=gloss_lang)
+    usual_spelling.show_in_exercises(ex_rows, language_id)
     # Spot-the-error feedback in the learner's language (ADR-064).
     from services import exercise_explanations
     exercise_explanations.prepare_items(db, ex_rows, language_id=int(language_id),
@@ -436,18 +439,21 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
         if not d:
             continue
         rd = _reading(s, lang)
-        sent = _blank(ex, s['lemma'])
+        sent = _blank(ex, s['lemma']) or _blank(ex, s.get('headword'))
         groups = by_sense.get(sid, {})
         formats = word_formats(stage, lang, asks_reading(s['lemma'], lang, rd), sent is not None, set(groups))
         words.append({
             'sense_id': sid, 'stage': stage, 'target': INTRO_TARGETS[stage], 'pos': s.get('pos'),
             'cap': INTRO_ITEM_CAPS[stage], 'cold': stage >= 2,
-            'lemma': s['lemma'], 'reading': rd, 'gloss': d,
+            'lemma': s['lemma'], 'headword': s.get('headword') or s['lemma'], 'reading': rd, 'gloss': d,
             'sentence': sent, 'example': ex or None, 'formats': formats,
             'exercises': {g: v[:2] for g, v in groups.items()},
         })
     if not words:
         return None
+    # 為る and する are two entries of one word: never an option beside itself.
+    own = {w['lemma'] for w in words}
+    pool = [p for p in pool if p['lemma'] not in own]
     items = sum(INTRO_STAGE_ITEMS_EST[w['stage']] for w in words)
     return {
         'id': block_id,

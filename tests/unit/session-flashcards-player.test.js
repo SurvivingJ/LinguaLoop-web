@@ -124,7 +124,9 @@ describe('flashcards player', () => {
   it('shows when each rating brings the card back, from its own schedule', async () => {
     window.authFetch = vi.fn(async () => ({
       ok: true,
-      json: async () => ({ data: { cards: [{ ...CARDS[0], next_days: [1, 15, 29, 67] }, CARDS[1]] } }),
+      json: async () => ({
+        data: { cards: [{ ...CARDS[0], next_days: [1, 15, 29, 67] }, CARDS[1]] },
+      }),
     }));
     const { c } = await setup();
     const gaps = () => [...c.querySelectorAll('.fc-rate small')].map((n) => n.textContent);
@@ -149,8 +151,67 @@ describe('flashcards player', () => {
   });
 
   it('an empty deck completes the block', async () => {
-    window.authFetch = vi.fn(async () => ({ ok: true, json: async () => ({ data: { cards: [] } }) }));
+    window.authFetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ data: { cards: [] } }),
+    }));
     const { ctx } = await setup();
     expect(ctx.onComplete).toHaveBeenCalledWith({ reviewed: 0 });
+  });
+});
+
+describe('flashcards player: what the two sides show', () => {
+  const shown = async (card) => {
+    CARDS.splice(0, 2, card);
+    const { c } = await setup();
+    const back = c.querySelector('#fcBack');
+    return {
+      front: c.querySelector('[data-fc-card]').textContent.replace(back.textContent, ''),
+      back,
+    };
+  };
+  let kept;
+  beforeEach(() => (kept = CARDS.slice()));
+  afterEach(() => CARDS.splice(0, CARDS.length, ...kept));
+
+  it('keeps the reading for the back, with the recording', async () => {
+    const play = vi.fn(() => Promise.resolve());
+    const urls = [];
+    vi.stubGlobal('Audio', function (url) {
+      urls.push(url);
+      this.play = play;
+    });
+    const { front, back } = await shown({
+      card_id: 'c1',
+      lemma: '木',
+      pronunciation: 'mù',
+      definition: 'tree',
+      audio_url: '/mu.mp3',
+    });
+    expect(front).toContain('木');
+    expect(front).not.toContain('mù');
+    expect(back.textContent).toContain('mù');
+    back.querySelector('[data-fc-audio]').click();
+    expect(urls).toEqual(['/mu.mp3']);
+    expect(play).toHaveBeenCalledOnce();
+    vi.unstubAllGlobals();
+  });
+
+  it('has no listen button without a recording', async () => {
+    const { back } = await shown({ card_id: 'c1', lemma: '木', definition: 'tree' });
+    expect(back.querySelector('[data-fc-audio]')).toBeNull();
+  });
+
+  it('labels a definition that is not translated', async () => {
+    const { back } = await shown({
+      card_id: 'c1',
+      lemma: '环境',
+      definition: '周围的自然条件',
+      definition_untranslated: true,
+      main_gloss: 'environment',
+    });
+    expect(back.textContent).toContain('Main meaning: environment');
+    expect(back.textContent).toContain('not translated yet');
+    expect(back.querySelector('.fc-player__def').textContent).not.toContain('周围');
   });
 });

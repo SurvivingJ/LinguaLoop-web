@@ -262,7 +262,8 @@ export function gradeReading(input, word, lang) {
 
 export function gradeRecall(input, word, lang) {
   if (!String(input).trim()) return false;
-  if (norm(input) === norm(word.lemma)) return true;
+  // A Japanese word shown as とても is also right as 迚も (its dictionary headword).
+  if ([word.lemma, word.headword].some((w) => w && norm(input) === norm(w))) return true;
   return lang !== 'en' && !!word.reading && gradeReading(input, word, lang);
 }
 
