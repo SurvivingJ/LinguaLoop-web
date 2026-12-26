@@ -103,7 +103,7 @@ def test_a_learner_away_from_the_screen_counts_as_two_minutes(db):
 
 
 def test_a_five_minute_review_is_filled_at_the_learners_speed(db):
-    db(f"""INSERT INTO dim_practice_modes VALUES ('maintenance', true, '{{"alpha":0,"beta":0,"gamma":0,"delta":1}}');
+    db("""INSERT INTO dim_practice_modes VALUES ('maintenance', true, '{"alpha":0,"beta":0,"gamma":0,"delta":1}');
         ALTER TABLE user_word_ladder ADD COLUMN IF NOT EXISTS intro_stage integer;
         CREATE OR REPLACE FUNCTION bkt_effective_p_known(numeric, timestamptz, numeric, integer)
             RETURNS numeric LANGUAGE sql AS 'SELECT $1';""")

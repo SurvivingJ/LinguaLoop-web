@@ -531,3 +531,6 @@ Owner: "Change the apps rule". A content write now marks an exercise only when i
 
 ## [2026-12-26] merge | origin/main into the wiki and explanations branch
 Five wiki pages clashed: kept the reorganised pages, added main's new entries (translation question check, load test), put the log entries of both in date order. Links to two deleted service files in the May code review became plain text. Python 7,836 and browser-side 1,889 tests pass with main's new package versions.
+
+## [2026-12-26] fix | TASK-1384: quick right answers count as Good; real times on the rating buttons
+Owner: "Prepare the change". A right exercise answer in under 5 seconds counted as Easy, which since TASK-1371 meant gaps of 6, 48 and 325 days; it is now Good (2, 7, 21 days). The flashcard buttons show each card's own next gap (`next_days`) instead of fixed times. A style error in one test file had kept CI from running the Python tests since 23 December; fixed. No database change. Pages updated: 4.

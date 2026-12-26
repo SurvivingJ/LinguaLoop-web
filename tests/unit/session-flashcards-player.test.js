@@ -121,6 +121,21 @@ describe('flashcards player', () => {
     expect(ctx.onComplete).toHaveBeenCalledWith({ reviewed: 1 });
   });
 
+  it('shows when each rating brings the card back, from its own schedule', async () => {
+    window.authFetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ data: { cards: [{ ...CARDS[0], next_days: [1, 15, 29, 67] }, CARDS[1]] } }),
+    }));
+    const { c } = await setup();
+    const gaps = () => [...c.querySelectorAll('.fc-rate small')].map((n) => n.textContent);
+    c.querySelector('[data-fc-reveal]').click();
+    expect(gaps()).toEqual(['1 day', '15 days', '29 days', '67 days']);
+    c.querySelector('[data-fc-rating="3"]').click();
+    c.querySelector('[data-fc-reveal]').click();
+    // No schedule from the server: no made-up times.
+    expect(gaps()).toEqual(['', '', '', '']);
+  });
+
   it('uses a prefetched due list instead of loading again', async () => {
     const item = {
       kind: 'flashcards',

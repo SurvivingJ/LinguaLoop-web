@@ -106,6 +106,7 @@
           back: c.definition,
           context: c.example_sentence || '',
           audio_url: c.audio_url,
+          next_days: c.next_days,
         });
 
         // Listening card (only if audio available)
@@ -119,6 +120,7 @@
             back: c.lemma + (c.pronunciation ? ` (${c.pronunciation})` : ''),
             context: c.definition,
             audio_url: c.audio_url,
+            next_days: c.next_days,
           });
         }
       });
@@ -219,11 +221,39 @@
     els.backAnswer.textContent = card.back;
     els.backContext.textContent = card.context || '';
 
+    renderGaps(card);
+
     // Progress
     els.currentCardNum.textContent = state.currentIndex + 1;
     els.totalCards.textContent = state.filteredCards.length;
     els.progressFill.style.width =
       ((state.currentIndex + 1) / state.filteredCards.length) * 100 + '%';
+  }
+
+  // "29 days" under each rating, from the card's own schedule (next_days:
+  // again, hard, good, easy). Blank while a card reviewed today waits for its
+  // new schedule.
+  function renderGaps(card) {
+    document.querySelectorAll('.flashcard-rating-btn').forEach(function (btn) {
+      const days = (card.next_days || [])[btn.dataset.rating - 1];
+      let text = '';
+      if (days) {
+        text = window.LinguaI18n
+          ? window.LinguaI18n.t('flashcards.next_days', { count: days })
+          : days === 1
+            ? '1 day'
+            : `${days} days`;
+      }
+      btn.querySelector('.flashcard-rating-hint').textContent = text;
+    });
+  }
+
+  // A review changes the schedule of every copy of the card: its listening
+  // side, and the repeat queued after "again".
+  function setGaps(cardId, nextDays) {
+    state.allCards.concat(state.filteredCards).forEach(function (c) {
+      if (c.card_id === cardId) c.next_days = nextDays;
+    });
   }
 
   function flipCard() {
@@ -244,6 +274,7 @@
     rating = parseInt(rating);
     state.ratings[rating] = (state.ratings[rating] || 0) + 1;
     state.reviewed++;
+    setGaps(card.card_id, null);
 
     // Submit review to API (fire-and-forget). active_ms / client_event_id
     // feed the weekly "Studied this week" minutes (static/js/active-timer.js).
@@ -256,6 +287,16 @@
       .authFetch('/api/flashcards/review', {
         method: 'POST',
         body: JSON.stringify(reviewBody),
+      })
+      .then(function (resp) {
+        return resp.ok ? resp.json() : null;
+      })
+      .then(function (data) {
+        if (!data) return;
+        setGaps(card.card_id, data.next_days);
+        // The repeat may already be on screen (not the card sliding out).
+        const showing = state.filteredCards[state.currentIndex];
+        if (showing && showing !== card && showing.card_id === card.card_id) renderGaps(showing);
       })
       .catch(function (e) {
         console.error('Review submit failed:', e);
