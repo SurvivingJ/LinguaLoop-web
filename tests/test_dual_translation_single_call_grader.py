@@ -776,7 +776,7 @@ class TestSpanLocation:
         assert [e['learner_form'] for e in contract['errors']] == ['was']
         sc = contract['grader_trace']['single_call']
         assert sc['errors_raw'] == 2 and sc['errors_kept'] == 1
-        assert sc['dropped'] == {'invalid_entry': 0, 'unknown_type': 0, 'low_confidence': 0,
+        assert sc['dropped'] == {'invalid_entry': 0, 'unknown_type': 0, 'outside_source': 0, 'low_confidence': 0,
                                  'span_unlocatable': 1, 'decode_rejected': 0}
         assert sc['dropped_total'] == 1
         assert contract['scores']['accuracy'] == 3  # only the kept error is scored
@@ -1077,7 +1077,7 @@ class TestTraceAndAssets:
         assert sc['used'] is True and sc['path'] == 'primary'
         assert sc['model'] == PRIMARY and sc['provider'] == 'TestProvider'
         assert sc['prompt_version'] == sc_prompts.PROMPT_VERSION
-        assert sc['prompt_variant'] == 'v2'
+        assert sc['prompt_variant'] == 'v3'
         assert sc['parse_status'] == 'ok'
         assert sc['usage'] == {'in': 1700, 'out': 60, 'cached': 1024, 'reasoning': 0}
         assert sc['cost_usd'] == pytest.approx(0.00006)
@@ -1197,6 +1197,7 @@ class TestPrompt:
         assert 'free translations' not in call['system']
         assert call['user'] == (
             "Learner's L1: Chinese (Mandarin, simplified).\n"
+            'SRC: (not available; judge against REF)\n'
             'S1 SAME: First, you need an Arduino board.\n'
             'S2 REF: This is a small computer.\n'
             'S2 LRN: This was a small computer.\n'
@@ -1213,7 +1214,7 @@ class TestPrompt:
         assert schema['schema']['required'] == ['errors', 'naturalness', 'range']
         item = schema['schema']['properties']['errors']['items']
         assert item['required'] == [
-            'sentence', 'learner_quote', 'reference_quote', 'type', 'severity',
+            'sentence', 'learner_quote', 'reference_quote', 'source_quote', 'type', 'severity',
             'confidence', 'source', 'explanation',
         ]
         assert item['properties']['type']['enum'] == list(sc_prompts.TYPE_IDS['en'])
@@ -1225,7 +1226,7 @@ class TestPrompt:
 
     def test_prompt_version_was_bumped_from_the_track_b_port(self):
         assert sc_prompts.PROMPT_VERSION != 'dt-single-call/p1_expl/2026-11-14'
-        assert sc_prompts.PROMPT_VERSION.startswith('dt-single-call/v2')
+        assert sc_prompts.PROMPT_VERSION.startswith('dt-single-call/v3')
 
     def test_error_instructions_come_before_the_judgment_instructions(self):
         for l2 in ('en', 'zh', 'ja'):
@@ -1233,8 +1234,59 @@ class TestPrompt:
             assert system.index('Find every translation error') < system.index('Error types (pick exactly one id')
             assert system.index('Error types (pick exactly one id') < system.index('After the error list, judge')
             assert system.endswith('Band descriptors:\n- naturalness: 4=x')
-            for field in ('learner_quote', 'reference_quote', 'confidence', 'source', 'explanation'):
+            for field in ('learner_quote', 'reference_quote', 'source_quote', 'confidence', 'source', 'explanation'):
                 assert f'- {field}:' in system
+
+
+class TestSource:
+    """ADR-091: the learner translates from the prompt, so what only the reference says is
+    not an error. The real case: the prompt says "The dentist", the reference 牙医叔叔."""
+
+    GOLD = '今天我去看了牙医。牙医叔叔说我的牙齿需要清洁。'
+    LRN = '今天我去看了牙医。牙医说我的牙齿要清洁。'
+    SRC = 'Today I went to see the dentist. The dentist said my teeth needed cleaning.'
+
+    def _errors(self, monkeypatch, *entries, src=SRC):
+        model = _use_model(monkeypatch, {PRIMARY: {'errors': list(entries)}})
+        contract = _grade(self.GOLD, self.LRN, 'zh', source_text=src)
+        return contract, model.calls
+
+    def _omission(self, source_quote):
+        return {**_entry(2, '牙医说', 'omission', 'minor', ref='牙医叔叔说'), 'source_quote': source_quote}
+
+    def test_the_grader_is_shown_what_the_learner_translated_from(self, monkeypatch, logged):
+        _, calls = self._errors(monkeypatch)
+        assert f'SRC: {self.SRC}\n' in calls[0]['user']
+        assert 'The learner never saw REF' in calls[0]['system']
+
+    @pytest.mark.parametrize('quote', ['', '  ', 'dentist uncle'])
+    def test_an_omission_the_prompt_never_mentioned_is_dropped(self, monkeypatch, logged, quote):
+        contract, _ = self._errors(monkeypatch, self._omission(quote))
+        assert contract['errors'] == [] and contract['scores']['fidelity'] == 4
+        sc = contract['grader_trace']['single_call']
+        assert sc['dropped']['outside_source'] == 1 and sc['parse_status'] == 'ok'
+
+    def test_an_omission_of_something_the_prompt_says_is_kept(self, monkeypatch, logged):
+        contract, _ = self._errors(monkeypatch, self._omission('the Dentist said'))
+        assert [e['subtype'] for e in contract['errors']] == ['omission']
+
+    @pytest.mark.parametrize('quote,kept', [('They', []), ('', ['addition'])])
+    def test_an_addition_is_an_error_only_when_the_prompt_does_not_say_it(self, monkeypatch, logged, quote, kept):
+        _use_model(monkeypatch, {PRIMARY: {'errors': [
+            {**_entry(1, '彼らは', 'addition', 'minor', ref=''), 'source_quote': quote}]}})
+        contract = _grade('カバンに入れます。', '彼らはカバンに入れます。', 'ja',
+                          source_text='They put it in their bag.')
+        assert [e['subtype'] for e in contract['errors']] == kept
+
+    def test_without_a_prompt_text_nothing_is_dropped(self, monkeypatch, logged):
+        contract, _ = self._errors(monkeypatch, self._omission(''), src=None)
+        assert len(contract['errors']) == 1
+
+    def test_other_types_need_no_prompt_words(self, monkeypatch, logged):
+        contract, _ = self._errors(
+            monkeypatch, {**_entry(2, '要', 'word_choice', 'minor', ref='需要'), 'source_quote': ''})
+        assert len(contract['errors']) == 1
+
 
 # ---------------------------------------------------------------------------
 # Persistence (routes)

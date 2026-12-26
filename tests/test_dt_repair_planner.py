@@ -56,7 +56,7 @@ class TestSentences:
     def test_rule1_range_passage(self):
         gold = "A one. B two."
         m = sentences.sentence_model(gold, gold)
-        db = self._db([{"id": 1, "idx": 3}, {"id": 2, "idx": 4}],
+        db = self._db([{"id": 1, "test_id": "t", "idx": 3}, {"id": 2, "test_id": "t", "idx": 4}],
                       [{"sentence_id": 1, "l1_text": "甲。", "review_verdict": "pass"},
                        {"sentence_id": 2, "l1_text": "乙。", "review_verdict": "rewritten"}])
         passage = {"sentence_start": 3, "sentence_end": 4, "source_ref_id": "t"}

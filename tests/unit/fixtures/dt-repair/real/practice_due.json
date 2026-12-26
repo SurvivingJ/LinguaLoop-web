@@ -18,7 +18,7 @@
     "learner_marks": [
      [
       25,
-      35
+      32
      ]
     ],
     "learner_sentence": "You can make many things without it.",
@@ -26,6 +26,13 @@
     "position": 0,
     "prompt_l1": "你可以用它做很多东西。",
     "prompt_l1_passage": null,
+    "reasons": [
+     {
+      "kind": "意思相反",
+      "lang": "zh",
+      "text": "把“without it”和原文的意思比一比：是不是一个肯定、一个否定？是什么让意思反过来了？"
+     }
+    ],
     "sentence_index": 2,
     "state": "open",
     "step_kind": "repair",
@@ -63,6 +70,13 @@
     "position": 1,
     "prompt_l1": "这是一个在实践中学习的好方法。",
     "prompt_l1_passage": null,
+    "reasons": [
+     {
+      "kind": "语体不符",
+      "lang": "zh",
+      "text": "把“sick”和前后句子放在一起读：语气一致吗？用文章的风格该怎么说？"
+     }
+    ],
     "sentence_index": 0,
     "state": "open",
     "step_kind": "repair",
