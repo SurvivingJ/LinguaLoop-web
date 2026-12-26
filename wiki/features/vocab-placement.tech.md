@@ -137,7 +137,7 @@ integers). Word choice, item building and grading run in SQL, in **one round tri
 | language | meaning item | reading item | reading-exempt words |
 |---|---|---|---|
 | **zh** | the word in characters only (no pinyin line); four definitions in the definition language D from the definition cache (first 3 cached foils, as the check); "I don't know" | the same word; four **tone-marked pinyin** strings (`calibration_display_pronunciation`) under rule 4: the key K from the word's native rank-1 row, a tone variant K′ of K, one cached segmental foil F (rule 3) and a tone variant F′ of F; "I don't know"; prompt "Choose the pinyin" | none. The 9 zh rows with no tone mark at all [AUD §2.3] are not reading-ready |
-| **ja** | the word as written (kanji, kanji+kana or kana), no reading line | the same word; four **hiragana** readings (key from the native rank-1 row, 3 sampled foils under rules 3 and 3b); prompt "Choose the reading" | **kana-only lemmas** (`^[ぁ-ゟァ-ヿー・]+$`): their written form is their reading. Rows whose reading contains romaji or kanji (7 data errors [AUD §2.3]) are not reading-ready |
+| **ja** | the word in its usual spelling (kanji, kanji+kana or kana; ADR-092), no reading line; the reading question shows the stored kanji headword | the same word; four **hiragana** readings (key from the native rank-1 row, 3 sampled foils under rules 3 and 3b); prompt "Choose the reading" | **kana-only lemmas** (`^[ぁ-ゟァ-ヿー・]+$`): their written form is their reading. Rows whose reading contains romaji or kanji (7 data errors [AUD §2.3]) are not reading-ready |
 | **en** | the word; four definitions in D | none | all |
 
 **Placement item rules (DECISION, ADR-057):**

@@ -26,6 +26,7 @@ from services import language_registry
 from services import placement_design as pd
 from services.supabase_factory import get_supabase_admin
 from services.vocabulary import knowledge_estimate as ke
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -258,12 +259,20 @@ _KANA_ONLY = re.compile(r'^[ぁ-ゟァ-ヿー・]+$')
 
 
 def reading_exempt(language_id: int, lemma: Optional[str]) -> bool:
-    """en words and ja kana-only lemmas have no reading item (vocab-placement tech §2)."""
+    """en words and ja words written in kana have no reading item (vocab-placement tech §2)."""
     if int(language_id) == pd.LANG_EN:
         return True
     if int(language_id) == pd.LANG_JA:
-        return bool(lemma) and bool(_KANA_ONLY.match(lemma))
+        return bool(lemma) and bool(_KANA_ONLY.match(shown(lemma, language_id)))
     return False
+
+
+def _in_usual_spelling(part: Optional[dict], language_id: int) -> Optional[dict]:
+    """An item or a reveal with its word as learners meet it (とても, not 迚も). A
+    reading item keeps the kanji: the kana would be its answer."""
+    if part and part.get('lemma') and part.get('kind') != 'reading':
+        return {**part, 'lemma': shown(part['lemma'], language_id)}
+    return part
 
 
 def _session_by_id(session_id: str) -> Optional[dict]:
@@ -411,7 +420,7 @@ def start(user_id: str, language_id: int, definition_language_id: int, *, stated
     if open_s:
         item = _resume_item(user_id, open_s)
         tallies = _cache_get(open_s['id']) or _tallies_from_inputs(_session_inputs(user_id, open_s), language_id)
-        return {'session_id': str(open_s['id']), 'item': item, 'resumed': True,
+        return {'session_id': str(open_s['id']), 'item': _in_usual_spelling(item, language_id), 'resumed': True,
                 'progress': _progress(tallies, language_id), 'can_stop': pd.can_end_now(tallies)}
     if _starts_today(user_id, language_id, now) >= DAILY_STARTS_PER_LANGUAGE:
         raise PlacementError('You can start at most 3 placements per language per day', 429, 'RATE_LIMITED')
@@ -425,7 +434,7 @@ def start(user_id: str, language_id: int, definition_language_id: int, *, stated
         raise PlacementError('No words are ready for a placement in this language yet', 404, 'NOT_FOUND')
     tallies = _empty_tallies(language_id)
     _cache_put(session['id'], tallies, item)
-    return {'session_id': str(session['id']), 'item': item, 'resumed': False,
+    return {'session_id': str(session['id']), 'item': _in_usual_spelling(item, language_id), 'resumed': False,
             'progress': _progress(tallies, language_id), 'can_stop': False}
 
 
@@ -487,7 +496,8 @@ def answer(user_id: str, session_id: str, response_id: int, position: Optional[i
         if reason is not None:
             result = finish(user_id, session, reason, tallies=tallies)
             next_item, done = None, True
-    body = {'answer': out.get('answer'), 'reveal': reveal, 'next_item': next_item, 'done': done,
+    body = {'answer': out.get('answer'), 'reveal': _in_usual_spelling(reveal, lang),
+            'next_item': _in_usual_spelling(next_item, lang), 'done': done,
             'result': result, 'can_stop': (not done) and pd.can_end_now(tallies),
             'needed': pd.needed_for_result(tallies), 'progress': _progress(tallies, lang)}
     if result:
@@ -563,7 +573,7 @@ def _lists_for(session_id: str, language_id: int) -> dict:
 
 def _word_lists(words: list[dict], language_id: int) -> dict:
     groups = pd.word_groups(words, language_id)
-    lemma_of = {int(w['vocab_id']): w.get('lemma') for w in words if w.get('vocab_id') is not None}
+    lemma_of = {int(w['vocab_id']): shown(w.get('lemma'), language_id) for w in words if w.get('vocab_id') is not None}
     return {g: [{'vocab_id': v, 'lemma': lemma_of.get(int(v))} for v in ids]
             for g, ids in groups['vocab_ids'].items()}
 

@@ -143,6 +143,9 @@ class _Q:
         self.filters.append(lambda r: r.get(k) == v)
         return self
 
+    def is_(self, _k, _v):               # quarantine filter on an embedded table
+        return self
+
     def in_(self, k, vs):
         self.filters.append(lambda r: r.get(k) in vs)
         return self

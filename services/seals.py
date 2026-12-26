@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional
 
 from services.concurrency import run_parallel
 from services.day_boundary import local_date, resolve_zone
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -160,7 +161,7 @@ def _pick_words(rows: List[Dict[str, Any]], zone, days: set) -> Dict[str, Dict[s
     return out
 
 
-def _lemmas(db, sense_ids: List[int]) -> Dict[int, str]:
+def _lemmas(db, sense_ids: List[int], language_id: int) -> Dict[int, str]:
     out: Dict[int, str] = {}
     for i in range(0, len(sense_ids), 200):
         part = sense_ids[i:i + 200]
@@ -171,7 +172,7 @@ def _lemmas(db, sense_ids: List[int]) -> Dict[int, str]:
             if isinstance(voc, list):
                 voc = voc[0] if voc else {}
             if voc.get('lemma'):
-                out[int(r['id'])] = voc['lemma']
+                out[int(r['id'])] = shown(voc['lemma'], language_id)
     return out
 
 
@@ -224,7 +225,7 @@ def month_seals(db, user_id: str, language_id: int, month_start: date, tz_name: 
         if d in month_days:
             kind.setdefault(d, 'part')
     picked = _pick_words(words, zone, set(kind))
-    lemma = _lemmas(db, sorted({int(r['sense_id']) for r in picked.values() if r.get('sense_id')}))
+    lemma = _lemmas(db, sorted({int(r['sense_id']) for r in picked.values() if r.get('sense_id')}), language_id)
 
     days = []
     for d in sorted(kind):

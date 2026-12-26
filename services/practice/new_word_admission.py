@@ -30,6 +30,7 @@ from services.practice.constants import (
     SUPPLY_GATE_ROW_LIMIT,
     WRONG_ANSWER_ROW_LIMIT,
 )
+from services.vocabulary.sense_quarantine import quarantined_sense_ids
 
 logger = logging.getLogger(__name__)
 
@@ -289,11 +290,15 @@ class NewWordAdmissionMixin:
             st = st[0] if st else None
         if not isinstance(st, dict):
             return None
-        # An admitted word the learner has since shown to know is not taught, so it
-        # must not hold a place in the quota either (ADR-093).
+        # An admitted word that is never taught must not hold a place in the quota: one
+        # the learner has since shown to know (ADR-093), or a quarantined one.
         from services.prestudy import rated_known
         admitted_ids = list(st.get('unstarted_sense_ids') or [])
-        known = rated_known(self.db, user_id, language_id, admitted_ids)
+        known, blocked = run_parallel(
+            lambda: rated_known(self.db, user_id, language_id, admitted_ids),
+            lambda: quarantined_sense_ids(self.db, admitted_ids),
+        )
+        untaught = known | blocked
 
         return {
             'timezone':      tz,
@@ -302,9 +307,9 @@ class NewWordAdmissionMixin:
             'effective':     effective,
             'level':         level,
             'governor':      gov,
-            'unstarted':     max(0, int(st.get('unstarted') or 0) - len(known)),
+            'unstarted':     max(0, int(st.get('unstarted') or 0) - len(untaught)),
             'started_today': int(st.get('started_today') or 0),
-            'unstarted_sense_ids': [s for s in admitted_ids if int(s) not in known],
+            'unstarted_sense_ids': [s for s in admitted_ids if int(s) not in untaught],
         }
 
     def admit_daily_new_words(
@@ -495,7 +500,8 @@ class NewWordAdmissionMixin:
         word quizzes) -> Queue A2 (calibration wrongs; one wrong answer is
         enough) -> Queue B (lookahead cohorts, empty until built). A later queue
         is consulted only if the earlier ones did not fill ``want``. No
-        frequency-based cold-start queue. ``evidence``: the results of
+        frequency-based cold-start queue. Quarantined senses (a wrong dictionary
+        row, or not a word) are never nominated. ``evidence``: the results of
         ``_nomination_reads`` when the caller has already made them.
         """
         admitted: List[int] = []
@@ -510,8 +516,12 @@ class NewWordAdmissionMixin:
         # A passage word is evidence that the learner met it, not that it is new to
         # them: leave out what the app already rates as known (ADR-093).
         from services.prestudy import rated_known
-        known = rated_known(self.db, user_id, language_id, [c['sense_id'] for c in a1])
-        admitted += [c['sense_id'] for c in a1 if c['sense_id'] not in known][:want]
+        ids = [c['sense_id'] for c in a1]
+        known, blocked = run_parallel(
+            lambda: rated_known(self.db, user_id, language_id, ids),
+            lambda: quarantined_sense_ids(self.db, ids),
+        )
+        admitted += [s for s in ids if s not in known and s not in blocked][:want]
         taken.update(admitted)
 
         if len(admitted) < want:
@@ -523,7 +533,8 @@ class NewWordAdmissionMixin:
             p_a2, p_a2r = self._placement_candidates(
                 user_id, language_id, taken | set(a2), pledger, native=native)
             ranked = _interleave(a2 + [s for s in p_a2 if s not in a2], p_a2r)
-            got = ranked[:want - len(admitted)]
+            blocked = quarantined_sense_ids(self.db, ranked)
+            got = [s for s in ranked if s not in blocked][:want - len(admitted)]
             admitted += got
             taken.update(got)
 

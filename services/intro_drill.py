@@ -27,6 +27,7 @@ from typing import Any, Dict, List, Optional
 from services import drill_distractors, language_registry, placement_tones
 from services.concurrency import run_parallel
 from services.exercise_content import store
+from services.vocabulary.usual_spelling import show_in_exercises
 
 logger = logging.getLogger(__name__)
 
@@ -194,11 +195,13 @@ def _today(db, user_id: str, language_id: int) -> date:
 
 
 def due_rows(db, user_id: str, language_id: int, today: date) -> List[dict]:
-    """Intro rows of this language due today (stage-1 quota not applied)."""
+    """Intro rows of this language due today (stage-1 quota not applied), without
+    quarantined senses (a wrong dictionary row, or not a word)."""
     rows = db.table('user_word_ladder').select(
         'sense_id, intro_stage, intro_due_date, intro_history, created_at, '
-        'dim_word_senses!inner(dim_vocabulary!inner(language_id))'
-    ).eq('user_id', user_id).eq('word_state', 'intro') \
+        'dim_word_senses!inner(dim_vocabulary!inner(language_id), calibration_anchor_blocklist())'
+    ).is_('dim_word_senses.calibration_anchor_blocklist', 'null') \
+        .eq('user_id', user_id).eq('word_state', 'intro') \
         .eq('dim_word_senses.dim_vocabulary.language_id', language_id) \
         .lte('intro_due_date', today.isoformat()).limit(500).execute().data or []
     return [{k: v for k, v in r.items() if k != 'dim_word_senses'} for r in rows]
@@ -408,6 +411,7 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
     # item that cannot be shown in it is dropped like a missing one.
     definition_serving.apply(plan, ex_rows, sense_key='word_sense_id')
     form_names.attach(ex_rows, nl_language_id=gloss_lang)
+    show_in_exercises(ex_rows, language_id)
     # Spot-the-error feedback in the learner's language (ADR-064).
     exercise_explanations.prepare_items(db, ex_rows, id_key='id', prefetched=explained, **serving)
     by_sense: Dict[int, Dict[str, list]] = {}
@@ -430,14 +434,14 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
         if not d:
             continue
         rd = _reading(s, lang)
-        sent = _blank(ex, s['lemma'])
+        sent = _blank(ex, s['lemma']) or _blank(ex, s.get('headword'))
         groups = by_sense.get(sid, {})
         formats = word_formats(stage, lang, asks_reading(s['lemma'], lang, rd), sent is not None, set(groups),
                                has_options=len(options[sid]) >= 2)
         words.append({
             'sense_id': sid, 'stage': stage, 'target': INTRO_TARGETS[stage],
             'cap': INTRO_ITEM_CAPS[stage], 'teach': stage == 1, 'cold': stage >= 2,
-            'lemma': s['lemma'], 'reading': rd, 'gloss': d,
+            'lemma': s['lemma'], 'headword': s.get('headword') or s['lemma'], 'reading': rd, 'gloss': d,
             'sentence': sent, 'example': ex or None, 'formats': formats,
             'options': options[sid],
             'exercises': {g: v[:2] for g, v in groups.items()},

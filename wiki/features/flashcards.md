@@ -32,10 +32,19 @@ A learner navigates to `/flashcards`. The system shows cards due for review toda
 
 Before TASK-1371 (December 2026) a slip in the formula kept nearly every card at 3 to 4 days. Those cards are corrected one by one, at their next review.
 
+## What a Card Shows
+
+- **Front:** the word alone. The pinyin or kana reading is on the back, because reading the word is part of recalling it. (Until 2026-12-26 it stood on the front.) There is no setting for showing pinyin.
+- **Back:** the reading, the recording when there is one, the meaning in the learner's language, and an example.
+- A Japanese word is written the usual way: する, not 為る ([[decisions/ADR-092-japanese-usual-spelling-on-screen]]).
+- A meaning without a translation says so. Its definition in the language being learned follows, under "This meaning is not translated yet", after the word's main meaning if that one is translated. `data/lexicon/senses_without_english_gloss.tsv` lists the missing translations learners meet most.
+- An example is shown only when the word, or a form of it, is in the sentence.
+- Entries on the quarantine list (wrong entries, and strings that are not words) are not shown and not counted as due.
+
 ## Constraints & Edge Cases
 
 - One flashcard per user per word sense (unique constraint).
-- Cards include example sentences and audio URLs when available.
+- Recordings exist for about 3,400 Japanese words, and for one Chinese word. No Chinese card has one yet.
 - A card that lapses too many times may need manual attention.
 
 ## Business Rules

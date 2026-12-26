@@ -53,7 +53,7 @@ def test_failed_count_leaves_the_plan_alone():
 
 def test_due_count_uses_the_review_day_filter():
     db = MagicMock()
-    query = db.table.return_value.select.return_value.eq.return_value.eq.return_value
+    query = db.table.return_value.select.return_value.is_.return_value.eq.return_value.eq.return_value
     query.or_.return_value.limit.return_value.execute.return_value.count = 0
     with patch.object(session, 'review_today_iso', return_value='2026-12-22'):
         assert session.due_card_count(db, 'u', 3) == 0

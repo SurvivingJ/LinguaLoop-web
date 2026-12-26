@@ -47,6 +47,7 @@ from services.calibration_service import MODE_DEFINITION
 from services.concurrency import read_chunks, run_parallel
 from services.exercise_content import store
 from services.pagination import fetch_all
+from services.vocabulary.usual_spelling import show_in_exercises, shown
 
 logger = logging.getLogger(__name__)
 
@@ -244,7 +245,8 @@ def _load_senses(db, sense_ids: list[int], gloss_language_id: Optional[int]) -> 
         v = r.get('dim_vocabulary') or {}
         sid = str(r['id'])
         senses[sid] = {
-            'lemma': v.get('lemma') or '',
+            'lemma': shown(v.get('lemma'), v.get('language_id')) or '',
+            'headword': v.get('lemma') or '',
             'pos': v.get('part_of_speech'),
             'freq': v.get('frequency_rank'),
             'reading': _with_zh_numbered(v.get('reading') or r.get('pronunciation'), v.get('language_id')),
@@ -320,6 +322,7 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
     from services.vocabulary_ladder import form_names, typed_definition
     typed_definition.attach(db, rows, nl_language_id=nl_language_id, sense_key='word_sense_id')
     form_names.attach(rows, nl_language_id=nl_language_id)
+    show_in_exercises(rows, language_id)
     return group_exercises(rows)
 
 

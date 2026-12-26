@@ -243,7 +243,7 @@ def test_first_load_of_a_day():
     # One read each of what every step uses; the state again after admission.
     assert db.names['user_study_plans'] == 1
     assert db.names['new_word_state_inputs'] == 2
-    assert db.rounds <= 14
+    assert db.rounds <= 15                        # one of them leaves out quarantined words
     assert sum(db.names.values()) <= 34
 
 

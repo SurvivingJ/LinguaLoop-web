@@ -833,6 +833,7 @@ class SessionAssemblyMixin:
         hydration failed.
         """
         from services import exercise_explanations
+        from services.vocabulary import usual_spelling
         from services.vocabulary_ladder import definition_serving, form_names, typed_definition
         items = payload.get('items')
         if not isinstance(items, list) or not items:
@@ -877,6 +878,7 @@ class SessionAssemblyMixin:
         typed_definition.apply(_unwrap(defined), items)
         # The word form a morphology_slot asks for, in the learner's language.
         form_names.attach(items, nl_language_id=nl_language_id)
+        usual_spelling.show_in_exercises(items, language_id)
         # Spot-the-error feedback in the learner's language (ADR-064): attach
         # what is cached, start writing what is not.
         exercise_explanations.prepare_items(

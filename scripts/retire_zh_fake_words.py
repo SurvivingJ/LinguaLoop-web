@@ -1,7 +1,8 @@
-"""Retire Chinese "words" that jieba invented (2026-11-12).
+"""Retire Chinese "words" that are not words (2026-11-12, widened 2026-12-26).
 
-The reviewed non-words in data/lexicon/zh_split_words.txt (人用, 会用, 风一吹,
-...) were created as vocabulary from jieba fragments, as were two names
+The reviewed non-words in data/lexicon/zh_split_words.txt (人用, 会用, 不是,
+...) and the grammar phrases zh_segmenter.is_grammar_phrase finds (时会, 每一件,
+很慢) were created as vocabulary from jieba fragments, as were two names
 (小明, 纳维; kept whole in the text but unlinked). Since the checked
 splitter (services/vocabulary/zh_segmenter.py) no longer produces them, this
 script takes them out of the content that already uses them:
@@ -17,7 +18,10 @@ script takes them out of the content that already uses them:
 - questions.sense_ids: the fake senses removed.
 - exercises: those for the fake senses deactivated (is_active = false).
 - calibration_anchor_blocklist: the fake senses added, so calibration never
-  asks about them.
+  asks about them and their flashcards are no longer shown.
+
+A word a learner uploaded or watches is left alone. --list prints the words of a
+dry run, with what each one is used in, for review.
 
 dim_vocabulary / dim_word_senses rows are kept (nothing is deleted), so the
 change is reversible: --apply first writes every row it will change to
@@ -67,13 +71,23 @@ def fetch_all(query_fn, page=1000):
     return list(paginate(query_fn, page))
 
 
+def learners_words(db) -> set[str]:
+    """Chinese words a learner uploaded or put on a watchlist."""
+    uploads = fetch_all(lambda: db.table('word_upload_queue').select('raw_word').eq('language_id', ZH).order('id'))
+    watched = fetch_all(lambda: db.table('user_word_watchlist').select('dim_word_senses(dim_vocabulary(lemma))')
+                        .eq('language_id', ZH).order('id'))
+    return ({r['raw_word'].strip() for r in uploads}
+            | {r['dim_word_senses']['dim_vocabulary']['lemma'] for r in watched})
+
+
 def plan(db, words: set[str] | None = None) -> dict:
-    fakes = zh_segmenter.forced_splits() | NAMES_KEPT_WHOLE
-    if words:
-        if words - fakes:
-            raise SystemExit(f'not in zh_split_words.txt: {sorted(words - fakes)}')
-        fakes = words
+    real = {w for w in words or () if w not in NAMES_KEPT_WHOLE and not zh_segmenter.is_not_a_word(w)}
+    if real:
+        raise SystemExit(f'neither in zh_split_words.txt nor a grammar phrase: {sorted(real)}')
     vocab = fetch_all(lambda: db.table('dim_vocabulary').select('id, lemma').eq('language_id', ZH).order('id'))
+    fakes = words or (zh_segmenter.forced_splits() | NAMES_KEPT_WHOLE | {
+        v['lemma'] for v in vocab if zh_segmenter.is_grammar_phrase(v['lemma'])})
+    fakes = fakes - learners_words(db)
     fake_vocab = {v['id']: v['lemma'] for v in vocab if v['lemma'] in fakes}
     lemma_vocab = {v['lemma']: v['id'] for v in vocab if v['lemma'] not in fakes}
     senses = []
@@ -142,13 +156,20 @@ def plan(db, words: set[str] | None = None) -> dict:
     questions = list({q['id']: q for q in questions}.values())
     exercises = []
     for i in range(0, len(fs), 100):
-        exercises += (db.table('exercises').select('id').in_('word_sense_id', fs[i:i + 100])
+        exercises += (db.table('exercises').select('id, word_sense_id').in_('word_sense_id', fs[i:i + 100])
                       .eq('is_active', True).execute().data or [])
     blocked = set()
     for i in range(0, len(fs), 100):
         blocked |= {r['sense_id'] for r in (db.table('calibration_anchor_blocklist').select('sense_id')
                                             .in_('sense_id', fs[i:i + 100]).execute().data or [])}
-    return {'fake_vocab': fake_vocab, 'fake_senses': fake_senses, 'changes': changes,
+    word_of = {s['id']: fake_vocab[s['vocab_id']] for s in senses}
+    use = {w: Counter() for w in fake_vocab.values()}
+    for c in changes:
+        for w in {word_of[sid] for _, sid in c['test']['vocab_token_map'] if sid in word_of}:
+            use[w]['tests'] += 1
+    for e in exercises:
+        use[word_of[e['word_sense_id']]]['exercises'] += 1
+    return {'fake_vocab': fake_vocab, 'fake_senses': fake_senses, 'changes': changes, 'use': use,
             'questions': questions, 'exercises': [e['id'] for e in exercises],
             'to_block': sorted(fake_senses - blocked)}
 
@@ -235,7 +256,8 @@ def restore(db, path: str) -> None:
 def main() -> int:
     ap = base_parser(__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--restore', metavar='BACKUP')
-    ap.add_argument('--words', help='comma-separated: only these words of the list (default: all)')
+    ap.add_argument('--list', action='store_true', help='print every word with its tests and exercises')
+    ap.add_argument('--words', help='comma-separated: only these of the words (default: all)')
     args = ap.parse_args()
     db = admin_db()
     if args.restore:
@@ -243,6 +265,9 @@ def main() -> int:
         return 0
     p = plan(db, set(args.words.split(',')) if args.words else None)
     report(p)
+    if args.list:
+        for word, n in sorted(p['use'].items(), key=lambda kv: (-kv[1]['tests'], -kv[1]['exercises'], kv[0])):
+            log.info('%s\t%d tests\t%d exercises', word, n['tests'], n['exercises'])
     if args.apply:
         apply(db, p)
     else:

@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional
 
 from services.vocabulary.lexicon import pos_class
+from services.vocabulary.usual_spelling import shown
 from services.vocabulary_ladder.definition_serving import gloss_terms
 
 logger = logging.getLogger(__name__)
@@ -186,7 +187,7 @@ def _by_class(db, language_id: int, gloss_lang: Optional[int],
         cls = pos_class(pos)
         if cls in classes:
             out.setdefault(cls, []).extend(
-                Candidate(e.lemma, e.definition, cls, e.frequency) for e in lex.entries)
+                Candidate(shown(e.lemma, language_id), e.definition, cls, e.frequency) for e in lex.entries)
     return out
 
 

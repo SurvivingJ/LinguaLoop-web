@@ -42,9 +42,6 @@ log = logging.getLogger('regroup_pinyin')
 for noisy in ('httpx', 'jieba'):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 
-# The retired non-words and the two names kept whole (see retire_zh_fake_words).
-FAKES = zh_segmenter.forced_splits()
-
 
 def regroup(old: list[dict], fresh: list[dict]) -> tuple[list[dict], int]:
     """Return (new payload, characters regrouped).
@@ -56,7 +53,7 @@ def regroup(old: list[dict], fresh: list[dict]) -> tuple[list[dict], int]:
     out = copy.deepcopy(old)
     regrouped = 0
     for tok, new in zip(out, fresh):
-        if (tok.get('word') or '').strip() in FAKES:
+        if zh_segmenter.is_not_a_word(tok.get('word') or ''):
             tok['word'] = new['word']
             regrouped += 1
     return out, regrouped
@@ -72,7 +69,7 @@ def main() -> int:
     plans, skipped = [], 0
     for t in tests:
         old = t['pinyin_payload'] or []
-        if not any((tok.get('word') or '').strip() in FAKES for tok in old):
+        if not any(zh_segmenter.is_not_a_word(tok.get('word') or '') for tok in old):
             continue
         text = ''.join(tok['char'] for tok in old)
         try:

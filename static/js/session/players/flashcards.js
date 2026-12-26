@@ -77,6 +77,27 @@ function gapText(card, rating) {
   return T('flashcards.next_days', { count: days }, days === 1 ? '1 day' : `${days} days`);
 }
 
+function audioButton() {
+  return `<button class="ld-link fc-player__audio" type="button" data-fc-audio>
+      <i class="fas fa-volume-up" aria-hidden="true"></i> ${esc(T('flashcards.listen', null, 'Listen'))}
+    </button>`;
+}
+
+// A meaning with no translation says so: a definition in the language being
+// learned must not pass for the translation.
+function definitionHtml(card) {
+  const definition = esc(card.definition || '');
+  if (!card.definition_untranslated) return `<p class="fc-player__def">${definition}</p>`;
+  const main = card.main_gloss
+    ? T('flashcards.main_meaning', { gloss: card.main_gloss }, `Main meaning: ${card.main_gloss}`)
+    : '';
+  return `${main ? `<p class="fc-player__def">${esc(main)}</p>` : ''}
+          <p class="ld-muted fc-player__note">${esc(
+            T('flashcards.not_translated', null, 'This meaning is not translated yet:')
+          )}</p>
+          <p class="ld-tl">${definition}</p>`;
+}
+
 export function mount(container, ctx) {
   const limit = cardLimit(ctx.item);
   const state = { cards: [], index: 0, revealed: false, reviewed: 0, destroyed: false };
@@ -195,9 +216,10 @@ export function mount(container, ctx) {
       <div class="ld-bar" role="presentation"><i style="width:${pct}%"></i></div>
       <div class="fc-player__card ld-fill" data-fc-card>
         <h2 class="fc-player__word ld-tl">${esc(card.lemma)}</h2>
-        <p class="fc-player__pron ld-muted">${esc(card.pronunciation || '')}</p>
         <div id="fcBack" class="fc-player__back d-none">
-          <p class="fc-player__def">${esc(card.definition || '')}</p>
+          ${card.pronunciation ? `<p class="fc-player__pron ld-muted">${esc(card.pronunciation)}</p>` : ''}
+          ${card.audio_url ? audioButton() : ''}
+          ${definitionHtml(card)}
           <p class="fc-player__ex ld-tl ld-muted">${esc(card.example_sentence || '')}</p>
         </div>
       </div>`;
@@ -211,6 +233,8 @@ export function mount(container, ctx) {
     // Tapping the card also reveals it (the mockup's flip).
     const cardEl = body().querySelector('[data-fc-card]');
     if (cardEl) cardEl.onclick = reveal;
+    const audio = body().querySelector('[data-fc-audio]');
+    if (audio) audio.onclick = () => new Audio(card.audio_url).play().catch(() => {});
     const st = container.querySelector('.fc-player__stage');
     if (st) st.scrollTop = 0;
   }

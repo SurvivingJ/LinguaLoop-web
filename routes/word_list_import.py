@@ -36,6 +36,7 @@ from flask import Blueprint, g, request
 from middleware.auth import jwt_required
 from services.concurrency import run_parallel
 from services.word_list_import import batch_limits
+from services.vocabulary.usual_spelling import shown
 from services.word_list_import import queue as upload_queue
 from services.word_list_import.validation import clean_words
 from utils.responses import (
@@ -264,7 +265,7 @@ def watchlist() -> ApiResponse:
     for row in rows:
         sense = row.pop('dim_word_senses', None) or {}
         vocab = sense.get('dim_vocabulary') or {}
-        row['lemma'] = vocab.get('lemma')
+        row['lemma'] = shown(vocab.get('lemma'), row.get('language_id'))
 
     return api_success({
         'watchlist': rows, 'queue': queue_rows,

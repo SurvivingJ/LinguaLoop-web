@@ -134,7 +134,8 @@ def due_card_count(db, user_id: str, language_id: int) -> int:
     """Flashcards due now: the same filter as GET /api/flashcards/due."""
     res = (
         db.table('user_flashcards')
-        .select('id', count='exact')
+        .select('id, dim_word_senses!inner(calibration_anchor_blocklist())', count='exact')
+        .is_('dim_word_senses.calibration_anchor_blocklist', 'null')
         .eq('user_id', user_id)
         .eq('language_id', language_id)
         .or_(f'due_date.lte.{review_today_iso()},state.eq.new')

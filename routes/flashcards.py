@@ -10,9 +10,11 @@ from routes.common import get_db
 from services.concurrency import run_parallel
 from services.day_boundary import review_today
 from services.study_time import clamp_active_ms, credit_study_time, parse_client_event_id
+from services.vocabulary.example_sentences import contains_word
 from services.vocabulary.fsrs import CardState, next_gaps, schedule_review
 from services.pinyin_format import display_pronunciation
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
+from services.vocabulary.usual_spelling import shown
 from utils.responses import api_errors, ApiResponse, api_success, bad_request, not_found
 from utils.validation import json_body, require_language_id
 
@@ -80,6 +82,7 @@ def get_due_cards(language_id: int) -> ApiResponse:
     # Only columns the response (or the gloss swap below) reads. Stability,
     # difficulty and last_review feed next_days; lapses, the sense id
     # (already on the card as sense_id) and frequency_rank are not needed.
+    # A sense on the quarantine list (a wrong entry, or not a word) is no card.
     # `id` is the stable tiebreak for cards sharing a due_date, so the cap
     # cuts the same tail every time.
     response = db.table('user_flashcards') \
@@ -87,10 +90,11 @@ def get_due_cards(language_id: int) -> ApiResponse:
             'id, sense_id, due_date, reps, state, stability, difficulty, '
             'last_review, example_sentence, '
             'audio_url, '
-            'dim_word_senses(vocab_id, definition, pronunciation, '
+            'dim_word_senses!inner(vocab_id, definition, pronunciation, '
             '  example_sentence, sense_rank, definition_level, '
-            '  dim_vocabulary(lemma, language_id))'
+            '  dim_vocabulary(lemma, language_id), calibration_anchor_blocklist())'
         ) \
+        .is_('dim_word_senses.calibration_anchor_blocklist', 'null') \
         .eq('user_id', current_user_id) \
         .eq('language_id', language_id) \
         .or_(f'due_date.lte.{today},state.eq.new') \
@@ -130,18 +134,27 @@ def get_due_cards(language_id: int) -> ApiResponse:
     for row, gloss_row in zip(rows, gloss_rows):
         sense = row.get('dim_word_senses') or {}
         vocab = sense.get('dim_vocabulary') or {}
+        lemma = vocab.get('lemma', '')
+        # The card's own example, else the sense's, else none: never one
+        # without the word.
+        example = next((s for s in (row.get('example_sentence'), sense.get('example_sentence'))
+                        if contains_word(s, lemma, language_id, sense.get('pronunciation'))), '')
         cards.append({
             'card_id': row['id'],
             'sense_id': row['sense_id'],
-            'lemma': vocab.get('lemma', ''),
+            'lemma': shown(lemma, language_id),
             'definition': gloss_row['definition'],
             'definition_language_id': gloss_row['definition_language_id'],
             'definition_is_gloss': gloss_row['definition_is_gloss'],
+            # Set when this meaning has no gloss: the player says so, and shows
+            # the word's main meaning in the learner's language if it has one.
+            'definition_untranslated': gloss_row['definition_untranslated'],
+            'main_gloss': gloss_row['main_gloss'],
             # Chinese in tone-marked pinyin only (TASK-999); display field,
             # nothing grades against it. Other languages as stored.
             'pronunciation': display_pronunciation(
                 sense.get('pronunciation'), language_id=vocab.get('language_id') or language_id),
-            'example_sentence': row.get('example_sentence') or sense.get('example_sentence', ''),
+            'example_sentence': example,
             'audio_url': row.get('audio_url'),
             'state': row['state'],
             'reps': row['reps'],
