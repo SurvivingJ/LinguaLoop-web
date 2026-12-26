@@ -1,3 +1,10 @@
+---
+title: "ME-11: ISO language codes, remaining patch"
+type: evaluation
+status: complete
+last_updated: 2026-12-22
+---
+
 # ME-11 — ISO Language Code Migration: Remaining Patch
 
 **Goal:** Replace app-convention `'jp'` → ISO `'ja'`, `'cn'` → ISO `'zh'` across all remaining call sites.

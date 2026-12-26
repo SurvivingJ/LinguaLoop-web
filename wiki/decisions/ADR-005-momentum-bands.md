@@ -59,3 +59,7 @@ After several weeks of running the pure-confidence model, two refinements were l
 - **Ring demotion.** When `consecutive_failures` reaches 3 on a family that gates the current ring, the word drops one ring. Only the gate guarding exit from the dropped-into ring resets (gate_a on demote→R2, gate_b on demote→R3); other gates survive as lifetime achievements. R1 is the floor.
 
 These reuse the existing Phase 4 counter columns (`consecutive_failures`, `last_exercised_family`) and add one new column. The lapse path (mastered → relearning) is unchanged. The legacy `first_try_success_count`, `first_try_failure_count`, and `last_success_session_date` columns remain written but unread — flagged for future cleanup.
+
+## Amended 2026-12-22 (TASK-1368)
+
+The score counts only the families a word has levels for, so there are five families and `contextual_use` is out. Ring 4 asks for every family the word has. Gate and final-test batteries fill up from the word's other levels. The thresholds did not change. See [[algorithms/vocabulary-ladder]].

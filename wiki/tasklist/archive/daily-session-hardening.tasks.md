@@ -264,7 +264,7 @@ Seed a 50% attempt 2 days old; next daily load contains that test with
 **Completion notes (2026-07-19):**
 Scoped "Both A+B now" (user decision): criterion 3 required re-landing the ADR-006
 damping the live `process_test_submission` had lost (phase14/CR-04 drift — see
-[[process-test-submission-cr04-drift]]). Both applied live (`kpfqrjtfxmujzolwsvdq`)
+`process-test-submission-cr04-drift` (a working note outside this wiki)). Both applied live (`kpfqrjtfxmujzolwsvdq`)
 and mirrored in repo.
 - **Part A** `task702_build_daily_session.sql`: before hydration, select the single
   worst sub-70% latest attempt older than 24h (`DISTINCT ON (test_id)` → worst
@@ -290,7 +290,7 @@ and mirrored in repo.
   without the repo root on `sys.path`; the wrapper hides the `ModuleNotFoundError`. The correct
   invocation is `PYTHONPATH=. python -m pytest tests/ -q` — which runs the whole suite normally
   (verified: 20 passed for the ordering suite, 38 for `-k "daily_load or weekly_plan or
-  study_session"`). See [[webapp-pytest-needs-pythonpath]].
+  study_session"`). See `webapp-pytest-needs-pythonpath` (a working note outside this wiki).
 
 ---
 

@@ -229,7 +229,7 @@ export function mount(container, ctx) {
       q('exerciseCard').innerHTML = messageHtml(
         T('session.practice_unavailable', null, 'Practice isn’t available right now.')
       );
-      renderNextOnly();
+      renderNextOnly(true);
       return;
     }
     // Building a round can take a few seconds: say so instead of a blank stage.
@@ -314,7 +314,11 @@ export function mount(container, ctx) {
         q('exerciseCard').innerHTML = messageHtml(
           T('session.practice_empty', null, 'No practice items right now — you can move on.')
         );
-        renderNextOnly();
+        // Ticked off only when the server says nothing is left. A failed load, or
+        // items that could not be shown, stay open so the block can be tried again.
+        const nothingLeft =
+          res.ok && ['all_complete', 'no_eligible_words'].includes(data.no_content_reason);
+        renderNextOnly(!nothingLeft);
         return;
       }
       state.exercises = items;
@@ -332,7 +336,7 @@ export function mount(container, ctx) {
         T('session.practice_error', null, 'Couldn’t load practice. You can move on.'),
         true
       );
-      renderNextOnly();
+      renderNextOnly(true);
     }
   }
 
@@ -645,13 +649,19 @@ export function mount(container, ctx) {
   }
 
   // Used when there are no items / renderer missing: just a Next button.
-  function renderNextOnly() {
+  // `leaveOpen`: move on without completing the block. Extra rounds are never
+  // recorded as blocks, so they always just finish.
+  function renderNextOnly(leaveOpen = false) {
     q('progressArea').style.display = 'none';
     if (frame) frame.setHeader({ end: '' });
     const d = dock();
     if (d) d.innerHTML = '';
     appendNextButton(d || q('exerciseCard'));
     wireNext();
+    if (leaveOpen && !extra && typeof ctx.onSkip === 'function') {
+      const btn = container.querySelector('[data-session-next]');
+      if (btn) btn.onclick = () => ctx.onSkip();
+    }
   }
 
   function wireNext() {

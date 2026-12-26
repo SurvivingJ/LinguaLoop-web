@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A learner’s day</title>
+<meta name="claude:search" content="A learner’s day: an article on how the LinguaDojo language app works, with interactive figures. You open one link and work. The app decides what comes next, mixes it, and remembers where you stopped.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">Design</p><h1>A learner’s day</h1><p>You open one link and work. The app decides what comes next, mixes it, and remembers where you stopped.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">日</span></div></div>
+<div class="wrap">
+<div class="lab first" id="day-lab"><h3>Build a session</h3><p class="say">Choose how much of each thing the plan asks for, and see the order the app would put it in.</p></div>
+<h2>One queue instead of a menu</h2>
+<p>A language app usually starts with a choice: read, listen, revise, learn words? Every choice is a small chance to leave. LinguaDojo’s <b>Today</b> page makes the choice for you. It shows how much is left and about how long it takes, and has one button.</p>
+<p>Behind the button is a list built by three rules:</p>
+<ol><li>Two tests of the same kind never sit next to each other while another kind is still waiting.</li><li>Word practice is cut into pieces of at most ten minutes and spread between the tests, so it works as a change of pace.</li><li>The order is the same all day. Close the tab, come back on another device, and you continue at the next unfinished thing.</li></ol>
+<h2>What fills the day</h2>
+<table class="stack"><thead><tr><th>Block</th><th>What you do</th><th>Read more</th></tr></thead><tbody>
+<tr><td>Tests</td><td>Read, listen to or write down a passage at your level, then answer five questions</td><td><a href="fair-matches.html">Fair matches</a></td></tr>
+<tr><td>Pre-study</td><td>Learn the key words of a test before you take it</td><td><a href="choosing-the-next-test.html">Choosing the next test</a></td></tr>
+<tr><td>New words</td><td>Meet a few words, many times, over four days</td><td><a href="meeting-a-new-word.html">Meeting a new word</a></td></tr>
+<tr><td>Review</td><td>See known words again before they fade</td><td><a href="when-to-see-it-again.html">When to see a word again</a></td></tr>
+<tr><td>Writing</td><td>Turn a passage in your own language back into the one you study</td><td><a href="translate-and-repair.html">Translate and repair</a></td></tr></tbody></table>
+<h2>New words are a debt</h2>
+<p>A new word costs a minute today and more later. The app counts on about 17 exercises per word in its first month: 7 reviews and 10 from the drill. That is why the settings card asks for a number of new words, not minutes, and tells you what the number will cost.</p>
+<div class="lab" id="cost-lab"><h3>What will today’s choice cost next month?</h3><p class="say">The same sum the settings card does.</p></div>
+<p>If reviews pile up, a governor steps in. With up to one day of backlog you get your full number of new words. Up to two days, half of it. Beyond that, none, until you have caught up.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>The app picks the order</h3><p><b>What it gives</b>No decision to make, and a healthier mix than people choose for themselves.</p><p><b>What it costs</b>Less control. The Practice and Tests tabs stay open for people who want to choose.</p></div><div><h3>A study plan is required</h3><p><b>What it gives</b>One path to build and test. Before December 2026 there were two, with and without a plan.</p><p><b>What it costs</b>A new learner must answer a few questions before the first session.</p></div><div><h3>New words are counted, not timed</h3><p><b>What it gives</b>You know what you get: five words is five words.</p><p><b>What it costs</b>The day can run over your minutes. The rest moves to an optional extra round.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>services/study_session/queue.py</code>: the order of the day</li><li><code>services/study_plan_service.py</code>: targets for the day and the week</li><li>Decisions ADR-008, ADR-033, ADR-036, ADR-086</li><li>Wiki: <code>pages/study-session.md</code>, <code>features/session-budget-settings.md</code></li></ul>
+<nav class="pn" aria-label="More articles"><a href="index.html"><small>Back to</small>All articles</a><a href="ink-and-lacquer.html"><small>Next</small>Ink and lacquer</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

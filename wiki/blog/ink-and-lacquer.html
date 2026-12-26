@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ink and lacquer</title>
+<meta name="claude:search" content="Ink and lacquer: an article on how the LinguaDojo language app works, with interactive figures. The look is paper, ink and one red seal. Most of the work went into something you should not notice: the page stays still.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">Design</p><h1>Ink and lacquer</h1><p>The look is paper, ink and one red seal. Most of the work went into something you should not notice: the page stays still.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">墨</span></div></div>
+<div class="wrap">
+<div class="lab first" id="theme-lab"><h3>Six themes, one set of parts</h3><p class="say">Every theme is only a list of colours. The screens never change.</p></div>
+<h2>What each colour is for</h2>
+<p>By day the page is <i>washi</i>, warm handmade paper. By night it is black lacquer with thin gold edges. On top of that two colours have a job. Vermilion, the red of a seal, marks the one thing to do now. Gold marks what you have earned. When red is used for decoration as well, it stops telling you where to press.</p>
+<p>Headings are set in Cormorant Garamond, buttons and labels in Manrope. Chinese and Japanese text has its own serif faces, because a character shown in the wrong country’s font is a small mistake a learner can pick up.</p>
+<h2>The page that does not scroll</h2>
+<p>The app is used on phones, but it began as desktop pages that shrank. The button you needed was at the end of the page, so every question began with a scroll. In November 2026 the frame itself changed. A task is now a fixed column:</p>
+<ul><li>a <b>header</b> that says where you are and where Back goes,</li><li>a <b>stage</b>, the only part that may scroll,</li><li>a <b>dock</b> at the bottom with the button, where your thumb already is.</li></ul>
+<p>Normal pages keep four tabs at the bottom: Today, Practice, Tests, Me. In a task the tabs disappear, because leaving is not what you came for. Switch the screen above to compare the two.</p>
+<div class="note"><p><b>Why earlier fixes failed.</b> A pop-up had been made to stand still by freezing the page under it. That only helped that pop-up. On iPhones there was a second trap: the unit for “full height” measures the screen <i>without</i> the browser’s bars, so a full-height page is always a little too tall. The shell uses a newer unit that follows the bars.</p></div>
+<h2>Colours that check themselves</h2>
+<p>Every colour lives in one table in a script. The script writes the style sheet and stops if any text falls below a contrast of 4.5 to 1, the usual limit for comfortable reading. A second test repeats the check. So a new theme can be ugly, but it cannot be unreadable.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Change colours, keep the parts</h3><p><b>What it gives</b>A full redesign in six steps, with the app working all the time.</p><p><b>What it costs</b>The new look had to fit the old building blocks. Some old colour names survive as aliases.</p></div><div><h3>Pages made on the server, plain scripts</h3><p><b>What it gives</b>No framework to upgrade, and the first view arrives as finished text.</p><p><b>What it costs</b>Large scripts must manage their own state by hand. 48,000 lines of browser code is a lot without a framework’s help.</p></div><div><h3>Installable, but no offline mode</h3><p><b>What it gives</b>A home-screen icon and full screen with very little code.</p><p><b>What it costs</b>No connection, no study. Offline copies would need rules for what happens when two devices disagree.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>scripts/build_theme_tokens.py</code>: the colour table and its check</li><li><code>templates/base.html</code>: the shell with its three modes</li><li><code>static/js/theme-manager.js</code></li><li>Decisions ADR-048, ADR-081</li></ul>
+<nav class="pn" aria-label="More articles"><a href="a-learners-day.html"><small>Before</small>A learner’s day</a><a href="fair-matches.html"><small>Next</small>Fair matches</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

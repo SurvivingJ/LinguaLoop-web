@@ -1,8 +1,19 @@
 """
-FSRS-4.5 Scheduler — Free Spaced Repetition Scheduler
+FSRS Scheduler — Free Spaced Repetition Scheduler
 
-Implements the FSRS algorithm for optimal review scheduling.
-Based on the open-source FSRS-4.5 algorithm.
+The published FSRS version 4 formula and its 17 weights, as in the authors' own
+package (PyPI fsrs 1.0.0). tests/test_fsrs_parity.py compares with numbers from
+that package. SQL public.fsrs_schedule_review is the same formula.
+Two differences, both on purpose: a missed or hard learning step is due the next
+day, not minutes later, so learning cards use the same memory formula as review
+cards; and a miss never raises stability.
+
+What each weight does (0-indexed, as in the JSON file):
+  w0-w3   first stability for again, hard, good, easy
+  w4-w7   difficulty: start, spread by first rating, step per rating, pull to w4
+  w8-w10  growth of stability after a success
+  w11-w14 stability after a miss
+  w15 hard penalty, w16 easy bonus
 
 Card states: new → learning → review ↔ relearning
 Ratings: again (1), hard (2), good (3), easy (4)
@@ -142,7 +153,11 @@ def _schedule_new(card, rating, review_date, w, retention, max_interval):
 def _schedule_learning(card, rating, review_date, w, retention, max_interval):
     """Schedule a card in learning/relearning state."""
     d = _next_difficulty(w, card.difficulty, rating)
-    s = _short_term_stability(w, card.stability, rating)
+    elapsed_days = _elapsed_days(card, review_date)
+    if rating == AGAIN:
+        s = _stability_after_failure(w, card.stability, d, elapsed_days)
+    else:
+        s = _stability_after_success(w, card.stability, d, elapsed_days, rating)
 
     new_card = CardState(
         stability=s,
@@ -172,7 +187,7 @@ def _schedule_learning(card, rating, review_date, w, retention, max_interval):
 
 def _schedule_review(card, rating, review_date, w, retention, max_interval):
     """Schedule a card in review state."""
-    elapsed_days = (review_date - card.last_review).days if card.last_review else 0
+    elapsed_days = _elapsed_days(card, review_date)
     d = _next_difficulty(w, card.difficulty, rating)
 
     new_card = CardState(
@@ -215,12 +230,22 @@ def _init_difficulty(w, rating):
 
 
 def _next_difficulty(w, d, rating):
-    """Update difficulty based on rating."""
-    delta = -(rating - 3) * w[6]
-    d_new = d + delta * (w[7] * (10 - d))
-    # Mean revert towards initial difficulty
-    d_new = w[4] * (1 - w[7]) + d_new * w[7] if w[7] > 0 else d_new
-    return min(10.0, max(1.0, d_new))
+    """Step difficulty by the rating, then pull it slightly towards the start value."""
+    stepped = d - w[6] * (rating - 3)
+    return min(10.0, max(1.0, w[7] * w[4] + (1 - w[7]) * stepped))
+
+
+def _elapsed_days(card, review_date):
+    return max((review_date - card.last_review).days, 0) if card.last_review else 0
+
+
+def retrievability(elapsed_days, stability):
+    """Chance of recall after ``elapsed_days``: 0.9 when they equal the stability.
+
+    The one forgetting curve. ``_next_interval`` is this formula solved for days,
+    and SQL ``bkt_apply_decay`` uses it too.
+    """
+    return 1 / (1 + elapsed_days / (9 * stability))
 
 
 def _next_interval(stability, retention, max_interval):
@@ -229,32 +254,31 @@ def _next_interval(stability, retention, max_interval):
     return min(max(round(interval), 1), max_interval)
 
 
-def _short_term_stability(w, s, rating):
-    """Stability update for learning/relearning cards."""
-    if rating == AGAIN:
-        return w[0]
-    return s * math.exp(w[8] * (rating - 3 + w[9]))
+MIN_STABILITY = 0.1
 
 
 def _stability_after_success(w, s, d, elapsed_days, rating):
-    """Stability increase after successful review."""
-    retrievability = math.exp(-elapsed_days / s) if s > 0 else 0
-    s_new = s * (
-        1 + math.exp(w[10]) *
-        (11 - d) *
-        math.pow(s, -w[11]) *
-        (math.exp((1 - retrievability) * w[12]) - 1) *
-        (1 if rating == HARD else 1) *
-        (1 if rating != EASY else w[15])
+    """Stability after a right answer. Same-day repeats add nothing (recall is 1)."""
+    s = max(s, MIN_STABILITY)
+    r = retrievability(elapsed_days, s)
+    growth = (
+        math.exp(w[8]) * (11 - d) * math.pow(s, -w[9])
+        * (math.exp((1 - r) * w[10]) - 1)
+        * (w[15] if rating == HARD else 1)
+        * (w[16] if rating == EASY else 1)
     )
-    return max(s_new, s + 0.1)  # Stability should always increase on success
+    return s * (1 + growth)
 
 
 def _stability_after_failure(w, s, d, elapsed_days):
-    """Stability decrease after lapse."""
-    retrievability = math.exp(-elapsed_days / s) if s > 0 else 0
-    s_new = w[13] * math.pow(d, -w[14]) * (math.pow(s + 1, w[15]) - 1) * math.exp((1 - retrievability) * w[16])
-    return max(s_new, 0.1)  # Minimum stability
+    """Stability after a miss: never higher than it was."""
+    s = max(s, MIN_STABILITY)
+    r = retrievability(elapsed_days, s)
+    s_new = (
+        w[11] * math.pow(d, -w[12]) * (math.pow(s + 1, w[13]) - 1)
+        * math.exp((1 - r) * w[14])
+    )
+    return max(min(s_new, s), MIN_STABILITY)
 
 
 def difficulty_from_p_known(p_known: float) -> float:

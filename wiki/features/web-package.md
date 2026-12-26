@@ -6,7 +6,6 @@ tech_page: ./web-package.tech.md
 last_updated: 2026-11-23
 open_questions:
   - "OPEN: The content-security policy is only reported, never enforced, and it still allows inline scripts and styles. When should it be enforced, and what has to be cleaned up first? (The policy lives in `web/security.py`.)"
-  - "OPEN: Rate-limit counters live in each worker's memory, so two workers allow about twice each limit. Move them to Redis, or accept the doubling?"
   - "OPEN: The watchlist sweep job fails every night until its migration is applied (see [[overview/project.tech]])."
 ---
 
@@ -30,7 +29,7 @@ As a learner I want a wrong address to take me somewhere useful, a failure to sh
 
 ## Constraints & Edge Cases
 
-- The package is started once per worker process, and the site runs two workers, so limits, the scheduler and some caches exist twice. The jobs protect themselves so that two workers never do the same work twice.
+- The site runs one worker process with 16 threads, so limits, the scheduler and the caches exist once. The jobs would still protect themselves if a second process were added.
 - A missing or broken error template must never hide the original error: the error page falls back to a plain sentence.
 - Tests build the app without a scheduler and with the limiter off unless a test asks for it.
 

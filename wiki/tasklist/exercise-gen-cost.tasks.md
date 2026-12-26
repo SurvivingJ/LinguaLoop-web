@@ -64,7 +64,7 @@ disarmed every budget ceiling for months without anyone noticing).
 
 **Technical Notes:**
 Reference: ADR-028 §Context ("Cost is unmeasured") and the 2026-08-12 incident in
-`wiki/tasklist/master.md` (four guardrails silently inert for months). Follow
+`wiki/tasklist/archive/master-pre-2026-12-22.md` (four guardrails silently inert for months). Follow
 `migrations/CLAUDE.md` convention — idempotent, `IF NOT EXISTS` for the columns. Do not trust a
 unit test with mocked Supabase as sufficient evidence this works; verify with one live smoke
 run.

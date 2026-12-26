@@ -1,7 +1,7 @@
 """Tier 0 deterministic grading pre-pass for dual-translation (TASK-605).
 
 The cheapest, always-first step of the grading cascade
-(wiki/algorithms/translation-grading-cascade.tech.md — "Tier 0 — deterministic
+(wiki/archive/algorithms/translation-grading-cascade.tech.md — "Tier 0 — deterministic
 pre-pass"). Never calls a model. Pipeline:
 
   1. Normalize reproduction + gold L2 text — width (full/half) + kana, on top

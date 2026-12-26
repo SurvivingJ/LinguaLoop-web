@@ -109,13 +109,13 @@ class TestInitLadders:
         rows = LadderService(db).init_ladders('u', [1, 2, 3], 1)
         assert self._strip(rows) == self._strip(self._single_rows([1, 2, 3]))
 
-    def test_two_reads_and_one_upsert(self):
+    def test_three_reads_and_one_upsert(self):
         db = self._db()
         LadderService(db).init_ladders('u', [1, 2, 3], 1)
-        # knowledge + senses reads, the plan-timezone read for the intro
-        # fields, and one upsert.
+        # knowledge, senses and exercise-level reads, the plan-timezone read
+        # for the intro fields, and one upsert.
         assert [q.table for q in db.queries] == [
-            'user_vocabulary_knowledge', 'dim_word_senses',
+            'user_vocabulary_knowledge', 'dim_word_senses', 'exercises',
             'user_study_plans', 'user_word_ladder']
         writes = [q.write for q in db.queries if q.write]
         assert len(writes) == 1 and writes[0][0] == 'upsert'

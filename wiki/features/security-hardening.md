@@ -1,7 +1,7 @@
 ---
 title: Security Hardening (database and API access)
 type: feature
-status: in-progress
+status: complete
 tech_page: ./security-hardening.tech.md
 last_updated: 2026-11-23
 open_questions:
@@ -15,7 +15,7 @@ open_questions:
 
 # Security Hardening (database and API access)
 
-> **Status note 2026-11-23:** the database lock-down described here is applied live (checked read-only): every public table has row-level security, the browser roles cannot write any table, and the answer keys, tests and reports are server-only. Still open: rate limiting (deferred), the live audit queries, and two browser-side gaps. The content-security rule is report-only and does not block anything yet, and the login token is kept in browser storage. See [[features/security-hardening.tech]].
+> **Status note 2026-11-23:** the database lock-down described here is applied live (checked read-only): every public table has row-level security, the browser roles cannot write any table, and the answer keys, tests and reports are server-only. Updated 2026-12-22: the content-security rule now blocks scripts that are not ours ([[decisions/ADR-084-csp-enforced-and-access-token-storage]]). Still open: a shared store for rate limits, and the login token (valid for about an hour) is kept in browser storage. See [[features/security-hardening.tech]].
 
 ## Purpose
 A 2026-10-14 security audit found that the public database API let any logged-in (and in some cases anonymous) caller

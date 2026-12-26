@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Translate and repair</title>
+<meta name="claude:search" content="Translate and repair: an article on how the LinguaDojo language app works, with interactive figures. You read a passage in your own language and write it in the one you study. The app finds your mistakes, and then does not tell you the answer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">Learning algorithms</p><h1>Translate and repair</h1><p>You read a passage in your own language and write it in the one you study. The app finds your mistakes, and then does not tell you the answer.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">译</span></div></div>
+<div class="wrap">
+<div class="lab first" id="grade-lab"><h3>Mark a translation</h3><p class="say">Switch mistakes on and off. The model only lists them; the marks are arithmetic.</p></div>
+<h2>The model lists, the code decides</h2>
+<p>Asked for “a score out of ten”, a language model gives a number it cannot defend. So it gets a narrower job: list the mistakes, quote the exact words, name the kind and how serious it is. Then ordinary code takes over.</p>
+<ol><li>If your text matches the reference, you get full marks and no model is called.</li><li>Every quote is looked up in your text. A quote that cannot be found, even roughly, is placed on its sentence rather than on a wrong word.</li><li>Mistakes the model is unsure about are held back.</li><li>Penalties are added up: 1 for minor, 5 for major, 25 for critical. The totals give the marks.</li></ol>
+<p>One small slip leaves you on full marks. That is on purpose: the threshold is one point.</p>
+<h2>A cheaper grader that was also better</h2>
+<p>The first version used two strong models that checked each other. It cost 2.5 to 5 cents per translation and could take minutes. In November 2026 five groups of alternatives were compared, for a total of $1.27. The winner is a single call to a small model: about a hundredth of a cent and under two seconds.</p>
+<p>The surprise was how others failed. Decision models that did well on near copies marked 31 to 76% of <i>correct</i> free rephrasings as wrong. The chosen model marked 1 of 152. For a learner, being told off for a good sentence is the worst mistake a grader can make.</p>
+<h2>Hints, not answers</h2>
+<div class="lab" id="hint-lab"><h3>Repair one mistake</h3><p class="say">Ask for as much help as you need, and no more.</p></div>
+<p>You repair at most three mistakes per translation. What you could not fix alone returns a few days later as a translation from scratch, with your old sentence out of sight. If you ask to see the answer, a short drill follows: copy it five times, fill in gaps, then write it whole. It is strict, and it was the owner’s wish: seeing an answer should never be the easy way out.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>One cheap call</h3><p><b>What it gives</b>Fast enough to feel like a conversation, and nearly free.</p><p><b>What it costs</b>Its explanations are shown to learners without review. Its marks for natural style are almost always 4 of 4, so they say very little.</p></div><div><h3>Hold back unsure findings</h3><p><b>What it gives</b>Fewer false alarms.</p><p><b>What it costs</b>Some real mistakes go unmentioned.</p></div><div><h3>Never full marks on failure</h3><p><b>What it gives</b>If the model is down you are told so, not praised.</p><p><b>What it costs</b>You may have to submit again.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>services/dual_translation/</code>: <code>tier0.py</code>, <code>scoring.py</code>, <code>repair/</code></li><li>Decisions ADR-018, ADR-019, ADR-044, ADR-045, ADR-076, ADR-079</li><li>Wiki: <code>evaluations/dt-decision-grading-2026-11-14.md</code></li></ul>
+<nav class="pn" aria-label="More articles"><a href="how-many-words.html"><small>Before</small>How many words do you know?</a><a href="how-it-fits-together.html"><small>Next</small>How it fits together</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

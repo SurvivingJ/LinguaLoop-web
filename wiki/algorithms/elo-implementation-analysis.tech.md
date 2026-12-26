@@ -1,11 +1,10 @@
 ---
 title: ELO System — Implementation Analysis (Technical)
 type: algorithm-tech
-status: in-progress
+status: complete
 prose_page: ./elo-implementation-analysis.md
-last_updated: 2026-11-23
-open_questions:
-  - "OPEN: apply migrations/skill_ratings_natural_key_unique.sql and then migrations/skill_ratings_writers_on_conflict.sql (both written, NOT applied live as of 2026-11-23)? Until then the rating tables have no natural-key uniqueness."
+last_updated: 2026-12-22
+open_questions: []
 dependencies:
   - "calculate_elo_rating() — plpgsql IMMUTABLE"
   - "calculate_volatility_multiplier() — plpgsql IMMUTABLE"
@@ -276,10 +275,10 @@ Similarly, there's a second trigger `update_test_attempts_count()` that does the
 - Trigger: `update_user_skill_ratings_updated_at` (BEFORE UPDATE, `update_updated_at_column()`)
 
 ### `test_skill_ratings`
-- PK: `id` (uuid) is the **only** key. No unique constraint or index on `(test_id, test_type_id)` live. Other indexes: `(test_id)`, `(test_type_id)`.
+- PK: `id` (uuid); unique index on `(test_id, test_type_id)`. Other indexes: `(test_id)`, `(test_type_id)`.
 - Columns: `elo_rating` (default 1400, CHECK 400–3000 and 0–4000), `total_attempts` (CHECK ≥0), `created_at`, `updated_at`. No `volatility` or `updated_at` trigger.
 
-Consequence: a first-ever simultaneous submission can create two rows for one natural key (see below). Live duplicate counts on 2026-11-23: 0 for both tables. Pending (written, NOT applied): `migrations/skill_ratings_natural_key_unique.sql` (`CREATE UNIQUE INDEX CONCURRENTLY` on both keys; outside a transaction) and `migrations/skill_ratings_writers_on_conflict.sql` (the five submission RPCs and `apply_calibration_to_skill_ratings` insert with `ON CONFLICT` and re-read the row; must run after the index file, otherwise `42P10`). Rollback file: `migrations/skill_ratings_writers_on_conflict_rollback.sql`. Order and checks: `migrations/PENDING-2026-11-23.md`.
+`migrations/skill_ratings_natural_key_unique.sql` (unique indexes on both natural keys) and `migrations/skill_ratings_writers_on_conflict.sql` (the submission functions and `apply_calibration_to_skill_ratings` insert with `ON CONFLICT` and re-read the row) are live, so a first-ever simultaneous submission cannot create two rows.
 
 ### `test_attempts`
 - Stores full ELO audit trail: `user_elo_before`, `user_elo_after`, `test_elo_before`, `test_elo_after`
@@ -331,9 +330,9 @@ RD decays (increases) with inactivity using the Glicko-2 formula:
 
 Implemented in `migrations/wire_volatility_and_exclude_attempted.sql` — see "Recommendation Functions" above.
 
-### 4. Missing UNIQUE Constraints — OPEN (pending migrations)
+### 4. Missing UNIQUE Constraints — CLOSED (live, checked 2026-12-22)
 
-**Correction (2026-11-23).** An earlier version of this page marked this item "resolved" on the strength of a schema snapshot. The live catalog shows otherwise: both rating tables have only their surrogate primary key (see "Tables: Current State"). The fix is written and pending: `migrations/skill_ratings_natural_key_unique.sql`, then `migrations/skill_ratings_writers_on_conflict.sql`.
+`migrations/skill_ratings_natural_key_unique.sql` (unique indexes on both natural keys) and `migrations/skill_ratings_writers_on_conflict.sql` (the submission functions and `apply_calibration_to_skill_ratings` insert with `ON CONFLICT` and re-read the row) are live, so a first-ever simultaneous submission cannot create two rows.
 
 ## Related Pages
 

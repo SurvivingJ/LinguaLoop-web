@@ -1,6 +1,6 @@
 ---
 title: "ADR-053: Growth comes from daily per-learner, per-language snapshots that store the estimator's inputs"
-status: proposed
+status: accepted
 date: 2026-11-17
 ---
 

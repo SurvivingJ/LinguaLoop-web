@@ -213,7 +213,7 @@ Tests reachable by pre-teaching after generating the top-N demand-ranked senses
 
 Total addressable demand is 702 ja / 1,773 zh unknown senses across the
 catalogue. At the recorded batch economics (~$0.024 and ~5.5 min wall clock per
-sense, [[task515-batch-economics]] — the binding cost is wall clock, and the
+sense, `task515-batch-economics` (a working note outside this wiki) — the binding cost is wall clock, and the
 languages cannot run in parallel), **500 senses is ~$12 and ~46 hours per
 language**. The spend is irrelevant; the two days of wall clock are the plan.
 

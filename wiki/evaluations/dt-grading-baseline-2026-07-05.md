@@ -304,4 +304,4 @@ per-call token/cost is recorded by wrapping the model boundary and priced via
 - [[algorithms/evidence-first-grading.tech]] — §10 metrics + §9 Tier-0 fixes this measures
 - [[tasklist/archive/evidence-first-grading.tasks]] — TASK-622 (this harness), TASK-623 (Tier-0 fix)
 - [[decisions/ADR-019-evidence-first-scoring]]
-- [[algorithms/translation-grading-cascade.tech]] — v1 (shipped) grader under test
+- [[archive/algorithms/translation-grading-cascade.tech]] — v1 (shipped) grader under test

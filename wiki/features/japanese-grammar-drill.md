@@ -1,7 +1,7 @@
 ---
 title: Grammar Drill and Reading Drill (Japanese)
 type: feature
-status: in-progress
+status: complete
 tech_page: japanese-grammar-drill.tech.md
 last_updated: 2026-11-27
 open_questions:

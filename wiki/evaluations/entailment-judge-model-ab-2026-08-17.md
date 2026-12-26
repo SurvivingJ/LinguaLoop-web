@@ -230,7 +230,7 @@ templates. Measured 2026-08-17: `qwen/qwen3.7-flash` and
 a silent no-op. The recommended models (dsv4f, ling3) do **not** 400, so the
 migration is not a blocker here. Land it anyway as defence-in-depth: it is the
 only thing standing between a future Qwen/Seed re-route and a silently disabled
-judge. See [[entailment-json-object-landmine]] in agent memory.
+judge. See `entailment-json-object-landmine` (a working note outside this wiki) in agent memory.
 
 ## Addendum — `google/gemini-3.7-flash` (7th arm, run 2026-08-17)
 

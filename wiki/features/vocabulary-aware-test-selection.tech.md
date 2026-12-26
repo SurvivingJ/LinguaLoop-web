@@ -1,9 +1,9 @@
 ---
 title: Vocabulary-Aware Test Selection — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: vocabulary-aware-test-selection.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "table: user_vocabulary_knowledge (p_known, status, language_id)"
   - "table: user_calibration_state (ability_zipf, ability_se, band_accuracies, items_answered, sessions_pooled, mode, last_run_at), PK (user_id, language_id, mode) — BUILT 2026-09-09 by Calibration Phase 4, APPLIED LIVE (TASK-765, verified 2026-09-10). Selection reads mode='definition' ONLY."
@@ -16,7 +16,6 @@ dependencies:
   - "CONTRACT SATISFIED 2026-09-09: Calibration ships ability_zipf as the 85% KNOWN-share crossing, with the 1-in-4 guess floor removed by the estimator so it is knowledge and not accuracy. Verified 5.00 -> 1250 and 3.85 -> 1681, a 431-point swing. See features/calibration.tech Phase 4."
 open_questions:
   - "OPEN: per-test-type ELO offsets (TASK-750, blocked on data) and per-type test ELO reseed (TASK-751, design awaiting a decision) are not built."
-  - "OPEN: apply_calibration_to_skill_ratings inserts rating rows with a plain SELECT-then-INSERT; the pending migration migrations/skill_ratings_writers_on_conflict.sql (after migrations/skill_ratings_natural_key_unique.sql) changes it to ON CONFLICT. Neither is applied live as of 2026-11-23."
 breaking_change_risk: medium
 ---
 

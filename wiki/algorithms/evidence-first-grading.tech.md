@@ -3,7 +3,7 @@ title: Evidence-First Grading (Dual Translation v2) — Technical Specification
 type: algorithm-tech
 status: complete
 prose_page: ./evidence-first-grading.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions: []
 dependencies:
   - "service: services.dual_translation.{tier0,prompts,grader_cascade,router} — v1 modules being revised"
@@ -14,9 +14,9 @@ breaking_change_risk: medium
 
 # Evidence-First Grading (v2) — Technical Specification
 
-> **Status note 2026-11-23:** since 2026-11-14 the live DT grader is the single-call grader ([[decisions/ADR-044-dt-single-call-generative-grader]], `Config.DT_SINGLE_CALL_GRADER` default true). Tier 0 still runs first. The v2 flow (`DT_FRAMEWORK_V2` default true) now grades only when the single call is switched off, fails (primary and fallback model), or the loaded taxonomy does not match its hardcoded type list; v1 is the rollback path behind that. Production currently runs two free models in the single-call slot ([[evaluations/dt-free-grader-goldset-2026-11-23]]). See [[features/dual-translation.tech]] for the current flow.
+> **Status note 2026-11-23:** since 2026-11-14 the live DT grader is the single-call grader ([[decisions/ADR-044-dt-single-call-generative-grader]], no switch). Tier 0 still runs first. The v2 flow (`DT_FRAMEWORK_V2` default true) now grades only when the single call is switched off, fails (primary and fallback model), or the loaded taxonomy does not match its hardcoded type list; v1 is the rollback path behind that. Production currently runs two free models in the single-call slot ([[evaluations/dt-free-grader-goldset-2026-11-23]]). See [[features/dual-translation.tech]] for the current flow.
 
-> Supersedes-by-design the grading logic in [[algorithms/translation-grading-cascade.tech]]
+> Supersedes-by-design the grading logic in [[archive/algorithms/translation-grading-cascade.tech]]
 > (v1, shipped). Tier 0, the router, prompt caching, budget guardrails, and the L2-only /
 > numerical-index business rule all carry over unchanged unless stated here.
 
@@ -445,7 +445,7 @@ scope.
   2-way Phase-1 variant** (error | acceptable-variation) — the highlights branch of §7a is
   deferred with highlights to TASK-628. The **severity reader-impact test replaces** the terse
   severity gloss and maps to the 2-level enum (0=global / 1=local); the MQM triad is TASK-625.
-  Rubric config bumped **v2 → v4** (`migrations/dt_rubric_v4_seed.sql`): band descriptors +
+  Rubric config bumped **v2 → v4** (`migrations/archive/dt_rubric_v4_seed.sql`): band descriptors +
   weights inherited byte-identical from v2 via jsonb `||`, adding only `acceptable_variation[l2]`
   (the FP lever) and `exemplars[l2]` (one worked example per L2; the error's subtype stored as a
   stable `subtype_slug` resolved to the live index at prompt-build time, so the exemplar stays
@@ -479,7 +479,7 @@ scope.
   wrong severity the moment `SEVERITY_ENUM` flipped. Derived severity-weighted scoring stays
   unbuilt (TASK-627): this task changed only the vocabulary, not how bands are computed.
 
-  **As-built (TASK-626, 2026-07-13) — taxonomy v5.** `migrations/dt_taxonomy_v5_seed.sql` ran live
+  **As-built (TASK-626, 2026-07-13) — taxonomy v5.** `migrations/archive/dt_taxonomy_v5_seed.sql` ran live
   as the single active row (v4 deactivated). Per-L2 subtype sets grown to §5 sizes (EN 15 / JA 17 /
   ZH 17 = shared core 8 + per-target); new top-level **`subtype_meta`** carries per-subtype
   `{dimension, default_severity, treatable, cloze_suitable}` — `dimension` + `default_severity` are
@@ -529,7 +529,7 @@ scope.
 
 ## Related Pages
 - [[algorithms/evidence-first-grading]] — prose + research foundations
-- [[algorithms/translation-grading-cascade.tech]] — v1 (shipped) spec this supersedes-by-design
+- [[archive/algorithms/translation-grading-cascade.tech]] — v1 (shipped) spec this supersedes-by-design
 - [[decisions/ADR-019-evidence-first-scoring]] — decision record
 - [[features/dual-translation.tech]] · [[features/dual-translation-remediation.tech]]
 - [[business-rules/translation-error-taxonomy]]

@@ -1,9 +1,9 @@
 ---
 title: Flashcards — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./flashcards.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "user_flashcards table"
   - "dim_word_senses table"
@@ -48,11 +48,11 @@ When the daily-session flashcards player cannot load cards (`renderUnavailable` 
 
 ## Review day (TASK-1211)
 
-All FSRS dates use one app-wide review calendar that rolls over at midnight Sydney time (`Australia/Sydney`: UTC+11 in daylight saving, UTC+10 otherwise; owner decision 2026-11-23, "Use Sydney time"). `GET /due` filters `due_date.lte.<review_today_iso()>`, `GET /stats` counts `due_date <= review_today_iso()`, and `POST /review` computes `today = review_today()` once and passes it to `schedule_review(card, rating, today)` and to `last_review`. Configured in `services/day_boundary.py` `REVIEW_TIMEZONE` (Python) and `public.review_today()` (SQL, `migrations/fsrs_review_day_aest.sql`, pending apply; PENDING-2026-11-23 group 10). Full reader/writer list, deployment order and the effect on existing cards: [[features/practice-engine.tech]] ("FSRS review day"). Tests: `tests/test_review_day_boundary.py`.
+All FSRS dates use one app-wide review calendar that rolls over at midnight Sydney time (`Australia/Sydney`: UTC+11 in daylight saving, UTC+10 otherwise; owner decision 2026-11-23, "Use Sydney time"). `GET /due` filters `due_date.lte.<review_today_iso()>`, `GET /stats` counts `due_date <= review_today_iso()`, and `POST /review` computes `today = review_today()` once and passes it to `schedule_review(card, rating, today)` and to `last_review`. Configured in `services/day_boundary.py` `REVIEW_TIMEZONE` (Python) and `public.review_today()` (SQL, `migrations/fsrs_review_day_aest.sql`, live). Full reader/writer list, deployment order and the effect on existing cards: [[features/practice-engine.tech]] ("FSRS review day"). Tests: `tests/test_review_day_boundary.py`.
 
 ## FSRS Implementation
 
-`services/vocabulary/fsrs.py` implements the FSRS-4 algorithm:
+`services/vocabulary/fsrs.py` implements the published FSRS version 4 formula with its default weights (`data/fsrs/fsrs45_params.json`); SQL `fsrs_schedule_review` is the same (`migrations/fsrs_published_formula.sql`). `tests/test_fsrs_parity.py` compares both with numbers from the authors' package (PyPI `fsrs` 1.0.0). One forgetting curve everywhere, `R = 1 / (1 + days / (9 · stability))`: it sets the interval, scores the answer, and fades word knowledge in `bkt_apply_decay`. Learning and relearning cards use the same memory formula; only their due dates differ (again and hard: tomorrow).
 - Calculates new stability based on difficulty, elapsed time, and rating
 - Updates difficulty based on response quality
 - Computes next review interval from stability

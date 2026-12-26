@@ -456,10 +456,28 @@ def test_a_session_attaches_pre_written_explanations(mem, no_model, monkeypatch)
     assert svc.db.upserts == []
 
 
-def test_a_file_written_for_another_content_version_is_not_served(mem, model):
+def test_a_file_survives_a_content_write_that_left_the_question_alone(mem, no_model):
+    seed_file(mem, {EID: entry(version=0)})                   # TASK-1383
+    items = [spot(version=9)]
+    assert xe.prepare_items(FakeDB(), items, language_id=JA, nl_language_id=EN) == 0
+    assert items[0]['content']['option_explanations'][2]['correction'] == '人間は言葉を使う。'
+
+
+def test_a_file_is_not_served_when_the_verdicts_changed(mem, model):
+    seed_file(mem, {EID: entry(version=0)})
+    items = [spot(version=9)]
+    sents = items[0]['content']['sentences'] = [dict(s) for s in items[0]['content']['sentences']]
+    for s in sents[:3]:
+        s['is_correct'] = s.get('is_correct') is False
+    xe.prepare_items(None, items, language_id=JA, nl_language_id=EN, warm_limit=0)
+    assert 'option_explanations' not in items[0]['content']
+
+
+def test_a_file_written_for_another_question_is_not_served(mem, model):
     seed_file(mem, {EID: entry(version=0)})
     db = FakeDB()
-    items = [spot(version=1)]                                 # the content changed since
+    items = [spot(version=1)]
+    items[0]['content']['question_version'] = 1               # the question changed since
     assert xe.prepare_items(db, items, language_id=JA, nl_language_id=EN) == 1
     assert 'option_explanations' not in items[0]['content']
     _wait_idle()

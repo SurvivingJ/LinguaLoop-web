@@ -1,7 +1,7 @@
 ---
 title: CSV Exercise Authoring — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./csv-exercise-authoring.md
 last_updated: 2026-11-23
 dependencies:
@@ -58,7 +58,7 @@ open_questions:
 >
 > Operator docs: `.claude/skills/batch-exercise-authoring` and
 > `.claude/skills/batch-exercise-judging`. Tasks:
-> [[tasklist/csv-exercise-authoring.tasks]].
+> [[tasklist/archive/csv-exercise-authoring.tasks]].
 
 > **Revised 2026-09-19.** The first draft of this page specified a single fat
 > pass per sense and accepted three quality losses for it (no mined sentences,
@@ -80,7 +80,7 @@ every sense, judge, and so on — then emit the asset payloads for upload.
 | prompt chain | collapsed — prompt 2 inlined after prompt 1 | **preserved verbatim** |
 | judges | dropped | **all of them run** |
 | prompt fidelity | a merged prompt nobody has validated | the live `prompt_templates` text, version-pinned |
-| context cost | prompt re-read once per sense | **one instruction + N items per call** ([[batch-prompting-item-envelope]]) |
+| context cost | prompt re-read once per sense | **one instruction + N items per call** (`batch-prompting-item-envelope` (a working note outside this wiki)) |
 | failure isolation | one bad sense can derail its own whole chain | a stage fails for a sense; other stages and senses are unaffected |
 
 The staged shape is also the one the codebase already trusts: it is the live
@@ -127,7 +127,7 @@ The `vocab_token_map` is load-bearing here: it supplies the *surface tokens*
 that realise a sense, which is how an inflected or segmented occurrence is
 matched without the `\b` regex CJK cannot support. Export it, do not try to
 re-derive matching from the lemma. (It is jsonb with no FK and has been
-orphaned before — see [[sense-deletions-must-check-token-maps]].)
+orphaned before — see `sense-deletions-must-check-token-maps` (a working note outside this wiki).)
 
 Mining already degrades to `[]` on any failure, and P1 then writes all ten
 sentences. That fallback is correct and must be preserved locally.
@@ -178,7 +178,7 @@ hand-copied prompt goes in the skill.
 
 Each stage reads the previous stage's output file and writes its own. Every
 stage is `N` items per call via the `item_N` envelope — position keys, not
-sense ids ([[batch-prompting-item-envelope]]).
+sense ids (`batch-prompting-item-envelope` (a working note outside this wiki)).
 
 | # | stage | prompt | writes |
 |---|---|---|---|
@@ -238,7 +238,7 @@ independent judge of that item — it is already committed. The project has
 direct evidence that judging is not a formality: swapping only the judge model
 moved the zh distractor reject rate **32% → 2%**
 ([[tasklist/distractor-judge-calibration.tasks]]), and a closed enumeration inside a judge
-prompt silently acts as an allow-list ([[ja-l1-judge-and-generator-doctrine]]).
+prompt silently acts as an allow-list (`ja-l1-judge-and-generator-doctrine` (a working note outside this wiki)).
 
 **Requirement:** stages 2 and 6 run in a **fresh context** — a subagent, or a
 separate skill invocation — given only the artifacts and the judge prompt,
@@ -345,5 +345,5 @@ run (§3).
 
 - [[features/lookahead-preteaching.tech]] — §7, the demand this content serves
 - [[evaluations/preteach-variants-2026-09-19]] — the sizing behind it
-- [[features/exercises.tech]] — the asset → renderer → `exercises` chain
+- [[archive/features/exercises.tech]] — the asset → renderer → `exercises` chain
 - [[algorithms/vocabulary-ladder]] — rings, levels, families

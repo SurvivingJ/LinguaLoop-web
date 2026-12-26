@@ -1,6 +1,6 @@
 ---
 title: "ADR-058: For Chinese and Japanese the placement reports meaning-and-reading recognition with a pair estimator, pools only same-instrument answers, and shows no exam-level estimate in v1"
-status: proposed
+status: accepted
 date: 2026-11-18
 ---
 

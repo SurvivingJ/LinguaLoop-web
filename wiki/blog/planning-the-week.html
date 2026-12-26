@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Planning the week</title>
+<meta name="claude:search" content="Planning the week: an article on how the LinguaDojo language app works, with interactive figures. More time for weak skills sounds simple. The hard part is a skill you have hardly tried: is it weak, or just unknown?">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">Learning algorithms</p><h1>Planning the week</h1><p>More time for weak skills sounds simple. The hard part is a skill you have hardly tried: is it weak, or just unknown?</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">计</span></div></div>
+<div class="wrap">
+<div class="lab first" id="plan-lab"><h3>Plan a week</h3><p class="say">Change how well listening goes, then step through the weeks. “Tones” has only three answers so far, so its guess jumps about.</p></div>
+<h2>Borrowed from slot machines</h2>
+<p>Imagine several slot machines with unknown odds. Always play the best one so far and you may never discover a better one. Always experiment and you waste coins. <b>Thompson sampling</b> is an old and elegant answer: for each machine, draw a random guess that fits what you have seen, then act as if the guess were true.</p>
+<p>Here the machines are skills. With 60 answers on record, the guesses all lie close together. With three answers they are spread widely, so that skill is sometimes given extra time, and that is how the app finds out.</p>
+<h2>What counts as weak</h2>
+<ul><li>40%: your rating is below your own average</li><li>25%: you got less than 75% right in the last four weeks</li><li>20%: your words are stuck on the ladder</li><li>15%: you forget reviewed words</li></ul>
+<p>The weakness is multiplied by one minus the guessed accuracy. Tests are shared out in that proportion, but each skill gets at least half and at most one and a half times an equal share. No skill disappears, and none takes over.</p>
+<h2>Random, but the same every time</h2>
+<p>The random draw is seeded with the learner, the week and the skill. Running the planner twice gives the same plan. That makes a strange plan something you can investigate rather than shrug at.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Controlled randomness</h3><p><b>What it gives</b>Tries out new skills without a special rule for beginners.</p><p><b>What it costs</b>“Why eleven listening tests?” has a longer answer than with a fixed table.</p></div><div><h3>Floors and ceilings</h3><p><b>What it gives</b>A bad week cannot produce an absurd plan.</p><p><b>What it costs</b>A very weak skill cannot get more than one and a half shares, even when it should.</p></div><div><h3>A new plan each Sunday, adjusted daily</h3><p><b>What it gives</b>A stable week you can plan around.</p><p><b>What it costs</b>A sudden change takes days to show.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>services/study_plan_service.py</code>, <code>compute_weekly_plan</code></li><li>Decisions ADR-009, ADR-010, ADR-011, ADR-033</li><li>Wiki: <code>algorithms/study-plan-adaptation.md</code></li></ul>
+<nav class="pn" aria-label="More articles"><a href="choosing-the-next-test.html"><small>Before</small>Choosing the next test</a><a href="how-many-words.html"><small>Next</small>How many words do you know?</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

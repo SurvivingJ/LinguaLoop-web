@@ -15,7 +15,7 @@ Draft for founder review (2026-11-17). **Planning only: no code has been changed
 
 **Founder answers (2026-11-17):** Q2 Stripe everywhere (D4), so TASK-985 is Won't Do. Q3 drop the trainer cap, so TASK-991 is Won't Do. Q4 no refund on provisional DT grades. Q5 retire daily free tokens. Q1 (launch scope of the knowledge report and custom tests) is still open. The tasks
 implement [[business/pricing-plan]] (Free / Core / Pro, PAYG credit packs) as specified in
-[[business/pricing-plan.tech]] and [[decisions/ADR-047-credits-and-subscription-model]].
+[[business/pricing-plan.tech]] and [[decisions/ADR-089-credits-and-subscription-model]].
 
 The code map behind these tasks was taken on 2026-11-17 by two read-only passes over the repo.
 Each task's file:line references come from that map, so check them before editing.
@@ -75,7 +75,7 @@ Correct the stale statements found during planning so later tasks start from acc
 - [ ] `wiki/database/schema.tech.md:460`: the `users` RLS note says TASK-875 was applied 2026-11-11 and the update policies were dropped.
 - [ ] `wiki/business/pricing-plan.tech.md`: the TASK-875 open question and the "Blocker before G0" bullet are marked ANSWERED.
 - [ ] The same page says word-list `batch_limits` are in-code limits (`services/word_list_import/batch_limits.py`), not a table.
-- [ ] `wiki/features/token-economy.tech.md`: the non-existent `POST /api/payments/webhook` is marked "planned (TASK-983)".
+- [ ] `wiki/archive/features/token-economy.tech.md`: the non-existent `POST /api/payments/webhook` is marked "planned (TASK-983)".
 - [ ] `wiki/business-rules/auth-and-access.md`: Free = 1 test/day (production seed).
 
 **Files to Create / Modify:** the four wiki pages above.
@@ -286,7 +286,7 @@ quotes and spends the same way.
 
 ## TASK-982: Retire the dead token code
 
-**Status:** [?] Blocked — needs test credentials
+**Status:** [x] Done 2026-11-23 (as TASK-1210: the code is gone; the two empty tables remain)
 **Feature:** billing
 **Type:** refactor
 **Complexity:** S
@@ -683,7 +683,7 @@ A spec has to settle:
 - input limits;
 - moderation before a test joins the shared catalogue (the amortisation argument depends on it);
 - running the pipeline async with progress;
-- refunds on fail-closed judging ([[tasklist/test-gen-fail-closed-judging.tasks]]);
+- refunds on fail-closed judging ([[tasklist/archive/test-gen-fail-closed-judging.tasks]]);
 - the reference-set add-on.
 
 **Acceptance Criteria:** (to be finalised in the spec)

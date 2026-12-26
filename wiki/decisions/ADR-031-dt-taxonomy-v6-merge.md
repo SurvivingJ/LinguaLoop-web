@@ -11,7 +11,7 @@ accepted: 2026-11-14
 
 ## Context
 The live Dual Translation (DT) error taxonomy is **v5** ([[business-rules/translation-error-taxonomy]],
-`migrations/dt_taxonomy_v5_seed.sql`): 15–17 subtypes per language, each carrying `dimension`
+`migrations/archive/dt_taxonomy_v5_seed.sql`): 15–17 subtypes per language, each carrying `dimension`
 (accuracy/fidelity/naturalness — read by `services/dual_translation/scoring.py` to compute per-dimension
 bands), `default_severity`, `treatable`, and `cloze_suitable`. Every subtype is also keyed into
 per-user profiles (`dt_error_profile_entry`), remediation cards (`cards.py`), and the grading cascade
@@ -71,7 +71,7 @@ Merge the two taxonomies into a single **v6** per-language type list:
    This split, and three other independent-reviewer-driven corrections (ja `kanji_choice` and en
    `lexical_form` moved `fidelity` → `accuracy`; zh `connective` moved `minor` → `major`), were applied
    after an author/reviewer exchange under jev taxonomy.md §0.8 — see
-   [[../../data/eval/taxonomy_merge_2026-09-27/review/|review/]] (`{zh,ja,en}_review.json` +
+   `data/eval/taxonomy_merge_2026-09-27/review/` (`{zh,ja,en}_review.json` +
    `author_response.json`) and the Open Questions below.
 5. **Add** a first-class `jev_bucket` field (B1–B8, nullable) to every type, carrying over jev's
    bucket structure so a future jev-backed grader can reuse the yes/no bucket questions directly. Two
@@ -92,7 +92,7 @@ Merge the two taxonomies into a single **v6** per-language type list:
 | ja | 17 | 23 | `transitivity_voice`, `modification`, `clause_linkage`, `kanji_choice`, `semantic_anomaly`, `contradiction` (6) | `meaning_inversion` (1) | `script_choice` (1) | `topic_comment` (1) | `particle_other` → jev B9 |
 | en | 15 | 20 | `complementation`, `lexical_form`, `semantic_anomaly`, `contradiction` (4) | `meaning_inversion` (1) | — (0) | `plural_number` (1) | `phrasal_verb` → jev B1 |
 
-Full list per language, with all 8 required fields: [[../../data/eval/taxonomy_merge_2026-09-27/merged_taxonomy.json|data/eval/taxonomy_merge_2026-09-27/merged_taxonomy.json]].
+Full list per language, with all 8 required fields: `data/eval/taxonomy_merge_2026-09-27/merged_taxonomy.json`.
 
 ### Compact type table (grammar-family changes only; translation-level types 1:1 as listed above)
 
@@ -112,8 +112,8 @@ Full list per language, with all 8 required fields: [[../../data/eval/taxonomy_m
 | | — (new, split off `contradiction`) → `meaning_inversion` | |
 
 Full row-by-row mapping (every v5 subtype and every jev type, with mapping kind and notes):
-[[../../data/eval/taxonomy_merge_2026-09-27/v5_to_merged.csv|v5_to_merged.csv]],
-[[../../data/eval/taxonomy_merge_2026-09-27/jev_grammar_to_merged.csv|jev_grammar_to_merged.csv]].
+`data/eval/taxonomy_merge_2026-09-27/v5_to_merged.csv`,
+`data/eval/taxonomy_merge_2026-09-27/jev_grammar_to_merged.csv`.
 
 ## Mapping summary + impact counts
 
@@ -133,8 +133,8 @@ Mapping kinds used across all three languages' v5 subtypes (32 rows total, incl.
 **Impact, counted over the gold + silver DT label sets** (`tests/fixtures/dt_gold/*.json` +
 `data/eval/jev_dt_2026-09-26/silver/{zh_final3,ja_final3,en_final3}.json`, 174 labelled errors total —
 counting script checked in at
-[[../../data/eval/taxonomy_merge_2026-09-27/impact.py|impact.py]], output at
-[[../../data/eval/taxonomy_merge_2026-09-27/impact.json|impact.json]] with the full per-subtype
+`data/eval/taxonomy_merge_2026-09-27/impact.py`, output at
+`data/eval/taxonomy_merge_2026-09-27/impact.json` with the full per-subtype
 breakdown):
 
 | | zh | ja | en | **total** |
@@ -170,7 +170,7 @@ alias-split cost nothing in the current label sets — but future ja labelling p
   "Developer decisions 2026-10-09"): the en `pronoun` definition was widened to cover wrong antecedent /
   wrong number, and the three items moved back to `pronoun`/major (no `explanation_variant`). **0 items remain escalated** (both
   were resolved by the user decision above). Full record:
-  [[../../data/eval/taxonomy_merge_2026-09-27/relabel/reconciled.json|relabel/reconciled.json]] (pre-dates
+  `data/eval/taxonomy_merge_2026-09-27/relabel/reconciled.json` (pre-dates
   the user ruling on the 2 escalated items — see this ADR for the final call). This was a small, bounded
   exercise — not a full re-label of the 174-item gold/silver corpus.
 - **Profile history migration.** `dt_error_profile_entry` rows keyed on a v5 subtype must be re-keyed
@@ -216,7 +216,7 @@ alias-split cost nothing in the current label sets — but future ja labelling p
   `critical`→`major` plus the `meaning_inversion` split, above). The other 11 reviewed judgements
   (zh `separable_verb`/`coverb`; ja `transitivity_voice`/`modification`/`clause_linkage`; en
   `complementation`; `semantic_anomaly` in all three languages) were agreed with no changes. Full record:
-  [[../../data/eval/taxonomy_merge_2026-09-27/review/|review/]] (`{zh,ja,en}_review.json` +
+  `data/eval/taxonomy_merge_2026-09-27/review/` (`{zh,ja,en}_review.json` +
   `author_response.json`). **This was an AI (Opus) review, not a native-speaker one** — a human
   native-speaker check is still advisable for the zh/ja judgements specifically, per the existing
   native-review flag on all AI-drafted taxonomy entries (see Open Questions).
@@ -405,7 +405,7 @@ were regenerated, and both pass `--check`. The gate must be re-run for all three
 - **OPEN (narrowed by AI review, native check still needed):** independent Opus reviewers checked the
   `dimension`/`default_severity` of every new type against jev taxonomy.md §0.8's blind-then-compare
   protocol (see the new Consequences bullet above and
-  [[../../data/eval/taxonomy_merge_2026-09-27/review/|review/]]); 4 disagreements were conceded and
+  `data/eval/taxonomy_merge_2026-09-27/review/`); 4 disagreements were conceded and
   applied (ja `kanji_choice`, en `lexical_form`, zh `connective`, `contradiction`/`meaning_inversion`
   split), 11 judgements were agreed as drafted. **This was an AI review, not a native-speaker one** — a
   human native-speaker pass is still advisable for the zh/ja judgements specifically, following the same
@@ -425,7 +425,7 @@ were regenerated, and both pass `--check`. The gate must be re-run for all three
 - **ANSWERED (user decision 2026-09-27):** the (now 10, corrected from an earlier "8") needs-relabel
   gold/silver items were triaged by the same author/reviewer pairing jev's own corruption-authoring
   process uses (§0.8) — see the updated Gold/silver relabelling bullet above and
-  [[../../data/eval/taxonomy_merge_2026-09-27/relabel/reconciled.json|relabel/reconciled.json]]. This
+  `data/eval/taxonomy_merge_2026-09-27/relabel/reconciled.json`. This
   produced two new open questions below.
 - **ANSWERED (user decision 2026-09-27):** `zh_seed_11` and `zh_multi_02` (both a
   的-for-得 substitution, e.g. 画得很细致 → 画的很细致) are errors, not acceptable variants: the user ruled

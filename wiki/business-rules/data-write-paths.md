@@ -1,7 +1,7 @@
 ---
 title: Data Write Paths
 type: business-rule
-status: in-progress
+status: complete
 tech_page: ../features/security-hardening.tech.md
 last_updated: 2026-10-14
 open_questions:

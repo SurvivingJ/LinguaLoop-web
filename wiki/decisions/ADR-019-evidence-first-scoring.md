@@ -75,4 +75,4 @@ and *clear* (a band you can justify). Three findings drive this decision:
 ## Related
 - [[algorithms/evidence-first-grading]] / [[algorithms/evidence-first-grading.tech]]
 - Revises: [[decisions/ADR-015-eager-error-explanations]] (Application layer only)
-- Unchanged: [[decisions/ADR-014-reference-first-grading]], [[decisions/ADR-018-level-neutral-grading]]
+- Unchanged: [[decisions/ADR-088-reference-first-grading]], [[decisions/ADR-018-level-neutral-grading]]

@@ -27,6 +27,7 @@ back (and removes the blocklist rows it added).
 Usage:
     python scripts/retire_zh_fake_words.py              # dry run: report only
     python scripts/retire_zh_fake_words.py --apply
+    python scripts/retire_zh_fake_words.py --words 坐在 --apply   # one newly listed word
     python scripts/retire_zh_fake_words.py --restore data/zh_segmentation/2026-11-12_retirement_backup.json.gz
 """
 
@@ -56,7 +57,7 @@ for noisy in ('httpx', 'jieba'):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 
 ZH = 1
-REASON = 'zh fake word (jieba fragment), retired 2026-11-12'
+REASON = f'zh fake word (jieba fragment), retired {datetime.date.today().isoformat()}'
 # Names that were made vocabulary: kept whole in the text but unlinked (sense
 # 0) -- splitting 小明 would link 小 "small" and 明 "bright".
 NAMES_KEPT_WHOLE = frozenset({'小明', '纳维'})
@@ -66,8 +67,12 @@ def fetch_all(query_fn, page=1000):
     return list(paginate(query_fn, page))
 
 
-def plan(db) -> dict:
+def plan(db, words: set[str] | None = None) -> dict:
     fakes = zh_segmenter.forced_splits() | NAMES_KEPT_WHOLE
+    if words:
+        if words - fakes:
+            raise SystemExit(f'not in zh_split_words.txt: {sorted(words - fakes)}')
+        fakes = words
     vocab = fetch_all(lambda: db.table('dim_vocabulary').select('id, lemma').eq('language_id', ZH).order('id'))
     fake_vocab = {v['id']: v['lemma'] for v in vocab if v['lemma'] in fakes}
     lemma_vocab = {v['lemma']: v['id'] for v in vocab if v['lemma'] not in fakes}
@@ -133,7 +138,7 @@ def plan(db) -> dict:
     questions = []
     fs = sorted(fake_senses)
     for i in range(0, len(fs), 100):
-        questions += db.table('questions').select('id, sense_ids').overlaps('sense_ids', fs[i:i + 100]).execute().data or []
+        questions += db.table('questions').select('id, sense_ids').overlaps('sense_ids', [str(s) for s in fs[i:i + 100]]).execute().data or []
     questions = list({q['id']: q for q in questions}.values())
     exercises = []
     for i in range(0, len(fs), 100):
@@ -230,12 +235,13 @@ def restore(db, path: str) -> None:
 def main() -> int:
     ap = base_parser(__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--restore', metavar='BACKUP')
+    ap.add_argument('--words', help='comma-separated: only these words of the list (default: all)')
     args = ap.parse_args()
     db = admin_db()
     if args.restore:
         restore(db, args.restore)
         return 0
-    p = plan(db)
+    p = plan(db, set(args.words.split(',')) if args.words else None)
     report(p)
     if args.apply:
         apply(db, p)

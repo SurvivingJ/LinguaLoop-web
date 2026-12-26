@@ -1,9 +1,9 @@
 ---
 title: Test Prestudy — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./test-prestudy.md
-last_updated: 2026-12-04
+last_updated: 2026-12-22
 dependencies:
   - "services/prestudy.py (payload, drill rule, on-demand exercises, evidence, follow-ups, daily-session plan)"
   - "routes/tests/prestudy.py (GET payload, GET exercises on demand, POST session / evidence / admit-overflow / produce)"
@@ -11,8 +11,7 @@ dependencies:
   - "services/exercise_content/store.py (select_columns, hydrate; ADR-049)"
   - "exercises, tests, questions, dim_word_senses, user_vocabulary_knowledge, user_calibration_state, prestudy_sessions, prestudy_followups"
 breaking_change_risk: medium
-open_questions:
-  - "OPEN (pending migration): the SQL bundle `prestudy_plan_inputs` (used by `prestudy.plan_for_tests` through `services/optional_rpc.call_bundle`) still reads ANY calibration mode for `ability_zipf` (live body has no `ucs.mode = 'definition'` filter, checked 2026-11-23). `migrations/prestudy_plan_inputs_definition_mode.sql` (adds the filter; rollback file present) is written and NOT applied. Until it is applied the daily-session plan (RPC path) and the prestudy page / Python fallback path (definition-mode only) can disagree for a learner whose only ability row is another mode. Live check 2026-11-23: `user_calibration_state` has one non-null ability, a ja pronunciation-mode row (the migration header reports 5.49; value not re-read), and no definition-mode ability; so that one learner is planned with the pronunciation ability on the RPC path and with the default 5.0 on the Python path."
+open_questions: []
 ---
 
 # Test Prestudy — Technical Specification
@@ -49,7 +48,7 @@ per-call cap.
 value is NULL or the read fails (logged at INFO). Only the definition mode measures word knowledge; a
 pronunciation ability measures reading, so other modes never feed this prior. Used by
 `build_prestudy_payload` (page payload) and by `plan_for_tests` when the SQL bundle is absent. The SQL twin
-(`prestudy_plan_inputs`) lacks the filter until the pending migration is applied (frontmatter open question).
+(`prestudy_plan_inputs`) applies the same filter (live).
 
 ## Database Impact
 
@@ -192,11 +191,11 @@ See [[decisions/ADR-049-exercise-content-in-storage]] (open question 1).
 
 `submit_test_attempt` (`routes/tests/submit.py`) treats an attempt as prestudied when a completed prime for the test exists in the last 6 hours (`find_prestudy_for_attempt`, server-verified); the client flag only counts while `prestudy_sessions` does not exist. It passes `p_prestudied` to `process_test_submission` only when true, and repeats the call without it if PostgREST reports the function missing (PGRST202). Live (checked 2026-11-23): the 9-argument function and `test_attempts.prestudied` exist. That function now grades in one set-based query and reads the rating rows `FOR UPDATE` ([[algorithms/elo-implementation-analysis.tech]]).
 
-The post-test word quiz (`word_quiz`) uses `get_word_quiz_candidates`, which live offers only words with `p_known` between 0.25 and 0.75; a retake can get zero candidates and no quiz. The tiered fallback was never applied (`migrations/word_quiz_retake_fallback_hardened.sql` is pending a decision). See [[features/comprehension-tests.tech]].
+The post-test word quiz (`word_quiz`) uses `get_word_quiz_candidates`: words with `p_known` between 0.25 and 0.75 first, then the test's other tracked words, so a retake gets a quiz too. See [[features/comprehension-tests.tech]].
 
 ## Self-reported known words (ADR-078, 2026-12-04)
 
-Decision and rationale: [[decisions/ADR-078-prestudy-self-reported-known-words]]. Tasks: [[tasklist/prestudy-known-words.tasks]].
+Decision and rationale: [[decisions/ADR-078-prestudy-self-reported-known-words]]. Tasks: [[tasklist/archive/prestudy-known-words.tasks]].
 Migration `migrations/prestudy_self_report_known.sql` (**applied to the live database 2026-12-04**; rollback file present).
 
 - **Database.** `user_vocabulary_knowledge.self_report_known smallint NOT NULL DEFAULT 0`;

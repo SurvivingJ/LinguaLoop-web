@@ -152,4 +152,4 @@ dollars per language.
 - [[features/vocabulary-aware-test-selection]] — the selection-side answer to the same problem
 - [[features/study-plans]] — the orchestrator that owns the daily budget
 - [[algorithms/vocabulary-ladder]] — rings, families, the cross-session gate
-- [[features/exercises]] — where the missing content has to come from
+- [[archive/features/exercises]] — where the missing content has to come from

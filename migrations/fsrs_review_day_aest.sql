@@ -66,7 +66,7 @@
 -- review governor, weekly load signals) uses review_today().
 --
 -- PENDING-MIGRATION INTERACTION: none of the other files in
--- migrations/PENDING-2026-11-23.md (groups 1-9) replaces any function in this
+-- migrations/archive/PENDING-2026-11-23.md (groups 1-9) replaces any function in this
 -- file, so order relative to them does not matter. If any function's VERIFY
 -- BEFORE hash differs, something else changed it: do not apply; re-derive.
 --

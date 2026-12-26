@@ -1,6 +1,6 @@
 ---
 title: "ADR-035: Study-time ledger table for weekly minutes"
-status: proposed
+status: accepted
 date: 2026-10-14
 ---
 

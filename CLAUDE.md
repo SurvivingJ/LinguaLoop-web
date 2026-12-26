@@ -29,7 +29,7 @@ to orient yourself. Then read `wiki/index.md` to understand current wiki state. 
 wiki/
 ├── CLAUDE.md                         # This file — agent schema
 ├── index.md                          # Master content catalog (update on every operation)
-├── log.md                            # Append-only chronological activity log
+├── log.md                            # Append-only activity log, current month (older: archive/log/)
 │
 ├── overview/
 │   ├── project.md                    # Plain English: what LinguaLoop is and why
@@ -62,11 +62,22 @@ wiki/
 │   └── ADR-[nnn]-[slug].md           # Architectural Decision Records
 │
 ├── evaluations/
-│   └── [eval-slug]-[date].md         # Eval-harness results (gold-set metrics, regression baselines)
+│   └── [eval-slug]-[date].md         # Measurements. True on their date; not updated later
+│
+├── scripts/                          # One page per group of command-line tools; a test checks
+│                                     # that every scripts/*.py is documented here
+├── blog/                             # Interactive HTML articles (README.md lists them)
+├── business/                         # Business case, market research, pricing plan
+├── design/, demos/                   # Design notes; HTML mock-ups
+├── reviews/, lessons/                # Code-review reports; lessons learned
+│
+├── archive/                          # Retired pages, by former folder. Never describes the live app
+│   └── log/YYYY-MM.md                # Log entries of past months, word for word
 │
 └── tasklist/
-    ├── master.md                     # All tasks, status at a glance
-    └── [feature-slug].tasks.md       # Feature-specific task breakdown
+    ├── master.md                     # Open work only, one table per topic
+    ├── [feature-slug].tasks.md       # Feature-specific task breakdown
+    └── archive/                      # Task files where everything is finished
 ```
 
 **Naming conventions:**
@@ -211,8 +222,11 @@ date: YYYY-MM-DD
 
 ### Master Tasklist (`tasklist/master.md`)
 
-Maintained as a live status board. Every task in every feature file is also listed here
-with its current status. Update synchronously with feature task files.
+Maintained as a live status board of **open** work: every task that is not finished is listed
+here, grouped by feature file. A finished task is removed from the board and stays in its file.
+Record history in `log.md`, not in this file. Update synchronously with feature task files.
+Take the next free task number and ADR number from `master.md` and `index.md`, and check open
+branches, so that two branches do not use the same one.
 
 ```markdown
 ---
@@ -232,9 +246,12 @@ last_updated: YYYY-MM-DD
 
 ## All Tasks
 
-| ID | Feature | Title | Status | Complexity | Depends On |
-|----|---------|-------|--------|------------|------------|
-| TASK-001 | elo-system | [title] | [ ] | M | — |
+### [Topic]
+[[tasklist/[feature-slug].tasks]]
+
+| ID | Task | Status | Size | Note |
+|----|------|--------|------|------|
+| TASK-001 | [title] | [ ] To do | M | [what it waits for] |
 ```
 
 ### Feature Task Files (`tasklist/[feature-slug].tasks.md`)
@@ -369,7 +386,8 @@ When the user says "mark TASK-[NNN] done / in-progress / blocked":
 
 ### `wiki/index.md`
 
-Organized by category. Updated on every operation.
+Organized by category, one line per page. Updated on every operation. No history here: what
+changed goes in `log.md`.
 
 ```markdown
 # LinguaLoop Wiki Index

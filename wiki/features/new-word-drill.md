@@ -1,7 +1,7 @@
 ---
 title: New-Word Drill (criterion-based intro sessions)
 type: feature
-status: in-progress
+status: complete
 tech_page: ./new-word-drill.tech.md
 last_updated: 2026-11-23
 open_questions:
@@ -157,7 +157,7 @@ See [[decisions/ADR-040-criterion-based-new-word-drill]] for the evidence. In sh
 
 - [[features/new-word-drill.tech]] — technical specification
 - [[decisions/ADR-040-criterion-based-new-word-drill]] — the decision and its evidence
-- [[tasklist/new-word-drill.tasks]] — task breakdown (TASK-912–921)
+- [[tasklist/archive/new-word-drill.tasks]] — task breakdown (TASK-912–921)
 - [[features/test-prestudy]] — the word prime this drill is built from
 - [[algorithms/vocabulary-ladder]] — ring 1 is replaced by this drill
 - [[features/practice-engine]] — the session that hosts the drill

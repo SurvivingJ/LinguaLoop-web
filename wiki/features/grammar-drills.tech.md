@@ -1,9 +1,9 @@
 ---
 title: Chinese Grammar Drills — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./grammar-drills.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 dependencies:
   - "data/grammar_drills/zh/ (SPEC.md, plan.json, guides/, batches/, blind/, reviewed/, verdicts/, review_concerns.md)"
   - "scripts/grammar_drills.py (local files only; no database, no network)"
@@ -15,7 +15,7 @@ dependencies:
   - "static/i18n/{en,es,ja,zh}.json (103 `grammar_drill.*` keys each, plus `common.nav.grammar_drill` and `me.grammar_drill_sub`)"
   - "window.localStorage keys `ld.grammar.zh.v1` (progress) and `ld.grammar.zh.sync.v1` (unsent rounds)"
   - "routes/grammar_drill.py, services/grammar_drill_tracking.py, services/day_boundary.py (`review_today`), web/rate_limits.py"
-  - "migrations/grammar_drill_tracking.sql (PENDING): tables `grammar_drill_daily`, `grammar_drill_state`; function `record_grammar_drill_round`"
+  - "migrations/grammar_drill_tracking.sql (live): tables `grammar_drill_daily`, `grammar_drill_state`; function `record_grammar_drill_round`"
   - "window.authFetch (static/js/pages/base.js)"
 open_questions:
   - "GQ11 (OPEN): a daily row measures about 246 bytes with its index against a budget of about 150; accept, or store sub-point misses more compactly?"
@@ -39,8 +39,7 @@ breaking_change_risk: medium
 
 > **2026-11-28:** this drill's page is now `/grammar-drill/zh` (each language has its own; `/grammar-drill` sends the browser to its study language's page), and its tracking tables are shared with the Japanese drills ([[decisions/ADR-070-one-tracking-structure-for-every-language]]). Where this page says `/grammar-drill`, read `/grammar-drill/zh`.
 
-Verified against the code on branch `claude/happy-gates-qp9ifs` on 2026-11-27. Not deployed.
-Progress tracking (ADR-066) was added the same day in the working tree; its migration is not applied.
+Live, with progress tracking (ADR-066).
 Prose page: [[features/grammar-drills]]. Decision record:
 [[decisions/ADR-065-grammar-drills-static-content-local-progress]].
 
@@ -67,8 +66,8 @@ static/data/grammar/zh/            served as static files
 
 Content and answer checking involve no server-side logic beyond serving the template and the
 static files. **Progress tracking (added 2026-11-27, ADR-066)** is the one server part: two API
-routes, two tables and one function, described under "Progress tracking" below. The migration is
-pending; until it is applied the routes answer 503 and the page works from `localStorage` alone.
+routes, two tables and one function, described under "Progress tracking" below. If the
+server part fails the routes answer 503 and the page works from `localStorage` alone.
 
 ```
 finished round / Mixed review / Endless stop / session left part-way
@@ -93,8 +92,8 @@ guide and generators and 0 items.
 ## Database Impact
 
 Content: none. Tracking (ADR-066): two new tables and one new function, defined in
-`migrations/grammar_drill_tracking.sql` (**pending, not applied**; rollback
-`migrations/grammar_drill_tracking_rollback.sql`; apply entry `migrations/PENDING-2026-11-27.md`).
+`migrations/grammar_drill_tracking.sql` (live; rollback
+`migrations/grammar_drill_tracking_rollback.sql`).
 Full definitions: [[database/schema.tech]] "Grammar drill tracking". Nothing existing is changed.
 
 | Object | Key | Written by | Read by |
@@ -401,7 +400,7 @@ Endless sitting never exceeds the route's 500). It calls `sync.queueRound(sessio
 `localStorage['ld.grammar.zh.sync.v1']` and calls `flush()`. `flush()` sends jobs oldest first,
 one at a time: `2xx` removes the job (and adds it to the cached progress with `applyRound`);
 `400` removes it (it can never be accepted); anything else (offline, `401`, `429`, `5xx`, `503`
-not deployed) stops sending for the rest of the visit and keeps the job. The queue holds at most
+no route) stops sending for the rest of the visit and keeps the job. The queue holds at most
 60 jobs (`MAX_QUEUE`); the oldest are dropped beyond that.
 
 **Request helper.** `window.authFetch` (the app's API helper, `static/js/pages/base.js`). No
@@ -516,7 +515,7 @@ Claude subagents only; no OpenRouter and no Anthropic API key.
    - **Alternatives rejected:** a table of round keys (space); no idempotency (double counts on
      every lost response).
 7. **Decision:** the practice day is computed in Python (`review_today`) and passed to SQL.
-   - **Rationale:** `public.review_today()` is in a pending migration; this file must not depend
+   - **Rationale:** `public.review_today()` was not live when this was built; this file does not depend
      on it. A queued round keeps its own day through `played_at` (at most 7 days back).
 3. **Decision:** generators run in the browser.
    - **Rationale:** infinite practice with no API cost, no network and no stored rows.
@@ -610,5 +609,5 @@ Claude subagents only; no OpenRouter and no Anthropic API key.
 - [[tasklist/grammar-drills.tasks]]
 - [[features/measure-word-trainer.tech]] — database-backed drill overlapping the `measure-words` topic
 - [[pages/pages-overview]] — route table
-- [[database/schema.tech]] — "Grammar drill tracking" (two tables, one function; pending)
+- [[database/schema.tech]] — "Grammar drill tracking" (two tables, one function)
 - [[api/rpcs.tech]] — "Drills" (the two tracking routes)

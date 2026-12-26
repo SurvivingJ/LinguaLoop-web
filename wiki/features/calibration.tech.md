@@ -1,7 +1,7 @@
 ---
 title: Calibration — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: calibration.md
 last_updated: 2026-11-23
 dependencies:
@@ -461,7 +461,7 @@ selection wants the former.
 `calibration_zipf_to_elo(numeric)` interpolates the age-tier ladder, clamped to
 [875, 1925]. Its ELO anchors are read from `dim_complexity_tiers` **at call time**
 rather than written as literals, so the two halves cannot drift —
-[[two-difficulty-to-tier-maps]] records that three copies already have to be kept
+`two-difficulty-to-tier-maps` (a working note outside this wiki) records that three copies already have to be kept
 in step and this adds no fourth. The only Python copy is the fixture in
 `scripts/verify_calibration_state.py` that asserts agreement with the SQL.
 

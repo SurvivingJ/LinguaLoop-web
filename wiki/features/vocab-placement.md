@@ -1,7 +1,7 @@
 ---
 title: Vocabulary placement
 type: feature
-status: in-progress
+status: complete
 tech_page: ./vocab-placement.tech.md
 last_updated: 2026-12-22
 open_questions:

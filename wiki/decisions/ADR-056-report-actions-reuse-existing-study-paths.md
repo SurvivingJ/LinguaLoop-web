@@ -1,6 +1,6 @@
 ---
 title: "ADR-056: Knowledge Report actions reuse existing study paths (word-list import, Practice, prestudy)"
-status: proposed
+status: accepted
 date: 2026-11-17
 ---
 

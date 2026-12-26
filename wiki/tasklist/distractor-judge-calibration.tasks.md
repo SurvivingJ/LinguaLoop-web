@@ -606,7 +606,7 @@ work; fix regardless of TASK-718's outcome.
 - [ ] Native-speaker review of both, or explicitly recorded as owed.
 
 **Technical Notes:**
-Same defect class as [[tasklist/ladder-numeric-keys.tasks]] one layer up — that batch removed
+Same defect class as [[tasklist/archive/ladder-numeric-keys.tasks]] one layer up — that batch removed
 English *field names* from ZH/JA prompts; this removes English *content*. Worth a sweep of the
 other five types for the same pattern, though the Latin-run counts suggest they are clean.
 

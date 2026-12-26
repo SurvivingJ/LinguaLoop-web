@@ -1,9 +1,9 @@
 ---
 title: Idiom Trainer (Chinese and Japanese) — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: idiom-trainer.md
-last_updated: 2026-11-28
+last_updated: 2026-12-22
 dependencies:
   - "data/idioms/AUTHORING.md; data/idioms/<lang>/{lists,cards,review}/"
   - "scripts/idiom_trainer.py (validate, build, stats), scripts/idiom_trainer_swarm.py (workers)"
@@ -48,7 +48,7 @@ Sets: zh `chengyu` (code `cy`), `guanyong` (`gy`), `suyu` (`sy`); ja `kanyo` (`k
 (`yj`), `kotowaza` (`kw`). Built totals: zh 320, ja 332; 3,912 contexts and 1,304 misuses.
 
 ## Database Impact
-No table of its own. Progress uses the shared grammar-drill tracking (pending migration,
+No table of its own. Progress uses the shared grammar-drill tracking (
 [[database/schema.tech]]): topic `idiom-<id>`, language 1 or 3, six stages. `state = {u, l,
 s: {l, k, n, c, due, iv, last}}`.
 

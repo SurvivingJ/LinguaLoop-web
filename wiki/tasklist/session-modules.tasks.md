@@ -214,7 +214,7 @@ passes.
 
 ## TASK-865: Tier C — `build_daily_session` honours `excluded_modules`
 
-**Status:** [~] In Progress (2026-10-13: code written and the migration compiles on Postgres 16; the build_daily_session scenarios in tests/sql/test_session_budget_settings.sql and test_session_module_exclusions.sql have NOT been run, they need the full live schema plus the unapplied user_word_watchlist/word_upload prerequisites; not applied live)
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** session-modules
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -484,7 +484,7 @@ forecast, hint and typical-day line update without saving.
 
 ## TASK-869: Live rollout — apply migrations + end-to-end check (user-approved)
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** session-modules
 **Type:** infra
 **Complexity:** S (1-3h)

@@ -1,7 +1,7 @@
 ---
 title: Corpus Analysis — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./corpus-analysis.md
 last_updated: 2026-04-24
 dependencies:

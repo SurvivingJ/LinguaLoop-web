@@ -1,7 +1,7 @@
 ---
 title: BKT System — Implementation Analysis & Improvements
 type: algorithm
-status: in-progress
+status: complete
 tech_page: ./bkt-implementation-analysis.tech.md
 last_updated: 2026-04-16
 open_questions:
@@ -70,7 +70,7 @@ Each evidence source now applies a learning credit after the Bayesian update: co
 ### ✅ FSRS Stability-Informed Decay (Phase 7)
 
 Replaced the flat 60-day half-life with a two-path decay model:
-- **Path A**: If FSRS stability is available, use `retrievability = exp(-days / stability)` — research-backed, accounts for spacing and lapse history
+- **Path A**: If FSRS stability is available, use `retrievability = 1 / (1 + days / (9 * stability))` — research-backed, accounts for spacing and lapse history
 - **Path B**: Fallback to evidence-count-scaled half-life `30 * (1 + 0.5 * ln(1 + evidence_count))` — more reviews = slower decay
 
 Applied at read-time via `bkt_effective_p_known()`. The `get_session_senses()` RPC applies this automatically so Python never does BKT math.
@@ -124,6 +124,6 @@ All slip/guess/transit values are hand-tuned. With sufficient exercise_attempts 
 - [[algorithms/bkt-implementation-analysis.tech]] — Technical details with code references
 - [[features/vocabulary-knowledge]] — Original BKT feature description
 - [[features/vocabulary-knowledge.tech]] — Original BKT technical specification
-- [[features/vocab-dojo]] — Exercise serving that consumes BKT state
+- [[archive/features/vocab-dojo]] — Exercise serving that consumes BKT state
 - [[features/flashcards]] — FSRS scheduling integration
 - [[decisions/ADR-002-bkt-per-sense]] — Per-sense BKT decision record

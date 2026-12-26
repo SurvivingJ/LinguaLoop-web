@@ -1,3 +1,10 @@
+---
+title: "Word list upload: implementation plan (v3)"
+feature: word-list-import
+status: complete
+last_updated: 2026-12-22
+---
+
 # Word List Upload → Ladder Exposure + Matched Test Queueing — Implementation Plan (v3)
 
 **2026-11-28 — superseded in part by [[decisions/ADR-082-word-upload-queue]]:** submit now

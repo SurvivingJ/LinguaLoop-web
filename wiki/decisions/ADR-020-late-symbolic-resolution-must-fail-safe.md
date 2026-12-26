@@ -18,7 +18,7 @@ date: 2026-07-15
 
 ### The concrete instance
 
-`migrations/dt_rubric_v4_seed.sql`'s JA exemplar carried `"subtype_slug": "particle"`.
+`migrations/archive/dt_rubric_v4_seed.sql`'s JA exemplar carried `"subtype_slug": "particle"`.
 Taxonomy v5 (`dt_taxonomy_v5_seed.sql`, TASK-626) **split** that slug into
 `particle_wa_ga` / `particle_case` / `particle_other` and deliberately removed `particle`
 from every `pairs` list. `prompts._exemplar_text` resolves the slug with
@@ -105,7 +105,7 @@ SELECT (SELECT version FROM dt_taxonomy_version WHERE is_active) AS tax_version,
 ```
 
 **RUN 2026-07-15 — result: `tax_version=5, ja_slug='particle'`. Live and poisoned.** Fixed by
-applying `migrations/dt_rubric_v4_seed.sql` to production the same day.
+applying `migrations/archive/dt_rubric_v4_seed.sql` to production the same day.
 
 The reasoning that delayed this query is itself a finding. The argument was: `git log -S` shows the
 `= 0` fallback was never committed, so this is probably a near-miss. That inference is invalid —

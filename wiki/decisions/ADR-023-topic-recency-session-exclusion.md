@@ -27,7 +27,7 @@ recency. This ADR is the per-user recency half.
 
 `build_daily_session` (the live session builder, `phase13_build_daily_session.sql`)
 sources its "new" test slots from `get_recommended_tests`
-(`migrations/task715_get_recommended_tests_tier_cap.sql`, called via
+(`migrations/archive/task715_get_recommended_tests_tier_cap.sql`, called via
 `services/test_service.py:712` for the legacy daily-load path, and
 internally by the `build_daily_session` SQL for the Study Plan resolver
 path). **Both are live functions already serving production traffic.**
@@ -56,7 +56,7 @@ AND NOT EXISTS (
 )
 ```
 
-Applied in `migrations/task740_phase5b_topic_recency_exclusion.sql` (archived 2026-11-11; the
+Applied in `migrations/archive/task740_phase5b_topic_recency_exclusion.sql` (archived 2026-11-11; the
 rule now lives in the canonical `migrations/dictation_cap_cjk_word_count.sql`), with
 explicit operator sign-off, 2026-08-30. Verified live in a rollback-only
 transaction (`tests/sql/test_task740_phase5b_topic_recency.sql`) before and

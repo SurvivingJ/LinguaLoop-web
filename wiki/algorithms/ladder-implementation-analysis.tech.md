@@ -1,9 +1,9 @@
 ---
 title: Vocabulary Ladder & Exercise System — Implementation Analysis (Technical)
 type: algorithm-tech
-status: in-progress
+status: complete
 prose_page: ./ladder-implementation-analysis.md
-last_updated: 2026-05-12
+last_updated: 2026-12-22
 dependencies:
   - "migrations/phase8_momentum_bands.sql — Momentum Bands core (1184 lines)"
   - "migrations/phase9_get_exercise_session.sql — daily-session SQL RPC + helpers"
@@ -90,7 +90,7 @@ The Phase 9 RPC delegates to two existing RPCs internally — `get_session_sense
 | `services/vocabulary_ladder/asset_generators/prompt3_transforms.py` | Sonnet: L4/7/8 exercises (A/B variants) | — |
 | `services/vocabulary_ladder/validators.py` | Schema + linguistic + pedagogical validation | — |
 | `services/vocabulary_ladder/exercise_renderer.py` | Frontend-ready formatting | — |
-| `services/exercise_session_service.py` | Daily-session orchestrator (RPC call + virtual picks + cache + enrich) | ~500 |
+| `services/exercise_session_service.py` (since removed) | Daily-session orchestrator (RPC call + virtual picks + cache + enrich) | ~500 |
 | `migrations/phase9_get_exercise_session.sql` | `get_exercise_session` RPC + phase/tier helpers | ~280 |
 | `services/exercise_generation/config.py` | PHASE_MAP, type registries | ~178 |
 | `routes/vocab_dojo.py` | Six dojo endpoints | ~419 |
@@ -237,7 +237,7 @@ Gate **failure** is not a separate RPC. Python calls `ladder_record_attempt` for
 ```
 ladder_graduate(user, sense, stress_test_score, language)
   → SELECT ... FOR UPDATE
-  → p_known := ladder_compute_p_known(family_confidence)
+  → p_known := ladder_compute_p_known(family_confidence, active_levels)
   → stress_bonus := 1.0 (≥0.90) | 0.5 (≥0.80) | 0.0 (else)
   → stability   := clamp(7 + 21·p_known + 6·stress_bonus, 7, 34)
   → family_stddev over the 5 active families
@@ -417,12 +417,12 @@ PRIMARY KEY (user_id, language_id)
 | Daily-session → single SQL `get_exercise_session` RPC | ✅ Live (Phase 9) | [migrations/phase9_get_exercise_session.sql](../../migrations/phase9_get_exercise_session.sql) |
 | Cross-session promotion gating | ✅ Live (Phase 10) | New `family_success_dates` JSONB; ring clears only if every required family has ≥ 2 distinct success dates |
 | Ring demotion on consecutive_failures | ✅ Live (Phase 10) | Triggered when consecutive_failures ≥ 3 on a ring-gating family; resets only the exit gate of the dropped-into ring |
-| L10 Capstone Production | Not done | `contextual_use` family weighted but no exercise type; caps overall p_known at ≈0.92 |
+| L10 Capstone Production | Not done | No exercise type trains free use of a word. Since TASK-1368 the family is out of the score, so it no longer blocks mastery |
 | IRT calibration | ✅ Live (Phase 11) | Nightly 2PL fit from `user_exercise_history` (first-attempts only) into `irt_difficulty` / `irt_discrimination`. `get_exercise_session` weights candidate items by `exp(-0.5 · ((b − θ_user)/σ)²)` with σ=1.0 once `irt_n_attempts ≥ 20`; otherwise falls back to flat weight so new content still surfaces. Runner: [services/irt/calibrator.py](../../services/irt/calibrator.py). |
 
 ## Asset Pipeline (unchanged shape, Phase 8 tweaks)
 
-Pipeline shape per [[features/exercises.tech]]. Phase 8 changes:
+Pipeline shape per [[archive/features/exercises.tech]]. Phase 8 changes:
 - **Prompt 1 v2** (`vocab_prompt1_core`, language_id=2): generates **10 sentences** (was 6) so A/B variants can pick from disjoint pools. Other prompt templates unchanged.
 - **A/B variants:** `word_assets.asset_type` accepts `prompt2_exercises_A`, `prompt2_exercises_B`, `prompt3_transforms_A`, `prompt3_transforms_B`. Variant A consumes sentence indices 0–5; Variant B consumes 6–9 with selective reuse. Variant is stored on each generated `exercises.tags->>'variant'`.
 
@@ -436,8 +436,8 @@ B: L3=6  L4=7  L5=8  L6=9  L7=0 (correct 6,7,9)  L8=8  L9=3
 
 - [[algorithms/ladder-implementation-analysis]] — Prose analysis
 - [[algorithms/vocabulary-ladder.tech]] — Current ladder spec (Momentum Bands)
-- [[features/exercises.tech]] — Exercise table schema
-- [[features/vocab-dojo.tech]] — Session builder + endpoints
+- [[archive/features/exercises.tech]] — Exercise table schema
+- [[archive/features/vocab-dojo.tech]] — Session builder + endpoints
 - [[features/flashcards.tech]] — FSRS source for `fsrs_schedule_review`
 - [[algorithms/bkt-implementation-analysis.tech]] — BKT analysis (overall p_known)
 - [[database/schema.tech]] — Full table DDL

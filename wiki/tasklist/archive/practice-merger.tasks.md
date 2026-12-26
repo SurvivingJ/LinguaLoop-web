@@ -23,7 +23,7 @@ Implements [[decisions/ADR-007-merge-exercises-vocab-dojo]]. Atomic tasks that s
 
 ## TASK-101: Migration — `dim_exercise_types`
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** practice-engine
 **Type:** infra
 **Complexity:** S (1–3h)
@@ -48,7 +48,7 @@ Create the `dim_exercise_types` registry. Seed `type_code`, `family`, `expected_
 
 ## TASK-102: Migration — `dim_practice_modes`
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** practice-engine
 **Type:** infra
 **Complexity:** XS (<1h)
@@ -72,7 +72,7 @@ Create `dim_practice_modes(mode_id PK, name UNIQUE, default_weights jsonb, is_ac
 
 ## TASK-103: Migration — `user_exercise_sessions.mode` + `target_minutes`
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** infra
 **Complexity:** XS
 **Depends On:** TASK-102
@@ -94,7 +94,7 @@ Create `dim_practice_modes(mode_id PK, name UNIQUE, default_weights jsonb, is_ac
 
 ## TASK-104: SQL helper `practice_unified_score`
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** feature
 **Complexity:** S
 **Depends On:** TASK-102
@@ -118,7 +118,7 @@ Implement the `IMMUTABLE` SQL function exactly as specified in [[algorithms/prac
 
 ## TASK-105: RPC `get_practice_session` — Maintenance pool + ranking
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** feature
 **Complexity:** M (3–8h)
 **Depends On:** TASK-101, TASK-102, TASK-104
@@ -143,7 +143,7 @@ Seed staging user with 30 FSRS-due cards. Call `get_practice_session(user, lang,
 
 ## TASK-106: Practice service refactor — `services/practice_session_service.py`
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** refactor
 **Complexity:** M
 **Depends On:** TASK-105
@@ -169,7 +169,7 @@ Rename `services/exercise_session_service.py` to `services/practice_session_serv
 
 ## TASK-107: RPC `get_practice_session` — Acquisition pool + iteration
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** feature
 **Complexity:** L (1–2d)
 **Depends On:** TASK-105, TASK-106
@@ -196,7 +196,7 @@ Seed staging user with 20 ladder-active words across mixed rings. Call `get_prac
 
 ## TASK-108: Mode dispatch (`auto`) + Maintenance fall-through
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** feature
 **Complexity:** S
 **Depends On:** TASK-107
@@ -220,7 +220,7 @@ Seed user with 1 FSRS-due card + 50 active ladder words. Call `('maintenance', 2
 
 ## TASK-109: New canonical route `/api/practice/session` + `/api/practice/attempt`
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** feature
 **Complexity:** S
 **Depends On:** TASK-108
@@ -245,7 +245,7 @@ Create `routes/practice.py` with GET `/api/practice/session?mode=...&minutes=...
 
 ## TASK-110: Deprecation wrappers — `get_exercise_session`, `get_ladder_session`
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** refactor
 **Complexity:** S
 **Depends On:** TASK-108
@@ -308,7 +308,7 @@ Implement parity test per [[features/practice-engine.tech#parity-test-r47]]. See
 
 ## TASK-112: Nightly `_refresh_exercise_time_estimates` job
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Type:** infra
 **Complexity:** S
 **Depends On:** TASK-101

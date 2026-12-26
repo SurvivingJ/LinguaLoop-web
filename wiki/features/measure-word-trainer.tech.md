@@ -3,7 +3,7 @@ title: Measure Word Trainer — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./measure-word-trainer.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "dim_classifiers, dim_classifier_distractor_groups, dim_classifier_noun_pairs"
   - "dim_test_types row classifier_drill (id=14)"
@@ -16,7 +16,6 @@ dependencies:
   - "services/classifier_curation/ (offline LLM authoring pipeline, qwen via OpenRouter)"
 open_questions:
   - "OPEN: process_classifier_drill_submission still returns the raw Postgres message in its error payload (live 2026-11-23); unlike the pinyin, pitch-accent and dictation RPCs it has no generic submission_failed envelope. The route does not forward it. Confirm whether to harden it like the others."
-  - "OPEN: pending skill-rating migrations (migrations/skill_ratings_natural_key_unique.sql, then migrations/skill_ratings_writers_on_conflict.sql) are not applied live; the first-ever drill submission could create duplicate rating rows if two arrive at once."
 breaking_change_risk: low
 ---
 

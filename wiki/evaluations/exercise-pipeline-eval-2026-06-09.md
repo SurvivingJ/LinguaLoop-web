@@ -310,7 +310,7 @@ See frontmatter `open_questions`. Summary: (a) is this pipeline still meant to r
 ---
 
 ## Related pages
-- [[features/exercises]] / [[features/exercises.tech]] — this pipeline (marked DEPRECATED 2026-05-21, merged into [[features/practice-engine]])
+- [[archive/features/exercises]] / [[archive/features/exercises.tech]] — this pipeline (marked DEPRECATED 2026-05-21, merged into [[features/practice-engine]])
 - [[features/exercise-generation-prompts]] — verbatim prompt text + judge smoke queries
 - [[reviews/exercise-generation-audit-2026-06-07]] — the *vocabulary_ladder* audit (sibling pipeline; judge-coverage gaps)
 - [[database/schema.tech]] — `exercises`, `prompt_templates`, `llm_calls`

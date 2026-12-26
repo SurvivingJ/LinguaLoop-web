@@ -1,7 +1,7 @@
 ---
 title: Vocabulary Ladder — Technical Specification
 type: algorithm-tech
-status: in-progress
+status: complete
 prose_page: ./vocabulary-ladder.md
 last_updated: 2026-11-23
 dependencies:
@@ -67,19 +67,9 @@ The daily-mixed-session path (`/api/exercises/session` → `ExerciseSessionServi
 
 Six families. Each ladder level maps to exactly one. Each attempt updates exactly one family's confidence.
 
-```python
-# services/vocabulary_ladder/config.py
-FAMILY_WEIGHTS = {
-    'form_recognition':         0.12,
-    'meaning_recall':           0.18,
-    'form_production':          0.20,
-    'collocation':              0.16,
-    'semantic_discrimination':  0.16,
-    'contextual_use':           0.18,  # reserved for future L10 capstone
-}
-```
+The weights live in one place, SQL `ladder_compute_p_known(p_fc jsonb, p_active_levels integer[])` (`migrations/ladder_mastery_reachable.sql`): form_recognition 0.12, meaning_recall 0.18, form_production 0.20, collocation 0.16, semantic_discrimination 0.16.
 
-`p_known_overall = Σ(family_weight × family_confidence)`. Mirrored in SQL by `ladder_compute_p_known(p_fc jsonb)` for use inside RPCs.
+`p_known_overall = Σ(weight × confidence) / Σ(weight)` over the families that have a level in `active_levels` (NULL or empty: all nine levels). A `contextual_use` key may still stand in stored `family_confidence`; it is ignored.
 
 ## Level → Ring → Family Map
 
@@ -99,7 +89,7 @@ FAMILY_WEIGHTS = {
 SQL helpers in `phase8_momentum_bands.sql`:
 - `ladder_get_family(level int) → text` — IMMUTABLE
 - `ladder_get_ring(level int) → int` — IMMUTABLE
-- `ladder_ring_families(ring int, active_levels int[]) → text[]` — IMMUTABLE; consults active_levels so concrete nouns don't require collocation in R2.
+- `ladder_ring_families(ring int, active_levels int[]) → text[]` — IMMUTABLE; consults active_levels so concrete nouns don't require collocation in R2. Ring 4 returns every family in `active_levels` (`migrations/ladder_mastery_reachable.sql`).
 
 ## Rings, Gates, Stress Test
 
@@ -127,11 +117,11 @@ GATES = {
 STRESS_TEST = {
     'min_p_known': 0.88, 'min_family_confidence': 0.72,
     'battery_size': 8, 'pass_threshold': 6,
-    'require_production': True, 'require_contextual': True,
+    'require_production': True,
     'max_zero_families': 1,
     'composition': {
         'form_production': 2, 'meaning_recall': 1, 'form_recognition': 1,
-        'collocation': 1, 'semantic_discrimination': 1, 'contextual_use': 2,
+        'collocation': 1, 'semantic_discrimination': 1,
     },
 }
 ```
@@ -301,7 +291,7 @@ priority = 0.35·overdue_score + 0.25·weakness_score
 ```
 
 - `overdue_score` = days overdue / 7 (capped at 1.0)
-- `weakness_score` = `(ring_threshold − min_family_confidence)` floored at 0
+- `weakness_score` = average of `max(0, ring_threshold − confidence)` over the skills the word's current ring asks for (`ladder_ring_families`). Before 2026-12-23: the lowest of all five skills
 - `gate_urgency` = 1.0 if `word_state='gated'` else 0
 - `novelty_score` = 0.5 if `last_exercised_family IS NULL` else 0
 - `relapse_score` = 1.0 if `word_state='relearning'` else 0
@@ -321,7 +311,7 @@ Frontend ergonomics: returns `out_is_gate` (true if `word_state='gated'`) and `o
 - `ladder_get_family(level)` — pure level → family map.
 - `ladder_get_ring(level)` — pure level → ring map.
 - `ladder_ring_families(ring, active_levels)` — required families given active levels (concrete-noun aware).
-- `ladder_compute_p_known(p_fc jsonb)` — weighted aggregate.
+- `ladder_compute_p_known(p_fc jsonb, p_active_levels integer[])` — weighted mean over the active families.
 - `fsrs_schedule_review(stability, difficulty, last_review, reps, lapses, state, rating, review_date)` — PostgreSQL port of `services/vocabulary/fsrs.py`; uses FSRS-4.5 default weights inlined in the function body.
 
 ## Python Surface (`services/vocabulary_ladder/`)
@@ -329,6 +319,7 @@ Frontend ergonomics: returns `out_is_gate` (true if `word_state='gated'`) and `o
 `LadderService` in [ladder_service.py](../../services/vocabulary_ladder/ladder_service.py):
 
 - `record_attempt(...)` → thin `ladder_record_attempt` wrapper. All progression logic is in SQL.
+- `active_levels_for_senses(db, sense_ids, language)` → the levels a new row gets: those of the word's class and language, less any family the word has no active exercise for (TASK-1372). A word with no ladder exercise at all keeps every level. The app does not update a row later; `scripts/fill_ladder_gaps.py` ([[scripts/exercises]]) does, so run it after authoring.
 - `init_ladder(user, sense, language)` → uses `bkt_to_starting_level(p_known, active_levels)` to seed `current_level` for new rows. **Note:** the seeded `current_level` is only used for backwards-compatibility metadata; the actual progression is driven by `current_ring` + `family_confidence`.
 - `assemble_gate(user, sense, language, gate_name)` → fetches up to `GATES[gate_name].battery_size` exercises from the unlocked ring's levels, preferring unseen A/B variants.
 - `pass_gate(...)` → `ladder_pass_gate` wrapper.
@@ -341,21 +332,21 @@ Internals: `_get_ladder_row`, `_get_active_levels_for_sense` (reads `dim_vocabul
 
 ## Asset Pipeline (offline)
 
-Unchanged from the original 3-prompt pipeline — see [[features/exercises.tech]] and [[features/exercise-generation-prompts]]. Phase 8 changed two things:
+Unchanged from the original 3-prompt pipeline — see [[archive/features/exercises.tech]] and [[features/exercise-generation-prompts]]. Phase 8 changed two things:
 
 - **Prompt 1 now generates 10 sentences (was 6).** See `prompt_templates` row `vocab_prompt1_core` v2 inserted at the bottom of `phase8_momentum_bands.sql`. The extra sentences feed A/B variants.
 - **A/B variants.** `word_assets.asset_type` CHECK accepts `prompt2_exercises_A`, `prompt2_exercises_B`, `prompt3_transforms_A`, `prompt3_transforms_B` in addition to the originals. Variant A uses sentence indices 0–5 (the legacy default); Variant B uses 6–9 + select reuse. Variant choice on an exercise is recorded in `exercises.tags->>'variant'` and consumed by `get_ladder_session` for alternation.
 
 ## Validation Pipeline
 
-Unchanged — schema → linguistic → pedagogical → content quality. Invalid assets get `is_valid=false` + a `validation_errors` array and never reach the runtime path. See [[features/exercises.tech]] for details.
+Unchanged — schema → linguistic → pedagogical → content quality. Invalid assets get `is_valid=false` + a `validation_errors` array and never reach the runtime path. See [[archive/features/exercises.tech]] for details.
 
 ## Related Pages
 
 - [[algorithms/vocabulary-ladder]] — Prose description
 - [[algorithms/ladder-implementation-analysis.tech]] — 2026-05-11 code audit
-- [[features/exercises.tech]] — Exercise table schema
-- [[features/vocab-dojo.tech]] — Session builder + endpoints
+- [[archive/features/exercises.tech]] — Exercise table schema
+- [[archive/features/vocab-dojo.tech]] — Session builder + endpoints
 - [[features/flashcards.tech]] — FSRS scheduler (Python source for `fsrs_schedule_review`)
 - [[database/schema.tech]] — Full `user_word_ladder` DDL
 - [[database/rpcs.tech]] — Full RPC definitions

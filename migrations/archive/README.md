@@ -327,3 +327,7 @@ outside this change).
 | Archived file | Object | New canonical file | Marker checked |
 |---|---|---|---|
 | `get_quiz_distractors_sample_ids_first.sql` | `get_quiz_distractors(integer,smallint,integer,smallint)` | `get_quiz_distractors_shuffle_headwords.sql` | live body hash equals the new file's (`words AS MATERIALIZED` present); re-run this file to roll back |
+
+## 2026-12-23 — apply sheets (TASK-1370)
+
+`PENDING-2026-11-23.md`, `PENDING-2026-11-27.md` and `PENDING-2026-11-28.md` are the runbooks of three migration packages. Every migration they list is live. The `.sql` files they name are still in `migrations/` unless a row above says otherwise.

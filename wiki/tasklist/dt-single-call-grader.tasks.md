@@ -33,7 +33,7 @@ on 2026-11-14, and the grader agent's read was made after that cutover, the same
 
 ## TASK-935: Apply `dt_grading_assets.sql` and turn on `DT_GRADING_ASSET_COLUMNS`
 
-**Status:** [~] In Progress — migration APPLIED to production 2026-11-14 (by the orchestrator at the owner's instruction); the criteria that need a graded submission after the deploy remain. Column COMMENTs from the file were not applied except a short table comment; re-running the file adds them (idempotent).
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** dt-single-call-grader
 **Type:** infra
 **Complexity:** XS (<1h)
@@ -115,7 +115,7 @@ With the switch on in staging, submit one reproduction: the response is unchange
 
 ## TASK-937: Enable `DT_SINGLE_CALL_GRADER` in production
 
-**Status:** [~] In Progress — repo side done 2026-11-14 (config defaults flipped on owner approval, prompt v2 re-validated on gold and the stress set); deploy and the live checks below remain
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** dt-single-call-grader
 **Type:** infra
 **Complexity:** S (1-3h)

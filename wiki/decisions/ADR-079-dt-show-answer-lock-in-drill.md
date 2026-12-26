@@ -1,12 +1,12 @@
 ---
 title: "ADR-079: Show answer is followed by a forced lock-in drill (copy ×5, random gaps, full)"
-status: proposed
+status: accepted
 date: 2026-12-04
 ---
 
 # ADR-079: Show answer is followed by a forced lock-in drill (copy ×5, random gaps, full)
 
-Status: **proposed** (owner idea and answers, 2026-12-04). **Built in the repository on 2026-12-04 (TASK-1317–1326); the migration was applied to the live database on 2026-12-05 (TASK-1328); the code is not deployed until the pull request is merged.** Specification:
+Status: **accepted** (built and live, checked 2026-12-22; was proposed) (owner idea and answers, 2026-12-04). **Built in the repository on 2026-12-04 (TASK-1317–1326); the migration was applied to the live database on 2026-12-05 (TASK-1328).** Specification:
 [[features/dt-guided-self-repair.tech]] §18. Prose: [[features/dt-guided-self-repair]].
 
 ## Context

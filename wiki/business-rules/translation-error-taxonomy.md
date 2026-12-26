@@ -74,7 +74,7 @@ separate table — `dt_taxonomy_version.taxonomy.subtype_glosses[subtype][l2_cod
 phrase describing the subtype for the model's benefit. Missing for a given (subtype, L2) it falls
 back to the bare English slug (logged for authoring) rather than crashing, same non-blocking pattern
 as the explanation-template fallback. See
-[[algorithms/translation-grading-cascade.tech]] "Implementation contracts" for the exact JSON shape.
+[[archive/algorithms/translation-grading-cascade.tech]] "Implementation contracts" for the exact JSON shape.
 
 ## Per-language subtype tables (ship shared schema first, then localise)
 

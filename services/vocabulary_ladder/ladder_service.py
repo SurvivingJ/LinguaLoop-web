@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from services.exercise_content import store
 from services.supabase_factory import get_supabase_admin
 from services.vocabulary_ladder.config import (
-    LADDER_LEVELS, GATES, STRESS_TEST, RINGS,
+    LADDER_LEVELS, GATES, STRESS_TEST,
     bkt_to_starting_level, compute_active_levels,
     get_levels_for_family,
 )
@@ -39,6 +39,10 @@ def active_levels_for_senses(db, sense_ids: list[int], language_id: int) -> dict
     Every writer of ``user_word_ladder`` sets ``active_levels`` from here; the
     column's default is all nine levels, which is wrong for zh and ja. A word
     that cannot be read counts as unclassified. Proper nouns get ``[]``.
+
+    A skill family the word has no exercise for is left out: it could never be
+    practised, so the word would stop at that ring for ever (TASK-1372). A word
+    without any ladder exercise keeps its full levels until some are made.
     """
     classes: dict = {}
     try:
@@ -52,7 +56,32 @@ def active_levels_for_senses(db, sense_ids: list[int], language_id: int) -> dict
             classes[row['id']] = (row.get('dim_vocabulary') or {}).get('semantic_class')
     except Exception as e:
         logger.warning("semantic class read failed for %d senses: %s", len(sense_ids), e)
-    return {sid: compute_active_levels(classes.get(sid), language_id) for sid in sense_ids}
+    have = _families_with_exercises(db, sense_ids)
+    return {
+        sid: [lv for lv in compute_active_levels(classes.get(sid), language_id)
+              if not have.get(sid) or LADDER_LEVELS[lv]['family'] in have[sid]]
+        for sid in sense_ids}
+
+
+def _families_with_exercises(db, sense_ids: list[int]) -> dict[int, set[str]]:
+    """{sense_id: families with an active ladder exercise}. A failed read gives {}."""
+    have: dict[int, set[str]] = {}
+    try:
+        for i in range(0, len(sense_ids), 50):      # 50 x ~15 rows: under the 1000-row cap
+            resp = (
+                db.table('exercises')
+                .select('word_sense_id, ladder_level')
+                .in_('word_sense_id', sense_ids[i:i + 50])
+                .eq('is_active', True)
+                .in_('ladder_level', list(LADDER_LEVELS))
+                .execute()
+            )
+            for row in (resp.data or []):
+                have.setdefault(row['word_sense_id'], set()).add(LADDER_LEVELS[row['ladder_level']]['family'])
+    except Exception as e:
+        logger.warning("exercise level read failed for %d senses: %s", len(sense_ids), e)
+        return {}
+    return have
 
 
 class LadderService:
@@ -119,8 +148,10 @@ class LadderService:
     ) -> list[dict]:
         """Assemble a gate battery (3 exercises) for a threshold gate.
 
-        Draws exercises from the ring being unlocked, preferring unseen
-        variants. Returns a list of exercise dicts ready for the frontend.
+        Draws exercises from the ring being unlocked, then from earlier rings
+        (hardest first) until the battery is full: most zh and ja words have no
+        ring 4 exercise, and an empty battery can never be passed.
+        Returns a list of exercise dicts ready for the frontend.
         """
         gate_config = GATES.get(gate_name)
         if not gate_config:
@@ -134,21 +165,12 @@ class LadderService:
         ladder_row = self._get_ladder_row(user_id, sense_id)
         active_levels = ladder_row['active_levels'] if ladder_row else list(range(1, 10))
 
-        # Get ring levels that exist in active_levels
-        ring_info = RINGS.get(target_ring, {})
-        ring_levels = [lv for lv in ring_info.get('levels', []) if lv in active_levels]
+        active = [lv for lv in active_levels if LADDER_LEVELS[lv]['ring'] <= target_ring]
+        levels = sorted(active, key=lambda lv: (-LADDER_LEVELS[lv]['ring'], lv))
 
-        if not ring_levels:
-            logger.warning("No ring levels available for gate %s, sense %s",
-                           gate_name, sense_id)
-            return []
-
-        # If gate requires production, ensure at least one production-family level
-        exercises = self._fetch_exercises_for_levels(
-            sense_id, language_id, ring_levels, battery_size
+        return self._fetch_exercises_for_levels(
+            sense_id, language_id, levels * battery_size, battery_size
         )
-
-        return exercises
 
     def pass_gate(self, user_id: str, sense_id: int, gate_name: str) -> dict:
         """Mark a threshold gate as passed via the ladder_pass_gate RPC."""
@@ -174,31 +196,23 @@ class LadderService:
 
         Composition from STRESS_TEST config:
           2 form_production, 1 meaning_recall, 1 form_recognition,
-          1 collocation, 1 semantic_discrimination, 2 contextual_use.
+          1 collocation, 1 semantic_discrimination.
 
-        Draws from both variants (A/B) to prevent memorization.
-        Falls back to highest available exercises if contextual_use
-        levels don't exist yet.
+        Families the word does not have are left out; the remaining places go
+        to its other levels, hardest first. No exercise appears twice.
         """
         composition = STRESS_TEST['composition']
         ladder_row = self._get_ladder_row(user_id, sense_id)
         active_levels = ladder_row['active_levels'] if ladder_row else list(range(1, 10))
 
-        all_needed_levels = []
+        levels = []
         for family, count in composition.items():
             family_levels = get_levels_for_family(family, active_levels)
-            if not family_levels:
-                # Fall back: use highest available level for missing families
-                if active_levels:
-                    family_levels = [active_levels[-1]]
-            # Take up to `count` levels, cycling if needed
-            for i in range(count):
-                if family_levels:
-                    all_needed_levels.append(family_levels[i % len(family_levels)])
+            levels += (family_levels * count)[:count]
+        size = STRESS_TEST['battery_size']
+        levels += sorted(active_levels, reverse=True) * size
 
-        return self._fetch_exercises_for_levels(
-            sense_id, language_id, all_needed_levels, len(all_needed_levels)
-        )
+        return self._fetch_exercises_for_levels(sense_id, language_id, levels, size)
 
     def graduate(
         self, user_id: str, sense_id: int,
@@ -364,7 +378,11 @@ class LadderService:
         self, sense_id: int, language_id: int,
         levels: list[int], limit: int
     ) -> list[dict]:
-        """Fetch exercises for specific levels, preferring variant diversity."""
+        """One exercise per entry of ``levels``, preferring variant diversity.
+
+        A level may be listed more than once; an exercise is never picked twice
+        (battery_token.score refuses a repeated id).
+        """
         if not levels:
             return []
         try:
@@ -393,8 +411,9 @@ class LadderService:
 
             result = []
             variant_used = set()
+            picked_ids = set()
             for lv in levels:
-                candidates = by_level.get(lv, [])
+                candidates = [r for r in by_level.get(lv, []) if r['id'] not in picked_ids]
                 if not candidates:
                     continue
                 # Prefer the variant not yet used
@@ -407,6 +426,7 @@ class LadderService:
                         break
                 if not picked:
                     picked = candidates[0]
+                picked_ids.add(picked['id'])
 
                 level_info = LADDER_LEVELS.get(lv, {})
                 result.append({

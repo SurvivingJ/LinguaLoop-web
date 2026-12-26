@@ -1,9 +1,9 @@
 ---
 title: Practice Extra Rounds
 type: feature
-status: in-progress
+status: complete
 tech_page: practice-extra-rounds.tech.md
-last_updated: 2026-11-09
+last_updated: 2026-12-23
 open_questions: []
 ---
 
@@ -29,9 +29,13 @@ learn a few more new words, as many rounds as I like."
    card. In Practice mode the card's title reads **Exercises done!**, not "Session complete!".
 1. When Practice mode runs out of work (or has nothing to start with), the summary card shows
    **Keep practising**:
-   - **Reviews**: a checkbox. Up to 10 review items per round: due words first, then words
-     reviewed ahead of schedule (lowest predicted recall first).
+   - **Reviews**: a checkbox. Up to 10 words per round: overdue ladder words first, longest
+     waiting first (since 2026-12-23), then other due words, then words reviewed ahead of
+     schedule (lowest predicted recall first). Each answered word leaves the overdue list.
    - **New words this round**: 0, 3, 5 or 10.
+   Above the panel, and on the start card, **Reviews due, by exercise** shows how many words
+   wait at each ladder step, by the exercise each word gets next. It is read again after every
+   round.
 2. **Start round** runs one round. Choosing both mixes new words in among the reviews.
 3. After each round the learner is back on the panel, with the last choice already selected.
    **Done** hides the panel.
@@ -61,4 +65,4 @@ None.
 - [[features/practice-extra-rounds.tech]]
 - [[features/session-budget-settings]]
 - [[decisions/ADR-036-open-ended-practice-beyond-budget]]
-- [[tasklist/practice-extra-rounds.tasks]]
+- [[tasklist/archive/practice-extra-rounds.tasks]]

@@ -132,3 +132,23 @@ Can we do it with Claude api?" (survey: [[evaluations/exercise-explanation-cover
   4,512 files, $28.39; zh synonym / antonym 1,453 / 1,453, 903 files, $3.59. Two ja senses held
   back (retry refused: the Anthropic credit ran out). Served with model calls disabled:
   300/300 ja, 150/150 zh ([[evaluations/exercise-explanation-coverage-2026-11-27]]).
+
+## Amendment 2026-12-26: an explanation follows the question, not the version (TASK-1383)
+
+Owner: "Change the apps rule".
+
+- **Problem:** decision 1 served an explanation only at the exact `content_version` it was written
+  for. Every content write moves all of a word's exercises to a new version, also those it leaves
+  alone, so adding audio or a Traditional mirror hid correct explanations.
+- **Decision:** an explanation is served while the exercise still asks the question it was written
+  for. `write_sense` compares old and new content and, when the question changed (sentence, word,
+  form, relation, options, answer, sentence verdicts), stores `question_version` in the content.
+  An entry written for version *w* fits an exercise at version *v* when `w = v`, or
+  `question_version <= w < v`. The texts and verdicts must still match too.
+- **Rows changed before this rule have no stamp.** All 7,407 stored entries of rewritten words were
+  compared with the old content files on 2026-12-26: no question had changed. A write by code
+  without this rule (a branch not yet up to date) leaves no stamp; for a word-option item whose
+  sentence changed but whose options did not, the old explanation would then still show.
+- **Alternatives rejected:** putting the current version into the files (needed again after every
+  write); comparing with the old content file when serving (an extra read, and the sweep deletes
+  old files); comparing options only (a changed sentence would go unnoticed).

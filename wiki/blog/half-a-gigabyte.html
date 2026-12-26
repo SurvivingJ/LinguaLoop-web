@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Half a gigabyte</title>
+<meta name="claude:search" content="Half a gigabyte: an article on how the LinguaDojo language app works, with interactive figures. The database plan allows 500 MB. On 17 November 2026 it held 523. What followed was a good lesson in what a database is for.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">How it is built</p><h1>Half a gigabyte</h1><p>The database plan allows 500 MB. On 17 November 2026 it held 523. What followed was a good lesson in what a database is for.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">省</span></div></div>
+<div class="wrap">
+<div class="lab first" id="store-lab"><h3>Fill the database</h3><p class="say">Add words, then move the exercise text into files.</p></div>
+<h2>What was taking the space</h2>
+<p>Not learners, and not tests. 119 MB was the text of exercises: large, never searched, never joined, only fetched by its number. That is a file, not a table row.</p>
+<p>So each word meaning became one file in Supabase Storage. The database keeps a short row per exercise saying what it is and where its text lives. A month later the raw material that exercises are cut from went the same way: one table shrank from 106 to 20 MB.</p>
+<h2>Never overwrite a file</h2>
+<p>As soon as the same data sits in two places, they can disagree. The cure is a rule: <b>a file never changes</b>. An edit writes a new file under a new name, and only then does the database point to it.</p>
+<ul><li>If saving fails halfway, the old pointer is still valid.</li><li>A copy in memory can never be out of date. Its name says exactly what is in it.</li><li>Undoing means pointing back.</li></ul>
+<p>The price is litter: files nobody points to any more. They are cleaned up separately.</p>
+<h2>Moving without closing the shop</h2>
+<p>Every word was written to a file, read back, and compared; only then was the text in the database removed. The check looked at all 96,930 rows. In between, the app could read both forms.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Files for text, database for facts</h3><p><b>What it gives</b>Room for 20,000 words and more on the free plan.</p><p><b>What it costs</b>The first fetch of a word is one trip more. After that it stays in memory.</p></div><div><h3>Stay on the free plan</h3><p><b>What it gives</b>The money goes elsewhere, and it forces tidiness.</p><p><b>What it costs</b>Work that a bigger plan would have made unnecessary. At 500 MB even a big rewrite can fail, because the database needs room for old and new versions at once.</p></div><div><h3>One file per word, not per exercise</h3><p><b>What it gives</b>14,000 files instead of 180,000, and one fetch for all of a word’s exercises.</p><p><b>What it costs</b>Changing one exercise writes the whole word again.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>services/exercise_content/</code>, <code>services/word_asset_content.py</code></li><li>Decisions ADR-049, ADR-054, ADR-083</li></ul>
+<nav class="pn" aria-label="More articles"><a href="the-content-factory.html"><small>Before</small>The content factory</a><a href="making-it-fast.html"><small>Next</small>Making it fast</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

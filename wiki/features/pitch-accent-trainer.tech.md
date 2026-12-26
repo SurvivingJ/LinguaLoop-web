@@ -3,14 +3,13 @@ title: Pitch Accent Trainer — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./pitch-accent-trainer.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "pyopenjtalk (Python NLP, MIT — provides NJD per-word accent extraction)"
   - "Migration: add_pitch_accent_mode.sql (dim_test_types + tests.pitch_payload + skill rating backfill)"
   - "Migration: process_pitch_accent_submission.sql (accuracy-based RPC)"
   - "Existing: test_skill_ratings, user_skill_ratings, test_attempts, user_languages"
-open_questions:
-  - "OPEN: the pending skill-rating migrations (migrations/skill_ratings_natural_key_unique.sql, then migrations/skill_ratings_writers_on_conflict.sql) are not applied live (checked 2026-11-23); a first-ever simultaneous submission could insert a duplicate rating row."
+open_questions: []
 breaking_change_risk: low
 ---
 

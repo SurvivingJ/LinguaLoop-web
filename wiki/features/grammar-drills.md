@@ -1,9 +1,9 @@
 ---
 title: Chinese Grammar Drills
 type: feature
-status: in-progress
+status: complete
 tech_page: ./grammar-drills.tech.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 open_questions:
   - "GQ2 (OPEN): Should grammar drills appear in the Study Plan / daily session, and should they feed ELO or any other learner model? Today they are a separate page with no link to either (TASK-1260)."
   - "GQ3 (OPEN): No native speaker has audited the content. Reviewer agents left borderline items in place and listed them in `data/grammar_drills/zh/review_concerns.md` (TASK-1261)."
@@ -41,9 +41,8 @@ measure words, word order and so on) until choosing the right form takes no thou
 exists because some grammar is learned by repetition rather than by explanation: the owner's
 request (2026-11-27) was for "a drill drill drill thing … drill them so it becomes instantaneous".
 
-**State on 2026-11-27:** built on branch `claude/happy-gates-qp9ifs`; not deployed. Chinese only.
-Progress tracking (daily history on the server, stages across devices, progress views) was built
-the same day; its database migration is not applied yet
+**State:** live. This page describes the Chinese drills; Japanese has its own course ([[features/japanese-grammar-drill]]).
+Progress (daily history, stages across devices, progress views) is saved to the account
 ([[decisions/ADR-066-grammar-drill-daily-tracking]]).
 
 ## User Story
@@ -126,17 +125,15 @@ Two views appear once there is history:
 - **Hub, "Your progress".** Days practised in the last 30, total answers, the number of topics
   that are instant, and a strip of the last 30 days shaded by how much was practised.
 
-Without a server history (not signed in, offline, tracking not applied) neither view is drawn
+Without a server history (not signed in or offline) neither view is drawn
 and the page is as before.
 
 ## Constraints & Edge Cases
 
-- **Chinese only.** Simplified characters, mainland standard usage. A Japanese particle
-  counterpart is being built elsewhere (GQ8).
-- **Progress follows the account once tracking is applied** (built 2026-11-27, migration
-  pending: TASK-1259). Stages, recent results and totals are copied to the server after each
-  session and merged on load. Until the migration is applied, or when the learner is signed out
-  or offline, progress is per browser as before, and nothing is shown about it. The per-item
+- **Chinese only.** Simplified characters, mainland standard usage. Japanese has its own
+  grammar course and particle drill.
+- **Progress follows the account.** Stages, recent results and totals are copied to the server after each
+  session and merged on load. When the learner is signed out or offline, progress is per browser as before, and nothing is shown about it. The per-item
   review schedule always stays in the browser: a new device knows the stage but treats every
   item as unseen. If the browser blocks storage the drills still work but nothing is remembered
   locally.
@@ -180,7 +177,7 @@ and the page is as before.
 
 ## Open Questions
 
-- **GQ1 — ANSWERED 2026-11-27.** Yes: daily summaries plus a state row per topic, owner decision "Do daily with the current space limit raised to 480mb" ([[decisions/ADR-066-grammar-drill-daily-tracking]]). Built; the migration is pending (TASK-1259).
+- **GQ1 — ANSWERED 2026-11-27.** Yes: daily summaries plus a state row per topic, owner decision "Do daily with the current space limit raised to 480mb" ([[decisions/ADR-066-grammar-drill-daily-tracking]]). Built and live.
 - **GQ2 — OPEN.** Study Plan / daily session integration and ELO (TASK-1260).
 - **GQ3 — OPEN.** Native-speaker audit of the content (TASK-1261).
 - **GQ4 — OPEN.** Guide and explanation text in languages other than English (TASK-1262).

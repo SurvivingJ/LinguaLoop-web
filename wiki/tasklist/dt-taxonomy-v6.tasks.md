@@ -31,7 +31,7 @@ kind 1:1/merge/split/dropped), `v6_label_overlay.json` (174 gold+silver errors r
 
 - **Loading.** `grader_cascade.get_active_taxonomy()` → `_fetch_active_config()` reads the highest
   `is_active` row of `dt_taxonomy_version`, cached in `_cfg_cache` for the process life. The v5 seed
-  (`migrations/dt_taxonomy_v5_seed.sql`) deactivated every other row and upserted itself active in one
+  (`migrations/archive/dt_taxonomy_v5_seed.sql`) deactivated every other row and upserted itself active in one
   transaction — i.e. **seeding was the cutover**. v6 splits those two steps (seed inactive, activate later).
 - **Taxonomy JSON keys:** `pairs` (9 keys: `en`/`ja`/`zh` baselines + 6 directed `L1-L2`; list order is the
   subtype index contract read by `_resolve_subtypes` → `_enum_lookup`), `subtype_meta` (**global**, keyed by

@@ -45,3 +45,9 @@ word, frequency and part of speech. The web server reads these at start-up
 instead of paging the database, then adds glosses newer than the file. Written
 by `scripts/build_gloss_pool_files.py`; rebuild and commit after glosses are
 edited or deleted in bulk.
+
+## zh_sense_traditional.tsv
+Traditional form of the few one-character headwords whose form depends on their
+meaning (干 "dry" 乾, "to do" 幹), by sense id. Used by
+`services/vocabulary_ladder/script_converter.py`. Add a line when a new sense of
+such a character gets exercises. Our own work.

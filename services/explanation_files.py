@@ -31,8 +31,8 @@ rather than a longer one. An ``o`` file also carries ``"kind": "o"``.
 
 ``payload`` is exactly what a table row keeps; ``content_version`` is the
 version of the exercise content it was written for, and the reader serves an
-entry only to an item at that version (``exercise_explanations`` applies the
-same rule as for table rows). A new prompt version is a new path, so files of
+entry only while the exercise still asks the question of that version
+(``services/exercise_content/question.py``; the same rule as for table rows). A new prompt version is a new path, so files of
 an older prompt are simply never read.
 
 Files are written once: ``write_file`` never overwrites (``backend.put`` raises

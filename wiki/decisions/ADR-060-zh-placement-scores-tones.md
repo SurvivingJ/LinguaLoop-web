@@ -1,6 +1,6 @@
 ---
 title: "ADR-060: Chinese placement reading items score tones with two tone pairs built only from syllable+tone pairs that exist, and count right tones minus wrong tones"
-status: proposed
+status: accepted
 date: 2026-11-18
 ---
 

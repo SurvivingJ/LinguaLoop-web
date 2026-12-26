@@ -27,7 +27,7 @@ open_questions:
 
 # Exercise Generation Prompts — Verbatim Reference
 
-> **Note 2026-11-23:** these are the live default prompts of the hosted path (`services/vocabulary_ladder/ladder_service.py`, `scripts/run_generation_batch.py`). The fat-seed and staged-CSV paths reproduce them as rules rather than calling them (see [[features/csv-exercise-authoring.tech]] and [[decisions/ADR-063-vocabulary-ladder-generation-paths]]). The draft "bundle" prompts (`migrations/exercise_gen_bundle_prompts_draft.sql`) were never applied (no `vocab_bundle_generation` or `ladder_bundle_judge` row exists in `prompt_templates`, checked 2026-11-23), and bundle mode itself was removed from the code. Language Packs, mentioned below, is an archived feature ([[features/language-packs]]).
+> **Note 2026-11-23:** these are the live default prompts of the hosted path (`services/vocabulary_ladder/ladder_service.py`, `scripts/run_generation_batch.py`). The fat-seed and staged-CSV paths reproduce them as rules rather than calling them (see [[features/csv-exercise-authoring.tech]] and [[decisions/ADR-063-vocabulary-ladder-generation-paths]]). The draft "bundle" prompts (`migrations/exercise_gen_bundle_prompts_draft.sql`) were never applied (no `vocab_bundle_generation` or `ladder_bundle_judge` row exists in `prompt_templates`, checked 2026-11-23), and bundle mode itself was removed from the code. Language Packs, mentioned below, is an archived feature ([[archive/features/language-packs]]).
 
 Verbatim copies of the LLM prompt templates that power the **vocabulary ladder
 exercise generation pipeline**. The pipeline is a 3-prompt chain executed once
@@ -35,8 +35,8 @@ per `(sense_id, language_id)`; outputs are stored in `word_assets` and rendered
 into rows of the `exercises` table.
 
 These templates are the source of truth for every ladder exercise (levels 1–8)
-served via [Vocab Dojo](./vocab-dojo.md) and embedded in
-[Language Packs](./language-packs.md).
+served via [Vocab Dojo](../archive/features/vocab-dojo.md) and embedded in
+[Language Packs](../archive/features/language-packs.md).
 
 ## Templating mechanism
 
@@ -122,7 +122,7 @@ These three templates are currently `is_active = true` in
 - **L5 restriction + L8 sentence-coverage:** [migrations/restrict_l5_and_lock_l8_sentence.sql](../../migrations/restrict_l5_and_lock_l8_sentence.sql)
   — deactivates P1 v3 and inserts P1 v4 with tightened collocate rule and
   collocate-must-appear-in-a-sentence requirement.
-- **`get_distractors` auth fix:** [migrations/get_distractors_drop_auth_check.sql](../../migrations/get_distractors_drop_auth_check.sql)
+- **`get_distractors` auth fix:** [migrations/archive/get_distractors_drop_auth_check.sql](../../migrations/archive/get_distractors_drop_auth_check.sql)
   — removes the `auth.uid() IS NULL` raise that was failing the admin
   pipeline's service-role calls.
 - **Pipeline-side L5 gate:** `services/vocabulary_ladder/asset_pipeline.py`
@@ -466,7 +466,7 @@ New task added to `prompt_templates`. A cheap-model verifier (default `google/ge
 
 Asymmetric design: the cloze generator runs on a strong model (Opus/Qwen-max), while the judge runs on a fast cheap model. Pipelines that invoke the judge:
 - [services/vocabulary_ladder/exercise_renderer.py](../../services/vocabulary_ladder/exercise_renderer.py) `_render_cloze` — drops rejects, returns `None` if fewer than 3 valid distractors remain so the variant is skipped.
-- [services/exercise_generation/generators/cloze.py](../../services/exercise_generation/generators/cloze.py) `generate_one` — on rejection, retries `_generate_distractors` once; if still short, returns `None` and the orchestrator moves on to the next sentence.
+- `services/exercise_generation/generators/cloze.py` (file since removed) `generate_one` — on rejection, retries `_generate_distractors` once; if still short, returns `None` and the orchestrator moves on to the next sentence.
 
 ```
 You are a strict cloze-test judge. A learner is shown a sentence with a blank and 4 options. Exactly ONE option is the intended correct answer; the other 3 must each be clearly wrong in this sentence. Your job is to rule on each candidate distractor and flag any that could in fact pass as a valid completion.
@@ -554,7 +554,7 @@ fails open and the smoke query returns nothing.
 
 ## Prompt: `cloze_distractor_generation` v2 (active, 2026-05-14) — legacy generator
 
-Strengthened version of the legacy single-block cloze distractor prompt used by [services/exercise_generation/generators/cloze.py](../../services/exercise_generation/generators/cloze.py) for non-vocab-ladder sources (grammar, conversation, collocation). v1 marked inactive. Same failure-dimension + substitution-audit rules as Prompt 2 v4 L3, in single-block form.
+Strengthened version of the legacy single-block cloze distractor prompt used by `services/exercise_generation/generators/cloze.py` (file since removed) for non-vocab-ladder sources (grammar, conversation, collocation). v1 marked inactive. Same failure-dimension + substitution-audit rules as Prompt 2 v4 L3, in single-block form.
 
 ```
 Sentence: {original_sentence}
@@ -994,8 +994,8 @@ Defaults live in [services/vocabulary_ladder/config.py](../../services/vocabular
 
 ## Related Pages
 
-- [[features/exercises]] — Prose description of exercise types
-- [[features/exercises.tech]] — Generator architecture and JSON schema
+- [[archive/features/exercises]] — Prose description of exercise types
+- [[archive/features/exercises.tech]] — Generator architecture and JSON schema
 - [[algorithms/vocabulary-ladder]] — 10-level ladder rationale
 - [[algorithms/vocabulary-ladder.tech]] — POS routing, level activation
 - [[decisions/ADR-003-age-tiers]] — `complexity_tier` value semantics

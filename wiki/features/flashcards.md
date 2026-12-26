@@ -1,9 +1,9 @@
 ---
 title: Flashcards (FSRS)
 type: feature
-status: in-progress
+status: complete
 tech_page: ./flashcards.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions: []
 ---
 
@@ -25,7 +25,10 @@ A learner navigates to `/flashcards`. The system shows cards due for review toda
 2. Each card tracks FSRS parameters: stability, difficulty, due date, reps, lapses, state.
 3. Cards cycle through states: `new` → `learning` → `review` → `relearning` (on lapse).
 4. The `/flashcards` page shows cards where `due_date ≤ today`, where "today" is the app-wide review day: it starts at midnight Sydney time (13:00 UTC during daylight saving, 14:00 UTC otherwise) for every learner, whatever their own time zone.
-5. After review, FSRS recalculates the next due date based on recall quality.
+5. After review, FSRS recalculates the next due date based on recall quality. A word answered right on time comes back after about 2, 7, 21, 58, 145 and 337 days, then once a year at most. "Easy" waits longer than "good", and "good" longer than "hard". A miss brings the word back tomorrow and shortens the gaps after that.
+6. A second right answer on the same day changes nothing: it proves little.
+
+Before TASK-1371 (December 2026) a slip in the formula kept nearly every card at 3 to 4 days. Those cards are corrected one by one, at their next review.
 
 ## Constraints & Edge Cases
 

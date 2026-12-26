@@ -401,7 +401,8 @@ class ClaudeCliClient:
         if proc.returncode != 0:
             raise ClaudeCliError(
                 f"Claude CLI exited {proc.returncode}: "
-                f"{(proc.stderr or '').strip()[:500]}"
+                # A usage limit is reported on stdout, with stderr empty.
+                f"{((proc.stderr or '').strip() or (proc.stdout or '').strip())[:500]}"
             )
 
         envelope = self._parse_envelope(proc.stdout, proc.stderr)

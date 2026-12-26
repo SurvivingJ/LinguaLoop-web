@@ -1,9 +1,9 @@
 ---
 title: Grammar Drill and Reading Drill (Japanese) — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: japanese-grammar-drill.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 dependencies:
   - "everything in [[features/particle-drill.tech]] (markup, validator, runner, ladder, store, routes)"
   - "data/particle_drill/ja-grammar/ (catalog.json, items/, guides/, packs/, reading/katakana.json, review/, manifest.json)"
@@ -45,7 +45,7 @@ static/js/particles/numbers.js    rule engine: readNumber, numberReadings, count
 ```
 
 ## Database Impact
-None of its own. Progress goes to the shared grammar-drill tracking ([[decisions/ADR-070-one-tracking-structure-for-every-language]], pending): a grammar skill is a topic with seven stages; a reading category is `read-<category>` with four.
+None of its own. Progress goes to the shared grammar-drill tracking ([[decisions/ADR-070-one-tracking-structure-for-every-language]]): a grammar skill is a topic with seven stages; a reading category is `read-<category>` with four.
 Reading-drill progress is stored in the same document under `conj["read:<category>"]`.
 
 ## API / RPC Surface
