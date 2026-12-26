@@ -534,3 +534,6 @@ Five wiki pages clashed: kept the reorganised pages, added main's new entries (t
 
 ## [2026-12-26] content | Chinese words of the economics, finance and data tests (PR 139)
 1,200 new meanings and 1,771 exercise sets for the words of the 100 tests that no live data or earlier pack covered, including words that had a meaning but no exercises. 13 fragments and broken meanings left out; three of them (阿拉比, 罗布, 斯塔) are wrong rows in the live app. Files only, nothing uploaded. Meanings in `data/sense_seeding/zh_news/`, exercises in `data/exercise_seeding/zh/news_words_2026-12-25/` (`--pack news`). Passes the app's validators offline; not judged, no second reader. Wrong-use sentences rewritten as learner mistakes; known weakness: repeated frames.
+
+## [2026-12-26] content | News-test Chinese pack uploaded to the live database
+1,200 meanings (4,800 rows, readings set) and 1,770 exercise sets (12,390 rows) from `data/sense_seeding/zh_news/` and `data/exercise_seeding/zh/news_words_2026-12-25/`; 函 waits for the HSK meanings. Not done: embeddings (no key), traditional forms, judging, render, audio. Database 376 to 400 MB. Stored sets cost about 13 KB each, about half of it superseded content files that `scripts/backfill_word_asset_content.py --orphans` clears; at that rate the HSK exercise pack would pass the 480 MB line.
