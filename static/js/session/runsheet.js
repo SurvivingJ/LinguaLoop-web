@@ -5,10 +5,10 @@
 // so it can be unit-tested.
 //
 // Inputs come from GET /api/study-session:
-//   queue        the required, ordered items (is_completed on each)
+//   queue        the required, ordered items (is_completed and minutes_est on each)
 //   word_stats   { reviews_due, review_minutes, new_words_target,
 //                  new_words_started, new_words_left, new_words_minutes } | null
-//   test_minutes the plan's minute budget for the day's tests (0 when unknown)
+//   governor     { level, overdue_items, new_words_quota, new_words_effective } | null
 
 const SECTION_ORDER = ['words', 'tests', 'writing'];
 
@@ -39,13 +39,20 @@ function sumMinutes(items) {
   return items.reduce((s, q) => s + num(q.minutes), 0);
 }
 
+// The server's estimate for the unfinished items; null when one has none, so a
+// total never leaves work out.
+function estMinutes(left) {
+  if (left.some((q) => q.minutes_est == null)) return null;
+  return left.reduce((s, q) => s + num(q.minutes_est), 0);
+}
+
 /**
  * Build the run-sheet model.
  *   opts.queue          the session queue the runner is walking
  *   opts.newWordItems   practice mode only: today's new-word chunks, which the
  *                       runner holds out of `queue`
  *   opts.wordStats      `word_stats` from the API (null without a study plan)
- *   opts.testMinutes    `test_minutes` from the API
+ *   opts.governor       `governor` from the API: why today has fewer new words
  *   opts.practiceOnly   Practice tab: only the word rows are shown
  *
  * Returns { sections: [{ id, rows: [row] }], done, total, minutesLeft }.
@@ -56,7 +63,7 @@ export function buildRunSheet({
   queue = [],
   newWordItems = [],
   wordStats = null,
-  testMinutes = 0,
+  governor = null,
   practiceOnly = false,
 } = {}) {
   const rows = [];
@@ -87,7 +94,12 @@ export function buildRunSheet({
     : queue.filter((q) => isPlannedPractice(q, 'acquisition'));
   const acqLeft = acq.filter((q) => !q.is_completed);
   const target = wordStats ? num(wordStats.new_words_target) : 0;
-  if (wordStats ? target > 0 || wordStats.new_words_left > 0 || acq.length : acq.length) {
+  // Fewer new words than the learner asked for, because reviews piled up. A paused
+  // day still shows its row: without it the new words would just be missing.
+  const quota = governor ? num(governor.new_words_quota) : 0;
+  const held =
+    wordStats && quota > target ? { quota, target, reviews: num(governor.overdue_items) } : null;
+  if (wordStats ? target > 0 || held || wordStats.new_words_left > 0 || acq.length : acq.length) {
     const started = wordStats ? num(wordStats.new_words_started) : 0;
     const left = wordStats ? num(wordStats.new_words_left) : null;
     rows.push({
@@ -100,8 +112,11 @@ export function buildRunSheet({
         target > 0
           ? Math.min(100, pct(started, target))
           : pct(acq.length - acqLeft.length, acq.length),
-      done: acq.length ? acqLeft.length === 0 && (left == null || left === 0) : left === 0,
+      done:
+        !(held && target === 0) &&
+        (acq.length ? acqLeft.length === 0 && (left == null || left === 0) : left === 0),
       optional: acq.length === 0,
+      held,
     });
   }
 
@@ -113,7 +128,7 @@ export function buildRunSheet({
       rows.push({
         id: 'flashcards',
         count: left.reduce((s, q) => s + num(q.cards), 0),
-        minutes: null,
+        minutes: estMinutes(left),
         progress: pct(cards.length - left.length, cards.length),
         done: left.length === 0,
       });
@@ -126,7 +141,7 @@ export function buildRunSheet({
       rows.push({
         id: 'prestudy',
         count: left.length,
-        minutes: sumMinutes(left.map((q) => ({ minutes: q.minutes_est }))),
+        minutes: estMinutes(left),
         progress: pct(pre.length - left.length, pre.length),
         done: left.length === 0,
       });
@@ -142,15 +157,14 @@ export function buildRunSheet({
         const t = q.test_type || 'listening';
         byType[t] = (byType[t] || 0) + 1;
       });
-      const perTest = num(testMinutes) > 0 ? num(testMinutes) / allTests.length : 0;
       rows.push({
         id: 'tests',
         count: left.length,
         byType: Object.keys(byType).map((type) => ({ type, n: byType[type] })),
-        // Tests the server deferred to make room for pre-study: still on offer
+        // Tests the server deferred because the day was full: still on offer
         // after the session, so say they exist rather than hide them.
         optionalTests: allTests.filter((q) => q.is_bonus && !q.is_completed).length,
-        minutes: perTest > 0 ? Math.round(perTest * left.length) : left.length ? null : 0,
+        minutes: estMinutes(left),
         progress: pct(tests.length - left.length, tests.length),
         done: left.length === 0,
       });
@@ -163,7 +177,7 @@ export function buildRunSheet({
       rows.push({
         id: 'dt',
         count: left.length,
-        minutes: null,
+        minutes: estMinutes(left),
         progress: pct(dt.length - left.length, dt.length),
         done: left.length === 0,
       });
@@ -174,7 +188,7 @@ export function buildRunSheet({
       rows.push({
         id: 'dt_repair',
         count: left.reduce((s, q) => s + num(q.items), 0),
-        minutes: null,
+        minutes: estMinutes(left),
         progress: pct(repair.length - left.length, repair.length),
         done: left.length === 0,
       });
@@ -221,7 +235,20 @@ export function renderRunSheet(sheet, { t, esc }) {
   if (!sheet || !sheet.rows.length) return '';
 
   const label = (id) => t(`session.sheet.${id}`, null, LABEL_FALLBACK[id]);
+  const heldText = ({ quota, target, reviews }) =>
+    target > 0
+      ? t(
+          'session.sheet.learn_reduced',
+          { target, quota, reviews },
+          `${target} new words today instead of ${quota}: you have ${reviews} overdue reviews to catch up on first.`
+        )
+      : t(
+          'session.sheet.learn_paused',
+          { quota, reviews },
+          `No new words today: you have ${reviews} overdue reviews to catch up on first.`
+        );
   const sub = (row) => {
+    if (row.held && !row.done) return heldText(row.held);
     if (row.done) return t('session.sheet.row_done', null, 'Done');
     if (row.optional) return t('session.sheet.optional_sub', null, 'Optional · after your session');
     switch (row.id) {
@@ -278,7 +305,11 @@ export function renderRunSheet(sheet, { t, esc }) {
       !row.optional &&
       row.id !== 'review' &&
       row.id !== 'learn'
-        ? ` · ${t('session.sheet.minutes', { minutes: row.minutes }, `~${row.minutes} min`)}`
+        ? ` · ${t(
+            'session.sheet.minutes',
+            { minutes: Math.max(1, Math.round(row.minutes)) },
+            `~${Math.max(1, Math.round(row.minutes))} min`
+          )}`
         : '';
     return `<span>${esc(String(row.count))}</span><small>${esc(unit + mins)}</small>`;
   };

@@ -18,7 +18,7 @@ const stats = (over = {}) => ({
 const queue = () => [
   { kind: 'flashcards', id: 'flashcards_1', cards: 15, is_completed: false },
   { kind: 'prestudy', id: 'prestudy_a', minutes_est: 3, is_completed: false },
-  { kind: 'test', id: 'a', test_type: 'listening', is_completed: false },
+  { kind: 'test', id: 'a', test_type: 'listening', minutes_est: 5, is_completed: false },
   {
     kind: 'practice',
     id: 'practice_maint_1',
@@ -26,7 +26,7 @@ const queue = () => [
     minutes: 10,
     is_completed: false,
   },
-  { kind: 'test', id: 'b', test_type: 'reading', is_completed: false },
+  { kind: 'test', id: 'b', test_type: 'reading', minutes_est: 7, is_completed: false },
   { kind: 'practice', id: 'practice_acq_1', mode: 'acquisition', minutes: 8, is_completed: false },
   { kind: 'dt_repair', id: 'dt_repair', items: 3, is_completed: false },
 ];
@@ -35,7 +35,7 @@ const row = (sheet, id) => sheet.rows.find((r) => r.id === id);
 
 describe('buildRunSheet', () => {
   it('shows review and learn word counts from word_stats', () => {
-    const s = buildRunSheet({ queue: queue(), wordStats: stats(), testMinutes: 12 });
+    const s = buildRunSheet({ queue: queue(), wordStats: stats() });
     expect(row(s, 'review')).toMatchObject({ count: 34, minutes: 10, progress: 0, done: false });
     expect(row(s, 'learn')).toMatchObject({
       count: 10,
@@ -47,7 +47,7 @@ describe('buildRunSheet', () => {
   });
 
   it('counts flashcards, prestudy, tests (by type) and repair items', () => {
-    const s = buildRunSheet({ queue: queue(), wordStats: stats(), testMinutes: 12 });
+    const s = buildRunSheet({ queue: queue(), wordStats: stats() });
     expect(row(s, 'flashcards').count).toBe(15);
     expect(row(s, 'prestudy')).toMatchObject({ count: 1, minutes: 3 });
     expect(row(s, 'tests')).toMatchObject({ count: 2, minutes: 12 });
@@ -70,11 +70,10 @@ describe('buildRunSheet', () => {
     const s = buildRunSheet({
       queue: q,
       wordStats: stats({ reviews_due: 0, new_words_started: 4, new_words_left: 6 }),
-      testMinutes: 12,
     });
     expect(row(s, 'review')).toMatchObject({ count: 0, progress: 100, done: true, minutes: 0 });
     expect(row(s, 'learn')).toMatchObject({ count: 6, progress: 40, done: false });
-    expect(row(s, 'tests')).toMatchObject({ count: 1, progress: 50, minutes: 6 });
+    expect(row(s, 'tests')).toMatchObject({ count: 1, progress: 50, minutes: 7 });
     // the header counts session items (like the in-run progress strip), not rows
     expect([s.done, s.total]).toEqual([2, 7]);
   });
@@ -120,7 +119,7 @@ describe('buildRunSheet', () => {
 
   it('treats words with no planned block as optional and leaves them out of the totals', () => {
     const q = [{ kind: 'test', id: 'a', test_type: 'listening', is_completed: false }];
-    const s = buildRunSheet({ queue: q, wordStats: stats(), testMinutes: 6 });
+    const s = buildRunSheet({ queue: q, wordStats: stats() });
     expect(row(s, 'review')).toMatchObject({ count: 34, optional: true });
     expect(row(s, 'learn')).toMatchObject({ count: 10, optional: true });
     expect([s.done, s.total]).toEqual([0, 1]);
@@ -135,10 +134,10 @@ describe('buildRunSheet', () => {
   });
 
   it('only reports a total time when every unfinished row has an estimate', () => {
-    const partial = buildRunSheet({ queue: queue(), wordStats: stats(), testMinutes: 12 });
+    const partial = buildRunSheet({ queue: queue(), wordStats: stats() });
     expect(partial.minutesLeft).toBeNull(); // flashcards / repair have no estimate
     const q = [
-      { kind: 'test', id: 'a', test_type: 'listening', is_completed: false },
+      { kind: 'test', id: 'a', test_type: 'listening', minutes_est: 6, is_completed: false },
       {
         kind: 'practice',
         id: 'practice_maint_1',
@@ -148,7 +147,7 @@ describe('buildRunSheet', () => {
       },
     ];
     // learn has no planned chunk here, so it is optional and not part of the total
-    expect(buildRunSheet({ queue: q, wordStats: stats(), testMinutes: 6 }).minutesLeft).toBe(16);
+    expect(buildRunSheet({ queue: q, wordStats: stats() }).minutesLeft).toBe(16);
   });
 
   it('practice mode shows only the word rows, with new words held out of the queue', () => {
@@ -193,13 +192,37 @@ describe('buildRunSheet', () => {
 describe('renderRunSheet', () => {
   const t = (key, params, fallback) =>
     String(fallback || key).replace(/\{(\w+)\}/g, (_, k) => params[k]);
+  const held = (effective, over = {}) =>
+    buildRunSheet({
+      queue: queue().filter((q) => effective || q.mode !== 'acquisition'),
+      wordStats: stats({ new_words_target: effective, new_words_left: effective, ...over }),
+      governor: { new_words_quota: 10, new_words_effective: effective, overdue_items: 34 },
+    });
+
+  it('says why there are fewer new words than the learner asked for', () => {
+    const html = renderRunSheet(held(5), { t, esc });
+    expect(html).toContain(
+      '5 new words today instead of 10: you have 34 overdue reviews to catch up on first.'
+    );
+  });
+
+  it('still shows the new-word row, with the reason, on a paused day', () => {
+    const s = held(0);
+    expect(row(s, 'learn')).toMatchObject({ count: 0, done: false });
+    expect(renderRunSheet(s, { t, esc })).toContain(
+      'No new words today: you have 34 overdue reviews to catch up on first.'
+    );
+  });
+
+  it('gives no reason when nothing was held back', () => {
+    expect(row(held(10), 'learn').held).toBeNull();
+    expect(renderRunSheet(held(10), { t, esc })).not.toContain('overdue reviews');
+  });
+
   const esc = (x) => String(x).replace(/</g, '&lt;');
 
   it('renders a labelled row per item with counts, units and a progress bar', () => {
-    const html = renderRunSheet(
-      buildRunSheet({ queue: queue(), wordStats: stats(), testMinutes: 12 }),
-      { t, esc }
-    );
+    const html = renderRunSheet(buildRunSheet({ queue: queue(), wordStats: stats() }), { t, esc });
     expect(html).toContain('data-row="review"');
     expect(html).toContain('<span>34</span><small>words</small>');
     expect(html).toContain('<span>15</span><small>cards</small>');

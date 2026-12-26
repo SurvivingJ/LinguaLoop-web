@@ -206,3 +206,5 @@ Result: a word marked known can be admitted when A1 sees it, so repeated recent 
 **Owner's decision 2026-11-23: keep the code.** Repeated recent misses override "known"; the veto is not added to A1. The Context sentence above should be read as describing queue A2 and placement only.
 
 **Calibration-mode bug named in the Context** (the preview reading a pronunciation-mode ability): fixed on the Python side, where `services/prestudy.py::_ability_zipf` now filters `mode = definition`. **Not fixed in SQL:** live `prestudy_plan_inputs` still takes any one `user_calibration_state` row for the learner and language (`LIMIT 1`, no mode filter; verified in the live body 2026-11-23). The fix, `migrations/prestudy_plan_inputs_definition_mode.sql`, is written and not applied, so the RPC path and the Python fallback path disagree until it is.
+
+**Amended 2026-12-26 ([[decisions/ADR-093-day-fits-its-minutes]]):** for new words the row's own estimate now decides. Repeated misses lower it, and a word that is still rated 0.75 or more is not taught as new. Reason: common words the learner plainly knows (到, 坐) were taught because they appeared in missed questions.

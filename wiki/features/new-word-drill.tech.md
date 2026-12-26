@@ -331,5 +331,10 @@ Script: `scripts/eval_new_word_drill.py` → `wiki/evaluations/new-word-drill-<d
 ## Block length (TASK-1380, 2026-12-23)
 
 A planned `acquisition` block (not a tail round) teaches `max(1, round(minutes / minutes per new word))` brand-new
-words (`new_words_for_minutes`, `block_for_session(max_new=…)`). `_fit_beside_new_words` then keeps only the ordinary
-exercises that fit in the remaining time. Drill reviews are not capped.
+words (`new_words_for_minutes`, `block_for_session(max_new=…)`). 
+**Every block fits its minutes (2026-12-26, [[decisions/ADR-093-day-fits-its-minutes]]).** `fit_rows` counts session 1 at
+the minutes per new word and sessions 2-4 at `INTRO_STAGE_ITEMS_EST` × 10 s, and keeps the words that fit (at least one). New words
+come first in an `acquisition` block; in other blocks one new word does, and reviews leave a third of the block for
+ordinary exercises when there are any. `_fit_items` then keeps the exercises that fit beside the drill. `est_minutes` uses the same
+figures. Words rated as known (`prestudy.rated_known`, 0.75) are taken out of session 1 by `block_for_session`, out of the
+quota by `_new_word_state`, out of queue A1 by `_nominate_new_words`, and are not routed by `route_untaught`.

@@ -32,21 +32,17 @@ def _lacks_content(item: Any) -> bool:
         and item.get('content') is None
 
 
-def _fit_beside_new_words(
-    payload: Dict[str, Any], block: Dict[str, Any], minutes: int, minutes_per_word: float,
-) -> None:
-    """Keep only the exercises that fit in the block's time beside its new words."""
-    new_words = sum(1 for w in block['words'] if w['stage'] == 1)
-    if not new_words:
-        return
-    left = (minutes - new_words * minutes_per_word) * 60
-    kept = []
-    for item in payload.get('items') or []:
-        if left <= 0:
+def _fit_items(items: List[Dict[str, Any]], minutes: float, keep_one: bool) -> List[Dict[str, Any]]:
+    """The leading exercises that fit in ``minutes``."""
+    left = minutes * 60
+    kept: List[Dict[str, Any]] = []
+    for item in items:
+        seconds = item.get('expected_seconds') or 45
+        if seconds > left and (kept or not keep_one):
             break
         kept.append(item)
-        left -= item.get('expected_seconds') or 45
-    payload['items'] = kept
+        left -= seconds
+    return kept
 
 
 class SessionAssemblyMixin:
@@ -236,16 +232,14 @@ class SessionAssemblyMixin:
             if intro_ids and payload.get('items'):
                 payload['items'] = [i for i in payload['items']
                                     if i.get('sense_id') not in intro_ids]
-            # A planned new-word block holds the words its minutes were planned
-            # for; the rest of today's quota is offered after the session (tail).
-            planned = mode == 'acquisition' and not tail
-            mpnw = _plan.get_minutes_per_new_word(db, language_id) if planned else 0
+            # A new-word block holds the words its minutes were planned for; the
+            # rest of today's quota is offered after the session (tail).
             block = intro_drill.block_for_session(
                 self, user_id, language_id, mode, gloss_lang=nl_language_id,
-                max_new=intro_drill.new_words_for_minutes(target_minutes, mpnw)
-                if planned else None)
-            if block and planned:
-                _fit_beside_new_words(payload, block, target_minutes, mpnw)
+                max_new=intro_drill.new_words_for_minutes(
+                    target_minutes, _plan.get_minutes_per_new_word(db, language_id))
+                if mode == 'acquisition' else None,
+                minutes=target_minutes, beside_exercises=bool(payload.get('items')))
             if block:
                 payload['intro_drill'] = block
                 if payload.get('no_content_reason'):
@@ -268,6 +262,13 @@ class SessionAssemblyMixin:
                 'session item ordering failed (non-fatal) for user=%s '
                 'lang=%s: %s', user_id, language_id, e,
             )
+        # The block takes the minutes it was asked for: the drill, then as many
+        # exercises as fit beside it, best first (ADR-093).
+        block = payload.get('intro_drill')
+        if payload.get('items'):
+            payload['items'] = _fit_items(
+                payload['items'], target_minutes - (block['est_minutes'] if block else 0),
+                keep_one=not block)
         if tail:
             payload['tail'] = True
 

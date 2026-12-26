@@ -207,6 +207,9 @@ class _StubDB:
     def _h_user_vocabulary_knowledge(self, _q):
         return _Response(data=self.evidence)
 
+    def _h_user_calibration_state(self, _q):
+        return _Response(data=[])
+
     def _h_question_attempt_results(self, _q):
         return _Response(data=[
             {'question_id': qid, 'questions': {'sense_ids': sids}}
@@ -223,9 +226,10 @@ class _StubDB:
         return _Response(data=rows)
 
     def _h_dim_word_senses(self, q):
-        # Frequency descends with sense_id so ordering is predictable.
+        # Frequency descends with sense_id so ordering is predictable; every word is
+        # rare enough (zipf <= 4) that the prior does not call it known.
         return _Response(data=[
-            {'id': sid, 'dim_vocabulary': {'frequency_rank': 100.0 - sid}}
+            {'id': sid, 'dim_vocabulary': {'frequency_rank': 4.0 - sid / 1000}}
             for sid in q.in_values.get('id', [])
         ])
 
@@ -252,7 +256,7 @@ def _missed(sense_ids):
 def _known(sense_id, evidence_count=LADDER_EVIDENCE_MIN_COUNT, **over):
     row = {
         'sense_id': sense_id,
-        'p_known': 0.9,
+        'p_known': 0.3,          # below the bar at which a word counts as known
         'status': 'learning',
         'evidence_count': evidence_count,
         'word_test_wrong': 0,

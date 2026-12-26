@@ -3,7 +3,7 @@ title: Test Prestudy (tests as teaching material)
 type: feature
 status: complete
 tech_page: ./test-prestudy.tech.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 demo: ../demos/test-prestudy-demo.html
 open_questions:
   - "ANSWERED 2026-10-29: ELO for a first attempt made after prestudy = reduced K with factor 0.5 (`test_attempts.prestudied = true`, `elo_reduction_factor = 0.5`, existing badge)."
@@ -196,7 +196,9 @@ Prestudy is one feature with four **modes** (cheap to expensive) and four **trig
 The prime **always drills every unknown and learning word** in the test (decided 2026-11-09):
 every linked sense below probably_known (`p_known < 0.75`, or no row and a Zipf prior below
 0.75 — the unknown, encountered and learning bands), with no top-K cap, in both the full and the
-light prime (the light prime still runs only the reading and meaning stages). On top of that the
+light prime (the light prime still runs only the reading and meaning stages). **Since 2026-12-26 a block of the daily
+session is the exception** ([[decisions/ADR-093-day-fits-its-minutes]]): it drills as many of these words as
+fit in the time the test itself takes (at least three), best first. On top of that the
 learner can **add any other word**: tapping a passage word opens its popover, which carries an
 "I don't know this — add to study" button (and "Remove from study" to undo). Added words are
 marked in the passage and in the word list and are drilled like the rest. If a word is added
@@ -420,8 +422,8 @@ Built and live (the ELO migration is applied: `test_attempts.prestudied` exists 
   full before new tests over 25% unknown, light (three words, reading and meaning, about a
   minute, no readiness check) for 5-25%, and before every retry slot. The block's card
   (`static/js/session/players/prestudy.js`) shows the minutes and "N fewer tests today"; when
-  pending blocks cost a test slot (`test_budget_minutes / tests`), that many plain new tests
-  move to the end as optional (`is_bonus`, `deferred_for_prestudy`). Every reading/listening test
+  the day no longer fits its minutes, tests move to the end as optional (`is_bonus`,
+  `deferred_for_time`, [[decisions/ADR-093-day-fits-its-minutes]]). Every reading/listening test
   card carries a "Study first" banner (highlighted under `ask`). Setting: "Study before hard
   tests: Automatically / Ask me / Off" on the Study Plan's Daily session card
   (`user_study_plans.prestudy_mode`).

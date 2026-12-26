@@ -127,6 +127,55 @@ def drill_sense_ids(sense_ids: Iterable, senses: dict, knowledge: dict, ability:
     return sorted(out)
 
 
+# A stated level this low says the learner is starting out: DEFAULT_ABILITY_ZIPF, which rates every
+# common word as known, does not fit them.
+_BEGINNER_LEVELS = frozenset({'new', 'hsk1', 'n5', 'a1'})
+# Missed questions that count as evidence about one of their words: a question carries several words,
+# so a single miss does not say which one was unknown.
+_MISSED_QUESTIONS_MIN = 2
+
+
+def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[int]:
+    """The words of ``sense_ids`` the app already rates as known (p >= ``DRILL_MAX_P``, the bar of the
+    prestudy drill), so they are not taught as new words (ADR-093).
+
+    Evidence about the word itself decides: the learner's row, once the word was tested or two
+    questions carrying it were missed. Without it the row may only raise the Zipf prior. The prior
+    uses the measured ability, else the default; it is not used for a learner who stated a
+    beginner's level and has no measurement. A failed read rates nothing as known.
+    """
+    from services.day_boundary import plan_row
+    ids = sorted({int(s) for s in sense_ids or [] if s is not None})
+    if not ids:
+        return set()
+    try:
+        level = (plan_row(db, user_id, language_id) or {}).get('stated_level')
+        knowledge, words, ability = run_parallel(
+            lambda: read_chunks(lambda part: db.table('user_vocabulary_knowledge').select(
+                'sense_id, p_known, word_test_correct, word_test_wrong, comprehension_wrong')
+                .eq('user_id', user_id).in_('sense_id', part).execute().data, ids),
+            lambda: read_chunks(lambda part: db.table('dim_word_senses').select(
+                'id, dim_vocabulary(frequency_rank)').in_('id', part).execute().data, ids),
+            lambda: _measured_ability(db, user_id, language_id),
+        )
+    except Exception as e:
+        logger.warning('known-word check failed for user=%s lang=%s: %s', user_id, language_id, e)
+        return set()
+    if ability is None and level not in _BEGINNER_LEVELS:
+        ability = DEFAULT_ABILITY_ZIPF
+    rows = {int(k['sense_id']): k for k in knowledge}
+    known: set[int] = set()
+    for w in words:
+        k = rows.get(int(w['id'])) or {}
+        p = float(k.get('p_known') or 0)
+        tested = (k.get('word_test_correct') or 0) + (k.get('word_test_wrong') or 0) > 0
+        if not tested and (k.get('comprehension_wrong') or 0) < _MISSED_QUESTIONS_MIN and ability is not None:
+            p = max(p, prior_p_known((w.get('dim_vocabulary') or {}).get('frequency_rank'), ability))
+        if p >= DRILL_MAX_P:
+            known.add(int(w['id']))
+    return known
+
+
 def trim_exercise(row: dict, rng: random.Random | None = None) -> Optional[dict]:
     """Keep only what a prestudy renderer needs from an ``exercises`` row."""
     t = row.get('exercise_type')
@@ -272,7 +321,13 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
 
 
 def _ability_zipf(db, user_id: str, language_id: int) -> float:
-    """The learner's definition-mode calibration ability, else the default.
+    """The learner's definition-mode calibration ability, else the default."""
+    measured = _measured_ability(db, user_id, language_id)
+    return DEFAULT_ABILITY_ZIPF if measured is None else measured
+
+
+def _measured_ability(db, user_id: str, language_id: int) -> Optional[float]:
+    """The learner's definition-mode calibration ability, or None.
 
     ``user_calibration_state`` is keyed (user, language, mode); only the
     definition mode measures word knowledge (a pronunciation ability measures
@@ -284,7 +339,7 @@ def _ability_zipf(db, user_id: str, language_id: int) -> float:
             return float(r[0]['ability_zipf'])
     except Exception as e:  # optional signal; the prior falls back to the default
         logger.info("ability_zipf lookup skipped for %s: %s", user_id, e)
-    return DEFAULT_ABILITY_ZIPF
+    return None
 
 
 def _linked_sense_ids(test: dict) -> list[int]:
@@ -972,6 +1027,19 @@ def estimate_minutes(unknown: int, with_exercises: int, plan_mode: str) -> int:
     return int(min(MAX_EST_MINUTES, max(2, round((60 + k * 5 * 8 + ex * 2 * 20 + 5 * 8) / 60))))
 
 
+#: Fewest words a daily-session block drills (when the test has that many to drill).
+MIN_BLOCK_WORDS = 3
+
+
+def words_for_block(unknown: int, with_exercises: int, plan_mode: str, max_minutes: float) -> int:
+    """How many words a daily-session block drills: as many as fit in ``max_minutes``, the time the
+    test itself takes, so preparing a short clip never takes longer than a long one (ADR-093)."""
+    k = min(unknown, MIN_BLOCK_WORDS)
+    while k < unknown and estimate_minutes(k + 1, min(k + 1, with_exercises), plan_mode) <= max_minutes:
+        k += 1
+    return k
+
+
 def get_prestudy_mode(db, user_id: str, language_id: int) -> str:
     try:
         from services.day_boundary import plan_row
@@ -987,8 +1055,9 @@ def plan_for_tests(db, user_id: str, language_id: int, tests: list[dict]) -> dic
     """Unknown share and study estimate per reading/listening test.
 
     ``tests`` are daily-load test dicts (id, test_type, slot_type, is_completed).
-    Returns {test_id: {unknown_share, unknown, n, plan_mode, minutes_est}} for
-    tests that have linked senses, from one call for the whole day.
+    Returns {test_id: {unknown_share, unknown, n, plan_mode, words, minutes_est}} for
+    tests that have linked senses, from one call for the whole day. ``words`` is how
+    many the daily-session block drills and ``minutes_est`` what those take.
     """
     wanted = [t for t in tests if t.get('test_type') in PRESTUDY_TEST_TYPES and t.get('id')]
     if not wanted:
@@ -1024,12 +1093,19 @@ def plan_for_tests(db, user_id: str, language_id: int, tests: list[dict]) -> dic
                      for tid, ids in senses_by_test.items()}
     top = sorted({s for d in drill_by_test.values() for s in d})
     have_ex = with_exercises & set(top)
+    from services.study_plan_service import _test_time_estimate
+    by_id = {t['id']: t for t in wanted}
     plans: dict[str, dict] = {}
     for tid, ids in senses_by_test.items():
         if not ids:
             continue
         plan = share_plan(ids, p)
-        plan['minutes_est'] = estimate_minutes(
-            len(drill_by_test[tid]), len([s for s in drill_by_test[tid] if s in have_ex]), plan['plan_mode'])
+        drill = drill_by_test[tid]
+        ex = sum(1 for s in drill if s in have_ex)
+        # A retry always gets the full block.
+        mode = 'full' if by_id[tid].get('slot_type') == 'retry' else plan['plan_mode']
+        plan['words'] = words_for_block(
+            len(drill), ex, mode, _test_time_estimate(by_id[tid]['test_type'], db))
+        plan['minutes_est'] = estimate_minutes(plan['words'], min(plan['words'], ex), mode)
         plans[tid] = plan
     return plans

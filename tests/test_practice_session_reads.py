@@ -38,7 +38,7 @@ def session_svc(monkeypatch):
                         lambda db, user_id: None)
     monkeypatch.setattr(intro_drill, 'block_for_session', lambda *a, **k: None)
     items = seed_content_files([{'exercise_id': f'e{i}', 'sense_id': i, 'mode': 'maintenance',
-                                 'exercise_type': 'definition_match'} for i in range(25)], 1)
+                                 'expected_seconds': 20, 'exercise_type': 'definition_match'} for i in range(25)], 1)
     s = _service({'get_practice_session': {'items': items}})
     s._maybe_top_up_ladder = lambda u, lang: []
     s._order_items = lambda *a: None

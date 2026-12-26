@@ -128,6 +128,9 @@ so the plan stays honest.
 - Only one knowledge-score update per word per intro session. Repeated right answers in one
   session must not inflate the word's score; the ladder's existing rule that a ring needs
   successes on 2 different days still applies after the intro.
+- Words the app already rates as known are not taught, and do not use up the day's new words
+  ([[decisions/ADR-093-day-fits-its-minutes]]).
+- A practice block holds only the drill words that fit its minutes; the others stay due.
 - Prestudy words that enter the drill count against today's new-word quota.
 - **Overload is the learner's choice.** When a prime drills more words than today's remaining
   quota, the end of the prime shows a notice: how many words fit, how many are over, and roughly

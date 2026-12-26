@@ -74,3 +74,7 @@ without a study plan has no quota and keeps the cap of 5.
 - **A new history event (`seen`).** Rejected for now: the governor SQL matches events by name, so
   it would need a live migration for no behavioural difference. `source: 'practice'` tells the
   two kinds of overload apart.
+
+## Amendment 2026-12-26 (known words)
+
+A never-taught word the app rates as known (0.75 or more) is not routed into the drill. It stays an ordinary exercise ([[decisions/ADR-093-day-fits-its-minutes]]).

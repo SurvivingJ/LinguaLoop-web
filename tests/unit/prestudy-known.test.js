@@ -218,6 +218,13 @@ describe('prestudy: I already know this word', () => {
     expect(warn).toHaveBeenCalled();
   });
 
+  it('drills only as many words as the daily session asked for (ADR-093)', async () => {
+    window.happyDOM.setURL('http://localhost/test/cats/prestudy?words=1&return=session');
+    await boot();
+    await startPrime();
+    expect(header()).toEqual({ words: 1, items: 5 });
+  });
+
   it('the unknown-share snapshot behind the plan mode does not move', async () => {
     await boot();
     const before = document.getElementById('psChips').textContent;

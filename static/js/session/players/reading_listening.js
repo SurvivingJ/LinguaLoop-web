@@ -822,6 +822,7 @@ export function mount(container, ctx) {
     const pct = Math.round((Number(offer.unknown_share) || 0) * 100);
     const minutes = Number(offer.minutes_est) || 2;
     const params = new URLSearchParams({ type: mode, trigger: 'opt_in', return: 'session' });
+    if (offer.words) params.set('words', String(offer.words));
     const bar = document.createElement('div');
     bar.className = `ld-note ${offer.recommended ? 'ld-note--warn' : ''} rl-offer`;
     bar.dataset.prestudyOffer = '1';

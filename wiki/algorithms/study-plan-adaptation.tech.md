@@ -3,7 +3,7 @@ title: Study Plan Adaptation — Technical Specification
 type: algorithm-tech
 status: complete
 prose_page: ./study-plan-adaptation.md
-last_updated: 2026-11-23
+last_updated: 2026-12-26
 dependencies:
   - "weekly_plan_states, user_study_plans (write)"
   - "user_skill_ratings, user_word_ladder, user_vocabulary_knowledge, user_flashcards (read)"
@@ -209,6 +209,13 @@ def compute_weekly_plan(user_id, language_id, week_start):
 `test_time_estimate(s)` returns `dim_test_types.expected_minutes_p50` if not NULL, else `Config.TEST_TYPE_MINUTES[s]`.
 
 ## Tier C — Daily Resolver
+
+> **2026-12-26 ([[decisions/ADR-093-day-fits-its-minutes]]), not applied yet:** `migrations/daily_session_variety.sql`
+> replaces the ranking, the spacing penalty and the 1.5x cap. Finished tests, one retry and one uploaded-word test are placed
+> first and use the test minutes. Then candidates go in this order: flashcards; round (`nth` slot of the kind, placed tests
+> included); last attempt before today, oldest or never first; slots left this week. A candidate is skipped when it does not fit
+> `v_test_budget` (the day's first test: plus 15% of the day). A second test of a kind is skipped while another kind that has
+> slots left and fits the day is missing. `test_ids` keeps this order, and `fit_day` drops from its end.
 
 > **STALE as of 2026-08-24 (TASK-732).** The single combined greedy loop
 > described below let test/surface candidates (value ~0.06-0.15/min) starve

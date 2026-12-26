@@ -289,6 +289,11 @@ class NewWordAdmissionMixin:
             st = st[0] if st else None
         if not isinstance(st, dict):
             return None
+        # An admitted word the learner has since shown to know is not taught, so it
+        # must not hold a place in the quota either (ADR-093).
+        from services.prestudy import rated_known
+        admitted_ids = list(st.get('unstarted_sense_ids') or [])
+        known = rated_known(self.db, user_id, language_id, admitted_ids)
 
         return {
             'timezone':      tz,
@@ -297,9 +302,9 @@ class NewWordAdmissionMixin:
             'effective':     effective,
             'level':         level,
             'governor':      gov,
-            'unstarted':     int(st.get('unstarted') or 0),
+            'unstarted':     max(0, int(st.get('unstarted') or 0) - len(known)),
             'started_today': int(st.get('started_today') or 0),
-            'unstarted_sense_ids': list(st.get('unstarted_sense_ids') or []),
+            'unstarted_sense_ids': [s for s in admitted_ids if int(s) not in known],
         }
 
     def admit_daily_new_words(
@@ -515,8 +520,12 @@ class NewWordAdmissionMixin:
                 placement_written=pledger['written'])
             if c['sense_id'] in recent and c['sense_id'] not in taken
         ]
+        # A passage word is evidence that the learner met it, not that it is new to
+        # them: leave out what the app already rates as known (ADR-093).
+        from services.prestudy import rated_known
+        known = rated_known(self.db, user_id, language_id, [c['sense_id'] for c in a1])
         admitted += self._gate_and_admit(
-            [c['sense_id'] for c in a1], want, language_id)
+            [c['sense_id'] for c in a1 if c['sense_id'] not in known], want, language_id)
         taken.update(admitted)
 
         if len(admitted) < want:
