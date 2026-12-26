@@ -32,7 +32,7 @@ A test run on 2026-12-26 with 30-minute Chinese and Japanese plans found that:
 4. **Kinds take turns** (`migrations/daily_session_variety.sql`). Tests are placed in rounds: one of each kind before a
    second of any, the kind done longest ago first. No kind comes twice while another one with slots left this week is missing,
    even if a few minutes stay free. Only the first test of a day may run over the test minutes, by at most 15% of the day.
-   A retry and an uploaded-word test use the day's minutes too; a retry that needs more than half of them comes at most every
+   A retry is only taken from active tests (a switched-off one opened as "not found"). A retry and an uploaded-word test use the day's minutes too; a retry that needs more than half of them comes at most every
    second day.
 5. **Known words are not taught** (`prestudy.rated_known`). A word is skipped when the app rates it at 0.75 or more, the bar
    pre-study already uses. A word missed twice, on its own or in questions carrying it, is never skipped

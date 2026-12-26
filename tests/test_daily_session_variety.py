@@ -173,6 +173,15 @@ def test_a_retry_counts_as_its_kind_inside_the_minutes(pg):
     assert _test_minutes(day) <= day['test_budget_minutes'] + 0.15 * 30
 
 
+def test_a_switched_off_test_is_never_the_retry(pg):
+    """A failed test that was switched off since came back as a retry and opened as "not found"."""
+    d = Day(pg.query)
+    failed = d.one('pinyin')
+    d.attempt(failed, 'pinyin', 2, pct=10)
+    d.q(f"UPDATE tests SET is_active = false WHERE id = '{failed}';")
+    assert failed not in [t['test_id'] for t in d.build()['test_ids']]
+
+
 def test_failed_tests_do_not_crowd_out_new_ones_on_a_short_plan(pg):
     """With room for one test, a retry comes at most every second day."""
     d = Day(pg.query, targets={'reading': 7}, minutes=12, practice=20)

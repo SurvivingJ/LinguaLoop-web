@@ -11,10 +11,10 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 105 |
+| `[ ]` To do | 106 |
 | `[~]` Started | 21 |
 | `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 311 |
+| `[x]` Done, in files that still have open work | 312 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -22,7 +22,6 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
-| TASK-1380 | New words get no time in the daily session until the branch is deployed and `daily_new_word_reserve` is applied. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
@@ -180,12 +179,13 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 16 of 18 done
+[[tasklist/fixes-2026-12-22.tasks]] · 17 of 20 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1380 | New words never fit inside the daily session | [~] Started | S | half live; deploy, then apply `daily_new_word_reserve` |
+| TASK-1386 | Thirteen further findings of the HSK4 / N3 review | [~] Started | XL | owner: approve the data steps |
+| TASK-1387 | Restoring a trusted device fails after a sign-in | [ ] To do | XS |  |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

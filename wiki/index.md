@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-26 · Pages: 399
+Last updated: 2026-12-26 · Pages: 404
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -199,11 +199,16 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 - [[decisions/ADR-087-stated-level-orders-placement-opening|ADR-087]]: The stated level sets only the order of the placement's opening words
 - [[decisions/ADR-088-reference-first-grading|ADR-088]]: Reference-First Deterministic Grading for Dual Translation
 - [[decisions/ADR-089-credits-and-subscription-model|ADR-089]]: Hybrid subscription + credits monetisation model *(proposed)*
+- [[decisions/ADR-090-distractors-never-also-correct|ADR-090]]: Word-check options stay clear of near-synonyms, and a check opens gently
+- [[decisions/ADR-091-grader-sees-the-prompt|ADR-091]]: Translation repair marks only what is wrong, and says why
+- [[decisions/ADR-092-japanese-usual-spelling-on-screen|ADR-092]]: Japanese words are shown in their everyday spelling
+- [[decisions/ADR-093-day-fits-its-minutes|ADR-093]]: A day fits its minutes, rotates its skills, and teaches only unknown words
 
 ## Measurements
 
 Newest first. They record what was true on their date and are not updated.
 
+- [[evaluations/latency-2026-12-26]]: Session load round trips, before and after (2026-12-26)
 - [[evaluations/load-test-2026-12-22]]: Realistic journeys at 200 to 1,000 learners against a staging copy
 - [[evaluations/database-audit-2026-12-22]]: Database audit — speed, data shared, storage size (2026-12-22)
 - [[evaluations/answer-length-distractors-2026-12-13]]: Questions whose right answer is clearly the longest choice: live count and rewrite trial

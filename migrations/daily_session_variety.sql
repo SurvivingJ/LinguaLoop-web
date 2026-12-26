@@ -9,6 +9,7 @@
 --   * tests no longer run up to 50% over their minutes; only the day's first test may run over,
 --     by at most 15% of the day;
 --   * a retry and a word-upload test are placed inside the minutes instead of on top of them;
+--   * a retry is only taken from tests that are still active (a switched-off one opened as "not found");
 --   * test_ids are stored in the order they were placed.
 -- Days already built are not changed. Rollback: daily_session_variety_rollback.sql
 -- ==========================================================================
@@ -205,6 +206,7 @@ $e$, $e$        JOIN public.dim_test_types dtt ON dtt.id = latest.test_type_id
         ) est
         WHERE latest.percentage IS NOT NULL
           AND NOT EXISTS (SELECT 1 FROM pg_temp.chosen_tests ct WHERE ct.slot_type = 'retry')
+          AND EXISTS (SELECT 1 FROM public.tests t WHERE t.id = latest.test_id AND t.is_active)
           AND v_used_min_test + est.mins
               <= CASE WHEN v_used_min_test = 0 THEN v_upper_cap_test ELSE v_test_budget END
           AND (est.mins <= v_test_budget / 2

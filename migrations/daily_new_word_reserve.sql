@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- daily_new_word_reserve.sql - the plan keeps room for one new word a day (TASK-1380)
--- Date: 2026-12-23. NOT APPLIED. Apply only once the app that limits a new-word block to its
+-- Date: 2026-12-23. APPLIED (live body checked 2026-12-26). Was to be applied only once the app that limits a new-word block to its
 -- minutes is deployed (intro_drill.new_words_for_minutes): the app before it opens the whole
 -- day's quota in a 3-minute block.
 --

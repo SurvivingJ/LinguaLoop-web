@@ -22,7 +22,7 @@ BEGIN
     EXECUTE v_def;
 END $patch$;
 
-SELECT pg_temp.patch('public.build_daily_session(uuid, smallint, date)', 'dccd43e675290b8ab91261ab26737dee', ARRAY[
+SELECT pg_temp.patch('public.build_daily_session(uuid, smallint, date)', '05c8aa8254eba3061ffe88e0387ae92d', ARRAY[
     ARRAY[$e$            -- first tests of each kind first: the session drops from the end when a day is full
             ORDER BY nth, ord
         ),
@@ -152,6 +152,7 @@ $e$],
         ) est
         WHERE latest.percentage IS NOT NULL
           AND NOT EXISTS (SELECT 1 FROM pg_temp.chosen_tests ct WHERE ct.slot_type = 'retry')
+          AND EXISTS (SELECT 1 FROM public.tests t WHERE t.id = latest.test_id AND t.is_active)
           AND v_used_min_test + est.mins
               <= CASE WHEN v_used_min_test = 0 THEN v_upper_cap_test ELSE v_test_budget END
           AND (est.mins <= v_test_budget / 2

@@ -551,3 +551,10 @@ Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had
 Owner: "Apply".
 - **Database (live):** `migrations/dt_grading_claim.sql` applied: `dt_submission.grading_claimed_at`, `grading_claim_token`.
 - **Code:** removed the `DT_GRADING_CLAIM` setting and the missing-columns fallback. A failed claim statement still lets the submit grade.
+
+## [2026-12-26] fix | Thirteen further findings of the HSK4 / N3 review
+Owner: "Fix 1-13". Six agents worked side by side; merged and checked together (TASK-1386).
+- **Decisions:** ADR-090 to ADR-093; ADR-025, 040, 044, 046, 074, 076 and 087 amended. ADR-047 stands: a word missed twice is never counted as known.
+- **Speed:** first load of a day 52 to about 30 database calls in a simulated run ([[evaluations/latency-2026-12-26]]).
+- **Found while checking:** the planner could pick a switched-off test as a retry (fixed in `daily_session_variety.sql`); quarantined words stayed in a running drill (fixed); trusted-device restore fails after a sign-in (TASK-1387, open).
+- **Waiting for the owner:** four migrations, the word-option rebuild, retiring 89 Chinese non-words, flashcard audio, a paid grader check. Nothing was written to the live database.
