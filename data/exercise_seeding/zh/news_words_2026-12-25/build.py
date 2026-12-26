@@ -10,6 +10,7 @@ One word is one block, blocks separated by an empty line:
 
     =word|pos|class|zh_simple|zh_standard|en_simple|en_standard
     =word|@sense_id|class|pos                      (the meaning is in the app already)
+    =word|=zh_standard|class|pos                   (the meaning is in another pack: no row here)
     ten sentences separated by |
     A wrong:why|wrong:why|wrong:why                gap in sentence 1
     a6 sentence~why|sentence~why|sentence~why      wrong uses; the right use is sentence 3
@@ -140,6 +141,10 @@ def parse(block, seq):
         entry['sense_id'] = int(head[1][1:])
         klass, pos = CLASSES[head[2]], head[3]
         definition, meaning = None, None
+    elif head[1].startswith('='):
+        definition, meaning = head[1][1:], None
+        klass, pos = CLASSES[head[2]], head[3]
+        entry['definition'] = definition
     else:
         pos, klass = head[1], CLASSES[head[2]]
         simple, definition, en_simple, en_standard = head[3:]
