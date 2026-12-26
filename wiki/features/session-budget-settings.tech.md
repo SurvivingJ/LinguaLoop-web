@@ -367,8 +367,8 @@ v_maint_min   := ROUND(v_r_main);            -- runner reads practice_maintenanc
 v_acq_min     := ROUND(v_a_main);            -- runner reads practice_acquisition_min
 ```
 
-  The test/surface greedy loop is unchanged and runs against the enlarged `v_test_budget` (its 1.5x cap
-  applies to the enlarged value). `v_used_min := v_used_min_test + v_maint_min + v_acq_min`. The old
+  The test/surface loop runs against the enlarged `v_test_budget`. Its 1.5x cap goes with
+  `migrations/daily_session_variety.sql` (written 2026-12-26, not applied yet, [[decisions/ADR-093-day-fits-its-minutes]]). `v_used_min := v_used_min_test + v_maint_min + v_acq_min`. The old
   10-minute chunking, the `/10` floor division, the `'acq'` candidate and the `'x_acq'` / `'x_maint'`
   extra-pool candidates do not exist. The runner keeps chunking the two minute values into <=10-minute
   practice chunks, so `routes/study_session.py` needs no queue change for the main session.

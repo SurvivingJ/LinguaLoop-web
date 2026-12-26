@@ -17,6 +17,7 @@
   const state = {
     languages: [], // [{id, code, name}] for languages the user has plans for OR has tested in
     plansByLang: {}, // lang_id → { plan, current_week }
+    dailyMinutesByLang: {}, // lang_id → daily_minutes of every plan the learner has
     templatesByLang: {}, // lang_id → [templates]
     selectedLangId: null,
   };
@@ -160,6 +161,8 @@
     if (tmplRes.ok) {
       const td = await tmplRes.json();
       state.templatesByLang[langId] = td.templates || td.data?.templates || [];
+      state.dailyMinutesByLang =
+        td.daily_minutes_by_language || td.data?.daily_minutes_by_language || {};
     } else {
       state.templatesByLang[langId] = [];
     }
@@ -587,11 +590,13 @@
   }
 
   function updateTotalTally() {
-    // Sum daily_minutes across all loaded plans
-    let total = 0;
-    Object.values(state.plansByLang).forEach((payload) => {
-      if (payload && payload.plan) total += Number(payload.plan.daily_minutes || 0);
+    // Every plan the learner has, also of languages whose tab was not opened; a
+    // plan loaded on this page is the fresher figure.
+    const minutes = { ...state.dailyMinutesByLang };
+    Object.entries(state.plansByLang).forEach(([langId, payload]) => {
+      if (payload && payload.plan) minutes[langId] = payload.plan.daily_minutes;
     });
+    const total = Object.values(minutes).reduce((sum, m) => sum + Number(m || 0), 0);
     const tally = document.getElementById('totalTally');
     tally.textContent = T('study_plan.total_tally', { minutes: total });
     tally.classList.toggle('warn', total > 90);

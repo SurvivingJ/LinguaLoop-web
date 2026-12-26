@@ -3,7 +3,7 @@ title: Daily Session Runner (`/session`)
 type: page
 status: complete
 tech_page: study-session.tech.md
-last_updated: 2026-12-01
+last_updated: 2026-12-26
 open_questions:
   - "ANSWERED — flashcards and dual_translation are planned surfaces; listening_lab and mystery are outside the planner and are no longer test types at all ([[decisions/ADR-021-plannable-surface-boundary]]; TASK-711)."
   - "ANSWERED — the day boundary is the learner's local date from user_study_plans.timezone, UTC when unset ([[decisions/ADR-022-local-day-boundary]]; TASK-716). Known limitation: flashcard (FSRS) due dates are still read in UTC by several readers, see [[features/practice-engine.tech]]."
@@ -43,11 +43,13 @@ row, and remember where I got to if I close the tab halfway through.
    today"), **Flashcards**, **Pre-study**, **Comprehension tests** (with the type breakdown) and
    the Dual Translation / repair blocks. A finished row shows a tick. Words that are due or still
    to learn but have no block in today's plan are marked "Optional · after your session" and
-   do not count toward the header's "x / y done" (which counts session items, like the progress strip once a run starts) or its time estimate; tests the server deferred to make room for pre-study show as "+N optional" on the tests row; the time estimate is
+   do not count toward the header's "x / y done" (which counts session items, like the progress strip once a run starts) or its time estimate; tests that did not fit the day's minutes show as "+N optional" on the tests row; the time estimate is
    shown only when every unfinished row has one. If some items are already done the button
    reads "Resume session" instead of "Start session", the runner jumps straight to the first
    unfinished item, and returning to this card re-reads the live word counts. The Practice tab
-   shows only the Review and Learn new rows.
+   shows only the Review and Learn new rows. When overdue reviews reduce or pause new words, the Learn new
+   row says so in one sentence, for example "5 new words today instead of 10: you have 34 overdue reviews to
+   catch up on first."
 
 4. **Ordering.** The queue is deliberately mixed rather than grouped:
    - No two tests of the same type sit next to each other while a different type is

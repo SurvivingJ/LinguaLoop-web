@@ -121,7 +121,8 @@ def _test(tid, slot='new', done=False, ttype='listening'):
 
 def _plan(share, minutes, mode=None):
     mode = mode or ('full' if share > 0.25 else 'light' if share >= 0.05 else 'none')
-    return {'unknown_share': share, 'unknown': 5, 'n': 10, 'plan_mode': mode, 'minutes_est': minutes}
+    return {'unknown_share': share, 'unknown': 5, 'n': 10, 'plan_mode': mode,
+            'words': 5, 'minutes_est': minutes}
 
 
 class TestApplyPrestudy:
@@ -129,7 +130,7 @@ class TestApplyPrestudy:
     def test_auto_inserts_blocks_before_hard_and_retry_tests_only(self):
         queue = [_test(T1), _test(T2, slot='retry'), _test(T3)]
         plans = {T1: _plan(0.6, 6), T2: _plan(0.02, 2), T3: _plan(0.01, 2)}
-        out = apply_prestudy(queue, plans, [], 'auto', 0)
+        out = apply_prestudy(queue, plans, [], 'auto')
         kinds = [(q['kind'], q.get('test_id') or q['id']) for q in out]
         assert kinds == [('prestudy', T1), ('test', T1), ('prestudy', T2), ('test', T2), ('test', T3)]
         retry_block = out[2]
@@ -138,40 +139,26 @@ class TestApplyPrestudy:
         assert all('prestudy_offer' in q for q in out if q['kind'] == 'test')
 
     def test_light_block_for_in_band_tests(self):
-        out = apply_prestudy([_test(T1)], {T1: _plan(0.1, 1)}, [], 'auto', 0)
+        out = apply_prestudy([_test(T1)], {T1: _plan(0.1, 1)}, [], 'auto')
         assert out[0]['kind'] == 'prestudy' and out[0]['plan_mode'] == 'light' and out[0]['minutes_est'] == 1
 
     def test_ask_and_off_insert_nothing(self):
         for mode, rec in (('ask', True), ('off', False)):
             queue = [_test(T1), _test(T2, slot='retry')]
-            out = apply_prestudy(queue, {T1: _plan(0.6, 6), T2: _plan(0.1, 2)}, [], mode, 30)
+            out = apply_prestudy(queue, {T1: _plan(0.6, 6), T2: _plan(0.1, 2)}, [], mode)
             assert [q['kind'] for q in out] == ['test', 'test']
             assert out[0]['prestudy_offer']['recommended'] is rec
             assert out[1]['prestudy_offer']['recommended'] is rec
 
     def test_no_block_for_a_completed_test_and_completed_blocks_stay_completed(self):
         out = apply_prestudy([_test(T1, done=True), _test(T2)], {T1: _plan(0.6, 6), T2: _plan(0.6, 6)},
-                             [prestudy_block_id(T2)], 'auto', 0)
+                             [prestudy_block_id(T2)], 'auto')
         blocks = [q for q in out if q['kind'] == 'prestudy']
         assert [b['test_id'] for b in blocks] == [T2] and blocks[0]['is_completed'] is True
 
-    def test_blocks_that_cost_a_test_slot_defer_the_last_plain_new_test(self):
-        queue = [_test(T1), _test(T2), _test(T3), {'kind': 'speed_round', 'id': 'speed_round_1'}]
-        plans = {T1: _plan(0.6, 8)}
-        out = apply_prestudy(queue, plans, [], 'auto', 15)      # 5 min per test, 8 min of study
-        assert [q.get('test_id') or q['id'] for q in out] == [T1, T1, T2, T3, 'speed_round_1']
-        deferred = next(q for q in out if q.get('id') == T3)
-        assert deferred['is_bonus'] and deferred['deferred_for_prestudy']
-        assert out[0]['tests_dropped_today'] == 1
-        assert not out[2].get('is_bonus')
-
-    def test_never_defers_every_test(self):
-        out = apply_prestudy([_test(T1)], {T1: _plan(0.9, 10)}, [], 'auto', 2)
-        assert not any(q.get('is_bonus') for q in out)
-
     def test_tests_without_a_plan_are_untouched(self):
         q = [_test(T1)]
-        assert apply_prestudy(q, {}, [], 'auto', 30) == q
+        assert apply_prestudy(q, {}, [], 'auto') == q
         assert 'prestudy_offer' not in q[0]
 
     def test_complete_block_accepts_todays_prestudy_ids(self):

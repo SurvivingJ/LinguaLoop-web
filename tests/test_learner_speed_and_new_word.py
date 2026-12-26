@@ -3,13 +3,14 @@
 The SQL runs in a throwaway Postgres; skipped where none is installed.
 """
 
+import contextlib
 import json
 import re
 
 import pytest
 
 from services import intro_drill
-from services.practice.session_assembly import _fit_beside_new_words
+from services.practice.session_assembly import _fit_items
 from tests._temp_postgres import temp_postgres
 from tests.test_ladder_priority import SCHEMA, USER, _function, _sql
 
@@ -18,8 +19,9 @@ BODIES = """SELECT string_agg(proname || md5(regexp_replace(prosrc, '\\s+', ' ',
         'learner_exercise_seconds', 'get_review_ahead_items', 'build_daily_session', 'refresh_new_word_minutes');"""
 
 
-@pytest.fixture(scope='module')
-def pg():
+@contextlib.contextmanager
+def session_postgres():
+    """A database with the live practice and daily-session functions, built migration by migration."""
     with temp_postgres('speed-pg-') as p:
         p.query(SCHEMA)
         p.query("""
@@ -53,6 +55,12 @@ def pg():
         assert p.query(BODIES) == before != after
         load(_sql('learner_exercise_speed'))
         load(_sql('daily_new_word_reserve'))
+        yield p
+
+
+@pytest.fixture(scope='module')
+def pg():
+    with session_postgres() as p:
         yield p
 
 
@@ -164,13 +172,38 @@ def test_a_planned_block_teaches_the_words_it_was_planned_for(minutes, per_word,
     assert intro_drill.new_words_for_minutes(minutes, per_word) == words
 
 
-def test_exercises_beside_new_words_fit_the_time():
+def test_exercises_beside_the_drill_fit_the_time():
     items = [{'expected_seconds': 30}] * 10
-    new, review = {'stage': 1}, {'stage': 2}
-    for words, minutes, kept in (([new], 3, 0), ([new], 5, 4), ([review], 3, 10), ([], 3, 10)):
-        payload = {'items': list(items)}
-        _fit_beside_new_words(payload, {'words': words}, minutes, 3.0)
-        assert len(payload['items']) == kept, (words, minutes)
+    for minutes, keep_one, kept in ((0, False, 0), (2, False, 4), (10, True, 10), (0.1, True, 1), (-1, False, 0)):
+        assert len(_fit_items(items, minutes, keep_one)) == kept, (minutes, keep_one)
+
+
+def _due(stage, sid, **row):
+    return {'sense_id': sid, 'intro_stage': stage, 'intro_history': [{'stage': 1}] if stage > 1 else [], **row}
+
+
+def _minutes(rows, per_word=3.0):
+    return sum(intro_drill.word_minutes(r['intro_stage'], per_word) for r in rows)
+
+
+def test_a_drill_block_holds_only_what_fits_its_minutes():
+    """22 due words were served in a 10-minute block (about 15 minutes)."""
+    rows = [_due(2, i) for i in range(22)]
+    alone = intro_drill.fit_rows(rows, 'maintenance', 10, 3.0, beside_exercises=False)
+    beside = intro_drill.fit_rows(rows, 'maintenance', 10, 3.0, beside_exercises=True)
+    assert _minutes(alone) <= 10 and len(alone) == 15
+    assert _minutes(beside) <= 10 * 2 / 3 + 0.01 and len(beside) == 10      # a third is left for exercises
+    assert alone == rows[:15]                                               # the others stay due, in order
+    assert len(intro_drill.fit_rows([_due(1, 1)], 'auto', 1, 3.0, beside_exercises=False)) == 1
+
+
+def test_new_words_come_before_reviews_in_their_own_block():
+    rows = [_due(3, i) for i in range(20)] + [_due(1, 100 + i) for i in range(3)]
+    acq = intro_drill.fit_rows(rows, 'acquisition', 10, 3.0, beside_exercises=False)
+    assert [r['sense_id'] for r in acq if r['intro_stage'] == 1] == [100, 101, 102]
+    assert _minutes(acq) <= 10
+    auto = intro_drill.fit_rows(rows, 'auto', 10, 3.0, beside_exercises=False)
+    assert [r['sense_id'] for r in auto if r['intro_stage'] == 1] == [100] and _minutes(auto) <= 10
 
 
 @pytest.mark.parametrize('cap,served', [(None, 15), (1, 1)])
@@ -180,5 +213,6 @@ def test_the_cap_reaches_the_drill(monkeypatch, cap, served):
     monkeypatch.setattr(intro_drill, 'due_rows', lambda *a: rows)
     monkeypatch.setattr(intro_drill, 'stage1_slots', lambda *a: 15)
     monkeypatch.setattr(intro_drill, 'build_block', lambda db, u, l, chosen, **k: chosen)
+    monkeypatch.setattr('services.prestudy.rated_known', lambda *a: set())
     service = type('S', (), {'db': None})()
     assert len(intro_drill.block_for_session(service, 'u', 1, 'acquisition', max_new=cap)) == served

@@ -72,6 +72,7 @@
     block: null,
     returnTo: null,
     droppedToday: 0,
+    wordLimit: 0, // how many words the daily-session block drills (0 = all)
     sessionId: null,
     timer: null,
     followSenses: [],
@@ -240,7 +241,7 @@
     rows.forEach((r) => {
       r.added = S.added.has(r.sid);
     });
-    const ranked = rows
+    const drilled = rows
       .filter((r) => isDrilled(r.p, r.added))
       .sort(
         (a, b) =>
@@ -248,6 +249,10 @@
           b.occ - a.occ ||
           (a.freq == null ? 9 : a.freq) - (b.freq == null ? 9 : b.freq)
       );
+    // Opened from the daily session: the words that fit the block's minutes, best first,
+    // and always the ones the learner added (ADR-093).
+    let room = S.wordLimit;
+    const ranked = room ? drilled.filter((r) => r.added || room-- > 0) : drilled;
     return { rows, unknown, share, ranked, n: senses.length };
   }
   function trigger(share) {
@@ -1748,7 +1753,7 @@
         .filter((sid) => D.senses[sid] && pNow(sid) < 0.5)
         .slice(0, FOLLOWUP_MAX_WORDS);
     } else {
-      // every unknown and learning word, plus the words the learner added
+      // the drill list: see analyse()
       words = a.ranked.map((r) => r.sid);
     }
     const token = ++S.buildToken;
@@ -2726,6 +2731,7 @@
       ? params.get('block')
       : null;
     S.returnTo = params.get('return') === 'session' ? 'session' : null;
+    S.wordLimit = Math.max(0, parseInt(params.get('words') || '0', 10) || 0);
     S.droppedToday = Math.max(0, Math.min(3, parseInt(params.get('dropped') || '0', 10) || 0));
     $('psSkip').href = testUrl();
     $('psSkip').onclick = (e) => {

@@ -3,7 +3,7 @@ title: Study Plans — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./study-plans.md
-last_updated: 2026-12-01
+last_updated: 2026-12-26
 dependencies:
   - "migrations/phase13_dim_study_plan_templates.sql — templates seed"
   - "migrations/phase13_dim_study_goals.sql — empty in V1"
@@ -493,7 +493,7 @@ Served by `routes/study_plan.py` (mounted at `/api/study-plan`; settings logic i
 | GET | `/api/study-plan?language_id=:l` | — | `user_study_plans` row + current `weekly_plan_states` row |
 | PUT | `/api/study-plan` | `{ language_id, daily_minutes?, weekday_shape?, skill_weight_overrides?, template_id? }` | Updated row |
 | POST | `/api/study-plan/recompute` | `{ language_id }` | Result of `compute_weekly_plan(user, lang, this_week_monday)` |
-| GET | `/api/study-plan/templates?language_id=:l` | — | Array of `dim_study_plan_templates` for the language |
+| GET | `/api/study-plan/templates?language_id=:l` | — | `templates` (`dim_study_plan_templates` for the language) and `daily_minutes_by_language` (every plan of the learner, for the page's total) |
 
 All require authenticated session; `user_id` from `flask.g.user_id`.
 
@@ -633,7 +633,8 @@ per-minute values:
   reading 0.017, listening 0.107, dictation 0.029, pinyin 0.023, measure_word 0.024
   maint chunk 0.0088/min, acq chunk 0.0112/min
 
-Greedy fill (high → low) within upper_cap with spacing penalty for last-3-day repeats:
+Greedy fill (high → low) within upper_cap with spacing penalty for last-3-day repeats (replaced by rounds, the kind done
+longest ago first, in `migrations/daily_session_variety.sql`, not applied yet; [[decisions/ADR-093-day-fits-its-minutes]]):
   listening (5 min) × 3 = 15 min   (spacing already paid for first; no per-slot penalty)
   dictation (6 min) × 1 = 6 min    (spacing 0.05)
   measure_word (4 min) × 1 = 4 min

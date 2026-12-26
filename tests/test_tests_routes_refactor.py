@@ -114,9 +114,11 @@ class TestInitLadders:
         LadderService(db).init_ladders('u', [1, 2, 3], 1)
         # knowledge, senses and exercise-level reads, the plan-timezone read
         # for the intro fields, and one upsert.
-        assert [q.table for q in db.queries] == [
-            'user_vocabulary_knowledge', 'dim_word_senses', 'exercises',
-            'user_study_plans', 'user_word_ladder']
+        # The reads run side by side, so only their set and the closing write are fixed.
+        tables = [q.table for q in db.queries]
+        assert sorted(tables[:-1]) == [
+            'dim_word_senses', 'exercises', 'user_study_plans', 'user_vocabulary_knowledge']
+        assert tables[-1] == 'user_word_ladder'
         writes = [q.write for q in db.queries if q.write]
         assert len(writes) == 1 and writes[0][0] == 'upsert'
         assert [r['sense_id'] for r in writes[0][1]] == [1, 2, 3]

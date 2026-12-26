@@ -40,6 +40,7 @@ INTRO_STAGE_ITEMS_EST = {1: 7, 2: 4, 3: 3, 4: 3}
 INTRO_ITEM_SECONDS = 10
 INTRO_GRADUATE_FORM_RECOGNITION = 0.55
 INTRO_BLOCK_MAX_WORDS = 40
+EXERCISE_SHARE = 1 / 3        # of a block kept for ordinary exercises beside drill reviews
 INTRO_HISTORY_KEEP = 12
 MAX_ATTEMPTS_PER_WORD = 20
 SHOWN_MAX_MS = 60000          # study time credited for reading one new word's card
@@ -237,6 +238,41 @@ def select_block_rows(rows: List[dict], mode: str, stage1_slots: int) -> List[di
     return (reviews + fresh)[:INTRO_BLOCK_MAX_WORDS]
 
 
+def word_minutes(stage: int, minutes_per_new_word: float) -> float:
+    """What one word takes today: the plan's minutes per new word for session 1, the
+    expected items for the shorter review sessions."""
+    if stage == 1:
+        return float(minutes_per_new_word)
+    return INTRO_STAGE_ITEMS_EST[stage] * INTRO_ITEM_SECONDS / 60.0
+
+
+def fit_rows(rows: List[dict], mode: str, minutes: float, minutes_per_new_word: float,
+             beside_exercises: bool) -> List[dict]:
+    """The rows of ``select_block_rows`` that fit in the block's minutes (order kept, at least
+    one word); the others stay due for the next block or day (ADR-093).
+
+    Brand-new words are placed first in an acquisition block, whose minutes were planned for
+    them, and one of them first in ``auto``, so due reviews cannot crowd new words out. Reviews
+    leave ``EXERCISE_SHARE`` of the block free when it also has ordinary exercises.
+    """
+    fresh = [r for r in rows if not bypasses_quota(r) and (r.get('intro_stage') or 1) == 1]
+    reviews = [r for r in rows if r not in fresh]
+    first = fresh if mode == 'acquisition' else fresh[:1]
+    if mode == 'acquisition':
+        reviews.sort(key=lambda r: (r.get('intro_stage') or 1) != 1)   # restarted session 1 before 2-4
+    review_room = minutes * (1 - EXERCISE_SHARE) if beside_exercises else minutes
+    kept: set = set()
+    used = 0.0
+    for r in [*first, *reviews, *(r for r in fresh if r not in first)]:
+        cost = word_minutes(int(r.get('intro_stage') or 1), minutes_per_new_word)
+        planned = mode == 'acquisition' and r in fresh        # already counted from the minutes
+        room = review_room if r in reviews else minutes
+        if not kept or planned or used + cost <= room:
+            kept.add(int(r['sense_id']))
+            used += cost
+    return [r for r in rows if int(r['sense_id']) in kept]
+
+
 def _gloss(sense: dict, gloss_lang: Optional[int]) -> tuple[str, str]:
     gl = sense.get('glosses') or {}
     pref = gl.get(str(gloss_lang)) if gloss_lang else None
@@ -408,13 +444,13 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
         })
     if not words:
         return None
-    # plus the card that shows a session-1 word
-    items = sum(INTRO_STAGE_ITEMS_EST[w['stage']] + w['teach'] for w in words)
+    from services.study_plan_service import get_minutes_per_new_word
+    mpnw = get_minutes_per_new_word(db, language_id)
     return {
         'id': block_id,
         'language_id': int(language_id), 'lang': lang,
         'words': words,
-        'est_minutes': max(1, int(math.ceil(items * INTRO_ITEM_SECONDS / 60.0))),
+        'est_minutes': max(1, math.ceil(round(sum(word_minutes(w['stage'], mpnw) for w in words), 2))),
     }
 
 
@@ -433,13 +469,25 @@ def new_words_for_minutes(minutes: float, minutes_per_word: float) -> int:
 
 def block_for_session(service, user_id: str, language_id: int, mode: str,
                       gloss_lang: Optional[int] = None,
-                      max_new: Optional[int] = None) -> Optional[dict]:
-    """The drill words of one practice request; ``max_new`` caps the brand-new ones."""
+                      max_new: Optional[int] = None, minutes: Optional[float] = None,
+                      beside_exercises: bool = False) -> Optional[dict]:
+    """The drill words of one practice request; ``max_new`` caps the brand-new ones and
+    ``minutes`` the whole block (``fit_rows``)."""
     db = service.db
     today = _today(db, user_id, language_id)
     new_words = mode in ('acquisition', 'auto')
+
+    def due_without_known():
+        # A word waiting for session 1 that the learner has since shown to know is not taught.
+        from services.prestudy import rated_known
+        due = due_rows(db, user_id, language_id, today)
+        waiting = [r['sense_id'] for r in due
+                   if new_words and (r.get('intro_stage') or 1) == 1 and not bypasses_quota(r)]
+        known = rated_known(db, user_id, language_id, waiting)
+        return [r for r in due if int(r['sense_id']) not in known]
+
     rows, slots = run_parallel(
-        lambda: due_rows(db, user_id, language_id, today),
+        due_without_known,
         lambda: stage1_slots(service, user_id, language_id) if new_words else 0,
     )
     if not rows:
@@ -447,8 +495,12 @@ def block_for_session(service, user_id: str, language_id: int, mode: str,
     slots = max(0, slots - pending_untaught(rows))
     if max_new is not None:
         slots = min(slots, max_new)
-    return build_block(db, user_id, language_id, select_block_rows(rows, mode, slots),
-                       gloss_lang=gloss_lang)
+    chosen = select_block_rows(rows, mode, slots)
+    if minutes is not None:
+        from services.study_plan_service import get_minutes_per_new_word
+        chosen = fit_rows(chosen, mode, minutes, get_minutes_per_new_word(db, language_id),
+                          beside_exercises)
+    return build_block(db, user_id, language_id, chosen, gloss_lang=gloss_lang)
 
 
 # ---------------------------------------------------------------------------
@@ -790,11 +842,14 @@ def route_untaught(service, user_id: str, language_id: int, payload: dict) -> di
     untaught = untaught_sense_ids(db, user_id, cand)
     if not untaught:
         return out
-    ok, room = run_parallel(
+    from services.prestudy import rated_known
+    known, ok, room = run_parallel(
+        lambda: rated_known(db, user_id, language_id, untaught),
         lambda: drillable_sense_ids(db, user_id, untaught),
         lambda: _untaught_room(service, user_id, language_id),
     )
-    drill = [s for s in untaught if s in ok]
+    # Words the app rates as known stay ordinary exercises: nothing to teach (ADR-093).
+    drill = [s for s in untaught if s in ok and s not in known]
     admit, deferred = drill[:room], drill[room:]
     if admit:
         today = _today(db, user_id, language_id).isoformat()

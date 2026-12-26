@@ -262,7 +262,7 @@ def test_practice_block_with_untaught_words():
     db.tables['calibration_responses'] = []
     payload = load_practice(db)
     assert payload['intro_drill']['words']        # met once, never taught: drilled first
-    assert db.rounds <= 13
+    assert db.rounds <= 14                        # one of them checks which words are already known
     assert sum(db.names.values()) <= 28
 
 

@@ -23,7 +23,8 @@ Endpoints (all require auth):
        → manual Tier B recompute for the current week. Returns the persisted
        weekly_plan_states row.
   GET  /api/study-plan/templates?language_id=L
-       → array of dim_study_plan_templates available for the language.
+       → array of dim_study_plan_templates available for the language, and
+         daily_minutes_by_language for all of the learner's plans.
 
 Request validation lives in models.study_plan and the reads and writes in
 services.study_plan_settings; this module parses, calls and responds.
@@ -170,7 +171,10 @@ def recompute_weekly_plan() -> ApiResponse:
 @api_errors("Failed to fetch templates")
 @require_language_id
 def get_templates(language_id: int) -> ApiResponse:
-    """List available study-plan templates for a language."""
+    """The study-plan templates of a language, and the minutes of every plan the
+    learner has (the page adds them up, whichever language it shows)."""
+    db = get_db()
     return api_success({
-        'templates': _settings.list_templates(get_db(), language_id),
+        'templates': _settings.list_templates(db, language_id),
+        'daily_minutes_by_language': _settings.daily_minutes_by_language(db, g.current_user_id),
     })

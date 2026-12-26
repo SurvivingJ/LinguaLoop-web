@@ -3,7 +3,7 @@ title: Study Plan Adaptation
 type: algorithm
 status: complete
 tech_page: ./study-plan-adaptation.tech.md
-last_updated: 2026-05-21
+last_updated: 2026-12-26
 open_questions: []
 ---
 
@@ -51,6 +51,8 @@ Solves a small constrained optimization with ≤ 8 variables (test counts per sk
 
 - Maximize: `Σ count(s) · value(s) + α · maintenance_min + α · acquisition_min − γ · spacing_penalty`.
 - Subject to: total minutes ≤ 1.5× today_budget (soft cap for catch-up days), each skill within its remaining weekly quota, Practice modes within their remaining weekly minutes, Practice total > 0.
+
+**From `migrations/daily_session_variety.sql` on (written 2026-12-26, not applied yet; [[decisions/ADR-093-day-fits-its-minutes]]):** tests are placed in rounds. Each kind gets one test before any gets a second, and the kind done longest ago comes first. Tests stay inside their minutes; only the first one of the day may run over, by at most 15% of the day. This replaces the spacing penalty, the 1.5× cap and the ranking below.
 
 The algorithm is greedy + local-swap: sort all candidates (test slots + 10-min Practice chunks) by value-per-minute, fill until cap, then try a swap pass. With at most 6 test skills and 2 Practice variables the problem is trivial; ILP fallback is reserved for future expansion.
 
