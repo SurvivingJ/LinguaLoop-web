@@ -1,7 +1,10 @@
 # Chinese news tests: 1,771 exercise sets
 
 Exercises for the words of the 100 tests in `data/offline_tests/zh-2026-12-25-news/` that had none in the app and none in
-`../hsk_exercises_2026-12-23/` or `../work_words_2026-12-25/`. The same kind of pack as those two. **Nothing here is in the database.**
+`../hsk_exercises_2026-12-23/` or `../work_words_2026-12-25/`. The same kind of pack as those two.
+
+**Uploaded on 26 December 2026: 1,770 sets (12,390 `word_assets` rows)**, all complete, with their meanings. Only `函` is left: upload the HSK
+meanings, then run `write --pack news --apply`. Not done yet: embeddings, judging, render and audio, so learners see no exercises.
 
 | Topic of the tests | New meanings | Meanings already in the app | Sets |
 |---|---|---|---|
@@ -38,14 +41,18 @@ Everything the HSK exercise pack's README says about the later steps and undo ho
 
 Learners see nothing new after this. Embeddings, judging (`judging --pack news --out /tmp/news_judging`), render and audio follow as in the HSK pack.
 
-**Database size.** 373 MB on 26 December, stop line 480 MB. By estimate: 9 MB for the meanings, 7 MB for the stored sets, and 12 to 19 MB once all
-are rendered. The HSK and work packs use the same room.
+**Database size.** Stop line 480 MB. The stored sets took the database from 377 to 400 MB, about 13 KB a set and three times the estimate. About
+half of that is content files that nothing points at: the app's writer uploads a new file for each row it adds to a meaning, and
+`scripts/backfill_word_asset_content.py --orphans` (dry run; `--apply` deletes) clears the old ones. 10,620 of them are from this upload.
+Rendering is still to come; the estimate for it is 12 to 19 MB. The HSK and work packs use the same room.
+
+The upload is slow, about 13 seconds a set. It was run as five copies of the script's write function over separate sets.
 
 The tests themselves are a separate upload (`data/offline_tests/zh-2026-12-25-news/`). Upload the words first, so that the tests' words resolve.
 
 ## Checked, and not checked
 
-- All 1,771 sets pass the app's own validators, run offline (`tests/test_apply_zh_hsk_exercises.py`). Nothing was written and no judge has run.
+- All 1,771 sets pass the app's own validators, run offline (`tests/test_apply_zh_hsk_exercises.py`). No judge has run.
 - The writer re-read parts of the work and replaced broken sentences and "errors" that were in fact acceptable Chinese. There was no second reader
   and no native speaker.
 

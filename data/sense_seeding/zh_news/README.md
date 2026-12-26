@@ -1,9 +1,17 @@
-# Chinese news tests: meanings for 1,200 words (not uploaded)
+# Chinese news tests: meanings for 1,200 words (uploaded 26 December 2026)
 
 Words used in the 100 tests of `data/offline_tests/zh-2026-12-25-news/` that had no meaning in the app on 26 December 2026 and are in neither
 `../zh_hsk/` nor `../zh_work/`: a simple and a standard Chinese definition, one example sentence, a short and a full English gloss, and the
-reading. **Nothing here is in the database.** Upload it with the steps below, before the exercises in
-`data/exercise_seeding/zh/news_words_2026-12-25/`.
+reading. **It is in the live database.** Do not upload it again.
+
+## State after the upload (26 December 2026)
+
+- Steps 1 to 5 below ran. `verify.sql`: `pack_words = 1200`, `pack_rows = 4800`, `incomplete_words = 0`, `no_reading = 0`. 1,104 word rows were
+  new; `vocab_ids.json` maps all 1,200. The readings were applied through the app's database client, with the same effect as `pronunciations.sql`.
+- **No search embeddings:** the session had no `OPENAI_API_KEY`. Run `python -m scripts.backfill_sense_embeddings --language 1` (dry run), then
+  with `--apply`.
+- **No traditional forms:** step 6 was left out, because its dry run would have updated 6,638 words across the whole dictionary.
+- The HSK and work packs were not uploaded first. No word is shared, so this pack did not need them.
 
 | Topic of the tests | New words with meanings | Exercise sets |
 |---|---|---|
@@ -26,7 +34,7 @@ More sets than new words: 570 words had a meaning in the app already and only la
 - Run from the repository root with the app's Python packages and its usual Supabase service settings in the environment. No keys are stored here.
 - Run `verify.sql`. It must return `pack_words = 0` and `pack_rows = 0`. If not, someone has started: the steps can be repeated safely.
 - The last query in `verify.sql` lists words that gained a meaning since. Take their blocks out of `src/` and build again, because step 3 would replace it.
-- The database's stop line is 480 MB (373 MB on 26 December). This pack's meanings add about 9 MB (7 KB a word).
+- The database's stop line is 480 MB. It went from 376 to 377 MB with these meanings (without embeddings).
 
 ## Upload (nothing is written without `--apply`)
 
@@ -57,8 +65,7 @@ The meanings show to learners as soon as steps 3 and 4 have run.
 
 ## Checked, and not checked
 
-- Every row passes the repo's own `validate()` in `upload_senses.py` and `upload_glosses.py`, run offline with stand-in ids. The uploads themselves
-  were not run.
+- Every row passed the repo's own `validate()` in `upload_senses.py` and `upload_glosses.py`, and both uploads reported 0 skipped and 0 failed.
 - Readings came from pypinyin, with corrections in `build.py`'s `readings.txt`. Words with characters that have more than one reading were read
   through once. They were not compared with a dictionary.
 - One writer wrote everything. No second reader, no native speaker and no specialist has seen it.
