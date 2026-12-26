@@ -708,8 +708,8 @@ function).
 **Claim before grading (2026-12-26).** Between steps 2 and 4 `submit()` claims the row (`_claim_or_wait`;
 `dt_submission.grading_claimed_at` / `grading_claim_token`, `migrations/dt_grading_claim.sql`), so a double submit on the
 other worker waits for the stored grade. There is no setting and no "columns missing" mode: a claim that fails for any
-reason is logged and the submit is graded without it. The paragraph below describes submits without the claim, which is
-how it works until the migration is applied.
+reason is logged and the submit is graded without it. The migration is live since 2026-12-26; the
+paragraph below describes submits without the claim.
 
 **Known limit (cost only).** `Procfile` starts `gunicorn wsgi:app --workers 2 --worker-class gthread --threads 8`. The
 in-process `_SubmissionLock` makes a second submit in the same process wait and find the stored grade, but a double

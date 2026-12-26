@@ -537,3 +537,6 @@ Owner: "Prepare the change". A right exercise answer in under 5 seconds counted 
 
 ## [2026-12-26] fix | TASK-1385: ten bugs found by using the app as a learner
 Owner: "Start with resolving all bugs". Joined pinyin and common romaji are accepted; never-taught words count against the day's new words (ADR-046 amendment); "Review: Done" only when nothing is due; reviewer verdicts no longer reach learners; faulty items are not rendered; test options are shuffled; a listening test needs its audio played; recommendations list a passage once; the grading claim has no setting and no fallback mode. Live: exercise `4c4b4cd0-57e8-4f3e-88c0-78a9196f2f94` switched off. New: `scripts/find_faulty_exercises.py`; a dry run over all three languages found 110 more (zh 33, ja 19, en 58), of which zh `eb87b94d` is a fair question. Waiting: `migrations/dt_grading_claim.sql` before the deploy, then the 109 items.
+
+## [2026-12-26] fix | TASK-1385: live steps
+Owner approved both. `migrations/dt_grading_claim.sql` applied; 109 faulty exercises switched off (zh 32, ja 19, en 58), listed with the 很快 item in `data/exercise_repairs/switched_off_2026-12-26.json`. No word is left without exercises; 25 have none of that type now. The code still needs a deploy.
