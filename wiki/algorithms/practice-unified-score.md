@@ -1,7 +1,7 @@
 ---
 title: Practice Unified Score
 type: algorithm
-status: planned
+status: complete
 tech_page: ./practice-unified-score.tech.md
 last_updated: 2026-05-21
 open_questions: []

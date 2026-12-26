@@ -1,7 +1,7 @@
 ---
 title: Word-Upload Queue
 type: feature
-status: in-progress
+status: complete
 tech_page: word-upload-queue.tech.md
 last_updated: 2026-11-28
 open_questions:

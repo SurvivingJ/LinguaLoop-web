@@ -16,7 +16,7 @@ dependencies:
   - "i18n: static/i18n/{en,es,zh,ja}.json (session.*, test_list.*)"
 breaking_change_risk: medium
 open_questions:
-  - "Link [[i18n-applytodom-clobbers-defaults]] in 'Accessibility' resolves to no wiki page (no file at commit 0d345e98); the failure mode is described inline there."
+  - "Link `i18n-applytodom-clobbers-defaults` (a working note outside this wiki) in 'Accessibility' resolves to no wiki page (no file at commit 0d345e98); the failure mode is described inline there."
 ---
 
 # Daily Session Runner (`/session`) — Technical Specification
@@ -232,7 +232,7 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
 - **i18n contract:** `itemTypeLabel()` resolves `T('test_list.' + test_type)`, so every
   servable `test_type` needs a `test_list.<type>` key in all four locales.
   `test_list.pitch_accent` was missing in all four and was added 2026-08-07 — see
-  [[i18n-applytodom-clobbers-defaults]] failure mode.
+  `i18n-applytodom-clobbers-defaults` (a working note outside this wiki) failure mode.
 
 ## Key Architectural Decisions
 
@@ -268,7 +268,7 @@ See [[pages/app-shell.tech]] and [[decisions/ADR-048-mobile-app-shell]].
 - **`tests/test_study_session_tail.py`, `tests/test_plannable_surfaces.py`, `tests/test_prestudy_session.py`** — tail, surface and prestudy queue composition.
 - **`tests/test_daily_load_shortfall.py`** — hydration-shortfall WARNING (TASK-702).
 - **`tests/test_daily_load_retry_slot.py`** — retry-slot contract (TASK-704).
-- **`tests/test_daily_load_fallback_type.py`** — legacy fallback type labels (TASK-707).
+- **`tests/test_daily_load_fallback_type.py` (since removed)** — legacy fallback type labels (TASK-707).
 - **Gaps (explicit):** no automated a11y assertions and no JS unit tests for
   `controller.js`; the ARIA work is verified structurally, not with assistive tech.
 

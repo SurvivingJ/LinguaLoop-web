@@ -1,9 +1,9 @@
 ---
 title: Particle Drill (Japanese) — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./particle-drill.md
-last_updated: 2026-11-27
+last_updated: 2026-12-22
 dependencies:
   - "data/particle_drill/ja/ (catalog.json, guides/, items/, packs/, conjugation/, review/, manifest.json)"
   - "services/particle_drill/ (markup.py, content.py, conjugation.py)"
@@ -13,7 +13,7 @@ dependencies:
   - "templates/conjugation_drill.html (/conjugation-drill)"
   - "templates/particle_drill.html, static/js/pages/particle-drill.js, static/js/particles/*.js, static/css/redesign/particles.css"
   - "scripts/particle_drill_catalog.py, particle_drill_validate.py, particle_drill_build.py, particle_drill_swarm.py, particle_drill_kanji.py"
-  - "migrations/grammar_drill_tracking.sql (shared with the Chinese drills, NOT APPLIED)"
+  - "migrations/grammar_drill_tracking.sql (shared with the Chinese drills, live)"
   - "Claude Code CLI (`claude -p`) for authoring only; nothing at request time"
 breaking_change_risk: low
 ---
@@ -113,7 +113,7 @@ content file is named by no review record.
 
 No content table. Progress is recorded in the **shared grammar-drill tracking**
 ([[decisions/ADR-070-one-tracking-structure-for-every-language]]): `grammar_drill_daily` and
-`grammar_drill_state` through `record_grammar_drill_round`, language 3, **pending**
+`grammar_drill_state` through `record_grammar_drill_round`, language 3
 (`migrations/grammar_drill_tracking.sql`, [[database/schema.tech]]). One state row per skill
 started (`topic` = the skill id; `conj-<form>` and `read-<category>` for the two generated
 drills) and one daily row per skill practised that day. The table `user_drill_progress`,
@@ -299,5 +299,5 @@ state per form id under `conj`.
 - [[tasklist/particle-drill.tasks]]
 - [[features/measure-word-trainer.tech]] — sibling trainers and the mastery rule this ladder mirrors
 - [[api/rpcs.tech]] — route table
-- [[database/schema.tech]] — grammar drill tracking (pending, shared)
+- [[database/schema.tech]] — grammar drill tracking (shared)
 - [[decisions/ADR-070-one-tracking-structure-for-every-language]]

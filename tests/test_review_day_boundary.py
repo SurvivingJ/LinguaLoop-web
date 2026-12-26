@@ -24,7 +24,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from services import day_boundary
-from services.vocabulary.fsrs import CardState, GOOD, schedule_review
+from services.vocabulary.fsrs import AGAIN, CardState, GOOD, schedule_review
 
 # Daylight saving (AEDT, UTC+11): 2026-11-23 12:30 UTC = 23:30 on the 23rd;
 # 13:30 UTC = 00:30 on the 24th.
@@ -146,7 +146,7 @@ def test_practice_attempt_stamps_the_review_day(monkeypatch, moment, expected):
     row = {'id': 9, 'stability': 0.5, 'difficulty': 5.0, 'due_date': '2026-11-20',
            'last_review': '2026-11-19T00:00:00+00:00', 'reps': 2, 'lapses': 0,
            'state': 'learning'}
-    svc._apply_fsrs_review(row, 42, True, 9000)
+    svc._apply_fsrs_review(row, 42, False, 9000)     # a miss: due the next day
     ((table, payload),) = [e for e in svc.db.log if e[1] is not None]
     assert table == 'user_flashcards'
     assert payload['last_review'] == expected
@@ -181,7 +181,7 @@ def _review(client, auth_headers, monkeypatch, moment):
     with patch('routes.flashcards.get_db', return_value=db), \
             patch('routes.flashcards.VocabularyKnowledgeService'):
         resp = client.post('/api/flashcards/review', headers=auth_headers,
-                           json={'card_id': 7, 'rating': GOOD})
+                           json={'card_id': 7, 'rating': AGAIN})   # a miss: due the next day
     assert resp.status_code == 200, resp.data
     return chain.update.call_args[0][0]
 

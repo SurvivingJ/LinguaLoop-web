@@ -71,6 +71,19 @@ Renders exercises for words whose assets are stored but not rendered. Skips word
 python scripts/render_existing_assets.py --language ja --sense-ids 1,2 --apply
 ```
 
+## `fill_ladder_gaps.py`
+
+Finds words that lack an exercise for a skill the ladder asks for, and makes only what is missing: from the stored assets, or, if a judge refused those, from new material on another sentence of the word. Existing exercises are not touched. Words with no stored assets are only reported. It also brings the levels in learners' ladder rows up to date, since writing a word's material can change its class.
+
+- **Writes:** Exercises, `word_assets` and `user_word_ladder.active_levels`
+- **Cost:** Generator and judges. `LLM_FORCE_PROVIDER=claude_cli` runs both through `claude -p`
+- **Options:** `[--apply] [--dry-run] --sense-ids SENSE_IDS --attempts N --workers N`; without `--sense-ids`, every word on a learner's ladder
+
+```bash
+python scripts/fill_ladder_gaps.py
+LLM_FORCE_PROVIDER=claude_cli python scripts/fill_ladder_gaps.py --apply
+```
+
 ## `exercise_stage_runner.py`
 
 Drives a staged authoring run: `prepare`, `collect`, `bridge`, `assemble`, `status`, `render`.
@@ -109,11 +122,11 @@ python scripts/backfill_exercise_audio.py --language ja --report-only
 
 ## `backfill_hant_mirrors.py`
 
-Adds Traditional script to Chinese words and exercises (6,480 words had none on 2026-12-22).
+Adds Traditional script to Chinese words and exercises (6,480 words had none on 2026-12-22), and corrects copies that no longer match. `--shard I/N` splits the exercises so parts can run side by side. Run `sweep_exercise_content.py` a day after a large run. How the conversion works: [[tasklist/fixes-2026-12-22.tasks]], TASK-1376.
 
 - **Writes:** `dim_vocabulary`, exercise content
 - **Cost:** None
-- **Options:** `[--apply] [--dry-run] [--target {lemmas,exercises,all}] [--limit LIMIT] [--force]`
+- **Options:** `[--apply] [--dry-run] [--target {lemmas,exercises,all}] [--limit LIMIT] [--shard I/N] [--force]`
 
 ```bash
 python scripts/backfill_hant_mirrors.py --target lemmas --apply
@@ -141,6 +154,18 @@ Checks each word's main collocate against frequency data and tags it; `--repair`
 
 ```bash
 python scripts/validate_collocates.py --language en
+```
+
+## `write_explanations_headless.py`
+
+Writes, checks and uploads explanations with headless Claude (no hosted model API). Sonnet writes; Opus answers each exercise blind; Opus reviews the text, and reviews it again after each fix until nothing major is left. A word is uploaded only when all its exercises pass. Stages: `prepare`, `run` (resumable), `report`, `upload`. `hold.json` and `accept.json` in the run directory record a person's decisions.
+
+- **Writes:** Local files; explanation files in Storage with `upload --apply`
+- **Cost:** Claude subscription
+- **Options:** `{prepare,run,report,upload} --run-dir RUN_DIR [--language {en,ja,zh}] [--on-ladder] [--sense-ids SENSE_IDS] [--workers WORKERS] [--limit LIMIT] [--apply]`
+
+```bash
+python scripts/write_explanations_headless.py prepare --run-dir data/exercise_explanations/run1 --language zh --on-ladder
 ```
 
 ## `prewrite_exercise_explanations.py`

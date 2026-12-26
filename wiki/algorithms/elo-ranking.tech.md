@@ -3,7 +3,7 @@ title: ELO Ranking — Technical Specification
 type: algorithm-tech
 status: complete
 prose_page: ./elo-ranking.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "calculate_elo_rating() function"
   - "calculate_volatility_multiplier() function"
@@ -129,16 +129,16 @@ Ranked multi-test recommendation:
 ## Tables
 
 ### `user_skill_ratings`
-- Key: surrogate `id` only. There is **no** unique constraint on `(user_id, language_id, test_type_id)` live (verified 2026-11-23); the unique index is pending in `migrations/skill_ratings_natural_key_unique.sql`.
+- Primary key: `id`. Unique index on `(user_id, language_id, test_type_id)`.
 - `elo_rating` default 1200, CHECK [400, 3000]
 - `tests_taken` counter
 
 ### `test_skill_ratings`
-- Key: surrogate `id` only. There is **no** unique constraint on `(test_id, test_type_id)` live; same pending migration.
+- Primary key: `id`. Unique index on `(test_id, test_type_id)`.
 - `elo_rating` default 1400, CHECK [400, 3000]
 - `total_attempts` counter
 
-Concurrency: `process_test_submission` reads both rating rows `FOR UPDATE`, so simultaneous submissions against existing rows queue up. A first-ever simultaneous submission has no row to lock and can insert a duplicate (none exist live). Fix pending: `migrations/skill_ratings_writers_on_conflict.sql` (after the unique-index migration). Details: [[algorithms/elo-implementation-analysis.tech]].
+Concurrency: `process_test_submission` reads both rating rows `FOR UPDATE`, so simultaneous submissions against existing rows queue up. A first-ever simultaneous submission has no row to lock; the unique indexes and `ON CONFLICT` inserts keep it to one row. Details: [[algorithms/elo-implementation-analysis.tech]].
 
 ### `test_attempts.elo_reduction_factor` (added 2026-05-15)
 - `numeric NULL` — populated only when reduced-volatility ELO fired on a repeat attempt; NULL otherwise.

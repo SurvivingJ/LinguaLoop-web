@@ -107,7 +107,7 @@ rules) three more followed the same day; the final gates are in the last bullets
 - **Token economy retired (TASK-1210, Done):** `GET /api/users/tokens`, the payments blueprint,
   `services/payment_service.py`, the token config, the `stripe` pin and the token fields in the
   login, config and health payloads are removed; 11 tests added, 8 removed (6,301 to 6,304). No SQL.
-  The token pages are deprecated; a future design is proposed in [[features/token-economy]].
+  The token pages are deprecated; a future design is proposed in [[archive/features/token-economy]].
 - **Mystery and Listening Lab removed (TASK-1227, Done):** done by hand, not by cherry-picking
   82a80de; `UNPLANNED_TEST_TYPES` and its 8 guard tests are gone (6,304 to 6,296). Nothing was
   live, so no migration.

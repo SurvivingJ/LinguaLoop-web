@@ -78,7 +78,7 @@ were lost. The pool is now computed before budgeting into `pg_temp.surface_pool`
 learner whose week plans it. Does not make a surface more likely to be chosen (ADR-075).
 
 **Files to Create / Modify:**
-- `migrations/surface_pool_cap_build_daily_session.sql` — applied 2026-12-01.
+- `migrations/archive/surface_pool_cap_build_daily_session.sql` — applied 2026-12-01.
 - `migrations/surface_pool_cap_build_daily_session_rollback.sql` — the previous live body, byte for byte.
 - `migrations/archive/README.md` — row for the archived `build_daily_session_dt_agreed.sql`.
 - `tests/test_surface_pool_cap_sql.py` — 15 structural and parser tests.

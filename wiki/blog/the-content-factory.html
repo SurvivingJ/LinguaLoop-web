@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The content factory</title>
+<meta name="claude:search" content="The content factory: an article on how the LinguaDojo language app works, with interactive figures. Every passage, question and exercise is written by language models. None of it is written while you wait, and none of it is trusted without a check.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">How it is built</p><h1>The content factory</h1><p>Every passage, question and exercise is written by language models. None of it is written while you wait, and none of it is trusted without a check.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">工</span></div></div>
+<div class="wrap">
+<div class="lab first" id="stage-lab"><h3>From topic to test</h3><p class="say">Seven stations. Press one to see what happens there.</p></div>
+<h2>Writers and judges</h2>
+<p>A model that writes a question is a poor judge of it: it shares its own blind spots. So a different kind of model checks. A <b>decision model</b> writes nothing. It answers one yes or no question and gives a probability. That is cheap enough to ask about everything.</p>
+<div class="lab" id="judge-lab"><h3>Where would you draw the line?</h3><p class="say">Move both limits. Strict loses good work, loose lets mistakes through. The app uses 0.30 and 0.60.</p></div>
+<p>What lands in between is kept but put in a queue for a person. If no judge can be reached, a production run stops. It does not carry on unchecked.</p>
+<h2>Do not believe the label</h2>
+<p>Ask a model for a text for ten-year-olds and you get <i>a</i> text. Whether it suits ten-year-olds is another matter. So the finished passage is measured, and stored under the level it really has. The levels themselves are described by age (“a story a child of eight can follow”), because models follow that better than labels such as B1 and B2.</p>
+<h2>One document per word</h2>
+<p>Exercises are built per meaning. A model fills in one document with example sentences, near synonyms, wrong options and gaps. A second reviews it in a fresh session without seeing how it came about. Plain code then checks the form and cuts it into exercises.</p>
+<div class="lab" id="ex-lab"><h3>183,000 exercises</h3><p class="say">Active exercises by kind, December 2026. They cover 13,900 word meanings: 7,700 Chinese, 6,000 Japanese and 174 English.</p></div>
+<p>English is thin. That is not visible in the total, but it is the first thing an English learner would notice.</p>
+<h2>What a word costs</h2>
+<p>The target was under one cent. The production route for Japanese costs 4.5 cents per meaning, down from 19. In a strict check of 104 of them, 22% had at least one exercise with a real fault. The dearer route had 14%. The cheaper one was chosen knowingly, because faulty exercises can be found and replaced later.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Everything in advance</h3><p><b>What it gives</b>Instant for the learner, checked, and a visit costs almost nothing.</p><p><b>What it costs</b>Nothing made for you personally. A word you upload waits until the operator runs the factory.</p></div><div><h3>Many cheap checks instead of one careful reader</h3><p><b>What it gives</b>Scales to 183,000 exercises.</p><p><b>What it costs</b>Each judge sees one kind of fault. What nobody looks for, nobody finds.</p></div><div><h3>A subscription tool instead of a paid interface for bulk work</h3><p><b>What it gives</b>Much cheaper for large runs.</p><p><b>What it costs</b>Not a service that runs by itself: someone starts it and watches.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>services/test_generation/</code>, <code>services/vocabulary_ladder/</code></li><li><code>.claude/skills/fat-seed-authoring/</code>: the route for bulk work</li><li>Decisions ADR-003, ADR-028, ADR-029, ADR-030, ADR-063, ADR-071</li></ul>
+<nav class="pn" aria-label="More articles"><a href="rules-in-the-database.html"><small>Before</small>Rules in the database</a><a href="half-a-gigabyte.html"><small>Next</small>Half a gigabyte</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

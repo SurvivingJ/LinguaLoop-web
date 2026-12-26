@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rules in the database</title>
+<meta name="claude:search" content="Rules in the database: an article on how the LinguaDojo language app works, with interactive figures. Much of what the app decides is written in SQL and runs inside Postgres. It is the most unusual choice in the project.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">How it is built</p><h1>Rules in the database</h1><p>Much of what the app decides is written in SQL and runs inside Postgres. It is the most unusual choice in the project.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">库</span></div></div>
+<div class="wrap">
+<div class="lab first" id="race-lab"><h3>Two answers at once</h3><p class="say">You answer on your phone and your tablet at nearly the same moment. Does the total come out right?</p></div>
+<h2>Why not simply in Python?</h2>
+<p>The figure shows the first reason. Read a number, add one, write it back: between reading and writing, something else can happen. The second write then wipes out the first. If the database does the sum itself, it makes the second answer wait a few thousandths of a second.</p>
+<p>The second reason is distance. Each trip between server and database takes 50 to 500 thousandths of a second. Handing in a test reads and writes a dozen things. In one function that is one trip.</p>
+<p>The third is all or nothing. If a function fails halfway, none of its changes remain. You never get the points without the attempt.</p>
+<h2>What lives there</h2>
+<div class="nums"><div><b>232</b>functions</div><div><b>105</b>tables</div><div><b>26</b>triggers</div><div><b>380</b>migration files</div></div>
+<ul><li>marking a test and moving the ratings</li><li>updating word knowledge, and its fading</li><li>rings, gates and graduation on the ladder</li><li>review dates</li><li>building the day and choosing the next practice items</li></ul>
+<p>Python keeps what reads better as a program: mixing the session, calling language models, planning the week.</p>
+<h2>How a change gets there</h2>
+<p>Each change is a file in <code>migrations/</code>, with a partner that undoes it. The file is reviewed, then applied by hand. The first line many functions share, <code>pg_try_advisory_lock</code>, is a sign on the door: “I am already doing this”.</p>
+<div class="note"><p><b>What the audit found.</b> Because files are applied by hand, the notes about them can lag. In December 2026 dozens of wiki pages called a change “pending” that had been live for weeks. Ask the database, not the notes.</p></div>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>Rules next to the data</h3><p><b>What it gives</b>Correct under pressure, fast, impossible to bypass.</p><p><b>What it costs</b>SQL is harder to test, to debug and to read than Python.</p></div><div><h3>Some formulas exist twice</h3><p><b>What it gives</b>Python can plan with the same formula the database applies.</p><p><b>What it costs</b>Two copies can drift. Tests compare them. But if both share a mistake the test is happy, as <a href="when-to-see-it-again.html">the review calendar</a> shows.</p></div><div><h3>Changes applied by hand</h3><p><b>What it gives</b>Nothing touches live data by accident.</p><p><b>What it costs</b>Easy to forget one, and hard to see from the code what is live.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>migrations/</code></li><li>Wiki: <code>database/schema.tech.md</code> and <code>api/rpcs.tech.md</code>, checked against the live database in December 2026</li><li>Decisions ADR-034, ADR-061</li></ul>
+<nav class="pn" aria-label="More articles"><a href="how-it-fits-together.html"><small>Before</small>How it fits together</a><a href="the-content-factory.html"><small>Next</small>The content factory</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

@@ -357,7 +357,7 @@ def test_real_store_battery():
     assert svc.db.selects('exercises') == [BATTERY_STORAGE]
     assert store.backend().calls_for('get') == [store.content_path(LANG, SENSE, 12)]
     assert [(e['exercise_id'], e['content'], e['ladder_level']) for e in out] == [
-        ('l3a', {'file': 'l3a'}, 3), ('l5b', {'file': 'l5b'}, 5), ('l3a', {'file': 'l3a'}, 3)]
+        ('l3a', {'file': 'l3a'}, 3), ('l5b', {'file': 'l5b'}, 5), ('l3b', {'file': 'l3b'}, 3)]     # never the same item twice
     assert set(out[0]) == {'exercise_id', 'exercise_type', 'source_type', 'content',
                            'complexity_tier', 'ladder_level', 'ladder_name', 'family',
                            'sense_id'}

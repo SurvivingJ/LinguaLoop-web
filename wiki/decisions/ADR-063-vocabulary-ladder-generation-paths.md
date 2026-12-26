@@ -10,7 +10,7 @@ date: 2026-11-23
 
 ## Context
 
-Exercise assets for the vocabulary ladder (see [[algorithms/vocabulary-ladder.tech]], [[features/exercises.tech]]) can be produced by several pipelines that grew side by side:
+Exercise assets for the vocabulary ladder (see [[algorithms/vocabulary-ladder.tech]], [[archive/features/exercises.tech]]) can be produced by several pipelines that grew side by side:
 
 1. **Hosted generation (default).** `services/vocabulary_ladder/ladder_service.py` and `asset_pipeline.py` call hosted models through OpenRouter. Driven in bulk by `scripts/run_generation_batch.py` (623 lines), `run_content_build.py` (659) and `run_ladder_from_existing.py` (181); driven per sense by the nightly generation-queue drain (`services/vocabulary_ladder/queue_drain.py`, job `generation_queue_drain_nightly`, 04:15).
 2. **Bundle mode** (`services/vocabulary_ladder/bundle/`, flag `VOCAB_LADDER_BUNDLE_MODE`, off by default). **Deleted 2026-11-23** (1,618 lines plus four test files of 827 lines in total; untouched since 2026-10-11, failed the quality comparison in every language, see [[evaluations/exercise-gen-phase2-2026-10]]). Leftovers: `migrations/exercise_gen_bundle_prompts_draft.sql` (never applied; no `vocab_bundle_generation` or `ladder_bundle_judge` row exists in `prompt_templates`) and comments in `services/llm_service.py`.

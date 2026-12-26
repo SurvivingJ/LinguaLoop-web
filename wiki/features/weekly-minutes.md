@@ -47,4 +47,4 @@ As a learner, I do a reading test, ten minutes of flashcards and a dual-translat
 - [[decisions/ADR-035-study-time-ledger]]
 - [[features/study-plans]]
 - [[pages/study-session]]
-- [[tasklist/weekly-minutes.tasks]]
+- [[tasklist/archive/weekly-minutes.tasks]]

@@ -332,7 +332,7 @@ provably untouched.
 **Technical Notes:**
 The live RPC is the TASK-710 consolidated single-loop body, **not**
 `migrations/phase13_build_daily_session.sql` — verify with `pg_get_functiondef`
-before editing. See [[resolver-hydration-skill-gap]].
+before editing. See `resolver-hydration-skill-gap` (a working note outside this wiki).
 
 **Files to Create / Modify:**
 - `migrations/task791_build_daily_session_preteach.sql`
@@ -358,7 +358,7 @@ counters the eval needs. The honest framing is "words for the week ahead" —
 **Acceptance Criteria:**
 - [ ] `/api/practice/session` response carries `preteach: {cohort_id, learned, pending, starved, state}`.
 - [ ] The practice surface shows cohort progress; with no cohort it renders exactly as today.
-- [ ] New `data-i18n` keys land in **all four** `static/i18n/*.json` (see [[i18n-applytodom-clobbers-defaults]]).
+- [ ] New `data-i18n` keys land in **all four** `static/i18n/*.json` (see `i18n-applytodom-clobbers-defaults` (a working note outside this wiki)).
 - [ ] A weekly job records cohort outcomes for §8.5.
 
 **Files to Create / Modify:**
@@ -410,14 +410,14 @@ per-type generators (`ladder_l4_morphology_generation`,
 `ladder_l8_collocation_repair_generation`, `ladder_syn_ant_generation`,
 `ladder_particle_selection_generation` for ja) and ~6 judges. That call count,
 not token spend, is where 5.5 min/sense comes from, and wall clock is the only
-binding cost ([[task515-batch-economics]]).
+binding cost (`task515-batch-economics` (a working note outside this wiki)).
 
 Test the hypothesis that **one call to a stronger model beats thirteen to a
 cheap one**: collapse the three core prompts into a single fat prompt that emits
 core + exercises + transforms in one response. There is direct precedent —
 `gemini-3.5-flash-lite` met a 10s single-call budget at p95 7.7s for fat-seed
 generation, while `deepseek-v4-flash` failed at 45–58s on token bloat rather
-than reasoning class ([[fat-seed-live-latency-2026-09]]).
+than reasoning class (`fat-seed-live-latency-2026-09` (a working note outside this wiki)).
 
 **The structural obstacle is real and must be addressed head-on:**
 `vocab_prompt2_exercises` and `vocab_prompt3_transforms` are rendered *from*
@@ -427,7 +427,7 @@ must still validate through the existing `LadderExerciseRenderer` — this task
 does **not** get to relax validation to make the numbers work.
 
 **Acceptance Criteria:**
-- [ ] The exact call count and per-call latency of the current path is measured on ≥10 ja senses, from `llm_calls` (query `judge_<name>`, not the template key — see [[llm-calls-task-name-namespace]]).
+- [ ] The exact call count and per-call latency of the current path is measured on ≥10 ja senses, from `llm_calls` (query `judge_<name>`, not the template key — see `llm-calls-task-name-namespace` (a working note outside this wiki)).
 - [ ] A fat single-call prompt is drafted and run on the same ≥10 senses, on ≥2 candidate models.
 - [ ] Output is compared against the chain's on: validator pass rate, judge reject rate, and a manual read of 20 exercises.
 - [ ] Wall clock and spend per sense reported for: chain, fat-prompt, and the `batch-exercise-generation` skill route.
@@ -436,9 +436,9 @@ does **not** get to relax validation to make the numbers work.
 **Technical Notes:**
 Reasoning-class models are not automatically the answer: `qwen3.8-max` needs
 `max_tokens` ~16k and 100–330 s/call, and breaks on CJK in JSON mode
-([[qwen38-max-is-a-reasoning-model]]) — a single call that takes 5 minutes has
+(`qwen38-max-is-a-reasoning-model` (a working note outside this wiki)) — a single call that takes 5 minutes has
 bought nothing. The candidate shape is a fast strong non-reasoning model.
-Consider also the `item_N` batch envelope ([[batch-prompting-item-envelope]]),
+Consider also the `item_N` batch envelope (`batch-prompting-item-envelope` (a working note outside this wiki)),
 which is wired for sense-gen only — N senses per call is an independent
 multiplier on top of fewer calls per sense.
 

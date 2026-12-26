@@ -1,6 +1,6 @@
 ---
 title: "ADR-055: Knowledge Report entitlement seam, one 402 envelope, and a Pro launch gate"
-status: proposed
+status: accepted
 date: 2026-11-17
 ---
 

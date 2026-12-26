@@ -13,7 +13,7 @@ prior_review: "2026-05-15 (see log.md entry of that date)"
 
 ## Scope & Method
 
-Read-only code review of the main backend, focused on **what has shipped since the 2026-05-15 audit**: the new `call_llm()` infrastructure (commits df85ebb4, 7d530fac), the batch test-generation pipeline rewrite, Study Plans rollout + destructive user-state wipe (f0afbf2d, [phase13 wipe migration](../../migrations/phase13_wipe_user_state_for_launch.sql)), the test-side K-factor decay (e1f35223, [phase14](../../migrations/phase14_test_kfactor_decay.sql)), and APScheduler cron jobs (82764d6b). Re-verified the high-traffic surfaces flagged in the prior audit to make sure they remained fixed.
+Read-only code review of the main backend, focused on **what has shipped since the 2026-05-15 audit**: the new `call_llm()` infrastructure (commits df85ebb4, 7d530fac), the batch test-generation pipeline rewrite, Study Plans rollout + destructive user-state wipe (f0afbf2d, [phase13 wipe migration](../../migrations/archive/phase13_wipe_user_state_for_launch.sql)), the test-side K-factor decay (e1f35223, [phase14](../../migrations/archive/phase14_test_kfactor_decay.sql)), and APScheduler cron jobs (82764d6b). Re-verified the high-traffic surfaces flagged in the prior audit to make sure they remained fixed.
 
 **In scope:** `app.py`, `config.py`, `routes/`, `services/`, `middleware/`, `utils/`, `models/`, two recent SQL migrations.
 **Out of scope:** `Portal/*`, `Corpuses/*`, frontend, SQL schema review at depth, vendored corpora.
@@ -38,8 +38,8 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 ## CRITICAL
 
 ### CR-01 — Stripe webhook missing; paid token purchases never credit the user
-- **Files:** [routes/payments.py](../../routes/payments.py) (only two routes: `/token-packages`, `/create-intent`), [services/payment_service.py:229-312](../../services/payment_service.py#L229-L312) (`handle_successful_payment` never called).
-- **Evidence:** `Grep` for `stripe.+webhook|construct_event|payment_intent\.succeeded` across `services/` and `routes/` returns **zero hits**. The factory `get_payment_service` ([services/payment_service.py:405](../../services/payment_service.py#L405)) is also unreferenced anywhere outside the file itself.
+- **Files:** `routes/payments.py` (file since removed) (only two routes: `/token-packages`, `/create-intent`), `services/payment_service.py:229-312` (file since removed) (`handle_successful_payment` never called).
+- **Evidence:** `Grep` for `stripe.+webhook|construct_event|payment_intent\.succeeded` across `services/` and `routes/` returns **zero hits**. The factory `get_payment_service` (`services/payment_service.py:405` (file since removed)) is also unreferenced anywhere outside the file itself.
 - **Why it matters:** Users complete a Stripe checkout, money is captured, but no server-side handler runs `process_stripe_payment` to increment `user_tokens.purchased_tokens`. They paid and got nothing. The team already documented this gap in [[api/rpcs.tech]] line 286 — it remains unfixed.
 - **Fix:**
   1. Add `@payments_bp.route('/webhook', methods=['POST'])` that verifies `Stripe-Signature` with `stripe.Webhook.construct_event` and the `STRIPE_WEBHOOK_SECRET` env var.
@@ -48,7 +48,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
   4. Either delete `services/payment_service.py::handle_successful_payment` (now superseded by the RPC) or rewrite it as a thin caller for the RPC and use it from the new webhook handler.
 
 ### CR-02 — `services/payment_service.py::create_payment_intent` is broken — attribute access on dicts
-- **File:** [services/payment_service.py:202-216](../../services/payment_service.py#L202-L216)
+- **File:** `services/payment_service.py:202-216` (file since removed)
 - **Evidence:**
   ```python
   package = self.TOKEN_PACKAGES[package_id]              # dict, from Config
@@ -61,12 +61,12 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
       description=f"Purchase {package.tokens} tokens - {package.description}"
   )
   ```
-  But [config.py:179-192](../../config.py#L179-L192) defines `TOKEN_PACKAGES` as a dict-of-dicts (`{'tokens': 10, 'price_cents': 199, ...}`). Attribute access on a `dict` raises `AttributeError`. Same bug in `get_token_packages` ([line 320-329](../../services/payment_service.py#L320-L329)).
-- **Why it matters:** Any caller of `PaymentService.create_payment_intent` crashes. Currently nothing calls it (the live [routes/payments.py:40-55](../../routes/payments.py#L40-L55) re-implements the Stripe call with correct `package['price_cents']` dict access), so the bug is latent. It will bite the moment someone wires this service back in, and it indicates the whole `PaymentService` class is unexercised dead code worth deleting wholesale.
+  But [config.py:179-192](../../config.py#L179-L192) defines `TOKEN_PACKAGES` as a dict-of-dicts (`{'tokens': 10, 'price_cents': 199, ...}`). Attribute access on a `dict` raises `AttributeError`. Same bug in `get_token_packages` (`line 320-329` (file since removed)).
+- **Why it matters:** Any caller of `PaymentService.create_payment_intent` crashes. Currently nothing calls it (the live `routes/payments.py:40-55` (file since removed) re-implements the Stripe call with correct `package['price_cents']` dict access), so the bug is latent. It will bite the moment someone wires this service back in, and it indicates the whole `PaymentService` class is unexercised dead code worth deleting wholesale.
 - **Fix:** Either (a) delete the class and reuse the dict-based code from `routes/payments.py`, or (b) keep it as the canonical service, switch all access to `package['price_cents']` / `package['tokens']` / etc., and route the new webhook handler through it.
 
 ### CR-03 — `AIService.moderate_content` fails OPEN on any moderation error
-- **File:** [services/ai_service.py:292-300](../../services/ai_service.py#L292-L300)
+- **File:** services/ai_service.py:292-300 (file since removed)
 - **Evidence:**
   ```python
   except Exception as e:
@@ -78,12 +78,12 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
           ...
       }
   ```
-  And [routes/tests.py:67-75](../../routes/tests.py#L67-L75) reads `is_safe` directly and only records flagged input when `not is_safe`.
+  And `routes/tests.py:67-75` (file since removed) reads `is_safe` directly and only records flagged input when `not is_safe`.
 - **Why it matters:** OpenAI moderation timeout, rate-limit, or any transient error silently passes ALL submitted content as safe. The flagged-input audit log (used to track abuse) is also bypassed in that case.
 - **Fix:** Return `is_safe: False` (or raise) on error and let the route surface a 503/retry to the user. If a permissive default is intentional during outages, gate it behind an explicit `Config.MODERATION_FAIL_OPEN` flag with logging at WARNING level on every fallback.
 
 ### CR-04 — `process_test_submission` SQLERRM leaks DB internals; success/failure shape is misleading
-- **File:** [migrations/phase14_test_kfactor_decay.sql:349-355](../../migrations/phase14_test_kfactor_decay.sql#L349-L355)
+- **File:** [migrations/phase14_test_kfactor_decay.sql:349-355](../../migrations/archive/phase14_test_kfactor_decay.sql#L349-L355)
 - **Evidence:**
   ```sql
   EXCEPTION WHEN OTHERS THEN
@@ -93,7 +93,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
       'error_detail', SQLSTATE
     );
   ```
-  The `_call_submission_rpc` helper in [routes/tests.py:683-701](../../routes/tests.py#L683-L701) forwards this JSONB straight to the client.
+  The `_call_submission_rpc` helper in `routes/tests.py:683-701` (file since removed) forwards this JSONB straight to the client.
 - **Why it matters:**
   1. `SQLERRM` can include table/column names, type info, RLS policy names — useful for an attacker probing the schema.
   2. The function rolls back inside the exception block, but the JSON still says `success: false` with an "error" message — the caller may treat the response as a recoverable application error and retry (re-running the temp-table create, the percentage math, etc.), wasting work. Worse, if the client surfaces "error" text verbatim, it shows DB internals to the user.
@@ -115,7 +115,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Decide: add the same `hmac.compare_digest` bypass to `admin_required` / `tier_required`, or add an explicit `# Service-role tokens cannot reach this decorator; see jwt_required` comment so the asymmetry isn't lost.
 
 ### HI-03 — `services/payment_service.py::get_payment_service` rebuilds a Supabase client, bypassing the factory
-- **File:** [services/payment_service.py:405-410](../../services/payment_service.py#L405-L410)
+- **File:** `services/payment_service.py:405-410` (file since removed)
   ```python
   def get_payment_service(config) -> PaymentService:
       from supabase import create_client
@@ -126,7 +126,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** `return PaymentService(get_supabase(), config.STRIPE_SECRET_KEY)` using the factory. Or — given CR-02 — delete the factory function along with the class.
 
 ### HI-04 — `r2_service.upload_from_url` is unbounded and SSRF-prone
-- **File:** [services/r2_service.py:336-356](../../services/r2_service.py#L336-L356)
+- **File:** services/r2_service.py:336-356 (file since removed)
 - **Evidence:** `response = requests.get(url, stream=True)` — no `timeout=`, no URL scheme/host validation.
 - **Why it matters:** An operator or any caller that passes a user-controlled URL can hang the worker forever (no timeout) or hit internal services (no scheme allowlist). Even if currently admin-only, this is the kind of helper that grows callers.
 - **Fix:**
@@ -171,7 +171,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 ## MEDIUM
 
 ### ME-01 — Inconsistent error response shapes across blueprints
-- **Files:** [routes/tests.py](../../routes/tests.py) (returns `{"error": ..., "status": "error"}` via raw `jsonify`), [routes/payments.py](../../routes/payments.py) (uses `utils.responses.bad_request` / `server_error`), [routes/auth.py](../../routes/auth.py) (returns `{"error": ...}` or `{"success": False, "message": ..., "user": None, "jwt_token": None}`).
+- **Files:** `routes/tests.py` (file since removed) (returns `{"error": ..., "status": "error"}` via raw `jsonify`), `routes/payments.py` (file since removed) (uses `utils.responses.bad_request` / `server_error`), [routes/auth.py](../../routes/auth.py) (returns `{"error": ...}` or `{"success": False, "message": ..., "user": None, "jwt_token": None}`).
 - **Why it matters:** Clients have to handle multiple error shapes per endpoint. [utils/responses.py](../../utils/responses.py) defines the canonical helpers (`api_error`, `bad_request`, etc.); ~5 routes use them, ~15 don't.
 - **Fix:** Pick one shape (recommend `utils.responses` since it's already defined) and migrate `routes/tests.py` first (largest payoff). New routes should fail review if they don't use the helpers.
 
@@ -181,13 +181,13 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Migrate one blueprint per release. `routes/tests.py` submit endpoints are the highest-value targets.
 
 ### ME-03 — `_award_daily_free_tokens` logs `tokens_added=DAILY_FREE_TOKENS` but never credits the balance
-- **File:** [services/payment_service.py:367-385](../../services/payment_service.py#L367-L385)
+- **File:** `services/payment_service.py:367-385` (file since removed)
 - **Evidence:** The function updates `last_free_token_date` and writes a `token_transactions` row with `tokens_added=2`, but the actual "+2 free today" is computed at READ time inside `get_user_token_balance` (line 98). The DB never sees the +2 increment.
 - **Why it matters:** Auditing `SUM(tokens_added) - SUM(tokens_consumed)` against the current `purchased_tokens` balance will be off by every free-token award. Confusing for any future reconciliation script and for the user-visible transaction history.
 - **Fix:** Either (a) drop the misleading log row (free tokens are virtual), or (b) actually persist a free-token balance column and increment it, so the log reflects reality.
 
 ### ME-04 — `EXCEPTION WHEN OTHERS … catch all` pattern repeats throughout submission RPCs
-- **Files:** [migrations/phase14_test_kfactor_decay.sql:349-355](../../migrations/phase14_test_kfactor_decay.sql#L349-L355); presumably mirrored in `process_dictation_submission.sql`, `process_pinyin_submission.sql`, `process_pitch_accent_submission.sql`.
+- **Files:** [migrations/phase14_test_kfactor_decay.sql:349-355](../../migrations/archive/phase14_test_kfactor_decay.sql#L349-L355); presumably mirrored in `process_dictation_submission.sql`, `process_pinyin_submission.sql`, `process_pitch_accent_submission.sql`.
 - **Why it matters:** Same SQLERRM leak (CR-04) and same misleading `{success: false, error: ...}` shape. Fix once, sweep all.
 
 ### ME-05 — `/api/errors/log` uses service-role insert with no per-user rate limit
@@ -207,13 +207,13 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Cache `subscription_tier` per JWT sub for ~60s in process memory (LRU). Or include `subscription_tier` as a Supabase JWT custom claim and read it from `user_response.user.user_metadata`.
 
 ### ME-08 — Token-balance read-modify-write race in `handle_successful_payment`
-- **File:** [services/payment_service.py:278-290](../../services/payment_service.py#L278-L290)
+- **File:** `services/payment_service.py:278-290` (file since removed)
 - **Evidence:** SELECT `purchased_tokens` → compute `new_balance` → UPDATE. Two concurrent webhook deliveries for the SAME `payment_intent_id` are dedup'd by the idempotency check, but two concurrent intents for the same user can race.
 - **Why it matters:** Currently latent because the entire flow is dead (CR-01). Will become live the moment the webhook is wired.
 - **Fix:** Push the increment into a `process_stripe_payment` RPC that does `UPDATE user_tokens SET purchased_tokens = purchased_tokens + p_tokens` (atomic). The RPC is already referenced in [[api/rpcs.tech]] line 286/390.
 
 ### ME-09 — `raise Exception(...)` swallows original traceback chain
-- **Files:** [services/ai_service.py:87-90](../../services/ai_service.py#L87-L90), [113-115](../../services/ai_service.py#L113-L115), [services/payment_service.py:107-109](../../services/payment_service.py#L107-L109), [184-186](../../services/payment_service.py#L184-L186), [225-227](../../services/payment_service.py#L225-L227), [310-312](../../services/payment_service.py#L310-L312), [353-355](../../services/payment_service.py#L353-L355) — and others.
+- **Files:** services/ai_service.py:87-90 (file since removed), 113-115 (file since removed), `services/payment_service.py:107-109` (file since removed), `184-186` (file since removed), `225-227` (file since removed), `310-312` (file since removed), `353-355` (file since removed) — and others.
 - **Pattern:** `raise Exception(f"X failed: {e}")` — loses the original traceback chain; the caller sees a generic `Exception` and can't differentiate (e.g., transient network vs. schema violation).
 - **Fix:** `raise RuntimeError("X failed") from e` preserves the chain and lets pyflakes / sentry stitch the original exception. Bare `raise Exception(...)` is also flagged by most linters.
 
@@ -228,7 +228,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Pick one (recommend keeping `'jp'` since it's pervasive) and have ALL public helpers accept both for one release before deprecating `'ja'`.
 
 ### ME-12 — `_validate_question_structure` in `services/ai_service.py` is dead code
-- **File:** [services/ai_service.py:182-223](../../services/ai_service.py#L182-L223)
+- **File:** services/ai_service.py:182-223 (file since removed)
 - **Evidence:** Defined on the LEGACY `AIService` class; not called from any sibling method, and no callers found in `Grep` of the codebase.
 - **Why it matters:** 42 lines of dead branching logic. The fact that the LEGACY marker is at line 1 and major methods still live in this file makes it hard to tell what's safe to delete.
 - **Fix:** Delete the method along with the eventual `AIService` retirement (see HI-03 / CR-02). Inventory the entire file: which methods (`generate_audio`, `moderate_content`, `generate_transcript`, `generate_questions`) are still called and which are vestigial.
@@ -243,7 +243,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Delete the no-op `if`.
 
 ### LO-02 — `utils/question_validator.py` is barely used and overlaps `services/test_generation/agents/question_validator.py`
-- **File:** [utils/question_validator.py](../../utils/question_validator.py) (99 lines)
+- **File:** `utils/question_validator.py` (file since removed) (99 lines)
 - **Evidence:** Static-method class with `validate_question_format` and `check_semantic_overlap`. The richer validator lives at `services/test_generation/agents/question_validator.py`. The utils one uses uppercase keys (`"Question"`, `"Answer"`, `"Options"`) — a different schema from the production `MCQuestion` Pydantic model.
 - **Fix:** Confirm no callers via `Grep "from utils.question_validator"` (probably none). If unused, delete. If used by a legacy script, mark `# DEPRECATED — use services.test_generation.agents.question_validator`.
 
@@ -253,7 +253,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Require the closing marker count to match the opener (`\*\*(.+?)\*\*|\*(.+?)\*`) and don't apply if the text is detected as code (e.g., contains `=`, `function`, `def`, `>>>`).
 
 ### LO-04 — `check_semantic_overlap` whitespace-tokenizer fails for CJK
-- **File:** [utils/question_validator.py:86-89](../../utils/question_validator.py#L86-L89)
+- **File:** `utils/question_validator.py:86-89` (file since removed)
 - **Pattern:** `set(question.lower().split())` — Chinese/Japanese strings without spaces become single-token sets; Jaccard always degenerates to 0 or 1.
 - **Fix:** If anyone uses this helper for non-EN, swap in `jieba.cut` / `fugashi` per language. Otherwise mark it EN-only in the docstring.
 
@@ -263,7 +263,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Fix:** Module-level lazy-init `_TAGGER = None` + `_get_tagger()`.
 
 ### LO-06 — `R2Service.__init__` `getattr` fallback is dead code
-- **File:** [services/r2_service.py:22-23](../../services/r2_service.py#L22-L23)
+- **File:** services/r2_service.py:22-23 (file since removed)
 - **Evidence:** `getattr(config, 'R2_BUCKET_NAME', 'linguadojoaudio')` — `Config` always defines `R2_BUCKET_NAME` ([config.py:205](../../config.py#L205)), so the default path is unreachable.
 - **Fix:** `config.R2_BUCKET_NAME` direct access; let it `AttributeError` early if someone passes a non-Config.
 
@@ -272,7 +272,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 ## Redundancies
 
 ### RD-01 — Four near-identical RPC wrappers in `routes/tests.py`
-- **Files:** [routes/tests.py:677-786](../../routes/tests.py#L677-L786)
+- **Files:** `routes/tests.py:677-786` (file since removed)
 - **Locations:**
   - `_call_submission_rpc` (line 677) — `process_test_submission`
   - `_call_dictation_submission_rpc` (line 704) — `process_dictation_submission`
@@ -303,7 +303,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
 - **Consolidation:** see HI-01.
 
 ### RD-03 — Audio generation has two paths: `ai_service.AIService.generate_audio` (legacy) and `test_generation/agents/audio_synthesizer.py`
-- **Files:** [services/ai_service.py:225-250](../../services/ai_service.py#L225-L250) (legacy OpenAI TTS → R2), `services/test_generation/agents/audio_synthesizer.py` (newer pipeline; not read in this pass).
+- **Files:** services/ai_service.py:225-250 (file since removed) (legacy OpenAI TTS → R2), `services/test_generation/agents/audio_synthesizer.py` (newer pipeline; not read in this pass).
 - **Why it matters:** Two divergent code paths for the same operation (TTS + R2 upload). Risk: one gets a fix the other doesn't.
 - **Proposed consolidation:** Confirm `AIService.generate_audio` callers; migrate them to `AudioSynthesizer` or vice versa. Delete the loser.
 
@@ -313,7 +313,7 @@ Net merge guidance: **block release until CR-01 and CR-03 are addressed**. CR-02
   - This also pairs naturally with HI-08's fail-fast vs. fail-soft decision.
 
 ### RD-05 — Tenacity retry decorators duplicated in `llm_service.py` and `ai_service.py`
-- **Files:** [services/llm_service.py:199-212](../../services/llm_service.py#L199-L212) (`@retry` on `call_llm`), [services/ai_service.py:19-26](../../services/ai_service.py#L19-L26) (`_retry_api` on `AIService.generate_audio`).
+- **Files:** [services/llm_service.py:199-212](../../services/llm_service.py#L199-L212) (`@retry` on `call_llm`), services/ai_service.py:19-26 (file since removed) (`_retry_api` on `AIService.generate_audio`).
 - **Why it matters:** Two slightly different retry policies (same parameters, different log loggers). Single source of truth would prevent drift.
 - **Consolidation:** Move the `_retry_api` decorator into a shared `services.llm_retry` module imported by both, or — given AIService is LEGACY — delete `ai_service.py`'s copy as part of the AIService retirement (CR-02 / HI-03).
 

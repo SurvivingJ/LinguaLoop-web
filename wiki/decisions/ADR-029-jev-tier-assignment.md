@@ -218,6 +218,6 @@ statement with `AND t.language_id = <id>`.
 - [[evaluations/jev-judge-feasibility-2026-09-26]] — the feasibility study this rests on
 - [[evaluations/jev-tier-calibration-2026-09-27]] — the blind gold sets and fits behind the score→tier tables
 - [[features/test-tier-assignment]] / [[features/test-tier-assignment.tech]] — how it works and how to operate it
-- [[tasklist/jev-tier-assignment.tasks]] — TASK-819–823
+- [[tasklist/archive/jev-tier-assignment.tasks]] — TASK-819–823
 - [[database/schema.tech]] — `tests.age_tier_*` columns
 - [[algorithms/elo-ranking]] — how test ELO is seeded and updated

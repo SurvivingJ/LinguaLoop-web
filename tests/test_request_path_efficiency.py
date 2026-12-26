@@ -153,3 +153,19 @@ def test_word_stats_only_without_state_is_none():
     from services.study_session import session
     practice = types.SimpleNamespace(new_word_state=lambda u, l: None)
     assert session.word_stats_only('u1', 1, practice_service=practice, mpnw=lambda: 2.0) is None
+
+
+def test_due_by_type_reads_one_rpc_and_survives_a_failure():
+    from services.study_session import session
+    calls = []
+    answer = {'ladder': [], 'flashcards': 0, 'drill': 2}
+
+    def rpc(name, params):
+        calls.append((name, params))
+        return types.SimpleNamespace(execute=lambda: types.SimpleNamespace(data=answer))
+
+    db = types.SimpleNamespace(rpc=rpc)
+    assert session.due_by_type(db, 'u1', 3, '2026-12-23') == answer
+    assert calls == [('practice_due_breakdown',
+                      {'p_user_id': 'u1', 'p_language_id': 3, 'p_date': '2026-12-23'})]
+    assert session.due_by_type(types.SimpleNamespace(), 'u1', 3, '2026-12-23') is None

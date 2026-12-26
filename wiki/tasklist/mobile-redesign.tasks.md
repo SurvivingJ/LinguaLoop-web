@@ -393,7 +393,7 @@ Me page; replace hard-coded colours in page CSS.
 
 ## TASK-988: Commit, review and deploy the redesign
 
-**Status:** [?] Blocked — owner decision
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** mobile-redesign
 **Type:** infra
 **Complexity:** M (3-8h)

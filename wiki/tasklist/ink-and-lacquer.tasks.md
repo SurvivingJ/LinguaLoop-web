@@ -13,14 +13,14 @@ shippable alone, merged by the owner.
 
 | ID | Title | Status | Complexity | Depends On |
 |----|-------|--------|------------|------------|
-| TASK-1339 | Look and themes: tokens for six themes in light and dark, card edges, fonts, chevrons, theme switching, study language on `<html>` | [x] Done (2026-12-19, repo, PR open) | L | — |
-| TASK-1340 | Shell: language pop-up in the top bar, tab glyphs, Back one level up | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
-| TASK-1341 | Me Settings card, Practice icon launcher (Review / Drills / Trainer), test selection paper cards | [x] Done (2026-12-19, repo, PR open) | M | TASK-1339 |
-| TASK-1342 | Today seal calendar (per-language seals), month-end scroll, seal press and sound | [x] Done (2026-12-19, repo, PR open) | L | TASK-1339 |
-| TASK-1343 | Root garden page under Me and its data endpoint | [x] Done (2026-12-19, repo, PR open) | L | TASK-1339 |
-| TASK-1346 | Tests page follows the theme: test type colours per theme, neutral "New" tag | [x] Done (2026-12-19, repo, PR open) | S | TASK-1341 |
-| TASK-1344 | Install sheet, grain textures, page transitions | [x] Done (2026-12-19, repo, PR open) | M | TASK-1340 |
-| TASK-1360 | Today touches: Want more today?, seal flight to the calendar, wide Today layout, seal animation switch | [x] Done (2026-12-19, repo, PR open) | M | TASK-1342 |
+| TASK-1339 | Look and themes: tokens for six themes in light and dark, card edges, fonts, chevrons, theme switching, study language on `<html>` | [x] Done (2026-12-19, live) | L | — |
+| TASK-1340 | Shell: language pop-up in the top bar, tab glyphs, Back one level up | [x] Done (2026-12-19, live) | M | TASK-1339 |
+| TASK-1341 | Me Settings card, Practice icon launcher (Review / Drills / Trainer), test selection paper cards | [x] Done (2026-12-19, live) | M | TASK-1339 |
+| TASK-1342 | Today seal calendar (per-language seals), month-end scroll, seal press and sound | [x] Done (2026-12-19, live) | L | TASK-1339 |
+| TASK-1343 | Root garden page under Me and its data endpoint | [x] Done (2026-12-19, live) | L | TASK-1339 |
+| TASK-1346 | Tests page follows the theme: test type colours per theme, neutral "New" tag | [x] Done (2026-12-19, live) | S | TASK-1341 |
+| TASK-1344 | Install sheet, grain textures, page transitions | [x] Done (2026-12-19, live) | M | TASK-1340 |
+| TASK-1360 | Today touches: Want more today?, seal flight to the calendar, wide Today layout, seal animation switch | [x] Done (2026-12-19, live) | M | TASK-1342 |
 | TASK-1345 | Check every page on real phones in light and dark, all six themes | [?] Blocked (needs a device) | M | TASK-1339 |
 
 ## Acceptance notes

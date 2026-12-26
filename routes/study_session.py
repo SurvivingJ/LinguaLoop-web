@@ -125,13 +125,19 @@ def get_study_session() -> ApiResponse:
 @api_errors("Failed to load word stats")
 def get_word_stats() -> ApiResponse:
     """GET /api/study-session/word-stats?language_id=L: today's live review and
-    new-word figures for the start card, without rebuilding the session."""
+    new-word figures for the start card, without rebuilding the session.
+    ``scope=practice`` returns ``due_by_type`` instead: what is due on the Practice
+    page, counted by exercise type."""
     language_id = parse_language_id(request.args.get('language_id'))
     if not language_id:
         return bad_request("Invalid or missing language_id")
     db = get_db()
+    user_id = g.current_user_id
+    if request.args.get('scope') == 'practice':
+        return api_success({'due_by_type': _session.due_by_type(
+            db, user_id, language_id, _today_iso(db, user_id, language_id))})
     return api_success({'word_stats': _session.word_stats_only(
-        g.current_user_id, language_id,
+        user_id, language_id,
         practice_service=_practice_service(),
         mpnw=lambda: _mpnw(db, language_id),
     )})

@@ -1,9 +1,9 @@
 ---
 title: Vocabulary Ladder & Exercise System — Implementation Analysis
 type: algorithm
-status: in-progress
+status: complete
 tech_page: ./ladder-implementation-analysis.tech.md
-last_updated: 2026-05-12
+last_updated: 2026-12-22
 open_questions:
   - "Are the legacy Phase 4 columns first_try_success_count and first_try_failure_count still useful now that consecutive_failures drives demotion and a new family_success_dates JSONB drives advancement? They remain written but never read; candidates for removal in a future migration."
 ---
@@ -34,7 +34,7 @@ The 2026-04-11 audit listed six "critical discrepancies." All six now read diffe
 
 | 2026-04-11 claim | 2026-05-11 reality |
 |---|---|
-| Ladder is 9 levels, not 10. Level 10 Capstone Production is missing. | Still 9 live exercise types. But a sixth cognitive family (`contextual_use`) is reserved in `FAMILY_WEIGHTS` with weight 0.18 and slot for the future capstone. Its absence caps any word's overall p_known at ≈ 0.92 until L10 ships. |
+| Ladder is 9 levels, not 10. Level 10 Capstone Production is missing. | Still 9 live exercise types. A sixth family (`contextual_use`) was reserved for the capstone; since TASK-1368 it does not count in the score, so its absence no longer blocks mastery. |
 | Promotion happens on any single first-try success. | Replaced. Promotion is now ring-based: a ring clears when every required family meets its threshold (R1/R2: 0.50, R3: 0.65, R4: 0.72). R2→R3 and R3→R4 are additionally gated by 3-exercise threshold gates. R4 cleared + Gate B passed + p_known ≥ 0.88 + every active family ≥ 0.72 → 8-exercise stress test → `mastered` + FSRS handoff. |
 | No demotion exists in the code. | Partially true. Mastered words that fail are demoted to `relearning` via the lapse path, with a 30% extra confidence penalty on the failed family. Pre-mastery words can never lose a ring or fail back to a lower ring — even repeated failure only erodes family confidence. |
 | The `user_word_progress` table is missing. | Confirmed — never created. The single live table is `user_word_ladder` with Phase 4 + Phase 8 columns combined. |
@@ -88,11 +88,11 @@ Shipped together with Priority 1. The `get_exercise_session` RPC mirrors `get_la
 
 ### Priority 4: Ship the L10 capstone — `contextual_use` family (L, Very high impact)
 
-`contextual_use` is weighted into overall p_known at 0.18 but has no live exercise type. This means every word's overall p_known is capped at ≈ 0.92 (the contribution of the 0.10 default for `contextual_use`). The stress test composition reserves 2/8 slots for `contextual_use` exercises that don't exist — `assemble_stress_test` falls back to the highest available level. Once shipped, a Level 10 free-text capstone graded by a small LLM would close this loop. Needs: new exercise type, runtime LLM call, grading rubric, cost management.
+`contextual_use` is weighted into overall p_known at 0.18 but has no live exercise type. This caps every word's overall p_known at ≈ 0.82 for English and ≈ 0.68 for Chinese and Japanese (whose words also have no collocation family), below the 0.88 needed to enter pre-mastery ([[tasklist/fixes-2026-12-22.tasks]], TASK-1368). The stress test composition reserves 2/8 slots for `contextual_use` exercises that don't exist — `assemble_stress_test` falls back to the highest available level. Once shipped, a Level 10 free-text capstone graded by a small LLM would close this loop. Needs: new exercise type, runtime LLM call, grading rubric, cost management.
 
 ### Priority 5: IRT difficulty calibration ✅ Resolved (Phase 11)
 
-Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrations/add_irt_calibration_metadata.sql) (3 new columns + `irt_apply_calibration` / `irt_compute_user_theta` RPCs) + [migrations/phase11_irt_selection.sql](../../migrations/phase11_irt_selection.sql) (Gaussian IRT weight inside `get_exercise_session`). The fitter is [services/irt/calibrator.py](../../services/irt/calibrator.py) — 2PL MLE via `scipy.optimize.minimize`, with a tier-seed prior pull (k=10 pseudocounts) so newly-eligible items don't swing on one cohort. Runs nightly at 04:00 UTC via APScheduler ([app.py](../../app.py)), guarded by a Postgres advisory lock. Triggerable on demand from the admin dashboard's IRT Calibration tab.
+Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrations/add_irt_calibration_metadata.sql) (3 new columns + `irt_apply_calibration` / `irt_compute_user_theta` RPCs) + [migrations/archive/phase11_irt_selection.sql](../../migrations/archive/phase11_irt_selection.sql) (Gaussian IRT weight inside `get_exercise_session`). The fitter is [services/irt/calibrator.py](../../services/irt/calibrator.py) — 2PL MLE via `scipy.optimize.minimize`, with a tier-seed prior pull (k=10 pseudocounts) so newly-eligible items don't swing on one cohort. Runs nightly at 04:00 UTC via APScheduler ([app.py](../../app.py)), guarded by a Postgres advisory lock. Triggerable on demand from the admin dashboard's IRT Calibration tab.
 
 ## Quantitative Impact Assessment
 
@@ -100,7 +100,7 @@ Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrat
 |-------------|-----------|-------------|-----------|--------|
 | Fix daily-session bucket-5 + consolidate daily-session into SQL | M (1–2d) | High — restores daily ladder slot, one source of truth | Low | ✅ Phase 9, 2026-05-12 |
 | Cross-session advancement gating + ring demotion (counter-driven) | M (4–8h) | Medium — guards against single-day farming; structural step-back signal | Low | ✅ Phase 10, 2026-05-12 |
-| L10 capstone (`contextual_use`) | L (2–3d) | Very high — unlocks mastery ceiling | Medium (runtime LLM cost) | Open |
+| L10 capstone (`contextual_use`) | L (2–3d) | High — trains free use | Medium (runtime LLM cost) | Open |
 | IRT calibration | M (4–8h) | Medium — better targeting within a family | None | ✅ Phase 11, 2026-05-12 |
 
 ## Related Pages
@@ -108,8 +108,8 @@ Shipped 2026-05-12 as [migrations/add_irt_calibration_metadata.sql](../../migrat
 - [[algorithms/ladder-implementation-analysis.tech]] — Technical analysis with code references
 - [[algorithms/vocabulary-ladder]] — Current ladder design (Momentum Bands)
 - [[algorithms/vocabulary-ladder.tech]] — Current ladder technical specification
-- [[features/exercises]] — Exercise type inventory
-- [[features/vocab-dojo]] — Adaptive exercise serving
+- [[archive/features/exercises]] — Exercise type inventory
+- [[archive/features/vocab-dojo]] — Adaptive exercise serving
 - [[features/vocabulary-knowledge]] — BKT integration (overall p_known)
 - [[algorithms/bkt-implementation-analysis]] — BKT analysis (interacts with ladder)
 - [[decisions/ADR-005-momentum-bands]] — Decision behind the refactor

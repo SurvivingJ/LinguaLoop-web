@@ -230,7 +230,7 @@ def _renderer(monkeypatch, judge_calls):
     }
     monkeypatch.setattr(r, '_load_assets', lambda sid: assets)
     monkeypatch.setattr(r, '_load_asset_ids', lambda sid: {'prompt1_core': 'asset-1'})
-    monkeypatch.setattr(r, '_render_hant_mirror', lambda content, lid: None)
+    monkeypatch.setattr(r, '_render_hant_mirror', lambda *args: None)
     monkeypatch.setattr(r, '_generate_l1_audio', lambda *a, **kw: 'audio://x')
 
     def l1_filter(db, correct, distractors, language_id):

@@ -60,6 +60,9 @@
             <p class="session-hero__title" id="sessionStartSummary"></p>
         </div>
         <div class="session-sheet ld-card d-none" id="sessionRunSheet"></div>
+        {% if request.args.get('mode') == 'practice' %}
+        <div class="session-sheet ld-card d-none" data-session-due></div>
+        {% endif %}
         <p class="session-hero__count d-none" id="sessionStartCount" aria-live="polite"></p>
         <button type="button" class="ld-btn ld-btn--block" id="sessionStartBtn">
             <i class="fas fa-play" aria-hidden="true"></i><span id="sessionStartBtnLabel" data-i18n="session.start_button">Start session</span>
@@ -255,6 +258,10 @@
             <button type="button" class="ld-btn ld-btn--sm ld-btn--ghost ld-grow" id="sessionNewWordsLater" data-i18n="session.new_words.later">Not now</button>
         </div>
     </div>
+    {% if request.args.get('mode') == 'practice' %}
+    <!-- Overdue words by exercise type (js/session/due.js) -->
+    <div class="session-sheet ld-card d-none" data-session-due></div>
+    {% endif %}
     <!-- Practice extra rounds (practice mode only): open-ended reviews / new words past today's budget -->
     <div id="sessionExtraPanel" class="ld-card ld-col session-extra d-none">
         <p class="mb-0 fw-bold" data-i18n="session.extra.title">Keep practising</p>

@@ -36,7 +36,39 @@ _WORD_READINGS = {
     "地调": {1: "tiao2"}, "复调音乐": {1: "diao4", 3: "yue4"}, "吹倒": {1: "dao3"},
     "着数": {0: "zhe5"}, "着火": {0: "zhao2"}, "摸得着": {1: "de5", 2: "zhao2"},
 }
+# 干 "dry" (gān) in words pypinyin reads as gàn "do", or does not list.
+_GAN1_WORDS = frozenset(
+    "干湿 吹干 擦干 沥干 烤干 甩干 抽干 流干 晾干 果干 干妈 干衣机 干季 干热".split()
+)
 _DAN4_WORDS = frozenset("子弹 炮弹 导弹 炸弹 弹药 弹丸 弹壳 弹头 飞弹 流弹 弹幕 弹孔".split())
+
+
+# A lone 干 is "do" next to work, and "dry" next to things that dry.
+_WORK_CUES = ("活", "工作", "家务", "事业", "行业", "工厂", "公司", "工人", "员工", "反着", "一起", "大家", "年")
+_DRY_CUES = tuple("漆胶墙泥草树河湖土纤鞋袜毛发叶花嘴喉井布粮") + (
+    "衣服", "地面", "地板", "房子", "桌", "黏合剂", "头发", "眼睛", "快", "慢", "擦", "挤", "东西")
+
+
+def clause_around(tagged: list, w: int) -> str:
+    """The text of word ``w``'s clause, between punctuation marks."""
+    start = end = w
+    while start and tagged[start - 1][0][-1:] not in _CLAUSE_PUNCT:
+        start -= 1
+    while end + 1 < len(tagged) and tagged[end + 1][0][:1] not in _CLAUSE_PUNCT:
+        end += 1
+    return "".join(word for word, _ in tagged[start:end + 1])
+
+
+def _gan_is_do(tagged: list, w: int, prev_char: str, next_char: str) -> bool:
+    """Whether the one-character word 干 at ``w`` is gàn "do", not gān "dry"."""
+    if prev_char == "一" or next_char in ("活", "什", "嘛", "事", "劳", "过", "着", "出", "下", "完", "掉"):
+        return True
+    if prev_char in ("很", "太", "变", "又", "更", "点", "晒", "风", "弄", "没"):
+        return False
+    clause = clause_around(tagged, w)
+    if any(cue in clause for cue in _WORK_CUES):
+        return True
+    return next_char in ("了", "得") and not any(cue in clause for cue in _DRY_CUES)
 
 
 def reading_for(tagged: list, w: int, i: int) -> str | None:
@@ -117,12 +149,11 @@ def reading_for(tagged: list, w: int, i: int) -> str | None:
     if char == "弹" and word not in _DAN4_WORDS:
         return "tan2" if alone or word.startswith("弹") else None
 
-    if char == "干" and alone:
-        if prev_char == "一" or next_char in ("活", "什", "嘛", "得", "事", "劳"):
-            return "gan4"
-        if next_char == "了" and prev_char not in ("很", "太", "点", "晒", "风"):
-            return "gan4"
+    if char == "干" and word in _GAN1_WORDS:
         return "gan1"
+
+    if char == "干" and alone:
+        return "gan4" if _gan_is_do(tagged, w, prev_char, next_char) else "gan1"
 
     if char == "教" and alone:
         return "jiao1"

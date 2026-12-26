@@ -9,7 +9,7 @@ done: 0
 
 # Language Packs — Task Breakdown
 
-> **Blocked:** Task decomposition cannot proceed until the following design questions are resolved. See [[features/language-packs.tech]] for details.
+> **Blocked:** Task decomposition cannot proceed until the following design questions are resolved. See [[archive/features/language-packs.tech]] for details.
 
 ## Blocking Open Questions
 

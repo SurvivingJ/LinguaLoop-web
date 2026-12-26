@@ -335,7 +335,7 @@ Smoke-sense run log + `SELECT task_name, is_active FROM prompt_templates WHERE l
   plain|polite|honorific|humble|formal|casual); key `5`=kana reading of the lemma; per-sentence
   furigana as sentence-object key `5`; counter (助数詞) as a `morphological_forms` (key 9) entry
   labeled 助数詞 (JA analogue of ZH rule 18). JA L1 distractor rules + judge enforce **audio**
-  confusability (long/short vowel, dakuten, sokuon/hatsuon, pitch) per [[l1_is_listening]] — never
+  confusability (long/short vowel, dakuten, sokuon/hatsuon, pitch) per `l1_is_listening` (a working note outside this wiki) — never
   visual similarity. JA error taxonomies (particle confusion, conjugation/aspect, 助数詞,
   long/short vowel) baked into P2/P3/judges.
 - **`semantic_class` decision (flagged):** `_LEGACY_SEMANTIC_CLASS_MAP` has ZH/EN labels but **no
@@ -526,12 +526,12 @@ Remove `VOCABULARY_DISTRIBUTION` and the vocabulary source branch from the legac
 - [ ] `run_vocabulary_batch` (admin path) invokes the ladder pipeline; legacy orchestrator rejects `source_type='vocabulary'` with a clear error
 - [ ] Grammar/conversation/style batches still function (smoke run each)
 - [ ] No orphaned imports/config (`VOCABULARY_DISTRIBUTION` deleted from `services/exercise_generation/config.py`)
-- [ ] Wiki: [[features/exercises.tech]] updated to record the freeze
+- [ ] Wiki: [[archive/features/exercises.tech]] updated to record the freeze
 
 **Files to Create / Modify:**
 - `services/exercise_generation/orchestrator.py`, `config.py` — remove vocab branch
 - `routes/admin_local.py` / `run_exercise_generation.py` — reroute vocab batches
-- `wiki/features/exercises.tech.md` — freeze note
+- `wiki/archive/features/exercises.tech.md` — freeze note
 
 **Verification:**
 Admin vocab batch for one EN sense produces ladder-rendered exercises (`word_asset_id IS NOT NULL`); grammar batch unchanged.
@@ -549,7 +549,7 @@ capability matrix in `services/vocabulary_ladder/config.py`, not a flat type→c
 and single-option exercises reach learners. Per-sense result now carries
 `{status, exercise_ids, errors}`.
 
-Freeze recorded in [[features/exercises.tech]] with a source-type ownership table.
+Freeze recorded in [[archive/features/exercises.tech]] with a source-type ownership table.
 Grammar / collocation / conversation / style stay on the legacy orchestrator, frozen.
 
 **Known accepted exemption:** `generators/style.py` still writes `grading_notes` outside the
@@ -634,7 +634,7 @@ failure degradation, provenance labelling and its echo into tags.
 **Depends On:** TASK-504
 
 **Description:**
-Close the three remaining audit bugs before the big batch: **B1** — regeneration renders to a staging list and only delete-and-replaces when the new render is non-empty (today a failed regen wipes a good word's exercises, [admin_local.py:1338](../../routes/admin_local.py#L1338)); **B6** — P1 gets retry + targeted field repair (mirror P2/P3); **B5** — L4 activation comes from the capability matrix, not from hoping the model returns null.
+Close the three remaining audit bugs before the big batch: **B1** — regeneration renders to a staging list and only delete-and-replaces when the new render is non-empty (today a failed regen wipes a good word's exercises, `admin_local.py:1338` (file since removed)); **B6** — P1 gets retry + targeted field repair (mirror P2/P3); **B5** — L4 activation comes from the capability matrix, not from hoping the model returns null.
 
 **Acceptance Criteria:**
 - [ ] Regen of a sense whose new P1 fails leaves the previous exercises untouched (test)
@@ -652,7 +652,7 @@ Three new tests green; regen smoke on a real sense.
 **Resolution (2026-08-08) — partial. Read before picking this up.**
 
 **B1 (non-destructive regen) — already done, not by this task.** The staging-list pattern is
-live at [routes/admin_local.py](../../../routes/admin_local.py) in `_do_vocab_regenerate`:
+live at `routes/admin_local.py` (file since removed) in `_do_vocab_regenerate`:
 `renderer.build_rows()` first, bail out with `retained_existing: True` if it yields 0 rows,
 then insert-before-delete so the sense is never momentarily empty. Worst case is duplicates
 (cleaned by the next regen), never data loss. The task's status was stale.
@@ -843,7 +843,7 @@ Run over 50 batch senses per language → expected counts; fixture tests green.
 
 ## TASK-517: Coverage check, batch report, queue drain
 
-**Status:** [~] In Progress — coverage view + queue drain landed 2026-08-08; cron entry, advisory lock and `subscribe_topup` enqueue still owed
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -954,7 +954,7 @@ generator shape parametrised over zh/en + ja/en + zh/ja, and the two AST lint te
 
 ## TASK-520: Per-exercise-type prompt split (L4 + L8 first)
 
-**Status:** [~] In Progress — code + prompts + schema gate landed 2026-08-09; migration not applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** refactor
 **Complexity:** M (3-8h)
@@ -1042,7 +1042,7 @@ floor. The floor may want raising for JA once real reject data exists.
 
 ## TASK-522: `synonym_antonym_match` + `word_family` generators
 
-**Status:** [~] In Progress — generators, relation/word_family judges + band check landed 2026-08-09; migration not applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -1069,7 +1069,7 @@ Two new LLM generators with judges (§5 #17, #18). Syn/ant (all langs, `abstract
 
 ## TASK-523: Collocation grounding for L5/L8
 
-**Status:** [~] In Progress — grounding service, tag plumbing + report script landed 2026-08-09; EN list not vendored
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1157,7 +1157,7 @@ target/morphology exemptions, fail-open paths, and pipeline repair accounting.
 
 ## TASK-525: tl_nl uniqueness judge
 
-**Status:** [~] In Progress — code + tests done 2026-08-08; prompt migration NOT applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** S (1-3h)
@@ -1256,7 +1256,7 @@ Toggle on → session payload spot-check shows 發/髮-class fields correct; tog
 
 ## TASK-527: JA `particle_selection` generator + judge
 
-**Status:** [~] In Progress — generator, particle judge + tokeniser spans landed 2026-08-09; migration not applied live
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1308,7 +1308,7 @@ Generate for 50 ZH concrete nouns; dict-missing noun cleanly skips; attempt roun
 
 ## TASK-529: `reading_to_kanji` / `pinyin_to_hanzi` + character-component table
 
-**Status:** [~] In Progress — generators + `dim_character_components` live 2026-08-08; the licensed component import awaits a source/licence decision
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1477,7 +1477,7 @@ filter, the coverage query and the write-back.
 
 ## TASK-532: `cloze_typed` free-input exercises
 
-**Status:** [~] In Progress — builder + answer normalisation landed 2026-08-08; typed-input FE component (IME) and attempt-route grading still owed
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -1504,7 +1504,7 @@ Normalisation test matrix green; manual IME smoke (ZH + JA input).
 
 ## TASK-533: `timed_speed_round` serve-time composer
 
-**Status:** [~] In Progress — composer, route, attempt path + timer player landed 2026-08-09; nothing schedules it yet
+**Status:** [x] Done (shipped; status corrected 2026-12-22)
 **Feature:** exercise-generation-v2
 **Type:** feature
 **Complexity:** M (3-8h)

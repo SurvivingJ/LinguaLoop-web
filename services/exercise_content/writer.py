@@ -30,7 +30,9 @@ One attempt (ADR-049 §4), repeated up to ``max_retries`` times:
    from file ``V`` (``store.backend().get`` + ``store.decode_sense_file``), the
    only source since the column drop; an id missing from it (or every id, when
    there is no file ``V``) raises ``ContentStorageError`` (no upload, no
-   commit). Then the updates and the inserted rows' content.
+   commit). Then the updates and the inserted rows' content. An update (or a
+   row re-inserted under its old id) that changes the question gets ``question_version`` ``N`` (``question.stamp``), so an
+   explanation of the old question is not shown any more; other updates keep it.
 4. Upload ``{lang}/{sense}.v{N}.json`` (never overwrites). ``AlreadyExists`` ->
    ``ContentStorageError`` (unique sequence numbers make it impossible); any
    other backend failure -> ``ContentStorageError``.
@@ -66,7 +68,7 @@ import time
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
-from services.exercise_content import store
+from services.exercise_content import question, store
 from services.exercise_content.store import (
     AlreadyExists, ContentStorageError, ContentWriteConflict, ExerciseContentError, WriteResult,
 )
@@ -174,17 +176,24 @@ def _read_base_file(backend, sense_id: int, language_id: int, version: int) -> d
 
 
 def _base_contents(backend, sense_id: int, language_id: int, version: int,
-                   needed: list[str]) -> dict[str, dict]:
-    """Current content of ``needed`` ids, from file ``version`` (the only source)."""
-    if not needed:
-        return {}
-    in_file = _read_base_file(backend, sense_id, language_id, version)
+                   needed: list[str], updated: Sequence[str] = ()) -> tuple[dict, dict]:
+    """(content of ``needed`` ids, old content of ``updated`` ids), from file ``version`` (the
+    only source). An updated id the file lacks is left out: its write repairs it."""
+    if not needed and not updated:
+        return {}, {}
+    try:
+        in_file = _read_base_file(backend, sense_id, language_id, version)
+    except ExerciseContentError:
+        if needed:
+            raise
+        in_file = {}
     still = [exercise_id for exercise_id in needed if exercise_id not in in_file]
     if still:
         raise ContentStorageError(
             f'sense {sense_id}: no content for {len(still)} surviving exercise(s) in file '
             f'v{version} (first: {still[0]}); nothing was written')
-    return {exercise_id: in_file[exercise_id] for exercise_id in needed}
+    return ({exercise_id: in_file[exercise_id] for exercise_id in needed},
+            {exercise_id: in_file[exercise_id] for exercise_id in updated if exercise_id in in_file})
 
 
 def _upload(backend, path: str, data: bytes) -> None:
@@ -265,9 +274,14 @@ def write_sense(db, sense_id: int, language_id: int, *, insert_rows: Sequence[di
         deleted = set(delete_ids)
         needed = [exercise_id for exercise_id in current_ids
                   if exercise_id not in deleted and exercise_id not in updates]
-        exercises = _base_contents(backend, sense_id, language_id, current, needed)
-        exercises.update(updates)
-        exercises.update(insert_contents)
+        exercises, old = _base_contents(backend, sense_id, language_id, current, needed,
+                                        [*updates, *(i for i in insert_ids if i in deleted)])
+        # An insert is stamped only when it takes over the id of a row it replaces.
+        exercises.update({exercise_id: question.stamp(content, old.get(exercise_id), new)
+                          for exercise_id, content in updates.items()})
+        exercises.update({exercise_id: question.stamp(content, old.get(exercise_id), new)
+                          if exercise_id in deleted else content
+                          for exercise_id, content in insert_contents.items()})
         data = store.encode_sense_file(sense_id, language_id, new, exercises)
         path = store.content_path(language_id, sense_id, new)
         uploaded = bool(exercises)     # no row survives: no reader will ever ask for file N

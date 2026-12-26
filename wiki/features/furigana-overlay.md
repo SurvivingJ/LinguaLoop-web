@@ -1,7 +1,7 @@
 ---
 title: Furigana Overlay
 type: feature
-status: in-progress
+status: complete
 tech_page: furigana-overlay.tech.md
 last_updated: 2026-05-20
 open_questions:

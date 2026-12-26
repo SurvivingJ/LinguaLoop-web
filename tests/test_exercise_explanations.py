@@ -232,7 +232,9 @@ def test_a_regenerated_item_is_explained_afresh(monkeypatch):
                'prompt_version': xe.PROMPT_VERSION}
     db = FakeDB({'exercise_explanations': [
         {'exercise_id': EID, 'nl_language_id': EN, 'content_version': 0, 'payload': payload}]})
-    assert xe.prepare_items(db, [_item(version=1)], language_id=JA, nl_language_id=EN) == 1
+    changed = _item(version=1)
+    changed['content'] = {**changed['content'], 'question_version': 1}
+    assert xe.prepare_items(db, [changed], language_id=JA, nl_language_id=EN) == 1
     _wait_idle()
 
 

@@ -2,7 +2,7 @@
 title: UI Pages Overview
 type: page
 status: complete
-last_updated: 2026-11-16
+last_updated: 2026-12-22
 open_questions: []
 ---
 
@@ -10,9 +10,9 @@ open_questions: []
 
 ## Purpose
 
-LinguaDojo uses server-rendered Jinja2 templates with vanilla JavaScript for client-side interactivity. Each page is a standalone HTML template served by a Flask route. There is no SPA framework, no client-side router, and no separate frontend build step.
+LinguaDojo uses server-rendered Jinja2 templates with vanilla JavaScript for client-side interactivity. Each page is a standalone HTML template served by a Flask route. There is no SPA framework, no client-side router, and no bundler. Our own CSS and JS are minified once when the server starts.
 
-## Navigation and Layout (mobile redesign, 2026-11-16)
+## Navigation and Layout
 
 Every page sits in one app shell ([[pages/app-shell]], [[decisions/ADR-048-mobile-app-shell]]) in
 one of three modes:
@@ -40,7 +40,7 @@ All public pages are registered from the `PAGES` table in `web/pages.py` (`regis
 | `/` | (302 → `/login`) | Root redirect | |
 | `/login` | `login.html` | Email OTP login | *bare*. Calls `/api/auth/send-otp` + `/api/auth/verify-otp` |
 | `/signup` | `login.html` | Same template as login | *bare*. OTP flow with `is_registration=true` |
-| `/welcome` | `onboarding.html` | First-time user onboarding | *bare*. |
+| `/welcome` | `onboarding.html` | First-time user onboarding ([[pages/onboarding]]) | *bare*. |
 | `/language-selection` | `language_selection.html` | Pick target language | *task* (reached from the study-language chip and Me). Reads `/api/metadata` |
 | `/tests` | `test_list.html` | Browse ELO-matched test recommendations | *tab* (Tests). Calls `/api/tests/recommended` + `/api/tests/daily-load` |
 | `/session` | `study_session.html` | **Daily Session runner** — one ordered, interleaved queue of test slots + practice chunks on a single page, resumable | *tab* (Today; Practice with `?mode=practice`) on the start card and summary, *task* at runtime while an item runs (`LinguaShell.setTaskMode`). Calls `GET /api/study-session` (queue) → per-item players; completion via `POST /api/tests/daily-load/complete` (tests) and `POST /api/study-session/complete-block` (practice chunks). See [[pages/study-session]] |
@@ -51,32 +51,25 @@ All public pages are registered from the `PAGES` table in `web/pages.py` (`regis
 | `/test/<slug>/pitch-accent` | `test_pitch_accent.html` | Japanese pitch-accent trainer (Quick + Contour) | *task*. Calls `/api/tests/test/<slug>` then `/api/tests/<slug>/submit-pitch-accent` |
 | `/test/<slug>/dictation` | `test_dictation.html` | Listen + type the full transcript | *task*. Calls `/api/tests/test/<slug>` then `/api/tests/<slug>/submit-dictation` |
 | `/classifier-drill` | `classifier_drill.html` | Chinese classifier (量词) infinite drill, MC + Typed | *task* (from Me / desktop bar, zh only). Calls `/api/classifier-drill/*` |
-| `/grammar-drill` | `grammar_drill.html` | Chinese grammar drills: 39 topics, four-stage ladder, Mixed review, Endless ([[features/grammar-drills]]) | *task* (from Me, zh only). Loads `static/data/grammar/zh/*.json`; progress in localStorage, copied to the server through `POST /api/grammar-drill/round` and `GET /api/grammar-drill/progress` (2026-11-27, migration pending; the page works without them) |
+| `/grammar-drill`, `/grammar-drill/zh`, `/grammar-drill/ja` | `grammar_drill*.html` | Grammar drills per study language; the plain address sends the browser to its language ([[features/grammar-drills]], [[features/japanese-grammar-drill]]) | *task* (from Practice). Content from static files; progress in localStorage and `/api/grammar-drill/*` |
+| `/particle-drill` | `particle_drill.html` | Japanese particle ladder ([[features/particle-drill]]) | *task*, ja only |
+| `/conjugation-drill`, `/reading-drill` | `conjugation_drill.html`, `reading_drill.html` | Japanese verb and adjective forms; kanji readings ([[features/japanese-grammar-drill]]) | *task*, ja only |
+| `/idiom-trainer`, `/idiom-trainer/zh`, `/idiom-trainer/ja` | `idiom_trainer*.html` | Idioms: 成语 and 四字熟語 ([[features/idiom-trainer]]) | *task* |
 | `/dual-translation` | `dual_translation.html` | L1→L2 back-translation practice + graded feedback | *task*. Calls `/api/dual-translation/next` + `/submit` |
 | `/dual-translation/profile` | `dual_translation_profile.html` | Ranked error-profile dashboard | *task*, Back = history (from Me). Calls `/api/dual-translation/profile` |
-| ~~`/listening-lab`, `/listening-lab/<slug>`~~ **(removed 2026-09-21 — archived)** | `listening_lab_list.html`, `listening_lab.html` | Listening Lab (feature-flagged — registered only when enabled) | |
-| `/profile` | `profile.html` | ELO summary, token balance, history | *tab* (**Me**): also the settings hub on phones — Study Plan, Calibration, Word List, DT error profile, Measure Words / Counters, Language Selection, appearance / theme / UI-language pickers, Report, Logout. Calls `/api/users/elo` + `/api/users/tokens` + `/api/tests/history` |
+| `/profile` | `profile.html` | ELO summary, history, settings | *tab* (**Me**): also the settings hub on phones — Study Plan, Calibration, Word List, DT error profile, Measure Words / Counters, Language Selection, appearance / theme / UI-language pickers, Report, Logout. Calls `/api/users/elo` + `/api/tests/history` |
+| `/test/<slug>/shadowing` | `test_shadowing.html` | Say each line back after the speaker ([[features/shadowing]]) | *task*. Calls `/api/tests/<id>/shadowing`; the voice never leaves the device |
+| `/placement` | `placement.html` | Adaptive vocabulary placement ([[features/vocab-placement]]) | *task*. Calls `/api/calibration/placement/*` |
+| `/knowledge` | `knowledge.html` | "My vocabulary" report ([[features/knowledge-report]]) | from Me. Calls `/api/knowledge/*` |
+| `/root-garden` | `root_garden.html` | The learner's words as a tree ([[features/root-garden]]) | from Me. Calls `/api/knowledge/root-garden` |
+| `/manifest.webmanifest` | (built in `web/pages.py`) | Lets a phone install the app (ADR-081) | No service worker |
 | `/flashcards` | `flashcards.html` | FSRS review session | *task*. Calls `/api/flashcards/due` + `/api/flashcards/review` |
 | `/test/<slug>/prestudy` | `test_prestudy.html` | Test prestudy (word prime before a test) | *task*. See [[features/test-prestudy]] |
 | `/word-list` | `word_list.html` | Learner's word list | *task* (from Me / desktop user menu). |
 | `/calibration` | `calibration.html` | Vocabulary calibration | *task* (from Me / desktop bar). See [[features/calibration]] |
 | `/counter-drill` | `counter_drill.html` | Japanese counter drill | *task* (from Me / desktop bar, ja only). |
-| ~~`/exercises`~~ | — | **RETIRED 2026-07-14 (TASK-220)** — route + `exercises.html` deleted; practice now lives in the `/session` runner | `/api/exercises/session` 302s to `/api/practice/session` |
-| ~~`/mysteries`~~ **(removed 2026-09-21 — archived)** | `mystery_list.html` | Browse available mysteries | Calls `/api/mystery/` + `/api/mystery/recommended` |
-| ~~`/mystery/<slug>`~~ **(removed 2026-09-21 — archived)** | `mystery.html` | Play a 5-scene mystery | Calls `/api/mystery/<slug>`, `/scene/<n>`, `/scene/<n>/submit`, `/submit` |
-| ~~`/conversations`~~ **(removed 2026-09-21 — archived)** | `conversation_list.html` | Browse generated conversations | Calls `/api/conversations/` |
-| ~~`/conversation/<id>`~~ **(removed 2026-09-21 — archived)** | `conversation_reader.html` | Read a single conversation with full turns | Calls `/api/conversations/<id>` |
-| ~~`/vocab-dojo`~~ | — | **RETIRED 2026-07-14 (TASK-220)** — route + `vocab_dojo.html` deleted; ladder/gates/stress-test are served by the unified Practice player | `/api/vocab-dojo/session` 302s to `/api/practice/session?mode=acquisition` |
 | `/admin/vocab-preview` | `admin_vocab_preview.html` | Per-word exercise spot-check UI | *tab* (base shell; admin). Calls `/api/admin/vocab/word/<sense_id>/preview` |
 | `/logout` | (302 → `/login`) | Frontend clears tokens; server-side just redirects | |
-
-## Admin-only pages (admin_app.py)
-
-Available only when the local admin variant is running. Not registered in production.
-
-| Route | Template | Purpose |
-|-------|----------|---------|
-| `/admin` | `admin_dashboard.html` | Pipeline dashboard — tabs (corpus, topics, tests, exercises, style, pinyin, full pipeline, vocab generate, L1 audio backfill, IRT calibration) plus a Model Arena tab |
 
 ## Shared Template
 
@@ -85,11 +78,10 @@ Available only when the local admin variant is running. Not registered in produc
 ## Client-Side Architecture
 
 - **No SPA framework.** Each page is loaded as a full HTML render; client-side JS uses `fetch()` to talk to `/api/*` endpoints.
-- **Auth state** is held in localStorage via the Supabase Auth JS client (`@supabase/supabase-js`). The JWT is included on every API call as `Authorization: Bearer <token>`.
+- **Auth state**: a remembered device keeps the short-lived access token in `localStorage`, any other in `sessionStorage`; the refresh token is an HttpOnly cookie scripts cannot read ([[decisions/ADR-084-csp-enforced-and-access-token-storage]]). Every API call sends `Authorization: Bearer <token>` through `authFetch` (`static/js/pages/base.js`). The browser never talks to Supabase directly.
 - **i18n** lives in `static/i18n/` — JSON dictionaries per locale. The `window.LINGUADOJO` global exposes the current locale and a `t(key)` helper.
 - **Audio** for listening tests and L1 vocab exercises is served from `audio.linguadojo.com` (Cloudflare R2). The frontend constructs `audio_url` from the slug if not pre-computed.
 - **Themes** are applied before first paint by `static/js/pages/base-head.js` and managed by `window.LinguaTheme` (`static/js/theme-manager.js`): the default "Dojo" palette (light/dark, follows the system unless forced) plus Still Water, Midnight, Sakura, Forest and Inkstone & Vermilion. See [[pages/app-shell]].
-- **Admin dashboard** consumes SSE streams from `/admin/api/task-status/<task_id>` to render live progress.
 
 ## Static Assets
 
@@ -97,11 +89,11 @@ Available only when the local admin variant is running. Not registered in produc
 static/
 ├── css/        # styles.css (tokens, six themes, shared .ld-* components, Bootstrap restyle),
 │               # redesign/*.css (per-area, loaded on every page), pages/*.css, dt-repair.css
-├── js/         # Per-page bundles + admin-dashboard.js + exercise-renderers.js (per-type rendering)
+├── js/         # pages/ (one file per page), session/ (daily session runner), seals/, grammar/, particles/, idioms/, prestudy/
 └── i18n/       # JSON locale dictionaries
 ```
 
-`static/js/exercise-renderers.js` is the renderer registry for the 21 exercise types — `renderPhonetic`, `renderCloze`, `renderJumbledSentence`, `renderFlashcard`, etc.
+`static/js/exercise-renderers.js` is the renderer registry for the 22 exercise types in use — `renderPhonetic`, `renderCloze`, `renderJumbledSentence`, `renderFlashcard`, etc.
 
 ## Related Pages
 

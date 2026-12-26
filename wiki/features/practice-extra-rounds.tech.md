@@ -1,9 +1,9 @@
 ---
 title: Practice Extra Rounds — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: practice-extra-rounds.md
-last_updated: 2026-11-23
+last_updated: 2026-12-23
 dependencies:
   - "get_practice_session (RPC)"
   - "get_review_ahead_items (RPC, new)"
@@ -73,6 +73,12 @@ content with one `store.hydrate` call just before the script variant (see
 [[features/practice-engine.tech]] "Exercise content hydration"). `extra.reviews_served` /
 `new_words_served` are counted before hydration, so they can overstate when an item is dropped
 (no client reads them).
+
+### `GET /api/study-session/word-stats?language_id=L&scope=practice`
+Returns `{due_by_type: {ladder: [{ladder_level, exercise_type, words}], flashcards, drill}}` (null when
+the read fails) from `practice_due_breakdown(user, language, local date)`. The ladder part counts the first
+pick of `ladder_due_exercises`, the list review rounds serve. Drawn by `static/js/session/due.js` into every
+`[data-session-due]` box: on load, and after each round once its saves are done. TASK-1379.
 
 ## Service
 `PracticeSessionService.get_extra_round(user_id, language_id, reviews, new_words, exclude_sense_ids)`

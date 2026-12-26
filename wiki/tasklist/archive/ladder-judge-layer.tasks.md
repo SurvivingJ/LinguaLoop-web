@@ -16,9 +16,9 @@ governing spec — there is no separate feature/tech page; this breakdown plus
 the audit's Part B is the contract.
 
 **Problem (audit B1).** Comprehension tests run two judges
-([question_generator.py:446-505](../../services/test_generation/agents/question_generator.py#L446-L505));
+(`question_generator.py:446-505` (file since removed));
 the vocabulary ladder judges **only L3 cloze**
-([exercise_renderer.py:276-342](../../services/vocabulary_ladder/exercise_renderer.py#L276-L342)).
+(`exercise_renderer.py:276-342` (file since removed)).
 L1, L5, L6, L7, L8 ship with structural validation only, and P1's 10 sentences
 — which every downstream level inherits — have no judge at all.
 
@@ -34,23 +34,23 @@ These bind the whole phase. Changing one of them changes several tasks.
 
 1. **Reuse the existing `judges/` package and contract.** Every new judge lives
    in `services/exercise_generation/judges/`, loads its prompt+model via
-   [get_template_config](../../services/prompt_service.py#L8) (per-language row,
+   `get_template_config` (file since removed) (per-language row,
    no silent fallback), calls `services.llm_service.call_llm` with
    `pipeline='vocab_ladder'`, logs to `llm_calls`, and is **fail-open**: any
    error (template missing, LLM failure, malformed response) behaves as if the
-   judge were absent. This is the [base.py](../../services/exercise_generation/judges/base.py)
-   `safe_accept` / [cloze.py](../../services/exercise_generation/judges/cloze.py)
+   judge were absent. This is the `base.py` (file since removed)
+   `safe_accept` / `cloze.py` (file since removed)
    `_all_keep` contract — do not invent a new failure mode.
 
 2. **Two judge shapes, picked by what the level drops.**
-   - **Filter shape** (like [cloze.py](../../services/exercise_generation/judges/cloze.py)
+   - **Filter shape** (like `cloze.py` (file since removed)
      `filter_distractors → (kept, judge_meta)`): used where the level has a list
      of distractors and we drop the bad ones — **L1**, **L5**. Polarity is the
      cloze polarity: *reject a distractor that could itself be a correct answer*
      (a real collocate, a synonym, an also-acceptable option); *keep* genuine
      wrong options. Skip the variant (return `None`) if fewer than 3 survive,
-     exactly like the L3 path at [exercise_renderer.py:320-325](../../services/vocabulary_ladder/exercise_renderer.py#L320-L325).
-   - **Verdict shape** (like [distractor_plausibility.py](../../services/exercise_generation/judges/distractor_plausibility.py)
+     exactly like the L3 path at `exercise_renderer.py:320-325` (file since removed).
+   - **Verdict shape** (like `distractor_plausibility.py` (file since removed)
      → `JudgeOutcome`): used where the level has a single crafted-wrong artifact
      to validate, not a distractor list — **L8** (one `error_collocate`), **L7**
      (one `incorrect_sentence`), **L6** (three `wrong_sentences`, judged per
@@ -64,11 +64,11 @@ These bind the whole phase. Changing one of them changes several tasks.
    collocates) and L8 (verdict over the single `error_collocate`: the error word
    must be judged a genuine non-collocate, else the exercise is wrong). This is
    the semantic replacement for the brittle `_l8_correctness_ok` string-match
-   retry at [prompt3_transforms.py:124-139](../../services/vocabulary_ladder/asset_generators/prompt3_transforms.py#L124-L139).
+   retry at `prompt3_transforms.py:124-139` (file since removed).
 
 4. **P1 sentence judge must preserve sentence indices.** Sentence positions are
    referenced positionally everywhere — `SENTENCE_ASSIGNMENTS_A/B`,
-   `L7_CORRECT_INDICES_A/B` ([config.py:481-504](../../services/vocabulary_ladder/config.py#L481-L504)).
+   `L7_CORRECT_INDICES_A/B` (`config.py:481-504` (file since removed)).
    Physically removing a flagged sentence renumbers the pool and silently
    repoints every level. Therefore the P1 judge **never deletes a sentence
    in place**. It (a) judges all sentences, (b) attempts one targeted P1 repair
@@ -87,7 +87,7 @@ These bind the whole phase. Changing one of them changes several tasks.
    these keys from `exercises.tags` joined to `word_assets.prompt_version`.
 
 6. **L1 distractor polarity is audio-confusability, not spelling.** Per project
-   memory [[l1-is-listening]]: L1 distractors must be audio-confusable and never
+   memory `l1-is-listening` (a working note outside this wiki): L1 distractors must be audio-confusable and never
    merely visually similar, in **every** language. The L1 judge must REJECT a
    distractor that is (a) not a real word, (b) a synonym of the target, or
    (c) selected on spelling similarity with no phonetic confusability
@@ -97,7 +97,7 @@ These bind the whole phase. Changing one of them changes several tasks.
 7. **Judge confidence is a 5-point Likert rating, never a raw 0.0-1.0 float.**
    Every judge prompt that reports a strength/confidence emits an integer
    `rating` 1-5 per item, mapped to a verdict by
-   [likert_to_verdict](../../services/test_generation/schemas.py#L50)
+   `likert_to_verdict` (file since removed)
    (5/4 → accept, 3 → flag, 2/1 → reject) — the same cut points the v3
    distractor judge uses (project memory [[tasklist/distractor-judge-calibration.tasks]]), which
    roughly halved good-item false-rejects and keeps the cut points tunable
@@ -124,7 +124,7 @@ These bind the whole phase. Changing one of them changes several tasks.
 **Description:**
 Today `_render_cloze` returns a single `__judge_meta` sidecar that
 `build_rows` lifts into `tags['cloze_judge']`
-([exercise_renderer.py:118-128](../../services/vocabulary_ladder/exercise_renderer.py#L118-L128)).
+(`exercise_renderer.py:118-128` (file since removed)).
 Generalize this so any renderer can attach one or more named judge metas.
 Replace the single `__judge_meta` convention with `__judge_metas: {judge_key:
 meta_dict}` (keep reading the legacy `__judge_meta` for the cloze path during
@@ -168,7 +168,7 @@ sentences]`. Per-language cfg cache like the other judges.
 **Acceptance Criteria:**
 - [ ] Returns exactly `len(sentences)` outcomes, order-aligned.
 - [ ] Length-mismatch and non-dict responses → safe-accept all (mirror
-      [distractor_plausibility.py:157-171](../../services/exercise_generation/judges/distractor_plausibility.py#L157-L171)).
+      `distractor_plausibility.py:157-171` (file since removed)).
 - [ ] Missing template / LLM error → safe-accept all, warning logged.
 - [ ] Unit tests: clean sentence → accept; wrong-sense homonym → reject;
       off-register → flag/reject; fail-open paths.
@@ -208,7 +208,7 @@ not a homograph), consistent with the Chinese P1 rule set.
       see "Model choices" note below).
 - [ ] `$PROMPT$`-quoted; `ON CONFLICT (task_name, language_id, version) DO
       NOTHING`; wrapped in `BEGIN; … COMMIT;` like
-      [cloze_distractor_quality.sql](../../migrations/cloze_distractor_quality.sql).
+      `cloze_distractor_quality.sql` (file since removed).
 - [ ] Output schema in the prompt exactly matches the parser in TASK-402.
 - [ ] Migration header documents the output schema and the model rationale.
 
@@ -232,7 +232,7 @@ task_name='ladder_p1_sentence_judge';` returns two active rows.
 **Description:**
 Run `judge_p1_sentences` in `VocabAssetPipeline.generate_for_sense` **after** P1
 structural validation succeeds and **before** the variant fan-out
-([asset_pipeline.py:107-129](../../services/vocabulary_ladder/asset_pipeline.py#L107-L129)).
+(`asset_pipeline.py:107-129` (file since removed)).
 Per decision 4: collect rejected sentence indices; attempt **one** targeted P1
 repair of only those sentences via the existing `p1_gen.repair` path
 (extend it to accept a sentence-index subset, or regenerate + splice by index —
@@ -242,7 +242,7 @@ final per-sentence verdicts into the `prompt1_core` asset's
 already exists). Block the asset (`is_valid=False`, return early like the P1
 validation failure path) only if surviving acceptable sentences <
 `P1_MIN_ACCEPTABLE_SENTENCES` (new constant in
-[config.py](../../services/vocabulary_ladder/config.py), default 6). Never delete
+`config.py` (file since removed), default 6). Never delete
 or reorder sentences.
 
 **Acceptance Criteria:**
@@ -276,7 +276,7 @@ sense with ≥5 bad sentences is blocked.
 **Description:**
 New `services/exercise_generation/judges/l1_distractor.py`. Filter shape
 (decision 2), polarity per decision 6. Public API mirrors
-[cloze.py](../../services/exercise_generation/judges/cloze.py):
+`cloze.py` (file since removed):
 `filter_l1_distractors(db, target, distractors, language_id) -> (kept,
 judge_meta)`. Reject any distractor that is not a real word, is a synonym of the
 target, or is only visually similar without audio-confusability. `judge_meta`
@@ -310,8 +310,8 @@ homophone / minimal-pair / mishearable-rhyme acceptance and the spelling-only +
 synonym + non-word rejects. The Chinese prompt encodes **声调混淆** (tone
 confusability) acceptance and rejects pure homographs, synonyms, and
 visually-similar-but-tonally-distinct chars — consistent with the Chinese P2 L1
-block in [cloze_distractor_quality.sql:147-155](../../migrations/cloze_distractor_quality.sql#L147-L155)
-and memory [[l1-is-listening]].
+block in `cloze_distractor_quality.sql:147-155` (file since removed)
+and memory `l1-is-listening` (a working note outside this wiki).
 
 **Acceptance Criteria:**
 - [ ] Two active rows (lang 2 + lang 1); model+provider populated.
@@ -332,7 +332,7 @@ and memory [[l1-is-listening]].
 **Depends On:** TASK-405, TASK-406
 
 **Description:**
-In `_render_phonetic` ([exercise_renderer.py:179-215](../../services/vocabulary_ladder/exercise_renderer.py#L179-L215)),
+In `_render_phonetic` (`exercise_renderer.py:179-215` (file since removed)),
 run `filter_l1_distractors` over the 3 option distractors before building the
 MCQ. If fewer than 3 survive, return `None` (skip the variant), matching the L3
 contract. Attach `__judge_metas['l1_distractor']`. Drop rejected distractors'
@@ -418,14 +418,14 @@ and measure-word/aspect interactions.
 **Depends On:** TASK-408, TASK-409
 
 **Description:**
-L5: in `_render_collocation_gap` ([exercise_renderer.py:392-431](../../services/vocabulary_ladder/exercise_renderer.py#L392-L431))
+L5: in `_render_collocation_gap` (`exercise_renderer.py:392-431` (file since removed))
 run `filter_collocation_distractors`; `<3` survivors → skip variant; attach
 `__judge_metas['collocation']`. L8: in `_render_collocation_repair`
-([exercise_renderer.py:510-543](../../services/vocabulary_ladder/exercise_renderer.py#L510-L543))
+(`exercise_renderer.py:510-543` (file since removed))
 run `judge_collocation_repair`; on `reject` return `None`; attach the verdict to
 `__judge_metas['collocation']`. Then **remove** the post-parse
 `_l8_correctness_ok` retry/drop block in
-[prompt3_transforms.py:124-139](../../services/vocabulary_ladder/asset_generators/prompt3_transforms.py#L124-L139)
+`prompt3_transforms.py:124-139` (file since removed)
 (decision 3 supersedes it) — keep the cheaper pre-LLM `_can_generate_l8`
 whole-word gate, which is structural, not semantic.
 
@@ -491,7 +491,7 @@ Append en + zh rows for `ladder_sentence_validity_judge` to
 list of (sentence, labeled-reason) pairs and rules per sentence on
 "wrong-only-for-the-labeled-reason". Chinese prompt must cover the L6 error
 taxonomy already encoded in the zh P2 prompt (量词/体标/语序/方向补语 — see
-[cloze_distractor_quality.sql:183-188](../../migrations/cloze_distractor_quality.sql#L183-L188)).
+`cloze_distractor_quality.sql:183-188` (file since removed)).
 
 **Acceptance Criteria:**
 - [ ] Two active rows (lang 2 + lang 1); model+provider populated.
@@ -512,11 +512,11 @@ taxonomy already encoded in the zh P2 prompt (量词/体标/语序/方向补语 
 **Depends On:** TASK-411, TASK-412
 
 **Description:**
-L6: in `_render_semantic_discrimination` ([exercise_renderer.py:433-472](../../services/vocabulary_ladder/exercise_renderer.py#L433-L472))
+L6: in `_render_semantic_discrimination` (`exercise_renderer.py:433-472` (file since removed))
 judge the 3 `wrong_sentences` (paired with their explanations as the labeled
 reason); drop rejected ones; if `<3` survive, return `None` (L6 needs exactly 3
 wrong + 1 correct). L7: in `_render_spot_incorrect`
-([exercise_renderer.py:474-508](../../services/vocabulary_ladder/exercise_renderer.py#L474-L508))
+(`exercise_renderer.py:474-508` (file since removed))
 judge the single `incorrect_sentence` against its `error_description`; on
 `reject`, return `None`. Attach `__judge_metas['sentence_validity']` in both.
 
@@ -546,7 +546,7 @@ exercise counts pulled from `exercises.tags.<judge>_judge.rejected` joined to
 `word_assets.prompt_version` (via `exercises.word_asset_id`). Surfaces a
 reject-rate so prompt regressions are visible before learners see them. Ship in
 a new `migrations/phase16_ladder_judge_reject_rates.sql`. Follow
-[migrations/CLAUDE.md](../../migrations/CLAUDE.md): if it redefines an existing
+`migrations/CLAUDE.md` (file since removed): if it redefines an existing
 view, search + archive superseded files.
 
 **Acceptance Criteria:**

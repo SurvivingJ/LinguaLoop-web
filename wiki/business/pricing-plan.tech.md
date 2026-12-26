@@ -25,7 +25,7 @@ open_questions:
 
 # LinguaDojo Pricing Plan — Technical Specification
 
-This page specifies how [[business/pricing-plan]] is implemented on the existing scaffolding. The decision is recorded in [[decisions/ADR-047-credits-and-subscription-model]]. Current schema is in [[database/schema.tech]]. The legacy design is in [[features/token-economy.tech]]. Roles are in [[business-rules/auth-and-access]].
+This page specifies how [[business/pricing-plan]] is implemented on the existing scaffolding. The decision is recorded in [[decisions/ADR-089-credits-and-subscription-model]]. Current schema is in [[database/schema.tech]]. The legacy design is in [[archive/features/token-economy.tech]]. Roles are in [[business-rules/auth-and-access]].
 
 ## Architecture Overview
 
@@ -64,7 +64,7 @@ This page specifies how [[business/pricing-plan]] is implemented on the existing
 | Item | State | Evidence |
 |---|---|---|
 | Tests charged | **Never.** Every submission is recorded as free. | `routes/tests/submit.py:103` `'p_was_free_test': True` |
-| Payment routes | `GET /api/payments/token-packages` and `POST /api/payments/create-intent` only. **No webhook route.** [[features/token-economy.tech]] lists `POST /api/payments/webhook`, which is stale. | `routes/payments.py:18,24` |
+| Payment routes | `GET /api/payments/token-packages` and `POST /api/payments/create-intent` only. **No webhook route.** [[archive/features/token-economy.tech]] lists `POST /api/payments/webhook`, which is stale. | `routes/payments.py:18,24` |
 | Payment crediting | `PaymentService.handle_successful_payment` exists. It retrieves the intent, reads `metadata.user_id`, `package_id` and `tokens`, and has a duplicate-row idempotency check. Nothing calls it. | `services/payment_service.py:229–` |
 | Stripe config | `STRIPE_SECRET_KEY` only. No webhook signing secret, no price IDs. | `config.py:401` |
 | Token packs | `config.py` has `starter_10` A$1.99, `popular_50` A$7.99 and `premium_200` A$19.99. Token costs are `take_test=1`, `generate_test=5`, with `DAILY_FREE_TOKENS=2`. These conflict with the DB tier seed. | `config.py:377–395` |
@@ -452,7 +452,7 @@ These are specified in a future `features/classes-and-assignments` page, which d
    - **Rationale:** Avoids breaking existing RPCs and history. The UI label "credits" is cosmetic.
    - **Alternatives rejected:** a new `credit_*` schema. It needs a backfill and dual-write period for 18 users' worth of value, so it is not worth it.
 3. **Decision: webhook-driven state with a `billing_events` idempotency table.**
-   - **Rationale:** Providers retry, so duplicate delivery must be harmless. The existing duplicate check is a read-then-write race (see [[features/token-economy.tech]]).
+   - **Rationale:** Providers retry, so duplicate delivery must be harmless. The existing duplicate check is a read-then-write race (see [[archive/features/token-economy.tech]]).
    - **Alternatives rejected:** client-side success callbacks. These can be forged and are lost if the tab closes.
 4. **Decision: the DT fair-use cap is count-based; the token budget becomes a per-tier backstop.**
    - **Rationale:** At 2–3k tokens per grade, a 20k-token budget cannot deliver an advertised 25 a day. Learners understand counts, not tokens.
@@ -524,9 +524,9 @@ These are specified in a future `features/classes-and-assignments` page, which d
 ## Related Pages
 - [[business/pricing-plan]] — Prose counterpart
 - [[business/business-case]] — Why these prices
-- [[decisions/ADR-047-credits-and-subscription-model]] — Decision record
+- [[decisions/ADR-089-credits-and-subscription-model]] — Decision record
 - [[database/schema.tech]] — Current schema
-- [[features/token-economy.tech]] — Legacy design (partly stale: lists a webhook route that does not exist)
+- [[archive/features/token-economy.tech]] — Legacy design (partly stale: lists a webhook route that does not exist)
 - [[business-rules/auth-and-access]] — Roles (the Free = 2 tests a day row conflicts with the production seed)
 - [[decisions/ADR-044-dt-single-call-generative-grader]] — DT cost basis
 - [[decisions/ADR-014-batch-service-credential]] — Batch token scope

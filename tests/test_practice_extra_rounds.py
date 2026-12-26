@@ -311,3 +311,13 @@ def test_extra_new_words_come_as_one_drill_block(monkeypatch):
     assert [w['sense_id'] for w in out['intro_drill']['words']] == [1, 2, 3, 4, 5]
     assert out['extra']['new_words_served'] == 5
     assert out['items'] == []                       # word 2 is drilled, not laddered
+
+
+def test_a_words_ladder_test_comes_with_its_exercise_only():
+    gate = lambda sid: {'is_gate_marker': True, 'sense_id': sid, 'mode': 'maintenance'}
+    due = [_item(1, 'maintenance'), gate(1), _item(7, 'maintenance'), gate(7), _item(2, 'maintenance')]
+    s = _svc(_state(), {'get_practice_session': lambda p: {'items': due},
+                        'get_review_ahead_items': lambda p: []})
+    out = s.get_extra_round('u', 1, reviews=True, new_words=0, exclude_sense_ids=[7])
+    assert [(i['sense_id'], bool(i.get('is_gate_marker'))) for i in out['items']] == [
+        (1, False), (1, True), (2, False)]

@@ -1,6 +1,6 @@
 ---
 title: "ADR-024: Vocabulary ranks test candidates; difficulty stays ELO-mediated"
-status: proposed
+status: accepted
 date: 2026-09-08
 ---
 

@@ -38,7 +38,7 @@ and wrap `auth.uid()` / `auth.role()` in RLS policies in a scalar sub-select.
 
 **Files to Create / Modify:**
 - `migrations/latency_2026_11_db.sql` — the migration (idempotent).
-- `migrations/latency_2026_11_db_rollback.sql` — exact rollback (not applied).
+- `migrations/archive/latency_2026_11_db_rollback.sql` — exact rollback (not applied).
 
 **Verification:** `SELECT public.resolve_plan_timezone('Asia/Tokyo')` under `EXPLAIN ANALYZE`
 is < 1 ms; rerun the advisor.

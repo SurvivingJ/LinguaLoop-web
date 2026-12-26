@@ -1,7 +1,7 @@
 ---
 title: Vocabulary placement — Technical Specification
 type: feature-tech
-status: planned
+status: complete
 prose_page: ./vocab-placement.md
 last_updated: 2026-11-18
 dependencies:

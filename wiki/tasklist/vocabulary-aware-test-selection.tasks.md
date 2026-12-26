@@ -15,7 +15,7 @@ time of writing: TASK-743.
 
 **Before starting any task, verify its status against source.** Wiki tasklists
 in this repo mark shipped work as not started
-([[tasklist-status-drifts-from-code]]).
+(`tasklist-status-drifts-from-code` (a working note outside this wiki)).
 
 **Standing constraints for every task here**
 - Migrations: idempotent `CREATE OR REPLACE`, header stating problem / fix /
@@ -104,7 +104,7 @@ content was seeded from. Anchors pair `dim_complexity_tiers.initial_elo`
 
 **The ELO half must be read from `dim_complexity_tiers` at call time, not
 hardcoded.** Three copies of the difficulty→tier bands already have to be kept
-in step ([[two-difficulty-to-tier-maps]]); this must not become a fourth.
+in step (`two-difficulty-to-tier-maps` (a working note outside this wiki)); this must not become a fourth.
 
 **Acceptance Criteria:**
 - [ ] `public.calibration_zipf_to_elo(numeric) RETURNS integer`, `IMMUTABLE`-safe or `STABLE` as the tier read requires.

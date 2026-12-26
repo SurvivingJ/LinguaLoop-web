@@ -1,7 +1,7 @@
 ---
 title: Dual Translation
 type: feature
-status: in-progress
+status: complete
 tech_page: ./dual-translation.tech.md
 last_updated: 2026-11-23
 open_questions:
@@ -89,7 +89,7 @@ flashcards — the core LinguaDojo audience. It closes the loop from passive rec
 ## Constraints & Edge Cases
 - **Reference-based, not open-ended.** Because every reproduction is graded against an existing
   gold L2, a large share of grading is deterministic and free. The pipeline is designed
-  diff-first ([[algorithms/translation-grading-cascade]]).
+  diff-first ([[archive/algorithms/translation-grading-cascade]]).
 - **Understandability and Accuracy are weighted highest; Naturalness is lowest and overridable.**
   A heavily non-native but fully intelligible reproduction must not be over-penalised
   (Munro & Derwing). Pedagogy and cost align here — the fuzzy dimension is also the expensive
@@ -133,7 +133,7 @@ error-vs-mistake gate, and promotion threshold.
 - [[features/dual-translation.tech]] — architecture, data model, grading pipeline (Feature 1)
 - [[features/test-sentence-references]] — where the passages and their native-language references come from
 - [[features/dual-translation-remediation.tech]] — error synthesis + spaced remediation (Feature 2)
-- [[algorithms/translation-grading-cascade]] — Tier 0 deterministic + OpenRouter cascade
+- [[archive/algorithms/translation-grading-cascade]] — Tier 0 deterministic + OpenRouter cascade
 - [[business-rules/translation-error-taxonomy]] — error taxonomy and promotion rules
 - [[features/dictation]] — reuses the same Levenshtein diff grader for Tier 0
 - [[tasklist/fixes-2026-11-16.tasks]] — open items from the 2026-11-16 fixes
@@ -142,4 +142,4 @@ error-vs-mistake gate, and promotion threshold.
 - [[evaluations/dt-free-grader-goldset-2026-11-23]] — gold-set check of the free models in use
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] and [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposals
 - [[features/flashcards]] — reuses FSRS-4 for remediation card scheduling
-- [[decisions/ADR-014-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]], [[decisions/ADR-016-per-pair-error-taxonomy]], [[decisions/ADR-017-dual-translation-standalone-l1l2-mvp]]
+- [[decisions/ADR-088-reference-first-grading]], [[decisions/ADR-015-eager-error-explanations]], [[decisions/ADR-016-per-pair-error-taxonomy]], [[decisions/ADR-017-dual-translation-standalone-l1l2-mvp]]

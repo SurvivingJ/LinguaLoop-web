@@ -230,7 +230,7 @@ class LadderExerciseRenderer:
                     # ZH exercise so practice surfaces can serve either variant
                     # (see users.exercise_preferences.script_variant). Runs after
                     # judge sidecars are popped so __judge_* never leaks into hant.
-                    self._render_hant_mirror(content, language_id)
+                    self._render_hant_mirror(content, language_id, sense_id)
 
                     exercise_type = LADDER_LEVELS[level]['exercise_type']
 
@@ -387,7 +387,7 @@ class LadderExerciseRenderer:
         rows = []
         for item in items:
             content = dict(item.content)
-            self._render_hant_mirror(content, language_id)
+            self._render_hant_mirror(content, language_id, sense_id)
             tags = {'variant': variant['key'], 'generator': 'deterministic'}
             rows.append({
                 'id': str(uuid4()),
@@ -460,7 +460,7 @@ class LadderExerciseRenderer:
                 continue
 
             judge_metas = content.pop('__judge_metas', None) or {}
-            self._render_hant_mirror(content, language_id)
+            self._render_hant_mirror(content, language_id, sense_id)
 
             tags = {'variant': variant['key'], 'generator': 'llm_typed'}
             for judge_key, meta in judge_metas.items():
@@ -1124,7 +1124,8 @@ class LadderExerciseRenderer:
             self._script_converter = ScriptConverter.from_db(self.db)
         return self._script_converter
 
-    def _render_hant_mirror(self, content: dict, language_id: int) -> None:
+    def _render_hant_mirror(self, content: dict, language_id: int,
+                            sense_id: int | None = None) -> None:
         """Attach ``content['hant']`` — a Traditional-script mirror of every
         learner-visible TL string — for ZH exercises only (in place, no-op for
         other languages). Non-Han values (pinyin, English) pass through unchanged
@@ -1134,7 +1135,7 @@ class LadderExerciseRenderer:
         if language_id not in language_registry.ids_with('traditional_variants') or not isinstance(content, dict):
             return
         try:
-            content['hant'] = self._hant_converter().convert_content(content)
+            content['hant'] = self._hant_converter().convert_content(content, sense_id)
         except Exception as exc:
             logger.warning("hant mirror failed (sense content): %s", exc)
 

@@ -1,12 +1,11 @@
 ---
 title: ELO System — Implementation Analysis & Improvements
 type: algorithm
-status: in-progress
+status: complete
 tech_page: ./elo-implementation-analysis.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions:
   - "Is Glicko-2 worth the complexity over standard ELO for this use case?"
-  - "OPEN: apply the two pending migrations (skill_ratings_natural_key_unique.sql, then skill_ratings_writers_on_conflict.sql) so a first-ever simultaneous submission cannot create duplicate rating rows? Checked live 2026-11-23: neither is applied, no duplicates exist."
 ---
 
 # ELO System — Implementation Analysis & Improvements
@@ -37,9 +36,9 @@ The most significant discrepancy between documentation and code has a historical
 
 A test gets its initial rating when it is generated. The generation pipeline starts from the midpoint ELO of the topic's age tier (`dim_complexity_tiers.initial_elo`) and nudges it up or down by a small lexical-complexity score of the passage (`seed_test_elo` in `services/test_generation/difficulty_scorer.py`); if the scorer fails, the tier midpoint is used. The orchestrator then writes one `test_skill_ratings` row per applicable test type (`insert_test_skill_ratings` in `services/test_generation/database_client.py`). Checked live 2026-11-23: all 488 active tests have rating rows, so no backfill is needed. The older scripts/backfill_test_skill_ratings.py (which mapped difficulty 1 to 9 onto ELO 800 to 2000) has been **deleted**: it was obsolete, and because the tables have no uniqueness on the natural key it could have inserted duplicate rows. Sentinel tests used by the drill trainers (such as the measure-word drill) get their rating row from the submission function on first use (test ELO 1400). Users start at 1200 on their first submission per language and test type.
 
-### Known limitation: duplicate rating rows on a simultaneous first submission
+### Closed: duplicate rating rows on a simultaneous first submission
 
-`user_skill_ratings` and `test_skill_ratings` have only a surrogate primary key (`id`). Nothing in the database makes `(user_id, language_id, test_type_id)` or `(test_id, test_type_id)` unique. `process_test_submission` now reads these rows with `FOR UPDATE`, which serialises submissions that find an existing row, but a lock cannot cover a row that does not exist yet, so two simultaneous first-ever submissions can each insert one. Checked live 2026-11-23: no duplicates exist. Two migrations that close this are written and **pending** (not applied): `migrations/skill_ratings_natural_key_unique.sql` (unique indexes) and `migrations/skill_ratings_writers_on_conflict.sql` (the submission functions use `ON CONFLICT`); they must be applied in that order. See [[algorithms/elo-implementation-analysis.tech]].
+Each rating now has a natural key in the database: `user_skill_ratings (user_id, language_id, test_type_id)` and `test_skill_ratings (test_id, test_type_id)` are unique, and the submission functions insert with `ON CONFLICT` and re-read the row. Two simultaneous first submissions can no longer create two rows. (Until late November 2026 only `id` was a key.)
 
 ## Other Discrepancies
 

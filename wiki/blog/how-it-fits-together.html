@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it fits together</title>
+<meta name="claude:search" content="How it fits together: an article on how the LinguaDojo language app works, with interactive figures. One server, one database, some files, and a few services that do what they are best at. Follow a request and you have seen most of it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">How it is built</p><h1>How it fits together</h1><p>One server, one database, some files, and a few services that do what they are best at. Follow a request and you have seen most of it.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">构</span></div></div>
+<div class="wrap">
+<div class="lab first" id="arch-lab"><h3>Follow a request</h3><p class="say">Pick something a learner does and step through it.</p></div>
+<h2>Four places</h2>
+<ul><li><b>The browser</b> shows pages and runs the exercises. It holds no secrets and never talks to the database.</li><li><b>The Flask server</b> on Railway checks who you are, collects what a page needs and sends it. It is one Python process with 16 threads.</li><li><b>Postgres</b> at Supabase keeps the data and also many of the <a href="rules-in-the-database.html">rules</a>.</li><li><b>File stores</b> hold what is large and never changes: sound, and the text of exercises.</li></ul>
+<p>Language models are nearly absent here. While you study, a model is called for one thing: marking free writing. All tests and exercises were <a href="the-content-factory.html">made beforehand</a>.</p>
+<h2>Where the code is</h2>
+<div class="lab" id="size-lab"><h3>Lines of code, in thousands</h3><p class="say">Counted on 22 December 2026, Python and browser code.</p></div>
+<p>Tests outweigh everything else. For a project built largely by coding agents that is no luxury: tests are the memory that says why something must stay the way it is.</p>
+<table class="stack"><thead><tr><th>If you want to change…</th><th>look in</th></tr></thead><tbody>
+<tr><td>what an address answers</td><td><code>routes/</code>: thin, checks input and calls a service</td></tr><tr><td>a rule or a calculation</td><td><code>services/</code>, or an SQL function in <code>migrations/</code></td></tr><tr><td>how a page looks</td><td><code>templates/</code> and <code>static/css/</code></td></tr><tr><td>how an exercise behaves</td><td><code>static/js/session/</code></td></tr><tr><td>start-up, limits, night jobs</td><td><code>web/</code></td></tr><tr><td>how content is made</td><td><code>scripts/</code> and <code>.claude/skills/</code></td></tr></tbody></table>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>One program, not many small ones</h3><p><b>What it gives</b>One thing to run, deploy and read. A change across the app is one commit.</p><p><b>What it costs</b>Everything shares one process. A slow job can slow everyone.</p></div><div><h3>Buy the hard parts</h3><p><b>What it gives</b>Login, database, speech and storage come from people who do nothing else.</p><p><b>What it costs</b>Five suppliers, five bills, five ways to have a bad day. And the server is far from the database, see <a href="making-it-fast.html">Making it fast</a>.</p></div><div><h3>One process, 16 threads</h3><p><b>What it gives</b>Counters and caches can live in memory, with nothing extra to run.</p><p><b>What it costs</b>It is the ceiling. A second process would need shared counters first.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>app.py</code>, <code>web/</code>, <code>Procfile</code></li><li>Wiki: <code>overview/project.tech.md</code> is the technical map</li></ul>
+<nav class="pn" aria-label="More articles"><a href="translate-and-repair.html"><small>Before</small>Translate and repair</a><a href="rules-in-the-database.html"><small>Next</small>Rules in the database</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

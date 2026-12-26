@@ -303,7 +303,7 @@ Bring the wiki in line with what was built: [[database/schema.tech]] (`dt_repair
 - [ ] Task statuses in this file, in master and in the log agree.
 
 **Files to Create / Modify:**
-- `wiki/database/schema.tech.md`, `wiki/api/rpcs.tech.md`, `wiki/decisions/ADR-079-dt-show-answer-lock-in-drill.md`, `wiki/features/dt-guided-self-repair.tech.md`, `wiki/tasklist/master.md`, `wiki/index.md`, `wiki/log.md`
+- `wiki/database/schema.tech.md`, `wiki/api/rpcs.tech.md`, `wiki/decisions/ADR-079-dt-show-answer-lock-in-drill.md`, `wiki/features/dt-guided-self-repair.tech.md`, `wiki/tasklist/archive/master-pre-2026-12-22.md`, `wiki/index.md`, `wiki/log.md`
 
 **Verification:** read the pages; grep for "applied" / "live" in the changed lines.
 

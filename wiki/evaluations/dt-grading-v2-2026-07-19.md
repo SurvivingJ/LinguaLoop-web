@@ -15,7 +15,7 @@ TASK-632's full harness run on the **completed v2 stack**: Detector → Verifier
 merge → derived severity-weighted scoring ([[algorithms/evidence-first-grading.tech]] §2/§4/§6),
 with the TASK-630 Explainer live on every error-bearing item. This is the run that flipped
 `Config.DT_FRAMEWORK_V2` to **default ON** — v2 is now the live grading flow;
-[[algorithms/translation-grading-cascade]] (v1) is the `DT_FRAMEWORK_V2=false` rollback path.
+[[archive/algorithms/translation-grading-cascade]] (v1) is the `DT_FRAMEWORK_V2=false` rollback path.
 
 - **Grader:** `grade_submission(framework_v2=True)` — framework passed EXPLICITLY by the new
   `--framework-v2` flag (the ambient env var is ignored; runs are self-documenting).
@@ -152,6 +152,6 @@ without activating it; `--resume` reuses already-paid items across interrupted i
 ## Related Pages
 - [[evaluations/dt-grading-baseline-2026-07-05]] — v1 baseline + phase updates (622–626)
 - [[algorithms/evidence-first-grading]] / [[algorithms/evidence-first-grading.tech]] — the v2 framework (now complete)
-- [[algorithms/translation-grading-cascade]] — v1, deprecated (rollback path)
+- [[archive/algorithms/translation-grading-cascade]] — v1, deprecated (rollback path)
 - [[tasklist/archive/evidence-first-grading.tasks]] — TASK-621..632
 - [[decisions/ADR-019-evidence-first-scoring]]

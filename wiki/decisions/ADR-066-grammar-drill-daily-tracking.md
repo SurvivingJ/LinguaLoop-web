@@ -67,7 +67,7 @@ queries: [[tasklist/grammar-drill-tracking-runbook]].
 - **Resolution is one day.** Within-day order, per-item history and single answers are not kept
   and cannot be reconstructed.
 - **A new migration must be applied live** before anything is recorded (pending:
-  `migrations/PENDING-2026-11-27.md`).
+  `migrations/archive/PENDING-2026-11-27.md`).
 - **The counts are the browser's.** The server checks ranges and that topics and sub-points
   exist; it cannot check that the answers were given. Acceptable for self-study drills with no
   stakes (same reasoning as ADR-065); it would not be for anything scored or ranked.

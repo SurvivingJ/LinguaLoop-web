@@ -1,0 +1,348 @@
+{
+ "explanations/zh/10636.en.o1.json": {
+  "format": 1,
+  "language_id": 1,
+  "sense_id": 10636,
+  "nl_language_id": 2,
+  "prompt_version": 1,
+  "kind": "o",
+  "exercises": {
+   "33e6c383-a0b1-4a83-869b-d06b392f5224": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "报告",
+       "is_correct": false,
+       "meaning": "bàogào — to report; to inform",
+       "explanation": "「报告」 means to pass information to someone, usually a superior or the public. That is close to 「告诉」, so it is a near-synonym, not an antonym.",
+       "correction": null
+      },
+      {
+       "text": "隐瞒",
+       "is_correct": true,
+       "meaning": "yǐnmán — to conceal; to hide the truth",
+       "explanation": "「告诉」 means to say or pass on information to someone. 「隐瞒」 means to keep something hidden and not say it, so it is the opposite of 「告诉」.",
+       "correction": null
+      },
+      {
+       "text": "解释",
+       "is_correct": false,
+       "meaning": "jiěshì — to explain",
+       "explanation": "「解释」 means to make something clear by giving information or reasons. It involves telling people things, so it is related to 「告诉」, not opposite to it.",
+       "correction": null
+      },
+      {
+       "text": "宣布",
+       "is_correct": false,
+       "meaning": "xuānbù — to announce; to declare",
+       "explanation": "「宣布」 means to make something known publicly. Like 「告诉」, it communicates information, so it is similar in meaning, not an antonym.",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   },
+   "65b25460-0c35-4499-bc47-f72808e5e912": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "回答",
+       "is_correct": false,
+       "meaning": "huídá — to answer; to reply",
+       "explanation": "「回答」 means to respond to a question, which is itself a way of telling someone something. It does not reverse the meaning of 「告诉」, so it is not an antonym.",
+       "correction": null
+      },
+      {
+       "text": "隐瞒",
+       "is_correct": true,
+       "meaning": "yǐnmán — to conceal; to hide the truth",
+       "explanation": "「告诉」 means to say or pass on information to someone. 「隐瞒」 means to hide something and not say it, so the meaning is the opposite.",
+       "correction": null
+      },
+      {
+       "text": "通知",
+       "is_correct": false,
+       "meaning": "tōngzhī — to notify; to inform",
+       "explanation": "「通知」 means to let someone know something, which is very close to 「告诉」. It is a synonym, not an antonym.",
+       "correction": null
+      },
+      {
+       "text": "提醒",
+       "is_correct": false,
+       "meaning": "tíxǐng — to remind",
+       "explanation": "「提醒」 means to remind someone of something, which still involves giving information to a person. It is related to 「告诉」 but not opposite in meaning.",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   }
+  }
+ },
+ "explanations/zh/11356.en.o1.json": {
+  "format": 1,
+  "language_id": 1,
+  "sense_id": 11356,
+  "nl_language_id": 2,
+  "prompt_version": 1,
+  "kind": "o",
+  "exercises": {
+   "629aeb87-5a71-49bd-95d4-3e16f9a77df2": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "增大",
+       "is_correct": true,
+       "meaning": "zēngdà — to increase, to enlarge",
+       "explanation": "「变小」 means to become smaller in size, scale, or degree. 「增大」 means to become larger, so it is the opposite: 「变小」 is getting smaller, 「增大」 is getting bigger.",
+       "correction": null
+      },
+      {
+       "text": "变硬",
+       "is_correct": false,
+       "meaning": "biàn yìng — to become hard",
+       "explanation": "「变硬」 describes a change in hardness, not size. It is unrelated to 「变小」 and is not its opposite (the opposite of 「变硬」 would be 「变软」).",
+       "correction": null
+      },
+      {
+       "text": "缩小",
+       "is_correct": false,
+       "meaning": "suōxiǎo — to shrink, to reduce",
+       "explanation": "「缩小」 means to make or become smaller, so it is a synonym of 「变小」, not an antonym. Both point in the same direction.",
+       "correction": null
+      },
+      {
+       "text": "变远",
+       "is_correct": false,
+       "meaning": "biàn yuǎn — to become farther away",
+       "explanation": "「变远」 describes distance increasing, not size. It is unrelated to 「变小」 and is not its opposite (that would be 「变近」 for distance).",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   },
+   "c73282af-e2f6-45b8-a4cc-ed5003477088": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "变大",
+       "is_correct": true,
+       "meaning": "biàn dà — to become bigger",
+       "explanation": "「变小」 means to become smaller than before in size, scale, or degree, and 「变大」 means to become bigger than before. The two describe change in exactly opposite directions along the same scale of size.",
+       "correction": null
+      },
+      {
+       "text": "变快",
+       "is_correct": false,
+       "meaning": "biàn kuài — to become faster",
+       "explanation": "「变快」 is about speed, not size, so it is not the opposite of 「变小」. The opposite of 「变快」 would be 「变慢」.",
+       "correction": null
+      },
+      {
+       "text": "变黑",
+       "is_correct": false,
+       "meaning": "biàn hēi — to become black or dark",
+       "explanation": "「变黑」 is about color or brightness and has nothing to do with size. It does not reverse the meaning of 「变小」, which describes becoming smaller than before.",
+       "correction": null
+      },
+      {
+       "text": "变旧",
+       "is_correct": false,
+       "meaning": "biàn jiù — to become old or worn",
+       "explanation": "「变旧」 describes things getting old or worn, which is about age or condition rather than size. Its own opposite would be something like 「变新」, not 「变小」's opposite.",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   }
+  }
+ },
+ "explanations/zh/11523.en.o1.json": {
+  "format": 1,
+  "language_id": 1,
+  "sense_id": 11523,
+  "nl_language_id": 2,
+  "prompt_version": 1,
+  "kind": "o",
+  "exercises": {
+   "10171d8e-f7aa-4118-a27e-5cf9bcc1dbd5": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "实行",
+       "is_correct": false,
+       "meaning": "shíxíng — to put into practice, to implement",
+       "explanation": "「实行」 means to carry out a policy or plan, which is close to 「采用」 in the sense of putting something into use. It is related or similar in meaning, not opposite.",
+       "correction": null
+      },
+      {
+       "text": "选择",
+       "is_correct": false,
+       "meaning": "xuǎnzé — to choose, to select",
+       "explanation": "「采用」 means to select and use something, and 「选择」 shares the idea of choosing. It is a near-synonym, not an antonym.",
+       "correction": null
+      },
+      {
+       "text": "放弃",
+       "is_correct": true,
+       "meaning": "fàngqì — to give up, to abandon",
+       "explanation": "「采用」 means to choose and make use of something, while 「放弃」 means to no longer choose or use it. This reversal of choosing and using versus dropping makes them antonyms.",
+       "correction": null
+      },
+      {
+       "text": "接受",
+       "is_correct": false,
+       "meaning": "jiēshòu — to accept",
+       "explanation": "「接受」 means to take on or accept something, which is similar in direction to 「采用」 (adopting something). It is a synonym-like word, not the opposite.",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   },
+   "bf5410ce-98fb-40fc-bfb4-2a91f620f7e0": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "采纳",
+       "is_correct": false,
+       "meaning": "cǎinà — to accept, to adopt (a suggestion)",
+       "explanation": "「采纳」 means to accept and take on something such as an opinion or proposal, which is close in meaning to 「采用」 (to choose and use). It is a near-synonym, not an antonym.",
+       "correction": null
+      },
+      {
+       "text": "舍弃",
+       "is_correct": true,
+       "meaning": "shěqì — to abandon, to give up",
+       "explanation": "「采用」 means to choose something and put it to use, while 「舍弃」 means to give something up and no longer want or use it. Choosing to use versus discarding makes them opposites.",
+       "correction": null
+      },
+      {
+       "text": "选用",
+       "is_correct": false,
+       "meaning": "xuǎnyòng — to select and use",
+       "explanation": "「选用」 means to pick something and use it, which is almost the same as 「采用」. It is a synonym, so it cannot be the antonym.",
+       "correction": null
+      },
+      {
+       "text": "沿用",
+       "is_correct": false,
+       "meaning": "yányòng — to continue using (as before)",
+       "explanation": "「沿用」 means to keep using an existing method or item, so it still involves using something. It is related to 「采用」 in meaning rather than opposite to it.",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   }
+  }
+ },
+ "explanations/zh/11685.en.o1.json": {
+  "format": 1,
+  "language_id": 1,
+  "sense_id": 11685,
+  "nl_language_id": 2,
+  "prompt_version": 1,
+  "kind": "o",
+  "exercises": {
+   "294a01df-2617-4f96-b872-943b44bc39a1": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "表扬",
+       "is_correct": false,
+       "meaning": "biǎoyáng — to praise, to commend",
+       "explanation": "「表扬」means to publicly say good things about someone's behavior. It is close to 「鼓励」in being positive and supportive, so it is more of a related word than an opposite.",
+       "correction": null
+      },
+      {
+       "text": "命令",
+       "is_correct": false,
+       "meaning": "mìnglìng — to order, to command",
+       "explanation": "「命令」means to tell someone to do something by authority. It is about giving orders, not about raising or lowering confidence, so it is not the opposite of 「鼓励」.",
+       "correction": null
+      },
+      {
+       "text": "打击",
+       "is_correct": true,
+       "meaning": "dǎjī — to strike a blow to, to discourage",
+       "explanation": "「鼓励」means to give someone more confidence, courage, or motivation through words or actions. 「打击」here means to hurt someone's confidence and spirit, so the meanings are opposite.",
+       "correction": null
+      },
+      {
+       "text": "帮助",
+       "is_correct": false,
+       "meaning": "bāngzhù — to help, to assist",
+       "explanation": "「帮助」means to give help to someone. It is a positive, supportive act like 「鼓励」, not its opposite, and it is not about confidence in particular.",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   }
+  }
+ },
+ "explanations/zh/12756.en.o1.json": {
+  "format": 1,
+  "language_id": 1,
+  "sense_id": 12756,
+  "nl_language_id": 2,
+  "prompt_version": 1,
+  "kind": "o",
+  "exercises": {
+   "0de1c259-8c50-4c13-8314-81c7009d6d7a": {
+    "content_version": 0,
+    "model": "claude-sonnet-5-5",
+    "payload": {
+     "sentences": [
+      {
+       "text": "栽种",
+       "is_correct": false,
+       "meaning": "zāizhòng — to plant, to grow (trees, crops)",
+       "explanation": "栽种 is a gardening or farming activity and has nothing to do with how much water is used. 「节约用水」 means using water sensibly to avoid waste, so it has no opposite relationship with 栽种.",
+       "correction": null
+      },
+      {
+       "text": "挖掘",
+       "is_correct": false,
+       "meaning": "wājué — to dig, to excavate",
+       "explanation": "挖掘 describes digging up earth, objects or resources, which is unrelated to saving or wasting water. It does not express the opposite of 「节约用水」, which means using water sensibly and avoiding waste.",
+       "correction": null
+      },
+      {
+       "text": "散步",
+       "is_correct": false,
+       "meaning": "sànbù — to take a walk, to stroll",
+       "explanation": "散步 is a leisure activity with no connection to water use. It is simply unrelated in meaning to 「节约用水」, so it cannot be its antonym.",
+       "correction": null
+      },
+      {
+       "text": "浪费",
+       "is_correct": true,
+       "meaning": "làngfèi — to waste, to squander",
+       "explanation": "「节约用水」 means using water sensibly and avoiding waste. 浪费 is the opposite of 节约: it means using resources carelessly without valuing them, so it is the antonym.",
+       "correction": null
+      }
+     ],
+     "prompt_version": 1
+    }
+   }
+  }
+ }
+}

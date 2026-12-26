@@ -148,12 +148,12 @@ upserted:         INSERT ... ON CONFLICT → upsert with evidence counters
 
 Two different phase threshold maps exist in the codebase:
 
-**ExerciseSessionService** (formerly `services/exercise_session_service.py`, since replaced by `PracticeSessionService` in `services/practice_session_service.py` and `services/practice/attempt_recording.py`):
+**ExerciseSessionService** (formerly `services/exercise_session_service.py` (since removed), since replaced by `PracticeSessionService` in `services/practice_session_service.py` and `services/practice/attempt_recording.py`):
 ```python
 _PHASE_THRESHOLDS = [(0.30, 'A'), (0.55, 'B'), (0.80, 'C')]  # else D
 ```
 
-**get_exercise_session RPC** (`wiki/features/vocab-dojo.tech.md`):
+**get_exercise_session RPC** (`wiki/archive/features/vocab-dojo.tech.md`):
 ```sql
 WHEN p_known < 0.40 THEN 'A'
 WHEN p_known < 0.65 THEN 'B'
@@ -179,13 +179,13 @@ ELSE 'D'
 
 Called by `update_vocabulary_from_word_test()` when `p_exercise_type IS NOT NULL`.
 
-**Two live overloads (checked 2026-11-23).** `update_vocabulary_from_word_test` exists as `(p_user_id, p_sense_id, p_is_correct, p_language_id)` and as `(…, p_exercise_type text DEFAULT NULL)`. A four-argument call is ambiguous (the app's `update_from_word_test` sends four arguments when `exercise_type` is None and swallows the error, losing that knowledge update). Dropping the four-argument overload is written (`migrations/drop_update_vocabulary_from_word_test_4arg.sql`) but **not applied**. See [[features/vocabulary-knowledge.tech]] for the full list, the removed batch quiz-distractor path and the word-quiz retake band (0.25-0.75, no fallback; hardened fallback migration not applied).
+**One live body (checked 2026-12-22).** `update_vocabulary_from_word_test(p_user_id, p_sense_id, p_is_correct, p_language_id, p_exercise_type text DEFAULT NULL)`. The ambiguous four-argument overload was dropped. See [[features/vocabulary-knowledge.tech]] for the word-quiz candidates and their retake fallback.
 
 ### 2. FSRS Stability-Informed Decay — ✅ IMPLEMENTED (Phase 7, supersedes Phase 5)
 
 **`bkt_apply_decay(p_known, p_last_evidence_at, p_stability, p_evidence_count)`** — IMMUTABLE. Two-path decay:
 
-- **Path A (FSRS):** If `p_stability > 0`, use `retrievability = exp(-days / stability)`. This uses the research-backed FSRS memory model — accounts for spacing, lapses, and difficulty.
+- **Path A (FSRS):** If `p_stability > 0`, use `retrievability = 1 / (1 + days / (9 * stability))`. This uses the research-backed FSRS memory model — accounts for spacing, lapses, and difficulty.
 - **Path B (fallback):** Evidence-count-scaled half-life: `half_life = 30 * (1 + 0.5 * ln(1 + evidence_count))`. More evidence = slower forgetting.
 - Floor: 0.10. No decay within 1 day.
 
@@ -285,5 +285,5 @@ Ladder exercises update BKT through `update_from_word_test()` and trigger lapse 
 
 - [[algorithms/bkt-implementation-analysis]] — Prose analysis
 - [[features/vocabulary-knowledge.tech]] — Original specification
-- [[features/vocab-dojo.tech]] — Session builder that consumes BKT
+- [[archive/features/vocab-dojo.tech]] — Session builder that consumes BKT
 - [[database/rpcs.tech]] — Full RPC SQL definitions

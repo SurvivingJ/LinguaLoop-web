@@ -237,6 +237,13 @@ def acquisition_session(user, language, target_minutes, theta):
 
 ### Maintenance mode (SQL)
 
+> **Changed 2026-12-23** (`migrations/practice_review_overdue_ladder.sql`, TASK-1379); the pseudo-code below is the older design.
+> 1. `ladder_due_exercises(user, language, 2)`: ladder words with `review_due_at <= now()` and no attempt today (`CURRENT_DATE`, UTC), ordered by `pick, review_due_at, sense_id`. Per word, exercises never attempted come first (only a first attempt moves `review_due_at`), then the weakest skill of the current ring. Items have `mode: 'maintenance'`; a `gated` or `pre_mastery` word also gets its test marker.
+> 2. Fading or card-due words that are not on the ladder (or are `mastered`), at most two exercises each.
+> 3. The Acquisition fall-through skips words already in the session.
+>
+> A review block that comes back empty is completed only when `no_content_reason` is `all_complete` or `no_eligible_words`; after a failed load it stays open (`players/practice.js`).
+
 ```sql
 WITH due_or_decayed AS (
   SELECT DISTINCT sense_id, stability, due_date,
@@ -505,11 +512,11 @@ The zone is configured in exactly two places; change both together (a test, `tes
 | Side | Writers (stamp the review date) | Readers (decide what is due) |
 |---|---|---|
 | Python (code done) | `fsrs.schedule_review` default, `attempt_recording._apply_fsrs_review`, `POST /api/flashcards/review` | `GET /api/flashcards/due` (`GET /stats` removed 2026-11-23) |
-| SQL (**pending apply**, PENDING-2026-11-23 group 10) | `ladder_graduate`, `ladder_record_attempt` (FSRS lapse path only) | `get_practice_session` (new `v_review_today`), `get_session_senses`, `compute_weekly_plan_load_signals`, `review_governor_state` and `build_daily_session` (their `user_flashcards` comparisons use `review_today()` instead of the plan-local `p_date`; `new_word_state_inputs` reaches them through `review_governor_state`) |
+| SQL (live) | `ladder_graduate`, `ladder_record_attempt` (FSRS lapse path only) | `get_practice_session` (new `v_review_today`), `get_session_senses`, `compute_weekly_plan_load_signals`, `review_governor_state` and `build_daily_session` (their `user_flashcards` comparisons use `review_today()` instead of the plan-local `p_date`; `new_word_state_inputs` reaches them through `review_governor_state`) |
 
 Stays on the UTC date on purpose (not FSRS): `get_practice_session`'s anti-repetition `v_today` (compared with `user_exercise_history.session_date`, whose default is `CURRENT_DATE`), and the ladder's own `family_success_dates`, `review_due_at` and `last_success_session_date` in `ladder_record_attempt`. `last_review` is `timestamptz`; both old and new rows store the calendar date at 00:00 UTC.
 
-**Until the SQL file is applied the system is mixed** once the Python is deployed: deploy the Python and apply the file in one window in which the Sydney and UTC dates are equal, so old and new code agree: 00:00 to 13:00 UTC during daylight saving (11:00 to midnight Sydney time; the window on 2026-11-23) and 00:00 to 14:00 UTC otherwise (10:00 to midnight Sydney time). If the halves straddle the end of the window (13:00-24:00 UTC in daylight saving, 14:00-24:00 UTC otherwise), for up to 11 hours the flashcard page and the practice / daily session disagree by one day about which cards are due. Existing rows are not backfilled: cards now come due up to 11 hours earlier in daylight saving, 10 otherwise (at most one review day early), never later. The 9 live cards with `due_date = last_review` are all `relearning`: AGAIN on a review card scheduled `review_date + 1 minute`, which on a `date` is the same day. **Changed 2026-12-18 (owner: "Tomorrow"):** the Python scheduler's minute steps are now one day, matching the SQL scheduler, so a failed card is due the next review day (`services/vocabulary/fsrs.py`, `tests/test_fsrs_parity.py`).
+Python and SQL are both live. Rows written before the change were not backfilled. The 9 live cards with `due_date = last_review` are all `relearning`: AGAIN on a review card scheduled `review_date + 1 minute`, which on a `date` is the same day. **Changed 2026-12-18 (owner: "Tomorrow"):** the Python scheduler's minute steps are now one day, matching the SQL scheduler, so a failed card is due the next review day (`services/vocabulary/fsrs.py`, `tests/test_fsrs_parity.py`).
 
 ## Exercise content hydration (ADR-049, TASK-1019; modes removed in TASK-1031)
 
@@ -576,7 +583,7 @@ after. See [[features/exercise-explanations.tech]], [[evaluations/latency-2026-1
 cards into `payload['items']` as a separate, non-sense-linked stream (selector
 `cards.select_error_exercises_for_practice`, capped by `DT_PRACTICE_ERROR_CARD_MAX` /
 `DT_PRACTICE_ERROR_CARD_FRACTION`, items `{type:'error_card', is_error_exercise:true, ...}`,
-`error_cards_injected` in the payload, rendered by `static/js/dt-error-card.js`). That whole path was
+`error_cards_injected` in the payload, rendered by `static/js/dt-error-card.js` (since removed)). That whole path was
 deleted with the card queue ([[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 1;
 [[features/dual-translation-remediation.tech]]): the practice payload now carries only sense-keyed items
 and markers, the two environment knobs are gone, and the player and `intro_drill.route_untaught` no

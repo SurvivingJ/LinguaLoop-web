@@ -1,7 +1,7 @@
 ---
 title: Study Plan Adaptation — Technical Specification
 type: algorithm-tech
-status: planned
+status: complete
 prose_page: ./study-plan-adaptation.md
 last_updated: 2026-11-23
 dependencies:

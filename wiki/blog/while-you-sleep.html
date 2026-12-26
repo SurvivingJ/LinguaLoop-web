@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>While you sleep</title>
+<meta name="claude:search" content="While you sleep: an article on how the LinguaDojo language app works, with interactive figures. Some work suits nobody’s study time. A small timetable takes care of it, most of it within one hour.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap&text=%E3%80%82%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%AA%E4%B9%A6%E4%B9%B0%E4%BA%86%E4%BB%96%E5%8E%BB%E5%95%86%E5%9C%A8%E5%A2%A8%E5%A4%8D%E5%A4%9C%E5%A4%A9%E5%AD%90%E5%AD%A6%E5%AE%88%E5%AE%B6%E5%B7%A5%E5%BA%93%E5%BA%97%E5%BF%86%E5%BF%AB%E6%88%91%E6%89%93%E6%8B%A9%E6%96%B0%E6%97%A5%E6%98%A8%E6%9C%AC%E6%9E%84%E6%A0%A1%E6%A2%AF%E6%A3%8B%E6%AF%8F%E7%8F%AD%E7%94%9F%E7%9A%84%E7%9C%81%E7%BB%93%E8%88%8D%E8%AE%A1%E8%AF%91%E8%B4%A6%E8%B5%B0%E8%BD%A6%E8%BF%91%E9%81%93%E9%87%8F%E9%99%84%E9%9B%A8%E9%AA%91%EF%BC%BF">
+<link rel="stylesheet" href="blog.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html"><span class="seal" lang="zh-Hans">道</span>LinguaDojo notebook</a><nav style="display:flex;gap:22px"><a href="index.html#design">Design</a><a href="index.html#learning">Learning</a><a href="index.html#building">Building</a></nav></header>
+<article>
+<div class="hero"><div class="in"><div><p class="kind">How it is built</p><h1>While you sleep</h1><p>Some work suits nobody’s study time. A small timetable takes care of it, most of it within one hour.</p></div><span class="seal" lang="zh-Hans" aria-hidden="true">夜</span></div></div>
+<div class="wrap">
+<div class="lab first" id="night-lab"><h3>The timetable</h3><p class="say">Choose a place. Night for the server is the middle of the day in Sydney.</p></div>
+<h2>A clock inside the program</h2>
+<p>There is no separate scheduling service. The web server carries a clock and starts the jobs itself. That is the simplest thing that works, and it leaves three questions.</p>
+<ul><li><b>What if two copies run?</b> Most jobs first hang a lock in the database. The others are written so that running twice changes nothing.</li><li><b>What if one crashes?</b> It is written to the log, and the next one starts as usual. The website notices nothing.</li><li><b>What if the server is restarting at that moment?</b> Then the job is skipped until tomorrow. Nothing here is so urgent that a day matters.</li></ul>
+<div class="note"><p><b>Failing quietly.</b> One nightly job never ran for weeks: its code was in a folder that is not sent to the server. Nothing broke, so nobody noticed. It was repaired in December 2026. A job without an alarm is a hope.</p></div>
+<h2>What is it for?</h2>
+<p>The jobs are how the app learns from everyone. A question’s difficulty is refitted from all answers to it. How long an exercise takes is measured, not guessed, and that becomes “about 30 minutes” on your start page. And one row a day per learner draws the growth curve in “My vocabulary”.</p>
+<h2>Trade-offs</h2>
+<div class="trade"><div><h3>A clock in the web server</h3><p><b>What it gives</b>No extra service, no extra bill.</p><p><b>What it costs</b>Heavy jobs share the machine with visitors. The clock can be split off into its own process with one command when needed.</p></div><div><h3>Skip, do not catch up</h3><p><b>What it gives</b>No pile of missed work after a restart.</p><p><b>What it costs</b>A missed night is missed.</p></div><div><h3>One time for everyone</h3><p><b>What it gives</b>Easy to reason about.</p><p><b>What it costs</b>It suits the server’s clock, not the learners’. Your own day still changes at your own midnight.</p></div></div>
+<h2>Where to look</h2>
+<ul class="src"><li><code>web/scheduler.py</code>: the timetable</li><li>Decisions ADR-022, ADR-053, ADR-075</li></ul>
+<nav class="pn" aria-label="More articles"><a href="who-may-do-what.html"><small>Before</small>Who may do what</a><a href="what-was-left-out.html"><small>Next</small>What was left out</a></nav>
+</div>
+</article>
+<footer><p>Written from the code, the wiki and the live database on 22 December 2026. The figures run the app’s own formulas in your browser; learners and tests in them are made up.</p></footer>
+<script src="blog.js"></script><script src="labs-learning.js"></script><script src="labs-building.js"></script><script>Blog.start();</script>
+</body>
+</html>

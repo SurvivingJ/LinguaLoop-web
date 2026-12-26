@@ -1,11 +1,11 @@
 ---
 title: Vocabulary Ladder
 type: algorithm
-status: in-progress
+status: complete
 tech_page: ./vocabulary-ladder.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions:
-  - "Will the contextual_use family (and a Level 10 capstone) be implemented, or has it been deferred indefinitely?"
+  - "Will an exercise that trains free use of a word (contextual_use, a Level 10 capstone) be built?"
 ---
 
 # Vocabulary Ladder
@@ -41,13 +41,13 @@ The ladder still exposes nine exercise types, organised into four rings:
 | R1 | 1, 2 | Phonetic Recognition, Definition Match | form_recognition |
 | R2 | 3, 4, 5 | Cloze Completion, Morphology Slot, Collocation Gap | meaning_recall, form_production, collocation |
 | R3 | 6, 7 | Semantic Discrimination, Spot Incorrect Sentence | semantic_discrimination |
-| R4 | 8, 9 | Collocation Repair, Jumbled Sentence | collocation, form_production (advanced) |
+| R4 | 8, 9 | Collocation Repair, Jumbled Sentence | every family the word has |
 
 Each level targets a single failure mode (semantic, structural, collocational, morphological, etc.) so an attempt is interpretable as evidence about a specific cognitive family.
 
-### Six Cognitive Families
+### Five Cognitive Families
 
-Every attempt updates the confidence of exactly one family. Five families are exercised by the current 9-level ladder; a sixth (`contextual_use`) is weighted into overall p_known and reserved for a future capstone level.
+Every attempt updates the confidence of exactly one family.
 
 | Family | Levels | Weight in p_known |
 |--------|--------|-------------------|
@@ -56,9 +56,8 @@ Every attempt updates the confidence of exactly one family. Five families are ex
 | form_production | 4, 9 | 0.20 |
 | collocation | 5, 8 | 0.16 |
 | semantic_discrimination | 6, 7 | 0.16 |
-| contextual_use | — (future L10) | 0.18 |
 
-Overall p_known is the weighted sum. Because `contextual_use` has no live exercise type, its confidence stays at the 0.10 default — which mathematically caps a word's overall p_known at ≈ 0.92 until the capstone ships.
+Overall p_known is the weighted mean over the families **this word has levels for** (its `active_levels`). Function words have no form_production; Chinese, Japanese and concrete nouns have no collocation. A family that cannot be practised does not count, so 0.88 is within reach of every word. Until TASK-1368 the score also counted families without exercises and could not pass 0.82 (English) or 0.68 (Chinese, Japanese).
 
 ### Ring Advancement
 
@@ -66,6 +65,8 @@ A ring is "cleared" when **both** conditions hold for every required family:
 
 1. Family confidence ≥ its ring threshold (R1, R2 → 0.50; R3 → 0.65; R4 → 0.72).
 2. The family has had first-attempt successes on at least 2 distinct calendar days. This **cross-session gate** (Phase 10, 2026-05-12) prevents a single good afternoon from racing a word up the rings. The history is stored in `family_success_dates` and trimmed to the most recent two dates per family.
+
+Ring 4 asks for every family the word has, not only those of levels 8 and 9. Sessions serve the families of the current ring, so this is what brings the earlier ones from about 0.5 up to the final test. A word answered right every time gets there in about 22 practice sessions.
 
 When a ring clears, three things can happen:
 
@@ -94,14 +95,14 @@ A word in `mastered` state that fails goes through the **lapse path** instead (d
 
 ### Threshold Gates
 
-A gate is a short 3-exercise battery drawn from the ring being unlocked. The learner needs at least 2 of 3 correct on first try. Gates use a gentler BKT update (learn 0.18 / slip 0.10) so passing or failing one moves the family more decisively. On pass, [ladder_pass_gate](../../migrations/phase8_momentum_bands.sql) marks `gates_passed.gate_a` (or `gate_b`) true, advances `current_ring`, and recomputes `word_state`. On fail, each battery exercise is recorded as a normal attempt, the family confidences degrade, and the learner gets another chance once the ring re-clears.
+A gate is a short 3-exercise battery drawn from the ring being unlocked, filled up from earlier rings when that ring has too few exercises (most Chinese and Japanese words have none at levels 8 and 9). The learner needs at least 2 of 3 correct on first try. Gates use a gentler BKT update (learn 0.18 / slip 0.10) so passing or failing one moves the family more decisively. On pass, [ladder_pass_gate](../../migrations/phase8_momentum_bands.sql) marks `gates_passed.gate_a` (or `gate_b`) true, advances `current_ring`, and recomputes `word_state`. On fail, each battery exercise is recorded as a normal attempt, the family confidences degrade, and the learner gets another chance once the ring re-clears.
 
 ### Stress Test and Graduation
 
-When a word reaches `pre_mastery`, an 8-exercise battery becomes available with a fixed composition: 2 form_production / 1 meaning_recall / 1 form_recognition / 1 collocation / 1 semantic_discrimination / 2 contextual_use. The learner needs ≥6/8 correct. On pass, `ladder_graduate`:
+When a word reaches `pre_mastery`, an 8-exercise battery becomes available built from 2 form_production / 1 meaning_recall / 1 form_recognition / 1 collocation / 1 semantic_discrimination. Families the word lacks are left out, the other places go to its hardest levels, and no exercise appears twice. The learner needs ≥6/8 correct. On pass, `ladder_graduate`:
 
 - Transitions `word_state = 'mastered'`, `review_due_at = NULL`.
-- Initialises FSRS-4.5 state from the acquisition trace: stability from overall p_known plus a stress-test bonus, difficulty from p_known plus a family-variance penalty.
+- Initialises FSRS state from the acquisition trace: stability from overall p_known plus a stress-test bonus, difficulty from p_known plus a family-variance penalty.
 - Schedules the first maintenance review at `today + round(0.6 · stability)` days (deliberately earlier than the full computed interval — safer at the handoff boundary).
 
 On fail, the word stays in `pre_mastery` and the learner can attempt the stress test again once family confidences recover.
@@ -130,6 +131,8 @@ Vocab Dojo sessions are assembled by [get_ladder_session](../../migrations/phase
 priority = 0.35·overdue + 0.25·weakness + 0.20·gate_urgency + 0.10·novelty + 0.10·relapse
 ```
 
+Weakness is how far the word's skills in its current ring are below the goal, on average. Words with the same score come longest-waiting first.
+
 …picks the top N, then picks one exercise per word, preferring the target family for that word's current ring and rotating A/B variants. Words seen earlier the same day are filtered out; concrete-noun rows skip levels 5 and 8 via `active_levels`.
 
 ### POS and Semantic-Class Routing
@@ -153,6 +156,7 @@ All exercise assets are still generated once per word and cached permanently in 
 
 - A word can be in exactly one `word_state` at a time: `new`, `active`, `gated`, `pre_mastery`, `relearning`, or `mastered`.
 - Only first attempts move family confidence. Retries on the same exercise within a session affect FSRS scheduling but not BKT or family confidence.
+  Since 2026-12-23 (TASK-1381): the first answer to an exercise on each day counts, so a word with few exercises can still climb.
 - Once mastered, a word's `review_due_at` is `NULL` — FSRS owns it from here.
 - A lapse keeps the word's `gates_passed` flags: graduation is a path the learner has walked, even after a regression.
 - Ring demotion resets only the exit gate of the dropped-into ring. A demotion from R3 to R2 invalidates Gate A but leaves Gate B intact; the learner re-earns Gate A but skips Gate B when they climb back.
@@ -161,9 +165,9 @@ All exercise assets are still generated once per word and cached permanently in 
 
 - [[algorithms/vocabulary-ladder.tech]] — Full technical specification
 - [[algorithms/ladder-implementation-analysis]] — Code audit (2026-05-11 refresh)
-- [[features/exercises]] — Exercise type inventory
-- [[features/vocab-dojo]] — How the ladder is served
-- [[features/language-packs]] — Pack context for word introduction
+- [[archive/features/exercises]] — Exercise type inventory
+- [[archive/features/vocab-dojo]] — How the ladder is served
+- [[archive/features/language-packs]] — Pack context for word introduction
 - [[features/vocabulary-knowledge]] — BKT integration (overall p_known)
 - [[features/flashcards]] — FSRS handoff after graduation
 - [[decisions/ADR-005-momentum-bands]] — Why the system changed from counter-based to family-BKT × rings × gates

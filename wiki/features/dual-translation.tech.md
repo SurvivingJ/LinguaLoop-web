@@ -1,9 +1,9 @@
 ---
 title: Dual Translation — Technical Specification (Feature 1: Grading)
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./dual-translation.md
-last_updated: 2026-12-18
+last_updated: 2026-12-22
 open_questions:
   - "OPEN (owner): production grades with two free models that failed the gold-set check ([[evaluations/dt-free-grader-goldset-2026-11-23]]). Revert the defaults to the validated pair? See the status note in [[decisions/ADR-044-dt-single-call-generative-grader]]."
   - "PARKED (owner, 2026-12-18: 'leave parked for now'): [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] part 2, choosing the /next window in SQL (the RPC still returns every candidate test's sentences, about 176 KB for zh)."
@@ -31,13 +31,13 @@ breaking_change_risk: low
 > Scope: the shared architecture + data model + the **grading** half (Feature 1 in the brief).
 > Feature 2 (error synthesis + spaced remediation) is specified in
 > [[features/dual-translation-remediation.tech]]. The cost cascade detail lives in
-> [[algorithms/translation-grading-cascade.tech]].
+> [[archive/algorithms/translation-grading-cascade.tech]].
 
 ## Reconciliation of [RECONCILE] markers (resolved against repo + user notes)
 
 | Brief marker | Resolution in this repo |
 |---|---|
-| Model-access layer / model IDs / pricing | **OpenRouter**, **flash-style models** for cost, **language-dependent by L2 content** (Gemini-flash for EN, Qwen for ZH/JA). Slugs stored in `prompt_templates` per language+stage (same pattern as exercise-gen and model-arena). The brief's Haiku/Sonnet/Opus tiers become **named router tiers → OpenRouter slugs**, swappable without code change. See [[algorithms/translation-grading-cascade.tech]]. |
+| Model-access layer / model IDs / pricing | **OpenRouter**, **flash-style models** for cost, **language-dependent by L2 content** (Gemini-flash for EN, Qwen for ZH/JA). Slugs stored in `prompt_templates` per language+stage (same pattern as exercise-gen and model-arena). The brief's Haiku/Sonnet/Opus tiers become **named router tiers → OpenRouter slugs**, swappable without code change. See [[archive/algorithms/translation-grading-cascade.tech]]. |
 | Prompt/output language (business rule) | Grading prompts are **target-language (L2) only — no English**; the grader **outputs numerical indices** (score ints, subtype/severity/source enum indices, span offsets), never prose. Same rule as the exercise-gen pipeline. |
 | Difficulty banding (CEFR descriptors) | **Age tiers** ([[decisions/ADR-003-age-tiers]]). Rubric band descriptors are written per age tier (1–6), not CEFR. |
 | Lazy explanations (§4.4) | **Overridden** — explanations are eager/first-class ([[decisions/ADR-015-eager-error-explanations]]), but **rendered from versioned per-subtype × per-L1 templates keyed by the grader's numerical subtype index** (not LLM prose). This satisfies the eager-explanation priority *and* the L2-only/numerical-output rule, and is cheaper than prose. |
@@ -200,7 +200,7 @@ Versioned taxonomy config (JSONB): the cross-linguistic schema + per-pair subtyp
 hardcoded in app code. **Live: v6 since 2026-11-14 (TASK-853; v5 kept, inactive; before that v5 from 2026-07-13, v4 from TASK-616 2026-07-04)** — the v4 description follows — all six directed-pair tables
 (`ja-en`/`zh-en`/`en-ja`/`zh-ja`/`en-zh`/`ja-zh`) + en/ja/zh baselines, with enriched per-L1 templates /
 per-L2 glosses. Dimension **weights** are *not* here — they live in `dt_rubric_version` (v2 raised
-`ja.fidelity` 0.30, `zh.accuracy` 0.40); see [[algorithms/translation-grading-cascade.tech]].
+`ja.fidelity` 0.30, `zh.accuracy` 0.40); see [[archive/algorithms/translation-grading-cascade.tech]].
 | column | type | notes |
 |---|---|---|
 | `id` | bigint PK | |
@@ -399,12 +399,12 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
 
 ### `POST /api/dual-translation/passages/build` (admin/batch)
 - **Purpose:** extract L2 passages from corpus + batch-generate L1 references (async batch).
-- **Auth:** admin. See [[algorithms/translation-grading-cascade.tech]] §batch.
+- **Auth:** admin. See [[archive/algorithms/translation-grading-cascade.tech]] §batch.
 
 ## Key Architectural Decisions
 1. **Reference-first / deterministic Tier 0.** Diff before any model call; reuse the dictation
    grader. Rationale: most cost is avoidable; alternatives (always-LLM) rejected as wasteful.
-   → [[decisions/ADR-014-reference-first-grading]].
+   → [[decisions/ADR-088-reference-first-grading]].
 2. **Eager explanations.** "Why is this an error" is generated for every error up-front, not on
    open. Rationale: the user's explicit priority; the explanation *is* the noticing payload.
    Cost is contained by keeping the grading call compact and templating deterministic cases.
@@ -437,13 +437,9 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
 
 Decision: [[decisions/ADR-044-dt-single-call-generative-grader]]. Evidence:
 [[evaluations/dt-decision-grading-2026-11-14]] §9 and §9.1. Tasks: [[tasklist/dt-single-call-grader.tasks]].
-State: `DT_SINGLE_CALL_GRADER` and `DT_GRADING_ASSET_COLUMNS` default to on in `config.py` (owner
-approval 2026-11-14). Taxonomy v6 was activated in production on 2026-11-14 (TASK-853; v5 kept,
-inactive) and `migrations/dt_grading_assets.sql` was applied the same day (TASK-935), so this flow
-grades live once the code is deployed and the web workers are restarted (the taxonomy is cached per
-process with no TTL). `DT_TAXONOMY_COLUMNS` also defaults to on now that its columns exist. Not done:
-shadow run on real submissions, native-speaker review of the model explanations. If the
-migration were missing, grades would still be saved without the asset columns.
+State: live since November 2026, with taxonomy v6 and the grading-asset columns. The switches `DT_SINGLE_CALL_GRADER`, `DT_FRAMEWORK_V2`, `DT_TAXONOMY_COLUMNS` and `DT_GRADING_ASSET_COLUMNS` no longer exist
+in the code: this flow is simply how grading works. Not done: a shadow run on real submissions, and a
+native-speaker review of the model explanations.
 
 **Production model status (2026-11-23).** The `config.py` defaults were reverted to the validated pair on 2026-11-23 (owner decision; a 5-call live check passed). Until then production had **not** been running the validated models: since
 2026-11-16 the defaults had been two free-tier models (the OpenRouter key hit its limit), with a
@@ -742,14 +738,14 @@ prompt, the dedupe helpers) and the module's own copy of the sentence segmenter 
 - [[tasklist/dt-single-call-grader.tasks]] — rollout tasks for the single-call grader
 - [[decisions/ADR-077-dt-grader-skips-exact-match-sentences]] — 2026-12-02: **withdrawn** (not in the code): leaving identical sentences out of the grader request saved about nothing
 - [[features/dual-translation-remediation.tech]] — Feature 2
-- [[algorithms/translation-grading-cascade.tech]] — cascade + cost levers
+- [[archive/algorithms/translation-grading-cascade.tech]] — cascade + cost levers
 - [[business-rules/translation-error-taxonomy]] — taxonomy + promotion
 - [[database/schema.tech]] — current live schema (these tables are additions)
 - [[features/dictation.tech]] — diff grader reused for Tier 0
 - [[api/rpcs.tech]] — `dt_next_inputs` and the route contracts
 - [[tasklist/fixes-2026-11-16.tasks]] — open items from the 2026-11-16 next-passage / refusal fixes (TASK-989–991)
 - [[features/test-prestudy]] — Produce shares the sentence-window rules
-- [[features/model-arena.tech]] — OpenRouter pricing/runner pattern reused for the router
+- [[archive/features/model-arena.tech]] — OpenRouter pricing/runner pattern reused for the router
 - [[evaluations/dt-free-grader-goldset-2026-11-23]] — gold-set check of the two free models production uses
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] — accepted and built: one atomic write per graded submission
 - [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — part 1 accepted and built (error cards retired 2026-12-18); part 2 (window chosen in SQL) parked

@@ -1,12 +1,12 @@
 ---
 title: "ADR-080: Shadowing detects the learner's turn on the device by loudness, and plays one clip per sentence"
-status: proposed
+status: accepted
 date: 2026-12-18
 ---
 
 # ADR-080: Shadowing detects the learner's turn on the device by loudness, and plays one clip per sentence
 
-Status: **proposed** (owner request 2026-12-18; built in the repository the same day, TASK-1329–1333; migration written,
+Status: **accepted** (built and live, checked 2026-12-22; was proposed) (owner request 2026-12-18; built in the repository the same day, TASK-1329–1333; migration written,
 not applied). Specification: [[features/shadowing.tech]]. Prose: [[features/shadowing]].
 
 ## Context

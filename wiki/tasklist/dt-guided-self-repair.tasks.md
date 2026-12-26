@@ -25,7 +25,7 @@ WP-BE and WP-FE run **in parallel** and share **no files**; the API contract and
 |---|---|---|
 | **WP-BE** | 952–959 | `migrations/dt_guided_self_repair.sql`; `services/dual_translation/repair/**`; `routes/dt_repair.py`; `app.py`; `web/rate_limits.py`; `routes/dual_translation.py` (TASK-959 only); `services/study_session/queue.py`; `services/study_session/session.py`; `tests/test_dt_repair_*.py` |
 | **WP-FE** | 960–965 | `static/js/dt-repair-sheet.js`; `static/css/dt-repair.css`; `static/js/session/players/dt_repair.js`; `static/js/dual_translation.js`; `static/js/session/players/dual_translation.js`; `static/js/session/player_registry.js`; `static/js/session/controller.js`; `templates/dual_translation.html`; `templates/study_session.html`; `static/i18n/en.json`, `zh.json`, `ja.json`; `tests/unit/dt-repair-sheet.test.js`; `tests/unit/session-dt-repair-player.test.js`; `tests/unit/session-dt-player.test.js`; `tests/unit/player-registry.test.js`; `tests/unit/fixtures/dt-repair/*`; `tests/e2e/dt-repair/*` |
-| **WP-INT** | 966–969, 971–974 | `tests/e2e/dt-repair.spec.js`; `wiki/index.md`; `wiki/log.md`; `wiki/tasklist/master.md`; `wiki/tasklist/dt-single-call-grader.tasks.md`; `wiki/features/dual-translation.tech.md`; `wiki/features/dt-guided-self-repair*.md`; `wiki/tasklist/dt-guided-self-repair.tasks.md` |
+| **WP-INT** | 966–969, 971–974 | `tests/e2e/dt-repair.spec.js`; `wiki/index.md`; `wiki/log.md`; `wiki/tasklist/archive/master-pre-2026-12-22.md`; `wiki/tasklist/dt-single-call-grader.tasks.md`; `wiki/features/dual-translation.tech.md`; `wiki/features/dt-guided-self-repair*.md`; `wiki/tasklist/dt-guided-self-repair.tasks.md` |
 
 WP-INT (2026-11-14) also edited WP-BE and WP-FE files where a contract fix belonged there; each
 change is listed under TASK-969. ID note: no task id is duplicated across task files — this
@@ -515,7 +515,7 @@ preinstalled Playwright/Chromium); no app server needed. The harness must load
 
 ## TASK-966: Apply the migration and verify the grader contract live
 
-**Status:** [?] Blocked — owner decision pending on applying `migrations/dt_guided_self_repair.sql` to production (LIVE-DB); `dt_grading_assets.sql` (TASK-935) is applied. The §11 import list was re-checked in WP-INT: the re-check tests run against the merged grader modules (80ada3c) and pass
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** dt-guided-self-repair
 **Type:** infra
 **Complexity:** S (1-3h)
@@ -587,7 +587,7 @@ Bring the wiki in line after both work packages merge.
 
 **Acceptance Criteria:**
 - [x] `wiki/index.md` lists the two feature pages and this task file
-- [x] `wiki/tasklist/master.md` lists TASK-952–968 with statuses; summary counts updated
+- [x] `wiki/tasklist/archive/master-pre-2026-12-22.md` lists TASK-952–968 with statuses; summary counts updated
 - [x] `wiki/tasklist/dt-single-call-grader.tasks.md`: TASK-939 and TASK-940 marked superseded by this breakdown
 - [x] `wiki/features/dual-translation.tech.md` "Still needed for the guided self-repair flow" replaced by a link to [[features/dt-guided-self-repair.tech]]
 - [x] Feature pages' `status` and any decisions changed during the build updated; `wiki/log.md` entry appended
@@ -597,7 +597,7 @@ Bring the wiki in line after both work packages merge.
 CLAUDE.md §6 formats.
 
 **Files to Create / Modify:**
-- `wiki/index.md`, `wiki/log.md`, `wiki/tasklist/master.md`, `wiki/tasklist/dt-single-call-grader.tasks.md`, `wiki/features/dual-translation.tech.md`, `wiki/features/dt-guided-self-repair.md`, `wiki/features/dt-guided-self-repair.tech.md`, `wiki/tasklist/dt-guided-self-repair.tasks.md`
+- `wiki/index.md`, `wiki/log.md`, `wiki/tasklist/archive/master-pre-2026-12-22.md`, `wiki/tasklist/dt-single-call-grader.tasks.md`, `wiki/features/dual-translation.tech.md`, `wiki/features/dt-guided-self-repair.md`, `wiki/features/dt-guided-self-repair.tech.md`, `wiki/tasklist/dt-guided-self-repair.tasks.md`
 
 **Verification:**
 Every `[[link]]` in the changed pages resolves to an existing file (grep).
@@ -759,7 +759,7 @@ The evaluation page exists and the decision is linked from tech §12.
 
 ## TASK-974: Deploy guided self-repair (worker restart, deploy, post-deploy checks)
 
-**Status:** [?] Blocked — needs TASK-966 (migration) and the owner's deploy of branch `claude/epic-noether-xi87pj` (with TASK-937)
+**Status:** [x] Done (confirmed live 2026-12-22)
 **Feature:** dt-guided-self-repair
 **Type:** infra
 **Complexity:** S (1-3h)

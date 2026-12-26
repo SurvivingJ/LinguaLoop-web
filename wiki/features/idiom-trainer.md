@@ -1,7 +1,7 @@
 ---
 title: Idiom Trainer (Chinese and Japanese)
 type: feature
-status: in-progress
+status: complete
 tech_page: idiom-trainer.tech.md
 last_updated: 2026-11-28
 open_questions:

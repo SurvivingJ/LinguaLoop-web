@@ -1,0 +1,2867 @@
+[
+ {
+  "id": "114e10ad-b25b-4067-ba27-4c507a5d406c",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12792,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T4",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T12:57:21.88966+00:00",
+  "pattern_code": null,
+  "word_asset_id": 40966,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7732,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "當地政府每個月都會檢查河水。"
+     },
+     {
+      "error_description": "詞綴錯誤：“政府”是機構名詞，後面不加“們”；應說“三個當地政府”，不能說“當地政府們”。",
+      "is_correct": false,
+      "text": "三個當地政府們都支持這個項目。"
+     },
+     {
+      "is_correct": true,
+      "text": "當地政府鼓勵年輕人回家工作。"
+     },
+     {
+      "is_correct": true,
+      "text": "遊客太多，當地政府限制了人數。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "当地政府每个月都会检查河水。"
+    },
+    {
+     "error_description": "词缀错误：“政府”是机构名词，后面不加“们”；应说“三个当地政府”，不能说“当地政府们”。",
+     "is_correct": false,
+     "text": "三个当地政府们都支持这个项目。"
+    },
+    {
+     "is_correct": true,
+     "text": "当地政府鼓励年轻人回家工作。"
+    },
+    {
+     "is_correct": true,
+     "text": "游客太多，当地政府限制了人数。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "1913506a-45a1-4fa6-a4d1-cd3efebb3dec",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 11523,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T13:05:51.662257+00:00",
+  "pattern_code": null,
+  "word_asset_id": 2424,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 3686,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "這本書採用圖片和文字一起講故事。"
+     },
+     {
+      "is_correct": true,
+      "text": "他們採用過很多種辦法，但都沒有成功。"
+     },
+     {
+      "is_correct": true,
+      "text": "為什麼不採用更簡單的辦法呢？"
+     },
+     {
+      "error_description": "語序錯誤：“已經”要放在“採用”前面，“了”要緊跟在“採用”後面。",
+      "is_correct": false,
+      "text": "我們採用已經了新的方法。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "这本书采用图片和文字一起讲故事。"
+    },
+    {
+     "is_correct": true,
+     "text": "他们采用过很多种办法，但都没有成功。"
+    },
+    {
+     "is_correct": true,
+     "text": "为什么不采用更简单的办法呢？"
+    },
+    {
+     "error_description": "语序错误：“已经”要放在“采用”前面，“了”要紧跟在“采用”后面。",
+     "is_correct": false,
+     "text": "我们采用已经了新的方法。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "24161ffb-0724-4cbe-b903-66612cd15d88",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 13612,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T14:56:12.676784+00:00",
+  "pattern_code": null,
+  "word_asset_id": 4739,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7087,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "error_description": "量詞錯誤：“輛”用來數車，大風車要用“座”來數。",
+      "is_correct": false,
+      "text": "山上有一輛很大的風車。"
+     },
+     {
+      "is_correct": true,
+      "text": "很久以前，人們用風車磨面。"
+     },
+     {
+      "is_correct": true,
+      "text": "很早以前，人們用風吹動風車來工作。"
+     },
+     {
+      "is_correct": true,
+      "text": "從風車到太陽能板，都在變好。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "error_description": "量词错误：“辆”用来数车，大风车要用“座”来数。",
+     "is_correct": false,
+     "text": "山上有一辆很大的风车。"
+    },
+    {
+     "is_correct": true,
+     "text": "很久以前，人们用风车磨面。"
+    },
+    {
+     "is_correct": true,
+     "text": "很早以前，人们用风吹动风车来工作。"
+    },
+    {
+     "is_correct": true,
+     "text": "从风车到太阳能板，都在变好。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "27c5bc95-dc58-4b00-be45-dd779ac660b7",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 11626,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 4.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T15:26:03.915278+00:00",
+  "pattern_code": null,
+  "word_asset_id": 5334,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7570,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "雖然有時候坐公交需要換乘，可能沒有開車方便，但從長遠來看，這對城市的環境和居民的生活質量都有好處。"
+     },
+     {
+      "error_description": "體標誤用：「了」和「過」不能一起放在「坐」後面，表示經歷只用「過」。",
+      "is_correct": false,
+      "text": "我坐了過地鐵。"
+     },
+     {
+      "is_correct": true,
+      "text": "一些城市還在建設腳踏車道，鼓勵人們騎車去坐地鐵站。"
+     },
+     {
+      "is_correct": true,
+      "text": "乘坐公共交通工具時，每個人的碳足跡通常比開車小很多。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "虽然有时候坐公交需要换乘，可能没有开车方便，但从长远来看，这对城市的环境和居民的生活质量都有好处。"
+    },
+    {
+     "error_description": "体标误用：「了」和「过」不能一起放在「坐」后面，表示经历只用「过」。",
+     "is_correct": false,
+     "text": "我坐了过地铁。"
+    },
+    {
+     "is_correct": true,
+     "text": "一些城市还在建设自行车道，鼓励人们骑车去坐地铁站。"
+    },
+    {
+     "is_correct": true,
+     "text": "乘坐公共交通工具时，每个人的碳足迹通常比开车小很多。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2a4fca66-ec82-4516-8777-ea43a681a4e9",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12341,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T16:06:41.65375+00:00",
+  "pattern_code": null,
+  "word_asset_id": 5870,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 4647,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "在日本，茶的喝法是一種重要的儀式。"
+     },
+     {
+      "is_correct": true,
+      "text": "學校明天要舉行畢業儀式。"
+     },
+     {
+      "error_description": "量詞誤用：儀式是一場活動，應用「場」，不能用「只」。",
+      "is_correct": false,
+      "text": "學校舉行了一隻畢業儀式。"
+     },
+     {
+      "is_correct": true,
+      "text": "它在微觀層面演示了可持續生活的可行性，將抽象的環保理念轉化為每日可操作的儀式。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "在日本，茶的喝法是一种重要的仪式。"
+    },
+    {
+     "is_correct": true,
+     "text": "学校明天要举行毕业仪式。"
+    },
+    {
+     "error_description": "量词误用：仪式是一场活动，应用「场」，不能用「只」。",
+     "is_correct": false,
+     "text": "学校举行了一只毕业仪式。"
+    },
+    {
+     "is_correct": true,
+     "text": "它在微观层面演示了可持续生活的可行性，将抽象的环保理念转化为每日可操作的仪式。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2b770d24-9fd4-45db-bdc9-379e9f32ec76",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 10950,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T11:48:25.247015+00:00",
+  "pattern_code": null,
+  "word_asset_id": 1205,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 3810,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "error_description": "“生活”的動詞搭配是“過”，不能說“做生活”，這是動賓搭配錯誤。",
+      "is_correct": false,
+      "text": "退休以後，爺爺做著很安靜的生活。"
+     },
+     {
+      "is_correct": true,
+      "text": "微生物是太小了，眼睛看不見的生物，它們生活在土壤和水中。"
+     },
+     {
+      "is_correct": true,
+      "text": "因此，家庭堆肥不僅是技術操作，更是生態主體性建構的儀式性實踐，在微觀生活政治中重塑人與自然的倫理契約。"
+     },
+     {
+      "is_correct": true,
+      "text": "未來，隨著技術進步，這類項目可能成為城市生活的一部分。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "error_description": "“生活”的动词搭配是“过”，不能说“做生活”，这是动宾搭配错误。",
+     "is_correct": false,
+     "text": "退休以后，爷爷做着很安静的生活。"
+    },
+    {
+     "is_correct": true,
+     "text": "微生物是太小了，眼睛看不见的生物，它们生活在土壤和水中。"
+    },
+    {
+     "is_correct": true,
+     "text": "因此，家庭堆肥不仅是技术操作，更是生态主体性建构的仪式性实践，在微观生活政治中重塑人与自然的伦理契约。"
+    },
+    {
+     "is_correct": true,
+     "text": "未来，随着技术进步，这类项目可能成为城市生活的一部分。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2ceb3642-3741-4d5a-b439-67e3c09383f5",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 11685,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T13:02:59.338356+00:00",
+  "pattern_code": null,
+  "word_asset_id": 2378,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 3849,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "error_description": "多餘成分：「鼓勵」後面直接帶對象，不需要「給」。",
+      "is_correct": false,
+      "text": "朋友一直鼓勵給我，所以我沒有放棄。"
+     },
+     {
+      "is_correct": true,
+      "text": "為了鼓勵大家分類垃圾，一位設計師畫了這個簡單又容易認的圖案。"
+     },
+     {
+      "is_correct": true,
+      "text": "一些城市還在建設腳踏車道，鼓勵人們騎車去坐地鐵站。"
+     },
+     {
+      "is_correct": true,
+      "text": "政府還會對製造塑膠的企業徵稅，鼓勵它們改用環保材料。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "error_description": "多余成分：「鼓励」后面直接带对象，不需要「给」。",
+     "is_correct": false,
+     "text": "朋友一直鼓励给我，所以我没有放弃。"
+    },
+    {
+     "is_correct": true,
+     "text": "为了鼓励大家分类垃圾，一位设计师画了这个简单又容易认的图案。"
+    },
+    {
+     "is_correct": true,
+     "text": "一些城市还在建设自行车道，鼓励人们骑车去坐地铁站。"
+    },
+    {
+     "is_correct": true,
+     "text": "政府还会对制造塑料的企业征税，鼓励它们改用环保材料。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2e779f23-6f91-4012-b1cb-1531f93c5c4a",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 99334,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 0.8
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-15T22:29:37.183133+00:00",
+  "pattern_code": null,
+  "word_asset_id": 63072,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 9551,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "這隻藍毛衣的泰迪熊，是我房間裡最溫馨的存在。"
+     },
+     {
+      "is_correct": true,
+      "text": "小明常常想，這隻穿著藍色毛衣的泰迪熊，真是世界上最棒的玩具了。"
+     },
+     {
+      "is_correct": true,
+      "text": "它是一隻毛絨泰迪熊。"
+     },
+     {
+      "error_description": "錯誤在於體標“過”的位置：“過”應緊跟動詞，應說“見過”，不能放在動詞前。",
+      "is_correct": false,
+      "text": "我過見這隻泰迪熊。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "这只蓝毛衣的泰迪熊，是我房间里最温馨的存在。"
+    },
+    {
+     "is_correct": true,
+     "text": "小明常常想，这只穿着蓝色毛衣的泰迪熊，真是世界上最棒的玩具了。"
+    },
+    {
+     "is_correct": true,
+     "text": "它是一只毛绒泰迪熊。"
+    },
+    {
+     "error_description": "错误在于体标“过”的位置：“过”应紧跟动词，应说“见过”，不能放在动词前。",
+     "is_correct": false,
+     "text": "我过见这只泰迪熊。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "320d380d-ec86-4443-89fb-537e1db62a67",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 19874,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-15T21:36:44.923134+00:00",
+  "pattern_code": null,
+  "word_asset_id": 62092,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 4153,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "這件T恤是藍色的，上面有一個很小的圖片。"
+     },
+     {
+      "is_correct": true,
+      "text": "我和朋友們都有一件同樣的T恤，我們一起去海邊玩。"
+     },
+     {
+      "is_correct": true,
+      "text": "它不是那種很貴的牌子，也不是最新款式的，但在我有的衣服裡，它是最喜歡的。"
+     },
+     {
+      "error_description": "錯誤：否定“有”時說成“不有”。正確：表示領有的否定應說“沒有”。",
+      "is_correct": false,
+      "text": "他家不有電視。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "这件T恤是蓝色的，上面有一个很小的图片。"
+    },
+    {
+     "is_correct": true,
+     "text": "我和朋友们都有一件同样的T恤，我们一起去海边玩。"
+    },
+    {
+     "is_correct": true,
+     "text": "它不是那种很贵的牌子，也不是最新款式的，但在我有的衣服里，它是最喜欢的。"
+    },
+    {
+     "error_description": "错误：否定“有”时说成“不有”。正确：表示领有的否定应说“没有”。",
+     "is_correct": false,
+     "text": "他家不有电视。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "3808b6e5-83b1-40ee-8606-40cd39968940",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 11619,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T13:03:18.960137+00:00",
+  "pattern_code": null,
+  "word_asset_id": 2383,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 6659,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "清潔能源的深層變革不僅在於發電端，更體現在能源系統的智慧化重構。"
+     },
+     {
+      "is_correct": true,
+      "text": "這種機械傳動模式雖效率有限，卻在缺乏化石燃料的地域構建了自洽的能源循環。"
+     },
+     {
+      "is_correct": true,
+      "text": "工業革命後，化石能源的暴發性使用掩蓋了可再生能源的發展軌跡。"
+     },
+     {
+      "error_description": "“能源”是名詞，不能被“很”修飾當形容詞用；應說“很重要的能源”。",
+      "is_correct": false,
+      "text": "太陽能是一種很能源的東西。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "清洁能源的深层变革不仅在于发电端，更体现在能源系统的智能化重构。"
+    },
+    {
+     "is_correct": true,
+     "text": "这种机械传动模式虽效率有限，却在缺乏化石燃料的地域构建了自洽的能源循环。"
+    },
+    {
+     "is_correct": true,
+     "text": "工业革命后，化石能源的暴发性使用掩盖了可再生能源的发展轨迹。"
+    },
+    {
+     "error_description": "“能源”是名词，不能被“很”修饰当形容词用；应说“很重要的能源”。",
+     "is_correct": false,
+     "text": "太阳能是一种很能源的东西。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "3aea8e7d-b3af-4566-bd5d-24533b000a57",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 10636,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T13:02:12.629356+00:00",
+  "pattern_code": null,
+  "word_asset_id": 2366,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 8567,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "這個植樹項目告訴我們，保護地球可以從身邊的小事做起。"
+     },
+     {
+      "is_correct": true,
+      "text": "這些符號告訴人們哪個音要唱。"
+     },
+     {
+      "is_correct": true,
+      "text": "它告訴人們：垃圾可以變新東西。"
+     },
+     {
+      "error_description": "「告訴」後面直接接對象，不用「對」；應該說「告訴了我們」。",
+      "is_correct": false,
+      "text": "老師對我們告訴了一個好消息。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "这个植树项目告诉我们，保护地球可以从身边的小事做起。"
+    },
+    {
+     "is_correct": true,
+     "text": "这些符号告诉人们哪个音要唱。"
+    },
+    {
+     "is_correct": true,
+     "text": "它告诉人们：垃圾可以变新东西。"
+    },
+    {
+     "error_description": "「告诉」后面直接接对象，不用「对」；应该说「告诉了我们」。",
+     "is_correct": false,
+     "text": "老师对我们告诉了一个好消息。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "3fa6e737-f145-4cc7-a4b6-456a81b04364",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 10316,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T11:48:13.823185+00:00",
+  "pattern_code": null,
+  "word_asset_id": 1202,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 4041,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "現在，不少城市都鼓勵居民參與這種新型農業。"
+     },
+     {
+      "error_description": "“農業”是生產活動，不是地方；表示鄉下應該用“農村”，這是用詞錯誤。",
+      "is_correct": false,
+      "text": "放假的時候，我常常回農業看爺爺奶奶。"
+     },
+     {
+      "is_correct": true,
+      "text": "農業幫助生產咖啡豆。"
+     },
+     {
+      "is_correct": true,
+      "text": "生物多樣對農業很重要。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "现在，不少城市都鼓励居民参与这种新型农业。"
+    },
+    {
+     "error_description": "“农业”是生产活动，不是地方；表示乡下应该用“农村”，这是用词错误。",
+     "is_correct": false,
+     "text": "放假的时候，我常常回农业看爷爷奶奶。"
+    },
+    {
+     "is_correct": true,
+     "text": "农业帮助生产咖啡豆。"
+    },
+    {
+     "is_correct": true,
+     "text": "生物多样对农业很重要。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "4708926e-4ae3-4802-8efc-7aad4e90d932",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 9981,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-08-14T14:58:30.712583+00:00",
+  "pattern_code": null,
+  "word_asset_id": 193,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 11006,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "一些公司已經開始投資這種農業項目。"
+     },
+     {
+      "error_description": "語序錯誤。'開始'是動詞，主語'很多人'應該放在'開始'前面，正確的語序是'主語+開始+動作'。",
+      "is_correct": false,
+      "text": "開始很多人使用個人AI助手來幫助學習、工作和生活。"
+     },
+     {
+      "is_correct": true,
+      "text": "很多人開始使用個人AI助手來幫助學習、工作和生活。"
+     },
+     {
+      "is_correct": true,
+      "text": "一些國家開始做新規定。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "一些公司已经开始投资这种农业项目。"
+    },
+    {
+     "error_description": "语序错误。'开始'是动词，主语'很多人'应该放在'开始'前面，正确的语序是'主语+开始+动作'。",
+     "is_correct": false,
+     "text": "开始很多人使用个人AI助手来帮助学习、工作和生活。"
+    },
+    {
+     "is_correct": true,
+     "text": "很多人开始使用个人AI助手来帮助学习、工作和生活。"
+    },
+    {
+     "is_correct": true,
+     "text": "一些国家开始做新规定。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "56d77108-4b0d-4826-aaed-764e8545fc87",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 27358,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 4.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T4",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-12-22T22:47:09.423587+00:00",
+  "pattern_code": null,
+  "word_asset_id": 97443,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7668,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "error_description": "The degree adverb 很 is duplicated (很很大). One 很 before 大 is enough; the repeated 很 is ungrammatical.",
+      "is_correct": false,
+      "text": "這間房子很很大，住著很舒服。"
+     },
+     {
+      "is_correct": true,
+      "text": "沒有記譜法，音樂很容易忘記。"
+     },
+     {
+      "is_correct": true,
+      "text": "蔬菜直接在城市裡生產，不需要從很遠的農村運來。"
+     },
+     {
+      "is_correct": true,
+      "text": "這是一種很好的環保生活方法，每個人都可以試一試。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "error_description": "The degree adverb 很 is duplicated (很很大). One 很 before 大 is enough; the repeated 很 is ungrammatical.",
+     "is_correct": false,
+     "text": "这间房子很很大，住着很舒服。"
+    },
+    {
+     "is_correct": true,
+     "text": "没有记谱法，音乐很容易忘记。"
+    },
+    {
+     "is_correct": true,
+     "text": "蔬菜直接在城市里生产，不需要从很远的农村运来。"
+    },
+    {
+     "is_correct": true,
+     "text": "这是一种很好的环保生活方法，每个人都可以试一试。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "622d72af-ada9-42d7-96b8-20df6df0a232",
+  "language_id": 3,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 37077,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-12-22T22:35:34.004609+00:00",
+  "pattern_code": null,
+  "word_asset_id": 29545,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 3598,
+  "dedupe_key": null,
+  "content": {
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "単なるエネルギー源に過ぎなかった穀物が、生命の維持と豊かな食体験を同時に叶える食文化へと昇華される。"
+    },
+    {
+     "is_correct": true,
+     "text": "微生物の代謝作用である発酵は、単なる保存技法の域を超え、主食の持つ潜在能力を飛躍的に拡張する化学的芸術である。"
+    },
+    {
+     "is_correct": true,
+     "text": "この効率的な生産システムは、私たちの食生活を支える基盤となっているのです。"
+    },
+    {
+     "error_description": "『食』は『食が安い』のように主語として『が』を取る。『を』は誤り。",
+     "is_correct": false,
+     "text": "この店は食を安くて、学生に人気だ。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "6b622d44-9baa-4f60-bb98-8116089cd772",
+  "language_id": 3,
+  "exercise_type": "semantic_discrimination",
+  "source_type": "vocabulary",
+  "word_sense_id": 51450,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 3,
+    "rejected": 0,
+    "rejected_items": []
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-12-22T22:37:29.234923+00:00",
+  "pattern_code": null,
+  "word_asset_id": 1074,
+  "ladder_level": 6,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 3612,
+  "dedupe_key": null,
+  "content": {
+   "explanation": "Particle and argument error: this says the truck is loaded onto the luggage. The thing loaded takes を and the destination takes に: 荷物をトラックに積む. Tense error: 明日の朝 refers to the future, but 積んだ marks a completed action. It should be 積む. Particle error: 積む is transitive here, so the boxes being stacked must be marked with を, not a second が: 店員が箱を高く積む.",
+   "sentences": [
+    {
+     "explanation": "Particle and argument error: this says the truck is loaded onto the luggage. The thing loaded takes を and the destination takes に: 荷物をトラックに積む.",
+     "is_correct": false,
+     "text": "引っ越しのトラックを荷物に積む。"
+    },
+    {
+     "explanation": "Tense error: 明日の朝 refers to the future, but 積んだ marks a completed action. It should be 積む.",
+     "is_correct": false,
+     "text": "明日の朝、車に荷物を積んだ。"
+    },
+    {
+     "explanation": "Particle error: 積む is transitive here, so the boxes being stacked must be marked with を, not a second が: 店員が箱を高く積む.",
+     "is_correct": false,
+     "text": "店員が箱が高く積む。"
+    },
+    {
+     "is_correct": true,
+     "text": "瓦を屋根に積む。"
+    }
+   ],
+   "target_word": "積む"
+  }
+ },
+ {
+  "id": "6cb53b6e-1620-4fce-a3a3-299c3612b3b0",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 10286,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T12:45:07.637283+00:00",
+  "pattern_code": null,
+  "word_asset_id": 30921,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 5170,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "這個水庫儲存了足夠全城用的水。"
+     },
+     {
+      "is_correct": true,
+      "text": "老人每年秋天都儲存很多白菜。"
+     },
+     {
+      "error_description": "介詞缺失：「儲存」後面表示存放處所要用介詞「在」引出，應說「儲存在抽屜裡了」，不能省去「在」說「儲存抽屜裡了」。",
+      "is_correct": false,
+      "text": "他把鑰匙儲存抽屜裡了。"
+     },
+     {
+      "is_correct": true,
+      "text": "駱駝的駝峰裡儲存著脂肪，路上可以慢慢用。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "这个水库储存了足够全城用的水。"
+    },
+    {
+     "is_correct": true,
+     "text": "老人每年秋天都储存很多白菜。"
+    },
+    {
+     "error_description": "介词缺失：「储存」后面表示存放处所要用介词「在」引出，应说「储存在抽屉里了」，不能省去「在」说「储存抽屉里了」。",
+     "is_correct": false,
+     "text": "他把钥匙储存抽屉里了。"
+    },
+    {
+     "is_correct": true,
+     "text": "骆驼的驼峰里储存着脂肪，路上可以慢慢用。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "6dc17350-fbb9-4ef5-a39b-c426d9781853",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 10643,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-08-14T14:38:00.381205+00:00",
+  "pattern_code": null,
+  "word_asset_id": 116,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 5006,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "有一種新塑膠，它能慢慢變小，最後不見。"
+     },
+     {
+      "error_description": "名詞“書”的常用量詞是“本”，不能用“件”。",
+      "is_correct": false,
+      "text": "我昨天買了一件新書。"
+     },
+     {
+      "is_correct": true,
+      "text": "它可以幫助人寫東西，也能學習新東西。"
+     },
+     {
+      "is_correct": true,
+      "text": "幾百年前，歐洲的作曲家用了新的記譜法。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "有一种新塑料，它能慢慢变小，最后不见。"
+    },
+    {
+     "error_description": "名词“书”的常用量词是“本”，不能用“件”。",
+     "is_correct": false,
+     "text": "我昨天买了一件新书。"
+    },
+    {
+     "is_correct": true,
+     "text": "它可以帮助人写东西，也能学习新东西。"
+    },
+    {
+     "is_correct": true,
+     "text": "几百年前，欧洲的作曲家用了新的记谱法。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "6eeee9f5-242d-4aa0-bbea-fb66d5b076d1",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 99340,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 0.8
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-15T22:30:07.381516+00:00",
+  "pattern_code": null,
+  "word_asset_id": 65679,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 6729,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "夜空中的星星閃閃發光。"
+     },
+     {
+      "is_correct": true,
+      "text": "它靜靜地坐在那裡，藍色的毛衣在陽光下閃閃發光。"
+     },
+     {
+      "is_correct": true,
+      "text": "藍藍的藍色毛衣在陽光下閃閃發光，給小明帶來了很多快樂。"
+     },
+     {
+      "error_description": "錯誤：“在”被誤用為“把”。“閃閃發光”是不及物動詞，不能用於“把”字結構，應說“在陽光下閃閃發光”。",
+      "is_correct": false,
+      "text": "湖水把陽光下閃閃發光。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "夜空中的星星闪闪发光。"
+    },
+    {
+     "is_correct": true,
+     "text": "它静静地坐在那里，蓝色的毛衣在阳光下闪闪发光。"
+    },
+    {
+     "is_correct": true,
+     "text": "蓝蓝的蓝色毛衣在阳光下闪闪发光，给小明带来了很多快乐。"
+    },
+    {
+     "error_description": "错误：“在”被误用为“把”。“闪闪发光”是不及物动词，不能用于“把”字结构，应说“在阳光下闪闪发光”。",
+     "is_correct": false,
+     "text": "湖水把阳光下闪闪发光。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "74258af4-95ec-441b-8fa9-280e56e2f5b3",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 11580,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T12:27:08.72524+00:00",
+  "pattern_code": null,
+  "word_asset_id": 1805,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 9847,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "微生物是太小了，眼睛看不見的生物，它們生活在土壤和水中。"
+     },
+     {
+      "is_correct": true,
+      "text": "這種深植於文化土壤中的生態理性，正在成為跨學科研究的焦點，為氣候適應政策提供不可或缺的參照系。"
+     },
+     {
+      "is_correct": true,
+      "text": "下雨時，水不會很快流走，而是慢慢滲入土壤。"
+     },
+     {
+      "error_description": "“土壤”是不能一個一個數的物質，不能用量詞“個”，要說“一層土壤”。",
+      "is_correct": false,
+      "text": "他往花盆裡加了一個土壤。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "微生物是太小了，眼睛看不见的生物，它们生活在土壤和水中。"
+    },
+    {
+     "is_correct": true,
+     "text": "这种深植于文化土壤中的生态理性，正在成为跨学科研究的焦点，为气候适应政策提供不可或缺的参照系。"
+    },
+    {
+     "is_correct": true,
+     "text": "下雨时，水不会很快流走，而是慢慢渗入土壤。"
+    },
+    {
+     "error_description": "“土壤”是不能一个一个数的物质，不能用量词“个”，要说“一层土壤”。",
+     "is_correct": false,
+     "text": "他往花盆里加了一个土壤。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "7a2fb4dc-fc29-491d-9a60-6b8c465cc102",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12554,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T12:25:58.070227+00:00",
+  "pattern_code": null,
+  "word_asset_id": 1786,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7893,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "全球趨勢正從單一禁令轉向系統治理，塑膠汙染的應對也因此成為檢驗現代國家制度韌性的重要試金石。"
+     },
+     {
+      "error_description": "詞性誤用：「塑膠」是名詞，不能當動詞用，應說「用塑膠做」。",
+      "is_correct": false,
+      "text": "孩子們塑膠了一隻小船，放在水裡玩。"
+     },
+     {
+      "is_correct": true,
+      "text": "有一種新塑膠，它能慢慢變小，最後不見。"
+     },
+     {
+      "is_correct": true,
+      "text": "因為塑膠不好，用完後會變成垃圾。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "全球趋势正从单一禁令转向系统治理，塑料污染的应对也因此成为检验现代国家制度韧性的重要试金石。"
+    },
+    {
+     "error_description": "词性误用：「塑料」是名词，不能当动词用，应说「用塑料做」。",
+     "is_correct": false,
+     "text": "孩子们塑料了一只小船，放在水里玩。"
+    },
+    {
+     "is_correct": true,
+     "text": "有一种新塑料，它能慢慢变小，最后不见。"
+    },
+    {
+     "is_correct": true,
+     "text": "因为塑料不好，用完后会变成垃圾。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "7a937bb6-c023-49e8-aa15-51d9a648d01e",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12785,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T12:56:57.380489+00:00",
+  "pattern_code": null,
+  "word_asset_id": 40924,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 5013,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "下雨時，水不會很快流走，而是慢慢滲入土壤。"
+     },
+     {
+      "is_correct": true,
+      "text": "墨水滲入了紙裡，字變模糊了。"
+     },
+     {
+      "is_correct": true,
+      "text": "雨水慢慢滲入泥土裡。"
+     },
+     {
+      "error_description": "“滲入”表示液體自行慢慢進入，不能用於“把”字句，應去掉“把”。",
+      "is_correct": false,
+      "text": "這場雨後，雪水慢慢把滲入了地裡。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "下雨时，水不会很快流走，而是慢慢渗入土壤。"
+    },
+    {
+     "is_correct": true,
+     "text": "墨水渗入了纸里，字变模糊了。"
+    },
+    {
+     "is_correct": true,
+     "text": "雨水慢慢渗入泥土里。"
+    },
+    {
+     "error_description": "“渗入”表示液体自行慢慢进入，不能用于“把”字句，应去掉“把”。",
+     "is_correct": false,
+     "text": "这场雨后，雪水慢慢把渗入了地里。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "7fbf8f8e-69ea-4261-b69a-3d0a49bc0190",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12457,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T4",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T13:03:42.613197+00:00",
+  "pattern_code": null,
+  "word_asset_id": 39342,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7325,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "看到這個標誌，就把可回收的東西放在藍顏色的垃圾桶裡。"
+     },
+     {
+      "is_correct": true,
+      "text": "紅燈的顏色很亮，司機老遠就能看見。"
+     },
+     {
+      "error_description": "量詞錯誤：“顏色”的量詞用“種”，不用“只”，應說“一種顏色”。",
+      "is_correct": false,
+      "text": "他挑了一隻顏色的窗簾。"
+     },
+     {
+      "is_correct": true,
+      "text": "這件衣服的顏色太深了，我想換一件淺的。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "看到这个标志，就把可回收的东西放在蓝颜色的垃圾桶里。"
+    },
+    {
+     "is_correct": true,
+     "text": "红灯的颜色很亮，司机老远就能看见。"
+    },
+    {
+     "error_description": "量词错误：“颜色”的量词用“种”，不用“只”，应说“一种颜色”。",
+     "is_correct": false,
+     "text": "他挑了一只颜色的窗帘。"
+    },
+    {
+     "is_correct": true,
+     "text": "这件衣服的颜色太深了，我想换一件浅的。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "8668212f-526a-4abb-9443-0ecb33149f79",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12879,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 4.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T13:01:04.091517+00:00",
+  "pattern_code": null,
+  "word_asset_id": 41400,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 6928,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "error_description": "“不見”後面要帶“了”，表示已經消失。省略後句子不完整。正確形式：不見了。",
+      "is_correct": false,
+      "text": "那串鑰匙不見，我找了半天。"
+     },
+     {
+      "is_correct": true,
+      "text": "有一種新塑膠，它能慢慢變小，最後不見。"
+     },
+     {
+      "is_correct": true,
+      "text": "我的手機不見了，你看到了嗎？"
+     },
+     {
+      "is_correct": true,
+      "text": "太陽出來後，山上的霧就不見了。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "error_description": "“不见”后面要带“了”，表示已经消失。省略后句子不完整。正确形式：不见了。",
+     "is_correct": false,
+     "text": "那串钥匙不见，我找了半天。"
+    },
+    {
+     "is_correct": true,
+     "text": "有一种新塑料，它能慢慢变小，最后不见。"
+    },
+    {
+     "is_correct": true,
+     "text": "我的手机不见了，你看到了吗？"
+    },
+    {
+     "is_correct": true,
+     "text": "太阳出来后，山上的雾就不见了。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "8fa8196c-29ea-4a38-98dc-7e54ac97e397",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 10359,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T11:48:21.762163+00:00",
+  "pattern_code": null,
+  "word_asset_id": 1204,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 6196,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "error_description": "“比如”要放在所舉的例子前面，不能放在後面，這是語序錯誤。",
+      "is_correct": false,
+      "text": "他會很多語言，英語、法語比如。"
+     },
+     {
+      "is_correct": true,
+      "text": "很多人選擇公共交通工具，比如公交車和地鐵，這對環境有很多好處。"
+     },
+     {
+      "is_correct": true,
+      "text": "一些沒有種植條件的國家，比如一些歐洲國家，需要從國外進口咖啡豆。"
+     },
+     {
+      "is_correct": true,
+      "text": "因為人工智慧可以完成以前只有人類才能做的事情，比如寫報告、回答問題，甚至設計新產品。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "error_description": "“比如”要放在所举的例子前面，不能放在后面，这是语序错误。",
+     "is_correct": false,
+     "text": "他会很多语言，英语、法语比如。"
+    },
+    {
+     "is_correct": true,
+     "text": "很多人选择公共交通工具，比如公交车和地铁，这对环境有很多好处。"
+    },
+    {
+     "is_correct": true,
+     "text": "一些没有种植条件的国家，比如一些欧洲国家，需要从国外进口咖啡豆。"
+    },
+    {
+     "is_correct": true,
+     "text": "因为人工智能可以完成以前只有人类才能做的事情，比如写报告、回答问题，甚至设计新产品。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "985b961a-6825-4715-b727-7f112a4bbdd2",
+  "language_id": 1,
+  "exercise_type": "semantic_discrimination",
+  "source_type": "vocabulary",
+  "word_sense_id": 34977,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 3,
+    "rejected": 0,
+    "rejected_items": []
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T2",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-12-22T22:47:10.619084+00:00",
+  "pattern_code": null,
+  "word_asset_id": 97444,
+  "ladder_level": 6,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 8437,
+  "dedupe_key": null,
+  "content": {
+   "explanation": "This needs 只 (the measure word for animals and toys). 条 is for long, thin things, so 一条熊 is a wrong measure word. This needs 只. 张 is for flat objects, so 一张熊 is a wrong measure word. This needs 只. 本 is for bound books, so 一本熊 is a wrong measure word.",
+   "hant": {
+    "explanation": "This needs 只 (the measure word for animals and toys). 條 is for long, thin things, so 一條熊 is a wrong measure word. This needs 只. 張 is for flat objects, so 一張熊 is a wrong measure word. This needs 只. 本 is for bound books, so 一本熊 is a wrong measure word.",
+    "sentences": [
+     {
+      "explanation": "This needs 只 (the measure word for animals and toys). 條 is for long, thin things, so 一條熊 is a wrong measure word.",
+      "is_correct": false,
+      "text": "我的房間裡有一條熊，它很可愛。"
+     },
+     {
+      "explanation": "This needs 只. 本 is for bound books, so 一本熊 is a wrong measure word.",
+      "is_correct": false,
+      "text": "他書架上有一本熊。"
+     },
+     {
+      "is_correct": true,
+      "text": "熊是一個特別的玩具。"
+     },
+     {
+      "explanation": "This needs 只. 張 is for flat objects, so 一張熊 is a wrong measure word.",
+      "is_correct": false,
+      "text": "桌子上放著一張熊，顏色很漂亮。"
+     }
+    ],
+    "target_word": "熊"
+   },
+   "sentences": [
+    {
+     "explanation": "This needs 只 (the measure word for animals and toys). 条 is for long, thin things, so 一条熊 is a wrong measure word.",
+     "is_correct": false,
+     "text": "我的房间里有一条熊，它很可爱。"
+    },
+    {
+     "explanation": "This needs 只. 本 is for bound books, so 一本熊 is a wrong measure word.",
+     "is_correct": false,
+     "text": "他书架上有一本熊。"
+    },
+    {
+     "is_correct": true,
+     "text": "熊是一个特别的玩具。"
+    },
+    {
+     "explanation": "This needs 只. 张 is for flat objects, so 一张熊 is a wrong measure word.",
+     "is_correct": false,
+     "text": "桌子上放着一张熊，颜色很漂亮。"
+    }
+   ],
+   "target_word": "熊"
+  }
+ },
+ {
+  "id": "a3984ce1-c1bd-451e-aeef-444cc7c65281",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 99352,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 0.8
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-15T22:29:47.577194+00:00",
+  "pattern_code": null,
+  "word_asset_id": 65376,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7376,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "這種布的紋理很細密，摸起來很光滑。"
+     },
+     {
+      "is_correct": true,
+      "text": "這張地毯的絨面很細密，踩上去很軟。"
+     },
+     {
+      "error_description": "多用了一個“很”：“很”只修飾“細密”一次，應說“很細密”，去掉多餘的“很”。",
+      "is_correct": false,
+      "text": "這張沙發的布面很細密很，坐上去很舒服。"
+     },
+     {
+      "is_correct": true,
+      "text": "這張網眼很細密，小魚遊不出去。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "这种布的纹理很细密，摸起来很光滑。"
+    },
+    {
+     "is_correct": true,
+     "text": "这张地毯的绒面很细密，踩上去很软。"
+    },
+    {
+     "error_description": "多用了一个“很”：“很”只修饰“细密”一次，应说“很细密”，去掉多余的“很”。",
+     "is_correct": false,
+     "text": "这张沙发的布面很细密很，坐上去很舒服。"
+    },
+    {
+     "is_correct": true,
+     "text": "这张网眼很细密，小鱼游不出去。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "b7ebdb84-9767-4477-a229-9af523676b9b",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 11619,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 4.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T13:03:18.960137+00:00",
+  "pattern_code": null,
+  "word_asset_id": 2383,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 6659,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "此外，電動化公交 fleet 的普及與可再生能源供電系統的整合，正在推動交通運輸部門實現深度脫碳。"
+     },
+     {
+      "is_correct": true,
+      "text": "清潔能源的歷史很長。"
+     },
+     {
+      "is_correct": true,
+      "text": "用清潔能源，空氣會更乾淨。"
+     },
+     {
+      "error_description": "“能源”指一類資源，按類別計數要用量詞“種”，不能說“很多個能源”。",
+      "is_correct": false,
+      "text": "中國有很多個能源，比如煤炭、石油和天然氣。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "此外，电动化公交 fleet 的普及与可再生能源供电系统的整合，正在推动交通运输部门实现深度脱碳。"
+    },
+    {
+     "is_correct": true,
+     "text": "清洁能源的历史很长。"
+    },
+    {
+     "is_correct": true,
+     "text": "用清洁能源，空气会更干净。"
+    },
+    {
+     "error_description": "“能源”指一类资源，按类别计数要用量词“种”，不能说“很多个能源”。",
+     "is_correct": false,
+     "text": "中国有很多个能源，比如煤炭、石油和天然气。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "c3c2a5a3-08cd-4e3a-992e-49429dc9e12e",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 11356,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T13:57:19.327302+00:00",
+  "pattern_code": null,
+  "word_asset_id": 3558,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 9604,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "幾周後，東西變黑變小。"
+     },
+     {
+      "error_description": "「變小」後面表示變化的程度要用「了很多」，不能用「得很多」，應說「變小了很多」。",
+      "is_correct": false,
+      "text": "衣服洗了以後變小得很多。"
+     },
+     {
+      "is_correct": true,
+      "text": "這種塑膠和普通塑膠不一樣，它能在自然中慢慢變小，最後變成水和二氧化碳。"
+     },
+     {
+      "is_correct": true,
+      "text": "有一種新塑膠，它能慢慢變小，最後不見。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "几周后，东西变黑变小。"
+    },
+    {
+     "error_description": "「变小」后面表示变化的程度要用「了很多」，不能用「得很多」，应说「变小了很多」。",
+     "is_correct": false,
+     "text": "衣服洗了以后变小得很多。"
+    },
+    {
+     "is_correct": true,
+     "text": "这种塑料和普通塑料不一样，它能在自然中慢慢变小，最后变成水和二氧化碳。"
+    },
+    {
+     "is_correct": true,
+     "text": "有一种新塑料，它能慢慢变小，最后不见。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "c4b27359-bac0-4034-8203-9eecb7535a2a",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 98024,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 0.8
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-15T22:27:16.607821+00:00",
+  "pattern_code": null,
+  "word_asset_id": 64981,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 3609,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "她們會去公園，或者去海邊。"
+     },
+     {
+      "is_correct": true,
+      "text": "我記得有一次，我和我的朋友們一起去海邊玩。"
+     },
+     {
+      "is_correct": true,
+      "text": "夏天我們常去海邊游泳。"
+     },
+     {
+      "error_description": "介詞錯誤：表示居住地點的“海邊”前應加“在”，應說“住在海邊”。",
+      "is_correct": false,
+      "text": "我們一家人住海邊，每天能聽到海浪聲。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "她们会去公园，或者去海边。"
+    },
+    {
+     "is_correct": true,
+     "text": "我记得有一次，我和我的朋友们一起去海边玩。"
+    },
+    {
+     "is_correct": true,
+     "text": "夏天我们常去海边游泳。"
+    },
+    {
+     "error_description": "介词错误：表示居住地点的“海边”前应加“在”，应说“住在海边”。",
+     "is_correct": false,
+     "text": "我们一家人住海边，每天能听到海浪声。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "d6601341-fd78-4f6e-818e-702980fc1599",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12756,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T13:16:18.534882+00:00",
+  "pattern_code": null,
+  "word_asset_id": 40791,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 7255,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "水費越來越貴，我們家每天都注意節約用水。"
+     },
+     {
+      "is_correct": true,
+      "text": "媽媽常常提醒我節約用水。"
+     },
+     {
+      "is_correct": true,
+      "text": "水很少的地方，大家更要節約用水。"
+     },
+     {
+      "error_description": "錯誤：“就了節約用水”；正確：“就節約用水”。“了”是完成標記，不能放在動詞短語前面，此處不需要任何時態標記。",
+      "is_correct": false,
+      "text": "我們家從小就了節約用水，到現在還在堅持。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "水费越来越贵，我们家每天都注意节约用水。"
+    },
+    {
+     "is_correct": true,
+     "text": "妈妈常常提醒我节约用水。"
+    },
+    {
+     "is_correct": true,
+     "text": "水很少的地方，大家更要节约用水。"
+    },
+    {
+     "error_description": "错误：“就了节约用水”；正确：“就节约用水”。“了”是完成标记，不能放在动词短语前面，此处不需要任何时态标记。",
+     "is_correct": false,
+     "text": "我们家从小就了节约用水，到现在还在坚持。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "dcec0924-5151-40f3-b51e-6b9e741bc0d9",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 9997,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-12-22T22:47:54.819251+00:00",
+  "pattern_code": null,
+  "word_asset_id": 97483,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 11021,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "知識慢慢傳到很多人那裡。"
+     },
+     {
+      "is_correct": true,
+      "text": "有一種新塑膠，它能慢慢變小，最後不見。"
+     },
+     {
+      "error_description": "Particle: the adverbial marker before a verb must be 地 (慢慢地走進). 得 introduces a complement and cannot follow 慢慢 before the verb 走; 慢慢得走進 is ungrammatical.",
+      "is_correct": false,
+      "text": "老人慢慢得走進了公園。"
+     },
+     {
+      "is_correct": true,
+      "text": "第三，注意看水道是一點點往下斜的，每走一公里只低幾十釐米，水就靠自己的重量慢慢流，一點電也不用。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "知识慢慢传到很多人那里。"
+    },
+    {
+     "is_correct": true,
+     "text": "有一种新塑料，它能慢慢变小，最后不见。"
+    },
+    {
+     "error_description": "Particle: the adverbial marker before a verb must be 地 (慢慢地走进). 得 introduces a complement and cannot follow 慢慢 before the verb 走; 慢慢得走进 is ungrammatical.",
+     "is_correct": false,
+     "text": "老人慢慢得走进了公园。"
+    },
+    {
+     "is_correct": true,
+     "text": "第三，注意看水道是一点点往下斜的，每走一公里只低几十厘米，水就靠自己的重量慢慢流，一点电也不用。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "e1094fd0-a92a-4255-a8ce-99868317bdc4",
+  "language_id": 3,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 51462,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-12-22T22:38:55.139713+00:00",
+  "pattern_code": null,
+  "word_asset_id": 97297,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 3615,
+  "dedupe_key": null,
+  "content": {
+   "sentences": [
+    {
+     "error_description": "The counter 人 is missing after 十. 十 cannot count people on its own, so the correct form is 十人 (ten people).",
+     "is_correct": false,
+     "text": "友達は十で、旅行に行きます。"
+    },
+    {
+     "is_correct": true,
+     "text": "五と五を足すと、答えは十になります。"
+    },
+    {
+     "is_correct": true,
+     "text": "私は十年前に、この町へ引っ越してきました。"
+    },
+    {
+     "is_correct": true,
+     "text": "九の次の数は、十です。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "e95b0837-bac7-446a-9457-5ed2b717f45c",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 13632,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T13:06:08.62953+00:00",
+  "pattern_code": null,
+  "word_asset_id": 45551,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 9506,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "error_description": "方向補語錯誤：應為“亮起來”，不能說“亮起去”。",
+      "is_correct": false,
+      "text": "螢幕突然亮起去了。"
+     },
+     {
+      "is_correct": true,
+      "text": "紅燈亮了，車都停下來。"
+     },
+     {
+      "is_correct": true,
+      "text": "手機沒電了，螢幕不亮了。"
+     },
+     {
+      "is_correct": true,
+      "text": "晚上我家的燈還亮著。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "error_description": "方向补语错误：应为“亮起来”，不能说“亮起去”。",
+     "is_correct": false,
+     "text": "屏幕突然亮起去了。"
+    },
+    {
+     "is_correct": true,
+     "text": "红灯亮了，车都停下来。"
+    },
+    {
+     "is_correct": true,
+     "text": "手机没电了，屏幕不亮了。"
+    },
+    {
+     "is_correct": true,
+     "text": "晚上我家的灯还亮着。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eb6971a5-fd63-4696-993d-ff02c42e6158",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 12151,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-12T12:51:00.358759+00:00",
+  "pattern_code": null,
+  "word_asset_id": 37865,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 9124,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "這臺舊電腦的運行速度比新的差。"
+     },
+     {
+      "is_correct": true,
+      "text": "現在差五分八點，我們快走吧。"
+     },
+     {
+      "error_description": "語序錯誤：程度副詞“很”應放在形容詞“差”之前，應說“考得很差”，不能說“差很”。",
+      "is_correct": false,
+      "text": "他這次數學考得差很，老師很失望。"
+     },
+     {
+      "is_correct": true,
+      "text": "這家飯店的服務比以前差多了。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "这台旧电脑的运行速度比新的差。"
+    },
+    {
+     "is_correct": true,
+     "text": "现在差五分八点，我们快走吧。"
+    },
+    {
+     "error_description": "语序错误：程度副词“很”应放在形容词“差”之前，应说“考得很差”，不能说“差很”。",
+     "is_correct": false,
+     "text": "他这次数学考得差很，老师很失望。"
+    },
+    {
+     "is_correct": true,
+     "text": "这家饭店的服务比以前差多了。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ecd7d1ae-fcd6-48b6-aa7c-07c0e2eed15e",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 10603,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T11:48:55.028663+00:00",
+  "pattern_code": null,
+  "word_asset_id": 1214,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 4733,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "雖然可降解塑膠比普通塑膠貴一些，但它對土地和海洋的傷害更小。"
+     },
+     {
+      "error_description": "語序錯誤：“可”要放在動詞前面，應說“可降解”。",
+      "is_correct": false,
+      "text": "這種包裝降解可，對環境更好。"
+     },
+     {
+      "is_correct": true,
+      "text": "這是很好的可持續生活方法。"
+     },
+     {
+      "is_correct": true,
+      "text": "這種杯子可回收，也可重複使用。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "虽然可降解塑料比普通塑料贵一些，但它对土地和海洋的伤害更小。"
+    },
+    {
+     "error_description": "语序错误：“可”要放在动词前面，应说“可降解”。",
+     "is_correct": false,
+     "text": "这种包装降解可，对环境更好。"
+    },
+    {
+     "is_correct": true,
+     "text": "这是很好的可持续生活方法。"
+    },
+    {
+     "is_correct": true,
+     "text": "这种杯子可回收，也可重复使用。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ef76572a-dbb3-44a5-b429-4290af84d598",
+  "language_id": 1,
+  "exercise_type": "semantic_discrimination",
+  "source_type": "vocabulary",
+  "word_sense_id": 99334,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "B",
+   "sentence_validity_judge": {
+    "kept": 3,
+    "rejected": 0,
+    "rejected_items": []
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-11-15T22:29:37.183133+00:00",
+  "pattern_code": null,
+  "word_asset_id": 63072,
+  "ladder_level": 6,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 9551,
+  "dedupe_key": null,
+  "content": {
+   "explanation": "这里应该用〈小马〉。骑的对象是马、自行车等，泰迪熊是玩具，不能骑。 这里应该用〈只〉。“台”用于机器等物品，泰迪熊应用“只”计量。 这里应该用〈只〉。“张”用于平面的物品，泰迪熊应用“只”计量。",
+   "hant": {
+    "explanation": "這裡應該用〈小馬〉。騎的對象是馬、腳踏車等，泰迪熊是玩具，不能騎。 這裡應該用〈只〉。“臺”用於機器等物品，泰迪熊應用“只”計量。 這裡應該用〈只〉。“張”用於平面的物品，泰迪熊應用“只”計量。",
+    "sentences": [
+     {
+      "is_correct": false,
+      "text": "媽媽給我買了一臺泰迪熊。"
+     },
+     {
+      "is_correct": false,
+      "text": "書架上擺著一張泰迪熊。"
+     },
+     {
+      "is_correct": false,
+      "text": "他騎著泰迪熊去公園。"
+     },
+     {
+      "is_correct": true,
+      "text": "這隻藍毛衣的泰迪熊，是我房間裡最溫馨的存在。"
+     }
+    ],
+    "target_word": "泰迪熊"
+   },
+   "sentences": [
+    {
+     "is_correct": false,
+     "text": "妈妈给我买了一台泰迪熊。"
+    },
+    {
+     "is_correct": false,
+     "text": "书架上摆着一张泰迪熊。"
+    },
+    {
+     "is_correct": false,
+     "text": "他骑着泰迪熊去公园。"
+    },
+    {
+     "is_correct": true,
+     "text": "这只蓝毛衣的泰迪熊，是我房间里最温馨的存在。"
+    }
+   ],
+   "target_word": "泰迪熊"
+  }
+ },
+ {
+  "id": "f22fd888-8b9b-40c7-b042-de2bce535db0",
+  "language_id": 1,
+  "exercise_type": "spot_incorrect_sentence",
+  "source_type": "vocabulary",
+  "word_sense_id": 13616,
+  "corpus_collocation_id": null,
+  "tags": {
+   "variant": "A",
+   "sentence_validity_judge": {
+    "kept": 1,
+    "verdict": "accept",
+    "rejected": 0,
+    "confidence": 5.0
+   }
+  },
+  "difficulty_static": null,
+  "irt_difficulty": 0.0,
+  "irt_discrimination": 1.0,
+  "complexity_tier": "T3",
+  "attempt_count": 0,
+  "correct_count": 0,
+  "is_active": true,
+  "generation_batch_id": null,
+  "created_at": "2026-10-30T14:54:06.789064+00:00",
+  "pattern_code": null,
+  "word_asset_id": 4707,
+  "ladder_level": 7,
+  "irt_n_attempts": 0,
+  "irt_calibrated_at": null,
+  "irt_se_difficulty": null,
+  "content_version": 5744,
+  "dedupe_key": null,
+  "content": {
+   "hant": {
+    "sentences": [
+     {
+      "is_correct": true,
+      "text": "從風車到太陽能板，都在變好。"
+     },
+     {
+      "is_correct": true,
+      "text": "現在，我們用太陽能板發電。"
+     },
+     {
+      "error_description": "語序錯誤：“太陽能”要放在“板”前面，說成“太陽能板”。",
+      "is_correct": false,
+      "text": "這座房子的屋頂上有一塊板太陽能。"
+     },
+     {
+      "is_correct": true,
+      "text": "人們用太陽能電池板吸收陽光。"
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "从风车到太阳能板，都在变好。"
+    },
+    {
+     "is_correct": true,
+     "text": "现在，我们用太阳能板发电。"
+    },
+    {
+     "error_description": "语序错误：“太阳能”要放在“板”前面，说成“太阳能板”。",
+     "is_correct": false,
+     "text": "这座房子的屋顶上有一块板太阳能。"
+    },
+    {
+     "is_correct": true,
+     "text": "人们用太阳能电池板吸收阳光。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "680a53e0-6f76-47ad-85a1-84908f44d81a",
+  "word_sense_id": 37077,
+  "language_id": 3,
+  "content_version": 11533,
+  "attempt_count": 0,
+  "is_active": true,
+  "content": {
+   "sentences": [
+    {
+     "is_correct": true,
+     "text": "日本は食の種類が多いので、外国からの観光客に人気がある。"
+    },
+    {
+     "error_description": "名詞『食』の語形を誤って『食べ』にしている。『食べ』は動詞の連用形で、『食の種類』の名詞の位置には使えない。",
+     "is_correct": false,
+     "text": "この地域は食べの種類が多いので、旅行者にも人気がある。"
+    },
+    {
+     "is_correct": true,
+     "text": "農家の人たちが、私たちの食を毎日支えてくれている。"
+    },
+    {
+     "is_correct": true,
+     "text": "戦争中は、食に困る人がたくさんいた。"
+    }
+   ]
+  }
+ }
+]

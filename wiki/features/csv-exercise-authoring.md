@@ -1,7 +1,7 @@
 ---
 title: CSV Exercise Authoring
 type: feature
-status: in-progress
+status: complete
 tech_page: ./csv-exercise-authoring.tech.md
 last_updated: 2026-09-19
 open_questions:
@@ -92,6 +92,6 @@ Every word that falls out along the way is listed with the step and the reason.
 ## Related Pages
 - [[features/csv-exercise-authoring.tech]]
 - [[features/lookahead-preteaching]]
-- [[features/exercises.tech]]
+- [[archive/features/exercises.tech]]
 - [[algorithms/vocabulary-ladder]]
-- [[tasklist/csv-exercise-authoring.tasks]]
+- [[tasklist/archive/csv-exercise-authoring.tasks]]

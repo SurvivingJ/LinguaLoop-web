@@ -1,9 +1,9 @@
 ---
 title: Test Sentence References — Technical Specification
 type: feature-tech
-status: in-progress
+status: complete
 prose_page: ./test-sentence-references.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 dependencies:
   - "tests.transcript, tests.vocab_token_map"
   - "services/dual_translation/passage_builder.segment_sentences"
@@ -11,7 +11,6 @@ dependencies:
   - "scripts/fat_seed_runner.py (pattern), scripts/upload_exercises.py (upload pattern)"
   - "Claude subagents via .claude/skills (authoring, review)"
 open_questions:
-  - "OPEN: apply migrations/test_sentence_references_l1_script_escapes.sql (written, NOT applied live as of 2026-11-23). The live L1-script trigger has a wrong Han range and would reject Hangul or Yi L1 text; see 'Known limitations'."
   - "OPEN: make scripts/upload_sentence_references.py transactional (insert, deactivate and activate are three separate calls)."
 breaking_change_risk: low
 ---
@@ -94,7 +93,7 @@ Migration file: `migrations/test_sentence_references_schema.sql` (TASK-901; **ap
 
 ## Known limitations (live 2026-11-23)
 
-- **L1-script trigger range.** `test_sentence_references_check_l1_script` (live md5 `fd8764ea…`) builds its Han pattern with a range that starts at U+8C48 instead of U+F900 (the CJK compatibility block). For the language pairs in use (zh, ja and en tests; English or Chinese references) it has no effect. It would wrongly reject Hangul or Yi L1 text, which lie in the wrongly included span. A corrected function is written and pending: `migrations/test_sentence_references_l1_script_escapes.sql` (every range written as a regex escape; expected md5 afterwards `878716b9…`). Not applied.
+- **L1-script trigger range.** Fixed live: `test_sentence_references_check_l1_script` now writes every script range as an escape (`migrations/test_sentence_references_l1_script_escapes.sql`), so Hangul and Yi text are no longer mistaken for Han.
 - **Upload is not transactional** (see the Upload section).
 
 ## Generation harness

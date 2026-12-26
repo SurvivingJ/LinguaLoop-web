@@ -241,14 +241,14 @@ user, GET/PUT, debounced writes), which gave sync but no history.
 **Technical Notes:**
 Specification: [[features/grammar-drills.tech]] "API / RPC Surface" and "Progress tracking";
 tables: [[database/schema.tech]] "Grammar drill tracking"; apply steps and owner queries:
-[[tasklist/grammar-drill-tracking-runbook]]; pending entry `migrations/PENDING-2026-11-27.md`.
+[[tasklist/grammar-drill-tracking-runbook]]; pending entry `migrations/archive/PENDING-2026-11-27.md`.
 The migration was run on a scratch PostgreSQL 16 only, never against Supabase. Known limits:
 one remembered round key per state row (a resend after another device wrote the same topic is
 counted twice); item review boxes stay per browser; history starts at apply time. Open: GQ11
 (row size against the budget) and GQ12 (retention) in [[features/grammar-drills]].
 
 **Files to Create / Modify:**
-- `migrations/grammar_drill_tracking.sql`, `migrations/grammar_drill_tracking_rollback.sql`, `migrations/PENDING-2026-11-27.md` — tables, RLS, function, rollback, apply entry
+- `migrations/grammar_drill_tracking.sql`, `migrations/grammar_drill_tracking_rollback.sql`, `migrations/archive/PENDING-2026-11-27.md` — tables, RLS, function, rollback, apply entry
 - `services/grammar_drill_tracking.py`, `routes/grammar_drill.py`, `app.py`, `web/rate_limits.py` — validation, storage calls, the two routes, registration, limits
 - `static/js/grammar/sync.js`, `trends.js`, `trendview.js` (new); `store.js`, `app.js`; `static/css/redesign/grammar.css`; `templates/grammar_drill.html`; `static/i18n/{en,es,ja,zh}.json`
 - `tests/test_grammar_drill_tracking_routes.py`, `tests/unit/grammar-sync-trends.test.js`, `tests/unit/grammar-app.test.js`

@@ -1,9 +1,9 @@
 ---
 title: Vocabulary Knowledge Tracking
 type: feature
-status: in-progress
+status: complete
 tech_page: ./vocabulary-knowledge.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 open_questions: []
 ---
 
@@ -54,7 +54,7 @@ As a learner takes tests and completes exercises, the system silently builds a m
 - All BKT math lives in PostgreSQL — Python is a thin RPC wrapper.
 - The `get_session_senses()` RPC computes decay-applied effective p_known for session building.
 - The `get_vocab_recommendations()` RPC uses array intersection (`intarray &`) to find tests with the right unknown-word percentage.
-- Word quiz candidates are selected from the "learning zone" (`p_known` between 0.25 and 0.75). There is no fallback outside that band (as of 2026-11-23): after a first attempt and its quiz, most of a test's words have left the band, so a retake gets no candidates and no quiz is shown. A fix is written but not applied; see [[features/vocabulary-knowledge.tech]].
+- Word quiz candidates are selected from the "learning zone" (`p_known` between 0.25 and 0.75). If a test has too few such words (typical on a retake), the remaining places are filled from the test's other tracked words, so a retake shows a quiz too.
 - When FSRS records a lapse (user forgot a word), BKT applies a 20% p_known penalty.
 
 ## Related Pages
@@ -62,6 +62,6 @@ As a learner takes tests and completes exercises, the system silently builds a m
 
 - [[features/vocabulary-knowledge.tech]] — Technical details
 - [[features/comprehension-tests]] — Source of comprehension evidence
-- [[features/exercises]] — Source of exercise evidence
+- [[archive/features/exercises]] — Source of exercise evidence
 - [[features/flashcards]] — FSRS scheduling uses knowledge state
 - [[algorithms/elo-ranking]] — ELO and BKT work together for adaptive matching

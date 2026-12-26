@@ -152,6 +152,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `export_sense_seed_worklist.py` | [[scripts/vocabulary-and-senses]] |
 | `export_tests_missing_senses.py` | [[scripts/vocabulary-and-senses]] |
 | `fat_seed_runner.py` | [[scripts/exercises]] |
+| `fill_ladder_gaps.py` | [[scripts/exercises]] |
 | `fit_tier_thresholds.py` | [[scripts/evaluation]] |
 | `fix_cjk_transcript_spaces.py` | [[scripts/reading-aids-and-zh-text]] |
 | `generate_classifier_curation.py` | [[scripts/exercises]] |
@@ -232,6 +233,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `verify_placement_rpcs.py` | [[scripts/calibration-and-placement]] |
 | `verify_zh_tone_variants.py` | [[scripts/calibration-and-placement]] |
 | `word_upload_queue.py` | [[scripts/vocabulary-and-senses]] |
+| `write_explanations_headless.py` | [[scripts/exercises]] |
 
 ## Related Pages
 - [[overview/project.tech]]

@@ -332,6 +332,6 @@ before re-packaging.
 - [ ] Database and Storage sizes recorded
 - [ ] `wiki/database/schema.tech.md` row counts, index, log and master list updated
 
-**Files to Create / Modify:** `wiki/log.md`, `wiki/index.md`, `wiki/tasklist/master.md`, this file
+**Files to Create / Modify:** `wiki/log.md`, `wiki/index.md`, `wiki/tasklist/archive/master-pre-2026-12-22.md`, this file
 
 **Verification:** Log entry with final sizes and counts.
