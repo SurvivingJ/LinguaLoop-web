@@ -13,8 +13,9 @@ const TEMPLATE = readFileSync(join(root, 'templates/flashcards.html'), 'utf8');
 const SCRIPT = readFileSync(join(root, 'static/js/pages/flashcards.js'), 'utf8');
 
 function markup() {
-  return TEMPLATE.split('{% block content %}')[1]
-    .split('{% endblock %}')[0]
+  // The card counter sits in the page header's own block.
+  const block = (name) => TEMPLATE.split(`{% block ${name} %}`)[1].split('{% endblock %}')[0];
+  return (block('task_subtitle') + block('content'))
     .replace(/\{#[\s\S]*?#\}/g, '')
     .replace(/\{%[\s\S]*?%\}/g, '')
     .replace(/\{\{[\s\S]*?\}\}/g, '#');
