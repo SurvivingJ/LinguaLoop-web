@@ -9,7 +9,7 @@ import pytest
 
 from tests import placement_sim_model as sm
 
-N_PER_CELL = 600          # per IDK level: the bias SE is then ≈ 0.25% of the pool
+N_PER_CELL = 2000         # per IDK level: the bias SE is then ≈ 0.1% of the pool
 POPS = [('zh', 'en'), ('zh', 'ja'), ('ja', 'en'), ('ja', 'zh'), ('en', 'en')]
 SKIPS = (0.3, 0.7)
 

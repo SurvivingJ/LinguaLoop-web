@@ -110,12 +110,13 @@ Primary key `(word_language_id, definition_language_id)`; `cos_min`, `cos_max`, 
 provenance of `cos_min` (`unrelated_median`, `unrelated_p95`, `pct_above_0_35`, `measured_on`,
 `notes`). RLS on, `SELECT` to `authenticated` and `service_role`.
 
-`cos_min` is the p95 of that pair's measured unrelated-pair distribution. Values in
-[[decisions/ADR-025-semantic-distractor-selection]].
+The band is 0.30 to 0.50 for Chinese and Japanese words and 0.25 to 0.45 for English ones, read from samples
+([[decisions/ADR-090-distractors-never-also-correct]]; `migrations/calibration_distractors_not_also_correct.sql`, not applied yet:
+until then the live ceiling is 0.77 and the older rules hold). The provenance columns describe the earlier floors.
 
 ## API / RPC Surface
 
-### `semantic_distractors(p_sense_id integer, p_word_language_id smallint, p_definition_language_id smallint, p_count integer = 3, p_cos_min real = NULL, p_cos_max real = NULL, p_freq_band real = 1.0, p_definition_level text = 'standard', p_pool integer = 100, p_exclude_stem_variants boolean = true) RETURNS SETOF record`
+### `semantic_distractors(p_sense_id integer, p_word_language_id smallint, p_definition_language_id smallint, p_count integer = 3, p_cos_min real = NULL, p_cos_max real = NULL, p_freq_band real = 1.0, p_definition_level text = 'standard', p_pool integer = 300, p_exclude_stem_variants boolean = true) RETURNS SETOF record`
 
 - **Purpose:** k semantically near, difficulty-matched distractor senses for one anchor sense.
 - **Arguments:**
@@ -123,9 +124,9 @@ provenance of `cos_min` (`unrelated_median`, `unrelated_p95`, `pct_above_0_35`, 
   - `p_word_language_id`, `p_definition_language_id` — both required; together they select the
     partial index.
   - `p_cos_min` / `p_cos_max` — **parameters, not constants.** `NULL` falls back to
-    `dim_distractor_bands`, then to a last-resort 0.40 / 0.75.
+    `dim_distractor_bands`, then to a last-resort 0.30 / 0.50.
   - `p_freq_band` — half-width in **Zipf points** of the tier-0 frequency band.
-  - `p_pool` — index fetch depth, clamped to `[p_count*10, 200]`.
+  - `p_pool` — index fetch depth, clamped to `[p_count*10, 500]`.
   - `p_exclude_stem_variants` — the morphological-variant guard.
 - **Returns:** `out_sense_id, out_vocab_id, out_lemma, out_definition, out_similarity,
   out_frequency, out_frequency_delta, out_freq_tier`.
@@ -136,16 +137,17 @@ provenance of `cos_min` (`unrelated_median`, `unrelated_p95`, `pct_above_0_35`, 
   revoked from `anon`.
 - **Side effects:** none. `STABLE`, read-only.
 
-#### The five filters, in order of how badly they break the item if removed
+#### The filters, in order of how badly they break the item if removed
 
 1. **`vocab_id` sibling exclusion.** Because the lemma is inside the embedded text, a word's
    own rows are its nearest neighbours. Without this the three "distractors" for 基本 are three
    more definitions of 基本 — all correct.
-2. **Per-pair cosine floor** from `dim_distractor_bands`.
+2. **Per-pair cosine floor and ceiling** from `dim_distractor_bands`, applied inside the search. The ceiling also holds against
+   every other sense of the word.
 3. **Frequency tiering** on `dim_vocabulary.frequency_rank`, which is a **Zipf score**
    (0.25–6.56, *higher = more common*), **not a rank** — see
    `services/vocabulary_ladder/deterministic/lexicon.py:266`. Tier 0 = within `p_freq_band`,
-   tier 1 = within 2x or frequency unknown, tier 2 = beyond. Ordering is `freq_tier, similarity
+   tier 1 = within 2x or frequency unknown, tier 2 = beyond. Ordering is same part of speech, then `freq_tier, similarity
    DESC`, so **the frequency band relaxes before the cosine floor ever does**. NULL frequency
    (8.5% of `dim_vocabulary`) is tier 1, never Zipf 0 — that would read as "maximally rare".
 4. **`definition_level = 'standard'`.** At `'simple'`, cross-language glosses often restate the
@@ -156,6 +158,9 @@ provenance of `cos_min` (`unrelated_median`, `unrelated_p95`, `pct_above_0_35`, 
    Morphological variants are *different* `vocab_id` rows, so they survive filter 1, and their
    definitions are frequently mutually correct. Self-limiting to alphabetic scripts: CJK lemmas
    of 1–3 characters never reach a 4-character shared prefix.
+6. **Gloss guard.** No gloss (`definition_head_glosses`) and no stemmed content word of one (`definition_gloss_words`) in common
+   with any sense of the word in the definition language.
+7. **Character guard.** The foil's word shares no Chinese character with the word shown (改性 / 改成).
 
 Then `DISTINCT ON (vocab_id)` (one option per word) and `DISTINCT ON (lower(definition))`
 (one option per text).

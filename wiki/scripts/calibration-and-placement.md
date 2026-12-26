@@ -13,11 +13,11 @@ Rules that apply to every script (dry runs, language codes, settings) are in [[s
 
 ## `build_calibration_distractor_cache.py`
 
-Refills the cached wrong answers, one language pair at a time (much faster than mixing them). Run after definitions, embeddings or senses change, with `--refresh-pool` first. `--coverage` only reports.
+Refills the cached wrong answers, one language pair at a time (much faster than mixing them). Run after definitions, embeddings or senses change, with `--refresh-pool` first. `--coverage` only reports. When the rule that picks the wrong answers changed, `--rebuild-before TIME` also replaces the answers cached before that time, in place; give the same time again to continue after an interruption (needs `migrations/calibration_distractors_not_also_correct.sql`).
 
 - **Writes:** `calibration_distractor_cache`, `calibration_anchor_pool`
 - **Cost:** None
-- **Options:** `[--apply] [--dry-run] [--coverage] [--refresh-pool] [--word-language WORD_LANGUAGE] [--definition-language DEFINITION_LANGUAGE] [--mode {definition,pronunciation}] [--batch BATCH]`
+- **Options:** `[--apply] [--dry-run] [--coverage] [--refresh-pool] [--word-language WORD_LANGUAGE] [--definition-language DEFINITION_LANGUAGE] [--mode {definition,pronunciation}] [--batch BATCH] [--rebuild-before TIME]`
 
 ```bash
 python scripts/build_calibration_distractor_cache.py --coverage
