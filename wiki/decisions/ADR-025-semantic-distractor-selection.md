@@ -6,6 +6,9 @@ date: 2026-09-08
 
 # ADR-025: Semantic distractor selection for Calibration
 
+> **Amended 2026-12-26 by [[decisions/ADR-090-distractors-never-also-correct]]:** the bands of decision 5 and the choice of the
+> nearest neighbours are replaced, because about half of the questions had a second right answer. The rest stands.
+
 ## Context
 
 Calibration is a standalone mode (nav item, infinite MCQ, outside session planning) that

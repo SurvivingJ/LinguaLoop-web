@@ -155,7 +155,7 @@ def run_placement(L: Learner, pool, rng: random.Random, *, stop_at: int | None =
     left = [list(range(len(band))) for band in pool]
     for lst in left:
         rng.shuffle(lst)
-    order = pd.warmup_order(rng, start_band)
+    order = pd.warmup_order(start_band)
     reason = None
     while True:
         if stop_at is not None and T['scored'] >= stop_at and pd.can_end_now(T):

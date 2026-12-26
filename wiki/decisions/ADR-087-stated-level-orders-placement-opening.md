@@ -16,6 +16,17 @@ Owner, 2026-12-22 ("Agree with option 1"). The opening keeps two words from each
 both passes start at the band of the stated level and work outwards, the commoner band first on ties. Without a stated
 level the order is as today. Adaptive choice after the opening, scoring, stopping and the result do not change.
 
+## Amendment, 2026-12-26
+The live test asked an HSK 4 learner for words of the rarest band within ten questions, because the opening finished all seven
+bands first. Still two words from each band and the same scoring, but now:
+- both words of a band come together, from the start band outwards;
+- after the first ten words, every other word is an adaptively chosen one, so the far bands arrive later and alternate with
+  words near the learner's level. The opening takes 18 words instead of 14, so "Stop here" can appear later;
+- the placement page asks for the level when none is stored for the language, because the welcome asks it for one language only.
+
+Simulated on 1,000 learners per case: the first question from the rarest band moved from about the 10th to the 23rd word for
+HSK 4 and N3, and for those two levels coverage of the range moved by at most 0.012.
+
 ## Consequences
 - A wrong stated level cannot bias the range.
 - The first questions feel right for the learner; the opening still includes words far from their level.

@@ -146,17 +146,46 @@ def test_stated_level_orders_the_opening_and_survives_resume(fake):
     fake.stated_levels[(USER, 2)] = 'c2'                       # changed meanwhile: the session keeps its own
     cp._cache.clear()
     item = cp.start(USER, 2, 2)['item']
-    for n in range(9):
+    for n in range(13):
         item = cp.answer(USER, sid, item['response_id'], None, 1000)['next_item']
-    opening = _bands(fake)[:14]
-    assert sorted(opening) == sorted([1, 2, 3, 4, 5, 6, 7] * 2)
+    opening = _bands(fake)
     assert list(dict.fromkeys(opening)) == [5, 6, 4, 7, 3, 2, 1]      # outwards from the stored band
+    assert all(opening[:18].count(b) >= 2 for b in range(1, 8))
 
 
-def test_no_stated_level_keeps_the_commonest_first_order(fake):
+def test_the_next_band_counts_the_word_on_screen(fake):
+    """The band is chosen before the answer on screen is counted; it must not ask a band a third time."""
+    out = cp.start(USER, 2, 2)
+    item = out['item']
+    for _ in range(5):
+        item = cp.answer(USER, out['session_id'], item['response_id'], None, 1000)['next_item']
+    assert _bands(fake) == [7, 7, 6, 6, 5, 5]
+
+
+def test_no_stated_level_opens_with_the_commonest_words(fake):
     sid = cp.start(USER, 2, 2)['session_id']
     assert fake.sessions[sid]['start_band'] is None
     assert _bands(fake) == [7]
+
+
+def test_a_language_without_a_stated_level_asks_for_one(fake, client, auth_headers):
+    """The welcome asks for its own language only: a second language had no level and was never asked."""
+    fake.stated_levels[(USER, 1)] = 'hsk4'
+    assert cp.latest(USER, 1)['ask_level'] is False
+    assert cp.latest(USER, 3)['ask_level'] is True
+    sid = cp.start(USER, 3, 2, stated_level='n3')['session_id']
+    assert fake.sessions[sid]['start_band'] == pd.START_BAND[3]['n3']
+    assert cp.latest(USER, 3)['ask_level'] is False
+    cp.start(USER, 2, 2, stated_level='unsure')
+    assert cp.latest(USER, 2)['ask_level'] is False
+
+    url = '/api/calibration/placement'
+    body = client.get(f'{url}/latest?word_language_id=3', headers=auth_headers).get_json()
+    assert body['ask_level'] and [x['code'] for x in body['levels']] == ['n5', 'n4', 'n3', 'n2', 'n1']
+    for bad in ('hsk4', 3):
+        r = client.post(f'{url}/start', headers=auth_headers, json={
+            'word_language_id': 3, 'definition_language_id': 2, 'stated_level': bad})
+        assert r.status_code == 400
 
 
 def test_retake_comparison_and_daily_cap(fake):

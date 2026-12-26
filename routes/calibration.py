@@ -190,7 +190,7 @@ def end() -> ApiResponse:
 # Vocabulary placement (vocab-placement tech §14; TASK-1080). A placement is a
 # calibration session with mode 'placement'; keys never leave the server.
 # =============================================================================
-from services import calibration_placement  # noqa: E402
+from services import calibration_placement, welcome  # noqa: E402
 from services.calibration_placement import PlacementError  # noqa: E402
 from utils.responses import api_error  # noqa: E402
 
@@ -221,8 +221,11 @@ def placement_start() -> ApiResponse:
     lang, dlang = data.get('word_language_id'), data.get('definition_language_id')
     if lang not in _SUPPORTED_LANGUAGE_IDS or dlang not in _SUPPORTED_LANGUAGE_IDS:
         return bad_request("word_language_id and definition_language_id must be 1 (zh), 2 (en) or 3 (ja)")
+    stated_level = data.get('stated_level')
+    if stated_level is not None and not isinstance(stated_level, str):
+        return bad_request("stated_level must be a string when provided")
     try:
-        out = calibration_placement.start(g.current_user_id, lang, dlang)
+        out = calibration_placement.start(g.current_user_id, lang, dlang, stated_level=stated_level)
     except PlacementError as e:
         return _placement_error(e)
     return api_success(out, status_code=200 if out.get('resumed') else 201)
@@ -293,6 +296,9 @@ def placement_latest() -> ApiResponse:
         return bad_request("word_language_id must be 1 (zh), 2 (en) or 3 (ja)")
     try:
         calibration_placement.require_enabled(lang)
-        return api_success(calibration_placement.latest(g.current_user_id, lang))
+        out = calibration_placement.latest(g.current_user_id, lang)
+        if out['ask_level']:
+            out['levels'] = welcome.level_choices(lang)
+        return api_success(out)
     except PlacementError as e:
         return _placement_error(e)

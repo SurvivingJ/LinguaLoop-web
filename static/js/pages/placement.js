@@ -24,6 +24,8 @@
   const CORRECT_PAUSE_MS = 450;
   //: The band strip draws one dot per 5% of the check's word pool.
   const BAND_DOTS = 20;
+  // The exam scale each language's levels belong to.
+  const LEVEL_SCALE = { zh: 'HSK', ja: 'JLPT', en: 'CEFR' };
 
   // ------------------------------------------------------------------
   // Pure helpers (also on window.LinguaPlacement for the unit tests)
@@ -105,6 +107,10 @@
     loading: $('plcLoading'),
     intro: $('plcIntro'),
     introTime: $('plcIntroTime'),
+    level: $('plcLevel'),
+    levelTitle: $('plcLevelTitle'),
+    levelSub: $('plcLevelSub'),
+    levelChoices: $('plcLevelChoices'),
     confirm: $('plcConfirm'),
     confirmText: $('plcConfirmText'),
     keepGoing: $('plcKeepGoing'),
@@ -136,6 +142,10 @@
     view: 'loading',
     lang: 3,
     defLang: 2,
+    // The levels to choose from while none is stored for this language; the
+    // answer decides where the words start.
+    levels: null,
+    level: null,
     sessionId: null,
     item: null,
     // The answered parts of the word in progress, held until its reveal (§15).
@@ -384,7 +394,36 @@
     state.pendingWord = null;
     state.result = null;
     el.introTime.textContent = tr(isCjk() ? 'placement.intro_time_cjk' : 'placement.intro_time_en');
+    renderLevels();
     show('intro', 'introActions');
+  }
+
+  function renderLevels() {
+    el.level.hidden = !state.levels;
+    el.startBtn.disabled = !!state.levels && !state.level;
+    if (!state.levels) return;
+    const code = langCode(state.lang);
+    el.levelTitle.textContent = tr('welcome.level_title', {
+      language: tr('lang_select.name_' + code),
+    });
+    el.levelSub.textContent = tr('welcome.level_sub', { scale: LEVEL_SCALE[code] });
+    const choices = state.levels.concat([{ code: 'unsure', label: tr('welcome.unsure') }]);
+    el.levelChoices.replaceChildren(
+      ...choices.map(function (l) {
+        const b = node('button', 'ld-chip', l.label);
+        b.type = 'button';
+        b.id = 'plc-level-' + l.code;
+        b.setAttribute('aria-pressed', String(state.level === l.code));
+        b.addEventListener('click', function () {
+          state.level = l.code;
+          el.startBtn.disabled = false;
+          el.levelChoices.querySelectorAll('button').forEach(function (o) {
+            o.setAttribute('aria-pressed', String(o === b));
+          });
+        });
+        return b;
+      })
+    );
   }
 
   function updateProgress() {
@@ -434,16 +473,17 @@
     if (state.starting) return;
     state.starting = true;
     showLoading();
-    const r = await call('POST', '/start', {
-      word_language_id: state.lang,
-      definition_language_id: state.defLang,
-    });
+    const body = { word_language_id: state.lang, definition_language_id: state.defLang };
+    if (state.level) body.stated_level = state.level;
+    const r = await call('POST', '/start', body);
     state.starting = false;
     if (r.status === 404) return showUnavailable();
     if (r.status === 429) return showMessage('placement.rate_limited', { state: 'rate_limited' });
     if (!r.ok || !r.data || !r.data.session_id) {
       return showMessage('placement.error_start', { state: 'error', retry: start });
     }
+    state.levels = null;
+    state.level = null;
     adoptSession(r.data);
     if (r.data.resumed && window.showToast) window.showToast(tr('placement.resumed'), 'info');
     if (r.data.item) return renderItem(r.data.item);
@@ -1120,7 +1160,8 @@
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
 
     if (state.view === 'intro') {
-      if (e.key === 'Enter') {
+      // Enter on a level chip chooses it; Start waits for a level when one is asked.
+      if (e.key === 'Enter' && !el.startBtn.disabled && !el.levelChoices.contains(t)) {
         e.preventDefault();
         start();
       }
@@ -1194,6 +1235,7 @@
     )[0];
     setHeader();
     if (latest.status === 404) return showUnavailable();
+    if (latest.ok && latest.data && latest.data.levels) state.levels = latest.data.levels;
     if (latest.ok && latest.data && latest.data.result && latest.data.unseen) {
       return showResult(
         latest.data.result,

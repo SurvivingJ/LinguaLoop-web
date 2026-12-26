@@ -33,8 +33,8 @@ question in §22 with its default.
 
 **Design in one paragraph.** A placement is a session of the vocabulary check
 ([[features/calibration]]) in a new mode, `placement`. It adapts **which frequency band** the next
-word comes from to the answers so far: two words per band first, commonest first, then the band
-whose next answer most narrows the result. Within a band the word is drawn uniformly at random. For
+word comes from to the answers so far: two words per band, from the stated level's band outwards, mixed after ten words with and then followed by
+the band whose next answer most narrows the result. Within a band the word is drawn uniformly at random. For
 Chinese and Japanese each word is a **pair**. The meaning item shows the characters only. Only if the
 meaning is right does the reading item for the same word follow. For Chinese it shows the right
 pinyin, a wrong tone combination of it, another word's pinyin with the same syllable count, and a
@@ -478,8 +478,9 @@ pass on an English-L1 majority with few cognate learners.
 ## 6. Adaptive item selection — DECISION (ADR-057)
 
 Strata are the 7 Zipf bands of `calibration_zipf_band` (band 1 < 3.0 and band 7 ≥ 5.5 are open-ended).
-1. **Warm-up:** 2 meaning items per band. The first pass goes from the commonest band to the rarest
-   (7 → 1), so a beginner starts with common words (LRN L5). The second pass uses a random band order.
+1. **Warm-up:** 2 meaning items per band, both together, from the stated level's band outwards (commonest first without a
+   level, LRN L5). After `warmup_unbroken` = 10 words every other word is allocated by rule 2 among the bands that already have
+   their two, so the opening takes 18 words and far bands come late (ADR-087, amended 2026-12-26).
 2. **Allocation** (Neyman-style, response-dependent [SIM §2.3]). The next word's band is computed
    from the tallies returned by the **previous** answer call, so the server can build the next item in
    the same round trip as grading the current answer:
@@ -880,20 +881,20 @@ for zh, en and ja (`calibration_placement.PLACEMENT_LANGUAGES`); any other langu
 
 | endpoint | body / query | response |
 |---|---|---|
-| `POST /api/calibration/placement/start` | `{word_language_id, definition_language_id}` (validated against `_SUPPORTED_LANGUAGE_IDS`, D as the check's start, `routes/calibration.py:56-63`) | 201 `{session_id, item, progress: {scored: 0, cap, minutes_left}, resumed: bool}`. An open placement for the pair younger than 24 h is resumed, and its pending item is re-sent. 429 over the daily limit |
+| `POST /api/calibration/placement/start` | `{word_language_id, definition_language_id, stated_level?}` (`stated_level`: a level code of the language or `unsure`, else 400; saved on the language's study plan if there is one; languages validated against `_SUPPORTED_LANGUAGE_IDS`, D as the check's start, `routes/calibration.py:56-63`) | 201 `{session_id, item, progress: {scored: 0, cap, minutes_left}, resumed: bool}`. An open placement for the pair younger than 24 h is resumed, and its pending item is re-sent. 429 over the daily limit |
 | `POST /api/calibration/placement/answer` | `{session_id, response_id, position: int\|null, latency_ms?: int}` | 200 `{answer, reveal\|null, next_item\|null, done: bool, result\|null, can_stop: bool, progress}` |
 | `POST /api/calibration/placement/end` | `{session_id}` | 200 `{result}` (`stop_reason` `learner`), or 200 `{not_enough: true, needed: k}` (the session stays open) |
 | `GET /api/calibration/placement/result` | `session_id` | 200 `{result}` (frozen) |
-| `GET /api/calibration/placement/latest` | `word_language_id` | 200 `{result\|null, unseen: bool}`; marks the result seen |
+| `GET /api/calibration/placement/latest` | `word_language_id` | 200 `{result\|null, unseen: bool, ask_level: bool, levels?}`; marks the result seen. `ask_level`: no level is stored for the language, and `levels` lists the choices |
 
 `services/calibration_placement.py`: `start`, `answer`, `end`, `finish(session, reason)`, `result`,
 `latest`, `close_stale_for(user_id | None)`.
 
 `services/placement_design.py` (pure, no I/O):
-- `CONFIG` (version 1): warm-up 2; earliest stop 40/20; cap 60/40; time cap 540 s; `SD_RATIO = 0.12/1.645`;
+- `CONFIG` (version 1): warm-up 2, unbroken for 10 words; earliest stop 40/20; cap 60/40; time cap 540 s; `SD_RATIO = 0.12/1.645`;
   zh pair pseudo-count 0.25; probe p = {forced_guess 0.15, reading_after_miss 0.25, sound_pair 0.5 (ja)}; probe budget 4 per session and
   2 per kind; recheck delay 7 days; exclude 180 d; fast median 800 ms over ≥ 10 answers; resume 24 h.
-- `warmup_order(rng, start_band=None)` (each pass sorted by distance from the stated level's band, ADR-087), `next_band(tallies, frame, rng)`, `should_stop(tallies, frame, config) -> reason|None`,
+- `warmup_order(start_band=None)` (both words of a band together, bands by distance from the stated level's band, ADR-087), `next_band(tallies, frame, rng)`, `should_stop(tallies, frame, config) -> reason|None`,
   `eligible(tallies, stop_reason)`, `word_groups(rows)`, `minutes_left(tallies, config)`.
 
 `services/vocabulary/knowledge_estimate.py` (TASK-1035) gains `pair_counts(...)`,
@@ -1040,7 +1041,7 @@ Copy rules:
 ## 19. Testing Strategy
 
 - **Unit, pure Python** (`tests/test_placement_design.py`, `tests/test_knowledge_estimate.py`):
-  - the warm-up covers every band twice, 7 → 1, or outwards from the stated level's band (ADR-087);
+  - the warm-up covers every band twice, outwards from the stated level's band, and alternates after ten words (ADR-087);
   - allocation picks the band with the largest Δ (hand-computed fixture) from the previous call's
     tallies;
   - exhausted bands are skipped;

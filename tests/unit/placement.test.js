@@ -352,6 +352,40 @@ describe('boot and intro', () => {
     expect($('plcIntroTime').textContent).toBe('About 5 minutes');
   });
 
+  it('asks for a level when none is stored, and starts only once one is chosen', async () => {
+    routes['GET /latest'] = ok({
+      result: null,
+      unseen: false,
+      ask_level: true,
+      levels: [
+        { code: 'n4', label: 'N4', words: 1350 },
+        { code: 'n3', label: 'N3', words: 3400 },
+      ],
+    });
+    routes['POST /start'] = started(ZH_M1);
+    await boot({ lang: '3' });
+    expect(visible('plcLevel')).toBe(true);
+    expect($('plcLevelSub').textContent).toContain('JLPT');
+    expect($('plcLevelChoices').textContent).toBe('N4N3' + EN['welcome.unsure']);
+    await key('Enter');
+    await click($('plcStartBtn'));
+    expect(calls.some((c) => c.path === '/start')).toBe(false);
+    await click($('plc-level-n3'));
+    expect($('plc-level-n3').getAttribute('aria-pressed')).toBe('true');
+    await click($('plcStartBtn'));
+    expect(calls.find((c) => c.path === '/start').body).toEqual({
+      word_language_id: 3,
+      definition_language_id: 2,
+      stated_level: 'n3',
+    });
+  });
+
+  it('does not ask for a level the learner already gave', async () => {
+    await boot({ lang: '1' });
+    expect(visible('plcLevel')).toBe(false);
+    expect($('plcStartBtn').disabled).toBe(false);
+  });
+
   it('takes the language from ?lang= (code or id) over the stored one', async () => {
     await boot({ lang: '1', search: '?lang=en' });
     expect(calls[0].url).toBe(API + '/latest?word_language_id=2');

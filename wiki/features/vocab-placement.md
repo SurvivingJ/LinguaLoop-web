@@ -76,14 +76,16 @@ end.
 5. **The answers are revealed together** once a word is finished: the meaning, the reading, and
    which parts were right. A fully correct word moves on by itself; anything else waits for "Next
    word".
-6. **The test adapts.** It starts with two words from each of seven frequency levels, commonest
-   first. After that it asks more words where the learner's answers are mixed and fewer where they
+6. **The test adapts.** If the learner has not given a level for this language yet, the first page asks for it ("I'm not sure"
+   is an answer too). The test starts there, or at the commonest words without a level, and works outwards through seven
+   frequency levels, two words each. From the eleventh word on, every other word comes from where
+   the answers are mixed instead, so very rare words arrive late and one at a time. After that it asks more words where the learner's answers are mixed and fewer where they
    are clearly all known or all unknown, because that is where another answer narrows the result
    most.
 7. **It ends by itself** after 60 questions for Chinese and Japanese (40 for English), or once 9
    minutes of answering have passed. From question 40 on it can also end earlier if the result is
    already narrow enough, which happens mostly for English-speaking beginners. The progress bar
-   shows "about N minutes left". After the first 14 words and at least 20 questions, "Stop here and
+   shows "about N minutes left". After the first 18 words and at least 20 questions, "Stop here and
    see your result" ends the test with a result, labelled "You ended early, so the range is wider".
    If the learner leaves, the test can be resumed for 24 hours. After that it is closed, and if it
    had enough answers, its result is shown on the next visit.

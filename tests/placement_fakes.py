@@ -62,6 +62,8 @@ class FakePlacementSQL:
         monkeypatch.setattr(cp, '_starts_today', self.starts_today)
         monkeypatch.setattr(cp, '_insert_session', self.insert_session)
         monkeypatch.setattr(cp, '_stated_level', lambda u, lang: self.stated_levels.get((u, lang)))
+        monkeypatch.setattr(cp, '_save_stated_level',
+                            lambda u, lang, level: self.stated_levels.__setitem__((u, lang), level))
         monkeypatch.setattr(cp, '_save_result', self.save_result)
         monkeypatch.setattr(cp, '_previous_result', self.previous_result)
         monkeypatch.setattr(cp, '_session_by_id', lambda sid: self.sessions.get(str(sid)))

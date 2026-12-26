@@ -10,8 +10,8 @@ end of a definition-mode run (:func:`apply_calibration_to_ratings`, TASK-752),
 which calls the guarded SQL writer and owns none of its policy.
 
 The item shape is: one prompt word, four definitions, exactly one of them right.
-The three wrong ones come from ``semantic_distractors()`` (ADR-025), which makes
-them semantically near and difficulty-matched rather than random.
+The three wrong ones come from ``semantic_distractors()`` (ADR-025, ADR-090), which
+makes them related and difficulty-matched, but never a meaning of the word.
 
 Since TASK-769/770 this module does not BUILD items or GRADE answers in Python.
 Both are single SQL functions -- ``calibration_build_items`` and
