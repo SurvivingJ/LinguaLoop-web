@@ -734,7 +734,7 @@ def test_written_files_are_served_to_items_at_their_content_version(world, monke
              {'exercise_id': world.s50a, 'exercise_type': xe.SPOT, 'sense_id': 50,
               'content_version': 1, 'content': spot(5)},
              {'exercise_id': world.s60b, 'exercise_type': xe.SPOT, 'sense_id': 60,
-              'content_version': 3, 'content': spot(7)}]   # a newer content version
+              'content_version': 3, 'content': {**spot(7), 'question_version': 3}}]   # asked anew
     started = xe.prepare_items(None, items, language_id=JA, nl_language_id=EN, warm_limit=0)
     assert started == 0
     assert items[0]['content']['option_explanations'][1]['correction'] == '間違い文1を直した。'

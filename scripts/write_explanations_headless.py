@@ -42,9 +42,10 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from services import exercise_explanations as xe  # noqa: E402
+from services import language_registry  # noqa: E402
 from services import explanation_files as xf  # noqa: E402
 
-LANG = {'zh': 1, 'en': 2, 'ja': 3}
+LANG = {lang.code: lang.id for lang in language_registry.all_languages()}
 TL = {1: 'Chinese', 2: 'English', 3: 'Japanese'}
 NL = 2                          # files are written for readers of English
 WRITER, REVIEWER = 'sonnet', 'opus'

@@ -479,3 +479,6 @@ New sentences for the faulty ones, blind-tested and reviewed, written in place (
 
 ## [2026-12-25] update | TASK-1382 done; TASK-1383 opened
 Last 6 faulty or doubtful items replaced live, 5 older `o1` files restamped, last 13 explanations uploaded: all 673 live. Found that many files of 2026-11-27 are not served because their version stamp is old (115 items on words being studied).
+
+## [2026-12-26] update | TASK-1383: explanations follow the question, not the version
+Owner: "Change the apps rule". A content write now marks an exercise only when its question changes, and an explanation is hidden only by that mark (ADR-064 amendment). Read-only check on live data: 7,407 older entries all fit; the 196 hidden items on ladder words all show under the new rule. Needs a deploy. Also fixed: a language map in `scripts/write_explanations_headless.py` that failed `test_language_registry`.

@@ -976,7 +976,7 @@ Per-option answer feedback for one exercise in one learner language, written onc
 |--------|------|----------|---------|-------|
 | `exercise_id` | uuid | NO | | PK part; FK -> exercises ON DELETE CASCADE |
 | `nl_language_id` | smallint | NO | | PK part; FK -> dim_languages |
-| `content_version` | integer | NO | 0 | `exercises.content_version` it was written for; a mismatch means stale |
+| `content_version` | integer | NO | 0 | `exercises.content_version` it was written for; stale only when the question changed since (`question_version` in the content, ADR-064 amendment 2026-12-26) |
 | `payload` | jsonb | NO | | `{"sentences":[{"text","is_correct","meaning","explanation","correction"}]}` |
 | `model` | text | YES | | OpenRouter slug that wrote it |
 | `prompt_version` | smallint | NO | | `exercise_explanations.PROMPT_VERSION` |

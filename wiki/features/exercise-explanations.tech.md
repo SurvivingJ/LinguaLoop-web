@@ -96,7 +96,7 @@ corrections dropped on correct sentences. Primary then fallback model; none usab
 nl_language_id smallint FK dim_languages, content_version int, payload jsonb, model text,
 prompt_version smallint, created_at)`, PK `(exercise_id, nl_language_id)`, RLS on, service role
 only. Payload `{"sentences":[{"text","is_correct","meaning","explanation","correction"}]}`; a row
-is used only when `content_version` matches and its texts equal the item's sentences. Process LRU
+is used only when it was written for the question the item asks now (`question.explained_by`, below) and its texts equal the item's sentences. Process LRU
 (2,000) in front; a failed table read disables table use for 300 s (memory only).
 
 **Serving.**
@@ -131,8 +131,8 @@ payload}}}`); `write_file` (immutable: `'written'` or `'exists'`); `read_for_sen
 `explain-file` pool, 8 MB byte LRU, 600 s negative cache, deadline; never raises). The sweep
 script lists only `{lang}/` folders and never touches `explanations/`.
 
-Serving (`exercise_explanations`): memory → `stored_entries` → file entry (content_version and
-`_aligned` must match) → table row → generate. `prefetch()` returns `Prefetched(files, rows)`,
+Serving (`exercise_explanations`): memory → `stored_entries` → file entry (`question.explained_by` and
+`_aligned` must agree) → table row → generate. `prefetch()` returns `Prefetched(files, rows)`,
 reading files (8-worker pool, `EXERCISE_CONTENT_DEADLINE_S`, 3 s) and table concurrently beside
 content hydration. `_job` re-reads the sense's file (10 s) before calling a model.
 
@@ -154,7 +154,9 @@ none (TASK-1246). Cold file GETs from the US take ~1–1.8 s; with 6 readers a r
 distinct senses can pass the 3 s budget, and those items are then served by the job's re-read,
 not a model ([[evaluations/explanation-storage-2026-11-27]] "Serving check").
 
-**2026-12-25 (TASK-1237):** `scripts/write_explanations_headless.py` writes files with headless Claude and uploads only what passes a blind answer, repeated review and automatic checks. zh now has 258 `p2` files, for words on a ladder. **Known problem (TASK-1383):** a content write hides a word's older explanations, because the version no longer matches.
+**2026-12-25 (TASK-1237):** `scripts/write_explanations_headless.py` writes files with headless Claude and uploads only what passes a blind answer, repeated review and automatic checks. zh now has 258 `p2` files, for words on a ladder.
+
+**Which version an entry fits (2026-12-26, TASK-1383, ADR-064 amendment):** `services/exercise_content/question.py`. `write_sense` gives an updated item `content.question_version` = the new version when its question changed (`question_of`: sentence, word, form, relation, options, answer, sentence texts and verdicts; not notes, audio or `hant`), or when the old content cannot be read. An entry written for version *w* is served to an item at version *v* when `w == v` or `question_version (0 if absent) <= w < v`. A write that leaves the question alone therefore keeps its explanation.
 
 ## 4. Word-option types (2026-11-27, ADR-064 amendment 2)
 

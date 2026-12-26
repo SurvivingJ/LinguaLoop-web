@@ -27,7 +27,8 @@ notes (``stored_entries``) -> the sense's pre-written Storage file
 (``services/explanation_files.py``, written ahead of time by a batch: the
 table is too close to the Free plan's database cap to hold them all) -> the
 table -> a model call. A file entry or table row is used only when it was
-written for the item's ``content_version`` and its sentences
+written for the question the item asks now (``question.explained_by``; a newer
+``content_version`` alone does not matter, TASK-1383) and for its sentences
 (``_aligned``); a used one is kept in memory.
 
 * ``prefetch`` (session assembly, beside content hydration): reads the
@@ -73,6 +74,7 @@ from typing import Any, Iterable, Optional, Union
 
 from config import Config
 from services import explanation_files, language_registry
+from services.exercise_content import question
 
 logger = logging.getLogger(__name__)
 
@@ -697,13 +699,18 @@ def _read_sources(db, language_id: int, nl_language_id: int, exercise_ids: list[
     return Prefetched(files=files, rows=rows)
 
 
-def _usable(cached: Any, version: int, sents: list[dict],
+def _usable(cached: Any, version: int, content: dict, sents: list[dict],
             exercise_type: Optional[str] = None) -> Optional[tuple[list[dict], dict]]:
-    """(entries, payload) of a file entry or table row written for this content version
-    and these units with the type's current prompt; None otherwise."""
-    if not isinstance(cached, dict) or _version(cached) != version:
+    """(entries, payload) of a file entry or table row written for the question ``content``
+    asks and for these units, with the type's current prompt; None otherwise."""
+    if not isinstance(cached, dict) or \
+            not question.explained_by(content, version, _version(cached)):
         return None
     entries = _aligned(cached.get('payload'), sents, exercise_type)
+    if entries and _version(cached) != version and \
+            any((e.get('is_correct') is not False) != (s.get('is_correct') is not False)
+                for e, s in zip(entries, sents)):
+        return None
     return None if entries is None else (entries, cached['payload'])
 
 
@@ -774,10 +781,10 @@ def _file_entry(language_id: int, nl_language_id: int, sense_id: Optional[int],
     except Exception:
         return None
     sents = sentences_of(content, exercise_type)
-    if not entry or sents is None or int(entry.get('content_version') or 0) != version:
+    if sents is None:
         return None
-    payload = entry.get('payload')
-    return payload if _aligned(payload, sents, exercise_type) is not None else None
+    hit = _usable(entry, version, content, sents, exercise_type)
+    return None if hit is None else hit[1]
 
 
 def _start(db, exercise_id: str, content: dict, version: int, tl_language_id: int,
@@ -884,8 +891,8 @@ def _prepare(db, items, language_id, nl_language_id, id_key, type_key, warm_limi
     missing = []
     for item, eid, sents in todo:
         version, etype = _version(item), item.get(type_key)
-        hit = _usable(found.files.get(eid), version, sents, etype) or \
-            _usable(found.rows.get(eid), version, sents, etype)
+        hit = _usable(found.files.get(eid), version, item['content'], sents, etype) or \
+            _usable(found.rows.get(eid), version, item['content'], sents, etype)
         if hit is not None:
             entries, payload = hit
             _remember((eid, nl_language_id), version, payload)
@@ -923,10 +930,10 @@ def get_or_generate(db, exercise_id: str, nl_language_id: int,
         # The sense's pre-written file first; the table only when it has nothing usable.
         files = _read_files(int(row.get('language_id') or 0), int(nl_language_id),
                             _wants([row]))
-        hit = _usable(files.get(str(exercise_id)), version, sents, etype)
+        hit = _usable(files.get(str(exercise_id)), version, content, sents, etype)
         if hit is None:
             hit = _usable(_read_rows(db, [str(exercise_id)], int(nl_language_id))
-                          .get(str(exercise_id)), version, sents, etype)
+                          .get(str(exercise_id)), version, content, sents, etype)
         if hit is not None:
             entries, payload = hit
             _remember(key, version, payload)
