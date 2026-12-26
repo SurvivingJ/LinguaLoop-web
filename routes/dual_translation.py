@@ -107,8 +107,8 @@ _submit_locks_guard = threading.Lock()
 # proceeds exactly as it would have without the claim. The claim is a
 # lease: older than _CLAIM_LEASE_S it may be taken over, so a worker that
 # dies mid-grade cannot stick the submission. The lease is longer than a
-# whole grading chain's model timeouts (single-call 2x30 s + v2 2x120 s +
-# explainer/DB reads), so a live grader is not taken over in practice; if
+# whole grading chain's model timeouts (2x30 s plus explainer/DB reads),
+# so a live grader is not taken over in practice; if
 # it ever is, correctness still holds (dt_grade.submission_id UNIQUE +
 # the transactional save), only the double-pay returns for that submit.
 # The in-process lock stays: it wakes a same-process waiter the moment the
@@ -335,9 +335,8 @@ def submit(submission_id: int) -> ApiResponse:
         # Claim-before-grade across workers: win the submission's grading
         # claim, or wait for the worker that holds it (its stored grade is
         # then served like a cached re-submit). claim_token is None when
-        # the claim is unavailable (the database call failed) or the
-        # wait ran out — grading then proceeds as it did before the claim
-        # existed, guarded by the in-process lock and the save transaction.
+        # the claim statement failed or the wait ran out — grading then
+        # proceeds, guarded by the in-process lock and the save transaction.
         claim_token, claim_cached = _claim_or_wait(db, submission_id)
         if claim_cached is not None:
             return _cached_response(db, g.current_user_id, submission_id, claim_cached)
@@ -619,9 +618,8 @@ def _try_claim(db, submission_id: int, token: str) -> str:
     claim only while it is empty, or while it is stale (older than the
     lease) — so exactly one worker wins however many race. 'held' means
     another worker's fresh claim is in place. 'unavailable' means the
-    claim cannot be used right now (the update/read did not produce a
-    usable answer): the caller grades
-    without it, as submits did before the claim existed. A claim failure
+    update/read did not produce a usable answer: the caller grades
+    without a claim. A claim failure
     must never fail the submit itself — correctness never depended on it
     (dt_grade.submission_id is UNIQUE and the save is one transaction)."""
     now = datetime.now(timezone.utc)
@@ -1908,13 +1906,6 @@ def _persist_grading_assets(db, submission_id: int, assets: Optional[list]) -> N
         db.table('dt_grading_call').insert(rows).execute()
     except Exception as e:
         logger.warning("Could not store grading assets for submission %s: %s", submission_id, e)
-
-
-def _looks_like_missing_relation(error: Exception) -> bool:
-    """True for PostgREST/Postgres "no such table / column" errors (PGRST204,
-    PGRST205, 42P01, 42703) — as opposed to a transient failure."""
-    text = f"{getattr(error, 'code', '')} {error}"
-    return any(code in text for code in ('PGRST204', 'PGRST205', '42P01', '42703'))
 
 
 def _fetch_profile_entries(db, user_id: str) -> list:

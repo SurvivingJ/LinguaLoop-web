@@ -540,3 +540,14 @@ Owner: "Start with resolving all bugs". Joined pinyin and common romaji are acce
 
 ## [2026-12-26] fix | TASK-1385: live steps
 Owner approved both. `migrations/dt_grading_claim.sql` applied; 109 faulty exercises switched off (zh 32, ja 19, en 58), listed with the 很快 item in `data/exercise_repairs/switched_off_2026-12-26.json`. No word is left without exercises; 25 have none of that type now. The code still needs a deploy.
+
+## [2026-12-26] fix | Keep the reason a translation re-check failed
+Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had failed with nothing stored but `call_failed`; the provider's message was only in the server log.
+- **Code:** a failed sentence check or drill check now writes a `dt_grading_call` row (`flow='repair_recheck'`) with the error. No migration. [[features/dt-guided-self-repair.tech]] §6.1.
+- **Look:** `select created_at, flow, status, error from dt_grading_call where status <> 'ok' order by id desc;`
+- **Open:** why OpenRouter refuses the live server's calls (key expiry, credit or key limit) is for the owner to check.
+
+## [2026-12-26] apply + cleanup | Grading claim migration applied; its switch removed
+Owner: "Apply".
+- **Database (live):** `migrations/dt_grading_claim.sql` applied: `dt_submission.grading_claimed_at`, `grading_claim_token`.
+- **Code:** removed the `DT_GRADING_CLAIM` setting and the missing-columns fallback. A failed claim statement still lets the submit grade.

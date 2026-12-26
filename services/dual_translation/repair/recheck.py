@@ -18,7 +18,7 @@ from typing import Optional
 
 from config import Config
 from services.llm_output_cleaner import clean_json_response
-from services.dual_translation import single_call_grader
+from services.dual_translation import output_sanitizer, provider_errors, single_call_grader
 from services.dual_translation import single_call_prompts as sc_prompts
 from services.dual_translation.repair import settings
 from services.dual_translation.sentence_pairs import build_sentence_pairs
@@ -32,6 +32,7 @@ STATUS_MALFORMED = "malformed"
 STATUS_UNSUPPORTED = "unsupported"
 
 TASK_NAME = "dt_repair_recheck"
+FLOW = "repair_recheck"  # dt_grading_call.flow of a failed re-check
 RAW_RESPONSE_CAP = 4000
 
 
@@ -53,9 +54,43 @@ def _result(status: str, **extra) -> dict:
         "prompt_version": sc_prompts.PROMPT_VERSION,
         "prompt_variant": sc_prompts.prompt_variant(),
         "tokens": {"in": 0, "out": 0, "cached": None}, "cost_usd": None, "latency_ms": 0,
+        # Why a check failed; None / unset when status is ok. Stored for us
+        # (failure_row), never sent to the learner.
+        "error": None, "call_status": None, "raw_response": None,
     }
     out.update(extra)
     return out
+
+
+def _failed(status: str, error: str, *, call_status: str = "call_failed",
+            raw: Optional[str] = None, **extra) -> dict:
+    return _result(status, error=error[:provider_errors._MESSAGE_CAP], call_status=call_status,
+                   raw_response=(raw[:RAW_RESPONSE_CAP] if raw else None), **extra)
+
+
+def failure_row(res: dict, *, submission_id: int, l2_code: str) -> dict:
+    """The ``dt_grading_call`` row of a re-check whose status is not ok. The
+    table's ``status`` has no timeout / unsupported value: those are stored as
+    ``call_failed`` and named at the start of ``error``."""
+    raw = res.get("raw_response")
+    tokens = res.get("tokens") or {}
+    return output_sanitizer.sanitize_assets([{
+        "submission_id": submission_id,
+        "flow": FLOW,
+        "role": "primary",
+        "model_slug": res.get("model") or (Config.DT_SINGLE_CALL_MODEL or "").strip(),
+        "prompt_version": res.get("prompt_version") or sc_prompts.PROMPT_VERSION,
+        "prompt_variant": res.get("prompt_variant"),
+        "l2_code": l2_code,
+        "status": res.get("call_status") or "call_failed",
+        "error": res.get("error"),
+        "tokens_in": tokens.get("in"),
+        "tokens_out": tokens.get("out"),
+        "cached_tokens": tokens.get("cached"),
+        "cost_usd": res.get("cost_usd"),
+        "latency_ms": res.get("latency_ms"),
+        "raw_response": raw,
+    }])[0]
 
 
 def recheck_sentence(
@@ -71,20 +106,22 @@ def recheck_sentence(
 
     timeout = settings.DT_REPAIR_RECHECK_TIMEOUT_S if timeout_s is None else timeout_s
     if not sc_prompts.supports(l2_code):
-        return _result(STATUS_UNSUPPORTED)
+        return _failed(STATUS_UNSUPPORTED, f"unsupported: no grading prompt for {l2_code!r}")
     try:
         taxonomy_cfg = taxonomy if taxonomy is not None else gc.get_active_taxonomy(db)
         subtypes = gc._resolve_subtypes(taxonomy_cfg, l1_code, l2_code)
     except Exception as exc:  # noqa: BLE001
         logger.warning("dt_repair.recheck: taxonomy unavailable: %s", exc)
-        return _result(STATUS_UNSUPPORTED)
+        return _failed(STATUS_UNSUPPORTED,
+                       f"unsupported: taxonomy unavailable: {type(exc).__name__}: {exc}")
     type_ids = sc_prompts.TYPE_IDS[l2_code]
     if set(type_ids) != set(subtypes):
-        return _result(STATUS_UNSUPPORTED)
+        return _failed(STATUS_UNSUPPORTED,
+                       f"unsupported: taxonomy subtypes differ from the {l2_code!r} prompt's")
 
     slug = (Config.DT_SINGLE_CALL_MODEL or "").strip()
     if not slug:
-        return _result(STATUS_UNSUPPORTED)
+        return _failed(STATUS_UNSUPPORTED, "unsupported: DT_SINGLE_CALL_MODEL is empty")
     pairs = build_sentence_pairs(reference_sentence, revised_sentence).pairs
     system = sc_prompts.build_system_prompt(l2_code, band_descriptors="")
     user = sc_prompts.build_user_prompt(pairs, l1_code, l2_code)
@@ -100,8 +137,11 @@ def recheck_sentence(
         latency = int((time.monotonic() - started) * 1000)
         status = STATUS_TIMEOUT if _is_timeout(exc) else STATUS_CALL_FAILED
         logger.warning("dt_repair.recheck: call to %r failed (%s): %s", slug, status, exc)
-        res = _result(status, model=slug, latency_ms=latency)
-        _log_failure(res, l2_code, system, user, None, f"{type(exc).__name__}: {exc}")
+        error = provider_errors.failure_text(exc)
+        if status == STATUS_TIMEOUT:
+            error = f"timeout: {error}"
+        res = _failed(status, error, model=slug, latency_ms=latency)
+        _log_failure(res, l2_code, system, user, None, res["error"])
         return res
 
     latency_s = call.get("latency_s")
@@ -114,12 +154,14 @@ def recheck_sentence(
     try:
         payload = json.loads(clean_json_response(raw))
     except (ValueError, TypeError) as exc:
-        res = _result(STATUS_MALFORMED, **meta)
-        _log_failure(res, l2_code, system, user, raw, f"{type(exc).__name__}: {exc}")
+        res = _failed(STATUS_MALFORMED, f"{type(exc).__name__}: {exc}",
+                      call_status="malformed_json", raw=raw, **meta)
+        _log_failure(res, l2_code, system, user, raw, res["error"])
         return res
     if not isinstance(payload, dict) or not isinstance(payload.get("errors"), list):
-        res = _result(STATUS_MALFORMED, **meta)
-        _log_failure(res, l2_code, system, user, raw, "shape")
+        res = _failed(STATUS_MALFORMED, "shape: not an object with an errors list",
+                      call_status="malformed_shape", raw=raw, **meta)
+        _log_failure(res, l2_code, system, user, raw, res["error"])
         return res
 
     try:
@@ -134,8 +176,9 @@ def recheck_sentence(
         )
     except Exception as exc:  # noqa: BLE001
         logger.warning("dt_repair.recheck: decode failed: %s", exc)
-        res = _result(STATUS_MALFORMED, **meta)
-        _log_failure(res, l2_code, system, user, raw, f"decode: {type(exc).__name__}: {exc}")
+        res = _failed(STATUS_MALFORMED, f"decode: {type(exc).__name__}: {exc}",
+                      call_status="malformed_shape", raw=raw, **meta)
+        _log_failure(res, l2_code, system, user, raw, res["error"])
         return res
 
     errors = [{
@@ -156,7 +199,8 @@ def recheck_sentence(
 
 def _log_failure(res: dict, l2_code: str, system: str, user: str, raw: Optional[str], error: str) -> None:
     """One llm_calls row for a failed re-check (successful ones live on the
-    dt_repair_event row). Fail-soft."""
+    dt_repair_event row). Fail-soft. llm_calls has no error column: the reason
+    is kept in dt_grading_call (``failure_row``)."""
     try:
         from services import llm_service
 

@@ -78,6 +78,7 @@ class FakeStore:
         # the sentence references of the window (test, start, end, l1) -> L1 sentences
         self.l1 = {(SOURCE_TEST, 0, 3, 1): list(L1_SENTENCES)}
         self.sessions, self.items, self.events = {}, {}, []
+        self.grading_calls = []
         self.ids = itertools.count(1)
         self.lock_held = set()
         self.fail_insert_session = False
@@ -92,10 +93,13 @@ class FakeStore:
                      "open_sessions", "get_item", "get_items", "update_item",
                      "due_candidates", "expire_items", "acquire_check_lock", "release_check_lock",
                      "insert_event", "get_check_event", "get_drill_event", "last_episode_event",
-                     "check_events"):
+                     "check_events", "insert_grading_call"):
             mp.setattr(store, name, getattr(self, name))
         mp.setattr(repair_sentences, "_range_l1_texts", self.range_l1_texts)
         mp.setattr(atomic_save, "save_repair_session", self.save_repair_session)
+
+    def insert_grading_call(self, db, row):
+        self.grading_calls.append(dict(row))
 
     # existing tables
     def get_submission(self, db, sid):
@@ -595,6 +599,41 @@ class TestHintsAndChecks:
         r = service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
                                                 client_check_id=CID.format(2)))
         assert r["result"] == "error" and r["reason"] == "call_failed"
+
+    def test_a_failed_check_stores_its_reason(self, scenario):
+        submit(scenario)
+        item = _items(scenario)[0]
+        scenario.rc.fail("call_failed")
+        scenario.rc.script[-1].update(error="AuthenticationError: 401 API key expired.",
+                                      call_status="call_failed")
+        r = service.check(None, USER, item["id"], body(text="It's a cool way to learn by doing.",
+                                                       client_check_id=CID.format(1)))
+        (row,) = scenario.store.grading_calls
+        assert row["submission_id"] == 9001 and row["flow"] == "repair_recheck"
+        assert row["status"] == "call_failed" and row["role"] == "primary"
+        assert row["error"] == "AuthenticationError: 401 API key expired."
+        assert "401" not in json.dumps(r)
+
+    def test_a_successful_check_stores_no_grading_call(self, scenario):
+        submit(scenario)
+        scenario.rc.ok()
+        service.check(None, USER, _items(scenario)[0]["id"],
+                      body(text="It's a cool way to learn by doing.", client_check_id=CID.format(1)))
+        assert scenario.store.grading_calls == []
+
+    def test_a_reason_that_cannot_be_stored_never_fails_the_check(self, scenario, monkeypatch):
+        submit(scenario)
+        iid = _items(scenario)[0]["id"]
+
+        def boom(db, row):
+            raise RuntimeError("insert failed")
+
+        monkeypatch.setattr(store, "insert_grading_call", boom)
+        scenario.rc.fail("call_failed")
+        r = service.check(None, USER, iid, body(text="It's a cool way to learn by doing.",
+                                                client_check_id=CID.format(1)))
+        assert r["result"] == "error" and r["reason"] == "call_failed"
+        assert [e["result"] for e in scenario.store.events if e["kind"] == "revision_checked"] == ["error"]
 
     def test_budget_exhausted(self, scenario, monkeypatch):
         submit(scenario)
@@ -1593,6 +1632,13 @@ class TestDrillCheck:
         shown.rc.fail("timeout")
         assert self.check(shown, "It's a fine way to learn by doing.")["drill_over"] is True   # also the second error
         assert len(shown.rc.calls) == 2
+
+    def test_a_failed_drill_check_stores_its_reason(self, shown):
+        shown.rc.fail("timeout")
+        shown.rc.script[-1].update(error="timeout: APITimeoutError: Request timed out.")
+        self.check(shown, "It's a fine way to learn by doing.")
+        (row,) = shown.store.grading_calls
+        assert row["flow"] == "repair_recheck" and row["error"].startswith("timeout: ")
 
     def test_a_drill_check_writes_no_row_and_changes_nothing_on_the_item(self, shown):
         before = self.snapshot(shown)

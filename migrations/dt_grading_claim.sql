@@ -21,9 +21,7 @@
 --    graded submission is answered from dt_grade before any claim, and an
 --    open one has nobody grading it.
 --
--- Apply before deploying code that has no DT_GRADING_CLAIM setting
--- (2026-12-26): it claims on every submit. Until the columns exist each
--- claim fails with a warning in the log and the submit is graded without it.
+-- Applied to production 2026-12-26.
 -- Rollback: migrations/dt_grading_claim_rollback.sql
 
 ALTER TABLE public.dt_submission
