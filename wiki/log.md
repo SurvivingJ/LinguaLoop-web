@@ -540,3 +540,8 @@ Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had
 - **Code:** a failed sentence check or drill check now writes a `dt_grading_call` row (`flow='repair_recheck'`) with the error. No migration. [[features/dt-guided-self-repair.tech]] §6.1.
 - **Look:** `select created_at, flow, status, error from dt_grading_call where status <> 'ok' order by id desc;`
 - **Open:** why OpenRouter refuses the live server's calls (key expiry, credit or key limit) is for the owner to check.
+
+## [2026-12-26] apply + cleanup | Grading claim migration applied; its switch removed
+Owner: "Apply".
+- **Database (live):** `migrations/dt_grading_claim.sql` applied: `dt_submission.grading_claimed_at`, `grading_claim_token`.
+- **Code:** removed the `DT_GRADING_CLAIM` setting and the missing-columns fallback. A failed claim statement still lets the submit grade.

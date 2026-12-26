@@ -1694,6 +1694,8 @@ One learner reproduction of a passage. Written by `routes/dual_translation.py` (
 | `created_at` | timestamptz | | `now()` |
 | `correction_style` | text | | CHECK `direct_metalinguistic`,`flag_only` |
 | `skipped_at` | timestamptz | | |
+| `grading_claimed_at` | timestamptz | | set while a submit is grading |
+| `grading_claim_token` | text | | the holder of that claim |
 
 FKs: `user_id` -> `users(id)`, `passage_id` -> `dt_passage(id)`, `l1_language_id` -> `dim_languages(id)`. Indexes: `idx_dt_submission_passage (passage_id)`, `idx_dt_submission_user (user_id)`, `idx_dt_submission_user_idempotency (user_id, idempotency_key) WHERE idempotency_key IS NOT NULL` (not unique).
 
