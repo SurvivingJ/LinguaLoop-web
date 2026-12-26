@@ -11,10 +11,10 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 106 |
+| `[ ]` To do | 105 |
 | `[~]` Started | 21 |
 | `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 312 |
+| `[x]` Done, in files that still have open work | 313 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -27,7 +27,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1386** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1388** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -185,7 +185,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
 | TASK-1386 | Thirteen further findings of the HSK4 / N3 review | [~] Started | XL | owner: approve the data steps |
-| TASK-1387 | Restoring a trusted device fails after a sign-in | [ ] To do | XS |  |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done

@@ -35,7 +35,8 @@ A test run on 2026-12-26 with 30-minute Chinese and Japanese plans found that:
    A retry is only taken from active tests (a switched-off one opened as "not found"). A retry and an uploaded-word test use the day's minutes too; a retry that needs more than half of them comes at most every
    second day.
 5. **Known words are not taught** (`prestudy.rated_known`). A word is skipped when the app rates it at 0.75 or more, the bar
-   pre-study already uses. A word missed twice, on its own or in questions carrying it, is never skipped
+   pre-study already uses. A word answered wrong twice in the last 28 days, in questions about the word
+   itself (exercises, drill, pre-study, a test's word quiz), is not skipped; a missed comprehension question only lowers the rating
    ([[decisions/ADR-047-basic-word-knowledge-prior]]). A tested word's own estimate decides; otherwise the frequency prior may
    raise it. The prior uses the measured ability, else the default (5.0). It is not used for a
    learner who said they are a beginner (new, HSK 1, N5, A1) and has no measurement. Skipped words do not count against
@@ -49,7 +50,8 @@ A test run on 2026-12-26 with 30-minute Chinese and Japanese plans found that:
 - Long drill backlogs take more days to clear.
 - The prior cannot know that a learner misses a common word. Direct evidence (one tested answer) overrides it.
 - Words just under the bar are still taught: 医者 (Zipf 4.46) is rated 0.72 at the default ability.
-- Keeps the owner's decision of 2026-11-23 in [[decisions/ADR-047-basic-word-knowledge-prior]]: repeated misses override "known".
+- Keeps the owner's decision of 2026-11-23 in [[decisions/ADR-047-basic-word-knowledge-prior]]: repeated recent misses override "known"; narrowed
+  by the owner on 2026-12-26 to misses of the word itself, after 可以 was taught as new because two missed questions contained it.
 - Amends [[decisions/ADR-046-untaught-words-start-the-drill]]: a never-taught word rated as known stays an ordinary exercise.
 - Limits the rule of 2026-11-09 in [[features/test-prestudy]] (drill every unknown word) to pre-study outside the
   daily session.

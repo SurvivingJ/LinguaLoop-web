@@ -216,6 +216,15 @@
   margin: 0 0 10px;
 }
 
+.syl-trainer .trainer-whole {
+  display: flex;
+  margin: 0 auto 10px;
+}
+
+.syl-trainer .trainer-whole[hidden] {
+  display: none;
+}
+
 .syl-trainer .trainer-skip {
   display: flex;
   justify-content: center;

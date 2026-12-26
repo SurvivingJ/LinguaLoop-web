@@ -38,8 +38,10 @@ A learner studying Japanese opens a Japanese test's preview page and sees a "Pit
 - **An attempt covers an excerpt, not the whole passage.** Passages run from about 10 to over 230 words, so a whole
   one could take longer than the rest of the session together. An excerpt is about 48 words (at most 60): the
   4 minutes the plan gives this test, for a learner who has to think about each one. It is made of
-  whole sentences (a very long sentence is cut at a comma). A passage that is short enough is used
-  whole.
+  whole sentences and always stops at the end of one, so a very long sentence makes it longer. A passage that is
+  short enough is used whole.
+- **"Do the whole passage"** under the excerpt note switches to the full passage. Answers given so far are kept. In a later
+  part it is offered only before the first answer, because the whole passage starts at its beginning.
 - **The next attempt continues with the next part**, then starts again from the beginning. The page
   says "An excerpt: N of the passage's M …".
 - **Score, rating and "completed" use the excerpt.** Accuracy is over the words that were asked, and

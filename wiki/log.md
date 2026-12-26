@@ -558,3 +558,10 @@ Owner: "Fix 1-13". Six agents worked side by side; merged and checked together (
 - **Speed:** first load of a day 52 to about 30 database calls in a simulated run ([[evaluations/latency-2026-12-26]]).
 - **Found while checking:** the planner could pick a switched-off test as a retry (fixed in `daily_session_variety.sql`); quarantined words stayed in a running drill (fixed); trusted-device restore fails after a sign-in (TASK-1387, open).
 - **Waiting for the owner:** four migrations, the word-option rebuild, retiring 89 Chinese non-words, flashcard audio, a paid grader check. Nothing was written to the live database.
+
+## [2026-12-26] fix | Owner's answers on the review fixes; TASK-1387 done
+- **Known words:** only two direct misses in 28 days override "known" (ADR-047, ADR-093).
+- **Tone and pitch tests:** an excerpt always stops at the end of a sentence; new button "Do the whole passage".
+- **Phrases stay words:** the rule that split 不是, 很慢 or 每一件 is gone. Five pieces of two words (时会, 是从, 就让, 就越, 应向) are on the split list instead.
+- **Usually written in kana** is now a field, `dim_vocabulary.usually_kana`, in place of a list inside a function. `migrations/vocab_usually_kana.sql` must be applied before the deploy.
+- **Trusted device:** restoring works after a sign-in (TASK-1387).

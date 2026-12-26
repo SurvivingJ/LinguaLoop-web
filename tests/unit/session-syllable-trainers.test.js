@@ -166,6 +166,34 @@ describe('excerpt, resume and skip', () => {
     expect(ctx.onSkip).toBeUndefined();
   });
 
+  it('"Do the whole passage" keeps the answers given, and leaves to resume the whole', async () => {
+    stubFetch(LONG, {});
+    await start(mountPinyin, { slug: 'long' });
+    const whole = () => container.querySelector('#trainerWhole');
+    key('ArrowRight');
+    expect(whole().hidden).toBe(false);
+    whole().click();
+    expect([playable(), done(), whole().hidden, note().hidden]).toEqual([600, 1, true, true]);
+    key('ArrowRight');
+    handle.destroy();
+    container.remove();
+    await start(mountPinyin, { slug: 'long' });
+    expect([playable(), done()]).toEqual([600, 2]);
+    for (let i = 0; i < 598; i++) key('ArrowRight');
+    await flush();
+    expect(posts[0].body).toMatchObject({ correct_chars: 600, total_chars: 600 });
+  });
+
+  it('a later part offers the whole passage only until its first answer, from the start', async () => {
+    stubFetch(LONG, {});
+    localStorage.setItem('trainerPlace::pinyin:long', JSON.stringify({ start: 6 * 21 }));
+    await start(mountPinyin, { slug: 'long' });
+    const whole = container.querySelector('#trainerWhole');
+    expect(whole.hidden).toBe(false);
+    key('ArrowRight');
+    expect(whole.hidden).toBe(true);
+  });
+
   it.each([
     ['pinyin', mountPinyin, PINYIN],
     ['pitch accent', mountPitch, PITCH],
@@ -174,6 +202,7 @@ describe('excerpt, resume and skip', () => {
     const onSkip = vi.fn();
     const ctx = await start(mount, { slug: 's' }, { onSkip });
     expect(note().hidden).toBe(true);
+    expect(container.querySelector('#trainerWhole').hidden).toBe(true);
     const btn = container.querySelector('.trainer-dock [data-trainer-skip]');
     expect(btn.hidden).toBe(false);
     btn.click();

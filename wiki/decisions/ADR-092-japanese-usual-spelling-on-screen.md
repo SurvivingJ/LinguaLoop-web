@@ -23,8 +23,9 @@ screen showed that headword, so learners met 為る, 有る and 迚も for す�
    others keep their kanji (要る stays 要る beside 居る as いる).
 3. An answer in either spelling is right: the new-word drill, typed blanks and translation targets.
 4. The word check shows the usual spelling when it asks the meaning. Its reading question keeps the kanji.
-   Once `migrations/placement_reading_exempt_usual_kana.sql` is applied, words shown in kana get no reading
-   question at all.
+   Words shown in kana get no reading question at all: `dim_vocabulary.usually_kana` marks them
+   (`migrations/vocab_usually_kana.sql`, not applied yet; owner's choice of a field over a list in the function). New words get
+   it from `usual_spelling.vocab_fields`.
 
 On 2026-12-26 the table has 5,490 headwords; 279 are in our vocabulary (232 shown in kana, 47 in another
 kanji spelling). All 279 were read; two were wrong because our stored reading is wrong (略, 熟す) and are left out.

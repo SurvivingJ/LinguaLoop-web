@@ -185,15 +185,8 @@ export function createTrainer(
       total: tokens.filter(isPlayable).length,
       resumed: !!run,
     };
-    const { from, to } = state.excerpt;
-    state.allTokens = tokens.slice(from, to);
-    state.passageLength = tokens.length;
-    state.allTokens.forEach((tok, i) => {
-      if (isPlayable(tok)) {
-        state.playableIndices.push(i);
-        state.playableTokens.push(tok);
-      }
-    });
+    state.passage = { tokens, isPlayable };
+    indexTokens();
     if (run) {
       state.currentIndex = state.correctCount = run.done;
       state.errors = run.errors;
@@ -203,13 +196,28 @@ export function createTrainer(
     }
   }
 
+  /** The tokens of the excerpt, and which of them the learner answers. */
+  function indexTokens() {
+    const { tokens, isPlayable } = state.passage;
+    state.allTokens = tokens.slice(state.excerpt.from, state.excerpt.to);
+    state.playableIndices = [];
+    state.playableTokens = [];
+    state.allTokens.forEach((tok, i) => {
+      if (isPlayable(tok)) {
+        state.playableIndices.push(i);
+        state.playableTokens.push(tok);
+      }
+    });
+  }
+
   /** Remember the unfinished attempt, so that leaving costs nothing. */
   function savePlace() {
     if (!state.currentIndex && !state.errorCount) return;
+    if (!canWiden()) q('trainerWhole').hidden = true;
     const { from, to, next } = state.excerpt;
     writePlace(place, {
       run: {
-        tokens: state.passageLength,
+        tokens: state.passage.tokens.length,
         from,
         to,
         next,
@@ -224,9 +232,11 @@ export function createTrainer(
 
   /**
    * Once the passage is drawn: say that it is an excerpt, and redraw the
-   * answers of a resumed attempt with `drawDone(playableIdx, token)`.
+   * answers of a resumed attempt with `drawDone(playableIdx, token)`. "Do the
+   * whole passage" widens the attempt, draws it with `render()` and marks the current token
+   * with `highlight()`.
    */
-  function showExcerpt(drawDone, text) {
+  function showExcerpt(drawDone, text, { render, highlight }) {
     const { total, resumed } = state.excerpt;
     const n = state.playableTokens.length;
     const lines = [];
@@ -235,7 +245,24 @@ export function createTrainer(
     q('trainerExcerpt').textContent = lines.join(' ');
     q('trainerExcerpt').hidden = !lines.length;
     for (let i = 0; i < state.currentIndex; i++) drawDone(i, state.playableTokens[i]);
+    const whole = q('trainerWhole');
+    whole.hidden = n >= total || !canWiden();
+    whole.onclick = () => {
+      if (state.isComplete || state.isPaused || !canWiden()) return;
+      Object.assign(state.excerpt, { from: 0, to: state.passage.tokens.length, next: 0 });
+      state.excerpt.resumed = false;
+      indexTokens();
+      render();
+      showExcerpt(drawDone, text, { render, highlight });
+      highlight();
+      whole.blur();
+    };
   }
+
+  // The whole passage starts at its first sentence. Answers given further on would be
+  // lost, so there the choice is only offered before the first answer.
+  const canWiden = () =>
+    state.excerpt.from === 0 || (state.currentIndex === 0 && state.errorCount === 0);
 
   /** "Skip for now" (session only): move on, the item stays open and resumable. */
   function setupSkip() {

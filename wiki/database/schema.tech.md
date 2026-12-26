@@ -276,6 +276,7 @@ Master vocabulary lemma registry. Each lemma is unique per language.
 | `semantic_class_confidence` | real | YES |  | Confidence of `semantic_class` (`semantic_class_backfill.sql`) |
 | `lemma_traditional` | text | YES |  | Traditional-script form of a Chinese lemma (`traditional_chinese_groundwork.sql`) |
 | `reading` | text | YES |  | Reading of the headword (`add_vocab_reading_column.sql`) |
+| `usually_kana` | boolean | NO | false | **Not applied yet** (`vocab_usually_kana.sql`). Japanese: kanji headword normally written in kana (為る = する); the word check then asks no reading |
 
 - **Primary Key:** `dim_vocabulary_pkey (id)`
 - **Unique:** `uq_vocab_lemma (language_id, lemma)`

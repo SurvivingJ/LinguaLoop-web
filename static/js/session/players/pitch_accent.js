@@ -101,12 +101,15 @@ export function mount(container, ctx) {
       await loadTestData();
       await setupFuriganaToggle();
       renderPassage();
-      trainer.showExcerpt(markCompleted, (n) =>
-        T(
-          'trainers.excerpt_words',
-          n,
-          `An excerpt: ${n.n} of the passage’s ${n.total} words. Next time you get another part.`
-        )
+      trainer.showExcerpt(
+        markCompleted,
+        (n) =>
+          T(
+            'trainers.excerpt_words',
+            n,
+            `An excerpt: ${n.n} of the passage’s ${n.total} words. Next time you get another part.`
+          ),
+        { render: renderPassage, highlight: highlightCurrent }
       );
       setupInputHandlers();
       setupModeToggle();
@@ -861,6 +864,7 @@ const MARKUP = `
     <div class="ld-stage trainer-stage">
         <div class="passage-container" id="passageContainer" style="display: none;" lang="ja">
             <p class="ld-hint trainer-excerpt" id="trainerExcerpt" hidden></p>
+            <button class="ld-link trainer-whole" type="button" id="trainerWhole" data-trk="trainers.whole_passage" hidden>Do the whole passage</button>
             <div class="passage-grid" id="passageGrid"></div>
             <p class="ld-hint trainer-hint" id="paSwipeHint" data-trk="trainers.pitch_swipe_hint">Tap a pattern below, or swipe on the passage: ← Heiban · ↑ Atamadaka · → Nakadaka · ↓ Odaka.</p>
         </div>

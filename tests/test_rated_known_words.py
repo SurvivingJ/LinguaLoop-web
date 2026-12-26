@@ -56,21 +56,25 @@ def test_a_beginner_without_a_measurement_is_not_given_the_default_ability(level
 def test_evidence_about_the_word_beats_the_prior():
     rows = [
         {'sense_id': 1, 'p_known': 0.3, 'word_test_wrong': 1},        # missed on its own
-        {'sense_id': 2, 'p_known': 0.4, 'comprehension_wrong': 2},    # in two missed questions
         {'sense_id': 3, 'p_known': 0.9, 'word_test_correct': 2},
     ]
-    assert prestudy.rated_known(_db(WORDS, rows), 'u', 1, WORDS) == {3}
+    assert prestudy.rated_known(_db(WORDS, rows), 'u', 1, WORDS) == {2, 3}
 
 
-def test_one_missed_question_does_not_outweigh_the_prior():
-    rows = [{'sense_id': 2, 'p_known': 0.35, 'comprehension_wrong': 1}]
+def test_missed_comprehension_questions_do_not_outweigh_the_prior():
+    """可以 was taught as new because two missed questions happened to contain it."""
+    rows = [{'sense_id': 2, 'p_known': 0.35, 'comprehension_wrong': 5}]
     assert 2 in prestudy.rated_known(_db(WORDS, rows), 'u', 1, WORDS)
 
 
-@pytest.mark.parametrize('missed', ['word_test_wrong', 'comprehension_wrong'])
-def test_a_word_missed_twice_is_not_known_whatever_its_rating(missed):
-    row = {'sense_id': 1, 'p_known': 0.95, 'word_test_correct': 6, missed: 2}
-    assert prestudy.rated_known(_db(WORDS, [row]), 'u', 1, [1]) == set()
+@pytest.mark.parametrize('table', ['exercise_attempts', 'word_quiz_results'])
+def test_a_word_answered_wrong_twice_lately_is_not_known_whatever_its_rating(table):
+    db = _db(WORDS, [{'sense_id': 1, 'p_known': 0.95, 'word_test_correct': 6, 'word_test_wrong': 2}])
+    assert prestudy.rated_known(db, 'u', 1, [1]) == {1}          # both misses are older than the window
+    db.tables[table] = [{'sense_id': 1}]
+    assert prestudy.rated_known(db, 'u', 1, [1]) == {1}
+    db.tables[table] = [{'sense_id': 1}] * 2
+    assert prestudy.rated_known(db, 'u', 1, [1]) == set()
 
 
 def test_a_failed_read_rates_nothing_as_known():

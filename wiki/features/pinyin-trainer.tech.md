@@ -219,8 +219,12 @@ Shared by both trainers: `static/js/session/excerpt.js` and `players/_syllable_t
 - `pickExcerpt(tokens, {textOf, isPlayable, perMinute, start})` → `{from, to, next}`. Target =
   `EXCERPT_MINUTES` (4, pinned to `Config.TEST_TYPE_MINUTES` for both types by
   `tests/test_syllable_excerpt.py`) × `perMinute` (pinyin 30, pitch accent 12); maximum = target ×
-  1.25. Splits at 。！？!? and newlines, closing quotes included; a sentence over half the maximum
-  is split at commas. At the end of a passage it takes in earlier sentences to fill up.
+  1.25. Splits at 。！？!? and newlines, closing quotes included, and never inside a
+  sentence: the maximum gives way when the excerpt would otherwise be under half the target. At the end of a passage it
+  takes in earlier sentences to fill up.
+- `showExcerpt(drawDone, text, {render, highlight})` also runs `#trainerWhole`: a click sets the excerpt to
+  `{from: 0, to: end, next: 0}`, re-indexes, redraws and keeps the answers. Hidden when the excerpt is the whole
+  passage, and from the first answer on when `from > 0`.
 - `setTokens(tokens, isPlayable, textOf)` slices `allTokens` to the excerpt, so indexes, progress,
   score and submitted totals are all the excerpt's. `routes/tests/submit.py::_submit_counted` accepts a total between 1 and the
   payload's item count, so nothing changed on the server.

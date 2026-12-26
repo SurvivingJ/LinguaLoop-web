@@ -12,12 +12,14 @@ frequencies by scripts/build_ja_usual_spelling.py. It is read once per process.
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
 PATH = Path(__file__).resolve().parents[2] / 'data' / 'lexicon' / 'ja_usual_spelling.tsv'
 JA = 3
+_KANA_ONLY = re.compile(r'^[ぁ-ゟァ-ヿー・]+$')
 # Items that ask how the kanji is read, or which kanji a reading has: nothing to
 # learn when the word is not written in kanji.
 _SPELLING_ITEMS = frozenset({'kanji_to_reading', 'reading_to_kanji'})
@@ -37,6 +39,13 @@ def shown(lemma: Optional[str], language_id) -> Optional[str]:
     if not lemma or int(language_id or 0) != JA:
         return lemma
     return table().get(lemma, lemma)
+
+
+def vocab_fields(lemma: str, language_id) -> dict:
+    """What a new ``dim_vocabulary`` row says about the spelling: ``usually_kana`` for a
+    headword with kanji that people write in kana, so its reading is not asked."""
+    usual = shown(lemma, language_id)
+    return {'usually_kana': True} if usual != lemma and _KANA_ONLY.match(usual) else {}
 
 
 def show_in_exercises(items: list[dict], language_id, *, keep_all: bool = False) -> None:

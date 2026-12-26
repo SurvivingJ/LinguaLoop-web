@@ -1,8 +1,7 @@
 """Retire Chinese "words" that are not words (2026-11-12, widened 2026-12-26).
 
-The reviewed non-words in data/lexicon/zh_split_words.txt (人用, 会用, 不是,
-...) and the grammar phrases zh_segmenter.is_grammar_phrase finds (时会, 每一件,
-很慢) were created as vocabulary from jieba fragments, as were two names
+The reviewed non-words in data/lexicon/zh_split_words.txt (人用, 会用, 时会,
+...) were created as vocabulary from jieba fragments, as were two names
 (小明, 纳维; kept whole in the text but unlinked). Since the checked
 splitter (services/vocabulary/zh_segmenter.py) no longer produces them, this
 script takes them out of the content that already uses them:
@@ -81,13 +80,11 @@ def learners_words(db) -> set[str]:
 
 
 def plan(db, words: set[str] | None = None) -> dict:
-    real = {w for w in words or () if w not in NAMES_KEPT_WHOLE and not zh_segmenter.is_not_a_word(w)}
-    if real:
-        raise SystemExit(f'neither in zh_split_words.txt nor a grammar phrase: {sorted(real)}')
+    listed = zh_segmenter.forced_splits() | NAMES_KEPT_WHOLE
+    if words and words - listed:
+        raise SystemExit(f'not in zh_split_words.txt: {sorted(words - listed)}')
     vocab = fetch_all(lambda: db.table('dim_vocabulary').select('id, lemma').eq('language_id', ZH).order('id'))
-    fakes = words or (zh_segmenter.forced_splits() | NAMES_KEPT_WHOLE | {
-        v['lemma'] for v in vocab if zh_segmenter.is_grammar_phrase(v['lemma'])})
-    fakes = fakes - learners_words(db)
+    fakes = (words or listed) - learners_words(db)
     fake_vocab = {v['id']: v['lemma'] for v in vocab if v['lemma'] in fakes}
     lemma_vocab = {v['lemma']: v['id'] for v in vocab if v['lemma'] not in fakes}
     senses = []

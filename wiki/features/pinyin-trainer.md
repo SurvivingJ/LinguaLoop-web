@@ -44,8 +44,10 @@ A learner studying Chinese opens a test preview page and sees a "Pinyin Tones" o
 - **An attempt covers an excerpt, not the whole passage.** Passages run from under 40 to over 1,000 characters, so a whole
   one could take longer than the rest of the session together. An excerpt is about 120 characters (at most 150): the
   4 minutes the plan gives this test, for a learner who has to think about each one. It is made of
-  whole sentences (a very long sentence is cut at a comma). A passage that is short enough is used
-  whole.
+  whole sentences and always stops at the end of one, so a very long sentence makes it longer. A passage that is
+  short enough is used whole.
+- **"Do the whole passage"** under the excerpt note switches to the full passage. Answers given so far are kept. In a later
+  part it is offered only before the first answer, because the whole passage starts at its beginning.
 - **The next attempt continues with the next part**, then starts again from the beginning. The page
   says "An excerpt: N of the passage's M …".
 - **Score, rating and "completed" use the excerpt.** Accuracy is over the characters that were asked, and

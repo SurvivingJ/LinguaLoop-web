@@ -75,3 +75,18 @@ def test_auth_service_runs_login_calls_on_auth_client_only(monkeypatch):
     admin.auth.refresh_session.assert_not_called()
     admin.auth.sign_in_with_otp.assert_not_called()
     admin.auth.verify_otp.assert_not_called()
+
+
+def test_a_device_restore_works_after_a_sign_in(monkeypatch):
+    """TASK-1387: the auth client acts as the learner after a verify_otp and may not create links."""
+    admin, auth = MagicMock(name="admin"), MagicMock(name="auth")
+    monkeypatch.setattr(auth_mod, "get_supabase_admin", lambda: admin)
+    monkeypatch.setattr(auth_mod, "get_supabase_auth", lambda: auth)
+    auth.auth.admin.generate_link.side_effect = PermissionError("User not allowed")
+    admin.auth.admin.generate_link.return_value = SimpleNamespace(
+        properties=SimpleNamespace(hashed_token="h"))
+    auth.auth.verify_otp.return_value = SimpleNamespace(session=_user_session())
+    svc = auth_mod.AuthService(MagicMock(name="anon"))
+
+    assert svc.mint_session_for_user("u", "a@b.c")["success"] is True
+    admin.auth.verify_otp.assert_not_called()

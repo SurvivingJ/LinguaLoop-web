@@ -121,11 +121,17 @@ def test_word_check_shows_the_usual_spelling_except_when_it_asks_the_reading():
 def test_the_reading_exempt_migration_lists_our_usually_kana_words():
     import re
     from pathlib import Path
-    sql = (Path(__file__).parents[1] / 'migrations/placement_reading_exempt_usual_kana.sql').read_text('utf-8')
+    sql = (Path(__file__).parents[1] / 'migrations/vocab_usually_kana.sql').read_text('utf-8')
     listed = re.findall(r"'([^']+)'", sql.split('ARRAY[')[1].split(']')[0])
     kana = re.compile('[ぁ-ゟァ-ヿー・]+')
     assert len(listed) > 200
     assert all(kana.fullmatch(shown(w, JA)) and not kana.fullmatch(w) for w in listed)
+
+
+@pytest.mark.parametrize('lemma, lang, flag', [
+    ('迚も', JA, True), ('学校', JA, False), ('とても', JA, False), ('迚も', ZH, False)])
+def test_new_words_are_marked_as_usually_kana(lemma, lang, flag):
+    assert usual_spelling.vocab_fields(lemma, lang) == ({'usually_kana': True} if flag else {})
 
 
 def test_a_battery_keeps_its_size():

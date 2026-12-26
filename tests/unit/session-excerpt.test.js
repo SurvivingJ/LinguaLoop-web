@@ -30,10 +30,13 @@ describe('pickExcerpt', () => {
     expect(r.out.split('“').length).toBe(r.out.split('”').length);
   });
 
-  it('cuts a sentence that is too long at its commas', () => {
-    const r = pick(sentence(40, '，').repeat(9) + sentence(40));
-    expect(r.n).toBe(120);
-    expect(r.out.endsWith('，')).toBe(true);
+  it('never stops inside a sentence, however long it is', () => {
+    const long = sentence(40, '，').repeat(5) + sentence(40);
+    expect(pick(long + sentence(100))).toMatchObject({ out: long, n: 240 });
+    expect(pick(sentence(20) + long + sentence(100)).out).toBe(sentence(20) + long);
+    const short = pick(sentence(100) + long);
+    expect(short.out).toBe(sentence(100));
+    expect(pick(sentence(100) + long, short.next).out).toBe(long);
   });
 
   it('goes on where the last one ended, fills up at the end, then starts over', () => {

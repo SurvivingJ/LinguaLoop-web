@@ -1,4 +1,4 @@
--- Undo placement_reading_exempt_usual_kana.sql: the function of calibration_placement_rpcs.sql.
+-- Undo vocab_usually_kana.sql: the function of calibration_placement_rpcs.sql.
 
 CREATE OR REPLACE FUNCTION public.calibration_placement_reading_exempt(
     p_lemma text, p_word_language_id smallint)
@@ -15,3 +15,5 @@ $$;
 
 REVOKE ALL ON FUNCTION public.calibration_placement_reading_exempt(text, smallint) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.calibration_placement_reading_exempt(text, smallint) TO service_role;
+
+ALTER TABLE public.dim_vocabulary DROP COLUMN usually_kana;

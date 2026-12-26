@@ -89,31 +89,13 @@ def test_retire_script_only_takes_listed_words():
         r.plan(None, {'印刷术'})
 
 
-@pytest.mark.parametrize('phrase', [
-    '时会', '每一件', '是从',                     # function words, determiner + number + measure
-    '很慢', '太贵', '不难', '两条线', '几秒钟',   # adverb + adjective, number + measure + noun
-    '看着', '试过',                               # verb + aspect particle
-])
-def test_grammar_phrases_are_not_words(phrase):
-    assert z.is_grammar_phrase(phrase)
-    assert phrase not in words(f'他说{phrase}，然后走了。')
+@pytest.mark.parametrize('phrase', ['不是', '不会', '很慢', '每一件', '看着'])
+def test_meaningful_phrases_stay_words(phrase):
+    assert phrase not in z.forced_splits()
 
 
-@pytest.mark.parametrize('word', [
-    '很快', '更好', '不敢', '更何况', '总会',      # reviewed fixed words
-    '不错', '不同', '没关系', '太阳', '最近', '每天', '一起',
-    '水资源', '可持续性', '规划者', '打哈欠',      # compounds CC-CEDICT does not list
-    '三角翼', '五里河', '有时',
-])
-def test_real_words_are_not_grammar_phrases(word):
-    assert not z.is_not_a_word(word)
-
-
-def test_the_two_reported_fragments():
+def test_a_piece_of_two_words_is_split():
     assert words('洗涤时会脱落')[1:3] == ['时', '会']
-    assert words('这不是我的书。')[:3] == ['这', '不', '是']
-    # Not vocabulary to begin with, so left as jieba cuts it.
-    assert '一个' in words('我有一个苹果。')
 
 
 def test_retirement_leaves_learners_own_words_alone(monkeypatch):

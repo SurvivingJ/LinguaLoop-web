@@ -24,13 +24,13 @@ characters).
 Real Chinese words missing from CC-CEDICT (newer terms such as 产消者 or 禁塑)
 that were reviewed and accepted, so jieba's guess is kept for them. One word
 per line; `#` comments allowed. Written by the 2026-11-12 review of the
-dictionary words jieba guessed (`data/zh_segmentation/`). Also holds the fixed
-words the grammar-phrase rule would split (很快, 不敢), reviewed 2026-12-26.
+dictionary words jieba guessed (`data/zh_segmentation/`).
 
 ## zh_split_words.txt
 Strings jieba produces that are not words (fragments such as 人用 from 很多人用,
 verb + auxiliary such as 会用), always split even when jieba's own dictionary
-lists them. Reviewed 2026-11-12, and negated words (不是, 不会) 2026-12-26.
+lists them. Reviewed 2026-11-12 and 2026-12-26. Meaningful phrases (不是, 很慢)
+are not listed: the owner decided that they may be taught.
 
 ## ja_usual_spelling.tsv
 Japanese headwords and the spelling learners are shown (為る -> する), used by

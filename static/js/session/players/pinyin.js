@@ -67,7 +67,8 @@ export function mount(container, ctx) {
             'trainers.excerpt',
             n,
             `An excerpt: ${n.n} of the passage’s ${n.total} characters. Next time you get another part.`
-          )
+          ),
+        { render: renderPassage, highlight: highlightCurrent }
       );
       renderTonePad();
       setupInputHandlers();
@@ -340,6 +341,7 @@ const MARKUP = `
         <!-- Passage Display -->
         <div class="passage-container" id="passageContainer" style="display: none;" lang="zh">
             <p class="ld-hint trainer-excerpt" id="trainerExcerpt" hidden></p>
+            <button class="ld-link trainer-whole" type="button" id="trainerWhole" data-trk="trainers.whole_passage" hidden>Do the whole passage</button>
             <div class="passage-grid" id="passageGrid"></div>
             <p class="ld-hint trainer-hint" data-trk="trainers.pinyin_swipe_hint">Swipe on the passage: → 1st · ↑ 2nd · ← 3rd · ↓ 4th. Tap for neutral. The buttons below and the arrow keys work too.</p>
         </div>

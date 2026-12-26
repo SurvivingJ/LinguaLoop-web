@@ -40,6 +40,8 @@ from __future__ import annotations
 import logging
 import math
 import random
+from collections import Counter
+from datetime import datetime, timedelta, timezone
 from typing import Iterable, Optional
 
 from services import language_registry
@@ -131,17 +133,34 @@ def drill_sense_ids(sense_ids: Iterable, senses: dict, knowledge: dict, ability:
 # A stated level this low says the learner is starting out: DEFAULT_ABILITY_ZIPF, which rates every
 # common word as known, does not fit them.
 _BEGINNER_LEVELS = frozenset({'new', 'hsk1', 'n5', 'a1'})
-# Missed questions that count as evidence about one of their words: a question carries several words,
-# so a single miss does not say which one was unknown.
+# This many wrong answers to questions about the word itself, this recently, override "known"
+# (ADR-047). A missed comprehension question does not: it carries several words.
 _MISSES_MIN = 2
+_MISS_WINDOW_DAYS = 28
+
+
+def _recently_missed(db, user_id: str, sense_ids: list[int]) -> set[int]:
+    """The words answered wrong ``_MISSES_MIN`` times or more in the window, in exercises, the
+    new-word drill, pre-study or a test's word quiz."""
+    if not sense_ids:
+        return set()
+    since = (datetime.now(timezone.utc) - timedelta(days=_MISS_WINDOW_DAYS)).isoformat()
+
+    def wrong(table):
+        return lambda: read_chunks(lambda part: db.table(table).select('sense_id')
+                                   .eq('user_id', user_id).eq('is_correct', False).gte('created_at', since)
+                                   .in_('sense_id', part).execute().data, sense_ids)
+    exercises, quizzes = run_parallel(wrong('exercise_attempts'), wrong('word_quiz_results'))
+    counts = Counter(int(r['sense_id']) for r in [*exercises, *quizzes])
+    return {sid for sid, n in counts.items() if n >= _MISSES_MIN}
 
 
 def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[int]:
     """The words of ``sense_ids`` the app already rates as known (p >= ``DRILL_MAX_P``, the bar of the
     prestudy drill), so they are not taught as new words (ADR-093).
 
-    A word missed twice, on its own or in questions carrying it, is never known, whatever its
-    rating (ADR-047, owner's decision 2026-11-23). Otherwise the learner's row decides once the
+    A word missed twice in the last four weeks, in questions about the word itself, is not known,
+    whatever its rating (ADR-047, owner's decision 2026-12-26). Otherwise the learner's row decides once the
     word was tested; without a test the row may only raise the Zipf prior. The prior
     uses the measured ability, else the default; it is not used for a learner who stated a
     beginner's level and has no measurement. A failed read rates nothing as known.
@@ -154,12 +173,14 @@ def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[
         level = (plan_row(db, user_id, language_id) or {}).get('stated_level')
         knowledge, words, ability = run_parallel(
             lambda: read_chunks(lambda part: db.table('user_vocabulary_knowledge').select(
-                'sense_id, p_known, word_test_correct, word_test_wrong, comprehension_wrong')
+                'sense_id, p_known, word_test_correct, word_test_wrong')
                 .eq('user_id', user_id).in_('sense_id', part).execute().data, ids),
             lambda: read_chunks(lambda part: db.table('dim_word_senses').select(
                 'id, dim_vocabulary(frequency_rank)').in_('id', part).execute().data, ids),
             lambda: _measured_ability(db, user_id, language_id),
         )
+        missed = _recently_missed(db, user_id, [
+            int(k['sense_id']) for k in knowledge if (k.get('word_test_wrong') or 0) >= _MISSES_MIN])
     except Exception as e:
         logger.warning('known-word check failed for user=%s lang=%s: %s', user_id, language_id, e)
         return set()
@@ -170,7 +191,7 @@ def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[
     for w in words:
         k = rows.get(int(w['id'])) or {}
         p = float(k.get('p_known') or 0)
-        if max(k.get('word_test_wrong') or 0, k.get('comprehension_wrong') or 0) >= _MISSES_MIN:
+        if int(w['id']) in missed:
             continue
         tested = (k.get('word_test_correct') or 0) + (k.get('word_test_wrong') or 0) > 0
         if not tested and ability is not None:
@@ -482,7 +503,7 @@ def evidence_rows(answers: list[dict], allowed_sense_ids: set[int]) -> list[dict
 # keeps working unmeasured (start returns None, nothing is verified).
 # ---------------------------------------------------------------------------
 
-from datetime import date, datetime, timedelta, timezone  # noqa: E402
+from datetime import date  # noqa: E402
 
 PRESTUDY_WINDOW_HOURS = 6
 TRIGGERS = ('opt_in', 'auto', 'retry')
