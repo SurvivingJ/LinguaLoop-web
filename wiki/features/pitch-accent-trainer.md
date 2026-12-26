@@ -3,7 +3,7 @@ title: Pitch Accent Trainer
 type: feature
 status: complete
 tech_page: ./pitch-accent-trainer.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-26
 open_questions: []
 ---
 
@@ -23,7 +23,7 @@ A learner studying Japanese opens a Japanese test's preview page and sees a "Pit
 2. A "Pitch Accent" button appears (Japanese tests only).
 3. User clicks it and is taken to `/test/{slug}/pitch-accent`.
 4. The page loads the test's pre-computed `pitch_payload` — a tokenised breakdown of every content word with its kana pronunciation, mora segmentation, accent nucleus, pattern class, and HL contour. The next particle's pitch (if any) is also captured.
-5. All content-word tokens become playable; punctuation and unknown-class tokens are rendered for layout but skipped.
+5. An excerpt of the passage is shown (see below). Its content-word tokens become playable; punctuation and unknown-class tokens are rendered for layout but skipped.
 6. The current word is highlighted, scaled, and underlined.
 7. The learner toggles between two renderers (mode preference is persisted in `localStorage` as `pa_mode`):
    - **Quick mode** — 4 arrow keys map to the 4 pattern classes: ← Heiban, ↑ Atamadaka, → Nakadaka, ↓ Odaka. Class match = correct.
@@ -32,6 +32,23 @@ A learner studying Japanese opens a Japanese test's preview page and sees a "Pit
 9. On **incorrect**: the word shakes, an error modal opens showing the canonical contour (with any trailing particle), the correct class name, and either the rule that was violated (contour mode) or the class mismatch (quick mode). Dismissing returns to the same word.
 10. After all words are guessed, a results screen shows accuracy with a grade (Excellent ≥ 95%, Good ≥ 80%, Fair ≥ 60%, Poor < 60%), stats (words correct/total, time MM:SS, mistakes, ELO change), and retry/exit buttons.
 11. Results are submitted to the backend, which records the attempt and updates ELO via the dedicated `process_pitch_accent_submission` RPC — identical to the pinyin RPC's K=32 first-attempt-only formula.
+
+## Excerpts, leaving and skipping (2026-12-26)
+
+- **An attempt covers an excerpt, not the whole passage.** Passages run from about 10 to over 230 words, so a whole
+  one could take longer than the rest of the session together. An excerpt is about 48 words (at most 60): the
+  4 minutes the plan gives this test, for a learner who has to think about each one. It is made of
+  whole sentences (a very long sentence is cut at a comma). A passage that is short enough is used
+  whole.
+- **The next attempt continues with the next part**, then starts again from the beginning. The page
+  says "An excerpt: N of the passage's M …".
+- **Score, rating and "completed" use the excerpt.** Accuracy is over the words that were asked, and
+  finishing the excerpt completes the test. As before, only the first attempt at a test changes the
+  ratings.
+- **Leaving keeps your place.** Reopening the test in the same browser continues the same excerpt
+  with the answers, mistakes and time so far. The place is kept in the browser, not on the account.
+- **"Skip for now"** in the daily session moves on to the next activity. The test stays open in the
+  plan and can be taken up again where it was left.
 
 ## Pattern Class Rules (briefly)
 

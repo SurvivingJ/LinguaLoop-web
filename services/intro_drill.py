@@ -7,7 +7,8 @@ intro sessions (day 0 / 1 / 2 / 4). Each session runs until the word has been
 answered right a target number of times (5 / 3 / 2 / 2), where a right answer
 only *counts* when at least ``gap`` other items came since the word was last
 shown, the format differs from the last counted one, and it was not "I don't
-know". Sessions 2-4 open with a cold recall; missing it adds one to the target.
+know". Session 1 shows each word (reading, meaning, example) before the first
+question about it. Sessions 2-4 open with a cold recall; missing it adds one to the target.
 Passing session 4 puts the word on ladder ring 2.
 
 The client (static/js/session/players/intro_drill.js) runs the drill and posts
@@ -19,12 +20,11 @@ from __future__ import annotations
 
 import logging
 import math
-import random
 import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-from services import language_registry, placement_tones
+from services import drill_distractors, language_registry, placement_tones
 from services.exercise_content import store
 
 logger = logging.getLogger(__name__)
@@ -41,6 +41,7 @@ INTRO_GRADUATE_FORM_RECOGNITION = 0.55
 INTRO_BLOCK_MAX_WORDS = 40
 INTRO_HISTORY_KEEP = 12
 MAX_ATTEMPTS_PER_WORD = 20
+SHOWN_MAX_MS = 60000          # study time credited for reading one new word's card
 
 COLD_FORMAT = {'ja': 'read_typed', 'zh': 'read_typed', 'en': 'recall_typed'}
 # Preference order per stage. Unbuildable formats are dropped per word.
@@ -53,6 +54,7 @@ STAGE_FORMATS = {
 }
 KNOWN_FORMATS = {'read_typed', 'read_typed2', 'def_mc', 'rev_mc', 'cloze_mc',
                  'cloze_typed', 'recall_typed', 'ex_use', 'ex_judge'}
+CHOICE_FORMATS = ('def_mc', 'rev_mc', 'cloze_mc')
 # Ladder exercise types the intro drill renders (client-graded by ExRenderers).
 EX_GROUPS = {
     'cloze_completion': 'use', 'particle_selection': 'use', 'morphology_slot': 'use',
@@ -72,21 +74,24 @@ def effective_gap(n_words: int) -> int:
     return min(INTRO_MIN_GAP_ITEMS, max(0, int(n_words) - 1))
 
 
-def recount(stage: int, attempts: List[dict], n_words: int, formats: List[str]) -> dict:
+def recount(stage: int, attempts: List[dict], n_words: int, formats: List[str],
+            shown_pos: Optional[int] = None) -> dict:
     """Re-apply the counting rules to one word's attempts.
 
     ``attempts``: [{pos, gap, format, correct, idk}] in the order served;
     ``pos`` is the item's position in the whole block and ``gap`` the spacing
     required when it was served (it shrinks as the block's other words finish;
     clamped to 0..INTRO_MIN_GAP_ITEMS and to what ``n_words`` allows). Attempts
-    past the stage cap are ignored. Returns {target, counted, passed,
+    past the stage cap are ignored. ``shown_pos``: where in the block the word
+    itself was shown (session 1), which the first answer must be spaced from
+    like any other. Returns {target, counted, passed,
     cold_correct, items}.
     """
     target = INTRO_TARGETS[stage]
     cap = INTRO_ITEM_CAPS[stage]
     max_gap = effective_gap(n_words)
     distinct = len({f for f in formats if f in KNOWN_FORMATS}) >= 2
-    counted, last_pos, last_fmt, cold_correct, items = 0, None, None, None, 0
+    counted, last_pos, last_fmt, cold_correct, items = 0, shown_pos, None, None, 0
     for a in sorted(attempts, key=lambda x: int(x.get('pos', 0)))[:cap]:
         pos = int(a.get('pos', 0))
         ok = bool(a.get('correct')) and not a.get('idk')
@@ -296,9 +301,11 @@ def asks_reading(lemma: str, lang: str, reading: Optional[dict]) -> bool:
 
 
 def word_formats(stage: int, lang: str, has_reading: bool, has_sentence: bool,
-                 ex_groups: set) -> List[str]:
+                 ex_groups: set, has_options: bool = True) -> List[str]:
     """Formats for one word: cold recall first (stages 2-4), then the stage's
-    preference order with unbuildable formats dropped; never fewer than two."""
+    preference order with unbuildable formats dropped; fewer than
+    two only when there are no wrong options to choose from.
+    ``has_options``: enough wrong options for a multiple-choice question."""
     base = STAGE_FORMATS[('cjk' if lang in language_registry.cjk_codes() else 'en', 1)] if stage == 1 else STAGE_FORMATS[(None, stage)]
     cold = COLD_FORMAT.get(lang, 'recall_typed')
     if cold == 'read_typed' and not has_reading:
@@ -309,63 +316,22 @@ def word_formats(stage: int, lang: str, has_reading: bool, has_sentence: bool,
             continue
         if f in ('cloze_mc', 'cloze_typed') and not has_sentence:
             continue
+        if f in CHOICE_FORMATS and not has_options:
+            continue
         if f == 'ex_use' and 'use' not in ex_groups:
             continue
         if f == 'ex_judge' and 'judge' not in ex_groups:
             continue
         if f not in out:
             out.append(f)
-    if stage == 1 and not has_reading and 'recall_typed' not in out:
+    if stage == 1 and not (has_reading and has_options) and 'recall_typed' not in out:
         out.append('recall_typed')
-    for f in ('def_mc', 'rev_mc', 'recall_typed'):
+    for f in ('def_mc', 'rev_mc', 'recall_typed') if has_options else ('recall_typed',):
         if len(out) >= 2:
             break
         if f not in out:
             out.append(f)
     return out
-
-
-def _distractor_pool(db, language_id: int, gloss_lang: Optional[int], near_ids: List[int],
-                     exclude: set, n: int = 24) -> List[dict]:
-    """Other senses of the same language for multiple-choice options.
-
-    The first ``n * 3`` gloss rows from ``min(near_ids) - 400`` on, in id order.
-    Served from the process-wide gloss pool (definition_serving) when it is
-    loaded, which spares a query that took up to 2.7 s from production
-    (2026-11-26); the query is the fallback.
-    """
-    if not near_ids:
-        return []
-    start = max(0, min(near_ids) - 400)
-    rows: Optional[List[dict]] = None
-    if gloss_lang:
-        from services.vocabulary_ladder import definition_serving
-        cached = definition_serving.get_pool(db, int(language_id), int(gloss_lang))
-        if cached is not None and cached.ok:
-            rows = [{'id': rid, 'definition': text,
-                     'dim_vocabulary': {'lemma': lemma, 'part_of_speech': pos}}
-                    for rid, lemma, text, pos in cached.rows_from(start, n * 3)]
-    if rows is None:
-        try:
-            q = db.table('dim_word_senses').select(
-                'id, definition, definition_language_id, dim_vocabulary!inner(lemma, language_id, part_of_speech)'
-            ).eq('dim_vocabulary.language_id', language_id).gte('id', start)
-            if gloss_lang:
-                q = q.eq('definition_language_id', gloss_lang)
-            rows = q.order('id').limit(n * 3).execute().data or []
-        except Exception as e:
-            logger.warning('intro distractor pool failed: %s', e)
-            return []
-    out, seen = [], set()
-    for r in rows:
-        lemma = (r.get('dim_vocabulary') or {}).get('lemma')
-        if r['id'] in exclude or not lemma or not r.get('definition') or lemma in seen:
-            continue
-        seen.add(lemma)
-        out.append({'lemma': lemma, 'def': r['definition'],
-                    'pos': (r.get('dim_vocabulary') or {}).get('part_of_speech')})
-    random.Random(sum(near_ids)).shuffle(out)
-    return out[:n]
 
 
 def _block_exercises(db, language_id: int, sids: List[int], gloss_lang: Optional[int]) -> List[dict]:
@@ -413,10 +379,10 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
     # Resolved on the request thread: _today reads the plan through the
     # per-request cache, which a pool thread cannot see.
     block_id = f"intro-{_today(db, user_id, language_id).isoformat()}"
-    senses, ex_rows, pool = run_parallel(
+    senses, ex_rows, related = run_parallel(
         lambda: prestudy._load_senses(db, sids, gloss_lang),
         lambda: _block_exercises(db, language_id, sids, gloss_lang),
-        lambda: _distractor_pool(db, language_id, gloss_lang, sids, set(sids)),
+        lambda: drill_distractors.load_related(db, sids, gloss_lang),
     )
     by_sense: Dict[int, Dict[str, list]] = {}
     for e in ex_rows:
@@ -425,11 +391,13 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
             'exercise_type': e['exercise_type'], 'content': e.get('content') or {},
             'ladder_level': e.get('ladder_level'),
         })
+    drilled = {sid: senses[str(sid)] for sid in sids if (senses.get(str(sid)) or {}).get('lemma')}
+    options = drill_distractors.for_block(db, language_id, gloss_lang, drilled, related)
     words = []
     for r in rows:
         sid = int(r['sense_id'])
-        s = senses.get(str(sid))
-        if not s or not s.get('lemma'):
+        s = drilled.get(sid)
+        if not s:
             continue
         stage = int(r.get('intro_stage') or 1)
         d, ex = _gloss(s, gloss_lang)
@@ -438,21 +406,24 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
         rd = _reading(s, lang)
         sent = _blank(ex, s['lemma'])
         groups = by_sense.get(sid, {})
-        formats = word_formats(stage, lang, asks_reading(s['lemma'], lang, rd), sent is not None, set(groups))
+        formats = word_formats(stage, lang, asks_reading(s['lemma'], lang, rd), sent is not None, set(groups),
+                               has_options=len(options[sid]) >= 2)
         words.append({
-            'sense_id': sid, 'stage': stage, 'target': INTRO_TARGETS[stage], 'pos': s.get('pos'),
-            'cap': INTRO_ITEM_CAPS[stage], 'cold': stage >= 2,
+            'sense_id': sid, 'stage': stage, 'target': INTRO_TARGETS[stage],
+            'cap': INTRO_ITEM_CAPS[stage], 'teach': stage == 1, 'cold': stage >= 2,
             'lemma': s['lemma'], 'reading': rd, 'gloss': d,
             'sentence': sent, 'example': ex or None, 'formats': formats,
+            'options': options[sid],
             'exercises': {g: v[:2] for g, v in groups.items()},
         })
     if not words:
         return None
-    items = sum(INTRO_STAGE_ITEMS_EST[w['stage']] for w in words)
+    # plus the card that shows a session-1 word
+    items = sum(INTRO_STAGE_ITEMS_EST[w['stage']] + w['teach'] for w in words)
     return {
         'id': block_id,
         'language_id': int(language_id), 'lang': lang,
-        'words': words, 'pool': pool,
+        'words': words,
         'est_minutes': max(1, int(math.ceil(items * INTRO_ITEM_SECONDS / 60.0))),
     }
 
@@ -498,11 +469,16 @@ def _invalidate_new_word_state(user_id) -> None:
     invalidate('new_word_state', str(user_id))
 
 
+def _ms(value) -> Optional[int]:
+    return int(value) if type(value) in (int, float) and 0 < value < 600000 else None
+
+
 def complete_word(db, user_id: str, result: dict) -> dict:
     """Record one finished word of an intro block and advance its stage.
 
     ``result``: {sense_id, stage, n_words, formats, attempts:[{pos, format,
-    correct, idk, ms, exercise_id?, given?}]}. Rejected (ok False) when the
+    correct, idk, ms, exercise_id?, given?}], shown?: {pos, ms}} (``shown``: the
+    card that presented the word in session 1). Rejected (ok False) when the
     sense is not this user's intro row at that stage (also makes replays no-ops).
     """
     sid = int(result['sense_id'])
@@ -520,7 +496,9 @@ def complete_word(db, user_id: str, result: dict) -> dict:
                        if isinstance(a, dict) and a.get('format') in KNOWN_FORMATS],
                       key=lambda a: int(a.get('pos') or 0))
     formats = [f for f in (result.get('formats') or []) if f in KNOWN_FORMATS]
-    rc = recount(stage, attempts, int(result.get('n_words') or 1), formats)
+    shown = result.get('shown') if isinstance(result.get('shown'), dict) else {}
+    shown_pos = shown.get('pos') if type(shown.get('pos')) is int else None
+    rc = recount(stage, attempts, int(result.get('n_words') or 1), formats, shown_pos)
     today = _today(db, user_id, language_id) if language_id else date.today()
 
     # exercise_attempts rows (source intro); a bogus exercise id is dropped, not trusted
@@ -531,10 +509,9 @@ def complete_word(db, user_id: str, result: dict) -> dict:
                     .in_('id', list(ex_ids)).eq('word_sense_id', sid).execute().data or []}
     now = datetime.now(timezone.utc).isoformat()
     seen_fmt: set = set()
-    ins, total_ms = [], 0
+    ins, total_ms = [], min(_ms(shown.get('ms')) or 0, SHOWN_MAX_MS)
     for a in attempts[:rc['items']]:
-        ms = a.get('ms')
-        ms = int(ms) if isinstance(ms, (int, float)) and not isinstance(ms, bool) and 0 < ms < 600000 else None
+        ms = _ms(a.get('ms'))
         total_ms += min(ms or 0, 300000)
         ins.append({
             'user_id': user_id, 'sense_id': sid, 'source': 'intro',

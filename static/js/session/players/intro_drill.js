@@ -5,7 +5,9 @@
 // intro words. Each word is drilled until it is answered right `target` times
 // (5 / 3 / 2 / 2 by session), where a right answer only COUNTS when at least
 // `gap` other items came since the word was last shown, the format differs
-// from the last counted one, and it was not "I don't know". Sessions 2-4 open
+// from the last counted one, and it was not "I don't know". Session 1 shows each
+// word (reading, meaning, example) before the first question about it, and that
+// showing counts for the gap like any other. Sessions 2-4 open
 // with a cold recall; missing it adds one to the target. Each finished word is
 // posted to /api/practice/intro/complete, which recounts with the same rules
 // (services/intro_drill.py `recount`) and advances the word.
@@ -14,7 +16,7 @@
 // it inside the practice player's card, reusing window.ExRenderers for ladder
 // exercises and window.LinguaPrestudy's reading graders.
 
-import { posClass, maskHeadword } from '../lexicon.js';
+import { maskHeadword } from '../lexicon.js';
 import { T, escapeHtml as esc } from '../dom.js';
 import { formatPinyin } from '../pinyin-format.js';
 
@@ -50,14 +52,15 @@ export function effGap(nWords) {
  * services/intro_drill.py `recount` (the shared fixture pins both); also
  * used by the prestudy page to decide whether a prime met session 1.
  * attempts: [{pos, gap, format, correct, idk}] in serving order.
+ * shownPos: where the word itself was shown, when the drill showed it.
  */
-export function countWord(stage, attempts, nWords, formats) {
+export function countWord(stage, attempts, nWords, formats, shownPos = null) {
   let target = TARGETS[stage];
   const cap = CAPS[stage];
   const maxGap = effGap(nWords);
   const distinct = new Set((formats || []).filter((f) => KNOWN_FORMATS.has(f))).size >= 2;
   let counted = 0;
-  let lastPos = null;
+  let lastPos = shownPos;
   let lastFmt = null;
   let coldCorrect = null;
   let items = 0;
@@ -86,8 +89,10 @@ export function countWord(stage, attempts, nWords, formats) {
 }
 
 /**
- * words: [{sense_id, stage, target, cap, cold, formats:[...]}]
- * Returns { next(), answer(item, res), remaining(), exercisesLeft(), activeSenseIds(), progress(sid) }.
+ * words: [{sense_id, stage, target, cap, teach, cold, formats:[...]}]
+ * next() returns a question, `{teach: true}` for a word to be shown first (answer
+ * it with taught(item, ms)), or `{spacer: true}` (skip(item)).
+ * Returns { next(), answer(item, res), taught(item, ms), skip(item), remaining(), exercisesLeft(), activeSenseIds(), progress(sid) }.
  */
 export function createDrill(words, opts = {}) {
   const rng = opts.rng || Math.random;
@@ -109,6 +114,8 @@ export function createDrill(words, opts = {}) {
       fi: 0,
       lastFmt: null,
       lastPos: null,
+      teachPending: !!w.teach,
+      shown: null,
       coldPending: !!w.cold,
       retryFmt: null,
       nextAt: k,
@@ -131,6 +138,7 @@ export function createDrill(words, opts = {}) {
     const cands = a.length > 1 ? a.filter((x) => x.w.sense_id !== lastSid) : a;
     cands.sort((x, y) => x.nextAt - y.nextAt);
     const x = cands[0];
+    if (x.teachPending) return { teach: true, sid: x.w.sense_id, pos, word: x.w };
     // Too few words to keep repeats apart: put an ordinary practice item
     // (a spacer) between them while any are left.
     if (spacersLeft > 0 && x.lastPos !== null && pos - x.lastPos - 1 < SPACER_MIN_GAP) {
@@ -204,9 +212,21 @@ export function createDrill(words, opts = {}) {
             n_words: words.length,
             formats: x.w.formats,
             attempts: x.attempts,
+            ...(x.shown ? { shown: x.shown } : {}),
           }
         : null,
     };
+  }
+
+  // The word was shown: its first question comes once the usual gap has passed.
+  function taught(item, ms) {
+    const x = W.get(item.sid);
+    x.teachPending = false;
+    x.shown = { pos: item.pos, ms: ms || null };
+    x.lastPos = item.pos;
+    x.nextAt = item.pos + effGap(active().length) + 1;
+    pos = item.pos + 1;
+    lastSid = item.sid;
   }
 
   // A spacer was answered: it takes a place in the order, no word moves.
@@ -219,6 +239,7 @@ export function createDrill(words, opts = {}) {
   return {
     next,
     answer,
+    taught,
     skip,
     remaining: () => active().length,
     // Right answers the words still being drilled need, at the least: a miss
@@ -279,14 +300,10 @@ function pick(arr, n, rng = Math.random) {
   return a.slice(0, n);
 }
 
-// Three wrong options, same part-of-speech class first (`preferred`), the rest
-// only to fill a shortfall.
-function options(correct, candidates, preferred = []) {
-  const keep = (list) => [...new Set(list.filter((c) => c && c !== correct))];
-  const same = keep(preferred);
-  const rest = keep(candidates).filter((c) => !same.includes(c));
-  const wrong = pick(same, 3);
-  return pick([correct, ...wrong, ...pick(rest, 3 - wrong.length)], 4);
+// The right answer among three of the word's wrong options (chosen by the server,
+// services/drill_distractors.py: close in meaning, form or level, never also right).
+function options(correct, wrong) {
+  return pick([correct, ...pick([...new Set(wrong.filter((o) => o && o !== correct))], 3)], 4);
 }
 
 /**
@@ -318,20 +335,10 @@ export function typeableReading(word, lang) {
 export function buildItem(pickd, block, exUsed) {
   const w = pickd.word;
   const lang = block.lang;
-  const others = block.words.filter((x) => x.sense_id !== w.sense_id);
-  // Every candidate as {lemma, def, pos}; definitions shown with their own
-  // headword hidden ("宗教改革是…" -> "～是…") so no option, and no recall
-  // prompt, contains the answer.
-  const cands = others
-    .map((x) => ({ lemma: x.lemma, def: x.gloss, pos: x.pos }))
-    .concat((block.pool || []).map((p) => ({ lemma: p.lemma, def: p.def, pos: p.pos })));
-  const cls = posClass(w.pos);
-  const sameCls = cands.filter((c) => cls && posClass(c.pos) === cls);
-  const masked = (c) => maskHeadword(c.def, c.lemma);
-  const defs = cands.map(masked);
-  const lemmas = cands.map((c) => c.lemma);
-  const sameDefs = sameCls.map(masked);
-  const sameLemmas = sameCls.map((c) => c.lemma);
+  // Definitions are shown with their own headword hidden ("宗教改革是…" -> "～是…")
+  // so no option, and no recall prompt, contains the answer.
+  const defs = (w.options || []).map((o) => maskHeadword(o.def, o.lemma));
+  const lemmas = (w.options || []).map((o) => o.lemma);
   const gloss = maskHeadword(w.gloss, w.lemma);
   switch (pickd.format) {
     case 'read_typed':
@@ -368,7 +375,7 @@ export function buildItem(pickd, block, exUsed) {
         prompt: w.lemma,
         sub: readingText(w, lang),
         ask: T('intro.ask_meaning', null, 'What does it mean?'),
-        opts: options(gloss, defs, sameDefs),
+        opts: options(gloss, defs),
         correct: gloss,
       };
     case 'rev_mc':
@@ -376,7 +383,7 @@ export function buildItem(pickd, block, exUsed) {
         kind: 'mc',
         prompt: gloss,
         ask: T('intro.ask_word', null, 'Which word means this?'),
-        opts: options(w.lemma, lemmas, sameLemmas),
+        opts: options(w.lemma, lemmas),
         correct: w.lemma,
         big: true,
       };
@@ -384,8 +391,10 @@ export function buildItem(pickd, block, exUsed) {
       return {
         kind: 'mc',
         prompt: w.sentence,
+        // a word of similar meaning can also fit the sentence: the meaning decides
+        sub: gloss,
         ask: T('intro.ask_cloze', null, 'Which word fills the gap?'),
-        opts: options(w.lemma, lemmas, sameLemmas),
+        opts: options(w.lemma, lemmas),
         correct: w.lemma,
         big: true,
       };
@@ -537,6 +546,10 @@ export function runIntroDrill(cardEl, block, opts = {}) {
         renderSpacer(p, spacers[usedSpacers]);
         return;
       }
+      if (p && p.teach) {
+        renderCard(p);
+        return;
+      }
       let item = null;
       // A format that cannot be built here falls through to the word's next one.
       for (let guard = 0; p && guard < 6; guard++) {
@@ -570,6 +583,31 @@ export function runIntroDrill(cardEl, block, opts = {}) {
         sends.push(sendResult(out.result));
       }
       return out;
+    }
+
+    // A new word before its first question: the word, how it is read, what it
+    // means and a sentence with it.
+    function renderCard(p) {
+      const w = byId.get(p.sid);
+      const rd = readingText(w, lang);
+      const started = performance.now();
+      toTop();
+      paint(
+        `${headRow(w, p.sid)}
+        <div class="exercise-instruction">${esc(T('intro.card_title', null, 'Learn this word'))}</div>
+        <div class="exercise-prompt ex-tl intro-word">${esc(w.lemma)}</div>
+        ${rd && rd !== w.lemma ? `<div class="intro-sub">${esc(rd)}</div>` : ''}
+        <p class="intro-card-gloss">${esc(w.gloss)}</p>
+        ${w.example ? `<p class="intro-card-ex ex-tl">${esc(w.example)}</p>` : ''}
+        <p class="ld-hint">${esc(T('intro.card_hint', null, 'You’ll be asked about it in a moment.'))}</p>`,
+        `<button class="ld-btn exercise-next-btn show" id="introNext" type="button">${esc(T('intro.card_next', null, 'Got it'))} <i class="fas fa-arrow-right" aria-hidden="true"></i></button>`
+      );
+      const nx = find('#introNext');
+      nx.addEventListener('click', () => {
+        drill.taught(p, Math.round(performance.now() - started));
+        step();
+      });
+      nx.focus({ preventScroll: true });
     }
 
     // `typeAs`: the numbered form to type, after a missed typed reading only.

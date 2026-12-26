@@ -3,7 +3,7 @@ title: Pinyin Tone Trainer
 type: feature
 status: complete
 tech_page: ./pinyin-trainer.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-26
 open_questions: []
 ---
 
@@ -23,7 +23,7 @@ A learner studying Chinese opens a test preview page and sees a "Pinyin Tones" o
 2. A "Pinyin Tones" button appears (Chinese tests only).
 3. User clicks it and is taken to `/test/{slug}/pinyin`.
 4. The page loads the test's pre-computed `pinyin_payload` — a tokenised breakdown of every character with its base tone, context tone (after sandhi), pinyin romanisation, and word context.
-5. All non-punctuation characters become playable tokens displayed in a grid.
+5. An excerpt of the passage is displayed in a grid; its Chinese characters become playable tokens (punctuation, letters and digits are shown only).
 6. The current character is highlighted and scaled up.
 7. The learner inputs a tone guess:
    - **Keyboard:** Right = Tone 1, Up = Tone 2, Left = Tone 3, Down = Tone 4, Space = Neutral
@@ -38,6 +38,23 @@ A learner studying Chinese opens a test preview page and sees a "Pinyin Tones" o
     - Accuracy percentage with a grade (Excellent >= 95%, Good >= 80%, Fair >= 60%, Poor < 60%)
     - Stats: characters correct/total, time (MM:SS), mistakes, ELO change
 11. Results are submitted to the backend, which records the attempt and updates ELO ratings via the standard `process_test_submission` RPC.
+
+## Excerpts, leaving and skipping (2026-12-26)
+
+- **An attempt covers an excerpt, not the whole passage.** Passages run from under 40 to over 1,000 characters, so a whole
+  one could take longer than the rest of the session together. An excerpt is about 120 characters (at most 150): the
+  4 minutes the plan gives this test, for a learner who has to think about each one. It is made of
+  whole sentences (a very long sentence is cut at a comma). A passage that is short enough is used
+  whole.
+- **The next attempt continues with the next part**, then starts again from the beginning. The page
+  says "An excerpt: N of the passage's M …".
+- **Score, rating and "completed" use the excerpt.** Accuracy is over the characters that were asked, and
+  finishing the excerpt completes the test. As before, only the first attempt at a test changes the
+  ratings.
+- **Leaving keeps your place.** Reopening the test in the same browser continues the same excerpt
+  with the answers, mistakes and time so far. The place is kept in the browser, not on the account.
+- **"Skip for now"** in the daily session moves on to the next activity. The test stays open in the
+  plan and can be taken up again where it was left.
 
 ## Tone Sandhi Rules
 

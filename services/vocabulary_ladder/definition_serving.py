@@ -61,7 +61,6 @@ import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
-from bisect import bisect_left
 from typing import Iterable, Optional
 
 from services import language_registry
@@ -132,10 +131,6 @@ class GlossPool:
     by_level_pos: dict[tuple[str, str], Lexicon] = field(default_factory=dict)
     by_level: dict[str, Lexicon] = field(default_factory=dict)
     everything: Optional[Lexicon] = None
-    # Every row in id order: (id, lemma, definition, part_of_speech), for the
-    # new-word drill's option pool (``rows_from``).
-    rows: list[tuple[int, str, str, Optional[str]]] = field(default_factory=list)
-    _row_ids: list[int] = field(default_factory=list)
 
     def key_gloss(self, vocab_id: int, sense_rank: int, level: Optional[str]) -> tuple[str, Optional[str]]:
         """The gloss of one meaning and its level: the item's level first."""
@@ -158,11 +153,6 @@ class GlossPool:
             if lex is not None and len(lex.entries) >= _MIN_SLICE:
                 return lex
         return self.everything
-
-    def rows_from(self, min_id: int, limit: int) -> list[tuple[int, str, str, Optional[str]]]:
-        """The first ``limit`` rows with id >= ``min_id`` (id order)."""
-        start = bisect_left(self._row_ids, min_id)
-        return self.rows[start:start + limit]
 
     def expired(self, now: float) -> bool:
         ttl = POOL_TTL_S if self.ok else FAILED_POOL_TTL_S
@@ -275,8 +265,6 @@ def _build_pool(language_id: int, gloss_language_id: int, rows: Iterable[dict]) 
             continue
         seen_ids.add(gid)
         vocab = r.get('dim_vocabulary') or {}
-        pool.rows.append((int(gid), vocab.get('lemma') or '', r.get('definition') or '',
-                          vocab.get('part_of_speech')))
         text = (r.get('definition') or '').strip()
         if not text:
             continue
@@ -302,8 +290,6 @@ def _build_pool(language_id: int, gloss_language_id: int, rows: Iterable[dict]) 
     pool.by_level_pos = {k: Lexicon(language_id=language_id, entries=es) for k, es in level_pos.items()}
     pool.by_level = {lv: Lexicon(language_id=language_id, entries=es) for lv, es in levels.items()}
     pool.everything = Lexicon(language_id=language_id, entries=everything)
-    pool.rows.sort(key=lambda row: row[0])
-    pool._row_ids = [row[0] for row in pool.rows]
     return pool
 
 
