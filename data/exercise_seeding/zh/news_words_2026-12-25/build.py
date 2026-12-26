@@ -70,11 +70,18 @@ def digits(word):
     return ' '.join(lazy_pinyin(word, style=Style.TONE3, neutral_tone_with_five=True, v_to_u=True))
 
 
+def clean(why):
+    """An explanation is read by the learner: short, and no notes to self."""
+    if '...' in why or ' — ' in why or len(why) > 120:
+        raise ValueError('explanation is too long or unfinished: ' + why)
+
+
 def options(word, sentence, spec):
     """level_3: the word and three wrong words, each with its explanation."""
     opts = [{'text': word, 'is_correct': True, 'explanation': 'Correct: ' + sentence}]
     for item in spec.split('|'):
         text, why = item.split(':', 1)
+        clean(why)
         opts.append({'text': text, 'is_correct': False, 'explanation': why})
     if len({o['text'] for o in opts}) != 4:
         raise ValueError('four different gap choices needed')
@@ -91,6 +98,7 @@ def wrong_use(word, correct, spec):
     out = []
     for item in spec.split('|'):
         text, why = item.split('~', 1)
+        clean(why)
         if word not in text:
             raise ValueError('wrong sentence without the word: ' + text)
         out.append({'text': text, 'explanation': why})
