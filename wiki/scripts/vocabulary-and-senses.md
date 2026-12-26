@@ -37,7 +37,7 @@ python scripts/apply_ja_jlpt_pack.py meanings
 
 ## `apply_zh_hsk_exercises.py`
 
-Applies the Chinese HSK exercise pack (`data/exercise_seeding/zh/hsk_exercises_2026-12-23/`), whose README has the full order. `status` counts, `write` stores the sets of live meanings that have no exercise content, `judging` lists the stored sets as run folders for `exercise_stage_runner.py`. It never overwrites and can be run again after a stop. `--pack work` does the same for the words for work (data analyst, economics, finance) in `data/exercise_seeding/zh/work_words_2026-12-25/`; their meanings are in `data/sense_seeding/zh_work/`. The default is `--pack hsk`.
+Applies the Chinese HSK exercise pack (`data/exercise_seeding/zh/hsk_exercises_2026-12-23/`), whose README has the full order. `status` counts, `write` stores the sets of live meanings that have no exercise content, `judging` lists the stored sets as run folders for `exercise_stage_runner.py`. It never overwrites and can be run again after a stop. `--pack work` does the same for the words for work (data analyst, economics, finance) in `data/exercise_seeding/zh/work_words_2026-12-25/`; their meanings are in `data/sense_seeding/zh_work/`. `--pack news` does the same for the words of the economics, finance and data tests (`data/exercise_seeding/zh/news_words_2026-12-25/`, meanings in `data/sense_seeding/zh_news/`). The default is `--pack hsk`.
 
 - **Writes:** `word_assets`; empty `semantic_class`, IPA and word-form fields of `dim_vocabulary` and `dim_word_senses` (`write --apply`); local files (`judging`)
 - **Cost:** None

@@ -531,3 +531,6 @@ Owner: "Change the apps rule". A content write now marks an exercise only when i
 
 ## [2026-12-26] merge | origin/main into the wiki and explanations branch
 Five wiki pages clashed: kept the reorganised pages, added main's new entries (translation question check, load test), put the log entries of both in date order. Links to two deleted service files in the May code review became plain text. Python 7,836 and browser-side 1,889 tests pass with main's new package versions.
+
+## [2026-12-26] content | Chinese words of the economics, finance and data tests (PR 139)
+1,126 new meanings and 1,512 exercise sets for the words of the 100 tests that no live data or earlier pack covered. Files only, nothing uploaded. Meanings in `data/sense_seeding/zh_news/`, exercises in `data/exercise_seeding/zh/news_words_2026-12-25/` (`--pack news`). Passes the app's validators offline; not judged, no second reader. Known weakness: about half of the wrong-use sentences are too easy.
