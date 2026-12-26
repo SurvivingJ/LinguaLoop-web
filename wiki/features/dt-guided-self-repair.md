@@ -3,7 +3,7 @@ title: DT Guided Self-Repair
 type: feature
 status: complete
 tech_page: ./dt-guided-self-repair.tech.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 open_questions:
   - "OPEN (owner, proposed 2026-12-04): the low-grade threshold of the lock-in drill (sentence penalty 5: one major or critical error, or five minors) is a default; the share of flagged sentences it catches is unmeasured. Should a low-graded sentence that the learner fixed with the \"what kind\" or clue hint also get the drill? Default: no."
   - "OPEN (owner, proposed 2026-12-04): the drill's time is credited as study time under the existing clamp (300 s for a repair pass); a drill of 9 inputs on up to 3 sentences can exceed it. Raise the clamp or leave it? Default: leave."
@@ -107,8 +107,9 @@ its `mockup.html`.
     ([[decisions/ADR-076-dt-review-is-a-retranslation]]):
     1. **Your mistake.** "From your translation on Tuesday", then the learner's own sentence exactly
        as they wrote it, the wrong part struck through (a missing word is a small caret where it
-       belongs). Only a **Next** button and a quiet "Mine is fine". Nothing that gives the answer
-       away: no correct sentence, no explanation, no name for the kind of mistake.
+       belongs) and only that part, never the whole sentence. Below it the kind of mistake and one
+       sentence saying why. Then a **Next** button and a quiet "Mine is fine". Nothing gives the
+       answer away: a reason that names the correct words is replaced by a clue.
     2. **Translate it again.** After Next: the sentence in the learner's own language and an
        **empty** box labelled "Your translation". The first hint available is "what kind" (the
        location was the first screen), then the clue, then Show answer; the answer is shown after

@@ -653,7 +653,7 @@ describe('auto-advance and motion', () => {
 describe('daily mode: re-translation (mistake, then the sentence and an empty box)', () => {
   const MISTAKE = 'You can learn on robotics and electronics.';
 
-  it('opens on the mistake: the learner’s own sentence, the flagged part struck, no answer', async () => {
+  it('opens on the mistake: the learner’s own sentence, the flagged part struck and why, no answer', async () => {
     openDaily('daily_en');
     expect(view()).toBe('mistake');
     await flush();
@@ -668,8 +668,10 @@ describe('daily mode: re-translation (mistake, then the sentence and an empty bo
     expect($('#dtr-ta')).toBeNull();
     expect($('#dtr-prompt')).toBeNull();
     const text = $('#dtr-sheet').textContent;
-    for (const secret of ['learn about', 'Preposition', 'about”'])
-      expect(text).not.toContain(secret);
+    expect($('#dtr-sheet .dtr-reason strong').textContent).toBe('Preposition');
+    expect($('#dtr-sheet .dtr-reason').lang).toBe('zh');
+    expect(text).toContain('Which small word follows “learn”');
+    for (const secret of ['learn about', 'about”']) expect(text).not.toContain(secret);
     expect(document.documentElement.outerHTML).not.toContain('learn about');
   });
 
@@ -790,6 +792,16 @@ describe('daily mode: re-translation (mistake, then the sentence and an empty bo
     expect(gap.getAttribute('aria-label')).toBe('Something is missing here');
     expect($('#dtr-cmp-mine .dtr-sent').textContent).toBe('First, you need Arduino board.');
     expect($('#dtr-cmp-mine del')).toBeNull();
+  });
+
+  it('a mistake with no location shows its reason and no mark', async () => {
+    openDaily('daily_en', undefined, (items) => {
+      items[0].learner_marks = [];
+      items[0].reasons = [{ kind: 'Added <b>', text: 'Which words are extra?', lang: 'en' }];
+    });
+    await flush();
+    expect($('#dtr-cmp-mine del')).toBeNull();
+    expect($('.dtr-reason').textContent).toBe('Added <b> Which words are extra?');
   });
 
   it('overlapping or nested marks make one struck part, never a stray caret', async () => {

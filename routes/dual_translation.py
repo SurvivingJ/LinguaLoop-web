@@ -52,6 +52,7 @@ from services.concurrency import read_chunks, run_parallel
 from services.dual_translation.grader_cascade import grade_submission, get_active_rubric
 from services.dual_translation.repair import budget as repair_budget
 from services.dual_translation.repair import hooks as repair_hooks
+from services.dual_translation.repair.sentences import shown_passage_text
 from services.dual_translation.passage_builder import (
     SOURCE_KIND, DEFAULT_STATUS, MAX_WINDOW, difficulty_to_age_tier, join_sentences,
 )
@@ -347,14 +348,14 @@ def submit(submission_id: int) -> ApiResponse:
         # a failure surfaces exactly where and how it did when they were serial.
         user_id = g.current_user_id
         passage_read, repeat_read, tokens_read = run_parallel(
-            _outcome(lambda: _get_passage(db, submission_row['passage_id'])),
+            _outcome(lambda: _passage_and_prompt(db, submission_row)),
             # TASK-989: a passage this learner already had graded (re-served on
             # request) is graded and shown as usual but recorded as a repeat.
             _outcome(lambda: _repeat_of(db, user_id, submission_row)),
             _outcome(lambda: _tokens_used_today(db, user_id)),
         )
 
-        passage = _result(passage_read)
+        passage, source_text = _result(passage_read)
         if not passage:
             return server_error("Passage for this submission no longer exists")
 
@@ -391,6 +392,7 @@ def submit(submission_id: int) -> ApiResponse:
                 l1_language_id=submission_row['l1_language_id'],
                 age_tier=passage['age_tier'],
                 max_tier=max_tier,
+                source_text=source_text,
                 **(target_ctx or {}),
             )
 
@@ -1705,6 +1707,16 @@ def _get_passage(db, passage_id: int) -> Optional[dict]:
         .execute()
     )
     return resp.data[0] if resp.data else None
+
+
+def _passage_and_prompt(db, submission_row: dict) -> tuple:
+    """(passage, the text the learner was shown and translated from, in their language)."""
+    passage = _get_passage(db, submission_row['passage_id'])
+    if not passage:
+        return None, None
+    l1_language_id = submission_row['l1_language_id']
+    return passage, shown_passage_text(
+        db, passage, l1_language_id, _LANG_CODE.get(l1_language_id, 'en'))
 
 
 def _cached_grade(db, submission_id: int) -> Optional[dict]:

@@ -127,8 +127,8 @@ def test_free_models_get_the_guard_and_the_validated_pair_does_not(monkeypatch, 
             __import__('tests.test_dual_translation_single_call_grader', fromlist=['RUBRIC_V6']).RUBRIC_V6,
             3, 'en'))
     variants = [a['prompt_variant'] for a in contract['grading_assets']]
-    assert variants == ['v2_guard', 'v2']
-    assert contract['grader_trace']['single_call']['prompt_variant'] == 'v2'
+    assert variants == ['v3_guard', 'v3']
+    assert contract['grader_trace']['single_call']['prompt_variant'] == 'v3'
 
 
 def test_unvalidated_model_gets_guard_variant_and_model_severity_rule(monkeypatch, free_primary):
@@ -137,7 +137,7 @@ def test_unvalidated_model_gets_guard_variant_and_model_severity_rule(monkeypatc
     contract = _grade(EN_GOLD, EN_TENSE, 'en', l1='zh')
 
     assert FREE not in scg.VALIDATED_MODELS and FREE not in scg.SEVERITY_RULES
-    assert contract['grading_assets'][0]['prompt_variant'] == 'v2_guard'
+    assert contract['grading_assets'][0]['prompt_variant'] == 'v3_guard'
     assert contract['grading_assets'][0]['severity_rule'] == 'model'
     assert contract['grader_trace']['single_call']['severity_rule'] == 'model'
 

@@ -518,6 +518,8 @@ describe('every field the frontend reads is in the real responses', () => {
       expect(s.prompt_l1).toBeTruthy();
       expect(s.learner_marks.length).toBeGreaterThan(0);
       s.learner_marks.forEach((m) => expect(m).toHaveLength(2));
+      expect(s.reasons.length).toBeGreaterThan(0);
+      s.reasons.forEach((r) => has(r, ['kind', 'text', 'lang'], 'reason'));
     });
     for (const n of ['submit_open', 'submit_open_mixed']) {
       real(n).body.repair.steps.forEach((s) => {
@@ -870,8 +872,8 @@ describe('the real sheet against the real responses', () => {
     for (const s of S2_SECRETS()) expect(browserState(handle)).not.toContain(s);
     await click('#dtr-hint');
     expect(view()).toBe('reveal');
-    expect($('#dtr-cmp-mine del').textContent).toBe('without it');
-    expect($('#dtr-cmp-ans b').textContent).toBe('with it');
+    expect($('#dtr-cmp-mine del').textContent).toBe('without');
+    expect($('#dtr-cmp-ans b').textContent).toBe('with');
     expect($('.dtr-why').textContent).toBe(real('reveal').body.answer.explanation);
     // the answer response carries a drill: "Practise it" replaces Next, the outcome is unchanged
     const drill = real('reveal').body.drill;
@@ -951,7 +953,7 @@ describe('the real sheet against the real responses', () => {
     expect(view()).toBe('kept');
     await click('#dtr-next');
     expect(view()).toBe('reveal');
-    expect($('#dtr-cmp-ans b').textContent).toBe('with it');
+    expect($('#dtr-cmp-ans b').textContent).toBe('with');
     expect(real('reveal_direct').body.drill).toBeNull(); // not low-graded here: today's screen
     expect($('#dtr-drill')).toBeNull();
     await click('#dtr-next');
@@ -1191,11 +1193,12 @@ describe('the real sheet against the real responses', () => {
       autoAdvance: false,
     });
     await flush();
-    // 1. the mistake: the learner's own sentence with the flagged part struck, nothing else
+    // 1. the mistake: the learner's own sentence with the flagged part struck, and why
     expect(view()).toBe('mistake');
     expect($('.dtr-eyebrow')).not.toBeNull();
-    expect($('#dtr-cmp-mine del').textContent).toBe('without it');
+    expect($('#dtr-cmp-mine del').textContent).toBe('without');
     expect($('#dtr-cmp-mine .dtr-sent').getAttribute('lang')).toBe('en');
+    expect($('.dtr-reason').textContent).toContain(items[0].reasons[0].text);
     expect($('#dtr-ta')).toBeNull();
     for (const sec of S2_SECRETS()) expect(browserState(handle)).not.toContain(sec);
     // 2. Next: the sentence in the learner's language and an empty box

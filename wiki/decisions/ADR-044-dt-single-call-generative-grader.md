@@ -15,6 +15,9 @@ on 2026-11-14 ([[decisions/ADR-031-dt-taxonomy-v6-merge]], TASK-853) and
 single-call grader the live DT grader. Outstanding: restart all web workers (taxonomy cached with no TTL) and deploy
 ([[tasklist/dt-single-call-grader.tasks]] TASK-937).
 
+**Amended 2026-12-26:** prompt v3 also shows the grader the text the learner translated from, because the reference can
+say more than that text ([[decisions/ADR-091-grader-sees-the-prompt]]). v3 has not been run on the gold set yet.
+
 ## Status update 2026-11-23: production has not been running the validated models
 
 *(Added by the wiki; the Decision text below is unchanged.)*

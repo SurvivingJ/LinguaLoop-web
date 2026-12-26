@@ -433,7 +433,7 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
 - **Resilience:** malformed grader JSON → fail-open to Tier 0 marks, error logged, learner not blocked.
 - **Live smoke:** one passage per L2 (ZH/EN/JA) graded end-to-end on the configured OpenRouter slug.
 
-## Single-call grader (ADR-044) — added 2026-11-14, prompt v2, default ON
+## Single-call grader (ADR-044) — added 2026-11-14, prompt v3 since 2026-12-26
 
 Decision: [[decisions/ADR-044-dt-single-call-generative-grader]]. Evidence:
 [[evaluations/dt-decision-grading-2026-11-14]] §9 and §9.1. Tasks: [[tasklist/dt-single-call-grader.tasks]].
@@ -468,18 +468,19 @@ configured flow ──> its contract + grader_trace.single_call{used:false, path
 
 - Modules: `services/dual_translation/single_call_grader.py` (flow, decode, span location, trace,
   asset records), `single_call_prompts.py` (prompt + schema + hardcoded type list,
-  `PROMPT_VERSION = "dt-single-call/v2-quotes-5dim/2026-11-14"`), `sentence_pairs.py` (sentence
+  `PROMPT_VERSION = "dt-single-call/v3-source/2026-12-26"`), `sentence_pairs.py` (sentence
   split + alignment).
 - Request: system prompt = task, "not errors" paragraph, error fields, per-L2 type list, severity
   rubric, then the judgment instructions and the rubric's naturalness/range band descriptors for
   the passage's `age_tier` (last, so the cached prefix is shared across age tiers). User prompt =
-  `Learner's L1: <language>.`, numbered sentence pairs (`S2 REF: …` / `S2 LRN: …`, identical
+  `Learner's L1: <language>.`, `SRC: <the whole passage the learner was shown, in their L1>`
+  ([[decisions/ADR-091-grader-sees-the-prompt]]; read by `repair.sentences.shown_passage_text`), numbered sentence pairs (`S2 REF: …` / `S2 LRN: …`, identical
   sentences as `S2 SAME: …`), then one line repeating that explanations are written in the L1.
   Temperature 0, `max_tokens` 1400, `response_format: json_schema` strict, reasoning off,
   `usage.include`.
 - Response, in this order:
-  `{"errors": [{sentence, learner_quote, reference_quote, type, severity, confidence, source,
-  explanation}], "naturalness": {band, evidence}, "range": {band, evidence}}`.
+  `{"errors": [{sentence, learner_quote, reference_quote, source_quote, type, severity, confidence,
+  source, explanation}], "naturalness": {band, evidence}, "range": {band, evidence}}`.
 
 ### Decode, per model entry
 
@@ -487,6 +488,8 @@ configured flow ──> its contract + grader_trace.single_call{used:false, path
 2. **Type.** In the hardcoded list for the L2 → kept. A v5 slug that the taxonomy's
    `legacy_aliases` maps onto a listed type → mapped, counted (`type_aliased`) and logged. Anything
    else → dropped (`unknown_type`) and logged.
+   Then an omission whose `source_quote` is empty or not in SRC, and an addition whose `source_quote` is in
+   SRC, is dropped (`outside_source`, ADR-091): the reference says more, or less, than the learner was shown.
 3. **Confidence** high / medium / low → 0.9 / 0.6 / 0.3 (`confidence`, `confidence_label`). A bare
    number in [0, 1] is accepted and bucketed. Unusable → 0.5, label null, counted
    (`defaulted.confidence`). An entry marked `low` is withheld: not in `errors`, not scored, counted

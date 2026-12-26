@@ -67,6 +67,7 @@ def grade_submission(
     target_sense_ids: Optional[list[int]] = None,
     target_token_map: Optional[list] = None,
     target_lemmas: Optional[dict] = None,
+    source_text: Optional[str] = None,
 ) -> dict:
     """Grade one submission and return the §2.2 contract dict, plus — when the
     caller names ``target_sense_ids`` (TASK-910, the prestudy Produce stage) — a
@@ -99,6 +100,7 @@ def grade_submission(
             l1_language_id=l1_language_id,
             age_tier=age_tier,
             max_tier=max_tier,
+            source_text=source_text,
         )
     if target_sense_ids:
         l2_code = DimensionService.get_language_code(l2_language_id) or ""
@@ -281,6 +283,7 @@ def _grade_cascade(
     l1_language_id: int,
     age_tier: int,
     max_tier: str = "tier2",
+    source_text: Optional[str] = None,
 ) -> dict:
     """Grade one submission end-to-end and return the §2.2 contract dict.
 
@@ -297,6 +300,8 @@ def _grade_cascade(
             visibility at tiers 1-2 is a UI concern (TASK-608), not handled here.
         max_tier: budget-gate hook for TASK-601: 'tier1' when the learner is
             at/over the daily token budget, else 'tier2'.
+        source_text: the passage in the learner's L1, as they were shown it: what
+            only the reference says is not held against them (ADR-091).
     """
     l2_code = DimensionService.get_language_code(l2_language_id)
     if not l2_code:
@@ -347,6 +352,7 @@ def _grade_cascade(
         # tripped — the single call runs capped to its primary model (see
         # single_call_grader.grade), never hard-fail.
         budget_capped=max_tier != "tier2",
+        source_text=source_text,
     )
     if contract is not None:
         return contract

@@ -1,4 +1,4 @@
-"""Prompt + structured-output schema for the DT single-call grader (ADR-044), v2.
+"""Prompt + structured-output schema for the DT single-call grader (ADR-044), v3.
 
 History
 -------
@@ -19,6 +19,12 @@ same single call:
     ``range`` (band 1-4 + a verbatim learner quote), read against the active
     rubric's band descriptors for the passage's age tier - the same descriptors
     and the same "no evidence, no band" rule as the v2 Verifier.
+
+v3 (2026-12-26, ADR-091) shows the grader the text the learner translated from (SRC).
+Before, it saw only the reference, so whatever the reference says beyond the prompt
+("牙医叔叔" for "the dentist") was marked as left out. Every error also names the SRC
+words it rests on (``source_quote``), which ``single_call_grader._outside_source``
+checks for omissions and additions. NOT YET re-measured on the gold set.
 
 The output order is deliberate: ``errors`` first, the two judgments last, so the
 added judgments cannot change what the model has already written for detection.
@@ -50,13 +56,14 @@ the pair is not exactly this list.
 
 from __future__ import annotations
 
-# Bump on ANY change to the strings, type lists, schema or request parameters below.
-PROMPT_VERSION = "dt-single-call/v2-quotes-5dim/2026-11-14"
+from typing import Optional
 
-PROMPT_VARIANT_BASE = "v2"
+# Bump on ANY change to the strings, type lists, schema or request parameters below.
+PROMPT_VERSION = "dt-single-call/v3-source/2026-12-26"
+
+PROMPT_VARIANT_BASE = "v3"
 # 2026-11-17: the data-boundary guard, sent ONLY to models outside the validated
-# pair (single_call_grader.VALIDATED_MODELS), so the validated prompts stay
-# byte-identical. Recorded as its own variant ("v2_guard").
+# pair (single_call_grader.VALIDATED_MODELS). Recorded as its own variant ("v3_guard").
 PROMPT_VARIANT_GUARD_SUFFIX = "_guard"
 
 # Temperature 0; strict json_schema response format. v1 used 600 tokens; v2 returns
@@ -90,10 +97,16 @@ SEVERITY_RUBRIC = """Severity (reader-impact, judged as a native reader):
 
 NOT_ERRORS = """NOT errors (never report): true synonyms and equally good rewordings, contractions, kana/kanji or simplified/variant spellings of the same word, optional commas and punctuation, spacing. A learner sentence may differ from the reference and still be correct. Wording that is merely different from the reference - another correct word, a more or less explicit phrasing, a different but correct sentence ending - is not an error: every entry needs something that is wrong in itself or that changes what the sentence says."""
 
+SOURCE_RULES = """The learner never saw REF. They translated SRC, the passage in their own language given in the user message. SRC decides what the translation has to say; REF is one good translation of it and may say more, or less, than SRC does.
+- Something only REF says (a title or form of address, a name, a detail, a time, an emphasis, a tone) is NOT missing from LRN: never report it, under any type.
+- Something LRN says because SRC says it (a subject, a pronoun, a detail) is NOT extra, even when REF leaves it out.
+- Do not lower naturalness or range for either."""
+
 ERROR_FIELDS = """For each error give:
 - sentence: the sentence number.
 - learner_quote: the exact offending learner text, copied verbatim from that LRN sentence, as short as possible.
 - reference_quote: the exact REF text that learner_quote should have been, copied verbatim from that REF sentence, as short as possible - only the matching words, never the whole sentence. Replacing learner_quote with reference_quote must fix the error, so when a word is missing or extra, include the same neighbouring word in both quotes.
+- source_quote: the exact SRC words the error is about, copied verbatim from SRC, as short as possible. For something missing: the SRC words that say it (when the missing word is only needed for grammar, the SRC words of that phrase). For something extra: the SRC words that do say it. Use "" when SRC has no such words.
 - type: the error type id.
 - severity: minor, major or critical.
 - confidence: how sure you are that a careful native teacher would mark this as an error rather than accept it as a variant: high (certain), medium (probably), low (it could well be acceptable - such entries are not shown to the learner).
@@ -216,6 +229,8 @@ def build_system_prompt(
     descriptors the judgments are still asked for, against the definitions above."""
     text = f"""You grade a learner's {LANG_NAME[l2_code]} translation against a reference translation of the same passage. Sentences are paired: REF is the reference, LRN is the learner's version. "SAME" means the learner sentence is identical to the reference.
 
+{SOURCE_RULES}
+
 Find every translation error in the LRN sentences. One entry per distinct error; a sentence can have several. If there are no errors return an empty list.
 
 {NOT_ERRORS}
@@ -236,8 +251,10 @@ The "(usually ...)" hint is the typical severity for that type; override it when
     return text
 
 
-def build_user_prompt(pairs, l1_code: str = "", l2_code: str = "", guard: bool = False) -> str:
-    """The per-submission message: the learner's L1, then numbered sentence pairs
+def build_user_prompt(pairs, l1_code: str = "", l2_code: str = "", guard: bool = False,
+                      source_text: Optional[str] = None) -> str:
+    """The per-submission message: the learner's L1, the text they translated from
+    (``source_text``; said to be unavailable without one), then numbered sentence pairs
     (1-based), then the L1 instruction again. A sentence identical to its
     reference is shown once as ``S<n> SAME``. ``pairs`` is
     ``sentence_pairs.build_sentence_pairs(...).pairs``.
@@ -247,7 +264,8 @@ def build_user_prompt(pairs, l1_code: str = "", l2_code: str = "", guard: bool =
     gold, 43 of 81) instead of the learner's L1."""
     l1 = LANG_NAME.get(l1_code, l1_code or "the learner's first language")
     l2 = LANG_NAME.get(l2_code, "target-language")
-    out = [f"Learner's L1: {l1}."]
+    source = " ".join((source_text or "").split())
+    out = [f"Learner's L1: {l1}.", f"SRC: {source}" if source else "SRC: (not available; judge against REF)"]
     for n, pair in enumerate(pairs, 1):
         # Flatten whitespace unconditionally: a line break inside either text
         # could forge an "S<n> REF:"/"S<n> LRN:" line and present fake pairs to
@@ -275,6 +293,7 @@ def response_schema(l2_code: str, l1_code: str = "") -> dict:
         "sentence": {"type": "integer"},
         "learner_quote": {"type": "string"},
         "reference_quote": {"type": "string"},
+        "source_quote": {"type": "string"},
         "type": {"type": "string", "enum": list(TYPE_IDS[l2_code])},
         "severity": {"type": "string", "enum": list(SEVERITIES)},
         "confidence": {"type": "string", "enum": list(CONFIDENCE_LABELS)},

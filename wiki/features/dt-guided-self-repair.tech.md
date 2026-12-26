@@ -347,6 +347,7 @@ Idempotency: unchanged (`dt_grade.submission_id` UNIQUE). A re-submit returns th
   "prompt_l1_passage": null,        // daily items only, and only when prompt_l1 is null: the whole L1 passage
   "flow": "edit",                   // "edit" | "retranslate" (2026-12-02, §17): "retranslate" on daily steps that have prompt_l1
   "learner_marks": null             // retranslate steps only: [[start, end], ...] in learner_sentence (code points); [p, p] = a word left out
+  "reasons": null                   // retranslate steps only: [{kind, text, lang}, ...], at most 3 (2026-12-26, §17)
 }
 ```
 
@@ -360,9 +361,9 @@ A client that gets no `flow` treats the step as `edit`. `learner_marks` covers e
 sentence with a usable location (not a whole-sentence span), merged, and is `null` unless the step is a
 `retranslate` one.
 
-**Never in a Step**: reference sentence, `corrected_form`, `span_reference`, subtype, kind label,
-clue, explanation. (`learner_marks` only says *where* in the learner's own sentence; it never says what
-should be there.)
+**Never in a Step**: reference sentence, `corrected_form`, `span_reference`, subtype; and outside `reasons`, kind label,
+clue, explanation. (`learner_marks` only says *where* in the learner's own sentence, and `reasons` only why; neither says
+what should be there.)
 
 **Where object**: `{"start": 7, "end": 11, "text": "sick", "point": false}` — offsets into the
 text the learner currently has in the field (the original sentence before any check, the
@@ -781,7 +782,7 @@ imports from `single_call_grader` / `single_call_prompts`; it does not edit them
    a sentence containing internal delimiters yields several — fine).
 3. `system = sc_prompts.build_system_prompt(l2, free_translation=Config.DT_SINGLE_CALL_FREE_TRANSLATION,
    band_descriptors="")`, `user = sc_prompts.build_user_prompt(pairs, l1, l2)`,
-   `schema = sc_prompts.response_schema(l2, l1)` (it takes the L1 since commit `80ada3c`). Same prompt as grading (same `PROMPT_VERSION`), so
+   `schema = sc_prompts.response_schema(l2, l1)` (it takes the L1 since commit `80ada3c`). Same prompt as grading (same `PROMPT_VERSION`, with an `SRC:` line holding the sentence prompt, [[decisions/ADR-091-grader-sees-the-prompt]]), so
    re-check detection is the measured detector; the naturalness/range judgments it also returns
    are ignored.
 4. One attempt with the **primary** model only: `single_call_grader.call_structured(
@@ -1704,11 +1705,20 @@ grade". Applies to both daily surfaces (the Dual Translation page's "Review past
 - `_flow(surface, prompt_l1)` → `"retranslate"` when the surface is daily and the sentence-level `prompt_l1` is
   non-blank; else `"edit"`. There is no setting for it (removed on request, 2026-12-02). The whole-passage fallback (`prompt_l1_passage`) does not count:
   it cannot say which sentence to translate.
-- `_mistake_marks(db, item, cache)` → `learner_marks`: the item's sentence's error rows (all of them, not only the item's
-  target), minus those with `span_source == "sentence"` or `correction_source == "reference_sentence"`, as local
-  `[start, end]` spans in code points (a zero-width `[p, p]` for an omission), merged. `practice_due` reads a submission's
-  rows once per batch (`cache`); `open_item` (daily) returns the same two fields. They are computed only for
-  `retranslate` steps.
+- `_mistake(...)` → `learner_marks` and `reasons`, from the item's sentence's error rows (all of them, not only the item's
+  target). `open_item` (daily) returns the same fields. They are computed only for `retranslate` steps. (2026-12-26:)
+  - **Marks** leave out rows with `span_source == "sentence"` or `correction_source == "reference_sentence"`. The grader is
+    asked for quotes with neighbouring words, so `marks.narrow` cuts each span to the words that differ from its
+    correction (whole words, or runs of one script), as local `[start, end]` in code points, a zero-width `[p, p]` for an
+    omission; then they are merged. Marks that together cover every word (`marks.covers_all`) are not sent.
+  - **Reasons** (`marks.reason`, at most `MAX_REASONS` = 3): the kind label and the stored explanation if the model wrote it and it
+    names nothing that only the reference contains (`marks.gives_away`); otherwise the clue text of §5 (ladder content) for that subtype.
+- **A passage rewritten after grading** (2026-12-26). `ref_start`/`ref_end` and `corrected_form` describe the passage as it was
+  when graded. `_current_pair` aligns the learner's text with the passage as it reads now, so the prompt, the reference and the
+  re-check fit each other; a stored correction that is no longer in the reference is not shown.
+- **Queries** (2026-12-26). `practice_due` loads submissions, passages, error rows, sentences and references once for the whole
+  list (`_Loaded`), and moves pulled-forward items with one update: 9 or 10 queries for any number of items (it was 40 for
+  6). `tests/test_dt_repair_queries.py` counts them.
 - `check`, `hint`, `reveal`, `dispute`, `skip` and every queue rule (§7) are **unchanged**. What the existing code does with
   a fresh, empty-box translation:
 
@@ -1744,7 +1754,7 @@ grade". Applies to both daily surfaces (the Dual Translation page's "Review past
   `same_before`, `gap_here`. **The zh / ja / es texts were drafted without a native-speaker review.**
 
 **What is not on the device before the answer is asked for**: unchanged. The mistake and translate screens hold the
-learner's own sentence, the marks, the L1 sentence and nothing else (`tests/unit/dt-repair-contract.test.js` asserts that the
+learner's own sentence, the marks, the reasons, the L1 sentence and nothing else (`tests/unit/dt-repair-contract.test.js` asserts that the
 reference sentence, explanation and `with it.` are absent from the DOM, storage and the sheet state on both screens).
 
 **Verification (2026-12-02):** `tests/test_dt_repair_service.py::TestDailyRetranslate` (10), the regenerated contract fixtures
@@ -1798,7 +1808,7 @@ grader reported in it, using the rubric's existing severity weights (`severity_w
 
 A sentence is **low-graded** when `penalty ≥ DT_REPAIR_DRILL_LOW_PENALTY` (**5**). That is: any one `major` or `critical` error
 (the reader stumbles or the meaning breaks), or five `minor` slips together. One or two minor slips do not qualify. The errors
-are the same rows `_mistake_marks` already reads for the sentence (§17), so no new query or column is needed; the weights are read
+are the same rows `_sentence_rows` already reads for the sentence (§17), so no new query or column is needed; the weights are read
 from the rubric config, not hard-coded. Known difference: passage scoring skips errors the grader marks `is_mistake` (a self-corrected slip), the drill's penalty does not (the
 repair store does not read that column). Single-call grades, the only ones that reach the sheet, never set it, so nothing changes today.
 The default is a design default and its share of flagged sentences is **unmeasured**
@@ -1984,7 +1994,7 @@ it is today's "You wrote" → "Answer".
 ### 19.3 `attempts` (the review)
 `attempts: {attempts: [{text, result, marks, kinds:[{slug,text,lang}]}], common: [{slug,text,lang,count}]} | null` on
 every closing response: check when `closed` (and its replay), `reveal`, `dispute`. First entry is the original sentence
-(`result: "original"`, marks from `_mistake_marks`, kind = the item's subtype); then each `revision_checked` event of the
+(`result: "original"`, marks as on the mistake screen, kind = the item's subtype); then each `revision_checked` event of the
 current sitting (`store.check_events`), oldest first, skipping `error` results. A `still_flagged` attempt carries the
 spans and subtypes of `result_detail.e` (up to 5); a `fixed` / `no_issue_found` one carries none. `common` = subtypes
 seen in two or more attempts, most frequent first. Null when nothing was checked this sitting. Daily practice: the
