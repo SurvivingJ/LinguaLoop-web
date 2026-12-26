@@ -18,7 +18,7 @@ from typing import Any, Dict, Optional
 
 from services.day_boundary import review_today
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
-from services.vocabulary.fsrs import CardState, schedule_review, AGAIN, GOOD, EASY
+from services.vocabulary.fsrs import CardState, schedule_review, AGAIN, GOOD
 from services.practice.constants import (
     DEFAULT_EXPECTED_SECONDS,
     PRACTICE_ATTEMPT_MAX_SECONDS,
@@ -116,7 +116,7 @@ class AttemptRecordingMixin:
         # returns the card row so it is not read again. The lapse penalty
         # follows the BKT write, which the RPC has committed.
         card_row = data.get('flashcard')
-        if card_row and self._apply_fsrs_review(card_row, sense_id, is_correct, time_taken_ms):
+        if card_row and self._apply_fsrs_review(card_row, sense_id, is_correct):
             self._apply_lapse_penalty(user_id, sense_id)
         if sense_id:
             self._report_ladder_progress(
@@ -292,8 +292,8 @@ class AttemptRecordingMixin:
         signal is about *retrieval speed*, not about knowledge. Feeding a slow
         answer into family confidence would push a mastered word back down the
         ladder for being answered in seven seconds instead of four, which is
-        not what the ladder measures. FSRS, by contrast, genuinely wants to
-        know that a recall was fast and correct — so that half runs.
+        not what the ladder measures. FSRS, by contrast, wants to know that the
+        word was recalled at all, so that half runs.
 
         Running out of the clock is recorded as incorrect: the learner did not
         retrieve the word in time, which is exactly the thing being trained.
@@ -318,9 +318,7 @@ class AttemptRecordingMixin:
         if not sense_id:
             return {'error': 'exercise_has_no_sense'}
 
-        self._update_fsrs_for_exercise(
-            user_id, sense_id, is_correct, time_taken_ms,
-        )
+        self._update_fsrs_for_exercise(user_id, sense_id, is_correct)
 
         from services.vocabulary_ladder.speed_round import UPDATES_FAMILY_CONFIDENCE
         return {
@@ -342,10 +340,9 @@ class AttemptRecordingMixin:
         user_id: str,
         sense_id: int,
         is_correct: bool,
-        time_taken_ms: Optional[int] = None,
     ) -> None:
         row = self._read_fsrs_card(user_id, sense_id)
-        if row and self._apply_fsrs_review(row, sense_id, is_correct, time_taken_ms):
+        if row and self._apply_fsrs_review(row, sense_id, is_correct):
             self._apply_lapse_penalty(user_id, sense_id)
 
     def _read_fsrs_card(self, user_id: str, sense_id: int) -> Optional[Dict[str, Any]]:
@@ -371,7 +368,6 @@ class AttemptRecordingMixin:
         row: Dict[str, Any],
         sense_id: int,
         is_correct: bool,
-        time_taken_ms: Optional[int] = None,
     ) -> bool:
         """Rate the card and write its new schedule. True when the review was a lapse.
 
@@ -398,12 +394,11 @@ class AttemptRecordingMixin:
                 state=row.get('state', 'new'),
             )
 
-            if not is_correct:
-                rating = AGAIN
-            elif time_taken_ms is not None and time_taken_ms < 5000:
-                rating = EASY
-            else:
-                rating = GOOD
+            # A right answer is Good however fast it was: a quick tap on a
+            # multiple-choice option says little, and Easy triples the gap.
+            # Only the learner's own "Easy" on a flashcard rates a card Easy
+            # (TASK-1384).
+            rating = GOOD if is_correct else AGAIN
 
             # One FSRS review day (app-wide review time zone, TASK-1211) for
             # both the schedule and the last_review stamp.

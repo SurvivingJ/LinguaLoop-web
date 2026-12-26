@@ -28,7 +28,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1384** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1385** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 

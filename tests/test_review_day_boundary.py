@@ -146,7 +146,7 @@ def test_practice_attempt_stamps_the_review_day(monkeypatch, moment, expected):
     row = {'id': 9, 'stability': 0.5, 'difficulty': 5.0, 'due_date': '2026-11-20',
            'last_review': '2026-11-19T00:00:00+00:00', 'reps': 2, 'lapses': 0,
            'state': 'learning'}
-    svc._apply_fsrs_review(row, 42, False, 9000)     # a miss: due the next day
+    svc._apply_fsrs_review(row, 42, False)     # a miss: due the next day
     ((table, payload),) = [e for e in svc.db.log if e[1] is not None]
     assert table == 'user_flashcards'
     assert payload['last_review'] == expected

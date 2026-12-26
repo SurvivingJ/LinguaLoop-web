@@ -117,6 +117,14 @@ def schedule_review(card: CardState, rating: int, review_date: date | None = Non
         return _schedule_review(card, rating, review_date, w, request_retention, max_interval)
 
 
+def next_gaps(card: CardState, review_date: date | None = None) -> list[int]:
+    """Days until the card returns for each answer: [again, hard, good, easy]."""
+    if review_date is None:
+        review_date = review_today()
+    return [(schedule_review(card, rating, review_date).due_date - review_date).days
+            for rating in (AGAIN, HARD, GOOD, EASY)]
+
+
 def _schedule_new(card, rating, review_date, w, retention, max_interval):
     """Schedule a new card's first review."""
     # Initial stability from rating

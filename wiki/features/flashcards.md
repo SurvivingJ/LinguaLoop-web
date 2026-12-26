@@ -3,7 +3,7 @@ title: Flashcards (FSRS)
 type: feature
 status: complete
 tech_page: ./flashcards.tech.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 open_questions: []
 ---
 
@@ -27,6 +27,8 @@ A learner navigates to `/flashcards`. The system shows cards due for review toda
 4. The `/flashcards` page shows cards where `due_date ≤ today`, where "today" is the app-wide review day: it starts at midnight Sydney time (13:00 UTC during daylight saving, 14:00 UTC otherwise) for every learner, whatever their own time zone.
 5. After review, FSRS recalculates the next due date based on recall quality. A word answered right on time comes back after about 2, 7, 21, 58, 145 and 337 days, then once a year at most. "Easy" waits longer than "good", and "good" longer than "hard". A miss brings the word back tomorrow and shortens the gaps after that.
 6. A second right answer on the same day changes nothing: it proves little.
+7. Under each rating button the learner sees when that answer would bring this card back, for example "29 days".
+8. A right answer to an exercise about the word counts as "good", however fast it was. Only the learner's own "easy" on a flashcard counts as easy. (Until TASK-1384 any right exercise answer in under 5 seconds counted as easy, so three quick ones could hide a word for 325 days.)
 
 Before TASK-1371 (December 2026) a slip in the formula kept nearly every card at 3 to 4 days. Those cards are corrected one by one, at their next review.
 

@@ -8,9 +8,9 @@ import logging
 from middleware.auth import jwt_required as supabase_jwt_required
 from routes.common import get_db
 from services.concurrency import run_parallel
-from services.day_boundary import review_today, review_today_iso
+from services.day_boundary import review_today
 from services.study_time import clamp_active_ms, credit_study_time, parse_client_event_id
-from services.vocabulary.fsrs import CardState, schedule_review
+from services.vocabulary.fsrs import CardState, next_gaps, schedule_review
 from services.pinyin_format import display_pronunciation
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
 from utils.responses import api_errors, ApiResponse, api_success, bad_request, not_found
@@ -39,6 +39,22 @@ def _parse_due_limit() -> int:
     return min(max(raw, 1), MAX_DUE_LIMIT)
 
 
+def _card_state(row: dict) -> CardState:
+    """The scheduler's view of a ``user_flashcards`` row."""
+    last_review = row.get('last_review')
+    return CardState(
+        stability=row.get('stability') or 0.0,
+        difficulty=row.get('difficulty') or 0.3,
+        due_date=date.fromisoformat(row['due_date']) if row.get('due_date') else None,
+        last_review=(
+            datetime.fromisoformat(last_review.replace('Z', '+00:00')).date()
+            if last_review else None),
+        reps=row.get('reps') or 0,
+        lapses=row.get('lapses') or 0,
+        state=row.get('state') or 'new',
+    )
+
+
 @flashcards_bp.route('/due', methods=['GET'])
 @supabase_jwt_required
 @api_errors("Failed to fetch flashcards")
@@ -58,16 +74,18 @@ def get_due_cards(language_id: int) -> ApiResponse:
     db = get_db()
     # FSRS review calendar (one app-wide time zone, TASK-1211): the same
     # date the review writer stamps.
-    today = review_today_iso()
+    review_day = review_today()
+    today = review_day.isoformat()
 
-    # Only columns the response (or the gloss swap below) reads: FSRS
-    # internals (stability/difficulty/last_review/lapses), the sense id
-    # (already on the card as sense_id) and frequency_rank were fetched
-    # and discarded on every load. `id` is the stable tiebreak for cards
-    # sharing a due_date, so the cap cuts the same tail every time.
+    # Only columns the response (or the gloss swap below) reads. Stability,
+    # difficulty and last_review feed next_days; lapses, the sense id
+    # (already on the card as sense_id) and frequency_rank are not needed.
+    # `id` is the stable tiebreak for cards sharing a due_date, so the cap
+    # cuts the same tail every time.
     response = db.table('user_flashcards') \
         .select(
-            'id, sense_id, due_date, reps, state, example_sentence, '
+            'id, sense_id, due_date, reps, state, stability, difficulty, '
+            'last_review, example_sentence, '
             'audio_url, '
             'dim_word_senses(vocab_id, definition, pronunciation, '
             '  example_sentence, sense_rank, definition_level, '
@@ -128,6 +146,8 @@ def get_due_cards(language_id: int) -> ApiResponse:
             'state': row['state'],
             'reps': row['reps'],
             'due_date': row.get('due_date'),
+            # Days until the card returns after Again / Hard / Good / Easy.
+            'next_days': next_gaps(_card_state(row), review_day),
         })
 
     return api_success({
@@ -172,19 +192,7 @@ def submit_review() -> ApiResponse:
 
     row = card_resp.data
 
-    last_review = None
-    if row.get('last_review'):
-        last_review = datetime.fromisoformat(row['last_review'].replace('Z', '+00:00')).date()
-
-    card = CardState(
-        stability=row.get('stability', 0),
-        difficulty=row.get('difficulty', 0.3),
-        due_date=date.fromisoformat(row['due_date']) if row.get('due_date') else None,
-        last_review=last_review,
-        reps=row.get('reps', 0),
-        lapses=row.get('lapses', 0),
-        state=row.get('state', 'new'),
-    )
+    card = _card_state(row)
 
     today = review_today()
     new_card = schedule_review(card, rating, today)
@@ -236,6 +244,8 @@ def submit_review() -> ApiResponse:
 
     return api_success({
         'next_due': new_card.due_date.isoformat() if new_card.due_date else None,
+        # What each button would do if the card is shown again today.
+        'next_days': next_gaps(new_card, today),
         'new_state': new_card.state,
         'stability': round(new_card.stability, 2),
     })

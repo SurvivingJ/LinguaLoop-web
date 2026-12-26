@@ -2,6 +2,7 @@
 """Tests for flashcard endpoints (due, review)."""
 
 import json
+from datetime import date
 from types import SimpleNamespace
 from unittest.mock import MagicMock, call, patch
 
@@ -165,13 +166,24 @@ class TestGetDueCards:
         # First select is the due query's; the gloss lookup selects later
         # on the same shared mock chain.
         select = chain.select.call_args_list[0][0][0]
-        for unused in ('stability', 'difficulty', 'last_review', 'lapses',
-                       'frequency_rank'):
+        for unused in ('lapses', 'frequency_rank'):
             assert unused not in select
         # Sense id already rides on the card as sense_id.
         assert 'dim_word_senses(id' not in select
         assert 'dim_word_senses(vocab_id' in select
         assert chain.order.call_args_list == [call('due_date'), call('id')]
+
+    def test_next_days_say_when_each_button_brings_the_card_back(
+            self, client, auth_headers):
+        today = date(2026, 12, 26)
+        review = {**self._card(0), 'stability': 10.0, 'difficulty': 5.0,
+                  'last_review': '2026-12-16T00:00:00+00:00', 'reps': 4}
+        new = {**self._card(1), 'state': 'new', 'reps': 0, 'due_date': None,
+               'stability': 0.0, 'difficulty': 0.3, 'last_review': None}
+        with patch('routes.flashcards.review_today', return_value=today):
+            resp, _db, _chain = self._get_due(client, auth_headers, [review, new])
+        cards = resp_json(resp)['cards']
+        assert [c['next_days'] for c in cards] == [[1, 15, 29, 67], [1, 1, 2, 6]]
 
 
 class TestSubmitReview:
