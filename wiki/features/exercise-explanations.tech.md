@@ -52,7 +52,7 @@ pages concurrently on the module's own `gloss-pool` executor (16 + 8 pages) and 
 cached per process for 6 h (a failed load for 60 s). Measured 1.6 s cold from the dev container;
 an embedded `dim_vocabulary(...)` per row made 16 concurrent pages hit the 8 s statement timeout.
 `warm()` starts the load early; `get_pool(timeout=5)` waits for it. The same pool now serves the
-new-word drill's option pool (`intro_drill._distractor_pool` → `GlossPool.rows_from`), replacing
+new-word drill's wrong options (`services/drill_distractors.py`), replacing
 an uncached query measured at up to 2.7 s.
 
 **Call sites.** `SessionAssemblyMixin._hydrate_items(payload, language_id, nl_language_id)`

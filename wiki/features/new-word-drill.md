@@ -65,6 +65,23 @@ questions as the target. Hard words get more, up to a cap per session (12 in ses
 session 2, 6 in sessions 3 and 4). A word that hits the cap without reaching its target repeats
 that session the next day instead of moving on.
 
+### Session 1 shows the word first
+
+Before the first question about a new word, session 1 shows a card with the word, how it is read,
+what it means and an example sentence. The learner taps "Got it", the drill goes on with other
+words, and the first question about it comes after the usual gap of up to 4 other questions. The
+card is not a question: it is neither right nor wrong and does not count towards the target.
+Sessions 2–4 show no card, because there the point is to find out what was kept.
+
+### The wrong options
+
+Multiple-choice questions take their wrong options from words that are easy to mix up with the
+right one: close in meaning first, then words sharing a character, then words of a similar level,
+of the same part of speech wherever there are enough. A word that could also be right is left out:
+the same or an overlapping meaning, one word inside the other, one definition naming the other
+word, or (Japanese) the same reading. The fill-the-gap question also shows the meaning, so another
+word that fits the sentence is not a second right answer.
+
 ### Starting the later sessions cold
 
 Sessions 2–4 always start with a typed recall with no options and no hints:

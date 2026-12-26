@@ -212,6 +212,15 @@
   margin: 14px 0 0;
 }
 
+.syl-trainer .trainer-excerpt {
+  margin: 0 0 10px;
+}
+
+.syl-trainer .trainer-skip {
+  display: flex;
+  justify-content: center;
+}
+
 /* ---------- Pinyin tokens ---------- */
 .syl-trainer .char-token {
   position: relative;

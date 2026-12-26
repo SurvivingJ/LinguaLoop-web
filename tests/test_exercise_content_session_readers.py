@@ -458,7 +458,8 @@ def _intro_setup(monkeypatch):
         str(s): {'lemma': f'w{s}', 'pos': 'noun', 'reading': None,
                  'glosses': {'2': {'def': f'meaning {s}', 'ex': f'a w{s} here'}}}
         for s in sids})
-    monkeypatch.setattr(intro_drill, '_distractor_pool', lambda *a, **k: [])
+    monkeypatch.setattr(intro_drill.drill_distractors, 'load_related', lambda *a: {})
+    monkeypatch.setattr(intro_drill.drill_distractors, '_by_class', lambda *a: {})
     monkeypatch.setattr(intro_drill, '_today', lambda *a: date(2026, 11, 17))
     rows = [
         {'id': 'x1', 'word_sense_id': 41, 'exercise_type': 'cloze_completion', 'ladder_level': 3},

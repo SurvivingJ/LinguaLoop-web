@@ -34,7 +34,8 @@ function applyToneMark(syllable, tone) {
 
 export function mount(container, ctx) {
   const trainer = createTrainer(container, ctx, {
-    testMode: 'pinyin',
+    kind: 'pinyin',
+    perMinute: 30,
     tokenClass: 'char-token',
     errorHideIds: ['pinyinHeader', 'passageContainer', 'controlsHint', 'touchArea'],
   });
@@ -46,6 +47,7 @@ export function mount(container, ctx) {
   container.innerHTML = trainer.standalone ? MARKUP : trainer.compact(MARKUP);
   if (trainer.frame) q('pinyinRootScreen').classList.add('is-framed');
   trainer.addBackLink();
+  trainer.setupSkip();
   init();
 
   return { destroy: trainer.destroy };
@@ -58,6 +60,15 @@ export function mount(container, ctx) {
       applyLocalKeys(container);
       await loadTestData();
       renderPassage();
+      trainer.showExcerpt(
+        (idx, token) => colorChar(idx, token.context_tone),
+        (n) =>
+          T(
+            'trainers.excerpt',
+            n,
+            `An excerpt: ${n.n} of the passage’s ${n.total} characters. Next time you get another part.`
+          )
+      );
       renderTonePad();
       setupInputHandlers();
       startTimer();
@@ -82,7 +93,12 @@ export function mount(container, ctx) {
     if (!data.pinyin_payload || data.pinyin_payload.length === 0) {
       throw new Error(T('pinyin.error.no_data', null, 'No pinyin data for this test.'));
     }
-    trainer.setTokens(data.pinyin_payload, (tok) => !tok.is_punctuation);
+    // Letters and digits (the T of T恤) are in the text but have no tone.
+    trainer.setTokens(
+      data.pinyin_payload,
+      (tok) => !tok.is_punctuation && /\p{Script=Han}/u.test(tok.char),
+      (tok) => tok.char
+    );
     if (state.playableTokens.length === 0) {
       throw new Error(T('pinyin.error.no_chars', null, 'No characters to play.'));
     }
@@ -121,7 +137,7 @@ export function mount(container, ctx) {
       const el = document.createElement('span');
       el.className = 'char-token';
       el.dataset.index = idx;
-      if (token.is_punctuation) {
+      if (!state.playableIndices.includes(idx)) {
         el.classList.add('punctuation');
         el.innerHTML = `<span class="char-display">${escapeHtml(token.char)}</span>`;
       } else {
@@ -172,6 +188,7 @@ export function mount(container, ctx) {
         is_sandhi: token.is_sandhi,
         sandhi_rule: token.sandhi_rule,
       });
+      trainer.savePlace();
       showErrorModal(token, guessedTone);
     }
   }
@@ -304,6 +321,7 @@ const MARKUP = `
         <h2 class="h5"><i class="fas fa-exclamation-triangle me-2" aria-hidden="true"></i><span data-i18n="pinyin.error.title">Error</span></h2>
         <p id="errorMessage" class="mb-2"></p>
     </div>
+    <div class="trainer-skip"><button class="ld-link ld-link--quiet" type="button" data-trainer-skip data-i18n="session.skip_for_now" hidden>Skip for now</button></div>
 </div>
 
 <!-- Progress strip -->
@@ -321,6 +339,7 @@ const MARKUP = `
     <div class="ld-stage trainer-stage">
         <!-- Passage Display -->
         <div class="passage-container" id="passageContainer" style="display: none;" lang="zh">
+            <p class="ld-hint trainer-excerpt" id="trainerExcerpt" hidden></p>
             <div class="passage-grid" id="passageGrid"></div>
             <p class="ld-hint trainer-hint" data-trk="trainers.pinyin_swipe_hint">Swipe on the passage: → 1st · ↑ 2nd · ← 3rd · ↓ 4th. Tap for neutral. The buttons below and the arrow keys work too.</p>
         </div>
@@ -359,6 +378,7 @@ const MARKUP = `
             <span data-i18n="pinyin.neutral">Neutral</span>
         </div>
     </div>
+    <div class="trainer-skip"><button class="ld-link ld-link--quiet" type="button" data-trainer-skip data-i18n="session.skip_for_now" hidden>Skip for now</button></div>
 </div>
 
 <!-- Error Modal (injected dynamically) -->

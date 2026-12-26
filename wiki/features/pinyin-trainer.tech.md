@@ -172,8 +172,8 @@ Applied in order, each rule checks consecutive token pairs:
 |----------|------|-------------|
 | `slug` | string | Test identifier from URL |
 | `testData` | object | Full test metadata |
-| `allTokens` | array | All tokens including punctuation (for rendering) |
-| `playableTokens` | array | Non-punctuation tokens only (for gameplay) |
+| `allTokens` | array | The excerpt's tokens including punctuation (for rendering) |
+| `playableTokens` | array | The excerpt's Chinese characters (punctuation, letters and digits are not asked) |
 | `playableIndices` | array | Map from playable index → allTokens index |
 | `currentIndex` | int | Current playable token being guessed |
 | `correctCount` | int | Successful guesses |
@@ -211,6 +211,25 @@ A precomposed Unicode glyph table maps each vowel × tone (1–4) to the one-cha
 Tone 5 (neutral) renders the bare syllable without diacritics. Out-of-range tone numbers fall back to the bare-syllable form with `v→ü` substitution.
 
 This replaced an earlier display path that appended bare combining-diacritic codepoints (`̄`, `́`, `̌`, `̀`) to the syllable. Combining marks render reliably enough on most fonts but produce awkward placement (often on the *first* character rather than the orthographically correct vowel), which the precomposed table fixes.
+
+### Excerpt, resume and skip (2026-12-26)
+
+Shared by both trainers: `static/js/session/excerpt.js` and `players/_syllable_trainer.js`.
+
+- `pickExcerpt(tokens, {textOf, isPlayable, perMinute, start})` → `{from, to, next}`. Target =
+  `EXCERPT_MINUTES` (4, pinned to `Config.TEST_TYPE_MINUTES` for both types by
+  `tests/test_syllable_excerpt.py`) × `perMinute` (pinyin 30, pitch accent 12); maximum = target ×
+  1.25. Splits at 。！？!? and newlines, closing quotes included; a sentence over half the maximum
+  is split at commas. At the end of a passage it takes in earlier sentences to fill up.
+- `setTokens(tokens, isPlayable, textOf)` slices `allTokens` to the excerpt, so indexes, progress,
+  score and submitted totals are all the excerpt's. `routes/tests/submit.py::_submit_counted` accepts a total between 1 and the
+  payload's item count, so nothing changed on the server.
+- `localStorage['trainerPlace:<user>:<pinyin>:<slug>']` = `{start}` after a finished attempt
+  (where the next one begins) or `{run: {tokens, from, to, next, done, errors, errorCount, ms, kept}}`
+  during one, written on every answer. A run is ignored when the payload's token count has changed.
+  On resume the clock starts at now − `ms`, so time away is not counted.
+- `[data-trainer-skip]` calls `ctx.onSkip()`; hidden when the host has none (the standalone page).
+- The plan's estimate stays 4 minutes for both types; it was never computed from length.
 
 **Grading thresholds:**
 

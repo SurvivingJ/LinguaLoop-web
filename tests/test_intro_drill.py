@@ -20,7 +20,8 @@ CASES = json.loads((Path(__file__).parent / 'fixtures' / 'intro_drill' / 'engine
 @pytest.mark.parametrize('case', CASES, ids=[c['name'] for c in CASES])
 def test_recount_matches_client_engine(case):
     for r in case['results']:
-        rc = idr.recount(r['stage'], r['attempts'], r['n_words'], r['formats'])
+        rc = idr.recount(r['stage'], r['attempts'], r['n_words'], r['formats'],
+                         (r.get('shown') or {}).get('pos'))
         assert rc['passed'] == r['expect']['passed'], r['sense_id']
         assert rc['counted'] == r['expect']['counted'], r['sense_id']
         assert rc['target'] == r['expect']['target'], r['sense_id']
@@ -459,3 +460,24 @@ def test_a_word_written_in_kana_is_not_asked_for_its_reading():
     assert idr.asks_reading('印刷', 'ja', rd) and idr.asks_reading('食べる', 'ja', rd)
     assert not idr.asks_reading('印刷', 'ja', None)
     assert 'read_typed' not in idr.word_formats(1, 'ja', False, True, set())
+
+
+def test_a_question_straight_after_the_word_was_shown_does_not_count():
+    counted = [idr.recount(1, [_att(pos, 'def_mc')], 6, ['def_mc', 'rev_mc'], shown_pos=0)['counted']
+               for pos in (1, 5)]
+    assert counted == [0, 1]
+
+
+def test_complete_word_uses_the_shown_position_and_credits_the_reading_time(db, monkeypatch):
+    credited = []
+    monkeypatch.setattr('services.study_time.credit_study_time', lambda *a: credited.append(a[4]))
+    res = {'sense_id': 5, 'stage': 1, 'n_words': 6, 'formats': ['def_mc', 'rev_mc'],
+           'shown': {'pos': 0, 'ms': 5000}, 'attempts': [_att(1, 'def_mc') | {'ms': 2000}]}
+    out = idr.complete_word(db, 'u', res)
+    assert out['ok'] and out['counted'] == 0
+    assert credited == [7.0]
+
+
+def test_word_formats_without_wrong_options_type_the_word_instead():
+    assert idr.word_formats(1, 'zh', True, True, set(), has_options=False) == [
+        'read_typed', 'read_typed2', 'recall_typed']

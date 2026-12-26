@@ -71,10 +71,10 @@ function stubFetch(payload, submitResult) {
   });
 }
 
-async function start(mount, item) {
+async function start(mount, item, extra = {}) {
   container = document.createElement('div');
   document.body.appendChild(container);
-  const ctx = { item, languageId: 2, onComplete: vi.fn() };
+  const ctx = { item, languageId: 2, onComplete: vi.fn(), ...extra };
   handle = mount(container, ctx);
   await flush();
   await flush();
@@ -83,7 +83,7 @@ async function start(mount, item) {
 
 beforeEach(() => {
   Element.prototype.scrollIntoView = vi.fn();
-  localStorage.removeItem('pa_mode');
+  localStorage.clear();
 });
 
 afterEach(() => {
@@ -107,6 +107,126 @@ describe('gradeFor', () => {
       'poor',
       'poor',
     ]);
+  });
+});
+
+describe('excerpt, resume and skip', () => {
+  // 30 sentences of 20 characters: 600 in all, every tone the first.
+  const LONG = {
+    test_data: { title: 'Long', language: 'zh' },
+    pinyin_payload: Array.from({ length: 30 }, () => [
+      ...Array.from({ length: 20 }, () => ({ char: '他', pinyin_text: 'ta', context_tone: 1 })),
+      { char: '。', is_punctuation: true },
+    ]).flat(),
+  };
+  const playable = () => container.querySelectorAll('.char-token:not(.punctuation)').length;
+  const done = () => container.querySelectorAll('.char-token.completed').length;
+  const note = () => container.querySelector('#trainerExcerpt');
+
+  it('asks an excerpt of whole sentences, scores it out of its own length, and moves on next time', async () => {
+    stubFetch(LONG, {});
+    await start(mountPinyin, { slug: 'long' });
+    expect(playable()).toBe(120);
+    expect(note().textContent).toContain('120 of the passage’s 600');
+    for (let i = 0; i < 120; i++) key('ArrowRight');
+    await flush();
+    expect(posts[0].body).toMatchObject({ correct_chars: 120, total_chars: 120 });
+    expect(JSON.parse(localStorage.getItem('trainerPlace::pinyin:long'))).toEqual({
+      start: 6 * 21,
+    });
+    handle.destroy();
+    container.remove();
+    await start(mountPinyin, { slug: 'long' });
+    expect(done()).toBe(0);
+    key('ArrowRight');
+    expect(JSON.parse(localStorage.getItem('trainerPlace::pinyin:long')).run).toMatchObject({
+      from: 6 * 21,
+      done: 1,
+    });
+  });
+
+  it('takes up an unfinished attempt where it was left, mistakes and time included', async () => {
+    stubFetch(LONG, {});
+    vi.spyOn(Date, 'now').mockReturnValue(1000000);
+    await start(mountPinyin, { slug: 'long' });
+    key('ArrowRight');
+    Date.now.mockReturnValue(1060000);
+    key('ArrowUp'); // wrong
+    handle.destroy();
+    container.remove();
+    Date.now.mockReturnValue(9000000);
+    const ctx = await start(mountPinyin, { slug: 'long' });
+    expect(done()).toBe(1);
+    expect(container.querySelector('.char-token.current').dataset.index).toBe('1');
+    expect(note().textContent).toContain('Continuing where you left off');
+    for (let i = 0; i < 119; i++) key('ArrowRight');
+    await flush();
+    expect(posts[0].body).toMatchObject({ total_chars: 120, time_taken: 60 });
+    expect(posts[0].body.errors).toHaveLength(1);
+    expect(ctx.onSkip).toBeUndefined();
+  });
+
+  it.each([
+    ['pinyin', mountPinyin, PINYIN],
+    ['pitch accent', mountPitch, PITCH],
+  ])('%s: a short passage is asked whole; the session can skip it', async (_n, mount, payload) => {
+    stubFetch(payload, {});
+    const onSkip = vi.fn();
+    const ctx = await start(mount, { slug: 's' }, { onSkip });
+    expect(note().hidden).toBe(true);
+    const btn = container.querySelector('.trainer-dock [data-trainer-skip]');
+    expect(btn.hidden).toBe(false);
+    btn.click();
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(ctx.onComplete).not.toHaveBeenCalled();
+    expect(posts).toEqual([]);
+  });
+
+  it('pitch accent resumes, and still knows that furigana was used', async () => {
+    stubFetch(PITCH, {});
+    localStorage.setItem(
+      'trainerPlace::pitch_accent:s',
+      JSON.stringify({
+        run: {
+          tokens: 3,
+          from: 0,
+          to: 3,
+          next: 0,
+          done: 1,
+          errors: [],
+          errorCount: 0,
+          ms: 5000,
+          kept: { furiganaUsedThisAttempt: true },
+        },
+      })
+    );
+    await start(mountPitch, { slug: 's' });
+    key('ArrowLeft');
+    await flush();
+    expect(posts[0].body).toMatchObject({ correct_units: 2, total_units: 2, furigana_used: true });
+  });
+
+  it('there is no skip button outside a session', async () => {
+    stubFetch(PINYIN, {});
+    await start(mountPinyin, { slug: 's' });
+    expect([...container.querySelectorAll('[data-trainer-skip]')].every((b) => b.hidden)).toBe(
+      true
+    );
+  });
+
+  it('letters and digits in the text are not asked for a tone', async () => {
+    stubFetch(
+      {
+        ...PINYIN,
+        pinyin_payload: [
+          { char: 'T', pinyin_text: 'T', context_tone: 5 },
+          ...PINYIN.pinyin_payload,
+        ],
+      },
+      {}
+    );
+    await start(mountPinyin, { slug: 's' });
+    expect(playable()).toBe(2);
   });
 });
 

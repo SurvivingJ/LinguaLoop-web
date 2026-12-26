@@ -131,7 +131,7 @@ get_practice_session ── excludes intro_stage IS NOT NULL from ladder pool
         │
 get_session ── intro_drill.block_for_session() → due_rows() → services/intro_drill.build_block()
         │                                       (content: lemma, reading, gloss, example sentence,
-        │                                        distractor pool, ladder exercises by group)
+        │                                        wrong options per word, ladder exercises by group)
 client static/js/session/players/intro_drill.js   (criterion counting, spacing, caps)
         │  POST /api/practice/intro/complete
 services/intro_drill.complete_word() ── exercise_attempts rows (source='intro')
@@ -255,19 +255,40 @@ and offered with the "Learn new words" prompt (`static/js/session/tail.js` `spli
   { "sense_id": 123, "stage": 2, "target": 3, "cap": 8,
     "lemma": "…", "reading": {"shown": "…", "numbered": "…"} | null, "gloss": "…",
     "sentence": "… ___ …" | null, "formats": ["read_typed", "ex_use", "ex_judge", "def_mc"],
+    "example": "…" | null, "teach": false, "cold": true, "options": [{"lemma": "…", "def": "…"}],
     "exercises": {"use": [<trimmed exercise>], "judge": [<trimmed exercise>]} } ],
-  "distractors": { "<sense_id>": {"defs": […], "lemmas": […]} },
   "spacers": [<up to 3 ordinary practice items, only when words < 3>],
   "est_minutes": 6 }
 ```
 Content is built by `services/intro_drill.build_block(db, user_id, language_id, due)` reusing
-`prestudy._load_senses`, `_load_exercises`, `trim_exercise`, `group_exercises`. Distractors:
-other due/known senses of the same language and part of speech (prestudy's rule without a passage).
-Its reads (exercises with content, senses, gloss plan, explanations, distractor pool) run side by side;
+`prestudy._load_senses`, `_load_exercises`, `trim_exercise`, `group_exercises`.
+Its reads (exercise content, senses, gloss plan, explanations, related words) run side by side;
 `due_rows` filters by language inside the same `user_word_ladder` query.
 
+**Wrong options (`services/drill_distractors.py`, 2026-12-26).** `options` holds up to
+`OPTIONS_PER_WORD` (5) per word, best first; the player draws 3. `load_related` runs beside the
+other block reads: one read of `calibration_distractor_cache` (mode `definition`, all the block's
+words at once), then one `_load_senses` for the neighbours. `for_block` then picks, without further
+queries: (1) neighbours of the same part of speech, (2) up to `MAX_LOOKALIKES` (2) dictionary words
+sharing a character, (3) dictionary words nearest in frequency, (4) neighbours of another part of
+speech, (5) the block's other words. (2) and (3) come from the gloss pool in memory
+(`definition_serving.get_pool`). A verb glossed "to …" gets only "to …" options from (1)–(3).
+`also_right` drops a word when one lemma contains the other, cosine > `MAX_SIMILARITY` (0.72), the
+Japanese readings are equal, the glosses share a listed equivalent, one gloss's equivalent occurs
+in the other gloss, one study-language definition names the other word, or, when their cosine was
+never measured, the glosses share any telling word (例如 "for instance … example" / 比如 "for
+example"). A word with no gloss in the learner's language is asked in the study language and its
+options are too. With fewer than 2 options the word gets no multiple-choice formats
+(`word_formats(has_options=False)`).
+
+**The card (`teach`).** True for stage 1. `next()` returns `{teach: true}` for the word before any
+question; `taught(item, ms)` records `shown: {pos, ms}` and sets the word's last position, so the
+gap rule spaces the first question from the card. `recount(..., shown_pos)` and `countWord(...,
+shownPos)` start from the same position. The reading time (at most `SHOWN_MAX_MS`, 60 s) is added
+to the word's study time. `est_minutes` counts the card as one item.
+
 ### `POST /api/practice/intro/complete`
-- **Body:** `{block_id, results:[{sense_id, stage, target, counted, items, cold_correct, formats, passed}], attempts:[{sense_id, format, exercise_id?, correct, idk, first, ms, given}], active_ms, client_event_id}`
+- **Body:** `{block_id, results:[{sense_id, stage, target, counted, items, cold_correct, formats, passed}], attempts:[{sense_id, format, exercise_id?, correct, idk, first, ms, given}], active_ms, client_event_id}`. As built: `{results:[{sense_id, stage, n_words, formats, attempts:[{pos, format, correct, idk, ms, exercise_id?, given?}], shown?:{pos, ms}}]}` (docstring in `routes/practice.py`)
 - **Validation:** sense_ids must be intro rows of this user with `intro_stage = stage`; `attempts` ≤ 400; `passed` is **recomputed server-side** from `attempts` with the same counting rules (client value ignored).
 - **Side effects:** `exercise_attempts` rows (source `intro`); one `update_from_word_tests_batch` row per word with `side_effects=False` (stage 1: majority rule of `prestudy.evidence_rows`; stages 2–4: `cold_correct`); `intro_complete_session`; minutes to `study_time_ledger` (kind `practice`); generation request (reason `intro`) for words with < 3 exercises after stage 1.
 - **Returns:** RPC result. **Auth:** `@supabase_jwt_required`.
