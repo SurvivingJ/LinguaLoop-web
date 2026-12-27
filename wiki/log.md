@@ -586,3 +586,6 @@ Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all
 
 ## [2026-12-27] fix | A sense's word assets are written with one content file
 `word_asset_content.row_fields` (one file per row) became `fields_for_rows`; `VocabAssetPipeline._store_assets` writes a batch. The generator, `upload_exercises.py`, `fill_ladder_gaps.py` and `apply_zh_hsk_exercises.py` pass a sense's assets together. Generation still writes the core first, so it leaves one unused file per word instead of six.
+
+## [2026-12-27] maintenance | Old exercise content files deleted; two tables compacted
+Owner approved. 11,013 superseded files removed from `exercise-content` after checking that all 14,144 files in use exist and that none of the removed ones was newer. A zipped copy is in `data/exercise_content_archive/`. `VACUUM FULL` on `public.exercises` (77 to 64 MB) and `public.dim_word_senses` (74 to 65 MB); rows and checksums unchanged. Database 404 to 382 MB. The first delete request timed out on the 2 s default for that bucket; `scripts/sweep_exercise_content.py --apply` uses the same default, so a large sweep may report failed batches and need a second run.
