@@ -109,6 +109,39 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe('the start card title', () => {
+  const title = () => $('sessionStartSummary').textContent;
+  const item = (kind, id, more = {}) => ({ kind, id, is_completed: false, ...more });
+
+  it('counts pre-study apart from practice and leaves the optional test out', async () => {
+    await boot(
+      '/session',
+      [
+        item('flashcards', 'fc_1', { is_completed: true }),
+        item('prestudy', 'prestudy_t1'),
+        item('test', 't1', { slug: 'alpha' }),
+        item('dt_repair', 'dt_repair'),
+        item('test', 't2', { slug: 'beta', is_bonus: true }),
+      ],
+      1
+    );
+    expect(title()).toBe('1 test · 1 pre-study · 2 practice · 3 left today');
+  });
+
+  it('counts the optional tests once nothing else is left', async () => {
+    await boot(
+      '/session',
+      [
+        item('flashcards', 'fc_1', { is_completed: true }),
+        item('test', 't1', { slug: 'alpha', is_bonus: true }),
+        item('test', 't2', { slug: 'beta', is_bonus: true }),
+      ],
+      1
+    );
+    expect(title()).toBe('2 tests · 1 practice · 2 left today');
+  });
+});
+
 describe('resume=<slug> (prestudy "Take the test")', () => {
   it('opens the test straight away, without the Today card', async () => {
     await boot('/session?resume=alpha');

@@ -1,0 +1,163 @@
+{
+ "topic": "fused-prepositions",
+ "summary": "Five short prepositions melt into the article: di, a, da, in and su. Di plus il is del, a plus la is alla, in plus gli is negli. Con and per normally stay apart. First choose the article the noun needs, then join it; if the noun has no article, the preposition stays bare.",
+ "subs": [
+  {
+   "key": "di-article",
+   "label": "del, dello, dell', della, dei, degli, delle",
+   "focus": "di plus article: il libro del ragazzo; typical errors: di il ragazzo, de la casa."
+  },
+  {
+   "key": "a-article",
+   "label": "al, allo, all', alla, ai, agli, alle",
+   "focus": "a plus article: vado al mercato, alle otto; typical errors: a il mercato, a le otto."
+  },
+  {
+   "key": "da-article",
+   "label": "dal, dallo, dall', dalla, dai, dagli, dalle",
+   "focus": "da plus article: vengo dal lavoro; typical errors: da il medico, dalle for dagli."
+  },
+  {
+   "key": "in-article",
+   "label": "nel, nello, nell', nella, nei, negli, nelle",
+   "focus": "in plus article: nella borsa; typical errors: in la borsa, nil."
+  },
+  {
+   "key": "su-article",
+   "label": "sul, sullo, sull', sulla, sui, sugli, sulle",
+   "focus": "su plus article: sul tavolo, sull'autobus; typical errors: su il tavolo."
+  },
+  {
+   "key": "no-fusion",
+   "label": "con, per, tra stay apart; bare prepositions",
+   "focus": "con il treno, per la nonna, di Marco, a casa, in ufficio; typical errors: della Maria, nella casa mia for a casa mia."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "di-article",
+   "rule": "Di joins the article that the noun needs: di plus il gives del, di plus lo gives dello, di plus gli gives degli.",
+   "examples": [
+    {
+     "tl": "La borsa della signora è nera.",
+     "en": "The lady's bag is black."
+    },
+    {
+     "tl": "Il nome degli zii è lungo.",
+     "en": "The aunt and uncle's name is long."
+    }
+   ]
+  },
+  {
+   "sub": "a-article",
+   "rule": "A joins the article in the same way: al, allo, all', alla, ai, agli, alle.",
+   "examples": [
+    {
+     "tl": "Andiamo al mercato.",
+     "en": "We're going to the market."
+    },
+    {
+     "tl": "Ceno alle otto.",
+     "en": "I have dinner at eight."
+    }
+   ]
+  },
+  {
+   "sub": "da-article",
+   "rule": "Da gives dal, dallo, dall', dalla, dai, dagli, dalle.",
+   "examples": [
+    {
+     "tl": "Torno dal lavoro.",
+     "en": "I'm coming back from work."
+    },
+    {
+     "tl": "Vado dalla dentista.",
+     "en": "I'm going to the dentist's."
+    }
+   ]
+  },
+  {
+   "sub": "in-article",
+   "rule": "In changes to ne- before it joins: nel, nello, nell', nella, nei, negli, nelle.",
+   "examples": [
+    {
+     "tl": "Il latte è nel frigorifero.",
+     "en": "The milk is in the fridge."
+    },
+    {
+     "tl": "Le chiavi sono nella borsa.",
+     "en": "The keys are in the bag."
+    }
+   ]
+  },
+  {
+   "sub": "su-article",
+   "rule": "Su gives sul, sullo, sull', sulla, sui, sugli, sulle.",
+   "examples": [
+    {
+     "tl": "Il gatto dorme sul letto.",
+     "en": "The cat sleeps on the bed."
+    },
+    {
+     "tl": "Leggo sull'autobus.",
+     "en": "I read on the bus."
+    }
+   ]
+  },
+  {
+   "sub": "no-fusion",
+   "rule": "Con, per, tra and fra normally stay separate from the article; with a person's name or a fixed phrase like a casa there is no article to join.",
+   "examples": [
+    {
+     "tl": "Vado con il treno.",
+     "en": "I'm going by train."
+    },
+    {
+     "tl": "È la macchina di Marco.",
+     "en": "It's Marco's car."
+    }
+   ],
+   "note": "Col for con il is also correct, but learners can leave it out."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il libro è su il tavolo.",
+   "right": {
+    "tl": "Il libro è sul tavolo.",
+    "en": "The book is on the table."
+   },
+   "why": "Su and il join: sul."
+  },
+  {
+   "wrong": "La camera di i bambini è grande.",
+   "right": {
+    "tl": "La camera dei bambini è grande.",
+    "en": "The children's room is big."
+   },
+   "why": "Di and i join: dei."
+  },
+  {
+   "wrong": "Le chiavi sono in la borsa.",
+   "right": {
+    "tl": "Le chiavi sono nella borsa.",
+    "en": "The keys are in the bag."
+   },
+   "why": "In changes to ne- and joins la: nella."
+  },
+  {
+   "wrong": "È la penna della Maria.",
+   "right": {
+    "tl": "È la penna di Maria.",
+    "en": "It's Maria's pen."
+   },
+   "why": "In standard Italian a first name has no article, so di stays alone."
+  }
+ ],
+ "cheat": [
+  "Find the article first, then join it.",
+  "in becomes ne-: nel, nella, negli.",
+  "con, per, tra: normally two words.",
+  "No article, no fusion: di Marco, a casa, in ufficio."
+ ]
+}

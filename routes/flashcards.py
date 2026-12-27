@@ -14,6 +14,7 @@ from services.vocabulary.example_sentences import contains_word
 from services.vocabulary.fsrs import CardState, next_gaps, schedule_review
 from services.pinyin_format import display_pronunciation
 from services.vocabulary.knowledge_service import VocabularyKnowledgeService
+from services.vocabulary.known_cards import known_new_cards
 from services.vocabulary.usual_spelling import shown
 from utils.responses import api_errors, ApiResponse, api_success, bad_request, not_found
 from utils.validation import json_body, require_language_id
@@ -84,7 +85,9 @@ def get_due_cards(language_id: int) -> ApiResponse:
     # (already on the card as sense_id) and frequency_rank are not needed.
     # A sense on the quarantine list (a wrong entry, or not a word) is no card.
     # `id` is the stable tiebreak for cards sharing a due_date, so the cap
-    # cuts the same tail every time.
+    # cuts the same tail every time. New cards of words rated known are read
+    # and dropped, so they do not use up the cap.
+    known = known_new_cards(db, current_user_id, language_id)
     response = db.table('user_flashcards') \
         .select(
             'id, sense_id, due_date, reps, state, stability, difficulty, '
@@ -100,10 +103,10 @@ def get_due_cards(language_id: int) -> ApiResponse:
         .or_(f'due_date.lte.{today},state.eq.new') \
         .order('due_date') \
         .order('id') \
-        .limit(limit + 1) \
+        .limit(limit + 1 + len(known)) \
         .execute()
 
-    rows = response.data or []
+    rows = [r for r in response.data or [] if r['id'] not in known]
     truncated = len(rows) > limit
     rows = rows[:limit]
 

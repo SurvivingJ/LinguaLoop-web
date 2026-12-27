@@ -1,0 +1,162 @@
+{
+ "topic": "combined-pronouns",
+ "summary": "When two pronouns meet, the person comes first and changes its vowel: mi, ti, ci, vi become me, te, ce, ve before lo, la, li, le and ne: me lo dai. Gli and le both become glie- and make one word: glielo dico. The pair stands where one pronoun would stand, or joins an infinitive: voglio dirtelo.",
+ "subs": [
+  {
+   "key": "me-lo",
+   "label": "me lo dai, te la porto, ce li manda",
+   "focus": "typical errors: mi lo dai, lo mi dai."
+  },
+  {
+   "key": "glielo",
+   "label": "glielo, gliela, gliene",
+   "focus": "one word, for him, her, them, Lei; typical errors: gli lo, le lo, glie lo."
+  },
+  {
+   "key": "ne",
+   "label": "me ne parla, te ne do due, gliene",
+   "focus": "typical errors: mi ne, ne mi."
+  },
+  {
+   "key": "infinitive",
+   "label": "voglio dirtelo, te lo voglio dire",
+   "focus": "typical errors: voglio te lo dire, dirtilo."
+  },
+  {
+   "key": "agreement",
+   "label": "gliel'ho data, me li ha portati",
+   "focus": "participle agrees with lo, la, li, le; typical errors: gliel'ho dato for a feminine thing."
+  },
+  {
+   "key": "reflexive",
+   "label": "me lo metto, se le lava",
+   "focus": "typical errors: mi lo metto, si le lava."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "me-lo",
+   "rule": "Mi, ti, ci and vi change to me, te, ce and ve before lo, la, li and le.",
+   "examples": [
+    {
+     "tl": "Me lo presti?",
+     "en": "Will you lend it to me?"
+    },
+    {
+     "tl": "Ve la mando domani.",
+     "en": "I'll send it to you tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "glielo",
+   "rule": "Gli and le both become glie- and join the second pronoun in one word.",
+   "examples": [
+    {
+     "tl": "Glielo dico io.",
+     "en": "I'll tell him."
+    },
+    {
+     "tl": "Signora, gliela porto subito.",
+     "en": "Madam, I'll bring it to you right away."
+    }
+   ]
+  },
+  {
+   "sub": "ne",
+   "rule": "Before ne the same changes happen: me ne, te ne, gliene.",
+   "examples": [
+    {
+     "tl": "Te ne do due.",
+     "en": "I'll give you two of them."
+    },
+    {
+     "tl": "Gliene ho parlato.",
+     "en": "I've talked to her about it."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "The pair joins the infinitive as one word, or goes before the modal.",
+   "examples": [
+    {
+     "tl": "Voglio dirtelo.",
+     "en": "I want to tell you."
+    },
+    {
+     "tl": "Te lo voglio dire.",
+     "en": "I want to tell you."
+    }
+   ]
+  },
+  {
+   "sub": "agreement",
+   "rule": "In compound tenses the participle agrees with lo, la, li or le.",
+   "examples": [
+    {
+     "tl": "La lettera? Gliel'ho data.",
+     "en": "The letter? I gave it to him."
+    },
+    {
+     "tl": "Me li hanno rubati.",
+     "en": "They stole them from me."
+    }
+   ]
+  },
+  {
+   "sub": "reflexive",
+   "rule": "Reflexive pronouns follow the same pattern, and si becomes se.",
+   "examples": [
+    {
+     "tl": "Le mani? Se le lava spesso.",
+     "en": "His hands? He washes them often."
+    },
+    {
+     "tl": "Me lo metto subito.",
+     "en": "I'll put it on right away."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mi lo puoi spiegare?",
+   "right": {
+    "tl": "Me lo puoi spiegare?",
+    "en": "Can you explain it to me?"
+   },
+   "why": "Mi becomes me before lo."
+  },
+  {
+   "wrong": "Le lo dico domani.",
+   "right": {
+    "tl": "Glielo dico domani.",
+    "en": "I'll tell her tomorrow."
+   },
+   "why": "Le plus lo becomes glielo."
+  },
+  {
+   "wrong": "Voglio te lo dire.",
+   "right": {
+    "tl": "Voglio dirtelo.",
+    "en": "I want to tell you."
+   },
+   "why": "The pair joins the infinitive."
+  },
+  {
+   "wrong": "La chiave? Gliel'ho dato.",
+   "right": {
+    "tl": "La chiave? Gliel'ho data.",
+    "en": "The key? I gave it to her."
+   },
+   "why": "The participle agrees with la."
+  }
+ ],
+ "cheat": [
+  "Person first, thing second.",
+  "mi, ti, ci, vi: me, te, ce, ve.",
+  "to him, to her, to them: glie- in one word.",
+  "Reflexive si: se."
+ ]
+}

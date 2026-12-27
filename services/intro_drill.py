@@ -333,13 +333,19 @@ def asks_reading(lemma: str, lang: str, reading: Optional[dict]) -> bool:
     return reading is not None and not (lang == 'ja' and _KANA_WORD.fullmatch(lemma))
 
 
+def _stage_formats(stage: int, lang: str) -> List[str]:
+    if stage == 1:
+        return STAGE_FORMATS[('cjk' if lang in language_registry.cjk_codes() else 'en', 1)]
+    return STAGE_FORMATS[(None, stage)]
+
+
 def word_formats(stage: int, lang: str, has_reading: bool, has_sentence: bool,
                  ex_groups: set, has_options: bool = True) -> List[str]:
     """Formats for one word: cold recall first (stages 2-4), then the stage's
     preference order with unbuildable formats dropped; fewer than
     two only when there are no wrong options to choose from.
     ``has_options``: enough wrong options for a multiple-choice question."""
-    base = STAGE_FORMATS[('cjk' if lang in language_registry.cjk_codes() else 'en', 1)] if stage == 1 else STAGE_FORMATS[(None, stage)]
+    base = _stage_formats(stage, lang)
     cold = COLD_FORMAT.get(lang, 'recall_typed')
     if cold == 'read_typed' and not has_reading:
         cold = 'recall_typed'
@@ -367,13 +373,18 @@ def word_formats(stage: int, lang: str, has_reading: bool, has_sentence: bool,
     return out
 
 
-def _block_exercise_rows(db, sids: List[int]) -> List[dict]:
-    """The block words' ladder exercises, without content."""
-    return list(
+def _block_exercise_rows(db, stages: Dict[int, int], lang: str) -> List[dict]:
+    """The block words' ladder exercises, without content: only the kinds the
+    word's session (``stages``: sense -> session) can show, so the rest is
+    neither fetched, explained nor sent."""
+    sids = list(stages)
+    rows = (
         db.table('exercises')
         .select(store.select_columns('id, word_sense_id, exercise_type, {content}, ladder_level'))
         .eq('is_active', True).in_('word_sense_id', sids).in_('exercise_type', list(EX_GROUPS))
         .limit(400).execute().data or [])
+    return [r for r in rows if f"ex_{EX_GROUPS[r['exercise_type']]}"
+            in _stage_formats(stages[int(r['word_sense_id'])], lang)]
 
 
 def build_block(db, user_id: str, language_id: int, rows: List[dict],
@@ -387,14 +398,14 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
     if not rows:
         return None
     from services import exercise_explanations, prestudy
-    from services.vocabulary_ladder import definition_serving, form_names
+    from services.vocabulary_ladder import definition_serving, form_names, script_serving
     from services.vocabulary.gloss_lookup import get_user_definition_language_id
     lang = LANG_CODE.get(int(language_id), 'en')
     if gloss_lang is None:
         gloss_lang = get_user_definition_language_id(db, user_id)
     sids = [int(r['sense_id']) for r in rows]
     block_id = f"intro-{_today(db, user_id, language_id).isoformat()}"
-    ex_rows = _block_exercise_rows(db, sids)
+    ex_rows = _block_exercise_rows(db, {int(r['sense_id']): int(r.get('intro_stage') or 1) for r in rows}, lang)
     snapshot = list(ex_rows)      # hydrate edits ex_rows while the others read it
     serving = {'language_id': int(language_id), 'nl_language_id': gloss_lang}
     # ADR-049: the block's own hydrate call (the session's item list has its
@@ -414,6 +425,7 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
     show_in_exercises(ex_rows, language_id)
     # Spot-the-error feedback in the learner's language (ADR-064).
     exercise_explanations.prepare_items(db, ex_rows, id_key='id', prefetched=explained, **serving)
+    script_serving.drop_mirror(ex_rows)
     by_sense: Dict[int, Dict[str, list]] = {}
     for e in ex_rows:
         by_sense.setdefault(int(e['word_sense_id']), {}).setdefault(EX_GROUPS[e['exercise_type']], []).append({

@@ -1,0 +1,166 @@
+{
+ "topic": "imperative",
+ "summary": "To give an order or advice to a friend: verbs in -are take -a (parla), the others -i (prendi, dormi). Noi and voi are the same as the present. To say don't to one friend, use non plus the infinitive: non parlare. Pronouns join the end: prendilo, alzati, dimmi.",
+ "subs": [
+  {
+   "key": "tu",
+   "label": "parla, prendi, dormi, finisci",
+   "focus": "typical errors: parli for the tu order, prenda."
+  },
+  {
+   "key": "irregular-tu",
+   "label": "va', fa', da', sta', di', sii, abbi, vieni",
+   "focus": "typical errors: vade, fare for do."
+  },
+  {
+   "key": "negative-tu",
+   "label": "non parlare",
+   "focus": "typical errors: non parla, non parli as an order to a friend."
+  },
+  {
+   "key": "noi-voi",
+   "label": "andiamo, venite, non correte",
+   "focus": "typical errors: non correre for more than one person."
+  },
+  {
+   "key": "pronouns",
+   "label": "prendilo, alzati, dimmi, fallo",
+   "focus": "typical errors: lo prendi as an order, mi di'."
+  },
+  {
+   "key": "negative-pronoun",
+   "label": "non farlo, non lo fare",
+   "focus": "typical errors: non fallo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "tu",
+   "rule": "For tu, -are verbs end in -a; -ere and -ire verbs end in -i. In these exercises a first name means tu.",
+   "examples": [
+    {
+     "tl": "Parla più piano.",
+     "en": "Speak more slowly."
+    },
+    {
+     "tl": "Prendi l'ombrello.",
+     "en": "Take your umbrella."
+    }
+   ]
+  },
+  {
+   "sub": "irregular-tu",
+   "rule": "A few common verbs have special tu forms: va' or vai, fa' or fai, da' or dai, sta' or stai, di', sii, abbi, vieni.",
+   "examples": [
+    {
+     "tl": "Vieni qui!",
+     "en": "Come here!"
+    },
+    {
+     "tl": "Abbi pazienza.",
+     "en": "Be patient."
+    }
+   ]
+  },
+  {
+   "sub": "negative-tu",
+   "rule": "Don't to one friend is non plus the infinitive.",
+   "examples": [
+    {
+     "tl": "Non gridare!",
+     "en": "Don't shout!"
+    },
+    {
+     "tl": "Non mangiare in fretta.",
+     "en": "Don't eat in a hurry."
+    }
+   ]
+  },
+  {
+   "sub": "noi-voi",
+   "rule": "For noi and voi use the present forms, also in the negative; essere and avere have special voi forms, siate and abbiate.",
+   "examples": [
+    {
+     "tl": "Andiamo!",
+     "en": "Let's go!"
+    },
+    {
+     "tl": "Non correte!",
+     "en": "Don't run!"
+    }
+   ]
+  },
+  {
+   "sub": "pronouns",
+   "rule": "Pronouns join the end of the order; after va', fa', da', sta' and di' the first letter doubles, except in gli.",
+   "examples": [
+    {
+     "tl": "Prendilo!",
+     "en": "Take it!"
+    },
+    {
+     "tl": "Dimmi tutto.",
+     "en": "Tell me everything."
+    },
+    {
+     "tl": "Digli di aspettare.",
+     "en": "Tell him to wait."
+    }
+   ]
+  },
+  {
+   "sub": "negative-pronoun",
+   "rule": "In the negative the pronoun can join the infinitive or stand before it.",
+   "examples": [
+    {
+     "tl": "Non farlo!",
+     "en": "Don't do it!"
+    },
+    {
+     "tl": "Non lo fare!",
+     "en": "Don't do it!"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Non parla così forte, Luca!",
+   "right": {
+    "tl": "Non parlare così forte, Luca!",
+    "en": "Don't speak so loudly, Luca!"
+   },
+   "why": "Don't to one friend: non plus infinitive."
+  },
+  {
+   "wrong": "Marco, prenda il pane!",
+   "right": {
+    "tl": "Marco, prendi il pane!",
+    "en": "Marco, get the bread!"
+   },
+   "why": "Prenda is the Lei form."
+  },
+  {
+   "wrong": "Mi ascolta, Anna!",
+   "right": {
+    "tl": "Ascoltami, Anna!",
+    "en": "Listen to me, Anna!"
+   },
+   "why": "The pronoun joins the end of the tu order."
+  },
+  {
+   "wrong": "Non correre, ragazzi!",
+   "right": {
+    "tl": "Non correte, ragazzi!",
+    "en": "Don't run, guys!"
+   },
+   "why": "More than one person: non plus the voi form."
+  }
+ ],
+ "cheat": [
+  "-are: -a. The others: -i.",
+  "Don't, one friend: non plus infinitive.",
+  "Pronoun at the end: prendilo, alzati.",
+  "va', fa', da', sta', di': double the letter."
+ ]
+}

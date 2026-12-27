@@ -180,9 +180,9 @@ class TestRubricDescriptorsFor:
             raise RuntimeError("no active dt_rubric_version row")
         monkeypatch.setattr(dt_routes, 'get_active_rubric', _boom)
 
-        assert dt_routes._rubric_descriptors_for(db=None, age_tier=3, l2_code='ja') == {}
+        assert dt_routes._rubric_descriptors_for(db=None, age_tier=3, l1_code='ja') == {}
 
-    def test_extracts_l2_descriptors_and_hides_naturalness_at_low_tier(self, monkeypatch):
+    def test_extracts_the_learners_language_and_hides_naturalness_at_low_tier(self, monkeypatch):
         cfg = {
             'band_descriptors': {
                 '1': {
@@ -193,7 +193,7 @@ class TestRubricDescriptorsFor:
         }
         monkeypatch.setattr(dt_routes, 'get_active_rubric', lambda db: cfg)
 
-        result = dt_routes._rubric_descriptors_for(db=None, age_tier=1, l2_code='ja')
+        result = dt_routes._rubric_descriptors_for(db=None, age_tier=1, l1_code='ja')
 
         assert 'naturalness' not in result
         assert result['accuracy'] == {'1': 'a1', '2': 'a2', '3': 'a3', '4': 'a4'}
@@ -206,9 +206,17 @@ class TestRubricDescriptorsFor:
         }
         monkeypatch.setattr(dt_routes, 'get_active_rubric', lambda db: cfg)
 
-        result = dt_routes._rubric_descriptors_for(db=None, age_tier=3, l2_code='ja')
+        result = dt_routes._rubric_descriptors_for(db=None, age_tier=3, l1_code='ja')
 
         assert 'naturalness' in result
+
+    @pytest.mark.parametrize('l1_code, text', [('zh', 'z'), ('en', 'e'), ('es', 'e'), (None, 'e')])
+    def test_a_language_the_rubric_lacks_reads_english(self, monkeypatch, l1_code, text):
+        cfg = {'band_descriptors': {'3': {'accuracy': {'en': {'4': 'e'}, 'zh': {'4': 'z'}}}}}
+        monkeypatch.setattr(dt_routes, 'get_active_rubric', lambda db: cfg)
+
+        assert dt_routes._rubric_descriptors_for(db=None, age_tier=3, l1_code=l1_code) == {
+            'accuracy': {'4': text}}
 
 
 # ---------------------------------------------------------------------------

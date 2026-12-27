@@ -1,0 +1,162 @@
+{
+ "topic": "passato-remoto-reading",
+ "summary": "The passato remoto is the past tense of novels, history and fairy tales. You mostly need to recognise it; in speech it is common only in some areas, such as Tuscany and the South: fu means è stato, disse means ha detto. Regular forms are parlò, credette, partì, parlarono. Many common verbs are irregular in the first and third persons: fece, venne, vide, nacque.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "parlò, andarono, partì, credette",
+   "focus": "typical errors: reading parlò as parlo, partì as the present."
+  },
+  {
+   "key": "common",
+   "label": "fu, ebbe, fece, disse, andò",
+   "focus": "which verb is it."
+  },
+  {
+   "key": "irregular-s",
+   "label": "prese, scrisse, mise, chiese, decise, rispose",
+   "focus": "stem in -s-."
+  },
+  {
+   "key": "irregular-double",
+   "label": "venne, volle, seppe, bevve, cadde, nacque, visse",
+   "focus": "double consonant."
+  },
+  {
+   "key": "story",
+   "label": "imperfetto for the scene, passato remoto for events",
+   "focus": "typical errors: description in the passato remoto."
+  },
+  {
+   "key": "spoken",
+   "label": "fece is ha fatto, andarono is sono andati",
+   "focus": "the everyday equivalent."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Regular third persons end in an accented vowel, -ò, -é or -ette and -ì, and the plural in -arono, -erono or -ettero and -irono.",
+   "examples": [
+    {
+     "tl": "La regina parlò al popolo.",
+     "en": "The queen spoke to the people."
+    },
+    {
+     "tl": "I soldati partirono all'alba.",
+     "en": "The soldiers left at dawn."
+    }
+   ]
+  },
+  {
+   "sub": "common",
+   "rule": "Learn these first: fu was, ebbe had, fece did or made, disse said, andò went.",
+   "examples": [
+    {
+     "tl": "Fu una giornata terribile.",
+     "en": "It was a terrible day."
+    },
+    {
+     "tl": "Il re disse di no.",
+     "en": "The king said no."
+    }
+   ]
+  },
+  {
+   "sub": "irregular-s",
+   "rule": "Many -ere verbs have a stem in -s-: prese from prendere, scrisse from scrivere, mise from mettere.",
+   "examples": [
+    {
+     "tl": "Dante scrisse molte opere.",
+     "en": "Dante wrote many works."
+    },
+    {
+     "tl": "Prese la spada e uscì.",
+     "en": "He took his sword and went out."
+    }
+   ]
+  },
+  {
+   "sub": "irregular-double",
+   "rule": "Others double a consonant: venne from venire, volle from volere, seppe from sapere, nacque from nascere, visse from vivere.",
+   "examples": [
+    {
+     "tl": "Verdi nacque nel milleottocentotredici.",
+     "en": "Verdi was born in eighteen thirteen."
+    },
+    {
+     "tl": "Nessuno venne.",
+     "en": "Nobody came."
+    }
+   ]
+  },
+  {
+   "sub": "story",
+   "rule": "In a story the imperfetto sets the scene and the passato remoto tells the events.",
+   "examples": [
+    {
+     "tl": "Era notte e pioveva. A un tratto qualcuno bussò.",
+     "en": "It was night and raining. Suddenly someone knocked."
+    },
+    {
+     "tl": "Dormivano quando arrivò il nemico.",
+     "en": "They were asleep when the enemy came."
+    }
+   ]
+  },
+  {
+   "sub": "spoken",
+   "rule": "In everyday speech most Italians use the passato prossimo for the same events.",
+   "examples": [
+    {
+     "tl": "Andarono a Roma: sono andati a Roma.",
+     "en": "They went to Rome."
+    },
+    {
+     "tl": "Vide un lupo: ha visto un lupo.",
+     "en": "He saw a wolf."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Dante nascé a Firenze.",
+   "right": {
+    "tl": "Dante nacque a Firenze.",
+    "en": "Dante was born in Florence."
+   },
+   "why": "Nascere has nacque."
+  },
+  {
+   "wrong": "C'era una volta un re che fu ricco e viveva in un castello.",
+   "right": {
+    "tl": "C'era una volta un re che era ricco e viveva in un castello.",
+    "en": "Once upon a time there was a king who was rich and lived in a castle."
+   },
+   "why": "A description takes the imperfetto."
+  },
+  {
+   "wrong": "Il lupo dicì: ti mangio!",
+   "right": {
+    "tl": "Il lupo disse: ti mangio!",
+    "en": "The wolf said: I'll eat you!"
+   },
+   "why": "Dire has disse."
+  },
+  {
+   "wrong": "I ragazzi andò via.",
+   "right": {
+    "tl": "I ragazzi andarono via.",
+    "en": "The boys went away."
+   },
+   "why": "A plural subject takes -arono."
+  }
+ ],
+ "cheat": [
+  "Accent on the last vowel, parlò or partì: he or she did it. But parlerà is the future.",
+  "fu, ebbe, fece, disse: essere, avere, fare, dire.",
+  "-s- or a double consonant: an irregular -ere or -ire verb.",
+  "Scene: imperfetto. Event: passato remoto."
+ ]
+}

@@ -28,7 +28,7 @@ def _state(**over):
         'timezone': 'UTC', 'excluded': [], 'quota': 5, 'effective': 5,
         'level': 'normal', 'unstarted': 3, 'started_today': 2,
         'unstarted_sense_ids': [1, 2, 3],
-        'governor': {'level': 'normal', 'overdue_items': 0, 'overdue_minutes': 0.0,
+        'governor': {'level': 'normal', 'overdue_items': 0, 'overdue_words': 0, 'due_words': 2, 'overdue_minutes': 0.0,
                      'threshold_minutes': 3.0, 'due_items': 6, 'item_seconds': 20.0},
     }
     state.update(over)
@@ -58,9 +58,9 @@ def test_bonus_items_do_not_hold_the_tail_back():
 
 def test_tail_counts_and_minutes():
     out = compute_governor_and_tail(_state(), DONE, [], 3.0)
-    # reviews: 6 due items x 20s = 2 min; words: min(E - ST, U) = min(3, 3) = 3
+    # reviews: 2 due words, 6 expected exercises x 20s = 2 min; words: min(E - ST, U) = min(3, 3) = 3
     assert out['tail'] == {
-        'reviews_left_items': 6, 'reviews_left_minutes': 2.0,
+        'reviews_left_words': 2, 'reviews_left_minutes': 2.0,
         'new_words_left': 3, 'new_words_left_minutes': 9,
     }
 
@@ -73,7 +73,7 @@ def test_new_words_left_is_bounded_by_unstarted_and_quota():
 
 
 def test_tail_is_null_when_nothing_is_left():
-    state = _state(unstarted=0, governor=dict(_state()['governor'], due_items=0))
+    state = _state(unstarted=0, governor=dict(_state()['governor'], due_items=0, due_words=0))
     out = compute_governor_and_tail(state, DONE, [], 3.0)
     assert out['tail'] is None and out['tail_queue'] == []
 
@@ -92,7 +92,7 @@ def test_reviews_come_before_new_words_and_ids_are_namespaced():
 
 
 def test_at_most_the_cap_is_offered_per_round_reviews_first():
-    big = _state(governor=dict(_state()['governor'], due_items=300), unstarted=10,
+    big = _state(governor=dict(_state()['governor'], due_items=300, due_words=60), unstarted=10,
                  effective=10, started_today=0)
     queue = compute_governor_and_tail(big, DONE, [], 3.0)['tail_queue']
     assert sum(i['minutes'] for i in queue) == CAP
@@ -124,11 +124,11 @@ def test_progress_ignores_tail_items():
 def test_governor_fields_match_the_spec():
     out = compute_governor_and_tail(
         _state(level='reduced', effective=2,
-               governor={'level': 'reduced', 'overdue_items': 9, 'overdue_minutes': 3.0,
+               governor={'level': 'reduced', 'overdue_items': 9, 'overdue_words': 3, 'due_words': 3, 'overdue_minutes': 3.0,
                          'threshold_minutes': 2.0, 'due_items': 9, 'item_seconds': 20.0}),
         OPEN, [], 3.0)
     assert out['governor'] == {
-        'level': 'reduced', 'overdue_items': 9, 'overdue_minutes': 3.0,
+        'level': 'reduced', 'overdue_words': 3, 'overdue_minutes': 3.0,
         'threshold_minutes': 2.0, 'new_words_quota': 5, 'new_words_effective': 2,
     }
 
@@ -142,7 +142,7 @@ def test_word_stats_are_present_before_the_session_is_done():
     out = compute_governor_and_tail(_state(), OPEN, [], 3.0)
     assert out['tail'] is None                      # the tail still waits
     assert out['word_stats'] == {
-        'reviews_due': 6, 'review_minutes': 2.0,
+        'reviews_due': 2, 'review_minutes': 2.0,
         'new_words_target': 5, 'new_words_started': 2,
         'new_words_left': 3, 'new_words_minutes': 9,
     }
@@ -151,7 +151,7 @@ def test_word_stats_are_present_before_the_session_is_done():
 def test_word_stats_agree_with_the_tail_once_it_opens():
     out = compute_governor_and_tail(_state(), DONE, [], 3.0)
     ws, tail = out['word_stats'], out['tail']
-    assert ws['reviews_due'] == tail['reviews_left_items']
+    assert ws['reviews_due'] == tail['reviews_left_words']
     assert ws['new_words_left'] == tail['new_words_left']
 
 
@@ -161,7 +161,7 @@ def test_word_stats_zero_reviews_when_vocabulary_practice_is_excluded():
 
 
 def test_word_stats_survive_an_empty_day():
-    state = _state(unstarted=0, governor=dict(_state()['governor'], due_items=0))
+    state = _state(unstarted=0, governor=dict(_state()['governor'], due_items=0, due_words=0))
     out = compute_governor_and_tail(state, DONE, [], 3.0)
     assert out['tail'] is None
     assert out['word_stats']['reviews_due'] == 0 and out['word_stats']['new_words_left'] == 0
@@ -174,14 +174,14 @@ def test_tests_only_puts_all_vocabulary_in_the_tail():
     queue = build_session_queue([], targets, [], 'u', '2026-10-13')
     assert not [i for i in queue if i['kind'] == 'practice']
     out = compute_governor_and_tail(_state(), queue, [], 3.0)
-    assert out['tail']['reviews_left_items'] == 6 and out['tail']['new_words_left'] == 3
+    assert out['tail']['reviews_left_words'] == 2 and out['tail']['new_words_left'] == 3
 
 
 def test_practice_excluded_means_no_review_tail_and_a_normal_governor():
     state = _state(excluded=['practice'], level='normal',
                    governor={'level': 'normal'})
     out = compute_governor_and_tail(state, DONE, [], 3.0)
-    assert out['tail']['reviews_left_items'] == 0
+    assert out['tail']['reviews_left_words'] == 0
     assert [i['mode'] for i in out['tail_queue']] == ['acquisition']
 
 
@@ -282,7 +282,7 @@ def test_get_returns_governor_tail_and_tail_queue(app, monkeypatch):
              completed=[])
     data, _ = _call_get(app, monkeypatch, db, _Practice(_state()), speed=False)
     assert data['governor']['new_words_effective'] == 5
-    assert data['tail']['reviews_left_items'] == 6
+    assert data['tail']['reviews_left_words'] == 2
     assert [i['id'] for i in data['tail_queue']] == ['tail_maint_1', 'tail_acq_1']
     assert data['progress'] == {'completed': 0, 'total': 0}      # tail is not in queue
     assert data['queue'] == []

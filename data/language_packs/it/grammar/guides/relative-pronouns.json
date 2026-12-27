@@ -1,0 +1,181 @@
+{
+ "topic": "relative-pronouns",
+ "summary": "Che joins a person or a thing to more information, as subject or object, and is never left out: il libro che leggo. After a preposition use cui: la persona con cui parlo. Chi means whoever, quello che means what. Il cui, la cui mean whose and agree with the thing owned. For places dove also works.",
+ "subs": [
+  {
+   "key": "che",
+   "label": "il libro che leggo, la ragazza che lavora qui",
+   "focus": "subject and object; typical errors: il libro leggo, la ragazza chi lavora."
+  },
+  {
+   "key": "cui",
+   "label": "la persona con cui parlo, il motivo per cui",
+   "focus": "after a preposition; typical errors: la persona che parlo con, con che."
+  },
+  {
+   "key": "dove",
+   "label": "la città dove vivo, in cui vivo",
+   "focus": "place; typical errors: la città che vivo."
+  },
+  {
+   "key": "whose",
+   "label": "la donna il cui marito",
+   "focus": "agrees with the thing owned; typical errors: di cui il marito, la cui marito."
+  },
+  {
+   "key": "chi",
+   "label": "chi dorme non piglia pesci",
+   "focus": "whoever, singular verb; typical errors: chi for che, chi dormono."
+  },
+  {
+   "key": "quello-che",
+   "label": "quello che dici, tutto quello che",
+   "focus": "what, everything that; typical errors: che cosa for what in a statement, tutto che."
+  },
+  {
+   "key": "quale",
+   "label": "il quale, della quale",
+   "focus": "a clearer form after prepositions."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "che",
+   "rule": "Che is who, which or that for subjects and objects, and it can never be left out.",
+   "examples": [
+    {
+     "tl": "Il libro che leggo è bello.",
+     "en": "The book I'm reading is good."
+    },
+    {
+     "tl": "La signora che abita qui è francese.",
+     "en": "The lady who lives here is French."
+    }
+   ]
+  },
+  {
+   "sub": "cui",
+   "rule": "After a preposition use cui; the preposition comes first, never at the end.",
+   "examples": [
+    {
+     "tl": "L'amico con cui viaggio è di Bari.",
+     "en": "The friend I'm travelling with is from Bari."
+    },
+    {
+     "tl": "Ecco il film di cui ti parlavo.",
+     "en": "Here's the film I was telling you about."
+    }
+   ]
+  },
+  {
+   "sub": "dove",
+   "rule": "For a place use dove or in cui; for a time use in cui.",
+   "examples": [
+    {
+     "tl": "La città dove sono nato è piccola.",
+     "en": "The city where I was born is small."
+    },
+    {
+     "tl": "Il giorno in cui ti ho conosciuto pioveva.",
+     "en": "The day I met you it was raining."
+    }
+   ]
+  },
+  {
+   "sub": "whose",
+   "rule": "Whose is il cui, la cui, i cui, le cui: the article agrees with the thing owned.",
+   "examples": [
+    {
+     "tl": "Ho un amico la cui sorella canta.",
+     "en": "I have a friend whose sister sings."
+    },
+    {
+     "tl": "È uno scrittore i cui libri sono famosi.",
+     "en": "He's a writer whose books are famous."
+    }
+   ]
+  },
+  {
+   "sub": "chi",
+   "rule": "Chi means whoever or people who, and takes a singular verb.",
+   "examples": [
+    {
+     "tl": "Chi arriva tardi aspetta fuori.",
+     "en": "Whoever arrives late waits outside."
+    },
+    {
+     "tl": "Chi ha finito può uscire.",
+     "en": "Those who have finished can leave."
+    }
+   ]
+  },
+  {
+   "sub": "quello-che",
+   "rule": "For what, meaning the thing that, use quello che or ciò che; for everything that, tutto quello che.",
+   "examples": [
+    {
+     "tl": "Non capisco quello che dici.",
+     "en": "I don't understand what you're saying."
+    },
+    {
+     "tl": "Fa tutto quello che vuole.",
+     "en": "He does everything he wants."
+    }
+   ]
+  },
+  {
+   "sub": "quale",
+   "rule": "Il quale, la quale, i quali and le quali agree with the person or thing and can replace cui after a preposition.",
+   "examples": [
+    {
+     "tl": "È un problema al quale non avevo pensato.",
+     "en": "It's a problem I hadn't thought of."
+    },
+    {
+     "tl": "Le persone con le quali lavoro sono simpatiche.",
+     "en": "The people I work with are nice."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "La ragazza chi parla è mia cugina.",
+   "right": {
+    "tl": "La ragazza che parla è mia cugina.",
+    "en": "The girl who is talking is my cousin."
+   },
+   "why": "After a noun: che."
+  },
+  {
+   "wrong": "Il libro ho comprato è interessante.",
+   "right": {
+    "tl": "Il libro che ho comprato è interessante.",
+    "en": "The book I bought is interesting."
+   },
+   "why": "Che can never be left out."
+  },
+  {
+   "wrong": "L'uomo che lavoro con è gentile.",
+   "right": {
+    "tl": "L'uomo con cui lavoro è gentile.",
+    "en": "The man I work with is kind."
+   },
+   "why": "The preposition comes first, then cui."
+  },
+  {
+   "wrong": "Puoi fare tutto che vuoi.",
+   "right": {
+    "tl": "Puoi fare tutto quello che vuoi.",
+    "en": "You can do everything you want."
+   },
+   "why": "Everything that is tutto quello che."
+  }
+ ],
+ "cheat": [
+  "Subject or object: che.",
+  "Preposition plus cui.",
+  "Whoever: chi, singular verb.",
+  "What, the thing that: quello che."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "pronoun-position",
+ "summary": "Short pronouns such as lo, mi, ci and ne stand before a verb that shows its person: lo vedo, non lo vedo, l'ho visto. They join the end of an infinitive, which loses its final e: vederlo. With potere, volere, dovere and sapere, and with stare plus gerund, both places are correct.",
+ "subs": [
+  {
+   "key": "finite",
+   "label": "lo so, non mi chiama",
+   "focus": "before the conjugated verb, after non; typical errors: so lo, lo non so."
+  },
+  {
+   "key": "compound",
+   "label": "l'ho visto, non ci sono andato",
+   "focus": "before the auxiliary; typical errors: ho lo visto, ho visto lo."
+  },
+  {
+   "key": "infinitive",
+   "label": "per vederlo, prima di alzarmi",
+   "focus": "joined to the infinitive without final e; typical errors: per lo vedere, vederelo."
+  },
+  {
+   "key": "modal",
+   "label": "lo voglio vedere, voglio vederlo",
+   "focus": "two places, never in the middle; typical errors: voglio lo vedere."
+  },
+  {
+   "key": "gerund",
+   "label": "lo sto leggendo, sto leggendolo",
+   "focus": "two places with stare plus gerund; typical errors: sto lo leggendo."
+  },
+  {
+   "key": "ecco",
+   "label": "eccolo, eccomi",
+   "focus": "joined to ecco; typical errors: lo ecco."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "finite",
+   "rule": "The pronoun goes right before the conjugated verb, except in tu, noi and voi orders (prendilo); non comes before both.",
+   "examples": [
+    {
+     "tl": "Lo conosco bene.",
+     "en": "I know him well."
+    },
+    {
+     "tl": "Non mi piace.",
+     "en": "I don't like it."
+    }
+   ]
+  },
+  {
+   "sub": "compound",
+   "rule": "In compound tenses the pronoun goes before avere or essere.",
+   "examples": [
+    {
+     "tl": "L'ho comprato ieri.",
+     "en": "I bought it yesterday."
+    },
+    {
+     "tl": "Non ci siamo visti.",
+     "en": "We didn't see each other."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "The pronoun joins an infinitive, which drops its final e.",
+   "examples": [
+    {
+     "tl": "È difficile spiegarlo.",
+     "en": "It's hard to explain it."
+    },
+    {
+     "tl": "Faccio colazione prima di vestirmi.",
+     "en": "I have breakfast before getting dressed."
+    }
+   ]
+  },
+  {
+   "sub": "modal",
+   "rule": "With potere, volere, dovere, sapere and also with cominciare a and andare a, put the pronoun before the first verb or at the end of the infinitive.",
+   "examples": [
+    {
+     "tl": "Ti posso aiutare.",
+     "en": "I can help you."
+    },
+    {
+     "tl": "Posso aiutarti.",
+     "en": "I can help you."
+    }
+   ]
+  },
+  {
+   "sub": "gerund",
+   "rule": "With stare plus gerund the pronoun goes before stare or joins the gerund.",
+   "examples": [
+    {
+     "tl": "La sto cercando.",
+     "en": "I'm looking for her."
+    },
+    {
+     "tl": "Sto cercandola.",
+     "en": "I'm looking for her."
+    }
+   ]
+  },
+  {
+   "sub": "ecco",
+   "rule": "After ecco the pronoun joins the end.",
+   "examples": [
+    {
+     "tl": "Eccolo!",
+     "en": "Here he is!"
+    },
+    {
+     "tl": "Eccomi!",
+     "en": "Here I am!"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Lo non so.",
+   "right": {
+    "tl": "Non lo so.",
+    "en": "I don't know."
+   },
+   "why": "Non comes first, then the pronoun."
+  },
+  {
+   "wrong": "Voglio lo comprare.",
+   "right": {
+    "tl": "Voglio comprarlo.",
+    "en": "I want to buy it."
+   },
+   "why": "Never between the two verbs."
+  },
+  {
+   "wrong": "Ho lo visto ieri.",
+   "right": {
+    "tl": "L'ho visto ieri.",
+    "en": "I saw him yesterday."
+   },
+   "why": "Before the auxiliary."
+  },
+  {
+   "wrong": "Vado in centro per le comprare.",
+   "right": {
+    "tl": "Vado in centro per comprarle.",
+    "en": "I'm going to the centre to buy them."
+   },
+   "why": "After per the pronoun joins the infinitive."
+  }
+ ],
+ "cheat": [
+  "Conjugated verb: before.",
+  "Infinitive: at the end, no final e.",
+  "Modal: before both or at the end, never between.",
+  "non plus pronoun plus verb."
+ ]
+}

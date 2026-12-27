@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 const TAIL = {
   tail: {
-    reviews_left_items: 6,
+    reviews_left_words: 6,
     reviews_left_minutes: 2,
     new_words_left: 0,
     new_words_left_minutes: 0,
@@ -66,7 +66,10 @@ afterEach(() => {
 
 describe('empty required queue', () => {
   it('offers the optional tail when reviews are left', async () => {
-    const calls = await boot([{ queue: [], next_index: 0 }, { queue: [], ...TAIL }]);
+    const calls = await boot([
+      { queue: [], next_index: 0 },
+      { queue: [], ...TAIL },
+    ]);
     expect(calls).toHaveLength(2); // initial load + the tail check
     expect($('sessionTailPrompt').classList.contains('d-none')).toBe(false);
     expect($('sessionSummary').classList.contains('d-none')).toBe(false);
@@ -86,7 +89,10 @@ describe('empty required queue', () => {
   });
 
   it('"Done for today" hides the prompt', async () => {
-    await boot([{ queue: [], next_index: 0 }, { queue: [], ...TAIL }]);
+    await boot([
+      { queue: [], next_index: 0 },
+      { queue: [], ...TAIL },
+    ]);
     $('sessionTailDone').click();
     expect($('sessionTailPrompt').classList.contains('d-none')).toBe(true);
   });

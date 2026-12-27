@@ -1,0 +1,181 @@
+{
+ "topic": "confused-verbs",
+ "summary": "English often has one verb where Italian has two. Sapere is to know a fact or how to do something, conoscere is to know a person or a place. Dire goes with words, parlare with a topic or a language. Ask yourself what follows the verb and who is moving where: that decides the choice.",
+ "subs": [
+  {
+   "key": "know-can",
+   "label": "sapere, conoscere, potere, riuscire",
+   "focus": "typical errors: so Anna, conosco nuotare, posso nuotare for the skill."
+  },
+  {
+   "key": "go-come",
+   "label": "andare, venire, portare, prendere",
+   "focus": "the listener's place takes venire; typical errors: vado da te alle otto said to the listener."
+  },
+  {
+   "key": "say-speak",
+   "label": "dire, parlare, raccontare",
+   "focus": "typical errors: parlare una storia, dire inglese."
+  },
+  {
+   "key": "ask",
+   "label": "chiedere, domandare, fare una domanda",
+   "focus": "typical errors: chiedere una domanda."
+  },
+  {
+   "key": "senses",
+   "label": "sentire, ascoltare, vedere, guardare",
+   "focus": "typical errors: ascolto un rumore, vedi questa foto for look at this photo."
+  },
+  {
+   "key": "play-spend-miss",
+   "label": "giocare, suonare, recitare; passare, spendere; perdere, mancare",
+   "focus": "typical errors: giocare la chitarra, spendere il tempo, mancare il treno."
+  },
+  {
+   "key": "time-give-back",
+   "label": "ci vuole, ci metto; tornare, restituire; prestare, prendere in prestito",
+   "focus": "typical errors: tornare un libro, prendo un'ora."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "know-can",
+   "rule": "Sapere is for facts and skills, conoscere for people and places, potere for possibility and permission, riuscire a for managing to do something.",
+   "examples": [
+    {
+     "tl": "So nuotare.",
+     "en": "I can swim."
+    },
+    {
+     "tl": "Conosco bene Roma.",
+     "en": "I know Rome well."
+    }
+   ]
+  },
+  {
+   "sub": "go-come",
+   "rule": "Use venire for movement to where the listener or the speaker is or will be, and for going along with them; andare for anywhere else.",
+   "examples": [
+    {
+     "tl": "Vengo da te alle otto.",
+     "en": "I'll come to your place at eight."
+    },
+    {
+     "tl": "Vado da Luca.",
+     "en": "I'm going to Luca's."
+    }
+   ]
+  },
+  {
+   "sub": "say-speak",
+   "rule": "You say words with dire, talk to someone or about something with parlare and tell a story with raccontare.",
+   "examples": [
+    {
+     "tl": "Che cosa hai detto?",
+     "en": "What did you say?"
+    },
+    {
+     "tl": "Mi racconti una storia?",
+     "en": "Will you tell me a story?"
+    }
+   ]
+  },
+  {
+   "sub": "ask",
+   "rule": "Chiedere is to ask for something or ask someone; to ask a question is fare una domanda.",
+   "examples": [
+    {
+     "tl": "Ho chiesto il conto.",
+     "en": "I asked for the bill."
+    },
+    {
+     "tl": "Posso fare una domanda?",
+     "en": "May I ask a question?"
+    }
+   ]
+  },
+  {
+   "sub": "senses",
+   "rule": "Sentire and vedere usually just happen; ascoltare and guardare are done on purpose. But you say vedere un film.",
+   "examples": [
+    {
+     "tl": "Sento un rumore.",
+     "en": "I hear a noise."
+    },
+    {
+     "tl": "Guardo la partita.",
+     "en": "I'm watching the match."
+    }
+   ]
+  },
+  {
+   "sub": "play-spend-miss",
+   "rule": "Giocare is for games, suonare for instruments; time is passare, money is spendere; a train is perdere, a person mancare.",
+   "examples": [
+    {
+     "tl": "Suono il piano.",
+     "en": "I play the piano."
+    },
+    {
+     "tl": "Ho perso il treno.",
+     "en": "I missed the train."
+    }
+   ]
+  },
+  {
+   "sub": "time-give-back",
+   "rule": "The time something takes is ci vuole (plural ci vogliono), the time I take is ci metto; tornare is to come back, restituire to give back.",
+   "examples": [
+    {
+     "tl": "Ci metto dieci minuti.",
+     "en": "It takes me ten minutes."
+    },
+    {
+     "tl": "Mi restituisci il libro?",
+     "en": "Will you give me back the book?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Conosco nuotare.",
+   "right": {
+    "tl": "So nuotare.",
+    "en": "I can swim."
+   },
+   "why": "A skill takes sapere."
+  },
+  {
+   "wrong": "Ho chiesto una domanda.",
+   "right": {
+    "tl": "Ho fatto una domanda.",
+    "en": "I asked a question."
+   },
+   "why": "A question is made: fare."
+  },
+  {
+   "wrong": "Mio figlio gioca il violino.",
+   "right": {
+    "tl": "Mio figlio suona il violino.",
+    "en": "My son plays the violin."
+   },
+   "why": "Instruments take suonare."
+  },
+  {
+   "wrong": "Ho speso tre ore in fila.",
+   "right": {
+    "tl": "Ho passato tre ore in fila.",
+    "en": "I spent three hours queuing."
+   },
+   "why": "Time is passare."
+  }
+ ],
+ "cheat": [
+  "Fact or skill: sapere. Person or place: conoscere.",
+  "To where you are: venire.",
+  "Music: suonare. Games: giocare.",
+  "Time: passare. Money: spendere."
+ ]
+}

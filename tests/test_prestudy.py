@@ -125,7 +125,8 @@ class TestBuildPayload:
                  'example_sentence': None, 'pronunciation': None,
                  'dim_vocabulary': {'lemma': 'いる', 'part_of_speech': 'verb', 'frequency_rank': 6.5, 'reading': 'いる'}},
             ],
-            'user_vocabulary_knowledge': [{'sense_id': 12, 'p_known': 0.93, 'status': 'known', 'evidence_count': 7}],
+            'user_vocabulary_knowledge': [{'sense_id': 12, 'p_known': 0.93, 'status': 'known', 'evidence_count': 7,
+                                           'word_test_correct': 3}],
             'exercises': [],
             'user_calibration_state': [{'ability_zipf': 5.4}],
         })

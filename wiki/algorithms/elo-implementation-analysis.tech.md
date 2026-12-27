@@ -172,7 +172,7 @@ Design notes:
 - Factor is composed into the volatility argument (not into K) because `calculate_elo_rating` already multiplies `k * volatility` — composition keeps the K=32/K=16 asymmetry intact.
 - The improvement bonus compares against `MAX(percentage)` over all prior attempts, not just the most recent one, so a one-time spike doesn't keep paying out on subsequent repeats.
 
-### V5 (`migrations/process_test_submission_set_based_grading.sql`) — Current (live 2026-11-23)
+### V5 (`migrations/archive/process_test_submission_set_based_grading.sql`) — Current (live 2026-11-23)
 
 Same signature (9 arguments, including `p_furigana_used` and `p_prestudied`), return shape, auth gate (`error_code: 'unauthorized'` for a NULL `p_user_id` or a mismatched caller) and ELO maths as V4. Three changes, verified against the live body:
 - Grading is one set-based query joining `questions` to the submitted answers (before: a temp table per call and a per-question loop).

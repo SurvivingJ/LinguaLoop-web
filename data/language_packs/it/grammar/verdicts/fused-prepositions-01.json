@@ -1,0 +1,37 @@
+{
+ "flagged": 0,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "fused-prepositions-01-007": {
+   "v": "fix",
+   "note": "l'una is singular, so the why was too absolute"
+  },
+  "fused-prepositions-01-025": {
+   "v": "fix",
+   "note": "'alla per' is not Italian at all; use an agreement error and a wrong preposition"
+  },
+  "fused-prepositions-01-026": {
+   "v": "fix",
+   "note": "two invented fusions; one replaced by a gender error"
+  },
+  "fused-prepositions-01-031": {
+   "v": "fix",
+   "note": "the alt with sono + definite subject last is not natural; better variant added"
+  },
+  "fused-prepositions-01-032": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "fused-prepositions-01-033": {
+   "v": "fix",
+   "note": "one name for several boys makes no sense; changed to a school"
+  },
+  "fused-prepositions-01-034": {
+   "v": "fix",
+   "note": "alt 'nelle borse sono le chiavi' is not natural (needs ci sono)"
+  }
+ },
+ "guide_notes": []
+}

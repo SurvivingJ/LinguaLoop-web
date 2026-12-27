@@ -44,7 +44,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Iterable, Optional
 
-from services import language_registry
+from services import language_registry, stated_level
 from services.calibration_service import MODE_DEFINITION
 from services.concurrency import read_chunks, run_parallel
 from services.exercise_content import store
@@ -106,8 +106,8 @@ def drill_sense_ids(sense_ids: Iterable, senses: dict, knowledge: dict, ability:
     which also drills the words the learner adds; those fetch their exercises
     on demand). A sense is drilled when it has an entry in ``senses`` (the
     payload's ``senses`` map; the page ignores a linked sense without one) and
-    its p_known is below ``DRILL_MAX_P``: the learner's row (``knowledge[sid]['p']``)
-    when there is one, otherwise the Zipf prior from ``senses[sid]['freq']`` and
+    its p_known is below ``DRILL_MAX_P``: the learner's row (``knowledge[sid]['p']``,
+    after ``_rate_untested``) when there is one, otherwise the Zipf prior from ``senses[sid]['freq']`` and
     ``ability``. Both sides are tested against tests/unit/fixtures/prestudy-drill-rule.json.
 
     ``sense_ids`` are the test's linked senses (``tests.vocab_sense_ids``);
@@ -130,13 +130,28 @@ def drill_sense_ids(sense_ids: Iterable, senses: dict, knowledge: dict, ability:
     return sorted(out)
 
 
-# A stated level this low says the learner is starting out: DEFAULT_ABILITY_ZIPF, which rates every
-# common word as known, does not fit them.
+# A stated level this low says the learner is starting out: no word is taken as known without a measurement.
 _BEGINNER_LEVELS = frozenset({'new', 'hsk1', 'n5', 'a1'})
 # This many wrong answers to questions about the word itself, this recently, override "known"
 # (ADR-047). A missed comprehension question does not: it carries several words.
 _MISSES_MIN = 2
 _MISS_WINDOW_DAYS = 28
+# user_vocabulary_knowledge columns that count answers about the word itself.
+_TEST_COUNTS = ('word_test_correct', 'word_test_wrong', 'placement_correct', 'placement_wrong',
+                'self_report_known')
+
+
+def _is_tested(k: dict) -> bool:
+    """Whether a knowledge row holds an answer about the word itself: a word question, a placement
+    question, or the learner's own "I know this"."""
+    return any((k.get(c) or 0) > 0 for c in _TEST_COUNTS)
+
+
+def _p_with_prior(k: dict, freq, ability: float) -> float:
+    """p_known of a knowledge row: the row decides once the word was tested; without a test (the word was
+    only met in a text) the row may only raise the Zipf prior (ADR-093, ADR-094)."""
+    p = float(k.get('p_known') or 0)
+    return p if _is_tested(k) else max(p, prior_p_known(freq, ability))
 
 
 def _recently_missed(db, user_id: str, sense_ids: list[int]) -> set[int]:
@@ -155,15 +170,18 @@ def _recently_missed(db, user_id: str, sense_ids: list[int]) -> set[int]:
     return {sid for sid, n in counts.items() if n >= _MISSES_MIN}
 
 
-def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[int]:
+def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable,
+                p_known: Optional[dict[int, float]] = None) -> set[int]:
     """The words of ``sense_ids`` the app already rates as known (p >= ``DRILL_MAX_P``, the bar of the
     prestudy drill), so they are not taught as new words (ADR-093).
 
     A word missed twice in the last four weeks, in questions about the word itself, is not known,
     whatever its rating (ADR-047, owner's decision 2026-12-26). Otherwise the learner's row decides once the
     word was tested; without a test the row may only raise the Zipf prior. The prior
-    uses the measured ability, else the default; it is not used for a learner who stated a
-    beginner's level and has no measurement. A failed read rates nothing as known.
+    uses the measured ability, else the stated level's, else the default; it is not used for a
+    learner who stated a beginner's level and has no measurement. A failed read rates nothing as known.
+    ``p_known``: ratings the caller has just written; they stand in for the stored ones, which frequency
+    inference may be raising at the same time.
     """
     from services.day_boundary import plan_row
     ids = sorted({int(s) for s in sense_ids or [] if s is not None})
@@ -173,11 +191,11 @@ def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[
         level = (plan_row(db, user_id, language_id) or {}).get('stated_level')
         knowledge, words, ability = run_parallel(
             lambda: read_chunks(lambda part: db.table('user_vocabulary_knowledge').select(
-                'sense_id, p_known, word_test_correct, word_test_wrong')
+                'sense_id, p_known, ' + ', '.join(_TEST_COUNTS))
                 .eq('user_id', user_id).in_('sense_id', part).execute().data, ids),
             lambda: read_chunks(lambda part: db.table('dim_word_senses').select(
                 'id, dim_vocabulary(frequency_rank)').in_('id', part).execute().data, ids),
-            lambda: _measured_ability(db, user_id, language_id),
+            lambda: measured_ability(db, user_id, language_id),
         )
         missed = _recently_missed(db, user_id, [
             int(k['sense_id']) for k in knowledge if (k.get('word_test_wrong') or 0) >= _MISSES_MIN])
@@ -185,17 +203,16 @@ def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[
         logger.warning('known-word check failed for user=%s lang=%s: %s', user_id, language_id, e)
         return set()
     if ability is None and level not in _BEGINNER_LEVELS:
-        ability = DEFAULT_ABILITY_ZIPF
-    rows = {int(k['sense_id']): k for k in knowledge}
+        ability = _unmeasured_ability(language_id, level)
+    rows = {int(k['sense_id']): {**k, 'p_known': (p_known or {}).get(int(k['sense_id']), k.get('p_known'))}
+            for k in knowledge}
     known: set[int] = set()
     for w in words:
         k = rows.get(int(w['id'])) or {}
-        p = float(k.get('p_known') or 0)
         if int(w['id']) in missed:
             continue
-        tested = (k.get('word_test_correct') or 0) + (k.get('word_test_wrong') or 0) > 0
-        if not tested and ability is not None:
-            p = max(p, prior_p_known((w.get('dim_vocabulary') or {}).get('frequency_rank'), ability))
+        p = (float(k.get('p_known') or 0) if ability is None else
+             _p_with_prior(k, (w.get('dim_vocabulary') or {}).get('frequency_rank'), ability))
         if p >= DRILL_MAX_P:
             known.add(int(w['id']))
     return known
@@ -306,13 +323,23 @@ def _load_senses(db, sense_ids: list[int], gloss_language_id: Optional[int]) -> 
 
 
 def _load_knowledge(db, user_id: str, sense_ids: list[int]) -> dict[str, dict]:
+    """The learner's rows. ``tested`` is for ``_rate_untested`` and is not sent to the page."""
     out: dict[str, dict] = {}
     for part in _chunks(sense_ids):
         for k in db.table('user_vocabulary_knowledge').select(
-            'sense_id, p_known, status, evidence_count'
+            'sense_id, p_known, status, evidence_count, ' + ', '.join(_TEST_COUNTS)
         ).eq('user_id', user_id).in_('sense_id', part).execute().data or []:
-            out[str(k['sense_id'])] = {'p': float(k['p_known']), 'status': k.get('status'), 'n': k.get('evidence_count') or 0}
+            out[str(k['sense_id'])] = {'p': float(k['p_known']), 'status': k.get('status'),
+                                       'n': k.get('evidence_count') or 0, 'tested': _is_tested(k)}
     return out
+
+
+def _rate_untested(knowledge: dict, freq: dict[int, Optional[float]], ability: float) -> None:
+    """Apply the untested-row rule of ``_p_with_prior`` in place: ``p`` becomes the figure every reader of
+    the payload (the drill rule here and on the page, the unknown share) uses as it stands."""
+    for sid, k in knowledge.items():
+        if not k.pop('tested', True) and int(sid) in freq:
+            k['p'] = max(k['p'], prior_p_known(freq[int(sid)], ability))
 
 
 def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = None,
@@ -348,12 +375,25 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
 
 
 def _ability_zipf(db, user_id: str, language_id: int) -> float:
-    """The learner's definition-mode calibration ability, else the default."""
-    measured = _measured_ability(db, user_id, language_id)
-    return DEFAULT_ABILITY_ZIPF if measured is None else measured
+    """The learner's measured ability, else their stated level's, else the default."""
+    from services.day_boundary import plan_row
+    measured = measured_ability(db, user_id, language_id)
+    if measured is not None:
+        return measured
+    try:
+        level = (plan_row(db, user_id, language_id) or {}).get('stated_level')
+    except Exception as e:  # optional signal, like the measurement
+        logger.info("stated level lookup skipped for %s: %s", user_id, e)
+        level = None
+    return _unmeasured_ability(language_id, level)
 
 
-def _measured_ability(db, user_id: str, language_id: int) -> Optional[float]:
+def _unmeasured_ability(language_id: int, level: Optional[str]) -> float:
+    stated = stated_level.ability_zipf(language_id, level)
+    return DEFAULT_ABILITY_ZIPF if stated is None else stated
+
+
+def measured_ability(db, user_id: str, language_id: int) -> Optional[float]:
     """The learner's definition-mode calibration ability, or None.
 
     ``user_calibration_state`` is keyed (user, language, mode); only the
@@ -408,6 +448,7 @@ def build_prestudy_payload(db, test: dict, user_id: str, gloss_language_id: Opti
     )
     q_sense_ids = sorted({int(s) for q in questions for s in (q.get('sense_ids') or []) if s})
     extra_ids = sorted(set(q_sense_ids) - set(sense_ids))
+    _rate_untested(knowledge, {int(sid): s.get('freq') for sid, s in senses.items()}, ability)
     drill = [s for s in drill_sense_ids(sense_ids, senses, knowledge, ability) if s in with_exercises]
     produce_l1 = resolve_produce_l1(language_id, gloss_language_id)
     extra_senses, extra_knowledge, exercises, can_produce = run_parallel(
@@ -418,6 +459,7 @@ def build_prestudy_payload(db, test: dict, user_id: str, gloss_language_id: Opti
         lambda: produce_available(db, test, produce_l1),
     )
     senses.update(extra_senses)
+    _rate_untested(extra_knowledge, {int(sid): s.get('freq') for sid, s in extra_senses.items()}, ability)
     knowledge.update(extra_knowledge)
     freq = {int(sid): s.get('freq') for sid, s in senses.items()}
     plan = share_plan(sense_ids, _p_known_fn(knowledge, freq, ability))
@@ -1104,12 +1146,14 @@ def plan_for_tests(db, user_id: str, language_id: int, tests: list[dict]) -> dic
     if not all_ids:
         return {}
     knowledge = {str(k['sense_id']): {'p': float(k['p_known']), 'status': k.get('status'),
-                                      'n': k.get('evidence_count') or 0}
+                                      'n': k.get('evidence_count') or 0, 'tested': bool(k.get('tested', True))}
                  for k in (bundle.get('knowledge') or [])}
     freq: dict[int, Optional[float]] = {int(r['id']): r.get('frequency_rank')
                                         for r in (bundle.get('freq') or [])}
     raw_ability = bundle.get('ability_zipf')
-    ability = float(raw_ability) if raw_ability is not None else DEFAULT_ABILITY_ZIPF
+    ability = (float(raw_ability) if raw_ability is not None
+               else _unmeasured_ability(language_id, bundle.get('stated_level')))
+    _rate_untested(knowledge, freq, ability)
     with_exercises = {int(s) for s in (bundle.get('with_exercises') or [])}
 
     p = _p_known_fn(knowledge, freq, ability)

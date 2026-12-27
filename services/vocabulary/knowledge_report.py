@@ -22,7 +22,8 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Mapping, Optional, Sequence
 
 from config import Config
-from services import request_cache
+from services import placement_design, request_cache, stated_level
+from services.day_boundary import plan_row
 from services.optional_rpc import call_bundle
 from services.vocabulary import knowledge_estimate as ke
 from services.vocabulary import word_lists
@@ -373,6 +374,31 @@ def list_coverage(db, user_id: str, language_id: int) -> tuple[list, bool]:
     return lists, False
 
 
+def goal_level(db, user_id: str, language_id: int, lists: Sequence[Mapping]) -> Optional[str]:
+    """The level of the first list the learner said they are at, the page's goal until they pick one.
+    None when they have not said, or are not sure."""
+    try:
+        stated = (plan_row(db, user_id, int(language_id)) or {}).get('stated_level')
+    except Exception as exc:
+        logger.info('stated level unreadable user=%s lang=%s (%s)', short_id(user_id), language_id, exc)
+        return None
+    codes = lists[0]['level_codes'] if lists else []
+    if stated == stated_level.NEW:
+        return codes[0] if codes else None
+    return next((c for c in codes if placement_design.level_code(language_id, c) == stated), None)
+
+
+def placement_done(db, user_id: str, language_id: int) -> bool:
+    """True when a placement of this language has a result, so the page does not ask for one again."""
+    try:
+        return bool(db.table('calibration_sessions').select('id').eq('user_id', user_id)
+                    .eq('mode', 'placement').eq('word_language_id', int(language_id))
+                    .not_.is_('result', 'null').limit(1).execute().data)
+    except Exception as exc:
+        logger.info('placements unreadable user=%s lang=%s (%s)', short_id(user_id), language_id, exc)
+        return False
+
+
 def next_level(lists: Sequence[Mapping]) -> Optional[dict]:
     """The lowest level of the first list still under ``NEXT_LEVEL_SHARE`` rated known."""
     for level in (lists[0]['levels'] if lists else []):
@@ -627,6 +653,7 @@ def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = Non
 
     level, enforced = report_detail_level(db, user_id)
     lists, lists_unavailable = list_coverage(db, user_id, language_id)
+    placed = placement_done(db, user_id, language_id)
     upcoming = next_level(lists)
     watch = rpc.get('watchlist') or {}
     tracked_words = _num(tracked.get('words'))
@@ -647,6 +674,8 @@ def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = Non
         'tracked_words': tracked_words,
         'groups': _groups_block(est_bands, frame, bool(est.get('shown')), rpc.get('groups') or []),
         'lists': lists,
+        'goal_level': goal_level(db, user_id, language_id, lists),
+        'placement_done': placed,
         'lists_unavailable': bool(lists_unavailable),
         'watchlist': dict(watch) if _num(watch.get('items')) > 0 else None,
         'growth': growth,

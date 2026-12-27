@@ -45,10 +45,15 @@ per-call cap.
 `services/prestudy.py::_ability_zipf(db, user_id, language_id) -> float` reads
 `user_calibration_state.ability_zipf` filtered to `mode = MODE_DEFINITION` (`'definition'`, from
 `services/calibration_service.py`) and returns `DEFAULT_ABILITY_ZIPF` (5.0) when there is no such row, the
-value is NULL or the read fails (logged at INFO). Only the definition mode measures word knowledge; a
+value is NULL or the read fails (logged at INFO). **Since 2026-12-27** the learner's stated level comes before that default
+([[decisions/ADR-094-stated-level-stands-in-for-ability]]). Only the definition mode measures word knowledge; a
 pronunciation ability measures reading, so other modes never feed this prior. Used by
 `build_prestudy_payload` (page payload) and by `plan_for_tests` when the SQL bundle is absent. The SQL twin
 (`prestudy_plan_inputs`) applies the same filter (live).
+
+**Untested words (ADR-094).** A knowledge row with no answer about the word itself (`_TEST_COUNTS` all 0) is raised to the prior
+(`_rate_untested`), never lowered, before the drill rule and the share are computed. A word missed in a placement is tested. The bundle
+returns `tested` and `stated_level` (`migrations/stated_level_ability.sql`, applied 2026-12-27).
 
 ## Database Impact
 

@@ -110,6 +110,8 @@ class CalibrationError(Exception):
 MODE_DEFINITION = 'definition'
 MODE_PRONUNCIATION = 'pronunciation'
 MODES = (MODE_DEFINITION, MODE_PRONUNCIATION)
+#: services/calibration_placement.py MODE; not a mode this service starts.
+MODE_PLACEMENT = 'placement'
 
 #: Languages with enough stored readings to run pronunciation mode. English has
 #: 21 senses with a pronunciation out of 6,555 (0.3%), so an English
@@ -317,11 +319,11 @@ def discard_unanswered(user_id: str, session: dict) -> int:
 
 
 def _log_likelihood(points: list[tuple[float, bool]], slope: float,
-                    midpoint: float) -> float:
+                    midpoint: float, guess: float = GUESS_RATE) -> float:
     """Log-likelihood of the responses under a guess-floored logistic.
 
-    p(z) = c + (1 - c) * sigma(slope * (z - midpoint)), with c fixed at the
-    1-in-4 guess rate. `midpoint` is the Zipf at which *true knowledge* is 0.5,
+    p(z) = c + (1 - c) * sigma(slope * (z - midpoint)), with c = ``guess``, the
+    1-in-4 guess rate unless given. `midpoint` is the Zipf at which *true knowledge* is 0.5,
     so the observed accuracy there is 0.625, not 0.5 — the guess floor lifts the
     whole curve and is exactly what the band-interpolation estimator ignored.
     """
@@ -335,7 +337,7 @@ def _log_likelihood(points: list[tuple[float, bool]], slope: float,
             knowledge = 1.0
         else:
             knowledge = 1.0 / (1.0 + math.exp(-x))
-        p = GUESS_RATE + (1.0 - GUESS_RATE) * knowledge
+        p = guess + (1.0 - guess) * knowledge
         p = min(max(p, 1e-9), 1.0 - 1e-9)
         total += math.log(p) if correct else math.log(1.0 - p)
     return total
@@ -440,6 +442,42 @@ def _fit_ability(points: list[tuple[float, bool]]) -> tuple[Optional[float], Opt
     return zipf_85, zipf_50
 
 
+#: Slope of the frequency prior every reader of the ability uses (services/prestudy.py ``prior_p_known``,
+#: SQL ``recommended_tests_ranked``).
+_PRIOR_SLOPE = 1.5
+
+
+def _fit_ability_with_skips(points: list[tuple[float, bool]], skips: int) -> Optional[float]:
+    """zipf_85 of answers that include "I don't know" (placements, ADR-094); None when not measured.
+
+    ``skips`` of the wrong answers were "I don't know". A learner who skips part of what they do not know
+    guesses only on the rest, so P(right) = K + (1 - K)(1 - s)/4, with s the share of unknown words
+    skipped: wrong picks are 3/4 of the guesses, so s = skips / (skips + wrong picks * 4/3).
+
+    One parameter: K is the prior's own curve, so a placement of 40-60 words is enough, and the ability is
+    the one that makes the prior fit the answers best. None under the rules of :func:`_fit_ability`: too few
+    answers, all alike, a crossing outside the words asked, or a curve no better than one constant accuracy.
+    """
+    if len(points) < MIN_RESPONSES_FOR_FIT or len({c for _, c in points}) < 2:
+        return None
+    lo, hi = min(z for z, _ in points), max(z for z, _ in points)
+    if hi - lo < 0.5:
+        return None
+    wrong_picks = sum(1 for _, c in points if not c) - skips
+    guess = GUESS_RATE * (1.0 - skips / (skips + wrong_picks / (1.0 - GUESS_RATE)))
+
+    def fit(ability: float) -> float:
+        return _log_likelihood(points, _PRIOR_SLOPE, ability - _LOGIT_85 / _PRIOR_SLOPE, guess)
+
+    coarse = max((lo - 0.1 + 0.1 * i for i in range(int((hi - lo) / 0.1) + 3)), key=fit)
+    best = max((coarse - 0.1 + 0.01 * i for i in range(21)), key=fit)
+    accuracy = sum(1 for _, c in points if c) / len(points)
+    constant = sum(math.log(accuracy if c else 1.0 - accuracy) for _, c in points)
+    if not lo <= best <= hi or fit(best) <= constant:
+        return None
+    return round(best, 2)
+
+
 def _fit_points(db, session_id: str) -> list[tuple[float, bool]]:
     """Raw (zipf, correct) pairs for a session — the fit's input."""
     rows = (db.table('calibration_responses')
@@ -524,41 +562,57 @@ def pooled_ability(user_id: str, language_id: int,
     Modes are pooled separately, never averaged together: 'definition' measures
     vocabulary knowledge and 'pronunciation' measures reading ability, and the
     consumer of this number (test selection) wants the former.
+
+    A placement also measures vocabulary knowledge: the meaning answers of every
+    placement that reached a result, and was not answered too fast to be read,
+    join the 'definition' pool (ADR-094). Its readings and extra questions do not.
+    A pool that holds a placement is fitted by :func:`_fit_ability_with_skips`.
     """
     db = get_supabase_admin()
 
-    sessions = (db.table('calibration_sessions')
-                  .select('id')
+    modes = [mode, MODE_PLACEMENT] if mode == MODE_DEFINITION else [mode]
+    sessions = [s for s in (db.table('calibration_sessions')
+                  .select('id, mode, result')
                   .eq('user_id', user_id)
                   .eq('word_language_id', int(language_id))
-                  .eq('mode', mode)
+                  .in_('mode', modes)
                   .limit(1000)
                   .execute().data) or []
+                if s['mode'] != MODE_PLACEMENT
+                or (s.get('result') and not s['result'].get('fast'))]
+    with_placement = any(s['mode'] == MODE_PLACEMENT for s in sessions)
     session_ids = [s['id'] for s in sessions]
     if not session_ids:
         return {'ability_zipf': None, 'ability_se': None, 'items_answered': 0,
                 'sessions_pooled': 0, 'bands': []}
 
     points: list[tuple[float, bool]] = []
+    skips = 0
     band_counts: dict[int, list[int]] = {}
     for start in range(0, len(session_ids), 50):
         chunk = session_ids[start:start + 50]
         rows = (db.table('calibration_responses')
-                  .select('anchor_zipf, is_correct, zipf_band')
+                  .select('anchor_zipf, is_correct, zipf_band, item_kind, probe_kind, '
+                          'chosen_sense_id, chosen_position')
                   .in_('session_id', chunk)
                   .not_.is_('is_correct', 'null')
                   .not_.is_('anchor_zipf', 'null')
                   .limit(5000)
                   .execute().data) or []
         for r in rows:
+            # Placement rows only: readings and extra questions are not vocabulary answers.
+            if r.get('item_kind') not in (None, 'meaning') or r.get('probe_kind'):
+                continue
             correct = bool(r['is_correct'])
+            if not correct and r.get('chosen_sense_id') is None and r.get('chosen_position') is None:
+                skips += 1
             points.append((float(r['anchor_zipf']), correct))
             if r.get('zipf_band') is not None:
                 slot = band_counts.setdefault(int(r['zipf_band']), [0, 0])
                 slot[0] += 1
                 slot[1] += 1 if correct else 0
 
-    zipf_85, _zipf_50 = _fit_ability(points)
+    zipf_85 = _fit_ability_with_skips(points, skips) if with_placement else _fit_ability(points)[0]
     return {
         'ability_zipf': zipf_85,
         'ability_se': expected_sd(len(points)) if zipf_85 is not None else None,

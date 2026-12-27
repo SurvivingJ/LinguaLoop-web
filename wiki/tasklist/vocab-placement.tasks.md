@@ -492,9 +492,9 @@ same mapping as TASK-1074.
 
 ---
 
-## TASK-1083: Placement feeds test selection and the guarded rating writer [?]
+## TASK-1083: Placement feeds test selection and the guarded rating writer
 
-**Status:** [?] Blocked — OQ33 of the Knowledge Report (how a skip is scored in the ability fit) and PQ19
+**Status:** [x] Done (repo) (2026-12-27) — [[decisions/ADR-094-stated-level-stands-in-for-ability]]. The writer's decisions stay in `user_skill_rating_adjustments`, not in `result.rating_decisions` (2 KB limit)
 **Feature:** vocab-placement
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -512,10 +512,10 @@ If OQ33 chooses a skip-aware fit, this task does three things:
 If OQ33 chooses "label each", close this task as won't-do.
 
 **Acceptance Criteria:**
-- [ ] Written in its own short ADR revision of ADR-059 decision 6 before code.
-- [ ] A pooled definition fit over one check session and one placement equals a fit over the union of their
+- [x] Written in its own short ADR revision of ADR-059 decision 6 before code.
+- [x] A pooled definition fit over one check session and one placement equals a fit over the union of their
   meaning answers under the chosen likelihood; readings and probes are excluded.
-- [ ] The rating writer is called once per finished placement and not for a fast-flagged one; its G1–G6
+- [x] The rating writer is called once per finished placement and not for a fast-flagged one; its G1–G6
   decisions are stored in `result.rating_decisions`.
 
 **Files to Create / Modify:**
@@ -1019,7 +1019,7 @@ are excluded too.
 | TASK-1080 | vocab-placement | Placement service and routes | Done (repo) | L | TASK-1077, TASK-1078, TASK-1079 |
 | TASK-1081 | vocab-placement | Placement evidence: pair-based BKT, A2/A2r on the native sense (LIVE-DB, owner) | Done (repo), awaiting live apply | L | TASK-1076, TASK-1080 |
 | TASK-1082 | vocab-placement | Intro drill (and prestudy) show zh pinyin for diacritic-only readings | Done (repo) | S | — |
-| TASK-1083 | vocab-placement | Placement feeds test selection and the rating writer | [?] OQ33 | M | TASK-1080 |
+| TASK-1083 | vocab-placement | Placement feeds test selection and the rating writer | [x] Done (repo) | M | TASK-1080 |
 | TASK-1084 | vocab-placement | Placement page and i18n | Done (repo) | L | TASK-1080 |
 | TASK-1085 | vocab-placement | Entry points incl. onboarding gate | Done 2026-11-27 | S | TASK-1084, TASK-1040 |
 | TASK-1086 | vocab-placement | Report integration (LIVE-DB, owner) | [ ] | L | TASK-1078, TASK-1079, TASK-1081, TASK-1036, TASK-1039, TASK-1040, TASK-1044 |

@@ -35,6 +35,20 @@ The same orchestrator with no choices to make: works through the queue using env
 python -m scripts.run_test_generation --dry-run
 ```
 
+## `write_test_explanations.py`
+
+Writes the explanation shown under each question on the result screen (`questions.answer_explanation`, English), for questions that have none. Sonnet writes, code checks the length and that every quote is in the passage, and a second Sonnet call reviews against the passage. Questions whose stored answer the passage does not support are listed (`unsupported` in the run files) and not uploaded. Test generation does not write explanations: run this after a batch of new tests.
+
+- **Writes:** `upload --apply` fills empty `questions.answer_explanation` only
+- **Cost:** none (`claude -p`)
+- **Options:** `{prepare,run,report,export,upload} --run-dir RUN_DIR [--file FILE] [--language {zh,en,ja,...}] [--workers 6] [--limit N] [--apply]`
+
+```bash
+python scripts/write_test_explanations.py prepare --run-dir RUN
+python scripts/write_test_explanations.py run --run-dir RUN --workers 12
+python scripts/write_test_explanations.py upload --run-dir RUN --apply
+```
+
 ## `run_topic_generation.py`
 
 Invents new topics (`TOPIC_DAILY_QUOTA`, default 5), checks they are not near-duplicates and queues them for tests. Cron entry point; nothing in this repo schedules it today.

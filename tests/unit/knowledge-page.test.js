@@ -462,6 +462,28 @@ describe('knowledge page: your path', () => {
     expect(levels()[1].querySelectorAll('.kn-tile')).toHaveLength(2);
   });
 
+  it('the goal starts at the level the learner said they are at', async () => {
+    await boot({ summary: respond(200, { ...withList(), goal_level: 'N2' }) });
+    expect($('knGoalOpen').textContent).toBe('Goal: N2');
+    expect(levels()[3].classList.contains('kn-node--goal')).toBe(true);
+  });
+
+  it('a goal the learner picked wins over the stated level', async () => {
+    localStorage.setItem('kn.goal.3', JSON.stringify({ goal: 'N4', exam: null }));
+    await boot({ summary: respond(200, { ...withList(), goal_level: 'N2' }) });
+    expect($('knGoalOpen').textContent).toBe('Goal: N4');
+  });
+
+  it('does not ask for a placement again after one', async () => {
+    const s = withList();
+    s.estimate = { ...s.estimate, shown: false, reason: 'need_answers', have: 12 };
+    await boot({ summary: respond(200, s) });
+    expect(document.querySelector('#knHero a[href="/placement"]')).not.toBeNull();
+    await boot({ summary: respond(200, { ...s, placement_done: true }) });
+    expect(document.querySelector('#knHero a[href="/placement"]')).toBeNull();
+    expect(document.querySelector('#knHero a[href="/calibration"]')).not.toBeNull();
+  });
+
   it('the goal and exam date change the path and are remembered', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-12-22T12:00:00'));

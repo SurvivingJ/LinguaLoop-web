@@ -3,11 +3,11 @@
 // TASK-867 frontend). The required session is the server's `queue`; once every
 // required item is done, GET /api/study-session may also return
 //
-//   tail:       null | { reviews_left_items, reviews_left_minutes,
+//   tail:       null | { reviews_left_words, reviews_left_minutes,
 //                        new_words_left, new_words_left_minutes }
 //   tail_queue: [ { kind:'practice', id:'tail_maint_1'|'tail_acq_1', mode, minutes,
 //                   is_bonus:true, is_tail:true, is_completed:false } ]
-//   governor:   { level, overdue_items, ... }
+//   governor:   { level, overdue_words, ... }
 //
 // Tail items are NEVER part of the required queue, so they must not count toward
 // session completion. Kept DOM-free so it can be unit-tested.
@@ -16,7 +16,7 @@
 export function tailCounts(tail) {
   if (!tail) return { reviews: 0, words: 0 };
   return {
-    reviews: Math.max(0, Number(tail.reviews_left_items) || 0),
+    reviews: Math.max(0, Number(tail.reviews_left_words) || 0),
     words: Math.max(0, Number(tail.new_words_left) || 0),
   };
 }

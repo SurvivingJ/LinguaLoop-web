@@ -58,7 +58,6 @@ HISTORICAL_DEFINER_FILES: frozenset[str] = frozenset({
     "task716_local_day_boundary.sql",
     "task740_collapse_difficulty_to_tier_schema.sql",
     "task740_phase5_question_passage_dedup.sql",
-    "task748_get_recommended_tests_vocab_aware.sql",
     "task767_sense_quarantine_guards.sql",
     "task773b_calibration_distractor_cache_misses.sql",
     "wire_volatility_and_exclude_attempted.sql",
@@ -121,7 +120,6 @@ HISTORICAL_CLIENT_GRANT_FILES: frozenset[str] = frozenset({
     "calibration_user_state_and_zipf_to_elo.sql",
     "elo_functions.sql",
     "security_function_grants_group_b.sql",
-    "task747_apply_calibration_to_skill_ratings.sql",
     "task769_calibration_record_answer.sql",
     "task770_calibration_build_items.sql",
     "task772_calibration_anchor_pool.sql",
@@ -133,7 +131,6 @@ HISTORICAL_UID_COMPARE_FILES: frozenset[str] = frozenset({
     "partF_question_attempt_results.sql",
     "partG_qar_drop_response_time.sql",
     "phase3_rpc_fixes.sql",
-    "task747_apply_calibration_to_skill_ratings.sql",
     "wire_volatility_and_exclude_attempted.sql",
 })
 

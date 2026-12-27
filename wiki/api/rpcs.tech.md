@@ -234,7 +234,8 @@ All `@jwt_required`.
 | Method | Path | Handler | Reaches | Client |
 |---|---|---|---|---|
 | GET | `/api/study-plan?language_id=` | `study_plan.get_study_plan` | `study_plan_settings.plan_overview` (`user_study_plans`, `weekly_plan_states`, governor, forecast); `404` when no plan | yes |
-| PUT | `/api/study-plan` | `study_plan.update_study_plan` | `models/study_plan` validation; `update_plan` / `apply_template` (RPC `apply_study_plan_template`); a change to modules, budget scope or new-words-per-day rebuilds today's session (`session_rebuilt`) | yes |
+| PUT | `/api/study-plan` | `study_plan.update_study_plan` | `models/study_plan` validation; `update_plan` / `apply_template` (RPC `apply_study_plan_template`); a change to modules, budget scope or new-words-per-day rebuilds today's session (`session_rebuilt`); a new `stated_level` seeds the untested ratings and rebuilds today | yes |
+| GET | `/api/study-plan/level?language_id=` | `study_plan.get_level` | `{stated_level, levels, measured}` for "Your level" on Me; `404` when no plan | yes |
 | POST | `/api/study-plan/recompute` | `study_plan.recompute_weekly_plan` | `{language_id}`; needs `STUDY_PLAN_ENABLED` (else `400`); RPCs `compute_weekly_plan_load_signals`, `compute_weekly_plan_persist` | yes |
 | GET | `/api/study-plan/templates?language_id=` | `study_plan.get_templates` | `dim_study_plan_templates` | yes |
 | GET | `/api/study-session?language_id=` | `study_session.get_study_session` | `services/study_session/session.build_study_session`: the day's ordered queue of test slots, practice chunks and surface blocks (`daily_test_loads`; `get_or_create_daily_load`) | yes |

@@ -149,6 +149,19 @@ def _flag(fallbacks: list[str], path: str, reason: str) -> None:
     fallbacks.append(f'{path or "<root>"}: {reason}')
 
 
+def drop_mirror(items) -> None:
+    """Take the Traditional copy out of served exercises, in place.
+
+    It is a second copy of every string and no page reads it, so it goes once
+    the learner's script has been chosen. The content object is shared with the
+    process-wide cache: each item gets a copy.
+    """
+    for item in items or []:
+        content = item.get('content') if isinstance(item, dict) else None
+        if isinstance(content, dict) and MIRROR_KEY in content:
+            item['content'] = {k: v for k, v in content.items() if k != MIRROR_KEY}
+
+
 def apply_to_items(items, variant: str, language_id: int) -> int:
     """Apply field selection to every item in a session payload, in place.
 

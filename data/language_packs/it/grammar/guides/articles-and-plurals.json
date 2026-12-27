@@ -1,0 +1,194 @@
+{
+ "topic": "articles-and-plurals",
+ "summary": "The article shows gender, number and the first sound of the next word. Learn a noun with its article: il libro, lo zaino, l'amico, la casa. The one idea that helps: lo and gli go before s plus consonant, z, ps, gn, y; before a vowel use l' in the singular and gli in the masculine plural; il and i take the rest.",
+ "subs": [
+  {
+   "key": "masc-singular",
+   "label": "il, lo or l'",
+   "focus": "First sound of the next word decides: il treno, lo studente, lo zio, l'albero; typical errors: il studente, il zaino, lo amico."
+  },
+  {
+   "key": "fem-singular",
+   "label": "la or l'",
+   "focus": "la strada, la zia, l'amica, l'isola; typical errors: la amica, lo carrying over to feminine nouns (lo spiaggia)."
+  },
+  {
+   "key": "indefinite",
+   "label": "un, uno, una, un'",
+   "focus": "un amico without apostrophe, un'amica with it, uno sport, una stanza; typical errors: un'amico, un studente, un amica."
+  },
+  {
+   "key": "plural-articles",
+   "label": "i, gli, le",
+   "focus": "gli before vowel, s plus consonant and z; le never shortened; typical errors: i studenti, i amici, l'amiche."
+  },
+  {
+   "key": "plural-nouns",
+   "label": "noun endings in the plural",
+   "focus": "-o and -e to -i, -a to -e, no change for città, bar, film, foto; typical errors: le notte, le cittè, i bars."
+  },
+  {
+   "key": "hidden-gender",
+   "label": "gender the ending hides",
+   "focus": "il problema, il cinema, la mano, la foto, la moto; typical errors: la problema, il mano."
+  },
+  {
+   "key": "odd-plurals",
+   "label": "uova, dita, braccia, amici, laghi",
+   "focus": "le uova, le dita, le braccia, gli amici but le amiche, i laghi; typical errors: gli uovi, i diti, gli amichi."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "masc-singular",
+   "rule": "Before a masculine noun use lo with s plus consonant, z, ps, gn and y, l' with a vowel, and il with most other sounds.",
+   "examples": [
+    {
+     "tl": "Lo zaino è rosso.",
+     "en": "The backpack is red."
+    },
+    {
+     "tl": "L'albero è alto.",
+     "en": "The tree is tall."
+    },
+    {
+     "tl": "Il treno arriva.",
+     "en": "The train is arriving."
+    }
+   ]
+  },
+  {
+   "sub": "fem-singular",
+   "rule": "Before a feminine noun use la with any consonant and l' with a vowel.",
+   "examples": [
+    {
+     "tl": "La strada è lunga.",
+     "en": "The street is long."
+    },
+    {
+     "tl": "L'isola è bella.",
+     "en": "The island is beautiful."
+    }
+   ]
+  },
+  {
+   "sub": "indefinite",
+   "rule": "Un and uno follow il and lo, except that un also goes before a vowel; una becomes un' before a feminine noun with a vowel.",
+   "examples": [
+    {
+     "tl": "Marco è un amico.",
+     "en": "Marco is a friend."
+    },
+    {
+     "tl": "Anna è un'amica.",
+     "en": "Anna is a friend."
+    },
+    {
+     "tl": "È uno sport difficile.",
+     "en": "It is a difficult sport."
+    }
+   ]
+  },
+  {
+   "sub": "plural-articles",
+   "rule": "The plural of il is i, the plural of lo and masculine l' is gli, and the plural of la and feminine l' is le.",
+   "examples": [
+    {
+     "tl": "Gli studenti sono qui.",
+     "en": "The students are here."
+    },
+    {
+     "tl": "Le amiche di Anna sono simpatiche.",
+     "en": "Anna's friends are nice."
+    }
+   ]
+  },
+  {
+   "sub": "plural-nouns",
+   "rule": "Nouns in -o and -e usually take -i, nouns in -a usually take -e; nouns with a final accent, a final consonant or a short form do not change.",
+   "examples": [
+    {
+     "tl": "Le notti sono fredde.",
+     "en": "The nights are cold."
+    },
+    {
+     "tl": "Le città sono grandi.",
+     "en": "The cities are big."
+    },
+    {
+     "tl": "I bar sono chiusi.",
+     "en": "The cafés are closed."
+    }
+   ]
+  },
+  {
+   "sub": "hidden-gender",
+   "rule": "Some nouns hide their gender: many in -ma are masculine, and mano, foto, moto and radio are feminine.",
+   "examples": [
+    {
+     "tl": "Il problema è serio.",
+     "en": "The problem is serious."
+    },
+    {
+     "tl": "La mano è fredda.",
+     "en": "The hand is cold."
+    }
+   ],
+   "note": "Learn these with the article."
+  },
+  {
+   "sub": "odd-plurals",
+   "rule": "A few nouns change gender in the plural (l'uovo, le uova; il dito, le dita), and -co and -go need care: gli amici but i laghi.",
+   "examples": [
+    {
+     "tl": "Le uova sono in frigorifero.",
+     "en": "The eggs are in the fridge."
+    },
+    {
+     "tl": "I laghi sono freddi.",
+     "en": "The lakes are cold."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il studente è bravo.",
+   "right": {
+    "tl": "Lo studente è bravo.",
+    "en": "The student is good."
+   },
+   "why": "S plus consonant takes lo."
+  },
+  {
+   "wrong": "Maria è un amica di Luca.",
+   "right": {
+    "tl": "Maria è un'amica di Luca.",
+    "en": "Maria is a friend of Luca's."
+   },
+   "why": "Feminine una loses its a before a vowel and leaves an apostrophe."
+  },
+  {
+   "wrong": "I amici arrivano.",
+   "right": {
+    "tl": "Gli amici arrivano.",
+    "en": "The friends are arriving."
+   },
+   "why": "Before a vowel the masculine plural is gli."
+  },
+  {
+   "wrong": "La problema è grave.",
+   "right": {
+    "tl": "Il problema è grave.",
+    "en": "The problem is serious."
+   },
+   "why": "Problema ends in -a but is masculine."
+  }
+ ],
+ "cheat": [
+  "s plus consonant or z: lo, uno, gli.",
+  "Vowel: l' in the singular, gli or le in the plural.",
+  "un' only before a feminine noun.",
+  "Accent or consonant at the end: no change in the plural."
+ ]
+}

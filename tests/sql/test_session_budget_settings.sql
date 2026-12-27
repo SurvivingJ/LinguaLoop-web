@@ -454,7 +454,8 @@ BEGIN
     (v_user, s1, v_ls - interval '2 hours'), (v_user, s3, v_ls + interval '3 hours'),
     (v_user, s4, v_ls + interval '1 day 3 hours'), (v_user, s6, NULL);
   gs := public.review_governor_state(v_user, v_lang, v_cur);
-  IF (gs->>'overdue_items')::int <> 1 OR (gs->>'due_items')::int <> 3 OR gs->>'level' <> 'normal'
+  IF (gs->>'overdue_items')::int <> 1 OR (gs->>'due_items')::int <> 3
+     OR (gs->>'overdue_words')::int <> 1 OR (gs->>'due_words')::int <> 3 OR gs->>'level' <> 'normal'
      OR NOT pg_temp.sbs_approx((gs->>'threshold_minutes')::numeric, 3.0)
      OR NOT pg_temp.sbs_approx((gs->>'item_seconds')::numeric, 20.0)
      OR abs((gs->>'overdue_minutes')::numeric - 1 * 20 / 60.0) > 0.01 THEN   -- rounded to 2 decimals

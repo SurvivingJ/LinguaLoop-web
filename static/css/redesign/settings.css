@@ -478,3 +478,10 @@
 .me-page .ld-install [hidden] {
   display: none;
 }
+
+/* Me > Your level: the level chips of the pop-up. */
+.me-level-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

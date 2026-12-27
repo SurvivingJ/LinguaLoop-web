@@ -10,6 +10,7 @@ from routes.common import get_db
 from services.pinyin_format import display_pronunciation
 from services import attempts
 from services.dimension_service import parse_language_id
+from services.optional_rpc import call_twice
 from services.test_service import (
     TestService, NoMatchingAttemptError, get_test_service,
     get_test_content, get_test_skill_ratings, list_tests_with_ratings,
@@ -81,15 +82,15 @@ def get_recommended_tests():
     if not language_id:
         return bad_request("Invalid or missing language_id")
 
-    result = get_db().rpc('get_recommended_tests', {
+    rows = call_twice(get_db(), 'get_recommended_tests', {
         'p_user_id': user_id,
         'p_language_id': language_id
-    }).execute()
+    })
 
     # One entry per passage, the skill closest to the learner's level first:
     # reading a passage and then listening to it tests memory, not listening.
     tests, seen = [], set()
-    for row in result.data or []:
+    for row in rows or []:
         if row.get('test_id') not in seen:
             seen.add(row.get('test_id'))
             tests.append(row)

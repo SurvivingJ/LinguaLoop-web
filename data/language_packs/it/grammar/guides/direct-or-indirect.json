@@ -1,0 +1,144 @@
+{
+ "topic": "direct-or-indirect",
+ "summary": "Some verbs act on a person directly (vedere, aiutare, chiamare: lo, la), others need a in front of the person (telefonare a, chiedere a, dire a: gli, le). Think of the verb with its preposition: telefono a Marco becomes gli telefono, chiamo Marco becomes lo chiamo.",
+ "subs": [
+  {
+   "key": "indirect-verbs",
+   "label": "telefonare, chiedere, dire, rispondere, piacere a",
+   "focus": "gli and le where English has a plain object; typical errors: lo telefono, la chiedo."
+  },
+  {
+   "key": "direct-verbs",
+   "label": "aiutare, ascoltare, aspettare, ringraziare, chiamare",
+   "focus": "lo and la; typical errors: gli aiuto, le ringrazio."
+  },
+  {
+   "key": "two-objects",
+   "label": "dare, mandare, scrivere, regalare, mostrare",
+   "focus": "the thing is direct, the person indirect; typical errors: lo do un libro for the person."
+  },
+  {
+   "key": "gli-or-le",
+   "label": "gli for him and them, le for her",
+   "focus": "typical errors: gli for her in careful Italian, le for them."
+  },
+  {
+   "key": "stressed",
+   "label": "a lui, con lei, per me, chiamo lui",
+   "focus": "after a preposition or for contrast; typical errors: con gli, per lo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "indirect-verbs",
+   "rule": "Verbs that take a before the person use gli (to him, to them) and le (to her).",
+   "examples": [
+    {
+     "tl": "Le telefono stasera.",
+     "en": "I'll phone her this evening."
+    },
+    {
+     "tl": "Gli chiedo un favore.",
+     "en": "I'll ask him a favour."
+    }
+   ]
+  },
+  {
+   "sub": "direct-verbs",
+   "rule": "Verbs with no preposition use lo, la, li and le.",
+   "examples": [
+    {
+     "tl": "La aiuto con i compiti.",
+     "en": "I help her with her homework."
+    },
+    {
+     "tl": "Lo ringrazio.",
+     "en": "I thank him."
+    }
+   ]
+  },
+  {
+   "sub": "two-objects",
+   "rule": "With dare, mandare, scrivere and similar verbs the person who receives is indirect.",
+   "examples": [
+    {
+     "tl": "Gli do il mio numero.",
+     "en": "I give him my number."
+    },
+    {
+     "tl": "Le scrivo una lettera.",
+     "en": "I write her a letter."
+    }
+   ]
+  },
+  {
+   "sub": "gli-or-le",
+   "rule": "Gli is for one man and, in everyday Italian, for them; le is for one woman.",
+   "examples": [
+    {
+     "tl": "Vedo i ragazzi e gli parlo.",
+     "en": "I see the boys and talk to them."
+    },
+    {
+     "tl": "Vedo Anna e le parlo.",
+     "en": "I see Anna and talk to her."
+    }
+   ],
+   "note": "Formal writing also has loro after the verb: parlo loro."
+  },
+  {
+   "sub": "stressed",
+   "rule": "After a preposition, or to contrast two people, use me, te, lui, lei, noi, voi, loro.",
+   "examples": [
+    {
+     "tl": "Vengo con lui.",
+     "en": "I'm coming with him."
+    },
+    {
+     "tl": "Chiamo lei, non te.",
+     "en": "I'm calling her, not you."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "La telefono domani.",
+   "right": {
+    "tl": "Le telefono domani.",
+    "en": "I'll phone her tomorrow."
+   },
+   "why": "Telefonare a: indirect."
+  },
+  {
+   "wrong": "Gli aiuto sempre, mio fratello.",
+   "right": {
+    "tl": "Lo aiuto sempre, mio fratello.",
+    "en": "I always help him, my brother."
+   },
+   "why": "Aiutare qualcuno: direct."
+  },
+  {
+   "wrong": "Lo do un consiglio.",
+   "right": {
+    "tl": "Gli do un consiglio.",
+    "en": "I'll give him some advice."
+   },
+   "why": "The person who receives is indirect."
+  },
+  {
+   "wrong": "Esco con gli.",
+   "right": {
+    "tl": "Esco con lui.",
+    "en": "I'm going out with him."
+   },
+   "why": "After a preposition use the stressed form."
+  }
+ ],
+ "cheat": [
+  "Ask: is there an a before the person?",
+  "chiamare lo, telefonare gli.",
+  "gli: him or them. le: her.",
+  "After con, per, di, a: lui, lei, loro."
+ ]
+}

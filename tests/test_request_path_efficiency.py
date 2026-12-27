@@ -141,11 +141,11 @@ def test_native_language_cached_per_process(monkeypatch):
 
 def test_word_stats_only_uses_state_and_minutes_per_word():
     from services.study_session import session
-    state = {'level': 'normal', 'governor': {'due_items': 12, 'item_seconds': 30},
+    state = {'level': 'normal', 'governor': {'due_items': 12, 'due_words': 4, 'item_seconds': 30},
              'quota': 6, 'effective': 5, 'started_today': 2, 'unstarted': 10, 'excluded': []}
     practice = types.SimpleNamespace(new_word_state=lambda u, l: state)
     stats = session.word_stats_only('u1', 1, practice_service=practice, mpnw=lambda: 2.0)
-    assert stats['reviews_due'] == 12 and stats['review_minutes'] == 6.0
+    assert stats['reviews_due'] == 4 and stats['review_minutes'] == 6.0
     assert stats['new_words_left'] == 3 and stats['new_words_minutes'] == 6
 
 

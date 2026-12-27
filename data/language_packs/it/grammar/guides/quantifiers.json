@@ -1,0 +1,162 @@
+{
+ "topic": "quantifiers",
+ "summary": "Molto, tanto, poco and troppo do two jobs. Before a noun they are adjectives and agree: molti amici, molta gente. Before an adjective or with a verb they are adverbs and stay in -o: molto bella, dormo molto. Ogni always takes the singular; tutto takes the article: tutti i giorni.",
+ "subs": [
+  {
+   "key": "before-noun",
+   "label": "molti, molta, poche, troppi",
+   "focus": "agreement with the noun; typical errors: molto amici, tanto gente."
+  },
+  {
+   "key": "before-adjective",
+   "label": "molto bella, troppo cari",
+   "focus": "no agreement before an adjective or adverb; typical errors: molta bella, troppi cari."
+  },
+  {
+   "key": "with-verb",
+   "label": "dormo molto, mi piace tanto",
+   "focus": "typical errors: mi piacciono molti for very much."
+  },
+  {
+   "key": "tutto",
+   "label": "tutto il giorno, tutti i giorni",
+   "focus": "agreement plus article; typical errors: tutti giorni, tutto la settimana."
+  },
+  {
+   "key": "ogni",
+   "label": "ogni giorno, qualsiasi",
+   "focus": "always singular; typical errors: ogni giorni, ogni i giorni."
+  },
+  {
+   "key": "altro",
+   "label": "un altro caffè, gli altri",
+   "focus": "typical errors: un'altro, altro with the wrong ending."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "before-noun",
+   "rule": "Before a noun molto, tanto, poco, troppo and parecchio agree.",
+   "examples": [
+    {
+     "tl": "Ho molti amici.",
+     "en": "I have many friends."
+    },
+    {
+     "tl": "C'è poca acqua.",
+     "en": "There's little water."
+    }
+   ]
+  },
+  {
+   "sub": "before-adjective",
+   "rule": "Before an adjective or an adverb they do not change.",
+   "examples": [
+    {
+     "tl": "Marta è molto stanca.",
+     "en": "Marta is very tired."
+    },
+    {
+     "tl": "Le scarpe sono troppo care.",
+     "en": "The shoes are too expensive."
+    }
+   ]
+  },
+  {
+   "sub": "with-verb",
+   "rule": "With a verb they do not change either.",
+   "examples": [
+    {
+     "tl": "Lavoriamo troppo.",
+     "en": "We work too much."
+    },
+    {
+     "tl": "Questa canzone mi piace molto.",
+     "en": "I like this song a lot."
+    }
+   ]
+  },
+  {
+   "sub": "tutto",
+   "rule": "Tutto agrees and is normally followed by the article.",
+   "examples": [
+    {
+     "tl": "Ho dormito tutta la notte.",
+     "en": "I slept all night."
+    },
+    {
+     "tl": "Lavoro tutti i giorni.",
+     "en": "I work every day."
+    }
+   ]
+  },
+  {
+   "sub": "ogni",
+   "rule": "Ogni never changes and takes a singular noun.",
+   "examples": [
+    {
+     "tl": "Ogni giorno leggo il giornale.",
+     "en": "I read the newspaper every day."
+    },
+    {
+     "tl": "Ogni studente ha un libro.",
+     "en": "Every student has a book."
+    }
+   ]
+  },
+  {
+   "sub": "altro",
+   "rule": "Altro agrees with its noun; un'altra has an apostrophe, un altro does not.",
+   "examples": [
+    {
+     "tl": "Vorrei un altro caffè.",
+     "en": "I'd like another coffee."
+    },
+    {
+     "tl": "Vuoi un'altra birra?",
+     "en": "Would you like another beer?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ho molto amici.",
+   "right": {
+    "tl": "Ho molti amici.",
+    "en": "I have many friends."
+   },
+   "why": "Before a noun it agrees."
+  },
+  {
+   "wrong": "Giulia è molta simpatica.",
+   "right": {
+    "tl": "Giulia è molto simpatica.",
+    "en": "Giulia is very nice."
+   },
+   "why": "Before an adjective it does not change."
+  },
+  {
+   "wrong": "Lavoro tutti giorni.",
+   "right": {
+    "tl": "Lavoro tutti i giorni.",
+    "en": "I work every day."
+   },
+   "why": "Tutto needs the article."
+  },
+  {
+   "wrong": "Ogni giorni vado a scuola.",
+   "right": {
+    "tl": "Ogni giorno vado a scuola.",
+    "en": "I go to school every day."
+   },
+   "why": "Ogni takes the singular."
+  }
+ ],
+ "cheat": [
+  "Noun after it: agree.",
+  "Adjective or verb: -o.",
+  "tutto plus article.",
+  "ogni plus singular."
+ ]
+}

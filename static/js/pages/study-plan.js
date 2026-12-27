@@ -441,7 +441,7 @@
       return;
     }
     note.textContent = T(DS + 'governor.' + key, {
-      reviews: countPhrase('reviews', governor.overdue_items || 0),
+      reviews: countPhrase('reviews', governor.overdue_words || 0),
     });
     note.classList.remove('d-none');
   }

@@ -427,15 +427,33 @@ async function loadSession({ resume = null } = {}) {
   return false;
 }
 
+/**
+ * The start card's title: "1 test · 1 pre-study · 5 practice · 7 left today".
+ * It counts what the plan below it counts: optional tests (`is_bonus`) are left
+ * out, and flashcards, translation and repair blocks are practice (TASK-714).
+ * With only optional tests left, those are what it counts.
+ */
+export function summaryLine(queue) {
+  const planned = queue.filter((q) => !q.is_bonus);
+  const items = planned.some((q) => !q.is_completed) ? planned : queue;
+  const count = (test) => items.filter(test).length;
+  const tests = count((q) => q.kind === 'test');
+  const prestudy = count((q) => q.kind === 'prestudy');
+  const practice = items.length - tests - prestudy;
+  const left = count((q) => !q.is_completed);
+  const parts = [];
+  if (tests === 1) parts.push(T('session.summary_tests_one', null, '1 test'));
+  else if (tests) parts.push(T('session.summary_tests', { n: tests }, `${tests} tests`));
+  if (prestudy) parts.push(T('session.summary_prestudy', { n: prestudy }, `${prestudy} pre-study`));
+  if (practice) parts.push(T('session.summary_practice', { n: practice }, `${practice} practice`));
+  parts.push(T('session.summary_left', { n: left }, `${left} left today`));
+  return parts.join(' · ');
+}
+
 function renderStart() {
   const total = session.queue.length;
   const done = session.queue.filter((q) => q.is_completed).length;
   const remaining = total - done;
-  const tests = session.queue.filter((q) => q.kind === 'test').length;
-  // TASK-714: surface blocks (flashcards / dual_translation) count alongside
-  // practice in the "X tests · Y practice" line rather than vanishing from the
-  // summary — the whole point of planning them is that they are visible study.
-  const practice = session.queue.filter((q) => q.kind !== 'test').length;
 
   if (remaining === 0) {
     // already finished today's load
@@ -444,17 +462,7 @@ function renderStart() {
     return;
   }
 
-  $('sessionStartSummary').textContent = session.practiceOnly
-    ? T(
-        'session.summary_line_practice',
-        { practice, remaining },
-        `${practice} practice · ${remaining} left today`
-      )
-    : T(
-        'session.summary_line',
-        { tests, practice, remaining },
-        `${tests} tests · ${practice} practice · ${remaining} left today`
-      );
+  $('sessionStartSummary').textContent = summaryLine(session.queue);
   const resuming = done > 0;
   $('sessionStartBtnLabel').textContent = resuming
     ? T('session.resume_button', null, 'Resume session')
@@ -1199,7 +1207,7 @@ function renderTailPrompt(data) {
   const gKey = governorKey(data.governor);
   const gEl = $('sessionTailGovernor');
   if (gEl) {
-    const overdue = (data.governor && data.governor.overdue_items) || 0;
+    const overdue = (data.governor && data.governor.overdue_words) || 0;
     gEl.textContent = gKey ? T(gKey, { reviews: countPhrase('reviews', overdue) }, '') : '';
     gEl.classList.toggle('d-none', !gKey);
   }

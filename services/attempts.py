@@ -292,14 +292,13 @@ def track_vocabulary(user_id, test_id, language_id, rpc_result,
             else:
                 pending.append(defer(fn, *args))
 
-        # Flashcards and ladder rows are independent of each other. Frequency
-        # inference can raise p_known, which the ladder step and the quiz
-        # read, so when it will fire everything keeps its original order.
-        if knowledge_svc.crosses_known_threshold(vocab_updates):
-            knowledge_svc.apply_side_effects(user_id, language_id, vocab_updates)
-        else:
-            _run(knowledge_svc.create_flashcards, user_id, language_id, vocab_updates)
-            _run(knowledge_svc.seed_ladder, user_id, language_id, vocab_updates)
+        # Flashcards and ladder rows use the ratings in vocab_updates, so they do
+        # not wait for each other or for frequency inference. The quiz reads the
+        # ratings inference can raise, and contextual inference (below) writes
+        # the same rows, so both come after it.
+        _run(knowledge_svc.create_flashcards, user_id, language_id, vocab_updates)
+        _run(knowledge_svc.seed_ladder, user_id, language_id, vocab_updates)
+        knowledge_svc.infer_from_frequency(user_id, language_id, vocab_updates)
 
         # Contextual inference: dampened update for transcript words not
         # directly tested (disjoint from the question senses the quiz reads)

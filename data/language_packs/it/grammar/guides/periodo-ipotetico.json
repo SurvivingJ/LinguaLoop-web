@@ -1,0 +1,162 @@
+{
+ "topic": "periodo-ipotetico",
+ "summary": "If sentences have three patterns. Real: se piove, resto a casa. Imagined now: se avessi tempo, verrei, with the congiuntivo imperfetto after se and the condizionale in the other half. Imagined in the past: se avessi studiato, avrei superato l'esame. The condizionale never comes straight after se in these sentences.",
+ "subs": [
+  {
+   "key": "real",
+   "label": "se piove, resto a casa",
+   "focus": "indicativo in both halves or the imperative; typical errors: se piova, se pioverebbe."
+  },
+  {
+   "key": "unreal-now",
+   "label": "se avessi tempo, verrei",
+   "focus": "typical errors: se avrei tempo, se ho tempo verrei."
+  },
+  {
+   "key": "unreal-past",
+   "label": "se avessi studiato, avrei superato l'esame",
+   "focus": "typical errors: se avrei studiato, se studiassi for the past."
+  },
+  {
+   "key": "mixed",
+   "label": "se avessi dormito, ora non sarei stanco",
+   "focus": "past condition, present result."
+  },
+  {
+   "key": "form",
+   "label": "fossi, avessi, facessi, dessi, stessi",
+   "focus": "typical errors: fosse for io, dassi, stassi, facesse for io."
+  },
+  {
+   "key": "as-if-magari",
+   "label": "come se fosse, magari fosse vero",
+   "focus": "typical errors: come se è."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "real",
+   "rule": "For something that can really happen, use the presente or the futuro after se; the other half has the presente, the futuro or an imperative.",
+   "examples": [
+    {
+     "tl": "Se piove, resto a casa.",
+     "en": "If it rains, I'll stay at home."
+    },
+    {
+     "tl": "Se vedi Anna, salutala.",
+     "en": "If you see Anna, say hello to her."
+    }
+   ]
+  },
+  {
+   "sub": "unreal-now",
+   "rule": "For something imagined now or unlikely, use se plus congiuntivo imperfetto and the condizionale presente.",
+   "examples": [
+    {
+     "tl": "Se avessi tempo, verrei.",
+     "en": "If I had time, I'd come."
+    },
+    {
+     "tl": "Se fossi ricco, viaggerei.",
+     "en": "If I were rich, I'd travel."
+    }
+   ]
+  },
+  {
+   "sub": "unreal-past",
+   "rule": "For something that did not happen, use se plus congiuntivo trapassato and the condizionale passato.",
+   "examples": [
+    {
+     "tl": "Se avessi studiato, avrei superato l'esame.",
+     "en": "If I had studied, I would have passed the exam."
+    },
+    {
+     "tl": "Se fossi partita prima, ti avrei visto.",
+     "en": "If I had left earlier, I would have seen you."
+    }
+   ]
+  },
+  {
+   "sub": "mixed",
+   "rule": "A past condition can have a result now: trapassato after se, condizionale presente in the other half.",
+   "examples": [
+    {
+     "tl": "Se avessi dormito, ora non sarei stanco.",
+     "en": "If I had slept, I wouldn't be tired now."
+    },
+    {
+     "tl": "Se avessi accettato, ora vivrei a Parigi.",
+     "en": "If I had accepted, I'd be living in Paris now."
+    }
+   ]
+  },
+  {
+   "sub": "form",
+   "rule": "The congiuntivo imperfetto has -ssi for io and tu, -sse for lui and lei: fossi, avessi, facessi, dicessi, dessi, stessi.",
+   "examples": [
+    {
+     "tl": "Se io fossi in te, partirei.",
+     "en": "If I were you, I'd leave."
+    },
+    {
+     "tl": "Se lei potesse, verrebbe.",
+     "en": "If she could, she would come."
+    }
+   ]
+  },
+  {
+   "sub": "as-if-magari",
+   "rule": "Come se and magari, meaning if only, also take the congiuntivo imperfetto or trapassato.",
+   "examples": [
+    {
+     "tl": "Parla come se sapesse tutto.",
+     "en": "He talks as if he knew everything."
+    },
+    {
+     "tl": "Magari fosse vero!",
+     "en": "If only it were true!"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Se avrei soldi, comprerei una barca.",
+   "right": {
+    "tl": "Se avessi soldi, comprerei una barca.",
+    "en": "If I had money, I'd buy a boat."
+   },
+   "why": "Never the condizionale right after se here."
+  },
+  {
+   "wrong": "Se sarei in te, non lo farei.",
+   "right": {
+    "tl": "Se fossi in te, non lo farei.",
+    "en": "If I were you, I wouldn't do it."
+   },
+   "why": "After se: congiuntivo imperfetto."
+  },
+  {
+   "wrong": "Se avrei saputo, ti avrei chiamato.",
+   "right": {
+    "tl": "Se avessi saputo, ti avrei chiamato.",
+    "en": "If I had known, I would have called you."
+   },
+   "why": "Past: se plus trapassato."
+  },
+  {
+   "wrong": "Se piova domani, restiamo qui.",
+   "right": {
+    "tl": "Se piove domani, restiamo qui.",
+    "en": "If it rains tomorrow, we'll stay here."
+   },
+   "why": "A real possibility takes the indicativo."
+  }
+ ],
+ "cheat": [
+  "Real: indicativo after se.",
+  "Imagined now: se avessi, verrei.",
+  "Imagined past: se avessi fatto, sarei venuto.",
+  "Never se avrei, se sarei."
+ ]
+}

@@ -65,6 +65,11 @@
                     <span><b data-i18n="me.language">Language</b><small id="meLanguageCurrent" data-me-t="me.language_selection_sub">Change the language you are studying</small></span>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
                 </button>
+                {# Shown by profile.js once the learner has a study plan for the language. #}
+                <button type="button" class="ld-set" id="meLevelRow" data-bs-toggle="modal" data-bs-target="#meLevelSheet" aria-haspopup="dialog" hidden>
+                    <span><b data-i18n="me.level">Your level</b><small id="meLevelCurrent"></small></span>
+                    <span class="ld-set__chev" aria-hidden="true">›</span>
+                </button>
                 <button type="button" class="ld-set" id="meThemeRow" data-bs-toggle="modal" data-bs-target="#meThemeSheet" aria-haspopup="dialog">
                     <span><b data-i18n="theme.picker_title">Colour theme</b><small id="meThemeCurrent"></small></span>
                     <span class="ld-set__chev" aria-hidden="true">›</span>
@@ -191,6 +196,23 @@
 </div>
 
 <!-- Colour theme sheet (bottom sheet on phones) -->
+<div class="modal fade" id="meLevelSheet" tabindex="-1" aria-labelledby="meLevelSheetTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title ld-h2" id="meLevelSheetTitle" data-i18n="me.level">Your level</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" data-i18n-aria="common.close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="ld-small ld-muted" id="meLevelHint"></p>
+                <div class="me-level-choices" id="meLevelChoices" role="group" aria-labelledby="meLevelSheetTitle"></div>
+                <p class="ld-small ld-muted mt-2" id="meLevelStatus" role="status" aria-live="polite"></p>
+                <a class="ld-btn ld-btn--sm ld-btn--ghost" href="{{ url_for('placement_page') }}" data-i18n="placement.title">Vocabulary placement</a>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade me-theme-sheet" id="meThemeSheet" tabindex="-1" aria-labelledby="meThemeSheetTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">

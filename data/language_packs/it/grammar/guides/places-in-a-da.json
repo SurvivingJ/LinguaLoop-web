@@ -1,0 +1,162 @@
+{
+ "topic": "places-in-a-da",
+ "summary": "Three prepositions do most of the work for places: a with cities, in with countries and regions, da with people. Many everyday places are fixed phrases to learn whole: a casa, a scuola, in ufficio, in banca, al mare, in montagna. Going to and being in take the same preposition.",
+ "subs": [
+  {
+   "key": "city-country",
+   "label": "a Roma, in Italia",
+   "focus": "a plus city, in plus country, region, large island; typical errors: in Roma, a Italia."
+  },
+  {
+   "key": "shops-rooms",
+   "label": "in banca, in cucina, in farmacia",
+   "focus": "in plus shops in -ia, rooms and many public places; typical errors: alla banca, a cucina."
+  },
+  {
+   "key": "a-places",
+   "label": "a casa, a scuola, al cinema, al mare",
+   "focus": "fixed phrases with a, with or without article; typical errors: in casa for to home, in scuola, in cinema."
+  },
+  {
+   "key": "da-people",
+   "label": "dal medico, da Maria, da me",
+   "focus": "da for someone's home or workplace; typical errors: al medico, a Maria."
+  },
+  {
+   "key": "transport",
+   "label": "in treno, a piedi, con il treno delle otto",
+   "focus": "in plus vehicle, a piedi, con plus article when the vehicle is specified; typical errors: per treno, in piedi for on foot."
+  },
+  {
+   "key": "origin",
+   "label": "di Milano, da Milano",
+   "focus": "sono di for where you were born, vengo da for where you come from; typical errors: sono da Milano."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "city-country",
+   "rule": "Use a with a city or a small island and in with a country, a region, a continent or a large island.",
+   "examples": [
+    {
+     "tl": "Abito a Firenze.",
+     "en": "I live in Florence."
+    },
+    {
+     "tl": "Andiamo in Sicilia.",
+     "en": "We're going to Sicily."
+    }
+   ]
+  },
+  {
+   "sub": "shops-rooms",
+   "rule": "Use in, normally without article, for rooms, shops in -ia and many everyday places.",
+   "examples": [
+    {
+     "tl": "Papà è in cucina.",
+     "en": "Dad is in the kitchen."
+    },
+    {
+     "tl": "Vado in farmacia.",
+     "en": "I'm going to the chemist's."
+    }
+   ]
+  },
+  {
+   "sub": "a-places",
+   "rule": "Some places go with a: a casa, a scuola, a teatro, a letto without article, al cinema, al mare, al ristorante, alla stazione with it.",
+   "examples": [
+    {
+     "tl": "I ragazzi sono a scuola.",
+     "en": "The children are at school."
+    },
+    {
+     "tl": "Stasera andiamo al cinema.",
+     "en": "Tonight we're going to the cinema."
+    }
+   ]
+  },
+  {
+   "sub": "da-people",
+   "rule": "Use da plus the person for that person's home, shop or office.",
+   "examples": [
+    {
+     "tl": "Vado dal dentista.",
+     "en": "I'm going to the dentist's."
+    },
+    {
+     "tl": "Stasera siamo da Maria.",
+     "en": "Tonight we're at Maria's."
+    }
+   ]
+  },
+  {
+   "sub": "transport",
+   "rule": "A means of transport takes in without article; on foot is a piedi; a particular train or car takes con plus article.",
+   "examples": [
+    {
+     "tl": "Vengo in autobus.",
+     "en": "I come by bus."
+    },
+    {
+     "tl": "Parto con il treno delle nove.",
+     "en": "I'm leaving on the nine o'clock train."
+    }
+   ]
+  },
+  {
+   "sub": "origin",
+   "rule": "Essere di says your home town; venire da says the place you come from.",
+   "examples": [
+    {
+     "tl": "Sono di Napoli.",
+     "en": "I'm from Naples."
+    },
+    {
+     "tl": "Vengo dalla Spagna.",
+     "en": "I come from Spain."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Abito in Roma.",
+   "right": {
+    "tl": "Abito a Roma.",
+    "en": "I live in Rome."
+   },
+   "why": "A city takes a."
+  },
+  {
+   "wrong": "Domani vado al medico.",
+   "right": {
+    "tl": "Domani vado dal medico.",
+    "en": "Tomorrow I'm going to the doctor's."
+   },
+   "why": "A person takes da."
+  },
+  {
+   "wrong": "Vado a banca.",
+   "right": {
+    "tl": "Vado in banca.",
+    "en": "I'm going to the bank."
+   },
+   "why": "Banca is one of the places that take in."
+  },
+  {
+   "wrong": "Sono da Torino.",
+   "right": {
+    "tl": "Sono di Torino.",
+    "en": "I'm from Turin."
+   },
+   "why": "With essere the home town takes di."
+  }
+ ],
+ "cheat": [
+  "City a, country in, person da.",
+  "Rooms and shops in -ia: in.",
+  "in treno, in macchina, but a piedi.",
+  "sono di, vengo da."
+ ]
+}

@@ -279,3 +279,17 @@ def test_t2s_fold_does_not_apply_to_other_languages():
 def test_valid_variants_are_what_the_route_accepts():
     """The route validates against this tuple; keep them in step."""
     assert set(script_serving.VALID_VARIANTS) == {'simplified', 'traditional'}
+
+
+# ---------------------------------------------------------------------------
+# The mirror is not sent to the learner (TASK-1394)
+# ---------------------------------------------------------------------------
+
+def test_the_mirror_is_dropped_without_touching_the_shared_content():
+    shared = {'stem': '发', 'hant': {'stem': '發'}}
+    items = [{'content': shared}, {'content': {'q': 1}}, {'is_gate_marker': True}, {'content': None}]
+    script_serving.drop_mirror(items)
+    assert items == [{'content': {'stem': '发'}}, {'content': {'q': 1}}, {'is_gate_marker': True},
+                     {'content': None}]
+    assert shared['hant'] == {'stem': '發'}       # the process-wide cache still has it
+    script_serving.drop_mirror(None)

@@ -1,0 +1,55 @@
+{
+ "flagged": 0,
+ "fixed": 11,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "negation-01-010": {
+   "v": "fix",
+   "note": "'mai nessuno di' and 'più mai' are not real word groups here"
+  },
+  "negation-01-017": {
+   "v": "fix",
+   "note": "'né anche non' is not a real word group"
+  },
+  "negation-01-018": {
+   "v": "fix",
+   "note": "two impossible word groups, and quasi sempre could be read as right"
+  },
+  "negation-01-021": {
+   "v": "fix",
+   "note": "with the decoy non a correct sentence could be built (non conosce la risposta nessuno)"
+  },
+  "negation-01-022": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "negation-01-024": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "negation-01-026": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "negation-01-027": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "negation-01-028": {
+   "v": "fix",
+   "note": "with the decoy non a correct sentence could be built (non parla francese neanche mio fratello)"
+  },
+  "negation-01-031": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "negation-01-039": {
+   "v": "fix",
+   "note": "muddled sentence with more than one problem; now one clear error"
+  }
+ },
+ "guide_notes": [
+  "Only when nessuno, niente or neanche stands before the verb does non disappear -> When a negative word such as nessuno, niente or neanche stands before the verb, non disappears"
+ ]
+}

@@ -171,10 +171,12 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `idiom_trainer_swarm.py` | [[scripts/drills-and-languages]] |
 | `import_cedict_classifiers.py` | [[scripts/exercises]] |
 | `import_character_components.py` | [[scripts/exercises]] |
+| `italian_conjugator.py` | [[scripts/drills-and-languages]] |
 | `language_pack.py` | [[scripts/drills-and-languages]] |
 | `load_vocab_list.py` | [[scripts/vocabulary-and-senses]] |
 | `measure_entailment_ab.py` | [[scripts/evaluation]] |
 | `measure_judge_flag_rate.py` | [[scripts/evaluation]] |
+| `measure_level_ability.py` | [[scripts/calibration-and-placement]] |
 | `measure_level_bands.py` | [[scripts/calibration-and-placement]] |
 | `measure_selection_quality.py` | [[scripts/evaluation]] |
 | `merge_classifier_curation.py` | [[scripts/exercises]] |
@@ -238,6 +240,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `verify_zh_tone_variants.py` | [[scripts/calibration-and-placement]] |
 | `word_upload_queue.py` | [[scripts/vocabulary-and-senses]] |
 | `write_explanations_headless.py` | [[scripts/exercises]] |
+| `write_test_explanations.py` | [[scripts/tests-and-topics]] |
 
 ## Related Pages
 - [[overview/project.tech]]

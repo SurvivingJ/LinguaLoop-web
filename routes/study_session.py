@@ -19,6 +19,7 @@ Endpoints (all require auth):
 
   POST /api/study-session/seal      (ADR-081) records the full seal once the queue is done
   GET  /api/study-session/seals?language_id=L&month=YYYY-MM → the month's seal calendar
+  POST /api/study-session/month-end       {language_id} → the month whose scroll opens now, or null
 
   POST /api/study-session/complete-block
        Body: { language_id, block_id }   block_id ∈ chunked practice ids
@@ -189,6 +190,21 @@ def get_seals() -> ApiResponse:
     if month is None:
         return bad_request("month must be YYYY-MM")
     return api_success(_seals.month_seals(db, user_id, language_id, month, tz))
+
+
+@study_session_bp.route('/month-end', methods=['POST'])
+@supabase_jwt_required
+@api_errors("Failed to check the month-end scroll")
+def month_end() -> ApiResponse:
+    """Ask to open last month's scroll by itself: ``month`` is 'YYYY-MM' once per learner and month, in
+    the first week of the new month, else null."""
+    language_id = parse_language_id(json_body(silent=True).get('language_id'))
+    if not language_id:
+        return bad_request("Invalid or missing language_id")
+    user_id = g.current_user_id
+    db = get_db()
+    today = local_date(plan_timezone(db, user_id, language_id))
+    return api_success({'month': _seals.take_month_end(db, user_id, today)})
 
 
 # ---------------------------------------------------------------------------

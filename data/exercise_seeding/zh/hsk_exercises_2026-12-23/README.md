@@ -52,8 +52,8 @@ to the database (seven small rows; the content itself, about 7 KB, goes to Stora
 meaning. Check `select pg_size_pretty(pg_database_size(current_database()))` after every few hundred renders, and stop at the line.
 
 Measured on 26 December with the news pack: a stored set added about 13 KB, not 4, about half of it old content files that nothing points at (see
-`../news_words_2026-12-25/README.md`). At that rate this whole pack would add about 80 MB from 400 MB, past the stop line. Write it in parts and
-watch the size.
+`../news_words_2026-12-25/README.md`). Since 27 December a set's rows are written with one content file, so the old-file half of that no
+longer applies. The rate has not been measured again: write a small part first and check the size.
 
 ## Undo
 

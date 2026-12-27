@@ -1,7 +1,15 @@
-# N5 and N4 basics: exercises for 181 Japanese meanings (not uploaded yet)
+# N5 and N4 basics: exercises for 181 Japanese meanings (published)
 
 Exercise content for 181 basic meanings (N5: 104, N4: 77) that had none: 10 example sentences each and two sets of
-questions, 1,252 in all. The meanings themselves went live in `dim_word_senses` on 2026-12-23. The exercises have **not** been uploaded.
+questions, 1,252 in all. The meanings themselves went live in `dim_word_senses` on 2026-12-23.
+
+**Status, 2026-12-25. Published: do not upload or render again.** 1,267 `word_assets` rows are uploaded and
+`render --apply` inserted 2,204 exercises for all 181 senses. The 173 new listening questions have audio. Stage 8
+judging is saved in `08_render_judges.json`, including listening choices rejected by hand as unsuitable. Embeddings are
+not done (the OpenRouter key had expired). 分 (sense 36287) has no listening question.
+
+If audio has to be generated from a cloud session, set `AZURE_TTS_TRANSPORT=rest`: the Speech SDK's WebSocket does not
+pass the session proxy.
 
 | File | What it is |
 |---|---|

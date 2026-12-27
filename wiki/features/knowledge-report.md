@@ -37,7 +37,6 @@ open_questions:
   - "OQ30 OPEN: May 'Add these words' grow the database (exercise generation; new words at 8 credits each)? Default: dictionary words only in v1."
   - "OQ31 ANSWERED (2026-11-23, owner): seed by level, N5+N4 first. Done 2026-11-23: 694 N5/N4 words added with definitions, embeddings and placement-pool entries; 673 with exercises judged by Claude (21 need dictionary fixes, see data/sense_seeding/ja_jlpt/n5n4_exercise_issues.csv). The owner supplied the JLPT list (7,972 entries; 28% were in the dictionary before). N3–N1 not started."
   - "OQ32 OPEN: Add a Pro 'Upcoming tests' card showing how many key words of each recommended test are known? Default: deferred."
-  - "OQ33 OPEN: Align the vocabulary check's own result (which scores a skip as a wrong answer) with the report, or label each? Default: label each and show the report's range on the result screen."
   - "OQ34 OPEN: Show an estimated percentage per exam level after validation? Default: no."
   - "OQ35 OPEN: The goal-path layout needs a stored goal per study language (exam level, optional exam date). Where is it stored (user_languages columns or a small settings row), and is it shared with the study plan? Default: two nullable columns on user_languages."
   - "OQ36 OPEN: Show '+N rated known in the last 30 days' per exam level? It needs per-level counts in the nightly snapshot (ADR-053), a few bytes per list level per row. Default: yes, once 30 days of snapshots exist."

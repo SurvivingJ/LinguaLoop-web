@@ -143,6 +143,18 @@ Writes and reviews idiom lists and cards.
 python scripts/idiom_trainer_swarm.py plan
 ```
 
+## `italian_conjugator.py`
+
+Gives every simple form of an Italian verb by rule. The Italian pack's verb table comes from it. `--check` recomputes the stored table and checks the shape of the conjugation sentences; exits 1 on a difference.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** `[--check | verb ...]`
+
+```bash
+python scripts/italian_conjugator.py --check
+```
+
 ## `language_pack.py`
 
 The checking half of the new-language-swarm skill: start, check, merge and build a language's content pack. `lexicon-candidates` needs `wordfreq`, and uses `simplemma` if it is installed.

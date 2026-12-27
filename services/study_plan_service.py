@@ -464,6 +464,7 @@ def _empty_governor() -> Dict[str, Any]:
         'level': 'normal',
         'overdue_items': 0, 'overdue_minutes': 0.0,
         'due_items': 0, 'due_minutes': 0.0,
+        'overdue_words': 0, 'due_words': 0,
         'threshold_minutes': 0.0,
         'item_seconds': float(Config.REVIEW_ITEM_SECONDS_DEFAULT),
     }
@@ -504,7 +505,7 @@ def parse_review_governor(data: Any) -> Dict[str, Any]:
             return result
         level = data.get('level')
         result['level'] = level if level in GOVERNOR_LEVELS else 'normal'
-        for key in ('overdue_items', 'due_items'):
+        for key in ('overdue_items', 'due_items', 'overdue_words', 'due_words'):
             result[key] = int(data.get(key) or 0)
         for key in ('overdue_minutes', 'due_minutes', 'threshold_minutes'):
             result[key] = float(data.get(key) or 0.0)

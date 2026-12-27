@@ -1,0 +1,166 @@
+{
+ "topic": "piacere-type-verbs",
+ "summary": "Piacere works backwards from like: the thing is the subject and the person is the one it pleases. So the verb agrees with the thing: mi piace il mare, mi piacciono i gatti. Mancare, servire, bastare, interessare, sembrare and fare male are built the same way.",
+ "subs": [
+  {
+   "key": "number",
+   "label": "piace or piacciono",
+   "focus": "verb agrees with the thing; piace with an infinitive; typical errors: mi piace i gatti, piaccio il caffè."
+  },
+  {
+   "key": "person",
+   "label": "a Maria piace, gli piace, le piace",
+   "focus": "a before a name or stressed pronoun; gli for him and them, le for her; typical errors: Maria piace il caffè, lei piace."
+  },
+  {
+   "key": "order",
+   "label": "word order and negation",
+   "focus": "non mi piace, il pesce non mi piace; typical errors: mi non piace, a me mi piace in writing."
+  },
+  {
+   "key": "other-verbs",
+   "label": "mancare, servire, bastare, interessare, fare male",
+   "focus": "mi manchi means I miss you; mi servono due uova; typical errors: ti manco for I miss you, manco te."
+  },
+  {
+   "key": "past",
+   "label": "mi è piaciuto, mi sono piaciuti",
+   "focus": "essere and agreement with the thing; typical errors: ho piaciuto, mi è piaciuto la festa."
+  },
+  {
+   "key": "agree",
+   "label": "anche a me, neanche a me",
+   "focus": "short answers; typical errors: anch'io after mi piace."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "number",
+   "rule": "Use piace with one thing or an infinitive, piacciono with more than one thing.",
+   "examples": [
+    {
+     "tl": "Mi piace il mare.",
+     "en": "I like the sea."
+    },
+    {
+     "tl": "Mi piacciono i gatti.",
+     "en": "I like cats."
+    },
+    {
+     "tl": "Mi piace cucinare.",
+     "en": "I like cooking."
+    }
+   ]
+  },
+  {
+   "sub": "person",
+   "rule": "The person who likes takes a, or an indirect pronoun: mi, ti, gli, le, ci, vi, gli.",
+   "examples": [
+    {
+     "tl": "A Marta piace il jazz.",
+     "en": "Marta likes jazz."
+    },
+    {
+     "tl": "Le piace il jazz.",
+     "en": "She likes jazz."
+    }
+   ]
+  },
+  {
+   "sub": "order",
+   "rule": "Non goes before the pronoun; the thing can come first or last.",
+   "examples": [
+    {
+     "tl": "Il pesce non mi piace.",
+     "en": "I don't like fish."
+    },
+    {
+     "tl": "Non mi piace il pesce.",
+     "en": "I don't like fish."
+    }
+   ]
+  },
+  {
+   "sub": "other-verbs",
+   "rule": "Several verbs work like piacere: the thing or person you miss, need or are interested in is the subject.",
+   "examples": [
+    {
+     "tl": "Mi manchi.",
+     "en": "I miss you."
+    },
+    {
+     "tl": "Mi servono due uova.",
+     "en": "I need two eggs."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "In the passato prossimo these verbs take essere and the participle agrees with the thing.",
+   "examples": [
+    {
+     "tl": "Mi è piaciuta la cena.",
+     "en": "I liked the dinner."
+    },
+    {
+     "tl": "Ti sono piaciuti i regali?",
+     "en": "Did you like the presents?"
+    }
+   ]
+  },
+  {
+   "sub": "agree",
+   "rule": "Agree with mi piace by saying anche a me, and with non mi piace by saying neanche a me.",
+   "examples": [
+    {
+     "tl": "Mi piace il tè. Anche a me.",
+     "en": "I like tea. Me too."
+    },
+    {
+     "tl": "Non mi piace il tè. Neanche a me.",
+     "en": "I don't like tea. Me neither."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mi piace i dolci.",
+   "right": {
+    "tl": "Mi piacciono i dolci.",
+    "en": "I like sweets."
+   },
+   "why": "Dolci is plural, so piacciono."
+  },
+  {
+   "wrong": "Marco piace il calcio.",
+   "right": {
+    "tl": "A Marco piace il calcio.",
+    "en": "Marco likes football."
+   },
+   "why": "The person needs a."
+  },
+  {
+   "wrong": "Mi non piace il vino.",
+   "right": {
+    "tl": "Non mi piace il vino.",
+    "en": "I don't like wine."
+   },
+   "why": "Non goes before the pronoun."
+  },
+  {
+   "wrong": "La festa mi ha piaciuto.",
+   "right": {
+    "tl": "La festa mi è piaciuta.",
+    "en": "I liked the party."
+   },
+   "why": "Piacere takes essere, and piaciuta agrees with festa."
+  }
+ ],
+ "cheat": [
+  "One thing: piace. More things: piacciono.",
+  "Person: a plus name, or mi, ti, gli, le.",
+  "Mi manchi: you are missing to me, so I miss you.",
+  "Past: essere, and agree with the thing."
+ ]
+}
