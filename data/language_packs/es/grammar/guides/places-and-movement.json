@@ -1,0 +1,143 @@
+{
+ "topic": "places-and-movement",
+ "summary": "Spanish uses en for being in, on or at a place, a for going to it and de for coming from it: estoy en casa, voy a casa, vengo de casa. A plus el is al, de plus el is del. To say exactly where, use phrases with de, such as al lado de and encima de.",
+ "subs": [
+  {
+   "key": "en",
+   "label": "being somewhere",
+   "focus": "en for in, on and at; typical errors: estoy a casa, estoy al trabajo."
+  },
+  {
+   "key": "a",
+   "label": "going and arriving",
+   "focus": "ir a, llegar a, viajar a; typical errors: voy en Madrid, llegar en Lima."
+  },
+  {
+   "key": "de",
+   "label": "origin and distance",
+   "focus": "vengo de, salgo de, lejos de; typical errors: lejos del casa, salgo a casa for leaving."
+  },
+  {
+   "key": "transport",
+   "label": "en coche, a pie",
+   "focus": "en with transport, but a pie; typical errors: por coche, en pie."
+  },
+  {
+   "key": "position",
+   "label": "encima de, detrás de, entre",
+   "focus": "phrases with de; typical errors: detrás la puerta, cerca a mi casa."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "en",
+   "rule": "Use en for the place where somebody or something is, whether English says in, on or at.",
+   "examples": [
+    {
+     "tl": "Estoy en la oficina.",
+     "en": "I'm at the office."
+    },
+    {
+     "tl": "El libro está en la mesa.",
+     "en": "The book is on the table."
+    }
+   ]
+  },
+  {
+   "sub": "a",
+   "rule": "Use a after verbs of movement such as ir, venir, llegar, viajar and volver.",
+   "examples": [
+    {
+     "tl": "Vamos a la playa.",
+     "en": "We're going to the beach."
+    },
+    {
+     "tl": "Llego a casa a las seis.",
+     "en": "I get home at six."
+    }
+   ]
+  },
+  {
+   "sub": "de",
+   "rule": "Use de for where somebody comes from and for distance.",
+   "examples": [
+    {
+     "tl": "Vengo del médico.",
+     "en": "I'm coming from the doctor's."
+    },
+    {
+     "tl": "Vivo lejos del centro.",
+     "en": "I live far from the centre."
+    }
+   ]
+  },
+  {
+   "sub": "transport",
+   "rule": "Means of transport take en, normally with no article; on foot is a pie.",
+   "examples": [
+    {
+     "tl": "Voy en metro.",
+     "en": "I go by underground."
+    },
+    {
+     "tl": "Vamos a pie.",
+     "en": "We go on foot."
+    }
+   ]
+  },
+  {
+   "sub": "position",
+   "rule": "Delante, detrás, encima, debajo, cerca, lejos and al lado need de before a noun; entre and sobre do not.",
+   "examples": [
+    {
+     "tl": "El gato está debajo de la cama.",
+     "en": "The cat is under the bed."
+    },
+    {
+     "tl": "El bar está entre el banco y el cine.",
+     "en": "The bar is between the bank and the cinema."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Estoy a casa.",
+   "right": {
+    "tl": "Estoy en casa.",
+    "en": "I'm at home."
+   },
+   "why": "Being somewhere is en."
+  },
+  {
+   "wrong": "Llegamos en Madrid mañana.",
+   "right": {
+    "tl": "Llegamos a Madrid mañana.",
+    "en": "We arrive in Madrid tomorrow."
+   },
+   "why": "Llegar takes a."
+  },
+  {
+   "wrong": "El parque está cerca mi casa.",
+   "right": {
+    "tl": "El parque está cerca de mi casa.",
+    "en": "The park is near my house."
+   },
+   "why": "Cerca needs de before a noun."
+  },
+  {
+   "wrong": "Voy a el trabajo por autobús.",
+   "right": {
+    "tl": "Voy al trabajo en autobús.",
+    "en": "I go to work by bus."
+   },
+   "why": "A plus el is al, and transport takes en."
+  }
+ ],
+ "cheat": [
+  "Be: en. Go: a. Come from: de.",
+  "llegar a, never llegar en.",
+  "en coche, en tren, but a pie.",
+  "cerca de, detrás de, encima de: keep the de."
+ ]
+}

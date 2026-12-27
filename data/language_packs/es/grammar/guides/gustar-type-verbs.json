@@ -1,0 +1,147 @@
+{
+ "topic": "gustar-type-verbs",
+ "summary": "Me gusta el café really says coffee pleases me: the thing you like is the subject, and you are the me. So the verb follows the thing, gusta for one and for actions, gustan for several, and a small pronoun shows the person: me, te, le, nos, os, les. Doler, encantar and interesar work the same way.",
+ "subs": [
+  {
+   "key": "number",
+   "label": "gusta or gustan",
+   "focus": "me gusta el cine, me gustan los gatos, me gusta leer y bailar; typical errors: me gusta los gatos, me gustan leer."
+  },
+  {
+   "key": "person",
+   "label": "me, te, le, nos, os, les",
+   "focus": "the pronoun shows who; typical errors: yo gusto el café, Ana gusta bailar."
+  },
+  {
+   "key": "a-phrase",
+   "label": "a mí, a Juan",
+   "focus": "a before the person, and le stays; typical errors: Juan le gusta, a mis padres gusta."
+  },
+  {
+   "key": "others",
+   "label": "encantar, doler, interesar, parecer, importar",
+   "focus": "me duelen los pies, nos encanta el mar; typical errors: me duele los pies, me encanta mucho."
+  },
+  {
+   "key": "short",
+   "label": "a mí también, a mí tampoco",
+   "focus": "agreeing and disagreeing with a mí, not yo; typical errors: yo también after me gusta."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "number",
+   "rule": "Use gusta with one thing or with any infinitive, and gustan with several things.",
+   "examples": [
+    {
+     "tl": "Me gusta la playa.",
+     "en": "I like the beach."
+    },
+    {
+     "tl": "Me gustan los perros.",
+     "en": "I like dogs."
+    },
+    {
+     "tl": "Me gusta nadar y correr.",
+     "en": "I like swimming and running."
+    }
+   ]
+  },
+  {
+   "sub": "person",
+   "rule": "The pronoun says who likes it; the thing is what the verb agrees with.",
+   "examples": [
+    {
+     "tl": "Nos gusta esta casa.",
+     "en": "We like this house."
+    },
+    {
+     "tl": "¿Te gustan las fresas?",
+     "en": "Do you like strawberries?"
+    }
+   ]
+  },
+  {
+   "sub": "a-phrase",
+   "rule": "To name the person use a plus the name, and keep le or les.",
+   "examples": [
+    {
+     "tl": "A Marta le gusta el té.",
+     "en": "Marta likes tea."
+    },
+    {
+     "tl": "A mis padres les gusta viajar.",
+     "en": "My parents like travelling."
+    }
+   ]
+  },
+  {
+   "sub": "others",
+   "rule": "Encantar, doler, interesar, importar and parecer follow the same pattern.",
+   "examples": [
+    {
+     "tl": "Me duele la cabeza.",
+     "en": "I have a headache."
+    },
+    {
+     "tl": "Nos encantan tus fotos.",
+     "en": "We love your photos."
+    }
+   ]
+  },
+  {
+   "sub": "short",
+   "rule": "Agree with a mí también or, after a negative, a mí tampoco; disagree with a mí no or a mí sí.",
+   "examples": [
+    {
+     "tl": "Me gusta el jazz. A mí también.",
+     "en": "I like jazz. So do I."
+    },
+    {
+     "tl": "No me gusta el té. A mí tampoco.",
+     "en": "I don't like tea. Neither do I."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Yo gusto el chocolate.",
+   "right": {
+    "tl": "Me gusta el chocolate.",
+    "en": "I like chocolate."
+   },
+   "why": "Chocolate is the subject, and I am me."
+  },
+  {
+   "wrong": "Me gusta los gatos.",
+   "right": {
+    "tl": "Me gustan los gatos.",
+    "en": "I like cats."
+   },
+   "why": "Several things take gustan."
+  },
+  {
+   "wrong": "Mi hermano le gusta el fútbol.",
+   "right": {
+    "tl": "A mi hermano le gusta el fútbol.",
+    "en": "My brother likes football."
+   },
+   "why": "The person needs a in front."
+  },
+  {
+   "wrong": "Me duele los pies.",
+   "right": {
+    "tl": "Me duelen los pies.",
+    "en": "My feet hurt."
+   },
+   "why": "Los pies is plural, so the verb is too."
+  }
+ ],
+ "cheat": [
+  "One thing or an infinitive: gusta. Several things: gustan.",
+  "A plus the person, and keep le or les.",
+  "Encantar never takes mucho.",
+  "A mí también, a mí tampoco."
+ ]
+}

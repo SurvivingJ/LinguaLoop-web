@@ -1,0 +1,41 @@
+{
+ "flagged": 0,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "neuter-lo-01-017": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "neuter-lo-01-023": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "neuter-lo-01-024": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "neuter-lo-01-031": {
+   "v": "fix",
+   "note": "other natural order added"
+  },
+  "neuter-lo-01-032": {
+   "v": "fix",
+   "note": "alternative did not begin with Lo bueno as the task asks"
+  },
+  "neuter-lo-01-033": {
+   "v": "fix",
+   "note": "alternative did not begin with Lo que as the task asks"
+  },
+  "neuter-lo-01-034": {
+   "v": "fix",
+   "note": "other natural order added"
+  }
+ },
+ "guide_notes": [
+  "Lo que is what; todo lo que is everything that. -> Lo que is what when it means the thing that, not in a question; todo lo que is everything that.",
+  "Lo más plus adverb plus posible is as ... as possible; lo plus -> Lo más plus adverb plus posible, and the fixed lo antes posible, is as ... as possible; lo plus",
+  "No me creo eso que dices todo. -> No me creo todo que dices."
+ ]
+}

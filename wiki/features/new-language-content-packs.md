@@ -33,6 +33,7 @@ As the owner, I want to add a language without months of one-off pipelines: I na
 - The exercise documents are checked for shape only: the real exercise pipeline cannot run for a language that has no prompt and capability rows yet.
 - The drill page reads Chinese field names today, so built Italian drills are not served.
 - Italian is planned out to B2 on the CILS exam: word lists, test topics, grammar and conjugation exercises are written ([[evaluations/italian-pack-plan-2026-12-27]]). Most meanings, the exercises for each word and the tests are not.
+- Spanish is planned the same way, on the DELE exam ([[evaluations/spanish-pack-plan-2026-12-27]]).
 - A pilot comes before any larger run; the pilot's reviewer fix rates decide whether the author instructions need changing first.
 
 ## Business Rules
@@ -53,6 +54,7 @@ As the owner, I want to add a language without months of one-off pipelines: I na
 - [[evaluations/italian-pack-pilot-2026-11-28]]
 - [[tasklist/new-language-content-packs.tasks]]
 - [[evaluations/italian-pack-plan-2026-12-27]]
+- [[evaluations/spanish-pack-plan-2026-12-27]]
 - [[features/language-registry]] — where a language is declared and what it still needs
 - [[features/grammar-drills]] — the Chinese drills the grammar contract is taken from
 - [[features/exercise-generation-v2]] — the exercise ladder and capability matrix the profile maps onto

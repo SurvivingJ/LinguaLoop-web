@@ -1,0 +1,143 @@
+{
+ "topic": "direct-object-pronouns",
+ "summary": "When you already know what you are talking about, lo, la, los and las stand in for the thing or person: ¿El pan? Lo compro yo. They copy the gender and number of the noun and go before the verb, or on the end of an infinitive: quiero verlo.",
+ "subs": [
+  {
+   "key": "agree",
+   "label": "lo, la, los, las",
+   "focus": "gender and number of the noun; typical errors: la for libro, los for llaves."
+  },
+  {
+   "key": "people",
+   "label": "me, te, lo, la, nos, os",
+   "focus": "te quiero, la conozco; usted is lo or la; typical errors: quiero te, conozco ella."
+  },
+  {
+   "key": "place",
+   "label": "before the verb or on the infinitive",
+   "focus": "no lo veo, voy a verlo; typical errors: veo lo, voy a lo ver."
+  },
+  {
+   "key": "idea",
+   "label": "lo for a whole idea",
+   "focus": "no lo sé, lo siento; no sé alone is also correct; typical errors: no la sé, no le sé."
+  },
+  {
+   "key": "double",
+   "label": "object first, then the pronoun",
+   "focus": "el pan lo compro yo; no pronoun when the noun follows; typical errors: lo compro el pan."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "agree",
+   "rule": "Lo stands for a masculine noun, la for a feminine one, los and las for the plural.",
+   "examples": [
+    {
+     "tl": "¿La llave? La tengo yo.",
+     "en": "The key? I've got it."
+    },
+    {
+     "tl": "Compro flores y las pongo aquí.",
+     "en": "I buy flowers and put them here."
+    }
+   ]
+  },
+  {
+   "sub": "people",
+   "rule": "For people use me, te, lo, la, nos, os, los, las; for usted lo or la.",
+   "examples": [
+    {
+     "tl": "¿Me oyes?",
+     "en": "Can you hear me?"
+    },
+    {
+     "tl": "A Rosa la conozco bien.",
+     "en": "I know Rosa well."
+    }
+   ]
+  },
+  {
+   "sub": "place",
+   "rule": "The pronoun goes before a conjugated verb and after no; with an infinitive it may go on the end.",
+   "examples": [
+    {
+     "tl": "No lo entiendo.",
+     "en": "I don't understand it."
+    },
+    {
+     "tl": "Quiero comprarla.",
+     "en": "I want to buy it."
+    }
+   ]
+  },
+  {
+   "sub": "idea",
+   "rule": "Lo can stand for a whole idea.",
+   "examples": [
+    {
+     "tl": "¿Dónde vive? No lo sé.",
+     "en": "Where does he live? I don't know."
+    },
+    {
+     "tl": "Ya lo creo.",
+     "en": "I should think so."
+    }
+   ]
+  },
+  {
+   "sub": "double",
+   "rule": "If a definite object is moved before the verb, repeat it with a pronoun; if the noun comes after the verb, normally do not.",
+   "examples": [
+    {
+     "tl": "Estos libros los leí ayer.",
+     "en": "I read these books yesterday."
+    },
+    {
+     "tl": "Leí estos libros ayer.",
+     "en": "I read these books yesterday."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "¿Las gafas? Veo las aquí.",
+   "right": {
+    "tl": "¿Las gafas? Las veo aquí.",
+    "en": "The glasses? I can see them here."
+   },
+   "why": "The pronoun goes before the conjugated verb."
+  },
+  {
+   "wrong": "¿La leche? Lo compro yo.",
+   "right": {
+    "tl": "¿La leche? La compro yo.",
+    "en": "The milk? I'll buy it."
+   },
+   "why": "Leche is feminine: la."
+  },
+  {
+   "wrong": "Conozco ella desde la escuela.",
+   "right": {
+    "tl": "La conozco desde la escuela.",
+    "en": "I've known her since school."
+   },
+   "why": "Her as an object is la, before the verb."
+  },
+  {
+   "wrong": "Lo leo el periódico por la mañana.",
+   "right": {
+    "tl": "Leo el periódico por la mañana.",
+    "en": "I read the paper in the morning."
+   },
+   "why": "The noun follows the verb, so no pronoun."
+  }
+ ],
+ "cheat": [
+  "Which noun? Copy its gender and number.",
+  "Before the verb, or stuck to the infinitive.",
+  "I don't know: no lo sé.",
+  "Object first: repeat it with lo, la, los, las."
+ ]
+}

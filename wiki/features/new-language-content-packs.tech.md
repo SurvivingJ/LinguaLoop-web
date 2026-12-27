@@ -33,6 +33,8 @@ Pack layout `data/language_packs/<lang>/`: `profile.json`, `reports/profile.md`,
 
 **Italian plan files** (`data/language_packs/it/`, 2026-12-27): `wordlists/*.tsv` are reading copies of the lexicon; `topics/topics.json` lists the test topics; `conjugation/{verbs,sentences}.jsonl` + `plan.json` hold the verb table and its exercises. `python scripts/italian_conjugator.py --check` recomputes every stored form and checks the sentences' shape. Lexicon rows may carry `gender`, `plural_only`, `theme` and `level_evidence`; `validate-lexicon` ignores them. `build it --check` reports 48 unbuilt topics until the owner says to build.
 
+**Spanish plan files** (`data/language_packs/es/`, 2026-12-27): the same layout and lexicon fields as the Italian ones. `python scripts/spanish_conjugator.py --check` recomputes every stored form and checks the sentences' shape. `build es --check` reports 54 unbuilt topics until the owner says to build.
+
 ## Database Impact
 None. No table is read or written by the tool. `wiring/pending_language.sql` (a `dim_languages` row and `dim_exercise_capabilities` rows) is written NOT APPLIED. See [[database/schema.tech]] for those tables.
 

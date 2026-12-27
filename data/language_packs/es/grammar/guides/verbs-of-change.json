@@ -1,0 +1,162 @@
+{
+ "topic": "verbs-of-change",
+ "summary": "English become and get cover several Spanish verbs. Ponerse is a passing state: se puso rojo. Volverse is a change of character: se volvió desconfiado. Hacerse is a choice, a career or a gradual change: se hizo médico. Quedarse is what you are left with: se quedó ciego. Convertirse en goes before a noun.",
+ "subs": [
+  {
+   "key": "ponerse",
+   "label": "nervioso, triste, rojo, enfermo",
+   "focus": "a passing state; typical errors: me hice nervioso, me convertí triste."
+  },
+  {
+   "key": "volverse",
+   "label": "loco, egoísta, desconfiado",
+   "focus": "a lasting change of character; typical errors: se puso egoísta for ever."
+  },
+  {
+   "key": "hacerse",
+   "label": "médico, budista, rico, famoso, mayor",
+   "focus": "a choice, a career, gradual; typical errors: se puso médico, se volvió abogada."
+  },
+  {
+   "key": "quedarse",
+   "label": "ciego, solo, embarazada, dormido",
+   "focus": "what somebody is left as; typical errors: se puso ciego, se hizo viudo."
+  },
+  {
+   "key": "noun",
+   "label": "convertirse en, llegar a ser",
+   "focus": "before a noun; typical errors: convertirse un, se convirtió a un problema."
+  },
+  {
+   "key": "plain",
+   "label": "enfadarse, cansarse, envejecer, mejorar",
+   "focus": "one verb where English has get; typical errors: ponerse enfadado is weak, conseguir cansado."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ponerse",
+   "rule": "Ponerse goes with adjectives for a sudden passing state, of mood, health or colour.",
+   "examples": [
+    {
+     "tl": "Se puso muy nerviosa.",
+     "en": "She got very nervous."
+    },
+    {
+     "tl": "Me puse rojo.",
+     "en": "I went red."
+    }
+   ]
+  },
+  {
+   "sub": "volverse",
+   "rule": "Volverse is a deep change of character or behaviour, often for the worse.",
+   "examples": [
+    {
+     "tl": "Se ha vuelto muy egoísta.",
+     "en": "He has become very selfish."
+    },
+    {
+     "tl": "Te vas a volver loco.",
+     "en": "You're going to go mad."
+    }
+   ]
+  },
+  {
+   "sub": "hacerse",
+   "rule": "Hacerse goes with jobs, beliefs, wealth, fame and age.",
+   "examples": [
+    {
+     "tl": "Se hizo budista.",
+     "en": "She became a Buddhist."
+    },
+    {
+     "tl": "Mi padre se está haciendo mayor.",
+     "en": "My father is getting old."
+    }
+   ]
+  },
+  {
+   "sub": "quedarse",
+   "rule": "Quedarse is the state somebody is left in after an event.",
+   "examples": [
+    {
+     "tl": "Se quedó sordo.",
+     "en": "He went deaf."
+    },
+    {
+     "tl": "Me quedé dormida.",
+     "en": "I fell asleep."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "With a noun, use convertirse en for a transformation and llegar a ser for reaching a position; jobs and beliefs also take hacerse.",
+   "examples": [
+    {
+     "tl": "El agua se convirtió en hielo.",
+     "en": "The water turned into ice."
+    },
+    {
+     "tl": "Llegó a ser ministra.",
+     "en": "She became a minister in the end."
+    }
+   ]
+  },
+  {
+   "sub": "plain",
+   "rule": "Often one verb does the job.",
+   "examples": [
+    {
+     "tl": "Se enfadó conmigo.",
+     "en": "He got angry with me."
+    },
+    {
+     "tl": "Ha engordado un poco.",
+     "en": "She has put on a little weight."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Me hice muy triste cuando murió mi perro.",
+   "right": {
+    "tl": "Me puse muy triste cuando murió mi perro.",
+    "en": "I got very sad when my dog died."
+   },
+   "why": "A passing state is ponerse."
+  },
+  {
+   "wrong": "Mi hermano se puso abogado a los treinta años.",
+   "right": {
+    "tl": "Mi hermano se hizo abogado a los treinta años.",
+    "en": "My brother became a lawyer at thirty."
+   },
+   "why": "A career is hacerse."
+  },
+  {
+   "wrong": "La oruga se convirtió una mariposa.",
+   "right": {
+    "tl": "La oruga se convirtió en una mariposa.",
+    "en": "The caterpillar turned into a butterfly."
+   },
+   "why": "Before a noun it is convertirse en."
+  },
+  {
+   "wrong": "Beethoven se puso sordo al final de su vida.",
+   "right": {
+    "tl": "Beethoven se quedó sordo al final de su vida.",
+    "en": "Beethoven went deaf at the end of his life."
+   },
+   "why": "What somebody is left as is quedarse."
+  }
+ ],
+ "cheat": [
+  "Red, nervous, ill for a while: ponerse.",
+  "Selfish, mad, distrustful: volverse.",
+  "Doctor, Buddhist, rich, old: hacerse.",
+  "Deaf, alone, pregnant, asleep: quedarse. Noun: convertirse en."
+ ]
+}

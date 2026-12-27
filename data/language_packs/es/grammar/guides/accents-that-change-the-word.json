@@ -1,0 +1,124 @@
+{
+ "topic": "accents-that-change-the-word",
+ "summary": "A few short words are told apart only by an accent: tú is you and tu is your, él is he and el is the, sí is yes and si is if. Question words carry one too, qué and cómo, also inside a longer sentence. And with verbs the accent shows the person or the tense: hablo is I speak, habló he spoke.",
+ "subs": [
+  {
+   "key": "pronoun",
+   "label": "tú, tu; él, el; mí, mi",
+   "focus": "the accented one stands alone; typical errors: tu eres, para mi, el with a verb."
+  },
+  {
+   "key": "small",
+   "label": "sí, si; más, mas; té, te; sé, se; dé, de",
+   "focus": "typical errors: si for yes, mas for more, te for tea."
+  },
+  {
+   "key": "question",
+   "label": "qué, que; cómo, como; dónde, donde; cuándo, cuando",
+   "focus": "typical errors: no sé donde vive."
+  },
+  {
+   "key": "verb",
+   "label": "hablo, habló; hable, hablé; esta, está",
+   "focus": "typical errors: ayer hablo, esta enfermo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "pronoun",
+   "rule": "Tú, él and mí stand alone; tu, el and mi go before a noun.",
+   "examples": [
+    {
+     "tl": "Tú y tu hermano.",
+     "en": "You and your brother."
+    },
+    {
+     "tl": "Es para mí.",
+     "en": "It's for me."
+    }
+   ]
+  },
+  {
+   "sub": "small",
+   "rule": "Sí is yes, si if; más is more; té is tea; sé is I know or be.",
+   "examples": [
+    {
+     "tl": "Sí, quiero más té.",
+     "en": "Yes, I want more tea."
+    },
+    {
+     "tl": "Si puedes, ven.",
+     "en": "If you can, come."
+    }
+   ]
+  },
+  {
+   "sub": "question",
+   "rule": "Question and exclamation words take an accent, also in an indirect question; que and como that only join do not.",
+   "examples": [
+    {
+     "tl": "No sé dónde vive.",
+     "en": "I don't know where he lives."
+    },
+    {
+     "tl": "Creo que vive aquí.",
+     "en": "I think he lives here."
+    }
+   ]
+  },
+  {
+   "sub": "verb",
+   "rule": "The accent marks the preterite yo and él of regular verbs and tells está from esta.",
+   "examples": [
+    {
+     "tl": "Ayer habló Ana.",
+     "en": "Ana spoke yesterday."
+    },
+    {
+     "tl": "Esta sopa está fría.",
+     "en": "This soup is cold."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Este regalo es para mi.",
+   "right": {
+    "tl": "Este regalo es para mí.",
+    "en": "This present is for me."
+   },
+   "why": "Me after a preposition is mí."
+  },
+  {
+   "wrong": "¿Tu vives en Bilbao?",
+   "right": {
+    "tl": "¿Tú vives en Bilbao?",
+    "en": "Do you live in Bilbao?"
+   },
+   "why": "You as the subject is tú."
+  },
+  {
+   "wrong": "No sé como se llama.",
+   "right": {
+    "tl": "No sé cómo se llama.",
+    "en": "I don't know what he's called."
+   },
+   "why": "An indirect question keeps the accent."
+  },
+  {
+   "wrong": "Mi padre esta en el trabajo.",
+   "right": {
+    "tl": "Mi padre está en el trabajo.",
+    "en": "My father is at work."
+   },
+   "why": "The verb is está; esta is this."
+  }
+ ],
+ "cheat": [
+  "Before a noun: tu, mi, el. Alone: tú, mí, él.",
+  "sí yes, si if; sé I know, se herself; té tea, te you.",
+  "A question, open or hidden: qué, cómo, dónde.",
+  "hablo now, habló yesterday."
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "topic": "future-and-conditional",
+ "summary": "The future and the conditional are built on the whole infinitive: hablaré I'll speak, hablaría I'd speak. Twelve common verbs shorten or change it, always the same way in both: tendré and tendría, haré and haría, diré and diría. The conditional is also the polite form and the one for advice: ¿podría ayudarme?, deberías descansar.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "infinitive plus -é, -ás, -á, -emos, -éis, -án",
+   "focus": "typical errors: hablé for hablaré, viviremos with an accent."
+  },
+  {
+   "key": "stems",
+   "label": "tendr-, podr-, har-, dir-, saldr-, vendr-, pondr-, sabr-, querr-, habr-",
+   "focus": "typical errors: teneré, haceré, deciré, poderé."
+  },
+  {
+   "key": "conditional",
+   "label": "-ía, -ías, -ía ...",
+   "focus": "same stems; typical errors: tenería, hacería, gustaría without me."
+  },
+  {
+   "key": "polite",
+   "label": "podría, me gustaría, deberías, yo que tú",
+   "focus": "typical errors: debo for you should, yo que tú hago."
+  },
+  {
+   "key": "past-view",
+   "label": "dijo que vendría",
+   "focus": "the future seen from the past; typical errors: dijo que vendrá for a finished plan."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Add the endings to the infinitive, the same for all verbs.",
+   "examples": [
+    {
+     "tl": "Mañana lloverá en el norte.",
+     "en": "Tomorrow it will rain in the north."
+    },
+    {
+     "tl": "Volveremos pronto.",
+     "en": "We'll be back soon."
+    }
+   ]
+  },
+  {
+   "sub": "stems",
+   "rule": "Tener, poner, salir, venir take -dr-; poder, saber, haber, querer drop the e; hacer is har-, decir is dir-.",
+   "examples": [
+    {
+     "tl": "No podré ir.",
+     "en": "I won't be able to go."
+    },
+    {
+     "tl": "¿Qué harás?",
+     "en": "What will you do?"
+    }
+   ]
+  },
+  {
+   "sub": "conditional",
+   "rule": "The conditional adds -ía, -ías, -ía, -íamos, -íais, -ían to the same stem.",
+   "examples": [
+    {
+     "tl": "Yo no lo haría.",
+     "en": "I wouldn't do it."
+    },
+    {
+     "tl": "Viviría en el campo.",
+     "en": "I'd live in the country."
+    }
+   ]
+  },
+  {
+   "sub": "polite",
+   "rule": "Use the conditional to ask politely, to wish and to advise.",
+   "examples": [
+    {
+     "tl": "¿Podría abrir la ventana?",
+     "en": "Could you open the window?"
+    },
+    {
+     "tl": "Yo que tú, hablaría con ella.",
+     "en": "If I were you, I'd talk to her."
+    }
+   ]
+  },
+  {
+   "sub": "past-view",
+   "rule": "After dijo que or creía que, what was still to come is in the conditional; the future is possible only if it is still to come now.",
+   "examples": [
+    {
+     "tl": "Dijo que llamaría.",
+     "en": "He said he would call."
+    },
+    {
+     "tl": "Pensaba que ganarían.",
+     "en": "I thought they would win."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mañana teneré más tiempo.",
+   "right": {
+    "tl": "Mañana tendré más tiempo.",
+    "en": "I'll have more time tomorrow."
+   },
+   "why": "Tener has the stem tendr-."
+  },
+  {
+   "wrong": "¿Qué hacerías tú?",
+   "right": {
+    "tl": "¿Qué harías tú?",
+    "en": "What would you do?"
+   },
+   "why": "Hacer has the stem har-."
+  },
+  {
+   "wrong": "Mi hija me dijo que vendrá ayer.",
+   "right": {
+    "tl": "Mi hija me dijo que vendría ayer.",
+    "en": "My daughter told me she would come yesterday."
+   },
+   "why": "The future seen from the past is the conditional."
+  },
+  {
+   "wrong": "Yo que tú, voy al médico.",
+   "right": {
+    "tl": "Yo que tú, iría al médico.",
+    "en": "If I were you, I'd go to the doctor."
+   },
+   "why": "Advice with yo que tú takes the conditional."
+  }
+ ],
+ "cheat": [
+  "Whole infinitive plus -é or -ía.",
+  "tendr-, pondr-, saldr-, vendr-; podr-, sabr-, habr-, querr-; har-, dir-.",
+  "Polite: podría, me gustaría. Advice: deberías.",
+  "He said he would: dijo que plus conditional."
+ ]
+}

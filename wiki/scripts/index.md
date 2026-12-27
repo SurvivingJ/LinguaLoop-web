@@ -222,6 +222,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `smoke_entailment_production_path.py` | [[scripts/evaluation]] |
 | `smoke_llm_calls_logging.py` | [[scripts/evaluation]] |
 | `smoke_test_generation_routing.py` | [[scripts/evaluation]] |
+| `spanish_conjugator.py` | [[scripts/drills-and-languages]] |
 | `split_unlinked_zh_tokens.py` | [[scripts/reading-aids-and-zh-text]] |
 | `sweep_exercise_content.py` | [[scripts/exercises]] |
 | `upload_exercises.py` | [[scripts/exercises]] |

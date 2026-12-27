@@ -1,0 +1,143 @@
+{
+ "topic": "si-clauses",
+ "summary": "There are three patterns. Possible: si tengo tiempo, iré. Unlikely or imagined now: si tuviera tiempo, iría. Too late: si hubiera tenido tiempo, habría ido. After si meaning if there is never a future, a conditional or a present subjunctive.",
+ "subs": [
+  {
+   "key": "real",
+   "label": "si plus present, then present, future or order",
+   "focus": "si llueve, me quedo; typical errors: si lloverá, si llueva."
+  },
+  {
+   "key": "unreal",
+   "label": "si plus -ra, then conditional",
+   "focus": "si tuviera, compraría; typical errors: si tendría, si tenía ... compraría."
+  },
+  {
+   "key": "past",
+   "label": "si hubiera, then habría or hubiera",
+   "focus": "si lo hubiera sabido, habría venido; typical errors: si habría sabido, si había sabido."
+  },
+  {
+   "key": "mixed",
+   "label": "a past condition with a present result",
+   "focus": "si hubieras dormido, no estarías cansado; typical errors: habrías estado for now."
+  },
+  {
+   "key": "other-si",
+   "label": "whether, como si, por si, de haber",
+   "focus": "no sé si vendrá; typical errors: por si llueva, por si lloverá."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "real",
+   "rule": "For something possible, si takes the present and the result the present, the future or an order.",
+   "examples": [
+    {
+     "tl": "Si puedes, ven.",
+     "en": "If you can, come."
+    },
+    {
+     "tl": "Si llueve, no iremos.",
+     "en": "If it rains, we won't go."
+    }
+   ]
+  },
+  {
+   "sub": "unreal",
+   "rule": "For something imagined or unlikely, si takes -ra and the result the conditional.",
+   "examples": [
+    {
+     "tl": "Si tuviera coche, te llevaría.",
+     "en": "If I had a car, I'd take you."
+    },
+    {
+     "tl": "¿Qué harías si te tocara la lotería?",
+     "en": "What would you do if you won the lottery?"
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "For something that can no longer change, si takes hubiera plus participle and the result habría or hubiera plus participle.",
+   "examples": [
+    {
+     "tl": "Si me hubieras llamado, habría ido.",
+     "en": "If you had called me, I would have gone."
+    },
+    {
+     "tl": "Si lo hubiéramos sabido, no habríamos venido.",
+     "en": "If we had known, we wouldn't have come."
+    }
+   ]
+  },
+  {
+   "sub": "mixed",
+   "rule": "A past condition can have a result now: hubiera plus participle with a simple conditional.",
+   "examples": [
+    {
+     "tl": "Si hubieras estudiado, ahora no tendrías que repetir.",
+     "en": "If you had studied, you wouldn't have to repeat now."
+    },
+    {
+     "tl": "Si no se hubieran ido, vivirían aquí.",
+     "en": "If they hadn't left, they'd be living here."
+    }
+   ]
+  },
+  {
+   "sub": "other-si",
+   "rule": "When si means whether, the future and the conditional are fine; por si takes the present indicative, or -ra for something less likely; de haber plus participle replaces si hubiera.",
+   "examples": [
+    {
+     "tl": "No sé si vendrá.",
+     "en": "I don't know whether he'll come."
+    },
+    {
+     "tl": "Coge el paraguas por si llueve.",
+     "en": "Take your umbrella in case it rains."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Si tendría dinero, compraría un barco.",
+   "right": {
+    "tl": "Si tuviera dinero, compraría un barco.",
+    "en": "If I had money, I'd buy a boat."
+   },
+   "why": "After si use -ra, never the conditional."
+  },
+  {
+   "wrong": "Si vendrás mañana, comeremos juntos.",
+   "right": {
+    "tl": "Si vienes mañana, comeremos juntos.",
+    "en": "If you come tomorrow, we'll have lunch together."
+   },
+   "why": "After si no future."
+  },
+  {
+   "wrong": "Si habrías llegado antes, habrías visto a Elena.",
+   "right": {
+    "tl": "Si hubieras llegado antes, habrías visto a Elena.",
+    "en": "If you had arrived earlier, you would have seen Elena."
+   },
+   "why": "After si the past condition is hubiera, not habría."
+  },
+  {
+   "wrong": "Llévate un jersey por si haga frío.",
+   "right": {
+    "tl": "Llévate un jersey por si hace frío.",
+    "en": "Take a jumper in case it's cold."
+   },
+   "why": "Por si takes the present indicative."
+  }
+ ],
+ "cheat": [
+  "si tengo ... iré. si tuviera ... iría. si hubiera tenido ... habría ido.",
+  "After if: no future, no conditional, no present subjunctive.",
+  "Whether: no sé si vendrá.",
+  "In case: por si llueve."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "confused-verbs",
+ "summary": "English to know is two verbs: saber for facts and skills, conocer for people and places. To ask is pedir when you want something and preguntar when you want an answer. To bring is traer towards the speaker, llevar away. To play is jugar a game and tocar an instrument.",
+ "subs": [
+  {
+   "key": "know",
+   "label": "saber, conocer",
+   "focus": "sé nadar, conozco Lima; typical errors: sé a Juan, conozco nadar."
+  },
+  {
+   "key": "ask",
+   "label": "pedir, preguntar",
+   "focus": "pido un café, pregunto la hora; typical errors: preguntar un café, pedir una pregunta."
+  },
+  {
+   "key": "bring-come",
+   "label": "traer, llevar, venir, ir",
+   "focus": "by where the speaker is; typical errors: te traigo a tu casa, ya vengo for I'm coming."
+  },
+  {
+   "key": "play-take",
+   "label": "jugar, tocar, tomar, coger, tardar",
+   "focus": "typical errors: jugar la guitarra; in Spain also tomar una foto, tomar dos horas (both normal in Latin America)."
+  },
+  {
+   "key": "leave-return",
+   "label": "salir, dejar, irse; volver, devolver",
+   "focus": "typical errors: salir las llaves, volver el libro."
+  },
+  {
+   "key": "seem",
+   "label": "quedar, quedarse, parecer, parecerse, perder, echar de menos",
+   "focus": "typical errors: pierdo a mi familia for miss, parecer a."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "know",
+   "rule": "Saber is facts, answers and how to; conocer is people, places and things you have met.",
+   "examples": [
+    {
+     "tl": "Sé dónde vive.",
+     "en": "I know where he lives."
+    },
+    {
+     "tl": "Conozco a su hermano.",
+     "en": "I know his brother."
+    }
+   ]
+  },
+  {
+   "sub": "ask",
+   "rule": "Pedir asks for something, preguntar asks for information.",
+   "examples": [
+    {
+     "tl": "Pidió la cuenta.",
+     "en": "He asked for the bill."
+    },
+    {
+     "tl": "Preguntó el precio.",
+     "en": "He asked the price."
+    }
+   ]
+  },
+  {
+   "sub": "bring-come",
+   "rule": "Traer and venir are towards where the speaker is, llevar and ir towards somewhere else.",
+   "examples": [
+    {
+     "tl": "¿Me traes un vaso?",
+     "en": "Will you bring me a glass?"
+    },
+    {
+     "tl": "Te llevo al aeropuerto.",
+     "en": "I'll take you to the airport."
+    }
+   ]
+  },
+  {
+   "sub": "play-take",
+   "rule": "Jugar a for games, tocar for instruments; tardar for the time taken; hacer or sacar una foto (tomar una foto in Latin America), hacer un examen.",
+   "examples": [
+    {
+     "tl": "Toco el piano.",
+     "en": "I play the piano."
+    },
+    {
+     "tl": "Tardo una hora en llegar.",
+     "en": "It takes me an hour to get there."
+    }
+   ]
+  },
+  {
+   "sub": "leave-return",
+   "rule": "Salir de a place, dejar a thing or person; volver is go back, devolver give back.",
+   "examples": [
+    {
+     "tl": "Dejé el bolso en casa.",
+     "en": "I left my bag at home."
+    },
+    {
+     "tl": "Devolví el libro.",
+     "en": "I returned the book."
+    }
+   ]
+  },
+  {
+   "sub": "seem",
+   "rule": "Parecer is to seem, parecerse a to look like; echar de menos (extrañar in much of Latin America) is to miss a person, a place or a thing, perder to miss a train.",
+   "examples": [
+    {
+     "tl": "Pareces cansado.",
+     "en": "You look tired."
+    },
+    {
+     "tl": "Echo de menos a mis amigos.",
+     "en": "I miss my friends."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Conozco tocar la guitarra.",
+   "right": {
+    "tl": "Sé tocar la guitarra.",
+    "en": "I can play the guitar."
+   },
+   "why": "A skill is saber."
+  },
+  {
+   "wrong": "Pregunté un vaso de agua.",
+   "right": {
+    "tl": "Pedí un vaso de agua.",
+    "en": "I asked for a glass of water."
+   },
+   "why": "Wanting something is pedir."
+  },
+  {
+   "wrong": "¿Me puedes volver el dinero mañana?",
+   "right": {
+    "tl": "¿Me puedes devolver el dinero mañana?",
+    "en": "Can you give me back the money tomorrow?"
+   },
+   "why": "To give back is devolver."
+  },
+  {
+   "wrong": "Pierdo mucho a mis padres desde que vivo aquí.",
+   "right": {
+    "tl": "Echo mucho de menos a mis padres desde que vivo aquí.",
+    "en": "I've missed my parents a lot since I've lived here."
+   },
+   "why": "To miss a person is echar de menos."
+  }
+ ],
+ "cheat": [
+  "Fact or skill: saber. Person or place: conocer.",
+  "Want a thing: pedir. Want an answer: preguntar.",
+  "To here: traer, venir. To there: llevar, ir.",
+  "Go back: volver. Give back: devolver."
+ ]
+}

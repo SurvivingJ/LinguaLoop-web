@@ -1,0 +1,143 @@
+{
+ "topic": "gerund-or-infinitive",
+ "summary": "English uses -ing almost everywhere; Spanish does not. After a preposition, as the subject and after verbs like gustar, querer or odiar it is the infinitive: sin hablar, fumar es malo, me gusta leer. The gerund says how or while something happens: salió corriendo, aprendo escuchando. In careful Spanish it does not describe a noun on its own: a box containing books is una caja que contiene libros.",
+ "subs": [
+  {
+   "key": "preposition",
+   "label": "infinitive after de, a, sin, por, para",
+   "focus": "antes de comer, sin decir; typical errors: antes de comiendo, sin diciendo."
+  },
+  {
+   "key": "subject",
+   "label": "infinitive as subject or after ser",
+   "focus": "vivir solo es caro; typical errors: viviendo solo es caro."
+  },
+  {
+   "key": "how",
+   "label": "gerund for how and while",
+   "focus": "entró gritando, estudiando se aprende; typical errors: entró gritar, por estudiando."
+  },
+  {
+   "key": "senses",
+   "label": "ver, oír plus infinitive or gerund",
+   "focus": "la vi salir, la oí cantando; typical errors: la vi a salir."
+  },
+  {
+   "key": "noun",
+   "label": "que clause, never a gerund for a noun",
+   "focus": "una caja que contiene; typical errors: una caja conteniendo libros."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "preposition",
+   "rule": "After any preposition, and after al, use the infinitive.",
+   "examples": [
+    {
+     "tl": "Se fue sin pagar.",
+     "en": "He left without paying."
+    },
+    {
+     "tl": "Al salir, cerré la puerta.",
+     "en": "On leaving, I closed the door."
+    }
+   ]
+  },
+  {
+   "sub": "subject",
+   "rule": "An activity as the subject, or after a verb like gustar, querer or odiar, is an infinitive; estar, seguir and llevar take the gerund.",
+   "examples": [
+    {
+     "tl": "Viajar es caro.",
+     "en": "Travelling is expensive."
+    },
+    {
+     "tl": "Odio esperar.",
+     "en": "I hate waiting."
+    }
+   ]
+  },
+  {
+   "sub": "how",
+   "rule": "The gerund tells how, by what means or while doing what.",
+   "examples": [
+    {
+     "tl": "Bajó la escalera corriendo.",
+     "en": "She ran down the stairs."
+    },
+    {
+     "tl": "Practicando se aprende.",
+     "en": "You learn by practising."
+    }
+   ]
+  },
+  {
+   "sub": "senses",
+   "rule": "After ver and oír a person, use the infinitive for the whole action or the gerund for part of it.",
+   "examples": [
+    {
+     "tl": "Lo vi cruzar la calle.",
+     "en": "I saw him cross the street."
+    },
+    {
+     "tl": "La oí llorando.",
+     "en": "I heard her crying."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "To describe a noun use que plus a verb or an adjective, not a gerund.",
+   "examples": [
+    {
+     "tl": "Busco un piso que tenga balcón.",
+     "en": "I'm looking for a flat with a balcony."
+    },
+    {
+     "tl": "Es una chica muy sonriente.",
+     "en": "She is a girl who smiles a lot."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Después de comiendo, dormimos la siesta.",
+   "right": {
+    "tl": "Después de comer, dormimos la siesta.",
+    "en": "After eating, we have a siesta."
+   },
+   "why": "After a preposition comes the infinitive."
+  },
+  {
+   "wrong": "Nadando en el mar es mi pasión.",
+   "right": {
+    "tl": "Nadar en el mar es mi pasión.",
+    "en": "Swimming in the sea is my passion."
+   },
+   "why": "An activity as the subject is an infinitive."
+  },
+  {
+   "wrong": "Recibí una carta conteniendo malas noticias.",
+   "right": {
+    "tl": "Recibí una carta que contenía malas noticias.",
+    "en": "I received a letter containing bad news."
+   },
+   "why": "A noun is described by que, not by a gerund."
+  },
+  {
+   "wrong": "Aprendí a cocinar por mirando a mi madre.",
+   "right": {
+    "tl": "Aprendí a cocinar mirando a mi madre.",
+    "en": "I learned to cook by watching my mother."
+   },
+   "why": "By doing is the gerund on its own."
+  }
+ ],
+ "cheat": [
+  "After a preposition: infinitive.",
+  "Subject: infinitive.",
+  "How, by, while: gerund, with no preposition.",
+  "Describing a noun: que."
+ ]
+}

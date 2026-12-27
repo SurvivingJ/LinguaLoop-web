@@ -1,0 +1,143 @@
+{
+ "topic": "subjunctive-forms",
+ "summary": "The present subjunctive starts from the yo form: drop the -o and swap the vowel. Hablo gives hable, como gives coma, tengo gives tenga in every person. Verbs that change their stem in -ar and -er behave as in the present, while stem-changing -ir verbs also change in nosotros and vosotros. Six verbs must be learned: sea, vaya, haya, sepa, esté, dé.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "-e, -es, -e, -emos, -éis, -en; -a, -as, -a, -amos, -áis, -an",
+   "focus": "typical errors: que habla, que come, que vive."
+  },
+  {
+   "key": "yo-stem",
+   "label": "tenga, diga, conozca, haga",
+   "focus": "the yo stem in all persons; typical errors: tena, dica, conoza, hacemos."
+  },
+  {
+   "key": "stem",
+   "label": "pueda, podamos; pida, pidamos; durmamos",
+   "focus": "typical errors: puedamos, pedamos, dormamos."
+  },
+  {
+   "key": "spelling",
+   "label": "busque, llegue, empiece, coja",
+   "focus": "typical errors: busce, llege, empieze, coga."
+  },
+  {
+   "key": "irregular",
+   "label": "sea, vaya, haya, sepa, esté, dé",
+   "focus": "typical errors: sepia, vaia, este, esa."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Verbs in -ar take e, verbs in -er and -ir take a.",
+   "examples": [
+    {
+     "tl": "Es importante que comas bien.",
+     "en": "It's important that you eat well."
+    },
+    {
+     "tl": "Espero que me llamen.",
+     "en": "I hope they call me."
+    }
+   ]
+  },
+  {
+   "sub": "yo-stem",
+   "rule": "An irregular yo form in -go or -zco gives the stem for every person.",
+   "examples": [
+    {
+     "tl": "Quiero que vengáis.",
+     "en": "I want you to come."
+    },
+    {
+     "tl": "Es raro que no diga nada.",
+     "en": "It's odd that he says nothing."
+    }
+   ]
+  },
+  {
+   "sub": "stem",
+   "rule": "In -ar and -er verbs nosotros and vosotros keep the plain vowel; in -ir verbs they take i or u.",
+   "examples": [
+    {
+     "tl": "Es normal que queramos descansar.",
+     "en": "It's normal that we want to rest."
+    },
+    {
+     "tl": "Es mejor que durmamos aquí.",
+     "en": "It's better that we sleep here."
+    }
+   ]
+  },
+  {
+   "sub": "spelling",
+   "rule": "Keep the sound: qu, gu and c before e, j before a.",
+   "examples": [
+    {
+     "tl": "Espero que lleguen pronto.",
+     "en": "I hope they arrive soon."
+    },
+    {
+     "tl": "Es mejor que cojas el tren.",
+     "en": "It's better that you take the train."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Ser sea, ir vaya, haber haya, saber sepa, estar esté, dar dé.",
+   "examples": [
+    {
+     "tl": "Espero que estés bien.",
+     "en": "I hope you're well."
+    },
+    {
+     "tl": "Quiero que sepas la verdad.",
+     "en": "I want you to know the truth."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Espero que tienes un buen viaje.",
+   "right": {
+    "tl": "Espero que tengas un buen viaje.",
+    "en": "I hope you have a good trip."
+   },
+   "why": "The yo form tengo gives tengas."
+  },
+  {
+   "wrong": "Es importante que puedamos hablar.",
+   "right": {
+    "tl": "Es importante que podamos hablar.",
+    "en": "It's important that we can talk."
+   },
+   "why": "Nosotros keeps the plain vowel in an -er verb."
+  },
+  {
+   "wrong": "Quiero que buscas otro trabajo.",
+   "right": {
+    "tl": "Quiero que busques otro trabajo.",
+    "en": "I want you to look for another job."
+   },
+   "why": "An -ar verb takes e, and c becomes qu."
+  },
+  {
+   "wrong": "Es mejor que dormamos en un hotel.",
+   "right": {
+    "tl": "Es mejor que durmamos en un hotel.",
+    "en": "It's better that we sleep in a hotel."
+   },
+   "why": "Dormir has u in nosotros and vosotros."
+  }
+ ],
+ "cheat": [
+  "Yo form, drop -o, swap the vowel.",
+  "-ar: e. -er, -ir: a.",
+  "podamos, queramos; but pidamos, durmamos, sintamos.",
+  "sea, vaya, haya, sepa, esté, dé."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "present-tense-forms",
+ "summary": "The ending of the verb tells you who is speaking, so yo or tú is often left out: hablo, hablas, habla. Regular verbs follow three patterns, -ar, -er and -ir. Many common verbs change a vowel in the stressed forms, puedo but podemos, or have a special yo form, such as hago or salgo.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "-ar, -er, -ir",
+   "focus": "hablo, comes, vivimos; typical errors: vivemos, comís."
+  },
+  {
+   "key": "stem-ie-ue",
+   "label": "e>ie, o>ue, u>ue",
+   "focus": "quiero, puedes, juegan, but queremos, podéis; typical errors: podo, pueden for nosotros, puedemos."
+  },
+  {
+   "key": "stem-i",
+   "label": "e>i",
+   "focus": "pido, sirve, repiten; typical errors: pedo, piedo."
+  },
+  {
+   "key": "yo-forms",
+   "label": "hago, salgo, conozco, sé",
+   "focus": "irregular only in the yo form; typical errors: hazo, sabo, conoco."
+  },
+  {
+   "key": "irregular",
+   "label": "ser, ir, estar, tener, venir, decir, oír",
+   "focus": "soy, voy, tienes, viene, dicen; typical errors: teno, veno, dece."
+  },
+  {
+   "key": "agreement",
+   "label": "gente, usted, mis amigos y yo",
+   "focus": "la gente dice, usted tiene, mi hermano y yo vamos; typical errors: la gente dicen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Take off -ar, -er or -ir and add -o, -as, -a, -amos, -áis, -an; -o, -es, -e, -emos, -éis, -en; or -o, -es, -e, -imos, -ís, -en.",
+   "examples": [
+    {
+     "tl": "Trabajo en un banco.",
+     "en": "I work in a bank."
+    },
+    {
+     "tl": "Vivimos en Lima.",
+     "en": "We live in Lima."
+    }
+   ]
+  },
+  {
+   "sub": "stem-ie-ue",
+   "rule": "In these verbs the vowel changes in every form except nosotros and vosotros.",
+   "examples": [
+    {
+     "tl": "No puedo ir.",
+     "en": "I can't go."
+    },
+    {
+     "tl": "Queremos un café.",
+     "en": "We want a coffee."
+    }
+   ]
+  },
+  {
+   "sub": "stem-i",
+   "rule": "Pedir, servir, repetir and seguir change e to i, again not with nosotros and vosotros.",
+   "examples": [
+    {
+     "tl": "Siempre pide sopa.",
+     "en": "He always orders soup."
+    },
+    {
+     "tl": "Pedimos la cuenta.",
+     "en": "We ask for the bill."
+    }
+   ]
+  },
+  {
+   "sub": "yo-forms",
+   "rule": "Some verbs are irregular only with yo: hago, pongo, salgo, traigo, conozco, conduzco, doy, sé, veo.",
+   "examples": [
+    {
+     "tl": "Salgo a las ocho.",
+     "en": "I leave at eight."
+    },
+    {
+     "tl": "No conozco Madrid.",
+     "en": "I don't know Madrid."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Tener, venir and decir have a yo form in -go and also change their vowel; ser, ir and estar are learned by heart.",
+   "examples": [
+    {
+     "tl": "Tengo dos hijos.",
+     "en": "I have two children."
+    },
+    {
+     "tl": "¿Vienes conmigo?",
+     "en": "Are you coming with me?"
+    }
+   ]
+  },
+  {
+   "sub": "agreement",
+   "rule": "La gente and todo el mundo take the singular, usted takes the él form, and somebody plus yo takes nosotros.",
+   "examples": [
+    {
+     "tl": "La gente habla mucho.",
+     "en": "People talk a lot."
+    },
+    {
+     "tl": "Mi madre y yo cocinamos.",
+     "en": "My mother and I cook."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Yo sabo nadar.",
+   "right": {
+    "tl": "Yo sé nadar.",
+    "en": "I can swim."
+   },
+   "why": "Saber has the yo form sé."
+  },
+  {
+   "wrong": "Nosotros puedemos ir mañana.",
+   "right": {
+    "tl": "Nosotros podemos ir mañana.",
+    "en": "We can go tomorrow."
+   },
+   "why": "No vowel change with nosotros."
+  },
+  {
+   "wrong": "La gente son muy simpática aquí.",
+   "right": {
+    "tl": "La gente es muy simpática aquí.",
+    "en": "People are very nice here."
+   },
+   "why": "Gente is singular in Spanish."
+  },
+  {
+   "wrong": "¿Usted tienes hijos?",
+   "right": {
+    "tl": "¿Usted tiene hijos?",
+    "en": "Do you have children?"
+   },
+   "why": "Usted takes the same form as él."
+  }
+ ],
+ "cheat": [
+  "nosotros and vosotros keep the vowel: podemos, queréis.",
+  "-go verbs: tengo, vengo, pongo, salgo, hago, digo.",
+  "gente, todo el mundo: singular.",
+  "usted = él form; ustedes = ellos form."
+ ]
+}

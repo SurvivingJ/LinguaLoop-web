@@ -1,0 +1,143 @@
+{
+ "topic": "relatives-with-subjunctive",
+ "summary": "The mood after que tells whether the person or thing is known. Tengo un amigo que habla ruso: he exists. Busco a alguien que hable ruso: I do not know whether there is one. If you say nobody or nothing like that exists, the subjunctive is needed too: no hay nadie que lo sepa.",
+ "subs": [
+  {
+   "key": "known",
+   "label": "indicative",
+   "focus": "tengo, conozco, he encontrado; typical errors: tengo un perro que ladre."
+  },
+  {
+   "key": "wanted",
+   "label": "subjunctive",
+   "focus": "busco, necesito, quiero un ... que; typical errors: busco un piso que tiene for any flat."
+  },
+  {
+   "key": "denied",
+   "label": "no hay, nadie, nada, ningún",
+   "focus": "subjunctive; typical errors: no conozco a nadie que sabe."
+  },
+  {
+   "key": "whatever",
+   "label": "donde quieras, lo que digas, quien llegue",
+   "focus": "typical errors: haz lo que quieres for whatever, donde quiere."
+  },
+  {
+   "key": "past",
+   "label": "busqué uno que tuviera",
+   "focus": "imperfect subjunctive after a past verb; typical errors: buscaba un piso que tenía for any."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "known",
+   "rule": "A person or thing that you know of takes the indicative.",
+   "examples": [
+    {
+     "tl": "Tengo un vecino que toca el arpa.",
+     "en": "I have a neighbour who plays the harp."
+    },
+    {
+     "tl": "He visto una casa que tiene piscina.",
+     "en": "I've seen a house that has a pool."
+    }
+   ]
+  },
+  {
+   "sub": "wanted",
+   "rule": "Something wanted but not yet found takes the subjunctive.",
+   "examples": [
+    {
+     "tl": "Busco una casa que tenga piscina.",
+     "en": "I'm looking for a house with a pool."
+    },
+    {
+     "tl": "Necesito a alguien que me ayude.",
+     "en": "I need somebody to help me."
+    }
+   ]
+  },
+  {
+   "sub": "denied",
+   "rule": "In a clause describing somebody or something denied (no hay ... que, no conozco a nadie que, nada que, ningún ... que) use the subjunctive.",
+   "examples": [
+    {
+     "tl": "No hay nada que me guste.",
+     "en": "There's nothing I like."
+    },
+    {
+     "tl": "No conozco a nadie que viva allí.",
+     "en": "I don't know anybody who lives there."
+    }
+   ]
+  },
+  {
+   "sub": "whatever",
+   "rule": "Donde, lo que, quien and como take the subjunctive for whatever, wherever and whoever.",
+   "examples": [
+    {
+     "tl": "Haz lo que quieras.",
+     "en": "Do whatever you like."
+    },
+    {
+     "tl": "Digan lo que digan, iré.",
+     "en": "Whatever they say, I'll go."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "If the search or the denial is in the past, normally use the imperfect subjunctive.",
+   "examples": [
+    {
+     "tl": "Buscaba un trabajo que me gustara.",
+     "en": "I was looking for a job I liked."
+    },
+    {
+     "tl": "No había nadie que lo supiera.",
+     "en": "There was nobody who knew."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Busco un hotel que admite perros, ¿conoce alguno?",
+   "right": {
+    "tl": "Busco un hotel que admita perros, ¿conoce alguno?",
+    "en": "I'm looking for a hotel that takes dogs, do you know one?"
+   },
+   "why": "Not found yet: subjunctive."
+  },
+  {
+   "wrong": "No hay nadie que me entiende.",
+   "right": {
+    "tl": "No hay nadie que me entienda.",
+    "en": "There's nobody who understands me."
+   },
+   "why": "A person denied to exist: subjunctive."
+  },
+  {
+   "wrong": "Tengo una prima que trabaje en la tele.",
+   "right": {
+    "tl": "Tengo una prima que trabaja en la tele.",
+    "en": "I have a cousin who works in TV."
+   },
+   "why": "A real person: indicative."
+  },
+  {
+   "wrong": "En la fiesta no había nada que me gusta.",
+   "right": {
+    "tl": "En la fiesta no había nada que me gustara.",
+    "en": "There was nothing I liked at the party."
+   },
+   "why": "Denied in the past: imperfect subjunctive."
+  }
+ ],
+ "cheat": [
+  "I have one: indicative. I want one: subjunctive.",
+  "There is none: subjunctive.",
+  "Whatever, wherever: lo que quieras, donde quieras.",
+  "Past search: que tuviera."
+ ]
+}
