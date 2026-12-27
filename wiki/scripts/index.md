@@ -162,6 +162,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `generate_counter_curation.py` | [[scripts/exercises]] |
 | `generate_question_sample.py` | [[scripts/evaluation]] |
 | `generation_timing_report.py` | [[scripts/evaluation]] |
+| `german_conjugator.py` | [[scripts/drills-and-languages]] |
 | `grammar_drill_catalog.py` | [[scripts/drills-and-languages]] |
 | `grammar_drill_validate.py` | [[scripts/drills-and-languages]] |
 | `grammar_drills.py` | [[scripts/drills-and-languages]] |

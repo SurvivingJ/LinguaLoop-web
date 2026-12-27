@@ -61,6 +61,8 @@ Workflow arguments: `{lang, name, languageId, repo, glossLanguages, scale{lexico
 ## Component Specification (if UI)
 None. The drill page is Chinese-only ([[features/grammar-drills.tech]]); reading `manifest.fields.sentence` and `token_joiner` is TASK-1273.
 
+**German plan files** (`data/language_packs/de/`, 2026-12-27): the same layout as the Italian ones; nouns also carry `plural`, verbs `separable_prefix` or `reflexive`. **Profile text setting `exact_options`** (optional, default off): capitals and ß count when options are compared, so *Sie* and *sie* are two options. `python scripts/german_conjugator.py --check` recomputes every stored form.
+
 ## Key Architectural Decisions
 1. **Decision:** a pack of local files per language, with a profile that drives the checks. See [[decisions/ADR-067-new-language-content-as-file-packs]].
    - **Rationale:** the database has no room and the live pipelines fail for an unknown language id.

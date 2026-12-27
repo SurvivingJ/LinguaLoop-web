@@ -600,6 +600,12 @@ Owner approved. 11,013 superseded files removed from `exercise-content` after ch
 Owner asked for the app to be run on the test account (110fb390) as an advanced learner, noting what should change. No code changed; test-account rows written through normal app use. Most serious: the OpenRouter key here has expired, translation repair shows truncated reference sentences, and placement results do not reach test or word selection.
 Output filed as: [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
 
+## [2026-12-27] update | German pack planned to B2: word lists, topics, grammar and conjugation exercises
+Owner: "Then build plans for German, Spanish, Korean", same scope as French (plan to B2, no build). Files only, no database write, no paid API. Goethe-Zertifikat chosen. 6,513 words in four levels, 275 test topics, 57 grammar topics with 2,283 exercises, 316 conjugation sentences and a table of 1,276 verbs. Levels rated twice; every exercise solved blind by another agent, the changed ones twice. No native speaker has read it.
+- **Code:** `exact_options` in the pack profile (capitals and ß are part of a German answer); `scripts/german_conjugator.py` with tests.
+- **Not done:** 6,513 meanings, exercises for each word, the tests, audio, wiring. The evaluation page lists what the app must change to hold German.
+- Pages created: 1 ([[evaluations/german-pack-plan-2026-12-27]]). Pages updated: 6.
+
 ## [2026-12-27] feature | The stated level reaches the lessons (walkthrough items 3 to 8 and 10)
 Owner: "Fix 3-8 and 10". Decision: [[decisions/ADR-094-stated-level-stands-in-for-ability]]; task TASK-1391; TASK-1083 done, which answers OQ33 and PQ19.
 - **Code:** `services/stated_level.py`, `services/vocabulary/known_cards.py`, `optional_rpc.call_twice` (new); pre-study, flashcards, placement scoring and start, recommendations, welcome, `GET /api/study-plan/level`, `PUT stated_level`, "Your level" on Me, slow-save note in the placement.

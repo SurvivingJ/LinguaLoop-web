@@ -125,6 +125,15 @@ def test_sentence_length_bounds(tx):
     assert any('words' in e for e in problems(judge(s='Vado.', ok=True, tl='Vado.'), tx))
 
 
+def test_exact_options_make_case_and_eszett_part_of_the_answer(tx):
+    item = cloze(q='Wo wohnen ___, Frau Beck?', opts=['Sie', 'sie', 'ihr'], tl='Wo wohnen Sie, Frau Beck?',
+                 en='Where do you live, Ms Beck?', why='Sie with a capital is the formal you.')
+    assert any('duplicate' in e or 'same' in e for e in problems(item, tx))
+    prof = profile()
+    prof['text']['exact_options'] = True
+    assert problems(item, lp.Text(prof)) == []
+
+
 def test_order_tokens_must_rebuild_the_sentence_ignoring_case(tx):
     assert problems(order(), tx) == []
     assert any('must equal tl' in e for e in problems(order(tokens=['ieri', 'ho visto', 'di Marco', "l'amico"], alts=[]), tx))
