@@ -49,6 +49,7 @@ TOPIK is the Korean government's own exam, and the one Korean universities and v
 
 - Seven checkers solved every exercise with the answers removed. 32 answers were questioned; 26 times the exercise was at fault. In three topics (comparison, concession, describing-nouns) a file mix-up showed the key before the answers were saved, so those three are less strictly blind.
 - Reading on with the key open they corrected 510 exercises (23%), dropped none, and changed 98 lines in the guides. Most changes added a correct word order the key had missed or replaced a wrong option that no learner would write.
+- The 494 exercises whose sentence, options or accepted orders had changed were then solved blind again by two more agents: one answer differed (the checker's slip) and seven small changes followed.
 - 99% of the running words are in the word lists. In A1 topics 8% are above A1.
 
 ## Conjugation exercises
@@ -67,6 +68,7 @@ TOPIK is the Korean government's own exam, and the one Korean universities and v
 | Text checks | the script tests in `services/question_audit.py` and `services/vocabulary/lexicon.py` miss Hangul; `services/shadowing.py` counts Korean with Chinese and Japanese | give each a Hangul branch |
 | Spaces inside words | Chinese and Japanese drop phrases with spaces | keep them: Korean has them (층간 소음) |
 | Typed answers | `static/js/exercise-renderers.js` compares the raw text | normalise to NFC, forgive a missing space and point it out |
+| Typed drill answers | `typedToOption` in `static/js/grammar/check.js` splits a typed answer at every space; 85 right options hold one (`온 지`) | compare the whole answer first, as German needs too |
 | Tiles | tiles are joined with spaces, which suits whole groups (저는, 학교에) | nothing for reviewed drills; the word-order exercise must accept every order with the verb last |
 | Grammar drill page | reads Chinese field names | [[tasklist/new-language-content-packs.tasks|TASK-1273]], shared with every pack |
 | Conjugation page | none | the page the French and Italian packs need; here the learner picks a form, not a person |
