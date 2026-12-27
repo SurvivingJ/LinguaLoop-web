@@ -36,6 +36,7 @@ ZH = 1
 PACKS = {  # --pack: (folder, label stored with every row, the pack's levels)
     'hsk': ('hsk_exercises_2026-12-23', 'claude-code:hsk-exercise-pack v1', ('1', '2', '3', '4', '5', '6', '7-9')),
     'work': ('work_words_2026-12-25', 'claude-code:work-exercise-pack v1', ('data', 'economics', 'finance')),
+    'news': ('news_words_2026-12-25', 'claude-code:news-exercise-pack v1', ('economics', 'finance', 'data')),
 }
 ARCHIVES = ('payload_all', 'payload_restored')  # the second replaces parts of the first
 ASSET_TYPES = ('prompt1_core',) + tuple(
@@ -275,9 +276,10 @@ def main() -> int:
     parser = base_parser(description=__doc__)
     parser.add_argument('step', choices=['status', 'write', 'judging'])
     parser.add_argument('--pack', choices=sorted(PACKS), default='hsk',
-                        help='hsk: words of the HSK list; work: data analyst, economics and finance words')
-    parser.add_argument('--level', action='append', choices=[lv for p in PACKS.values() for lv in p[2]],
-                        help='only this HSK level, or topic of the work pack (can be given more than once)')
+                        help='hsk: words of the HSK list; work: data analyst, economics and finance words; '
+                             'news: words of the economics news tests of 2026-12-25')
+    parser.add_argument('--level', action='append', choices=sorted({lv for p in PACKS.values() for lv in p[2]}),
+                        help='only this HSK level, or topic of the work or news pack (can be given more than once)')
     parser.add_argument('--limit', type=int, default=None, help='at most this many sets')
     parser.add_argument('--out', default='/tmp/hsk_judging', help='judging: folder for the run folders')
     parser.add_argument('--batch-size', type=int, default=100, help='judging: senses per run folder')

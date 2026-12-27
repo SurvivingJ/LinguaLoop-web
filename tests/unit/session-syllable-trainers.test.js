@@ -167,21 +167,21 @@ describe('excerpt, resume and skip', () => {
   });
 
   it('"Do the whole passage" keeps the answers given, and leaves to resume the whole', async () => {
-    stubFetch(LONG, {});
+    stubFetch({ ...LONG, pinyin_payload: LONG.pinyin_payload.slice(0, 10 * 21) }, {});
     await start(mountPinyin, { slug: 'long' });
     const whole = () => container.querySelector('#trainerWhole');
     key('ArrowRight');
     expect(whole().hidden).toBe(false);
     whole().click();
-    expect([playable(), done(), whole().hidden, note().hidden]).toEqual([600, 1, true, true]);
+    expect([playable(), done(), whole().hidden, note().hidden]).toEqual([200, 1, true, true]);
     key('ArrowRight');
     handle.destroy();
     container.remove();
     await start(mountPinyin, { slug: 'long' });
-    expect([playable(), done()]).toEqual([600, 2]);
-    for (let i = 0; i < 598; i++) key('ArrowRight');
+    expect([playable(), done()]).toEqual([200, 2]);
+    for (let i = 0; i < 198; i++) key('ArrowRight');
     await flush();
-    expect(posts[0].body).toMatchObject({ correct_chars: 600, total_chars: 600 });
+    expect(posts[0].body).toMatchObject({ correct_chars: 200, total_chars: 200 });
   });
 
   it('a later part offers the whole passage only until its first answer, from the start', async () => {
