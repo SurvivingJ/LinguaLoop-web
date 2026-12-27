@@ -352,9 +352,10 @@
    "title": "-ir verbs like finir",
    "verbs": [
     "finir",
+    "choisir",
     "remplir"
    ],
-   "forms": 12
+   "forms": 18
   },
   {
    "key": "form-05",
@@ -498,7 +499,6 @@
     "marcher",
     "aider",
     "tomber",
-    "sembler",
     "montrer",
     "retrouver",
     "oublier",
@@ -513,7 +513,8 @@
     "monter",
     "poser",
     "continuer",
-    "tourner"
+    "tourner",
+    "gagner"
    ],
    "forms": 240
   },
@@ -562,7 +563,7 @@
     "recevoir",
     "offrir",
     "dormir",
-    "valoir"
+    "reconnaître"
    ],
    "forms": 235
   },
@@ -579,7 +580,9 @@
     "s'arrêter",
     "se perdre",
     "se servir",
+    "se rencontrer",
     "s'occuper",
+    "se rappeler",
     "s'asseoir",
     "se lever",
     "se souvenir",
@@ -593,16 +596,12 @@
     "s'installer",
     "s'amuser",
     "se reposer",
-    "se blesser",
-    "s'entraîner",
     "se laver",
     "s'habiller",
     "s'inscrire",
     "s'ennuyer",
-    "se soigner",
     "s'endormir",
     "se promener",
-    "se disputer",
     "se dépêcher",
     "se garer",
     "se raser",
@@ -611,7 +610,7 @@
     "se doucher",
     "se connecter"
    ],
-   "forms": 228
+   "forms": 216
   },
   {
    "key": "form-13",
@@ -695,7 +694,6 @@
     "marcher",
     "aider",
     "tomber",
-    "sembler",
     "montrer",
     "retrouver",
     "oublier",
@@ -707,7 +705,8 @@
     "travailler",
     "écouter",
     "tirer",
-    "manger"
+    "manger",
+    "garder"
    ],
    "forms": 240
   },
@@ -756,7 +755,7 @@
     "recevoir",
     "offrir",
     "dormir",
-    "valoir"
+    "reconnaître"
    ],
    "forms": 235
   },
@@ -776,34 +775,25 @@
     "revenir",
     "servir",
     "permettre",
-    "valoir",
     "reconnaître",
     "battre",
     "découvrir",
     "rire",
     "revoir",
-    "promettre",
     "sourire",
-    "couvrir",
-    "prévoir",
     "retenir",
-    "appartenir",
     "mentir",
     "prévenir",
     "construire",
-    "plaindre",
-    "repartir",
     "accueillir",
     "éteindre",
     "refaire",
     "peindre",
     "décrire",
     "traduire",
-    "bouillir",
-    "cuire",
-    "coudre"
+    "cuire"
    ],
-   "forms": 216
+   "forms": 162
   },
   {
    "key": "form-17",
@@ -926,6 +916,8 @@
     "apprendre",
     "recevoir",
     "reprendre",
+    "maintenir",
+    "obtenir",
     "surprendre",
     "retenir",
     "appartenir",
@@ -933,9 +925,11 @@
     "soutenir",
     "contenir",
     "convenir",
-    "décevoir"
+    "intervenir",
+    "décevoir",
+    "entretenir"
    ],
-   "forms": 150
+   "forms": 174
   },
   {
    "key": "form-20",
@@ -1091,15 +1085,18 @@
    "title": "Present of B1 irregular families",
    "verbs": [
     "paraître",
+    "valoir",
     "suffire",
     "disparaître",
     "rejoindre",
     "atteindre",
     "produire",
+    "prévoir",
     "craindre",
     "apparaître",
     "poursuivre",
     "détruire",
+    "plaindre",
     "interdire",
     "fuir",
     "combattre",
@@ -1111,23 +1108,22 @@
     "joindre",
     "résoudre",
     "survivre",
+    "satisfaire",
     "interrompre",
-    "haïr",
     "décevoir",
     "débattre",
     "élire",
     "introduire",
+    "bouillir",
     "séduire",
     "reproduire",
-    "émouvoir",
-    "conquérir",
     "relire",
     "déplaire",
     "cueillir",
-    "secourir",
+    "coudre",
     "frire"
    ],
-   "forms": 213
+   "forms": 225
   },
   {
    "key": "form-24",
@@ -1234,10 +1230,10 @@
    "title": "Present of B2 irregular verbs",
    "verbs": [
     "apercevoir",
-    "satisfaire",
     "rompre",
     "nuire",
     "concevoir",
+    "haïr",
     "vaincre",
     "acquérir",
     "pourvoir",
@@ -1248,17 +1244,19 @@
     "revivre",
     "extraire",
     "clore",
+    "émouvoir",
+    "conquérir",
     "croître",
+    "secourir",
     "inclure",
     "accroître",
     "contredire",
     "promouvoir",
     "déduire",
     "équivaloir",
-    "restreindre",
-    "décroître"
+    "restreindre"
    ],
-   "forms": 142
+   "forms": 154
   },
   {
    "key": "form-27",

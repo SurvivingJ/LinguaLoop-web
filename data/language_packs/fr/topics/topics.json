@@ -1,0 +1,4413 @@
+{
+ "language": "fr",
+ "exam": "DELF tout public",
+ "counts": {
+  "A1": 50,
+  "A2": 60,
+  "B1": 75,
+  "B2": 90
+ },
+ "note": "Test topics only: no passage or question is written yet. category and lens use the names the app already has.",
+ "topics": [
+  {
+   "id": "fr-a1-001",
+   "level": "A1",
+   "category": "Language & Literature",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "short dialogue",
+   "topic": "Two neighbours introduce themselves in the lift",
+   "keywords": [
+    "bonjour",
+    "je m'appelle",
+    "enchanté",
+    "habiter",
+    "voisin"
+   ]
+  },
+  {
+   "id": "fr-a1-002",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "form and short text",
+   "topic": "Filling in the enrolment form for a French course",
+   "keywords": [
+    "nom",
+    "prénom",
+    "date de naissance",
+    "nationalité",
+    "adresse"
+   ]
+  },
+  {
+   "id": "fr-a1-003",
+   "level": "A1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "A first email to a new pen friend",
+   "keywords": [
+    "salut",
+    "âge",
+    "ville",
+    "aimer",
+    "famille"
+   ]
+  },
+  {
+   "id": "fr-a1-004",
+   "level": "A1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "A family photo: who is who",
+   "keywords": [
+    "père",
+    "mère",
+    "sœur",
+    "frère",
+    "grand-mère"
+   ]
+  },
+  {
+   "id": "fr-a1-005",
+   "level": "A1",
+   "category": "Family",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "short dialogue",
+   "topic": "A birthday party for a six-year-old",
+   "keywords": [
+    "gâteau",
+    "cadeau",
+    "inviter",
+    "anniversaire",
+    "samedi"
+   ]
+  },
+  {
+   "id": "fr-a1-006",
+   "level": "A1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "The family dog and its habits",
+   "keywords": [
+    "chien",
+    "manger",
+    "dormir",
+    "parc",
+    "matin"
+   ]
+  },
+  {
+   "id": "fr-a1-007",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue at a counter",
+   "topic": "Buying bread and croissants at the bakery",
+   "keywords": [
+    "baguette",
+    "croissant",
+    "euro",
+    "voilà",
+    "s'il vous plaît"
+   ]
+  },
+  {
+   "id": "fr-a1-008",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Ordering lunch in a small restaurant",
+   "keywords": [
+    "menu",
+    "entrée",
+    "plat",
+    "dessert",
+    "addition"
+   ]
+  },
+  {
+   "id": "fr-a1-009",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "shopping list and note",
+   "topic": "A shopping list left on the fridge",
+   "keywords": [
+    "lait",
+    "œuf",
+    "fromage",
+    "tomate",
+    "acheter"
+   ]
+  },
+  {
+   "id": "fr-a1-010",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "short article",
+   "topic": "What people in France have for breakfast",
+   "keywords": [
+    "petit déjeuner",
+    "café",
+    "confiture",
+    "beurre",
+    "pain"
+   ]
+  },
+  {
+   "id": "fr-a1-011",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "sign and opening hours",
+   "topic": "Market day in the village",
+   "keywords": [
+    "marché",
+    "légume",
+    "fruit",
+    "kilo",
+    "dimanche"
+   ]
+  },
+  {
+   "id": "fr-a1-012",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "classified ad",
+   "topic": "A flat to rent near the station",
+   "keywords": [
+    "appartement",
+    "chambre",
+    "cuisine",
+    "loyer",
+    "étage"
+   ]
+  },
+  {
+   "id": "fr-a1-013",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My room: what is in it",
+   "keywords": [
+    "lit",
+    "bureau",
+    "chaise",
+    "fenêtre",
+    "livre"
+   ]
+  },
+  {
+   "id": "fr-a1-014",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "Inviting friends to a new flat",
+   "keywords": [
+    "adresse",
+    "code",
+    "étage",
+    "soir",
+    "apporter"
+   ]
+  },
+  {
+   "id": "fr-a1-015",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "announcement",
+   "topic": "A platform change at the station",
+   "keywords": [
+    "train",
+    "quai",
+    "départ",
+    "retard",
+    "heure"
+   ]
+  },
+  {
+   "id": "fr-a1-016",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Asking the way to the museum",
+   "keywords": [
+    "tout droit",
+    "à gauche",
+    "à droite",
+    "rue",
+    "près"
+   ]
+  },
+  {
+   "id": "fr-a1-017",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Buying a train ticket at the counter",
+   "keywords": [
+    "billet",
+    "aller-retour",
+    "prix",
+    "demain",
+    "place"
+   ]
+  },
+  {
+   "id": "fr-a1-018",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Meeting a friend at the airport",
+   "keywords": [
+    "avion",
+    "arriver",
+    "terminal",
+    "valise",
+    "attendre"
+   ]
+  },
+  {
+   "id": "fr-a1-019",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "How do you get to work?",
+   "keywords": [
+    "vélo",
+    "métro",
+    "voiture",
+    "à pied",
+    "minute"
+   ]
+  },
+  {
+   "id": "fr-a1-020",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short portrait",
+   "topic": "A nurse's day at the hospital",
+   "keywords": [
+    "infirmier",
+    "travailler",
+    "hôpital",
+    "matin",
+    "malade"
+   ]
+  },
+  {
+   "id": "fr-a1-021",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "message",
+   "topic": "A note to a colleague about a meeting",
+   "keywords": [
+    "réunion",
+    "bureau",
+    "heure",
+    "collègue",
+    "salle"
+   ]
+  },
+  {
+   "id": "fr-a1-022",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short portrait",
+   "topic": "A baker who gets up at three o'clock",
+   "keywords": [
+    "boulanger",
+    "se lever",
+    "pain",
+    "nuit",
+    "tôt"
+   ]
+  },
+  {
+   "id": "fr-a1-023",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "timetable",
+   "topic": "A pupil's timetable for the week",
+   "keywords": [
+    "cours",
+    "lundi",
+    "mathématiques",
+    "histoire",
+    "sport"
+   ]
+  },
+  {
+   "id": "fr-a1-024",
+   "level": "A1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "dialogue",
+   "topic": "The first day in a language class",
+   "keywords": [
+    "professeur",
+    "étudiant",
+    "répéter",
+    "comprendre",
+    "question"
+   ]
+  },
+  {
+   "id": "fr-a1-025",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "rules",
+   "topic": "Library rules and opening hours",
+   "keywords": [
+    "bibliothèque",
+    "livre",
+    "ouvert",
+    "fermé",
+    "carte"
+   ]
+  },
+  {
+   "id": "fr-a1-026",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "What people do at the weekend",
+   "keywords": [
+    "cinéma",
+    "sport",
+    "amis",
+    "dormir",
+    "sortir"
+   ]
+  },
+  {
+   "id": "fr-a1-027",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Swimming lessons at the town pool",
+   "keywords": [
+    "piscine",
+    "cours",
+    "enfant",
+    "tarif",
+    "mercredi"
+   ]
+  },
+  {
+   "id": "fr-a1-028",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Organising a football match with friends",
+   "keywords": [
+    "match",
+    "ballon",
+    "équipe",
+    "dimanche",
+    "parc"
+   ]
+  },
+  {
+   "id": "fr-a1-029",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "postcard",
+   "topic": "A postcard from the seaside",
+   "keywords": [
+    "plage",
+    "soleil",
+    "mer",
+    "hôtel",
+    "vacances"
+   ]
+  },
+  {
+   "id": "fr-a1-030",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "phone call",
+   "topic": "Making an appointment with the doctor",
+   "keywords": [
+    "rendez-vous",
+    "médecin",
+    "mal",
+    "fièvre",
+    "demain"
+   ]
+  },
+  {
+   "id": "fr-a1-031",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "At the pharmacy with a sore throat",
+   "keywords": [
+    "gorge",
+    "médicament",
+    "fois",
+    "jour",
+    "merci"
+   ]
+  },
+  {
+   "id": "fr-a1-032",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Where does it hurt?",
+   "keywords": [
+    "tête",
+    "dos",
+    "bras",
+    "jambe",
+    "mal"
+   ]
+  },
+  {
+   "id": "fr-a1-033",
+   "level": "A1",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Choosing a jumper in a shop",
+   "keywords": [
+    "taille",
+    "couleur",
+    "essayer",
+    "cher",
+    "bleu"
+   ]
+  },
+  {
+   "id": "fr-a1-034",
+   "level": "A1",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "What to wear today: a weather and clothes chat",
+   "keywords": [
+    "manteau",
+    "froid",
+    "chaussure",
+    "pluie",
+    "mettre"
+   ]
+  },
+  {
+   "id": "fr-a1-035",
+   "level": "A1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "shop notice",
+   "topic": "Sales start on Wednesday",
+   "keywords": [
+    "soldes",
+    "prix",
+    "magasin",
+    "ouvert",
+    "mercredi"
+   ]
+  },
+  {
+   "id": "fr-a1-036",
+   "level": "A1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Paying by card or in cash",
+   "keywords": [
+    "carte",
+    "monnaie",
+    "euro",
+    "billet",
+    "caisse"
+   ]
+  },
+  {
+   "id": "fr-a1-037",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "weather forecast",
+   "topic": "Tomorrow's weather in France",
+   "keywords": [
+    "soleil",
+    "pluie",
+    "nord",
+    "sud",
+    "degré"
+   ]
+  },
+  {
+   "id": "fr-a1-038",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My favourite season",
+   "keywords": [
+    "été",
+    "hiver",
+    "neige",
+    "fleur",
+    "aimer"
+   ]
+  },
+  {
+   "id": "fr-a1-039",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A walk in a city park",
+   "keywords": [
+    "arbre",
+    "oiseau",
+    "banc",
+    "lac",
+    "promenade"
+   ]
+  },
+  {
+   "id": "fr-a1-040",
+   "level": "A1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "A lost mobile phone",
+   "keywords": [
+    "portable",
+    "perdre",
+    "chercher",
+    "appeler",
+    "sac"
+   ]
+  },
+  {
+   "id": "fr-a1-041",
+   "level": "A1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "instructions",
+   "topic": "Connecting to the hotel Wi-Fi",
+   "keywords": [
+    "chambre",
+    "code",
+    "internet",
+    "téléphone",
+    "réception"
+   ]
+  },
+  {
+   "id": "fr-a1-042",
+   "level": "A1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short portrait",
+   "topic": "A girl who plays the guitar",
+   "keywords": [
+    "guitare",
+    "jouer",
+    "chanson",
+    "école",
+    "concert"
+   ]
+  },
+  {
+   "id": "fr-a1-043",
+   "level": "A1",
+   "category": "Music & Performance",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "poster",
+   "topic": "A free concert in the park",
+   "keywords": [
+    "concert",
+    "gratuit",
+    "samedi",
+    "soir",
+    "place"
+   ]
+  },
+  {
+   "id": "fr-a1-044",
+   "level": "A1",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Visiting a small museum",
+   "keywords": [
+    "musée",
+    "visite",
+    "tableau",
+    "billet",
+    "ouvert"
+   ]
+  },
+  {
+   "id": "fr-a1-045",
+   "level": "A1",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "Three famous monuments in Paris",
+   "keywords": [
+    "tour Eiffel",
+    "église",
+    "visiter",
+    "ancien",
+    "touriste"
+   ]
+  },
+  {
+   "id": "fr-a1-046",
+   "level": "A1",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short portrait",
+   "topic": "A weekend on a farm",
+   "keywords": [
+    "animal",
+    "cheval",
+    "campagne",
+    "œuf",
+    "jardin"
+   ]
+  },
+  {
+   "id": "fr-a1-047",
+   "level": "A1",
+   "category": "Family",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "Who does the housework?",
+   "keywords": [
+    "ménage",
+    "cuisine",
+    "courses",
+    "laver",
+    "samedi"
+   ]
+  },
+  {
+   "id": "fr-a1-048",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "classified ad",
+   "topic": "A café is looking for a waiter",
+   "keywords": [
+    "serveur",
+    "café",
+    "travail",
+    "week-end",
+    "téléphoner"
+   ]
+  },
+  {
+   "id": "fr-a1-049",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "hotel booking",
+   "topic": "Booking a room for two nights",
+   "keywords": [
+    "chambre",
+    "nuit",
+    "réserver",
+    "personne",
+    "petit déjeuner"
+   ]
+  },
+  {
+   "id": "fr-a1-050",
+   "level": "A1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "short text",
+   "topic": "Learning French with songs",
+   "keywords": [
+    "apprendre",
+    "chanson",
+    "mot",
+    "écouter",
+    "facile"
+   ]
+  },
+  {
+   "id": "fr-a2-001",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "personal story",
+   "topic": "How my grandparents met",
+   "keywords": [
+    "se rencontrer",
+    "danse",
+    "jeune",
+    "se marier",
+    "village"
+   ]
+  },
+  {
+   "id": "fr-a2-002",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "News from a cousin who has moved abroad",
+   "keywords": [
+    "déménager",
+    "travail",
+    "nouvel appartement",
+    "manquer",
+    "bientôt"
+   ]
+  },
+  {
+   "id": "fr-a2-003",
+   "level": "A2",
+   "category": "Family",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "Looking after a neighbour's child",
+   "keywords": [
+    "garder",
+    "jouer",
+    "devoirs",
+    "dîner",
+    "rentrer"
+   ]
+  },
+  {
+   "id": "fr-a2-004",
+   "level": "A2",
+   "category": "Family",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "short article",
+   "topic": "Christmas Eve in three families",
+   "keywords": [
+    "Noël",
+    "repas",
+    "tradition",
+    "cadeau",
+    "veille"
+   ]
+  },
+  {
+   "id": "fr-a2-005",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "Moving house: asking friends for help",
+   "keywords": [
+    "déménager",
+    "carton",
+    "camion",
+    "meuble",
+    "aider"
+   ]
+  },
+  {
+   "id": "fr-a2-006",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "classified ads",
+   "topic": "Comparing two flats",
+   "keywords": [
+    "loyer",
+    "meublé",
+    "balcon",
+    "quartier",
+    "bruyant"
+   ]
+  },
+  {
+   "id": "fr-a2-007",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "letter",
+   "topic": "A complaint about the heating",
+   "keywords": [
+    "chauffage",
+    "propriétaire",
+    "réparer",
+    "froid",
+    "semaine"
+   ]
+  },
+  {
+   "id": "fr-a2-008",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "recipe",
+   "topic": "A simple recipe for crêpes",
+   "keywords": [
+    "farine",
+    "œuf",
+    "mélanger",
+    "poêle",
+    "sucre"
+   ]
+  },
+  {
+   "id": "fr-a2-009",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "The long lunch break in small towns",
+   "keywords": [
+    "midi",
+    "fermer",
+    "restaurant",
+    "habitude",
+    "plat du jour"
+   ]
+  },
+  {
+   "id": "fr-a2-010",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "restaurant review",
+   "topic": "A restaurant review: good food, slow service",
+   "keywords": [
+    "serveur",
+    "délicieux",
+    "attendre",
+    "addition",
+    "recommander"
+   ]
+  },
+  {
+   "id": "fr-a2-011",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "blog post",
+   "topic": "A picnic that went wrong",
+   "keywords": [
+    "pluie",
+    "oublier",
+    "panier",
+    "rire",
+    "voiture"
+   ]
+  },
+  {
+   "id": "fr-a2-012",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "announcement and dialogue",
+   "topic": "A missed connection",
+   "keywords": [
+    "correspondance",
+    "retard",
+    "prochain",
+    "guichet",
+    "attendre"
+   ]
+  },
+  {
+   "id": "fr-a2-013",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A city makes its buses free",
+   "keywords": [
+    "gratuit",
+    "bus",
+    "maire",
+    "habitant",
+    "voiture"
+   ]
+  },
+  {
+   "id": "fr-a2-014",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "personal story",
+   "topic": "A breakdown on the motorway",
+   "keywords": [
+    "panne",
+    "garage",
+    "autoroute",
+    "téléphoner",
+    "réparer"
+   ]
+  },
+  {
+   "id": "fr-a2-015",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "brochure",
+   "topic": "Three days in Brittany by bicycle",
+   "keywords": [
+    "vélo",
+    "côte",
+    "camping",
+    "étape",
+    "vent"
+   ]
+  },
+  {
+   "id": "fr-a2-016",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "travel diary",
+   "topic": "First impressions of Montreal",
+   "keywords": [
+    "neige",
+    "accent",
+    "quartier",
+    "poli",
+    "surpris"
+   ]
+  },
+  {
+   "id": "fr-a2-017",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "job advert",
+   "topic": "A summer job at a campsite",
+   "keywords": [
+    "emploi",
+    "saison",
+    "accueillir",
+    "langue",
+    "salaire"
+   ]
+  },
+  {
+   "id": "fr-a2-018",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "email",
+   "topic": "Asking for a day off",
+   "keywords": [
+    "congé",
+    "patron",
+    "remplacer",
+    "collègue",
+    "jour"
+   ]
+  },
+  {
+   "id": "fr-a2-019",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short portrait",
+   "topic": "From office worker to gardener",
+   "keywords": [
+    "changer de métier",
+    "jardin",
+    "dehors",
+    "content",
+    "gagner"
+   ]
+  },
+  {
+   "id": "fr-a2-020",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "dialogue",
+   "topic": "A first job interview",
+   "keywords": [
+    "entretien",
+    "expérience",
+    "stage",
+    "disponible",
+    "poste"
+   ]
+  },
+  {
+   "id": "fr-a2-021",
+   "level": "A2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "personal story",
+   "topic": "My school memories",
+   "keywords": [
+    "collège",
+    "professeur",
+    "récréation",
+    "matière",
+    "note"
+   ]
+  },
+  {
+   "id": "fr-a2-022",
+   "level": "A2",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "leaflet",
+   "topic": "How to borrow books at the town library",
+   "keywords": [
+    "emprunter",
+    "carte",
+    "rendre",
+    "gratuit",
+    "semaine"
+   ]
+  },
+  {
+   "id": "fr-a2-023",
+   "level": "A2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "testimony",
+   "topic": "Learning a language at sixty",
+   "keywords": [
+    "cours",
+    "mémoire",
+    "voyage",
+    "difficile",
+    "progrès"
+   ]
+  },
+  {
+   "id": "fr-a2-024",
+   "level": "A2",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "email",
+   "topic": "An exchange pupil writes to the host family",
+   "keywords": [
+    "famille d'accueil",
+    "lycée",
+    "arriver",
+    "allergique",
+    "merci"
+   ]
+  },
+  {
+   "id": "fr-a2-025",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Five tips for sleeping better",
+   "keywords": [
+    "sommeil",
+    "écran",
+    "café",
+    "se coucher",
+    "calme"
+   ]
+  },
+  {
+   "id": "fr-a2-026",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "personal story",
+   "topic": "A sprained ankle on the football pitch",
+   "keywords": [
+    "tomber",
+    "cheville",
+    "urgences",
+    "radio",
+    "repos"
+   ]
+  },
+  {
+   "id": "fr-a2-027",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Walking thirty minutes a day",
+   "keywords": [
+    "marcher",
+    "santé",
+    "cœur",
+    "escalier",
+    "régulièrement"
+   ]
+  },
+  {
+   "id": "fr-a2-028",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Understanding a prescription",
+   "keywords": [
+    "ordonnance",
+    "comprimé",
+    "repas",
+    "fois par jour",
+    "pharmacien"
+   ]
+  },
+  {
+   "id": "fr-a2-029",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A village football club for all ages",
+   "keywords": [
+    "club",
+    "entraîneur",
+    "équipe",
+    "bénévole",
+    "gagner"
+   ]
+  },
+  {
+   "id": "fr-a2-030",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "Suggesting a hike to a friend",
+   "keywords": [
+    "randonnée",
+    "montagne",
+    "chaussures",
+    "sac à dos",
+    "météo"
+   ]
+  },
+  {
+   "id": "fr-a2-031",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Pétanque: more than a game for retired people",
+   "keywords": [
+    "boule",
+    "terrain",
+    "jeune",
+    "règle",
+    "été"
+   ]
+  },
+  {
+   "id": "fr-a2-032",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "programme",
+   "topic": "A weekend of activities in the town",
+   "keywords": [
+    "atelier",
+    "gratuit",
+    "inscription",
+    "enfant",
+    "programme"
+   ]
+  },
+  {
+   "id": "fr-a2-033",
+   "level": "A2",
+   "category": "Fashion",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A shop where clothes are swapped, not sold",
+   "keywords": [
+    "échanger",
+    "vêtement",
+    "argent",
+    "armoire",
+    "boutique"
+   ]
+  },
+  {
+   "id": "fr-a2-034",
+   "level": "A2",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Returning a pair of shoes",
+   "keywords": [
+    "pointure",
+    "ticket de caisse",
+    "rembourser",
+    "échanger",
+    "serré"
+   ]
+  },
+  {
+   "id": "fr-a2-035",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "email",
+   "topic": "A parcel that never arrived",
+   "keywords": [
+    "colis",
+    "commander",
+    "livraison",
+    "site",
+    "remboursement"
+   ]
+  },
+  {
+   "id": "fr-a2-036",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "The last bookshop in the village",
+   "keywords": [
+    "librairie",
+    "client",
+    "fermer",
+    "habitants",
+    "idée"
+   ]
+  },
+  {
+   "id": "fr-a2-037",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Second-hand furniture finds new homes",
+   "keywords": [
+    "meuble",
+    "occasion",
+    "prix",
+    "vendre",
+    "réparer"
+   ]
+  },
+  {
+   "id": "fr-a2-038",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "How to sort your rubbish",
+   "keywords": [
+    "poubelle",
+    "verre",
+    "papier",
+    "plastique",
+    "recycler"
+   ]
+  },
+  {
+   "id": "fr-a2-039",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "weather report",
+   "topic": "A storm on the coast",
+   "keywords": [
+    "tempête",
+    "vent",
+    "vague",
+    "prudent",
+    "fermer"
+   ]
+  },
+  {
+   "id": "fr-a2-040",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Bees on the roof of the town hall",
+   "keywords": [
+    "abeille",
+    "miel",
+    "toit",
+    "ville",
+    "fleur"
+   ]
+  },
+  {
+   "id": "fr-a2-041",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "personal story",
+   "topic": "A night under the stars",
+   "keywords": [
+    "étoile",
+    "tente",
+    "forêt",
+    "bruit",
+    "peur"
+   ]
+  },
+  {
+   "id": "fr-a2-042",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "instructions",
+   "topic": "Creating a strong password",
+   "keywords": [
+    "mot de passe",
+    "lettre",
+    "chiffre",
+    "compte",
+    "site"
+   ]
+  },
+  {
+   "id": "fr-a2-043",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "A week without a phone",
+   "keywords": [
+    "téléphone",
+    "s'ennuyer",
+    "lire",
+    "réseau",
+    "difficile"
+   ]
+  },
+  {
+   "id": "fr-a2-044",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "Helping Grandad with a tablet",
+   "keywords": [
+    "tablette",
+    "photo",
+    "bouton",
+    "appuyer",
+    "envoyer"
+   ]
+  },
+  {
+   "id": "fr-a2-045",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "The music festival on the longest day of the year",
+   "keywords": [
+    "fête de la musique",
+    "rue",
+    "juin",
+    "gratuit",
+    "groupe"
+   ]
+  },
+  {
+   "id": "fr-a2-046",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "review",
+   "topic": "A film review for the school magazine",
+   "keywords": [
+    "film",
+    "acteur",
+    "histoire",
+    "drôle",
+    "fin"
+   ]
+  },
+  {
+   "id": "fr-a2-047",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "email",
+   "topic": "Joining the choir",
+   "keywords": [
+    "chorale",
+    "répétition",
+    "voix",
+    "jeudi",
+    "concert"
+   ]
+  },
+  {
+   "id": "fr-a2-048",
+   "level": "A2",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short portrait",
+   "topic": "A painter of city walls",
+   "keywords": [
+    "mur",
+    "couleur",
+    "peindre",
+    "quartier",
+    "dessin"
+   ]
+  },
+  {
+   "id": "fr-a2-049",
+   "level": "A2",
+   "category": "Art & Design",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Museum rules and free Sundays",
+   "keywords": [
+    "gratuit",
+    "photo",
+    "sac",
+    "visite guidée",
+    "dimanche"
+   ]
+  },
+  {
+   "id": "fr-a2-050",
+   "level": "A2",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short portrait",
+   "topic": "A queen who loved gardens",
+   "keywords": [
+    "reine",
+    "château",
+    "jardin",
+    "siècle",
+    "fête"
+   ]
+  },
+  {
+   "id": "fr-a2-051",
+   "level": "A2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "How the metro came to the city",
+   "keywords": [
+    "métro",
+    "ligne",
+    "station",
+    "ouvrir",
+    "siècle"
+   ]
+  },
+  {
+   "id": "fr-a2-052",
+   "level": "A2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "personal",
+   "text_type": "testimony",
+   "topic": "Life without television",
+   "keywords": [
+    "soirée",
+    "radio",
+    "voisin",
+    "jeu",
+    "autrefois"
+   ]
+  },
+  {
+   "id": "fr-a2-053",
+   "level": "A2",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short portrait",
+   "topic": "A year in a cheese-maker's life",
+   "keywords": [
+    "fromage",
+    "vache",
+    "lait",
+    "montagne",
+    "saison"
+   ]
+  },
+  {
+   "id": "fr-a2-054",
+   "level": "A2",
+   "category": "Agriculture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "blog post",
+   "topic": "Growing tomatoes on a balcony",
+   "keywords": [
+    "balcon",
+    "terre",
+    "arroser",
+    "soleil",
+    "rouge"
+   ]
+  },
+  {
+   "id": "fr-a2-055",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "short text",
+   "topic": "Words that make learners laugh",
+   "keywords": [
+    "mot",
+    "prononcer",
+    "erreur",
+    "rire",
+    "sens"
+   ]
+  },
+  {
+   "id": "fr-a2-056",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short portrait",
+   "topic": "A detective known all over the world",
+   "keywords": [
+    "roman",
+    "personnage",
+    "police",
+    "auteur",
+    "série"
+   ]
+  },
+  {
+   "id": "fr-a2-057",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "message",
+   "topic": "A lost cat notice in the street",
+   "keywords": [
+    "chat",
+    "perdu",
+    "gris",
+    "quartier",
+    "récompense"
+   ]
+  },
+  {
+   "id": "fr-a2-058",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "advice column",
+   "topic": "My son does not want to eat vegetables",
+   "keywords": [
+    "légume",
+    "repas",
+    "conseil",
+    "goûter",
+    "patience"
+   ]
+  },
+  {
+   "id": "fr-a2-059",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "Cancelling a hotel booking",
+   "keywords": [
+    "réservation",
+    "annuler",
+    "malade",
+    "rembourser",
+    "date"
+   ]
+  },
+  {
+   "id": "fr-a2-060",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short article",
+   "topic": "A company where dogs are welcome",
+   "keywords": [
+    "chien",
+    "bureau",
+    "calme",
+    "collègue",
+    "autoriser"
+   ]
+  },
+  {
+   "id": "fr-b1-001",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "cover letter",
+   "topic": "Applying for a job as a tour guide",
+   "keywords": [
+    "candidature",
+    "compétence",
+    "expérience",
+    "disponible",
+    "motivation"
+   ]
+  },
+  {
+   "id": "fr-b1-002",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "article",
+   "topic": "Working from home: freedom or loneliness?",
+   "keywords": [
+    "télétravail",
+    "isolement",
+    "trajet",
+    "horaires",
+    "équilibre"
+   ]
+  },
+  {
+   "id": "fr-b1-003",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "testimony",
+   "topic": "Leaving a well-paid job to open a bakery",
+   "keywords": [
+    "quitter",
+    "passion",
+    "risque",
+    "formation",
+    "clientèle"
+   ]
+  },
+  {
+   "id": "fr-b1-004",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "dialogue",
+   "topic": "Settling a disagreement between colleagues",
+   "keywords": [
+    "désaccord",
+    "écouter",
+    "solution",
+    "reproche",
+    "compromis"
+   ]
+  },
+  {
+   "id": "fr-b1-005",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "article",
+   "topic": "Volunteering as a way back into work",
+   "keywords": [
+    "bénévole",
+    "association",
+    "compétence",
+    "chômage",
+    "confiance"
+   ]
+  },
+  {
+   "id": "fr-b1-006",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "comparative",
+   "domain": "occupational",
+   "text_type": "article",
+   "topic": "Should a break be longer than twenty minutes?",
+   "keywords": [
+    "pause",
+    "fatigue",
+    "efficacité",
+    "salarié",
+    "règle"
+   ]
+  },
+  {
+   "id": "fr-b1-007",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "forum posts",
+   "topic": "Is homework still useful?",
+   "keywords": [
+    "devoirs",
+    "élève",
+    "parent",
+    "égalité",
+    "temps"
+   ]
+  },
+  {
+   "id": "fr-b1-008",
+   "level": "B1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "testimony",
+   "topic": "A year abroad as an exchange student",
+   "keywords": [
+    "échange",
+    "séjour",
+    "s'adapter",
+    "langue",
+    "nostalgie"
+   ]
+  },
+  {
+   "id": "fr-b1-009",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "A school without marks",
+   "keywords": [
+    "note",
+    "évaluer",
+    "progrès",
+    "stress",
+    "encourager"
+   ]
+  },
+  {
+   "id": "fr-b1-010",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "Going back to study at forty",
+   "keywords": [
+    "formation",
+    "diplôme",
+    "reprendre",
+    "organisation",
+    "soutien"
+   ]
+  },
+  {
+   "id": "fr-b1-011",
+   "level": "B1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "advice article",
+   "topic": "How to revise without panicking",
+   "keywords": [
+    "réviser",
+    "planning",
+    "pause",
+    "mémoire",
+    "examen"
+   ]
+  },
+  {
+   "id": "fr-b1-012",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Grandparents who look after the children",
+   "keywords": [
+    "grands-parents",
+    "garder",
+    "retraite",
+    "lien",
+    "crèche"
+   ]
+  },
+  {
+   "id": "fr-b1-013",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "forum posts",
+   "topic": "Sharing the housework fairly",
+   "keywords": [
+    "partage",
+    "tâche",
+    "couple",
+    "habitude",
+    "dispute"
+   ]
+  },
+  {
+   "id": "fr-b1-014",
+   "level": "B1",
+   "category": "Family",
+   "lens": "comparative",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Leaving home later than before",
+   "keywords": [
+    "logement",
+    "loyer",
+    "études",
+    "indépendance",
+    "parents"
+   ]
+  },
+  {
+   "id": "fr-b1-015",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "advice column",
+   "topic": "A teenager and a phone at the dinner table",
+   "keywords": [
+    "adolescent",
+    "écran",
+    "règle",
+    "confiance",
+    "dialogue"
+   ]
+  },
+  {
+   "id": "fr-b1-016",
+   "level": "B1",
+   "category": "Family",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "testimony",
+   "topic": "Growing up with two languages at home",
+   "keywords": [
+    "bilingue",
+    "langue maternelle",
+    "mélanger",
+    "accent",
+    "identité"
+   ]
+  },
+  {
+   "id": "fr-b1-017",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Eating well on a small budget",
+   "keywords": [
+    "budget",
+    "saison",
+    "marché",
+    "cuisiner",
+    "gaspillage"
+   ]
+  },
+  {
+   "id": "fr-b1-018",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Restaurants that offer to wrap up your leftovers",
+   "keywords": [
+    "restes",
+    "emporter",
+    "habitude",
+    "gaspillage",
+    "client"
+   ]
+  },
+  {
+   "id": "fr-b1-019",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "How a regional dish became a national favourite",
+   "keywords": [
+    "recette",
+    "région",
+    "origine",
+    "tradition",
+    "plat"
+   ]
+  },
+  {
+   "id": "fr-b1-020",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "forum posts",
+   "topic": "Becoming vegetarian in a family of meat lovers",
+   "keywords": [
+    "végétarien",
+    "viande",
+    "famille",
+    "choix",
+    "respecter"
+   ]
+  },
+  {
+   "id": "fr-b1-021",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "portrait",
+   "topic": "A cook in a school canteen",
+   "keywords": [
+    "cantine",
+    "menu",
+    "produit local",
+    "budget",
+    "enfant"
+   ]
+  },
+  {
+   "id": "fr-b1-022",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Sharing a flat with a retired person",
+   "keywords": [
+    "colocation",
+    "étudiant",
+    "retraité",
+    "loyer",
+    "compagnie"
+   ]
+  },
+  {
+   "id": "fr-b1-023",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A village rebuilt with wood and straw",
+   "keywords": [
+    "construire",
+    "bois",
+    "isolation",
+    "énergie",
+    "village"
+   ]
+  },
+  {
+   "id": "fr-b1-024",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Neighbours turn a car park into a garden",
+   "keywords": [
+    "jardin",
+    "voisins",
+    "mairie",
+    "projet",
+    "quartier"
+   ]
+  },
+  {
+   "id": "fr-b1-025",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "letter",
+   "topic": "Complaining about noise in the building",
+   "keywords": [
+    "bruit",
+    "voisin",
+    "règlement",
+    "dormir",
+    "solution"
+   ]
+  },
+  {
+   "id": "fr-b1-026",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Night trains are back",
+   "keywords": [
+    "train de nuit",
+    "couchette",
+    "avion",
+    "prix",
+    "voyageur"
+   ]
+  },
+  {
+   "id": "fr-b1-027",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Car sharing between villages",
+   "keywords": [
+    "covoiturage",
+    "conducteur",
+    "essence",
+    "application",
+    "trajet"
+   ]
+  },
+  {
+   "id": "fr-b1-028",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion letter",
+   "topic": "A bicycle lane divides the high street",
+   "keywords": [
+    "piste cyclable",
+    "commerçant",
+    "sécurité",
+    "circulation",
+    "débat"
+   ]
+  },
+  {
+   "id": "fr-b1-029",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "travel story",
+   "topic": "Crossing a country on foot",
+   "keywords": [
+    "marcher",
+    "rencontre",
+    "fatigue",
+    "paysage",
+    "liberté"
+   ]
+  },
+  {
+   "id": "fr-b1-030",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "letter",
+   "topic": "Asking for compensation after a cancelled flight",
+   "keywords": [
+    "annulation",
+    "vol",
+    "indemnisation",
+    "réclamation",
+    "dossier"
+   ]
+  },
+  {
+   "id": "fr-b1-031",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Village doctors who are hard to find",
+   "keywords": [
+    "médecin",
+    "campagne",
+    "patient",
+    "attente",
+    "retraite"
+   ]
+  },
+  {
+   "id": "fr-b1-032",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "What laughter does to the body",
+   "keywords": [
+    "rire",
+    "stress",
+    "cerveau",
+    "muscle",
+    "étude"
+   ]
+  },
+  {
+   "id": "fr-b1-033",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "interview",
+   "topic": "Giving blood for the first time",
+   "keywords": [
+    "don",
+    "sang",
+    "infirmier",
+    "piqûre",
+    "sauver"
+   ]
+  },
+  {
+   "id": "fr-b1-034",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "testimony",
+   "topic": "Giving up smoking, one day at a time",
+   "keywords": [
+    "arrêter",
+    "cigarette",
+    "volonté",
+    "soutien",
+    "rechute"
+   ]
+  },
+  {
+   "id": "fr-b1-035",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Do we really need eight hours of sleep?",
+   "keywords": [
+    "sommeil",
+    "besoin",
+    "âge",
+    "étude",
+    "fatigue"
+   ]
+  },
+  {
+   "id": "fr-b1-036",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Women's football fills the stadiums",
+   "keywords": [
+    "joueuse",
+    "public",
+    "salaire",
+    "télévision",
+    "égalité"
+   ]
+  },
+  {
+   "id": "fr-b1-037",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "portrait",
+   "topic": "Running a marathon at seventy",
+   "keywords": [
+    "coureur",
+    "entraînement",
+    "objectif",
+    "douleur",
+    "fierté"
+   ]
+  },
+  {
+   "id": "fr-b1-038",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Board games come back into fashion",
+   "keywords": [
+    "jeu de société",
+    "café",
+    "génération",
+    "règle",
+    "convivial"
+   ]
+  },
+  {
+   "id": "fr-b1-039",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Mountain walks: mistakes beginners make",
+   "keywords": [
+    "randonnée",
+    "équipement",
+    "météo",
+    "secours",
+    "prudence"
+   ]
+  },
+  {
+   "id": "fr-b1-040",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The true price of a cheap T-shirt",
+   "keywords": [
+    "coton",
+    "usine",
+    "eau",
+    "transport",
+    "consommateur"
+   ]
+  },
+  {
+   "id": "fr-b1-041",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "debate",
+   "topic": "School uniform: for or against?",
+   "keywords": [
+    "uniforme",
+    "égalité",
+    "liberté",
+    "élève",
+    "avis"
+   ]
+  },
+  {
+   "id": "fr-b1-042",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "portrait",
+   "topic": "A young designer who repairs old jeans",
+   "keywords": [
+    "créateur",
+    "réparer",
+    "atelier",
+    "matière",
+    "original"
+   ]
+  },
+  {
+   "id": "fr-b1-043",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Why shops close on the high street",
+   "keywords": [
+    "commerce",
+    "vitrine",
+    "internet",
+    "loyer",
+    "centre-ville"
+   ]
+  },
+  {
+   "id": "fr-b1-044",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Avoiding scams when you buy online",
+   "keywords": [
+    "arnaque",
+    "site",
+    "paiement",
+    "avis",
+    "vérifier"
+   ]
+  },
+  {
+   "id": "fr-b1-045",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A local currency in a small town",
+   "keywords": [
+    "monnaie",
+    "commerçant",
+    "local",
+    "échange",
+    "habitants"
+   ]
+  },
+  {
+   "id": "fr-b1-046",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "portrait",
+   "topic": "Two sisters start a business in a garage",
+   "keywords": [
+    "entreprise",
+    "prêt",
+    "client",
+    "idée",
+    "réussir"
+   ]
+  },
+  {
+   "id": "fr-b1-047",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "advice article",
+   "topic": "Making a household budget that lasts",
+   "keywords": [
+    "dépense",
+    "économies",
+    "revenu",
+    "prévoir",
+    "tableau"
+   ]
+  },
+  {
+   "id": "fr-b1-048",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A family that produces almost no waste",
+   "keywords": [
+    "déchet",
+    "emballage",
+    "vrac",
+    "habitude",
+    "compost"
+   ]
+  },
+  {
+   "id": "fr-b1-049",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "news report",
+   "topic": "Volunteers clean a beach after a storm",
+   "keywords": [
+    "plage",
+    "plastique",
+    "bénévole",
+    "ramasser",
+    "sac"
+   ]
+  },
+  {
+   "id": "fr-b1-050",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Wolves return to the mountains",
+   "keywords": [
+    "loup",
+    "berger",
+    "troupeau",
+    "protéger",
+    "conflit"
+   ]
+  },
+  {
+   "id": "fr-b1-051",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A town switches off its lights at midnight",
+   "keywords": [
+    "éclairage",
+    "énergie",
+    "sécurité",
+    "étoiles",
+    "économie"
+   ]
+  },
+  {
+   "id": "fr-b1-052",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "news report",
+   "topic": "A summer without rain: water rules",
+   "keywords": [
+    "sécheresse",
+    "arroser",
+    "restriction",
+    "rivière",
+    "agriculteur"
+   ]
+  },
+  {
+   "id": "fr-b1-053",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Robots that keep older people company",
+   "keywords": [
+    "robot",
+    "personne âgée",
+    "solitude",
+    "parler",
+    "débat"
+   ]
+  },
+  {
+   "id": "fr-b1-054",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Your photos online: who can see them?",
+   "keywords": [
+    "réseau social",
+    "vie privée",
+    "réglage",
+    "partager",
+    "prudence"
+   ]
+  },
+  {
+   "id": "fr-b1-055",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "educational",
+   "text_type": "portrait",
+   "topic": "An astronaut talks to schoolchildren",
+   "keywords": [
+    "espace",
+    "station",
+    "entraînement",
+    "rêve",
+    "Terre"
+   ]
+  },
+  {
+   "id": "fr-b1-056",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "forum posts",
+   "topic": "Do translation apps make languages pointless?",
+   "keywords": [
+    "traduire",
+    "application",
+    "apprendre",
+    "contact",
+    "effort"
+   ]
+  },
+  {
+   "id": "fr-b1-057",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "article",
+   "topic": "Repair cafés against throwaway culture",
+   "keywords": [
+    "réparer",
+    "appareil",
+    "bénévole",
+    "jeter",
+    "pièce"
+   ]
+  },
+  {
+   "id": "fr-b1-058",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "review",
+   "topic": "A street theatre festival brings a town to life",
+   "keywords": [
+    "spectacle",
+    "rue",
+    "public",
+    "artiste",
+    "festival"
+   ]
+  },
+  {
+   "id": "fr-b1-059",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "An orchestra for beginners of all ages",
+   "keywords": [
+    "orchestre",
+    "instrument",
+    "débutant",
+    "répétition",
+    "plaisir"
+   ]
+  },
+  {
+   "id": "fr-b1-060",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "interview",
+   "topic": "A singer writes in two languages",
+   "keywords": [
+    "chanson",
+    "langue",
+    "public",
+    "inspiration",
+    "tournée"
+   ]
+  },
+  {
+   "id": "fr-b1-061",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Street art: vandalism or culture?",
+   "keywords": [
+    "mur",
+    "artiste",
+    "mairie",
+    "amende",
+    "œuvre"
+   ]
+  },
+  {
+   "id": "fr-b1-062",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A stolen painting found in an attic",
+   "keywords": [
+    "tableau",
+    "vol",
+    "enquête",
+    "grenier",
+    "valeur"
+   ]
+  },
+  {
+   "id": "fr-b1-063",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "testimony",
+   "topic": "Taking up drawing as an adult",
+   "keywords": [
+    "dessin",
+    "atelier",
+    "regard",
+    "progresser",
+    "confiance"
+   ]
+  },
+  {
+   "id": "fr-b1-064",
+   "level": "B1",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "The postcard: a short history",
+   "keywords": [
+    "carte postale",
+    "timbre",
+    "siècle",
+    "image",
+    "voyage"
+   ]
+  },
+  {
+   "id": "fr-b1-065",
+   "level": "B1",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "biography",
+   "topic": "A woman who disguised herself as a man to travel",
+   "keywords": [
+    "navire",
+    "voyage",
+    "plante",
+    "déguiser",
+    "découverte"
+   ]
+  },
+  {
+   "id": "fr-b1-066",
+   "level": "B1",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Why some streets change their names",
+   "keywords": [
+    "rue",
+    "mémoire",
+    "personnage",
+    "débat",
+    "mairie"
+   ]
+  },
+  {
+   "id": "fr-b1-067",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "portrait",
+   "topic": "Selling vegetables straight from the farm",
+   "keywords": [
+    "producteur",
+    "vente directe",
+    "prix",
+    "client",
+    "saison"
+   ]
+  },
+  {
+   "id": "fr-b1-068",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "testimony",
+   "topic": "City people who become farmers",
+   "keywords": [
+    "agriculteur",
+    "ville",
+    "terre",
+    "formation",
+    "dur"
+   ]
+  },
+  {
+   "id": "fr-b1-069",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Bringing hedges back to the fields",
+   "keywords": [
+    "haie",
+    "oiseau",
+    "sol",
+    "vent",
+    "champ"
+   ]
+  },
+  {
+   "id": "fr-b1-070",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "French spoken around the world",
+   "keywords": [
+    "francophone",
+    "accent",
+    "continent",
+    "expression",
+    "école"
+   ]
+  },
+  {
+   "id": "fr-b1-071",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Free book boxes in the street",
+   "keywords": [
+    "livre",
+    "boîte",
+    "échanger",
+    "passant",
+    "lecture"
+   ]
+  },
+  {
+   "id": "fr-b1-072",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "Why comics are serious reading",
+   "keywords": [
+    "bande dessinée",
+    "auteur",
+    "lecteur",
+    "image",
+    "succès"
+   ]
+  },
+  {
+   "id": "fr-b1-073",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "Writing by hand in the age of screens",
+   "keywords": [
+    "écrire",
+    "clavier",
+    "mémoire",
+    "cahier",
+    "école"
+   ]
+  },
+  {
+   "id": "fr-b1-074",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "story",
+   "topic": "A letter that arrived fifty years late",
+   "keywords": [
+    "lettre",
+    "poste",
+    "amour",
+    "adresse",
+    "surprise"
+   ]
+  },
+  {
+   "id": "fr-b1-075",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "article",
+   "topic": "Keeping your back healthy at a desk",
+   "keywords": [
+    "dos",
+    "posture",
+    "écran",
+    "bouger",
+    "exercice"
+   ]
+  },
+  {
+   "id": "fr-b2-001",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "opinion article",
+   "topic": "The four-day week: progress or illusion?",
+   "keywords": [
+    "productivité",
+    "temps de travail",
+    "salaire",
+    "expérimentation",
+    "bien-être"
+   ]
+  },
+  {
+   "id": "fr-b2-002",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "Why young graduates turn down permanent contracts",
+   "keywords": [
+    "CDI",
+    "mobilité",
+    "sens",
+    "employeur",
+    "génération"
+   ]
+  },
+  {
+   "id": "fr-b2-003",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "opinion article",
+   "topic": "Emails after work: the right to switch off",
+   "keywords": [
+    "déconnexion",
+    "vie privée",
+    "employeur",
+    "loi",
+    "surmenage"
+   ]
+  },
+  {
+   "id": "fr-b2-004",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "analysis",
+   "topic": "Trades that cannot find workers",
+   "keywords": [
+    "pénurie",
+    "main-d'œuvre",
+    "conditions de travail",
+    "attractivité",
+    "formation"
+   ]
+  },
+  {
+   "id": "fr-b2-005",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "opinion article",
+   "topic": "Anonymous CVs against discrimination",
+   "keywords": [
+    "discrimination",
+    "recrutement",
+    "préjugé",
+    "candidature",
+    "efficacité"
+   ]
+  },
+  {
+   "id": "fr-b2-006",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "Burnout: an individual or a collective problem?",
+   "keywords": [
+    "épuisement",
+    "charge",
+    "responsabilité",
+    "prévention",
+    "reconnaissance"
+   ]
+  },
+  {
+   "id": "fr-b2-007",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "comparative",
+   "domain": "occupational",
+   "text_type": "analysis",
+   "topic": "Raising the retirement age",
+   "keywords": [
+    "retraite",
+    "cotisation",
+    "espérance de vie",
+    "réforme",
+    "équité"
+   ]
+  },
+  {
+   "id": "fr-b2-008",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Should university be free?",
+   "keywords": [
+    "frais",
+    "inégalité",
+    "financement",
+    "accès",
+    "bourse"
+   ]
+  },
+  {
+   "id": "fr-b2-009",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "Pupils and artificial intelligence: cheating or learning?",
+   "keywords": [
+    "outil",
+    "tricher",
+    "apprentissage",
+    "esprit critique",
+    "enseignant"
+   ]
+  },
+  {
+   "id": "fr-b2-010",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "analysis",
+   "topic": "Why some pupils drop out",
+   "keywords": [
+    "décrochage",
+    "orientation",
+    "soutien",
+    "échec",
+    "estime de soi"
+   ]
+  },
+  {
+   "id": "fr-b2-011",
+   "level": "B2",
+   "category": "Education",
+   "lens": "comparative",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Learning a trade or going to university",
+   "keywords": [
+    "apprentissage",
+    "diplôme",
+    "débouché",
+    "préjugé",
+    "filière"
+   ]
+  },
+  {
+   "id": "fr-b2-012",
+   "level": "B2",
+   "category": "Education",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Do we still need to teach dead languages?",
+   "keywords": [
+    "latin",
+    "culture",
+    "utilité",
+    "tradition",
+    "choix"
+   ]
+  },
+  {
+   "id": "fr-b2-013",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "Mixed schools and equal chances",
+   "keywords": [
+    "mixité",
+    "établissement",
+    "stratégie",
+    "quartier",
+    "réussite"
+   ]
+  },
+  {
+   "id": "fr-b2-014",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "Falling birth rates and family policy",
+   "keywords": [
+    "natalité",
+    "congé parental",
+    "crèche",
+    "politique",
+    "démographie"
+   ]
+  },
+  {
+   "id": "fr-b2-015",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "report",
+   "topic": "When children care for their parents",
+   "keywords": [
+    "dépendance",
+    "aidant",
+    "culpabilité",
+    "soutien",
+    "maison de retraite"
+   ]
+  },
+  {
+   "id": "fr-b2-016",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion article",
+   "topic": "Paternity leave: a right few dared to take",
+   "keywords": [
+    "congé",
+    "père",
+    "égalité",
+    "employeur",
+    "mentalité"
+   ]
+  },
+  {
+   "id": "fr-b2-017",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "New families, old laws",
+   "keywords": [
+    "recomposé",
+    "filiation",
+    "droit",
+    "reconnaissance",
+    "évolution"
+   ]
+  },
+  {
+   "id": "fr-b2-018",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion article",
+   "topic": "Bringing up children without screens: a luxury?",
+   "keywords": [
+    "écran",
+    "inégalité",
+    "attention",
+    "limite",
+    "exemple"
+   ]
+  },
+  {
+   "id": "fr-b2-019",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Eating less meat: a matter of choice or of duty?",
+   "keywords": [
+    "élevage",
+    "émission",
+    "habitude",
+    "contrainte",
+    "conscience"
+   ]
+  },
+  {
+   "id": "fr-b2-020",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The hidden cost of home-delivered meals",
+   "keywords": [
+    "livreur",
+    "plateforme",
+    "statut",
+    "précarité",
+    "commission"
+   ]
+  },
+  {
+   "id": "fr-b2-021",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Gastronomy as national heritage",
+   "keywords": [
+    "patrimoine",
+    "terroir",
+    "identité",
+    "savoir-faire",
+    "transmission"
+   ]
+  },
+  {
+   "id": "fr-b2-022",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Can you trust the labels on food?",
+   "keywords": [
+    "étiquette",
+    "additif",
+    "transparence",
+    "norme",
+    "consommateur"
+   ]
+  },
+  {
+   "id": "fr-b2-023",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Empty homes in cities short of housing",
+   "keywords": [
+    "logement vacant",
+    "pénurie",
+    "spéculation",
+    "taxe",
+    "propriétaire"
+   ]
+  },
+  {
+   "id": "fr-b2-024",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Renovate or demolish?",
+   "keywords": [
+    "rénovation",
+    "isolation",
+    "coût",
+    "patrimoine",
+    "empreinte carbone"
+   ]
+  },
+  {
+   "id": "fr-b2-025",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Benches designed to stop people sleeping",
+   "keywords": [
+    "mobilier urbain",
+    "exclusion",
+    "sans-abri",
+    "espace public",
+    "dignité"
+   ]
+  },
+  {
+   "id": "fr-b2-026",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Holiday rentals empty out the old town",
+   "keywords": [
+    "location",
+    "touriste",
+    "habitant",
+    "réglementation",
+    "loyer"
+   ]
+  },
+  {
+   "id": "fr-b2-027",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Rebuilding a monument exactly as it was",
+   "keywords": [
+    "restauration",
+    "authenticité",
+    "mémoire",
+    "matériau",
+    "controverse"
+   ]
+  },
+  {
+   "id": "fr-b2-028",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should short flights be banned?",
+   "keywords": [
+    "avion",
+    "alternative",
+    "interdiction",
+    "émission",
+    "liberté"
+   ]
+  },
+  {
+   "id": "fr-b2-029",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Who should pay for public transport?",
+   "keywords": [
+    "gratuité",
+    "financement",
+    "usager",
+    "impôt",
+    "fréquentation"
+   ]
+  },
+  {
+   "id": "fr-b2-030",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Cut off without a car",
+   "keywords": [
+    "zone rurale",
+    "mobilité",
+    "isolement",
+    "desserte",
+    "alternative"
+   ]
+  },
+  {
+   "id": "fr-b2-031",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Driverless buses: on trial",
+   "keywords": [
+    "autonome",
+    "sécurité",
+    "responsabilité",
+    "essai",
+    "confiance"
+   ]
+  },
+  {
+   "id": "fr-b2-032",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "The electric car is not a miracle",
+   "keywords": [
+    "batterie",
+    "extraction",
+    "autonomie",
+    "recyclage",
+    "bilan"
+   ]
+  },
+  {
+   "id": "fr-b2-033",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Medical deserts and the freedom to choose where to work",
+   "keywords": [
+    "désert médical",
+    "installation",
+    "contrainte",
+    "territoire",
+    "soins"
+   ]
+  },
+  {
+   "id": "fr-b2-034",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Vaccines: how trust is lost and won back",
+   "keywords": [
+    "vaccination",
+    "méfiance",
+    "rumeur",
+    "pédagogie",
+    "immunité"
+   ]
+  },
+  {
+   "id": "fr-b2-035",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "The end of life: whose decision is it?",
+   "keywords": [
+    "fin de vie",
+    "dignité",
+    "éthique",
+    "soins palliatifs",
+    "loi"
+   ]
+  },
+  {
+   "id": "fr-b2-036",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Noise makes us ill",
+   "keywords": [
+    "nuisance sonore",
+    "stress",
+    "sommeil",
+    "norme",
+    "exposition"
+   ]
+  },
+  {
+   "id": "fr-b2-037",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Mental health among students",
+   "keywords": [
+    "anxiété",
+    "précarité",
+    "solitude",
+    "prise en charge",
+    "tabou"
+   ]
+  },
+  {
+   "id": "fr-b2-038",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should sugar be taxed?",
+   "keywords": [
+    "taxe",
+    "obésité",
+    "prévention",
+    "industrie",
+    "inégalité"
+   ]
+  },
+  {
+   "id": "fr-b2-039",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "What do big sporting events leave behind?",
+   "keywords": [
+    "investissement",
+    "infrastructure",
+    "retombée",
+    "dette",
+    "image"
+   ]
+  },
+  {
+   "id": "fr-b2-040",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Doping: the race never ends",
+   "keywords": [
+    "dopage",
+    "contrôle",
+    "pression",
+    "performance",
+    "sanction"
+   ]
+  },
+  {
+   "id": "fr-b2-041",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Violence in the stands",
+   "keywords": [
+    "supporter",
+    "tribune",
+    "violence",
+    "responsabilité",
+    "interdiction"
+   ]
+  },
+  {
+   "id": "fr-b2-042",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Ski resorts without snow",
+   "keywords": [
+    "réchauffement",
+    "station",
+    "reconversion",
+    "neige artificielle",
+    "emploi"
+   ]
+  },
+  {
+   "id": "fr-b2-043",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Video games enter the museum",
+   "keywords": [
+    "art",
+    "industrie",
+    "création",
+    "public",
+    "reconnaissance"
+   ]
+  },
+  {
+   "id": "fr-b2-044",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Fast fashion and the law",
+   "keywords": [
+    "surproduction",
+    "taxe",
+    "publicité",
+    "ouvrier",
+    "consommation"
+   ]
+  },
+  {
+   "id": "fr-b2-045",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "What our clothes say about us",
+   "keywords": [
+    "apparence",
+    "code",
+    "appartenance",
+    "norme",
+    "identité"
+   ]
+  },
+  {
+   "id": "fr-b2-046",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Second-hand clothes: good conscience at a low price?",
+   "keywords": [
+    "occasion",
+    "surconsommation",
+    "plateforme",
+    "revente",
+    "paradoxe"
+   ]
+  },
+  {
+   "id": "fr-b2-047",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Buying local: what does it really change?",
+   "keywords": [
+    "circuit court",
+    "emploi",
+    "prix",
+    "transport",
+    "label"
+   ]
+  },
+  {
+   "id": "fr-b2-048",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should shops open on Sundays?",
+   "keywords": [
+    "repos",
+    "salarié",
+    "volontariat",
+    "chiffre d'affaires",
+    "vie de famille"
+   ]
+  },
+  {
+   "id": "fr-b2-049",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A factory returns home",
+   "keywords": [
+    "délocalisation",
+    "relocalisation",
+    "coût",
+    "automatisation",
+    "emploi"
+   ]
+  },
+  {
+   "id": "fr-b2-050",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Inflation at the supermarket checkout",
+   "keywords": [
+    "pouvoir d'achat",
+    "hausse",
+    "marge",
+    "distributeur",
+    "ménage"
+   ]
+  },
+  {
+   "id": "fr-b2-051",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "Workers take over their company",
+   "keywords": [
+    "coopérative",
+    "salarié",
+    "faillite",
+    "décision",
+    "solidarité"
+   ]
+  },
+  {
+   "id": "fr-b2-052",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Influencers and hidden advertising",
+   "keywords": [
+    "influenceur",
+    "partenariat",
+    "transparence",
+    "abonné",
+    "réglementation"
+   ]
+  },
+  {
+   "id": "fr-b2-053",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Universal basic income",
+   "keywords": [
+    "revenu",
+    "travail",
+    "financement",
+    "liberté",
+    "assistanat"
+   ]
+  },
+  {
+   "id": "fr-b2-054",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Individual gestures or political decisions?",
+   "keywords": [
+    "responsabilité",
+    "geste",
+    "politique",
+    "entreprise",
+    "impact"
+   ]
+  },
+  {
+   "id": "fr-b2-055",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Wind turbines divide a valley",
+   "keywords": [
+    "éolienne",
+    "paysage",
+    "énergie",
+    "opposition",
+    "riverain"
+   ]
+  },
+  {
+   "id": "fr-b2-056",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Nuclear power: necessary evil or solution?",
+   "keywords": [
+    "nucléaire",
+    "déchet",
+    "indépendance",
+    "risque",
+    "transition"
+   ]
+  },
+  {
+   "id": "fr-b2-057",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The first people to leave because of the sea",
+   "keywords": [
+    "érosion",
+    "littoral",
+    "relogement",
+    "indemnisation",
+    "climat"
+   ]
+  },
+  {
+   "id": "fr-b2-058",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Insects are disappearing in silence",
+   "keywords": [
+    "biodiversité",
+    "pesticide",
+    "pollinisation",
+    "étude",
+    "déclin"
+   ]
+  },
+  {
+   "id": "fr-b2-059",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Water: a shared resource under pressure",
+   "keywords": [
+    "nappe",
+    "irrigation",
+    "partage",
+    "pénurie",
+    "conflit"
+   ]
+  },
+  {
+   "id": "fr-b2-060",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Can tourism be green?",
+   "keywords": [
+    "surtourisme",
+    "quota",
+    "compensation",
+    "population locale",
+    "contradiction"
+   ]
+  },
+  {
+   "id": "fr-b2-061",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Facial recognition in the street",
+   "keywords": [
+    "surveillance",
+    "sécurité",
+    "liberté",
+    "donnée",
+    "abus"
+   ]
+  },
+  {
+   "id": "fr-b2-062",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Editing genes: where to draw the line?",
+   "keywords": [
+    "génétique",
+    "éthique",
+    "maladie",
+    "dérive",
+    "encadrement"
+   ]
+  },
+  {
+   "id": "fr-b2-063",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Algorithms that decide for us",
+   "keywords": [
+    "algorithme",
+    "biais",
+    "transparence",
+    "recommandation",
+    "choix"
+   ]
+  },
+  {
+   "id": "fr-b2-064",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "Artificial intelligence and office jobs",
+   "keywords": [
+    "automatisation",
+    "métier",
+    "reconversion",
+    "productivité",
+    "inquiétude"
+   ]
+  },
+  {
+   "id": "fr-b2-065",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Is it worth going back to the Moon?",
+   "keywords": [
+    "exploration",
+    "budget",
+    "coopération",
+    "retombée",
+    "rivalité"
+   ]
+  },
+  {
+   "id": "fr-b2-066",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "False news travels faster",
+   "keywords": [
+    "infox",
+    "vérification",
+    "réseau",
+    "émotion",
+    "esprit critique"
+   ]
+  },
+  {
+   "id": "fr-b2-067",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The internet also pollutes",
+   "keywords": [
+    "serveur",
+    "électricité",
+    "stockage",
+    "vidéo",
+    "sobriété"
+   ]
+  },
+  {
+   "id": "fr-b2-068",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "How musicians earn a living from streaming",
+   "keywords": [
+    "plateforme",
+    "rémunération",
+    "écoute",
+    "contrat",
+    "indépendant"
+   ]
+  },
+  {
+   "id": "fr-b2-069",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should culture be free?",
+   "keywords": [
+    "subvention",
+    "public",
+    "accès",
+    "valeur",
+    "artiste"
+   ]
+  },
+  {
+   "id": "fr-b2-070",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "review",
+   "topic": "A classic play in modern dress",
+   "keywords": [
+    "mise en scène",
+    "adaptation",
+    "public",
+    "fidélité",
+    "audace"
+   ]
+  },
+  {
+   "id": "fr-b2-071",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should museums return works taken in colonial times?",
+   "keywords": [
+    "restitution",
+    "colonial",
+    "patrimoine",
+    "légitimité",
+    "conservation"
+   ]
+  },
+  {
+   "id": "fr-b2-072",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Can we separate the artist from the work?",
+   "keywords": [
+    "œuvre",
+    "morale",
+    "auteur",
+    "condamnation",
+    "postérité"
+   ]
+  },
+  {
+   "id": "fr-b2-073",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Pictures made by machines",
+   "keywords": [
+    "création",
+    "droit d'auteur",
+    "algorithme",
+    "originalité",
+    "illustrateur"
+   ]
+  },
+  {
+   "id": "fr-b2-074",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "analysis",
+   "topic": "How a nation remembers a war",
+   "keywords": [
+    "commémoration",
+    "mémoire",
+    "témoin",
+    "transmission",
+    "silence"
+   ]
+  },
+  {
+   "id": "fr-b2-075",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "biography",
+   "topic": "A forgotten woman scientist",
+   "keywords": [
+    "découverte",
+    "reconnaissance",
+    "injustice",
+    "laboratoire",
+    "postérité"
+   ]
+  },
+  {
+   "id": "fr-b2-076",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "When women won the right to vote",
+   "keywords": [
+    "suffrage",
+    "militant",
+    "réforme",
+    "résistance",
+    "citoyenneté"
+   ]
+  },
+  {
+   "id": "fr-b2-077",
+   "level": "B2",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Pulling down statues",
+   "keywords": [
+    "statue",
+    "symbole",
+    "passé",
+    "débat",
+    "contextualiser"
+   ]
+  },
+  {
+   "id": "fr-b2-078",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "Farmers squeezed between costs and prices",
+   "keywords": [
+    "revenu",
+    "grande distribution",
+    "endettement",
+    "subvention",
+    "manifestation"
+   ]
+  },
+  {
+   "id": "fr-b2-079",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Farming without pesticides",
+   "keywords": [
+    "rendement",
+    "alternative",
+    "sol",
+    "transition",
+    "certification"
+   ]
+  },
+  {
+   "id": "fr-b2-080",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Young farmers and the price of land",
+   "keywords": [
+    "foncier",
+    "installation",
+    "transmission",
+    "investisseur",
+    "relève"
+   ]
+  },
+  {
+   "id": "fr-b2-081",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "English words in French: threat or enrichment?",
+   "keywords": [
+    "anglicisme",
+    "langue",
+    "évolution",
+    "académie",
+    "usage"
+   ]
+  },
+  {
+   "id": "fr-b2-082",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Accents and prejudice",
+   "keywords": [
+    "accent",
+    "discrimination",
+    "norme",
+    "région",
+    "crédibilité"
+   ]
+  },
+  {
+   "id": "fr-b2-083",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Regional languages fight for survival",
+   "keywords": [
+    "transmission",
+    "immersion",
+    "identité",
+    "déclin",
+    "statut"
+   ]
+  },
+  {
+   "id": "fr-b2-084",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Inclusive writing: a debate that will not calm down",
+   "keywords": [
+    "genre",
+    "orthographe",
+    "lisibilité",
+    "égalité",
+    "polémique"
+   ]
+  },
+  {
+   "id": "fr-b2-085",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "review",
+   "topic": "A first novel that divides the critics",
+   "keywords": [
+    "narrateur",
+    "style",
+    "intrigue",
+    "critique",
+    "roman"
+   ]
+  },
+  {
+   "id": "fr-b2-086",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Volunteering cannot replace the State",
+   "keywords": [
+    "association",
+    "service public",
+    "solidarité",
+    "financement",
+    "relais"
+   ]
+  },
+  {
+   "id": "fr-b2-087",
+   "level": "B2",
+   "category": "History",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Migrants and the towns that welcome them",
+   "keywords": [
+    "accueil",
+    "intégration",
+    "bénévole",
+    "hostilité",
+    "emploi"
+   ]
+  },
+  {
+   "id": "fr-b2-088",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should voting be compulsory?",
+   "keywords": [
+    "abstention",
+    "démocratie",
+    "devoir",
+    "sanction",
+    "citoyenneté"
+   ]
+  },
+  {
+   "id": "fr-b2-089",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "formal letter",
+   "topic": "A letter to the mayor about air quality",
+   "keywords": [
+    "pollution",
+    "riverain",
+    "demander",
+    "mesure",
+    "sensibiliser"
+   ]
+  },
+  {
+   "id": "fr-b2-090",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "formal letter",
+   "topic": "Contesting a fine that was not deserved",
+   "keywords": [
+    "amende",
+    "contester",
+    "preuve",
+    "recours",
+    "courrier"
+   ]
+  }
+ ]
+}
