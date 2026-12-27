@@ -360,6 +360,18 @@ describe('ladder script/sound, measure-word and relation renderers', () => {
     expect(text).not.toMatch(/[a-z][1-5]/);
   });
 
+  it('shows a stored "marked (numbered)" reading as tone marks only', () => {
+    const c = { word: '木头', options: ['wood', 'stone', 'iron', 'sand'], correct_answer: 'wood' };
+    R().dispatch(
+      'definition_match',
+      { exercise_type: 'definition_match' },
+      { ...c, pronunciation: 'mù tou (mu4 tou5)' },
+      ''
+    );
+    expect(card.textContent).toContain('mù tou');
+    expect(card.textContent).not.toContain('mu4');
+  });
+
   it('renders option readings under measure-word options', () => {
     R().dispatch('counter_match', { exercise_type: 'counter_match' }, FIXTURES.counter_match, '');
     expect(card.innerHTML).toContain('にん');
