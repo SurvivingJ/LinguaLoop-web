@@ -21,7 +21,6 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 import routes.dual_translation as dt_routes
-from config import Config
 
 OWNER = 'test-user-id-123'  # conftest's mocked auth identity
 SID = 5
@@ -60,15 +59,6 @@ class FakeQuery:
 
     def execute(self):
         with self.store.lock:
-            if self.store.missing_claim_columns and (
-                    (self.op == 'update' and any(k.startswith('grading_claim')
-                                                 for k in self.payload))
-                    or (self.columns and any(c.startswith('grading_claim')
-                                             for c in self.columns))):
-                err = Exception("Could not find the 'grading_claimed_at' column "
-                                "of 'dt_submission' in the schema cache")
-                err.code = 'PGRST204'
-                raise err
             rows = self.store.tables.setdefault(self.name, [])
             hit = [r for r in rows if all(f(r) for f in self.filters)]
             if self.op == 'update':
@@ -91,7 +81,6 @@ class FakeStore:
         row.update(submission or {})
         self.tables = {'dt_submission': [row]}
         self.lock = threading.Lock()
-        self.missing_claim_columns = False
 
     def table(self, name):
         return FakeQuery(self, name)
@@ -103,10 +92,8 @@ class FakeStore:
 
 @pytest.fixture(autouse=True)
 def _reset_claim_state(monkeypatch):
-    dt_routes._claim_columns_state.update(unavailable_until=0.0, logged=False)
     monkeypatch.setattr(dt_routes, '_CLAIM_POLL_S', 0.01)
     yield
-    dt_routes._claim_columns_state.update(unavailable_until=0.0, logged=False)
 
 
 def _iso_ago(seconds):
@@ -145,20 +132,12 @@ class TestTryClaim:
         dt_routes._release_claim(stale, SID, 'dead-worker')
         assert stale.submission['grading_claim_token'] == 'token-a'
 
-    def test_missing_columns_degrade_and_pause_claims(self):
-        store = FakeStore()
-        store.missing_claim_columns = True
-        assert dt_routes._try_claim(store, SID, 'token-a') == 'unavailable'
-        assert dt_routes._claim_columns_state['logged'] is True
-        # Paused: no further claim statement is attempted until the probe.
-        store.missing_claim_columns = False
-        assert dt_routes._try_claim(store, SID, 'token-a') == 'unavailable'
-        dt_routes._claim_columns_state['unavailable_until'] = 0.0
-        assert dt_routes._try_claim(store, SID, 'token-a') == 'claimed'
+    def test_a_database_error_leaves_the_submit_to_grade_without_a_claim(self):
+        class Broken(FakeStore):
+            def table(self, name):
+                raise RuntimeError("connection reset")
 
-    def test_disabled_by_config(self, monkeypatch):
-        monkeypatch.setattr(Config, 'DT_GRADING_CLAIM', False)
-        assert dt_routes._try_claim(FakeStore(), SID, 'token-a') == 'unavailable'
+        assert dt_routes._try_claim(Broken(), SID, 'token-a') == 'unavailable'
 
 
 class TestSubmitClaim:
@@ -250,13 +229,3 @@ class TestSubmitClaim:
         assert resp.status_code == 200, resp.data
         assert wired['grade_calls'] == 1
         assert wired['store'].submission['grading_claim_token'] is None
-
-    def test_missing_claim_columns_grade_as_before(self, client, auth_headers, wired, monkeypatch):
-        wired['store'].missing_claim_columns = True
-        # Without a claim there is no token to assert on while grading.
-        monkeypatch.setattr(dt_routes, 'grade_submission', lambda db, **kw: {
-            'scores': {'accuracy': 3}, 'overall_band': 3, 'diff': [], 'errors': [],
-            'grader_trace': {'tokens': {'in': 0, 'out': 0}}})
-        resp = self._post(client, auth_headers)
-        assert resp.status_code == 200, resp.data
-        assert json.loads(resp.data)['overall_band'] == 3

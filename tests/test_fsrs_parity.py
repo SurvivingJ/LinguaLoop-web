@@ -142,6 +142,13 @@ def test_a_better_answer_never_comes_back_sooner():
         assert due == sorted(due)
 
 
+def test_next_gaps_are_the_gaps_each_answer_gives():
+    card = fsrs.CardState(stability=10.0, difficulty=5.0, last_review=TODAY - timedelta(days=10),
+                          reps=4, state='review')
+    assert fsrs.next_gaps(card, TODAY) == [1, 15, 29, 67]
+    assert fsrs.next_gaps(fsrs.CardState(), TODAY) == [1, 1, 2, 6]
+
+
 @pytest.mark.parametrize('state', ['learning', 'relearning', 'review'])
 def test_a_same_day_repeat_does_not_grow_stability(state):
     card = fsrs.CardState(stability=5.0, difficulty=5.0, last_review=TODAY, reps=3, state=state)

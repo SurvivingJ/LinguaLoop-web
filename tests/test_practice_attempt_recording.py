@@ -10,6 +10,7 @@ of this file against the migration text.
 """
 
 import re
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -18,6 +19,7 @@ from flask import Flask
 
 from services import intro_drill
 from services.practice_session_service import PracticeSessionService
+from services.vocabulary import fsrs
 
 CARD = {'id': 9, 'stability': 3.0, 'difficulty': 5.0, 'due_date': '2026-11-01',
         'last_review': '2026-10-20T08:00:00+00:00', 'reps': 4, 'lapses': 0, 'state': 'review'}
@@ -180,6 +182,53 @@ def test_no_lapse_penalty_without_a_lapse():
     _record(db, True)
     assert len(db.ops('user_flashcards', 'update')) == 1
     assert db.rpcs('bkt_apply_lapse_penalty') == []
+
+
+@pytest.mark.parametrize('ms', [None, 1, 1200, 4999, 5000, 9000])
+def test_a_right_answer_is_good_however_fast(ms):
+    # A quick answer used to count as Easy: three in a row hid a word for 325 days (TASK-1384).
+    db = _DB()
+    _record(db, True, time_taken_ms=ms)
+    ((_, _, row, _),) = db.ops('user_flashcards', 'update')
+    today = date.fromisoformat(row['last_review'])
+    card = fsrs.CardState(stability=3.0, difficulty=5.0, last_review=date(2026, 10, 20),
+                          reps=4, lapses=0, state='review')
+    good = fsrs.schedule_review(card, fsrs.GOOD, today)
+    assert (row['due_date'], row['stability']) == (good.due_date.isoformat(), good.stability)
+
+
+@pytest.mark.parametrize('ms', [None, 1200, 9000])
+def test_a_wrong_answer_is_again_however_fast(ms):
+    db = _DB()
+    _record(db, False, time_taken_ms=ms)
+    ((_, _, row, _),) = db.ops('user_flashcards', 'update')
+    assert (row['state'], row['lapses']) == ('relearning', 1)
+
+
+@pytest.mark.parametrize('correct, timed_out, state', [(True, False, 'review'), (True, True, 'relearning')])
+def test_a_quick_speed_round_answer_is_good_too(monkeypatch, correct, timed_out, state):
+    db = _DB()
+    svc = _svc(db)
+    monkeypatch.setattr(svc, '_read_fsrs_card', lambda *_a: dict(CARD))
+    db.table = lambda name, _t=db.table: _Exercise() if name == 'exercises' else _t(name)
+    svc.record_speed_round_attempt('u', 'ex-1', correct, time_taken_ms=900, timed_out=timed_out)
+    ((_, _, row, _),) = db.ops('user_flashcards', 'update')
+    today = date.fromisoformat(row['last_review'])
+    card = fsrs.CardState(stability=3.0, difficulty=5.0, last_review=date(2026, 10, 20),
+                          reps=4, lapses=0, state='review')
+    want = fsrs.schedule_review(card, fsrs.GOOD if state == 'review' else fsrs.AGAIN, today)
+    assert (row['state'], row['due_date']) == (state, want.due_date.isoformat())
+
+
+class _Exercise:
+    """The exercises lookup of a speed round: one row, whatever the filters."""
+
+    def __getattr__(self, _name):
+        return lambda *a, **k: self
+
+    def execute(self):
+        return SimpleNamespace(data={'word_sense_id': 42, 'language_id': 1,
+                                     'exercise_type': 'definition_match'})
 
 
 def test_no_flashcard_means_no_fsrs_write():

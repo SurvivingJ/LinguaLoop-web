@@ -538,5 +538,19 @@ Five wiki pages clashed: kept the reorganised pages, added main's new entries (t
 ## [2026-12-26] content | News-test Chinese pack uploaded to the live database
 1,200 meanings (4,800 rows, readings set) and 1,770 exercise sets (12,390 rows) from `data/sense_seeding/zh_news/` and `data/exercise_seeding/zh/news_words_2026-12-25/`; 函 waits for the HSK meanings. Not done: embeddings (no key), traditional forms, judging, render, audio. Database 376 to 400 MB. Stored sets cost about 13 KB each, about half of it superseded content files that `scripts/backfill_word_asset_content.py --orphans` clears; at that rate the HSK exercise pack would pass the 480 MB line.
 
+## [2026-12-26] fix | TASK-1384: quick right answers count as Good; real times on the rating buttons
+Owner: "Prepare the change". A right exercise answer in under 5 seconds counted as Easy, which since TASK-1371 meant gaps of 6, 48 and 325 days; it is now Good (2, 7, 21 days). The flashcard buttons show each card's own next gap (`next_days`) instead of fixed times. A style error in one test file had kept CI from running the Python tests since 23 December; fixed. No database change. Pages updated: 4.
+
+## [2026-12-26] fix | Keep the reason a translation re-check failed
+Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had failed with nothing stored but `call_failed`; the provider's message was only in the server log.
+- **Code:** a failed sentence check or drill check now writes a `dt_grading_call` row (`flow='repair_recheck'`) with the error. No migration. [[features/dt-guided-self-repair.tech]] §6.1.
+- **Look:** `select created_at, flow, status, error from dt_grading_call where status <> 'ok' order by id desc;`
+- **Open:** why OpenRouter refuses the live server's calls (key expiry, credit or key limit) is for the owner to check.
+
+## [2026-12-26] apply + cleanup | Grading claim migration applied; its switch removed
+Owner: "Apply".
+- **Database (live):** `migrations/dt_grading_claim.sql` applied: `dt_submission.grading_claimed_at`, `grading_claim_token`.
+- **Code:** removed the `DT_GRADING_CLAIM` setting and the missing-columns fallback. A failed claim statement still lets the submit grade.
+
 ## [2026-12-27] maintenance | Unused word-asset content files deleted
 Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.

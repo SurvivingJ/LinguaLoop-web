@@ -157,7 +157,6 @@ Read from the environment through `config.py` unless noted. Defaults as in code.
 | `RATELIMIT_ENABLED`, `RATELIMIT_STORAGE_URI`, `RATELIMIT_API_DEFAULT` | on, `memory://`, `300 per minute` | Rate limits ([[features/web-package.tech]]). |
 | `DT_CORRECTION_STYLE` | `experiment` | Which correction style a learner sees; stamped on each submission. |
 | `DT_DAILY_TOKEN_BUDGET` | 20000 | Model tokens per learner and day for translation grading. |
-| `DT_GRADING_CLAIM` | on | One grading run per submission, even with two requests. |
 | `DT_SINGLE_CALL_MODEL`, `DT_SINGLE_CALL_FALLBACK_MODEL` | `openai/gpt-6-luna`, `deepseek/deepseek-v4.1-flash` | The translation grader and its stand-in. |
 | `DISABLE_SCHEDULER` | unset | Keeps a process from scheduling anything. |
 | `BATCH_SERVICE_TOKEN` | unset | Enables the `service-account` identity for batch jobs over HTTP; honoured only by `@jwt_required`. |

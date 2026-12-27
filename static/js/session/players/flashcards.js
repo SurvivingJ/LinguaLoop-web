@@ -45,30 +45,34 @@ const RATINGS = [
     key: 'session.fc_again',
     fallback: 'Again',
     cls: 'fc-r1',
-    hint: ['flashcards.fail_hint', '< 1 min'],
   },
   {
     value: 2,
     key: 'session.fc_hard',
     fallback: 'Hard',
     cls: 'fc-r2',
-    hint: ['flashcards.hard_hint', '~10 min'],
   },
   {
     value: 3,
     key: 'session.fc_good',
     fallback: 'Good',
     cls: 'fc-r3',
-    hint: ['flashcards.good_hint', '~1 day'],
   },
   {
     value: 4,
     key: 'session.fc_easy',
     fallback: 'Easy',
     cls: 'fc-r4',
-    hint: ['flashcards.easy_hint', '~4 days'],
   },
 ];
+
+// "29 days" under a rating button, from the card's own schedule
+// (next_days: again, hard, good, easy). Empty when the server sent none.
+function gapText(card, rating) {
+  const days = (card.next_days || [])[rating - 1];
+  if (!days) return '';
+  return T('flashcards.next_days', { count: days }, days === 1 ? '1 day' : `${days} days`);
+}
 
 export function mount(container, ctx) {
   const limit = (ctx.item && ctx.item.cards) || 15;
@@ -215,11 +219,12 @@ export function mount(container, ctx) {
     const cardEl = body().querySelector('[data-fc-card]');
     if (cardEl) cardEl.classList.add('is-revealed');
     const actions = actionsEl();
+    const card = state.cards[state.index];
     actions.innerHTML = `<div class="fc-rate">${RATINGS.map(
       (r) =>
         `<button class="fc-rate__btn ${r.cls}" type="button" data-fc-rating="${r.value}">${esc(
           T(r.key, null, r.fallback)
-        )}<small>${esc(T(r.hint[0], null, r.hint[1]))}</small></button>`
+        )}<small>${esc(gapText(card, r.value))}</small></button>`
     ).join('')}</div>`;
     actions.hidden = false;
     actions.querySelectorAll('[data-fc-rating]').forEach((btn) => {

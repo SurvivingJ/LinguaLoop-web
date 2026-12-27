@@ -17,10 +17,9 @@ learner knows it, and it teaches them to guess. So the pool is restricted to
 module exists to keep that restriction honest.
 
 The other consequence: a speed round must not move the ladder. Results feed
-FSRS — where "answered fast and correctly" genuinely is evidence for a longer
-interval — but they do **not** touch family confidence, because a slow correct
-answer under time pressure is not evidence that a learner's ``form_recognition``
-has decayed. That split is enforced at the attempt path, and is recorded in
+FSRS, as any right (Good) or wrong (Again) answer does, but they do **not**
+touch family confidence, because a slow correct answer under time pressure is
+not evidence that a learner's ``form_recognition`` has decayed. That split is enforced at the attempt path, and is recorded in
 :data:`UPDATES_FAMILY_CONFIDENCE` so the intent is greppable from both sides.
 
 Non-ladder by construction

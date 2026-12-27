@@ -3,7 +3,7 @@ title: DT Guided Self-Repair — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./dt-guided-self-repair.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 open_questions:
   - "OPEN: the three known issues in section 15 (re-check prompt variant, missing injection protection, stricter JSON parsing) concern grading logic that is validated and was deliberately not changed; fixing them needs a gold-set re-validation. Owner decision."
   - "OPEN: session and items are still two inserts with no transaction, and dt_repair_item has no unique constraint; proposed fix is [[decisions/ADR-061-one-transactional-write-per-dt-submission]] (needs the owner's decision)."
@@ -765,7 +765,10 @@ Returns:
               "model_note"} ],
  "model": str, "prompt_version": str, "prompt_variant": str,
  "tokens": {"in": int, "out": int, "cached": int|None}, "cost_usd": float|None,
- "latency_ms": int}
+ "latency_ms": int,
+ "error": str|None,          # why it failed (<= 300 chars); None when ok. Never sent to the learner
+ "call_status": str|None,    # dt_grading_call.status of a failure
+ "raw_response": str|None}   # the unreadable answer of a malformed one (<= 4000 chars)
 ```
 
 Implementation — reuse, do not fork, the grader (module `services/dual_translation/repair/recheck.py`
@@ -797,6 +800,12 @@ imports from `single_call_grader` / `single_call_prompts`; it does not edit them
 6. Observability: an `llm_calls` row only when status ≠ ok (task `dt_repair_recheck`, raw response
    ≤ 4000 chars), via `services.llm_service._log_llm_call` — the event row already holds model,
    tokens, cost, latency for successful calls (frugality, §9.1).
+7. Failure reason: `llm_calls` has no error column, so `service._record_failure` also writes one
+   `dt_grading_call` row (`recheck.failure_row`: `flow='repair_recheck'`, `role='primary'`, the
+   item's `submission_id`) for every re-check that is not ok, sentence checks and drill checks
+   alike. `status` is `call_failed`, `malformed_json` or `malformed_shape`; a timeout or an
+   unsupported check is `call_failed` with `error` starting `timeout:` / `unsupported:`.
+   Best-effort: a failed insert is logged and changes nothing for the learner.
 
 Cost: one call ≈ the grade's input (~2.0k tokens, mostly the cached system prompt) and ~60–120
 output tokens: about $0.00006–0.00009 (prod_check v2 median grade $0.000093).
@@ -1521,12 +1530,15 @@ Module internals imported by `recheck.py` / `hints.py` (no edits):
     - **Alternatives rejected:** a third correction-style arm (destructive constraint change, and
       an A/B the owner has not asked for — open question).
 11. **Decision:** store offsets, not sentence copies; log successful re-checks only in
-    `dt_repair_event`, not in `llm_calls` or `dt_grading_call`.
+    `dt_repair_event`, not in `llm_calls` or `dt_grading_call`. Failed ones do get a
+    `dt_grading_call` row (§6.1 step 7, 2026-12-26): without it the provider's message was only
+    in the server log.
     - **Rationale:** the owner's size constraint; the event row already carries model, tokens,
       cost, latency and the structured result; `dt_grading_call.submission_id` semantics are
       "grading of the submission".
     - **Alternatives rejected:** `dt_grading_call` rows with `flow='repair_recheck'` (+0.6 KB per
-      check, and edits the grader agent's migration).
+      check, and edits the grader agent's migration). For failures only the rows are rare and the
+      existing columns and CHECKs are enough, so no migration.
 
 ## 13. Security Considerations
 

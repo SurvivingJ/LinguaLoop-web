@@ -3,7 +3,7 @@ title: Flashcards — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./flashcards.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "user_flashcards table"
   - "dim_word_senses table"
@@ -31,13 +31,14 @@ Routes are in `routes/flashcards.py` (blueprint `/api/flashcards`). The learner-
 - **Purpose:** Fetch cards due for review
 - **Auth:** JWT required
 - **Query:** `language_id`
-- **Returns:** Array of flashcard objects with word sense details
+- **Returns:** Array of flashcard objects with word sense details. `next_days` is `[again, hard, good, easy]`, the days until the card returns for each rating (`fsrs.next_gaps`), shown under the rating buttons on the page and in the session player
 
 ### `POST /api/flashcards/review`
 - **Purpose:** Submit review result and reschedule card
 - **Auth:** JWT required
 - **Body:** `{card_id, rating}`; `rating` is 1 again, 2 hard, 3 good, 4 easy. Optional `active_ms` and `client_event_id` credit the study-time ledger (see [[features/weekly-minutes.tech]]).
 - **Side effects:** Updates FSRS parameters, recalculates `due_date`
+- **Returns:** `next_due`, `new_state`, `stability`, and `next_days` for the updated card: the page repeats a card after "again", with these new times
 
 ### Removed endpoints (2026-11-23, TASK-1221)
 `GET /api/flashcards/stats`, `POST /api/flashcards/skip` and `GET /api/flashcards/page` were removed: no page, player or script called them. The blueprint now has two routes, `/due` and `/review`. The learner-facing page is `/flashcards` (`web/pages.py`); `/api/flashcards/page` only rendered the same template.
@@ -56,6 +57,7 @@ All FSRS dates use one app-wide review calendar that rolls over at midnight Sydn
 - Calculates new stability based on difficulty, elapsed time, and rating
 - Updates difficulty based on response quality
 - Computes next review interval from stability
+- Exercise attempts and speed rounds rate the card in `AttemptRecordingMixin._apply_fsrs_review`: wrong is Again, right is Good. Speed does not count (TASK-1384); no SQL function rates by speed
 
 ## Related Pages
 
