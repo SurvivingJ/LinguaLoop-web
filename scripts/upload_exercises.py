@@ -418,10 +418,10 @@ def apply_exercises(db, batch: dict, ready: list[dict], args) -> dict:
         if args.dry_run:
             continue
 
-        for asset_type, content in row['assets'].items():
-            pipeline._store_asset(sid, language_id, asset_type, content,
-                                  args.source_model, batch_id)
-            written += 1
+        pipeline._store_assets(sid, language_id, batch_id, [
+            {'asset_type': asset_type, 'content': content, 'model_used': args.source_model}
+            for asset_type, content in row['assets'].items()])
+        written += len(row['assets'])
 
         if args.no_render:
             continue

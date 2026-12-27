@@ -176,7 +176,7 @@ def test_tampered_file_is_refused(store):
 
 def test_a_new_asset_goes_to_storage_and_the_row_keeps_only_its_path(store):
     db = FakeDB([])
-    fields = wac.row_fields(db, 1, 1, 'prompt1_core', {'sentences': [1, 2]})
+    fields = wac.fields_for_rows(db, 1, 1, {'prompt1_core': {'sentences': [1, 2]}})['prompt1_core']
     assert fields['content'] is None and fields['sentence_n'] == 2
     assert wac.read_bundle(fields['content_path']) == {'prompt1_core': {'sentences': [1, 2]}}
 
@@ -186,7 +186,7 @@ def test_the_sense_file_is_rewritten_and_siblings_are_repointed(store):
     db = FakeDB([_row(1, 7, 'prompt1_core', None, path=old),
                  _row(2, 7, 'llm_types_A', None, path=old),
                  _row(3, 7, 'prompt2_exercises_A', {'inline': 1})])
-    fields = wac.row_fields(db, 7, 1, 'llm_types_A', {'new': 2})
+    fields = wac.fields_for_rows(db, 7, 1, {'llm_types_A': {'new': 2}})['llm_types_A']
     new = fields['content_path']
     assert fields['content'] is None and new != old
     assert wac.read_bundle(new) == {'prompt1_core': {'sentences': [1]}, 'llm_types_A': {'new': 2},
@@ -201,9 +201,20 @@ def test_the_sense_file_is_rewritten_and_siblings_are_repointed(store):
 def test_a_write_refuses_when_a_sibling_cannot_be_read(store):
     db = FakeDB([_row(1, 7, 'prompt1_core', None, path='zh/7.0000000000000000.json')])
     with pytest.raises(wac.WordAssetContentError):
-        wac.row_fields(db, 7, 1, 'llm_types_A', {'new': 2})
+        wac.fields_for_rows(db, 7, 1, {'llm_types_A': {'new': 2}})
     assert store.paths() == []
     assert db.t.rows[0]['content_path'] == 'zh/7.0000000000000000.json'
+
+
+def test_a_batch_of_assets_writes_one_file(store):
+    db = FakeDB([_row(1, 7, 'prompt1_core', None, path=wac.put_bundle(1, 7, {'prompt1_core': {'s': 1}}))])
+    before = len(store.paths())
+    fields = wac.fields_for_rows(db, 7, 1, {'llm_types_A': {'a': 1}, 'llm_types_B': {'b': 2}})
+    assert len(store.paths()) == before + 1
+    paths = {f['content_path'] for f in fields.values()} | {db.t.rows[0]['content_path']}
+    assert len(paths) == 1
+    assert wac.read_bundle(paths.pop()) == {'prompt1_core': {'s': 1}, 'llm_types_A': {'a': 1},
+                                            'llm_types_B': {'b': 2}}
 
 
 # ---------------------------------------------------------------------------
@@ -339,3 +350,23 @@ def test_orphans_deletes_only_old_unreferenced_files(monkeypatch, store, capsys)
     assert bf.run_orphans(db, type('A', (), {'apply': True})()) == 0
     assert sorted(store.paths()) == [used, new]
     assert '1 unreferenced; 1 more left because they are new' in capsys.readouterr().out
+
+
+def test_the_pipeline_writes_one_file_for_a_batch_of_rows(store):
+    from services.vocabulary_ladder.asset_pipeline import VocabAssetPipeline
+    upserts = []
+
+    class DB(FakeDB):
+        def table(self, name):
+            table = super().table(name)
+            table.upsert = lambda row, **kw: type('B', (), {'execute': lambda self: upserts.append(row)})()
+            return table
+
+    pipeline = VocabAssetPipeline.__new__(VocabAssetPipeline)
+    pipeline.db = DB([])
+    pipeline._store_assets(7, 1, 'batch', [
+        {'asset_type': kind, 'content': {'k': kind}, 'model_used': 'm'}
+        for kind in ('prompt1_core', 'llm_types_A', 'llm_types_B')])
+    assert len(store.paths()) == 1
+    assert [r['asset_type'] for r in upserts] == ['prompt1_core', 'llm_types_A', 'llm_types_B']
+    assert {r['content_path'] for r in upserts} == set(store.paths())

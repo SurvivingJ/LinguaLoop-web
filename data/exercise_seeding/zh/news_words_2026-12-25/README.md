@@ -47,7 +47,8 @@ half of that is content files that nothing points at: the app's writer uploads a
 and all unused files (11,971) were deleted on 27 December. A later upload leaves new ones.
 Rendering is still to come; the estimate for it is 12 to 19 MB. The HSK and work packs use the same room.
 
-The upload is slow, about 13 seconds a set. It was run as five copies of the script's write function over separate sets.
+That upload wrote one row at a time, about 13 seconds a set, so it was run as five copies of the script's write function over separate sets.
+Since 27 December a set's rows are written with one content file, which leaves no unused files and is much less work per set.
 
 The tests themselves are a separate upload (`data/offline_tests/zh-2026-12-25-news/`). Upload the words first, so that the tests' words resolve.
 

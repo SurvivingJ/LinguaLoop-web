@@ -218,8 +218,9 @@ def cmd_write(db, args) -> int:
     written = 0
     for part in chunks(ready):
         for e, s, assets in part:
-            for kind in reversed(ASSET_TYPES):  # the core last: it marks the set as whole
-                pipeline._store_asset(s['id'], ZH, kind, assets[kind], MODEL, batch_id)
+            pipeline._store_assets(s['id'], ZH, batch_id, [  # the core last: it marks the set as whole
+                {'asset_type': kind, 'content': assets[kind], 'model_used': MODEL}
+                for kind in reversed(ASSET_TYPES)])
             fill_metadata(db, s, assets['prompt1_core'])
         ids = [s['id'] for _, s, _ in part]
         rows = (db.table('word_assets').select('sense_id').eq('model_used', MODEL)
