@@ -212,6 +212,24 @@
   margin: 14px 0 0;
 }
 
+.syl-trainer .trainer-excerpt {
+  margin: 0 0 10px;
+}
+
+.syl-trainer .trainer-whole {
+  display: flex;
+  margin: 0 auto 10px;
+}
+
+.syl-trainer .trainer-whole[hidden] {
+  display: none;
+}
+
+.syl-trainer .trainer-skip {
+  display: flex;
+  justify-content: center;
+}
+
 /* ---------- Pinyin tokens ---------- */
 .syl-trainer .char-token {
   position: relative;
@@ -1896,6 +1914,16 @@
 
 .plc-page .plc-intro__hint {
   margin: 0;
+}
+
+.plc-page .plc-level__sub {
+  margin: 4px 0 10px;
+}
+
+.plc-page .plc-level__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* Item: the probe badge sits above the word. */

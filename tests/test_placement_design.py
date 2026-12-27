@@ -22,22 +22,11 @@ def _tallies(m=None, mr=None, scored=0, active_ms=0, warmup=None, zh=False):
     return t
 
 
-def test_warmup_first_pass_is_commonest_first_and_covers_every_band_twice():
-    order = pd.warmup_order(random.Random(1))
-    assert order[:7] == [7, 6, 5, 4, 3, 2, 1]
-    assert sorted(order) == sorted(list(range(1, 8)) * 2)
-
-
-@pytest.mark.parametrize('start,one_pass', [
-    (7, [7, 6, 5, 4, 3, 2, 1]), (6, [6, 7, 5, 4, 3, 2, 1]), (4, [4, 5, 3, 6, 2, 7, 1]), (1, [1, 2, 3, 4, 5, 6, 7])])
-def test_warmup_works_outwards_from_the_stated_level(start, one_pass):
-    assert pd.warmup_order(random.Random(1), start) == one_pass * 2
-
-
-def test_warmup_without_a_stated_level_is_unchanged():
-    second = list(range(1, 8))
-    random.Random(5).shuffle(second)
-    assert pd.warmup_order(random.Random(5), None) == [7, 6, 5, 4, 3, 2, 1] + second
+@pytest.mark.parametrize('start,bands', [
+    (None, [7, 6, 5, 4, 3, 2, 1]), (7, [7, 6, 5, 4, 3, 2, 1]), (6, [6, 7, 5, 4, 3, 2, 1]),
+    (4, [4, 5, 3, 6, 2, 7, 1]), (1, [1, 2, 3, 4, 5, 6, 7])])
+def test_warmup_works_outwards_two_words_a_band(start, bands):
+    assert pd.warmup_order(start) == [b for b in bands for _ in range(2)]
 
 
 def test_start_bands_are_valid_and_a_harder_level_is_never_commoner():
@@ -57,17 +46,24 @@ def test_start_band_for_no_level():
     assert [pd.start_band_for(ZH, x) for x in ('new', 'unsure', None, 'n5')] == [None] * 4
 
 
-def test_warmup_sequence_follows_the_order():
-    rng = random.Random(3)
-    order = pd.warmup_order(random.Random(9))
-    t = _tallies()
-    seen = []
-    for _ in range(14):
-        b = pd.next_band(t, FRAME_ZH, EN, rng, order=order)
+@pytest.mark.parametrize('start', [None, 6, 4])
+def test_opening_reaches_rare_words_gradually(start):
+    """Ten opening words, then every other word is adaptive among the bands already opened: the rarest bands
+    come last and spaced out, and the opening still ends with two words of every band before question 20."""
+    rng, order = random.Random(3), pd.warmup_order(start)
+    t, seen = _tallies(zh=True), []
+    while not pd.warmup_done(t):
+        b = pd.next_band(t, FRAME_ZH, ZH, rng, order=order)
         seen.append(b)
         t['m'][b - 1][0] += 1
-    assert seen == order
-    assert pd.warmup_done(t)
+        t['m'][b - 1][1] += b >= 5                            # knows the common words only
+    assert seen[:10] == order[:10] and len(seen) == 18
+    for n in range(10, 18, 2):
+        assert seen[n] in seen[:n]
+    assert pd.needed_for_result(_tallies(zh=True)) == 20                  # 18 words, 20 scored answers
+    ten = _tallies(m=[[0, 0, 0]] * 2 + [[2, 1, 1]] * 5, scored=15)
+    assert pd.needed_for_result(ten) == 8                                 # four rare words, four between them
+    assert 1 not in seen[:15] and 2 not in seen[:(8 if start == 4 else 11)]
 
 
 def test_warmup_skips_bands_without_ready_words():

@@ -310,6 +310,7 @@ class TestPreGradeReads:
             return real_get_passage(db, pid)
 
         monkeypatch.setattr(dt_routes, '_get_passage', _spy_passage)
+        monkeypatch.setattr(dt_routes, 'shown_passage_text', lambda db, passage, l1, code: 'the L1 text')
         monkeypatch.setattr(dt_routes, 'grade_submission', _grade)
         monkeypatch.setattr(dt_routes, 'credit_study_time', lambda *a, **k: None)
 
@@ -320,6 +321,7 @@ class TestPreGradeReads:
             'passage_id': 9, 'gold_l2': 'gold text', 'reproduction': 'my attempt',
             'l2_language_id': 1, 'l1_language_id': 2, 'age_tier': 4,
             'max_tier': 'tier1',  # 10 tokens today >= budget 1
+            'source_text': 'the L1 text',
         }
         body = json.loads(resp.data)
         assert body['repeat_of'] == {'of_submission_id': 4, 'graded_at': '2026-11-22T10:05:00+00:00',

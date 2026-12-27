@@ -22,9 +22,11 @@
     scene: document.getElementById('flashcardScene'),
     flashcardArea: document.getElementById('flashcardArea'),
     frontWord: document.getElementById('frontWord'),
-    frontPronunciation: document.getElementById('frontPronunciation'),
     frontAudio: document.getElementById('frontAudio'),
+    backPronunciation: document.getElementById('backPronunciation'),
     backAnswer: document.getElementById('backAnswer'),
+    backNote: document.getElementById('backNote'),
+    backUntranslated: document.getElementById('backUntranslated'),
     backContext: document.getElementById('backContext'),
     cardTypeIcon: document.getElementById('cardTypeIcon'),
     cardTypeLabel: document.getElementById('cardTypeLabel'),
@@ -66,7 +68,7 @@
         });
         const code = row && row.language_code;
         if (!code) return;
-        [els.frontWord, els.backContext].forEach(function (node) {
+        [els.frontWord, els.backContext, els.backUntranslated].forEach(function (node) {
           if (node) node.lang = code;
         });
         if (SEALS[code]) {
@@ -82,6 +84,17 @@
       .catch(function () {
         /* decorative only */
       });
+  }
+
+  // The meaning in the learner's language. One without a translation shows the
+  // word's main meaning, labelled; its own definition stands below, marked as
+  // not translated.
+  function translatedMeaning(c) {
+    if (!c.definition_untranslated) return c.definition;
+    if (!c.main_gloss) return '';
+    return window.LinguaI18n
+      ? window.LinguaI18n.t('flashcards.main_meaning', { gloss: c.main_gloss })
+      : `Main meaning: ${c.main_gloss}`;
   }
 
   async function loadCards() {
@@ -103,7 +116,8 @@
           type: 'reading',
           front: c.lemma,
           pronunciation: c.pronunciation || '',
-          back: c.definition,
+          back: translatedMeaning(c),
+          untranslated: c.definition_untranslated ? c.definition : '',
           context: c.example_sentence || '',
           audio_url: c.audio_url,
           next_days: c.next_days,
@@ -118,7 +132,8 @@
             front: null,
             pronunciation: '',
             back: c.lemma + (c.pronunciation ? ` (${c.pronunciation})` : ''),
-            context: c.definition,
+            context: translatedMeaning(c),
+            untranslated: c.definition_untranslated ? c.definition : '',
             audio_url: c.audio_url,
             next_days: c.next_days,
           });
@@ -196,12 +211,6 @@
     if (card.type === 'reading') {
       els.frontWord.textContent = card.front;
       els.frontWord.style.display = '';
-      if (card.pronunciation) {
-        els.frontPronunciation.textContent = card.pronunciation;
-        els.frontPronunciation.style.display = '';
-      } else {
-        els.frontPronunciation.style.display = 'none';
-      }
       els.frontAudio.style.display = 'none';
       els.cardTypeIcon.className = 'fas fa-book-open';
       els.cardTypeLabel.textContent = window.LinguaI18n
@@ -209,7 +218,6 @@
         : 'Reading';
     } else {
       els.frontWord.style.display = 'none';
-      els.frontPronunciation.style.display = 'none';
       els.frontAudio.style.display = '';
       els.cardTypeIcon.className = 'fas fa-headphones';
       els.cardTypeLabel.textContent = window.LinguaI18n
@@ -217,7 +225,10 @@
         : 'Listening';
     }
 
-    // Back content
+    // Back content. The reading is part of the answer.
+    els.backPronunciation.textContent = card.pronunciation;
+    els.backUntranslated.textContent = card.untranslated;
+    els.backNote.hidden = els.backUntranslated.hidden = !card.untranslated;
     els.backAnswer.textContent = card.back;
     els.backContext.textContent = card.context || '';
 

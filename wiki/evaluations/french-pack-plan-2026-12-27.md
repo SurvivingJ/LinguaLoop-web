@@ -50,13 +50,13 @@ DELF (tout public) has one diploma per level, A1 to B2, valid for life, so one p
 
 ## Building it later
 
-1. **Wiring:** add French (planned id 6) to the registry and `dim_languages`; the drill page still reads Chinese field names ([[tasklist/new-language-content-packs.tasks|TASK-1273]]); a page for the conjugation sets (TASK-1387).
+1. **Wiring:** add French (planned id 6) to the registry and `dim_languages`; the drill page still reads Chinese field names ([[tasklist/new-language-content-packs.tasks|TASK-1273]]); a page for the conjugation sets (TASK-1390).
 2. **A1 and A2:** 981 meanings, exercises for 1,998 words, 110 tests with audio, noun-gender table.
 3. **B1:** 1,875 meanings, exercises for 2,292 words, 75 tests; verb-and-preposition table.
 4. **B2:** 2,169 meanings, exercises for 2,235 words, 90 tests; collocations and false friends.
 5. **Second and third grammar batches** (81 more in the plan) once learners' errors show which topics need them.
 
-Space: the database is 402 MB against the free plan's 500 MB quota. At today's sizes (about 8 KB a word with its exercises, 33 KB a test) all of French needs about 65 MB; the Chinese and Japanese packs still waiting for upload need roughly 100 MB. They do not all fit.
+Space: the database is 402 MB against the free plan's 500 MB quota, with the project's own stop line at 480 MB. At today's sizes (about 8 KB a word with its exercises, 33 KB a test) all of French needs about 65 MB, and up to 100 MB if old content files are not cleared as it loads. The Chinese HSK exercise pack still waiting for upload is put at about 80 MB. Both do not fit.
 
 ## Related Pages
 - [[features/new-language-content-packs]] · [[features/new-language-content-packs.tech]]

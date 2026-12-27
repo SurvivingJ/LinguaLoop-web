@@ -122,7 +122,8 @@ async function assertStep(page, tag, expectFocus, ui) {
             if (point && (!gap || !vis(gap))) out.push('mistake step: the missing-word caret is not shown');
             if (stepData && tx(mine.querySelector('.dtr-sent')) !== stepData.learner_sentence) out.push('mistake step: not the original submission');
           }
-          if (sheet.querySelector('#dtr-cmp-ans, .dtr-why, #dtr-ta')) out.push('mistake step: the answer, the explanation or the box is on screen');
+          if (sheet.querySelector('#dtr-cmp-ans, #dtr-ta')) out.push('mistake step: the answer or the box is on screen');
+          const reason = sheet.querySelector('.dtr-reason'); if (!reason || !vis(reason)) out.push('mistake step: no reason for the mark');
           if (!sheet.querySelector('#dtr-translate')) out.push('mistake step: no Next button');
         }
         const dstage = sheet.querySelector('#dtr-stage');

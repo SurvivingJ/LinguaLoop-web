@@ -144,6 +144,18 @@ Checks "pick the translation" questions and rewrites the unfair ones; never swit
 python scripts/check_translation_questions.py --limit 10 --provider claude_cli --report translation_check.jsonl
 ```
 
+## `find_faulty_exercises.py`
+
+Lists live exercises that their own text shows to be faulty: a "wrong" sentence whose note says it is fine, and Japanese word-form questions whose options are other words. Read the list before `--apply`: it matches wording.
+
+- **Writes:** `exercises.is_active` (off), only with `--apply`
+- **Cost:** None
+- **Options:** `--language LANGUAGE [--keep ID ...] [--out FILE] [--apply] [--dry-run]`
+
+```bash
+python scripts/find_faulty_exercises.py --language ja
+```
+
 ## `validate_collocates.py`
 
 Checks each word's main collocate against frequency data and tags it; `--repair` asks the model once more for unattested ones.
@@ -206,7 +218,7 @@ python scripts/sweep_exercise_content.py --language all
 
 ## `backfill_word_asset_content.py`
 
-Word-asset files in Storage. The move is finished (no inline content left), so today's uses are `--verify` and `--orphans` (files no row points at); `--restore` undoes the move.
+Word-asset files in Storage. The move is finished (no inline content left), so today's uses are `--verify` and `--orphans` (files no row points at); `--restore` undoes the move. `--orphans` leaves files younger than an hour; run it when no upload is under way or waiting for its SQL.
 
 - **Writes:** Storage; `word_assets`
 - **Cost:** None

@@ -3,7 +3,7 @@ title: Furigana Overlay — Technical Specification
 type: feature-tech
 status: complete
 prose_page: furigana-overlay.md
-last_updated: 2026-05-20
+last_updated: 2026-12-26
 dependencies:
   - "fugashi (MeCab wrapper, already used by services/vocabulary/processors/japanese.py)"
   - "unidic-lite (UniDic dictionary, ships with fugashi[unidic-lite])"
@@ -129,7 +129,7 @@ index alignment is safe.
 
 ### `GET /api/tests/test/<identifier>` (modified)
 - New field in response: `furigana_payload` (only present for Japanese tests
-  with a populated column).
+  with a populated column; not sent for `?mode=pinyin` or `?mode=dictation`).
 
 ### `POST /api/tests/<slug>/submit` (modified)
 - New optional body field: `furigana_used` (bool, default false).

@@ -37,7 +37,7 @@ python scripts/apply_ja_jlpt_pack.py meanings
 
 ## `apply_zh_hsk_exercises.py`
 
-Applies the Chinese HSK exercise pack (`data/exercise_seeding/zh/hsk_exercises_2026-12-23/`), whose README has the full order. `status` counts, `write` stores the sets of live meanings that have no exercise content, `judging` lists the stored sets as run folders for `exercise_stage_runner.py`. It never overwrites and can be run again after a stop. `--pack work` does the same for the words for work (data analyst, economics, finance) in `data/exercise_seeding/zh/work_words_2026-12-25/`; their meanings are in `data/sense_seeding/zh_work/`. The default is `--pack hsk`.
+Applies the Chinese HSK exercise pack (`data/exercise_seeding/zh/hsk_exercises_2026-12-23/`), whose README has the full order. `status` counts, `write` stores the sets of live meanings that have no exercise content, `judging` lists the stored sets as run folders for `exercise_stage_runner.py`. It never overwrites and can be run again after a stop. `--pack work` does the same for the words for work (data analyst, economics, finance) in `data/exercise_seeding/zh/work_words_2026-12-25/`; their meanings are in `data/sense_seeding/zh_work/`. `--pack news` does the same for the words of the economics, finance and data tests (`data/exercise_seeding/zh/news_words_2026-12-25/`, meanings in `data/sense_seeding/zh_news/`). The default is `--pack hsk`.
 
 - **Writes:** `word_assets`; empty `semantic_class`, IPA and word-form fields of `dim_vocabulary` and `dim_word_senses` (`write --apply`); local files (`judging`)
 - **Cost:** None
@@ -326,4 +326,28 @@ The operator's side of learners' uploaded words: `status`, `list`, `advance`, `e
 
 ```bash
 python scripts/word_upload_queue.py status
+```
+
+## `build_ja_usual_spelling.py`
+
+Builds the list of Japanese headwords shown in another spelling (為る as する), from JMdict and word frequencies ([[decisions/ADR-092-japanese-usual-spelling-on-screen]]). Needs the `jamdict.db` file of the PyPI package `jamdict-data`, which the app does not install. Prints what changes among our own words: read it before committing.
+
+- **Writes:** `data/lexicon/ja_usual_spelling.tsv`
+- **Cost:** None
+- **Options:** `--jamdict-db PATH [--apply] [--dry-run]`
+
+```bash
+python scripts/build_ja_usual_spelling.py --jamdict-db /path/to/jamdict.db
+```
+
+## `fill_flashcard_audio.py`
+
+Copies the address of a word's recording to flashcards that have none. Records nothing. Run it once for the cards made before 2026-12-26, and after `backfill_exercise_audio.py` records more words.
+
+- **Writes:** `user_flashcards.audio_url`, only where it is empty
+- **Cost:** None
+- **Options:** `[--apply] [--dry-run]`
+
+```bash
+python scripts/fill_flashcard_audio.py
 ```

@@ -22,6 +22,7 @@ This class provides:
 import logging
 from datetime import datetime, timezone
 
+from services.concurrency import run_parallel
 from services.exercise_content import store
 from services.supabase_factory import get_supabase_admin
 from services.vocabulary_ladder.config import (
@@ -44,7 +45,18 @@ def active_levels_for_senses(db, sense_ids: list[int], language_id: int) -> dict
     practised, so the word would stop at that ring for ever (TASK-1372). A word
     without any ladder exercise keeps its full levels until some are made.
     """
-    classes: dict = {}
+    classes, have = run_parallel(
+        lambda: _semantic_classes(db, sense_ids),
+        lambda: _families_with_exercises(db, sense_ids),
+    )
+    return {
+        sid: [lv for lv in compute_active_levels(classes.get(sid), language_id)
+              if not have.get(sid) or LADDER_LEVELS[lv]['family'] in have[sid]]
+        for sid in sense_ids}
+
+
+def _semantic_classes(db, sense_ids: list[int]) -> dict:
+    """{sense_id: its word's semantic class}. A failed read gives {}."""
     try:
         resp = (
             db.table('dim_word_senses')
@@ -52,15 +64,11 @@ def active_levels_for_senses(db, sense_ids: list[int], language_id: int) -> dict
             .in_('id', sense_ids)
             .execute()
         )
-        for row in (resp.data or []):
-            classes[row['id']] = (row.get('dim_vocabulary') or {}).get('semantic_class')
+        return {row['id']: (row.get('dim_vocabulary') or {}).get('semantic_class')
+                for row in (resp.data or [])}
     except Exception as e:
         logger.warning("semantic class read failed for %d senses: %s", len(sense_ids), e)
-    have = _families_with_exercises(db, sense_ids)
-    return {
-        sid: [lv for lv in compute_active_levels(classes.get(sid), language_id)
-              if not have.get(sid) or LADDER_LEVELS[lv]['family'] in have[sid]]
-        for sid in sense_ids}
+        return {}
 
 
 def _families_with_exercises(db, sense_ids: list[int]) -> dict[int, set[str]]:

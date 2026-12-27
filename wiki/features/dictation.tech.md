@@ -3,7 +3,7 @@ title: Dictation — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./dictation.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "table: tests (audio_url, transcript, vocab_token_map, vocab_sense_ids)"
   - "table: test_attempts (+ 4 new columns)"
@@ -201,7 +201,7 @@ Done by `attach_dictation_senses` in [services/attempts.py](../../services/attem
 
 ### `GET /api/tests/test/<slug>?mode=dictation` — modified
 
-Existing `get_test_with_ratings` handler. When `mode=dictation` is present in the query string, the response strips `transcript` and `vocab_token_map` before returning, so the learner never sees the canonical transcript pre-submit.
+Existing `get_test_with_ratings` handler. When `mode=dictation` is present in the query string, the response strips `transcript` and `vocab_token_map` and sends no pinyin, pitch or furigana payload (each spells the transcript out), so the learner never sees the canonical transcript pre-submit.
 
 ### `GET /test/<slug>/dictation` — page route
 

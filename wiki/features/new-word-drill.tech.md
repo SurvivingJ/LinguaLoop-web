@@ -3,13 +3,13 @@ title: New-Word Drill — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./new-word-drill.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "table: user_word_ladder (new intro_* columns)"
   - "table: exercise_attempts (source column from migrations/prestudy_workflow.sql; new source value 'intro')"
   - "table: user_study_plans.new_words_per_day (default 5 → 10)"
   - "RPC: get_practice_session, ladder_new_word_state, ladder_record_attempt"
-  - "service: services/practice/new_word_admission.py (admit_daily_new_words, _gate_and_admit, _insert_ladder_rows; see [[features/practice-package.tech]])"
+  - "service: services/practice/new_word_admission.py (admit_daily_new_words, _admit, _insert_ladder_rows; see [[features/practice-package.tech]])"
   - "service: services/intro_drill.py (state machine, block builder, admit_prestudy, route_untaught, restart_if_demoted)"
   - "service: services/prestudy.py, routes/tests/prestudy.py prestudy evidence route"
   - "RPC: intro_commit_word (live); intro_due_words and intro_complete_session were planned and never built"
@@ -56,10 +56,8 @@ account). Where the build differs from the plan above, **this section wins**:
 6. **Extra rounds:** "new words" in an extra round are served as an intro block (session 1).
 7. **Admission:** all three insert paths (`_insert_ladder_rows`, `LadderService.init_ladder`,
    prestudy) create intro rows; the 3-exercise supply gate no longer rejects words while the drill is
-   on (starved words are still sent to generation). Since 2026-11-23 `_gate_and_admit` runs the
-   supply check **only on the senses it admits** (`head[:want]`): one query for any batch size (it
-   used to read the whole overfetched head: 2 queries at 10 words, 3 at 15). With the drill off the
-   gate still checks the whole head and admits only senses that pass. See the admission section of
+   on (starved words are still sent to generation). `_admit` reads the supply
+   **only of the senses it admits**, in one query for any batch size. See the admission section of
    [[features/practice-package.tech]].
 8. **Ring-2 restart:** first hooked in `LadderService.record_attempt`. Superseded: Practice attempts
    now move the ladder ([[decisions/ADR-041-practice-moves-the-ladder]]): the `record_exercise_attempt`
@@ -87,21 +85,28 @@ account). Where the build differs from the plan above, **this section wins**:
 15. **Ladder handoff:** the ring-2 restart now fires from Practice attempts — see
     [[decisions/ADR-041-practice-moves-the-ladder]].
 16. **Never-taught words met in practice (2026-11-15, [[decisions/ADR-046-untaught-words-start-the-drill]]):**
-    `intro_drill.route_untaught(db, user_id, language_id, payload)` runs in `get_session` (every
+    `intro_drill.route_untaught(service, user_id, language_id, payload)` runs in `get_session` (every
     mode, tail included) after prestudy follow-ups and before the intro block, and on the review
     half of `get_extra_round`. For each served `sense_id` (skipping prestudy follow-ups, gate /
     stress-test markers; DT error cards were also skipped until 2026-12-18) it calls `untaught_sense_ids`: no `user_word_ladder` row,
     `user_vocabulary_knowledge.word_test_correct = 0` and `p_known < UNTAUGHT_MAX_P_KNOWN` (0.5), or no
     knowledge row. Of those, `drillable_sense_ids` (lemma + gloss, as `build_block` needs) are
-    admitted, at most `UNTAUGHT_MAX_PER_SESSION` (5), as intro stage-1 rows due today with
+    admitted, at most `UNTAUGHT_MAX_PER_SESSION` (5) **and within today's new-word quota** (since
+    2026-12-26: `_untaught_room` = effective quota − started today − routed words still waiting for
+    session 1, `pending_untaught`; no study plan = the cap only), as intro stage-1 rows due today with
     `intro_history = [{event:'overload', source:'practice', date, at}]` — `bypasses_quota` and the
     governor SQL already treat `overload` as a review served in every mode, so no migration. Their
     items, and those of over-cap never-taught words, are removed from `payload['items']`;
-    `block_for_session` then picks the new rows up from `due_rows`. The payload carries
+    `block_for_session` (which also takes `pending_untaught` off the brand-new slots) then picks the new rows up from `due_rows`. The payload carries
     `untaught_routed: {admitted, deferred}` when anything moved. An insert failure (e.g. a
     concurrent admission) leaves the payload untouched. Extra rounds subtract routed items from
     `extra.reviews_served` (they are counted again as drill words). Tests:
     `tests/test_intro_drill.py::test_untaught_sense_ids`, `test_route_untaught_*`.
+17. **Typed readings (2026-12-26):** `LinguaPrestudy.parsePinyinInput(input, numbered)` cuts the input at the
+    reference's syllables, so joined pinyin (`yìnshuāshù`, `yin4shua1shu4`) is read like spaced pinyin; a space or tone
+    number inside a syllable is still wrong. `gradeJa` accepts small-vowel loanword romaji (フォ `fo`), `-` for ー,
+    a written-out long vowel for ー (こうひい), `shimbun` and `matcha`. Vowel length still counts: `tokyo` is wrong
+    for とうきょう. A Japanese word written only in kana is not asked for its reading (`asks_reading`, `hasTypedReading`).
 
 ## Architecture Overview
 
@@ -126,7 +131,7 @@ get_practice_session ── excludes intro_stage IS NOT NULL from ladder pool
         │
 get_session ── intro_drill.block_for_session() → due_rows() → services/intro_drill.build_block()
         │                                       (content: lemma, reading, gloss, example sentence,
-        │                                        distractor pool, ladder exercises by group)
+        │                                        wrong options per word, ladder exercises by group)
 client static/js/session/players/intro_drill.js   (criterion counting, spacing, caps)
         │  POST /api/practice/intro/complete
 services/intro_drill.complete_word() ── exercise_attempts rows (source='intro')
@@ -250,17 +255,40 @@ and offered with the "Learn new words" prompt (`static/js/session/tail.js` `spli
   { "sense_id": 123, "stage": 2, "target": 3, "cap": 8,
     "lemma": "…", "reading": {"shown": "…", "numbered": "…"} | null, "gloss": "…",
     "sentence": "… ___ …" | null, "formats": ["read_typed", "ex_use", "ex_judge", "def_mc"],
+    "example": "…" | null, "teach": false, "cold": true, "options": [{"lemma": "…", "def": "…"}],
     "exercises": {"use": [<trimmed exercise>], "judge": [<trimmed exercise>]} } ],
-  "distractors": { "<sense_id>": {"defs": […], "lemmas": […]} },
   "spacers": [<up to 3 ordinary practice items, only when words < 3>],
   "est_minutes": 6 }
 ```
 Content is built by `services/intro_drill.build_block(db, user_id, language_id, due)` reusing
-`prestudy._load_senses`, `_load_exercises`, `trim_exercise`, `group_exercises`. Distractors:
-other due/known senses of the same language and part of speech (prestudy's rule without a passage).
+`prestudy._load_senses`, `_load_exercises`, `trim_exercise`, `group_exercises`.
+Its reads (exercise content, senses, gloss plan, explanations, related words) run side by side;
+`due_rows` filters by language inside the same `user_word_ladder` query.
+
+**Wrong options (`services/drill_distractors.py`, 2026-12-26).** `options` holds up to
+`OPTIONS_PER_WORD` (5) per word, best first; the player draws 3. `load_related` runs beside the
+other block reads: one read of `calibration_distractor_cache` (mode `definition`, all the block's
+words at once), then one `_load_senses` for the neighbours. `for_block` then picks, without further
+queries: (1) neighbours of the same part of speech, (2) up to `MAX_LOOKALIKES` (2) dictionary words
+sharing a character, (3) dictionary words nearest in frequency, (4) neighbours of another part of
+speech, (5) the block's other words. (2) and (3) come from the gloss pool in memory
+(`definition_serving.get_pool`). A verb glossed "to …" gets only "to …" options from (1)–(3).
+`also_right` drops a word when one lemma contains the other, cosine > `MAX_SIMILARITY` (0.72), the
+Japanese readings are equal, the glosses share a listed equivalent, one gloss's equivalent occurs
+in the other gloss, one study-language definition names the other word, or, when their cosine was
+never measured, the glosses share any telling word (例如 "for instance … example" / 比如 "for
+example"). A word with no gloss in the learner's language is asked in the study language and its
+options are too. With fewer than 2 options the word gets no multiple-choice formats
+(`word_formats(has_options=False)`).
+
+**The card (`teach`).** True for stage 1. `next()` returns `{teach: true}` for the word before any
+question; `taught(item, ms)` records `shown: {pos, ms}` and sets the word's last position, so the
+gap rule spaces the first question from the card. `recount(..., shown_pos)` and `countWord(...,
+shownPos)` start from the same position. The reading time (at most `SHOWN_MAX_MS`, 60 s) is added
+to the word's study time. `est_minutes` counts the card as one item.
 
 ### `POST /api/practice/intro/complete`
-- **Body:** `{block_id, results:[{sense_id, stage, target, counted, items, cold_correct, formats, passed}], attempts:[{sense_id, format, exercise_id?, correct, idk, first, ms, given}], active_ms, client_event_id}`
+- **Body:** `{block_id, results:[{sense_id, stage, target, counted, items, cold_correct, formats, passed}], attempts:[{sense_id, format, exercise_id?, correct, idk, first, ms, given}], active_ms, client_event_id}`. As built: `{results:[{sense_id, stage, n_words, formats, attempts:[{pos, format, correct, idk, ms, exercise_id?, given?}], shown?:{pos, ms}}]}` (docstring in `routes/practice.py`)
 - **Validation:** sense_ids must be intro rows of this user with `intro_stage = stage`; `attempts` ≤ 400; `passed` is **recomputed server-side** from `attempts` with the same counting rules (client value ignored).
 - **Side effects:** `exercise_attempts` rows (source `intro`); one `update_from_word_tests_batch` row per word with `side_effects=False` (stage 1: majority rule of `prestudy.evidence_rows`; stages 2–4: `cold_correct`); `intro_complete_session`; minutes to `study_time_ledger` (kind `practice`); generation request (reason `intro`) for words with < 3 exercises after stage 1.
 - **Returns:** RPC result. **Auth:** `@supabase_jwt_required`.
@@ -324,5 +352,10 @@ Script: `scripts/eval_new_word_drill.py` → `wiki/evaluations/new-word-drill-<d
 ## Block length (TASK-1380, 2026-12-23)
 
 A planned `acquisition` block (not a tail round) teaches `max(1, round(minutes / minutes per new word))` brand-new
-words (`new_words_for_minutes`, `block_for_session(max_new=…)`). `_fit_beside_new_words` then keeps only the ordinary
-exercises that fit in the remaining time. Drill reviews are not capped.
+words (`new_words_for_minutes`, `block_for_session(max_new=…)`). 
+**Every block fits its minutes (2026-12-26, [[decisions/ADR-093-day-fits-its-minutes]]).** `fit_rows` counts session 1 at
+the minutes per new word and sessions 2-4 at `INTRO_STAGE_ITEMS_EST` × 10 s, and keeps the words that fit (at least one). New words
+come first in an `acquisition` block; in other blocks one new word does, and reviews leave a third of the block for
+ordinary exercises when there are any. `_fit_items` then keeps the exercises that fit beside the drill. `est_minutes` uses the same
+figures. Words rated as known (`prestudy.rated_known`, 0.75) are taken out of session 1 by `block_for_session`, out of the
+quota by `_new_word_state`, out of queue A1 by `_nominate_new_words`, and are not routed by `route_untaught`.

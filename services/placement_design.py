@@ -24,6 +24,7 @@ N_BANDS = 7
 CONFIG = {
     'version': 1,
     'warmup_per_band': 2,
+    'warmup_unbroken': 10,                           # then every other opening word is an adaptive one
     'earliest_stop': {'cjk': 40, 'en': 20},
     'cap': {'cjk': 60, 'en': 40},                    # owner, PQ10 (2026-11-18): about 60 for zh/ja
     'time_cap_s': 540,
@@ -49,6 +50,8 @@ START_BAND: dict[int, dict[str, int]] = {
     LANG_JA: {'n5': 5, 'n4': 4, 'n3': 4, 'n2': 3, 'n1': 3},
     LANG_EN: {'a1': 7, 'a2': 6, 'b1': 5, 'b2': 4, 'c1': 3, 'c2': 2},
 }
+
+UNSURE = 'unsure'                                # an answered "I'm not sure": no level, and not asked again
 
 STOP_REASONS = ('precision', 'cap', 'time', 'exhausted', 'learner', 'abandoned')
 COMPLETE_REASONS = ('precision', 'cap', 'time', 'exhausted')
@@ -127,16 +130,13 @@ def session_sds(tallies: dict, frame: Sequence[int], language_id: int) -> tuple[
 
 # ---------------------------------------------------------------- warm-up and allocation (§6)
 
-def warmup_order(rng: random.Random, start_band: Optional[int] = None) -> list[int]:
-    """The 14 opening bands, two per band. With ``start_band`` (the learner stated a level, ADR-087) each pass
-    works outwards from it, the commoner band first on a tie. Without: first pass commonest band first
-    (7 → 1), second pass a random order."""
-    if start_band is not None:
-        outwards = sorted(range(1, N_BANDS + 1), key=lambda b: (abs(b - start_band), -b))
-        return outwards * 2
-    second = list(range(1, N_BANDS + 1))
-    rng.shuffle(second)
-    return list(range(N_BANDS, 0, -1)) + second
+def warmup_order(start_band: Optional[int] = None) -> list[int]:
+    """The 14 opening bands, both words of a band together, working outwards from ``start_band`` (the level the
+    learner stated, ADR-087; without one the commonest band), the commoner band first on a tie: the rarest
+    words come last."""
+    start = start_band or N_BANDS
+    outwards = sorted(range(1, N_BANDS + 1), key=lambda b: (abs(b - start), -b))
+    return [b for b in outwards for _ in range(CONFIG['warmup_per_band'])]
 
 
 def warmup_done(tallies: dict, available: Optional[Sequence[bool]] = None) -> bool:
@@ -180,14 +180,21 @@ def next_band(tallies: dict, frame: Sequence[int], language_id: int, rng: random
     """The band (1…7) of the next meaning item, from the tallies of the previous answer call.
 
     Warm-up first (``order`` from ``warmup_order``), then h* = argmax Δ_m(h) + Δ_mr(h) over bands with a
-    ready word left (en: Δ_m only), ties at random. None when no band has a word left."""
+    ready word left (en: Δ_m only), ties at random. None when no band has a word left.
+
+    After the first ``warmup_unbroken`` words every other word is already chosen adaptively, among the bands
+    the warm-up has finished, so the learner is not led through all the rare bands in a row (ADR-087)."""
     avail = list(available) if available is not None else [True] * N_BANDS
     if not any(avail):
         return None
     if not warmup_done(tallies, avail):
-        b = next_warmup_band(tallies, order or list(range(N_BANDS, 0, -1)) * 2, avail)
+        b = next_warmup_band(tallies, order or warmup_order(), avail)
+        asked = [int(r[0]) for r in tallies['m']]
+        finished = [ok and n >= CONFIG['warmup_per_band'] for ok, n in zip(avail, asked)]
         if b is not None:
-            return b
+            if sum(asked) < CONFIG['warmup_unbroken'] or sum(asked) % 2 or not any(finished):
+                return b
+            avail = finished
     m_units = [_m_unit(r) for r in tallies['m']]
     var_m = total_sd(m_units, frame) ** 2
     reading = has_reading(language_id)
@@ -260,7 +267,10 @@ def needed_for_result(tallies: dict) -> int:
     if can_end_now(tallies):
         return 0
     missing_warmup = sum(max(0, CONFIG['warmup_per_band'] - int(r[0])) for r in tallies['m'])
-    return max(missing_warmup, CONFIG['end_now_min_scored'] - int(tallies['scored']))
+    asked = sum(int(r[0]) for r in tallies['m'])
+    spaced = missing_warmup - max(0, CONFIG['warmup_unbroken'] - asked)      # each after an adaptive word
+    words = missing_warmup + max(0, spaced - (asked > CONFIG['warmup_unbroken'] and asked % 2))
+    return max(words, CONFIG['end_now_min_scored'] - int(tallies['scored']))
 
 
 # ---------------------------------------------------------------- time and pace (§7, §8, §18)

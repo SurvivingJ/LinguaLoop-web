@@ -70,3 +70,30 @@ describe('flashcards page: times on the rating buttons', () => {
     expect(gaps()).toEqual(['1 day', '1 day', '3 days', '4 days']);
   });
 });
+
+describe('flashcards page: what the two sides show', () => {
+  const text = (side) => document.querySelector(`.flashcard-${side}`).textContent;
+
+  it('keeps the reading for the back', async () => {
+    await start([{ card_id: 1, lemma: '木', pronunciation: 'mù', definition: 'tree' }]);
+    expect(text('front')).toContain('木');
+    expect(text('front')).not.toContain('mù');
+    expect(text('back')).toContain('mù');
+    expect(document.getElementById('backNote').hidden).toBe(true);
+  });
+
+  it('labels a definition that is not translated', async () => {
+    await start([
+      {
+        card_id: 1,
+        lemma: '环境',
+        definition: '周围的自然条件',
+        definition_untranslated: true,
+        main_gloss: 'environment',
+      },
+    ]);
+    expect(document.getElementById('backAnswer').textContent).toBe('Main meaning: environment');
+    expect(document.getElementById('backNote').hidden).toBe(false);
+    expect(document.getElementById('backUntranslated').textContent).toBe('周围的自然条件');
+  });
+});

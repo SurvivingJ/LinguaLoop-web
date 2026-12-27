@@ -1,0 +1,772 @@
+[
+ {
+  "id": "7ad903bd-4bf1-44a3-a492-181632984514",
+  "sense_id": 9980,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这场音乐会让我收获了很多音乐知识，真是五音不全的救星。 | 知识 is used correctly here, but the joke about being tone-deaf contradicts learning from a concert. It is borderline; the weak point is the odd 五音不全的救星 logic.",
+  "language": "zh"
+ },
+ {
+  "id": "0c1c5a0e-5af2-4350-a820-3dbaadf27aef",
+  "sense_id": 9985,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他在开会时偷偷看书，被领导发现了。 | Borderline: 看书 is used correctly here (he secretly read during a meeting). It is hard to see a real error, so this option is weak.",
+  "language": "zh"
+ },
+ {
+  "id": "5162388c-dba4-4f09-b00d-d803d15eb280",
+  "sense_id": 10070,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我昨天用报纸包装了礼物，看起来很有艺术感。 | This is actually acceptable: newspaper as wrapping paper is real usage. Borderline, it uses 报纸 as a physical paper rather than its news role.",
+  "language": "zh"
+ },
+ {
+  "id": "82b6644a-320d-46ea-a091-e163b91197b1",
+  "sense_id": 10085,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他相继参加了很多重要会议，终于获得了领导的赏识。 | 相继 needs multiple things happening in succession and often a plural subject; for one person's own actions 先后 is more natural. Borderline, but it is acceptable-ish; 相继 normally implies different agents or events.",
+  "language": "zh"
+ },
+ {
+  "id": "e8640e21-726b-4c3b-a079-eb6930cbb151",
+  "sense_id": 12909,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 锅里的水烧开了，锅盖上凝着很多湿气。 | This is actually acceptable: steam condenses into moisture on the lid. Borderline, as 湿气 normally refers to air humidity, but the sense overlaps.",
+  "language": "zh"
+ },
+ {
+  "id": "0dcb6790-df98-47db-8ee2-e77f0c5c40fc",
+  "sense_id": 89780,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他第一次走进雪山，享受到一种说不出的震撼。 | Borderline: 享受到震撼 works as 'experiencing awe with pleasure', so this is not clearly wrong.",
+  "language": "zh"
+ },
+ {
+  "id": "10de2836-9734-4b89-87ac-1dcd3d5635ce",
+  "sense_id": 10092,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 费力地说出真相总比撒谎好。 | This is acceptable grammatically (struggling to say the truth) but the point is about honesty, not effort; borderline, the intended issue is a muddled logic.",
+  "language": "zh"
+ },
+ {
+  "id": "d4cab1dd-1d71-46c5-bd4b-a035b4e07de4",
+  "sense_id": 10010,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他刚从学校毕业，就直接去了公司上班。 | Borderline: this is a normal sentence, so 学校 is used correctly here and the sentence is acceptable.",
+  "language": "zh"
+ },
+ {
+  "id": "e67c08af-8af0-466a-a046-1de8ff2e2dac",
+  "sense_id": 10037,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他不到三十岁就当上了总经理。 | This is borderline: 不到三十岁 'under thirty' is natural and acceptable, so it is not clearly wrong.",
+  "language": "zh"
+ },
+ {
+  "id": "bc7ede5e-6d9c-4329-85df-aa510404afdd",
+  "sense_id": 9997,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我慢慢喜欢上了这种高难度的电子游戏。 | Borderline: 慢慢 meaning 'gradually' can fit growing to like a game; it is acceptable, but the intended case is a gradual physical change.",
+  "language": "zh"
+ },
+ {
+  "id": "74e1932c-acf4-4402-9032-ce1b376fab28",
+  "sense_id": 9982,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这种植物通过种子传播，每年春天都会在山坡上开出大片花朵。 | Borderline: seed dispersal is often called 传播, so this is acceptable. It is not the intended wrong answer.",
+  "language": "zh"
+ },
+ {
+  "id": "f93434ce-2201-45dc-9cb6-08a8dcbf70ea",
+  "sense_id": 9982,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 病毒通过空气传播，所以我们得戴口罩。 | Borderline: this is actually acceptable, since 传播 includes disease spreading. It is not wrong in meaning.",
+  "language": "zh"
+ },
+ {
+  "id": "6c03917d-3df7-40a7-932d-673853ab4ecf",
+  "sense_id": 10568,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我叔叔是个勤劳的农户。 | Wrong, borderline: 农户 means a farming household, and describing one person as a 农户 is common colloquially, so this is acceptable. The stricter sense refers to a family.",
+  "language": "zh"
+ },
+ {
+  "id": "3c3cb25a-3f3f-4e48-8d62-96af09aaf98c",
+  "sense_id": 10049,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 所有人，现在开始做早操！ | Borderline: 所有人 works as a direct address, so this is acceptable. It is a command, not a clear misuse of the word.",
+  "language": "zh"
+ },
+ {
+  "id": "4e0c8731-57de-4a15-9358-00e94bd98d6d",
+  "sense_id": 10049,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这场会议太重要了，必须通知所有人参加。 | This is actually acceptable: 通知所有人 means notify everyone. Borderline; the intended problem is minor, as it matches the correct sense.",
+  "language": "zh"
+ },
+ {
+  "id": "4e5e64b9-dd28-4db6-9eea-94f3cd31f7b4",
+  "sense_id": 10053,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我在网上书店下载了一本免费电子书。 | This is actually acceptable, since online bookstores can offer e-books. Borderline; the intended problem is that 书店 usually means a physical shop.",
+  "language": "zh"
+ },
+ {
+  "id": "4e948f7e-9380-49b5-916a-89ae5b41b56b",
+  "sense_id": 94330,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我在街上迎接了一位老朋友。 | This is actually acceptable, as you can greet a friend on the street. Borderline; 迎接 normally implies a planned arrival, which is missing.",
+  "language": "zh"
+ },
+ {
+  "id": "c4b3d139-c859-445f-920f-54449c7af56c",
+  "sense_id": 9988,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这份合同太重要了，必须用电脑打印，不能手写。 | Borderline. 手写 is used correctly here, but the sentence is about rejecting it. It does not show the meaning as well as the correct option.",
+  "language": "zh"
+ },
+ {
+  "id": "6b84ba54-bf2b-45fe-981f-95115b37db38",
+  "sense_id": 9966,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他慢声细语地告诉我这个消息。 | Wrong, borderline: 慢声细语 is a real expression meaning to speak slowly and softly, so this sentence is acceptable; it is a set phrase rather than a plain use of 慢.",
+  "language": "zh"
+ },
+ {
+  "id": "d995c59f-10d3-4533-b0b9-d260118e5ac4",
+  "sense_id": 10012,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我已经上了十年学，现在该工作了。 | Borderline: this is actually acceptable, since 上学 can mean attending school over years. It is weaker as a test of the everyday sense of going to school.",
+  "language": "zh"
+ },
+ {
+  "id": "751af794-a5ff-4290-95d6-b9b7817440e8",
+  "sense_id": 10091,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 在紧急救援中，我们不能采取如此耗时的官僚流程。 | Borderline: 耗时的 correctly means time-consuming here, so it is acceptable. The flaw is unclear, and it could be marked correct.",
+  "language": "zh"
+ },
+ {
+  "id": "6a759f34-b1c3-452f-93aa-55c79fe52aee",
+  "sense_id": 10090,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他在会议上简要地描述了项目的全过程，大家都觉得非常专业。 | Wrong, borderline: 全过程 (the whole process) is actually valid here, so this sentence is acceptable. The intended problem is nothing serious.",
+  "language": "zh"
+ },
+ {
+  "id": "8d8eaac8-c0b1-4c98-88ee-4c28bfbf6086",
+  "sense_id": 9991,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 他激动得说不出话来，眼泪直流。 | Borderline: 说不出话来 is actually a fine use of 出 (can't speak). It is correct Chinese, but the designed answer is the production sentence.",
+  "language": "zh"
+ },
+ {
+  "id": "a0f7100c-230d-4987-9975-173e7e484e84",
+  "sense_id": 9963,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我很久以前就吃过这个餐厅的饭，真的很不错。 | Borderline: it is acceptable, and 很久以前 fits as a past time. The intended issue is unclear; it likely differs by usage as a non-opening time phrase.",
+  "language": "zh"
+ },
+ {
+  "id": "ea2203a6-db1a-4515-874a-888aa584b6cb",
+  "sense_id": 9963,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我很久以前就完成了作业，所以现在很轻松。 | This is acceptable and borderline: 很久以前 means a long time ago, which is odd for homework but not ungrammatical. Normally 早就 or 早已 would be more natural here.",
+  "language": "zh"
+ },
+ {
+  "id": "6f2783ef-5d75-43f7-ab94-e4131941e004",
+  "sense_id": 9984,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这部新手机操作复杂，但我只用了十分钟就学会了。 | Borderline: this is actually natural, since 学会 here means learning to operate the phone. 'The phone is complicated, but I learned it in ten minutes.'",
+  "language": "zh"
+ },
+ {
+  "id": "bff8ac16-4780-46c2-8012-89c8154a2bbf",
+  "sense_id": 9984,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 学会保持微笑是职场成功的关键。 | Borderline: this is natural Chinese, but it describes a general attitude rather than a concrete skill mastered through practice.",
+  "language": "zh"
+ },
+ {
+  "id": "99868c9a-6ffa-4efc-b4ef-2ce462b28bc3",
+  "sense_id": 10038,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 比赛开始前，教练要求每位队员必须准时出现。 | This sentence is actually natural, since 出现 can mean showing up on time, so it is borderline. 到场 would be more typical.",
+  "language": "zh"
+ },
+ {
+  "id": "8d9c64e2-21e3-4ab4-b6b6-2c46f4ff2db3",
+  "sense_id": 9972,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这家餐厅做得很好吃，我们常来。 | Borderline: 做得很好吃 is natural, with 做 meaning to cook. It is acceptable; only the intended answer is more concrete.",
+  "language": "zh"
+ },
+ {
+  "id": "9315e43e-978f-48dc-b2b6-57448249b0e6",
+  "sense_id": 10003,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这个决定来得太快，大家都没准备好。 | This is natural Chinese: 快 means quick, so it works too. Borderline acceptable, but 'sudden' (突然) is more typical.",
+  "language": "zh"
+ },
+ {
+  "id": "a81365ff-0ad9-4055-8a21-c8e75bb09fdb",
+  "sense_id": 10035,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 这次会议只邀请贵宾，普通人不得入内。 | Borderline: 普通人 is used correctly as ordinary people, but the sentence is about VIP-only access, so it doesn't show the word's sense clearly. It is also correct usage.",
+  "language": "zh"
+ },
+ {
+  "id": "bb913d53-75eb-4815-b3bc-1193b53bf5da",
+  "sense_id": 9998,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: 我把这份报告传到经理的邮箱了，请查收。 | This is also acceptable: 传到 can mean sending a file to a destination. It is the same sense of reaching somewhere, so it is borderline rather than wrong.",
+  "language": "zh"
+ },
+ {
+  "id": "4f049d00-10ce-4853-9bdc-431df80c12e0",
+  "sense_id": 35311,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 可能: 必要, 重要, 簡単",
+  "language": "ja"
+ },
+ {
+  "id": "71521b03-da24-470b-9e35-d9bc436b126d",
+  "sense_id": 35311,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 可能: 簡単, 必要, 重要",
+  "language": "ja"
+ },
+ {
+  "id": "15df8c72-e33d-4036-ab82-a3e91bd177ac",
+  "sense_id": 35017,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 増える: 冷え, 晴れ, 枯れ",
+  "language": "ja"
+ },
+ {
+  "id": "afb9a174-19a4-49d7-b07b-48e726addbe6",
+  "sense_id": 35017,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 増える: 枯れ, 冷え, 晴れ",
+  "language": "ja"
+ },
+ {
+  "id": "3f7f3046-ec46-4c05-a01f-17bef8135bf7",
+  "sense_id": 35053,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than する: 忘れ, 見, 食べ",
+  "language": "ja"
+ },
+ {
+  "id": "8bda347d-8759-42c7-9378-4b236ecc6ade",
+  "sense_id": 35053,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than する: 見, 忘れ, 食べ",
+  "language": "ja"
+ },
+ {
+  "id": "05c35a45-72b5-4854-8d81-730f14871bbb",
+  "sense_id": 35341,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 不可欠: 重要, 十分, 必要",
+  "language": "ja"
+ },
+ {
+  "id": "ce525fa5-d52e-400b-8e8a-f75a127ed5ec",
+  "sense_id": 35341,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 不可欠: 必要, 重要, 十分",
+  "language": "ja"
+ },
+ {
+  "id": "ebc3f387-7649-467d-89cc-1c86034a090e",
+  "sense_id": 36699,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than とどまる: 決まら, 始まら, 集まら",
+  "language": "ja"
+ },
+ {
+  "id": "db574eb2-a74a-4366-b14a-8c380d8ec839",
+  "sense_id": 35069,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than いる: 来, 見, 寝",
+  "language": "ja"
+ },
+ {
+  "id": "dd4eba76-dbe7-4392-9227-16070ff0f3f1",
+  "sense_id": 35069,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than いる: 来, 見, 寝",
+  "language": "ja"
+ },
+ {
+  "id": "84a1ef78-4fe7-4b6f-b4db-2439b63b8f9a",
+  "sense_id": 36309,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 重要: 特殊, 巨大, 単純",
+  "language": "ja"
+ },
+ {
+  "id": "9b208513-4e6d-400b-9823-3393e32a1002",
+  "sense_id": 36309,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 重要: 特殊, 単純, 巨大",
+  "language": "ja"
+ },
+ {
+  "id": "7d00b5dd-dff1-4ffb-9cb5-e359d06d7b57",
+  "sense_id": 36979,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 得る: 続け, 始め",
+  "language": "ja"
+ },
+ {
+  "id": "877ea949-3292-42f4-9775-06451b7a4f75",
+  "sense_id": 36979,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 得る: 続け, 始め",
+  "language": "ja"
+ },
+ {
+  "id": "1a3a7bc9-472b-4af0-89da-70575a423f13",
+  "sense_id": 35211,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 於く: かけ, むけ, つけ",
+  "language": "ja"
+ },
+ {
+  "id": "da607f48-9014-4ddc-a77a-ef21138f29b2",
+  "sense_id": 35211,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 於く: むい, かい, つい",
+  "language": "ja"
+ },
+ {
+  "id": "5c9c2a9f-4960-4966-ae1d-05b24d8b46b7",
+  "sense_id": 35267,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than 限る: 決めら, 狭めら, 定めら",
+  "language": "ja"
+ },
+ {
+  "id": "eef6a765-37ba-48ff-ba87-861845763f68",
+  "sense_id": 35215,
+  "exercise_type": "morphology_slot",
+  "fault": "options are other words than ある: 売り, 知り, 要り",
+  "language": "ja"
+ },
+ {
+  "id": "7f0f7b32-d8e9-4b81-8b92-5b919a8f4fd8",
+  "sense_id": 13928,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She found the lecture to be very hard and decided to take a nap. | Borderline: 'hard' as difficult is a valid sense, but the sentence links being difficult to napping, which is better explained by boredom. It is acceptable, but a weak fit for the effort sense.",
+  "language": "en"
+ },
+ {
+  "id": "cde35a21-a8a0-4ef9-81d9-2cf12dd9e692",
+  "sense_id": 14119,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He felt a complex sense of relief when the exam was finally over. | Borderline: 'a complex sense of relief' is a natural phrase for mixed feelings, so it is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "08c2ee34-5a98-4e99-99c4-2a68f98882da",
+  "sense_id": 14083,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The new engine requires a lot of people to operate efficiently. | Borderline: 'people' as workers is acceptable here, and it is not clearly wrong. Because an engine usually needs power, not staff, it was marked wrong.",
+  "language": "en"
+ },
+ {
+  "id": "0b086dc5-7499-4cb3-859c-cf7d5963c9aa",
+  "sense_id": 17601,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She felt her ambition grow after receiving the promotion. | Borderline: 'ambition grows' is natural English and fits the sense of expanding. It was marked wrong, but it is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "123d58db-37a8-4908-ba87-cb0bd48d2862",
+  "sense_id": 14112,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: His journey to success was paved with early mornings and late nights. | Borderline: this is a normal figurative use of journey for a process of stages. It is acceptable and arguably matches the sense better than the literal trip.",
+  "language": "en"
+ },
+ {
+  "id": "1360dd65-b80b-48e0-9366-9292ba4e9526",
+  "sense_id": 13952,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The new software's journey from development to market launch was surprisingly smooth. | Borderline: a product's 'journey' is a common figure for its stages. It is acceptable, but it is not literal travel between places.",
+  "language": "en"
+ },
+ {
+  "id": "14567b83-5cba-4f53-86f0-8be82580344a",
+  "sense_id": 13977,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He decided to hand the project to the new intern, hoping for fresh ideas. | Wrong for this sense: 'hand' is a verb meaning to pass here, not the body part. It is natural English, but off-target.",
+  "language": "en"
+ },
+ {
+  "id": "14da2ef0-9972-494f-8b73-daf8d710cd97",
+  "sense_id": 15438,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The chef carefully processed the ingredients for the delicate pastry. | Wrong for this sense: 'processed' is a verb here. It is natural English but not the noun meaning.",
+  "language": "en"
+ },
+ {
+  "id": "9753353c-a712-442a-bd98-3ee8db5bce11",
+  "sense_id": 15438,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He has a very artistic process for choosing his outfits. | Borderline: 'artistic process for choosing outfits' is a correct use of 'process', meaning a method. It is acceptable and intended wrong only by design.",
+  "language": "en"
+ },
+ {
+  "id": "1acf9b82-b7bc-4856-8952-d2de42b1b93e",
+  "sense_id": 14249,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She decided to farm out the complex coding tasks to an external development team. | Wrong for this sense: 'farm out' means to hand work to others, not growing crops or raising animals. It is natural English, but off-target.",
+  "language": "en"
+ },
+ {
+  "id": "1d516379-770d-41ec-9605-d9355e2f169a",
+  "sense_id": 13896,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She decided to grow her career by taking on more challenging projects. | Borderline: 'grow her career' is natural English and fits the sense of developing. It is acceptable, though it was marked wrong.",
+  "language": "en"
+ },
+ {
+  "id": "21b71906-c84e-499d-895b-f2d427bb80f0",
+  "sense_id": 13939,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She decided to trade her old bicycle for a new one at the local shop. | Wrong for this sense: this uses 'trade' as a verb meaning to swap. It is natural English, but it is not the noun for exchange of goods between people or countries.",
+  "language": "en"
+ },
+ {
+  "id": "773b36ad-64b2-4129-b4fa-c392e05fc9da",
+  "sense_id": 13939,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She loves to trade gossip with her friends over coffee, discussing the latest neighborhood happenings. | Borderline: 'trade gossip' is an informal idiom meaning swap gossip. It is natural English but not the commercial exchange of goods or services in this sense.",
+  "language": "en"
+ },
+ {
+  "id": "451138fd-a884-4be6-992b-7af40eed4e13",
+  "sense_id": 16170,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She gave a warm 'hello' to the people in the room. | Borderline: 'the people in the room' is natural English for humans, so it is acceptable. It is a small group, not 'a large number'.",
+  "language": "en"
+ },
+ {
+  "id": "a4cdb0f0-0065-47cb-871f-ea10408ce179",
+  "sense_id": 15666,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She decided to begin her novel with a dramatic cliffhanger. | Borderline: 'begin her novel' is correct, but it is a person starting an action, not an event starting to happen. It is acceptable and wrong only by design.",
+  "language": "en"
+ },
+ {
+  "id": "296aec3c-f300-4883-a7c0-412ce5a32b8a",
+  "sense_id": 13911,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The ancient ruins were a new discovery for the archaeologists. | Works: the ruins are old, but the discovery is new to the archaeologists. It is borderline only because 'new' describes the discovery, not the ruins; it is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "2d1e281e-c337-40af-9f60-c245da4232ce",
+  "sense_id": 14918,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He made a big mistake by not studying for the test. | Borderline: 'big mistake' is natural and 'big' means serious or significant here, close to the target sense. It is acceptable, though it is usually described as size or degree.",
+  "language": "en"
+ },
+ {
+  "id": "371d0691-1cde-483a-b069-525301b1858c",
+  "sense_id": 13976,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She picked a sweet, ripe cherry from the bowl, its skin glistening under the afternoon sun. | Borderline: this also uses 'cherry' correctly as a small red fruit, so it is acceptable. The quiz intended the coffee-cherry sentence as the best answer.",
+  "language": "en"
+ },
+ {
+  "id": "649c3a52-547b-42f7-b153-5e664aab37f2",
+  "sense_id": 14135,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company's specific goal was to increase their profits by a specific percentage. | Borderline: 'specific goal' and 'specific percentage' are natural, meaning precise. It is acceptable, but the repetition does not show 'the right kind for a purpose'.",
+  "language": "en"
+ },
+ {
+  "id": "a2ef14c2-e822-4979-ac79-3da380fb053a",
+  "sense_id": 13974,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He worked hard on his presentation, ensuring every slide was perfectly aligned. | Borderline: 'worked hard' is the same sense as the correct answer, so this is acceptable. It is wrong only by the exercise's design.",
+  "language": "en"
+ },
+ {
+  "id": "3ae4181a-ae8f-4890-a02f-7cf3a456e8dc",
+  "sense_id": 13937,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He will get the answer to the philosophical question. | Borderline: 'get the answer' means to obtain it, so it is acceptable. It is a less concrete object than the correct option.",
+  "language": "en"
+ },
+ {
+  "id": "3e1a2082-f415-4ebe-8408-de93d1d01609",
+  "sense_id": 13923,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She has a profound need to express her artistic vision through abstract painting. | Borderline: here 'need' is a noun for a strong inner drive, not the verb meaning must do something. It is natural English, though.",
+  "language": "en"
+ },
+ {
+  "id": "3e86a922-bb4d-4ceb-bf69-b297e5477192",
+  "sense_id": 16967,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She wore a long scarf to the formal gala. | Borderline: 'long scarf' is natural and 'long' means greater in length, so it is acceptable. It does not show a great distance in space.",
+  "language": "en"
+ },
+ {
+  "id": "409c8ec3-be5d-4d6a-a92f-761f8ad5bf2e",
+  "sense_id": 14662,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: This is the best work of fiction I've read all year. | Borderline: 'work of fiction' means a written piece, so it fits the idea of a specific composition. It is natural English and close to correct.",
+  "language": "en"
+ },
+ {
+  "id": "92b12cd3-cfb7-4ad4-be92-03eba99b4262",
+  "sense_id": 14974,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He needs to be more diligent in his studies, for the exam is approaching. | Borderline: 'needs to be' is correct and means must. It is acceptable and the intended wrong option only by design.",
+  "language": "en"
+ },
+ {
+  "id": "46fea721-468a-4d52-b342-6dbd451787d7",
+  "sense_id": 13934,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The chef will import the spices to make the dish authentic. | Borderline: importing spices fits the meaning, bringing goods from abroad. It is acceptable, though less clear without saying from where.",
+  "language": "en"
+ },
+ {
+  "id": "47c60160-d417-49c1-9023-76cd3b752b1a",
+  "sense_id": 13970,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He gave a careful speech about the importance of wearing socks. | Borderline: a 'careful speech' can mean one prepared with care. It is acceptable, but nothing here shows avoiding accidents, and the topic is trivial.",
+  "language": "en"
+ },
+ {
+  "id": "4a2427e8-9e47-4890-9c0c-3d8289a4f019",
+  "sense_id": 14226,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: We need to process the ingredients before we can start the cooking process, as the recipe clearly states. | Borderline: preparing ingredients before cooking fits the sense of steps after gathering. It is acceptable and arguably correct, but it is repetitive.",
+  "language": "en"
+ },
+ {
+  "id": "4e41b139-c7ad-48f4-ab88-25c8d22a8610",
+  "sense_id": 14013,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The chef will **import** the spices from his homeland to enhance the dish. | Borderline: bringing spices from his homeland fits the meaning of imports. It is acceptable, but here it is a verb, not the noun act.",
+  "language": "en"
+ },
+ {
+  "id": "b2e73ece-f11f-4ba2-852f-f1c633607cdb",
+  "sense_id": 13912,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company wants to implement a new software by Tuesday. | Borderline: companies can 'want' things, meaning intend. It is acceptable and wrong only by design.",
+  "language": "en"
+ },
+ {
+  "id": "55ac848f-8893-4c0a-a58e-fd8080ca0890",
+  "sense_id": 14387,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The way of the knight was a solemn vow to protect the weak and uphold justice. | Borderline: 'the way of the knight' means a code or manner of life, which is close to a manner of doing something. It is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "570f9ffd-aeaa-48c4-8b39-4ad16d4bb7c9",
+  "sense_id": 18048,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The cat was very careful as it stalked its prey, moving with silent grace. | Borderline: 'careful' can describe cautious movement, which matches thorough thought before acting. It is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "578a7a46-f345-4439-8b41-20dc549c9c94",
+  "sense_id": 14046,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He felt a profound need to express his gratitude for their unexpected kindness. | Borderline: 'a profound need' is a strong requirement felt inside. It is natural English and acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "a4793a9a-b7f6-4626-a91b-3ffedb18b1e8",
+  "sense_id": 14046,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: Her new scarf was a necessity; she had a dire need for warmth on this frigid day. | Borderline: 'dire need for warmth' is a natural use of the noun, so it is acceptable. It is the intended wrong option only by design.",
+  "language": "en"
+ },
+ {
+  "id": "5b533a7c-af26-403c-a3de-99fbc68d0a4f",
+  "sense_id": 18593,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: We need to increase our consumption of this important new medication for faster recovery. | Borderline: 'consumption of medication' means the amount taken, which fits. It is acceptable, though it is a drug rather than a resource.",
+  "language": "en"
+ },
+ {
+  "id": "62042f53-bf4d-4a8d-9977-caa8a9619256",
+  "sense_id": 15164,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company's annual report will begin with a summary of the financial year's achievements. | Borderline: 'begin with a summary' is natural English meaning the report starts that way. It is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "63bd8eb6-1783-4c44-809f-ef66fae7e521",
+  "sense_id": 15164,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The chef decided to begin the soup with a pinch of salt. | Borderline: 'begin the soup with a pinch of salt' is natural English meaning to start by adding salt. It is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "637f0211-1c9e-404d-af61-6816161d0a2a",
+  "sense_id": 17081,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The old man required a cup of tea to feel better after his nap. | Borderline: 'required a cup of tea' is natural, since it means he needed it. It is acceptable, if less formal than the correct option.",
+  "language": "en"
+ },
+ {
+  "id": "71088c86-4aa9-496d-9d5d-087d4ced84d2",
+  "sense_id": 17081,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The chef will require a pinch of salt for the soup. | Borderline: 'require a pinch of salt' is grammatical and means need. It sounds formal and odd for such a small thing, but it is not clearly wrong.",
+  "language": "en"
+ },
+ {
+  "id": "64e94eaa-4d20-4a11-a655-9b545192f15c",
+  "sense_id": 13961,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The chef decided to begin the soup with a flourish. | Borderline: 'begin the soup with a flourish' is figurative but natural, meaning to start with style. It is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "affa227b-bc7c-4360-8e3c-12a294c0883b",
+  "sense_id": 13961,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He tried to begin the argument but couldn't find the right words. | Borderline: 'begin the argument' is correct, though 'start an argument' is more natural. It is acceptable and wrong only by design.",
+  "language": "en"
+ },
+ {
+  "id": "67083b7e-3c8c-4edd-bc9e-359b304177c4",
+  "sense_id": 13966,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He spent the afternoon cultivating his new video game skills. | Borderline: 'cultivate skills' is a real use meaning to develop a skill, so it fits. It is acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "67b8495b-265b-4e34-8db8-78943fff231c",
+  "sense_id": 13969,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company's climate of innovation was evident in their latest product launch. | Borderline: 'climate of innovation' is a figurative use meaning atmosphere. It is acceptable English but not weather.",
+  "language": "en"
+ },
+ {
+  "id": "685b199d-4211-40d3-89cb-79d421a8fc54",
+  "sense_id": 13914,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He delivered a passionate speech about the importance of coffee. | Borderline: a speech about coffee is possible, and 'coffee' still means the drink. It is acceptable, though it does not show the drink being made or used.",
+  "language": "en"
+ },
+ {
+  "id": "70e7d8e6-4b7a-4e41-b0ba-3f40c18938ea",
+  "sense_id": 18093,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company hired many people to assemble the new products. | Borderline: 'people' is used correctly here, meaning human workers, so this is acceptable. It is the intended wrong option only by the exercise's design.",
+  "language": "en"
+ },
+ {
+  "id": "7e7614e5-e039-4ff4-83ae-28a5e6b48b36",
+  "sense_id": 14839,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: We need to find a new way to approach this problem, as our current methods are not yielding results. | Borderline: 'a new way' is natural and means a different approach. It is acceptable and only the intended wrong option by design.",
+  "language": "en"
+ },
+ {
+  "id": "9c025fbf-3082-411a-84f8-d95d26c248b2",
+  "sense_id": 14453,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company announced that it would be hiring more people to manage the growing demand for their services. | Borderline: 'hiring more people' is correct and natural, so this is acceptable. It is the intended wrong option only by design.",
+  "language": "en"
+ },
+ {
+  "id": "85c5d4f6-5ad1-4178-9c7a-24361924a56f",
+  "sense_id": 18240,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He decided to land a new career after years in the same industry. | Borderline: 'land a career' is an idiom meaning to get one. It is acceptable English but uses 'land' as a verb, not as the ground.",
+  "language": "en"
+ },
+ {
+  "id": "93f4c3dc-5dba-463b-87d3-f521e8e17d20",
+  "sense_id": 13994,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company is preparing to export a new line of fashionable clothing for the upcoming season. | Borderline: exporting clothing is a correct use, so this is acceptable. It is the intended wrong option only because it is a verb use, not the noun sense.",
+  "language": "en"
+ },
+ {
+  "id": "9a678980-fa5d-46aa-8352-c6d4a1c0109d",
+  "sense_id": 13964,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She was far too excited about the upcoming party to focus on her homework. | Borderline: 'far too excited' is correct English, using 'far' as an intensifier meaning much. It is acceptable and not about distance.",
+  "language": "en"
+ },
+ {
+  "id": "a1faa927-871d-48a5-af73-eb5358979be4",
+  "sense_id": 15794,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: He got a promotion for his exceptional get-up-and-go. | Borderline: 'got a promotion' is a correct use of 'get' meaning receive. It is acceptable and the intended wrong option only by design.",
+  "language": "en"
+ },
+ {
+  "id": "ad88ae0d-a9e5-4fbf-b8fa-ff4adcb5e75e",
+  "sense_id": 15358,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: I require a cup of coffee to wake up in the morning. | Borderline: 'I require a cup of coffee' is correct and means I need it. It is acceptable and wrong only by design.",
+  "language": "en"
+ },
+ {
+  "id": "a9457f8e-8776-4295-9a65-0ee7ddc74ab4",
+  "sense_id": 13948,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The new software update will revolutionize our approach to personal finance and agriculture. | Borderline: software for finance and agriculture is possible, but nothing in the sentence says how the software relates to farming. It is vague and not clearly wrong.",
+  "language": "en"
+ },
+ {
+  "id": "b83ccfd7-4602-4418-a83f-ff0fa5790a62",
+  "sense_id": 13903,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She felt a big sadness when her pet died. | Borderline: 'big sadness' is understandable and means intense, but 'deep' is more natural. It is acceptable and wrong only by design.",
+  "language": "en"
+ },
+ {
+  "id": "adde1a1f-f7f6-46f2-981c-129e6d865632",
+  "sense_id": 13951,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The way of the warrior demands unwavering discipline and a profound understanding of honor. | Borderline: 'the way of the warrior' is a real phrase meaning a code of conduct, so it is acceptable. It is wrong only by design.",
+  "language": "en"
+ },
+ {
+  "id": "c414ae87-bbb0-406f-af47-895c9a3cb04e",
+  "sense_id": 13951,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: The company is looking for a new way to increase their quarterly profits. | Borderline: 'a new way to increase profits' is a correct use of way as method, so it is also acceptable.",
+  "language": "en"
+ },
+ {
+  "id": "b29bec7e-4fed-4d31-87de-54cbeff983bd",
+  "sense_id": 14432,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: During the meeting, the manager tried to set a positive emotional climate among the team members. | Borderline: 'emotional climate' is a recognised figurative use meaning mood, so it is acceptable. It is a different kind of climate from an economic one.",
+  "language": "en"
+ },
+ {
+  "id": "c36db299-309e-411f-a160-55c4b6fc2c1e",
+  "sense_id": 13950,
+  "exercise_type": "semantic_discrimination",
+  "fault": "note calls the \"wrong\" sentence right: She gave him a long stare, her eyes filled with a sudden rush of emotion. | Borderline: 'a long stare' is about duration, not distance, but it is natural English.",
+  "language": "en"
+ },
+ {
+  "id": "4c4b4cd0-57e8-4f3e-88c0-78a9196f2f94",
+  "language": "zh",
+  "sense_id": 9976,
+  "exercise_type": "semantic_discrimination",
+  "fault": "all four sentences are correct (很快)"
+ }
+]

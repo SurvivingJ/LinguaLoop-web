@@ -14,10 +14,11 @@ import hashlib
 import math
 import random
 from collections import OrderedDict, deque
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from config import Config
 from services import study_plan_service as _plan
+from services.dual_translation.repair.settings import DT_REPAIR_DAILY_ITEMS
 
 # Base practice blocks the runner understands. Mode is what /api/practice/session
 # expects as its `mode` query param; targets_key names the minute budget in
@@ -542,10 +543,8 @@ def apply_prestudy(
     plans: Dict[str, Dict[str, Any]],
     completed_blocks: List[str],
     prestudy_mode: str,
-    test_budget_minutes: float,
 ) -> List[Dict[str, Any]]:
-    """Insert prestudy blocks before the tests that need one and say honestly
-    what they cost.
+    """Insert prestudy blocks before the tests that need one.
 
     * ``auto``: a block before every unfinished retry slot, every unfinished
       new test over 25% unknown (full) and every new test between 5% and 25%
@@ -555,15 +554,10 @@ def apply_prestudy(
     Every reading/listening test with linked words carries ``prestudy_offer``
     (the session card's "Study first" button) in every mode.
 
-    The blocks spend tests-share minutes. When their unfinished total reaches
-    the cost of a test slot (``test_budget_minutes / number of tests``), that
-    many unstarted new tests without a block move to the end as optional
-    (``is_bonus``, ``deferred_for_prestudy``), and each block says so.
+    The blocks spend tests-share minutes; ``fit_day`` makes room for them.
     """
     done = set(completed_blocks or [])
-    tests = [q for q in queue if q.get('kind') == 'test']
     out: List[Dict[str, Any]] = []
-    blocks: List[Dict[str, Any]] = []
     for item in queue:
         plan = plans.get(str(item.get('id'))) if item.get('kind') == 'test' else None
         if not plan:
@@ -573,12 +567,13 @@ def apply_prestudy(
         wants = is_retry or plan['plan_mode'] in ('full', 'light')
         item['prestudy_offer'] = {
             'unknown_share': plan['unknown_share'],
+            'words': plan['words'],
             'minutes_est': plan['minutes_est'],
             'recommended': bool(prestudy_mode == 'ask' and (is_retry or plan['plan_mode'] == 'full')),
         }
         if prestudy_mode == 'auto' and wants and not item.get('is_completed'):
             block_id = prestudy_block_id(item['id'])
-            block = {
+            out.append({
                 'kind':          _PRESTUDY_KIND,
                 'id':            block_id,
                 'test_id':       item['id'],
@@ -586,39 +581,120 @@ def apply_prestudy(
                 'test_type':     item.get('test_type'),
                 'title':         item.get('title'),
                 'trigger':       'retry' if is_retry else 'auto',
-                'plan_mode':     'full' if is_retry and plan['plan_mode'] != 'full' else plan['plan_mode'],
+                'plan_mode':     'full' if is_retry else plan['plan_mode'],
                 'unknown_share': plan['unknown_share'],
-                'minutes_est':   plan['minutes_est'] if not (is_retry and plan['plan_mode'] != 'full')
-                                 else max(2, plan['minutes_est']),
+                'words':         plan['words'],
+                'minutes_est':   plan['minutes_est'],
                 'tests_dropped_today': 0,
                 'is_completed':  block_id in done,
-            }
-            out.append(block)
-            blocks.append(block)
+            })
         out.append(item)
+    return out
 
-    pending = [b for b in blocks if not b['is_completed']]
-    per_test = (float(test_budget_minutes or 0) / len(tests)) if tests else 0.0
-    if not pending or per_test <= 0:
-        return out
-    n_drop = int(sum(b['minutes_est'] for b in pending) // per_test)
-    blocked = {b['test_id'] for b in blocks}
-    candidates = [t for t in tests if t.get('slot_type', 'new') == 'new' and not t.get('is_completed')
-                  and t.get('id') not in blocked and not t.get('is_bonus')]
-    n_drop = min(n_drop, len(candidates), max(0, len(tests) - 1))
-    if n_drop <= 0:
-        return out
-    deferred = candidates[-n_drop:]
-    ids = {id(t) for t in deferred}
-    for t in deferred:
-        t['is_bonus'] = True
-        t['deferred_for_prestudy'] = True
-    for b in pending:
-        b['tests_dropped_today'] = n_drop
-    kept = [q for q in out if id(q) not in ids]
+
+# ---------------------------------------------------------------------------
+# The day's minutes (ADR-093) -- pure, unit-tested in tests/test_study_session_day_fit.py.
+# ---------------------------------------------------------------------------
+
+# One item of the guided-repair block (p75 of the study-time ledger, 2026-12-26: 46 s).
+_DT_REPAIR_ITEM_SECONDS = 45
+# The planner rounds the practice minutes to whole minutes; a day it filled exactly may
+# therefore sum to a little more than the budget.
+_DAY_SLACK_MIN = 1.0
+
+
+def stamp_minutes(
+    queue: List[Dict[str, Any]], tests: List[Dict[str, Any]],
+    minutes_of: Callable[[str, Optional[int]], float],
+) -> List[Dict[str, Any]]:
+    """Give every planned item ``minutes_est``, the one estimate the day is fitted with and
+    the start card adds up. ``minutes_of(skill, difficulty)`` is the planner's own
+    minutes per slot."""
+    difficulty = {t.get('id'): t.get('difficulty') for t in tests}
+    out = []
+    for item in queue:
+        kind = item['kind']
+        if kind == 'test':
+            est = minutes_of(item['test_type'], difficulty.get(item['id']))
+        elif kind == 'practice':
+            est = item['minutes']
+        elif kind == 'flashcards':
+            est = minutes_of('flashcards', None) * item['cards'] / _FLASHCARD_CARDS_PER_BLOCK
+        elif kind == 'dual_translation':
+            est = minutes_of('dual_translation', None)
+        elif kind == DT_REPAIR_KIND:
+            est = item['items'] * _DT_REPAIR_ITEM_SECONDS / 60
+        else:                                      # prestudy has its own; a bonus round has none
+            out.append(item)
+            continue
+        out.append({**item, 'minutes_est': round(est, 2)})
+    return out
+
+
+def _day_cost(item: Dict[str, Any], test_minutes: Dict[Any, float]) -> float:
+    """What the item takes of the day. A finished block whose size is no longer known
+    counts at its largest, so finishing work never brings a deferred test back."""
+    if item['is_completed']:
+        if item['id'] == INTRO_REVIEWS_BLOCK_ID:
+            return _PRACTICE_CHUNK_MAX_MIN
+        if item['kind'] == DT_REPAIR_KIND:
+            return DT_REPAIR_DAILY_ITEMS * _DT_REPAIR_ITEM_SECONDS / 60
+        if item['kind'] == _PRESTUDY_KIND:
+            return max(item['minutes_est'], test_minutes.get(item['test_id'], 0))
+    return item['minutes_est']
+
+
+def fit_day(
+    queue: List[Dict[str, Any]], tests: List[Dict[str, Any]], budget_minutes: float,
+) -> List[Dict[str, Any]]:
+    """Keep the day inside the minutes the learner chose.
+
+    The planner fits tests, surfaces and practice into the day, but pre-study, drill
+    reviews and translation repair are only known when the session is built. A test and
+    its pre-study count together; tests are kept in ``tests`` order (the planner's
+    priority) while they fit. Finished tests and a retry always stay, or else the first test. The
+    others move to the end as optional (``is_bonus``, ``deferred_for_time``) without their
+    pre-study block. Without a planned budget (no study plan) nothing changes.
+    """
+    if budget_minutes <= 0:
+        return queue
+    items = {q['id']: q for q in queue if q['kind'] == 'test'}
+    pre = {q['test_id']: q for q in queue if q['kind'] == _PRESTUDY_KIND}
+    test_minutes = {i: q['minutes_est'] for i, q in items.items()}
+    room = budget_minutes + _DAY_SLACK_MIN - sum(
+        _day_cost(q, test_minutes) for q in queue
+        if q['kind'] not in ('test', _PRESTUDY_KIND) and not q.get('is_bonus'))
+
+    def stays(item: Dict[str, Any]) -> bool:
+        return item['is_completed'] or item['slot_type'] == 'retry'
+
+    kept, deferred = 0, []
+    ordered = [items[t['id']] for t in tests if t.get('id') in items]
+    for item in sorted(ordered, key=stays, reverse=True):      # stable: the tests that stay come first
+        cost = item['minutes_est']
+        if item['id'] in pre:
+            cost += _day_cost(pre[item['id']], test_minutes)
+        if stays(item) or not kept or cost <= room:
+            kept += 1
+            room -= cost
+        else:
+            deferred.append(item['id'])
+    if not deferred:
+        return queue
+    moved = [{**q, 'is_bonus': True, 'deferred_for_time': True} for q in queue
+             if q['kind'] == 'test' and q['id'] in deferred]
+    rest = []
+    for q in queue:
+        if q['kind'] == 'test' and q['id'] in deferred:
+            continue
+        if q['kind'] == _PRESTUDY_KIND:
+            if q['test_id'] in deferred and not q['is_completed']:
+                continue
+            q = {**q, 'tests_dropped_today': len(deferred)}
+        rest.append(q)
     # optional tests go after the planned work, before any bonus speed round
-    tail_at = next((i for i, q in enumerate(kept) if q.get('kind') == SPEED_ROUND_KIND), len(kept))
-    return kept[:tail_at] + deferred + kept[tail_at:]
+    tail_at = next((i for i, q in enumerate(rest) if q['kind'] == SPEED_ROUND_KIND), len(rest))
+    return rest[:tail_at] + moved + rest[tail_at:]
 
 
 def today_prestudy_ids(test_ids: Any) -> set:

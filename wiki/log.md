@@ -492,6 +492,9 @@ Owner asked for the meanings and exercises the JLPT lists still lack, first in t
 ## [2026-12-23] content | HSK exercise pack for Chinese, stored in the repo
 Exercise sets for official HSK words that had none, in `data/exercise_seeding/zh/hsk_exercises_2026-12-23/`, for another service to upload. It takes the sets written and reviewed in November that were never uploaded, corrects about 9% of them after a second reading, and adds newly written sets. `scripts/apply_zh_hsk_exercises.py` ties them to live ids and never overwrites. Counts are in the pack's `COUNTS.md`. The meanings came first, in `data/sense_seeding/zh_hsk/`.
 
+## [2026-12-25] content | Chinese words for work (data analyst, economics, finance)
+469 exercise sets and 424 new meanings for words a data analyst, economist or finance worker needs, for another service to upload. Meanings in `data/sense_seeding/zh_work/`, exercises in `data/exercise_seeding/zh/work_words_2026-12-25/`, each README with order, checks and undo. `scripts/apply_zh_hsk_exercises.py --pack work` ties the sets to live ids. Nothing was written to the database.
+
 ## [2026-12-25] update | TASK-1237 pilot
 Owner said yes to a 20-word trial. 40 Chinese "spot the error" items explained by headless Claude and reviewed in a separate call; local files only, nothing uploaded.
 
@@ -523,17 +526,26 @@ batteries, and pre-study. 活用 and 派生 name no form, so those items (76 of 
 new label the table does not know also shows none. No schema or content change. Unit tests only;
 not deployed, not run in a live session.
 
-## [2026-12-25] content | Chinese words for work (data analyst, economics, finance)
-469 exercise sets and 424 new meanings for words a data analyst, economist or finance worker needs, for another service to upload. Meanings in `data/sense_seeding/zh_work/`, exercises in `data/exercise_seeding/zh/work_words_2026-12-25/`, each README with order, checks and undo. `scripts/apply_zh_hsk_exercises.py --pack work` ties the sets to live ids. Nothing was written to the database.
-
 ## [2026-12-26] update | TASK-1383: explanations follow the question, not the version
 Owner: "Change the apps rule". A content write now marks an exercise only when its question changes, and an explanation is hidden only by that mark (ADR-064 amendment). Read-only check on live data: 7,407 older entries all fit; the 196 hidden items on ladder words all show under the new rule. Needs a deploy. Also fixed: a language map in `scripts/write_explanations_headless.py` that failed `test_language_registry`.
 
 ## [2026-12-26] merge | origin/main into the wiki and explanations branch
 Five wiki pages clashed: kept the reorganised pages, added main's new entries (translation question check, load test), put the log entries of both in date order. Links to two deleted service files in the May code review became plain text. Python 7,836 and browser-side 1,889 tests pass with main's new package versions.
 
+## [2026-12-26] content | Chinese words of the economics, finance and data tests (PR 139)
+1,200 new meanings and 1,771 exercise sets for the words of the 100 tests that no live data or earlier pack covered, including words that had a meaning but no exercises. 13 fragments and broken meanings left out; three of them (阿拉比, 罗布, 斯塔) are wrong rows in the live app. Files only, nothing uploaded. Meanings in `data/sense_seeding/zh_news/`, exercises in `data/exercise_seeding/zh/news_words_2026-12-25/` (`--pack news`). Passes the app's validators offline; not judged, no second reader. Wrong-use sentences rewritten as learner mistakes; known weakness: repeated frames.
+
+## [2026-12-26] content | News-test Chinese pack uploaded to the live database
+1,200 meanings (4,800 rows, readings set) and 1,770 exercise sets (12,390 rows) from `data/sense_seeding/zh_news/` and `data/exercise_seeding/zh/news_words_2026-12-25/`; 函 waits for the HSK meanings. Not done: embeddings (no key), traditional forms, judging, render, audio. Database 376 to 400 MB. Stored sets cost about 13 KB each, about half of it superseded content files that `scripts/backfill_word_asset_content.py --orphans` clears; at that rate the HSK exercise pack would pass the 480 MB line.
+
 ## [2026-12-26] fix | TASK-1384: quick right answers count as Good; real times on the rating buttons
 Owner: "Prepare the change". A right exercise answer in under 5 seconds counted as Easy, which since TASK-1371 meant gaps of 6, 48 and 325 days; it is now Good (2, 7, 21 days). The flashcard buttons show each card's own next gap (`next_days`) instead of fixed times. A style error in one test file had kept CI from running the Python tests since 23 December; fixed. No database change. Pages updated: 4.
+
+## [2026-12-26] fix | TASK-1385: ten bugs found by using the app as a learner
+Owner: "Start with resolving all bugs". Joined pinyin and common romaji are accepted; never-taught words count against the day's new words (ADR-046 amendment); "Review: Done" only when nothing is due; reviewer verdicts no longer reach learners; faulty items are not rendered; test options are shuffled; a listening test needs its audio played; recommendations list a passage once; the grading claim has no setting and no fallback mode. Live: exercise `4c4b4cd0-57e8-4f3e-88c0-78a9196f2f94` switched off. New: `scripts/find_faulty_exercises.py`; a dry run over all three languages found 110 more (zh 33, ja 19, en 58), of which zh `eb87b94d` is a fair question. Waiting: `migrations/dt_grading_claim.sql` before the deploy, then the 109 items.
+
+## [2026-12-26] fix | TASK-1385: live steps
+Owner approved both. `migrations/dt_grading_claim.sql` applied; 109 faulty exercises switched off (zh 32, ja 19, en 58), listed with the 很快 item in `data/exercise_repairs/switched_off_2026-12-26.json`. No word is left without exercises; 25 have none of that type now. The code still needs a deploy.
 
 ## [2026-12-26] fix | Keep the reason a translation re-check failed
 Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had failed with nothing stored but `call_failed`; the provider's message was only in the server log.
@@ -546,8 +558,34 @@ Owner: "Apply".
 - **Database (live):** `migrations/dt_grading_claim.sql` applied: `dt_submission.grading_claimed_at`, `grading_claim_token`.
 - **Code:** removed the `DT_GRADING_CLAIM` setting and the missing-columns fallback. A failed claim statement still lets the submit grade.
 
+## [2026-12-26] fix | Thirteen further findings of the HSK4 / N3 review
+Owner: "Fix 1-13". Six agents worked side by side; merged and checked together (TASK-1386).
+- **Decisions:** ADR-090 to ADR-093; ADR-025, 040, 044, 046, 074, 076 and 087 amended. ADR-047 stands: a word missed twice is never counted as known.
+- **Speed:** first load of a day 52 to about 30 database calls in a simulated run ([[evaluations/latency-2026-12-26]]).
+- **Found while checking:** the planner could pick a switched-off test as a retry (fixed in `daily_session_variety.sql`); quarantined words stayed in a running drill (fixed); trusted-device restore fails after a sign-in (TASK-1387, open).
+- **Waiting for the owner:** four migrations, the word-option rebuild, retiring 89 Chinese non-words, flashcard audio, a paid grader check. Nothing was written to the live database.
+
+## [2026-12-26] fix | Owner's answers on the review fixes; TASK-1387 done
+- **Known words:** only two direct misses in 28 days override "known" (ADR-047, ADR-093).
+- **Tone and pitch tests:** an excerpt always stops at the end of a sentence; new button "Do the whole passage".
+- **Phrases stay words:** the rule that split 不是, 很慢 or 每一件 is gone. Five pieces of two words (时会, 是从, 就让, 就越, 应向) are on the split list instead.
+- **Usually written in kana** is now a field, `dim_vocabulary.usually_kana`, in place of a list inside a function. `migrations/vocab_usually_kana.sql` must be applied before the deploy.
+- **Trusted device:** restoring works after a sign-in (TASK-1387).
+
+## [2026-12-27] apply | Five live changes of the HSK4 / N3 review
+Owner: "Do A,C,D,E,F" and "Add the katakana words" (TASK-1386). Applied live and checked:
+- `vocab_usually_kana.sql`: 1,662 Japanese words have the field (1,430 with a kana headword, 947 of them katakana; 232 with kanji). New words get it when created.
+- `dt_repair_prompt_blind_items.sql`: item 10 now practises error 28, items 44 and 46 retired, error 27 deleted.
+- `daily_session_variety.sql`: new planner body `05c8aa82…`. Days already built are unchanged.
+- 57 Japanese flashcards have their word's recording. Undo list: `data/exercise_repairs/flashcard_audio_filled_2026-12-27.json`.
+- 时会, 是从, 就让, 就越, 应向 are out of 14 tests and 10 questions. Undo: `data/zh_segmentation/2026-12-27_retirement_backup.json.gz`.
+- **Open:** the word-option rebuild, the tone-test grouping of 16 tests, a repeat of the word clean-up after the deploy.
+
+## [2026-12-27] maintenance | Unused word-asset content files deleted
+Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.
+
 ## [2026-12-27] update | French pack planned to B2: word lists, topics, grammar and conjugation exercises
 Owner: "Now plan out a complete French pack … up to a B2 level. Don't build it yet, just get word lists and write the topic list and grammar and conjugation exercises". Files only, no database write, no paid API. DELF chosen. 6,525 words in four levels (the first 1,617 kept, 711 re-levelled), 275 test topics, 46 grammar topics with 1,863 exercises, 414 conjugation sentences and a table of 1,197 verbs. Levels rated twice; every exercise solved blind by another agent. No native speaker has read it.
 - **Code:** `spaced_punctuation` in the pack profile (French keeps a space before ? ! : ;); `scripts/french_conjugator.py` with tests.
-- **Not done:** 5,025 meanings, exercises for each word, the tests, audio, wiring (TASK-1386, TASK-1387).
+- **Not done:** 5,025 meanings, exercises for each word, the tests, audio, wiring (TASK-1389, TASK-1390).
 - Pages created: 1 ([[evaluations/french-pack-plan-2026-12-27]]). Pages updated: 5.

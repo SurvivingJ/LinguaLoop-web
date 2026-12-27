@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from services import intro_drill, prestudy
+from services import drill_distractors, prestudy
 from services.exercise_content import store
 from services.vocabulary_ladder import definition_serving as ds
 
@@ -268,7 +268,7 @@ def test_the_pool_is_loaded_once_and_paged():
     # the second request reads only the items' own meanings
     assert db.calls[len(first):] == ['dim_word_senses']
     pool = ds.get_pool(db, JA, EN)
-    assert len(pool.rows) == len([s for s in db.tables['dim_word_senses']
+    assert sum(len(ids) for ids in pool.ids_of_vocab.values()) == len([s for s in db.tables['dim_word_senses']
                                   if s['definition_language_id'] == EN])
 
 
@@ -282,14 +282,17 @@ def test_gloss_terms_normalise_the_listed_equivalents():
 # Where items are served
 # ---------------------------------------------------------------------------
 
-def test_intro_drill_option_pool_comes_from_the_cached_pool():
+def test_drill_options_of_a_similar_level_come_from_the_cached_pool():
     db = FakeDB(_tables())
     ds.get_pool(db, JA, EN)
     db.calls.clear()
-    pool = intro_drill._distractor_pool(db, JA, EN, [5000, 5002], {5000})
+    senses = {100: {'lemma': '人間', 'pos': 'noun', 'freq': 5.0,
+                    'glosses': {str(EN): {'def': 'a human; a person'}}}}
+    options = drill_distractors.for_block(db, JA, EN, senses, {})[100]
     assert db.calls == []                                       # no query
-    assert pool and all({'lemma', 'def', 'pos'} <= set(p) for p in pool)
-    assert len({p['lemma'] for p in pool}) == len(pool)
+    assert len(options) == drill_distractors.OPTIONS_PER_WORD
+    assert len({o['lemma'] for o in options}) == len(options)
+    assert all(not ds.gloss_terms(o['def']) & {'human', 'person'} for o in options)
 
 
 def test_prestudy_exercises_carry_english_definition_options(monkeypatch):

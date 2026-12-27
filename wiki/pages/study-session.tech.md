@@ -3,7 +3,7 @@ title: Daily Session Runner (`/session`) — Technical Specification
 type: page-tech
 status: complete
 prose_page: study-session.md
-last_updated: 2026-12-01
+last_updated: 2026-12-26
 dependencies:
   - "route: `/session` is registered by `web/pages.py::register_pages` (table entry `('/session', 'study_session_page', 'study_session.html')`) → templates/study_session.html"
   - "blueprint: routes/study_session.py (study_session_bp, url_prefix /api/study-session, registered in app.py::_register_blueprints)"
@@ -42,7 +42,7 @@ GET /session ──► web/pages.py (register_pages) ──► templates/study_s
                  2. _today_load_row → daily_session_targets, completed_blocks
                  3. _session_reads (concurrent, each as (value, error)): prestudy plans,
                     speed-round availability, intro-due + follow-up counts, mpnw, DT-repair due count
-                 4. queue.build_session_queue → queue.apply_prestudy (via _with_prestudy)
+                 4. queue.build_session_queue → queue.apply_prestudy (via _with_prestudy); last: stamp_minutes → fit_day (ADR-093)
                     → with_intro_reviews → with_dt_repair
                  5. _governor_and_tail → governor, tail, tail_queue
                                                         │
@@ -70,7 +70,6 @@ The ordering layer is **pure Python** (`services/study_session/queue.py`; it rea
                   new_words_left, new_words_minutes } — present from the first load of the day,
                   same arithmetic as `tail` (reviews_due = governor.due_items, 0 if 'practice' is
                   excluded; new_words_left = max(0, min(E - ST, U))) */,
-    "test_minutes": 12.0 /* daily_session_targets.test_budget_minutes (0 when unknown) */,
     "tail": null /* or { reviews_left_items, reviews_left_minutes, new_words_left, new_words_left_minutes } */,
     "tail_queue": [] /* optional practice chunks, is_bonus + is_tail, never part of queue/progress */,
     "queue": [
@@ -158,9 +157,9 @@ incomplete item (`_next_incomplete_index`).
 ## Component Specification
 
 ### `runsheet.js` (ES module, `static/js/session/runsheet.js`) — Today-card run-sheet
-- **`buildRunSheet({ queue, newWordItems, wordStats, testMinutes, practiceOnly })`** → `{ sections, rows, done, total, minutesLeft }`. Rows: `review`, `learn` (words section), `flashcards`, `prestudy`, `tests`, `dt`, `dt_repair`. Tail, extra and deferred (`is_bonus`) items are never counted. A review/learn row with no planned practice chunk is `optional` and excluded from `done`/`total`/`minutesLeft`; `minutesLeft` is null unless every unfinished planned row has an estimate (tests use `test_minutes / tests`, practice uses chunk `minutes`, prestudy `minutes_est`).
+- **`buildRunSheet({ queue, newWordItems, wordStats, governor, practiceOnly })`** → `{ sections, rows, done, total, minutesLeft }`. Rows: `review`, `learn` (words section), `flashcards`, `prestudy`, `tests`, `dt`, `dt_repair`. Tail, extra and deferred (`is_bonus`) items are never counted. A review/learn row with no planned practice chunk is `optional` and excluded from `done`/`total`/`minutesLeft`; `minutesLeft` is null unless every unfinished planned row has an estimate (`minutes_est` on every item, practice also chunk `minutes`). `learn.held = {quota, target, reviews}` when the review governor gives fewer words than the plan's quota; its sub-line is then `session.sheet.learn_reduced` or `learn_paused`, and a paused day keeps its row.
 - **`renderRunSheet(sheet, { t, esc })`** → HTML string for `#sessionRunSheet` (classes `.session-sheet*` in `static/css/redesign/session.css`). i18n keys `session.sheet.*` in all four locales.
-- **Controller wiring:** `loadSession` stores `word_stats` / `test_minutes`; `renderStart` calls `paintRunSheet()`, and when items are already done also `refreshWordStats()` (re-GET, repaint only; skipped when the page has no `#sessionRunSheet`). The old per-item seal strip (`#sessionStartItems`) was removed. Tests: `tests/unit/session-runsheet.test.js`, `tests/test_study_session_tail.py` (word_stats cases).
+- **Controller wiring:** `loadSession` stores `word_stats` / `governor`; `renderStart` calls `paintRunSheet()`, and when items are already done also `refreshWordStats()` (re-GET, repaint only; skipped when the page has no `#sessionRunSheet`). The old per-item seal strip (`#sessionStartItems`) was removed. Tests: `tests/unit/session-runsheet.test.js`, `tests/test_study_session_tail.py` (word_stats cases).
 
 ### `controller.js` (ES module, `static/js/session/controller.js`)
 - **Module state (`session`):** `languageId`, `queue[]`, `index`, `player`,

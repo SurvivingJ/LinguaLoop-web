@@ -19,7 +19,7 @@ from typing import Optional
 
 from services.dual_translation import atomic_save
 from services.dual_translation.repair import (
-    budget, classify, drill, hints, planner, recheck, scheduling, sentences, settings, store,
+    budget, classify, drill, hints, marks, planner, recheck, scheduling, sentences, settings, store,
 )
 from services.dual_translation.tier0 import _normalize_l2
 
@@ -122,19 +122,58 @@ def _iso(dt: datetime) -> str:
 # Context, rungs, steps
 # ---------------------------------------------------------------------------
 
-def _ctx(db, item: dict) -> dict:
-    sub = store.get_submission(db, item["submission_id"])
+class _Loaded:
+    """Everything a batch of items is served from, read once for all of them: the number
+    of queries does not depend on the number of items."""
+
+    def __init__(self, db, items: list):
+        sids = {i["submission_id"] for i in items}
+        self.submissions = store.get_submissions(db, sids)
+        self.passages = store.get_passages(db, {s["passage_id"] for s in self.submissions.values()})
+        self.windows: dict = {}
+        self.errors: dict = {}
+        try:
+            self.errors = store.get_error_rows_for(db, sids)
+        except Exception as exc:  # noqa: BLE001 - served without marks, like a single item
+            logger.warning("dt_repair: error rows unavailable for a batch: %s", exc)
+        try:
+            self.windows = sentences.load_l1_texts(db, [
+                sentences.window_of(self.passages.get(s["passage_id"]) or {}, s["l1_language_id"])
+                for s in self.submissions.values()])
+        except Exception as exc:  # noqa: BLE001 - prompts are optional
+            logger.warning("dt_repair: L1 prompts unavailable for a batch: %s", exc)
+
+
+def _current_pair(item: dict, model: list) -> Optional[sentences.PairModel]:
+    """The item's sentence in the passage as it reads now. A passage's text can be
+    rewritten after it was graded; the reference offsets stored on the item then point
+    into the old text, but the learner's sentence has not moved."""
+    start, end = item["repro_start"], item["repro_end"]
+
+    def shared(pm):
+        return min(end, pm.repro_end) - max(start, pm.repro_start)
+
+    best = max(model, key=shared, default=None)
+    return best if best is not None and shared(best) > 0 else None
+
+
+def _ctx(db, item: dict, loaded: Optional[_Loaded] = None) -> dict:
+    sid = item["submission_id"]
+    sub = loaded.submissions.get(sid) if loaded else store.get_submission(db, sid)
     if not sub:
         raise RepairError(404, "NOT_FOUND", "submission not found")
-    passage = store.get_passage(db, sub["passage_id"])
+    pid = sub["passage_id"]
+    passage = loaded.passages.get(pid) if loaded else store.get_passage(db, pid)
     if not passage:
         raise RepairError(404, "NOT_FOUND", "passage not found")
     reproduction = sub.get("reproduction") or ""
     gold = passage.get("l2_text") or ""
+    model = sentences.sentence_model(gold, reproduction)
+    pair = _current_pair(item, model) or _pair(item)
     return {
-        "submission": sub, "passage": passage,
+        "submission": sub, "passage": passage, "model": model, "pair": pair,
         "learner": reproduction[item["repro_start"]:item["repro_end"]],
-        "reference": gold[item["ref_start"]:item["ref_end"]],
+        "reference": gold[pair.ref_start:pair.ref_end],
         "l1_id": sub["l1_language_id"], "l2_id": passage["l2_language_id"],
         "l1": _lang_code(sub["l1_language_id"]) or "en", "l2": _lang_code(passage["l2_language_id"]) or "en",
     }
@@ -218,12 +257,13 @@ def _flow(surface: str, prompt_l1: Optional[str]) -> str:
 def _step(item: dict, ctx: dict, *, surface: str, prompt_l1: Optional[str], position: int,
           state: Optional[str] = None, outcome: Optional[str] = None,
           from_date: Optional[str] = None, prompt_l1_passage: Optional[str] = None,
-          learner_marks: Optional[list] = None) -> dict:
+          learner_marks: Optional[list] = None, reasons: Optional[list] = None) -> dict:
     """The tech 4.2 Step. ``l1``/``l2`` are the item's own languages (a daily set can mix
     passages); ``prompt_l1_passage`` is the whole L1 passage, sent on daily items only and
     only when the sentence-level ``prompt_l1`` could not be resolved (the repair pass sends
     it once on the session instead). ``learner_marks`` (retranslate steps only): where the
-    flagged parts of ``learner_sentence`` are, for the "your mistake" screen."""
+    flagged parts of ``learner_sentence`` are, and ``reasons`` why, for the "your mistake"
+    screen."""
     if surface == PASS:
         state = state or ("closed" if _pass_closed(item) else "open")
         outcome = item.get("outcome") if outcome is None else outcome
@@ -252,18 +292,26 @@ def _step(item: dict, ctx: dict, *, surface: str, prompt_l1: Optional[str], posi
         "prompt_l1_passage": (prompt_l1_passage if surface == DAILY and not prompt_l1 else None),
         "flow": flow,
         "learner_marks": learner_marks if flow == FLOW_RETRANSLATE else None,
+        "reasons": reasons if flow == FLOW_RETRANSLATE else None,
     }
 
 
-def _prompts_for(db, ctx: dict, model=None):
+def _prompts_for(db, ctx: dict, loaded: Optional[_Loaded] = None):
     sub, passage = ctx["submission"], ctx["passage"]
+    model = ctx.get("model")
     if model is None:
         model = sentences.sentence_model(passage.get("l2_text") or "", sub.get("reproduction") or "")
     # Passages are sentence windows: their L1 text comes from the sentence
     # references inside l1_context. (The whole-passage reference table is gone.)
     return sentences.l1_context(db, passage=passage, gold_l2=passage.get("l2_text") or "",
                                 l1_language_id=ctx["l1_id"], l1_code=ctx["l1"], model=model,
-                                l1_passage_text=None)
+                                l1_passage_text=None, loaded=loaded.windows if loaded else None)
+
+
+def _prompt_for(db, ctx: dict, loaded: Optional[_Loaded] = None) -> tuple:
+    """(the item's L1 prompt sentence or None, the whole L1 passage or None)."""
+    prompts, whole = _prompts_for(db, ctx, loaded)
+    return _at(prompts, ctx["pair"].index), whole
 
 
 def _event(db, item: dict, surface: str, kind: str, body: Optional[dict] = None, **fields) -> None:
@@ -305,36 +353,57 @@ def _first_sentence(text: str, limit: int = 160) -> str:
     return (m.group(1) if m else text[:limit]).strip()
 
 
-def _sentence_rows(db, item: dict, cache: Optional[dict] = None, *, what: str = "the answer") -> list:
-    """The submission's error rows that belong to the item's sentence. ``cache`` (a dict
-    owned by the caller) keeps one read per submission across the items of a batch."""
+def _sentence_rows(db, item: dict, loaded: Optional[_Loaded] = None, *, what: str = "the answer") -> list:
+    """The submission's error rows that belong to the item's sentence."""
     try:
         sid = item["submission_id"]
-        if cache is not None and sid in cache:
-            rows = cache[sid]
-        else:
-            rows = store.get_error_rows(db, sid)
-            if cache is not None:
-                cache[sid] = rows
+        rows = loaded.errors.get(sid, []) if loaded else store.get_error_rows(db, sid)
         return [r for r in rows if r.get("sentence_index") == item["sentence_index"]]
     except Exception as exc:  # noqa: BLE001
         logger.warning("dt_repair: error rows unavailable for %s: %s", what, exc)
         return []
 
 
-def _mistake_marks(db, item: dict, cache: Optional[dict] = None) -> list:
-    """Where the flagged parts sit in the learner's original sentence, as local
-    ``[start, end]`` spans (an omission is a zero-width ``[p, p]``): what the "your
-    mistake" screen marks. Never the correction. Errors that only mark the whole
-    sentence carry no location and are left out, like on the answer screen."""
-    marks = []
-    for r in _sentence_rows(db, item, cache, what="the mistake screen"):
-        if r.get("correction_source") == "reference_sentence" or r.get("span_source") == "sentence":
-            continue
-        ls = sentences.local_span(r.get("span_reproduction"), item["repro_start"], item["repro_end"])
-        if ls:
-            marks.append(list(ls))
-    return _merge(marks)
+def _mark(row: dict, item: dict, ctx: dict) -> Optional[tuple]:
+    """(learner span, answer span or None) of one error: only the part that differs, local
+    to each sentence, a zero-width ``(p, p)`` where a word is left out. None when the error
+    marks the whole sentence and so has no location. The answer span is None when the
+    passage was rewritten since and no longer has the stored correction there."""
+    if row.get("correction_source") == "reference_sentence" or row.get("span_source") == "sentence":
+        return None
+    ls = sentences.local_span(row.get("span_reproduction"), item["repro_start"], item["repro_end"])
+    if ls is None:
+        return None
+    corrected = row.get("corrected_form") or ""
+    mine, right = marks.narrow(ctx["learner"][ls[0]:ls[1]], corrected, ctx["l2"])
+    pair = ctx["pair"]
+    rs = sentences.local_span(row.get("span_reference"), pair.ref_start, pair.ref_end)
+    if rs is not None:
+        rs = ((rs[0] + right[0], rs[0] + right[1])
+              if ctx["reference"][rs[0]:rs[1]] == corrected else None)
+    return (ls[0] + mine[0], ls[0] + mine[1]), rs
+
+
+def _learner_marks(rows: list, item: dict, ctx: dict) -> list:
+    """Where the flagged parts sit in the learner's original sentence, merged. Nothing when
+    they would cover all of it: that says nothing about where the mistake is."""
+    spans = [found[0] for found in (_mark(r, item, ctx) for r in rows) if found]
+    return [] if marks.covers_all(spans, ctx["learner"]) else _merge(spans)
+
+
+MAX_REASONS = 3
+
+
+def _mistake(rows: list, item: dict, ctx: dict) -> tuple:
+    """(marks, reasons) of the "your mistake" screen, never the correction: where the
+    flagged parts are and, for the most serious ones, what is wrong there."""
+    reasons = []
+    for r in sorted(rows, key=planner.error_sort_key)[:MAX_REASONS]:
+        reasons.append(marks.reason(
+            r, learner_sentence=ctx["learner"], reference=ctx["reference"],
+            fragment=(r.get("learner_form") or "") if _mark(r, item, ctx) else "",
+            l1_code=ctx["l1"], l2_code=ctx["l2"]))
+    return _learner_marks(rows, item, ctx), reasons
 
 
 def _last_attempt(item: dict, ctx: dict) -> dict:
@@ -358,7 +427,7 @@ def _last_attempt(item: dict, ctx: dict) -> dict:
         return out
     out["last_marks"] = [list(span)]
     corrected = active.get("corrected_form") or ""
-    if corrected and active.get("correction_source") != "reference_sentence":
+    if corrected and corrected in ctx["reference"] and active.get("correction_source") != "reference_sentence":
         a, b = span
         out["corrected_sentence"] = last[:a] + corrected + last[b:]
         out["corrected_marks"] = [[a, a + len(corrected)]]
@@ -371,13 +440,13 @@ def _attempt_shown(outcome: Optional[str]) -> bool:
     return outcome not in ("self_repaired", "repaired_alternative", "unsure_revised", "unsure_dismissed")
 
 
-def _ask_words(rows: list) -> list:
+def _ask_words(rows: list, reference: str) -> list:
     """The sentence's wrong-word mistakes with a one-word-or-phrase correction, for the
     answer screen's "did you know this word?" (services/dual_translation/word_known.py)."""
     out, seen = [], set()
     for r in rows:
         word = (r.get("corrected_form") or "").strip()
-        if (r.get("subtype") != "word_choice" or not word or r.get("id") is None
+        if (r.get("subtype") != "word_choice" or not word or word not in reference or r.get("id") is None
                 or r.get("correction_source") == "reference_sentence" or r.get("span_source") == "sentence"):
             continue
         if word in seen:
@@ -389,18 +458,13 @@ def _ask_words(rows: list) -> list:
 
 def _answer(db, item: dict, ctx: dict, heading: str, *, with_attempt: bool = False) -> dict:
     rows = _sentence_rows(db, item)
-    learner_marks, answer_marks = [], []
-    for r in rows:
-        if r.get("correction_source") == "reference_sentence" or r.get("span_source") == "sentence":
-            continue
-        ls = sentences.local_span(r.get("span_reproduction"), item["repro_start"], item["repro_end"])
-        if ls and ls[1] > ls[0]:
-            learner_marks.append(list(ls))
-        rs = sentences.local_span(r.get("span_reference"), item["ref_start"], item["ref_end"])
-        if rs and rs[1] > rs[0]:
-            answer_marks.append(list(rs))
+    learner_marks = [m for m in _learner_marks(rows, item, ctx) if m[1] > m[0]]
+    answer_marks = [found[1] for found in (_mark(r, item, ctx) for r in rows)
+                    if found and found[1] and found[1][1] > found[1][0]]
     primary = next((r for r in rows if r.get("id") == item.get("error_id")), rows[0] if rows else {})
-    if primary.get("explanation_source") == "model" and primary.get("model_note"):
+    if (primary.get("corrected_form") or "") not in ctx["reference"]:
+        explanation = ""  # it names a wording the rewritten passage no longer has
+    elif primary.get("explanation_source") == "model" and primary.get("model_note"):
         explanation = primary["model_note"]
     else:
         explanation = primary.get("explanation") or ""
@@ -412,14 +476,14 @@ def _answer(db, item: dict, ctx: dict, heading: str, *, with_attempt: bool = Fal
     answer = {
         "heading": heading,
         "learner_sentence": ctx["learner"],
-        "learner_marks": _merge(learner_marks),
+        "learner_marks": learner_marks,
         "answer_sentence": ctx["reference"],
         "answer_marks": _merge(answer_marks),
         "explanation": explanation,
         "explanation_lang": explanation_lang,
         "l2": ctx["l2"],
         "last_sentence": None, "last_marks": [], "corrected_sentence": None, "corrected_marks": [],
-        "ask_words": [] if heading == "no_issue" else _ask_words(rows),
+        "ask_words": [] if heading == "no_issue" else _ask_words(rows, ctx["reference"]),
     }
     if with_attempt and heading != "no_issue":
         answer.update(_last_attempt(item, ctx))
@@ -448,7 +512,8 @@ def _attempts(db, item: dict, ctx: dict) -> Optional[dict]:
             labels[slug] = {"slug": slug, "text": text, "lang": lang}
         return labels[slug]
 
-    original = {"text": ctx["learner"], "result": "original", "marks": _mistake_marks(db, item),
+    original = {"text": ctx["learner"], "result": "original",
+                "marks": _learner_marks(_sentence_rows(db, item, what="the attempts"), item, ctx),
                 "kinds": [item["subtype"]] if item.get("subtype") else []}
     attempts = [original]
     for ev in checked:
@@ -774,8 +839,7 @@ def open_item(db, user_id: str, item_id: int, body: dict) -> dict:
             item["opened_at"] = _iso(now)
             store.update_item(db, item["id"], {"opened_at": item["opened_at"]})
             _event(db, item, PASS, "step_opened", body)
-        prompts, _ = _prompts_for(db, ctx)
-        return {"step": _step(item, ctx, surface=PASS, prompt_l1=_at(prompts, item["sentence_index"]),
+        return {"step": _step(item, ctx, surface=PASS, prompt_l1=_prompt_for(db, ctx)[0],
                               position=item.get("step_order") or 0)}
 
     opened = scheduling._ts(item.get("opened_at"))
@@ -803,30 +867,33 @@ def open_item(db, user_id: str, item_id: int, body: dict) -> dict:
         item.update(fields)
         store.update_item(db, item["id"], fields)
         _event(db, item, DAILY, "step_opened", body)
-    prompts, whole = _prompts_for(db, ctx)
-    prompt = _at(prompts, item["sentence_index"])
+    prompt, whole = _prompt_for(db, ctx)
     return {"step": _step(item, ctx, surface=DAILY, prompt_l1=prompt,
                           position=0, prompt_l1_passage=whole,
                           from_date=_local_date_of(db, user_id, item["l2_language_id"],
                                                    ctx["submission"].get("created_at")),
-                          learner_marks=_marks_if_retranslate(db, item, prompt))}
+                          **_mistake_if_retranslate(db, item, ctx, prompt))}
 
 
 def _at(seq, idx):
     return seq[idx] if seq and 0 <= idx < len(seq) else None
 
 
-def _marks_if_retranslate(db, item: dict, prompt_l1: Optional[str], cache: Optional[dict] = None):
-    """The "your mistake" marks for a daily step, read only when the step is worked as a
-    re-translation (otherwise nothing shows them)."""
+def _mistake_if_retranslate(db, item: dict, ctx: dict, prompt_l1: Optional[str],
+                            loaded: Optional[_Loaded] = None) -> dict:
+    """The "your mistake" screen of a daily step (``_step`` arguments), read only when the
+    step is worked as a re-translation (otherwise nothing shows it)."""
     if _flow(DAILY, prompt_l1) != FLOW_RETRANSLATE:
-        return None
-    return _mistake_marks(db, item, cache)
+        return {}
+    rows = _sentence_rows(db, item, loaded, what="the mistake screen")
+    learner_marks, reasons = _mistake(rows, item, ctx)
+    return {"learner_marks": learner_marks, "reasons": reasons}
 
 
-def _original_active(db, item: dict) -> dict:
+def _original_active(db, item: dict, loaded: Optional[_Loaded] = None) -> dict:
     try:
-        rows = store.get_error_rows(db, item["submission_id"])
+        sid = item["submission_id"]
+        rows = loaded.errors.get(sid, []) if loaded else store.get_error_rows(db, sid)
         err = next((r for r in rows if r.get("id") == item.get("error_id")), None)
         if err:
             active = planner.active_from_error(err, _pair(item))
@@ -1004,6 +1071,13 @@ def _record_failure(db, item: dict, ctx: dict, rc: dict) -> None:
                        item.get("id"), exc, rc.get("error"))
 
 
+def _source_text(db, ctx: dict) -> Optional[str]:
+    """What the learner translated from, for the re-check: their sentence, else the whole
+    passage they were shown."""
+    prompt, whole = _prompt_for(db, ctx)
+    return prompt or whole
+
+
 def _do_check(db, item, ctx, surface, text, ccid, body) -> dict:
     current = _current_text(item, ctx)
     if normalize_text(text) == normalize_text(current):
@@ -1034,7 +1108,8 @@ def _do_check(db, item, ctx, surface, text, ccid, body) -> dict:
     else:
         rc = recheck.recheck_sentence(
             db, reference_sentence=ctx["reference"], revised_sentence=text, l2_code=ctx["l2"],
-            l1_code=ctx["l1"], l2_language_id=ctx["l2_id"], l1_language_id=ctx["l1_id"])
+            l1_code=ctx["l1"], l2_language_id=ctx["l2_id"], l1_language_id=ctx["l1_id"],
+            source_text=_source_text(db, ctx))
         item["calls_used"] = int(item.get("calls_used") or 0) + 1
         fields["calls_used"] = item["calls_used"]
         call_fields = {
@@ -1186,8 +1261,7 @@ def _build_drill(db, item: dict, ctx: dict, trigger: str, answer: dict) -> Optio
     if not text.strip() or not rounds:
         return None
     try:
-        prompts, _ = _prompts_for(db, ctx)
-        prompt = (_at(prompts, item["sentence_index"]) or "").strip() or None
+        prompt = (_prompt_for(db, ctx)[0] or "").strip() or None
     except Exception as exc:  # noqa: BLE001 - without a prompt the full phase is a recall
         logger.warning("dt_repair: drill prompt unavailable for item %s: %s", item["id"], exc)
         prompt = None
@@ -1288,7 +1362,8 @@ def _do_drill_check(db, item: dict, ctx: dict, surface: str, text: str) -> dict:
 
     rc = recheck.recheck_sentence(
         db, reference_sentence=ctx["reference"], revised_sentence=text, l2_code=ctx["l2"],
-        l1_code=ctx["l1"], l2_language_id=ctx["l2_id"], l1_language_id=ctx["l1_id"])
+        l1_code=ctx["l1"], l2_language_id=ctx["l2_id"], l1_language_id=ctx["l1_id"],
+        source_text=_source_text(db, ctx))
     state["calls"] += 1
     if rc.get("status") != recheck.STATUS_OK:
         state["errors"] += 1
@@ -1533,28 +1608,27 @@ def practice_due(db, user_id: str, language_id: int, ahead: bool = False) -> dic
     if ahead:
         now = _now()
         local_today = _local_today(db, user_id, language_id)
-        for item in batch:
-            if item.get("sitting_open") or scheduling.is_due(item, local_today, now):
-                continue
+        early = [i for i in batch if not i.get("sitting_open") and not scheduling.is_due(i, local_today, now)]
+        if early:
             fields = {"due_on": local_today.isoformat(), "not_before": _iso(now)}
-            store.update_item(db, item["id"], fields)
-            item.update(fields)
+            store.update_items(db, [i["id"] for i in early], fields)
+            for item in early:
+                item.update(fields)
     items = []
-    error_rows: dict = {}  # one read of a submission's errors for all its items in the batch
+    loaded = _Loaded(db, batch)
     for position, item in enumerate(batch):
-        ctx = _ctx(db, item)
+        ctx = _ctx(db, item, loaded)
         view = dict(item)
         if not item.get("sitting_open"):
             rungs = _rungs(item)
             view.update(hint_level=1 if 1 in rungs else 0, checks_used=0, last_text=None,
-                        active=_original_active(db, item))
-        prompts, whole = _prompts_for(db, ctx)
-        prompt = _at(prompts, item["sentence_index"])
+                        active=_original_active(db, item, loaded))
+        prompt, whole = _prompt_for(db, ctx, loaded)
         items.append(_step(view, ctx, surface=DAILY, prompt_l1=prompt,
                            position=position, state="open", prompt_l1_passage=whole,
                            from_date=_local_date_of(db, user_id, language_id,
                                                     ctx["submission"].get("created_at")),
-                           learner_marks=_marks_if_retranslate(db, item, prompt, error_rows)))
+                           **_mistake_if_retranslate(db, item, ctx, prompt, loaded)))
     return {"total_due": len(rows), "items": items}
 
 

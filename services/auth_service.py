@@ -300,7 +300,9 @@ class AuthService:
         on subsequent expiries instead of hitting device-restore every hour.
         """
         try:
-            link = self.auth_client.auth.admin.generate_link({
+            # The admin client: a verify_otp on auth_client makes that one act as the
+            # learner, who may not create links (TASK-1387).
+            link = self.supabase_admin.auth.admin.generate_link({
                 'type': 'magiclink',
                 'email': email,
             })

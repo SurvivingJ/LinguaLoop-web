@@ -10,7 +10,7 @@
 import { T, escapeHtml } from '../dom.js';
 import { createTrainer, prefetchTest, applyLocalKeys } from './_syllable_trainer.js';
 
-export const prefetch = prefetchTest;
+export const prefetch = prefetchTest('pitch_accent');
 
 const CLASS_INFO = {
   heiban: { key: 'pitch.class.heiban', arrow: '←', desc: 'pitch.class.heiban_desc' },
@@ -44,6 +44,9 @@ function renderFuriganaToken(tok) {
 
 export function mount(container, ctx) {
   const trainer = createTrainer(container, ctx, {
+    kind: 'pitch_accent',
+    perMinute: 12,
+    keep: ['furiganaUsedThisAttempt'],
     tokenClass: 'word-token',
     errorHideIds: ['paHeader', 'passageContainer', 'controlsHint', 'touchArea'],
   });
@@ -66,6 +69,7 @@ export function mount(container, ctx) {
   container.innerHTML = trainer.standalone ? MARKUP : trainer.compact(MARKUP);
   if (trainer.frame) q('paRootScreen').classList.add('is-framed');
   trainer.addBackLink();
+  trainer.setupSkip();
   init();
 
   return {
@@ -97,6 +101,16 @@ export function mount(container, ctx) {
       await loadTestData();
       await setupFuriganaToggle();
       renderPassage();
+      trainer.showExcerpt(
+        markCompleted,
+        (n) =>
+          T(
+            'trainers.excerpt_words',
+            n,
+            `An excerpt: ${n.n} of the passage’s ${n.total} words. Next time you get another part.`
+          ),
+        { render: renderPassage, highlight: highlightCurrent }
+      );
       setupInputHandlers();
       setupModeToggle();
       renderQuickPad();
@@ -128,7 +142,8 @@ export function mount(container, ctx) {
     }
     trainer.setTokens(
       data.pitch_payload,
-      (tok) => !tok.is_punctuation && tok.mora_count > 0 && tok.pattern_class !== 'unknown'
+      (tok) => !tok.is_punctuation && tok.mora_count > 0 && tok.pattern_class !== 'unknown',
+      (tok) => tok.surface || ''
     );
     state.furiganaPayload = data.furigana_payload || null;
     if (state.furiganaPayload && Array.isArray(state.furiganaPayload.transcript)) {
@@ -429,6 +444,7 @@ export function mount(container, ctx) {
       mode: info.mode,
       info,
     });
+    trainer.savePlace();
     showErrorModal(token, info);
   }
 
@@ -820,6 +836,7 @@ const MARKUP = `
         <h2 class="h5"><i class="fas fa-exclamation-triangle me-2" aria-hidden="true"></i><span data-i18n="pitch.error.title">Error</span></h2>
         <p id="errorMessage" class="mb-2"></p>
     </div>
+    <div class="trainer-skip"><button class="ld-link ld-link--quiet" type="button" data-trainer-skip data-i18n="session.skip_for_now" hidden>Skip for now</button></div>
 </div>
 
 <div class="trainer-strip" id="paHeader" style="display: none;">
@@ -846,6 +863,8 @@ const MARKUP = `
 <div class="trainer-swipe">
     <div class="ld-stage trainer-stage">
         <div class="passage-container" id="passageContainer" style="display: none;" lang="ja">
+            <p class="ld-hint trainer-excerpt" id="trainerExcerpt" hidden></p>
+            <button class="ld-link trainer-whole" type="button" id="trainerWhole" data-trk="trainers.whole_passage" hidden>Do the whole passage</button>
             <div class="passage-grid" id="passageGrid"></div>
             <p class="ld-hint trainer-hint" id="paSwipeHint" data-trk="trainers.pitch_swipe_hint">Tap a pattern below, or swipe on the passage: ← Heiban · ↑ Atamadaka · → Nakadaka · ↓ Odaka.</p>
         </div>
@@ -858,6 +877,7 @@ const MARKUP = `
     <div class="pa-quickpad" id="paQuickPad" role="group"></div>
     <div id="scratchpadContainer"></div>
     <div class="controls-grid ld-wide-only" id="controlsGrid" aria-hidden="true"></div>
+    <div class="trainer-skip"><button class="ld-link ld-link--quiet" type="button" data-trainer-skip data-i18n="session.skip_for_now" hidden>Skip for now</button></div>
 </div>
 
 <div id="errorModalContainer"></div>

@@ -30,6 +30,7 @@ from services import language_registry
 from services.dimension_service import DimensionService
 from services.dual_translation import prompts, provider_errors, explainer
 from services.dual_translation.tier0 import MAX_BAND, RUBRIC_DIMENSIONS, grade_tier0, _normalize_l2
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -67,6 +68,7 @@ def grade_submission(
     target_sense_ids: Optional[list[int]] = None,
     target_token_map: Optional[list] = None,
     target_lemmas: Optional[dict] = None,
+    source_text: Optional[str] = None,
 ) -> dict:
     """Grade one submission and return the §2.2 contract dict, plus — when the
     caller names ``target_sense_ids`` (TASK-910, the prestudy Produce stage) — a
@@ -99,6 +101,7 @@ def grade_submission(
             l1_language_id=l1_language_id,
             age_tier=age_tier,
             max_tier=max_tier,
+            source_text=source_text,
         )
     if target_sense_ids:
         l2_code = DimensionService.get_language_code(l2_language_id) or ""
@@ -215,7 +218,8 @@ def classify_target_words(
             continue
         seen.add(sense_id)
         mine = [t for t in surfaces if t[0] == sense_id]
-        lemma = lemmas.get(sense_id) or lemmas.get(str(sense_id))
+        headword = lemmas.get(sense_id) or lemmas.get(str(sense_id))
+        lemma = shown(headword, language_registry.id_of(l2_code))
         in_gold = mine[0][1] if mine else None
         row = {
             "sense_id": sense_id,
@@ -240,8 +244,10 @@ def classify_target_words(
             if err is not None:
                 overlap = (surface, err)
                 break
-        lemma_norm = _target_norm(lemma, l2_code) if lemma else ""
-        if lemma_norm and lemma_norm in repro_norm:
+        # Either spelling of a Japanese word counts, but する or ある would match
+        # inside other words.
+        spellings = [headword] if lemma == headword or len(lemma) < 3 else [headword, lemma]
+        if any(n and n in repro_norm for n in (_target_norm(w or "", l2_code) for w in spellings)):
             # The lemma was retrieved; a typed error on the same gold span says
             # the form was wrong (and names how), so it outranks the bare lemma
             # match for the evidence row.
@@ -281,6 +287,7 @@ def _grade_cascade(
     l1_language_id: int,
     age_tier: int,
     max_tier: str = "tier2",
+    source_text: Optional[str] = None,
 ) -> dict:
     """Grade one submission end-to-end and return the §2.2 contract dict.
 
@@ -297,6 +304,8 @@ def _grade_cascade(
             visibility at tiers 1-2 is a UI concern (TASK-608), not handled here.
         max_tier: budget-gate hook for TASK-601: 'tier1' when the learner is
             at/over the daily token budget, else 'tier2'.
+        source_text: the passage in the learner's L1, as they were shown it: what
+            only the reference says is not held against them (ADR-091).
     """
     l2_code = DimensionService.get_language_code(l2_language_id)
     if not l2_code:
@@ -347,6 +356,7 @@ def _grade_cascade(
         # tripped — the single call runs capped to its primary model (see
         # single_call_grader.grade), never hard-fail.
         budget_capped=max_tier != "tier2",
+        source_text=source_text,
     )
     if contract is not None:
         return contract

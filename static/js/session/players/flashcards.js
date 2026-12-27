@@ -8,7 +8,7 @@
 // c_cards_per_block). A session holds several blocks, spread between the tests.
 //
 // Reuses the existing standalone endpoints unchanged:
-//   GET  /api/flashcards/due?language_id=L   -> { cards: [...], total }
+//   GET  /api/flashcards/due?language_id=L&limit=N   -> { cards: [...], total }
 //   POST /api/flashcards/review              -> { next_due, new_state, ... }
 // The block's own completion is persisted by the controller via
 // POST /api/study-session/complete-block, which is also what credits the
@@ -18,16 +18,19 @@ import { T, escapeHtml as esc, toastSaveFailed } from '../dom.js';
 import { createSaveQueue } from '../save_queue.js';
 import { prefetchJson, takePrefetch } from '../prefetch.js';
 
-const dueUrl = (languageId) => `/api/flashcards/due?language_id=${encodeURIComponent(languageId)}`;
+const cardLimit = (item) => (item && item.cards) || 15;
+// Only the block's own cards: the whole due list can be hundreds.
+const dueUrl = (languageId, item) =>
+  `/api/flashcards/due?language_id=${encodeURIComponent(languageId)}&limit=${cardLimit(item)}`;
 
 /**
- * Session prefetch hook: the due list, unless a flashcards block is running
+ * Session prefetch hook: the block's cards, unless a flashcards block is running
  * (its reviews change what is due).
  */
 export function prefetch(item, ctx) {
   const current = ctx && ctx.current;
   if (current && current.kind === 'flashcards') return null;
-  return prefetchJson(dueUrl(ctx && ctx.languageId));
+  return prefetchJson(dueUrl(ctx && ctx.languageId, item));
 }
 
 // FSRS ratings, matching routes/flashcards.py (1=again .. 4=easy).
@@ -74,8 +77,29 @@ function gapText(card, rating) {
   return T('flashcards.next_days', { count: days }, days === 1 ? '1 day' : `${days} days`);
 }
 
+function audioButton() {
+  return `<button class="ld-link fc-player__audio" type="button" data-fc-audio>
+      <i class="fas fa-volume-up" aria-hidden="true"></i> ${esc(T('flashcards.listen', null, 'Listen'))}
+    </button>`;
+}
+
+// A meaning with no translation says so: a definition in the language being
+// learned must not pass for the translation.
+function definitionHtml(card) {
+  const definition = esc(card.definition || '');
+  if (!card.definition_untranslated) return `<p class="fc-player__def">${definition}</p>`;
+  const main = card.main_gloss
+    ? T('flashcards.main_meaning', { gloss: card.main_gloss }, `Main meaning: ${card.main_gloss}`)
+    : '';
+  return `${main ? `<p class="fc-player__def">${esc(main)}</p>` : ''}
+          <p class="ld-muted fc-player__note">${esc(
+            T('flashcards.not_translated', null, 'This meaning is not translated yet:')
+          )}</p>
+          <p class="ld-tl">${definition}</p>`;
+}
+
 export function mount(container, ctx) {
-  const limit = (ctx.item && ctx.item.cards) || 15;
+  const limit = cardLimit(ctx.item);
   const state = { cards: [], index: 0, revealed: false, reviewed: 0, destroyed: false };
   const timer = newTimer();
   // One id per card showing, reused if the same review is ever re-sent.
@@ -126,7 +150,7 @@ export function mount(container, ctx) {
       const pre = await takePrefetch(ctx.item);
       let payload = pre && pre.data;
       if (!pre) {
-        const res = await window.authFetch(dueUrl(ctx.languageId));
+        const res = await window.authFetch(dueUrl(ctx.languageId, ctx.item));
         payload = await res.json();
         if (!res.ok) throw new Error(`due fetch failed (${res.status})`);
       }
@@ -192,9 +216,10 @@ export function mount(container, ctx) {
       <div class="ld-bar" role="presentation"><i style="width:${pct}%"></i></div>
       <div class="fc-player__card ld-fill" data-fc-card>
         <h2 class="fc-player__word ld-tl">${esc(card.lemma)}</h2>
-        <p class="fc-player__pron ld-muted">${esc(card.pronunciation || '')}</p>
         <div id="fcBack" class="fc-player__back d-none">
-          <p class="fc-player__def">${esc(card.definition || '')}</p>
+          ${card.pronunciation ? `<p class="fc-player__pron ld-muted">${esc(card.pronunciation)}</p>` : ''}
+          ${card.audio_url ? audioButton() : ''}
+          ${definitionHtml(card)}
           <p class="fc-player__ex ld-tl ld-muted">${esc(card.example_sentence || '')}</p>
         </div>
       </div>`;
@@ -208,6 +233,8 @@ export function mount(container, ctx) {
     // Tapping the card also reveals it (the mockup's flip).
     const cardEl = body().querySelector('[data-fc-card]');
     if (cardEl) cardEl.onclick = reveal;
+    const audio = body().querySelector('[data-fc-audio]');
+    if (audio) audio.onclick = () => new Audio(card.audio_url).play().catch(() => {});
     const st = container.querySelector('.fc-player__stage');
     if (st) st.scrollTop = 0;
   }

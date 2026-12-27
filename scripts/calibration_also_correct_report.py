@@ -9,6 +9,7 @@ same-word distribution's bottom (p5 0.33-0.57), so no threshold exists. The exac
 exclusions (vocab_id siblings, stem variants) catch the mechanical duplicates, but
 a genuine synonym from an unrelated stem -- 因子 against 要因, 適正 against 妥当 at
 cosine 0.736 -- is indistinguishable from an excellent distractor by geometry alone.
+ADR-090 now keeps foils further away, which removes most of these but not all.
 
 The only thing that separates them is how people answer. A distractor that strong
 learners pick as often as the key IS a second right answer. That signal lives in

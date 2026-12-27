@@ -320,8 +320,12 @@
         // is what the server sends for an item with no sentence-level prompt: the pre-filled box
         flow: surface === 'daily_practice' && opt.flow !== 'edit' ? 'retranslate' : 'edit',
         learner_marks: null,
+        reasons: null,
       };
-      if (step.flow === 'retranslate') step.learner_marks = marksFor(x);
+      if (step.flow === 'retranslate') {
+        step.learner_marks = marksFor(x);
+        step.reasons = [{ kind: x.kind, text: x.clue, lang: step.l1 }];
+      }
       mock.state[id] = {
         key,
         x,

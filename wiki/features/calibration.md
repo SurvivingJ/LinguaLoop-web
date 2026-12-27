@@ -85,10 +85,11 @@ all, rather than a confident-looking one derived from noise.
 - **"Near" is not one distance.** Two random unrelated Japanese definitions look far more
   alike than two random unrelated English ones (21% versus 4% clear the same similarity
   threshold). Each language pairing therefore has its own floor, measured rather than assumed.
-- **Some options are still arguably correct.** Genuine synonyms — 因子 and 要因 both mean
-  "a factor" — cannot be told apart from good distractors by similarity alone. This is a known
-  and accepted limit; it needs real answer data to fix, and is the first thing Calibration's
-  own results should be used for. See [[decisions/ADR-025-semantic-distractor-selection]].
+- **A wrong option may not be a meaning of the word.** The nearest definitions are mostly synonyms,
+  so options are taken from further away, and never share a word of the definition (or a Chinese
+  character of the word) with any sense of the word shown. Now and then one is still arguable. See
+  [[decisions/ADR-090-distractors-never-also-correct]]. Options stored earlier follow this rule only once
+  they are rebuilt.
 - **A few dictionary entries are themselves broken.** The entry for "hand" is defined as
   "closely connected or associated with something else" — that defines *hand in hand*. The
   picker behaves correctly and the item is still bad. This is a dictionary problem to fix

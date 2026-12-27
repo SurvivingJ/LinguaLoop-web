@@ -103,3 +103,6 @@ data/offline_tests/*/shards/
 # DB backups contain live table rows (user ids, learner text) — local/object
 # storage only, never git.
 data/backups/
+
+# Generated upload batches (rebuild with each pack's build_upload.py)
+data/sense_seeding/*/upload/

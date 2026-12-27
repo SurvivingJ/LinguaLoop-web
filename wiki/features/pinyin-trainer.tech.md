@@ -3,7 +3,7 @@ title: Pinyin Tone Trainer — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./pinyin-trainer.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "tests table (pinyin_payload JSONB column)"
   - "dim_test_types (pinyin row, id=11)"
@@ -35,7 +35,7 @@ Payload Generation (admin-triggered or automatic on test creation):
 
 Game Serving (user-facing):
   /test/{slug}/pinyin          → renders test_pinyin.html template
-  GET /api/tests/test/{slug}   → returns test_data + pinyin_payload
+  GET /api/tests/test/{slug}?mode=pinyin   → returns test_data + pinyin_payload
   POST /api/tests/{slug}/submit-pinyin → grade + ELO update via process_pinyin_submission()
 ```
 
@@ -89,11 +89,11 @@ Each element in the `pinyin_payload` JSON array:
 - **Auth:** JWT required (checked client-side)
 - **Returns:** Rendered `test_pinyin.html` template, a 34-line shell; the game itself is `static/js/session/players/pinyin.js`, mounted by `static/js/pages/test-pinyin.js`
 
-### `GET /api/tests/test/{slug}` (existing, enhanced)
+### `GET /api/tests/test/{slug}?mode=pinyin` (existing, enhanced)
 
 - **Purpose:** Fetch test content including pinyin payload
 - **Handler:** `get_test_with_ratings` in `routes/tests/catalog.py` (adds `pinyin_payload` to the response when present)
-- **Enhancement:** For Chinese tests, includes `pinyin_payload` in response if present
+- **Enhancement:** For Chinese tests, `?mode=pinyin` includes `pinyin_payload` in the response if present. Without the mode it is not sent: it can be 130 KB and only this trainer reads it
 - **Returns:** `{test_data, questions_data, skill_ratings, pinyin_payload?}`
 
 ### `POST /api/tests/{slug}/submit-pinyin`
@@ -172,8 +172,8 @@ Applied in order, each rule checks consecutive token pairs:
 |----------|------|-------------|
 | `slug` | string | Test identifier from URL |
 | `testData` | object | Full test metadata |
-| `allTokens` | array | All tokens including punctuation (for rendering) |
-| `playableTokens` | array | Non-punctuation tokens only (for gameplay) |
+| `allTokens` | array | The excerpt's tokens including punctuation (for rendering) |
+| `playableTokens` | array | The excerpt's Chinese characters (punctuation, letters and digits are not asked) |
 | `playableIndices` | array | Map from playable index → allTokens index |
 | `currentIndex` | int | Current playable token being guessed |
 | `correctCount` | int | Successful guesses |
@@ -211,6 +211,29 @@ A precomposed Unicode glyph table maps each vowel × tone (1–4) to the one-cha
 Tone 5 (neutral) renders the bare syllable without diacritics. Out-of-range tone numbers fall back to the bare-syllable form with `v→ü` substitution.
 
 This replaced an earlier display path that appended bare combining-diacritic codepoints (`̄`, `́`, `̌`, `̀`) to the syllable. Combining marks render reliably enough on most fonts but produce awkward placement (often on the *first* character rather than the orthographically correct vowel), which the precomposed table fixes.
+
+### Excerpt, resume and skip (2026-12-26)
+
+Shared by both trainers: `static/js/session/excerpt.js` and `players/_syllable_trainer.js`.
+
+- `pickExcerpt(tokens, {textOf, isPlayable, perMinute, start})` → `{from, to, next}`. Target =
+  `EXCERPT_MINUTES` (4, pinned to `Config.TEST_TYPE_MINUTES` for both types by
+  `tests/test_syllable_excerpt.py`) × `perMinute` (pinyin 30, pitch accent 12); maximum = target ×
+  1.25. Splits at 。！？!? and newlines, closing quotes included, and never inside a
+  sentence: the maximum gives way when the excerpt would otherwise be under half the target. At the end of a passage it
+  takes in earlier sentences to fill up.
+- `showExcerpt(drawDone, text, {render, highlight})` also runs `#trainerWhole`: a click sets the excerpt to
+  `{from: 0, to: end, next: 0}`, re-indexes, redraws and keeps the answers. Hidden when the excerpt is the whole
+  passage, and from the first answer on when `from > 0`.
+- `setTokens(tokens, isPlayable, textOf)` slices `allTokens` to the excerpt, so indexes, progress,
+  score and submitted totals are all the excerpt's. `routes/tests/submit.py::_submit_counted` accepts a total between 1 and the
+  payload's item count, so nothing changed on the server.
+- `localStorage['trainerPlace:<user>:<pinyin>:<slug>']` = `{start}` after a finished attempt
+  (where the next one begins) or `{run: {tokens, from, to, next, done, errors, errorCount, ms, kept}}`
+  during one, written on every answer. A run is ignored when the payload's token count has changed.
+  On resume the clock starts at now − `ms`, so time away is not counted.
+- `[data-trainer-skip]` calls `ctx.onSkip()`; hidden when the host has none (the standalone page).
+- The plan's estimate stays 4 minutes for both types; it was never computed from length.
 
 **Grading thresholds:**
 

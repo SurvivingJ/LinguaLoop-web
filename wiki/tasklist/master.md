@@ -14,7 +14,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | `[ ]` To do | 105 |
 | `[~]` Started | 21 |
 | `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 310 |
+| `[x]` Done, in files that still have open work | 313 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -22,13 +22,12 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | ID | Why |
 |---|---|
 | TASK-1375 | The live server has not been able to write new exercises since November. |
-| TASK-1380 | New words get no time in the daily session until the branch is deployed and `daily_new_word_reserve` is applied. |
 | TASK-1335 | Shadowing works, but without per-sentence audio. |
 | TASK-1034 (content seeding) | How much database space to buy or save before adding more words. |
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1385** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1388** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -180,12 +179,12 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
 ### Found by the December wiki audit
-[[tasklist/fixes-2026-12-22.tasks]] · 13 of 16 done
+[[tasklist/fixes-2026-12-22.tasks]] · 17 of 20 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1380 | New words never fit inside the daily session | [~] Started | S | half live; deploy, then apply `daily_new_word_reserve` |
+| TASK-1386 | Thirteen further findings of the HSK4 / N3 review | [~] Started | XL | owner: approve the data steps |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done
@@ -314,8 +313,8 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1273 | Drill page reads a pack's built files | [ ] To do | M |  |
 | TASK-1274 | Cross-field checks for pack dictionaries | [ ] To do | S |  |
 | TASK-1275 | Language registry follow-ups | [ ] To do | M |  |
-| TASK-1386 | French A1 and A2 content | [?] Waiting | XL | owner decision |
-| TASK-1387 | A page for the conjugation exercises | [ ] To do | M | after TASK-1273 |
+| TASK-1389 | French A1 and A2 content | [?] Waiting | XL | owner decision |
+| TASK-1390 | A page for the conjugation exercises | [ ] To do | M | after TASK-1273 |
 
 ### Japanese drills
 [[tasklist/particle-drill.tasks]] · 6 of 13 done

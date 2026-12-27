@@ -213,7 +213,7 @@ See "Not migrated" in [[features/language-registry.tech]]. Do not change behavio
 
 ---
 
-## TASK-1386: French A1 and A2 content
+## TASK-1389: French A1 and A2 content
 
 **Status:** [?] Waiting (owner: when to build)
 **Feature:** new-language-content-packs
@@ -232,7 +232,7 @@ Write what the planning round left out for the first two levels: 981 meanings, t
 
 ---
 
-## TASK-1387: A page for the conjugation exercises
+## TASK-1390: A page for the conjugation exercises
 
 **Status:** [ ] Not Started
 **Feature:** new-language-content-packs

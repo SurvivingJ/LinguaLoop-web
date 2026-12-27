@@ -74,6 +74,7 @@ from config import Config
 from services.supabase_factory import SupabaseFactory, get_supabase_admin
 from services.vocabulary.sense_generator import POS_LEGENDS, SenseGenerator
 from services.vocabulary.frequency_service import compute_zipf_for_vocab_item
+from services.vocabulary.usual_spelling import vocab_fields
 from scripts.sense_linking_common import (
     PAGE,
     VocabIndex,
@@ -193,7 +194,7 @@ def get_or_create_vocab(db, index: VocabIndex, lemma: str, language_id: int,
     pos_name = POS_LEGENDS.get(language_code, POS_LEGENDS['en']).get(pos_code) \
         if isinstance(pos_code, int) else None
 
-    row = {'lemma': lemma, 'language_id': language_id}
+    row = {'lemma': lemma, 'language_id': language_id, **vocab_fields(lemma, language_id)}
     if pos_name and pos_name != 'other':
         row['part_of_speech'] = pos_name
     zipf = compute_zipf_for_vocab_item({'lemma': lemma}, language_code)

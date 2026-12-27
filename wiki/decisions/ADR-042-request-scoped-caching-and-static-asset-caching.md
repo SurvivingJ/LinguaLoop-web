@@ -39,6 +39,9 @@ by the developer.
 2. **`services/request_cache.py`**: `memo(key, loader)` caches on `flask.g` for the life of
    one **GET/HEAD** request only. Writes (PUT/POST/…) never read from it, so a handler that
    writes a plan and reads it back always sees the database. Exceptions are never cached.
+   *Amended 2026-12-26:* `concurrency.run_parallel` hands the cache to its pool threads, which
+   could not see it before and read the same rows again ([[evaluations/latency-2026-12-26]]). So a
+   batch must never hold a write together with a read of what it changes.
    Users:
    - `day_boundary.plan_row()` — the whole `user_study_plans` row, read once per GET;
      `plan_timezone`, `plan_today*`, `get_prestudy_mode`, `TestService._user_has_study_plan`,
