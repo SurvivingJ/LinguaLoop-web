@@ -66,6 +66,15 @@ Evidence:
 8. The `new_words_per_day` default rises from 5 to 10, and plans still at the old default of 5
    move to 10.
 
+**Amended 2026-12-26 (session 1 shows the word first; wrong options per word).** Until now
+session 1 could open with "type the reading" or a multiple-choice question about a word the learner
+had never seen, which can only be guessed. Session 1 now shows each word (reading, meaning,
+example) before its first question. The card counts as the word being on screen, so the first
+question still comes after the ≥ 4-item gap of point 2 and stays a retrieval; it is not an attempt
+and changes neither targets nor caps. Points 3 and 6 are unchanged: sessions 2–4 open cold, with no
+card. Wrong options are now chosen per word from similar words and exclude any that could also be
+right; before, they were random words of the same part of speech.
+
 ## Consequences
 
 - **Easier:** every new word gets prestudy-strength drilling. Easy words cost little and hard

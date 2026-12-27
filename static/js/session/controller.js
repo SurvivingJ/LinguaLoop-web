@@ -115,7 +115,7 @@ const session = {
   newWordItems: [],
   // Today-card run-sheet inputs from the session payload (runsheet.js).
   wordStats: null,
-  testMinutes: 0,
+  governor: null,
   _sheetToken: 0, // guards a slow background refresh from painting stale numbers
   newWordsDeclined: false,
   // Optional end-of-session tail (session-budget-settings). The learner said
@@ -395,7 +395,7 @@ async function loadSession({ resume = null } = {}) {
   }
   session.queue = queue;
   session.wordStats = data.word_stats || null;
-  session.testMinutes = Number(data.test_minutes) || 0;
+  session.governor = data.governor || null;
   // Start importing the players today's queue needs while the start card shows.
   preloadPlayers(queue.concat(session.newWordItems || []));
 
@@ -530,7 +530,7 @@ function paintRunSheet() {
     queue: session.queue,
     newWordItems: session.newWordItems,
     wordStats: session.wordStats,
-    testMinutes: session.testMinutes,
+    governor: session.governor,
     practiceOnly: session.practiceOnly,
   });
   box.innerHTML = renderRunSheet(sheet, { t: T, esc: escapeHtml });

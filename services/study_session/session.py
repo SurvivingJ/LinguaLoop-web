@@ -80,7 +80,10 @@ def _daily_load_with_intake(
     today's session is rebuilt ONCE (the supply flag written by intake
     prevents a second rebuild) and the load is read again.
     """
-    daily_load = test_service.get_or_create_daily_load(user_id, language_id)
+    # The intake needs the new-word state next: read it beside the tests.
+    also = (lambda: _attempt(lambda: practice_service.new_word_state(user_id, language_id)),) \
+        if request_cache.active() else ()
+    daily_load = test_service.get_or_create_daily_load(user_id, language_id, also=also)
     try:
         intake = practice_service.admit_daily_new_words(user_id, language_id)
         if intake.get('needs_rebuild'):
@@ -131,7 +134,8 @@ def due_card_count(db, user_id: str, language_id: int) -> int:
     """Flashcards due now: the same filter as GET /api/flashcards/due."""
     res = (
         db.table('user_flashcards')
-        .select('id', count='exact')
+        .select('id, dim_word_senses!inner(calibration_anchor_blocklist())', count='exact')
+        .is_('dim_word_senses.calibration_anchor_blocklist', 'null')
         .eq('user_id', user_id)
         .eq('language_id', language_id)
         .or_(f'due_date.lte.{review_today_iso()},state.eq.new')
@@ -142,19 +146,21 @@ def due_card_count(db, user_id: str, language_id: int) -> int:
 
 
 def intro_review_minutes(n_intro: int, n_followups: int) -> int:
-    """Minutes of the intro-review chunk; 0 when nothing is due."""
+    """Minutes of the intro-review chunk, one practice chunk at most (what does not fit
+    stays due); 0 when nothing is due."""
     if not n_intro and not n_followups:
         return 0
     from services import intro_drill
     from services.practice_session_service import PRESTUDY_FOLLOWUP_EXPECTED_SECONDS
     seconds = (n_intro * 4 * intro_drill.INTRO_ITEM_SECONDS
                + n_followups * PRESTUDY_FOLLOWUP_EXPECTED_SECONDS)
-    return max(1, -(-seconds // 60))
+    return max(1, min(_queue._PRACTICE_CHUNK_MAX_MIN, -(-seconds // 60)))
 
 
 def _session_reads(
     db, user_id: str, language_id: int, today: str, tests: List[Dict[str, Any]],
-    *, speed_round: bool, intro_counts: bool, mpnw: Optional[Callable[[], float]],
+    *, speed_round: bool, intro_counts: bool,
+    new_word_state: Callable[[], Any], mpnw: Callable[[], float],
     dt_repair_counts: bool = False, flashcard_counts: bool = False,
 ) -> Dict[str, Outcome]:
     """The reads the queue is decorated with, run concurrently.
@@ -162,8 +168,17 @@ def _session_reads(
     They depend only on (user, language, today, tests), not on each other.
     Each comes back as ``(value, error)`` so a failure degrades only its own
     part of the response. The callables run outside the request context, so
-    everything they need is captured here and nothing reads the request cache.
+    everything they need is captured here.
+
+    ``new_word_state`` is usually in the request cache already; it is read here
+    when the intake admitted words. Its key holds an outcome pair of its own:
+    ``(state outcome, minutes-per-new-word outcome)``, the second one None when
+    there is no state to use it with.
     """
+    def state_and_mpnw():
+        state = _attempt(new_word_state)
+        return state, (_attempt(mpnw) if state[0] is not None else None)
+
     def prestudy_plans():
         from services import prestudy
         return prestudy.plan_for_tests(db, user_id, language_id, tests)
@@ -177,14 +192,13 @@ def _session_reads(
         return intro_drill.due_review_count(
             db, user_id, language_id, date.fromisoformat(today))
 
-    calls: Dict[str, Callable[[], Any]] = {'prestudy_plans': prestudy_plans}
+    calls: Dict[str, Callable[[], Any]] = {
+        'prestudy_plans': prestudy_plans, 'new_words': state_and_mpnw}
     if speed_round:
         calls['speed_round'] = speed_round_available
     if intro_counts:
         calls['intro_due'] = intro_due
         calls['followups_due'] = lambda: due_followup_count(db, user_id, language_id, today)
-    if mpnw is not None:
-        calls['mpnw'] = mpnw
     if flashcard_counts:
         calls['cards_due'] = lambda: due_card_count(db, user_id, language_id)
     if dt_repair_counts:
@@ -211,10 +225,10 @@ def _speed_round_offered(outcome: Optional[Outcome]) -> bool:
 
 def _with_prestudy(
     db, user_id: str, language_id: int, queue: List[Dict[str, Any]],
-    plans_outcome: Outcome, completed_blocks: List[str], targets: Dict[str, Any],
+    plans_outcome: Outcome, completed_blocks: List[str],
 ) -> List[Dict[str, Any]]:
-    """Prestudy blocks before hard new tests and retry slots, the session
-    card's "Study first" offer, and honest minutes. Best effort: a planning
+    """Prestudy blocks before hard new tests and retry slots, and the session
+    card's "Study first" offer. Best effort: a planning
     failure leaves the queue exactly as the planner made it."""
     try:
         plans, error = plans_outcome
@@ -225,7 +239,6 @@ def _with_prestudy(
             return _queue.apply_prestudy(
                 queue, plans, completed_blocks,
                 prestudy.get_prestudy_mode(db, user_id, language_id),
-                float(targets.get('test_budget_minutes') or 0),
             )
     except Exception as exc:
         logger.warning("prestudy planning failed (non-fatal): %s", exc)
@@ -372,10 +385,6 @@ def build_study_session(
     completed_blocks = ((load_row or {}).get('completed_blocks') or [])
     load_date = daily_load.get('load_date', today)
 
-    # Normally already in the request cache from the intake above.
-    state_outcome = _attempt(lambda: practice_service.new_word_state(user_id, language_id))
-    has_state = state_outcome[1] is None and state_outcome[0] is not None
-
     intro_status = _intro_reviews_status(
         _queue.build_practice_chunks(targets, completed_blocks), targets, completed_blocks)
     dt_repair_status = _dt_repair_status(targets, completed_blocks)
@@ -385,7 +394,8 @@ def build_study_session(
         # suppressed outright when 'practice' is excluded.
         speed_round='practice' not in (targets.get('excluded_modules') or []),
         intro_counts=intro_status == 'check',
-        mpnw=mpnw if has_state else None,
+        new_word_state=lambda: practice_service.new_word_state(user_id, language_id),
+        mpnw=mpnw,
         dt_repair_counts=dt_repair_status == 'check',
         flashcard_counts=any(
             i['kind'] == 'flashcards' and not i['is_completed']
@@ -400,11 +410,16 @@ def build_study_session(
         speed_round_available=_speed_round_offered(reads.get('speed_round')),
     )
     queue = _with_prestudy(
-        db, user_id, language_id, queue, reads['prestudy_plans'], completed_blocks, targets)
+        db, user_id, language_id, queue, reads['prestudy_plans'], completed_blocks)
     queue = with_intro_reviews(queue, intro_status, reads)
     queue = with_dt_repair(queue, dt_repair_status, reads)
     queue = _with_due_flashcards(
         db, user_id, language_id, today, queue, reads.get('cards_due'))
+    queue = _queue.fit_day(
+        _queue.stamp_minutes(
+            queue, tests, lambda skill, difficulty: _plan._test_time_estimate(skill, db, difficulty)),
+        tests, float(targets.get('today_budget_minutes') or 0))
+    state_outcome, mpnw_outcome = reads['new_words'][0]
 
     return {
         'load_date':          load_date,
@@ -415,9 +430,7 @@ def build_study_session(
             'total':     len(queue),
         },
         'next_index':         _queue.next_incomplete_index(queue),
-        # Minutes the plan budgets for tests, so the start card can estimate time.
-        'test_minutes':       float(targets.get('test_budget_minutes') or 0),
-        **_governor_and_tail(state_outcome, reads.get('mpnw'), queue, completed_blocks),
+        **_governor_and_tail(state_outcome, mpnw_outcome, queue, completed_blocks),
     }
 
 

@@ -162,7 +162,7 @@ def _chain(data, count=None):
     chain = MagicMock()
     chain.execute.return_value = SimpleNamespace(data=data, count=count or 0)
     for m in ('select', 'eq', 'neq', 'lte', 'single', 'order', 'or_',
-              'limit', 'offset', 'insert', 'update', 'delete', 'filter'):
+              'limit', 'offset', 'insert', 'update', 'delete', 'filter', 'is_'):
         getattr(chain, m).return_value = chain
     return chain
 

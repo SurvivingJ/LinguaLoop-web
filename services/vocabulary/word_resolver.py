@@ -42,6 +42,7 @@ from services.vocabulary.frequency_service import compute_zipf_for_vocab_item
 from services.vocabulary.pipeline import VocabularyExtractionPipeline
 from services.vocabulary.processors.base import LemmaToken
 from services.vocabulary.sense_generator import SenseGenerator, retry_transient_db_call
+from services.vocabulary.usual_spelling import vocab_fields
 
 
 @retry_transient_db_call
@@ -103,6 +104,7 @@ def get_or_create_vocab_id(
             'lemma': lemma,
             'language_id': language_id,
             'part_of_speech': item.get('pos'),
+            **vocab_fields(lemma, language_id),
         }
 
         if item.get('phrase_type'):

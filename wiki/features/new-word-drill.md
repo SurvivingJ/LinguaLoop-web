@@ -3,7 +3,7 @@ title: New-Word Drill (criterion-based intro sessions)
 type: feature
 status: complete
 tech_page: ./new-word-drill.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-26
 open_questions:
   - "ANSWERED 2026-11-09: schedule = Option B (successive relearning), targets 5 / 3 / 2 / 2 counted correct answers, +1 when the cold recall that opens sessions 2–4 is missed."
   - "ANSWERED 2026-11-09: new_words_per_day default raised to 10 (was 5)."
@@ -65,6 +65,23 @@ questions as the target. Hard words get more, up to a cap per session (12 in ses
 session 2, 6 in sessions 3 and 4). A word that hits the cap without reaching its target repeats
 that session the next day instead of moving on.
 
+### Session 1 shows the word first
+
+Before the first question about a new word, session 1 shows a card with the word, how it is read,
+what it means and an example sentence. The learner taps "Got it", the drill goes on with other
+words, and the first question about it comes after the usual gap of up to 4 other questions. The
+card is not a question: it is neither right nor wrong and does not count towards the target.
+Sessions 2–4 show no card, because there the point is to find out what was kept.
+
+### The wrong options
+
+Multiple-choice questions take their wrong options from words that are easy to mix up with the
+right one: close in meaning first, then words sharing a character, then words of a similar level,
+of the same part of speech wherever there are enough. A word that could also be right is left out:
+the same or an overlapping meaning, one word inside the other, one definition naming the other
+word, or (Japanese) the same reading. The fill-the-gap question also shows the meaning, so another
+word that fits the sentence is not a second right answer.
+
 ### Starting the later sessions cold
 
 Sessions 2–4 always start with a typed recall with no options and no hints:
@@ -88,8 +105,8 @@ session's target by one.
   once in a test but were never taught. If it does, that word starts the drill at session 1 right
   away, in every mode, and is not shown as an ordinary exercise. "Never taught" means: not on the
   ladder, never answered an exercise right, and the app thinks you probably don't know it yet.
-  At most 5 such words per practice round; any more are held back and drilled when they come up
-  again. See [[decisions/ADR-046-untaught-words-start-the-drill]].
+  These words use up today's new words like any other, at most 5 per practice round; any more are
+  held back and drilled when they come up again on a later day. While new words are paused, none start. See [[decisions/ADR-046-untaught-words-start-the-drill]].
 
 ### How much time it takes
 
@@ -128,6 +145,9 @@ so the plan stays honest.
 - Only one knowledge-score update per word per intro session. Repeated right answers in one
   session must not inflate the word's score; the ladder's existing rule that a ring needs
   successes on 2 different days still applies after the intro.
+- Words the app already rates as known are not taught, and do not use up the day's new words
+  ([[decisions/ADR-093-day-fits-its-minutes]]).
+- A practice block holds only the drill words that fit its minutes; the others stay due.
 - Prestudy words that enter the drill count against today's new-word quota.
 - **Overload is the learner's choice.** When a prime drills more words than today's remaining
   quota, the end of the prime shows a notice: how many words fit, how many are over, and roughly

@@ -82,19 +82,18 @@ def l1_prompts(db, *, passage: dict, gold_l2: str, l1_language_id: int, l1_code:
 
 
 def l1_context(db, *, passage: dict, gold_l2: str, l1_language_id: int, l1_code: str,
-               model: list[PairModel], l1_passage_text: Optional[str]):
+               model: list[PairModel], l1_passage_text: Optional[str], loaded: Optional[dict] = None):
     """-> (per-pair L1 prompts, whole L1 passage text or None). The whole text is
     ``l1_passage_text`` when the caller has one, else the joined sentence-window
-    references (the normal case: every passage is a sentence window)."""
+    references (the normal case: every passage is a sentence window). ``loaded``: the
+    ``load_l1_texts`` result of a caller that read many windows at once."""
     gold_sentences = split_sentences(gold_l2 or "")
     l1_texts: Optional[list[str]] = None
     range_texts: Optional[list[str]] = None
-    if passage.get("sentence_start") is not None and passage.get("sentence_end") is not None \
-            and passage.get("source_ref_id"):
+    window = window_of(passage, l1_language_id)
+    if window is not None:
         try:
-            l1_texts = _range_l1_texts(db, str(passage["source_ref_id"]),
-                                       int(passage["sentence_start"]), int(passage["sentence_end"]),
-                                       l1_language_id)
+            l1_texts = (load_l1_texts(db, [window]) if loaded is None else loaded).get(window)
         except Exception as exc:  # noqa: BLE001 - prompts are optional; rule 2/3 still apply
             logger.warning("dt_repair: range-passage L1 lookup failed: %s", exc)
             l1_texts = None
@@ -123,32 +122,60 @@ def positional_prompts(gold_sentences, l1_texts: list, model: list[PairModel],
     return out
 
 
-def _range_l1_texts(db, test_id: str, start: int, end: int, l1_language_id: int) -> Optional[list[str]]:
-    """The usable L1 reference texts of test_sentences idx in [start, end], in idx
-    order; None when any sentence lacks one. Same query as
+def window_of(passage: dict, l1_language_id: int) -> Optional[tuple]:
+    """(test_id, first idx, last idx, l1) of a sentence-window passage, else None."""
+    start, end, test_id = (passage.get(k) for k in ("sentence_start", "sentence_end", "source_ref_id"))
+    if start is None or end is None or not test_id:
+        return None
+    return str(test_id), int(start), int(end), l1_language_id
+
+
+def load_l1_texts(db, windows) -> dict:
+    """{window: its usable L1 reference texts in idx order, or None when any sentence
+    lacks one}. Two queries per L1, however many windows are asked for. Same rule as
     routes/dual_translation._get_usable_references (copied, not imported: services
     must not import route modules)."""
-    rows = (
-        db.table("test_sentences").select("id, idx")
-        .eq("test_id", test_id).gte("idx", start).lte("idx", end).order("idx").execute()
-    ).data or []
-    if not rows:
+    out: dict = {}
+    by_l1: dict = {}
+    for window in windows:
+        if window is not None:
+            by_l1.setdefault(window[3], set()).add(window)
+    for l1_language_id, wanted in by_l1.items():
+        rows = (
+            db.table("test_sentences").select("id, test_id, idx")
+            .in_("test_id", sorted({w[0] for w in wanted}))
+            .gte("idx", min(w[1] for w in wanted)).lte("idx", max(w[2] for w in wanted))
+            .order("idx").execute()
+        ).data or []
+        ids = {w: [r["id"] for r in rows if str(r["test_id"]) == w[0] and w[1] <= r["idx"] <= w[2]]
+               for w in wanted}
+        needed = sorted({i for sentence_ids in ids.values() for i in sentence_ids})
+        refs = (
+            db.table("test_sentence_references")
+            .select("sentence_id, l1_text, review_verdict")
+            .in_("sentence_id", needed)
+            .eq("l1_language_id", l1_language_id)
+            .eq("is_active", True)
+            .in_("review_verdict", list(_USABLE_VERDICTS))
+            .execute()
+        ).data or [] if needed else []
+        text_of = {r["sentence_id"]: (r.get("l1_text") or "").strip() for r in refs
+                   if r.get("review_verdict") in _USABLE_VERDICTS}
+        for window, sentence_ids in ids.items():
+            texts = [text_of.get(i) for i in sentence_ids]
+            out[window] = texts if texts and all(texts) else None
+    return out
+
+
+def shown_passage_text(db, passage: dict, l1_language_id: int, l1_code: str) -> Optional[str]:
+    """The passage as the learner was shown it, in their own language; None when it
+    cannot be read (grading then goes on without it)."""
+    window = window_of(passage, l1_language_id)
+    if window is None:
         return None
-    ids = [r["id"] for r in rows]
-    refs = (
-        db.table("test_sentence_references")
-        .select("sentence_id, l1_text, review_verdict")
-        .in_("sentence_id", ids)
-        .eq("l1_language_id", l1_language_id)
-        .eq("is_active", True)
-        .in_("review_verdict", list(_USABLE_VERDICTS))
-        .execute()
-    ).data or []
-    by_id = {r["sentence_id"]: r for r in refs if r.get("review_verdict") in _USABLE_VERDICTS}
-    texts = []
-    for row in rows:
-        ref = by_id.get(row["id"])
-        if not ref or not (ref.get("l1_text") or "").strip():
-            return None
-        texts.append(ref["l1_text"].strip())
-    return texts
+    try:
+        texts = load_l1_texts(db, [window]).get(window)
+    except Exception as exc:  # noqa: BLE001 - never blocks grading
+        logger.warning("dual_translation: L1 passage lookup failed: %s", exc)
+        return None
+    return join_sentences(texts, l1_code) if texts else None

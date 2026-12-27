@@ -114,9 +114,11 @@ class TestInitLadders:
         LadderService(db).init_ladders('u', [1, 2, 3], 1)
         # knowledge, senses and exercise-level reads, the plan-timezone read
         # for the intro fields, and one upsert.
-        assert [q.table for q in db.queries] == [
-            'user_vocabulary_knowledge', 'dim_word_senses', 'exercises',
-            'user_study_plans', 'user_word_ladder']
+        # The reads run side by side, so only their set and the closing write are fixed.
+        tables = [q.table for q in db.queries]
+        assert sorted(tables[:-1]) == [
+            'dim_word_senses', 'exercises', 'user_study_plans', 'user_vocabulary_knowledge']
+        assert tables[-1] == 'user_word_ladder'
         writes = [q.write for q in db.queries if q.write]
         assert len(writes) == 1 and writes[0][0] == 'upsert'
         assert [r['sense_id'] for r in writes[0][1]] == [1, 2, 3]
@@ -486,6 +488,21 @@ class TestOpenRoutes:
         app.supabase_service = self._db([])
         body = app.test_client().get('/api/tests/test/s?mode=dictation').get_json()
         assert 'transcript' not in body['test_data']
+
+    @pytest.mark.parametrize('query, sent', [
+        ('', {'furigana_payload'}),
+        ('?mode=reading', {'furigana_payload'}),
+        ('?mode=pinyin', {'pinyin_payload'}),
+        ('?mode=pitch_accent', {'pitch_payload', 'furigana_payload'}),
+        ('?mode=dictation', set()),
+    ])
+    def test_open_sends_only_the_payloads_the_mode_reads(self, app, query, sent):
+        app.supabase_service = self._db([])
+        columns = ('pinyin_payload', 'pitch_payload', 'furigana_payload')
+        app.supabase_service.rows['tests'][0].update({c: [c] for c in columns})
+        body = app.test_client().get(f'/api/tests/test/s{query}').get_json()
+        assert {c for c in columns if c in body} == sent
+        assert not set(columns) & set(body['test_data'])
 
     def test_unknown_non_uuid_identifier_is_404(self, app):
         app.supabase_service = FakeDB({'tests': []})

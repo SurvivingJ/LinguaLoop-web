@@ -3,7 +3,7 @@ title: Dual Translation
 type: feature
 status: complete
 tech_page: ./dual-translation.tech.md
-last_updated: 2026-11-23
+last_updated: 2026-12-26
 open_questions:
   - "OPEN (owner, 2026-11-23): grading currently uses two free models that failed the gold-set check ([[evaluations/dt-free-grader-goldset-2026-11-23]]); revert to the validated pair? See [[decisions/ADR-044-dt-single-call-generative-grader]]."
   - "OPEN (owner, 2026-11-23): two proposals are not decided: [[decisions/ADR-061-one-transactional-write-per-dt-submission]] and [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]]."
@@ -138,6 +138,7 @@ error-vs-mistake gate, and promotion threshold.
 - [[features/dictation]] — reuses the same Levenshtein diff grader for Tier 0
 - [[tasklist/fixes-2026-11-16.tasks]] — open items from the 2026-11-16 fixes
 - [[features/dt-guided-self-repair]] — the result screen is a guided self-repair flow (live since 2026-11-16)
+- [[decisions/ADR-091-grader-sees-the-prompt]] — what only the reference says is not a mistake (2026-12-26)
 - [[decisions/ADR-044-dt-single-call-generative-grader]], [[decisions/ADR-045-dt-guided-self-repair]]
 - [[evaluations/dt-free-grader-goldset-2026-11-23]] — gold-set check of the free models in use
 - [[decisions/ADR-061-one-transactional-write-per-dt-submission]] and [[decisions/ADR-062-retire-dt-card-and-select-next-window-in-sql]] — proposals

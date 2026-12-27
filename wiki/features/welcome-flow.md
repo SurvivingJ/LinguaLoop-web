@@ -3,7 +3,7 @@ title: Welcome flow for new learners
 type: feature
 status: in-progress
 tech_page: ./welcome-flow.tech.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 open_questions:
   - "WQ1 ANSWERED (owner, 2026-12-22): the same opening words as today, two per frequency level, asked from the stated level outwards (ADR-087)."
   - "WQ2 OPEN: Offer sample sentences ('Can you read this?', prototype C) behind 'I'm not sure'? Default: not in the first version."
@@ -32,7 +32,7 @@ as stamps. One question per screen, with a progress bar and Back on every step.
 3. **Daily time.** 10 to 120 minutes, with 15, 30, 45 and 60 as shortcuts, and the weekly total.
 4. **Skills.** A grid of stamps, four across, one per skill offered for the language. Their look belongs to the language (owner,
    2026-12-22): square red seals for Chinese, round purple seals (murasaki, as on the seal calendar) for Japanese, and postage
-   stamps for English, each with its own picture and colour. All start on. Each shows its character or picture, name and approximate minutes a day. Tapping one turns it into a dashed outline marked "Off", and its
+   stamps for English, each with its own picture and colour. All start on, and the page says that skills take turns through the week, as many a day as fit ([[decisions/ADR-093-day-fits-its-minutes]]). Each shows its character or picture, name and approximate minutes a day. Tapping one turns it into a dashed outline marked "Off", and its
    minutes go to the others. "I can't play sound" turns Listening and Dictation off together.
 5. **Ready.** A summary and a short explanation of the word check. The plan is saved when the learner goes on, whether
    they start the check or choose "Skip for now".

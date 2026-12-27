@@ -96,12 +96,13 @@ def failure_row(res: dict, *, submission_id: int, l2_code: str) -> dict:
 def recheck_sentence(
     db, *, reference_sentence: str, revised_sentence: str, l2_code: str, l1_code: str,
     l2_language_id: int, l1_language_id: int, timeout_s: Optional[float] = None,
-    taxonomy: Optional[dict] = None,
+    taxonomy: Optional[dict] = None, source_text: Optional[str] = None,
 ) -> dict:
     """Grade ``revised_sentence`` against ``reference_sentence`` (tech 6.1 shape).
 
     ``taxonomy`` may be passed in (tests, smoke runs); otherwise the active one is
-    loaded exactly as the cascade does. Never raises."""
+    loaded exactly as the cascade does. ``source_text``: what the learner translated
+    from, in their L1. Never raises."""
     from services.dual_translation import grader_cascade as gc  # lazy, like the grader
 
     timeout = settings.DT_REPAIR_RECHECK_TIMEOUT_S if timeout_s is None else timeout_s
@@ -124,7 +125,7 @@ def recheck_sentence(
         return _failed(STATUS_UNSUPPORTED, "unsupported: DT_SINGLE_CALL_MODEL is empty")
     pairs = build_sentence_pairs(reference_sentence, revised_sentence).pairs
     system = sc_prompts.build_system_prompt(l2_code, band_descriptors="")
-    user = sc_prompts.build_user_prompt(pairs, l1_code, l2_code)
+    user = sc_prompts.build_user_prompt(pairs, l1_code, l2_code, source_text=source_text)
     schema = sc_prompts.response_schema(l2_code, l1_code)
 
     started = time.monotonic()
@@ -172,7 +173,7 @@ def recheck_sentence(
             gc, payload["errors"], pairs=pairs, type_ids=type_ids, subtypes=subtypes,
             taxonomy_cfg=taxonomy_cfg, subtype_meta=subtype_meta, severity_rule=severity_rule,
             l1_code=l1_code, l2_code=l2_code, gold_l2=reference_sentence,
-            reproduction=revised_sentence,
+            reproduction=revised_sentence, source_text=source_text,
         )
     except Exception as exc:  # noqa: BLE001
         logger.warning("dt_repair.recheck: decode failed: %s", exc)

@@ -20,7 +20,8 @@ CASES = json.loads((Path(__file__).parent / 'fixtures' / 'intro_drill' / 'engine
 @pytest.mark.parametrize('case', CASES, ids=[c['name'] for c in CASES])
 def test_recount_matches_client_engine(case):
     for r in case['results']:
-        rc = idr.recount(r['stage'], r['attempts'], r['n_words'], r['formats'])
+        rc = idr.recount(r['stage'], r['attempts'], r['n_words'], r['formats'],
+                         (r.get('shown') or {}).get('pos'))
         assert rc['passed'] == r['expect']['passed'], r['sense_id']
         assert rc['counted'] == r['expect']['counted'], r['sense_id']
         assert rc['target'] == r['expect']['target'], r['sense_id']
@@ -137,11 +138,20 @@ class _Q:
         return self
 
     def eq(self, k, v):
+        if '.' in k:                      # a column of an embedded table
+            return self
         self.filters.append(lambda r: r.get(k) == v)
+        return self
+
+    def is_(self, _k, _v):               # quarantine filter on an embedded table
         return self
 
     def in_(self, k, vs):
         self.filters.append(lambda r: r.get(k) in vs)
+        return self
+
+    def lte(self, k, v):
+        self.filters.append(lambda r: r.get(k) is not None and r.get(k) <= v)
         return self
 
     def limit(self, *_a):
@@ -312,7 +322,7 @@ def test_daily_session_counts_due_reviews_for_the_learners_local_day(monkeypatch
     import services.vocabulary_ladder.speed_round as sr
     monkeypatch.setattr(sr, 'get_speed_round_composer',
                         lambda: SimpleNamespace(has_enough_mastered=lambda u, l: False))
-    test_service = SimpleNamespace(get_or_create_daily_load=lambda u, l: {
+    test_service = SimpleNamespace(get_or_create_daily_load=lambda u, l, also=(): {
         'tests': [], 'load_date': '2026-11-09'})
     practice = SimpleNamespace(
         admit_daily_new_words=lambda u, l: {'admitted': [], 'needs_rebuild': False},
@@ -349,6 +359,12 @@ def untaught_db(monkeypatch):
     return d
 
 
+def _service(db, effective=10, started=0):
+    from types import SimpleNamespace
+    return SimpleNamespace(db=db, new_word_state=lambda _u, _l: {
+        'effective': effective, 'started_today': started})
+
+
 def test_untaught_sense_ids(untaught_db):
     # 10 on the ladder, 12 answered right, 13 known: not untaught; 14 has no knowledge row
     assert idr.untaught_sense_ids(untaught_db, 'u', [10, 11, 12, 13, 14, 11, None]) == [11, 14]
@@ -365,7 +381,7 @@ def test_route_untaught_starts_the_drill_in_every_mode(untaught_db):
         {'sense_id': 16, 'exercise_id': 6, 'prestudy_followup': True},
         {'sense_id': None, 'exercise_id': 7},                    # not tied to a word
     ]}
-    out = idr.route_untaught(untaught_db, 'u', 3, payload)
+    out = idr.route_untaught(_service(untaught_db), 'u', 3, payload)
     assert out == {'admitted': [11], 'deferred': []}
     assert [i.get('exercise_id') for i in payload['items']] == [1, 4, 5, 6, 7]
     row = next(r for r in untaught_db.tables['user_word_ladder'] if r['sense_id'] == 11)
@@ -373,7 +389,7 @@ def test_route_untaught_starts_the_drill_in_every_mode(untaught_db):
     assert row['intro_due_date'] == '2026-11-15' and row['current_ring'] == 1
     assert row['intro_history'][0]['event'] == 'overload'
     assert row['intro_history'][0]['source'] == idr.UNTAUGHT_SOURCE
-    # served now in every mode, past the new-word quota
+    # served now in every mode
     assert idr.bypasses_quota(row)
     assert [r['sense_id'] for r in idr.select_block_rows([row], 'maintenance', 0)] == [11]
 
@@ -381,7 +397,7 @@ def test_route_untaught_starts_the_drill_in_every_mode(untaught_db):
 def test_route_untaught_caps_words_per_session(untaught_db):
     n = idr.UNTAUGHT_MAX_PER_SESSION + 2
     payload = {'items': [{'sense_id': 100 + i, 'exercise_id': i} for i in range(n)]}
-    out = idr.route_untaught(untaught_db, 'u', 3, payload)
+    out = idr.route_untaught(_service(untaught_db), 'u', 3, payload)
     assert out['admitted'] == [100 + i for i in range(idr.UNTAUGHT_MAX_PER_SESSION)]
     assert out['deferred'] == [100 + i for i in range(idr.UNTAUGHT_MAX_PER_SESSION, n)]
     # over-cap words are not served plain either
@@ -397,5 +413,74 @@ def test_route_untaught_leaves_payload_when_insert_fails(untaught_db, monkeypatc
             raise RuntimeError('duplicate key')
         return orig(self)
     monkeypatch.setattr(_Q, 'execute', boom)
-    assert idr.route_untaught(untaught_db, 'u', 3, payload) == {'admitted': [], 'deferred': []}
+    assert idr.route_untaught(_service(untaught_db), 'u', 3, payload) == {'admitted': [], 'deferred': []}
     assert payload['items'] == [{'sense_id': 11, 'exercise_id': 2}]
+
+
+def _rows(first, n):
+    return {'items': [{'sense_id': first + i, 'exercise_id': i} for i in range(n)]}
+
+
+def test_route_untaught_stays_inside_todays_new_word_quota(untaught_db):
+    service = _service(untaught_db, effective=5, started=2)
+    out = idr.route_untaught(service, 'u', 3, _rows(100, 5))
+    assert out == {'admitted': [100, 101, 102], 'deferred': [103, 104]}
+    # the three wait for their first session: a second request adds none
+    payload = _rows(200, 5)
+    out = idr.route_untaught(service, 'u', 3, payload)
+    assert out == {'admitted': [], 'deferred': [200, 201, 202, 203, 204]}
+    assert payload['items'] == []
+
+
+def test_route_untaught_admits_nothing_while_new_words_are_paused(untaught_db):
+    out = idr.route_untaught(_service(untaught_db, effective=0), 'u', 3, _rows(100, 2))
+    assert out == {'admitted': [], 'deferred': [100, 101]}
+
+
+def test_waiting_untaught_words_take_slots_from_brand_new_ones(untaught_db, monkeypatch):
+    service = _service(untaught_db, effective=5)
+    idr.route_untaught(service, 'u', 3, _rows(100, 3))
+    untaught_db.tables['user_word_ladder'] += [
+        {'user_id': 'u', 'sense_id': 300 + i, 'word_state': 'intro', 'intro_stage': 1,
+         'intro_due_date': '2026-11-15', 'intro_history': []} for i in range(5)]
+    monkeypatch.setattr(idr, 'build_block', lambda _db, _u, _l, rows, gloss_lang=None: rows)
+    block = idr.block_for_session(service, 'u', 3, 'acquisition')
+    assert [r['sense_id'] for r in block] == [100, 101, 102, 300, 301]
+
+
+def test_a_finished_or_overflow_word_is_not_waiting():
+    over = {'event': 'overload', 'source': idr.UNTAUGHT_SOURCE}
+    assert idr.pending_untaught([{'intro_stage': 1, 'intro_history': [over]}]) == 1
+    assert idr.pending_untaught([
+        {'intro_stage': 1, 'intro_history': [over, {'stage': 1, 'passed': False}]},
+        {'intro_stage': 2, 'intro_history': [over]},
+        {'intro_stage': 1, 'intro_history': [{'event': 'overload'}]}]) == 0
+
+
+def test_a_word_written_in_kana_is_not_asked_for_its_reading():
+    rd = {'shown': 'ぱふぉーまんす', 'numbered': None}
+    assert not idr.asks_reading('パフォーマンス', 'ja', rd)
+    assert idr.asks_reading('印刷', 'ja', rd) and idr.asks_reading('食べる', 'ja', rd)
+    assert not idr.asks_reading('印刷', 'ja', None)
+    assert 'read_typed' not in idr.word_formats(1, 'ja', False, True, set())
+
+
+def test_a_question_straight_after_the_word_was_shown_does_not_count():
+    counted = [idr.recount(1, [_att(pos, 'def_mc')], 6, ['def_mc', 'rev_mc'], shown_pos=0)['counted']
+               for pos in (1, 5)]
+    assert counted == [0, 1]
+
+
+def test_complete_word_uses_the_shown_position_and_credits_the_reading_time(db, monkeypatch):
+    credited = []
+    monkeypatch.setattr('services.study_time.credit_study_time', lambda *a: credited.append(a[4]))
+    res = {'sense_id': 5, 'stage': 1, 'n_words': 6, 'formats': ['def_mc', 'rev_mc'],
+           'shown': {'pos': 0, 'ms': 5000}, 'attempts': [_att(1, 'def_mc') | {'ms': 2000}]}
+    out = idr.complete_word(db, 'u', res)
+    assert out['ok'] and out['counted'] == 0
+    assert credited == [7.0]
+
+
+def test_word_formats_without_wrong_options_type_the_word_instead():
+    assert idr.word_formats(1, 'zh', True, True, set(), has_options=False) == [
+        'read_typed', 'read_typed2', 'recall_typed']

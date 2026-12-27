@@ -18,7 +18,7 @@ def _make_chain(data, count=None):
     result = SimpleNamespace(data=data, count=count or 0)
     chain.execute.return_value = result
     for m in ('select', 'eq', 'neq', 'lte', 'single', 'order', 'or_',
-              'limit', 'offset', 'insert', 'update', 'delete', 'filter'):
+              'limit', 'offset', 'insert', 'update', 'delete', 'filter', 'is_'):
         getattr(chain, m).return_value = chain
     return chain
 
@@ -77,6 +77,7 @@ class TestGetDueCards:
         assert data['total'] == 1
         assert data['cards'][0]['lemma'] == 'hola'
         assert data['cards'][0]['definition'] == 'hello'
+        assert data['cards'][0]['example_sentence'] == 'Hola mundo'
         assert data['truncated'] is False
         assert data['limit'] == 500
 
@@ -169,8 +170,8 @@ class TestGetDueCards:
         for unused in ('lapses', 'frequency_rank'):
             assert unused not in select
         # Sense id already rides on the card as sense_id.
-        assert 'dim_word_senses(id' not in select
-        assert 'dim_word_senses(vocab_id' in select
+        assert 'dim_word_senses!inner(id' not in select
+        assert 'dim_word_senses!inner(vocab_id' in select
         assert chain.order.call_args_list == [call('due_date'), call('id')]
 
     def test_next_days_say_when_each_button_brings_the_card_back(
@@ -184,6 +185,44 @@ class TestGetDueCards:
             resp, _db, _chain = self._get_due(client, auth_headers, [review, new])
         cards = resp_json(resp)['cards']
         assert [c['next_days'] for c in cards] == [[1, 15, 29, 67], [1, 1, 2, 6]]
+
+    def _japanese_card(self, **over):
+        card = self._card(0)
+        card['dim_word_senses'].update(
+            vocab_id=9, sense_rank=2, definition_level='standard', definition='どうさ',
+            pronunciation='する', dim_vocabulary={'lemma': '為る', 'language_id': 3})
+        return {**card, **over}
+
+    def _one_due(self, client, auth_headers, card, glosses):
+        pool = SimpleNamespace(glosses=glosses)
+        with patch('services.vocabulary_ladder.definition_serving.cached_pool', return_value=pool), \
+                patch('services.vocabulary.gloss_lookup.get_user_definition_language_id', return_value=2):
+            db_mock = MagicMock()
+            chain = _make_chain([card])
+            db_mock.table.return_value = chain
+            with patch('routes.flashcards.get_db', return_value=db_mock):
+                resp = client.get('/api/flashcards/due?language_id=3', headers=auth_headers)
+        return resp_json(resp)['cards'][0], db_mock, chain
+
+    def test_word_is_shown_in_its_usual_spelling_with_its_example(self, client, auth_headers):
+        card, db, chain = self._one_due(
+            client, auth_headers, self._japanese_card(example_sentence='べんきょうを する。'),
+            {(9, 2): {'standard': 'to do'}})
+        assert (card['lemma'], card['definition'], card['definition_untranslated']) == ('する', 'to do', False)
+        assert card['example_sentence'] == 'べんきょうを する。'
+        # One read, and it leaves out the quarantined senses.
+        assert db.table.call_args_list == [call('user_flashcards')]
+        chain.is_.assert_called_once_with('dim_word_senses.calibration_anchor_blocklist', 'null')
+
+    def test_a_meaning_without_a_gloss_says_so(self, client, auth_headers):
+        card, _db, _chain = self._one_due(client, auth_headers, self._japanese_card(),
+                                          {(9, 1): {'standard': 'to become'}})
+        assert card['definition'] == 'どうさ'
+        assert card['definition_is_gloss'] is False
+        assert card['definition_untranslated'] is True
+        assert card['main_gloss'] == 'to become'
+        card, _db, _chain = self._one_due(client, auth_headers, self._japanese_card(), {})
+        assert (card['definition_untranslated'], card['main_gloss']) == (True, None)
 
 
 class TestSubmitReview:

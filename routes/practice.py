@@ -396,7 +396,8 @@ def complete_intro_words() -> ApiResponse:
     """Record finished words of an intro block and advance their sessions.
 
     Body: {results: [{sense_id, stage, n_words, formats: [...],
-            attempts: [{pos, format, correct, idk, ms, exercise_id?, given?}]}]}
+            attempts: [{pos, format, correct, idk, ms, exercise_id?, given?}],
+            shown?: {pos, ms}}]}
 
     The server recounts each word with the drill's rules (the client's
     "passed" is never read). A word that is not the caller's intro row at that

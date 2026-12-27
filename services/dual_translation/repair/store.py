@@ -19,6 +19,9 @@ SESSION_COLUMNS = (
     "created_at, finished_at"
 )
 ITEM_COLUMNS = "*"
+SUBMISSION_COLUMNS = "id, user_id, passage_id, l1_language_id, reproduction, created_at"
+PASSAGE_COLUMNS = ("id, l2_text, l2_language_id, age_tier, status, source_ref_id, "
+                   "sentence_start, sentence_end")
 ERROR_COLUMNS = (
     "id, sentence_index, span_reproduction, span_reference, subtype, severity, confidence, "
     "confidence_label, span_source, correction_source, learner_form, corrected_form, "
@@ -111,15 +114,27 @@ def _one(resp) -> Optional[dict]:
 
 def get_submission(db, submission_id: int) -> Optional[dict]:
     return _one(db.table("dt_submission")
-                .select("id, user_id, passage_id, l1_language_id, reproduction, created_at")
+                .select(SUBMISSION_COLUMNS)
                 .eq("id", submission_id).limit(1).execute())
 
 
+def get_submissions(db, submission_ids) -> dict:
+    """{id: submission} in one query."""
+    return _by_id(db.table("dt_submission").select(SUBMISSION_COLUMNS), "id", submission_ids)
+
+
 def get_passage(db, passage_id: int) -> Optional[dict]:
-    return _one(db.table("dt_passage")
-                .select("id, l2_text, l2_language_id, age_tier, status, source_ref_id, "
-                        "sentence_start, sentence_end")
-                .eq("id", passage_id).limit(1).execute())
+    return _one(db.table("dt_passage").select(PASSAGE_COLUMNS).eq("id", passage_id).limit(1).execute())
+
+
+def get_passages(db, passage_ids) -> dict:
+    """{id: passage} in one query."""
+    return _by_id(db.table("dt_passage").select(PASSAGE_COLUMNS), "id", passage_ids)
+
+
+def _by_id(query, column: str, ids) -> dict:
+    ids = sorted(set(ids))
+    return {r[column]: r for r in (query.in_(column, ids).execute().data or [])} if ids else {}
 
 
 def get_error_rows(db, submission_id: int) -> list:
@@ -127,6 +142,16 @@ def get_error_rows(db, submission_id: int) -> list:
     the asset columns are missing (the caller treats that as ineligible)."""
     return (db.table("dt_error_instance").select(ERROR_COLUMNS)
             .eq("submission_id", submission_id).execute()).data or []
+
+
+def get_error_rows_for(db, submission_ids) -> dict:
+    """{submission_id: its error rows} in one query; every id asked for has an entry."""
+    out: dict = {sid: [] for sid in submission_ids}
+    if out:
+        for row in (db.table("dt_error_instance").select("submission_id, " + ERROR_COLUMNS)
+                    .in_("submission_id", sorted(out)).execute()).data or []:
+            out[row["submission_id"]].append(row)
+    return out
 
 
 # ── dt_repair_session ───────────────────────────────────────────────────────
@@ -164,6 +189,11 @@ def get_items(db, session_id: int) -> list:
 
 def update_item(db, item_id: int, fields: dict) -> None:
     db.table("dt_repair_item").update(fields).eq("id", item_id).execute()
+
+
+def update_items(db, item_ids: list, fields: dict) -> None:
+    """The same change to several items, in one query."""
+    db.table("dt_repair_item").update(fields).in_("id", item_ids).execute()
 
 
 def due_candidates(db, user_id: str, l2_language_id: int) -> list:

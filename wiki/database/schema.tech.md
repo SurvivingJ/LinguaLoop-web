@@ -276,6 +276,7 @@ Master vocabulary lemma registry. Each lemma is unique per language.
 | `semantic_class_confidence` | real | YES |  | Confidence of `semantic_class` (`semantic_class_backfill.sql`) |
 | `lemma_traditional` | text | YES |  | Traditional-script form of a Chinese lemma (`traditional_chinese_groundwork.sql`) |
 | `reading` | text | YES |  | Reading of the headword (`add_vocab_reading_column.sql`) |
+| `usually_kana` | boolean | NO | false | `vocab_usually_kana.sql`, applied 2026-12-27; 1,662 words. Japanese: written in kana (テレビ), or normally so although the headword has kanji (為る = する); the word check then asks no reading |
 
 - **Primary Key:** `dim_vocabulary_pkey (id)`
 - **Unique:** `uq_vocab_lemma (language_id, lemma)`
@@ -1654,7 +1655,7 @@ Daily-minutes presets for study plans. Read by `apply_study_plan_template`, `ser
 Columns: `template_id` smallint NN, `language_id` smallint NN, `daily_minutes` smallint NN (CHECK 10..180), `weekly_test_counts` jsonb NN (CHECK object), `practice_total_minutes` smallint NN (CHECK 1..1260), `base_maintenance_share` numeric(3,2) NN default `0.30` (CHECK 0.10..0.60), `practice_minutes_flex_pct` numeric(3,2) NN default `0.25` (CHECK 0..0.50), `is_default` boolean NN default `false`. PK `template_id`; UNIQUE `(language_id, daily_minutes)`; FK `language_id` -> `dim_languages(id)`. RLS policy `dim_study_plan_templates_public_read` (SELECT, public, `true`).
 
 #### `dim_distractor_bands`
-Cosine-similarity band used when choosing semantic distractors per language pair. Read by function `semantic_distractors`.
+Cosine-similarity band used when choosing semantic distractors per language pair. Read by function `semantic_distractors`. `migrations/calibration_distractors_not_also_correct.sql` (applied 2026-12-27) sets 0.30 to 0.50 for zh and ja words, 0.25 to 0.45 for en ([[decisions/ADR-090-distractors-never-also-correct]]).
 
 Columns: `word_language_id` smallint NN, `definition_language_id` smallint NN, `cos_min`, `cos_max` real NN (CHECK `cos_min < cos_max`, both within 0..1), `unrelated_median`, `unrelated_p95`, `pct_above_0_35` real, `measured_on` date, `notes` text. PK `(word_language_id, definition_language_id)`; FKs to `dim_languages(id)` on both language columns. RLS policy `dim_distractor_bands_read` (SELECT, roles authenticated and service_role, `true`).
 

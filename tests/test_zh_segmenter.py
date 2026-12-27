@@ -87,3 +87,37 @@ def test_retire_script_only_takes_listed_words():
     from scripts import retire_zh_fake_words as r
     with pytest.raises(SystemExit):
         r.plan(None, {'印刷术'})
+
+
+@pytest.mark.parametrize('phrase', ['不是', '不会', '很慢', '每一件', '看着'])
+def test_meaningful_phrases_stay_words(phrase):
+    assert phrase not in z.forced_splits()
+
+
+def test_a_piece_of_two_words_is_split():
+    assert words('洗涤时会脱落')[1:3] == ['时', '会']
+
+
+def test_retirement_leaves_learners_own_words_alone(monkeypatch):
+    from scripts import retire_zh_fake_words as retire
+    tables = {
+        'word_upload_queue': [{'raw_word': ' 太贵 '}],
+        'user_word_watchlist': [{'dim_word_senses': {'dim_vocabulary': {'lemma': '很慢'}}}],
+    }
+
+    class Query:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def select(self, *_a):
+            return self
+        eq = order = select
+
+        def range(self, *_a):
+            return self
+
+        def execute(self):
+            return type('R', (), {'data': self.rows})
+
+    db = type('DB', (), {'table': lambda _self, name: Query(tables[name])})()
+    assert retire.learners_words(db) == {'太贵', '很慢'}

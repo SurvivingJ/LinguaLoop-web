@@ -1,6 +1,6 @@
 // static/js/session/players/_syllable_trainer.js
-// What the pinyin tone trainer and the pitch-accent trainer share: both walk a
-// passage one token at a time, pause on a wrong answer behind an explanation
+// What the pinyin tone trainer and the pitch-accent trainer share: both walk an
+// excerpt of a passage (../excerpt.js) one token at a time, pause on a wrong answer behind an explanation
 // modal, time the attempt, submit a score and show a results card whose ELO
 // figure is filled in when the submit returns. Each player supplies its own
 // markup, token rendering, inputs and wording.
@@ -14,14 +14,15 @@ import {
   applyI18n,
 } from '../dom.js';
 import { prefetchJson, takePrefetch } from '../prefetch.js';
+import { pickExcerpt, placeKey, readPlace, writePlace } from '../excerpt.js';
 
-const testUrl = (slug) => `/api/tests/test/${slug}`;
+// `mode` ('pinyin' | 'pitch_accent') asks for that drill's payload; without it
+// the server sends none (TEST_OPEN_PAYLOADS in routes/tests/catalog.py).
+const testUrl = (slug, mode) => `/api/tests/test/${slug}?mode=${mode}`;
 
-/** Session prefetch hook for both trainers: the test payload is static. */
-export function prefetchTest(item) {
-  if (!item || !item.slug) return null;
-  return prefetchJson(testUrl(item.slug));
-}
+/** Session prefetch hook of a trainer: the test payload is static. */
+export const prefetchTest = (mode) => (item) =>
+  item && item.slug ? prefetchJson(testUrl(item.slug, mode)) : null;
 
 /** 'excellent' | 'good' | 'fair' | 'poor' for an accuracy percentage. */
 export function gradeFor(accuracy) {
@@ -90,17 +91,26 @@ export function applyLocalKeys(root) {
 }
 
 /**
- * createTrainer(container, ctx, { tokenClass, errorHideIds })
+ * createTrainer(container, ctx, { kind, perMinute, tokenClass, errorHideIds, keep })
+ *   kind          'pinyin' | 'pitch_accent': whose place in the test is kept, and the
+ *                 `?mode=` when opening the test
+ *   perMinute     how many tokens an unhurried learner answers in a minute
+ *   keep          names of the player's own state fields an unfinished attempt keeps
  *   tokenClass    class of a passage token element ('char-token', 'word-token')
  *   errorHideIds  sections hidden when the player fails to load
  *   ctx.standalone  { daily, prepare() } when mounted by mountTestPage
  */
-export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
+export function createTrainer(
+  container,
+  ctx,
+  { kind, perMinute, tokenClass, errorHideIds, keep = [] }
+) {
   const standalone = ctx.standalone || null;
   const frame = ctx.frame || null;
   const state = {
     slug: ctx.item.slug,
     testData: null,
+    excerpt: null, // { from, to, next, total, resumed }: the tokens in play, of `total`
     allTokens: [],
     playableTokens: [],
     playableIndices: [],
@@ -109,6 +119,7 @@ export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
     errorCount: 0,
     errors: [],
     startTime: null,
+    earlierMs: 0, // time already spent on a resumed attempt
     timerInterval: null,
     isComplete: false,
     isPaused: false,
@@ -155,19 +166,109 @@ export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
   async function fetchTest(loadFailedMessage) {
     const pre = await takePrefetch(ctx.item);
     if (pre) return pre.data;
-    const resp = await window.authFetch(testUrl(state.slug));
+    const resp = await window.authFetch(testUrl(state.slug, kind));
     if (!resp.ok) throw new Error(loadFailedMessage(resp));
     return resp.json();
   }
 
-  /** Keep the tokens and index the ones the learner answers. */
-  function setTokens(tokens, isPlayable) {
-    state.allTokens = tokens;
+  const place = placeKey(kind, state.slug);
+
+  /**
+   * Take this attempt's excerpt of the passage (the unfinished one, if the
+   * learner left it) and index the tokens the learner answers.
+   */
+  function setTokens(tokens, isPlayable, textOf) {
+    const saved = readPlace(place);
+    const run = saved.run && saved.run.tokens === tokens.length ? saved.run : null;
+    state.excerpt = {
+      ...(run || pickExcerpt(tokens, { textOf, isPlayable, perMinute, start: saved.start })),
+      total: tokens.filter(isPlayable).length,
+      resumed: !!run,
+    };
+    state.passage = { tokens, isPlayable };
+    indexTokens();
+    if (run) {
+      state.currentIndex = state.correctCount = run.done;
+      state.errors = run.errors;
+      state.errorCount = run.errorCount;
+      state.earlierMs = run.ms;
+      Object.assign(state, run.kept);
+    }
+  }
+
+  /** The tokens of the excerpt, and which of them the learner answers. */
+  function indexTokens() {
+    const { tokens, isPlayable } = state.passage;
+    state.allTokens = tokens.slice(state.excerpt.from, state.excerpt.to);
+    state.playableIndices = [];
+    state.playableTokens = [];
     state.allTokens.forEach((tok, i) => {
       if (isPlayable(tok)) {
         state.playableIndices.push(i);
         state.playableTokens.push(tok);
       }
+    });
+  }
+
+  /** Remember the unfinished attempt, so that leaving costs nothing. */
+  function savePlace() {
+    if (!state.currentIndex && !state.errorCount) return;
+    if (!canWiden()) q('trainerWhole').hidden = true;
+    const { from, to, next } = state.excerpt;
+    writePlace(place, {
+      run: {
+        tokens: state.passage.tokens.length,
+        from,
+        to,
+        next,
+        done: state.currentIndex,
+        errors: state.errors.slice(0, 50),
+        errorCount: state.errorCount,
+        ms: Date.now() - state.startTime,
+        kept: Object.fromEntries(keep.map((k) => [k, state[k]])),
+      },
+    });
+  }
+
+  /**
+   * Once the passage is drawn: say that it is an excerpt, and redraw the
+   * answers of a resumed attempt with `drawDone(playableIdx, token)`. "Do the
+   * whole passage" widens the attempt, draws it with `render()` and marks the current token
+   * with `highlight()`.
+   */
+  function showExcerpt(drawDone, text, { render, highlight }) {
+    const { total, resumed } = state.excerpt;
+    const n = state.playableTokens.length;
+    const lines = [];
+    if (resumed) lines.push(T('trainers.resumed', null, 'Continuing where you left off.'));
+    if (n < total) lines.push(text({ n, total }));
+    q('trainerExcerpt').textContent = lines.join(' ');
+    q('trainerExcerpt').hidden = !lines.length;
+    for (let i = 0; i < state.currentIndex; i++) drawDone(i, state.playableTokens[i]);
+    const whole = q('trainerWhole');
+    whole.hidden = n >= total || !canWiden();
+    whole.onclick = () => {
+      if (state.isComplete || state.isPaused || !canWiden()) return;
+      Object.assign(state.excerpt, { from: 0, to: state.passage.tokens.length, next: 0 });
+      state.excerpt.resumed = false;
+      indexTokens();
+      render();
+      showExcerpt(drawDone, text, { render, highlight });
+      highlight();
+      whole.blur();
+    };
+  }
+
+  // The whole passage starts at its first sentence. Answers given further on would be
+  // lost, so there the choice is only offered before the first answer.
+  const canWiden = () =>
+    state.excerpt.from === 0 || (state.currentIndex === 0 && state.errorCount === 0);
+
+  /** "Skip for now" (session only): move on, the item stays open and resumable. */
+  function setupSkip() {
+    qsa('[data-trainer-skip]').forEach((b) => {
+      b.hidden = typeof ctx.onSkip !== 'function';
+      if (!b.hidden) on(b, 'click', () => ctx.onSkip());
     });
   }
 
@@ -205,6 +306,7 @@ export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
     const total = state.playableTokens.length;
     const pct = total > 0 ? (state.currentIndex / total) * 100 : 0;
     q('progressFill').style.width = pct + '%';
+    savePlace();
   }
 
   // ---- error modal ------------------------------------------------------
@@ -307,7 +409,7 @@ export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
   // ---- timer ------------------------------------------------------------
 
   function startTimer() {
-    state.startTime = Date.now();
+    state.startTime = Date.now() - state.earlierMs;
     const el = q('elapsedTime');
     state.timerInterval = setInterval(() => {
       const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
@@ -331,6 +433,7 @@ export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
   function complete({ submitUrl, buildBody, logName, results }) {
     state.isComplete = true;
     clearInterval(state.timerInterval);
+    writePlace(place, { start: state.excerpt.next }); // another attempt gets the next part
     const total = state.playableTokens.length;
     const correct = Math.max(0, total - state.errorCount);
     const accuracy = total > 0 ? (correct / total) * 100 : 0;
@@ -469,6 +572,9 @@ export function createTrainer(container, ctx, { tokenClass, errorHideIds }) {
     destroy,
     fetchTest,
     setTokens,
+    savePlace,
+    showExcerpt,
+    setupSkip,
     tokenEl,
     markCurrent,
     flashCorrect,

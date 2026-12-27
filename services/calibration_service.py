@@ -10,8 +10,8 @@ end of a definition-mode run (:func:`apply_calibration_to_ratings`, TASK-752),
 which calls the guarded SQL writer and owns none of its policy.
 
 The item shape is: one prompt word, four definitions, exactly one of them right.
-The three wrong ones come from ``semantic_distractors()`` (ADR-025), which makes
-them semantically near and difficulty-matched rather than random.
+The three wrong ones come from ``semantic_distractors()`` (ADR-025, ADR-090), which
+makes them related and difficulty-matched, but never a meaning of the word.
 
 Since TASK-769/770 this module does not BUILD items or GRADE answers in Python.
 Both are single SQL functions -- ``calibration_build_items`` and
@@ -29,6 +29,7 @@ from typing import Optional
 
 from services import language_registry
 from services.supabase_factory import get_supabase_admin
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -197,6 +198,9 @@ def build_items(user_id: str, session: dict, count: int = 1) -> dict:
 
     payload = resp.data if isinstance(resp.data, dict) else {}
     items = payload.get('items') or []
+    if mode == MODE_DEFINITION:
+        for item in items:
+            item['lemma'] = shown(item.get('lemma'), session['word_language_id'])
     built = int(payload.get('built') or 0)
     skipped = int(payload.get('skipped') or 0)
     filled = int(payload.get('filled') or 0)

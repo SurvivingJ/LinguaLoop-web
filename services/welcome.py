@@ -11,7 +11,7 @@ from services import calibration_placement, placement_design, study_plan_setting
 
 logger = logging.getLogger(__name__)
 
-NEW, UNSURE = 'new', 'unsure'
+NEW, UNSURE = 'new', placement_design.UNSURE
 
 # (code, label, words) per level, easiest first. ``words`` = about how many words the level covers in
 # all: HSK (2025) as published, JLPT from the open lists the app uses (scripts/measure_level_bands.py);
@@ -32,6 +32,10 @@ class WelcomeRejected(Exception):
 
 class WelcomeUnavailable(Exception):
     """The language has no study-plan template, so no plan can be made."""
+
+
+def level_choices(language_id: int) -> List[Dict[str, Any]]:
+    return [{'code': c, 'label': label, 'words': words} for c, label, words in LEVELS[language_id]]
 
 
 def _templates(db, language_id: int) -> List[Dict[str, Any]]:
@@ -59,7 +63,7 @@ def options(db, language_id: int, definition_language_id: Optional[int]) -> Dict
     templates = _templates(db, language_id)
     modules = study_plan_settings.available_modules(db, language_id)
     return {
-        'levels': [{'code': c, 'label': label, 'words': words} for c, label, words in LEVELS[language_id]],
+        'levels': level_choices(language_id),
         'modules': modules,
         'templates': [{k: t[k] for k in ('template_id', 'daily_minutes', 'weekly_test_counts',
                                          'practice_total_minutes')} for t in templates],
