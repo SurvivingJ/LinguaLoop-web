@@ -591,3 +591,6 @@ Owner: "Yes, do all three" (TASK-1386, ADR-090).
 - **Undo:** `data/exercise_repairs/word_check_options_backup_2026-12-27.json.gz` holds the old sets.
 - 16 tone tests regrouped (`data/zh_segmentation/2026-12-27_pinyin_regroup_backup.json.gz`). After the deploy of PR 147 the word clean-up found nothing left.
 - **Open:** the gold-set check of grader prompt v3, through Claude headless.
+
+## [2026-12-27] evaluation | Translation grader prompt v3 against v2, with Claude headless
+Owner: "Run the grader check with Claude headless". Page: [[evaluations/dt-prompt-v3-claude-2026-12-27]]. v3 no longer marks what the learner's prompt never said (0 of 25, before 25 of 25). Two weak points: the source check drops 12 of 24 real additions, and correct rewordings are flagged twice as often (12 against 6 of 152). The grader was not changed.

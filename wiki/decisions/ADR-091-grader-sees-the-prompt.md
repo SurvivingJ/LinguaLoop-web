@@ -28,9 +28,9 @@ prompt says "The dentist said …", the reference 牙医叔叔说, and 牙医说
 ## Consequences
 - Still reference-first ([[decisions/ADR-088-reference-first-grading]]): Tier 0, the alignment and the corrections use
   REF as before. The prompt text only decides what counts as missing or extra.
-- **Not measured yet.** ADR-044 asks for a gold-set run for every change of the prompt. The gold set has no prompt texts, so
-  a run measures only that v3 without SRC is no worse than v2; the new rule needs gold items with an SRC. Both
-  cost model calls and were left to the owner.
+- **Measured 2026-12-27 with Claude, not with the live model** ([[evaluations/dt-prompt-v3-claude-2026-12-27]]): the four kinds of
+  case behave as meant except one. Rule 3 also drops about half of the real additions, because the model quotes neighbouring
+  prompt words. Correct rewordings are flagged somewhat more often than with v2. Changing either waits for the owner.
 - A model that gives a wrong quote for a real omission loses that error. This is the side we prefer: a missed error
   costs less than a penalty for words the learner was never shown.
 - Stored errors are not re-graded. Whether an old error is of this kind needs the meaning compared, which code cannot do;

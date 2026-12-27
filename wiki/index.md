@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-26 · Pages: 404
+Last updated: 2026-12-27 · Pages: 405
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -209,6 +209,7 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 Newest first. They record what was true on their date and are not updated.
 
 - [[evaluations/latency-2026-12-26]]: Session load round trips, before and after (2026-12-26)
+- [[evaluations/dt-prompt-v3-claude-2026-12-27]]: translation grader prompt v3 against v2, with Claude: works as meant, but our check loses half of the real additions
 - [[evaluations/load-test-2026-12-22]]: Realistic journeys at 200 to 1,000 learners against a staging copy
 - [[evaluations/database-audit-2026-12-22]]: Database audit — speed, data shared, storage size (2026-12-22)
 - [[evaluations/answer-length-distractors-2026-12-13]]: Questions whose right answer is clearly the longest choice: live count and rewrite trial

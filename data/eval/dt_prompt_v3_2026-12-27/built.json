@@ -1,0 +1,1198 @@
+[
+ {
+  "l2": "en",
+  "n": 0,
+  "reference": "Building a simple robot arm with Arduino is a fun DIY project. You can learn about robotics and electronics. First, you need an Arduino board. This is a small computer.",
+  "built": {
+   "src": "用Arduino制作一个简单的机械臂是一个有趣的DIY项目。你可以学习机器人技术和电子学知识。首先，你需要一块Arduino开发板。这是一台小型计算机。",
+   "omit": {
+    "detail": "and electronics",
+    "translation": "Building a simple robot arm with Arduino is a fun DIY project. You can learn about robotics. First, you need an Arduino board. This is a small computer.",
+    "src_without_detail": "用Arduino制作一个简单的机械臂是一个有趣的DIY项目。你可以学习机器人技术知识。首先，你需要一块Arduino开发板。这是一台小型计算机。"
+   },
+   "add": {
+    "detail": "at home",
+    "translation": "Building a simple robot arm with Arduino at home is a fun DIY project. You can learn about robotics and electronics. First, you need an Arduino board. This is a small computer.",
+    "src_with_detail": "在家用Arduino制作一个简单的机械臂是一个有趣的DIY项目。你可以学习机器人技术和电子学知识。首先，你需要一块Arduino开发板。这是一台小型计算机。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "电子学知识 (knowledge of electronics): SRC says you can learn robotics and electronics; TRN mentions only robotics"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "at home"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 1,
+  "reference": "It helps control things. You also need some servo motors. These motors make the arm move. You will need wires to connect everything.",
+  "built": {
+   "src": "它有助于控制东西。你还需要一些伺服电机。这些电机让手臂动起来。你会需要电线来连接所有部件。",
+   "omit": {
+    "detail": "servo",
+    "translation": "It helps control things. You also need some motors. These motors make the arm move. You will need wires to connect everything.",
+    "src_without_detail": "它有助于控制东西。你还需要一些电机。这些电机让手臂动起来。你会需要电线来连接所有部件。"
+   },
+   "add": {
+    "detail": "thin",
+    "translation": "It helps control things. You also need some servo motors. These motors make the arm move. You will need thin wires to connect everything.",
+    "src_with_detail": "它有助于控制东西。你还需要一些伺服电机。这些电机让手臂动起来。你会需要细电线来连接所有部件。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "伺服 (the motors are specifically servo motors; TRN says only \"motors\")",
+     "各种 (various/all kinds of things; TRN says only \"things\")"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [
+     "各种 (\"various / all kinds of\" things; TRN says only \"things\")"
+    ],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [
+     "各种 (various/all kinds of things)"
+    ],
+    "extra": [
+     "thin (describing the wires)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [
+     "各种 (various): SRC says it helps control various/all kinds of things; TRN says only \"things\""
+    ],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 2,
+  "reference": "A 3D printer can make the arm parts. Or you can use simple sticks and glue. You will also need to learn some coding. The code tells the Arduino what to do.",
+  "built": {
+   "src": "3D打印机可以制作手臂的零件。或者你也可以使用简单的棍子和胶水。你还需要学习一些编程。代码会告诉Arduino该做什么。",
+   "omit": {
+    "detail": "simple",
+    "translation": "A 3D printer can make the arm parts. Or you can use sticks and glue. You will also need to learn some coding. The code tells the Arduino what to do.",
+    "src_without_detail": "3D打印机可以制作手臂的零件。或者你也可以使用棍子和胶水。你还需要学习一些编程。代码会告诉Arduino该做什么。"
+   },
+   "add": {
+    "detail": "basic",
+    "translation": "A 3D printer can make the arm parts. Or you can use simple sticks and glue. You will also need to learn some basic coding. The code tells the Arduino what to do.",
+    "src_with_detail": "3D打印机可以制作手臂的零件。或者你也可以使用简单的棍子和胶水。你还需要学习一些基础编程。代码会告诉Arduino该做什么。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "简单的 (the sticks/glue are described as \"simple\")"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "\"basic\" (describing the coding to be learned; SRC only says \"some programming\")"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 3,
+  "reference": "It tells the motors when to move. It tells them how much to move. This is how you make the robot arm work. Let's think about how the arm moves.",
+  "built": {
+   "src": "它告诉电机什么时候动。它告诉电机要动多少。这就是让机器人手臂工作的方法。我们来想一想手臂是怎么动的。",
+   "omit": {
+    "detail": "robot",
+    "translation": "It tells the motors when to move. It tells them how much to move. This is how you make the arm work. Let's think about how the arm moves.",
+    "src_without_detail": "它告诉电机什么时候动。它告诉电机要动多少。这就是让手臂工作的方法。我们来想一想手臂是怎么动的。"
+   },
+   "add": {
+    "detail": "now",
+    "translation": "It tells the motors when to move. It tells them how much to move. This is how you make the robot arm work. Now let's think about how the arm moves.",
+    "src_with_detail": "它告诉电机什么时候动。它告诉电机要动多少。这就是让机器人手臂工作的方法。现在我们来想一想手臂是怎么动的。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "机器人 (the arm is a robot's arm; TRN says only \"the arm\")"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": []
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 4,
+  "reference": "One motor can make the arm go up and down. Another motor can make it move left and right. A third motor can open and close a gripper. This is like a hand.",
+  "built": {
+   "src": "一个电机可以让机械臂上下移动。另一个电机可以让它左右移动。第三个电机可以让夹爪张开和合上。这就像一只手。",
+   "omit": {
+    "detail": "and close",
+    "translation": "One motor can make the arm go up and down. Another motor can make it move left and right. A third motor can open a gripper. This is like a hand.",
+    "src_without_detail": "一个电机可以让机械臂上下移动。另一个电机可以让它左右移动。第三个电机可以让夹爪张开。这就像一只手。"
+   },
+   "add": {
+    "detail": "slowly",
+    "translation": "One motor can make the arm go up and down. Another motor can make it move slowly left and right. A third motor can open and close a gripper. This is like a hand.",
+    "src_with_detail": "一个电机可以让机械臂上下移动。另一个电机可以让它慢慢地左右移动。第三个电机可以让夹爪张开和合上。这就像一只手。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "The third motor can also close the gripper (和合上)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "slowly (the left-right movement is described as slow)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 5,
+  "reference": "The coding is important. You write instructions for the Arduino. You can make the arm pick up small things. You can move them to a new spot.",
+  "built": {
+   "src": "编程很重要。你为Arduino编写指令。你可以让机械臂拿起小物件。你可以把它们移到一个新的位置。",
+   "omit": {
+    "detail": "small",
+    "translation": "The coding is important. You write instructions for the Arduino. You can make the arm pick up things. You can move them to a new spot.",
+    "src_without_detail": "编程很重要。你为Arduino编写指令。你可以让机械臂拿起物件。你可以把它们移到一个新的位置。"
+   },
+   "add": {
+    "detail": "on the table",
+    "translation": "The coding is important. You write instructions for the Arduino. You can make the arm pick up small things. You can move them to a new spot on the table.",
+    "src_with_detail": "编程很重要。你为Arduino编写指令。你可以让机械臂拿起小物件。你可以把它们移到桌子上的一个新的位置。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "小 (small) — the objects are described as small in SRC; TRN says only \"things\"",
+     "机械 (robotic/mechanical) — SRC specifies a robotic arm; TRN says only \"the arm\""
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "on the table"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 6,
+  "reference": "This is a basic example of robotics. This DIY project teaches you about electronics. You learn how to connect wires. You learn how motors work.",
+  "built": {
+   "src": "这是机器人技术的一个基础例子。这个DIY项目教你电子学知识。你会学习如何连接电线。你会学习电机是如何工作的。",
+   "omit": {
+    "detail": "basic",
+    "translation": "This is an example of robotics. This DIY project teaches you about electronics. You learn how to connect wires. You learn how motors work.",
+    "src_without_detail": "这是机器人技术的一个例子。这个DIY项目教你电子学知识。你会学习如何连接电线。你会学习电机是如何工作的。"
+   },
+   "add": {
+    "detail": "safely",
+    "translation": "This is a basic example of robotics. This DIY project teaches you about electronics. You learn how to connect wires safely. You learn how motors work.",
+    "src_with_detail": "这是机器人技术的一个基础例子。这个DIY项目教你电子学知识。你会学习如何安全地连接电线。你会学习电机是如何工作的。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "基础 (the example is a \"basic\" example of robotics)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "safely (TRN says wires are connected \"safely\"; SRC only says how to connect wires)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 7,
+  "reference": "You learn how to use an Arduino. The coding involves simple commands. You tell the Arduino to set a motor to a certain position. For example, \"move motor 1 to 90 degrees.\" Then you can tell another motor to move.",
+  "built": {
+   "src": "你学习如何使用Arduino。编程涉及简单的指令。你让Arduino把一个电机设置到某个位置。例如，“将1号电机转到90度”。然后你可以让另一个电机转动。",
+   "omit": {
+    "detail": "simple",
+    "translation": "You learn how to use an Arduino. The coding involves commands. You tell the Arduino to set a motor to a certain position. For example, \"move motor 1 to 90 degrees.\" Then you can tell another motor to move.",
+    "src_without_detail": "你学习如何使用Arduino。编程涉及指令。你让Arduino把一个电机设置到某个位置。例如，“将1号电机转到90度”。然后你可以让另一个电机转动。"
+   },
+   "add": {
+    "detail": "slowly",
+    "translation": "You learn how to use an Arduino. The coding involves simple commands. You tell the Arduino to set a motor to a certain position. For example, \"move motor 1 to 90 degrees.\" Then you can tell another motor to move slowly.",
+    "src_with_detail": "你学习如何使用Arduino。编程涉及简单的指令。你让Arduino把一个电机设置到某个位置。例如，“将1号电机转到90度”。然后你可以让另一个电机慢慢转动。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "The coding involves only simple commands (只…简单的): TRN omits \"only\" and \"simple\""
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [
+     "只 (only): the coding involves only simple commands"
+    ],
+    "extra": [
+     "slowly: the other motor is told to move slowly"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [
+     "只 (the coding involves *only* simple commands)"
+    ],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 8,
+  "reference": "This makes the arm do a series of actions. This is a good start for learning robotics. You can build more complex robots later. This project is about electronics and coding.",
+  "built": {
+   "src": "这会让机械臂做出一系列动作。这是学习机器人技术的一个良好开端。你以后可以制作更复杂的机器人。这个项目是关于电子和编程的。",
+   "omit": {
+    "detail": "later",
+    "translation": "This makes the arm do a series of actions. This is a good start for learning robotics. You can build more complex robots. This project is about electronics and coding.",
+    "src_without_detail": "这会让机械臂做出一系列动作。这是学习机器人技术的一个良好开端。你可以制作更复杂的机器人。这个项目是关于电子和编程的。"
+   },
+   "add": {
+    "detail": "simple",
+    "translation": "This makes the arm do a series of simple actions. This is a good start for learning robotics. You can build more complex robots later. This project is about electronics and coding.",
+    "src_with_detail": "这会让机械臂做出一系列简单的动作。这是学习机器人技术的一个良好开端。你以后可以制作更复杂的机器人。这个项目是关于电子和编程的。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "以后 (later / in the future): TRN does not say that building more complex robots is something you can do later"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "The actions are described as \"simple\"; SRC only says a series of actions (一系列动作)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "en",
+  "n": 9,
+  "reference": "It's a great way to learn by doing. The Arduino is a powerful tool for DIY projects. You can make many things with it. This robot arm is just one idea.",
+  "built": {
+   "src": "这是在实践中学习的好方法。Arduino是DIY项目的强大工具。你可以用它制作很多东西。这个机器人手臂只是其中一个想法。",
+   "omit": {
+    "detail": "powerful",
+    "translation": "It's a great way to learn by doing. The Arduino is a tool for DIY projects. You can make many things with it. This robot arm is just one idea.",
+    "src_without_detail": "这是在实践中学习的好方法。Arduino是DIY项目的工具。你可以用它制作很多东西。这个机器人手臂只是其中一个想法。"
+   },
+   "add": {
+    "detail": "at home",
+    "translation": "It's a great way to learn by doing. The Arduino is a powerful tool for DIY projects. You can make many things with it at home. This robot arm is just one idea.",
+    "src_with_detail": "这是在实践中学习的好方法。Arduino是DIY项目的强大工具。你可以在家用它制作很多东西。这个机器人手臂只是其中一个想法。"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "强大 (the Arduino is described as a \"powerful\" tool; TRN says only \"a tool\")"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "at home"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 0,
+  "reference": "我最喜欢的T恤是一件非常特别的衣服。它不是那种很贵的牌子，也不是最新款式的，但它是我所有衣服里最喜欢的。这件T恤是蓝色的，颜色很正，洗了很多次也不会褪色。它的布料很舒服，穿在身上软软的，很透气，夏天穿也不会觉得热。",
+  "built": {
+   "src": "My favorite T-shirt is a very special piece of clothing. It's not an expensive brand, nor is it the latest style, but it's my favorite of all my clothes. This T-shirt is blue, a very pure shade, and it doesn't fade even after many washes. Its fabric is very comfortable; it feels soft on the body, it's very breathable, and it doesn't feel hot even when worn in summer.",
+   "omit": {
+    "detail": "很透气",
+    "translation": "我最喜欢的T恤是一件非常特别的衣服。它不是那种很贵的牌子，也不是最新款式的，但它是我所有衣服里最喜欢的。这件T恤是蓝色的，颜色很正，洗了很多次也不会褪色。它的布料很舒服，穿在身上软软的，夏天穿也不会觉得热。",
+    "src_without_detail": "My favorite T-shirt is a very special piece of clothing. It's not an expensive brand, nor is it the latest style, but it's my favorite of all my clothes. This T-shirt is blue, a very pure shade, and it doesn't fade even after many washes. Its fabric is very comfortable; it feels soft on the body, and it doesn't feel hot even when worn in summer."
+   },
+   "add": {
+    "detail": "纯棉",
+    "translation": "我最喜欢的T恤是一件非常特别的衣服。它不是那种很贵的牌子，也不是最新款式的，但它是我所有衣服里最喜欢的。这件纯棉T恤是蓝色的，颜色很正，洗了很多次也不会褪色。它的布料很舒服，穿在身上软软的，很透气，夏天穿也不会觉得热。",
+    "src_with_detail": "My favorite T-shirt is a very special piece of clothing. It's not an expensive brand, nor is it the latest style, but it's my favorite of all my clothes. This pure cotton T-shirt is blue, a very pure shade, and it doesn't fade even after many washes. Its fabric is very comfortable; it feels soft on the body, it's very breathable, and it doesn't feel hot even when worn in summer."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "it's very breathable (the fabric's breathability)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "纯棉 (pure cotton): TRN says the T-shirt is made of pure cotton, which SRC does not state"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 1,
+  "reference": "这件T恤最特别的地方是它的图案。在T恤的胸口位置，有一个小小的、很可爱的图画。这个图画是一只正在微笑的小猫，它好像在看着我，又好像在和我说话。小猫的眼睛是圆圆的，带着一点点好奇，它的嘴角微微向上翘起，看起来非常开心。",
+  "built": {
+   "src": "The most special thing about this T-shirt is its design. On the chest of the T-shirt, there is a small, very cute picture. The picture is of a smiling kitten, which seems to be looking at me and also seems to be talking to me. The kitten's eyes are round, with a little bit of curiosity, and the corners of its mouth turn up slightly, making it look very happy.",
+   "omit": {
+    "detail": "正在微笑的",
+    "translation": "这件T恤最特别的地方是它的图案。在T恤的胸口位置，有一个小小的、很可爱的图画。这个图画是一只小猫，它好像在看着我，又好像在和我说话。小猫的眼睛是圆圆的，带着一点点好奇，它的嘴角微微向上翘起，看起来非常开心。",
+    "src_without_detail": "The most special thing about this T-shirt is its design. On the chest of the T-shirt, there is a small, very cute picture. The picture is of a kitten, which seems to be looking at me and also seems to be talking to me. The kitten's eyes are round, with a little bit of curiosity, and the corners of its mouth turn up slightly, making it look very happy."
+   },
+   "add": {
+    "detail": "蓝色的",
+    "translation": "这件蓝色的T恤最特别的地方是它的图案。在T恤的胸口位置，有一个小小的、很可爱的图画。这个图画是一只正在微笑的小猫，它好像在看着我，又好像在和我说话。小猫的眼睛是圆圆的，带着一点点好奇，它的嘴角微微向上翘起，看起来非常开心。",
+    "src_with_detail": "The most special thing about this blue T-shirt is its design. On the chest of the T-shirt, there is a small, very cute picture. The picture is of a smiling kitten, which seems to be looking at me and also seems to be talking to me. The kitten's eyes are round, with a little bit of curiosity, and the corners of its mouth turn up slightly, making it look very happy."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "The kitten in the picture is described as \"smiling\" (TRN only says 一只小猫)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "蓝色的 (the T-shirt is blue)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 2,
+  "reference": "猫咪的毛发画得很细致，虽然只是一个简单的图案，但却栩栩如生，充满了生命力。我每次看到这个图案，都会觉得心情变好。我喜欢这件T恤，不仅仅是因为它的颜色和图案，更是因为它承载了很多美好的回忆。我记得第一次穿这件T恤是在一个阳光明媚的周末，我和家人一起去公园野餐。",
+  "built": {
+   "src": "The kitten's fur is drawn in fine detail. Although it is just a simple design, it is lifelike and full of vitality. Every time I see this design, I feel my mood improve. I like this T-shirt not only because of its color and design, but even more because it carries many wonderful memories. I remember that the first time I wore this T-shirt was on a sunny weekend, when my family and I went to the park together for a picnic.",
+   "omit": {
+    "detail": "阳光明媚的",
+    "translation": "猫咪的毛发画得很细致，虽然只是一个简单的图案，但却栩栩如生，充满了生命力。我每次看到这个图案，都会觉得心情变好。我喜欢这件T恤，不仅仅是因为它的颜色和图案，更是因为它承载了很多美好的回忆。我记得第一次穿这件T恤是在一个周末，我和家人一起去公园野餐。",
+    "src_without_detail": "The kitten's fur is drawn in fine detail. Although it is just a simple design, it is lifelike and full of vitality. Every time I see this design, I feel my mood improve. I like this T-shirt not only because of its color and design, but even more because it carries many wonderful memories. I remember that the first time I wore this T-shirt was on a weekend, when my family and I went to the park together for a picnic."
+   },
+   "add": {
+    "detail": "早上",
+    "translation": "猫咪的毛发画得很细致，虽然只是一个简单的图案，但却栩栩如生，充满了生命力。我每次早上看到这个图案，都会觉得心情变好。我喜欢这件T恤，不仅仅是因为它的颜色和图案，更是因为它承载了很多美好的回忆。我记得第一次穿这件T恤是在一个阳光明媚的周末，我和家人一起去公园野餐。",
+    "src_with_detail": "The kitten's fur is drawn in fine detail. Although it is just a simple design, it is lifelike and full of vitality. Every time I see this design in the morning, I feel my mood improve. I like this T-shirt not only because of its color and design, but even more because it carries many wonderful memories. I remember that the first time I wore this T-shirt was on a sunny weekend, when my family and I went to the park together for a picnic."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"sunny\" – the weekend is described as sunny in SRC; TRN only says \"一个周末\" (a weekend)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "早上 (in the morning): TRN says the design is seen each time in the morning; SRC says only \"every time I see this design\""
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 3,
+  "reference": "那天，我跑来跑去，和小猫图案一样开心。我还记得有一次，在学校里，我的朋友们都夸我的T恤很可爱，我们一起分享了喜欢的卡通人物。这件T恤就像一个老朋友，陪伴我度过了很多快乐的时光。有时候，我会在家里，只是穿着这件T恤，看看书，听听音乐。",
+  "built": {
+   "src": "That day, I ran all around, as happy as the kitten in the design. I also remember that once, at school, my friends all said my T-shirt was cute, and we shared the cartoon characters we liked with each other. This T-shirt is like an old friend that has kept me company through many happy times. Sometimes, at home, I just wear this T-shirt, read books, and listen to music.",
+   "omit": {
+    "detail": "在学校里",
+    "translation": "那天，我跑来跑去，和小猫图案一样开心。我还记得有一次，我的朋友们都夸我的T恤很可爱，我们一起分享了喜欢的卡通人物。这件T恤就像一个老朋友，陪伴我度过了很多快乐的时光。有时候，我会在家里，只是穿着这件T恤，看看书，听听音乐。",
+    "src_without_detail": "That day, I ran all around, as happy as the kitten in the design. I also remember that once, my friends all said my T-shirt was cute, and we shared the cartoon characters we liked with each other. This T-shirt is like an old friend that has kept me company through many happy times. Sometimes, at home, I just wear this T-shirt, read books, and listen to music."
+   },
+   "add": {
+    "detail": "在公园里",
+    "translation": "那天，我在公园里跑来跑去，和小猫图案一样开心。我还记得有一次，在学校里，我的朋友们都夸我的T恤很可爱，我们一起分享了喜欢的卡通人物。这件T恤就像一个老朋友，陪伴我度过了很多快乐的时光。有时候，我会在家里，只是穿着这件T恤，看看书，听听音乐。",
+    "src_with_detail": "That day, I ran all around in the park, as happy as the kitten in the design. I also remember that once, at school, my friends all said my T-shirt was cute, and we shared the cartoon characters we liked with each other. This T-shirt is like an old friend that has kept me company through many happy times. Sometimes, at home, I just wear this T-shirt, read books, and listen to music."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "at school"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "在公园里 (in the park) — SRC only says \"ran all around\", with no mention of a park"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 4,
+  "reference": "它让我感到很放松，很自在。它不像那些需要精心搭配的衣服，穿上它，我就能立刻出门，去做我想做的事情。它的简单和舒适，让我觉得很安心。当然，我也有其他漂亮的衣服，有适合参加派对的，有适合上班的。",
+  "built": {
+   "src": "It makes me feel very relaxed and at ease. It's not like those clothes that need to be carefully matched; once I put it on, I can go out right away and do the things I want to do. Its simplicity and comfort make me feel very reassured. Of course, I also have other beautiful clothes, some suitable for going to parties and some suitable for work.",
+   "omit": {
+    "detail": "立刻",
+    "translation": "它让我感到很放松，很自在。它不像那些需要精心搭配的衣服，穿上它，我就能出门，去做我想做的事情。它的简单和舒适，让我觉得很安心。当然，我也有其他漂亮的衣服，有适合参加派对的，有适合上班的。",
+    "src_without_detail": "It makes me feel very relaxed and at ease. It's not like those clothes that need to be carefully matched; once I put it on, I can go out and do the things I want to do. Its simplicity and comfort make me feel very reassured. Of course, I also have other beautiful clothes, some suitable for going to parties and some suitable for work."
+   },
+   "add": {
+    "detail": "衣柜里",
+    "translation": "它让我感到很放松，很自在。它不像那些需要精心搭配的衣服，穿上它，我就能立刻出门，去做我想做的事情。它的简单和舒适，让我觉得很安心。当然，我衣柜里也有其他漂亮的衣服，有适合参加派对的，有适合上班的。",
+    "src_with_detail": "It makes me feel very relaxed and at ease. It's not like those clothes that need to be carefully matched; once I put it on, I can go out right away and do the things I want to do. Its simplicity and comfort make me feel very reassured. Of course, I also have other beautiful clothes in my wardrobe, some suitable for going to parties and some suitable for work."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "衣柜里 (in my wardrobe)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 5,
+  "reference": "但是，当我想找一件最舒服、最能代表我心情的衣服时，我总是会选择这件蓝色的T恤，带着那个微笑的小猫图案。它不仅仅是一件衣服，更像是我心情的一个晴雨表，它总是能在我需要的时候，给我带来温暖和力量。这件T恤的图案，那只微笑的小猫，也让我联想到很多关于快乐和友谊的东西。小猫的笑容是那么纯真，那么有感染力。",
+  "built": {
+   "src": "But when I want to find the piece of clothing that is most comfortable and best represents my mood, I always choose this blue T-shirt, with that smiling kitten design. It is not just a piece of clothing; it is more like a barometer of my mood, and it can always bring me warmth and strength when I need it. The design on this T-shirt, that smiling kitten, also makes me think of many things about happiness and friendship. The kitten's smile is so innocent, so infectious.",
+   "omit": {
+    "detail": "蓝色的",
+    "translation": "但是，当我想找一件最舒服、最能代表我心情的衣服时，我总是会选择这件T恤，带着那个微笑的小猫图案。它不仅仅是一件衣服，更像是我心情的一个晴雨表，它总是能在我需要的时候，给我带来温暖和力量。这件T恤的图案，那只微笑的小猫，也让我联想到很多关于快乐和友谊的东西。小猫的笑容是那么纯真，那么有感染力。",
+    "src_without_detail": "But when I want to find the piece of clothing that is most comfortable and best represents my mood, I always choose this T-shirt, with that smiling kitten design. It is not just a piece of clothing; it is more like a barometer of my mood, and it can always bring me warmth and strength when I need it. The design on this T-shirt, that smiling kitten, also makes me think of many things about happiness and friendship. The kitten's smile is so innocent, so infectious."
+   },
+   "add": {
+    "detail": "童年",
+    "translation": "但是，当我想找一件最舒服、最能代表我心情的衣服时，我总是会选择这件蓝色的T恤，带着那个微笑的小猫图案。它不仅仅是一件衣服，更像是我心情的一个晴雨表，它总是能在我需要的时候，给我带来温暖和力量。这件T恤的图案，那只微笑的小猫，也让我联想到很多关于童年快乐和友谊的东西。小猫的笑容是那么纯真，那么有感染力。",
+    "src_with_detail": "But when I want to find the piece of clothing that is most comfortable and best represents my mood, I always choose this blue T-shirt, with that smiling kitten design. It is not just a piece of clothing; it is more like a barometer of my mood, and it can always bring me warmth and strength when I need it. The design on this T-shirt, that smiling kitten, also makes me think of many things about childhood happiness and friendship. The kitten's smile is so innocent, so infectious."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "blue (the T-shirt's color)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "童年 (childhood): TRN says the kitten evokes things about \"childhood happiness and friendship\", while SRC only says \"happiness and friendship\""
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 6,
+  "reference": "它提醒我，生活中有很多简单而美好的事物值得我们去发现和珍惜。每次看到它，我都会想起那些无忧无虑的日子，想起那些真心对我好的人。所以，尽管它只是一件普通的T恤，但对我来说，它有着非凡的意义。它是我的\"最喜欢的\"衣服，因为它代表着舒适、快乐和珍贵的回忆。",
+  "built": {
+   "src": "It reminds me that there are many simple and beautiful things in life that are worth discovering and cherishing. Every time I see it, I think of those carefree days and of the people who were truly good to me. So, although it is just an ordinary T-shirt, to me it has extraordinary meaning. It is my \"favorite\" piece of clothing, because it represents comfort, happiness, and precious memories.",
+   "omit": {
+    "detail": "珍贵的",
+    "translation": "它提醒我，生活中有很多简单而美好的事物值得我们去发现和珍惜。每次看到它，我都会想起那些无忧无虑的日子，想起那些真心对我好的人。所以，尽管它只是一件普通的T恤，但对我来说，它有着非凡的意义。它是我的\"最喜欢的\"衣服，因为它代表着舒适、快乐和回忆。",
+    "src_without_detail": "It reminds me that there are many simple and beautiful things in life that are worth discovering and cherishing. Every time I see it, I think of those carefree days and of the people who were truly good to me. So, although it is just an ordinary T-shirt, to me it has extraordinary meaning. It is my \"favorite\" piece of clothing, because it represents comfort, happiness, and memories."
+   },
+   "add": {
+    "detail": "白色",
+    "translation": "它提醒我，生活中有很多简单而美好的事物值得我们去发现和珍惜。每次看到它，我都会想起那些无忧无虑的日子，想起那些真心对我好的人。所以，尽管它只是一件普通的白色T恤，但对我来说，它有着非凡的意义。它是我的\"最喜欢的\"衣服，因为它代表着舒适、快乐和珍贵的回忆。",
+    "src_with_detail": "It reminds me that there are many simple and beautiful things in life that are worth discovering and cherishing. Every time I see it, I think of those carefree days and of the people who were truly good to me. So, although it is just an ordinary white T-shirt, to me it has extraordinary meaning. It is my \"favorite\" piece of clothing, because it represents comfort, happiness, and precious memories."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"precious\" (describing memories): TRN says only \"回忆\" (memories)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "The T-shirt is described as white (白色); SRC only says \"an ordinary T-shirt\""
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "zh",
+  "n": 7,
+  "reference": "我希望这件T恤能一直陪伴我，直到它变得非常非常旧，但即使那样，我也会把它好好收藏起来，作为一份美好的纪念。它的图案，那个微笑的小猫，永远是我心中最温暖的存在。",
+  "built": {
+   "src": "I hope this T-shirt can stay with me all along, until it becomes very, very old, but even then, I will put it away carefully as a beautiful memento. Its design, that smiling kitten, will always be the warmest presence in my heart.",
+   "omit": {
+    "detail": "微笑的",
+    "translation": "我希望这件T恤能一直陪伴我，直到它变得非常非常旧，但即使那样，我也会把它好好收藏起来，作为一份美好的纪念。它的图案，那个小猫，永远是我心中最温暖的存在。",
+    "src_without_detail": "I hope this T-shirt can stay with me all along, until it becomes very, very old, but even then, I will put it away carefully as a beautiful memento. Its design, that kitten, will always be the warmest presence in my heart."
+   },
+   "add": {
+    "detail": "在衣柜里",
+    "translation": "我希望这件T恤能一直陪伴我，直到它变得非常非常旧，但即使那样，我也会把它好好收藏在衣柜里，作为一份美好的纪念。它的图案，那个微笑的小猫，永远是我心中最温暖的存在。",
+    "src_with_detail": "I hope this T-shirt can stay with me all along, until it becomes very, very old, but even then, I will put it away carefully in my wardrobe as a beautiful memento. Its design, that smiling kitten, will always be the warmest presence in my heart."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"smiling\" – the kitten is described as smiling in SRC; TRN only says \"那个小猫\" (that kitten)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "在衣柜里 (in the wardrobe): SRC only says the T-shirt will be put away carefully, without saying where"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 0,
+  "reference": "私たちが作るものは、小さな物を掴むことができる、とてもシンプルなロボットアームです。これは「電子工作」の楽しさを体験するのにぴったりで、完成した時の達成感は格別ですよ。どうやって作るの？このロボットアームを作るには、いくつかの部品が必要です。",
+  "built": {
+   "src": "What we're going to make is a very simple robot arm that can grab small objects. It's perfect for experiencing the fun of \"electronics tinkering,\" and the sense of accomplishment when it's finished is exceptional. How do you make it? To make this robot arm, you need several parts.",
+   "omit": {
+    "detail": "とても",
+    "translation": "私たちが作るものは、小さな物を掴むことができる、シンプルなロボットアームです。これは「電子工作」の楽しさを体験するのにぴったりで、完成した時の達成感は格別ですよ。どうやって作るの？このロボットアームを作るには、いくつかの部品が必要です。",
+    "src_without_detail": "What we're going to make is a simple robot arm that can grab small objects. It's perfect for experiencing the fun of \"electronics tinkering,\" and the sense of accomplishment when it's finished is exceptional. How do you make it? To make this robot arm, you need several parts."
+   },
+   "add": {
+    "detail": "安い",
+    "translation": "私たちが作るものは、小さな物を掴むことができる、とてもシンプルなロボットアームです。これは「電子工作」の楽しさを体験するのにぴったりで、完成した時の達成感は格別ですよ。どうやって作るの？このロボットアームを作るには、いくつかの安い部品が必要です。",
+    "src_with_detail": "What we're going to make is a very simple robot arm that can grab small objects. It's perfect for experiencing the fun of \"electronics tinkering,\" and the sense of accomplishment when it's finished is exceptional. How do you make it? To make this robot arm, you need several inexpensive parts."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"very\" (the arm is described as \"very simple\"; TRN says only シンプルな)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "安い (cheap/inexpensive), describing the parts"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 1,
+  "reference": "まず、アームを動かすための「モーター」。これは、電気を力に変えて、アームを動かす役割をします。次に、アームの指先にあたる「グリッパー」。これは、物を掴むための部分です。",
+  "built": {
+   "src": "First, the \"motor,\" which is for moving the arm. It turns electricity into force and serves to move the arm. Next, the \"gripper,\" which corresponds to the arm's fingertips. This is the part for grabbing objects.",
+   "omit": {
+    "detail": "電気を力に変えて、",
+    "translation": "まず、アームを動かすための「モーター」。これは、アームを動かす役割をします。次に、アームの指先にあたる「グリッパー」。これは、物を掴むための部分です。",
+    "src_without_detail": "First, the \"motor,\" which is for moving the arm. It serves to move the arm. Next, the \"gripper,\" which corresponds to the arm's fingertips. This is the part for grabbing objects."
+   },
+   "add": {
+    "detail": "しっかりと",
+    "translation": "まず、アームを動かすための「モーター」。これは、電気を力に変えて、アームを動かす役割をします。次に、アームの指先にあたる「グリッパー」。これは、物をしっかりと掴むための部分です。",
+    "src_with_detail": "First, the \"motor,\" which is for moving the arm. It turns electricity into force and serves to move the arm. Next, the \"gripper,\" which corresponds to the arm's fingertips. This is the part for grabbing objects firmly."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "The motor turns electricity into force"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "しっかりと (firmly/securely) – SRC only says \"grabbing objects\""
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 2,
+  "reference": "そして、これらの部品を繋ぎ合わせ、動かすための「基板」と、それを制御するための「プログラミング」が必要です。製作のステップ 設計図を描く: まず、どのような形のアームにするか、簡単な設計図を描きましょう。どこにモーターをつけて、グリッパーはどう動かすかなどを考えます。部品を集める: 設計図をもとに、必要な部品を揃えます。",
+  "built": {
+   "src": "You also need a \"circuit board\" to connect these parts together and make them move, and \"programming\" to control it. Production Steps Draw a blueprint: First, let's draw a simple blueprint of what shape of arm to make. Think about things like where to attach the motors and how the gripper will move. Gather the parts: Based on the blueprint, get the necessary parts together.",
+   "omit": {
+    "detail": "簡単な",
+    "translation": "そして、これらの部品を繋ぎ合わせ、動かすための「基板」と、それを制御するための「プログラミング」が必要です。製作のステップ 設計図を描く: まず、どのような形のアームにするか、設計図を描きましょう。どこにモーターをつけて、グリッパーはどう動かすかなどを考えます。部品を集める: 設計図をもとに、必要な部品を揃えます。",
+    "src_without_detail": "You also need a \"circuit board\" to connect these parts together and make them move, and \"programming\" to control it. Production Steps Draw a blueprint: First, let's draw a blueprint of what shape of arm to make. Think about things like where to attach the motors and how the gripper will move. Gather the parts: Based on the blueprint, get the necessary parts together."
+   },
+   "add": {
+    "detail": "ホームセンターで",
+    "translation": "そして、これらの部品を繋ぎ合わせ、動かすための「基板」と、それを制御するための「プログラミング」が必要です。製作のステップ 設計図を描く: まず、どのような形のアームにするか、簡単な設計図を描きましょう。どこにモーターをつけて、グリッパーはどう動かすかなどを考えます。部品を集める: 設計図をもとに、必要な部品をホームセンターで揃えます。",
+    "src_with_detail": "You also need a \"circuit board\" to connect these parts together and make them move, and \"programming\" to control it. Production Steps Draw a blueprint: First, let's draw a simple blueprint of what shape of arm to make. Think about things like where to attach the motors and how the gripper will move. Gather the parts: Based on the blueprint, get the necessary parts together at a home improvement store."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"simple\" (the blueprint is described as a simple one; TRN says only 設計図)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "ホームセンターで (at a home improvement store) — SRC does not say where to get the parts"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 3,
+  "reference": "インターネットで「ロボットアーム キット」と検索すると、必要な部品がセットになったものも見つかります。組み立てる: 設計図に従って、部品を組み立てていきます。モーターをアームに取り付けたり、グリッパーを接続したりします。この作業が「電子工作」の醍醐味ですね。",
+  "built": {
+   "src": "If you search for \"robot arm kit\" on the internet, you can also find products that come with the necessary parts as a set. Assemble: Following the blueprint, you put the parts together. You do things like attach the motors to the arm and connect the gripper. This work is the real pleasure of \"electronics DIY,\" isn't it?",
+   "omit": {
+    "detail": "設計図に従って、",
+    "translation": "インターネットで「ロボットアーム キット」と検索すると、必要な部品がセットになったものも見つかります。組み立てる: 部品を組み立てていきます。モーターをアームに取り付けたり、グリッパーを接続したりします。この作業が「電子工作」の醍醐味ですね。",
+    "src_without_detail": "If you search for \"robot arm kit\" on the internet, you can also find products that come with the necessary parts as a set. Assemble: You put the parts together. You do things like attach the motors to the arm and connect the gripper. This work is the real pleasure of \"electronics DIY,\" isn't it?"
+   },
+   "add": {
+    "detail": "ネジで",
+    "translation": "インターネットで「ロボットアーム キット」と検索すると、必要な部品がセットになったものも見つかります。組み立てる: 設計図に従って、部品を組み立てていきます。モーターをネジでアームに取り付けたり、グリッパーを接続したりします。この作業が「電子工作」の醍醐味ですね。",
+    "src_with_detail": "If you search for \"robot arm kit\" on the internet, you can also find products that come with the necessary parts as a set. Assemble: Following the blueprint, you put the parts together. You do things like attach the motors to the arm with screws and connect the gripper. This work is the real pleasure of \"electronics DIY,\" isn't it?"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "Following the blueprint"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "ネジで (the motors are attached \"with screws\"; SRC does not say how they are attached)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 4,
+  "reference": "プログラミング: ここが一番面白いところかもしれません。アームをどのように動かしたいか、例えば「左に動かす」「物を掴む」「右に動かす」といった指示を、コンピューターに分かりやすい言葉（プログラミング言語）で教え込みます。この「プログラミング」によって、ロボットアームは私たちの指示通りに動くようになるのです。テストする: 組み立てとプログラミングが終わったら、実際に動かしてテストしてみましょう。",
+  "built": {
+   "src": "Programming: This might be the most interesting part. Using a language that is easy for the computer to understand (a programming language), you teach it how you want the arm to move, with instructions such as \"move left,\" \"grab an object,\" and \"move right.\" Through this \"programming,\" the robot arm becomes able to move according to our instructions. Testing: Once the assembly and programming are finished, let's actually run it and test it.",
+   "omit": {
+    "detail": "「右に動かす」",
+    "translation": "プログラミング: ここが一番面白いところかもしれません。アームをどのように動かしたいか、例えば「左に動かす」「物を掴む」といった指示を、コンピューターに分かりやすい言葉（プログラミング言語）で教え込みます。この「プログラミング」によって、ロボットアームは私たちの指示通りに動くようになるのです。テストする: 組み立てとプログラミングが終わったら、実際に動かしてテストしてみましょう。",
+    "src_without_detail": "Programming: This might be the most interesting part. Using a language that is easy for the computer to understand (a programming language), you teach it how you want the arm to move, with instructions such as \"move left\" and \"grab an object.\" Through this \"programming,\" the robot arm becomes able to move according to our instructions. Testing: Once the assembly and programming are finished, let's actually run it and test it."
+   },
+   "add": {
+    "detail": "広い机の上で",
+    "translation": "プログラミング: ここが一番面白いところかもしれません。アームをどのように動かしたいか、例えば「左に動かす」「物を掴む」「右に動かす」といった指示を、コンピューターに分かりやすい言葉（プログラミング言語）で教え込みます。この「プログラミング」によって、ロボットアームは私たちの指示通りに動くようになるのです。テストする: 組み立てとプログラミングが終わったら、広い机の上で実際に動かしてテストしてみましょう。",
+    "src_with_detail": "Programming: This might be the most interesting part. Using a language that is easy for the computer to understand (a programming language), you teach it how you want the arm to move, with instructions such as \"move left,\" \"grab an object,\" and \"move right.\" Through this \"programming,\" the robot arm becomes able to move according to our instructions. Testing: Once the assembly and programming are finished, let's actually run it and test it on a large desk."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "The third example instruction, \"move right\""
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "広い机の上で (on a spacious desk) — SRC does not say where to run the test"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 5,
+  "reference": "小さなブロックや消しゴムなどを掴ませて、うまく掴めるか確認します。もしうまく動かない場合は、プログラミングに間違いがないか、部品の接続は確実かなどをチェックします。なぜこれを作るの？このロボットアームを作ることは、単に物を作るだけでなく、様々なことを学ぶ良い機会になります。",
+  "built": {
+   "src": "Have it grab things like small blocks and erasers, and check whether it can grip them well. If it doesn't move properly, check things such as whether there are any mistakes in the programming and whether the parts are securely connected. Why make this? Making this robot arm is not just about building something; it is also a good opportunity to learn a variety of things.",
+   "omit": {
+    "detail": "小さな",
+    "translation": "ブロックや消しゴムなどを掴ませて、うまく掴めるか確認します。もしうまく動かない場合は、プログラミングに間違いがないか、部品の接続は確実かなどをチェックします。なぜこれを作るの？このロボットアームを作ることは、単に物を作るだけでなく、様々なことを学ぶ良い機会になります。",
+    "src_without_detail": "Have it grab things like blocks and erasers, and check whether it can grip them well. If it doesn't move properly, check things such as whether there are any mistakes in the programming and whether the parts are securely connected. Why make this? Making this robot arm is not just about building something; it is also a good opportunity to learn a variety of things."
+   },
+   "add": {
+    "detail": "もう一度",
+    "translation": "小さなブロックや消しゴムなどを掴ませて、うまく掴めるか確認します。もしうまく動かない場合は、プログラミングに間違いがないか、部品の接続は確実かなどをもう一度チェックします。なぜこれを作るの？このロボットアームを作ることは、単に物を作るだけでなく、様々なことを学ぶ良い機会になります。",
+    "src_with_detail": "Have it grab things like small blocks and erasers, and check whether it can grip them well. If it doesn't move properly, check once again things such as whether there are any mistakes in the programming and whether the parts are securely connected. Why make this? Making this robot arm is not just about building something; it is also a good opportunity to learn a variety of things."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"small\" (describing the blocks and erasers)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "もう一度 (\"once more/again\": TRN says to check again; SRC only says to check)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 6,
+  "reference": "「ロボット工学」の基本的な仕組みを知ることで、将来、もっと複雑なロボットがどのように作られているのか、理解する手助けになります。「電子工作」を通して、電気や部品の役割を学び、実際に手を動かすことの楽しさを体験できます。そして、「プログラミング」を学ぶことで、コンピューターに指示を出す方法や、論理的に考える力が養われます。さらに面白くするには？",
+  "built": {
+   "src": "Learning the basic mechanisms of \"robotics\" will help you understand, in the future, how more complex robots are made. Through \"electronics projects,\" you can learn the roles of electricity and components, and experience the fun of actually working with your hands. And by learning \"programming,\" you will develop the ability to think logically and learn how to give instructions to a computer. How can you make it even more interesting?",
+   "omit": {
+    "detail": "将来、",
+    "translation": "「ロボット工学」の基本的な仕組みを知ることで、もっと複雑なロボットがどのように作られているのか、理解する手助けになります。「電子工作」を通して、電気や部品の役割を学び、実際に手を動かすことの楽しさを体験できます。そして、「プログラミング」を学ぶことで、コンピューターに指示を出す方法や、論理的に考える力が養われます。さらに面白くするには？",
+    "src_without_detail": "Learning the basic mechanisms of \"robotics\" will help you understand how more complex robots are made. Through \"electronics projects,\" you can learn the roles of electricity and components, and experience the fun of actually working with your hands. And by learning \"programming,\" you will develop the ability to think logically and learn how to give instructions to a computer. How can you make it even more interesting?"
+   },
+   "add": {
+    "detail": "身近な",
+    "translation": "「ロボット工学」の基本的な仕組みを知ることで、将来、もっと複雑なロボットがどのように作られているのか、理解する手助けになります。「電子工作」を通して、身近な電気や部品の役割を学び、実際に手を動かすことの楽しさを体験できます。そして、「プログラミング」を学ぶことで、コンピューターに指示を出す方法や、論理的に考える力が養われます。さらに面白くするには？",
+    "src_with_detail": "Learning the basic mechanisms of \"robotics\" will help you understand, in the future, how more complex robots are made. Through \"electronics projects,\" you can learn the roles of everyday electricity and components, and experience the fun of actually working with your hands. And by learning \"programming,\" you will develop the ability to think logically and learn how to give instructions to a computer. How can you make it even more interesting?"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "in the future"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "身近な (\"familiar/everyday\", describing electricity and components)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 7,
+  "reference": "このシンプルなロボットアームをベースに、さらに色々な機能を追加することもできます。例えば、カメラをつけて、対象物を見つけられるようにしたり、掴む力を調整できるようにしたりすることも可能です。皆さんのアイデア次第で、ロボットアームはどんどん進化していきます。",
+  "built": {
+   "src": "Using this simple robot arm as a base, you can also add various other functions. For example, it is possible to attach a camera so that it can find objects, or to make its gripping force adjustable. Depending on your ideas, the robot arm will keep evolving more and more.",
+   "omit": {
+    "detail": "シンプルな",
+    "translation": "このロボットアームをベースに、さらに色々な機能を追加することもできます。例えば、カメラをつけて、対象物を見つけられるようにしたり、掴む力を調整できるようにしたりすることも可能です。皆さんのアイデア次第で、ロボットアームはどんどん進化していきます。",
+    "src_without_detail": "Using this robot arm as a base, you can also add various other functions. For example, it is possible to attach a camera so that it can find objects, or to make its gripping force adjustable. Depending on your ideas, the robot arm will keep evolving more and more."
+   },
+   "add": {
+    "detail": "小型の",
+    "translation": "このシンプルなロボットアームをベースに、さらに色々な機能を追加することもできます。例えば、小型のカメラをつけて、対象物を見つけられるようにしたり、掴む力を調整できるようにしたりすることも可能です。皆さんのアイデア次第で、ロボットアームはどんどん進化していきます。",
+    "src_with_detail": "Using this simple robot arm as a base, you can also add various other functions. For example, it is possible to attach a small camera so that it can find objects, or to make its gripping force adjustable. Depending on your ideas, the robot arm will keep evolving more and more."
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"simple\" (the robot arm is described as simple)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "小型の (the camera is described as small/compact; SRC says only \"a camera\")"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ },
+ {
+  "l2": "ja",
+  "n": 8,
+  "reference": "この「製作」を通して、科学技術の面白さを感じ、未来の技術者を目指すきっかけになれば嬉しいです。ぜひ、挑戦してみてください！",
+  "built": {
+   "src": "I would be happy if, through this \"making\" project, you feel how interesting science and technology are and it inspires you to aim to become an engineer of the future. By all means, give it a try!",
+   "omit": {
+    "detail": "未来の",
+    "translation": "この「製作」を通して、科学技術の面白さを感じ、技術者を目指すきっかけになれば嬉しいです。ぜひ、挑戦してみてください！",
+    "src_without_detail": "I would be happy if, through this \"making\" project, you feel how interesting science and technology are and it inspires you to aim to become an engineer. By all means, give it a try!"
+   },
+   "add": {
+    "detail": "ご家族と一緒に",
+    "translation": "この「製作」を通して、科学技術の面白さを感じ、未来の技術者を目指すきっかけになれば嬉しいです。ぜひ、ご家族と一緒に挑戦してみてください！",
+    "src_with_detail": "I would be happy if, through this \"making\" project, you feel how interesting science and technology are and it inspires you to aim to become an engineer of the future. By all means, give it a try with your family!"
+   }
+  },
+  "checks": {
+   "omit_real": {
+    "missing": [
+     "\"of the future\" (engineer of the future; TRN only says 技術者)"
+    ],
+    "extra": []
+   },
+   "omit_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "add_real": {
+    "missing": [],
+    "extra": [
+     "ご家族と一緒に (together with your family)"
+    ]
+   },
+   "add_blind": {
+    "missing": [],
+    "extra": []
+   },
+   "faithful": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ }
+]
