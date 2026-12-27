@@ -1,0 +1,27 @@
+{
+ "flagged": 0,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "reported-speech-01-003": {
+   "v": "fix",
+   "note": "'demande que tu restes dîner' is itself good French with another meaning; distractor replaced"
+  },
+  "reported-speech-01-012": {
+   "v": "fix",
+   "note": "after 'a promis' many careful writers keep baisseront; 'avait promis' leaves only the conditional"
+  },
+  "reported-speech-01-028": {
+   "v": "fix",
+   "note": "'ici dehors' is not natural French and ici was lost in the answer"
+  },
+  "reported-speech-01-032": {
+   "v": "fix",
+   "note": "why was too absolute about English and French"
+  }
+ },
+ "guide_notes": [
+  "Change the person, and with a past verb change demain to le lendemain and hier to la veille. -> Change the person when the speaker changes. With a past verb, demain becomes le lendemain and hier becomes la veille if the day is no longer the same."
+ ]
+}

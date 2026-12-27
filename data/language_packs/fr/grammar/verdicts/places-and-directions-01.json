@@ -1,0 +1,33 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "places-and-directions-01-001": {
+   "v": "fix",
+   "note": "habiter dans Bordeaux is possible (inside the city itself)"
+  },
+  "places-and-directions-01-014": {
+   "v": "fix",
+   "note": "acheter du pain en boulangerie is real French"
+  },
+  "places-and-directions-01-017": {
+   "v": "fix",
+   "note": "par le métro is possible"
+  },
+  "places-and-directions-01-024": {
+   "v": "fix",
+   "note": "decoy lacked its capital"
+  },
+  "places-and-directions-01-031": {
+   "v": "fix",
+   "note": "never is too absolute (en Avignon is heard)"
+  }
+ },
+ "guide_notes": [
+  "Typical errors: en Paris, dans Lyon. -> typical errors: en Paris, au Lyon.",
+  "Most countries that end in -e are feminine; le Mexique and le Cambodge are among the exceptions. -> Most countries that end in -e are feminine; le Mexique and le Cambodge are among the exceptions. A masculine country that starts with a vowel takes en: en Iran.",
+  "Coming from a feminine country is de with no article; a masculine country takes du. -> Coming from a feminine country is de with no article; a masculine country takes du, or d' before a vowel (d'Iran); a plural one takes des."
+ ]
+}

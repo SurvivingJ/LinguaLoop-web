@@ -5,7 +5,7 @@
   {
    "key": "cities",
    "label": "à + city",
-   "focus": "à Lyon, de Lyon; Typical errors: en Paris, dans Lyon."
+   "focus": "à Lyon, de Lyon; typical errors: en Paris, au Lyon."
   },
   {
    "key": "countries",
@@ -62,11 +62,11 @@
      "en": "He works in Portugal."
     }
    ],
-   "note": "Most countries that end in -e are feminine; le Mexique and le Cambodge are among the exceptions."
+   "note": "Most countries that end in -e are feminine; le Mexique and le Cambodge are among the exceptions. A masculine country that starts with a vowel takes en: en Iran."
   },
   {
    "sub": "from",
-   "rule": "Coming from a feminine country is de with no article; a masculine country takes du.",
+   "rule": "Coming from a feminine country is de with no article; a masculine country takes du, or d' before a vowel (d'Iran); a plural one takes des.",
    "examples": [
     {
      "tl": "Elle vient d'Espagne.",

@@ -1,0 +1,20 @@
+{
+ "flagged": 0,
+ "fixed": 2,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "subjunctive-past-and-relatives-01-010": {
+   "v": "fix",
+   "note": "rule too absolute"
+  },
+  "subjunctive-past-and-relatives-01-027": {
+   "v": "fix",
+   "note": "alt contradicts the task (start with quel que)"
+  }
+ },
+ "guide_notes": [
+  "Use it when the second action came before the first: je suis content que tu sois venu. -> Use it when the action after que came before the main verb: je suis content que tu sois venu.",
+  "Use the past form if the second action was finished before the first, the present form if it is at the same time or later. -> Use the past form if the action after que was finished before the main verb, the present form if it is at the same time or later."
+ ]
+}

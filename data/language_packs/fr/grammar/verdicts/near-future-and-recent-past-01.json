@@ -1,0 +1,29 @@
+{
+ "flagged": 0,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "near-future-and-recent-past-01-003": {
+   "v": "fix",
+   "note": "'nothing before the infinitive' is too absolute (pronouns, pas)"
+  },
+  "near-future-and-recent-past-01-014": {
+   "v": "fix",
+   "note": "pas does stand before the infinitive, so the why was false"
+  },
+  "near-future-and-recent-past-01-031": {
+   "v": "fix",
+   "note": "'Je viens juste manger, merci' is correct French for 'I'm just here to eat'; added context"
+  },
+  "near-future-and-recent-past-01-040": {
+   "v": "fix",
+   "note": "'only prepositions may not' too absolute"
+  }
+ },
+ "guide_notes": [
+  "Use the present of aller and an infinitive with nothing in between. -> Use the present of aller and an infinitive, with no preposition in between.",
+  "Nothing stands between aller and the infinitive. -> No preposition stands between aller and the infinitive.",
+  "going to: vais + infinitive, nothing in between. -> going to: vais + infinitive, no à or de in between."
+ ]
+}

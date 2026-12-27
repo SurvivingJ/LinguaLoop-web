@@ -1,6 +1,6 @@
 {
  "topic": "si-clauses",
- "summary": "A sentence with if has two halves, and the tense after si decides the other one. Real condition: si plus present, then present, future or command. Imagined condition: si plus imparfait, then conditional. Missed chance: si plus plus-que-parfait, then past conditional. The future and the conditional never follow si meaning if.",
+ "summary": "A sentence with if has two halves, and the tense after si decides the other one. Real condition: si plus present, then present, future or command. Imagined condition: si plus imparfait, then conditional. Missed chance: si plus plus-que-parfait, then usually past conditional (present conditional for a result now: si j'avais étudié, je serais médecin). The future and the conditional never follow si meaning if.",
  "subs": [
   {
    "key": "real",
@@ -78,7 +78,7 @@
   },
   {
    "sub": "no-rais",
-   "rule": "Keep -rais and -rai out of the half that starts with si.",
+   "rule": "Keep -rais and -rai out of the half that starts with si when si means if.",
    "examples": [
     {
      "tl": "Si j'avais su !",
@@ -106,7 +106,7 @@
   },
   {
    "sub": "whether",
-   "rule": "When si means whether, after savoir or demander, any tense can follow, including the future.",
+   "rule": "When si means whether, after savoir or demander, use the tense the meaning needs, including the future and the conditional.",
    "examples": [
     {
      "tl": "Je ne sais pas s'il viendra.",
@@ -157,6 +157,6 @@
   "si + present, future.",
   "si + imparfait, conditional.",
   "si + plus-que-parfait, past conditional.",
-  "si hates -rais."
+  "si meaning if hates -rais."
  ]
 }

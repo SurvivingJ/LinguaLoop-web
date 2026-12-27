@@ -1,0 +1,31 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "gerund-01-019": {
+   "v": "fix",
+   "note": "fronted gerund is also natural"
+  },
+  "gerund-01-022": {
+   "v": "fix",
+   "note": "merci de + infinitive is a polite request, not thanks for something done"
+  },
+  "gerund-01-026": {
+   "v": "fix",
+   "note": "English matched 'elle chante en marchant' better"
+  },
+  "gerund-01-029": {
+   "v": "fix",
+   "note": "the alternative order broke the task 'Start with avant de'"
+  },
+  "gerund-01-038": {
+   "v": "fix",
+   "note": "tomber de son vélo is the natural wording and matches the English"
+  }
+ },
+ "guide_notes": [
+  "The person who does the -ant action is the subject of the main verb. -> The person who does the en plus -ant action is the subject of the main verb."
+ ]
+}

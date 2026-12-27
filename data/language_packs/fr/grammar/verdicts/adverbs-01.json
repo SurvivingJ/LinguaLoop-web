@@ -1,0 +1,36 @@
+{
+ "flagged": 1,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "adverbs-01-003": {
+   "v": "fix",
+   "note": "'baisser plus légèrement que prévu' sounds unnatural"
+  },
+  "adverbs-01-022": {
+   "v": "fix",
+   "note": "'il n'a heureusement rien cassé' is also natural"
+  },
+  "adverbs-01-023": {
+   "v": "fix",
+   "note": "'a critiqué violemment' is also correct"
+  },
+  "adverbs-01-026": {
+   "v": "fix",
+   "note": "très in the answer was not in the source"
+  },
+  "adverbs-01-028": {
+   "v": "fix",
+   "note": "depuis un an in the answer was not in the source"
+  },
+  "adverbs-01-029": {
+   "v": "fix",
+   "note": "assez in the answer was not in the source"
+  }
+ },
+ "guide_notes": [
+  "If the masculine ends in a vowel, add -ment to it. -> If the masculine ends in a vowel, usually add -ment to it.",
+  "An adverb follows the verb. With avoir or être, -> An adverb that describes the verb follows it. With avoir or être,"
+ ]
+}

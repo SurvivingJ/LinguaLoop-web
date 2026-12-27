@@ -36,7 +36,7 @@
  "rules": [
   {
    "sub": "etre",
-   "rule": "After être, the participle agrees with the subject in gender and number.",
+   "rule": "After être, the participle agrees with the subject in gender and number (reflexive verbs have their own rule below).",
    "examples": [
     {
      "tl": "Marie est née en mai.",
@@ -79,7 +79,7 @@
   },
   {
    "sub": "none",
-   "rule": "En, lui and leur are not direct objects, so the participle does not change.",
+   "rule": "Lui and leur are indirect objects, and en does not count as a direct object here, so the participle does not change.",
    "examples": [
     {
      "tl": "Des pommes ? J'en ai acheté.",

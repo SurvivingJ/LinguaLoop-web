@@ -107,7 +107,7 @@
   },
   {
    "sub": "person-time",
-   "rule": "Change the person, and with a past verb change demain to le lendemain and hier to la veille.",
+   "rule": "Change the person when the speaker changes. With a past verb, demain becomes le lendemain and hier becomes la veille if the day is no longer the same.",
    "examples": [
     {
      "tl": "Il a promis de revenir le lendemain.",

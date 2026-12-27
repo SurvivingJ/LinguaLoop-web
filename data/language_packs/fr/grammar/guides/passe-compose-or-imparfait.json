@@ -92,7 +92,7 @@
   },
   {
    "sub": "limits",
-   "rule": "If the sentence gives the whole length of a finished period, use the passé composé, however long it was.",
+   "rule": "If the sentence gives the whole length of one finished period, use the passé composé, however long it was.",
    "examples": [
     {
      "tl": "J'ai habité dix ans à Lille.",
@@ -122,12 +122,12 @@
  ],
  "contrasts": [
   {
-   "wrong": "Hier, je mangeais au restaurant avec Paul.",
+   "wrong": "L'an dernier, je mangeais trois fois dans ce restaurant.",
    "right": {
-    "tl": "Hier, j'ai mangé au restaurant avec Paul.",
-    "en": "Yesterday I ate at a restaurant with Paul."
+    "tl": "L'an dernier, j'ai mangé trois fois dans ce restaurant.",
+    "en": "Last year I ate at that restaurant three times."
    },
-   "why": "One finished event on a dated day."
+   "why": "A counted number of times takes the passé composé."
   },
   {
    "wrong": "Quand j'ai été petit, j'ai eu un chien.",

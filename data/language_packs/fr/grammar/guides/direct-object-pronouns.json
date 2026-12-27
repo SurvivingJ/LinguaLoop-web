@@ -36,7 +36,7 @@
  "rules": [
   {
    "sub": "choose",
-   "rule": "Use le for a masculine noun, la for a feminine one, les for plurals and l' before a vowel.",
+   "rule": "Use le for a masculine noun, la for a feminine one, les for plurals and l' for le or la before a vowel or silent h.",
    "examples": [
     {
      "tl": "Ce pull ? Je le prends.",
@@ -50,7 +50,7 @@
   },
   {
    "sub": "place",
-   "rule": "The pronoun stands just before the conjugated verb; ne comes before the pronoun.",
+   "rule": "The pronoun stands just before the verb it belongs to (except in positive commands: regarde-le); ne comes before the pronoun.",
    "examples": [
     {
      "tl": "Je la connais.",
@@ -64,7 +64,7 @@
   },
   {
    "sub": "infinitive",
-   "rule": "With a verb plus an infinitive, the pronoun goes before the infinitive it belongs to.",
+   "rule": "With a verb plus an infinitive, the pronoun normally goes before the infinitive it belongs to (faire and laisser differ: je le fais réparer).",
    "examples": [
     {
      "tl": "Je vais les appeler.",

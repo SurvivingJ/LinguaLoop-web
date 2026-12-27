@@ -50,7 +50,7 @@
   },
   {
    "sub": "er-verbs",
-   "rule": "With -er verbs only nous and vous sound different from the present.",
+   "rule": "With regular -er verbs only nous and vous sound different from the present (aller is irregular).",
    "examples": [
     {
      "tl": "Il faut que je travaille.",
@@ -129,7 +129,7 @@
    "why": "Finir takes finiss- from ils finissent."
   },
   {
-   "wrong": "Je veux que tu est là.",
+   "wrong": "Je veux que tu es là.",
    "right": {
     "tl": "Je veux que tu sois là.",
     "en": "I want you to be there."
@@ -155,7 +155,7 @@
  ],
  "cheat": [
   "ils form, minus -ent, plus e, es, e, ent.",
-  "nous and vous = imparfait.",
+  "nous and vous = imparfait, except être, avoir, faire, pouvoir and savoir.",
   "sois, sois, soit; aie, aies, ait.",
   "fasse, puisse, sache, aille, veuille."
  ]
