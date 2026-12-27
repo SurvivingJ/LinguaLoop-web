@@ -170,7 +170,8 @@ def _recently_missed(db, user_id: str, sense_ids: list[int]) -> set[int]:
     return {sid for sid, n in counts.items() if n >= _MISSES_MIN}
 
 
-def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[int]:
+def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable,
+                p_known: Optional[dict[int, float]] = None) -> set[int]:
     """The words of ``sense_ids`` the app already rates as known (p >= ``DRILL_MAX_P``, the bar of the
     prestudy drill), so they are not taught as new words (ADR-093).
 
@@ -179,6 +180,8 @@ def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[
     word was tested; without a test the row may only raise the Zipf prior. The prior
     uses the measured ability, else the stated level's, else the default; it is not used for a
     learner who stated a beginner's level and has no measurement. A failed read rates nothing as known.
+    ``p_known``: ratings the caller has just written; they stand in for the stored ones, which frequency
+    inference may be raising at the same time.
     """
     from services.day_boundary import plan_row
     ids = sorted({int(s) for s in sense_ids or [] if s is not None})
@@ -201,7 +204,8 @@ def rated_known(db, user_id: str, language_id: int, sense_ids: Iterable) -> set[
         return set()
     if ability is None and level not in _BEGINNER_LEVELS:
         ability = _unmeasured_ability(language_id, level)
-    rows = {int(k['sense_id']): k for k in knowledge}
+    rows = {int(k['sense_id']): {**k, 'p_known': (p_known or {}).get(int(k['sense_id']), k.get('p_known'))}
+            for k in knowledge}
     known: set[int] = set()
     for w in words:
         k = rows.get(int(w['id'])) or {}

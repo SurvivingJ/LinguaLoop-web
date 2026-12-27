@@ -69,7 +69,7 @@ account). Where the build differs from the plan above, **this section wins**:
 10. **No flag.** The drill is always on (the env switch was removed). Historical note, when off: new words went to ring 1;
     existing intro rows keep being served.
 11. **Done 2026-11-10 (second pass):** the review governor counts due drill reviews weighted by
-    expected items (`migrations/new_word_drill_governor.sql`); the forecast adds 10 drill review
+    expected items (`migrations/review_due_words.sql`); the forecast adds 10 drill review
     items per new word (`study_plan_service.reviews_per_new_word_30d`); measurement script
     `scripts/eval_new_word_drill.py` with a baseline at
     [[evaluations/new-word-drill-baseline-2026-11-10]].
@@ -256,7 +256,7 @@ and offered with the "Learn new words" prompt (`static/js/session/tail.js` `spli
     "lemma": "…", "reading": {"shown": "…", "numbered": "…"} | null, "gloss": "…",
     "sentence": "… ___ …" | null, "formats": ["read_typed", "ex_use", "ex_judge", "def_mc"],
     "example": "…" | null, "teach": false, "cold": true, "options": [{"lemma": "…", "def": "…"}],
-    "exercises": {"use": [<trimmed exercise>], "judge": [<trimmed exercise>]} } ],
+    "exercises": {"use": [<exercise>], "judge": [<exercise>]} } ],  // only kinds the word's session can show, no `hant` copy (TASK-1394)
   "spacers": [<up to 3 ordinary practice items, only when words < 3>],
   "est_minutes": 6 }
 ```

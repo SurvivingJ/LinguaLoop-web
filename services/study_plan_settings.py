@@ -283,7 +283,7 @@ def plan_overview(
         'typical_day': typical_day,
         'governor': {
             'level': gov_raw.get('level') or 'normal',
-            'overdue_items': gov_raw.get('overdue_items') or 0,
+            'overdue_words': gov_raw.get('overdue_words') or 0,
             'overdue_minutes': gov_raw.get('overdue_minutes') or 0,
             'threshold_minutes': gov_raw.get('threshold_minutes') or 0,
         },

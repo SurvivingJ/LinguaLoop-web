@@ -283,9 +283,13 @@ class LadderService:
         return row
 
     def init_ladders(
-        self, user_id: str, sense_ids: list[int], language_id: int
+        self, user_id: str, sense_ids: list[int], language_id: int,
+        p_known_by_sense: dict[int, float],
     ) -> list[dict]:
-        """init_ladder for several senses: two set-based reads and one upsert.
+        """init_ladder for several senses: set-based reads and one upsert.
+
+        ``p_known_by_sense``: the learner's ratings, which the caller has just
+        written; a sense without one starts at 0.10.
 
         Writes the same rows as one init_ladder call per sense. If the bulk
         upsert fails, each row is written on its own so one bad row cannot
@@ -295,21 +299,10 @@ class LadderService:
         if not sense_ids:
             return []
 
-        p_known_by_sense: dict = {}
-        try:
-            resp = (
-                self.db.table('user_vocabulary_knowledge')
-                .select('sense_id, p_known')
-                .eq('user_id', user_id)
-                .in_('sense_id', sense_ids)
-                .execute()
-            )
-            p_known_by_sense = {r['sense_id']: float(r['p_known']) for r in (resp.data or [])}
-        except Exception:
-            pass
-
-        levels_by_sense = active_levels_for_senses(self.db, sense_ids, language_id)
-        intro_fields = self._intro_fields(user_id, language_id)
+        levels_by_sense, intro_fields = run_parallel(
+            lambda: active_levels_for_senses(self.db, sense_ids, language_id),
+            lambda: self._intro_fields(user_id, language_id),
+        )
         rows = [
             self._new_ladder_row(
                 user_id, sid, p_known_by_sense.get(sid, 0.10), levels_by_sense[sid], intro_fields)

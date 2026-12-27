@@ -347,3 +347,11 @@ outside this change).
 | Archived file | Defined object | Now lives in (canonical) | Live marker checked |
 |---|---|---|---|
 | `process_test_submission_set_based_grading.sql` | `process_test_submission(uuid,uuid,smallint,smallint,jsonb,boolean,uuid,boolean,boolean)` | `prestudied_retry_half_weight.sql` | live body hash equals the new file's (`Prestudied retry (TASK-1392)` in the retry branch) |
+
+## 2026-12-27 — due words counted as words (TASK-1394)
+
+| Archived file | Defined object | Now lives in (canonical) | Live marker checked |
+|---|---|---|---|
+| `new_word_drill_governor.sql` | `review_governor_state(uuid,smallint,date)` | `review_due_words.sql` | live body hash equals the new file's (`due_words` in the result) |
+
+`fsrs_review_day_aest.sql` and `practice_review_overdue_ladder.sql` also hold an older body of `review_governor_state` / `practice_due_breakdown`; they stay because they define other live objects.

@@ -31,6 +31,16 @@ def _just_became_known(r: dict) -> bool:
     return p_after >= 0.90 and p_before < 0.90
 
 
+def _ratings(bkt_results: list[dict]) -> dict[int, float]:
+    """sense_id -> p_known right after the update that returned ``bkt_results``."""
+    return {
+        int(sid): float(p) for r in bkt_results
+        for sid, p in [(r.get('out_sense_id') or r.get('sense_id'),
+                        r.get('out_p_known_after') or r.get('p_known_after'))]
+        if sid is not None and p is not None
+    }
+
+
 _PINYIN_LANGUAGE_IDS = frozenset(language_registry.ids_with('pinyin'))
 
 
@@ -92,13 +102,13 @@ class VocabularyKnowledgeService:
             return []
 
     def apply_side_effects(self, user_id: str, language_id: int, bkt_results: list[dict]):
-        """Downstream of a BKT update, in order: flashcards for words entering
-        the learning zone, ladder rows for newly met words, then frequency
-        inference. The ladder step reads p_known, which frequency inference
-        can raise, so the order matters whenever crosses_known_threshold()."""
+        """Downstream of a BKT update: flashcards for words entering the
+        learning zone, ladder rows for newly met words, then frequency
+        inference. The first two use the ratings in ``bkt_results``, not the
+        stored ones inference can raise, so a caller may run them beside it."""
         self.create_flashcards(user_id, language_id, bkt_results)
         self.seed_ladder(user_id, language_id, bkt_results)
-        self._trigger_frequency_inference(user_id, language_id, bkt_results)
+        self.infer_from_frequency(user_id, language_id, bkt_results)
 
     def create_flashcards(self, user_id: str, language_id: int, bkt_results: list[dict]):
         self._auto_create_flashcards(user_id, language_id, bkt_results)
@@ -106,10 +116,8 @@ class VocabularyKnowledgeService:
     def seed_ladder(self, user_id: str, language_id: int, bkt_results: list[dict]):
         self._seed_ladder_for_new_words(user_id, language_id, bkt_results)
 
-    @staticmethod
-    def crosses_known_threshold(bkt_results: list[dict]) -> bool:
-        """True when frequency inference will fire for any of these results."""
-        return any(_just_became_known(r) for r in bkt_results)
+    def infer_from_frequency(self, user_id: str, language_id: int, bkt_results: list[dict]):
+        self._trigger_frequency_inference(user_id, language_id, bkt_results)
 
     def update_from_word_test(
         self, user_id: str, sense_id: int, is_correct: bool, language_id: int,
@@ -702,7 +710,8 @@ class VocabularyKnowledgeService:
             from services.prestudy import rated_known
             new_ids = [c['sense_id'] for c in new_cards]
             blocked = (set(quarantined_sense_ids(self.db, new_ids))
-                       | rated_known(self.db, user_id, language_id, new_ids))
+                       | rated_known(self.db, user_id, language_id, new_ids,
+                                     p_known=_ratings(bkt_results)))
             new_cards = [c for c in new_cards if c['sense_id'] not in blocked]
             if not new_cards:
                 return
@@ -773,7 +782,8 @@ class VocabularyKnowledgeService:
             return
 
         try:
-            seeded = len(LadderService(self.db).init_ladders(user_id, new_sense_ids, language_id))
+            seeded = len(LadderService(self.db).init_ladders(
+                user_id, new_sense_ids, language_id, _ratings(bkt_results)))
         except Exception as e:
             logger.error(f"Failed to init ladder for senses {new_sense_ids}: {e}")
             return
@@ -786,32 +796,42 @@ class VocabularyKnowledgeService:
     ):
         """Boost common words when a rare word reaches 'known' status.
 
-        For each sense that just crossed p_known >= 0.90, calls
-        bkt_infer_from_frequency() to raise floors on common untracked words.
+        bkt_infer_from_frequency() raises the floors of the learner's words
+        that are clearly more common than the known one. The rarest word that
+        just crossed p_known >= 0.90 reaches every word the others would, so
+        there is one call however many words crossed.
         """
-        for r in bkt_results:
-            p_after = float(
-                r.get('out_p_known_after') or r.get('p_known_after', 0)
-            )
-            # Only fire when the word just crossed the threshold
-            if _just_became_known(r):
-                sense_id = r.get('out_sense_id') or r.get('sense_id')
-                if sense_id is None:
-                    continue
-                try:
-                    resp = self.db.rpc('bkt_infer_from_frequency', {
-                        'p_user_id': user_id,
-                        'p_language_id': language_id,
-                        'p_known_sense_id': sense_id,
-                        'p_new_p_known': p_after,
-                    }).execute()
-                    boosted = resp.data if resp.data else 0
-                    if boosted:
-                        logger.info(
-                            f"Frequency inference: sense={sense_id} → "
-                            f"boosted {boosted} common words"
-                        )
-                except Exception as e:
-                    logger.error(
-                        f"Frequency inference failed for sense {sense_id}: {e}"
-                    )
+        known = {
+            int(sid): float(r.get('out_p_known_after') or r.get('p_known_after', 0))
+            for r in bkt_results if _just_became_known(r)
+            for sid in [r.get('out_sense_id') or r.get('sense_id')] if sid is not None
+        }
+        if not known:
+            return
+        try:
+            sense_id = next(iter(known)) if len(known) == 1 else self._rarest(list(known))
+            if sense_id is None:
+                return
+            resp = self.db.rpc('bkt_infer_from_frequency', {
+                'p_user_id': user_id,
+                'p_language_id': language_id,
+                'p_known_sense_id': sense_id,
+                'p_new_p_known': known[sense_id],
+            }).execute()
+            if resp.data:
+                logger.info(
+                    f"Frequency inference: sense={sense_id} → "
+                    f"boosted {resp.data} common words"
+                )
+        except Exception as e:
+            logger.error(f"Frequency inference failed for senses {sorted(known)}: {e}")
+
+    def _rarest(self, sense_ids: list[int]) -> int | None:
+        """The sense whose word has the lowest frequency; None when no word has one."""
+        rows = (self.db.table('dim_word_senses')
+                .select('id, dim_vocabulary(frequency_rank)')
+                .in_('id', sense_ids).execute().data or [])
+        ranked = [(float(freq), int(r['id'])) for r in rows
+                  for freq in [(r.get('dim_vocabulary') or {}).get('frequency_rank')]
+                  if freq is not None]
+        return min(ranked)[1] if ranked else None

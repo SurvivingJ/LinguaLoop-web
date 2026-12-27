@@ -64,13 +64,13 @@ The ordering layer is **pure Python** (`services/study_session/queue.py`; it rea
   ```jsonc
   { "load_date": "YYYY-MM-DD", "language_id": 1, 
     "progress": { "completed": 0, "total": 7 }, "next_index": 0,
-    "governor": { "level": "normal", "overdue_items": 0, "overdue_minutes": 0, "threshold_minutes": 0,
+    "governor": { "level": "normal", "overdue_words": 0, "overdue_minutes": 0, "threshold_minutes": 0,
                   "new_words_quota": 10, "new_words_effective": 10 } /* null without a plan */,
     "word_stats": null /* or { reviews_due, review_minutes, new_words_target, new_words_started,
                   new_words_left, new_words_minutes } — present from the first load of the day,
-                  same arithmetic as `tail` (reviews_due = governor.due_items, 0 if 'practice' is
+                  same arithmetic as `tail` (reviews_due = governor.due_words, 0 if 'practice' is
                   excluded; new_words_left = max(0, min(E - ST, U))) */,
-    "tail": null /* or { reviews_left_items, reviews_left_minutes, new_words_left, new_words_left_minutes } */,
+    "tail": null /* or { reviews_left_words, reviews_left_minutes, new_words_left, new_words_left_minutes } */,
     "tail_queue": [] /* optional practice chunks, is_bonus + is_tail, never part of queue/progress */,
     "queue": [
       { "kind": "test", "id": "<uuid>", "slug": "...", "test_type": "listening",

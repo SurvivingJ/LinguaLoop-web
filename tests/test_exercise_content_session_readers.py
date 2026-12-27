@@ -498,13 +498,30 @@ def test_intro_block_is_hydrated_once(monkeypatch):
     assert words[42]['exercises']['use'][0]['content'] == {'q': 'three'}
 
 
+def test_intro_block_sends_only_what_the_drill_can_show(monkeypatch):
+    """A brand-new word's session has no "judge" question, and no page reads the
+    Traditional copy: neither is sent (TASK-1394)."""
+    rows = _intro_setup(monkeypatch)
+    for r in rows:
+        r['content_version'] = 3
+    contents = {i: {'q': i, 'hant': {'q': i}} for i in ('x1', 'x2', 'x3')}
+    monkeypatch.setattr(store, 'hydrate', FakeHydrate(contents))
+    block = intro_drill.build_block(
+        FakeDB(tables={'exercises': rows}), 'u', 2,
+        [{'sense_id': 41, 'intro_stage': 1}, {'sense_id': 42, 'intro_stage': 2}])
+    for w in block['words']:
+        assert {f'ex_{g}' for g in w['exercises']} == {f for f in w['formats'] if f.startswith('ex_')}
+        assert all('hant' not in e['content'] for v in w['exercises'].values() for e in v)
+    assert 'judge' not in block['words'][0]['exercises']
+
+
 def test_intro_block_with_the_real_store(monkeypatch):
     rows = _intro_setup(monkeypatch)
     for r in rows:
         r['content_version'] = 0
     store.backend().seed(store.content_path(2, 41, 0), store.encode_sense_file(
         41, 2, 0, {r['id']: {'q': r['id']} for r in rows if r['word_sense_id'] == 41}))
-    db = FakeDB(tables={'exercises': rows})
+    db = FakeDB(tables={'exercises': [r for r in rows if r['word_sense_id'] == 41]})
     block = intro_drill.build_block(db, 'u', 2, _ladder_rows(41))
     assert db.selects('exercises') == [
         'id, word_sense_id, exercise_type, content_version, ladder_level']
@@ -535,7 +552,7 @@ def test_a_session_request_makes_at_most_two_hydrate_calls(monkeypatch):
                             svc.db, u, lang, _ladder_rows(41), gloss_lang=gloss_lang))
     fake = FakeHydrate({'x1': {'q': 'one'}, 'x2': {'q': 'two'}, 'e1': {'q': 'e'}})
     monkeypatch.setattr(store, 'hydrate', fake)
-    db = FakeDB(tables={'exercises': rows},
+    db = FakeDB(tables={'exercises': [r for r in rows if r['word_sense_id'] == 41]},
                 rpc_data={'get_practice_session': {'items': [
                     _item('e1', 50), _item('intro-word', 41)]}})
     payload = _service(db).get_session('u', 2, mode='maintenance')

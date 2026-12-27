@@ -1207,7 +1207,7 @@ function renderTailPrompt(data) {
   const gKey = governorKey(data.governor);
   const gEl = $('sessionTailGovernor');
   if (gEl) {
-    const overdue = (data.governor && data.governor.overdue_items) || 0;
+    const overdue = (data.governor && data.governor.overdue_words) || 0;
     gEl.textContent = gKey ? T(gKey, { reviews: countPhrase('reviews', overdue) }, '') : '';
     gEl.classList.toggle('d-none', !gKey);
   }

@@ -404,8 +404,11 @@ def compute_governor_and_tail(
     plan or a read failed: no governor message, no tail). ``tail`` is non-null
     only when the required queue is complete and something is left:
 
-        reviews_left_items = governor.due_items   (0 if 'practice' is excluded)
+        reviews_left_words = governor.due_words   (0 if 'practice' is excluded)
         new_words_left     = max(0, min(E - ST, U))
+
+    Counts shown to the learner are words. ``due_items`` are the expected exercises (a
+    new-word drill word is several) and are used for the minutes only.
 
     Under ``tests_only`` the in-budget pool holds no vocabulary, so every review
     and new word appears here.
@@ -417,7 +420,7 @@ def compute_governor_and_tail(
     practice_off = 'practice' in (state.get('excluded') or [])
     governor = {
         'level':               state['level'],
-        'overdue_items':       int(gov.get('overdue_items') or 0),
+        'overdue_words':       int(gov.get('overdue_words') or 0),
         'overdue_minutes':     float(gov.get('overdue_minutes') or 0),
         'threshold_minutes':   float(gov.get('threshold_minutes') or 0),
         'new_words_quota':     int(state['quota']),
@@ -425,6 +428,7 @@ def compute_governor_and_tail(
     }
 
     reviews_items = 0 if practice_off else int(gov.get('due_items') or 0)
+    reviews_words = 0 if practice_off else int(gov.get('due_words') or 0)
     item_seconds = float(gov.get('item_seconds') or getattr(
         Config, 'REVIEW_ITEM_SECONDS_DEFAULT', 20.0))
     reviews_minutes = reviews_items * item_seconds / 60.0
@@ -436,7 +440,7 @@ def compute_governor_and_tail(
     # present from the first load of the day, not only once the required queue is
     # complete. Same arithmetic as the tail, so the two never disagree.
     word_stats = {
-        'reviews_due':       reviews_items,
+        'reviews_due':       reviews_words,
         'review_minutes':    round(reviews_minutes, 1),
         'new_words_target':  int(state['effective']),
         'new_words_started': int(state['started_today']),
@@ -449,11 +453,11 @@ def compute_governor_and_tail(
     if not _is_main_complete(queue):
         return result
 
-    if reviews_items <= 0 and words_left <= 0:
+    if reviews_words <= 0 and words_left <= 0:
         return result
 
     result['tail'] = {
-        'reviews_left_items':    reviews_items,
+        'reviews_left_words':    reviews_words,
         'reviews_left_minutes':  round(reviews_minutes, 1),
         'new_words_left':        words_left,
         'new_words_left_minutes': words_minutes,

@@ -115,12 +115,14 @@ fetched again.
 
 ## Causes found afterwards (27 December)
 
+The word counts, the slow submit and the large practice reply below are fixed by TASK-1394; the start-up files are not.
+
 **The word counts.** Each number counts something different, and the first is mislabelled.
 
 | Shown | What it really counts |
 |---|---|
-| Today, "111 words" | Expected *exercises*: `review_governor_state.due_items` counts a drill word as 3 to 7. It was about 49 words. |
-| Practice, "49 words" | Words due: 22 in the new-word drill, 26 flashcards, 1 on the ladder. Correct. |
+| Today, "111 words" | Expected *exercises*: `review_governor_state.due_items` counts a drill word as 3 to 7. It was 45 words. |
+| Practice, "49 words" | Words due: 22 in the new-word drill, 26 flashcards, 1 on the ladder. Four words were in the drill and had a due card, so they counted twice. |
 | "20 words to review · 18 exercises" | The first round only. |
 | 13 minutes / 25 minutes | The plan's review blocks (10 + 3) / the estimate for the first round. Since ADR-093 a round must fit its minutes. |
 | "At least 82 exercises left" | The first round with each drill word counted as several exercises. |

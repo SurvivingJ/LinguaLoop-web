@@ -17,7 +17,7 @@ import {
 } from '../../static/js/session/tail.js';
 
 const tail = (reviews, words) => ({
-  reviews_left_items: reviews,
+  reviews_left_words: reviews,
   reviews_left_minutes: reviews / 3,
   new_words_left: words,
   new_words_left_minutes: words * 3,
@@ -31,7 +31,7 @@ describe('tailCounts / tailPromptKey', () => {
   it('reads reviews and words from the tail', () => {
     expect(tailCounts(tail(6, 4))).toEqual({ reviews: 6, words: 4 });
     expect(tailCounts(null)).toEqual({ reviews: 0, words: 0 });
-    expect(tailCounts({ reviews_left_items: -2, new_words_left: 'x' })).toEqual({
+    expect(tailCounts({ reviews_left_words: -2, new_words_left: 'x' })).toEqual({
       reviews: 0,
       words: 0,
     });

@@ -3,8 +3,8 @@ title: "Welcome flow — Task Breakdown"
 feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
-total_tasks: 10
-done: 5
+total_tasks: 11
+done: 6
 ---
 
 # Welcome flow — Task Breakdown
@@ -301,3 +301,29 @@ Owner, 2026-12-27: fix items 5, 6, 8, 9 and 10 of the remaining list from [[revi
 
 **Verification:**
 `npx vitest run tests/unit/session-controller-resume.test.js tests/unit/session-dt-repair-player.test.js tests/unit/profile-level.test.js`; `pytest tests/test_dt_repair_hints.py tests/test_dual_translation_routes.py`.
+
+---
+
+## TASK-1394: Word counts, slow submit and large practice reply
+
+**Status:** [x] Done 2026-12-27 (migration live; the code is on the branch and needs a deploy)
+**Feature:** study-session, practice-engine, tests
+**Type:** bug
+**Complexity:** M (3-8h)
+**Depends On:** none
+
+**Description:**
+Owner, 2026-12-27: "Count words for 12. Fix 17 slow submit. Fix the large practice download." Causes: [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
+
+**Acceptance Criteria:**
+- [x] Today, the overdue messages and "Keep going" count words (`due_words`, `overdue_words`); minutes still use expected exercises.
+- [x] Practice counts a word once, so its total equals Today's (checked live: 23, 45 and 57 words on both).
+- [x] After a submit, flashcards and ladder rows never hold up the answer. They use the ratings the test just wrote, so frequency inference beside them cannot change them.
+- [x] Several words becoming known need one inference call, for the rarest of them.
+- [x] The new-word drill fetches only exercises the word's session can show, and no exercise carries the Traditional copy.
+
+**Technical Notes:**
+`migrations/review_due_words.sql` (rollback beside it), `services/attempts.py::track_vocabulary`, `knowledge_service.infer_from_frequency`, `prestudy.rated_known(p_known=)`, `init_ladders(p_known_by_sense)`, `intro_drill._block_exercise_rows`, `script_serving.drop_mirror`.
+
+**Verification:**
+`tests/sql/test_review_due_words.sql` on a scratch database; `pytest tests/test_tests_routes_refactor.py tests/test_study_session_tail.py tests/test_exercise_content_session_readers.py`.

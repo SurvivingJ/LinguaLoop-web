@@ -77,7 +77,8 @@ content with one `store.hydrate` call just before the script variant (see
 ### `GET /api/study-session/word-stats?language_id=L&scope=practice`
 Returns `{due_by_type: {ladder: [{ladder_level, exercise_type, words}], flashcards, drill}}` (null when
 the read fails) from `practice_due_breakdown(user, language, local date)`. The ladder part counts the first
-pick of `ladder_due_exercises`, the list review rounds serve. Drawn by `static/js/session/due.js` into every
+pick of `ladder_due_exercises`, the list review rounds serve. A ladder or drill word that also has a due card counts once,
+so the total equals `due_words` on Today (TASK-1394). Drawn by `static/js/session/due.js` into every
 `[data-session-due]` box: on load, and after each round once its saves are done. TASK-1379.
 
 ## Service

@@ -456,6 +456,9 @@ def _plans(share, unknown=13, n=50):
     return plan_for_tests
 
 
+_plans.calls = []        # set here too: a test may run without the one that resets it
+
+
 def test_prestudy_suggestion_strictly_above_a_quarter(monkeypatch):
     from services import prestudy
     _plans.calls = []

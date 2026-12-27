@@ -108,7 +108,7 @@ def make_fake_service_module(*, rebuild_result=True, compute_raises=False, rebui
     }
     mod.get_review_governor = lambda db, user_id, language_id, d: {
         'level': 'normal', 'overdue_items': 0, 'overdue_minutes': 0.0,
-        'threshold_minutes': 3.0, 'due_items': 0, 'due_minutes': 0.0, 'item_seconds': 20.0,
+        'threshold_minutes': 3.0, 'due_items': 0, 'overdue_words': 0, 'due_words': 0, 'due_minutes': 0.0, 'item_seconds': 20.0,
     }
     mod.new_words_week_target = lambda npd, shape: int(npd) * 7
     mod.review_forecast_min_per_day = lambda avg, item_seconds: avg * 7 * item_seconds / 60.0
