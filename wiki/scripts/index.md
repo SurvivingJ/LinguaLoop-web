@@ -170,6 +170,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `idiom_trainer_swarm.py` | [[scripts/drills-and-languages]] |
 | `import_cedict_classifiers.py` | [[scripts/exercises]] |
 | `import_character_components.py` | [[scripts/exercises]] |
+| `italian_conjugator.py` | [[scripts/drills-and-languages]] |
 | `language_pack.py` | [[scripts/drills-and-languages]] |
 | `load_vocab_list.py` | [[scripts/vocabulary-and-senses]] |
 | `measure_entailment_ab.py` | [[scripts/evaluation]] |

@@ -155,6 +155,18 @@ The checking half of the new-language-swarm skill: start, check, merge and build
 python scripts/language_pack.py status it
 ```
 
+## `italian_conjugator.py`
+
+Gives every simple form of an Italian verb by rule. The Italian pack's verb table comes from it. `--check` recomputes the stored table and checks the shape of the conjugation sentences; exits 1 on a difference.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** `[--check | verb ...]`
+
+```bash
+python scripts/italian_conjugator.py --check
+```
+
 ## `check_language.py`
 
 Lists what a language still needs before it can go live. Exits 1 if a required item is missing, which is expected for a planned language.
