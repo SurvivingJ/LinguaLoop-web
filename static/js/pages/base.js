@@ -249,6 +249,13 @@ window.showToast = function (message, type = 'error') {
     container.className = 'ld-toasts';
     document.body.appendChild(container);
   }
+  // A bottom dock can be one button tall or several, so measure the one on
+  // screen rather than trusting the stylesheet's fixed offset (TASK-978).
+  const tops = Array.from(document.querySelectorAll('.ld-dock'))
+    .map((dock) => dock.getBoundingClientRect())
+    .filter((box) => box.height > 0 && box.top < window.innerHeight)
+    .map((box) => box.top);
+  container.style.bottom = tops.length ? window.innerHeight - Math.min(...tops) + 12 + 'px' : '';
   const kind = type === 'success' || type === 'info' ? type : 'error';
   const toast = document.createElement('div');
   toast.setAttribute('role', kind === 'error' ? 'alert' : 'status');
