@@ -1,6 +1,6 @@
 {
  "topic": "reported-speech",
- "summary": "To report what someone says now, just add che: dice che è stanco. After a past verb the tenses move back: presente becomes imperfetto, passato prossimo becomes trapassato, futuro becomes condizionale passato. Yes or no questions take se, orders take di plus infinitive. Words such as I, my, here and tomorrow change too.",
+ "summary": "To report what someone says now, just add che: dice che è stanco. After a past verb the tenses usually move back: presente becomes imperfetto, passato prossimo becomes trapassato, futuro becomes condizionale passato. Yes or no questions take se, orders take di plus infinitive. Words such as I, my, here and tomorrow change too.",
  "subs": [
   {
    "key": "present",
@@ -50,7 +50,7 @@
   },
   {
    "sub": "past-shift",
-   "rule": "After a past verb, presente becomes imperfetto and passato prossimo becomes trapassato.",
+   "rule": "After a past verb, presente usually becomes imperfetto and passato prossimo becomes trapassato; the presente can stay if the thing is still true now.",
    "examples": [
     {
      "tl": "Ha detto che era stanco.",
@@ -64,7 +64,7 @@
   },
   {
    "sub": "future",
-   "rule": "After a past verb, futuro becomes condizionale passato.",
+   "rule": "After a past verb, futuro becomes condizionale passato; the futuro can stay only if the moment is still to come.",
    "examples": [
     {
      "tl": "Ha detto che sarebbe tornata presto.",

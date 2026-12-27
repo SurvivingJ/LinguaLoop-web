@@ -186,7 +186,7 @@ def base(v):
         return CLITIC[v], v.endswith(('sene', 'sela'))
     if v.endswith('rsi'):
         b = v[:-2]
-        if b.endswith(('por', 'trar', 'dur')):
+        if b.endswith(('por', 'dur')) or b in ('trar', 'attrar', 'contrar', 'distrar', 'estrar', 'protrar', 'ritrar', 'sottrar'):
             return b + 're', True
         return b + 'e', True
     return v, False

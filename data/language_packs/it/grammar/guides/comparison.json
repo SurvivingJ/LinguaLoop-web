@@ -1,6 +1,6 @@
 {
  "topic": "comparison",
- "summary": "More than is più di before a noun, a pronoun or a number, and più che when two things of the same kind are compared: two adjectives, two verbs, two places. As ... as is come or quanto. The most is the article plus più, followed by di: la città più bella del mondo. Good and well have their own forms: migliore, meglio.",
+ "summary": "More than is più di before a noun, a pronoun or a number, and più che between two adjectives, two verbs, two quantities or two phrases with a preposition. As ... as is come or quanto. The most is the article plus più, followed by di: la città più bella del mondo. Good and well have their own forms: migliore, meglio.",
  "subs": [
   {
    "key": "di",
@@ -41,7 +41,7 @@
  "rules": [
   {
    "sub": "di",
-   "rule": "Use di before a noun, a pronoun or a number.",
+   "rule": "Use di before a noun, a pronoun or a number, but che between two quantities: più libri che giornali.",
    "examples": [
     {
      "tl": "Marco è più alto di Luca.",
@@ -83,7 +83,7 @@
   },
   {
    "sub": "superlative",
-   "rule": "The most is article plus più or meno, and in is di.",
+   "rule": "The most or the least is article plus più or meno, and in is di.",
    "examples": [
     {
      "tl": "È il ristorante più caro della città.",
@@ -97,7 +97,7 @@
   },
   {
    "sub": "issimo",
-   "rule": "The ending -issimo means very or extremely and agrees; -co and -go add h.",
+   "rule": "The ending -issimo means very or extremely and agrees; adjectives with a hard plural add h: antichi, antichissimo; but simpatici, simpaticissimo.",
    "examples": [
     {
      "tl": "Queste scarpe sono carissime.",
@@ -164,7 +164,7 @@
    "why": "With a verb: meglio."
   },
   {
-   "wrong": "Preferisco leggere di guardare la TV.",
+   "wrong": "Mi piace più leggere di guardare la TV.",
    "right": {
     "tl": "Mi piace più leggere che guardare la TV.",
     "en": "I like reading more than watching TV."
@@ -174,7 +174,7 @@
  ],
  "cheat": [
   "Noun, pronoun, number: di.",
-  "Two of the same kind: che.",
+  "Two adjectives, verbs, quantities or phrases with a preposition: che.",
   "The most ... in: di.",
   "bene, meglio with verbs; buono, migliore with nouns."
  ]

@@ -50,7 +50,7 @@
   },
   {
    "sub": "negative",
-   "rule": "In a negative sentence leave the partitive out.",
+   "rule": "In a plain negative sentence you normally leave the partitive out.",
    "examples": [
     {
      "tl": "Non ho amici qui.",
@@ -106,7 +106,7 @@
   },
   {
    "sub": "quantity-di",
-   "rule": "After a weight, a container or another quantity word use di without article.",
+   "rule": "After a weight, a container or another quantity word use di without article; la maggior parte is an exception and takes di plus article.",
    "examples": [
     {
      "tl": "Un chilo di pomodori, per favore.",

@@ -78,7 +78,7 @@
   },
   {
    "sub": "dovere",
-   "rule": "Dovevo says what was planned or expected; ho dovuto says I had to and did.",
+   "rule": "Dovevo says what was planned or expected; ho dovuto says I had to and did. Before a verb that takes essere, the helper can also be essere: sono dovuto andare.",
    "examples": [
     {
      "tl": "Dovevo studiare, ma sono uscito.",
@@ -137,10 +137,10 @@
    "why": "Meeting for the first time: ho conosciuto."
   },
   {
-   "wrong": "Il bus non passava e dovevo tornare a piedi, così sono arrivato tardi.",
+   "wrong": "Il bus non è passato e alla fine dovevo tornare a piedi: sono arrivato tardi.",
    "right": {
-    "tl": "Il bus non passava e ho dovuto tornare a piedi, così sono arrivato tardi.",
-    "en": "The bus didn't come and I had to walk back, so I got home late."
+    "tl": "Il bus non è passato e alla fine ho dovuto tornare a piedi: sono arrivato tardi.",
+    "en": "The bus didn't come and in the end I had to walk back: I got home late."
    },
    "why": "I really did it: ho dovuto."
   },

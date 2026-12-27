@@ -41,7 +41,7 @@
  "rules": [
   {
    "sub": "future-form",
-   "rule": "Verbs in -are change a to e: parlerò. Several common verbs have a short stem: andrò, avrò, potrò, dovrò, vedrò, verrò, vorrò, sarò.",
+   "rule": "Verbs in -are change a to e: parlerò (but darò, farò, starò). Several common verbs have a short stem: andrò, avrò, potrò, dovrò, vedrò, verrò, vorrò, sarò.",
    "examples": [
     {
      "tl": "Domani parlerò con lui.",
@@ -83,7 +83,7 @@
   },
   {
    "sub": "when-future",
-   "rule": "After quando, appena and se about the future, Italian uses the future where English has the present.",
+   "rule": "After quando, appena and se about the future, Italian can use the future where English has the present; the presente is also common in speech.",
    "examples": [
     {
      "tl": "Quando arriverò, ti chiamerò.",
@@ -156,18 +156,18 @@
    "why": "A wish needs two m's."
   },
   {
-   "wrong": "Quando arrivi a casa, mi chiamerai? Quando arrivo, sì.",
+   "wrong": "Quando arriverei a casa, ti chiamerò.",
    "right": {
     "tl": "Quando arriverò a casa, ti chiamerò.",
     "en": "When I get home I'll call you."
    },
-   "why": "Careful speech has the future in both halves."
+   "why": "After quando about the future: futuro, never the condizionale."
   },
   {
-   "wrong": "Ha detto che verrebbe ieri.",
+   "wrong": "Ieri ha detto che verrebbe il giorno dopo.",
    "right": {
-    "tl": "Ha detto che sarebbe venuto ieri.",
-    "en": "He said he would come yesterday."
+    "tl": "Ieri ha detto che sarebbe venuto il giorno dopo.",
+    "en": "Yesterday he said he would come the next day."
    },
    "why": "Future seen from the past: condizionale passato."
   }

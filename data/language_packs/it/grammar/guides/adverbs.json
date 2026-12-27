@@ -15,7 +15,7 @@
   {
    "key": "adjective-or-adverb",
    "label": "un treno veloce, corre velocemente",
-   "focus": "noun against verb; typical errors: parla lenta mente, una risposta velocemente."
+   "focus": "noun against verb; typical errors: ha risposto gentile, una risposta velocemente."
   },
   {
    "key": "short",
@@ -50,7 +50,7 @@
   },
   {
    "sub": "form",
-   "rule": "Add -mente to the feminine; adjectives in -le and -re drop the final e.",
+   "rule": "Add -mente to the feminine; adjectives in -e just add it (velocemente), but those in a vowel plus -le or -re drop the final e.",
    "examples": [
     {
      "tl": "Parla lentamente.",
@@ -92,7 +92,7 @@
   },
   {
    "sub": "position",
-   "rule": "Frequency and time adverbs follow a simple verb; in compound tenses sempre, mai, già, ancora and più go before the participle.",
+   "rule": "Frequency and time adverbs usually follow a simple verb; in compound tenses sempre, mai, già, ancora and più normally go before the participle.",
    "examples": [
     {
      "tl": "Esco spesso.",
@@ -145,12 +145,12 @@
    "why": "Anche goes before io."
   },
   {
-   "wrong": "Ho mangiato già.",
+   "wrong": "Non ancora ho mangiato.",
    "right": {
-    "tl": "Ho già mangiato.",
-    "en": "I've already eaten."
+    "tl": "Non ho ancora mangiato.",
+    "en": "I haven't eaten yet."
    },
-   "why": "Già normally goes before the participle."
+   "why": "Ancora goes between the auxiliary and the participle."
   }
  ],
  "cheat": [
