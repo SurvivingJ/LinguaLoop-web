@@ -34,6 +34,8 @@ def _gloss_passthrough(db, rows, preferred):
     for r in rows:
         r['definition_language_id'] = r.get('language_id')
         r['definition_is_gloss'] = False
+        r['definition_untranslated'] = False
+        r['main_gloss'] = None
 
 
 # ---------------------------------------------------------------------------

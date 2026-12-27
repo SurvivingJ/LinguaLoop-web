@@ -6,6 +6,8 @@ date: 2026-12-01
 
 # ADR-074: Japanese lemmas are bare headwords — no annotations, spaces, numbers or single letters
 
+> **2026-12-26:** the lemma is no longer shown as stored. Screens show its usual spelling, する for 為る: [[decisions/ADR-092-japanese-usual-spelling-on-screen]]. What is stored did not change.
+
 ## Context
 A learner saw `引く-他動詞` on a flashcard. The front of a card is `dim_vocabulary.lemma` (read through
 `dim_word_senses` in `routes/flashcards.py`; nothing is stored per card), so any junk in a lemma is shown

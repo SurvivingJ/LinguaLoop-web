@@ -682,5 +682,855 @@
     }
    }
   ]
+ },
+ {
+  "name": "new_words_are_shown_first",
+  "words": [
+   {
+    "sense_id": 1,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   },
+   {
+    "sense_id": 2,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   },
+   {
+    "sense_id": 3,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   },
+   {
+    "sense_id": 4,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   },
+   {
+    "sense_id": 5,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   },
+   {
+    "sense_id": 6,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   }
+  ],
+  "pattern": "C",
+  "results": [
+   {
+    "sense_id": 1,
+    "stage": 1,
+    "n_words": 6,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 5,
+      "gap": 4,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 11,
+      "gap": 4,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 17,
+      "gap": 4,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 23,
+      "gap": 4,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 29,
+      "gap": 4,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 0,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   },
+   {
+    "sense_id": 2,
+    "stage": 1,
+    "n_words": 6,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 7,
+      "gap": 4,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 13,
+      "gap": 4,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 19,
+      "gap": 4,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 25,
+      "gap": 4,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 31,
+      "gap": 4,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 1,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   },
+   {
+    "sense_id": 5,
+    "stage": 1,
+    "n_words": 6,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 8,
+      "gap": 4,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 14,
+      "gap": 4,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 20,
+      "gap": 4,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 26,
+      "gap": 4,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 32,
+      "gap": 3,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 2,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   },
+   {
+    "sense_id": 6,
+    "stage": 1,
+    "n_words": 6,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 9,
+      "gap": 4,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 15,
+      "gap": 4,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 21,
+      "gap": 4,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 27,
+      "gap": 4,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 33,
+      "gap": 2,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 3,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   },
+   {
+    "sense_id": 3,
+    "stage": 1,
+    "n_words": 6,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 10,
+      "gap": 4,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 16,
+      "gap": 4,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 22,
+      "gap": 4,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 28,
+      "gap": 4,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 34,
+      "gap": 1,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 4,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   },
+   {
+    "sense_id": 4,
+    "stage": 1,
+    "n_words": 6,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 12,
+      "gap": 4,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 18,
+      "gap": 4,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 24,
+      "gap": 4,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 30,
+      "gap": 4,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 35,
+      "gap": 0,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 6,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   }
+  ]
+ },
+ {
+  "name": "shown_words_beside_reviews_with_misses",
+  "words": [
+   {
+    "sense_id": 1,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   },
+   {
+    "sense_id": 2,
+    "stage": 2,
+    "target": 3,
+    "cap": 8,
+    "teach": false,
+    "cold": true,
+    "formats": [
+     "read_typed",
+     "ex_use",
+     "def_mc"
+    ]
+   },
+   {
+    "sense_id": 3,
+    "stage": 1,
+    "target": 5,
+    "cap": 12,
+    "teach": true,
+    "cold": false,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ]
+   }
+  ],
+  "pattern": "CCWCICWCCCC",
+  "results": [
+   {
+    "sense_id": 2,
+    "stage": 2,
+    "n_words": 3,
+    "formats": [
+     "read_typed",
+     "ex_use",
+     "def_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 2,
+      "gap": 2,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 5,
+      "gap": 2,
+      "format": "ex_use",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 7,
+      "gap": 2,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 10,
+      "gap": 2,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "expect": {
+     "passed": true,
+     "counted": 3,
+     "target": 3
+    }
+   },
+   {
+    "sense_id": 3,
+    "stage": 1,
+    "n_words": 3,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 4,
+      "gap": 2,
+      "format": "read_typed",
+      "correct": false,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 8,
+      "gap": 2,
+      "format": "read_typed",
+      "correct": false,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 12,
+      "gap": 1,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 14,
+      "gap": 1,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 16,
+      "gap": 1,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 18,
+      "gap": 1,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 20,
+      "gap": 1,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 1,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   },
+   {
+    "sense_id": 1,
+    "stage": 1,
+    "n_words": 3,
+    "formats": [
+     "read_typed",
+     "def_mc",
+     "read_typed2",
+     "rev_mc",
+     "cloze_mc"
+    ],
+    "attempts": [
+     {
+      "pos": 3,
+      "gap": 2,
+      "format": "read_typed",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 6,
+      "gap": 2,
+      "format": "def_mc",
+      "correct": false,
+      "idk": true,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 9,
+      "gap": 2,
+      "format": "def_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 11,
+      "gap": 1,
+      "format": "read_typed2",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 13,
+      "gap": 1,
+      "format": "rev_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 15,
+      "gap": 1,
+      "format": "cloze_mc",
+      "correct": false,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 17,
+      "gap": 1,
+      "format": "cloze_mc",
+      "correct": false,
+      "idk": true,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 19,
+      "gap": 1,
+      "format": "cloze_mc",
+      "correct": false,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     },
+     {
+      "pos": 21,
+      "gap": 0,
+      "format": "cloze_mc",
+      "correct": true,
+      "idk": false,
+      "ms": null,
+      "given": "",
+      "exercise_id": null
+     }
+    ],
+    "shown": {
+     "pos": 0,
+     "ms": 1000
+    },
+    "expect": {
+     "passed": true,
+     "counted": 5,
+     "target": 5
+    }
+   }
+  ]
  }
 ]

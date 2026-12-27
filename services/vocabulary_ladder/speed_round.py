@@ -38,6 +38,7 @@ from dataclasses import dataclass, field
 
 from services.exercise_content import store
 from services.supabase_factory import get_supabase_admin
+from services.vocabulary.usual_spelling import show_in_exercises
 
 logger = logging.getLogger(__name__)
 
@@ -144,6 +145,7 @@ class SpeedRoundComposer:
             # §9); serve only the rows that have content.
             logger.error('speed-round content hydration failed: %s', exc)
             picked = [row for row in picked if row.get('content') is not None]
+        show_in_exercises(picked, language_id)
         items = [_to_item(row) for row in picked]
         if len(items) < MIN_BATTERY:
             # Better no battery than a three-item "round": the format only

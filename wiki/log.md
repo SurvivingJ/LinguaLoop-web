@@ -541,6 +541,12 @@ Five wiki pages clashed: kept the reorganised pages, added main's new entries (t
 ## [2026-12-26] fix | TASK-1384: quick right answers count as Good; real times on the rating buttons
 Owner: "Prepare the change". A right exercise answer in under 5 seconds counted as Easy, which since TASK-1371 meant gaps of 6, 48 and 325 days; it is now Good (2, 7, 21 days). The flashcard buttons show each card's own next gap (`next_days`) instead of fixed times. A style error in one test file had kept CI from running the Python tests since 23 December; fixed. No database change. Pages updated: 4.
 
+## [2026-12-26] fix | TASK-1385: ten bugs found by using the app as a learner
+Owner: "Start with resolving all bugs". Joined pinyin and common romaji are accepted; never-taught words count against the day's new words (ADR-046 amendment); "Review: Done" only when nothing is due; reviewer verdicts no longer reach learners; faulty items are not rendered; test options are shuffled; a listening test needs its audio played; recommendations list a passage once; the grading claim has no setting and no fallback mode. Live: exercise `4c4b4cd0-57e8-4f3e-88c0-78a9196f2f94` switched off. New: `scripts/find_faulty_exercises.py`; a dry run over all three languages found 110 more (zh 33, ja 19, en 58), of which zh `eb87b94d` is a fair question. Waiting: `migrations/dt_grading_claim.sql` before the deploy, then the 109 items.
+
+## [2026-12-26] fix | TASK-1385: live steps
+Owner approved both. `migrations/dt_grading_claim.sql` applied; 109 faulty exercises switched off (zh 32, ja 19, en 58), listed with the 很快 item in `data/exercise_repairs/switched_off_2026-12-26.json`. No word is left without exercises; 25 have none of that type now. The code still needs a deploy.
+
 ## [2026-12-26] fix | Keep the reason a translation re-check failed
 Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had failed with nothing stored but `call_failed`; the provider's message was only in the server log.
 - **Code:** a failed sentence check or drill check now writes a `dt_grading_call` row (`flow='repair_recheck'`) with the error. No migration. [[features/dt-guided-self-repair.tech]] §6.1.
@@ -551,6 +557,29 @@ Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had
 Owner: "Apply".
 - **Database (live):** `migrations/dt_grading_claim.sql` applied: `dt_submission.grading_claimed_at`, `grading_claim_token`.
 - **Code:** removed the `DT_GRADING_CLAIM` setting and the missing-columns fallback. A failed claim statement still lets the submit grade.
+
+## [2026-12-26] fix | Thirteen further findings of the HSK4 / N3 review
+Owner: "Fix 1-13". Six agents worked side by side; merged and checked together (TASK-1386).
+- **Decisions:** ADR-090 to ADR-093; ADR-025, 040, 044, 046, 074, 076 and 087 amended. ADR-047 stands: a word missed twice is never counted as known.
+- **Speed:** first load of a day 52 to about 30 database calls in a simulated run ([[evaluations/latency-2026-12-26]]).
+- **Found while checking:** the planner could pick a switched-off test as a retry (fixed in `daily_session_variety.sql`); quarantined words stayed in a running drill (fixed); trusted-device restore fails after a sign-in (TASK-1387, open).
+- **Waiting for the owner:** four migrations, the word-option rebuild, retiring 89 Chinese non-words, flashcard audio, a paid grader check. Nothing was written to the live database.
+
+## [2026-12-26] fix | Owner's answers on the review fixes; TASK-1387 done
+- **Known words:** only two direct misses in 28 days override "known" (ADR-047, ADR-093).
+- **Tone and pitch tests:** an excerpt always stops at the end of a sentence; new button "Do the whole passage".
+- **Phrases stay words:** the rule that split 不是, 很慢 or 每一件 is gone. Five pieces of two words (时会, 是从, 就让, 就越, 应向) are on the split list instead.
+- **Usually written in kana** is now a field, `dim_vocabulary.usually_kana`, in place of a list inside a function. `migrations/vocab_usually_kana.sql` must be applied before the deploy.
+- **Trusted device:** restoring works after a sign-in (TASK-1387).
+
+## [2026-12-27] apply | Five live changes of the HSK4 / N3 review
+Owner: "Do A,C,D,E,F" and "Add the katakana words" (TASK-1386). Applied live and checked:
+- `vocab_usually_kana.sql`: 1,662 Japanese words have the field (1,430 with a kana headword, 947 of them katakana; 232 with kanji). New words get it when created.
+- `dt_repair_prompt_blind_items.sql`: item 10 now practises error 28, items 44 and 46 retired, error 27 deleted.
+- `daily_session_variety.sql`: new planner body `05c8aa82…`. Days already built are unchanged.
+- 57 Japanese flashcards have their word's recording. Undo list: `data/exercise_repairs/flashcard_audio_filled_2026-12-27.json`.
+- 时会, 是从, 就让, 就越, 应向 are out of 14 tests and 10 questions. Undo: `data/zh_segmentation/2026-12-27_retirement_backup.json.gz`.
+- **Open:** the word-option rebuild, the tone-test grouping of 16 tests, a repeat of the word clean-up after the deploy.
 
 ## [2026-12-27] maintenance | Unused word-asset content files deleted
 Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.

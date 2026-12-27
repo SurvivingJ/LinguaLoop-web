@@ -645,7 +645,7 @@ def _measured_surface_minutes(db) -> Dict[str, float]:
     return mapping
 
 
-def _test_time_estimate(skill: str, db) -> float:
+def _test_time_estimate(skill: str, db, difficulty: Optional[int] = None) -> float:
     """Minutes per budgeted slot of ``skill``: the observed P50, else (for the two
     plannable surfaces) the measured estimate, else the seed.
 
@@ -658,10 +658,15 @@ def _test_time_estimate(skill: str, db) -> float:
     a silent wrong answer. We keep the fallback (a plan must still solve) but
     WARN, so a newly planned surface nobody seeded is visible in the logs rather
     than quietly budgeted at 5 minutes forever.
+
+    ``difficulty`` sizes a dictation by its transcript, like the SQL two-argument form (TASK-715).
     """
     p50 = _observed_p50_minutes(db).get(skill)
     if p50 is not None:
         return float(p50)
+    if skill == 'dictation' and difficulty is not None:
+        from services.dictation.cap import max_words_for_difficulty
+        return 2.0 + max_words_for_difficulty(difficulty) / 20.0
 
     # ADR-075: flashcards and dual translation are not dim_test_types rows, so their measured
     # minutes live in surface_time_estimates (same order as the SQL test_time_estimate).

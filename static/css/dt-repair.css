@@ -790,6 +790,11 @@
   font-size: 1rem;
 }
 
+.dtr-reason strong {
+  display: block;
+  color: var(--dtr-text);
+}
+
 .dtr-orig.dtr-f2 .dtr-why,
 .dtr-orig.dtr-f3 .dtr-why {
   font-size: 0.9375rem;

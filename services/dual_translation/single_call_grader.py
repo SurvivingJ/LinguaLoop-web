@@ -1,4 +1,4 @@
-"""Single-call generative grader for Dual Translation (ADR-044), prompt v2.
+"""Single-call generative grader for Dual Translation (ADR-044), prompt v3.
 
 One cheap structured-output call per submission. The model returns
 
@@ -151,8 +151,8 @@ DEFAULT_SEVERITY_RULE = "model"
 
 # The models the single-call prompt was validated on (ADR-044). Any other slug
 # (the free-tier stand-ins in config.py) gets the data-boundary guard variant of
-# the prompt (single_call_prompts.DATA_BOUNDARY_PARAGRAPH); these get the
-# validated prompt byte for byte.
+# the prompt (single_call_prompts.DATA_BOUNDARY_PARAGRAPH); these get the prompt
+# without it.
 VALIDATED_MODELS: frozenset = frozenset(SEVERITY_RULES)
 
 # Per-model request extras the validated runs sent (reasoning off). A slug not
@@ -340,11 +340,15 @@ def grade(
     l1_language_id: Optional[int] = None,
     age_tier: Optional[int] = None,
     budget_capped: bool = False,
+    source_text: Optional[str] = None,
 ) -> tuple[Optional[dict], Optional[dict]]:
     """Grade one Tier-0-unresolved submission with the single-call flow.
 
     ``age_tier`` selects the rubric's naturalness/range band descriptors quoted in
     the prompt; None quotes none.
+
+    ``source_text``: the passage in the learner's language, as they were shown it.
+    What only the reference says is not an error (``_outside_source``).
 
     ``budget_capped``: the user is at/over the daily token budget (TASK-601
     degrade, never hard-fail). The single call still runs, but as the ONLY
@@ -361,7 +365,7 @@ def grade(
             db, tier0_result=tier0_result, rubric_cfg=rubric_cfg, taxonomy_cfg=taxonomy_cfg,
             subtypes=subtypes, gold_l2=gold_l2, reproduction=reproduction, l2_code=l2_code,
             l1_code=l1_code, l2_language_id=l2_language_id, l1_language_id=l1_language_id,
-            age_tier=age_tier, budget_capped=budget_capped,
+            age_tier=age_tier, budget_capped=budget_capped, source_text=source_text,
         )
     except Exception as exc:  # noqa: BLE001 — never let this flow break grading
         logger.warning(
@@ -425,6 +429,7 @@ def no_grade_contract(db, tier0_result, failure: dict) -> dict:
 def _grade(
     db, *, tier0_result, rubric_cfg, taxonomy_cfg, subtypes, gold_l2, reproduction,
     l2_code, l1_code, l2_language_id, l1_language_id, age_tier, budget_capped=False,
+    source_text=None,
 ) -> tuple[Optional[dict], Optional[dict]]:
     from services.dual_translation import grader_cascade as gc  # lazy: gc imports this module's caller
 
@@ -474,7 +479,8 @@ def _grade(
         system_prompt = sc_prompts.build_system_prompt(
             l2_code, band_descriptors=descriptors, guard=guard,
         )
-        user_prompt = sc_prompts.build_user_prompt(pairs, l1_code, l2_code, guard=guard)
+        user_prompt = sc_prompts.build_user_prompt(
+            pairs, l1_code, l2_code, guard=guard, source_text=source_text)
         prompt_hash = hashlib.sha256((system_prompt + "\n\x00\n" + user_prompt).encode("utf-8")).digest()
         attempt, raw_text, parsed, refusal = _attempt(role, slug, system_prompt, user_prompt, schema)
         attempts.append(attempt)
@@ -487,6 +493,7 @@ def _grade(
                 gc, parsed["errors"], pairs=pairs, type_ids=type_ids, subtypes=subtypes,
                 taxonomy_cfg=taxonomy_cfg, subtype_meta=subtype_meta, severity_rule=severity_rule,
                 l1_code=l1_code, l2_code=l2_code, gold_l2=gold_l2, reproduction=reproduction,
+                source_text=source_text,
             )
             unusable = _unusable_answer(parsed["errors"], result[2])
             if unusable:
@@ -820,7 +827,7 @@ def _sum_cost(attempts: list) -> Optional[float]:
 
 def _decode(
     gc, raw_errors: list, *, pairs: list[SentencePair], type_ids, subtypes, taxonomy_cfg,
-    subtype_meta, severity_rule, l1_code, l2_code, gold_l2, reproduction,
+    subtype_meta, severity_rule, l1_code, l2_code, gold_l2, reproduction, source_text=None,
 ) -> tuple[list[dict], list[dict], dict]:
     """Model entries -> (decoded errors, per-error trace rows, counts).
 
@@ -828,14 +835,15 @@ def _decode(
     correction, explanation_rejections}. An entry is dropped - always counted and
     logged, never silently - when it is not an object or its severity is not in
     the enum (``invalid_entry``), when its type is neither in the hardcoded list
-    nor a legacy alias of one (``unknown_type``), when its learner quote cannot be
+    nor a legacy alias of one (``unknown_type``), when it blames the learner for what
+    the text they translated from does or does not say (``outside_source``), when its learner quote cannot be
     located AND it names no usable sentence (``span_unlocatable``), or when the
     shared ``_decode_error`` validation rejects it (``decode_rejected``). An entry
     the model itself marked confidence = low is withheld (``low_confidence``)."""
     errors: list[dict] = []
     per_error: list[dict] = []
     counts = {
-        "dropped": {"invalid_entry": 0, "unknown_type": 0, "low_confidence": 0,
+        "dropped": {"invalid_entry": 0, "unknown_type": 0, "outside_source": 0, "low_confidence": 0,
                     "span_unlocatable": 0, "decode_rejected": 0},
         "duplicates": 0,
         "over_cap": 0,
@@ -870,6 +878,11 @@ def _decode(
                 "dual_translation.single_call_grader: mapped legacy error type %r -> %r",
                 aliased_from, subtype,
             )
+        if _outside_source(entry, subtype, source_text):
+            dropped["outside_source"] += 1
+            logger.info("dual_translation.single_call_grader: dropping %s the prompt does not support: %.200r",
+                        subtype, entry)
+            continue
         model_severity = entry["severity"]
 
         confidence, confidence_label = _confidence(entry.get("confidence"))
@@ -983,8 +996,25 @@ def _decode(
     return errors, per_error, counts
 
 
+def _outside_source(entry: dict, subtype: str, source_text: Optional[str]) -> bool:
+    """True for an omission of something the learner's prompt does not say, and for an
+    addition of something it does say. The model names the prompt words an error rests on
+    (``source_quote``); only words that are really in the prompt count. Without a prompt
+    text, or from an answer without that field, nothing can be checked."""
+    quote = entry.get("source_quote")
+    if not source_text or not isinstance(quote, str) or subtype not in ("omission", "addition"):
+        return False
+    said = _bare(quote) != "" and _bare(quote) in _bare(source_text)
+    return said if subtype == "addition" else not said
+
+
+def _bare(text: str) -> str:
+    """Letters and digits only, width and case folded: how two quotes are compared."""
+    return "".join(ch for ch in unicodedata.normalize("NFKC", text).casefold() if ch.isalnum())
+
+
 _ENUM_FIELDS = ("severity", "type", "confidence", "source")
-_QUOTE_FIELDS = ("learner_quote", "reference_quote")
+_QUOTE_FIELDS = ("learner_quote", "reference_quote", "source_quote")
 
 
 def _normalise_entry(entry):

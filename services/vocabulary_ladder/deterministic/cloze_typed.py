@@ -32,6 +32,7 @@ from __future__ import annotations
 import re
 
 from services import language_registry
+from services.vocabulary.usual_spelling import shown
 from services.vocabulary_ladder.config import blank_target, get_sentence_target
 from services.vocabulary_ladder.deterministic import SenseContext, Skip, register
 from utils.answer_normalization import (
@@ -136,7 +137,10 @@ def grade(content: dict, typed: str | None, language_id: int | None = None) -> d
         accepted = [target] if target else []
 
     given = (typed or '').strip()
-    is_correct = bool(given) and matches(given, accepted, language_id)
+    # A Japanese word is right in its dictionary spelling and in its usual one (有る, ある).
+    is_correct = bool(given) and (
+        matches(given, accepted, language_id)
+        or matches(shown(given, language_id), [shown(a, language_id) for a in accepted], language_id))
     return {
         'is_correct': is_correct,
         'typed': given,

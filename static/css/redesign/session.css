@@ -1309,6 +1309,18 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   text-align: center;
 }
 
+.ex-screen .intro-card-gloss {
+  margin: 0;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.ex-screen .intro-card-ex {
+  margin: 0;
+  color: var(--ink-2);
+  text-align: center;
+}
+
 .ex-screen .intro-typed {
   display: flex;
   gap: 8px;

@@ -13,11 +13,14 @@ logger = logging.getLogger(__name__)
 vocab_dojo_bp = Blueprint("vocab_dojo", __name__)
 
 
-def _add_serve_time_notes(exercises: list[dict]) -> None:
+def _add_serve_time_notes(exercises: list[dict], language_id: int) -> None:
     """Add what is shown in the learner's language: the meaning of the word each
-    typed blank asks for, and the form each morphology_slot asks for."""
+    typed blank asks for, and the form each morphology_slot asks for; and the
+    word in its usual spelling."""
     from services.vocabulary.gloss_lookup import get_user_definition_language_id
+    from services.vocabulary.usual_spelling import show_in_exercises
     from services.vocabulary_ladder import form_names, typed_definition
+    show_in_exercises(exercises, language_id, keep_all=True)
     wanted = {typed_definition.TYPE, form_names.TYPE}
     if not any(e.get('exercise_type') in wanted for e in exercises):
         return
@@ -58,7 +61,7 @@ def start_gate() -> ApiResponse:
     exercises = service.assemble_gate(
         g.current_user_id, int(sense_id), int(language_id), gate_name
     )
-    _add_serve_time_notes(exercises)
+    _add_serve_time_notes(exercises, int(language_id))
 
     from services.vocabulary_ladder import battery_token
     return api_success({
@@ -152,7 +155,7 @@ def start_stress_test() -> ApiResponse:
     exercises = service.assemble_stress_test(
         g.current_user_id, int(sense_id), int(language_id)
     )
-    _add_serve_time_notes(exercises)
+    _add_serve_time_notes(exercises, int(language_id))
 
     from services.vocabulary_ladder import battery_token
     return api_success({

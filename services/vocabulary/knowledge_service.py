@@ -17,7 +17,10 @@ import logging
 from services import language_registry
 from services.pinyin_format import format_pinyin
 from services.supabase_factory import get_supabase_admin
+from services.vocabulary import word_audio
 from services.vocabulary.lexicon import mask_headword
+from services.vocabulary.sense_quarantine import quarantined_sense_ids
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -480,8 +483,11 @@ class VocabularyKnowledgeService:
             # treated alike (the legacy RPC returns no headwords).
             lemma = c.get('out_lemma') or c.get('lemma', '')
             if all(d.get('lemma') for d in distractors):
-                correct_def = mask_headword(correct_def, lemma)
-                distractor_texts = [mask_headword(d['definition'], d['lemma']) for d in distractors]
+                def hide(text, word):
+                    return mask_headword(mask_headword(text, word), shown(word, language_id))
+
+                correct_def = hide(correct_def, lemma)
+                distractor_texts = [hide(d['definition'], d['lemma']) for d in distractors]
             else:
                 distractor_texts = [d['definition'] for d in distractors]
 
@@ -490,7 +496,7 @@ class VocabularyKnowledgeService:
 
             quiz_items.append({
                 'sense_id': sid,
-                'lemma': lemma,
+                'lemma': shown(lemma, language_id),
                 'pronunciation': _display_pronunciation(
                     c.get('out_pronunciation') or c.get('pronunciation', ''), language_id),
                 'correct_definition': correct_def,
@@ -689,12 +695,15 @@ class VocabularyKnowledgeService:
                 'state': 'new',
             })
 
-        if not new_cards:
-            return
-
         try:
-            # Fetch example sentences for the new cards
+            # A sense on the quarantine list (a wrong entry, or not a word) is
+            # not taught. The words' recordings are copied from their exercises.
+            blocked = quarantined_sense_ids(self.db, [c['sense_id'] for c in new_cards])
+            new_cards = [c for c in new_cards if c['sense_id'] not in blocked]
+            if not new_cards:
+                return
             new_sense_ids = [c['sense_id'] for c in new_cards]
+            audio = word_audio.urls_for_senses(self.db, language_id, new_sense_ids)
             senses_resp = self.db.table('dim_word_senses') \
                 .select('id, example_sentence') \
                 .in_('id', new_sense_ids) \
@@ -707,6 +716,7 @@ class VocabularyKnowledgeService:
 
             for card in new_cards:
                 card['example_sentence'] = sentence_map.get(card['sense_id'], '')
+                card['audio_url'] = audio.get(card['sense_id'])
 
             self.db.table('user_flashcards').insert(new_cards).execute()
             logger.info(f"Auto-created {len(new_cards)} flashcards for user {user_id}")

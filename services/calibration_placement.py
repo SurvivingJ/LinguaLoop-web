@@ -26,6 +26,7 @@ from services import language_registry
 from services import placement_design as pd
 from services.supabase_factory import get_supabase_admin
 from services.vocabulary import knowledge_estimate as ke
+from services.vocabulary.usual_spelling import shown
 
 logger = logging.getLogger(__name__)
 
@@ -76,15 +77,26 @@ def _cache_get(session_id: str) -> Optional[dict]:
         return tallies
 
 
-def _cache_put(session_id: str, tallies: Optional[dict]) -> None:
+def _cache_put(session_id: str, tallies: Optional[dict], item: Optional[dict]) -> None:
+    """Keep the tallies with the band of the word just sent, which they do not count yet (``_asked``)."""
     if not tallies:
         return
+    new_word = item and item.get('kind') == 'meaning' and not item.get('probe_kind')
+    tallies = {**tallies, 'pending_band': int(item['band']) if new_word else None}
     with _cache_lock:
         if len(_cache) >= _CACHE_MAX:
             oldest = sorted(_cache.items(), key=lambda kv: kv[1][0])[: _CACHE_MAX // 4]
             for k, _ in oldest:
                 _cache.pop(k, None)
         _cache[str(session_id)] = (time.monotonic(), tallies)
+
+
+def _asked(tallies: dict) -> dict:
+    """The tallies with the word on screen counted as asked: the next band is chosen before its answer is in."""
+    band = tallies.get('pending_band')
+    if not band:
+        return tallies
+    return {**tallies, 'm': [[n + (b == band), c, w] for b, (n, c, w) in enumerate(tallies['m'], 1)]}
 
 
 def _cache_drop(session_id: str) -> None:
@@ -96,11 +108,6 @@ def _cache_drop(session_id: str) -> None:
 
 def _session_rng(session_id: str, salt: str = '') -> random.Random:
     return random.Random(f'placement:{session_id}:{salt}')
-
-
-def _warmup_order(session: dict) -> list[int]:
-    """The session's opening order: the same on every answer and on resume (ADR-087)."""
-    return pd.warmup_order(_session_rng(session['id'], 'warmup'), session.get('start_band'))
 
 
 def _draws(session_id: str, response_id: int) -> dict:
@@ -216,6 +223,11 @@ def _stated_level(user_id: str, language_id: int) -> Optional[str]:
     return rows[0].get('stated_level') if rows else None
 
 
+def _save_stated_level(user_id: str, language_id: int, stated_level: str) -> None:
+    get_supabase_admin().table('user_study_plans').update({'stated_level': stated_level}) \
+        .eq('user_id', user_id).eq('language_id', int(language_id)).execute()
+
+
 def _insert_session(user_id: str, language_id: int, definition_language_id: int,
                     start_band: Optional[int]) -> dict:
     db = get_supabase_admin()
@@ -247,12 +259,20 @@ _KANA_ONLY = re.compile(r'^[ぁ-ゟァ-ヿー・]+$')
 
 
 def reading_exempt(language_id: int, lemma: Optional[str]) -> bool:
-    """en words and ja kana-only lemmas have no reading item (vocab-placement tech §2)."""
+    """en words and ja words written in kana have no reading item (vocab-placement tech §2)."""
     if int(language_id) == pd.LANG_EN:
         return True
     if int(language_id) == pd.LANG_JA:
-        return bool(lemma) and bool(_KANA_ONLY.match(lemma))
+        return bool(lemma) and bool(_KANA_ONLY.match(shown(lemma, language_id)))
     return False
+
+
+def _in_usual_spelling(part: Optional[dict], language_id: int) -> Optional[dict]:
+    """An item or a reveal with its word as learners meet it (とても, not 迚も). A
+    reading item keeps the kanji: the kana would be its answer."""
+    if part and part.get('lemma') and part.get('kind') != 'reading':
+        return {**part, 'lemma': shown(part['lemma'], language_id)}
+    return part
 
 
 def _session_by_id(session_id: str) -> Optional[dict]:
@@ -381,11 +401,18 @@ def _empty_tallies(language_id: int) -> dict:
 
 # ---------------------------------------------------------------- public API
 
-def start(user_id: str, language_id: int, definition_language_id: int, *, now: Optional[datetime] = None) -> dict:
+def start(user_id: str, language_id: int, definition_language_id: int, *, stated_level: Optional[str] = None,
+          now: Optional[datetime] = None) -> dict:
+    """``stated_level``: the learner's answer when the placement page had to ask for it (``latest``'s
+    ``ask_level``); it is kept on their study plan like the welcome step's."""
     language_id, definition_language_id = int(language_id), int(definition_language_id)
     if language_id not in SUPPORTED_LANGUAGE_IDS or definition_language_id not in SUPPORTED_LANGUAGE_IDS:
         raise PlacementError('word_language_id and definition_language_id must be 1, 2 or 3')
     require_enabled(language_id)
+    if stated_level is not None:
+        if stated_level != pd.UNSURE and pd.start_band_for(language_id, stated_level) is None:
+            raise PlacementError('Unknown level for this language')
+        _save_stated_level(user_id, language_id, stated_level)
     now = now or datetime.now(timezone.utc)
     close_stale_for(user_id)
     hours = pd.CONFIG['resume_hours']
@@ -393,22 +420,21 @@ def start(user_id: str, language_id: int, definition_language_id: int, *, now: O
     if open_s:
         item = _resume_item(user_id, open_s)
         tallies = _cache_get(open_s['id']) or _tallies_from_inputs(_session_inputs(user_id, open_s), language_id)
-        return {'session_id': str(open_s['id']), 'item': item, 'resumed': True,
+        return {'session_id': str(open_s['id']), 'item': _in_usual_spelling(item, language_id), 'resumed': True,
                 'progress': _progress(tallies, language_id), 'can_stop': pd.can_end_now(tallies)}
     if _starts_today(user_id, language_id, now) >= DAILY_STARTS_PER_LANGUAGE:
         raise PlacementError('You can start at most 3 placements per language per day', 429, 'RATE_LIMITED')
     frame_for(language_id, definition_language_id)               # 404 early for a pair with no pool
-    start_band = pd.start_band_for(language_id, _stated_level(user_id, language_id))
+    start_band = pd.start_band_for(language_id, stated_level or _stated_level(user_id, language_id))
     session = _insert_session(user_id, language_id, definition_language_id, start_band)
-    order = _warmup_order(session)
     item = _rpc('calibration_placement_next_item', {
-        'p_user_id': user_id, 'p_session_id': session['id'], 'p_band': order[0],
+        'p_user_id': user_id, 'p_session_id': session['id'], 'p_band': pd.warmup_order(start_band)[0],
         'p_exclude_days': pd.CONFIG['exclude_days']})
     if not item or item.get('exhausted'):
         raise PlacementError('No words are ready for a placement in this language yet', 404, 'NOT_FOUND')
     tallies = _empty_tallies(language_id)
-    _cache_put(session['id'], tallies)
-    return {'session_id': str(session['id']), 'item': item, 'resumed': False,
+    _cache_put(session['id'], tallies, item)
+    return {'session_id': str(session['id']), 'item': _in_usual_spelling(item, language_id), 'resumed': False,
             'progress': _progress(tallies, language_id), 'can_stop': False}
 
 
@@ -419,7 +445,7 @@ def _resume_item(user_id: str, session: dict) -> Optional[dict]:
                                                                int(session['word_language_id']))
     frame = frame_for(int(session['word_language_id']), int(session['definition_language_id']))
     band = pd.next_band(tallies, frame, int(session['word_language_id']), _session_rng(session['id'], 'resume'),
-                        order=_warmup_order(session)) or pd.N_BANDS
+                        order=pd.warmup_order(session.get('start_band'))) or pd.N_BANDS
     return _rpc('calibration_placement_next_item', {
         'p_user_id': user_id, 'p_session_id': session['id'], 'p_band': band,
         'p_exclude_days': pd.CONFIG['exclude_days']})
@@ -438,16 +464,16 @@ def answer(user_id: str, session_id: str, response_id: int, position: Optional[i
     prev = _cache_get(session_id)
     next_band = None
     if prev is not None and pd.may_start_new_word(prev, lang):
-        next_band = pd.next_band(prev, frame, lang, _session_rng(session_id, f'band:{response_id}'),
-                                 order=_warmup_order(session))
+        next_band = pd.next_band(_asked(prev), frame, lang, _session_rng(session_id, f'band:{response_id}'),
+                                 order=pd.warmup_order(session.get('start_band')))
     out = _rpc('calibration_placement_answer', {
         'p_user_id': user_id, 'p_session_id': session_id, 'p_response_id': int(response_id),
         'p_position': position, 'p_latency_ms': latency_ms, 'p_next_band': next_band,
         'p_draws': _draws(session_id, int(response_id))}) or {}
     tallies = out.get('tallies') or {}
-    _cache_put(session_id, tallies)
     reveal = out.get('reveal')
     next_item = out.get('next_item')
+    _cache_put(session_id, tallies, next_item)
     exhausted = bool(out.get('exhausted'))
     result = None
     done = False
@@ -458,18 +484,20 @@ def answer(user_id: str, session_id: str, response_id: int, position: Optional[i
                 reason = 'exhausted'
             elif pd.may_start_new_word(tallies, lang):
                 band = pd.next_band(tallies, frame, lang, _session_rng(session_id, f'band2:{response_id}'),
-                                    order=_warmup_order(session))
+                                    order=pd.warmup_order(session.get('start_band')))
                 next_item = _rpc('calibration_placement_next_item', {
                     'p_user_id': user_id, 'p_session_id': session_id, 'p_band': band,
                     'p_exclude_days': pd.CONFIG['exclude_days']}) if band else None
                 if not next_item or next_item.get('exhausted'):
                     next_item, reason = None, 'exhausted'
+                _cache_put(session_id, tallies, next_item)
             else:
                 reason = 'cap' if int(tallies.get('scored') or 0) >= pd.cap_for(lang) else 'time'
         if reason is not None:
             result = finish(user_id, session, reason, tallies=tallies)
             next_item, done = None, True
-    body = {'answer': out.get('answer'), 'reveal': reveal, 'next_item': next_item, 'done': done,
+    body = {'answer': out.get('answer'), 'reveal': _in_usual_spelling(reveal, lang),
+            'next_item': _in_usual_spelling(next_item, lang), 'done': done,
             'result': result, 'can_stop': (not done) and pd.can_end_now(tallies),
             'needed': pd.needed_for_result(tallies), 'progress': _progress(tallies, lang)}
     if result:
@@ -502,17 +530,20 @@ def result(user_id: str, session_id: str) -> dict:
 
 
 def latest(user_id: str, language_id: int) -> dict:
-    """Latest frozen result for the language; an unseen one (e.g. an abandoned session) is marked seen."""
+    """Latest frozen result for the language; an unseen one (e.g. an abandoned session) is marked seen.
+    ``ask_level``: no level is stored for this language. The welcome asks only for the language it was run
+    for, so for any other the placement page asks before it starts."""
     close_stale_for(user_id)
+    ask_level = _stated_level(user_id, language_id) is None
     row = _latest_result_row(user_id, language_id)
     if not row:
-        return {'result': None, 'unseen': False}
+        return {'result': None, 'unseen': False, 'ask_level': ask_level}
     res = dict(row['result'])
     unseen = not res.get('seen')
     if unseen:
         res['seen'] = True
         _save_result(row['id'], res)
-    return {'result': res, 'unseen': unseen, 'session_id': str(row['id']),
+    return {'result': res, 'unseen': unseen, 'ask_level': ask_level, 'session_id': str(row['id']),
             'word_lists': _lists_for(row['id'], int(language_id))}
 
 
@@ -542,7 +573,7 @@ def _lists_for(session_id: str, language_id: int) -> dict:
 
 def _word_lists(words: list[dict], language_id: int) -> dict:
     groups = pd.word_groups(words, language_id)
-    lemma_of = {int(w['vocab_id']): w.get('lemma') for w in words if w.get('vocab_id') is not None}
+    lemma_of = {int(w['vocab_id']): shown(w.get('lemma'), language_id) for w in words if w.get('vocab_id') is not None}
     return {g: [{'vocab_id': v, 'lemma': lemma_of.get(int(v))} for v in ids]
             for g, ids in groups['vocab_ids'].items()}
 

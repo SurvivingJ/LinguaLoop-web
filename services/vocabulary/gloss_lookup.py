@@ -112,18 +112,24 @@ def apply_definition_language_preference(
     ``definition_level``, ``definition``, and ``language_id`` (the WORD's own
     language -- i.e. dim_vocabulary.language_id, NOT definition_language_id).
 
-    Every row gets two keys stamped so callers can rely on them unconditionally:
+    Every row gets four keys stamped so callers can rely on them unconditionally:
     - ``definition_language_id``: the language the served ``definition`` is
       actually in (== preferred_language_id on a substitution, else the
       word's own language).
     - ``definition_is_gloss``: True only when a substitution happened.
+    - ``definition_untranslated``: True when a gloss was wanted and this meaning
+      has none, so ``definition`` is in the language being learned.
+    - ``main_gloss``: for such a row, the gloss of the word's first meaning, or
+      None. Another meaning, so a caller must label it.
 
-    No-op substitution-wise (but still stamps the two keys) when
+    No-op substitution-wise (but still stamps the keys) when
     ``preferred_language_id`` is None or already matches a row's own language.
     """
     for r in rows:
         r['definition_is_gloss'] = False
         r['definition_language_id'] = r.get('language_id')
+        r['definition_untranslated'] = False
+        r['main_gloss'] = None
 
     if not preferred_language_id:
         return
@@ -159,11 +165,18 @@ def apply_definition_language_preference(
 
     for r in needed:
         key = (r.get('vocab_id'), r.get('sense_rank'), r.get('definition_level'))
-        gloss = glosses.get(key)
-        if gloss:
-            r['definition'] = gloss
-            r['definition_language_id'] = preferred_language_id
-            r['definition_is_gloss'] = True
+        _set_gloss(r, preferred_language_id, glosses.get(key),
+                   glosses.get((r.get('vocab_id'), 1, r.get('definition_level'))))
+
+
+def _set_gloss(row: dict, language_id: int, gloss: str | None, main_gloss: str | None) -> None:
+    if gloss:
+        row['definition'] = gloss
+        row['definition_language_id'] = language_id
+        row['definition_is_gloss'] = True
+    else:
+        row['definition_untranslated'] = True
+        row['main_gloss'] = main_gloss or None
 
 
 def _fill_from_loaded_pools(needed: list[dict], preferred_language_id: int) -> list[dict]:
@@ -182,10 +195,8 @@ def _fill_from_loaded_pools(needed: list[dict], preferred_language_id: int) -> l
         if pool is None or r.get('vocab_id') is None:
             left.append(r)
             continue
-        by_level = pool.glosses.get((r.get('vocab_id'), int(r.get('sense_rank') or 1))) or {}
-        gloss = by_level.get(r.get('definition_level') or '')
-        if gloss:
-            r['definition'] = gloss
-            r['definition_language_id'] = preferred_language_id
-            r['definition_is_gloss'] = True
+        level = r.get('definition_level') or ''
+        gloss, main = ((pool.glosses.get((r['vocab_id'], rank)) or {}).get(level)
+                       for rank in (int(r.get('sense_rank') or 1), 1))
+        _set_gloss(r, preferred_language_id, gloss, main)
     return left

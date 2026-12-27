@@ -49,6 +49,7 @@ from config import Config
 from services.supabase_factory import SupabaseFactory, get_supabase_admin
 from services.vocabulary.sense_generator import SenseGenerator, find_sentence
 from services.vocabulary.frequency_service import compute_zipf_for_vocab_item
+from services.vocabulary.usual_spelling import vocab_fields
 from scripts.sense_linking_common import build_token_map_with_fallback, lemma_sense_lookup
 from scripts.provider_arg import add_provider_arg, apply_provider
 
@@ -194,6 +195,7 @@ class VocabBackfillRunner:
             'lemma': lemma,
             'language_id': self.language_id,
             'part_of_speech': item.get('pos'),
+            **vocab_fields(lemma, self.language_id),
         }
 
         # Only include phrase fields when they have values

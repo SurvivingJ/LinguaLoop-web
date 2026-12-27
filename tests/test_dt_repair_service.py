@@ -89,13 +89,14 @@ class FakeStore:
 
     def install(self, mp):
         for name in ("get_submission", "get_passage", "get_error_rows",
+                     "get_submissions", "get_passages", "get_error_rows_for", "update_items",
                      "get_session", "get_session_by_submission", "update_session",
                      "open_sessions", "get_item", "get_items", "update_item",
                      "due_candidates", "expire_items", "acquire_check_lock", "release_check_lock",
                      "insert_event", "get_check_event", "get_drill_event", "last_episode_event",
                      "check_events", "insert_grading_call"):
             mp.setattr(store, name, getattr(self, name))
-        mp.setattr(repair_sentences, "_range_l1_texts", self.range_l1_texts)
+        mp.setattr(repair_sentences, "load_l1_texts", self.load_l1_texts)
         mp.setattr(atomic_save, "save_repair_session", self.save_repair_session)
 
     def insert_grading_call(self, db, row):
@@ -111,10 +112,22 @@ class FakeStore:
     def get_error_rows(self, db, sid):
         return copy.deepcopy(self.errors.get(sid, []))
 
-    def range_l1_texts(self, db, test_id, start, end, l1):
-        """Stands in for repair.sentences._range_l1_texts (the sentence references)."""
-        texts = self.l1.get((test_id, start, end, l1))
-        return list(texts) if texts else None
+    def get_submissions(self, db, sids):
+        return {i: self.get_submission(db, i) for i in sids if i in self.submissions}
+
+    def get_passages(self, db, pids):
+        return {i: self.get_passage(db, i) for i in pids if i in self.passages}
+
+    def get_error_rows_for(self, db, sids):
+        return {i: self.get_error_rows(db, i) for i in sids}
+
+    def update_items(self, db, item_ids, fields):
+        for iid in item_ids:
+            self.update_item(db, iid, fields)
+
+    def load_l1_texts(self, db, windows):
+        """Stands in for repair.sentences.load_l1_texts (the sentence references)."""
+        return {w: list(self.l1[w]) if self.l1.get(w) else None for w in windows if w}
 
     # sessions
     def insert_session(self, db, row):
@@ -769,9 +782,9 @@ class TestRevealDisputeFinish:
         assert a["learner_sentence"] == "You can make many things without it."
         assert a["answer_sentence"] == "You can make many things with it."
         ls = a["learner_marks"][0]
-        assert a["learner_sentence"][ls[0]:ls[1]] == "without it"
+        assert a["learner_sentence"][ls[0]:ls[1]] == "without"
         am = a["answer_marks"][0]
-        assert a["answer_sentence"][am[0]:am[1]] == "with it"
+        assert a["answer_sentence"][am[0]:am[1]] == "with"
         assert a["explanation"] == EXPLANATION_2 and a["explanation_lang"] == "zh" and a["l2"] == "en"
         again = service.reveal(None, USER, second["id"], body(reason="asked"))
         assert again["answer"] == a
@@ -1022,10 +1035,44 @@ class TestDailyRetranslate:
         assert first["learner_marks"] == [[7, 11]]            # "sick"
         start = REPRO.index("You can make")
         assert third["learner_marks"] == [[len("You can make many things "),
-                                           len("You can make many things without it")]]
-        assert REPRO[start + third["learner_marks"][0][0]:start + third["learner_marks"][0][1]] == "without it"
+                                           len("You can make many things without")]]
+        assert REPRO[start + third["learner_marks"][0][0]:start + third["learner_marks"][0][1]] == "without"
         # only where the mistake is, never what it should be
         assert_no_secrets([first, third])
+
+    def test_the_mistake_screen_says_why(self, scenario):
+        """The stored explanation of sentence 0 names the answer (“great”), and so does the
+        template text: the learner gets the clue for that kind of mistake instead."""
+        steps = self._due(scenario)
+        (reason,) = steps[0]["reasons"]
+        assert reason["kind"] and "sick" in reason["text"] and reason["lang"] == "zh"
+        opened = service.open_item(None, USER, steps[0]["item_id"], self.DAILY)["step"]
+        assert opened["reasons"] == [reason]
+
+    def test_an_explanation_that_does_not_name_the_answer_is_shown(self, scenario):
+        rows = error_rows()
+        rows[0]["model_note"] = "“sick” 在这里太口语化了。"
+        assert self._due(scenario, rows)[0]["reasons"][0]["text"] == rows[0]["model_note"]
+
+    def test_marks_that_would_cover_the_whole_sentence_are_left_out(self, scenario):
+        rows = error_rows()
+        sentence = REPRO[:REPRO.index(" Arduino")]
+        rows[0].update(span_reproduction=_span(REPRO, sentence), learner_form=sentence,
+                       corrected_form="Nothing alike")
+        step = self._due(scenario, rows)[0]
+        assert step["learner_marks"] == [] and step["reasons"][0]["text"]
+
+    def test_a_passage_rewritten_after_grading_is_served_as_it_reads_now(self, scenario):
+        """The offsets and the correction stored with the item belong to the old text."""
+        self._due(scenario)
+        new = "Doing things is a really great way to learn."
+        gold = GOLD.replace("It's a great way to learn by doing.", new).replace("with it", "using it")
+        scenario.store.passages[9]["l2_text"] = gold
+        third = next(i["id"] for i in _items(scenario) if i["sentence_index"] == 2)
+        service.open_item(None, USER, third, self.DAILY)
+        answer = service.reveal(None, USER, third, {**self.DAILY, "reason": "asked"})["answer"]
+        assert answer["answer_sentence"] == "You can make many things using it."
+        assert answer["answer_marks"] == [] and "with it" not in answer["explanation"]
 
     def test_opening_an_item_gives_the_same_marks(self, scenario):
         steps = self._due(scenario)
@@ -1083,6 +1130,7 @@ class TestDailyRetranslate:
         scenario.rc.ok(rc_err("word_choice", "major", [at, at + 6], "method", "way"))
         r = service.check(None, USER, iid, {**self.DAILY, "text": text, "client_check_id": CID.format(2)})
         assert scenario.rc.calls[0]["revised_sentence"] == text
+        assert scenario.rc.calls[0]["source_text"] == "这是一个在实践中学习的好方法。"
         assert r["result"] == "still_flagged" and r["reason"] == "new_error"
         assert r["where"] == {"start": at, "end": at + 6, "text": "method", "point": False}
         assert r["closed"] is False and r["checks_used"] == 1

@@ -116,9 +116,9 @@ def test_completed_blocks_stay_in_place():
 def test_prestudy_is_still_inserted_before_each_test_and_blocks_stay_after_it():
     from services.study_session.queue import apply_prestudy
     queue = build_session_queue(_tests(3), {'surface_counts': {'flashcards': 3}}, [], 'u', '2026-12-01')
-    plans = {t['id']: {'plan_mode': 'full', 'unknown_share': 0.5, 'minutes_est': 3}
+    plans = {t['id']: {'plan_mode': 'full', 'unknown_share': 0.5, 'words': 3, 'minutes_est': 3}
              for t in queue if t['kind'] == 'test'}
-    out = apply_prestudy(queue, plans, [], 'auto', 12.0)
+    out = apply_prestudy(queue, plans, [], 'auto')
     kinds = _kinds(out)
     for i, k in enumerate(kinds):
         if k == 'test':
@@ -137,9 +137,9 @@ def test_nothing_ever_sits_between_a_prestudy_block_and_its_test():
             targets = {'surface_counts': {'flashcards': m, 'dual_translation': 2},
                        'practice_maintenance_min': 10, 'practice_acquisition_min': 10}
             queue = build_session_queue(_tests(t), targets, [], 'user-1', '2026-12-01')
-            plans = {x['id']: {'plan_mode': 'full', 'unknown_share': 0.5, 'minutes_est': 3}
+            plans = {x['id']: {'plan_mode': 'full', 'unknown_share': 0.5, 'words': 3, 'minutes_est': 3}
                      for x in queue if x['kind'] == 'test'}
-            queue = apply_prestudy(queue, plans, [], 'auto', 100.0)
+            queue = apply_prestudy(queue, plans, [], 'auto')
             queue = insert_intro_reviews(queue, 3, False)
             queue = insert_dt_repair(queue, 2, False)
             for i, item in enumerate(queue):

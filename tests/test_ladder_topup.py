@@ -172,13 +172,16 @@ class _StubDB:
     # -- per-table handlers --
 
     def _h_user_word_ladder(self, q):
-        # The eligibility read joins through dim_word_senses and asks for an
-        # exact count; the subscribed-ids read selects sense_id alone.
-        if 'dim_word_senses' in q.columns:
-            return _Response(
-                data=[{'sense_id': s} for s in self.eligible_senses]
-            )
-        return _Response(data=[{'sense_id': s} for s in self.already])
+        # One read gives both: every subscribed sense, and (state + language)
+        # which of them are eligible.
+        spanish = {'dim_vocabulary': {'language_id': 4}}
+        chinese = {'dim_vocabulary': {'language_id': 1}}
+        return _Response(
+            data=[{'sense_id': s, 'word_state': 'active', 'dim_word_senses': chinese}
+                  for s in self.eligible_senses]
+            + [{'sense_id': s, 'word_state': 'mastered', 'dim_word_senses': chinese}
+               for s in self.already]
+            + [{'sense_id': -999, 'word_state': 'active', 'dim_word_senses': spanish}])
 
     def _h_user_study_plans(self, _q):
         return _Response(data=[{
@@ -207,6 +210,9 @@ class _StubDB:
     def _h_user_vocabulary_knowledge(self, _q):
         return _Response(data=self.evidence)
 
+    def _h_user_calibration_state(self, _q):
+        return _Response(data=[])
+
     def _h_question_attempt_results(self, _q):
         return _Response(data=[
             {'question_id': qid, 'questions': {'sense_ids': sids}}
@@ -223,9 +229,10 @@ class _StubDB:
         return _Response(data=rows)
 
     def _h_dim_word_senses(self, q):
-        # Frequency descends with sense_id so ordering is predictable.
+        # Frequency descends with sense_id so ordering is predictable; every word is
+        # rare enough (zipf <= 4) that the prior does not call it known.
         return _Response(data=[
-            {'id': sid, 'dim_vocabulary': {'frequency_rank': 100.0 - sid}}
+            {'id': sid, 'dim_vocabulary': {'frequency_rank': 4.0 - sid / 1000}}
             for sid in q.in_values.get('id', [])
         ])
 
@@ -252,7 +259,7 @@ def _missed(sense_ids):
 def _known(sense_id, evidence_count=LADDER_EVIDENCE_MIN_COUNT, **over):
     row = {
         'sense_id': sense_id,
-        'p_known': 0.9,
+        'p_known': 0.3,          # below the bar at which a word counts as known
         'status': 'learning',
         'evidence_count': evidence_count,
         'word_test_wrong': 0,
@@ -390,8 +397,7 @@ def test_drill_admits_starved_words_and_still_queues_generation(monkeypatch):
     svc = _service(_StubDB(eligible_count=0, evidence=_missed([1, 2])))
     queued = []
     svc._request_generation = lambda sids, _lang: queued.extend(sids)
-    got = svc._gate_and_admit([1, 2], 2, 1)
-    assert got == [1, 2]
+    assert svc._maybe_top_up_ladder('user-1', 1) == [1, 2]
     assert sorted(queued) == [1, 2]
 
 
@@ -401,9 +407,9 @@ def test_supply_lookup_failure_admits_and_queues_generation(monkeypatch):
     from services.vocabulary_ladder import queue_drain
     queued = []
     monkeypatch.setattr(
-        queue_drain, 'enqueue',
-        lambda db, sense_id, language_id, reason, detail=None: (
-            queued.append(sense_id) or True),
+        queue_drain, 'enqueue_many',
+        lambda db, sense_ids, language_id, reason, detail=None: (
+            queued.extend(sense_ids) or len(sense_ids)),
     )
     db = _StubDB(eligible_count=0, evidence=_missed([1, 2, 3]))
 
@@ -482,9 +488,9 @@ def test_starved_nominations_are_queued_for_generation(monkeypatch):
 
     queued = []
     monkeypatch.setattr(
-        queue_drain, 'enqueue',
-        lambda db, sense_id, language_id, reason, detail=None: (
-            queued.append((sense_id, reason)) or True
+        queue_drain, 'enqueue_many',
+        lambda db, sense_ids, language_id, reason, detail=None: (
+            queued.extend((s, reason) for s in sense_ids) or len(sense_ids)
         ),
     )
     _top_up(
@@ -504,10 +510,9 @@ def test_supplied_senses_are_not_queued_for_generation(monkeypatch):
 
     queued = []
     monkeypatch.setattr(
-        queue_drain, 'enqueue',
-        lambda db, sense_id, language_id, reason, detail=None: (
-            queued.append(sense_id) or True
-        ),
+        queue_drain, 'enqueue_many',
+        lambda db, sense_ids, language_id, reason, detail=None: (
+            queued.extend(sense_ids) or len(sense_ids)),
     )
     fresh, _ = _top_up(
         eligible_count=14,
@@ -526,10 +531,9 @@ def test_generation_requests_are_capped_per_call(monkeypatch):
 
     queued = []
     monkeypatch.setattr(
-        queue_drain, 'enqueue',
-        lambda db, sense_id, language_id, reason, detail=None: (
-            queued.append(sense_id) or True
-        ),
+        queue_drain, 'enqueue_many',
+        lambda db, sense_ids, language_id, reason, detail=None: (
+            queued.extend(sense_ids) or len(sense_ids)),
     )
     _top_up(
         eligible_count=0,
@@ -545,7 +549,7 @@ def test_a_broken_generation_queue_does_not_break_the_session(monkeypatch):
     def _boom(*a, **k):
         raise RuntimeError('generation_queue is down')
 
-    monkeypatch.setattr(queue_drain, 'enqueue', _boom)
+    monkeypatch.setattr(queue_drain, 'enqueue_many', _boom)
     fresh, _ = _top_up(
         eligible_count=13,
         evidence=[_known(50, word_test_wrong=9), _known(51)],
@@ -584,10 +588,9 @@ def test_unservable_subscriptions_are_queued_for_generation(monkeypatch):
 
     queued = []
     monkeypatch.setattr(
-        queue_drain, 'enqueue',
-        lambda db, sense_id, language_id, reason, detail=None: (
-            queued.append(sense_id) or True
-        ),
+        queue_drain, 'enqueue_many',
+        lambda db, sense_ids, language_id, reason, detail=None: (
+            queued.extend(sense_ids) or len(sense_ids)),
     )
     _top_up(
         eligible_count=5, unstarted=0,

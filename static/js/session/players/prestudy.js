@@ -19,6 +19,7 @@ export function prestudyUrl(item, languageId) {
     plan: item.plan_mode || 'full',
     return: 'session',
   });
+  if (item.words) p.set('words', String(item.words));
   if (item.tests_dropped_today) p.set('dropped', String(item.tests_dropped_today));
   if (languageId) p.set('language_id', String(languageId));
   return `/test/${encodeURIComponent(item.slug)}/prestudy?${p.toString()}`;

@@ -3,7 +3,7 @@ title: Pitch Accent Trainer — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./pitch-accent-trainer.md
-last_updated: 2026-12-22
+last_updated: 2026-12-26
 dependencies:
   - "pyopenjtalk (Python NLP, MIT — provides NJD per-word accent extraction)"
   - "Migration: add_pitch_accent_mode.sql (dim_test_types + tests.pitch_payload + skill rating backfill)"
@@ -146,7 +146,7 @@ Key invariants:
 
 ### `GET /api/tests/test/<identifier>` enhancement
 
-For Japanese tests, the response includes a `pitch_payload` key alongside the existing `pinyin_payload` (for Chinese tests). The select column list was extended to include both. No new endpoint; just an additive field.
+For Japanese tests, `?mode=pitch_accent` adds a `pitch_payload` key to the response (and `furigana_payload`); without the mode `pitch_payload` is not sent. The select column list was extended to include both. No new endpoint; just an additive field.
 
 ## Service Specification
 
@@ -220,13 +220,37 @@ A single-file Jinja template containing CSS, markup, and a self-contained IIFE. 
 |---|---|
 | `slug` | Test slug parsed from URL. |
 | `testData` | The full `test_data` object from `/api/tests/test/<slug>`. |
-| `allTokens` | Full `pitch_payload` including punctuation. |
+| `allTokens` | The excerpt of `pitch_payload`, including punctuation. |
 | `playableTokens` | `allTokens` filtered to non-punctuation, non-unknown. |
 | `playableIndices` | Parallel index into `allTokens` for DOM lookups. |
 | `currentIndex`, `correctCount`, `errorCount`, `errors` | Game progress. |
 | `mode` | `'quick'` \| `'contour'`, persisted in `localStorage` as `pa_mode`. |
 | `contourInput` | Per-mora `'H' / 'L' / null` working array for contour mode. |
 | `contourCursor` | Current mora being edited in contour mode. |
+
+### Excerpt, resume and skip (2026-12-26)
+
+Shared by both trainers: `static/js/session/excerpt.js` and `players/_syllable_trainer.js`.
+
+- `pickExcerpt(tokens, {textOf, isPlayable, perMinute, start})` → `{from, to, next}`. Target =
+  `EXCERPT_MINUTES` (4, pinned to `Config.TEST_TYPE_MINUTES` for both types by
+  `tests/test_syllable_excerpt.py`) × `perMinute` (pinyin 30, pitch accent 12); maximum = target ×
+  1.25. Splits at 。！？!? and newlines, closing quotes included, and never inside a
+  sentence: the maximum gives way when the excerpt would otherwise be under half the target. At the end of a passage it
+  takes in earlier sentences to fill up.
+- `showExcerpt(drawDone, text, {render, highlight})` also runs `#trainerWhole`: a click sets the excerpt to
+  `{from: 0, to: end, next: 0}`, re-indexes, redraws and keeps the answers. Hidden when the excerpt is the whole
+  passage, and from the first answer on when `from > 0`.
+- `setTokens(tokens, isPlayable, textOf)` slices `allTokens` to the excerpt, so indexes, progress,
+  score and submitted totals are all the excerpt's. `routes/tests/submit.py::_submit_counted` accepts a total between 1 and the
+  payload's item count, so nothing changed on the server.
+- `localStorage['trainerPlace:<user>:<pitch_accent>:<slug>']` = `{start}` after a finished attempt
+  (where the next one begins) or `{run: {tokens, from, to, next, done, errors, errorCount, ms, kept}}`
+  during one, written on every answer. A run is ignored when the payload's token count has changed.
+  On resume the clock starts at now − `ms`, so time away is not counted.
+- `[data-trainer-skip]` calls `ctx.onSkip()`; hidden when the host has none (the standalone page).
+- The plan's estimate stays 4 minutes for both types; it was never computed from length.
+  `kept` holds `furiganaUsedThisAttempt`, so a resumed attempt keeps the furigana reduction.
 
 ### Renderers
 

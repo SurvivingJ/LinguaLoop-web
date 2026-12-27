@@ -62,19 +62,18 @@ No new tables. See [[database/schema.tech]].
 - **Safe to repeat:** a retry writes the same values.
 
 ### `POST /api/calibration/placement/start` (changed)
-Reads `stated_level` from the learner's plan, maps it to a band and stores `start_band`. No new body field, so a placement
-taken later from My vocabulary also starts there. A resumed session keeps its stored band.
+Reads `stated_level` from the learner's plan, maps it to a band and stores `start_band`. The welcome asks for one language
+only, so the placement page asks when the plan has none and sends it as `stated_level` (saved on that plan). A resumed session keeps its stored band.
 
 ## Placement start
-Without a stated level `warmup_order` asks two words from each of seven frequency bands: band 7 (commonest) down to 1, then a random second pass.
-`next_band` then chooses by variance.
+`warmup_order(start_band)` asks two words from each of seven frequency bands, without a stated level from band 7 (commonest) down to 1.
+`next_band` mixes in words chosen by variance after the tenth word and chooses all of them after the opening.
 
-**Decided ([[decisions/ADR-087-stated-level-orders-placement-opening]]):** `warmup_order(rng, start_band)` keeps two words per band but orders each pass by distance from
-`start_band`, the commoner band first on ties. `start_band = NULL` keeps today's order. Quotas, scoring and stopping do not change.
+**Decided ([[decisions/ADR-087-stated-level-orders-placement-opening]]):** bands are ordered by distance from
+`start_band`, the commoner band first on ties. Quotas, scoring and stopping do not change.
 
-**Observed order.** With the session cached, the service picks the next band before counting the word just answered, so bands
-come in pairs (start 5: 5, 5, 6, 6, 4, 4, …) rather than in two passes. This predates the change (no level: 7, 7, 6, 6, …) and
-the quota of two per band holds either way, so it was left alone.
+**Order.** Start 5: 5, 5, 6, 6, 4, 4, 7, 7, 3, 3, then adaptive and opening words in turn (amended 2026-12-26). The service counts
+the word on screen as asked when it picks the next band.
 
 **Level to band** is measured (`scripts/measure_level_bands.py`, read-only, live pool 2026-12-22): for each HSK and JLPT level,
 the band holding the median of that level's words in the placement pool, kept in `placement_design.START_BAND`:
@@ -117,7 +116,7 @@ Rate-limit `POST /api/welcome` like the study-plan writes.
 
 ## Testing Strategy
 - **Unit:** template choice at 10, 30, 44, 45 and 120 minutes; new-word default from the chosen minutes; warm-up order has two
-  slots per band for every `start_band` and is unchanged for NULL; resume gives the same order.
+  slots per band for every `start_band`; resume gives the same order.
 - **API:** unknown level, all modules excluded, repeated save, failure part-way leaves `has_seen_welcome` false.
 - **Browser:** brand new, stated level, not sure, skip, and save failure, in each study language at 360 px and desktop.
 - **Placement simulation** (`test_stated_level_order_costs_no_precision`, slow; 1,500 learners per case, 2026-12-22). Coverage of

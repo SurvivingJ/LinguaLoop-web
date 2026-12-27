@@ -3,7 +3,7 @@ title: Lookahead Pre-Teaching — Technical Specification
 type: feature-tech
 status: planned
 prose_page: ./lookahead-preteaching.md
-last_updated: 2026-10-13
+last_updated: 2026-12-26
 dependencies:
   - "table: user_word_ladder, user_vocabulary_knowledge, tests.vocab_sense_ids, exercises"
   - "table: generation_queue, daily_test_loads, weekly_plan_states, selection_tuning"
@@ -445,7 +445,7 @@ test routes do not consult cohort state.
 ### 5.4 Multi-language learners
 
 Cohorts are per (user, language) by the partial unique index. A ja cohort does
-not suppress zh intake — the same isolation `_eligible_ladder_count` already
+not suppress zh intake — the same isolation `_ladder_senses` already
 implements by joining through `dim_word_senses → dim_vocabulary`.
 
 ### 5.5 The learner stops studying

@@ -71,10 +71,10 @@ function stubFetch(payload, submitResult) {
   });
 }
 
-async function start(mount, item) {
+async function start(mount, item, extra = {}) {
   container = document.createElement('div');
   document.body.appendChild(container);
-  const ctx = { item, languageId: 2, onComplete: vi.fn() };
+  const ctx = { item, languageId: 2, onComplete: vi.fn(), ...extra };
   handle = mount(container, ctx);
   await flush();
   await flush();
@@ -83,7 +83,7 @@ async function start(mount, item) {
 
 beforeEach(() => {
   Element.prototype.scrollIntoView = vi.fn();
-  localStorage.removeItem('pa_mode');
+  localStorage.clear();
 });
 
 afterEach(() => {
@@ -110,12 +110,161 @@ describe('gradeFor', () => {
   });
 });
 
+describe('excerpt, resume and skip', () => {
+  // 30 sentences of 20 characters: 600 in all, every tone the first.
+  const LONG = {
+    test_data: { title: 'Long', language: 'zh' },
+    pinyin_payload: Array.from({ length: 30 }, () => [
+      ...Array.from({ length: 20 }, () => ({ char: '他', pinyin_text: 'ta', context_tone: 1 })),
+      { char: '。', is_punctuation: true },
+    ]).flat(),
+  };
+  const playable = () => container.querySelectorAll('.char-token:not(.punctuation)').length;
+  const done = () => container.querySelectorAll('.char-token.completed').length;
+  const note = () => container.querySelector('#trainerExcerpt');
+
+  it('asks an excerpt of whole sentences, scores it out of its own length, and moves on next time', async () => {
+    stubFetch(LONG, {});
+    await start(mountPinyin, { slug: 'long' });
+    expect(playable()).toBe(120);
+    expect(note().textContent).toContain('120 of the passage’s 600');
+    for (let i = 0; i < 120; i++) key('ArrowRight');
+    await flush();
+    expect(posts[0].body).toMatchObject({ correct_chars: 120, total_chars: 120 });
+    expect(JSON.parse(localStorage.getItem('trainerPlace::pinyin:long'))).toEqual({
+      start: 6 * 21,
+    });
+    handle.destroy();
+    container.remove();
+    await start(mountPinyin, { slug: 'long' });
+    expect(done()).toBe(0);
+    key('ArrowRight');
+    expect(JSON.parse(localStorage.getItem('trainerPlace::pinyin:long')).run).toMatchObject({
+      from: 6 * 21,
+      done: 1,
+    });
+  });
+
+  it('takes up an unfinished attempt where it was left, mistakes and time included', async () => {
+    stubFetch(LONG, {});
+    vi.spyOn(Date, 'now').mockReturnValue(1000000);
+    await start(mountPinyin, { slug: 'long' });
+    key('ArrowRight');
+    Date.now.mockReturnValue(1060000);
+    key('ArrowUp'); // wrong
+    handle.destroy();
+    container.remove();
+    Date.now.mockReturnValue(9000000);
+    const ctx = await start(mountPinyin, { slug: 'long' });
+    expect(done()).toBe(1);
+    expect(container.querySelector('.char-token.current').dataset.index).toBe('1');
+    expect(note().textContent).toContain('Continuing where you left off');
+    for (let i = 0; i < 119; i++) key('ArrowRight');
+    await flush();
+    expect(posts[0].body).toMatchObject({ total_chars: 120, time_taken: 60 });
+    expect(posts[0].body.errors).toHaveLength(1);
+    expect(ctx.onSkip).toBeUndefined();
+  });
+
+  it('"Do the whole passage" keeps the answers given, and leaves to resume the whole', async () => {
+    stubFetch({ ...LONG, pinyin_payload: LONG.pinyin_payload.slice(0, 10 * 21) }, {});
+    await start(mountPinyin, { slug: 'long' });
+    const whole = () => container.querySelector('#trainerWhole');
+    key('ArrowRight');
+    expect(whole().hidden).toBe(false);
+    whole().click();
+    expect([playable(), done(), whole().hidden, note().hidden]).toEqual([200, 1, true, true]);
+    key('ArrowRight');
+    handle.destroy();
+    container.remove();
+    await start(mountPinyin, { slug: 'long' });
+    expect([playable(), done()]).toEqual([200, 2]);
+    for (let i = 0; i < 198; i++) key('ArrowRight');
+    await flush();
+    expect(posts[0].body).toMatchObject({ correct_chars: 200, total_chars: 200 });
+  });
+
+  it('a later part offers the whole passage only until its first answer, from the start', async () => {
+    stubFetch(LONG, {});
+    localStorage.setItem('trainerPlace::pinyin:long', JSON.stringify({ start: 6 * 21 }));
+    await start(mountPinyin, { slug: 'long' });
+    const whole = container.querySelector('#trainerWhole');
+    expect(whole.hidden).toBe(false);
+    key('ArrowRight');
+    expect(whole.hidden).toBe(true);
+  });
+
+  it.each([
+    ['pinyin', mountPinyin, PINYIN],
+    ['pitch accent', mountPitch, PITCH],
+  ])('%s: a short passage is asked whole; the session can skip it', async (_n, mount, payload) => {
+    stubFetch(payload, {});
+    const onSkip = vi.fn();
+    const ctx = await start(mount, { slug: 's' }, { onSkip });
+    expect(note().hidden).toBe(true);
+    expect(container.querySelector('#trainerWhole').hidden).toBe(true);
+    const btn = container.querySelector('.trainer-dock [data-trainer-skip]');
+    expect(btn.hidden).toBe(false);
+    btn.click();
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(ctx.onComplete).not.toHaveBeenCalled();
+    expect(posts).toEqual([]);
+  });
+
+  it('pitch accent resumes, and still knows that furigana was used', async () => {
+    stubFetch(PITCH, {});
+    localStorage.setItem(
+      'trainerPlace::pitch_accent:s',
+      JSON.stringify({
+        run: {
+          tokens: 3,
+          from: 0,
+          to: 3,
+          next: 0,
+          done: 1,
+          errors: [],
+          errorCount: 0,
+          ms: 5000,
+          kept: { furiganaUsedThisAttempt: true },
+        },
+      })
+    );
+    await start(mountPitch, { slug: 's' });
+    key('ArrowLeft');
+    await flush();
+    expect(posts[0].body).toMatchObject({ correct_units: 2, total_units: 2, furigana_used: true });
+  });
+
+  it('there is no skip button outside a session', async () => {
+    stubFetch(PINYIN, {});
+    await start(mountPinyin, { slug: 's' });
+    expect([...container.querySelectorAll('[data-trainer-skip]')].every((b) => b.hidden)).toBe(
+      true
+    );
+  });
+
+  it('letters and digits in the text are not asked for a tone', async () => {
+    stubFetch(
+      {
+        ...PINYIN,
+        pinyin_payload: [
+          { char: 'T', pinyin_text: 'T', context_tone: 5 },
+          ...PINYIN.pinyin_payload,
+        ],
+      },
+      {}
+    );
+    await start(mountPinyin, { slug: 's' });
+    expect(playable()).toBe(2);
+  });
+});
+
 describe('pinyin player', () => {
   it('runs a passage: mistake modal, completion, submit and ELO', async () => {
     stubFetch(PINYIN, { user_elo_change: { change: 7 } });
     const ctx = await start(mountPinyin, { slug: 'p1' });
     const q = (id) => container.querySelector('#' + id);
-    expect(window.authFetch).toHaveBeenCalledWith('/api/tests/test/p1');
+    expect(window.authFetch).toHaveBeenCalledWith('/api/tests/test/p1?mode=pinyin');
     expect(q('testTitle').textContent).toBe('Tones');
     expect(container.querySelectorAll('.char-token')).toHaveLength(3);
     expect(container.querySelector('.char-token.current').dataset.index).toBe('0');
@@ -395,7 +544,7 @@ describe('standalone pages (ctx.standalone)', () => {
     expect(container.querySelector('style')).toBeNull();
     expect(container.querySelector('#errorState a.btn-danger').getAttribute('href')).toBe('/tests');
     expect(ctx.standalone.prepare).toHaveBeenCalledTimes(1);
-    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/p9']);
+    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/p9?mode=pinyin']);
 
     key('ArrowRight'); // wrong
     expect(container.querySelector('.error-pinyin').textContent).toBe('ní (你好)');
@@ -474,7 +623,7 @@ describe('standalone pages (ctx.standalone)', () => {
     await startStandalone(mountPitch, ctx);
 
     expect(container.querySelector('#errorState a.btn-danger').getAttribute('href')).toBe('/tests');
-    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/j9']);
+    expect(order.slice(0, 2)).toEqual(['prepare', '/api/tests/test/j9?mode=pitch_accent']);
     expect(container.querySelector('.word-token[data-index="3"] .word-surface').title).toBe(
       'No accent data'
     );

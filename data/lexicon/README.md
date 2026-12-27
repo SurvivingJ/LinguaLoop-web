@@ -29,7 +29,23 @@ dictionary words jieba guessed (`data/zh_segmentation/`).
 ## zh_split_words.txt
 Strings jieba produces that are not words (fragments such as 人用 from 很多人用,
 verb + auxiliary such as 会用), always split even when jieba's own dictionary
-lists them. Reviewed 2026-11-12.
+lists them. Reviewed 2026-11-12 and 2026-12-26. Meaningful phrases (不是, 很慢)
+are not listed: the owner decided that they may be taught.
+
+## ja_usual_spelling.tsv
+Japanese headwords and the spelling learners are shown (為る -> する), used by
+`services/vocabulary/usual_spelling.py`. Built by
+`scripts/build_ja_usual_spelling.py` from **JMdict** (Electronic Dictionary
+Research and Development Group, https://www.edrdg.org/; from the `jamdict-data`
+1.5 package on PyPI) and `wordfreq` frequencies.
+- **Licence: Creative Commons Attribution-ShareAlike**
+  (https://www.edrdg.org/edrdg/licence.html). The derived list is under the same
+  licence; keep this attribution with it.
+
+## senses_without_english_gloss.tsv
+Meanings on a flashcard, or in two or more active tests, with no English gloss
+(3,255 on 2026-12-26, most used first). A worklist for the
+cross-language-glosses skill; the app does not read it.
 
 ## zh_pos_overrides.tsv
 Our own part-of-speech labels for Chinese words (two or more characters) where

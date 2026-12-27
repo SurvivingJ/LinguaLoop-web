@@ -327,3 +327,27 @@ The operator's side of learners' uploaded words: `status`, `list`, `advance`, `e
 ```bash
 python scripts/word_upload_queue.py status
 ```
+
+## `build_ja_usual_spelling.py`
+
+Builds the list of Japanese headwords shown in another spelling (為る as する), from JMdict and word frequencies ([[decisions/ADR-092-japanese-usual-spelling-on-screen]]). Needs the `jamdict.db` file of the PyPI package `jamdict-data`, which the app does not install. Prints what changes among our own words: read it before committing.
+
+- **Writes:** `data/lexicon/ja_usual_spelling.tsv`
+- **Cost:** None
+- **Options:** `--jamdict-db PATH [--apply] [--dry-run]`
+
+```bash
+python scripts/build_ja_usual_spelling.py --jamdict-db /path/to/jamdict.db
+```
+
+## `fill_flashcard_audio.py`
+
+Copies the address of a word's recording to flashcards that have none. Records nothing. Run it once for the cards made before 2026-12-26, and after `backfill_exercise_audio.py` records more words.
+
+- **Writes:** `user_flashcards.audio_url`, only where it is empty
+- **Cost:** None
+- **Options:** `[--apply] [--dry-run]`
+
+```bash
+python scripts/fill_flashcard_audio.py
+```

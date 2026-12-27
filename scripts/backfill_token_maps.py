@@ -41,6 +41,7 @@ from services import language_registry  # noqa: E402
 from config import Config
 from services.supabase_factory import SupabaseFactory, get_supabase_admin
 from services.vocabulary.pipeline import VocabularyExtractionPipeline
+from services.vocabulary.usual_spelling import vocab_fields
 
 logger = logging.getLogger(__name__)
 
@@ -239,6 +240,7 @@ class TokenMapBackfillRunner:
             row = {
                 'lemma': lemma,
                 'language_id': self.language_id,
+                **vocab_fields(lemma, self.language_id),
             }
 
             try:

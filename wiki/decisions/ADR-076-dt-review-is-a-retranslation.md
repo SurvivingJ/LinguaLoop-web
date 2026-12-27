@@ -6,6 +6,12 @@ date: 2026-12-02
 
 # ADR-076: Reviewing past mistakes is a re-translation
 
+**Amended 2026-12-26 (Decision 1.1).** The mistake screen now also says why: the kind of mistake and one sentence. A
+sentence struck through with no reason was reported as unusable. The aim is unchanged: the reason never contains the
+correct words. The stored explanation is shown only when it names none of them; otherwise the learner gets the clue
+text for that kind of mistake. A mark that would cover the whole sentence is not shown, and a mark covers only the
+words that differ from the correction.
+
 ## Context
 "Review past mistakes" on `/dual-translation` ([[decisions/ADR-073-dt-entry-choice-and-review-ahead]]) and the
 daily session's "Fix your sentences" block both ran the repair sheet in `daily` mode: an edit box **pre-filled with
@@ -40,7 +46,7 @@ click next it shows me the English and a box for me to type my translation; then
 ## Consequences
 - The learner has to produce the sentence from their own language, so a fix is recall, not proofreading.
 - The server sends `learner_marks` (where the flagged parts sit in the learner's sentence) on daily steps only; it
-  never sends the correction, explanation or kind before they are asked for. The browser-side leak checks cover
+  never sends the correction before it is asked for (nor, until the 2026-12-26 amendment, a reason). The browser-side leak checks cover
   the new screens ([[features/dt-guided-self-repair.tech]] §17).
 - Typing the old mistake again from memory is answered "That's what you wrote before" with no model call and no
   check used.

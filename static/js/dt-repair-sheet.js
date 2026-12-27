@@ -714,17 +714,23 @@
     }
 
     // Daily practice, first screen of a re-translation: the learner's own sentence as it was
-    // flagged. No correction, no explanation, no kind of mistake - those would hand over the
-    // answer to the next screen; they come with the answer if it is asked for.
+    // flagged, and why (the server never sends a reason that names the correct words: those
+    // would hand over the answer to the next screen).
     function mistakeHtml(s) {
       const L = l2Of(s);
       const lang = L ? ` lang="${esc(L)}"` : '';
       const fine = tr('dt_repair.mine_fine', null, 'Mine is fine');
+      const why = (Array.isArray(s.reasons) ? s.reasons : [])
+        .map(
+          (r) =>
+            `<p class="dtr-why dtr-reason" ${r.lang ? `lang="${esc(r.lang)}"` : ''}><strong>${esc(r.kind)}</strong> ${esc(r.text)}</p>`
+        )
+        .join('');
       return {
         stage:
           eyebrowHtml(s) +
           `<div class="dtr-orig" id="dtr-orig"><h2 id="dtr-h" tabindex="-1">${esc(tr('dt_repair.mistake_title', null, 'Your mistake'))}</h2>` +
-          `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(tr('dt_repair.you_wrote', null, 'You wrote'))}</span><span class="dtr-sent"${lang}>${markMistake(s.learner_sentence, s.marks)}</span></div></div>`,
+          `<div class="dtr-cmp dtr-mine" id="dtr-cmp-mine"><span class="dtr-tag">${esc(tr('dt_repair.you_wrote', null, 'You wrote'))}</span><span class="dtr-sent"${lang}>${markMistake(s.learner_sentence, s.marks)}</span></div>${why}</div>`,
         act:
           `<div class="dtr-quiet"><button class="dtr-txt" id="dtr-fine" type="button" data-act="fine">${esc(fine)}</button></div>` +
           primaryBtn('dtr-translate', tr('dt_repair.next', null, 'Next'), 'translate'),
@@ -1099,9 +1105,7 @@
       const sp = pr && pr.firstElementChild;
       const promptText = sp ? sp.textContent : null;
       const promptMore =
-        sp && (force || promptText !== paintPrompt)
-          ? sp.scrollHeight > sp.clientHeight + 1
-          : null;
+        sp && (force || promptText !== paintPrompt) ? sp.scrollHeight > sp.clientHeight + 1 : null;
       if (force || mirrorHtml !== paintHtml) {
         paintHtml = mirrorHtml;
         m.innerHTML = mirrorHtml;

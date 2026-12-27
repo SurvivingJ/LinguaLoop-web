@@ -291,6 +291,13 @@ def plan_overview(
     }
 
 
+def daily_minutes_by_language(db, user_id: str) -> Dict[str, int]:
+    """``{language_id: daily_minutes}`` of every plan the learner has."""
+    rows = (db.table('user_study_plans').select('language_id, daily_minutes')
+            .eq('user_id', user_id).execute().data or [])
+    return {str(r['language_id']): int(r['daily_minutes']) for r in rows}
+
+
 def list_templates(db, language_id: int) -> List[Dict[str, Any]]:
     """The study-plan templates available for a language, shortest day first."""
     resp = (
