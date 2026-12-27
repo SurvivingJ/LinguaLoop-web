@@ -67,8 +67,7 @@ def _expire_frame_bands(db) -> None:
 
     The function reuses its saved answer for 24 hours. Without this the job can
     reuse an answer a learner built during the day, which then expires while
-    learners are online. The row stays, so a recount that times out still
-    returns it.
+    learners are online.
     """
     try:
         db.table(BANDS_CACHE_TABLE).update({'built_at': '1970-01-01T00:00:00+00:00'}) \
