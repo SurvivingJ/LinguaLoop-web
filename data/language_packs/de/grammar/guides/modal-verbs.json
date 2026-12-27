@@ -1,0 +1,162 @@
+{
+ "topic": "modal-verbs",
+ "summary": "Können, müssen, dürfen, wollen, sollen and mögen say how someone relates to an action. The modal verb stands second and the other verb goes to the end as an infinitive without zu: Ich kann heute nicht kommen. The forms for ich and er have no ending.",
+ "subs": [
+  {
+   "key": "forms",
+   "label": "kann, muss, darf, will, soll, mag",
+   "focus": "no ending with ich and er, singular vowel change; typical errors: er kannt, ich müss."
+  },
+  {
+   "key": "infinitive-end",
+   "label": "the infinitive at the end, no zu",
+   "focus": "typical errors: Ich kann sprechen Deutsch, Ich muss zu gehen."
+  },
+  {
+   "key": "can-may",
+   "label": "können and dürfen",
+   "focus": "ability or possibility against permission; typical error: kann for not allowed."
+  },
+  {
+   "key": "must-need",
+   "label": "müssen, nicht müssen, nicht dürfen",
+   "focus": "nicht müssen is don't have to; typical error: nicht müssen for mustn't."
+  },
+  {
+   "key": "want-should",
+   "label": "wollen and sollen",
+   "focus": "will is want, not the English future; soll reports what someone else wants."
+  },
+  {
+   "key": "like",
+   "label": "mögen and möchte",
+   "focus": "mag for liking, möchte for a polite wish."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "forms",
+   "rule": "Ich and er have the same form and no ending: ich kann, er kann. Du adds -st: du kannst, du musst.",
+   "examples": [
+    {
+     "tl": "Er kann gut kochen.",
+     "en": "He can cook well."
+    },
+    {
+     "tl": "Du musst jetzt gehen.",
+     "en": "You have to go now."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive-end",
+   "rule": "The second verb goes to the end in the infinitive, without zu.",
+   "examples": [
+    {
+     "tl": "Wir wollen am Samstag wandern.",
+     "en": "We want to go hiking on Saturday."
+    },
+    {
+     "tl": "Kannst du mir helfen?",
+     "en": "Can you help me?"
+    }
+   ]
+  },
+  {
+   "sub": "can-may",
+   "rule": "Können is being able to, dürfen is being allowed to.",
+   "examples": [
+    {
+     "tl": "Ich kann nicht schwimmen.",
+     "en": "I can't swim."
+    },
+    {
+     "tl": "Hier darf man parken.",
+     "en": "You may park here."
+    }
+   ]
+  },
+  {
+   "sub": "must-need",
+   "rule": "Müssen is have to. Nicht müssen means don't have to; must not is nicht dürfen.",
+   "examples": [
+    {
+     "tl": "Du musst nicht kommen.",
+     "en": "You don't have to come."
+    },
+    {
+     "tl": "Du darfst nicht rauchen.",
+     "en": "You must not smoke."
+    }
+   ]
+  },
+  {
+   "sub": "want-should",
+   "rule": "Wollen is want. Sollen passes on what someone else wants or expects.",
+   "examples": [
+    {
+     "tl": "Ich will nach Hause.",
+     "en": "I want to go home."
+    },
+    {
+     "tl": "Du sollst Mama anrufen.",
+     "en": "You are to call Mum."
+    }
+   ]
+  },
+  {
+   "sub": "like",
+   "rule": "Mag is for things and people you like, möchte for what you would like now.",
+   "examples": [
+    {
+     "tl": "Magst du Fisch?",
+     "en": "Do you like fish?"
+    },
+    {
+     "tl": "Ich möchte einen Tee, bitte.",
+     "en": "I would like a tea, please."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Er kannt nicht kommen.",
+   "right": {
+    "tl": "Er kann nicht kommen.",
+    "en": "He can't come."
+   },
+   "why": "The er form of a modal verb has no -t."
+  },
+  {
+   "wrong": "Ich muss gehen nach Hause.",
+   "right": {
+    "tl": "Ich muss nach Hause gehen.",
+    "en": "I have to go home."
+   },
+   "why": "The infinitive closes the sentence."
+  },
+  {
+   "wrong": "Du musst hier nicht rauchen, es ist verboten.",
+   "right": {
+    "tl": "Du darfst hier nicht rauchen, es ist verboten.",
+    "en": "You mustn't smoke here, it's forbidden."
+   },
+   "why": "A ban is nicht dürfen."
+  },
+  {
+   "wrong": "Ich will kommen morgen vielleicht.",
+   "right": {
+    "tl": "Ich komme morgen vielleicht.",
+    "en": "I may come tomorrow."
+   },
+   "why": "Will means want, not the English will."
+  }
+ ],
+ "cheat": [
+  "ich and er: the same form, no ending.",
+  "Infinitive last, no zu.",
+  "Mustn't is nicht dürfen.",
+  "will means want."
+ ]
+}

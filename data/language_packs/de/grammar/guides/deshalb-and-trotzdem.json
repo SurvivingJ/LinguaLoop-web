@@ -1,0 +1,162 @@
+{
+ "topic": "deshalb-and-trotzdem",
+ "summary": "Two kinds of words join main clauses. Und, aber, oder, denn and sondern stand between the clauses and change nothing. Deshalb, trotzdem, dann, danach, sonst and außerdem fill the first place, so the verb follows at once: Es regnet, deshalb bleibe ich hier.",
+ "subs": [
+  {
+   "key": "zero-place",
+   "label": "und, aber, oder, denn, sondern",
+   "focus": "normal order after them; typical error: aber habe ich."
+  },
+  {
+   "key": "verb-after",
+   "label": "deshalb, trotzdem, dann, sonst",
+   "focus": "verb straight after; typical error: deshalb ich bleibe."
+  },
+  {
+   "key": "reason-result",
+   "label": "denn against deshalb",
+   "focus": "cause or result; typical error: swapping the two."
+  },
+  {
+   "key": "against",
+   "label": "trotzdem and aber",
+   "focus": "the unexpected result."
+  },
+  {
+   "key": "sonst-ausser",
+   "label": "sonst, außerdem, dann, danach",
+   "focus": "otherwise, besides, then, afterwards."
+  },
+  {
+   "key": "aber-sondern",
+   "label": "aber or sondern",
+   "focus": "sondern after a no that is corrected."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "zero-place",
+   "rule": "After und, aber, oder, denn and sondern the clause keeps its normal order.",
+   "examples": [
+    {
+     "tl": "Ich komme, aber ich habe wenig Zeit.",
+     "en": "I'm coming, but I have little time."
+    },
+    {
+     "tl": "Er ist nicht alt, sondern jung.",
+     "en": "He isn't old but young."
+    }
+   ]
+  },
+  {
+   "sub": "verb-after",
+   "rule": "After deshalb, trotzdem, dann, sonst and außerdem the verb comes straight away.",
+   "examples": [
+    {
+     "tl": "Ich bin krank, deshalb bleibe ich im Bett.",
+     "en": "I'm ill, so I'm staying in bed."
+    },
+    {
+     "tl": "Erst essen wir, dann gehen wir.",
+     "en": "First we eat, then we go."
+    }
+   ]
+  },
+  {
+   "sub": "reason-result",
+   "rule": "Denn gives the reason, deshalb gives the result. Deswegen, darum and daher mean the same as deshalb.",
+   "examples": [
+    {
+     "tl": "Ich gehe, denn es ist spät.",
+     "en": "I'm going because it's late."
+    },
+    {
+     "tl": "Es ist spät, deshalb gehe ich.",
+     "en": "It's late, so I'm going."
+    }
+   ]
+  },
+  {
+   "sub": "against",
+   "rule": "Trotzdem means that it happens anyway.",
+   "examples": [
+    {
+     "tl": "Es regnet, trotzdem gehen wir spazieren.",
+     "en": "It's raining, but we're going for a walk anyway."
+    },
+    {
+     "tl": "Er ist reich, aber er ist nicht glücklich.",
+     "en": "He's rich but he isn't happy."
+    }
+   ]
+  },
+  {
+   "sub": "sonst-ausser",
+   "rule": "Sonst says what happens if you don't. Außerdem adds a point. Dann and danach give the next step.",
+   "examples": [
+    {
+     "tl": "Beeil dich, sonst kommen wir zu spät.",
+     "en": "Hurry up, otherwise we'll be late."
+    },
+    {
+     "tl": "Das Hotel ist schön, außerdem ist es billig.",
+     "en": "The hotel is nice, and besides it's cheap."
+    }
+   ]
+  },
+  {
+   "sub": "aber-sondern",
+   "rule": "Sondern follows a no and gives the right thing instead. Aber only adds a contrast.",
+   "examples": [
+    {
+     "tl": "Das ist kein Tee, sondern Kaffee.",
+     "en": "That isn't tea but coffee."
+    },
+    {
+     "tl": "Der Tee ist nicht heiß, aber er schmeckt gut.",
+     "en": "The tea isn't hot, but it tastes good."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich bin müde, deshalb ich gehe ins Bett.",
+   "right": {
+    "tl": "Ich bin müde, deshalb gehe ich ins Bett.",
+    "en": "I'm tired, so I'm going to bed."
+   },
+   "why": "After deshalb the verb comes first."
+  },
+  {
+   "wrong": "Es ist kalt, aber gehe ich schwimmen.",
+   "right": {
+    "tl": "Es ist kalt, aber ich gehe schwimmen.",
+    "en": "It's cold, but I'm going swimming."
+   },
+   "why": "Aber does not change the order."
+  },
+  {
+   "wrong": "Ich habe Hunger, denn ich esse.",
+   "right": {
+    "tl": "Ich habe Hunger, deshalb esse ich.",
+    "en": "I'm hungry, so I'm eating."
+   },
+   "why": "Eating is the result, not the reason."
+  },
+  {
+   "wrong": "Er kommt nicht heute, aber morgen.",
+   "right": {
+    "tl": "Er kommt nicht heute, sondern morgen.",
+    "en": "He's coming not today but tomorrow."
+   },
+   "why": "A corrected no takes sondern."
+  }
+ ],
+ "cheat": [
+  "und, aber, oder, denn, sondern: no change.",
+  "deshalb, trotzdem, dann, sonst: verb next.",
+  "denn: reason. deshalb: result.",
+  "Not this but that: sondern."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "praeteritum-basics",
+ "summary": "In conversation Germans use the Perfekt for most verbs, but the simple past for sein, haben, es gibt and the modal verbs: ich war, ich hatte, es gab, ich musste, ich konnte. The ich and er forms are the same and take no -t: ich war, er war. Modal verbs lose their umlaut.",
+ "subs": [
+  {
+   "key": "war",
+   "label": "war, warst, waren, wart",
+   "focus": "typical errors: ich ware, er wart, wir war."
+  },
+  {
+   "key": "hatte",
+   "label": "hatte, hattest, hatten, hattet",
+   "focus": "typical errors: er hattet, ich habte."
+  },
+  {
+   "key": "gab",
+   "label": "es gab",
+   "focus": "always es gab, also with a plural; typical error: es gaben."
+  },
+  {
+   "key": "modal-past",
+   "label": "musste, konnte, durfte, wollte, sollte",
+   "focus": "no umlaut and no -t with er; typical errors: müsste for musste, er konntet."
+  },
+  {
+   "key": "meaning-past",
+   "label": "which modal in the past",
+   "focus": "wollte, sollte, durfte nicht; möchte becomes wollte."
+  },
+  {
+   "key": "perfekt-or",
+   "label": "simple past or Perfekt in speech",
+   "focus": "war krank, but habe gearbeitet."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "war",
+   "rule": "Ich and er take war, du warst, ihr wart, wir and sie waren.",
+   "examples": [
+    {
+     "tl": "Ich war gestern krank.",
+     "en": "I was ill yesterday."
+    },
+    {
+     "tl": "Wo wart ihr?",
+     "en": "Where were you?"
+    }
+   ]
+  },
+  {
+   "sub": "hatte",
+   "rule": "Ich and er take hatte, du hattest, ihr hattet, wir and sie hatten.",
+   "examples": [
+    {
+     "tl": "Wir hatten keine Zeit.",
+     "en": "We had no time."
+    },
+    {
+     "tl": "Hattest du Hunger?",
+     "en": "Were you hungry?"
+    }
+   ]
+  },
+  {
+   "sub": "gab",
+   "rule": "There was and there were are both es gab, plus the accusative.",
+   "examples": [
+    {
+     "tl": "Es gab einen Unfall.",
+     "en": "There was an accident."
+    },
+    {
+     "tl": "Gestern gab es Nudeln.",
+     "en": "We had pasta yesterday."
+    }
+   ]
+  },
+  {
+   "sub": "modal-past",
+   "rule": "Take the stem without the umlaut and add -te: musste, konnte, durfte. Wollen and sollen just add -te.",
+   "examples": [
+    {
+     "tl": "Ich musste lange warten.",
+     "en": "I had to wait a long time."
+    },
+    {
+     "tl": "Er konnte nicht kommen.",
+     "en": "He couldn't come."
+    }
+   ]
+  },
+  {
+   "sub": "meaning-past",
+   "rule": "Möchte has no past of its own; use wollte. Durfte nicht is was not allowed to, musste nicht is did not have to.",
+   "examples": [
+    {
+     "tl": "Ich wollte dich anrufen.",
+     "en": "I wanted to call you."
+    },
+    {
+     "tl": "Als Kind durfte ich nicht fernsehen.",
+     "en": "As a child I wasn't allowed to watch TV."
+    }
+   ]
+  },
+  {
+   "sub": "perfekt-or",
+   "rule": "In speech say war, hatte and the modal verbs in the simple past, and other verbs in the Perfekt.",
+   "examples": [
+    {
+     "tl": "Ich war müde und habe geschlafen.",
+     "en": "I was tired and slept."
+    },
+    {
+     "tl": "Wir konnten nicht kommen, wir haben gearbeitet.",
+     "en": "We couldn't come, we were working."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Er wart gestern nicht da.",
+   "right": {
+    "tl": "Er war gestern nicht da.",
+    "en": "He wasn't there yesterday."
+   },
+   "why": "Er has no ending: war. Wart goes with ihr."
+  },
+  {
+   "wrong": "Es gaben viele Probleme.",
+   "right": {
+    "tl": "Es gab viele Probleme.",
+    "en": "There were a lot of problems."
+   },
+   "why": "Es gab never becomes plural."
+  },
+  {
+   "wrong": "Gestern müsste ich arbeiten.",
+   "right": {
+    "tl": "Gestern musste ich arbeiten.",
+    "en": "I had to work yesterday."
+   },
+   "why": "The past has no umlaut."
+  },
+  {
+   "wrong": "Ich möchtete schlafen.",
+   "right": {
+    "tl": "Ich wollte schlafen.",
+    "en": "I wanted to sleep."
+   },
+   "why": "The past of möchte is wollte."
+  }
+ ],
+ "cheat": [
+  "ich war, er war: no ending.",
+  "es gab: one form for all.",
+  "Modal verbs: no umlaut, plus -te.",
+  "war, hatte, musste in speech; the rest in the Perfekt."
+ ]
+}

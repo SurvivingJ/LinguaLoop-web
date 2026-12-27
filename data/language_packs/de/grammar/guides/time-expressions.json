@@ -1,0 +1,186 @@
+{
+ "topic": "time-expressions",
+ "summary": "Use um for clock times, am for days, dates and parts of the day, and im for months and seasons: um acht, am Montag, im Mai. Some time words need no preposition: heute, jeden Tag, letzte Woche. In a sentence the time usually comes before the place.",
+ "subs": [
+  {
+   "key": "um-am-im",
+   "label": "um, am, im",
+   "focus": "um neun, am Freitag, im Winter; typical errors: am neun Uhr, im Montag, in der Nacht is the exception."
+  },
+  {
+   "key": "from-to",
+   "label": "von ... bis, ab, bis",
+   "focus": "from and until; typical error: von ... zu."
+  },
+  {
+   "key": "vor-nach-seit",
+   "label": "vor, nach, seit",
+   "focus": "before or ago, after, since; typical error: für drei Jahre for a time that still goes on."
+  },
+  {
+   "key": "no-preposition",
+   "label": "jeden Tag, nächste Woche, heute Abend",
+   "focus": "accusative without a preposition; typical error: am jeden Tag."
+  },
+  {
+   "key": "clock",
+   "label": "telling the time",
+   "focus": "halb acht is half past seven, Viertel vor, Viertel nach."
+  },
+  {
+   "key": "adverbs",
+   "label": "morgens, abends, montags",
+   "focus": "habits with -s; typical error: morgen for in the morning."
+  },
+  {
+   "key": "time-place",
+   "label": "time before place",
+   "focus": "Ich fahre morgen nach Köln; typical error: nach Köln morgen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "um-am-im",
+   "rule": "Um goes with the clock, am with days, dates and parts of the day, im with months, seasons and years with Jahr. The exception is in der Nacht.",
+   "examples": [
+    {
+     "tl": "Der Kurs beginnt um neun.",
+     "en": "The course starts at nine."
+    },
+    {
+     "tl": "Am Abend lese ich.",
+     "en": "I read in the evening."
+    },
+    {
+     "tl": "Im Juli haben wir Urlaub.",
+     "en": "We have our holiday in July."
+    }
+   ]
+  },
+  {
+   "sub": "from-to",
+   "rule": "Von ... bis gives both ends, ab only the start, bis only the end.",
+   "examples": [
+    {
+     "tl": "Ich arbeite von neun bis fünf.",
+     "en": "I work from nine to five."
+    },
+    {
+     "tl": "Ab Montag habe ich Zeit.",
+     "en": "I have time from Monday on."
+    }
+   ]
+  },
+  {
+   "sub": "vor-nach-seit",
+   "rule": "Vor means before or ago, nach means after. Seit takes the present for something that still goes on.",
+   "examples": [
+    {
+     "tl": "Vor dem Essen wasche ich mir die Hände.",
+     "en": "I wash my hands before the meal."
+    },
+    {
+     "tl": "Ich wohne seit drei Jahren hier.",
+     "en": "I have lived here for three years."
+    }
+   ]
+  },
+  {
+   "sub": "no-preposition",
+   "rule": "Jeden Tag, nächste Woche and letzten Sommer are accusative and take no preposition.",
+   "examples": [
+    {
+     "tl": "Er läuft jeden Morgen.",
+     "en": "He runs every morning."
+    },
+    {
+     "tl": "Nächste Woche bin ich in Wien.",
+     "en": "I'm in Vienna next week."
+    }
+   ]
+  },
+  {
+   "sub": "clock",
+   "rule": "Halb looks forward: halb acht is half past seven. Say Viertel vor and Viertel nach for the quarters.",
+   "examples": [
+    {
+     "tl": "Es ist halb drei.",
+     "en": "It is half past two."
+    },
+    {
+     "tl": "Es ist Viertel vor zehn.",
+     "en": "It is a quarter to ten."
+    }
+   ]
+  },
+  {
+   "sub": "adverbs",
+   "rule": "Words in -s tell a habit: morgens, abends, montags. Morgen alone means tomorrow.",
+   "examples": [
+    {
+     "tl": "Abends trinke ich Tee.",
+     "en": "I drink tea in the evenings."
+    },
+    {
+     "tl": "Montags ist das Museum geschlossen.",
+     "en": "The museum is closed on Mondays."
+    }
+   ]
+  },
+  {
+   "sub": "time-place",
+   "rule": "In the middle of a sentence the time comes before the place.",
+   "examples": [
+    {
+     "tl": "Wir fahren im Sommer nach Italien.",
+     "en": "We're going to Italy in the summer."
+    },
+    {
+     "tl": "Ich gehe heute ins Kino.",
+     "en": "I'm going to the cinema today."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Der Zug fährt am acht Uhr.",
+   "right": {
+    "tl": "Der Zug fährt um acht Uhr.",
+    "en": "The train leaves at eight o'clock."
+   },
+   "why": "Clock times take um."
+  },
+  {
+   "wrong": "Ich habe im Montag frei.",
+   "right": {
+    "tl": "Ich habe am Montag frei.",
+    "en": "I have Monday off."
+   },
+   "why": "Days take am."
+  },
+  {
+   "wrong": "Ich lerne Deutsch für zwei Jahre.",
+   "right": {
+    "tl": "Ich lerne seit zwei Jahren Deutsch.",
+    "en": "I have been learning German for two years."
+   },
+   "why": "It still goes on, so seit and the present."
+  },
+  {
+   "wrong": "Er trainiert am jeden Tag.",
+   "right": {
+    "tl": "Er trainiert jeden Tag.",
+    "en": "He trains every day."
+   },
+   "why": "Jeden Tag takes no preposition."
+  }
+ ],
+ "cheat": [
+  "um: clock. am: day. im: month and season.",
+  "in der Nacht is the exception.",
+  "halb acht is half past seven.",
+  "Still going on: seit and the present.",
+  "Time before place."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "possessives",
+ "summary": "Two questions decide a possessive. Whose is it? That gives the word: mein, dein, sein, ihr, unser, euer, Ihr. What does the person have? That noun gives the ending, exactly like ein and kein: mein Bruder, meine Schwester, meinen Bruder.",
+ "subs": [
+  {
+   "key": "owner",
+   "label": "the owner chooses the word",
+   "focus": "sein for er and es, ihr for sie; typical error: seine Mutter for her mother."
+  },
+  {
+   "key": "ending",
+   "label": "the noun chooses the ending",
+   "focus": "mein Vater, meine Mutter, meine Eltern; typical error: mein Mutter."
+  },
+  {
+   "key": "accusative-poss",
+   "label": "meinen, deinen, seinen",
+   "focus": "only the masculine changes as an object; typical error: Ich suche mein Schlüssel."
+  },
+  {
+   "key": "euer",
+   "label": "euer and eure",
+   "focus": "euer loses an e before an ending; typical error: euere."
+  },
+  {
+   "key": "formal",
+   "label": "Ihr with a capital",
+   "focus": "Ihr for Sie, ihr for sie; typical error: dein with Sie."
+  },
+  {
+   "key": "name-s",
+   "label": "Annas Bruder",
+   "focus": "name plus -s, no apostrophe and no von; typical error: Anna's Bruder."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "owner",
+   "rule": "ich mein, du dein, er and es sein, sie ihr, wir unser, ihr euer, sie (they) ihr, Sie Ihr.",
+   "examples": [
+    {
+     "tl": "Das ist Paul und das ist seine Frau.",
+     "en": "This is Paul and this is his wife."
+    },
+    {
+     "tl": "Das ist Lena und das ist ihr Mann.",
+     "en": "This is Lena and this is her husband."
+    }
+   ]
+  },
+  {
+   "sub": "ending",
+   "rule": "Before a die noun and before every plural add -e.",
+   "examples": [
+    {
+     "tl": "Meine Schwester ist hier.",
+     "en": "My sister is here."
+    },
+    {
+     "tl": "Deine Kinder sind nett.",
+     "en": "Your children are nice."
+    }
+   ]
+  },
+  {
+   "sub": "accusative-poss",
+   "rule": "A masculine object takes -en.",
+   "examples": [
+    {
+     "tl": "Ich besuche meinen Onkel.",
+     "en": "I'm visiting my uncle."
+    },
+    {
+     "tl": "Sie sucht ihren Schlüssel.",
+     "en": "She is looking for her key."
+    }
+   ]
+  },
+  {
+   "sub": "euer",
+   "rule": "Euer drops the second e when it takes an ending: eure, euren.",
+   "examples": [
+    {
+     "tl": "Ist das eure Katze?",
+     "en": "Is that your cat?"
+    },
+    {
+     "tl": "Wo ist euer Auto?",
+     "en": "Where is your car?"
+    }
+   ]
+  },
+  {
+   "sub": "formal",
+   "rule": "The possessive for Sie is Ihr, always with a capital.",
+   "examples": [
+    {
+     "tl": "Ist das Ihre Tasche, Frau Weber?",
+     "en": "Is that your bag, Mrs Weber?"
+    },
+    {
+     "tl": "Wie ist Ihr Name?",
+     "en": "What is your name?"
+    }
+   ]
+  },
+  {
+   "sub": "name-s",
+   "rule": "With a name add -s and put it before the noun.",
+   "examples": [
+    {
+     "tl": "Das ist Annas Bruder.",
+     "en": "That is Anna's brother."
+    },
+    {
+     "tl": "Wo ist Peters Jacke?",
+     "en": "Where is Peter's jacket?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das ist Maria und das ist sein Mann.",
+   "right": {
+    "tl": "Das ist Maria und das ist ihr Mann.",
+    "en": "This is Maria and this is her husband."
+   },
+   "why": "The owner is a woman, so ihr."
+  },
+  {
+   "wrong": "Mein Mutter ist Ärztin.",
+   "right": {
+    "tl": "Meine Mutter ist Ärztin.",
+    "en": "My mother is a doctor."
+   },
+   "why": "Mutter is feminine, so meine."
+  },
+  {
+   "wrong": "Ich suche mein Pass.",
+   "right": {
+    "tl": "Ich suche meinen Pass.",
+    "en": "I'm looking for my passport."
+   },
+   "why": "Der Pass is the object: meinen."
+  },
+  {
+   "wrong": "Ist das euere Wohnung?",
+   "right": {
+    "tl": "Ist das eure Wohnung?",
+    "en": "Is that your flat?"
+   },
+   "why": "Euer loses an e before the ending."
+  }
+ ],
+ "cheat": [
+  "Whose? That picks the word.",
+  "What? That picks the ending.",
+  "Her and their: ihr. His and its: sein.",
+  "Formal your: Ihr with a capital."
+ ]
+}

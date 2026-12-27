@@ -1,0 +1,162 @@
+{
+ "topic": "reflexive-verbs",
+ "summary": "With a reflexive verb the person does something to or for themselves: Ich wasche mich. The pronouns are mich, dich, sich, uns, euch, sich. If the sentence has another object, ich and du take mir and dir: Ich wasche mir die Hände. Many verbs are always reflexive: sich freuen, sich beeilen.",
+ "subs": [
+  {
+   "key": "forms-refl",
+   "label": "mich, dich, sich, uns, euch, sich",
+   "focus": "typical errors: Er freut ihn, Wir freuen sich."
+  },
+  {
+   "key": "dative-refl",
+   "label": "mir and dir with an object",
+   "focus": "Ich putze mir die Zähne; typical error: Ich putze mich die Zähne."
+  },
+  {
+   "key": "always-refl",
+   "label": "verbs that need sich",
+   "focus": "sich freuen, sich beeilen, sich erholen; typical error: Ich freue auf den Urlaub."
+  },
+  {
+   "key": "place-refl",
+   "label": "where the pronoun stands",
+   "focus": "right after the verb, or after a pronoun subject; typical error: Ich morgen treffe mich."
+  },
+  {
+   "key": "each-other",
+   "label": "einander, sich gegenseitig",
+   "focus": "sich can mean each other."
+  },
+  {
+   "key": "not-refl",
+   "label": "verbs without sich in German",
+   "focus": "heiraten, sich ändern; English to change, to feel."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "forms-refl",
+   "rule": "Only the third person and Sie have a form of their own: sich.",
+   "examples": [
+    {
+     "tl": "Sie zieht sich an.",
+     "en": "She gets dressed."
+    },
+    {
+     "tl": "Wir treffen uns um acht.",
+     "en": "We're meeting at eight."
+    }
+   ]
+  },
+  {
+   "sub": "dative-refl",
+   "rule": "If there is an accusative object, the reflexive pronoun is dative.",
+   "examples": [
+    {
+     "tl": "Ich kaufe mir ein Eis.",
+     "en": "I'm buying myself an ice cream."
+    },
+    {
+     "tl": "Wasch dir die Hände!",
+     "en": "Wash your hands!"
+    }
+   ]
+  },
+  {
+   "sub": "always-refl",
+   "rule": "Some verbs only exist with sich, or change their meaning with it.",
+   "examples": [
+    {
+     "tl": "Beeil dich!",
+     "en": "Hurry up!"
+    },
+    {
+     "tl": "Ich interessiere mich für Musik.",
+     "en": "I'm interested in music."
+    }
+   ]
+  },
+  {
+   "sub": "place-refl",
+   "rule": "The pronoun follows the verb. If the subject is a pronoun after the verb, it comes after that.",
+   "examples": [
+    {
+     "tl": "Heute fühle ich mich besser.",
+     "en": "I feel better today."
+    },
+    {
+     "tl": "Freust du dich?",
+     "en": "Are you pleased?"
+    }
+   ]
+  },
+  {
+   "sub": "each-other",
+   "rule": "Sich can mean each other. After a preposition say einander, joined to it: miteinander.",
+   "examples": [
+    {
+     "tl": "Die beiden lieben sich.",
+     "en": "The two love each other."
+    },
+    {
+     "tl": "Sie sprechen nicht miteinander.",
+     "en": "They don't speak to each other."
+    }
+   ]
+  },
+  {
+   "sub": "not-refl",
+   "rule": "Learn which verbs take sich, because English gives no hint.",
+   "examples": [
+    {
+     "tl": "Er hat geheiratet.",
+     "en": "He got married."
+    },
+    {
+     "tl": "Das Wetter ändert sich.",
+     "en": "The weather is changing."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich freue auf das Wochenende.",
+   "right": {
+    "tl": "Ich freue mich auf das Wochenende.",
+    "en": "I'm looking forward to the weekend."
+   },
+   "why": "Sich freuen always needs its pronoun."
+  },
+  {
+   "wrong": "Ich wasche mich die Haare.",
+   "right": {
+    "tl": "Ich wasche mir die Haare.",
+    "en": "I'm washing my hair."
+   },
+   "why": "With an object the pronoun is dative."
+  },
+  {
+   "wrong": "Wir treffen sich morgen.",
+   "right": {
+    "tl": "Wir treffen uns morgen.",
+    "en": "We're meeting tomorrow."
+   },
+   "why": "Wir goes with uns."
+  },
+  {
+   "wrong": "Er fühlt ihn krank.",
+   "right": {
+    "tl": "Er fühlt sich krank.",
+    "en": "He feels ill."
+   },
+   "why": "Back to the same person is sich."
+  }
+ ],
+ "cheat": [
+  "mich, dich, sich, uns, euch, sich.",
+  "Another object: mir, dir.",
+  "Pronoun straight after the verb or the pronoun subject.",
+  "er, sie, es, sie, Sie: always sich."
+ ]
+}

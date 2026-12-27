@@ -1,0 +1,163 @@
+{
+ "topic": "adjective-endings-basics",
+ "summary": "An adjective before a noun takes an ending; after sein it takes none. After der, die, das the ending is -e; in the accusative masculine and in the plural it is -en. After ein the adjective shows the gender itself: ein kleiner Hund, ein kleines Kind, eine kleine Stadt.",
+ "subs": [
+  {
+   "key": "no-ending",
+   "label": "no ending after sein, werden, bleiben",
+   "focus": "Der Kaffee ist heiß; typical error: Der Kaffee ist heißer."
+  },
+  {
+   "key": "der-nom",
+   "label": "der, die, das in the nominative",
+   "focus": "der alte Mann, das alte Haus; typical error: der alter Mann."
+  },
+  {
+   "key": "ein-nom",
+   "label": "ein in the nominative",
+   "focus": "ein alter Mann, ein altes Haus; typical error: ein alte Mann."
+  },
+  {
+   "key": "acc-masc",
+   "label": "-en in the masculine accusative",
+   "focus": "den alten Mann, einen alten Mann; typical error: einen alte Mann."
+  },
+  {
+   "key": "acc-other",
+   "label": "feminine and neuter accusative",
+   "focus": "eine neue Jacke, ein neues Auto: the same as the nominative."
+  },
+  {
+   "key": "plural-adj",
+   "label": "plural",
+   "focus": "die neuen Schuhe, keine neuen Schuhe, but neue Schuhe."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "no-ending",
+   "rule": "After sein, werden, bleiben and finden the adjective stands alone without an ending.",
+   "examples": [
+    {
+     "tl": "Der Tee ist kalt.",
+     "en": "The tea is cold."
+    },
+    {
+     "tl": "Ich finde den Film gut.",
+     "en": "I think the film is good."
+    }
+   ]
+  },
+  {
+   "sub": "der-nom",
+   "rule": "After der, die, das and dieser the ending is -e in the singular.",
+   "examples": [
+    {
+     "tl": "Der kleine Hund schläft.",
+     "en": "The little dog is asleep."
+    },
+    {
+     "tl": "Das neue Auto ist rot.",
+     "en": "The new car is red."
+    }
+   ]
+  },
+  {
+   "sub": "ein-nom",
+   "rule": "Ein and mein do not show der or das, so the adjective does: -er for der, -es for das, -e for die.",
+   "examples": [
+    {
+     "tl": "Das ist ein guter Film.",
+     "en": "That's a good film."
+    },
+    {
+     "tl": "Das ist ein gutes Buch.",
+     "en": "That's a good book."
+    }
+   ]
+  },
+  {
+   "sub": "acc-masc",
+   "rule": "The masculine accusative is -en after den and after einen.",
+   "examples": [
+    {
+     "tl": "Ich suche einen blauen Pullover.",
+     "en": "I'm looking for a blue jumper."
+    },
+    {
+     "tl": "Kennst du den neuen Lehrer?",
+     "en": "Do you know the new teacher?"
+    }
+   ]
+  },
+  {
+   "sub": "acc-other",
+   "rule": "Feminine and neuter do not change in the accusative.",
+   "examples": [
+    {
+     "tl": "Ich kaufe eine warme Jacke.",
+     "en": "I'm buying a warm jacket."
+    },
+    {
+     "tl": "Wir haben ein kleines Haus.",
+     "en": "We have a small house."
+    }
+   ]
+  },
+  {
+   "sub": "plural-adj",
+   "rule": "After die, meine, keine the plural is -en. Without an article it is -e.",
+   "examples": [
+    {
+     "tl": "Die roten Schuhe sind schön.",
+     "en": "The red shoes are nice."
+    },
+    {
+     "tl": "Ich mag rote Schuhe.",
+     "en": "I like red shoes."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das Zimmer ist kleines.",
+   "right": {
+    "tl": "Das Zimmer ist klein.",
+    "en": "The room is small."
+   },
+   "why": "After sein there is no ending."
+  },
+  {
+   "wrong": "Das ist ein neue Auto.",
+   "right": {
+    "tl": "Das ist ein neues Auto.",
+    "en": "That's a new car."
+   },
+   "why": "Ein hides das, so the adjective shows -es."
+  },
+  {
+   "wrong": "Ich habe einen kleiner Bruder.",
+   "right": {
+    "tl": "Ich habe einen kleinen Bruder.",
+    "en": "I have a little brother."
+   },
+   "why": "The masculine accusative is -en."
+  },
+  {
+   "wrong": "Meine neue Schuhe sind kaputt.",
+   "right": {
+    "tl": "Meine neuen Schuhe sind kaputt.",
+    "en": "My new shoes are broken."
+   },
+   "why": "After meine the plural is -en."
+  }
+ ],
+ "cheat": [
+  "After sein: nothing.",
+  "der, die, das: -e.",
+  "ein: -er for der, -es for das, -e for die.",
+  "den or einen: -en.",
+  "Plural: die, meine, keine -en; no article -e."
+ ]
+}

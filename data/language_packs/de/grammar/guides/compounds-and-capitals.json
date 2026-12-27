@@ -1,0 +1,162 @@
+{
+ "topic": "compounds-and-capitals",
+ "summary": "German joins nouns into one word: das Haus and die Tür make die Haustür. The last part decides the gender and the plural. Every noun starts with a capital, and so do verbs and adjectives used as nouns: das Essen, etwas Neues. After a long vowel write ß, after a short one ss.",
+ "subs": [
+  {
+   "key": "last-part",
+   "label": "gender and plural from the last part",
+   "focus": "die Haustür, der Orangensaft; typical error: das Haustür."
+  },
+  {
+   "key": "read-compound",
+   "label": "what a compound means",
+   "focus": "Kaffeetasse is a cup for coffee, not coffee in a cup."
+  },
+  {
+   "key": "linking",
+   "label": "-s- and -n- in the middle",
+   "focus": "Geburtstag, Sonnenbrille; one word, no space."
+  },
+  {
+   "key": "capitals",
+   "label": "capitals for all nouns",
+   "focus": "verbs and adjectives used as nouns; typical errors: das essen, etwas neues."
+  },
+  {
+   "key": "ss-sz",
+   "label": "ss or ß",
+   "focus": "Straße, heißen, but Wasser, muss."
+  },
+  {
+   "key": "das-dass",
+   "label": "das or dass",
+   "focus": "dass only starts a clause."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "last-part",
+   "rule": "Look at the last part for the article and the plural.",
+   "examples": [
+    {
+     "tl": "der Tisch und die Lampe: die Tischlampe",
+     "en": "table and lamp: the table lamp"
+    },
+    {
+     "tl": "die Hand und der Schuh: der Handschuh",
+     "en": "hand and shoe: the glove"
+    }
+   ]
+  },
+  {
+   "sub": "read-compound",
+   "rule": "Read from the end: the last part says what it is, the first part what kind.",
+   "examples": [
+    {
+     "tl": "Eine Kaffeetasse ist eine Tasse.",
+     "en": "A coffee cup is a cup."
+    },
+    {
+     "tl": "Ein Schultag ist ein Tag.",
+     "en": "A school day is a day."
+    }
+   ]
+  },
+  {
+   "sub": "linking",
+   "rule": "Many compounds take -s- or -n- between the parts. They are always one word.",
+   "examples": [
+    {
+     "tl": "der Geburtstag",
+     "en": "birthday"
+    },
+    {
+     "tl": "die Sonnenbrille",
+     "en": "sunglasses"
+    }
+   ]
+  },
+  {
+   "sub": "capitals",
+   "rule": "A verb or adjective with an article, beim, zum, etwas, nichts or viel is a noun and takes a capital.",
+   "examples": [
+    {
+     "tl": "Beim Kochen höre ich Musik.",
+     "en": "I listen to music while cooking."
+    },
+    {
+     "tl": "Gibt es etwas Neues?",
+     "en": "Is there any news?"
+    }
+   ]
+  },
+  {
+   "sub": "ss-sz",
+   "rule": "After a long vowel or ei, au, eu write ß; after a short vowel ss. In Switzerland people always write ss.",
+   "examples": [
+    {
+     "tl": "Die Straße ist nass.",
+     "en": "The road is wet."
+    },
+    {
+     "tl": "Ich weiß, dass du kommst.",
+     "en": "I know that you're coming."
+    }
+   ]
+  },
+  {
+   "sub": "das-dass",
+   "rule": "Dass joins a clause. If you can say dieses or welches, write das.",
+   "examples": [
+    {
+     "tl": "Ich glaube, dass es regnet.",
+     "en": "I think that it's raining."
+    },
+    {
+     "tl": "Das Buch, das ich lese, ist gut.",
+     "en": "The book that I'm reading is good."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das Haustür ist offen.",
+   "right": {
+    "tl": "Die Haustür ist offen.",
+    "en": "The front door is open."
+   },
+   "why": "Tür is the last part, so die."
+  },
+  {
+   "wrong": "Ich brauche eine Sonne Brille.",
+   "right": {
+    "tl": "Ich brauche eine Sonnenbrille.",
+    "en": "I need sunglasses."
+   },
+   "why": "A compound is one word with -n-."
+  },
+  {
+   "wrong": "Das essen ist fertig.",
+   "right": {
+    "tl": "Das Essen ist fertig.",
+    "en": "The food is ready."
+   },
+   "why": "With das the verb is a noun: capital."
+  },
+  {
+   "wrong": "Ich hoffe, das du kommst.",
+   "right": {
+    "tl": "Ich hoffe, dass du kommst.",
+    "en": "I hope that you're coming."
+   },
+   "why": "A new clause starts with dass."
+  }
+ ],
+ "cheat": [
+  "Last part: gender and plural.",
+  "Read from the end.",
+  "das, beim, zum, etwas, nichts: capital after them.",
+  "Long vowel ß, short vowel ss."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "flagged": 1,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "compounds-and-capitals-01-002": {
+   "v": "fix",
+   "note": "Schlafzimmer is not made from Bett"
+  },
+  "compounds-and-capitals-01-014": {
+   "v": "fix",
+   "note": "Isst is not a plausible mistake"
+  },
+  "compounds-and-capitals-01-019": {
+   "v": "fix",
+   "note": "false as an absolute rule (Eis, Reis)"
+  },
+  "compounds-and-capitals-01-023": {
+   "v": "fix",
+   "note": "das can start a clause too (relative clause)"
+  },
+  "compounds-and-capitals-01-037": {
+   "v": "fix",
+   "note": "idiom: nach links drehen"
+  },
+  "compounds-and-capitals-01-038": {
+   "v": "fix",
+   "note": "das can start a clause too (relative clause)"
+  },
+  "compounds-and-capitals-01-040": {
+   "v": "fix",
+   "note": "Mannschaft decides gender, not case"
+  }
+ },
+ "guide_notes": [
+  "After a long vowel write ß, after a short one ss. -> Where you must choose between ss and ß, write ß after a long vowel and ss after a short one.",
+  "After a long vowel or ei, au, eu write ß; after a short vowel ss. -> If a word has ss or ß, write ß after a long vowel or ei, au, eu, and ss after a short vowel.",
+  "A verb or adjective with an article, beim, zum, etwas, nichts or viel is a noun and takes a capital. -> A verb or adjective after an article, beim, zum, etwas, nichts or viel is a noun and takes a capital if no other noun follows it.",
+  "das, beim, zum, etwas, nichts: capital after them. -> das, beim, zum, etwas, nichts plus a verb or adjective, no noun after it: capital.",
+  "They are always one word. -> They are written without a space.",
+  "A new clause starts with dass. -> You can't say dieses or welches here, so dass."
+ ]
+}

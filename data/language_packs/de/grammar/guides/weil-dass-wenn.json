@@ -1,0 +1,162 @@
+{
+ "topic": "weil-dass-wenn",
+ "summary": "Weil, dass, wenn, ob and question words start a clause with its verb at the very end: Ich bleibe zu Hause, weil ich krank bin. If this clause comes first, the main clause starts with its verb: Weil ich krank bin, bleibe ich zu Hause. A comma always separates the two.",
+ "subs": [
+  {
+   "key": "verb-end",
+   "label": "the verb at the end",
+   "focus": "weil ich krank bin; typical error: weil ich bin krank."
+  },
+  {
+   "key": "split-together",
+   "label": "separable verbs, modals and Perfekt at the end",
+   "focus": "wenn er ankommt, dass er kommen will, weil ich gearbeitet habe."
+  },
+  {
+   "key": "clause-first",
+   "label": "main clause starts with the verb",
+   "focus": "Wenn es regnet, bleibe ich hier; typical error: Wenn es regnet, ich bleibe hier."
+  },
+  {
+   "key": "weil-denn",
+   "label": "weil against denn",
+   "focus": "denn keeps normal order: denn ich bin krank."
+  },
+  {
+   "key": "ob-dass",
+   "label": "ob, dass or wenn",
+   "focus": "ob for an open yes or no; typical error: Ich weiß nicht, wenn er kommt."
+  },
+  {
+   "key": "question-words",
+   "label": "wo, wann, warum in a clause",
+   "focus": "Weißt du, wo er wohnt? typical error: wo wohnt er."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "verb-end",
+   "rule": "After weil, dass, wenn and ob the conjugated verb goes to the end.",
+   "examples": [
+    {
+     "tl": "Ich lerne Deutsch, weil ich hier arbeite.",
+     "en": "I'm learning German because I work here."
+    },
+    {
+     "tl": "Ich glaube, dass er recht hat.",
+     "en": "I think that he's right."
+    }
+   ]
+  },
+  {
+   "sub": "split-together",
+   "rule": "Separable verbs join up again. Modal verbs and haben or sein stand after the other verb.",
+   "examples": [
+    {
+     "tl": "Ruf an, wenn du ankommst.",
+     "en": "Call when you arrive."
+    },
+    {
+     "tl": "Sie sagt, dass sie nicht kommen kann.",
+     "en": "She says that she can't come."
+    }
+   ]
+  },
+  {
+   "sub": "clause-first",
+   "rule": "The clause counts as the first place, so the main verb follows the comma.",
+   "examples": [
+    {
+     "tl": "Wenn ich Zeit habe, komme ich.",
+     "en": "If I have time, I'll come."
+    },
+    {
+     "tl": "Weil es regnet, nehmen wir den Bus.",
+     "en": "Because it's raining, we're taking the bus."
+    }
+   ]
+  },
+  {
+   "sub": "weil-denn",
+   "rule": "Both mean because. Weil sends the verb to the end; denn changes nothing.",
+   "examples": [
+    {
+     "tl": "Ich gehe, weil ich müde bin.",
+     "en": "I'm going because I'm tired."
+    },
+    {
+     "tl": "Ich gehe, denn ich bin müde.",
+     "en": "I'm going because I'm tired."
+    }
+   ]
+  },
+  {
+   "sub": "ob-dass",
+   "rule": "Dass gives a fact or an opinion. Ob is whether, for an open question. Wenn is if or when.",
+   "examples": [
+    {
+     "tl": "Ich weiß, dass er kommt.",
+     "en": "I know that he's coming."
+    },
+    {
+     "tl": "Ich weiß nicht, ob er kommt.",
+     "en": "I don't know whether he's coming."
+    }
+   ]
+  },
+  {
+   "sub": "question-words",
+   "rule": "A question inside another sentence sends its verb to the end.",
+   "examples": [
+    {
+     "tl": "Weißt du, wann der Film anfängt?",
+     "en": "Do you know when the film starts?"
+    },
+    {
+     "tl": "Ich frage, wo er wohnt.",
+     "en": "I'm asking where he lives."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich bleibe hier, weil ich bin müde.",
+   "right": {
+    "tl": "Ich bleibe hier, weil ich müde bin.",
+    "en": "I'm staying here because I'm tired."
+   },
+   "why": "After weil the verb goes to the end."
+  },
+  {
+   "wrong": "Wenn es regnet, wir bleiben zu Hause.",
+   "right": {
+    "tl": "Wenn es regnet, bleiben wir zu Hause.",
+    "en": "If it rains, we'll stay at home."
+   },
+   "why": "After the clause the main verb comes first."
+  },
+  {
+   "wrong": "Ich weiß nicht, wenn sie kommt oder nicht.",
+   "right": {
+    "tl": "Ich weiß nicht, ob sie kommt oder nicht.",
+    "en": "I don't know whether she's coming or not."
+   },
+   "why": "An open yes or no takes ob."
+  },
+  {
+   "wrong": "Weißt du, wo ist mein Handy?",
+   "right": {
+    "tl": "Weißt du, wo mein Handy ist?",
+    "en": "Do you know where my phone is?"
+   },
+   "why": "The question is inside a sentence: verb last."
+  }
+ ],
+ "cheat": [
+  "weil, dass, wenn, ob: verb last.",
+  "Clause first, comma, verb.",
+  "denn: normal order.",
+  "Whether: ob."
+ ]
+}

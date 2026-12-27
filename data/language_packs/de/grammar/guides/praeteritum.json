@@ -1,0 +1,162 @@
+{
+ "topic": "praeteritum",
+ "summary": "Stories, news and reports use the simple past: Er kam nach Hause und kochte. Regular verbs add -te: machte, arbeitete. Strong verbs change their vowel and have no ending with ich and er: ging, kam, sah. In conversation people say most of this in the Perfekt.",
+ "subs": [
+  {
+   "key": "weak-past",
+   "label": "-te, -test, -ten, -tet",
+   "focus": "machte, arbeitete; typical errors: er machtet, ich arbeitte."
+  },
+  {
+   "key": "strong-past",
+   "label": "ging, kam, sah, fand",
+   "focus": "no ending with ich and er; typical errors: er gingt, ich kamte."
+  },
+  {
+   "key": "strong-endings",
+   "label": "gingst, gingen, gingt",
+   "focus": "endings of strong verbs."
+  },
+  {
+   "key": "mixed-past",
+   "label": "brachte, dachte, wusste, kannte",
+   "focus": "vowel change plus -te."
+  },
+  {
+   "key": "sep-past",
+   "label": "stand auf, rief an",
+   "focus": "the prefix still goes last."
+  },
+  {
+   "key": "use-past",
+   "label": "written story or conversation",
+   "focus": "simple past for reports, Perfekt in speech."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "weak-past",
+   "rule": "Add -te to the stem, and -ete after -t or -d. Ich and er are the same.",
+   "examples": [
+    {
+     "tl": "Sie wohnte lange in Bonn.",
+     "en": "She lived in Bonn for a long time."
+    },
+    {
+     "tl": "Wir arbeiteten bis acht.",
+     "en": "We worked until eight."
+    }
+   ]
+  },
+  {
+   "sub": "strong-past",
+   "rule": "The vowel changes, and ich and er have no ending: gehen, ging; sehen, sah; schreiben, schrieb.",
+   "examples": [
+    {
+     "tl": "Er kam um zehn.",
+     "en": "He came at ten."
+    },
+    {
+     "tl": "Ich sah sie sofort.",
+     "en": "I saw her at once."
+    }
+   ]
+  },
+  {
+   "sub": "strong-endings",
+   "rule": "Du adds -st, ihr -t, wir and sie -en.",
+   "examples": [
+    {
+     "tl": "Sie gingen nach Hause.",
+     "en": "They went home."
+    },
+    {
+     "tl": "Wir fanden den Weg nicht.",
+     "en": "We didn't find the way."
+    }
+   ]
+  },
+  {
+   "sub": "mixed-past",
+   "rule": "Bringen, denken, kennen, nennen, rennen and wissen change the vowel and add -te.",
+   "examples": [
+    {
+     "tl": "Er brachte Blumen mit.",
+     "en": "He brought flowers."
+    },
+    {
+     "tl": "Niemand wusste es.",
+     "en": "Nobody knew it."
+    }
+   ]
+  },
+  {
+   "sub": "sep-past",
+   "rule": "In a main clause the prefix still closes the sentence.",
+   "examples": [
+    {
+     "tl": "Der Zug fuhr pünktlich ab.",
+     "en": "The train left on time."
+    },
+    {
+     "tl": "Sie rief ihre Mutter an.",
+     "en": "She called her mother."
+    }
+   ]
+  },
+  {
+   "sub": "use-past",
+   "rule": "Use the simple past in stories, news and formal reports, the Perfekt for telling friends about your day.",
+   "examples": [
+    {
+     "tl": "Es war einmal ein König.",
+     "en": "Once upon a time there was a king."
+    },
+    {
+     "tl": "Ich habe gestern Lisa getroffen.",
+     "en": "I met Lisa yesterday."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Er gingt nach Hause.",
+   "right": {
+    "tl": "Er ging nach Hause.",
+    "en": "He went home."
+   },
+   "why": "Strong verbs have no ending with er."
+  },
+  {
+   "wrong": "Ich kamte zu spät.",
+   "right": {
+    "tl": "Ich kam zu spät.",
+    "en": "I came too late."
+   },
+   "why": "Kommen is strong: kam, without -te."
+  },
+  {
+   "wrong": "Sie denkte an ihn.",
+   "right": {
+    "tl": "Sie dachte an ihn.",
+    "en": "She thought of him."
+   },
+   "why": "Denken changes its vowel: dachte."
+  },
+  {
+   "wrong": "Der Kurs beginnte um neun.",
+   "right": {
+    "tl": "Der Kurs begann um neun.",
+    "en": "The course began at nine."
+   },
+   "why": "Beginnen is strong: begann."
+  }
+ ],
+ "cheat": [
+  "Regular: -te. Strong: new vowel, no ending with ich and er.",
+  "brachte, dachte, wusste, kannte, nannte.",
+  "Prefix last: stand auf.",
+  "Stories: simple past. Chat: Perfekt."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "zu-infinitive",
+ "summary": "After many verbs, nouns and adjectives the second verb takes zu: Ich versuche zu schlafen. In separable verbs zu stands in the middle: aufzustehen. After modal verbs, lassen, gehen, sehen and hören there is no zu. Um ... zu gives a purpose, ohne ... zu means without doing, statt ... zu instead of doing.",
+ "subs": [
+  {
+   "key": "with-zu",
+   "label": "versuchen, vergessen, Lust haben, es ist schön",
+   "focus": "typical error: Ich habe Lust gehen."
+  },
+  {
+   "key": "no-zu",
+   "label": "after modals, lassen, gehen, sehen, hören",
+   "focus": "typical error: Ich kann zu schwimmen."
+  },
+  {
+   "key": "sep-zu",
+   "label": "anzurufen, aufzustehen",
+   "focus": "typical errors: zu anrufen, an zu rufen."
+  },
+  {
+   "key": "um-ohne-statt",
+   "label": "um, ohne, statt plus zu",
+   "focus": "typical error: für zu lernen."
+  },
+  {
+   "key": "brauchen-zu",
+   "label": "nicht brauchen zu",
+   "focus": "du brauchst nicht zu kommen means you don't have to."
+  },
+  {
+   "key": "zu-dass",
+   "label": "zu or dass",
+   "focus": "zu when the person is the same; dass when it changes."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "with-zu",
+   "rule": "The infinitive with zu goes to the end of the sentence.",
+   "examples": [
+    {
+     "tl": "Ich habe vergessen, Milch zu kaufen.",
+     "en": "I forgot to buy milk."
+    },
+    {
+     "tl": "Es ist schön, dich zu sehen.",
+     "en": "It's nice to see you."
+    }
+   ]
+  },
+  {
+   "sub": "no-zu",
+   "rule": "After können, müssen and the other modals, and after lassen, gehen, bleiben, sehen, hören: no zu.",
+   "examples": [
+    {
+     "tl": "Ich lasse mir die Haare schneiden.",
+     "en": "I'm having my hair cut."
+    },
+    {
+     "tl": "Wir gehen heute schwimmen.",
+     "en": "We're going swimming today."
+    }
+   ]
+  },
+  {
+   "sub": "sep-zu",
+   "rule": "Zu goes between the prefix and the verb, all in one word.",
+   "examples": [
+    {
+     "tl": "Vergiss nicht, mich anzurufen!",
+     "en": "Don't forget to call me!"
+    },
+    {
+     "tl": "Er hat keine Lust aufzuräumen.",
+     "en": "He doesn't feel like tidying up."
+    }
+   ]
+  },
+  {
+   "sub": "um-ohne-statt",
+   "rule": "Um, ohne and statt open the group; the infinitive with zu closes it.",
+   "examples": [
+    {
+     "tl": "Ich lerne, um die Prüfung zu bestehen.",
+     "en": "I'm studying in order to pass the exam."
+    },
+    {
+     "tl": "Er ging, ohne ein Wort zu sagen.",
+     "en": "He left without saying a word."
+    }
+   ]
+  },
+  {
+   "sub": "brauchen-zu",
+   "rule": "Nicht brauchen zu means the same as nicht müssen.",
+   "examples": [
+    {
+     "tl": "Du brauchst keine Angst zu haben.",
+     "en": "You needn't be afraid."
+    },
+    {
+     "tl": "Sie brauchen nicht zu warten.",
+     "en": "You don't have to wait."
+    }
+   ]
+  },
+  {
+   "sub": "zu-dass",
+   "rule": "If the second action has the same person, zu is possible. If somebody else does it, use dass.",
+   "examples": [
+    {
+     "tl": "Ich hoffe, dich bald zu sehen.",
+     "en": "I hope to see you soon."
+    },
+    {
+     "tl": "Ich hoffe, dass du bald kommst.",
+     "en": "I hope that you'll come soon."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich versuche schlafen.",
+   "right": {
+    "tl": "Ich versuche zu schlafen.",
+    "en": "I'm trying to sleep."
+   },
+   "why": "Versuchen takes zu."
+  },
+  {
+   "wrong": "Ich muss heute zu arbeiten.",
+   "right": {
+    "tl": "Ich muss heute arbeiten.",
+    "en": "I have to work today."
+   },
+   "why": "Modal verbs take no zu."
+  },
+  {
+   "wrong": "Vergiss nicht, zu einkaufen!",
+   "right": {
+    "tl": "Vergiss nicht einzukaufen!",
+    "en": "Don't forget to do the shopping!"
+   },
+   "why": "Zu goes between ein and kaufen."
+  },
+  {
+   "wrong": "Ich lerne Deutsch für in Wien zu arbeiten.",
+   "right": {
+    "tl": "Ich lerne Deutsch, um in Wien zu arbeiten.",
+    "en": "I'm learning German in order to work in Vienna."
+   },
+   "why": "Purpose with a verb is um ... zu."
+  }
+ ],
+ "cheat": [
+  "Most verbs: zu. Modals, lassen, gehen, sehen, hören: no zu.",
+  "Separable: auf-zu-stehen in one word.",
+  "um ... zu, ohne ... zu, statt ... zu.",
+  "Another person: dass."
+ ]
+}

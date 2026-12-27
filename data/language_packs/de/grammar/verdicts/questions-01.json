@@ -1,0 +1,39 @@
+{
+ "flagged": 3,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "questions-01-015": {
+   "v": "fix",
+   "note": "'wie viel Personen' is also standard (Duden)"
+  },
+  "questions-01-027": {
+   "v": "fix",
+   "note": "decoy 'wie viel' also gives a standard sentence"
+  },
+  "questions-01-031": {
+   "v": "fix",
+   "note": "source lacked 'jetzt', which the tiles need"
+  },
+  "questions-01-032": {
+   "v": "fix",
+   "note": "source lacked 'heute', which the tiles need"
+  },
+  "questions-01-035": {
+   "v": "fix",
+   "note": "'wie viel Geschwister' is also standard; replaced by a real error"
+  },
+  "questions-01-040": {
+   "v": "fix",
+   "note": "'Was ist deine Adresse' is itself doubtful; Wie is idiomatic"
+  }
+ },
+ "guide_notes": [
+  "typical error: wie for what is your name copied from English what. -> typical error: Was heißt du? for Wie heißt du?",
+  "Wie viel Bücher hast du? -> Wie viele Zeit hast du?",
+  "Wie viele Bücher hast du? -> Wie viel Zeit hast du?",
+  "How many books do you have? -> How much time do you have?",
+  "Books can be counted, so wie viele. -> Time is an amount here, so wie viel."
+ ]
+}

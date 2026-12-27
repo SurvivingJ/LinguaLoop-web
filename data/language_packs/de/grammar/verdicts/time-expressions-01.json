@@ -1,0 +1,39 @@
+{
+ "flagged": 0,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "time-expressions-01-009": {
+   "v": "fix",
+   "note": "ab is not limited to the future"
+  },
+  "time-expressions-01-024": {
+   "v": "fix",
+   "note": "'nach Hamburg am Freitag dort' was nonsense"
+  },
+  "time-expressions-01-027": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  },
+  "time-expressions-01-028": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  },
+  "time-expressions-01-030": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  },
+  "time-expressions-01-031": {
+   "v": "fix",
+   "note": "'eine Prüfung am Montag' is correct too; why was too absolute"
+  },
+  "time-expressions-01-032": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  }
+ },
+ "guide_notes": [
+  "In the middle of a sentence the time comes before the place. -> In the middle of a sentence the time usually comes before the place."
+ ]
+}

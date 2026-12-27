@@ -1,0 +1,847 @@
+{
+ "code": "de",
+ "name": "German",
+ "native_name": "Deutsch",
+ "proposed_language_id": 7,
+ "variety": "Contemporary standard German of Germany as written in national newspapers and taught for the Goethe-Zertifikat: spelling rules in force since 2006 (dass, ß after long vowels), Sie for formal address, Perfekt as the spoken past. Austrian and Swiss words appear only where marked.",
+ "learner": "An adult English speaker at CEFR A1 to B2 preparing the Goethe-Zertifikat; explanations and glosses are in English. C1 is used only as a label.",
+ "text": {
+  "allowed_regex": "^[A-Za-zÄÖÜäöüßéèàêô' ,.;:?!()\"„“‚‘–-]+$",
+  "forbidden_regex": "[0-9]",
+  "punctuation": " ,.;:?!()\"„“‚‘–",
+  "token_joiner": " ",
+  "casefold_tokens": true,
+  "exact_options": true,
+  "length_unit": "words",
+  "sentence_min": 3,
+  "sentence_max": 22,
+  "romanisation": null
+ },
+ "pronunciation": {
+  "format": "IPA",
+  "rule": "Broad IPA between slashes with the primary stress mark before the stressed syllable: /ˈʃtuːl/, /bəˈkɔmən/, /ˈanˌʁuːfn̩/. Separable prefixes carry the stress, be-, ge-, er-, ver-, zer-, ent-, emp- and miss- before a verb do not."
+ },
+ "levels": {
+  "scheme": "CEFR (as used by the Goethe-Zertifikat, telc and ÖSD)",
+  "bands": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1"
+  ],
+  "drill_levels": {
+   "1": "A1-A2 words; one clause of 3 to 9 words",
+   "2": "B1 words; 6 to 14 words, at most one subordinate or coordinated clause",
+   "3": "B2 words or the hardest case of the topic; up to 22 words, two clauses"
+  }
+ },
+ "gloss_languages": [
+  "en"
+ ],
+ "tts_voices": [
+  "de-DE-KatjaNeural",
+  "de-DE-ConradNeural"
+ ],
+ "nlp": {
+  "tokeniser": "spaCy de_core_news_lg (de_core_news_md where memory is tight)",
+  "lemmatiser": "spaCy de_core_news_lg with its part-of-speech tags; simplemma only as a fallback",
+  "notes": "Keep the case of the text: a noun and a verb can differ only by it (das Essen, essen; Sie, sie). Text to NFC. Join a separable verb before lemmatising: the token with the tag PTKVZ goes with its finite verb (Ich rufe dich an: anrufen); in anzurufen take out zu. Contractions (im, am, zum, zur, ins, beim, vom, ans) map to preposition plus article and never count as vocabulary. Compounds that the word list does not hold are split from the right and glossed by their parts; the last part gives gender and plural. Store nouns with their capital and verbs without sich: reflexive use is a flag. Never casefold for a comparison that the learner's answer depends on, because Python's casefold turns ß into ss."
+ },
+ "ladder": [
+  {
+   "type_code": "phonetic_recognition",
+   "ladder_level": 1,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": "Distractors are real words that differ from the headword in what English ears miss: ü / u (für / fuhr), ö / o (schön / schon), ich-Laut / ach-Laut / sch (Kirche / Kirsche), long / short vowel (Staat / Stadt, Miete / Mitte), z / s (zehn / sehn), final -er / -e (Lehrer / Lehre). Pairs that sound the same (Rad / Rat, das / dass) cannot be options, because final b, d, g are spoken p, t, k."
+  },
+  {
+   "type_code": "definition_match",
+   "ladder_level": 2,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "cloze_completion",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "The words around the blank give away gender, case and number (einen ___, mit der ___, adjective endings), so noun distractors need the same gender, number and case form as the answer and verb distractors the same person, auxiliary and valency. A distractor ruled out by grammar alone is a defect. With a separable verb the blank is the stem and the prefix stays at the end only when it fits every option."
+  },
+  {
+   "type_code": "cloze_typed",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "cloze_asset"
+   ],
+   "note": "Typed answer must match the form in the sentence. Accept ae, oe, ue for ä, ö, ü and ss for ß as right but show the proper spelling. A noun typed in lower case is accepted with a note, not marked wrong."
+  },
+  {
+   "type_code": "morphology_slot",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "morph_forms>=2",
+    "inflecting_pos"
+   ],
+   "note": "Slots: noun plural, article by case, adjective ending, verb form for the person, participle with or without ge-, comparative with umlaut. One slot, one form; the sentence must fix the case."
+  },
+  {
+   "type_code": "collocation_gap_fill",
+   "ladder_level": 5,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property",
+    "concrete"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "Gap is the verb that goes with the noun (eine Entscheidung treffen, einen Antrag stellen, Sport treiben); distractors are the verbs an English speaker would translate (machen, nehmen, tun)."
+  },
+  {
+   "type_code": "semantic_discrimination",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_definition"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "synonym_antonym_match",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "sense_embedding"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "spot_incorrect_sentence",
+   "ladder_level": 7,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "One error only: verb not in second place or not at the end of the clause, wrong case after a preposition, haben for sein, wrong adjective ending, false friend. The wrong sentence must be impossible, not just less usual, because German word order allows many variants."
+  },
+  {
+   "type_code": "collocation_repair",
+   "ladder_level": 8,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property",
+    "concrete"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "Repair replaces the calqued verb or preposition with the German one; the rest of the sentence stays fixed."
+  },
+  {
+   "type_code": "jumbled_sentence",
+   "ladder_level": 9,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Tiles are cut at phrase boundaries (article with noun, preposition with its phrase). The first tile keeps its capital only if it is a noun, a name or Sie. German fronts objects and adverbs freely, so every order that keeps the verb in place must be accepted, or the first tile must be fixed on screen."
+  },
+  {
+   "type_code": "word_family",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "morph_forms>=2"
+   ],
+   "note": "Families by suffix (-ung, -heit, -keit, -lich, -bar, -los) and by prefix (fahren, abfahren, erfahren); distractors are lookalike roots."
+  },
+  {
+   "type_code": "tl_nl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss",
+    "false_friends_dict"
+   ],
+   "note": "English options include the false-friend meaning (bekommen = to get, aktuell = current) as the main trap."
+  },
+  {
+   "type_code": "nl_tl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss",
+    "false_friends_dict"
+   ],
+   "note": "German options include the word order and the case a learner would carry over from English."
+  },
+  {
+   "type_code": "text_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "A noun card shows the article and the plural (der Stuhl, die Stühle), a verb card the er-form, the past and the perfect (nimmt, nahm, hat genommen) and marks a separable prefix."
+  },
+  {
+   "type_code": "listening_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "timed_speed_round",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": "Same block as Japanese/Chinese/English; only the content language changes."
+  },
+  {
+   "type_code": "hanzi_to_pinyin",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "pinyin_to_hanzi",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "tone_id_word",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "kanji_to_reading",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "reading_to_kanji",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "classifier_match",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "counter_match",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "particle_selection",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Alphabetic language with no tones, characters or classifiers; the type has no German analogue."
+  },
+  {
+   "type_code": "article_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract"
+   ],
+   "requires": [
+    "noun_gender_dict"
+   ],
+   "note": "Choose der, die or das for the noun, later the article in a named case (mit ___ Auto). Rows with two genders (der / die See) are left out."
+  },
+  {
+   "type_code": "plural_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract"
+   ],
+   "requires": [
+    "noun_gender_dict"
+   ],
+   "note": "Choose or type the plural; the wrong options are the other plural patterns applied to the same noun (Stuhl: Stuhle, Stuhlen, Stühler)."
+  },
+  {
+   "type_code": "auxiliary_choice",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action"
+   ],
+   "requires": [
+    "verb_conjugation_dict"
+   ],
+   "note": "haben or sein in the Perfekt of the verb in a sentence; verbs of movement and change, sein, bleiben and passieren are the tested point."
+  },
+  {
+   "type_code": "conjugation_form",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action"
+   ],
+   "requires": [
+    "verb_conjugation_dict"
+   ],
+   "note": "Produce the named form. Stem changes (fährt, liest), strong past forms and participles, and where the prefix goes (ruft an, angerufen, anzurufen) are the tested point. The answer of a separable verb has two parts, so the page needs two boxes or accepts the parts with a gap."
+  },
+  {
+   "type_code": "government_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action",
+    "property",
+    "abstract"
+   ],
+   "requires": [
+    "verb_government_dict"
+   ],
+   "note": "Choose the preposition and case the verb, adjective or noun takes (warten auf + accusative, Angst vor + dative), or the case alone (helfen + dative)."
+  },
+  {
+   "type_code": "preposition_selection",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "One preposition blanked; options are the ones learners confuse (nach / zu / in, seit / vor / für, bei / mit), exactly one acceptable."
+  }
+ ],
+ "unique_features": [
+  {
+   "key": "noun_gender",
+   "title": "Three genders, learned with the noun",
+   "why": "der, die and das cannot be guessed for most nouns, and every article, pronoun and adjective ending depends on them. Endings such as -ung, -heit, -chen, -er help with part of the list.",
+   "delivered_by": "dictionary",
+   "dictionary": "noun_gender"
+  },
+  {
+   "key": "noun_plural",
+   "title": "Noun plurals",
+   "why": "Five patterns with or without umlaut (Tische, Stühle, Kinder, Lampen, Autos, Lehrer); the plural is learned with the noun, so every noun card needs it.",
+   "delivered_by": "dictionary",
+   "dictionary": "noun_gender"
+  },
+  {
+   "key": "case_system",
+   "title": "Four cases",
+   "why": "Articles, pronouns, adjectives and some nouns change with nominative, accusative, dative and genitive; English keeps this only in he / him. Case is what lets German move the object to the front.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "preposition_case",
+   "title": "Prepositions and their case",
+   "why": "für takes the accusative, mit the dative, wegen the genitive, and in, an, auf and six more change with movement or place (in die Küche, in der Küche).",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "adjective_endings",
+   "title": "Adjective endings",
+   "why": "The ending depends on gender, number, case and on the article before it (ein alter Mann, der alte Mann, alten Männern).",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "word_order",
+   "title": "The verb in second place and at the end",
+   "why": "The verb is second in a main clause and last after weil, dass, wenn; participles, infinitives and prefixes close the clause.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "separable_verbs",
+   "title": "Separable verbs",
+   "why": "anrufen splits (ich rufe an), takes ge or zu in the middle (angerufen, anzurufen) and joins again in a subordinate clause. The tokeniser must put the parts together before a word is looked up.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_conjugation"
+  },
+  {
+   "key": "strong_verbs",
+   "title": "Strong verbs and the choice of haben or sein",
+   "why": "About 170 common verbs change their vowel (nehmen, nimmt, nahm, genommen), and verbs of movement or change take sein.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_conjugation"
+  },
+  {
+   "key": "government",
+   "title": "Fixed prepositions and da- / wo- words",
+   "why": "warten auf, sich freuen über, Angst vor: learned with the head word and its case; things take darauf and worauf, people auf ihn and auf wen.",
+   "delivered_by": "dictionary",
+   "dictionary": "verb_government"
+  },
+  {
+   "key": "compounds",
+   "title": "Compound nouns",
+   "why": "Krankenversicherungskarte is one word; the last part gives gender and plural. Glosses and look-ups should split a compound that the list does not hold.",
+   "delivered_by": "generator"
+  },
+  {
+   "key": "capital_letters_and_eszett",
+   "title": "Capital nouns and ß",
+   "why": "All nouns have a capital, Sie and sie differ only by it, and ß stands after long vowels. Checks that ignore case or fold ß to ss would accept wrong answers.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "konjunktiv",
+   "title": "Konjunktiv II and I",
+   "why": "Polite requests, wishes and unreal conditions (hätte, wäre, würde, könnte); Konjunktiv I in news reports.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "modal_particles",
+   "title": "doch, mal, ja, eben",
+   "why": "Small words that set the tone of spoken German and have no English equivalent.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "collocations",
+   "title": "Verb and noun pairs",
+   "why": "eine Entscheidung treffen, Kritik üben: the verb is fixed by the noun; the formal ones matter from B2.",
+   "delivered_by": "dictionary",
+   "dictionary": "collocations"
+  },
+  {
+   "key": "false_friends",
+   "title": "False friends with English",
+   "why": "bekommen (get), Chef (boss), also (so), Gift (poison), eventuell (possibly): dangerous because so much else is alike.",
+   "delivered_by": "dictionary",
+   "dictionary": "false_friends"
+  },
+  {
+   "key": "formal_address",
+   "title": "du, ihr and Sie",
+   "why": "Three words for you, with their own verb forms and possessives; the wrong one is a social mistake.",
+   "delivered_by": "grammar"
+  }
+ ],
+ "dictionaries": [
+  {
+   "key": "noun_gender",
+   "title": "Nouns: gender and plural",
+   "unit": "one noun with one gender",
+   "target": 3000,
+   "unique": [
+    "lemma",
+    "gender"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "lemma": {
+     "regex": "^[A-ZÄÖÜ][A-Za-zÄÖÜäöüßéè-]+$"
+    },
+    "gender": [
+     "m",
+     "f",
+     "n"
+    ],
+    "article": [
+     "der",
+     "die",
+     "das"
+    ],
+    "plural?": {
+     "regex": "^[A-ZÄÖÜ][A-Za-zÄÖÜäöüßéè-]+$"
+    },
+    "plural_type": [
+     "none",
+     "same",
+     "umlaut",
+     "e",
+     "umlaut_e",
+     "er",
+     "umlaut_er",
+     "n",
+     "s",
+     "irregular"
+    ],
+    "weak?": "bool",
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1"
+    ]
+   },
+   "exercises": [
+    "article_match",
+    "plural_match",
+    "morphology_slot"
+   ]
+  },
+  {
+   "key": "verb_conjugation",
+   "title": "Verbs: auxiliary, class and principal parts",
+   "unit": "one verb",
+   "target": 1300,
+   "unique": [
+    "lemma"
+   ],
+   "source_pos": "verb",
+   "fields": {
+    "lemma": {
+     "regex": "^[a-zäöüß]+$"
+    },
+    "class": [
+     "weak",
+     "strong",
+     "mixed",
+     "modal",
+     "irregular"
+    ],
+    "separable_prefix?": {
+     "regex": "^[a-zäöüß]+$"
+    },
+    "reflexive": "bool",
+    "auxiliary": [
+     "haben",
+     "sein",
+     "both"
+    ],
+    "auxiliary_note?": {
+     "regex": ".+"
+    },
+    "present_er": {
+     "regex": "^[a-zäöüß ]+$"
+    },
+    "past_er": {
+     "regex": "^[a-zäöüß ]+$"
+    },
+    "past_participle": {
+     "regex": "^[a-zäöüß]+$"
+    },
+    "subjunctive_er": {
+     "regex": "^[a-zäöüß ]+$"
+    },
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1"
+    ]
+   },
+   "exercises": [
+    "conjugation_form",
+    "auxiliary_choice",
+    "morphology_slot"
+   ]
+  },
+  {
+   "key": "verb_government",
+   "title": "Case and preposition after verbs, adjectives and nouns",
+   "unit": "one head with one complement pattern",
+   "target": 400,
+   "unique": [
+    "head",
+    "preposition",
+    "case"
+   ],
+   "source_pos": "verb",
+   "fields": {
+    "head": {
+     "regex": "^[A-Za-zÄÖÜäöüßéè' -]+$"
+    },
+    "head_pos": [
+     "verb",
+     "adjective",
+     "noun"
+    ],
+    "preposition": [
+     "none",
+     "an",
+     "auf",
+     "aus",
+     "bei",
+     "für",
+     "gegen",
+     "in",
+     "mit",
+     "nach",
+     "über",
+     "um",
+     "unter",
+     "von",
+     "vor",
+     "zu"
+    ],
+    "case": [
+     "accusative",
+     "dative",
+     "genitive"
+    ],
+    "english_calque?": {
+     "regex": ".*"
+    },
+    "en_pattern": {
+     "regex": ".+"
+    },
+    "example": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1"
+    ]
+   },
+   "exercises": [
+    "government_match",
+    "preposition_selection"
+   ]
+  },
+  {
+   "key": "collocations",
+   "title": "Verb and noun pairs and other fixed pairs",
+   "unit": "one node with one collocate",
+   "target": 500,
+   "unique": [
+    "node",
+    "collocate"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "node": {
+     "regex": "^[A-Za-zÄÖÜäöüßéè' -]+$"
+    },
+    "node_pos": [
+     "noun",
+     "verb",
+     "adjective"
+    ],
+    "collocate": {
+     "regex": "^[A-Za-zÄÖÜäöüßéè' -]+$"
+    },
+    "phrase": {
+     "regex": ".+"
+    },
+    "wrong_collocates": {
+     "regex": ".+"
+    },
+    "en": {
+     "regex": ".+"
+    },
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1"
+    ]
+   },
+   "exercises": [
+    "collocation_gap_fill",
+    "collocation_repair"
+   ]
+  },
+  {
+   "key": "false_friends",
+   "title": "False friends with English",
+   "unit": "one lemma",
+   "target": 150,
+   "unique": [
+    "lemma",
+    "pos"
+   ],
+   "source_pos": "noun",
+   "fields": {
+    "lemma": {
+     "regex": "^[A-Za-zÄÖÜäöüßéè' -]+$"
+    },
+    "pos": [
+     "noun",
+     "verb",
+     "adjective",
+     "adverb"
+    ],
+    "en_lookalike": {
+     "regex": ".+"
+    },
+    "en_meaning": {
+     "regex": ".+"
+    },
+    "de_for_lookalike": {
+     "regex": ".+"
+    },
+    "kind": [
+     "total",
+     "partial",
+     "register"
+    ],
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1"
+    ]
+   },
+   "exercises": [
+    "tl_nl_translation",
+    "nl_tl_translation"
+   ]
+  }
+ ],
+ "targets": {
+  "lexicon": 6500,
+  "senses": 6500,
+  "grammar_items": 9000,
+  "grammar_topics": 57,
+  "dictionary_rows": 5350
+ }
+}

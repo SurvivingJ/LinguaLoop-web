@@ -1,0 +1,51 @@
+{
+ "flagged": 1,
+ "fixed": 10,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "confused-verbs-01-004": {
+   "v": "fix",
+   "note": "'Ich weiß ein gutes Restaurant' is idiomatic too"
+  },
+  "confused-verbs-01-005": {
+   "v": "fix",
+   "note": "without context gekannt is possible"
+  },
+  "confused-verbs-01-010": {
+   "v": "fix",
+   "note": "'gebekommen' is not a word"
+  },
+  "confused-verbs-01-018": {
+   "v": "fix",
+   "note": "'braucht es' does not fit as a word group"
+  },
+  "confused-verbs-01-022": {
+   "v": "fix",
+   "note": "'ausleihen von' is no word group here"
+  },
+  "confused-verbs-01-024": {
+   "v": "fix",
+   "note": "'verleihen an' is no word group here"
+  },
+  "confused-verbs-01-032": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "confused-verbs-01-034": {
+   "v": "fix",
+   "note": "why too absolute"
+  },
+  "confused-verbs-01-036": {
+   "v": "fix",
+   "note": "why too absolute: um Rat fragen exists"
+  },
+  "confused-verbs-01-039": {
+   "v": "fix",
+   "note": "two errors in one item, and 'Sie zu treffen' is not clearly wrong; now a correct sentence"
+  }
+ },
+ "guide_notes": [
+  "Wissen takes a clause, das or nichts. -> Wissen usually takes a clause or a word like das, es, nichts or die Antwort."
+ ]
+}

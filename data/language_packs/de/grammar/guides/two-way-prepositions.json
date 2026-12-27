@@ -1,0 +1,143 @@
+{
+ "topic": "two-way-prepositions",
+ "summary": "Nine prepositions take two cases: in, an, auf, über, unter, vor, hinter, neben, zwischen. Use the accusative when something moves to a new place (wohin?) and the dative when it is already there (wo?): Ich gehe in den Garten. Ich bin im Garten. In das is ins, in dem is im, an das is ans, an dem is am.",
+ "subs": [
+  {
+   "key": "where-to",
+   "label": "wohin: accusative",
+   "focus": "in den, in die, ins; typical error: Ich gehe im Park for going there."
+  },
+  {
+   "key": "where",
+   "label": "wo: dative",
+   "focus": "im, in der, am, auf dem; typical error: Ich bin in die Küche."
+  },
+  {
+   "key": "same-prep",
+   "label": "the same preposition, both cases",
+   "focus": "decide by the verb, not by the preposition."
+  },
+  {
+   "key": "short-forms",
+   "label": "ins, im, ans, am",
+   "focus": "typical errors: in das Kino, in dem Kino."
+  },
+  {
+   "key": "which-place",
+   "label": "in, an, auf, über, unter ...",
+   "focus": "the right position; typical error: auf der Wand for a picture."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "where-to",
+   "rule": "If the sentence answers wohin, the place takes the accusative.",
+   "examples": [
+    {
+     "tl": "Wir gehen in den Garten.",
+     "en": "We're going into the garden."
+    },
+    {
+     "tl": "Stell die Tasse auf den Tisch.",
+     "en": "Put the cup on the table."
+    }
+   ]
+  },
+  {
+   "sub": "where",
+   "rule": "If the sentence answers wo, the place takes the dative.",
+   "examples": [
+    {
+     "tl": "Wir sitzen im Garten.",
+     "en": "We're sitting in the garden."
+    },
+    {
+     "tl": "Die Tasse steht auf dem Tisch.",
+     "en": "The cup is on the table."
+    }
+   ]
+  },
+  {
+   "sub": "same-prep",
+   "rule": "Moving about inside a place is still wo: nobody arrives anywhere new.",
+   "examples": [
+    {
+     "tl": "Die Kinder laufen in den Park.",
+     "en": "The children run into the park."
+    },
+    {
+     "tl": "Die Kinder laufen im Park.",
+     "en": "The children are running about in the park."
+    }
+   ]
+  },
+  {
+   "sub": "short-forms",
+   "rule": "In das is ins, in dem is im, an das is ans, an dem is am.",
+   "examples": [
+    {
+     "tl": "Ich gehe ins Bett.",
+     "en": "I'm going to bed."
+    },
+    {
+     "tl": "Ich liege im Bett.",
+     "en": "I'm lying in bed."
+    }
+   ]
+  },
+  {
+   "sub": "which-place",
+   "rule": "Use an for walls, edges and water, auf for flat tops, über without touching, unter for below.",
+   "examples": [
+    {
+     "tl": "Das Bild hängt an der Wand.",
+     "en": "The picture is on the wall."
+    },
+    {
+     "tl": "Die Lampe hängt über dem Tisch.",
+     "en": "The lamp hangs over the table."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich bin in die Küche.",
+   "right": {
+    "tl": "Ich bin in der Küche.",
+    "en": "I'm in the kitchen."
+   },
+   "why": "Being somewhere takes the dative."
+  },
+  {
+   "wrong": "Wir gehen heute im Kino.",
+   "right": {
+    "tl": "Wir gehen heute ins Kino.",
+    "en": "We're going to the cinema today."
+   },
+   "why": "Going there takes the accusative: ins."
+  },
+  {
+   "wrong": "Das Bild hängt auf der Wand.",
+   "right": {
+    "tl": "Das Bild hängt an der Wand.",
+    "en": "The picture is on the wall."
+   },
+   "why": "A wall is upright, so an."
+  },
+  {
+   "wrong": "Der Hund schläft unter den Tisch.",
+   "right": {
+    "tl": "Der Hund schläft unter dem Tisch.",
+    "en": "The dog is sleeping under the table."
+   },
+   "why": "The dog is already there: dative."
+  }
+ ],
+ "cheat": [
+  "Wohin? Accusative.",
+  "Wo? Dative.",
+  "ins and ans: going there. im and am: being there.",
+  "Moving about inside: dative."
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "topic": "reported-speech",
+ "summary": "News and formal texts report what somebody said with the Konjunktiv I: Er sagt, er sei krank. Its most useful forms are sei, habe, werde, könne and forms in -e: er komme. Where it looks like the normal present, use the Konjunktiv II: sie hätten. In conversation people use dass with the normal form.",
+ "subs": [
+  {
+   "key": "form-k1",
+   "label": "sei, habe, könne, komme",
+   "focus": "stem plus -e; no -t with er; typical errors: er habt, er seie."
+  },
+  {
+   "key": "switch-k2",
+   "label": "Konjunktiv II where the forms are the same",
+   "focus": "sie haben becomes sie hätten."
+  },
+  {
+   "key": "past-rs",
+   "label": "habe gesagt, sei gegangen",
+   "focus": "one past form for all past tenses."
+  },
+  {
+   "key": "questions-rs",
+   "label": "ob and question words",
+   "focus": "typical error: Er fragt, dass."
+  },
+  {
+   "key": "orders-rs",
+   "label": "sollen for orders, mögen for requests",
+   "focus": "Er sagte, ich solle warten."
+  },
+  {
+   "key": "shift",
+   "label": "person and time words",
+   "focus": "ich becomes er; morgen becomes am nächsten Tag."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form-k1",
+   "rule": "Take the infinitive stem and add -e for er and sie. Only sein is different: sei, seien.",
+   "examples": [
+    {
+     "tl": "Er sagt, er habe keine Zeit.",
+     "en": "He says he has no time."
+    },
+    {
+     "tl": "Sie meint, das sei falsch.",
+     "en": "She thinks that is wrong."
+    }
+   ]
+  },
+  {
+   "sub": "switch-k2",
+   "rule": "If the Konjunktiv I is the same as the present, take the Konjunktiv II.",
+   "examples": [
+    {
+     "tl": "Sie sagen, sie hätten nichts gehört.",
+     "en": "They say they heard nothing."
+    },
+    {
+     "tl": "Er sagt, die Leute kämen aus Polen.",
+     "en": "He says the people come from Poland."
+    }
+   ]
+  },
+  {
+   "sub": "past-rs",
+   "rule": "There is one form for everything past: habe or sei plus participle.",
+   "examples": [
+    {
+     "tl": "Sie sagt, sie habe angerufen.",
+     "en": "She says she called."
+    },
+    {
+     "tl": "Er sagt, er sei dort gewesen.",
+     "en": "He says he was there."
+    }
+   ]
+  },
+  {
+   "sub": "questions-rs",
+   "rule": "Yes or no questions take ob, others keep their question word. The verb goes to the end.",
+   "examples": [
+    {
+     "tl": "Er fragt, ob ich Zeit habe.",
+     "en": "He asks whether I have time."
+    },
+    {
+     "tl": "Sie will wissen, wo er sei.",
+     "en": "She wants to know where he is."
+    }
+   ]
+  },
+  {
+   "sub": "orders-rs",
+   "rule": "An order is reported with sollen, a polite request often with mögen.",
+   "examples": [
+    {
+     "tl": "Der Arzt sagt, ich solle mich ausruhen.",
+     "en": "The doctor says I should rest."
+    },
+    {
+     "tl": "Sie bat, man möge leise sein.",
+     "en": "She asked people to be quiet."
+    }
+   ]
+  },
+  {
+   "sub": "shift",
+   "rule": "Change the person to fit the new speaker, and time and place words if the situation is different.",
+   "examples": [
+    {
+     "tl": "Tim sagte am Montag, er komme am nächsten Tag.",
+     "en": "On Monday Tim said he was coming the next day."
+    },
+    {
+     "tl": "Eva sagt, ihr Auto sei kaputt.",
+     "en": "Eva says her car is broken."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Die Ministerin sagte, sie seie zufrieden.",
+   "right": {
+    "tl": "Die Ministerin sagte, sie sei zufrieden.",
+    "en": "The minister said she was satisfied."
+   },
+   "why": "The Konjunktiv I of sein is sei, without another e."
+  },
+  {
+   "wrong": "Der Sprecher sagte, er habt keine Informationen.",
+   "right": {
+    "tl": "Der Sprecher sagte, er habe keine Informationen.",
+    "en": "The spokesman said he had no information."
+   },
+   "why": "The er form ends in -e: habe."
+  },
+  {
+   "wrong": "Sie fragte, dass ich Hunger habe.",
+   "right": {
+    "tl": "Sie fragte, ob ich Hunger habe.",
+    "en": "She asked whether I was hungry."
+   },
+   "why": "A yes or no question takes ob."
+  }
+ ],
+ "cheat": [
+  "sei, habe, werde, könne, wisse.",
+  "Same as the present? Take hätten, kämen, würden.",
+  "Past: habe or sei plus participle.",
+  "Question: ob. Order: sollen."
+ ]
+}

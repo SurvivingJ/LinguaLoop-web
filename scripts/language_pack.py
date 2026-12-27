@@ -235,6 +235,7 @@ class Text:
         self.punct = t.get('punctuation') or ''
         self.joiner = t.get('token_joiner', ' ')
         self.fold = bool(t.get('casefold_tokens'))
+        self.exact = bool(t.get('exact_options'))  # case and ß are part of the answer (German Sie / sie, Buch / buch)
         self.unit = t.get('length_unit', 'words')
         self.lo, self.hi = t['sentence_min'], t['sentence_max']
         self.rom = t.get('romanisation')
@@ -267,6 +268,10 @@ class Text:
     def norm(self, s):
         s = self.strip(s or '')
         return s.casefold() if self.fold else s
+
+    def same(self, a, b):
+        """Would a learner see the two as one answer?"""
+        return self.strip(a or '') == self.strip(b or '') if self.exact else self.norm(a) == self.norm(b)
 
     def join(self, tokens):
         return self.norm(self.joiner.join(tokens))
@@ -392,7 +397,7 @@ def guide_problems(lang, path, plan, tx):
         check_example(tx, c.get('right'), f'contrasts[{i}].right', errs)
         if not str(c.get('why') or '').strip():
             errs.append(f'contrasts[{i}]: why missing')
-        if isinstance(c.get('right'), dict) and tx.norm(c.get('wrong')) == tx.norm(c['right'].get('tl')):
+        if isinstance(c.get('right'), dict) and tx.same(c.get('wrong'), c['right'].get('tl')):
             errs.append(f'contrasts[{i}]: wrong and right are the same sentence')
     cheat = g.get('cheat') or []
     if not 3 <= len(cheat) <= 7 or not all(isinstance(c, str) and c.strip() for c in cheat):
@@ -436,7 +441,7 @@ def item_problems(it, subs, slug, tx):
             errs.append('q: one blank written ___ (two for paired words)')
         if not (isinstance(opts, list) and 2 <= len(opts) <= 4 and all(isinstance(o, str) and o for o in opts)):
             errs.append('opts: 2 to 4 options')
-        elif len({tx.norm(o) for o in opts}) != len(opts):
+        elif any(tx.same(x, y) for i, x in enumerate(opts) for y in opts[:i]):
             errs.append('opts: two options are the same')
         elif not (isinstance(a, int) and not isinstance(a, bool) and 0 <= a < len(opts)):
             errs.append('a: index of the right option')
@@ -483,7 +488,7 @@ def item_problems(it, subs, slug, tx):
         elif isinstance(s, str) and isinstance(tl, str):
             if ok and s != tl:
                 errs.append('s: when ok is true, s must equal tl')
-            if not ok and tx.norm(s) == tx.norm(tl):
+            if not ok and tx.same(s, tl):
                 errs.append('tl: when ok is false, tl is the corrected sentence and must differ from s')
     extra_keys = set(it) - allowed
     if extra_keys:

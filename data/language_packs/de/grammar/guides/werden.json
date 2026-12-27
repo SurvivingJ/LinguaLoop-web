@@ -1,0 +1,154 @@
+{
+ "topic": "werden",
+ "summary": "Werden has three jobs. Alone it means become or get: Sie wird Ärztin. With an infinitive it makes the future or a guess: Es wird regnen. With a participle it makes the passive: Das Haus wird gebaut. For plans with a time word the present is enough: Morgen fahre ich nach Bonn.",
+ "subs": [
+  {
+   "key": "forms-w",
+   "label": "werde, wirst, wird, werden, werdet",
+   "focus": "typical errors: er werdet, du werdest."
+  },
+  {
+   "key": "become",
+   "label": "become, get",
+   "focus": "Es wird kalt; typical errors: Ich bekomme müde, Er bekommt Arzt."
+  },
+  {
+   "key": "future",
+   "label": "werden plus infinitive",
+   "focus": "a prediction or promise; typical error: Es will regnen."
+  },
+  {
+   "key": "guess",
+   "label": "wohl, wahrscheinlich, sicher",
+   "focus": "a guess about now: Er wird wohl im Stau stehen."
+  },
+  {
+   "key": "passive-w",
+   "label": "werden plus participle",
+   "focus": "Hier wird Deutsch gesprochen."
+  },
+  {
+   "key": "worden",
+   "label": "geworden or worden",
+   "focus": "geworden for become, worden in the passive."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "forms-w",
+   "rule": "Werden is irregular: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden. The past is wurde.",
+   "examples": [
+    {
+     "tl": "Du wirst groß.",
+     "en": "You're getting big."
+    },
+    {
+     "tl": "Er wurde rot.",
+     "en": "He went red."
+    }
+   ]
+  },
+  {
+   "sub": "become",
+   "rule": "With a noun or adjective werden means become or get.",
+   "examples": [
+    {
+     "tl": "Meine Tochter wird Lehrerin.",
+     "en": "My daughter is going to be a teacher."
+    },
+    {
+     "tl": "Es wird dunkel.",
+     "en": "It's getting dark."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "With an infinitive at the end werden looks ahead. With a time word the present is usual.",
+   "examples": [
+    {
+     "tl": "Das werde ich nie vergessen.",
+     "en": "I'll never forget that."
+    },
+    {
+     "tl": "Morgen kommt Tante Eva.",
+     "en": "Aunt Eva is coming tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "guess",
+   "rule": "Werden with wohl or wahrscheinlich can also be a guess about now.",
+   "examples": [
+    {
+     "tl": "Sie wird wohl schlafen.",
+     "en": "She's probably asleep."
+    },
+    {
+     "tl": "Das wird schon stimmen.",
+     "en": "I expect that's right."
+    }
+   ]
+  },
+  {
+   "sub": "passive-w",
+   "rule": "With a participle at the end werden makes the passive.",
+   "examples": [
+    {
+     "tl": "Das Auto wird repariert.",
+     "en": "The car is being repaired."
+    },
+    {
+     "tl": "Hier wird nicht geraucht.",
+     "en": "No smoking here."
+    }
+   ]
+  },
+  {
+   "sub": "worden",
+   "rule": "The participle is geworden for become and worden in the passive.",
+   "examples": [
+    {
+     "tl": "Er ist krank geworden.",
+     "en": "He has fallen ill."
+    },
+    {
+     "tl": "Das Rad ist gestohlen worden.",
+     "en": "The bike has been stolen."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Es bekommt kalt.",
+   "right": {
+    "tl": "Es wird kalt.",
+    "en": "It's getting cold."
+   },
+   "why": "A change of state is werden; bekommen means receive."
+  },
+  {
+   "wrong": "Ich will dir morgen das Geld bringen, versprochen.",
+   "right": {
+    "tl": "Ich werde dir morgen das Geld bringen, versprochen.",
+    "en": "I'll bring you the money tomorrow, I promise."
+   },
+   "why": "Will means want to; a promise takes werde."
+  },
+  {
+   "wrong": "Mein Fahrrad ist gestohlen geworden.",
+   "right": {
+    "tl": "Mein Fahrrad ist gestohlen worden.",
+    "en": "My bicycle has been stolen."
+   },
+   "why": "In the passive it is worden."
+  }
+ ],
+ "cheat": [
+  "werden alone: become.",
+  "werden plus infinitive: future or guess.",
+  "werden plus participle: passive.",
+  "geworden: became. worden: passive."
+ ]
+}

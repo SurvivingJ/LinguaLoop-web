@@ -1,0 +1,32 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "places-01-008": {
+   "v": "fix",
+   "note": "'zu den Freunden eingeladen' is possible German"
+  },
+  "places-01-015": {
+   "v": "fix",
+   "note": "'zum Restaurant gehen' is possible German"
+  },
+  "places-01-027": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "places-01-030": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "places-01-032": {
+   "v": "fix",
+   "note": "jetzt was a tile but not in the prompt; more natural orders"
+  }
+ },
+ "guide_notes": [
+  "Water and coasts take an, mountains and islands auf. -> Water and coasts take an, mountains and islands auf. Going to an island with a name of its own is nach: nach Kreta.",
+  "Water: an. Mountain, island: auf. -> Water: an. Mountain, island: auf, but nach Kreta."
+ ]
+}

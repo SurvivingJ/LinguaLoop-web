@@ -1,0 +1,162 @@
+{
+ "topic": "places",
+ "summary": "Going somewhere: nach for towns and countries without an article, in for countries with one and for buildings you go into, zu for people, shops and events, an for water. Being there: in, bei, an. Home has its own forms: nach Hause is going there, zu Hause is being there.",
+ "subs": [
+  {
+   "key": "towns-countries",
+   "label": "nach Berlin, in die Schweiz",
+   "focus": "nach or in; typical errors: zu Berlin, nach die Schweiz."
+  },
+  {
+   "key": "people-shops",
+   "label": "zu and bei",
+   "focus": "zum Arzt, beim Arzt; typical errors: zu Hause gehen, im Arzt."
+  },
+  {
+   "key": "home",
+   "label": "nach Hause, zu Hause",
+   "focus": "typical error: Ich gehe zu Hause."
+  },
+  {
+   "key": "buildings",
+   "label": "ins Kino, in die Schule",
+   "focus": "going in for what happens there; im Kino for being there."
+  },
+  {
+   "key": "water-air",
+   "label": "an den See, auf den Berg, ans Meer",
+   "focus": "an for the water's edge, auf for mountains and islands."
+  },
+  {
+   "key": "from",
+   "label": "aus or von",
+   "focus": "aus for what you were inside, von for people and points; typical error: von Italien for where someone comes from."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "towns-countries",
+   "rule": "Towns and most countries take nach. Countries with an article take in and the accusative: die Schweiz, die Türkei, die USA, der Iran.",
+   "examples": [
+    {
+     "tl": "Wir fliegen nach Spanien.",
+     "en": "We're flying to Spain."
+    },
+    {
+     "tl": "Sie fährt in die Türkei.",
+     "en": "She's going to Turkey."
+    }
+   ]
+  },
+  {
+   "sub": "people-shops",
+   "rule": "To a person, a practice or a named shop is zu. At one is bei.",
+   "examples": [
+    {
+     "tl": "Ich gehe zum Friseur.",
+     "en": "I'm going to the hairdresser's."
+    },
+    {
+     "tl": "Ich bin beim Friseur.",
+     "en": "I'm at the hairdresser's."
+    }
+   ]
+  },
+  {
+   "sub": "home",
+   "rule": "Nach Hause is the direction, zu Hause the place.",
+   "examples": [
+    {
+     "tl": "Ich gehe jetzt nach Hause.",
+     "en": "I'm going home now."
+    },
+    {
+     "tl": "Heute bleibe ich zu Hause.",
+     "en": "I'm staying at home today."
+    }
+   ]
+  },
+  {
+   "sub": "buildings",
+   "rule": "Use in with the accusative when you go in to spend time there: ins Kino, ins Restaurant, in die Schule.",
+   "examples": [
+    {
+     "tl": "Wir gehen ins Museum.",
+     "en": "We're going to the museum."
+    },
+    {
+     "tl": "Wir sind im Museum.",
+     "en": "We're at the museum."
+    }
+   ]
+  },
+  {
+   "sub": "water-air",
+   "rule": "Water and coasts take an, mountains and islands auf.",
+   "examples": [
+    {
+     "tl": "Wir fahren an den Bodensee.",
+     "en": "We're going to Lake Constance."
+    },
+    {
+     "tl": "Er steigt auf den Berg.",
+     "en": "He's climbing the mountain."
+    }
+   ]
+  },
+  {
+   "sub": "from",
+   "rule": "Aus is out of a town, country or room. Von is from a person, a place of work or a starting point.",
+   "examples": [
+    {
+     "tl": "Ich komme aus Polen.",
+     "en": "I come from Poland."
+    },
+    {
+     "tl": "Ich komme gerade vom Zahnarzt.",
+     "en": "I've just come from the dentist."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich fahre zu Hamburg.",
+   "right": {
+    "tl": "Ich fahre nach Hamburg.",
+    "en": "I'm going to Hamburg."
+   },
+   "why": "Towns take nach."
+  },
+  {
+   "wrong": "Ich gehe jetzt zu Hause.",
+   "right": {
+    "tl": "Ich gehe jetzt nach Hause.",
+    "en": "I'm going home now."
+   },
+   "why": "The direction is nach Hause."
+  },
+  {
+   "wrong": "Wir fahren nach die Schweiz.",
+   "right": {
+    "tl": "Wir fahren in die Schweiz.",
+    "en": "We're going to Switzerland."
+   },
+   "why": "A country with an article takes in."
+  },
+  {
+   "wrong": "Ich gehe nach dem Arzt.",
+   "right": {
+    "tl": "Ich gehe zum Arzt.",
+    "en": "I'm going to the doctor."
+   },
+   "why": "People take zu."
+  }
+ ],
+ "cheat": [
+  "Town or country: nach. With an article: in.",
+  "Person or shop: zu, bei.",
+  "nach Hause going, zu Hause being.",
+  "Water: an. Mountain, island: auf."
+ ]
+}

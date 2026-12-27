@@ -1,0 +1,162 @@
+{
+ "topic": "personal-pronouns",
+ "summary": "Pronouns change with their job in the sentence: ich, mich, mir; er, ihn, ihm; sie, sie, ihr. Use the accusative for the direct object and after für, ohne, um, durch, gegen. Use the dative after helfen, gefallen, danken and after mit, von, bei, zu.",
+ "subs": [
+  {
+   "key": "acc-pron",
+   "label": "mich, dich, ihn, sie, es, uns, euch, Sie",
+   "focus": "direct object; typical errors: Ich liebe dir, Ich sehe er."
+  },
+  {
+   "key": "dat-pron",
+   "label": "mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen",
+   "focus": "typical errors: Das gefällt mich, Ich helfe sie."
+  },
+  {
+   "key": "after-prep",
+   "label": "pronouns after prepositions",
+   "focus": "für mich, mit mir; typical errors: für mir, mit mich."
+  },
+  {
+   "key": "things",
+   "label": "ihn, sie, es for things",
+   "focus": "Der Schlüssel? Ich finde ihn nicht; typical error: es for every thing."
+  },
+  {
+   "key": "ihr-ihnen",
+   "label": "ihr, Ihnen, ihnen",
+   "focus": "ihr can be you, to her or her; Ihnen with a capital is formal."
+  },
+  {
+   "key": "mir-ist",
+   "label": "mir ist kalt, es geht mir gut",
+   "focus": "how someone feels; typical error: Ich bin kalt."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "acc-pron",
+   "rule": "The direct object takes mich, dich, ihn, sie, es, uns, euch, sie, Sie.",
+   "examples": [
+    {
+     "tl": "Ich rufe dich an.",
+     "en": "I'll call you."
+    },
+    {
+     "tl": "Kennst du ihn?",
+     "en": "Do you know him?"
+    }
+   ]
+  },
+  {
+   "sub": "dat-pron",
+   "rule": "Verbs with the dative take mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.",
+   "examples": [
+    {
+     "tl": "Kannst du mir helfen?",
+     "en": "Can you help me?"
+    },
+    {
+     "tl": "Das gefällt ihr.",
+     "en": "She likes that."
+    }
+   ]
+  },
+  {
+   "sub": "after-prep",
+   "rule": "The preposition decides: für mich, ohne dich, but mit mir, von dir, bei uns.",
+   "examples": [
+    {
+     "tl": "Das ist für dich.",
+     "en": "That is for you."
+    },
+    {
+     "tl": "Kommst du mit mir?",
+     "en": "Are you coming with me?"
+    }
+   ]
+  },
+  {
+   "sub": "things",
+   "rule": "The pronoun for a thing follows its gender: der gives ihn, die gives sie, das gives es.",
+   "examples": [
+    {
+     "tl": "Der Mantel ist schön. Ich kaufe ihn.",
+     "en": "The coat is nice. I'll buy it."
+    },
+    {
+     "tl": "Die Tür ist offen. Mach sie zu.",
+     "en": "The door is open. Close it."
+    }
+   ]
+  },
+  {
+   "sub": "ihr-ihnen",
+   "rule": "Ihr means you all as a subject and to her in the dative. Ihnen with a capital is the formal to you.",
+   "examples": [
+    {
+     "tl": "Ich helfe ihr.",
+     "en": "I'm helping her."
+    },
+    {
+     "tl": "Wie geht es Ihnen?",
+     "en": "How are you?"
+    }
+   ]
+  },
+  {
+   "sub": "mir-ist",
+   "rule": "For feeling cold, warm, ill or bored, German uses the dative with ist.",
+   "examples": [
+    {
+     "tl": "Mir ist kalt.",
+     "en": "I'm cold."
+    },
+    {
+     "tl": "Ist dir langweilig?",
+     "en": "Are you bored?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich liebe dir.",
+   "right": {
+    "tl": "Ich liebe dich.",
+    "en": "I love you."
+   },
+   "why": "Lieben takes the accusative: dich."
+  },
+  {
+   "wrong": "Das gefällt mich.",
+   "right": {
+    "tl": "Das gefällt mir.",
+    "en": "I like that."
+   },
+   "why": "Gefallen takes the dative: mir."
+  },
+  {
+   "wrong": "Das Geschenk ist für dir.",
+   "right": {
+    "tl": "Das Geschenk ist für dich.",
+    "en": "The present is for you."
+   },
+   "why": "Für takes the accusative."
+  },
+  {
+   "wrong": "Ich bin kalt, mach das Fenster zu.",
+   "right": {
+    "tl": "Mir ist kalt, mach das Fenster zu.",
+    "en": "I'm cold, close the window."
+   },
+   "why": "Feeling cold is mir ist kalt."
+  }
+ ],
+ "cheat": [
+  "mich and dich: object. mir and dir: helfen, gefallen, mit, von.",
+  "für, ohne, um, durch, gegen: mich.",
+  "mit, von, bei, zu, nach, aus: mir.",
+  "Der thing: ihn."
+ ]
+}

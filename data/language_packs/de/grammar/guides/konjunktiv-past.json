@@ -1,0 +1,154 @@
+{
+ "topic": "konjunktiv-past",
+ "summary": "For things that did not happen, use hätte or wäre plus the participle: Ich hätte dich angerufen. Both halves of an unreal condition take it: Wenn ich das gewusst hätte, wäre ich gekommen. With a modal verb use hätte and two infinitives: Du hättest etwas sagen sollen. In a clause hätte then stands before them.",
+ "subs": [
+  {
+   "key": "form-k2p",
+   "label": "hätte or wäre plus participle",
+   "focus": "typical errors: hätte gekommen, hatte for hätte."
+  },
+  {
+   "key": "cond-past",
+   "label": "unreal conditions in the past",
+   "focus": "both halves; typical error: Wenn ich wusste, wäre ich gekommen."
+  },
+  {
+   "key": "regret",
+   "label": "regret and reproach",
+   "focus": "Hättest du doch etwas gesagt!"
+  },
+  {
+   "key": "modal-k2p",
+   "label": "hätte plus two infinitives",
+   "focus": "hätte kommen sollen; typical error: hätte kommen gesollt."
+  },
+  {
+   "key": "modal-clause",
+   "label": "hätte before the infinitives in a clause",
+   "focus": "weil ich hätte kommen sollen."
+  },
+  {
+   "key": "almost-asif",
+   "label": "fast, beinahe, als ob",
+   "focus": "Ich wäre fast gefallen; als ob er nichts gehört hätte."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form-k2p",
+   "rule": "Take the Perfekt and put its helper verb into the Konjunktiv II.",
+   "examples": [
+    {
+     "tl": "Ich hätte das nicht gesagt.",
+     "en": "I wouldn't have said that."
+    },
+    {
+     "tl": "Wir wären länger geblieben.",
+     "en": "We would have stayed longer."
+    }
+   ]
+  },
+  {
+   "sub": "cond-past",
+   "rule": "Both halves are unreal and past. Wenn can be left out.",
+   "examples": [
+    {
+     "tl": "Wenn du gefragt hättest, hätte ich geholfen.",
+     "en": "If you had asked, I would have helped."
+    },
+    {
+     "tl": "Hätte es nicht geregnet, wären wir gegangen.",
+     "en": "If it hadn't rained, we would have gone."
+    }
+   ]
+  },
+  {
+   "sub": "regret",
+   "rule": "A wenn half alone with doch or nur is regret. Hättest du ... with doch can be a reproach.",
+   "examples": [
+    {
+     "tl": "Wenn ich nur früher losgefahren wäre!",
+     "en": "If only I had set off earlier!"
+    },
+    {
+     "tl": "Hättest du doch angerufen!",
+     "en": "If only you had called!"
+    }
+   ]
+  },
+  {
+   "sub": "modal-k2p",
+   "rule": "The modal verb stands as an infinitive at the very end.",
+   "examples": [
+    {
+     "tl": "Du hättest warten müssen.",
+     "en": "You should have waited."
+    },
+    {
+     "tl": "Er hätte es wissen können.",
+     "en": "He could have known."
+    }
+   ]
+  },
+  {
+   "sub": "modal-clause",
+   "rule": "In a clause with two infinitives the helper verb comes before them, not last.",
+   "examples": [
+    {
+     "tl": "Ich weiß, dass ich hätte warten sollen.",
+     "en": "I know that I should have waited."
+    },
+    {
+     "tl": "Schade, dass sie nicht hat kommen können.",
+     "en": "A pity that she couldn't come."
+    }
+   ]
+  },
+  {
+   "sub": "almost-asif",
+   "rule": "With fast and beinahe something nearly happened. Als ob compares with something unreal; als alone takes the verb next.",
+   "examples": [
+    {
+     "tl": "Beinahe hätte ich den Zug verpasst.",
+     "en": "I nearly missed the train."
+    },
+    {
+     "tl": "Er sah aus, als hätte er geweint.",
+     "en": "He looked as if he had been crying."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Wenn ich das wusste, wäre ich früher gekommen.",
+   "right": {
+    "tl": "Wenn ich das gewusst hätte, wäre ich früher gekommen.",
+    "en": "If I had known that, I would have come earlier."
+   },
+   "why": "The unreal past needs hätte plus participle."
+  },
+  {
+   "wrong": "Du hättest mir helfen gekonnt.",
+   "right": {
+    "tl": "Du hättest mir helfen können.",
+    "en": "You could have helped me."
+   },
+   "why": "After another infinitive the modal stays an infinitive."
+  },
+  {
+   "wrong": "Ich hätte fast gefallen.",
+   "right": {
+    "tl": "Ich wäre fast gefallen.",
+    "en": "I nearly fell."
+   },
+   "why": "Fallen takes sein, so wäre."
+  }
+ ],
+ "cheat": [
+  "Perfekt with hat: hätte. Perfekt with ist: wäre.",
+  "wenn ... hätte, hätte ... or wäre ...",
+  "hätte machen sollen: two infinitives last.",
+  "Clause: hätte before the two infinitives."
+ ]
+}

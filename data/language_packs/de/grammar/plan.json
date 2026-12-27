@@ -1,0 +1,856 @@
+{
+ "language": "de",
+ "batch_size": 100,
+ "categories": [
+  {
+   "key": "verbs",
+   "title": "Verb forms"
+  },
+  {
+   "key": "nouns",
+   "title": "Nouns, articles and cases"
+  },
+  {
+   "key": "tense",
+   "title": "Past, future and the passive"
+  },
+  {
+   "key": "pronouns",
+   "title": "Pronouns and address"
+  },
+  {
+   "key": "mood",
+   "title": "Konjunktiv and modality"
+  },
+  {
+   "key": "preps",
+   "title": "Prepositions"
+  },
+  {
+   "key": "syntax",
+   "title": "Word order and linking clauses"
+  }
+ ],
+ "themes": [
+  "food and restaurants",
+  "travel and transport",
+  "school and study",
+  "office work",
+  "family and home",
+  "shopping and money",
+  "health and the body",
+  "weather and seasons",
+  "sports and hobbies",
+  "city life and directions",
+  "friends and social plans",
+  "phones, internet and technology",
+  "housing and neighbours",
+  "holidays and festivals",
+  "animals and nature",
+  "music, films and books",
+  "daily routine",
+  "clothes and appearance",
+  "feelings and opinions",
+  "errands, post and authorities"
+ ],
+ "topics": [
+  {
+   "slug": "articles-and-gender",
+   "title": "der, die, das: gender and articles",
+   "cat": "nouns",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The three genders with the definite and indefinite article and kein in the nominative, endings that show the gender (-ung, -heit, -chen, -er, -e, -in), people and things, er / sie / es for things. Plurals are in plural-forms, the accusative in accusative."
+  },
+  {
+   "slug": "plural-forms",
+   "title": "Noun plurals",
+   "cat": "nouns",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The plural patterns (-e, umlaut plus -e, -er with umlaut, -n / -en, -s, no ending), die for every plural, plural verb, no plural article for ein, nouns used only in the plural or only in the singular. The dative plural -n is in dative."
+  },
+  {
+   "slug": "present-tense-forms",
+   "title": "Present tense: endings and vowel changes",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Present endings, stems in -t / -d and -s / -ß, vowel change with du and er (fährt, liest, isst, nimmt), sein, haben, werden, wissen. Modal verbs are in modal-verbs, separable verbs in separable-verbs."
+  },
+  {
+   "slug": "verb-second",
+   "title": "The verb in second place",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 45,
+    "order": 30,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Main clause with the finite verb second whatever comes first, subject straight after the verb when something else is in front, yes / no questions with the verb first, und / aber / oder outside the count. Subordinate clauses are in weil-dass-wenn, question words in questions."
+  },
+  {
+   "slug": "questions",
+   "title": "wer, was, wo, wann: asking questions",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Question words wer, wen, wem, was, wo, wohin, woher, wann, wie, wie viel / wie viele, warum, welch-, was für ein; verb after the question word; answers with ja, nein and doch. Indirect questions are in weil-dass-wenn, worauf and wofür in da-and-wo-words."
+  },
+  {
+   "slug": "accusative",
+   "title": "den, einen, keinen: the accusative",
+   "cat": "nouns",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The direct object: only the masculine changes (den, einen, keinen, meinen), verbs that take it (haben, brauchen, sehen, es gibt), telling subject from object when the object comes first, wen and was. Prepositions with the accusative are in prepositions-with-one-case, adjectives in adjective-endings-basics."
+  },
+  {
+   "slug": "negation",
+   "title": "nicht or kein",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "kein for a noun with ein or no article, nicht for everything else and where it stands (before the adjective, the place, the prefix, at the end), nie, nichts, niemand, noch nicht, nicht mehr, kein ... mehr, sondern."
+  },
+  {
+   "slug": "possessives",
+   "title": "mein, dein, sein, ihr: possessives",
+   "cat": "pronouns",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Choosing the possessive by the owner and its ending by the noun, nominative and accusative; sein against ihr, euer / eure, Ihr with a capital; Annas Bruder. The dative forms are in dative."
+  },
+  {
+   "slug": "modal-verbs",
+   "title": "können, müssen, wollen: modal verbs",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Present forms of können, müssen, dürfen, wollen, sollen, mögen, möchte, no ending with ich and er, infinitive at the end without zu, nicht dürfen against nicht müssen, choosing the verb by meaning. Past forms are in praeteritum-basics."
+  },
+  {
+   "slug": "separable-verbs",
+   "title": "aufstehen, anrufen: separable verbs",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 45,
+    "order": 30,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Prefix at the end of the main clause, joined again after a modal verb, separable against inseparable prefixes (be-, er-, ver-, ge-, ent-, zer-), everyday verbs. Participles are in perfekt-participles, zu in zu-infinitive."
+  },
+  {
+   "slug": "time-expressions",
+   "title": "um, am, im: saying when",
+   "cat": "preps",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "um, am, im, von ... bis, ab, vor, nach, seit with times, days, months and seasons, clock times, jeden Tag, letzte Woche without a preposition, morgens, heute Abend, time before place. Conjunctions are in als-wenn-wann."
+  },
+  {
+   "slug": "dative",
+   "title": "dem, der, den: the dative and its verbs",
+   "cat": "nouns",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Dative articles, kein and possessives (dem, der, einem, meiner), -n in the plural, verbs with the dative (helfen, gefallen, gehören, danken, schmecken, passen), the person who receives, wem, order of two objects (ich gebe dem Kind das Buch, ich gebe es ihm)."
+  },
+  {
+   "slug": "personal-pronouns",
+   "title": "mich or mir, ihn or ihm",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Personal pronouns in the nominative, accusative and dative, after verbs and prepositions, for people and things (ihn for der Tisch), ihr / Ihnen / ihnen, mir ist kalt, es as a subject with weather and es geht."
+  },
+  {
+   "slug": "du-ihr-sie",
+   "title": "du, ihr or Sie",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 1,
+   "mix": {
+    "cloze": 60,
+    "order": 10,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "Choosing du, ihr or Sie by situation, the matching verb form, pronoun, possessive and imperative in one text, Sie, Ihnen and Ihr with a capital against sie, ihnen and ihr."
+  },
+  {
+   "slug": "perfekt-haben-sein",
+   "title": "ich habe or ich bin: the Perfekt",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Perfekt with haben or sein: movement to a goal, change of state, sein, bleiben, passieren; haben with an object or reflexive pronoun; participle at the end. The participle is given or easy; its forms are in perfekt-participles."
+  },
+  {
+   "slug": "perfekt-participles",
+   "title": "gemacht, gegangen, besucht: participles",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Forming the participle: ge- ... -t, ge- ... -en with vowel change, -iert and be- / ver- / er- without ge-, ge in the middle of separable verbs, mixed verbs (gebracht, gedacht). haben or sein is in perfekt-haben-sein."
+  },
+  {
+   "slug": "prepositions-with-one-case",
+   "title": "für, mit, ohne, bei: prepositions with one case",
+   "cat": "preps",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Accusative after durch, für, gegen, ohne, um; dative after aus, bei, mit, nach, seit, von, zu, gegenüber; zum, zur, beim, vom; meaning of each. Two-way prepositions are in two-way-prepositions, places in places."
+  },
+  {
+   "slug": "two-way-prepositions",
+   "title": "in die or in der: movement or place",
+   "cat": "preps",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "in, an, auf, über, unter, vor, hinter, neben, zwischen with the accusative for wohin and the dative for wo; ins, im, ans, am. The verbs legen / liegen and stellen / stehen are in legen-or-liegen."
+  },
+  {
+   "slug": "legen-or-liegen",
+   "title": "legen or liegen, stellen or stehen",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Verbs of putting (legen, stellen, setzen, hängen, stecken) with the accusative against verbs of position (liegen, stehen, sitzen, hängen, stecken) with the dative, their past forms (hat gelegt, hat gelegen), and which verb fits which object."
+  },
+  {
+   "slug": "places",
+   "title": "nach, zu, in, bei, aus: places",
+   "cat": "preps",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Going to and being in towns, countries, shops, people and buildings: nach Berlin, in die Schweiz, zum Arzt, beim Arzt, ins Kino, nach Hause, zu Hause, an den See, aus or von. The case alone is in two-way-prepositions."
+  },
+  {
+   "slug": "reflexive-verbs",
+   "title": "sich freuen, sich waschen: reflexive verbs",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Reflexive pronouns in the accusative and dative (ich wasche mich, ich wasche mir die Hände), verbs that are always reflexive, position in main and subordinate clauses and questions, einander and gegenseitig."
+  },
+  {
+   "slug": "imperative",
+   "title": "Komm! Kommt! Kommen Sie!",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 1,
+   "mix": {
+    "cloze": 55,
+    "order": 10,
+    "rewrite": 15,
+    "judge": 20
+   },
+   "scope": "Imperative for du, ihr, Sie and wir, vowel change e to i (nimm, lies) but not a to ä (fahr), sein (sei, seid, seien Sie), separable and reflexive verbs, bitte, doch and mal, negative orders."
+  },
+  {
+   "slug": "praeteritum-basics",
+   "title": "war, hatte, konnte",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Past of sein, haben, es gibt and the modal verbs in speech, against the Perfekt of other verbs, no umlaut in musste, konnte, durfte, wollte and sollte. Other verbs are in praeteritum."
+  },
+  {
+   "slug": "comparison",
+   "title": "größer als, am größten",
+   "cat": "nouns",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Comparative and superlative with -er and am -sten, umlaut (älter, größer), irregular gut, viel, gern, hoch, nah; als against wie, so ... wie, der / die / das -ste, immer -er. je ... desto is in connectors-advanced."
+  },
+  {
+   "slug": "adjective-endings-basics",
+   "title": "ein alter Mann, der alte Mann",
+   "cat": "nouns",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Adjective endings in the nominative and accusative after der, ein, kein and possessives, plural, no ending after sein. Dative, genitive and no article are in adjective-endings-all."
+  },
+  {
+   "slug": "weil-dass-wenn",
+   "title": "weil, dass, wenn, ob: the verb at the end",
+   "cat": "syntax",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 50,
+    "order": 20,
+    "rewrite": 15,
+    "judge": 15
+   },
+   "scope": "Subordinate clauses with weil, dass, wenn, ob and question words: finite verb last, separable verbs joined, auxiliary and modal last, main clause starting with the verb when the subordinate clause comes first, weil against denn, ob against wenn and dass."
+  },
+  {
+   "slug": "deshalb-and-trotzdem",
+   "title": "deshalb, trotzdem, aber, denn",
+   "cat": "syntax",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Linking main clauses: und, aber, oder, denn, sondern with normal order; deshalb, trotzdem, dann, danach, sonst, außerdem with the verb straight after; choosing the link by meaning. obwohl and damit are in damit-and-obwohl."
+  },
+  {
+   "slug": "compounds-and-capitals",
+   "title": "Haustür, Essen, Straße: compounds and spelling",
+   "cat": "nouns",
+   "level": "A2",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 0,
+    "rewrite": 0,
+    "judge": 35
+   },
+   "scope": "Gender and plural of a compound from its last part, reading compounds, linking -s- and -n-, capitals for nouns and for verbs and adjectives used as nouns (das Essen, etwas Neues), ss or ß, das or dass."
+  },
+  {
+   "slug": "adjective-endings-all",
+   "title": "mit gutem Wein: all adjective endings",
+   "cat": "nouns",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Adjective endings in the dative and genitive, without an article (kalter Kaffee, mit frischem Brot), after viele, einige, alle, diese, adjectives as nouns (etwas Schönes), town adjectives in -er."
+  },
+  {
+   "slug": "genitive",
+   "title": "des Mannes, wegen des Wetters",
+   "cat": "nouns",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Genitive articles, -s / -es on masculine and neuter nouns, von in speech, names with -s, wegen, während, trotz, (an)statt, innerhalb, außerhalb. Formal prepositions are in nominal-style, weak nouns in weak-nouns."
+  },
+  {
+   "slug": "weak-nouns",
+   "title": "den Studenten, der Angestellte",
+   "cat": "nouns",
+   "level": "B1",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Masculine nouns that take -(e)n outside the nominative singular (Kollege, Student, Herr, Nachbar, Name), das Herz, and nouns made from adjectives with adjective endings (der Deutsche, ein Deutscher, Bekannte, Angestellte)."
+  },
+  {
+   "slug": "praeteritum",
+   "title": "ging, kam, machte: the written past",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Präteritum of weak, strong and mixed verbs, no ending with ich and er in strong verbs, separable verbs, use in stories, news and reports against the Perfekt in speech."
+  },
+  {
+   "slug": "plusquamperfekt",
+   "title": "hatte gemacht, nachdem, bevor",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Plusquamperfekt with hatte or war for what came first, nachdem with an earlier tense, bevor, als, sobald, and the Perfekt after nachdem with a present main clause."
+  },
+  {
+   "slug": "als-wenn-wann",
+   "title": "als, wenn, wann, während, bis",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "als for one time in the past, wenn for repeated or future time, wann in questions, während, bis, seit / seitdem, sobald, solange and bevor, clause against preposition plus noun (während des Essens)."
+  },
+  {
+   "slug": "werden",
+   "title": "werden: become, will and passive",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Three uses of werden: becoming (wird Ärztin), future and prediction (wird kommen), passive (wird gebaut), telling them apart, the present for planned futures, wohl for guesses, worden against geworden."
+  },
+  {
+   "slug": "passive",
+   "title": "wird gebaut, wurde gebaut: the passive",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 55,
+    "order": 10,
+    "rewrite": 20,
+    "judge": 15
+   },
+   "scope": "Passive with werden in the present, Präteritum and Perfekt (ist gebaut worden), von and durch, turning an active sentence round, passive with a modal verb, sentences without a subject, man instead. More in passive-alternatives."
+  },
+  {
+   "slug": "konjunktiv-polite",
+   "title": "würde, hätte, könnte: wishes and politeness",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Konjunktiv II of sein, haben, the modal verbs and würde plus infinitive: polite requests, wishes (ich hätte gern), advice (du solltest, an deiner Stelle), suggestions. Conditions are in wenn-conditions."
+  },
+  {
+   "slug": "wenn-conditions",
+   "title": "wenn ich Zeit hätte: conditions",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Real conditions with the present against unreal ones with the Konjunktiv II, word order, wenn left out (Hätte ich Zeit, ...), falls, wishes with wenn ... doch. The past is in konjunktiv-past."
+  },
+  {
+   "slug": "zu-infinitive",
+   "title": "zu lernen, um zu, ohne zu",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Infinitive with zu after verbs, nouns and adjectives, zu in the middle of separable verbs, no zu after modal verbs, lassen, gehen, sehen, hören; um ... zu, ohne ... zu, statt ... zu; brauchen nicht zu; zu against dass."
+  },
+  {
+   "slug": "damit-and-obwohl",
+   "title": "damit, obwohl, sodass",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Purpose with damit against um ... zu, contrast with obwohl against trotzdem and aber, result with sodass and so ... dass, reason with da and weil, order of the clauses."
+  },
+  {
+   "slug": "relative-clauses",
+   "title": "der Mann, der ... : relative clauses",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Relative pronouns in the nominative, accusative and dative, gender from the noun and case from the clause, prepositions before the pronoun, verb at the end, commas. dessen, deren, was and wo are in relative-advanced."
+  },
+  {
+   "slug": "verbs-with-prepositions",
+   "title": "warten auf, denken an",
+   "cat": "preps",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Verbs, adjectives and nouns with a fixed preposition and its case (warten auf, sich freuen auf / über, denken an, Angst vor, zufrieden mit), against the English preposition. da- and wo- words are in da-and-wo-words."
+  },
+  {
+   "slug": "da-and-wo-words",
+   "title": "darauf, worüber, daran",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "da(r)- and wo(r)- plus preposition for things, preposition plus pronoun or wen / wem for people, pointing forward to a dass or zu clause (ich freue mich darauf, dass ...), questions."
+  },
+  {
+   "slug": "word-order-middle",
+   "title": "Time, manner, place: the middle of the sentence",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 45,
+    "order": 30,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Order between the two verb parts: pronouns before nouns, dative before accusative nouns, time before manner before place, new information late, place of nicht and of sich, what can stand in front."
+  },
+  {
+   "slug": "two-part-connectors",
+   "title": "entweder ... oder, nicht nur ... sondern auch",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 15
+   },
+   "scope": "nicht nur ... sondern auch, sowohl ... als auch, weder ... noch, entweder ... oder, zwar ... aber, einerseits ... andererseits: meaning, position of the verb and agreement."
+  },
+  {
+   "slug": "confused-verbs",
+   "title": "kennen, wissen, können: verbs learners mix up",
+   "cat": "verbs",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 75,
+    "order": 5,
+    "rewrite": 0,
+    "judge": 20
+   },
+   "scope": "Pairs that English does not separate or that look alike: kennen / wissen / können, lernen / studieren, bekommen / werden, spielen / treiben, leihen / ausleihen, fragen / bitten, bringen / nehmen / holen, treffen / kennenlernen, erinnern / sich erinnern."
+  },
+  {
+   "slug": "modal-particles",
+   "title": "doch, mal, ja, eben",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 1,
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 0,
+    "judge": 25
+   },
+   "scope": "Understanding and choosing doch, mal, ja, denn, eben, halt, schon, eigentlich and wohl by the tone of the sentence, their place in the middle, and the same words with their full meaning."
+  },
+  {
+   "slug": "passive-alternatives",
+   "title": "ist geöffnet, lässt sich lösen",
+   "cat": "tense",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 55,
+    "order": 10,
+    "rewrite": 20,
+    "judge": 15
+   },
+   "scope": "State passive with sein against the process with werden, passive with modal verbs in the past and in subordinate clauses, and other ways to say it: man, sich lassen, sein ... zu, -bar and -lich, reflexive verbs, bekommen plus participle."
+  },
+  {
+   "slug": "konjunktiv-past",
+   "title": "hätte gemacht, hätte machen sollen",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Konjunktiv II of the past with hätte or wäre, regret and reproach, unreal conditions in the past, with modal verbs (hätte kommen sollen) and their order in a subordinate clause, beinahe / fast, als ob."
+  },
+  {
+   "slug": "reported-speech",
+   "title": "er sagt, er sei krank",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 55,
+    "order": 5,
+    "rewrite": 20,
+    "judge": 20
+   },
+   "scope": "Reported speech with Konjunktiv I (sei, habe, könne, komme) and the Konjunktiv II where the forms are the same as the indicative, past (habe gesagt, sei gegangen), questions with ob, orders with sollen, person and time words, dass or no conjunction."
+  },
+  {
+   "slug": "relative-advanced",
+   "title": "dessen, deren, was, worüber",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Relative clauses with dessen and deren, was after alles, nichts, etwas, das Beste or a whole sentence, wo and wohin, wer ... der, wo(r)- after was, relative clause against a participle phrase."
+  },
+  {
+   "slug": "participles-as-adjectives",
+   "title": "das lachende Kind, der geparkte Wagen",
+   "cat": "nouns",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Partizip I and II before a noun with adjective endings, active and going on against passive or finished, longer groups before the noun (der von allen gelobte Film), turning them into relative clauses, zu plus Partizip I."
+  },
+  {
+   "slug": "nominal-style",
+   "title": "weil es regnet, wegen des Regens",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 5,
+    "rewrite": 20,
+    "judge": 15
+   },
+   "scope": "Turning a clause into a preposition plus noun and back: weil / wegen, aufgrund; obwohl / trotz; wenn / bei; nachdem / nach; um zu / zur; the noun that fits the verb, and formal prepositions (angesichts, mithilfe, infolge, laut)."
+  },
+  {
+   "slug": "connectors-advanced",
+   "title": "indem, je ... desto, falls, zumal",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "indem, dadurch dass, je ... desto, falls, sofern, es sei denn, während for contrast, wohingegen, zumal, ohne dass, als dass, folglich, demnach, dennoch, hingegen: meaning and word order."
+  },
+  {
+   "slug": "modal-verbs-guessing",
+   "title": "er muss krank sein, sie soll reich sein",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 75,
+    "order": 0,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Modal verbs for how sure the speaker is (muss, dürfte, könnte, kann nicht) and for reports and claims (soll, will), present and past infinitive (muss gegangen sein), against their basic meaning, scheinen zu, brauchen."
+  },
+  {
+   "slug": "verb-noun-phrases",
+   "title": "eine Entscheidung treffen",
+   "cat": "verbs",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 75,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 15
+   },
+   "scope": "Fixed pairs of noun and verb (eine Entscheidung treffen, in Frage kommen, zur Verfügung stehen, Kritik üben, Rücksicht nehmen auf), their article and preposition, the plain verb with the same meaning, active and passive pairs (zum Ausdruck bringen / kommen)."
+  },
+  {
+   "slug": "prefix-verbs",
+   "title": "verlaufen, umfahren, übersetzen",
+   "cat": "verbs",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "What prefixes do (ver-, zer-, ent-, er-, be-, miss-), verbs whose meaning changes with the stress (umfahren, übersetzen, wiederholen, durchsetzen), separable or not in the present, participle and zu infinitive, choosing the verb by prefix (nehmen, stellen, legen families)."
+  }
+ ]
+}

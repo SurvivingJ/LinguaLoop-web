@@ -1,0 +1,163 @@
+{
+ "topic": "present-tense-forms",
+ "summary": "Take the infinitive, drop -en and add -e, -st, -t, -en, -t, -en. Many common verbs also change their vowel, but only with du and er, sie, es: ich fahre, du fährst, er fährt. Sein, haben, werden and wissen are irregular.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "regular endings",
+   "focus": "ich lerne, du lernst, er lernt, wir lernen, ihr lernt; typical errors: er lernen, ihr lernen."
+  },
+  {
+   "key": "sein-haben",
+   "label": "sein and haben",
+   "focus": "bin, bist, ist, sind, seid; habe, hast, hat; typical errors: ihr sind, du habst."
+  },
+  {
+   "key": "extra-e",
+   "label": "stems in -t and -d",
+   "focus": "er arbeitet, du findest, ihr wartet; typical errors: er arbeit, du findst."
+  },
+  {
+   "key": "vowel-a",
+   "label": "a to ä",
+   "focus": "er fährt, du schläfst, sie läuft; typical errors: er fahrt, ich fähre."
+  },
+  {
+   "key": "vowel-e",
+   "label": "e to i or ie",
+   "focus": "er isst, du liest, sie spricht, er nimmt; typical errors: er esst, du lest."
+  },
+  {
+   "key": "irregular",
+   "label": "werden, wissen, and stems in -s, -ß, -z",
+   "focus": "er wird, ich weiß, du heißt; typical errors: er werdet, ich wisse, du heißst."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "The endings are ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.",
+   "examples": [
+    {
+     "tl": "Ich wohne in Berlin.",
+     "en": "I live in Berlin."
+    },
+    {
+     "tl": "Wohnt ihr hier?",
+     "en": "Do you live here?"
+    }
+   ]
+  },
+  {
+   "sub": "sein-haben",
+   "rule": "Sein: bin, bist, ist, sind, seid, sind. Haben: habe, hast, hat, haben, habt, haben.",
+   "examples": [
+    {
+     "tl": "Seid ihr müde?",
+     "en": "Are you tired?"
+    },
+    {
+     "tl": "Du hast Zeit.",
+     "en": "You have time."
+    }
+   ]
+  },
+  {
+   "sub": "extra-e",
+   "rule": "If the stem ends in -t or -d, or in a group like -chn or -gn, put an e before -st and -t.",
+   "examples": [
+    {
+     "tl": "Er arbeitet viel.",
+     "en": "He works a lot."
+    },
+    {
+     "tl": "Es regnet.",
+     "en": "It is raining."
+    }
+   ]
+  },
+  {
+   "sub": "vowel-a",
+   "rule": "Many verbs with a or au in the stem take ä or äu with du and er, sie, es.",
+   "examples": [
+    {
+     "tl": "Sie fährt nach Hause.",
+     "en": "She is going home."
+    },
+    {
+     "tl": "Du schläfst zu wenig.",
+     "en": "You don't sleep enough."
+    }
+   ]
+  },
+  {
+   "sub": "vowel-e",
+   "rule": "Many verbs with e in the stem take i or ie with du and er, sie, es.",
+   "examples": [
+    {
+     "tl": "Er liest ein Buch.",
+     "en": "He is reading a book."
+    },
+    {
+     "tl": "Sprichst du Deutsch?",
+     "en": "Do you speak German?"
+    }
+   ],
+   "note": "Not every verb does this: er geht, er versteht, er macht."
+  },
+  {
+   "sub": "irregular",
+   "rule": "Werden: du wirst, er wird. Wissen: ich weiß, du weißt, er weiß. Stems in -s, -ß and -z add only -t with du.",
+   "examples": [
+    {
+     "tl": "Es wird kalt.",
+     "en": "It is getting cold."
+    },
+    {
+     "tl": "Wie heißt du?",
+     "en": "What's your name?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Er arbeit in Köln.",
+   "right": {
+    "tl": "Er arbeitet in Köln.",
+    "en": "He works in Cologne."
+   },
+   "why": "After -t the ending needs an e."
+  },
+  {
+   "wrong": "Mein Bruder fahrt morgen.",
+   "right": {
+    "tl": "Mein Bruder fährt morgen.",
+    "en": "My brother is leaving tomorrow."
+   },
+   "why": "Fahren changes to ä with er."
+  },
+  {
+   "wrong": "Ihr sind sehr nett.",
+   "right": {
+    "tl": "Ihr seid sehr nett.",
+    "en": "You are very nice."
+   },
+   "why": "The ihr form of sein is seid."
+  },
+  {
+   "wrong": "Sie nehmt den Bus.",
+   "right": {
+    "tl": "Sie nimmt den Bus.",
+    "en": "She takes the bus."
+   },
+   "why": "Nehmen: er, sie nimmt."
+  }
+ ],
+ "cheat": [
+  "ich -e, du -st, er -t, wir -en, ihr -t, sie -en.",
+  "Vowel change only with du and er, sie, es.",
+  "Stem in -t or -d: add an e.",
+  "ihr seid, ihr habt."
+ ]
+}

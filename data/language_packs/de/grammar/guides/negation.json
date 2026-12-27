@@ -1,0 +1,182 @@
+{
+ "topic": "negation",
+ "summary": "Use kein for a noun that would have ein or no article: kein Auto, keine Zeit. Use nicht for everything else: verbs, adjectives, places, nouns with der or mein. Nicht stands before the part it denies, and at the end when it denies the whole sentence.",
+ "subs": [
+  {
+   "key": "kein",
+   "label": "kein with nouns",
+   "focus": "keinen Hund, keine Zeit, kein Geld; typical errors: nicht ein Hund, ich habe nicht Zeit."
+  },
+  {
+   "key": "nicht-part",
+   "label": "nicht before an adjective, place or manner",
+   "focus": "nicht teuer, nicht hier, nicht gern; typical error: ist teuer nicht."
+  },
+  {
+   "key": "nicht-end",
+   "label": "nicht at the end",
+   "focus": "Ich verstehe das nicht; typical error: Ich nicht verstehe."
+  },
+  {
+   "key": "nicht-prefix",
+   "label": "nicht before a prefix or a second verb",
+   "focus": "Ich rufe nicht an, ich kann nicht kommen; typical error: ich rufe an nicht."
+  },
+  {
+   "key": "nie-nichts",
+   "label": "nie, nichts, niemand",
+   "focus": "one negative word is enough; typical error: Ich habe nicht nichts gesagt."
+  },
+  {
+   "key": "mehr-noch",
+   "label": "nicht mehr, noch nicht, kein mehr",
+   "focus": "no longer against not yet."
+  },
+  {
+   "key": "sondern",
+   "label": "nicht A, sondern B",
+   "focus": "but after a negative; typical error: aber for sondern."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "kein",
+   "rule": "Kein makes a noun negative when the positive has ein or no article.",
+   "examples": [
+    {
+     "tl": "Ich habe kein Auto.",
+     "en": "I don't have a car."
+    },
+    {
+     "tl": "Wir trinken keinen Wein.",
+     "en": "We don't drink wine."
+    }
+   ]
+  },
+  {
+   "sub": "nicht-part",
+   "rule": "Nicht stands before the adjective, adverb, place or preposition that it denies.",
+   "examples": [
+    {
+     "tl": "Das Hotel ist nicht teuer.",
+     "en": "The hotel is not expensive."
+    },
+    {
+     "tl": "Er wohnt nicht hier.",
+     "en": "He doesn't live here."
+    }
+   ]
+  },
+  {
+   "sub": "nicht-end",
+   "rule": "When nicht denies the whole sentence it comes at the end, after the object.",
+   "examples": [
+    {
+     "tl": "Ich verstehe die Frage nicht.",
+     "en": "I don't understand the question."
+    },
+    {
+     "tl": "Sie kommt heute nicht.",
+     "en": "She isn't coming today."
+    }
+   ]
+  },
+  {
+   "sub": "nicht-prefix",
+   "rule": "Nicht comes before a separable prefix, an infinitive or a participle.",
+   "examples": [
+    {
+     "tl": "Ich rufe nicht an.",
+     "en": "I'm not going to call."
+    },
+    {
+     "tl": "Er kann nicht schwimmen.",
+     "en": "He can't swim."
+    }
+   ]
+  },
+  {
+   "sub": "nie-nichts",
+   "rule": "Nie, nichts and niemand are negative by themselves.",
+   "examples": [
+    {
+     "tl": "Ich esse nie Fisch.",
+     "en": "I never eat fish."
+    },
+    {
+     "tl": "Er sagt nichts.",
+     "en": "He says nothing."
+    }
+   ]
+  },
+  {
+   "sub": "mehr-noch",
+   "rule": "Noch nicht is not yet, nicht mehr is no longer. With nouns say noch kein and kein ... mehr.",
+   "examples": [
+    {
+     "tl": "Er schläft noch nicht.",
+     "en": "He isn't asleep yet."
+    },
+    {
+     "tl": "Ich habe kein Geld mehr.",
+     "en": "I have no money left."
+    }
+   ]
+  },
+  {
+   "sub": "sondern",
+   "rule": "After a negative, but in the sense of but instead is sondern.",
+   "examples": [
+    {
+     "tl": "Das ist nicht Tee, sondern Kaffee.",
+     "en": "That isn't tea but coffee."
+    },
+    {
+     "tl": "Er kommt nicht heute, sondern morgen.",
+     "en": "He isn't coming today but tomorrow."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich habe nicht Zeit.",
+   "right": {
+    "tl": "Ich habe keine Zeit.",
+    "en": "I don't have time."
+   },
+   "why": "Zeit has no article here, so keine."
+  },
+  {
+   "wrong": "Ich nicht rauche.",
+   "right": {
+    "tl": "Ich rauche nicht.",
+    "en": "I don't smoke."
+   },
+   "why": "Nicht never stands between the subject and the verb."
+  },
+  {
+   "wrong": "Er ruft an nicht.",
+   "right": {
+    "tl": "Er ruft nicht an.",
+    "en": "He doesn't call."
+   },
+   "why": "The prefix closes the sentence."
+  },
+  {
+   "wrong": "Ich habe nie nichts gesagt.",
+   "right": {
+    "tl": "Ich habe nie etwas gesagt.",
+    "en": "I never said anything."
+   },
+   "why": "Two negatives do not add up to one in German."
+  }
+ ],
+ "cheat": [
+  "ein or no article: kein.",
+  "Everything else: nicht.",
+  "nicht before the last part: adjective, place, prefix, infinitive.",
+  "Whole sentence: nicht at the end.",
+  "nicht A, sondern B."
+ ]
+}

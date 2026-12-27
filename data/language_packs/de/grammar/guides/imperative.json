@@ -1,0 +1,166 @@
+{
+ "topic": "imperative",
+ "summary": "Requests have three forms. For du take the du form without -st: komm, lies, nimm. For ihr use the ihr form: kommt. For Sie use the infinitive and Sie: kommen Sie. Sein is irregular: sei, seid, seien Sie. Bitte, doch and mal make a request friendlier.",
+ "subs": [
+  {
+   "key": "du-form",
+   "label": "komm, warte, mach",
+   "focus": "no pronoun, no -st; typical errors: Kommst!, Du komm!"
+  },
+  {
+   "key": "vowel-change",
+   "label": "nimm, lies, gib, but fahr",
+   "focus": "e becomes i or ie, a stays; typical errors: Nehm!, Fähr!"
+  },
+  {
+   "key": "ihr-sie",
+   "label": "kommt, kommen Sie",
+   "focus": "typical error: Kommen bitte!"
+  },
+  {
+   "key": "sei",
+   "label": "sei, seid, seien Sie",
+   "focus": "typical errors: Bist ruhig!, Sind Sie ruhig as an order."
+  },
+  {
+   "key": "sep-refl",
+   "label": "Steh auf! Setz dich!",
+   "focus": "prefix last, pronoun after the verb; typical error: Aufsteh!"
+  },
+  {
+   "key": "negative-wir",
+   "label": "Geh nicht! Gehen wir!",
+   "focus": "nicht after the verb; suggestions with wir."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "du-form",
+   "rule": "Take away -st and the pronoun. Stems in -t, -d and -ig keep an -e.",
+   "examples": [
+    {
+     "tl": "Komm bitte her!",
+     "en": "Come here, please!"
+    },
+    {
+     "tl": "Warte kurz!",
+     "en": "Wait a moment!"
+    }
+   ]
+  },
+  {
+   "sub": "vowel-change",
+   "rule": "A change from e to i stays in the request. A change from a to ä does not.",
+   "examples": [
+    {
+     "tl": "Nimm noch ein Stück!",
+     "en": "Have another piece!"
+    },
+    {
+     "tl": "Fahr langsam!",
+     "en": "Drive slowly!"
+    }
+   ]
+  },
+  {
+   "sub": "ihr-sie",
+   "rule": "For ihr use the normal form without the pronoun. For Sie put Sie after the verb.",
+   "examples": [
+    {
+     "tl": "Kommt rein!",
+     "en": "Come in!"
+    },
+    {
+     "tl": "Nehmen Sie Platz!",
+     "en": "Take a seat!"
+    }
+   ]
+  },
+  {
+   "sub": "sei",
+   "rule": "Sein has its own forms.",
+   "examples": [
+    {
+     "tl": "Sei vorsichtig!",
+     "en": "Be careful!"
+    },
+    {
+     "tl": "Seid leise!",
+     "en": "Be quiet!"
+    },
+    {
+     "tl": "Seien Sie bitte pünktlich!",
+     "en": "Please be on time!"
+    }
+   ]
+  },
+  {
+   "sub": "sep-refl",
+   "rule": "The prefix goes to the end, and the reflexive pronoun follows the verb.",
+   "examples": [
+    {
+     "tl": "Ruf mich an!",
+     "en": "Call me!"
+    },
+    {
+     "tl": "Setz dich!",
+     "en": "Sit down!"
+    }
+   ]
+  },
+  {
+   "sub": "negative-wir",
+   "rule": "Nicht stands before the last part. For a suggestion put the verb before wir.",
+   "examples": [
+    {
+     "tl": "Vergiss das nicht!",
+     "en": "Don't forget that!"
+    },
+    {
+     "tl": "Gehen wir!",
+     "en": "Let's go!"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Du komm bitte!",
+   "right": {
+    "tl": "Komm bitte!",
+    "en": "Please come!"
+   },
+   "why": "The du request has no pronoun."
+  },
+  {
+   "wrong": "Nehm den Schirm mit!",
+   "right": {
+    "tl": "Nimm den Schirm mit!",
+    "en": "Take the umbrella with you!"
+   },
+   "why": "The change from e to i stays."
+  },
+  {
+   "wrong": "Bist nicht traurig!",
+   "right": {
+    "tl": "Sei nicht traurig!",
+    "en": "Don't be sad!"
+   },
+   "why": "Sein has the special form sei."
+  },
+  {
+   "wrong": "Kommen bitte herein, Frau Kern!",
+   "right": {
+    "tl": "Kommen Sie bitte herein, Frau Kern!",
+    "en": "Please come in, Mrs Kern!"
+   },
+   "why": "The formal request needs Sie."
+  }
+ ],
+ "cheat": [
+  "du: no pronoun, no -st.",
+  "nimm, lies, gib, iss, but fahr, lauf, schlaf.",
+  "Formal: verb plus Sie.",
+  "sei, seid, seien Sie."
+ ]
+}

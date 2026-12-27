@@ -1,0 +1,27 @@
+{
+ "flagged": 0,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "relative-clauses-01-018": {
+   "v": "fix",
+   "note": "'kocht kann' is no German word group"
+  },
+  "relative-clauses-01-019": {
+   "v": "fix",
+   "note": "'ankam ist' is no German word group"
+  },
+  "relative-clauses-01-029": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "relative-clauses-01-037": {
+   "v": "fix",
+   "note": "spoken German allows a verb-second clause after an indefinite noun; now clearly wrong"
+  }
+ },
+ "guide_notes": [
+  "The forms are like the articles, but the dative plural is denen. -> The forms are like the articles, but the dative plural is denen and the genitive is dessen or deren."
+ ]
+}

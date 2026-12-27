@@ -1,0 +1,143 @@
+{
+ "topic": "prepositions-with-one-case",
+ "summary": "Some prepositions always take the same case. Durch, für, gegen, ohne and um take the accusative. Aus, bei, mit, nach, seit, von, zu and gegenüber take the dative. Zu dem becomes zum, zu der becomes zur, bei dem becomes beim and von dem becomes vom.",
+ "subs": [
+  {
+   "key": "acc-group",
+   "label": "durch, für, gegen, ohne, um",
+   "focus": "always accusative; typical errors: für dem Kind, ohne meinem Handy."
+  },
+  {
+   "key": "dat-group",
+   "label": "aus, bei, mit, nach, seit, von, zu, gegenüber",
+   "focus": "always dative; typical errors: mit das Auto, von mein Vater."
+  },
+  {
+   "key": "contracted",
+   "label": "zum, zur, beim, vom",
+   "focus": "typical errors: zu dem Arzt in everyday speech, zum Schule."
+  },
+  {
+   "key": "meaning",
+   "label": "which preposition fits",
+   "focus": "für, gegen, mit, ohne, aus, bei; typical error: mit for by a person who made something."
+  },
+  {
+   "key": "plural-dat",
+   "label": "dative plural after these prepositions",
+   "focus": "mit den Kindern, seit zwei Jahren; typical error: seit zwei Jahre."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "acc-group",
+   "rule": "Durch, für, gegen, ohne and um take the accusative, so only masculine articles change: den, einen, meinen.",
+   "examples": [
+    {
+     "tl": "Das ist für den Chef.",
+     "en": "That's for the boss."
+    },
+    {
+     "tl": "Ohne meinen Kaffee geht nichts.",
+     "en": "Nothing works without my coffee."
+    }
+   ]
+  },
+  {
+   "sub": "dat-group",
+   "rule": "Aus, bei, mit, nach, seit, von, zu and gegenüber take the dative: dem, der, dem, den.",
+   "examples": [
+    {
+     "tl": "Ich fahre mit dem Bus.",
+     "en": "I go by bus."
+    },
+    {
+     "tl": "Sie kommt aus der Türkei.",
+     "en": "She comes from Turkey."
+    }
+   ]
+  },
+  {
+   "sub": "contracted",
+   "rule": "Zu, bei and von join with dem; zu also joins with der.",
+   "examples": [
+    {
+     "tl": "Ich gehe zum Bahnhof.",
+     "en": "I'm going to the station."
+    },
+    {
+     "tl": "Wir gehen zur Post.",
+     "en": "We're going to the post office."
+    }
+   ]
+  },
+  {
+   "sub": "meaning",
+   "rule": "Learn each one with its main job: durch is through, gegen is against, um is around, aus is out of or made of, bei is near or at someone's.",
+   "examples": [
+    {
+     "tl": "Wir laufen durch den Park.",
+     "en": "We walk through the park."
+    },
+    {
+     "tl": "Der Ring ist aus Gold.",
+     "en": "The ring is made of gold."
+    }
+   ]
+  },
+  {
+   "sub": "plural-dat",
+   "rule": "After the dative group the plural is den, and the noun adds -n.",
+   "examples": [
+    {
+     "tl": "Er spielt mit den Kindern.",
+     "en": "He plays with the children."
+    },
+    {
+     "tl": "Seit zwei Tagen regnet es.",
+     "en": "It has been raining for two days."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich fahre mit den Zug.",
+   "right": {
+    "tl": "Ich fahre mit dem Zug.",
+    "en": "I go by train."
+   },
+   "why": "Mit always takes the dative."
+  },
+  {
+   "wrong": "Das Buch ist für meinem Bruder.",
+   "right": {
+    "tl": "Das Buch ist für meinen Bruder.",
+    "en": "The book is for my brother."
+   },
+   "why": "Für always takes the accusative."
+  },
+  {
+   "wrong": "Ich gehe zu die Schule.",
+   "right": {
+    "tl": "Ich gehe zur Schule.",
+    "en": "I go to school."
+   },
+   "why": "Zu takes the dative, and zu der becomes zur."
+  },
+  {
+   "wrong": "Ich warte seit zwei Monate.",
+   "right": {
+    "tl": "Ich warte seit zwei Monaten.",
+    "en": "I've been waiting for two months."
+   },
+   "why": "The dative plural adds -n."
+  }
+ ],
+ "cheat": [
+  "Accusative: durch, für, gegen, ohne, um.",
+  "Dative: aus, bei, mit, nach, seit, von, zu.",
+  "zum, zur, beim, vom.",
+  "Dative plural: den plus -n."
+ ]
+}

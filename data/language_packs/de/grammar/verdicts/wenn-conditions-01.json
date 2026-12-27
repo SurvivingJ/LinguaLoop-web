@@ -1,0 +1,74 @@
+{
+ "flagged": 2,
+ "fixed": 15,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "wenn-conditions-01-002": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "wenn-conditions-01-003": {
+   "v": "fix",
+   "note": "falls is if, not English in case"
+  },
+  "wenn-conditions-01-004": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "wenn-conditions-01-013": {
+   "v": "fix",
+   "note": "würde ich mir eine Reise leisten is also correct"
+  },
+  "wenn-conditions-01-014": {
+   "v": "fix",
+   "note": "spelling: leidtun is one word"
+  },
+  "wenn-conditions-01-018": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "wenn-conditions-01-020": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "wenn-conditions-01-021": {
+   "v": "fix",
+   "note": "Wenn doch endlich Sommer würde is also correct"
+  },
+  "wenn-conditions-01-025": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "wenn-conditions-01-026": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "wenn-conditions-01-027": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "wenn-conditions-01-028": {
+   "v": "fix",
+   "note": "the decoy wenn gave a second correct sentence; added natural orders"
+  },
+  "wenn-conditions-01-029": {
+   "v": "fix",
+   "note": "English in case means something else; added natural orders"
+  },
+  "wenn-conditions-01-031": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "wenn-conditions-01-032": {
+   "v": "fix",
+   "note": "the decoy falls gave a second correct sentence"
+  }
+ },
+ "guide_notes": [
+  "Falls means in case. -> Falls means if, for something that may happen.",
+  "In case it rains, we'll go to the museum. -> If it rains, we'll go to the museum.",
+  "Other verbs take würde plus infinitive. -> Other verbs mostly take würde plus infinitive, but käme, ginge and a few more are common.",
+  "If it may well happen, use the present in both halves. -> If it may well happen, use the present in both halves, or a request in the main half."
+ ]
+}

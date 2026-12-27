@@ -1,0 +1,174 @@
+{
+ "topic": "modal-particles",
+ "summary": "Small words such as doch, mal, ja, denn, eben, halt, schon, eigentlich and wohl show how a sentence is meant. They have no stress and stand in the middle, after the pronouns. Komm doch mal vorbei is a friendly invitation. The same words also have a full meaning: doch as an answer means yes after a no.",
+ "subs": [
+  {
+   "key": "doch-mal",
+   "label": "doch and mal in requests",
+   "focus": "friendlier or casual; Komm doch mal!"
+  },
+  {
+   "key": "ja-doch",
+   "label": "ja and doch in statements",
+   "focus": "known or surprising: Du bist ja groß!"
+  },
+  {
+   "key": "denn-eigentlich",
+   "label": "denn and eigentlich in questions",
+   "focus": "interest or a change of subject."
+  },
+  {
+   "key": "eben-halt",
+   "label": "eben and halt",
+   "focus": "that is how it is, nothing to be done."
+  },
+  {
+   "key": "schon-wohl",
+   "label": "schon and wohl",
+   "focus": "comfort, guess: Das wird schon klappen."
+  },
+  {
+   "key": "full-meaning",
+   "label": "the full meaning",
+   "focus": "doch as an answer, denn for because, schon for already, wohl for well."
+  },
+  {
+   "key": "place-particle",
+   "label": "where they stand",
+   "focus": "after pronouns, before new information; never first."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "doch-mal",
+   "rule": "Mal makes a request casual, doch makes it warmer or more urgent. Doch mal does both.",
+   "examples": [
+    {
+     "tl": "Hör mal!",
+     "en": "Listen!"
+    },
+    {
+     "tl": "Setz dich doch!",
+     "en": "Do sit down!"
+    }
+   ]
+  },
+  {
+   "sub": "ja-doch",
+   "rule": "Ja shows that both know it, or surprise. Doch reminds the other person or disagrees.",
+   "examples": [
+    {
+     "tl": "Du kennst ihn ja.",
+     "en": "You know him, of course."
+    },
+    {
+     "tl": "Das habe ich dir doch gesagt!",
+     "en": "But I told you that!"
+    }
+   ]
+  },
+  {
+   "sub": "denn-eigentlich",
+   "rule": "Denn makes a question sound interested. Eigentlich brings in a new thought: actually, by the way.",
+   "examples": [
+    {
+     "tl": "Wie heißt du denn?",
+     "en": "And what's your name?"
+    },
+    {
+     "tl": "Wo wohnst du eigentlich?",
+     "en": "Where do you live, by the way?"
+    }
+   ]
+  },
+  {
+   "sub": "eben-halt",
+   "rule": "Eben and halt accept a fact that cannot be changed.",
+   "examples": [
+    {
+     "tl": "Das ist eben so.",
+     "en": "That's just how it is."
+    },
+    {
+     "tl": "Dann gehen wir halt zu Fuß.",
+     "en": "Then we'll just walk."
+    }
+   ]
+  },
+  {
+   "sub": "schon-wohl",
+   "rule": "Schon comforts or half agrees. Wohl is a guess.",
+   "examples": [
+    {
+     "tl": "Es wird schon gut gehen.",
+     "en": "It'll be all right."
+    },
+    {
+     "tl": "Er ist wohl krank.",
+     "en": "He's probably ill."
+    }
+   ]
+  },
+  {
+   "sub": "full-meaning",
+   "rule": "With stress or in another place these words have a meaning of their own.",
+   "examples": [
+    {
+     "tl": "Hast du kein Geld? Doch!",
+     "en": "Don't you have any money? Yes, I do!"
+    },
+    {
+     "tl": "Ich bin schon fertig.",
+     "en": "I'm already finished."
+    }
+   ]
+  },
+  {
+   "sub": "place-particle",
+   "rule": "A particle stands after the verb and the pronouns and never in first place.",
+   "examples": [
+    {
+     "tl": "Ich habe es dir doch erklärt.",
+     "en": "But I explained it to you."
+    },
+    {
+     "tl": "Was machst du denn da?",
+     "en": "What are you doing there?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Kommst du nicht mit? Ja, ich komme mit!",
+   "right": {
+    "tl": "Kommst du nicht mit? Doch, ich komme mit!",
+    "en": "Aren't you coming? Yes, I am!"
+   },
+   "why": "After a negative question the yes is doch."
+  },
+  {
+   "wrong": "Denn wo wohnst du?",
+   "right": {
+    "tl": "Wo wohnst du denn?",
+    "en": "Where do you live, then?"
+   },
+   "why": "The particle denn stands after the verb and the subject."
+  },
+  {
+   "wrong": "Es klingelt. Das wird denn die Post sein.",
+   "right": {
+    "tl": "Es klingelt. Das wird wohl die Post sein.",
+    "en": "The doorbell's ringing. That'll be the post."
+   },
+   "why": "Denn only stands in questions; a guess takes wohl."
+  }
+ ],
+ "cheat": [
+  "Request: mal, doch.",
+  "Known to both: ja. Reminder: doch.",
+  "Question with interest: denn.",
+  "Can't be changed: eben, halt.",
+  "Guess: wohl. Comfort: schon."
+ ]
+}

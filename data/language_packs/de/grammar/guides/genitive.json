@@ -1,0 +1,154 @@
+{
+ "topic": "genitive",
+ "summary": "The genitive shows whose something is or belongs with wegen, während, trotz and statt. The articles are des and der; masculine and neuter nouns add -s or -es: das Auto des Mannes. Names add a plain -s: Annas Auto. In everyday speech people often say von plus the dative.",
+ "subs": [
+  {
+   "key": "des-der",
+   "label": "des for der and das, der for die and plural",
+   "focus": "typical errors: das Auto der Mann, des Frau."
+  },
+  {
+   "key": "noun-s",
+   "label": "-s or -es on the noun",
+   "focus": "des Vaters, des Kindes, but der Frau; typical error: des Mann."
+  },
+  {
+   "key": "names",
+   "label": "Annas, Peters",
+   "focus": "no apostrophe; typical error: Anna's."
+  },
+  {
+   "key": "von",
+   "label": "von in speech",
+   "focus": "das Auto von meinem Bruder; typical error: von meines Bruders."
+  },
+  {
+   "key": "gen-preps",
+   "label": "wegen, während, trotz, statt",
+   "focus": "with the genitive; innerhalb, außerhalb."
+  },
+  {
+   "key": "possessive-gen",
+   "label": "meines, meiner, dieses",
+   "focus": "the same endings on possessives."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "des-der",
+   "rule": "Masculine and neuter take des, feminine and plural take der.",
+   "examples": [
+    {
+     "tl": "Der Name des Hundes ist Rex.",
+     "en": "The dog's name is Rex."
+    },
+    {
+     "tl": "Die Farbe der Tür gefällt mir.",
+     "en": "I like the colour of the door."
+    }
+   ]
+  },
+  {
+   "sub": "noun-s",
+   "rule": "Masculine and neuter nouns add -s; short ones and those in -s, -ß, -z add -es. Feminine and plural nouns add nothing.",
+   "examples": [
+    {
+     "tl": "am Ende des Tages",
+     "en": "at the end of the day"
+    },
+    {
+     "tl": "der Titel des Films",
+     "en": "the title of the film"
+    }
+   ]
+  },
+  {
+   "sub": "names",
+   "rule": "A name before the noun takes -s without an apostrophe, for men and women.",
+   "examples": [
+    {
+     "tl": "Lenas Bruder wohnt in Kiel.",
+     "en": "Lena's brother lives in Kiel."
+    },
+    {
+     "tl": "Das ist Herrn Kochs Büro.",
+     "en": "That's Mr Koch's office."
+    }
+   ]
+  },
+  {
+   "sub": "von",
+   "rule": "In speech von plus the dative is normal for possession.",
+   "examples": [
+    {
+     "tl": "der Freund von meiner Schwester",
+     "en": "my sister's boyfriend"
+    },
+    {
+     "tl": "ein Kollege von mir",
+     "en": "a colleague of mine"
+    }
+   ]
+  },
+  {
+   "sub": "gen-preps",
+   "rule": "Wegen, während, trotz, statt, innerhalb and außerhalb take the genitive in writing.",
+   "examples": [
+    {
+     "tl": "Wegen des Regens bleiben wir hier.",
+     "en": "We're staying here because of the rain."
+    },
+    {
+     "tl": "Während der Fahrt schlafe ich.",
+     "en": "I sleep during the journey."
+    }
+   ]
+  },
+  {
+   "sub": "possessive-gen",
+   "rule": "Mein, dein, ein and kein take the same endings: meines Vaters, meiner Mutter.",
+   "examples": [
+    {
+     "tl": "Das ist das Rad meines Sohnes.",
+     "en": "That's my son's bike."
+    },
+    {
+     "tl": "die Wohnung meiner Eltern",
+     "en": "my parents' flat"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das ist das Auto des Mann.",
+   "right": {
+    "tl": "Das ist das Auto des Mannes.",
+    "en": "That's the man's car."
+   },
+   "why": "Masculine nouns add -s or -es."
+  },
+  {
+   "wrong": "Anna's Hund ist klein.",
+   "right": {
+    "tl": "Annas Hund ist klein.",
+    "en": "Anna's dog is small."
+   },
+   "why": "German names take -s without an apostrophe."
+  },
+  {
+   "wrong": "Das ist die Tasche des Frau.",
+   "right": {
+    "tl": "Das ist die Tasche der Frau.",
+    "en": "That's the woman's bag."
+   },
+   "why": "Feminine nouns take der and no -s."
+  }
+ ],
+ "cheat": [
+  "des plus -s or -es: der and das nouns.",
+  "der without -s: die nouns and plural.",
+  "wegen, während, trotz, statt: genitive.",
+  "Names: plain -s."
+ ]
+}

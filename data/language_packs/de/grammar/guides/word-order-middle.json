@@ -1,0 +1,154 @@
+{
+ "topic": "word-order-middle",
+ "summary": "Between the two verb parts German keeps a loose order: pronouns first, then known things, then time, manner and place, and new information last. Two nouns: dative before accusative. Two pronouns: accusative before dative. Nicht stands before the part it denies, or near the end to deny the whole sentence.",
+ "subs": [
+  {
+   "key": "pronoun-first",
+   "label": "pronouns right after the verb",
+   "focus": "typical error: Ich habe gestern ihn gesehen."
+  },
+  {
+   "key": "dat-acc",
+   "label": "dative noun before accusative noun",
+   "focus": "es ihm, but dem Kind das Buch."
+  },
+  {
+   "key": "time-manner-place",
+   "label": "time, manner, place",
+   "focus": "typical error: Ich fahre nach Bonn morgen mit dem Zug."
+  },
+  {
+   "key": "nicht-place",
+   "label": "where nicht stands",
+   "focus": "before place, manner, adjective and participle; after a known object."
+  },
+  {
+   "key": "new-last",
+   "label": "new or stressed information late",
+   "focus": "heute einem Freund, dem Freund heute."
+  },
+  {
+   "key": "front",
+   "label": "what can stand first",
+   "focus": "only one part before the verb."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "pronoun-first",
+   "rule": "A pronoun object goes straight after the verb, or after the subject if that follows the verb.",
+   "examples": [
+    {
+     "tl": "Ich habe ihn gestern gesehen.",
+     "en": "I saw him yesterday."
+    },
+    {
+     "tl": "Gestern hat mich Paul angerufen.",
+     "en": "Paul called me yesterday."
+    }
+   ]
+  },
+  {
+   "sub": "dat-acc",
+   "rule": "Two nouns: person before thing. Two pronouns: es, ihn, sie before mir, dir, ihm.",
+   "examples": [
+    {
+     "tl": "Er zeigt seinem Freund das Haus.",
+     "en": "He shows his friend the house."
+    },
+    {
+     "tl": "Er zeigt es ihm.",
+     "en": "He shows it to him."
+    }
+   ]
+  },
+  {
+   "sub": "time-manner-place",
+   "rule": "When, then how, then where.",
+   "examples": [
+    {
+     "tl": "Wir fahren morgen mit dem Bus nach Ulm.",
+     "en": "We're going to Ulm by bus tomorrow."
+    },
+    {
+     "tl": "Sie sitzt abends allein in der Küche.",
+     "en": "In the evenings she sits alone in the kitchen."
+    }
+   ]
+  },
+  {
+   "sub": "nicht-place",
+   "rule": "Nicht follows a known object and a time word, and stands before manner, place, adjectives and the second verb part.",
+   "examples": [
+    {
+     "tl": "Ich habe das Buch nicht gelesen.",
+     "en": "I haven't read the book."
+    },
+    {
+     "tl": "Er kommt heute nicht aus Köln.",
+     "en": "He isn't coming from Cologne today."
+    }
+   ]
+  },
+  {
+   "sub": "new-last",
+   "rule": "A noun with ein is usually new and stands late; a noun with der is known and stands early.",
+   "examples": [
+    {
+     "tl": "Ich habe gestern einen Hund gesehen.",
+     "en": "I saw a dog yesterday."
+    },
+    {
+     "tl": "Ich habe den Hund gestern gesehen.",
+     "en": "I saw the dog yesterday."
+    }
+   ]
+  },
+  {
+   "sub": "front",
+   "rule": "Exactly one part stands before the verb. What you put there links to the sentence before.",
+   "examples": [
+    {
+     "tl": "Den Film kenne ich schon.",
+     "en": "I already know that film."
+    },
+    {
+     "tl": "In der Küche brennt noch Licht.",
+     "en": "The light is still on in the kitchen."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich habe gestern dich gesehen.",
+   "right": {
+    "tl": "Ich habe dich gestern gesehen.",
+    "en": "I saw you yesterday."
+   },
+   "why": "The pronoun comes straight after the verb."
+  },
+  {
+   "wrong": "Wir fahren nach Wien im Sommer mit dem Auto.",
+   "right": {
+    "tl": "Wir fahren im Sommer mit dem Auto nach Wien.",
+    "en": "We're driving to Vienna in the summer."
+   },
+   "why": "Time, manner, place."
+  },
+  {
+   "wrong": "Ich habe nicht das Buch gelesen, es liegt noch hier.",
+   "right": {
+    "tl": "Ich habe das Buch nicht gelesen, es liegt noch hier.",
+    "en": "I haven't read the book, it's still here."
+   },
+   "why": "To deny the whole sentence nicht follows the known object."
+  }
+ ],
+ "cheat": [
+  "Pronouns first.",
+  "Nouns: person, then thing. Pronouns: es ihm.",
+  "Time, manner, place.",
+  "nicht before manner, place, adjective, participle."
+ ]
+}

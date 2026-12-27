@@ -1,0 +1,20 @@
+{
+ "flagged": 0,
+ "fixed": 2,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "plural-forms-01-009": {
+   "v": "fix",
+   "note": "Städter is a real plural (city dwellers) and grammatical here"
+  },
+  "plural-forms-01-031": {
+   "v": "fix",
+   "note": "source lacked 'schon lange', which the tiles need"
+  }
+ },
+ "guide_notes": [
+  "Masculine and neuter nouns in -er, -el, -en and all nouns in -chen add nothing. -> Most masculine and neuter nouns in -er, -el and -en and all nouns with the ending -chen add nothing.",
+  "Eltern, Leute, Ferien and Möbel have only a plural. -> Eltern, Leute, Ferien and Möbel are normally used only in the plural."
+ ]
+}

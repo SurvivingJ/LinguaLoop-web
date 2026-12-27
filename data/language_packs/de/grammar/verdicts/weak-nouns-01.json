@@ -1,0 +1,58 @@
+{
+ "flagged": 1,
+ "fixed": 11,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "weak-nouns-01-005": {
+   "v": "fix",
+   "note": "false for some nouns in -ist etc. that are not people"
+  },
+  "weak-nouns-01-007": {
+   "v": "fix",
+   "note": "false for das Restaurant"
+  },
+  "weak-nouns-01-015": {
+   "v": "fix",
+   "note": "dem Herz is allowed in the medical sense"
+  },
+  "weak-nouns-01-022": {
+   "v": "fix",
+   "note": "Lehreren is not a real form"
+  },
+  "weak-nouns-01-023": {
+   "v": "fix",
+   "note": "deinem Freunde is an old dative"
+  },
+  "weak-nouns-01-025": {
+   "v": "fix",
+   "note": "false for der Moment, das Talent"
+  },
+  "weak-nouns-01-026": {
+   "v": "fix",
+   "note": "bei Rot fahren needs a place"
+  },
+  "weak-nouns-01-028": {
+   "v": "fix",
+   "note": "other correct order(s) added"
+  },
+  "weak-nouns-01-029": {
+   "v": "fix",
+   "note": "other correct order(s) added"
+  },
+  "weak-nouns-01-031": {
+   "v": "fix",
+   "note": "source did not match the answer"
+  },
+  "weak-nouns-01-032": {
+   "v": "fix",
+   "note": "source lacked von mir"
+  }
+ },
+ "guide_notes": [
+  "Nouns in -ent, -ant, -ist, -at, -oge add -en or -n. -> Nouns for people in -ent, -ant, -ist, -at, -oge add -en or -n.",
+  "Herr adds -n in the singular and -en in the plural. -> Herr adds -n in the singular outside the nominative and -en in the plural.",
+  "Das Herz adds -en only in the dative. -> Das Herz has dem Herzen in the dative and des Herzens in the genitive.",
+  "Masculine in -e, -ent, -ant, -ist: add -(e)n. -> People and animals, masculine, in -e, -ent, -ant, -ist: add -(e)n."
+ ]
+}

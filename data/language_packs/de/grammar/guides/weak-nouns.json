@@ -1,0 +1,153 @@
+{
+ "topic": "weak-nouns",
+ "summary": "A small group of masculine nouns adds -n or -en everywhere except in the nominative singular: der Kollege, but den Kollegen, dem Kollegen, des Kollegen. They are mostly people and animals. Nouns made from adjectives keep adjective endings: der Deutsche, ein Deutscher, die Bekannte.",
+ "subs": [
+  {
+   "key": "people-e",
+   "label": "Kollege, Kunde, Junge, Neffe",
+   "focus": "typical error: Ich kenne den Kollege."
+  },
+  {
+   "key": "foreign-ending",
+   "label": "Student, Polizist, Praktikant, Journalist",
+   "focus": "-en; typical error: mit einem Student."
+  },
+  {
+   "key": "herr-nachbar",
+   "label": "Herr, Nachbar, Mensch, Bär",
+   "focus": "Herrn in the singular, Herren in the plural."
+  },
+  {
+   "key": "name-herz",
+   "label": "Name, Gedanke, das Herz",
+   "focus": "des Namens, dem Herzen."
+  },
+  {
+   "key": "adj-people",
+   "label": "der Bekannte, ein Bekannter",
+   "focus": "adjective endings; typical error: ein Deutsche."
+  },
+  {
+   "key": "normal",
+   "label": "ordinary masculine nouns",
+   "focus": "den Lehrer, dem Freund stay as they are."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "people-e",
+   "rule": "Masculine nouns in -e for people and animals add -n.",
+   "examples": [
+    {
+     "tl": "Ich frage meinen Kollegen.",
+     "en": "I ask my colleague."
+    },
+    {
+     "tl": "Der Junge hilft dem anderen Jungen.",
+     "en": "The boy helps the other boy."
+    }
+   ]
+  },
+  {
+   "sub": "foreign-ending",
+   "rule": "Nouns in -ent, -ant, -ist, -at, -oge add -en or -n.",
+   "examples": [
+    {
+     "tl": "Er spricht mit dem Studenten.",
+     "en": "He's talking to the student."
+    },
+    {
+     "tl": "Rufen Sie einen Polizisten!",
+     "en": "Call a policeman!"
+    }
+   ]
+  },
+  {
+   "sub": "herr-nachbar",
+   "rule": "Herr adds -n in the singular and -en in the plural. Nachbar and Mensch belong to the group too.",
+   "examples": [
+    {
+     "tl": "Kennen Sie Herrn Kaiser?",
+     "en": "Do you know Mr Kaiser?"
+    },
+    {
+     "tl": "Ich helfe meinem Nachbarn.",
+     "en": "I help my neighbour."
+    }
+   ]
+  },
+  {
+   "sub": "name-herz",
+   "rule": "Name adds -n and in the genitive -ns. Das Herz adds -en only in the dative.",
+   "examples": [
+    {
+     "tl": "Schreiben Sie Ihren Namen hier.",
+     "en": "Write your name here."
+    },
+    {
+     "tl": "Das kommt von Herzen.",
+     "en": "That comes from the heart."
+    }
+   ]
+  },
+  {
+   "sub": "adj-people",
+   "rule": "Deutsche, Bekannte, Angestellte, Jugendliche, Erwachsene and Verwandte take the endings of an adjective before a noun.",
+   "examples": [
+    {
+     "tl": "Er ist Deutscher.",
+     "en": "He is German."
+    },
+    {
+     "tl": "Eine Bekannte von mir wohnt dort.",
+     "en": "An acquaintance of mine lives there."
+    }
+   ]
+  },
+  {
+   "sub": "normal",
+   "rule": "Most masculine nouns are not weak and stay the same in the accusative.",
+   "examples": [
+    {
+     "tl": "Ich frage den Lehrer.",
+     "en": "I ask the teacher."
+    },
+    {
+     "tl": "Wir besuchen unseren Onkel.",
+     "en": "We visit our uncle."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich habe den Kunde angerufen.",
+   "right": {
+    "tl": "Ich habe den Kunden angerufen.",
+    "en": "I phoned the customer."
+   },
+   "why": "Kunde adds -n outside the nominative."
+  },
+  {
+   "wrong": "Das ist für Herr Müller.",
+   "right": {
+    "tl": "Das ist für Herrn Müller.",
+    "en": "That's for Mr Müller."
+   },
+   "why": "After für the form is Herrn."
+  },
+  {
+   "wrong": "Mein Chef ist ein Deutsche.",
+   "right": {
+    "tl": "Mein Chef ist ein Deutscher.",
+    "en": "My boss is a German."
+   },
+   "why": "Ein needs the ending -er, like ein alter Mann."
+  }
+ ],
+ "cheat": [
+  "Masculine in -e, -ent, -ant, -ist: add -(e)n.",
+  "Herrn: one. Herren: several.",
+  "der Deutsche, ein Deutscher, die Deutsche, die Deutschen."
+ ]
+}

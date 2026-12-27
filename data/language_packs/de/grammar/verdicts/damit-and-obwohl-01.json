@@ -1,0 +1,60 @@
+{
+ "flagged": 0,
+ "fixed": 12,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "damit-and-obwohl-01-001": {
+   "v": "fix",
+   "note": "more natural English"
+  },
+  "damit-and-obwohl-01-002": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "damit-and-obwohl-01-011": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "damit-and-obwohl-01-024": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "damit-and-obwohl-01-025": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "damit-and-obwohl-01-026": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "damit-and-obwohl-01-027": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "damit-and-obwohl-01-028": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "damit-and-obwohl-01-029": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "damit-and-obwohl-01-030": {
+   "v": "fix",
+   "note": "the decoy obwohl gave a second correct sentence (obwohl ... trotzdem); added natural orders"
+  },
+  "damit-and-obwohl-01-031": {
+   "v": "fix",
+   "note": "the decoy trotzdem fits a correct sentence (läuft er trotzdem jeden Tag); added natural orders"
+  },
+  "damit-and-obwohl-01-032": {
+   "v": "fix",
+   "note": "added natural orders"
+  }
+ },
+ "guide_notes": [
+  "Damit means so that. It takes the present, without a word like can. -> Damit means so that. German often has just the plain verb where English adds can or will.",
+  "Da is more written and stands first; -> Da is more written and often stands first;"
+ ]
+}

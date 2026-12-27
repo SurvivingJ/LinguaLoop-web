@@ -1,0 +1,45 @@
+{
+ "flagged": 0,
+ "fixed": 8,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "modal-particles-01-002": {
+   "v": "fix",
+   "note": "'Kannst du mir wohl helfen?' is a possible polite request"
+  },
+  "modal-particles-01-003": {
+   "v": "fix",
+   "note": "'eben halt' is no normal word group here"
+  },
+  "modal-particles-01-013": {
+   "v": "fix",
+   "note": "'mal' is close to colloquial 'nun mal'"
+  },
+  "modal-particles-01-023": {
+   "v": "fix",
+   "note": "'Warum hast denn du nichts gesagt?' is correct with a stressed du"
+  },
+  "modal-particles-01-030": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "modal-particles-01-036": {
+   "v": "fix",
+   "note": "only a missing comma, and the correction was unidiomatic"
+  },
+  "modal-particles-01-037": {
+   "v": "fix",
+   "note": "with doch as 'but' the sentence was possible"
+  },
+  "modal-particles-01-038": {
+   "v": "fix",
+   "note": "unnatural English"
+  }
+ },
+ "guide_notes": [
+  "They have no stress and stand in the middle, after the pronouns. -> They usually have no stress and stand in the middle, after the pronouns.",
+  "A particle stands after the verb and the pronouns and never in first place. -> A particle stands after the verb and the pronouns, not in first place. Only eigentlich can also stand first, as an adverb.",
+  "Denn only stands in questions; a guess takes wohl. -> As a particle denn only stands in questions; a guess takes wohl."
+ ]
+}

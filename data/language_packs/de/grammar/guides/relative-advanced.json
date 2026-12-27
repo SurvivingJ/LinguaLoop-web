@@ -1,0 +1,154 @@
+{
+ "topic": "relative-advanced",
+ "summary": "Dessen and deren mean whose: der Mann, dessen Auto brennt. After alles, nichts, etwas, vieles, das Beste and whole sentences the pronoun is was. Places can take wo, wohin and woher. Wer opens a sentence about anybody: Wer das sagt, lügt. After was words a preposition becomes a wo word: worüber.",
+ "subs": [
+  {
+   "key": "dessen-deren",
+   "label": "dessen, deren for whose",
+   "focus": "before the noun, no article after it; typical error: deren das Auto."
+  },
+  {
+   "key": "was-rel",
+   "label": "was after alles, nichts, das, das Beste",
+   "focus": "typical error: alles, das ich weiß."
+  },
+  {
+   "key": "sentence-was",
+   "label": "was for a whole sentence",
+   "focus": "Er kam nicht, was mich ärgerte."
+  },
+  {
+   "key": "wo-rel",
+   "label": "wo, wohin, woher",
+   "focus": "places; typical error: der Mann, wo."
+  },
+  {
+   "key": "wer-der",
+   "label": "wer ... der, wen, wem",
+   "focus": "anyone who; der can be left out when the case is the same."
+  },
+  {
+   "key": "wo-prep",
+   "label": "worüber, womit, wofür after was words",
+   "focus": "etwas, worüber ich nachdenke."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "dessen-deren",
+   "rule": "Dessen follows masculine and neuter nouns, deren feminine and plural ones. The next noun has no article.",
+   "examples": [
+    {
+     "tl": "Das ist die Frau, deren Sohn hier arbeitet.",
+     "en": "That's the woman whose son works here."
+    },
+    {
+     "tl": "Das ist ein Haus, dessen Dach kaputt ist.",
+     "en": "That's a house whose roof is broken."
+    }
+   ]
+  },
+  {
+   "sub": "was-rel",
+   "rule": "After alles, nichts, etwas, vieles, das and the highest form used as a noun, say was.",
+   "examples": [
+    {
+     "tl": "Das ist alles, was ich habe.",
+     "en": "That's all I have."
+    },
+    {
+     "tl": "Es war das Schönste, was ich je gesehen habe.",
+     "en": "It was the most beautiful thing I've ever seen."
+    }
+   ]
+  },
+  {
+   "sub": "sentence-was",
+   "rule": "If the clause comments on the whole sentence, it starts with was.",
+   "examples": [
+    {
+     "tl": "Sie hat gewonnen, was alle freute.",
+     "en": "She won, which pleased everyone."
+    },
+    {
+     "tl": "Er lacht nie, was ich seltsam finde.",
+     "en": "He never laughs, which I find strange."
+    }
+   ]
+  },
+  {
+   "sub": "wo-rel",
+   "rule": "For places wo can replace in dem. After town and country names without an article use wo.",
+   "examples": [
+    {
+     "tl": "Das Dorf, wo ich geboren bin, ist klein.",
+     "en": "The village where I was born is small."
+    },
+    {
+     "tl": "Wien, wo sie studiert hat, liebt sie.",
+     "en": "She loves Vienna, where she studied."
+    }
+   ]
+  },
+  {
+   "sub": "wer-der",
+   "rule": "Wer, wen and wem stand for anybody. The main clause can take up the person with der, den or dem.",
+   "examples": [
+    {
+     "tl": "Wer zu spät kommt, muss warten.",
+     "en": "Anyone who comes late has to wait."
+    },
+    {
+     "tl": "Wem das nicht passt, der kann gehen.",
+     "en": "Anyone who doesn't like it can go."
+    }
+   ]
+  },
+  {
+   "sub": "wo-prep",
+   "rule": "After etwas, nichts, vieles and whole sentences use worüber, womit, wofür instead of a preposition plus was.",
+   "examples": [
+    {
+     "tl": "Das ist etwas, worauf ich stolz bin.",
+     "en": "That's something I'm proud of."
+    },
+    {
+     "tl": "Er half uns, wofür wir dankbar waren.",
+     "en": "He helped us, for which we were grateful."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das ist der Mann, dessen die Frau krank ist.",
+   "right": {
+    "tl": "Das ist der Mann, dessen Frau krank ist.",
+    "en": "That's the man whose wife is ill."
+   },
+   "why": "After dessen there is no article."
+  },
+  {
+   "wrong": "Alles, dass er sagt, stimmt.",
+   "right": {
+    "tl": "Alles, was er sagt, stimmt.",
+    "en": "Everything he says is true."
+   },
+   "why": "After alles comes was."
+  },
+  {
+   "wrong": "Sie kam nicht, das mich wunderte.",
+   "right": {
+    "tl": "Sie kam nicht, was mich wunderte.",
+    "en": "She didn't come, which surprised me."
+   },
+   "why": "A comment on the whole sentence takes was."
+  }
+ ],
+ "cheat": [
+  "dessen: der and das. deren: die and plural.",
+  "alles, nichts, etwas, das Beste: was.",
+  "Whole sentence: was.",
+  "Anybody: wer."
+ ]
+}

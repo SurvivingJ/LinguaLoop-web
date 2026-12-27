@@ -1,0 +1,154 @@
+{
+ "topic": "konjunktiv-polite",
+ "summary": "The Konjunktiv II makes requests, wishes and advice softer. Learn the short forms: hätte, wäre, könnte, dürfte, müsste, sollte, möchte. Other verbs use würde plus the infinitive: Würden Sie mir helfen? Advice takes du solltest or an deiner Stelle würde ich. The umlaut is what tells könnte apart from konnte.",
+ "subs": [
+  {
+   "key": "forms-k2",
+   "label": "hätte, wäre, könnte, würde",
+   "focus": "the umlaut matters; typical errors: hatte for hätte, konnte for könnte."
+  },
+  {
+   "key": "polite-ask",
+   "label": "Könnten Sie, Würden Sie, Dürfte ich",
+   "focus": "typical error: Könnten Sie mir helfen würden."
+  },
+  {
+   "key": "wishes",
+   "label": "ich hätte gern, ich würde gern, ich wäre gern",
+   "focus": "typical error: ich würde gern einen Kaffee."
+  },
+  {
+   "key": "advice",
+   "label": "du solltest, an deiner Stelle",
+   "focus": "typical error: du sollst for friendly advice."
+  },
+  {
+   "key": "suggest",
+   "label": "wir könnten, wie wäre es mit",
+   "focus": "typical error: wie wäre es, wir gehen."
+  },
+  {
+   "key": "wuerde",
+   "label": "würde plus infinitive",
+   "focus": "not with sein and haben in good style."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "forms-k2",
+   "rule": "Take the simple past and add an umlaut where there is one: hatte, hätte; war, wäre; konnte, könnte; musste, müsste. Sollte and wollte stay the same.",
+   "examples": [
+    {
+     "tl": "Das wäre schön.",
+     "en": "That would be nice."
+    },
+    {
+     "tl": "Hättest du Zeit?",
+     "en": "Would you have time?"
+    }
+   ]
+  },
+  {
+   "sub": "polite-ask",
+   "rule": "Ask with könnten, würden or dürfte instead of a request form.",
+   "examples": [
+    {
+     "tl": "Könnten Sie das bitte wiederholen?",
+     "en": "Could you repeat that, please?"
+    },
+    {
+     "tl": "Dürfte ich kurz stören?",
+     "en": "May I interrupt for a moment?"
+    }
+   ]
+  },
+  {
+   "sub": "wishes",
+   "rule": "With a thing say ich hätte gern, with an action ich würde gern, with a place or state ich wäre gern.",
+   "examples": [
+    {
+     "tl": "Ich hätte gern ein Kilo Äpfel.",
+     "en": "I'd like a kilo of apples."
+    },
+    {
+     "tl": "Ich würde gern mitkommen.",
+     "en": "I'd love to come along."
+    }
+   ]
+  },
+  {
+   "sub": "advice",
+   "rule": "Du solltest is friendly advice; du sollst passes on an order. An deiner Stelle takes würde.",
+   "examples": [
+    {
+     "tl": "Du solltest mehr schlafen.",
+     "en": "You should sleep more."
+    },
+    {
+     "tl": "An deiner Stelle würde ich warten.",
+     "en": "If I were you, I'd wait."
+    }
+   ]
+  },
+  {
+   "sub": "suggest",
+   "rule": "Suggest something with wir könnten or wie wäre es mit plus the dative.",
+   "examples": [
+    {
+     "tl": "Wir könnten ins Kino gehen.",
+     "en": "We could go to the cinema."
+    },
+    {
+     "tl": "Wie wäre es mit einem Eis?",
+     "en": "How about an ice cream?"
+    }
+   ]
+  },
+  {
+   "sub": "wuerde",
+   "rule": "Most verbs use würde plus the infinitive at the end. Sein, haben and the modal verbs have their own forms.",
+   "examples": [
+    {
+     "tl": "Was würdest du machen?",
+     "en": "What would you do?"
+    },
+    {
+     "tl": "Er wäre gern reich.",
+     "en": "He'd like to be rich."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich würde gern einen Tee.",
+   "right": {
+    "tl": "Ich hätte gern einen Tee.",
+    "en": "I'd like a tea."
+   },
+   "why": "With a thing and no verb it is hätte gern."
+  },
+  {
+   "wrong": "Hatten Sie einen Moment Zeit für mich? Es geht schnell.",
+   "right": {
+    "tl": "Hätten Sie einen Moment Zeit für mich? Es geht schnell.",
+    "en": "Would you have a moment for me? It won't take long."
+   },
+   "why": "Without the umlaut it is the past."
+  },
+  {
+   "wrong": "Du sollst mal wieder Urlaub machen, das täte dir gut.",
+   "right": {
+    "tl": "Du solltest mal wieder Urlaub machen, das täte dir gut.",
+    "en": "You should take a holiday again, it would do you good."
+   },
+   "why": "Friendly advice takes solltest."
+  }
+ ],
+ "cheat": [
+  "hatte is past, hätte is a wish.",
+  "Thing: hätte gern. Action: würde gern.",
+  "Advice: du solltest, an deiner Stelle würde ich.",
+  "Question at the door: könnten Sie, dürfte ich."
+ ]
+}

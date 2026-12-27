@@ -1,0 +1,40 @@
+{
+ "flagged": 1,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "dative-01-008": {
+   "v": "fix",
+   "note": "keinen Kollegen is a correct dative plural"
+  },
+  "dative-01-010": {
+   "v": "fix",
+   "note": "'Elternn' is no plausible mistake"
+  },
+  "dative-01-011": {
+   "v": "fix",
+   "note": "comma missing before so gut er kann"
+  },
+  "dative-01-024": {
+   "v": "fix",
+   "note": "'dir es ihm' was nonsense"
+  },
+  "dative-01-028": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  },
+  "dative-01-030": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  },
+  "dative-01-032": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  }
+ },
+ "guide_notes": [
+  "in -er for die nouns. -> in -er for die nouns and in -en in the plural.",
+  "Two nouns: person first. -> Two nouns: usually the person first."
+ ]
+}
