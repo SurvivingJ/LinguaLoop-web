@@ -1,0 +1,27 @@
+{
+ "flagged": 0,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "articles-and-plurals-01-003": {
+   "v": "fix",
+   "note": "il never becomes l'; only lo is shortened"
+  },
+  "articles-and-plurals-01-028": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "articles-and-plurals-01-029": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "articles-and-plurals-01-031": {
+   "v": "fix",
+   "note": "alt 'sul tavolo della cucina sono le uova fresche' is not natural (needs ci sono)"
+  }
+ },
+ "guide_notes": [
+  "lo and gli go before s plus consonant, z, ps, gn, y; l' goes before a vowel; il and i take the rest. -> lo and gli go before s plus consonant, z, ps, gn, y; before a vowel use l' in the singular and gli in the masculine plural; il and i take the rest."
+ ]
+}

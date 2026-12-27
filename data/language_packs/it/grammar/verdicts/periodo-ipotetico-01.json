@@ -1,0 +1,40 @@
+{
+ "flagged": 0,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "periodo-ipotetico-01-002": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "periodo-ipotetico-01-003": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "periodo-ipotetico-01-006": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "periodo-ipotetico-01-007": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "periodo-ipotetico-01-015": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "periodo-ipotetico-01-019": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "periodo-ipotetico-01-028": {
+   "v": "fix",
+   "note": "another natural order was missing"
+  }
+ },
+ "guide_notes": [
+  "use the presente or the futuro in both halves, or an imperative. -> use the presente or the futuro after se; the other half has the presente, the futuro or an imperative.",
+  "Real: indicativo in both. -> Real: indicativo after se."
+ ]
+}
