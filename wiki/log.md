@@ -616,3 +616,6 @@ Owner: "Fix task 1392 … Fix 5,6,8,9,10". **Live:** six questions rewritten wit
 
 ## [2026-12-27] fix | Word counts, slow submit, large practice reply (TASK-1394)
 Owner: "Count words for 12. Fix 17 slow submit. Fix the large practice download"; the grading warning is left for now and the age tiers stay. **Live:** `migrations/review_due_words.sql` (adds `due_words` / `overdue_words`; a drill word with a due card counts once on Practice). Both pages show the same number for every learner with reviews due. **Code, needs a deploy:** counts show words; flashcards and ladder rows no longer hold up a submit; one frequency inference per submit; the drill sends only exercises it can show, without the Traditional copy. `new_word_drill_governor.sql` archived.
+
+## [2026-12-27] tasklist | Open items of the HSK 7 / N2 walkthrough
+Added TASK-1395 (nine missing English meanings), TASK-1396 (rebuild the start-up gloss files) and TASK-1397 (grading-down warning, waiting) to [[tasklist/welcome-flow.tasks]].
