@@ -94,6 +94,14 @@ class _Query:
         self.filters.append((col, '>=', val))
         return self
 
+    @property
+    def not_(self):
+        return self
+
+    def is_(self, col, _null):            # only used as ``not_.is_(col, 'null')``
+        self.filters.append((col, 'set', None))
+        return self
+
     def in_(self, col, values):
         self.filters.append((col, 'in', [str(v) for v in values]))
         return self
@@ -116,6 +124,8 @@ class _Query:
             if op == '==' and str(have) != str(val):
                 return False
             if op == '>=' and (have is None or str(have) < str(val)):
+                return False
+            if op == 'set' and have is None:
                 return False
             if op == 'in' and str(have) not in val:
                 return False

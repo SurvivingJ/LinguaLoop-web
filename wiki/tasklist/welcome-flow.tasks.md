@@ -3,7 +3,7 @@ title: "Welcome flow — Task Breakdown"
 feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
-total_tasks: 8
+total_tasks: 9
 done: 3
 ---
 
@@ -252,3 +252,28 @@ recommendation read is tried a second time.
 **Verification:**
 `python -m pytest tests/test_stated_level.py tests/test_known_cards.py tests/test_optional_rpc_call_twice.py -q`. On Me, change "Your level"
 and see the flashcard count on the session page follow it.
+
+---
+
+## TASK-1392: Owner's picks from the HSK 7 / N2 walkthrough
+
+**Status:** [~] In Progress: code done 2026-12-27; two live writes wait for the owner
+**Feature:** test-prestudy, knowledge-report, seal-calendar, tests
+**Type:** bug
+**Complexity:** M (3-8h)
+**Depends On:** TASK-1391
+
+**Description:**
+Owner, 2026-12-27: "Fix 12, 9, me opening on first lang in list, signing in should go to language selection, the month complete sheet popping up late in the month
+(should only show up once for the user). Need vocab pop up. Results need explanations". Signing in already goes to language selection and the vocabulary pop-up
+after a test stays: no change for either.
+
+**Acceptance Criteria:**
+- [x] A prestudied retry moves both ratings by half the retry factor (`tests/sql/test_prestudied_retry_half_weight.sql`).
+- [ ] `migrations/prestudied_retry_half_weight.sql` is applied live (owner's yes).
+- [x] The default goal of "My vocabulary" is the stated level; after a placement the page does not ask for one again.
+- [x] Me opens on the language being studied.
+- [x] The month-end scroll opens by itself once per learner and month, in the first week only.
+- [x] Every question of an active test has a checked explanation, in the database or in `data/test_explanations/2026-12-27.json`, except the six below.
+- [ ] That file is uploaded: `python scripts/write_test_explanations.py upload --file data/test_explanations/2026-12-27.json --apply` (owner's yes).
+- [ ] The six questions whose answer the passage does not clearly support are judged by a person: `7bb7573f-3a2c-48a7-ae62-bf362871da3f`, `5e95a60e-4030-4c0e-8ad1-999814026950`, `0043b7ed-feca-4112-b411-06c35cd270bc`, `8bd0236a-00e4-460f-a7d8-5aefb774e428`, `0fdcdcfa-8090-4e81-96ed-3878400c738c`, `703507d6-fb24-47cb-af3b-616a8f12da23`.

@@ -22,6 +22,12 @@ One write: appending `session_done`. Reads for one month: `daily_test_loads`, `u
 ## API / RPC Surface
 ### `POST /api/study-session/seal` `{language_id}`
 - Rebuilds the session and calls `mark_session_done`, which records the seal only if the queue is not empty and every required (non-bonus) item is complete. Idempotent. A failed write is logged and only costs the full seal.
+### `POST /api/study-session/month-end` `{language_id}`
+- **Purpose:** may last month's scroll open by itself now? The page asks only when that month has a seal.
+- **Returns:** `{month}`: 'YYYY-MM' once per learner and month, on days 1 to 7 of the learner's month; else `null`.
+- **Auth:** login. **Errors:** 400 without a language.
+- **Side effects:** `users.exercise_preferences.month_end_seen` = that month (`services/seals.py::take_month_end`). A failed write returns `null`, so the scroll never opens twice. `localStorage['ld-seal-scroll']` only saves the question on a device that already asked.
+
 ### `GET /api/study-session/seals?language_id=&month=YYYY-MM`
 - **Returns:** `{month, today, days_in_month, first_weekday (0 = Monday), complete, days: [{date, kind: full|part, word, glyph, how: learnt|met|null}]}`. `month` defaults to the learner's current month.
 - Days follow the study plan's time zone, not UTC.

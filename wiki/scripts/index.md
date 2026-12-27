@@ -238,6 +238,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `verify_zh_tone_variants.py` | [[scripts/calibration-and-placement]] |
 | `word_upload_queue.py` | [[scripts/vocabulary-and-senses]] |
 | `write_explanations_headless.py` | [[scripts/exercises]] |
+| `write_test_explanations.py` | [[scripts/tests-and-topics]] |
 
 ## Related Pages
 - [[overview/project.tech]]

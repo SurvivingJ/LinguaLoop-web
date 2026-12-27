@@ -162,6 +162,25 @@ def test_session_done_never_raises():
     assert seals.mark_session_done(Broken(), U, JA, '2026-12-12', _payload(True)) is False
 
 
+# ---------------------------------------------------------------- month-end scroll
+
+def test_month_end_scroll_opens_once_per_learner_in_the_first_week():
+    db = FakeDB({'users': [{'id': U, 'exercise_preferences': {'session_size': 15}}]})
+    assert seals.take_month_end(db, U, date(2026, 12, 27)) is None      # late in the month
+    assert seals.take_month_end(db, U, date(2027, 1, 7)) == '2026-12'
+    assert db.updates == [('users', {'exercise_preferences': {'session_size': 15, 'month_end_seen': '2026-12'}})]
+    seen = FakeDB({'users': [{'id': U, 'exercise_preferences': {'month_end_seen': '2026-12'}}]})
+    assert seals.take_month_end(seen, U, date(2027, 1, 7)) is None       # another device or language
+    assert seals.take_month_end(seen, U, date(2027, 2, 1)) == '2027-01'
+
+
+def test_month_end_scroll_stays_closed_when_it_cannot_be_recorded():
+    class Broken:
+        def table(self, _):
+            raise RuntimeError('down')
+    assert seals.take_month_end(Broken(), U, date(2027, 1, 1)) is None
+
+
 # ---------------------------------------------------------------- routes
 
 def _route_app():
@@ -212,3 +231,14 @@ def test_seal_route_checks_the_queue_on_the_server(monkeypatch):
                        {'language_id': 3})
     assert code == 200 and body['sealed'] is True and body['load_date'] == '2026-12-19'
     assert marked == [('user-1', 3, '2026-12-19')]
+
+
+def test_month_end_route_asks_with_the_learners_date(monkeypatch):
+    from routes import study_session as ss
+    asked = []
+    monkeypatch.setattr(ss, 'local_date', lambda tz: date(2027, 1, 2))
+    monkeypatch.setattr(ss._seals, 'take_month_end', lambda db, u, today: asked.append((u, today)) or '2026-12')
+    code, body = _call(ss.month_end, '/api/study-session/month-end', monkeypatch, 'POST', {'language_id': 3})
+    assert code == 200 and body['month'] == '2026-12' and asked == [('user-1', date(2027, 1, 2))]
+    code, _ = _call(ss.month_end, '/api/study-session/month-end', monkeypatch, 'POST', {})
+    assert code == 400

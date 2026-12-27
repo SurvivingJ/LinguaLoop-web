@@ -598,3 +598,6 @@ Owner: "Fix 3-8 and 10". Decision: [[decisions/ADR-094-stated-level-stands-in-fo
 
 ## [2026-12-27] apply | Stated-level migration live
 Owner: "Yes" to applying `migrations/stated_level_ability.sql`. The four live bodies matched the rollback file before; all six match the migration after. Access check empty. For the test account the source is now `stated_level` (zh 4.0, ja 3.4). Its ratings did not move, because each has a test behind it; a placement moves them. No other learner has a stated level. Four replaced migration files moved to `migrations/archive/`. The code is on the branch and needs a deploy. TASK-1391 done. Open items of the walkthrough marked in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
+
+## [2026-12-27] fix | Owner's picks from the HSK 7 / N2 walkthrough (TASK-1392)
+Prestudied retries count half (`migrations/prestudied_retry_half_weight.sql`, NOT applied; tested on a scratch Postgres). "My vocabulary" starts its goal at the stated level and stops asking for a placement after one. Me opens on the studied language. The month-end scroll opens once per learner, in the first week. `scripts/write_test_explanations.py` wrote 3,087 of the 3,093 missing test explanations (headless Claude, reviewed); they wait in `data/test_explanations/2026-12-27.json`, NOT uploaded. Six questions have an answer the passage does not clearly support.

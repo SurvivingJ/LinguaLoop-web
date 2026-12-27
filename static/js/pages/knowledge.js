@@ -19,7 +19,7 @@
   const LANG_CODES = window.LinguaLanguages.idToCode();
   const GLYPHS = { 1: '词', 2: 'Aa', 3: '語' };
   const GOAL_KEY = 'kn.goal.';
-  const DEFAULT_GOAL = { 1: '4', 3: 'N3' }; // HSK 4, JLPT N3
+  const DEFAULT_GOAL = { 1: '4', 3: 'N3' }; // HSK 4, JLPT N3: for a learner who has not said their level
   const FOCUS_SHARE = 0.8; // the same threshold as the server's next_level (§2.8)
   const GROUPS = ['most_common', 'common', 'mid', 'rare'];
   const BUCKETS = ['unseen', 'seen', 'known', 'missed'];
@@ -575,15 +575,23 @@
       } else if (est.reason === 'too_uncertain') {
         text = tr('knowledge.estimate.too_uncertain', { k: fmt(est.answers_needed || 0) });
       } else {
-        text = tr('knowledge.estimate.need_answers', { have: fmt(est.have || 0) });
+        text = tr(
+          s.placement_done
+            ? 'knowledge.estimate.need_answers_placed'
+            : 'knowledge.estimate.need_answers',
+          { have: fmt(est.have || 0) }
+        );
       }
       add(
         body,
         node('p', 'kn-hero__lead', text),
         add(
           node('div', 'kn-actions'),
-          linkButton('/placement', tr('knowledge.state.empty_placement')),
-          linkButton('/calibration', tr('knowledge.state.empty_check'), true)
+          // One placement is enough: after it only the check adds to this estimate.
+          s.placement_done
+            ? null
+            : linkButton('/placement', tr('knowledge.state.empty_placement')),
+          linkButton('/calibration', tr('knowledge.state.empty_check'), !s.placement_done)
         )
       );
     }
@@ -639,6 +647,7 @@
 
   function goalIndex(list) {
     let i = list.level_codes.indexOf(state.goal);
+    if (i === -1) i = list.level_codes.indexOf(state.summary && state.summary.goal_level);
     if (i === -1) i = list.level_codes.indexOf(DEFAULT_GOAL[state.languageId]);
     return i === -1 ? list.levels.length - 1 : i;
   }

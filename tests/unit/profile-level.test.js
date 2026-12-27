@@ -20,6 +20,7 @@ const LEVELS = [
 let level;
 let saveOk;
 let puts;
+let ratings;
 
 const $ = (id) => document.getElementById(id);
 const reply = (ok, body) =>
@@ -33,6 +34,7 @@ async function boot() {
     TEMPLATE.indexOf('{% endblock %}', start)
   ).replace(/\{[#%{][\s\S]*?[#%}]\}/g, '');
   window.authFetch = vi.fn((url, opts) => {
+    if (url === '/api/users/elo' && ratings) return reply(true, { ratings });
     if (url.startsWith('/api/study-plan/level'))
       return level ? reply(true, level) : reply(false, {});
     if (url === '/api/study-plan') {
@@ -56,6 +58,7 @@ beforeEach(() => {
   level = { stated_level: 'hsk4', levels: LEVELS, measured: false };
   saveOk = true;
   puts = [];
+  ratings = null;
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
@@ -103,5 +106,36 @@ describe('Me: your level', () => {
     level = null;
     await boot();
     expect($('meLevelRow').hidden).toBe(true);
+  });
+});
+
+describe('Me: your ratings', () => {
+  const skill = { reading: { skill_name: 'Reading', elo_rating: 1300, tests_taken: 2, test_type_id: 1 } };
+  const lang = (language_name) => ({ language_name, native_name: language_name, skills: { ...skill } });
+  const chosen = () => document.querySelector('#languageList [aria-pressed="true"]')?.dataset.lang;
+
+  beforeEach(() => {
+    window.LinguaI18n = { t: (k) => k };
+    window.LinguaLanguages = {
+      find: (id) => ({ 1: { code: 'zh' }, 3: { code: 'ja' }, 5: { code: 'es' } })[id],
+      list: () => [],
+    };
+    ratings = { zh: lang('Chinese'), ja: lang('Japanese') };
+  });
+  afterEach(() => {
+    delete window.LinguaI18n;
+    delete window.LinguaLanguages;
+  });
+
+  it('opens on the language being studied', async () => {
+    localStorage.setItem('selectedLanguageId', '3');
+    await boot();
+    expect(chosen()).toBe('ja');
+  });
+
+  it('opens on the first language when the studied one has no ratings', async () => {
+    localStorage.setItem('selectedLanguageId', '5');
+    await boot();
+    expect(chosen()).toBe('zh');
   });
 });

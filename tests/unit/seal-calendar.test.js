@@ -2,7 +2,7 @@
  * js/seals (ADR-081): the seal art per language, the month grid, the press
  * that happens once per seal, and the month-end picture.
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 window.__ldSealCalendarNoInit = true;
 const art = await import('../../static/js/seals/seal-art.js');
@@ -135,5 +135,65 @@ describe('the month card follows the page, and the seal flies to it', () => {
   it('reduced motion turns it off too', () => {
     window.matchMedia = (q) => ({ matches: q.includes('reduce') });
     expect(cal.motionOn()).toBe(false);
+  });
+});
+
+describe('the month-end scroll opens by itself once', () => {
+  let today;
+  let month; // the server's answer
+  let shown;
+  let posts;
+
+  beforeEach(() => {
+    localStorage.setItem('selectedLanguageId', '3');
+    today = '2027-01-03';
+    month = '2026-12';
+    shown = vi.fn();
+    posts = 0;
+    window.LinguaLanguages = { find: () => ({ code: 'ja', name: 'Japanese' }) };
+    window.bootstrap = { Modal: { getOrCreateInstance: () => ({ show: shown }) } };
+    window.authFetch = vi.fn(async (url) => {
+      const past = url.includes('month=2026');
+      if (url.endsWith('/month-end')) posts += 1;
+      return {
+        ok: true,
+        json: async () =>
+          url.endsWith('/month-end')
+            ? { month }
+            : { ...DEC, month: past ? '2026-12' : today.slice(0, 7), today },
+      };
+    });
+    document.body.innerHTML = `
+      <section id="sealCalendar"><i data-seal-title></i><i data-seal-grid></i><i data-seal-legend></i>
+        <i data-seal-detail></i></section>
+      <div id="sealScroll"><i data-seal-scroll-title></i><i data-seal-scroll-summary></i>
+        <i data-seal-scroll-grid></i><button data-seal-scroll-save></button></div>`;
+  });
+
+  const visit = async () => {
+    await cal.renderCalendar(document.getElementById('sealCalendar'));
+    for (let i = 0; i < 8; i++) await new Promise((r) => setTimeout(r, 0));
+  };
+
+  it('in the first week, and not again on this device', async () => {
+    await visit();
+    expect(shown).toHaveBeenCalledTimes(1);
+    await visit();
+    expect(shown).toHaveBeenCalledTimes(1);
+    expect(posts).toBe(1);
+  });
+
+  it('not when the server says another device or language showed it', async () => {
+    month = null;
+    await visit();
+    expect(posts).toBe(1);
+    expect(shown).not.toHaveBeenCalled();
+  });
+
+  it('not later in the month', async () => {
+    today = '2027-01-08';
+    await visit();
+    expect(posts).toBe(0);
+    expect(shown).not.toHaveBeenCalled();
   });
 });

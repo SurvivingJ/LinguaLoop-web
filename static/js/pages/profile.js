@@ -265,8 +265,12 @@
 
         renderLanguages();
 
-        const firstLang = Object.keys(profileData)[0];
-        window.selectLanguage(firstLang);
+        // The language being studied; the first one only when it has no ratings yet.
+        const id = parseInt(localStorage.getItem('selectedLanguageId'), 10);
+        const studied = id && window.LinguaLanguages ? window.LinguaLanguages.find(id) : null;
+        window.selectLanguage(
+          studied && profileData[studied.code] ? studied.code : Object.keys(profileData)[0]
+        );
       }
     } catch (error) {
       console.error('=== LOAD PROFILE ERROR ===');

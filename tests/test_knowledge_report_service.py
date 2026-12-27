@@ -504,3 +504,28 @@ def test_prestudy_suggestion_respects_the_weekly_allowance_once_billing_exists(m
     monkeypatch.setattr(kr, '_billing_entitlements',
                         lambda: _Billing({'prestudy_per_week': 3}, {'prestudy_per_week': 2}))
     assert kr.prestudy_suggestion(db, USER, 3) is not None
+
+
+# ---------------------------------------------------------------- goal and placement (TASK-1392)
+
+@pytest.mark.parametrize('language_id, codes, stated, goal', [
+    (1, ['1', '4', '6', '7-9'], 'hsk7', '7-9'), (3, ['N5', 'N3', 'N2'], 'n2', 'N2'),
+    (3, ['N5', 'N3', 'N2'], 'new', 'N5'), (3, ['N5', 'N3', 'N2'], 'unsure', None),
+    (3, ['N5', 'N3', 'N2'], None, None), (3, [], 'n2', None)])
+def test_goal_level_is_the_stated_level(language_id, codes, stated, goal):
+    db = FakeDB(tables={'user_study_plans': [{'user_id': USER, 'language_id': language_id, 'stated_level': stated}]})
+    assert kr.goal_level(db, USER, language_id, [{'level_codes': codes}] if codes else []) == goal
+
+
+def test_goal_level_and_placement_survive_a_failed_read():
+    db = FakeDB(table_errors={'user_study_plans': RuntimeError('x'), 'calibration_sessions': RuntimeError('x')})
+    assert kr.goal_level(db, USER, 3, [{'level_codes': ['N5']}]) is None
+    assert kr.placement_done(db, USER, 3) is False
+
+
+def test_placement_done_needs_a_result():
+    row = {'id': 's', 'user_id': USER, 'mode': 'placement', 'word_language_id': 3, 'result': None}
+    assert kr.placement_done(FakeDB(tables={'calibration_sessions': [row]}), USER, 3) is False
+    done = FakeDB(tables={'calibration_sessions': [{**row, 'result': {'level': 'n2'}}]})
+    assert kr.placement_done(done, USER, 3) is True
+    assert kr.placement_done(done, USER, 1) is False

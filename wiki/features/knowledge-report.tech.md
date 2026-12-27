@@ -1726,6 +1726,10 @@ exercise attempts and word-quiz answers per UTC hour; the browser groups them in
 - **Level words** reuse `knowledge_report_words` with its `vocab_ids` filter. `knowledge_report_list_words` (§6.1)
   was not written; paging is `offset`/`limit ≤ 50`, not a cursor; there is no `cumulative`. Entries are ordered
   most common first by the builder.
+- **Default goal (TASK-1392):** until the learner picks a goal, it is the summary's `goal_level`: the level of the first list that matches
+  `user_study_plans.stated_level` ('new' = the first level). HSK 4 / N3 only when no level is stated.
+- **After a placement (TASK-1392):** the summary's `placement_done` hides the "Take the 7-minute placement" button and changes the text: placement answers do not
+  count towards this estimate's 70.
 - **Goal and exam date (OQ35)** are kept in `localStorage` (`kn.goal.<language_id>`), so they do not follow the
   learner to another device. Default goal: HSK 4, JLPT N3. No column was added.
 - **Not built:** per-level 30-day change (OQ36), the all-words browser and per-word sheet (TASK-1045–1047),

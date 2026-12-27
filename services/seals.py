@@ -11,7 +11,7 @@ first letter.
 day's queue done (``mark_session_done``): the block id ``session_done`` is added to that day's
 ``daily_test_loads.completed_blocks``. Nothing else reads it as a block.
 
-Reads only; the one write is that block id. No new table.
+Two writes: that block id, and the last month whose scroll opened (``take_month_end``). No new table.
 """
 
 from __future__ import annotations
@@ -31,9 +31,35 @@ logger = logging.getLogger(__name__)
 
 SESSION_DONE_BLOCK_ID = 'session_done'
 CJK_LANGUAGE_IDS = {1, 3}  # zh, ja (services/language_registry.py)
+MONTH_END_SEEN = 'month_end_seen'  # users.exercise_preferences: the last month whose scroll opened
+MONTH_END_DAYS = 7  # the scroll of a month opens by itself in the first week of the next one
 STATUS_RANK = {'known': 3, 'probably_known': 2, 'learning': 1}
 MONTH_RE = re.compile(r'^(\d{4})-(0[1-9]|1[0-2])$')
 _WORD_ROW_LIMIT = 3000
+
+
+# ---------------------------------------------------------------------------
+# Month-end scroll
+# ---------------------------------------------------------------------------
+
+def take_month_end(db, user_id: str, today: date) -> Optional[str]:
+    """Last month as 'YYYY-MM' when its scroll should open by itself, else None. Once per learner and
+    month, on whichever device and language asks first, and only in the first week of the new month.
+    The month is recorded before it is returned; never raises."""
+    if today.day > MONTH_END_DAYS:
+        return None
+    month = (today.replace(day=1) - timedelta(days=1)).strftime('%Y-%m')
+    try:
+        row = db.table('users').select('exercise_preferences').eq('id', user_id).limit(1).execute().data
+        prefs = (row[0].get('exercise_preferences') if row else None) or {}
+        if not row or prefs.get(MONTH_END_SEEN) == month:
+            return None
+        db.table('users').update({'exercise_preferences': {**prefs, MONTH_END_SEEN: month}}) \
+            .eq('id', user_id).execute()
+    except Exception as exc:
+        logger.warning('month-end scroll not recorded user=%s: %s', user_id, exc)
+        return None
+    return month
 
 
 # ---------------------------------------------------------------------------

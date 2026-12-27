@@ -14,7 +14,8 @@ the code was changed.
 > **Update 2026-12-27:** items 3 to 8 and 10 are fixed in the code ([[decisions/ADR-094-stated-level-stands-in-for-ability]], TASK-1391).
 > For the test account, due Chinese cards went from 193 to 52, and the same passage's pre-study from 52% to 22% new. `migrations/stated_level_ability.sql`
 > is applied live. Work merged from the HSK 4 / N3 review also covers items 2, 13, 14, 15 and 16 (ADR-091 to ADR-093) and the options that were
-> also right (ADR-090). **Still open:** 1, 9, 11, 12 and most of "Shown, hidden or confusing". Read from the code, not walked through again.
+> also right (ADR-090). TASK-1392 fixes 9 and 12, Me opening on the wrong language, the month-end scroll
+> and the missing explanations; sign-in and the vocabulary pop-up stay as they are (owner). **Still open:** 1, 11 and most of "Shown, hidden or confusing". Read from the code, not walked through again.
 
 ## How it was tested
 

@@ -3,7 +3,7 @@ title: Seal Calendar
 type: feature
 status: complete
 tech_page: ./seal-calendar.tech.md
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 open_questions: []
 ---
 
@@ -20,7 +20,7 @@ A month on the Today page where every study day carries a seal, like a stamp boo
 - **Part seal:** at least one activity that day: a test, a session block or a practice round.
 - The seal carries **a character from that day**: the newest word the learner now knows best, or, on a day with no new word, a word they practised. Japanese and Chinese use the word's first character, other languages its first letter.
 - The seal is pressed, with a short animation and sound, when the session ends. The animation can be switched off on Me.
-- When a month is over it can be read as a scroll.
+- When a month is over its scroll opens by itself, once for the learner: in the first week of the new month, on whichever device and language they open first.
 
 ## Constraints & Edge Cases
 - Days before this feature shipped (2026-12-19) can only show part seals.
