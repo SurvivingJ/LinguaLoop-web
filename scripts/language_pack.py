@@ -217,6 +217,7 @@ def profile_problems(prof, lang):
         for u in d.get('unique') or []:
             if u not in (d.get('fields') or {}) and u + '?' not in (d.get('fields') or {}):
                 errs.append(f'{lab}: unique field {u!r} is not a field')
+        errs += [f'{lab}: {e}' for e in rule_problems(d)]
     return errs
 
 
@@ -1010,6 +1011,76 @@ def check_row(row, fields, label, errs):
         errs.append(f'{label}: unknown fields {sorted(extra)}')
 
 
+# Rules that tie the fields of one dictionary row together. Each names a ``field``
+# and has one of:
+#   required_when: {B: value or [values]}  the field must be there then
+#                                          ("only": true: and absent otherwise)
+#   one_of_field: B                        the field is one of list B (or equals B)
+#   regex_by: {field: B, cases: {value of B: regex}}   regex chosen by B
+# "when" / "unless" ({field: value or [values]}) limit any rule to some rows.
+RULE_FORMS = ('required_when', 'one_of_field', 'regex_by')
+
+
+def _matches(row, cond):
+    return all(row.get(k) in (v if isinstance(v, list) else [v]) for k, v in cond.items())
+
+
+def check_rules(row, rules, label, errs):
+    for rule in rules or []:
+        if rule.get('when') and not _matches(row, rule['when']):
+            continue
+        if rule.get('unless') and _matches(row, rule['unless']):
+            continue
+        field = rule['field']
+        val = row.get(field)
+        note = f' ({rule["note"]})' if rule.get('note') else ''
+        if 'required_when' in rule:
+            needed = _matches(row, rule['required_when'])
+            if needed and val is None:
+                errs.append(f'{label}: {field} is required when {rule["required_when"]}{note}')
+            elif not needed and rule.get('only') and val is not None:
+                errs.append(f'{label}: {field} belongs only to rows with {rule["required_when"]}{note}')
+        elif val is None:
+            continue
+        elif 'one_of_field' in rule:
+            other = row.get(rule['one_of_field'])
+            if val not in (other if isinstance(other, list) else [other]):
+                errs.append(f'{label}: {field} {val!r} is not in {rule["one_of_field"]}{note}')
+        else:
+            by = rule['regex_by']
+            chooser = row.get(by['field'])
+            key = chooser if isinstance(chooser, str) else json.dumps(chooser)
+            pattern = by['cases'].get(key)
+            if pattern and not re.search(pattern, str(val)):
+                errs.append(f'{label}: {field} {val!r} does not fit {by["field"]} {chooser!r}{note}')
+
+
+def rule_problems(spec):
+    """What is wrong with a dictionary spec's ``rules``."""
+    names = {n.rstrip('?') for n in spec.get('fields') or {}}
+    errs = []
+    for i, rule in enumerate(spec.get('rules') or []):
+        lab = f'rules[{i}]'
+        forms = [f for f in RULE_FORMS if isinstance(rule, dict) and f in rule]
+        if len(forms) != 1:
+            errs.append(f'{lab}: exactly one of {", ".join(RULE_FORMS)}')
+            continue
+        used = [rule.get('field'), *(rule.get('when') or {}), *(rule.get('unless') or {})]
+        if forms[0] == 'required_when':
+            used += list(rule['required_when'])
+        elif forms[0] == 'one_of_field':
+            used.append(rule['one_of_field'])
+        else:
+            used.append(rule['regex_by'].get('field'))
+            for pattern in (rule['regex_by'].get('cases') or {}).values():
+                try:
+                    re.compile(pattern)
+                except re.error as exc:
+                    errs.append(f'{lab}: bad regex {pattern!r}: {exc}')
+        errs += [f'{lab}: {u!r} is not a field' for u in used if u not in names]
+    return errs
+
+
 def dict_spec(prof, key):
     spec = next((d for d in prof.get('dictionaries') or [] if d.get('key') == key), None)
     if not spec:
@@ -1037,6 +1108,7 @@ def cmd_validate_dict(a):
                 continue
             n_rows += 1
             check_row(row, spec['fields'], lab, errs)
+            check_rules(row, spec.get('rules'), lab, errs)
             if spec.get('unique'):
                 key = tuple(json.dumps(row.get(u), ensure_ascii=False) for u in spec['unique'])
                 if key in seen:

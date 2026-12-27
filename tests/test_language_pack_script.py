@@ -388,3 +388,55 @@ def test_status_counts(pack):
     assert st['profile_problems'] == 0
     assert st['grammar']['batches_written'] == 1 and st['grammar']['items_reviewed_valid'] == 10
     assert st['dictionaries']['noun_gender'] == {'rows': 0, 'reviewed_rows': 0, 'target': 100}
+
+
+# -- rules tying fields together (TASK-1274) ----------------------------------
+
+def _rule_errors(row, rule):
+    errs = []
+    lp.check_rules(row, [rule], 'row', errs)
+    return errs
+
+
+def test_rule_required_when():
+    rule = {'field': 'plural', 'required_when': {'type': ['regular', 'irregular']}, 'only': True}
+    assert 'required' in _rule_errors({'type': 'regular'}, rule)[0]
+    assert _rule_errors({'type': 'regular', 'plural': 'case'}, rule) == []
+    assert _rule_errors({'type': 'none'}, rule) == []
+    assert 'belongs only' in _rule_errors({'type': 'none', 'plural': 'case'}, rule)[0]
+
+
+def test_rule_one_of_field():
+    rule = {'field': 'calque', 'one_of_field': 'wrong'}
+    assert _rule_errors({'calque': 'fare', 'wrong': ['fare', 'dare']}, rule) == []
+    assert _rule_errors({'wrong': ['dare']}, rule) == []
+    assert "'fare' is not in wrong" in _rule_errors({'calque': 'fare', 'wrong': ['dare']}, rule)[0]
+
+
+def test_rule_regex_by_with_when_and_unless():
+    rule = {'field': 'lemma', 'when': {'gender': 'm'}, 'unless': {'lemma': 'dio'},
+            'regex_by': {'field': 'art', 'cases': {'lo': '^(z|s[^aeiou])', 'il': '^(?!z|s[^aeiou])'}}}
+    assert _rule_errors({'gender': 'm', 'lemma': 'zaino', 'art': 'lo'}, rule) == []
+    assert _rule_errors({'gender': 'm', 'lemma': 'tavolo', 'art': 'lo'}, rule)
+    assert _rule_errors({'gender': 'm', 'lemma': 'studente', 'art': 'il'}, rule)
+    assert _rule_errors({'gender': 'f', 'lemma': 'tavolo', 'art': 'lo'}, rule) == []
+    assert _rule_errors({'gender': 'm', 'lemma': 'dio', 'art': 'lo'}, rule) == []
+
+
+def test_profile_rejects_a_rule_about_a_field_that_is_not_there():
+    prof = full_profile()
+    prof['dictionaries'][0]['rules'] = [{'field': 'nope', 'one_of_field': 'lemma'},
+                                        {'field': 'lemma'}]
+    errs = '\n'.join(lp.profile_problems(prof, 'xx'))
+    assert "'nope' is not a field" in errs and 'exactly one of' in errs
+
+
+def test_italian_noun_rules_reject_lo_before_a_plain_consonant():
+    with open(os.path.join(ROOT, 'data', 'language_packs', 'it', 'profile.json'), encoding='utf-8') as fh:
+        spec = next(d for d in json.load(fh)['dictionaries'] if d['key'] == 'noun_gender')
+    row = {'lemma': 'tavolo', 'gender': 'm', 'art_def_sg': 'lo', 'art_indef_sg': 'uno',
+           'gender_cue': 'regular', 'plural': 'tavoli', 'art_def_pl': 'gli',
+           'plural_type': 'regular', 'en': 'table', 'level': 'A1'}
+    errs = []
+    lp.check_rules(row, spec['rules'], 'row', errs)
+    assert len(errs) == 1 and 'first sound' in errs[0]
