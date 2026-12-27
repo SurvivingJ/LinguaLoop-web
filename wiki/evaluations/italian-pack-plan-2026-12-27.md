@@ -41,7 +41,7 @@ Read for this: Siena's content pages for [A1](https://iicbuenosaires.esteri.it/w
 51 topics, each with a guide: 2,068 exercises (A1 429, A2 597, B1 602, B2 440). 151 are the pilot's three topics, unchanged; 1,917 are new. The plan has 116 batches; 51 are written, one per topic.
 
 - Six checkers solved every new exercise with the answers removed. 25 answers were questioned, nearly always because the exercise was at fault.
-- Reading on with the key open they corrected 402 exercises (21%), dropped none, and changed 90 lines in the guides. Most changes were to explanations that said too much and to wrong options that are also good Italian. Solving blind shows few of these, so a low flag count is weak evidence.
+- Reading on with the key open they corrected 402 exercises (21%), dropped none, and changed 90 lines in the guides. Most changes replaced a wrong option that was impossible or was also good Italian, or added a correct word order the key had missed. Solving blind shows few of these, so a low flag count is weak evidence.
 - 99% of the running words are in the word lists; most of the rest are forms such as *lavoretto* that the altered-nouns topic teaches. In A1 topics 7.6% are above A1.
 - Order follows CILS with three exceptions. Relative *che* is A2 there and in our B1 topic. The passato prossimo and the imperative are A1 there; we drill their forms at A1 in the conjugation sets and explain them at A2.
 
