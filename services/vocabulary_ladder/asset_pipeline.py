@@ -475,7 +475,8 @@ class VocabAssetPipeline:
                                  prompt_type, variant_key, sense_id, e)
                     variant_results[(prompt_type, variant_key)] = None
 
-        # Step 4: Validate and store each variant
+        # Step 4: Validate each variant, then store them all together
+        variant_assets: list[dict] = []
         for variant_key in ('A', 'B'):
             # P2 variant. `_SKIPPED` (TASK-811: no requested level is P2's)
             # means leave whatever asset already exists untouched — no error,
@@ -490,9 +491,11 @@ class VocabAssetPipeline:
             else:
                 asset_type = f'prompt2_exercises_{variant_key}'
                 p2_valid, p2_errors = self.validator.validate_prompt2(p2_asset, active_levels)
-                self._store_asset(sense_id, language_id, asset_type, p2_asset,
-                                  p2_gen.model, batch_id, is_valid=p2_valid,
-                                  validation_errors=p2_errors if not p2_valid else None)
+                variant_assets.append({
+                    'asset_type': asset_type, 'content': p2_asset,
+                    'model_used': p2_gen.model, 'is_valid': p2_valid,
+                    'validation_errors': p2_errors if not p2_valid else None,
+                })
                 if not p2_valid:
                     result['errors'].extend(
                         [f'[{variant_key}] {e}' for e in p2_errors])
@@ -555,9 +558,11 @@ class VocabAssetPipeline:
                 ]
                 p3_valid, p3_errors = self.validator.validate_prompt3(
                     p3_asset, effective_expected_levels)
-                self._store_asset(sense_id, language_id, p3_asset_type, p3_asset,
-                                  p3_gen.model, batch_id, is_valid=p3_valid,
-                                  validation_errors=p3_errors if not p3_valid else None)
+                variant_assets.append({
+                    'asset_type': p3_asset_type, 'content': p3_asset,
+                    'model_used': p3_gen.model, 'is_valid': p3_valid,
+                    'validation_errors': p3_errors if not p3_valid else None,
+                })
                 if not p3_valid:
                     result['errors'].extend(
                         [f'[{variant_key}] {e}' for e in p3_errors])
@@ -581,14 +586,16 @@ class VocabAssetPipeline:
                     existing = self._fetch_existing_asset_content(
                         sense_id, f'llm_types_{variant_key}')
                     fragments = {**existing, **fragments}
-                self._store_asset(
-                    sense_id, language_id, f'llm_types_{variant_key}', fragments,
-                    'per-type (see prompt_templates)', batch_id,
-                )
+                variant_assets.append({
+                    'asset_type': f'llm_types_{variant_key}', 'content': fragments,
+                    'model_used': 'per-type (see prompt_templates)',
+                })
                 for type_code in typed_failures:
                     result['errors'].append(
                         f'[{variant_key}] {type_code} generation failed'
                     )
+
+        self._store_assets(sense_id, language_id, batch_id, variant_assets)
 
         # Determine final status
         if not result['errors']:
@@ -1021,64 +1028,99 @@ class VocabAssetPipeline:
         validation_errors: list[str] | None = None,
         validation_warnings: list[str] | None = None,
     ):
-        """Upsert a word asset row.
+        """Upsert one word asset row (a batch of one, see :meth:`_store_assets`)."""
+        self._store_assets(sense_id, language_id, batch_id, [{
+            'asset_type': asset_type, 'content': content, 'model_used': model_used,
+            'is_valid': is_valid, 'validation_errors': validation_errors,
+            'validation_warnings': validation_warnings,
+        }])
+
+    def _store_assets(
+        self, sense_id: int, language_id: int, batch_id: str, assets: list[dict],
+    ):
+        """Upsert a sense's word asset rows, writing its content file once.
+
+        Each asset is a dict with ``asset_type``, ``content`` and ``model_used``,
+        and optionally ``is_valid`` (default True), ``validation_errors`` and
+        ``validation_warnings``. Pass a sense's assets together: every call
+        writes a new file and leaves the one before it unused (ADR-083).
 
         Guard: never overwrite a previously-valid asset with an invalid one.
         A failed/stricter regeneration (e.g. P1 fails validation) should not
         clobber a good asset that is still serving exercises — keep the old
         valid row and let the caller surface the errors instead.
         """
-        if not is_valid:
-            try:
-                existing = (
-                    self.db.table('word_assets')
-                    .select('is_valid')
-                    .eq('sense_id', sense_id)
-                    .eq('asset_type', asset_type)
-                    .eq('is_valid', True)
-                    .limit(1)
-                    .execute()
-                )
-                if existing.data:
-                    logger.warning(
-                        "Skipping invalid %s asset for sense %s — a valid row "
-                        "already exists and will be retained",
-                        asset_type, sense_id,
-                    )
-                    return
-            except Exception as e:
-                logger.error(
-                    "Failed to check existing %s asset for sense %s: %s",
-                    asset_type, sense_id, e,
-                )
+        wanted = [a for a in assets
+                  if a.get('is_valid', True) or not self._has_valid_row(sense_id, a['asset_type'])]
+        if not wanted:
+            return
 
         try:
-            row = {
-                'sense_id': sense_id,
-                'language_id': language_id,
-                'asset_type': asset_type,
-                'model_used': model_used,
-                'prompt_version': 'v1',
-                'is_valid': is_valid,
-                'validation_errors': validation_errors,
-                'validation_warnings': validation_warnings,
-                'generation_batch_id': batch_id,
-                'created_at': datetime.now(timezone.utc).isoformat(),
-                # content / content_path / sentence_n (ADR-083)
-                **word_asset_content.row_fields(self.db, sense_id, language_id, asset_type, content),
-            }
-            self.db.table('word_assets').upsert(
-                row, on_conflict='sense_id,asset_type',
-                returning='minimal',
-            ).execute()
+            fields = word_asset_content.fields_for_rows(
+                self.db, sense_id, language_id,
+                {a['asset_type']: a['content'] for a in wanted})
+        except Exception as e:
+            logger.error("Failed to store %s for sense %s: %s",
+                         ', '.join(a['asset_type'] for a in wanted), sense_id, e)
+            return
 
-            logger.info(
-                "Stored %s asset for sense %s (valid=%s)",
-                asset_type, sense_id, is_valid,
+        for asset in wanted:
+            asset_type = asset['asset_type']
+            is_valid = asset.get('is_valid', True)
+            try:
+                row = {
+                    'sense_id': sense_id,
+                    'language_id': language_id,
+                    'asset_type': asset_type,
+                    'model_used': asset['model_used'],
+                    'prompt_version': 'v1',
+                    'is_valid': is_valid,
+                    'validation_errors': asset.get('validation_errors'),
+                    'validation_warnings': asset.get('validation_warnings'),
+                    'generation_batch_id': batch_id,
+                    'created_at': datetime.now(timezone.utc).isoformat(),
+                    # content / content_path / sentence_n (ADR-083)
+                    **fields[asset_type],
+                }
+                self.db.table('word_assets').upsert(
+                    row, on_conflict='sense_id,asset_type',
+                    returning='minimal',
+                ).execute()
+
+                logger.info(
+                    "Stored %s asset for sense %s (valid=%s)",
+                    asset_type, sense_id, is_valid,
+                )
+            except Exception as e:
+                logger.error("Failed to store %s asset for sense %s: %s",
+                             asset_type, sense_id, e)
+
+    def _has_valid_row(self, sense_id: int, asset_type: str) -> bool:
+        """True when a valid row is there to keep. A failed check counts as no."""
+        try:
+            existing = (
+                self.db.table('word_assets')
+                .select('is_valid')
+                .eq('sense_id', sense_id)
+                .eq('asset_type', asset_type)
+                .eq('is_valid', True)
+                .limit(1)
+                .execute()
             )
         except Exception as e:
-            logger.error("Failed to store %s asset for sense %s: %s",
-                         asset_type, sense_id, e)
+            logger.error(
+                "Failed to check existing %s asset for sense %s: %s",
+                asset_type, sense_id, e,
+            )
+            return False
+        if existing.data:
+            logger.warning(
+                "Skipping invalid %s asset for sense %s — a valid row "
+                "already exists and will be retained",
+                asset_type, sense_id,
+            )
+            return True
+        return False
 
     def _update_vocabulary_metadata(self, sense_id: int, core_asset: dict):
         """Update dim_vocabulary.semantic_class and dim_word_senses phonetics."""

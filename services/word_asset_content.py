@@ -14,12 +14,13 @@ object costs a ``storage.objects`` row (~600 B) in the same database:
 One path, no switch (owner, 2026-12-18: code changes ship live). Readers also
 select ``content_path`` and fill ``content`` from Storage where it is NULL
 (inline content always wins); new and regenerated assets go to Storage: the
-sense's file is rewritten with the new asset and every row of the sense points
-at it. Needs ``migrations/word_assets_content_storage.sql`` (applied 2026-12-13).
+sense's file is rewritten once per batch of assets and every row of the sense
+points at it. Each rewrite leaves the file before it unreferenced, so a caller
+with several assets of one sense passes them together. Needs ``migrations/word_assets_content_storage.sql`` (applied 2026-12-13).
 
 Readers: ``columns()`` for the select list, then ``hydrate(rows)``. Writers:
-``row_fields(db, sense_id, language_id, asset_type, content)`` gives the fields
-to put on the row. Files are never overwritten or deleted here; superseded
+``fields_for_rows(db, sense_id, language_id, contents)`` gives the fields to
+put on each row. Files are never overwritten or deleted here; superseded
 files are left for ``scripts/backfill_word_asset_content.py --orphans``.
 """
 
@@ -216,27 +217,29 @@ def sentence_count(asset_type: str, content) -> Optional[int]:
     return len(sents) if isinstance(sents, list) else 0
 
 
-def row_fields(db, sense_id: int, language_id: int, asset_type: str, content) -> dict:
-    """The content fields to put on the ``(sense_id, asset_type)`` row.
+def fields_for_rows(db, sense_id: int, language_id: int, contents: dict) -> dict:
+    """``{asset_type: content fields}`` for the rows of ``contents``
+    (``{asset_type: content}``, all of one sense).
 
-    Stores the sense's file first (all its asset types, this one replaced) and
+    Stores the sense's file ONCE (all its asset types, these replaced) and
     repoints the sense's other rows at it, so a row only ever names a
-    complete, existing file. Raises ``WordAssetContentError`` (writing
-    nothing) when another asset of the sense cannot be read: rewriting the
-    file without it would lose that asset.
+    complete, existing file. The caller writes the fields to each row. Raises
+    ``WordAssetContentError`` (writing nothing) when another asset of the
+    sense cannot be read: rewriting the file without it would lose that asset.
     """
-    fields = {'sentence_n': sentence_count(asset_type, content)}
     rows = (db.table(TABLE).select('asset_type, content, content_path')
             .eq('sense_id', int(sense_id)).execute().data or [])
-    hydrate(rows, strict=True)
-    bundle = {r['asset_type']: r['content'] for r in rows if r['asset_type'] != asset_type}
-    bundle[asset_type] = content
+    kept = [r for r in rows if r['asset_type'] not in contents]
+    hydrate(kept, strict=True)
+    bundle = {r['asset_type']: r['content'] for r in kept}
+    bundle.update(contents)
     path = put_bundle(language_id, sense_id, bundle)
-    others = sorted(t for t in bundle if t != asset_type)
-    if others:
+    if kept:
         (db.table(TABLE).update({'content': None, 'content_path': path}, returning='minimal')
-         .eq('sense_id', int(sense_id)).in_('asset_type', others).execute())
-    return {**fields, 'content': None, 'content_path': path}
+         .eq('sense_id', int(sense_id)).in_('asset_type', sorted(r['asset_type'] for r in kept)).execute())
+    return {asset_type: {'sentence_n': sentence_count(asset_type, content),
+                         'content': None, 'content_path': path}
+            for asset_type, content in contents.items()}
 
 
 def reset_state() -> None:

@@ -66,13 +66,12 @@ def _pipeline(monkeypatch, calls):
     monkeypatch.setattr(pipeline, '_judge_p1_sentences', lambda *a, **kw: ([], False))
     stored = []
     monkeypatch.setattr(
-        pipeline, '_store_asset',
-        lambda sense_id, language_id, asset_type, content, model, batch_id,
-               is_valid=True, validation_errors=None, validation_warnings=None:
-            stored.append({
-                'asset_type': asset_type, 'content': content, 'model': model,
-                'is_valid': is_valid, 'validation_errors': validation_errors,
-            }),
+        pipeline, '_store_assets',
+        lambda sense_id, language_id, batch_id, assets: stored.extend({
+                'asset_type': a['asset_type'], 'content': a['content'], 'model': a['model_used'],
+                'is_valid': a.get('is_valid', True),
+                'validation_errors': a.get('validation_errors'),
+            } for a in assets),
     )
 
     class Core:

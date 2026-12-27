@@ -88,7 +88,7 @@ def _make_pipeline(monkeypatch, *, p1_raw, p1_valid_sequence, repaired=None,
     monkeypatch.setattr(asset_pipeline_module, 'is_quarantined', lambda db, sid: False)
     monkeypatch.setattr(pipeline, '_assets_exist', lambda sid: False)
     monkeypatch.setattr(pipeline, '_fetch_corpus_sentences', lambda sid, lid: [])
-    monkeypatch.setattr(pipeline, '_store_asset', lambda *a, **kw: None)
+    monkeypatch.setattr(pipeline, '_store_assets', lambda *a, **kw: None)
     fake_gen_holder = {}
 
     def _make_fake_gen(db, language_id):
