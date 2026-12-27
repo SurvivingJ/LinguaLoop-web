@@ -36,7 +36,7 @@
  "rules": [
   {
    "sub": "du-form",
-   "rule": "Take away -st and the pronoun. Stems in -t, -d and -ig keep an -e.",
+   "rule": "Take away -st and the pronoun. Stems in -t, -d and -ig keep an -e, and so do öffne and atme.",
    "examples": [
     {
      "tl": "Komm bitte her!",
@@ -50,7 +50,7 @@
   },
   {
    "sub": "vowel-change",
-   "rule": "A change from e to i stays in the request. A change from a to ä does not.",
+   "rule": "A change from e to i or ie stays in the request. A change from a to ä does not.",
    "examples": [
     {
      "tl": "Nimm noch ein Stück!",
@@ -110,7 +110,7 @@
   },
   {
    "sub": "negative-wir",
-   "rule": "Nicht stands before the last part. For a suggestion put the verb before wir.",
+   "rule": "Nicht comes after the verb and its objects, but before a prefix, a place or an adjective: Lauf nicht weg! For a suggestion put the verb before wir.",
    "examples": [
     {
      "tl": "Vergiss das nicht!",

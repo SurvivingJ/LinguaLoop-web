@@ -272,7 +272,7 @@
 | 064 | How techno became heritage | Music & Performance | public | report | Disco, Klub, Kulturerbe, Nacht, Anerkennung |
 | 065 | An orchestra of refugees | Music & Performance | public | article | Musiker, Flucht, Instrument, Integration, gemeinsam |
 | 066 | Should classics be rewritten for the stage? | Music & Performance | public | opinion article | Inszenierung, Original, Regisseur, Publikum, Provokation |
-| 067 | Give back the bronzes? | Art & Design | public | analysis | Museum, Eroberung, Rückgabe, Eigentum, Kulturerbe |
+| 067 | Give back the bronzes? | Art & Design | public | analysis | Museum, Kolonie, Rückgabe, Eigentum, Kulturerbe |
 | 068 | Is graffiti vandalism? | Art & Design | public | opinion article | Kunst, beschädigen, Fassade, Strafe, Ausdruck |
 | 069 | A school of design that lasted fourteen years | Art & Design | public | article | Gestaltung, Architektur, Werkstatt, Einfluss, Schließung |
 | 070 | A T-shirt for three euros | Fashion | public | analysis | Lieferkette, nähen, Lohn, Verantwortung, Konsum |
@@ -286,7 +286,7 @@
 | 078 | Files that people can finally read | History | public | analysis | Akte, Überwachung, Diktatur, Einsicht, Vertrauen |
 | 079 | Small brass stones in the pavement | History | public | article | gedenken, Opfer, Nationalsozialismus, Name, Erinnerung |
 | 080 | East and West, a generation later | History | public | analysis | Wiedervereinigung, Einkommen, Unterschied, Vorurteil, Lebensverhältnisse |
-| 081 | Should streets be renamed? | History | public | opinion article | Straße, Eroberung, Debatte, Anwohner, Verantwortung |
+| 081 | Should streets be renamed? | History | public | opinion article | Straße, Kolonie, Debatte, Anwohner, Verantwortung |
 | 082 | The farm nobody wants to inherit | Agriculture | occupational | analysis | Nachfolger, Betrieb, Schulden, Landwirtschaft, Erbe |
 | 083 | Fewer pesticides, smaller harvest? | Agriculture | occupational | report | Pestizid, Ernte, Insekt, Ertrag, Vorschrift |
 | 084 | Harvest workers from far away | Agriculture | occupational | report | Arbeitskraft, Unterkunft, Lohn, Vertrag, Kontrolle |

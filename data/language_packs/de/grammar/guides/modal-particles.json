@@ -1,6 +1,6 @@
 {
  "topic": "modal-particles",
- "summary": "Small words such as doch, mal, ja, denn, eben, halt, schon, eigentlich and wohl show how a sentence is meant. They have no stress and stand in the middle, after the pronouns. Komm doch mal vorbei is a friendly invitation. The same words also have a full meaning: doch as an answer means yes after a no.",
+ "summary": "Small words such as doch, mal, ja, denn, eben, halt, schon, eigentlich and wohl show how a sentence is meant. They usually have no stress and stand in the middle, after the pronouns. Komm doch mal vorbei is a friendly invitation. The same words also have a full meaning: doch as an answer means yes after a no.",
  "subs": [
   {
    "key": "doch-mal",
@@ -125,7 +125,7 @@
   },
   {
    "sub": "place-particle",
-   "rule": "A particle stands after the verb and the pronouns and never in first place.",
+   "rule": "A particle stands after the verb and the pronouns, not in first place. Only eigentlich can also stand first, as an adverb.",
    "examples": [
     {
      "tl": "Ich habe es dir doch erklärt.",
@@ -161,7 +161,7 @@
     "tl": "Es klingelt. Das wird wohl die Post sein.",
     "en": "The doorbell's ringing. That'll be the post."
    },
-   "why": "Denn only stands in questions; a guess takes wohl."
+   "why": "As a particle denn only stands in questions; a guess takes wohl."
   }
  ],
  "cheat": [

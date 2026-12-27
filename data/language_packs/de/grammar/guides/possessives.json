@@ -20,7 +20,7 @@
   {
    "key": "euer",
    "label": "euer and eure",
-   "focus": "euer loses an e before an ending; typical error: euere."
+   "focus": "euer loses an e before an ending; typical error: euer Wohnung."
   },
   {
    "key": "formal",
@@ -50,7 +50,7 @@
   },
   {
    "sub": "ending",
-   "rule": "Before a die noun and before every plural add -e.",
+   "rule": "For a subject or direct object, add -e before a die noun and before every plural.",
    "examples": [
     {
      "tl": "Meine Schwester ist hier.",
@@ -78,7 +78,7 @@
   },
   {
    "sub": "euer",
-   "rule": "Euer drops the second e when it takes an ending: eure, euren.",
+   "rule": "Euer normally drops the second e when it takes an ending: eure, euren.",
    "examples": [
     {
      "tl": "Ist das eure Katze?",
@@ -106,7 +106,7 @@
   },
   {
    "sub": "name-s",
-   "rule": "With a name add -s and put it before the noun.",
+   "rule": "With a name add -s and put it before the noun. After -s, -ß, -x or -z write only an apostrophe: Hans' Auto.",
    "examples": [
     {
      "tl": "Das ist Annas Bruder.",
@@ -145,12 +145,12 @@
    "why": "Der Pass is the object: meinen."
   },
   {
-   "wrong": "Ist das euere Wohnung?",
+   "wrong": "Ist das euer Wohnung?",
    "right": {
     "tl": "Ist das eure Wohnung?",
     "en": "Is that your flat?"
    },
-   "why": "Euer loses an e before the ending."
+   "why": "Wohnung is feminine, so euer takes -e and becomes eure."
   }
  ],
  "cheat": [

@@ -64,7 +64,7 @@
   },
   {
    "sub": "extra-e",
-   "rule": "If the stem ends in -t or -d, or in a group like -chn or -gn, put an e before -st and -t.",
+   "rule": "If the stem ends in -t or -d, or in a group like -chn or -gn, put an e before -st and -t. Verbs that change their vowel do not: er hält, du lädst.",
    "examples": [
     {
      "tl": "Er arbeitet viel.",
@@ -103,7 +103,7 @@
      "en": "Do you speak German?"
     }
    ],
-   "note": "Not every verb does this: er geht, er versteht, er macht."
+   "note": "Not every verb does this: er geht, er versteht, er lebt."
   },
   {
    "sub": "irregular",
@@ -157,7 +157,7 @@
  "cheat": [
   "ich -e, du -st, er -t, wir -en, ihr -t, sie -en.",
   "Vowel change only with du and er, sie, es.",
-  "Stem in -t or -d: add an e.",
+  "Stem in -t or -d: usually add an e.",
   "ihr seid, ihr habt."
  ]
 }

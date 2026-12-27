@@ -1,6 +1,6 @@
 {
  "topic": "genitive",
- "summary": "The genitive shows whose something is or belongs with wegen, während, trotz and statt. The articles are des and der; masculine and neuter nouns add -s or -es: das Auto des Mannes. Names add a plain -s: Annas Auto. In everyday speech people often say von plus the dative.",
+ "summary": "The genitive shows whose something is or belongs with wegen, während, trotz and statt. The articles are des and der; most masculine and neuter nouns add -s or -es: das Auto des Mannes. Names add a plain -s: Annas Auto. In everyday speech people often say von plus the dative.",
  "subs": [
   {
    "key": "des-der",
@@ -50,7 +50,7 @@
   },
   {
    "sub": "noun-s",
-   "rule": "Masculine and neuter nouns add -s; short ones and those in -s, -ß, -z add -es. Feminine and plural nouns add nothing.",
+   "rule": "Most masculine and neuter nouns add -s; those in -s, -ß, -z add -es, and short ones often do. Feminine and plural nouns add nothing.",
    "examples": [
     {
      "tl": "am Ende des Tages",
@@ -64,7 +64,7 @@
   },
   {
    "sub": "names",
-   "rule": "A name before the noun takes -s without an apostrophe, for men and women.",
+   "rule": "A name before the noun takes -s without an apostrophe, for men and women. Only names in -s, -ß, -x, -z take a bare apostrophe: Hans' Auto.",
    "examples": [
     {
      "tl": "Lenas Bruder wohnt in Kiel.",
@@ -126,7 +126,7 @@
     "tl": "Das ist das Auto des Mannes.",
     "en": "That's the man's car."
    },
-   "why": "Masculine nouns add -s or -es."
+   "why": "Most masculine nouns add -s or -es."
   },
   {
    "wrong": "Anna's Hund ist klein.",

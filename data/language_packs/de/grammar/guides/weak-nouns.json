@@ -50,7 +50,7 @@
   },
   {
    "sub": "foreign-ending",
-   "rule": "Nouns in -ent, -ant, -ist, -at, -oge add -en or -n.",
+   "rule": "Nouns for people in -ent, -ant, -ist, -at, -oge add -en or -n.",
    "examples": [
     {
      "tl": "Er spricht mit dem Studenten.",
@@ -64,7 +64,7 @@
   },
   {
    "sub": "herr-nachbar",
-   "rule": "Herr adds -n in the singular and -en in the plural. Nachbar and Mensch belong to the group too.",
+   "rule": "Herr adds -n in the singular outside the nominative and -en in the plural. Nachbar and Mensch belong to the group too.",
    "examples": [
     {
      "tl": "Kennen Sie Herrn Kaiser?",
@@ -78,7 +78,7 @@
   },
   {
    "sub": "name-herz",
-   "rule": "Name adds -n and in the genitive -ns. Das Herz adds -en only in the dative.",
+   "rule": "Name adds -n and in the genitive -ns. Das Herz has dem Herzen in the dative and des Herzens in the genitive.",
    "examples": [
     {
      "tl": "Schreiben Sie Ihren Namen hier.",
@@ -146,7 +146,7 @@
   }
  ],
  "cheat": [
-  "Masculine in -e, -ent, -ant, -ist: add -(e)n.",
+  "People and animals, masculine, in -e, -ent, -ant, -ist: add -(e)n.",
   "Herrn: one. Herren: several.",
   "der Deutsche, ein Deutscher, die Deutsche, die Deutschen."
  ]

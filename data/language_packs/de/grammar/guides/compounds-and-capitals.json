@@ -1,6 +1,6 @@
 {
  "topic": "compounds-and-capitals",
- "summary": "German joins nouns into one word: das Haus and die Tür make die Haustür. The last part decides the gender and the plural. Every noun starts with a capital, and so do verbs and adjectives used as nouns: das Essen, etwas Neues. After a long vowel write ß, after a short one ss.",
+ "summary": "German joins nouns into one word: das Haus and die Tür make die Haustür. The last part decides the gender and the plural. Every noun starts with a capital, and so do verbs and adjectives used as nouns: das Essen, etwas Neues. Where you must choose between ss and ß, write ß after a long vowel and ss after a short one.",
  "subs": [
   {
    "key": "last-part",
@@ -64,7 +64,7 @@
   },
   {
    "sub": "linking",
-   "rule": "Many compounds take -s- or -n- between the parts. They are always one word.",
+   "rule": "Many compounds take -s- or -n- between the parts. They are written without a space.",
    "examples": [
     {
      "tl": "der Geburtstag",
@@ -78,7 +78,7 @@
   },
   {
    "sub": "capitals",
-   "rule": "A verb or adjective with an article, beim, zum, etwas, nichts or viel is a noun and takes a capital.",
+   "rule": "A verb or adjective after an article, beim, zum, etwas, nichts or viel is a noun and takes a capital if no other noun follows it.",
    "examples": [
     {
      "tl": "Beim Kochen höre ich Musik.",
@@ -92,7 +92,7 @@
   },
   {
    "sub": "ss-sz",
-   "rule": "After a long vowel or ei, au, eu write ß; after a short vowel ss. In Switzerland people always write ss.",
+   "rule": "If a word has ss or ß, write ß after a long vowel or ei, au, eu, and ss after a short vowel. In Switzerland people always write ss.",
    "examples": [
     {
      "tl": "Die Straße ist nass.",
@@ -150,13 +150,13 @@
     "tl": "Ich hoffe, dass du kommst.",
     "en": "I hope that you're coming."
    },
-   "why": "A new clause starts with dass."
+   "why": "You can't say dieses or welches here, so dass."
   }
  ],
  "cheat": [
   "Last part: gender and plural.",
   "Read from the end.",
-  "das, beim, zum, etwas, nichts: capital after them.",
+  "das, beim, zum, etwas, nichts plus a verb or adjective, no noun after it: capital.",
   "Long vowel ß, short vowel ss."
  ]
 }

@@ -87,7 +87,7 @@
   },
   {
    "sub": "plural-dat",
-   "rule": "After the dative group the plural is den, and the noun adds -n.",
+   "rule": "After the dative group the plural is den, and the noun adds -n unless it already ends in -n or -s.",
    "examples": [
     {
      "tl": "Er spielt mit den Kindern.",
@@ -131,7 +131,7 @@
     "tl": "Ich warte seit zwei Monaten.",
     "en": "I've been waiting for two months."
    },
-   "why": "The dative plural adds -n."
+   "why": "Monate becomes Monaten in the dative plural."
   }
  ],
  "cheat": [

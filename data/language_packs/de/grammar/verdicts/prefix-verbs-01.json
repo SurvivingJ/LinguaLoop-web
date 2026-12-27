@@ -1,0 +1,33 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "prefix-verbs-01-005": {
+   "v": "fix",
+   "note": "sich längen exists and means the same; entlängert is no word"
+  },
+  "prefix-verbs-01-006": {
+   "v": "fix",
+   "note": "entbrochen is no word"
+  },
+  "prefix-verbs-01-008": {
+   "v": "fix",
+   "note": "zerstanden is no word"
+  },
+  "prefix-verbs-01-009": {
+   "v": "fix",
+   "note": "verreicht is no word"
+  },
+  "prefix-verbs-01-029": {
+   "v": "fix",
+   "note": "further natural order(s) listed"
+  }
+ },
+ "guide_notes": [
+  "Be- makes a verb take -> Be- usually makes a verb take",
+  "Zer- breaks something up, ent- takes away, er- reaches a goal, miss- goes badly. -> Zer- means breaking up, ent- often taking away, er- often reaching a goal, miss- going badly.",
+  "Verbs that split have ge and zu in the middle. -> Verbs that split normally have ge and zu in the middle."
+ ]
+}

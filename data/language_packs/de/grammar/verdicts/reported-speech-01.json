@@ -1,0 +1,35 @@
+{
+ "flagged": 0,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "reported-speech-01-016": {
+   "v": "fix",
+   "note": "'möge ich' would give 'ich möge ich'; plausible person error instead"
+  },
+  "reported-speech-01-023": {
+   "v": "fix",
+   "note": "reported sentence can stand first"
+  },
+  "reported-speech-01-024": {
+   "v": "fix",
+   "note": "clauses can be swapped"
+  },
+  "reported-speech-01-026": {
+   "v": "fix",
+   "note": "object can stand first in the reported sentence"
+  },
+  "reported-speech-01-030": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "reported-speech-01-037": {
+   "v": "fix",
+   "note": "why gave no reason"
+  }
+ },
+ "guide_notes": [
+  "In conversation people use dass with the normal form. -> In conversation people usually keep the normal form, with or without dass."
+ ]
+}

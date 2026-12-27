@@ -15,7 +15,7 @@
   {
    "key": "wann-warum-wie",
    "label": "wann, warum, wie, wie lange",
-   "focus": "time, reason, way; typical error: wie for what is your name copied from English what."
+   "focus": "time, reason, way; typical error: Was heißt du? for Wie heißt du?"
   },
   {
    "key": "wie-viel",
@@ -153,12 +153,12 @@
    "why": "Going somewhere needs wohin."
   },
   {
-   "wrong": "Wie viel Bücher hast du?",
+   "wrong": "Wie viele Zeit hast du?",
    "right": {
-    "tl": "Wie viele Bücher hast du?",
-    "en": "How many books do you have?"
+    "tl": "Wie viel Zeit hast du?",
+    "en": "How much time do you have?"
    },
-   "why": "Books can be counted, so wie viele."
+   "why": "Time is an amount here, so wie viel."
   }
  ],
  "cheat": [

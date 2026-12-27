@@ -1,0 +1,32 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "konjunktiv-past-01-008": {
+   "v": "fix",
+   "note": "'würde ... enden können' is grammatical German; safer wrong option"
+  },
+  "konjunktiv-past-01-018": {
+   "v": "fix",
+   "note": "'kommen habe können' is standard in Austria; clearly wrong option instead"
+  },
+  "konjunktiv-past-01-027": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "konjunktiv-past-01-030": {
+   "v": "fix",
+   "note": "clauses can be swapped"
+  },
+  "konjunktiv-past-01-037": {
+   "v": "fix",
+   "note": "'knows exactly that' is not idiomatic English"
+  }
+ },
+ "guide_notes": [
+  "Both halves are unreal and past. -> If both halves are about the past, both take hätte or wäre plus the participle. A result that is true today takes the normal Konjunktiv II.",
+  "Both halves of an unreal condition take it: -> Both halves of an unreal condition about the past take it:"
+ ]
+}

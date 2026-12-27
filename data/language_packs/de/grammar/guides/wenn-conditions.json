@@ -1,6 +1,6 @@
 {
  "topic": "wenn-conditions",
- "summary": "Real conditions use the present: Wenn es regnet, bleiben wir hier. For something that is not so, or not likely, both halves take the Konjunktiv II: Wenn ich reich wäre, würde ich reisen. You can leave out wenn and start with the verb: Hätte ich Zeit, käme ich mit. Falls means in case.",
+ "summary": "Real conditions use the present: Wenn es regnet, bleiben wir hier. For something that is not so, or not likely, both halves take the Konjunktiv II: Wenn ich reich wäre, würde ich reisen. You can leave out wenn and start with the verb: Hätte ich Zeit, käme ich mit. Falls means if, for something that may happen.",
  "subs": [
   {
    "key": "real",
@@ -36,7 +36,7 @@
  "rules": [
   {
    "sub": "real",
-   "rule": "If it may well happen, use the present in both halves.",
+   "rule": "If it may well happen, use the present in both halves, or a request in the main half.",
    "examples": [
     {
      "tl": "Wenn du willst, helfe ich dir.",
@@ -44,7 +44,7 @@
     },
     {
      "tl": "Falls es regnet, gehen wir ins Museum.",
-     "en": "In case it rains, we'll go to the museum."
+     "en": "If it rains, we'll go to the museum."
     }
    ]
   },
@@ -64,7 +64,7 @@
   },
   {
    "sub": "both-halves",
-   "rule": "Haben, sein and the modal verbs use hätte, wäre, könnte. Other verbs take würde plus infinitive.",
+   "rule": "Haben, sein and the modal verbs use hätte, wäre, könnte. Other verbs mostly take würde plus infinitive, but käme, ginge and a few more are common.",
    "examples": [
     {
      "tl": "Wenn er mehr üben würde, könnte er gewinnen.",

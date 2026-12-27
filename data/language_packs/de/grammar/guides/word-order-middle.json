@@ -36,7 +36,7 @@
  "rules": [
   {
    "sub": "pronoun-first",
-   "rule": "A pronoun object goes straight after the verb, or after the subject if that follows the verb.",
+   "rule": "A pronoun object goes straight after the verb. A subject pronoun stands before it; a noun subject after the verb can stand before or after it.",
    "examples": [
     {
      "tl": "Ich habe ihn gestern gesehen.",
@@ -64,7 +64,7 @@
   },
   {
    "sub": "time-manner-place",
-   "rule": "When, then how, then where.",
+   "rule": "Usually when, then how, then where.",
    "examples": [
     {
      "tl": "Wir fahren morgen mit dem Bus nach Ulm.",
@@ -78,7 +78,7 @@
   },
   {
    "sub": "nicht-place",
-   "rule": "Nicht follows a known object and a time word, and stands before manner, place, adjectives and the second verb part.",
+   "rule": "Nicht follows a known object and a time word like heute, and stands before manner, place, adjectives and the second verb part.",
    "examples": [
     {
      "tl": "Ich habe das Buch nicht gelesen.",
