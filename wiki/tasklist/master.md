@@ -12,9 +12,9 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 105 |
-| `[~]` Started | 22 |
+| `[~]` Started | 21 |
 | `[?]` Waiting for a decision, a device, data or money | 74 |
-| `[x]` Done, in files that still have open work | 314 |
+| `[x]` Done, in files that still have open work | 315 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -32,13 +32,12 @@ Branches that ran side by side reused some numbers. They were left as they are b
 ## Open tasks
 
 ### Welcome flow for new learners
-[[tasklist/welcome-flow.tasks]] · 2 of 8 done
+[[tasklist/welcome-flow.tasks]] · 3 of 8 done
 
 | ID | Task | Status | Size | Note |
 |----|------|--------|------|------|
 | TASK-1363 | Open the placement at the stated level | [?] Waiting | M | deploy (TASK-1367) |
 | TASK-1364 | Welcome API: options and save | [?] Waiting | M | deploy (TASK-1367) |
-| TASK-1391 | The stated level reaches the lessons | [~] Started | L | code done; `stated_level_ability.sql` waits for the owner |
 | TASK-1365 | Welcome page: the guided steps | [?] Waiting | L | deploy (TASK-1367) |
 | TASK-1366 | Translate and review the welcome text | [~] Started | S | native speaker |
 | TASK-1367 | Launch and check the welcome flow | [ ] To do | S |  |

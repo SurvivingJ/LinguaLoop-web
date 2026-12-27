@@ -331,3 +331,13 @@ outside this change).
 ## 2026-12-23 — apply sheets (TASK-1370)
 
 `PENDING-2026-11-23.md`, `PENDING-2026-11-27.md` and `PENDING-2026-11-28.md` are the runbooks of three migration packages. Every migration they list is live. The `.sql` files they name are still in `migrations/` unless a row above says otherwise.
+
+## 2026-12-27 — stated level (ADR-094)
+
+`stated_level_ability.sql` applied live; the live bodies of its six functions hash equal to the file's.
+
+| Archived file | Defined object | Now lives in (canonical) | Live marker checked |
+|---|---|---|---|
+| `prestudy_plan_inputs_definition_mode.sql` (+`_rollback`) | `prestudy_plan_inputs(uuid,smallint,uuid[])` | `stated_level_ability.sql` | live body hash equals the new file's (`'stated_level'` key present) |
+| `task747_apply_calibration_to_skill_ratings.sql` | `apply_calibration_to_skill_ratings(uuid,smallint)` | `stated_level_ability.sql` | live body hash equals the new file's (`'stated_level_seed'` in G6) |
+| `task748_get_recommended_tests_vocab_aware.sql` | `selection_vocab_ability(uuid,smallint,timestamptz)`, `recommended_tests_ranked(uuid,smallint,smallint,numeric,timestamptz)`; `get_recommended_tests(uuid,smallint,smallint)` | `stated_level_ability.sql`; `dictation_cap_cjk_word_count.sql` | live body hashes equal the canonical files' |

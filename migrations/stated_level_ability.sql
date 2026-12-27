@@ -19,8 +19,7 @@
 --    one-write-a-week limit (G6), so the word check taken right after the welcome still counts.
 --
 -- Bodies 2-4 are the live ones of 2026-12-27 with only those changes.
--- ORDER: the code works before and after this file; until it is applied, ratings are not
--- seeded and test selection does not see the stated level.
+-- APPLIED live 2026-12-27 (all six bodies hash equal to this file's).
 -- ROLLBACK: stated_level_ability_rollback.sql
 -- security-lint: allow-uid-compare apply_calibration_to_skill_ratings tests auth.uid() IS NULL first (live body)
 -- ============================================================================

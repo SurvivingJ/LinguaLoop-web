@@ -45,7 +45,7 @@ was not used either (ADR-059 decision 6, waiting for OQ33 and PQ19). The owner a
 - An existing learner's ratings are seeded only when they next change their level, or by a placement.
 - Two ability curves exist in Calibration: pools without a placement keep the old two-parameter fit.
 - The two tables of level figures must stay equal; `tests/test_stated_level.py` compares them.
-- Test selection and the seed need `migrations/stated_level_ability.sql`. The code works without it, on the old rules.
+- Test selection and the seed are in `migrations/stated_level_ability.sql`, applied live on 2026-12-27.
 
 ## Alternatives Considered
 

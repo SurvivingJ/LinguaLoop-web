@@ -52,8 +52,8 @@ pronunciation ability measures reading, so other modes never feed this prior. Us
 (`prestudy_plan_inputs`) applies the same filter (live).
 
 **Untested words (ADR-094).** A knowledge row with no answer about the word itself (`_TEST_COUNTS` all 0) is raised to the prior
-(`_rate_untested`), never lowered, before the drill rule and the share are computed. A word missed in a placement is tested. With
-`migrations/stated_level_ability.sql` the bundle returns `tested` and `stated_level`; without it every row counts as tested there.
+(`_rate_untested`), never lowered, before the drill rule and the share are computed. A word missed in a placement is tested. The bundle
+returns `tested` and `stated_level` (`migrations/stated_level_ability.sql`, applied 2026-12-27).
 
 ## Database Impact
 

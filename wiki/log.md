@@ -595,3 +595,6 @@ Owner: "Fix 3-8 and 10". Decision: [[decisions/ADR-094-stated-level-stands-in-fo
 - **Migration written, NOT applied:** `migrations/stated_level_ability.sql` (rollback beside it). Applied, rolled back and re-applied on a local Postgres 16. Until then ratings are not seeded and test selection ignores the stated level.
 - **Checked:** pytest 8,210 passed, vitest 1,976 passed. In the real app with the test account: due Chinese cards 193 → 52, pre-study 52% → 22% new; the level was changed to HSK 6 and back on Me.
 - **Pages created:** 1 (ADR-094). **Updated:** 14.
+
+## [2026-12-27] apply | Stated-level migration live
+Owner: "Yes" to applying `migrations/stated_level_ability.sql`. The four live bodies matched the rollback file before; all six match the migration after. Access check empty. For the test account the source is now `stated_level` (zh 4.0, ja 3.4). Its ratings did not move, because each has a test behind it; a placement moves them. No other learner has a stated level. Four replaced migration files moved to `migrations/archive/`. The code is on the branch and needs a deploy. TASK-1391 done. Open items of the walkthrough marked in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].

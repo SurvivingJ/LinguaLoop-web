@@ -371,7 +371,7 @@ via `dim_word_senses.vocab_id`.
 > there must be 85% likely known; the `ln(0.85/0.15) = 1.7346` offset makes it
 > so. Check: slope 1.5 then puts the 50% point `1.7346 / 1.5 = 1.16` Zipf
 > **below** the threshold, which matches the live ja curve (85% at ~5.0, 50% at
-> ~3.85). Shipped in `migrations/task748_get_recommended_tests_vocab_aware.sql`,
+> ~3.85). Shipped in `migrations/archive/task748_get_recommended_tests_vocab_aware.sql`,
 > and pinned by `tests/sql/test_task748_vocab_ranking.sql` (a test whose senses
 > sit at `ability_zipf` scores unknown = 0.1496).
 
@@ -386,7 +386,7 @@ fills in.
 fallback is also unavailable, **skip the vocabulary term entirely** (§3.4
 neutral).
 
-> **2026-12-27, `migrations/stated_level_ability.sql` (NOT APPLIED yet), [[decisions/ADR-094-stated-level-stands-in-for-ability]]:**
+> **2026-12-27, `migrations/stated_level_ability.sql` (applied live), [[decisions/ADR-094-stated-level-stands-in-for-ability]]:**
 > the stated level's figure comes between the calibration value and this fallback (`source = 'stated_level'`, not in replays), the
 > tier ceiling holds for it too, and a row with no answer about the word itself may only raise the prior.
 

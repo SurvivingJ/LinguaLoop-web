@@ -4,7 +4,7 @@ feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
 total_tasks: 8
-done: 2
+done: 3
 ---
 
 # Welcome flow — Task Breakdown
@@ -225,7 +225,7 @@ The acceptance criteria are the check.
 
 ## TASK-1391: The stated level reaches the lessons
 
-**Status:** [~] In Progress: code done 2026-12-27; `migrations/stated_level_ability.sql` waits for the owner
+**Status:** [x] Done 2026-12-27: migration applied live; the code needs a deploy
 **Feature:** welcome-flow
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -242,8 +242,8 @@ recommendation read is tried a second time.
 - [x] A stalled answer is given up after 4 s and tried once more; the page says it is still saving.
 - [x] New flashcards of known words are neither shown nor counted; untested common words are not "new" in pre-study.
 - [x] Me shows the level; a change is saved and rebuilds today's session.
-- [ ] The migration is applied; `tests/sql/check_function_acls.sql` is clean; test selection reports source `stated_level`.
-- [ ] After applying: archive the migration files it fully supersedes (`migrations/CLAUDE.md`).
+- [x] The migration is applied; `tests/sql/check_function_acls.sql` is clean; test selection reports source `stated_level`.
+- [x] After applying: archive the migration files it fully supersedes (`migrations/CLAUDE.md`).
 
 **Files to Create / Modify:**
 - `services/stated_level.py`, `services/vocabulary/known_cards.py`, `services/optional_rpc.py` (`call_twice`)
