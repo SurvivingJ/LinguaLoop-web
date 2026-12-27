@@ -41,7 +41,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1365 | Welcome page: the guided steps | [?] Waiting | L | deploy (TASK-1367) |
 | TASK-1366 | Translate and review the welcome text | [~] Started | S | native speaker |
 | TASK-1367 | Launch and check the welcome flow | [ ] To do | S |  |
-| TASK-1392 | Owner's picks from the HSK 7 / N2 walkthrough | [~] Started | M | two live writes and six doubtful questions wait for the owner |
+| TASK-1392 | Owner's picks from the HSK 7 / N2 walkthrough | [~] Started | M | six questions with a doubtful answer wait for a person |
 
 ### Test answers that give themselves away by length
 [[tasklist/answer-length-distractors.tasks]] · 0 of 4 done

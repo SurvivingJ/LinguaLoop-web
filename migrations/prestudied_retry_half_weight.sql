@@ -6,6 +6,7 @@
 --       attempt after prestudy already counts half; the retry counted in full.
 -- BODY: the live body (migrations/skill_ratings_writers_on_conflict.sql, md5 9baedab7) with the IF
 --       after v_factor and one WHEN in 'message'. Signature and grants unchanged.
+-- APPLIED live 2026-12-27 (the live body hashes equal to this file's, md5 31338531).
 -- ROLLBACK: migrations/prestudied_retry_half_weight_rollback.sql
 
 BEGIN;

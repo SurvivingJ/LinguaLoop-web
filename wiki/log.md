@@ -601,3 +601,6 @@ Owner: "Yes" to applying `migrations/stated_level_ability.sql`. The four live bo
 
 ## [2026-12-27] fix | Owner's picks from the HSK 7 / N2 walkthrough (TASK-1392)
 Prestudied retries count half (`migrations/prestudied_retry_half_weight.sql`, NOT applied; tested on a scratch Postgres). "My vocabulary" starts its goal at the stated level and stops asking for a placement after one. Me opens on the studied language. The month-end scroll opens once per learner, in the first week. `scripts/write_test_explanations.py` wrote 3,087 of the 3,093 missing test explanations (headless Claude, reviewed); they wait in `data/test_explanations/2026-12-27.json`, NOT uploaded. Six questions have an answer the passage does not clearly support.
+
+## [2026-12-27] apply | Retry weight and test explanations live (TASK-1392)
+Owner: "Yes". `migrations/prestudied_retry_half_weight.sql` applied: the live body hashes equal to the file, access unchanged. 3,087 explanations written to empty `questions.answer_explanation` fields; of 5,708 questions in active tests only the six doubtful ones have none.
