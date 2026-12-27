@@ -1,0 +1,162 @@
+{
+ "topic": "gerund-and-infinitive",
+ "summary": "English -ing has several Italian equivalents. Stare plus gerund is for what is happening right now: sto mangiando. As a noun, after a verb or after a preposition use the infinitive: nuotare fa bene. The gerund alone tells how, why or when, with the same subject: sbagliando si impara. Stare per means about to.",
+ "subs": [
+  {
+   "key": "progressive",
+   "label": "sto mangiando, stavo dormendo",
+   "focus": "in progress now or then; typical errors: sono mangiando, sto partendo domani."
+  },
+  {
+   "key": "form",
+   "label": "facendo, dicendo, bevendo, finendo",
+   "focus": "-ando and -endo; typical errors: facendo as fando, dicendo as dendo."
+  },
+  {
+   "key": "stare-per",
+   "label": "sto per uscire",
+   "focus": "about to; typical errors: sto uscendo per about to, sono per uscire."
+  },
+  {
+   "key": "infinitive-noun",
+   "label": "nuotare fa bene, mi piace leggere",
+   "focus": "typical errors: nuotando fa bene, mi piace leggendo."
+  },
+  {
+   "key": "bare",
+   "label": "sbagliando si impara, tornando a casa",
+   "focus": "manner, cause, time with the same subject."
+  },
+  {
+   "key": "other-subject",
+   "label": "ho visto Luca che usciva, mentre lui dormiva",
+   "focus": "a different subject; typical errors: ho visto Luca uscendo for Luca was leaving."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "progressive",
+   "rule": "Use stare plus gerund for an action in progress now, or in the imperfetto for one in progress then.",
+   "examples": [
+    {
+     "tl": "Sto cucinando.",
+     "en": "I'm cooking."
+    },
+    {
+     "tl": "Stavamo cenando.",
+     "en": "We were having dinner."
+    }
+   ]
+  },
+  {
+   "sub": "form",
+   "rule": "Verbs in -are take -ando, the others -endo; fare, dire and bere have facendo, dicendo and bevendo.",
+   "examples": [
+    {
+     "tl": "Sta parlando con Ugo.",
+     "en": "She's talking to Ugo."
+    },
+    {
+     "tl": "Che cosa stai facendo?",
+     "en": "What are you doing?"
+    }
+   ]
+  },
+  {
+   "sub": "stare-per",
+   "rule": "Stare per plus infinitive means to be about to.",
+   "examples": [
+    {
+     "tl": "Sto per uscire.",
+     "en": "I'm about to go out."
+    },
+    {
+     "tl": "Il film sta per cominciare.",
+     "en": "The film is about to start."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive-noun",
+   "rule": "When -ing is a noun, as subject or object, Italian uses the infinitive.",
+   "examples": [
+    {
+     "tl": "Camminare fa bene.",
+     "en": "Walking is good for you."
+    },
+    {
+     "tl": "Odio aspettare.",
+     "en": "I hate waiting."
+    }
+   ]
+  },
+  {
+   "sub": "bare",
+   "rule": "The gerund alone gives the way, the reason or the moment, and has the same subject as the main verb.",
+   "examples": [
+    {
+     "tl": "Ho imparato ascoltando.",
+     "en": "I learned by listening."
+    },
+    {
+     "tl": "Tornando a casa ho visto Ada.",
+     "en": "On my way home I saw Ada."
+    }
+   ]
+  },
+  {
+   "sub": "other-subject",
+   "rule": "If the -ing action belongs to somebody else, use che plus a verb, an infinitive after vedere and sentire, or mentre.",
+   "examples": [
+    {
+     "tl": "Ho visto Luca che usciva.",
+     "en": "I saw Luca coming out."
+    },
+    {
+     "tl": "La ragazza che canta è mia figlia.",
+     "en": "The girl singing is my daughter."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Domani sto partendo per Londra.",
+   "right": {
+    "tl": "Domani parto per Londra.",
+    "en": "I'm leaving for London tomorrow."
+   },
+   "why": "Stare plus gerund is not used for plans."
+  },
+  {
+   "wrong": "Fumando fa male.",
+   "right": {
+    "tl": "Fumare fa male.",
+    "en": "Smoking is bad for you."
+   },
+   "why": "As a noun: infinitive."
+  },
+  {
+   "wrong": "Sono mangiando.",
+   "right": {
+    "tl": "Sto mangiando.",
+    "en": "I'm eating."
+   },
+   "why": "The helper is stare, not essere."
+  },
+  {
+   "wrong": "Il ragazzo parlando con Anna è mio fratello.",
+   "right": {
+    "tl": "Il ragazzo che parla con Anna è mio fratello.",
+    "en": "The boy talking to Anna is my brother."
+   },
+   "why": "Describing a noun: che plus verb."
+  }
+ ],
+ "cheat": [
+  "Right now: stare plus gerund.",
+  "As a noun: infinitive.",
+  "About to: stare per.",
+  "Someone else's action: che or mentre."
+ ]
+}

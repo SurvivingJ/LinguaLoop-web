@@ -1,0 +1,167 @@
+{
+ "topic": "possessives",
+ "summary": "The possessive agrees with the thing owned, not with the owner: la sua macchina is his car or her car. It normally needs an article (il mio libro), but one close family member in the singular does without it: mia madre, tuo fratello. Loro never changes and always keeps the article.",
+ "subs": [
+  {
+   "key": "agreement",
+   "label": "agreement with the thing owned",
+   "focus": "la mia borsa, i tuoi libri, le nostre amiche; typical errors: il mio borsa, agreeing with the owner."
+  },
+  {
+   "key": "his-or-her",
+   "label": "suo, sua, suoi, sue",
+   "focus": "sua sorella is his or her sister; typical errors: choosing suo because the owner is a man."
+  },
+  {
+   "key": "article",
+   "label": "the article before the possessive",
+   "focus": "il mio telefono, la vostra casa; typical errors: mio telefono è nuovo."
+  },
+  {
+   "key": "family",
+   "label": "mia madre but i miei fratelli",
+   "focus": "no article with one family member, article in the plural, with loro and with an adjective; typical errors: la mia madre, miei fratelli, loro madre."
+  },
+  {
+   "key": "irregular-plurals",
+   "label": "miei, tuoi, suoi",
+   "focus": "typical errors: i mii, i tui libri, i sui amici."
+  },
+  {
+   "key": "after-essere-and-fixed",
+   "label": "è mio, un mio amico, a casa mia",
+   "focus": "typical errors: a mia casa for at my place, leaving out un."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "agreement",
+   "rule": "Mio, tuo, suo, nostro and vostro take the gender and number of the thing owned.",
+   "examples": [
+    {
+     "tl": "La nostra casa è piccola.",
+     "en": "Our house is small."
+    },
+    {
+     "tl": "Le tue scarpe sono belle.",
+     "en": "Your shoes are nice."
+    }
+   ]
+  },
+  {
+   "sub": "his-or-her",
+   "rule": "Suo and sua do not say whether the owner is a man or a woman; look only at the thing owned.",
+   "examples": [
+    {
+     "tl": "Marco cerca la sua giacca.",
+     "en": "Marco is looking for his jacket."
+    },
+    {
+     "tl": "Anna cerca il suo ombrello.",
+     "en": "Anna is looking for her umbrella."
+    }
+   ]
+  },
+  {
+   "sub": "article",
+   "rule": "In front of a noun the possessive normally has an article.",
+   "examples": [
+    {
+     "tl": "Il mio telefono è nuovo.",
+     "en": "My phone is new."
+    },
+    {
+     "tl": "La vostra camera è pronta.",
+     "en": "Your room is ready."
+    }
+   ]
+  },
+  {
+   "sub": "family",
+   "rule": "With one family member and no other adjective, leave the article out; keep it in the plural and always with loro. Mio fratello maggiore and mio fratello minore are also common without it.",
+   "examples": [
+    {
+     "tl": "Mia madre lavora in banca.",
+     "en": "My mother works in a bank."
+    },
+    {
+     "tl": "I miei cugini vivono a Napoli.",
+     "en": "My cousins live in Naples."
+    },
+    {
+     "tl": "La loro figlia studia a Pisa.",
+     "en": "Their daughter studies in Pisa."
+    }
+   ],
+   "note": "Mamma, papà, nonno and nonna often keep the article: la mia mamma, la mia nonna."
+  },
+  {
+   "sub": "irregular-plurals",
+   "rule": "The masculine plurals are miei, tuoi and suoi; the feminine plurals are the regular mie, tue and sue.",
+   "examples": [
+    {
+     "tl": "I tuoi amici sono simpatici.",
+     "en": "Your friends are nice."
+    },
+    {
+     "tl": "Le sue sorelle sono alte.",
+     "en": "His sisters are tall."
+    }
+   ]
+  },
+  {
+   "sub": "after-essere-and-fixed",
+   "rule": "After essere the article can go when you only say who owns the thing; one of my friends is un mio amico; at my place is a casa mia.",
+   "examples": [
+    {
+     "tl": "Questa penna è mia.",
+     "en": "This pen is mine."
+    },
+    {
+     "tl": "Vieni a casa mia?",
+     "en": "Are you coming to my place?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "La mia madre è insegnante.",
+   "right": {
+    "tl": "Mia madre è insegnante.",
+    "en": "My mother is a teacher."
+   },
+   "why": "One close family member, no adjective: no article."
+  },
+  {
+   "wrong": "Mio telefono è rotto.",
+   "right": {
+    "tl": "Il mio telefono è rotto.",
+    "en": "My phone is broken."
+   },
+   "why": "A thing needs the article."
+  },
+  {
+   "wrong": "Loro padre è medico.",
+   "right": {
+    "tl": "Il loro padre è medico.",
+    "en": "Their father is a doctor."
+   },
+   "why": "Loro always keeps the article."
+  },
+  {
+   "wrong": "Paolo ama suo moglie.",
+   "right": {
+    "tl": "Paolo ama sua moglie.",
+    "en": "Paolo loves his wife."
+   },
+   "why": "Moglie is feminine, so sua, even though Paolo is a man."
+  }
+ ],
+ "cheat": [
+  "Look at the thing, not at the owner.",
+  "One relative: no article. More than one, or loro: article.",
+  "miei, tuoi, suoi.",
+  "A casa mia, un mio amico."
+ ]
+}

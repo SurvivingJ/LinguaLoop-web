@@ -1,0 +1,47 @@
+{
+ "flagged": 2,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "questions-01-004": {
+   "v": "fix",
+   "note": "Quale è is rare but not wrong; replaced by Quali"
+  },
+  "questions-01-018": {
+   "v": "fix",
+   "note": "Che cosa stai pensando is also normal Italian; replaced"
+  },
+  "questions-01-021": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "questions-01-025": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "questions-01-026": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "questions-01-028": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "questions-01-029": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "questions-01-030": {
+   "v": "fix",
+   "note": "nothing is underlined in the source"
+  },
+  "questions-01-039": {
+   "v": "fix",
+   "note": "the correction changed dove into quando, so it did not correct the sentence; new error of the listed type"
+  }
+ },
+ "guide_notes": [
+  "Quale asks for a choice; before è it is qual, with no apostrophe. -> Quale asks for a choice; before è it normally becomes qual, with no apostrophe."
+ ]
+}

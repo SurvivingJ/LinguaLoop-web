@@ -1,0 +1,162 @@
+{
+ "topic": "participle-agreement",
+ "summary": "After essere the participle behaves like an adjective: Anna è uscita, i ragazzi sono usciti. After avere it stays in -o, unless lo, la, li, le or ne stands before it: ho visto Anna, but l'ho vista. Many common participles are irregular and have to be learned: preso, messo, visto, scritto, fatto.",
+ "subs": [
+  {
+   "key": "essere",
+   "label": "agreement with the subject",
+   "focus": "è andata, sono partiti, si sono alzate; typical errors: Maria è andato."
+  },
+  {
+   "key": "avere-plain",
+   "label": "no agreement with a following object",
+   "focus": "ha mangiato la pizza; typical errors: ha mangiata la pizza, hanno mangiati."
+  },
+  {
+   "key": "clitics",
+   "label": "agreement with lo, la, li, le, ne",
+   "focus": "l'ho vista, li ho comprati, ne ho mangiate due; typical errors: le ho comprato for things."
+  },
+  {
+   "key": "indirect",
+   "label": "no agreement with gli and le indirect",
+   "focus": "le ho telefonato; typical errors: le ho telefonata."
+  },
+  {
+   "key": "irregular-so",
+   "label": "participles in -so, -sto",
+   "focus": "preso, messo, chiuso, perso, rimasto, visto, chiesto, risposto; typical errors: prenduto, chiuduto, rimanuto."
+  },
+  {
+   "key": "irregular-tto",
+   "label": "participles in -tto, -rto and others",
+   "focus": "fatto, detto, letto, scritto, rotto, aperto, morto, nato, venuto, bevuto; typical errors: aprito, scrivuto."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "essere",
+   "rule": "With essere the participle takes the gender and number of the subject; a mixed group is masculine.",
+   "examples": [
+    {
+     "tl": "Anna è partita.",
+     "en": "Anna has left."
+    },
+    {
+     "tl": "Marco e Anna sono partiti.",
+     "en": "Marco and Anna have left."
+    }
+   ]
+  },
+  {
+   "sub": "avere-plain",
+   "rule": "With avere the participle ends in -o when the object comes after it.",
+   "examples": [
+    {
+     "tl": "Anna ha mangiato la mela.",
+     "en": "Anna ate the apple."
+    },
+    {
+     "tl": "I ragazzi hanno comprato le scarpe.",
+     "en": "The boys bought the shoes."
+    }
+   ]
+  },
+  {
+   "sub": "clitics",
+   "rule": "When lo, la, li, le or ne comes before avere, the participle agrees with it.",
+   "examples": [
+    {
+     "tl": "La mela? L'ha mangiata Anna.",
+     "en": "The apple? Anna ate it."
+    },
+    {
+     "tl": "Le scarpe? Le ho comprate ieri.",
+     "en": "The shoes? I bought them yesterday."
+    }
+   ]
+  },
+  {
+   "sub": "indirect",
+   "rule": "Gli and le meaning to him or to her cause no agreement.",
+   "examples": [
+    {
+     "tl": "Ho visto Anna e le ho parlato.",
+     "en": "I saw Anna and talked to her."
+    },
+    {
+     "tl": "Le abbiamo scritto una lettera.",
+     "en": "We wrote her a letter."
+    }
+   ]
+  },
+  {
+   "sub": "irregular-so",
+   "rule": "Many -ere verbs have a participle in -so or -sto.",
+   "examples": [
+    {
+     "tl": "Ho preso il treno.",
+     "en": "I took the train."
+    },
+    {
+     "tl": "Ha chiesto il conto.",
+     "en": "She asked for the bill."
+    }
+   ]
+  },
+  {
+   "sub": "irregular-tto",
+   "rule": "Others end in -tto, -rto or have their own form.",
+   "examples": [
+    {
+     "tl": "Ho scritto a Luca.",
+     "en": "I wrote to Luca."
+    },
+    {
+     "tl": "Hanno aperto le finestre.",
+     "en": "They opened the windows."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Maria è andato a casa.",
+   "right": {
+    "tl": "Maria è andata a casa.",
+    "en": "Maria has gone home."
+   },
+   "why": "With essere the participle agrees with Maria."
+  },
+  {
+   "wrong": "Ho comprata una borsa.",
+   "right": {
+    "tl": "Ho comprato una borsa.",
+    "en": "I bought a bag."
+   },
+   "why": "With avere and the object after it: -o."
+  },
+  {
+   "wrong": "Le chiavi? Le ho perso.",
+   "right": {
+    "tl": "Le chiavi? Le ho perse.",
+    "en": "The keys? I've lost them."
+   },
+   "why": "Le comes first, so the participle agrees."
+  },
+  {
+   "wrong": "Ho prenduto l'autobus.",
+   "right": {
+    "tl": "Ho preso l'autobus.",
+    "en": "I took the bus."
+   },
+   "why": "Prendere has the irregular participle preso."
+  }
+ ],
+ "cheat": [
+  "essere: agree with the subject.",
+  "avere: -o.",
+  "lo, la, li, le before avere: agree.",
+  "Indirect gli, le: no change."
+ ]
+}

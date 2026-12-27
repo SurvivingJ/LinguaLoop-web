@@ -1,0 +1,163 @@
+{
+ "topic": "past-of-modals-and-states",
+ "summary": "With sapere, conoscere, volere, potere and dovere the two past tenses mean different things. The imperfetto gives a state: sapevo, I knew; volevo, I wanted to. The passato prossimo gives what happened: ho saputo, I found out; ho voluto, I insisted and did it; non ho potuto, I wasn't able to.",
+ "subs": [
+  {
+   "key": "sapere-conoscere",
+   "label": "sapevo I knew, ho saputo I heard; conoscevo I knew, ho conosciuto I met",
+   "focus": "typical errors: ho conosciuto for I already knew."
+  },
+  {
+   "key": "volere",
+   "label": "volevo wanted, ho voluto insisted, non ho voluto refused",
+   "focus": "typical errors: volevo for something actually done."
+  },
+  {
+   "key": "potere",
+   "label": "potevo was able or allowed, ho potuto managed, non ho potuto could not",
+   "focus": "typical errors: non potevo for a single failed attempt."
+  },
+  {
+   "key": "dovere",
+   "label": "dovevo was supposed to, ho dovuto had to and did",
+   "focus": "typical errors: dovevo when it was done."
+  },
+  {
+   "key": "states",
+   "label": "ero stanco, sono stato male tutta la notte, c'è stato un incidente",
+   "focus": "state against event; typical errors: c'era un incidente for it happened."
+  },
+  {
+   "key": "piacere-think",
+   "label": "mi piaceva, mi è piaciuto; pensavo, ho pensato",
+   "focus": "a long-lasting liking against a reaction to one thing."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "sapere-conoscere",
+   "rule": "Sapevo and conoscevo mean I knew; ho saputo means I found out and ho conosciuto means I met for the first time.",
+   "examples": [
+    {
+     "tl": "Sapevo la risposta.",
+     "en": "I knew the answer."
+    },
+    {
+     "tl": "Ho saputo che ti sposi.",
+     "en": "I heard you're getting married."
+    }
+   ]
+  },
+  {
+   "sub": "volere",
+   "rule": "Volevo says what I wanted, without saying what happened; ho voluto means I insisted and did it, non ho voluto means I refused.",
+   "examples": [
+    {
+     "tl": "Volevo uscire, ma pioveva.",
+     "en": "I wanted to go out, but it was raining."
+    },
+    {
+     "tl": "Ha voluto pagare lui.",
+     "en": "He insisted on paying."
+    }
+   ]
+  },
+  {
+   "sub": "potere",
+   "rule": "Potevo describes a general possibility or permission; ho potuto and non ho potuto say what I managed or failed to do.",
+   "examples": [
+    {
+     "tl": "Da bambini potevamo giocare fuori.",
+     "en": "As children we were allowed to play outside."
+    },
+    {
+     "tl": "Non ho potuto dormire.",
+     "en": "I wasn't able to sleep."
+    }
+   ]
+  },
+  {
+   "sub": "dovere",
+   "rule": "Dovevo says what was planned or expected; ho dovuto says I had to and did. Before a verb that takes essere, the helper can also be essere: sono dovuto andare.",
+   "examples": [
+    {
+     "tl": "Dovevo studiare, ma sono uscito.",
+     "en": "I was supposed to study, but I went out."
+    },
+    {
+     "tl": "Ho dovuto prendere un taxi.",
+     "en": "I had to take a taxi."
+    }
+   ]
+  },
+  {
+   "sub": "states",
+   "rule": "Essere and avere are in the imperfetto for how things were, in the passato prossimo for something that happened or lasted a closed time.",
+   "examples": [
+    {
+     "tl": "Ero stanco.",
+     "en": "I was tired."
+    },
+    {
+     "tl": "C'è stato un incidente.",
+     "en": "There was an accident."
+    }
+   ]
+  },
+  {
+   "sub": "piacere-think",
+   "rule": "Mi piaceva is a lasting liking, mi è piaciuto a reaction to one thing; pensavo is an opinion, ho pensato a thought that came.",
+   "examples": [
+    {
+     "tl": "Da piccola mi piaceva la neve.",
+     "en": "As a child I liked snow."
+    },
+    {
+     "tl": "Il concerto mi è piaciuto.",
+     "en": "I enjoyed the concert."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ieri sapevo che Anna è malata: me l'ha detto Luca.",
+   "right": {
+    "tl": "Ieri ho saputo che Anna è malata: me l'ha detto Luca.",
+    "en": "Yesterday I found out that Anna is ill: Luca told me."
+   },
+   "why": "Finding out is an event."
+  },
+  {
+   "wrong": "Conoscevo mia moglie a una festa.",
+   "right": {
+    "tl": "Ho conosciuto mia moglie a una festa.",
+    "en": "I met my wife at a party."
+   },
+   "why": "Meeting for the first time: ho conosciuto."
+  },
+  {
+   "wrong": "Il bus non è passato e alla fine dovevo tornare a piedi: sono arrivato tardi.",
+   "right": {
+    "tl": "Il bus non è passato e alla fine ho dovuto tornare a piedi: sono arrivato tardi.",
+    "en": "The bus didn't come and in the end I had to walk back: I got home late."
+   },
+   "why": "I really did it: ho dovuto."
+  },
+  {
+   "wrong": "Ieri c'era un terremoto alle tre.",
+   "right": {
+    "tl": "Ieri c'è stato un terremoto alle tre.",
+    "en": "Yesterday there was an earthquake at three."
+   },
+   "why": "An event: c'è stato."
+  }
+ ],
+ "cheat": [
+  "knew: sapevo, conoscevo.",
+  "found out: ho saputo. met: ho conosciuto.",
+  "had to and did: ho dovuto.",
+  "was supposed to: dovevo.",
+  "it happened: c'è stato."
+ ]
+}

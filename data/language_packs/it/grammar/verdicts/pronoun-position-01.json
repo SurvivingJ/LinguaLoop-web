@@ -1,0 +1,65 @@
+{
+ "flagged": 0,
+ "fixed": 13,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "pronoun-position-01-002": {
+   "v": "fix",
+   "note": "impossible option"
+  },
+  "pronoun-position-01-004": {
+   "v": "fix",
+   "note": "impossible option"
+  },
+  "pronoun-position-01-007": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "pronoun-position-01-008": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "pronoun-position-01-010": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "pronoun-position-01-013": {
+   "v": "fix",
+   "note": "missing orders"
+  },
+  "pronoun-position-01-020": {
+   "v": "fix",
+   "note": "missing orders"
+  },
+  "pronoun-position-01-021": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "pronoun-position-01-022": {
+   "v": "fix",
+   "note": "decoy lavo allowed the correct 'mi lavo le mani'"
+  },
+  "pronoun-position-01-025": {
+   "v": "fix",
+   "note": "missing order, vague why"
+  },
+  "pronoun-position-01-026": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "pronoun-position-01-032": {
+   "v": "fix",
+   "note": "source lacked 'con calma'"
+  },
+  "pronoun-position-01-036": {
+   "v": "fix",
+   "note": "the idiom is 'non ci posso credere'; clearer verb"
+  }
+ },
+ "guide_notes": [
+  "The pronoun goes right before the conjugated verb; non comes before both. -> The pronoun goes right before the conjugated verb, except in tu, noi and voi orders (prendilo); non comes before both.",
+  "Esco prima di vestirmi. -> Faccio colazione prima di vestirmi.",
+  "I go out before getting dressed. -> I have breakfast before getting dressed."
+ ]
+}

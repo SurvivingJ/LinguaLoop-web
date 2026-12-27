@@ -1,0 +1,162 @@
+{
+ "topic": "bello-quello-buono",
+ "summary": "Before a noun bello and quello change like the definite article: il libro, bel libro, quel libro; lo zaino, bello zaino, quello zaino; gli occhi, begli occhi, quegli occhi. Buono changes like the indefinite article: un caffè, buon caffè. After essere or after the noun they have the four normal endings.",
+ "subs": [
+  {
+   "key": "bello",
+   "label": "bel, bello, bell', bella, bei, begli, belle",
+   "focus": "before a noun; typical errors: bello libro, belli occhi."
+  },
+  {
+   "key": "quello",
+   "label": "quel, quello, quell', quella, quei, quegli, quelle",
+   "focus": "before a noun; typical errors: quello ragazzo, quelli studenti."
+  },
+  {
+   "key": "buono",
+   "label": "buon, buono, buona",
+   "focus": "before a noun; typical errors: buono giorno, buon idea."
+  },
+  {
+   "key": "after",
+   "label": "il libro è bello, i libri sono belli",
+   "focus": "full forms after essere or the noun; typical errors: il libro è bel, i ragazzi sono bei."
+  },
+  {
+   "key": "pronoun",
+   "label": "quello rosso, quelli",
+   "focus": "quello standing alone; typical errors: quel rosso for the red one, quei for those ones."
+  },
+  {
+   "key": "questo",
+   "label": "questo or quello, quest'",
+   "focus": "near against far; typical errors: questo amica."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "bello",
+   "rule": "Before a noun think of the article: il, bel; lo, bello; i, bei; gli, begli.",
+   "examples": [
+    {
+     "tl": "Che bel giardino!",
+     "en": "What a beautiful garden!"
+    },
+    {
+     "tl": "Hai dei begli occhi.",
+     "en": "You have beautiful eyes."
+    }
+   ]
+  },
+  {
+   "sub": "quello",
+   "rule": "Quello follows the article in the same way.",
+   "examples": [
+    {
+     "tl": "Quel ragazzo è mio cugino.",
+     "en": "That boy is my cousin."
+    },
+    {
+     "tl": "Quegli studenti sono stranieri.",
+     "en": "Those students are foreign."
+    }
+   ]
+  },
+  {
+   "sub": "buono",
+   "rule": "Before a singular noun buono follows un and uno, though everyday Italian often has buon before s plus consonant too (un buon stipendio); the plurals are buoni and buone.",
+   "examples": [
+    {
+     "tl": "È un buon film.",
+     "en": "It's a good film."
+    },
+    {
+     "tl": "È una buona idea.",
+     "en": "It's a good idea."
+    }
+   ]
+  },
+  {
+   "sub": "after",
+   "rule": "After the noun or after essere use the normal forms bello, bella, belli, belle.",
+   "examples": [
+    {
+     "tl": "I tuoi capelli sono belli.",
+     "en": "Your hair is beautiful."
+    },
+    {
+     "tl": "Il film è bello.",
+     "en": "The film is good."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "Without a noun use quello, quella, quelli, quelle.",
+   "examples": [
+    {
+     "tl": "Quale maglione vuoi? Quello blu.",
+     "en": "Which jumper do you want? The blue one."
+    },
+    {
+     "tl": "Quelli sono i miei libri.",
+     "en": "Those are my books."
+    }
+   ]
+  },
+  {
+   "sub": "questo",
+   "rule": "Questo is near, quello is farther away; before a vowel in the singular quest' is common.",
+   "examples": [
+    {
+     "tl": "Questa sedia è libera.",
+     "en": "This chair is free."
+    },
+    {
+     "tl": "Quest'anno andiamo in Grecia.",
+     "en": "This year we're going to Greece."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Che bello giardino!",
+   "right": {
+    "tl": "Che bel giardino!",
+    "en": "What a beautiful garden!"
+   },
+   "why": "Il giardino, so bel."
+  },
+  {
+   "wrong": "Quelli studenti sono inglesi.",
+   "right": {
+    "tl": "Quegli studenti sono inglesi.",
+    "en": "Those students are English."
+   },
+   "why": "Gli studenti, so quegli."
+  },
+  {
+   "wrong": "È un buono libro.",
+   "right": {
+    "tl": "È un buon libro.",
+    "en": "It's a good book."
+   },
+   "why": "Un libro, so buon."
+  },
+  {
+   "wrong": "I fiori sono bei.",
+   "right": {
+    "tl": "I fiori sono belli.",
+    "en": "The flowers are beautiful."
+   },
+   "why": "After essere use the full form."
+  }
+ ],
+ "cheat": [
+  "il: bel, quel. lo: bello, quello. i: bei, quei. gli: begli, quegli.",
+  "un: buon. uno: buono.",
+  "After essere: four normal endings.",
+  "Alone: quello, quelli."
+ ]
+}

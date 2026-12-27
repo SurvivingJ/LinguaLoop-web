@@ -572,6 +572,12 @@ Owner: "Fix 1-13". Six agents worked side by side; merged and checked together (
 - **Usually written in kana** is now a field, `dim_vocabulary.usually_kana`, in place of a list inside a function. `migrations/vocab_usually_kana.sql` must be applied before the deploy.
 - **Trusted device:** restoring works after a sign-in (TASK-1387).
 
+## [2026-12-27] update | Italian pack planned to B2: word lists, topics, grammar and conjugation exercises
+Owner, on the French ask to plan a complete pack up to B2 without building it: "Do this but for Italian". Files only, no database write, no paid API. CILS chosen. 7,179 words in four levels (the first 2,050 kept, 1,020 re-levelled), 275 test topics, 51 grammar topics with 2,068 exercises, 393 conjugation sentences and a table of 1,265 verbs. Levels rated twice; every new exercise solved blind by another agent. No native speaker has read it.
+- **Code:** `scripts/italian_conjugator.py` with tests.
+- **Not done:** 5,629 meanings, exercises for each word, the tests, audio, wiring (TASK-1272).
+- Pages created: 1 ([[evaluations/italian-pack-plan-2026-12-27]]). Pages updated: 7.
+
 ## [2026-12-27] apply | Five live changes of the HSK4 / N3 review
 Owner: "Do A,C,D,E,F" and "Add the katakana words" (TASK-1386). Applied live and checked:
 - `vocab_usually_kana.sql`: 1,662 Japanese words have the field (1,430 with a kana headword, 947 of them katakana; 232 with kanji). New words get it when created.

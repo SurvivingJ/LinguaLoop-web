@@ -1,0 +1,39 @@
+{"id": "negation-01-001", "type": "cloze", "q": "Mi dispiace, ___ parlo tedesco.", "opts": ["no", "non", "né", "niente"], "en": "I'm sorry, I don't speak German."}
+{"id": "negation-01-002", "type": "cloze", "q": "Dov'è Marta? ___.", "opts": ["Non lo so", "Lo non so", "No lo so", "Non so lo"], "en": "Where is Marta? I don't know."}
+{"id": "negation-01-003", "type": "cloze", "q": "Non c'è ___ in casa.", "opts": ["qualcuno", "niente", "nessuno", "mai"], "en": "There's nobody at home."}
+{"id": "negation-01-004", "type": "cloze", "q": "Oggi non mangio ___, ho mal di pancia.", "opts": ["qualcosa", "nessuno", "niente", "tutto"], "en": "I'm not eating anything today, I have a stomach ache."}
+{"id": "negation-01-005", "type": "cloze", "q": "Mio padre non guarda ___ la TV.", "opts": ["mai", "sempre", "niente", "nessuno"], "en": "My father never watches TV."}
+{"id": "negation-01-006", "type": "cloze", "q": "Non conosco ___ in questa città.", "opts": ["qualcuno", "chiunque", "niente", "nessuno"], "en": "I don't know anybody in this city."}
+{"id": "negation-01-007", "type": "cloze", "q": "___ risponde al telefono.", "opts": ["Nessuno non", "Qualcuno non", "Non nessuno", "Nessuno"], "en": "Nobody is answering the phone."}
+{"id": "negation-01-008", "type": "cloze", "q": "In questo negozio ___ costa poco.", "opts": ["niente non", "non niente", "niente", "nessuno"], "en": "Nothing is cheap in this shop."}
+{"id": "negation-01-009", "type": "cloze", "q": "Non ho ___ mangiato il sushi.", "opts": ["mai", "niente", "nessuno", "sempre"], "en": "I've never eaten sushi."}
+{"id": "negation-01-010", "type": "cloze", "q": "Ieri non ho visto ___ al parco.", "opts": ["mai nessuno di", "più mai", "qualcuno", "nessuno"], "en": "I didn't see anybody in the park yesterday."}
+{"id": "negation-01-011", "type": "cloze", "q": "Siamo andati al mercato molto tardi e non abbiamo ___.", "opts": ["niente comprato", "comprato qualcosa", "comprato niente", "comprato nessuno"], "en": "We went to the market very late and didn't buy anything."}
+{"id": "negation-01-012", "type": "cloze", "q": "Giorgio non abita ___ qui, adesso vive a Pisa.", "opts": ["ancora", "più", "già", "mai"], "en": "Giorgio doesn't live here any more, he lives in Pisa now."}
+{"id": "negation-01-013", "type": "cloze", "q": "La cena non è ___ pronta: aspettate dieci minuti.", "opts": ["più", "già", "ancora", "mai"], "en": "Dinner isn't ready yet: wait ten minutes."}
+{"id": "negation-01-014", "type": "cloze", "q": "Vuoi altra pasta? No grazie, non ho ___ fame.", "opts": ["ancora", "già", "più", "niente"], "en": "Do you want more pasta? No thanks, I'm not hungry any more."}
+{"id": "negation-01-015", "type": "cloze", "q": "Non ho sonno. ___.", "opts": ["Anch'io", "Neanch'io", "Io sì", "Anche no"], "en": "I'm not sleepy. Me neither."}
+{"id": "negation-01-016", "type": "cloze", "q": "Mia sorella non mangia ___ carne né pesce.", "opts": ["o", "né", "e", "non"], "en": "My sister eats neither meat nor fish."}
+{"id": "negation-01-017", "type": "cloze", "q": "Luca non viene e ___ Sara può venire.", "opts": ["neanche", "anche", "non neanche", "né anche non"], "en": "Luca isn't coming and Sara can't come either."}
+{"id": "negation-01-018", "type": "cloze", "q": "Da quando ha cambiato lavoro, Piero non esce ___ con i vecchi colleghi.", "opts": ["quasi sempre", "qualche volta mai", "mai niente", "quasi mai"], "en": "Since he changed jobs, Piero hardly ever goes out with his old colleagues."}
+{"id": "negation-01-019", "type": "order", "tiles": ["ti", "non", "bene", "no", "sento"], "en": "I can't hear you well."}
+{"id": "negation-01-020", "type": "order", "tiles": ["sempre", "mai", "il sabato", "non", "lavoro"], "en": "I never work on Saturdays."}
+{"id": "negation-01-021", "type": "order", "tiles": ["nessuno", "conosce", "la risposta", "non"], "en": "Nobody knows the answer."}
+{"id": "negation-01-022", "type": "order", "tiles": ["in Spagna", "siamo", "niente", "non", "mai", "stati"], "en": "We've never been to Spain."}
+{"id": "negation-01-023", "type": "order", "tiles": ["qualcosa", "detto", "ho", "niente", "a Marco", "non"], "en": "I didn't say anything to Marco."}
+{"id": "negation-01-024", "type": "order", "tiles": ["arrivato", "è", "non", "ancora", "il treno", "più"], "en": "The train hasn't arrived yet."}
+{"id": "negation-01-025", "type": "order", "tiles": ["né birra", "o birra", "né vino", "bevo", "non"], "en": "I drink neither wine nor beer."}
+{"id": "negation-01-026", "type": "order", "tiles": ["no", "alla festa", "purtroppo", "posso", "venire", "non"], "en": "Unfortunately I can't come to the party."}
+{"id": "negation-01-027", "type": "order", "tiles": ["se", "neanch'io", "tu", "non vai", "anch'io", "non ci vado"], "en": "If you're not going, I'm not going either."}
+{"id": "negation-01-028", "type": "order", "tiles": ["neanche", "mio fratello", "non", "francese", "parla"], "en": "My brother doesn't speak French either."}
+{"id": "negation-01-029", "type": "rewrite", "tiles": ["lo", "non", "bene", "no", "conosco"], "en": "I don't know him well.", "src": "Lo conosco bene.", "task": "Make it negative."}
+{"id": "negation-01-030", "type": "rewrite", "tiles": ["nessuno", "qui", "non", "tutti", "conosco"], "en": "I don't know anybody here.", "src": "Qui conosco tutti.", "task": "Say the opposite with nessuno."}
+{"id": "negation-01-031", "type": "rewrite", "tiles": ["ancora", "fuma", "mio padre", "più", "non"], "en": "My father doesn't smoke any more.", "src": "Mio padre fuma ancora.", "task": "Say that it is no longer true."}
+{"id": "negation-01-032", "type": "judge", "s": "Ho mangiato niente."}
+{"id": "negation-01-033", "type": "judge", "s": "Non dico niente a nessuno."}
+{"id": "negation-01-034", "type": "judge", "s": "Nessuno non vuole il caffè."}
+{"id": "negation-01-035", "type": "judge", "s": "La non vedo da ieri."}
+{"id": "negation-01-036", "type": "judge", "s": "Non ho ancora finito i compiti."}
+{"id": "negation-01-037", "type": "judge", "s": "Non mi piace il freddo. Anch'io non."}
+{"id": "negation-01-038", "type": "judge", "s": "Non vado più in quella palestra perché è diventata troppo cara."}
+{"id": "negation-01-039", "type": "judge", "s": "Io non parlo cinese, e anche mio marito non lo parla per niente né scrive."}

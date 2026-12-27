@@ -1,0 +1,182 @@
+{
+ "topic": "passive-and-si",
+ "summary": "The passive is essere plus participle, which agrees with the subject: la lettera è stata scritta da Maria. In simple tenses venire can replace essere for an action: viene chiuso. Si plus the third person also gives a passive or people in general, and the verb agrees with the thing: si vendono case. Only a direct object can become the subject.",
+ "subs": [
+  {
+   "key": "essere",
+   "label": "la casa è stata costruita dai Romani",
+   "focus": "agreement and da; typical errors: è costruito for a feminine subject, è stata scritta per Maria."
+  },
+  {
+   "key": "venire",
+   "label": "viene servito alle otto",
+   "focus": "simple tenses only; typical errors: è venuto chiuso."
+  },
+  {
+   "key": "andare",
+   "label": "va fatto subito",
+   "focus": "must be done; typical errors: va fare."
+  },
+  {
+   "key": "direct-only",
+   "label": "mi hanno dato un libro",
+   "focus": "typical errors: sono stato dato un libro."
+  },
+  {
+   "key": "si-agree",
+   "label": "si mangiano gli spaghetti",
+   "focus": "typical errors: si mangia gli spaghetti."
+  },
+  {
+   "key": "si-adjective",
+   "label": "quando si è stanchi, ci si alza",
+   "focus": "plural adjective, ci si with reflexives; typical errors: quando si è stanco, si si alza."
+  },
+  {
+   "key": "si-past",
+   "label": "si sono viste molte cose",
+   "focus": "essere and agreement; typical errors: si ha visto."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "essere",
+   "rule": "Make the object the subject, use essere in the tense you need and add da for the person who does it.",
+   "examples": [
+    {
+     "tl": "Il ponte è stato costruito nel Medioevo.",
+     "en": "The bridge was built in the Middle Ages."
+    },
+    {
+     "tl": "La cena è preparata da mio padre.",
+     "en": "Dinner is made by my father."
+    }
+   ]
+  },
+  {
+   "sub": "venire",
+   "rule": "In simple tenses venire can replace essere to show an action rather than a state.",
+   "examples": [
+    {
+     "tl": "La porta viene chiusa alle otto.",
+     "en": "The door gets closed at eight."
+    },
+    {
+     "tl": "Il pane veniva fatto in casa.",
+     "en": "Bread used to be made at home."
+    }
+   ]
+  },
+  {
+   "sub": "andare",
+   "rule": "In simple tenses andare plus participle usually means that something must be done.",
+   "examples": [
+    {
+     "tl": "Il latte va tenuto in frigo.",
+     "en": "Milk must be kept in the fridge."
+    },
+    {
+     "tl": "Questi moduli vanno firmati.",
+     "en": "These forms must be signed."
+    }
+   ]
+  },
+  {
+   "sub": "direct-only",
+   "rule": "An indirect object cannot become the subject; say it with loro or change the sentence.",
+   "examples": [
+    {
+     "tl": "Mi hanno regalato un orologio.",
+     "en": "I was given a watch."
+    },
+    {
+     "tl": "Le hanno chiesto di aspettare.",
+     "en": "She was asked to wait."
+    }
+   ]
+  },
+  {
+   "sub": "si-agree",
+   "rule": "With si the verb agrees with the thing.",
+   "examples": [
+    {
+     "tl": "Qui si vendono biciclette.",
+     "en": "Bicycles are sold here."
+    },
+    {
+     "tl": "Si parla italiano.",
+     "en": "Italian is spoken."
+    }
+   ]
+  },
+  {
+   "sub": "si-adjective",
+   "rule": "With si meaning people, adjectives are masculine plural (feminine plural if only women are meant), and a reflexive verb has ci si.",
+   "examples": [
+    {
+     "tl": "Quando si è giovani, si dorme bene.",
+     "en": "When you're young you sleep well."
+    },
+    {
+     "tl": "D'estate ci si alza presto.",
+     "en": "In summer people get up early."
+    }
+   ]
+  },
+  {
+   "sub": "si-past",
+   "rule": "In compound tenses si takes essere; the participle agrees with the object, and ends in -o if there is none and the verb normally takes avere.",
+   "examples": [
+    {
+     "tl": "Si è mangiato bene.",
+     "en": "We ate well."
+    },
+    {
+     "tl": "Si sono viste molte cose nuove.",
+     "en": "Many new things were seen."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "La lettera è stato scritta da Anna.",
+   "right": {
+    "tl": "La lettera è stata scritta da Anna.",
+    "en": "The letter was written by Anna."
+   },
+   "why": "Both stata and scritta agree."
+  },
+  {
+   "wrong": "Sono stato dato un premio.",
+   "right": {
+    "tl": "Mi hanno dato un premio.",
+    "en": "I was given a prize."
+   },
+   "why": "An indirect object cannot be the subject."
+  },
+  {
+   "wrong": "Il negozio è venuto chiuso ieri.",
+   "right": {
+    "tl": "Il negozio è stato chiuso ieri.",
+    "en": "The shop was closed yesterday."
+   },
+   "why": "Venire works only in simple tenses."
+  },
+  {
+   "wrong": "In Italia si mangia molti spaghetti.",
+   "right": {
+    "tl": "In Italia si mangiano molti spaghetti.",
+    "en": "In Italy people eat a lot of spaghetti."
+   },
+   "why": "The verb agrees with spaghetti."
+  }
+ ],
+ "cheat": [
+  "essere plus participle, both agree.",
+  "by: da.",
+  "venire: only simple tenses. andare: must be.",
+  "si: the verb agrees with the thing.",
+  "people in general: si è stanchi, ci si alza."
+ ]
+}

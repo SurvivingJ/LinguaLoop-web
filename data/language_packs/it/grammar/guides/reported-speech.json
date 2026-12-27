@@ -1,0 +1,161 @@
+{
+ "topic": "reported-speech",
+ "summary": "To report what someone says now, just add che: dice che è stanco. After a past verb the tenses usually move back: presente becomes imperfetto, passato prossimo becomes trapassato, futuro becomes condizionale passato. Yes or no questions take se, orders take di plus infinitive. Words such as I, my, here and tomorrow change too.",
+ "subs": [
+  {
+   "key": "present",
+   "label": "dice che è stanco",
+   "focus": "no tense change after a present main verb."
+  },
+  {
+   "key": "past-shift",
+   "label": "ha detto che era stanco, che aveva mangiato",
+   "focus": "typical errors: ha detto che ha mangiato ieri with a distant past, ha detto che è for then."
+  },
+  {
+   "key": "future",
+   "label": "ha detto che sarebbe venuto",
+   "focus": "typical errors: ha detto che verrebbe, che verrà about a past moment."
+  },
+  {
+   "key": "questions",
+   "label": "mi ha chiesto se avevo fame, dove abitavo",
+   "focus": "typical errors: mi ha chiesto che avevo fame, dove abitavo io?"
+  },
+  {
+   "key": "orders",
+   "label": "mi ha detto di aspettare",
+   "focus": "typical errors: mi ha detto aspettare, che aspetto."
+  },
+  {
+   "key": "words",
+   "label": "il giorno dopo, il giorno prima, lì, suo",
+   "focus": "typical errors: ha detto che domani with a past day."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "present",
+   "rule": "After a verb in the present the tenses stay the same; only the person changes.",
+   "examples": [
+    {
+     "tl": "Marta dice: ho fame. Marta dice che ha fame.",
+     "en": "Marta says she's hungry."
+    },
+    {
+     "tl": "Dicono che pioverà.",
+     "en": "They say it will rain."
+    }
+   ]
+  },
+  {
+   "sub": "past-shift",
+   "rule": "After a past verb, presente usually becomes imperfetto and passato prossimo becomes trapassato; the presente can stay if the thing is still true now.",
+   "examples": [
+    {
+     "tl": "Ha detto che era stanco.",
+     "en": "He said he was tired."
+    },
+    {
+     "tl": "Ha detto che aveva perso il treno.",
+     "en": "He said he had missed the train."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "After a past verb, futuro becomes condizionale passato; the futuro can stay only if the moment is still to come.",
+   "examples": [
+    {
+     "tl": "Ha detto che sarebbe tornata presto.",
+     "en": "She said she would come back early."
+    },
+    {
+     "tl": "Sapevo che avrebbe piovuto.",
+     "en": "I knew it would rain."
+    }
+   ]
+  },
+  {
+   "sub": "questions",
+   "rule": "Yes or no questions are reported with se; other questions keep their question word.",
+   "examples": [
+    {
+     "tl": "Mi ha chiesto se avevo fame.",
+     "en": "He asked me if I was hungry."
+    },
+    {
+     "tl": "Mi ha chiesto dove abitavo.",
+     "en": "She asked me where I lived."
+    }
+   ]
+  },
+  {
+   "sub": "orders",
+   "rule": "Orders and requests are reported with di plus infinitive.",
+   "examples": [
+    {
+     "tl": "Mi ha detto di aspettare.",
+     "en": "He told me to wait."
+    },
+    {
+     "tl": "Ci ha chiesto di non gridare.",
+     "en": "She asked us not to shout."
+    }
+   ]
+  },
+  {
+   "sub": "words",
+   "rule": "Change the person and the words for time and place: domani, il giorno dopo; ieri, il giorno prima; qui, lì.",
+   "examples": [
+    {
+     "tl": "Ha detto che sarebbe partito il giorno dopo.",
+     "en": "He said he would leave the next day."
+    },
+    {
+     "tl": "Disse che sua madre era lì.",
+     "en": "She said her mother was there."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mi ha chiesto che avevo sete.",
+   "right": {
+    "tl": "Mi ha chiesto se avevo sete.",
+    "en": "He asked me if I was thirsty."
+   },
+   "why": "A yes or no question takes se."
+  },
+  {
+   "wrong": "Il medico mi ha detto che riposo.",
+   "right": {
+    "tl": "Il medico mi ha detto di riposare.",
+    "en": "The doctor told me to rest."
+   },
+   "why": "An order takes di plus infinitive."
+  },
+  {
+   "wrong": "Un anno fa Ugo ha detto che verrà a trovarmi, ma non è venuto.",
+   "right": {
+    "tl": "Un anno fa Ugo ha detto che sarebbe venuto a trovarmi, ma non è venuto.",
+    "en": "A year ago Ugo said he would come and see me, but he didn't."
+   },
+   "why": "Future seen from the past: condizionale passato."
+  },
+  {
+   "wrong": "Anna ha detto che mio fratello era malato, parlando di Luca, il fratello di Anna.",
+   "right": {
+    "tl": "Anna ha detto che suo fratello era malato, parlando di Luca, il fratello di Anna.",
+    "en": "Anna said her brother was ill, talking about Luca, Anna's brother."
+   },
+   "why": "My becomes her: suo."
+  }
+ ],
+ "cheat": [
+  "Statement: che. Yes or no question: se. Order: di plus infinitive.",
+  "è, era; ha fatto, aveva fatto; farà, avrebbe fatto.",
+  "domani: il giorno dopo. ieri: il giorno prima."
+ ]
+}

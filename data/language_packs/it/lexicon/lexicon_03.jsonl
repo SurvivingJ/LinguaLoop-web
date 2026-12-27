@@ -1,484 +1,484 @@
-{"lemma": "figlia", "pos": "noun", "level": "A1", "zipf": 5.13, "hint": "daughter", "rank": 701}
-{"lemma": "errore", "pos": "noun", "level": "A2", "zipf": 5.13, "hint": "mistake, error", "rank": 702}
-{"lemma": "aumentare", "pos": "verb", "level": "B1", "zipf": 5.13, "hint": "to increase", "rank": 703}
-{"lemma": "romano", "pos": "adjective", "level": "B1", "zipf": 5.13, "hint": "Roman", "rank": 704}
-{"lemma": "romano", "pos": "noun", "level": "B2", "zipf": 5.13, "hint": "Roman (person)", "rank": 704}
-{"lemma": "settore", "pos": "noun", "level": "B1", "zipf": 5.13, "hint": "sector", "rank": 705}
+{"lemma": "figlia", "pos": "noun", "level": "A1", "zipf": 5.13, "hint": "daughter", "rank": 701, "gender": "f", "theme": "family", "level_evidence": "both ratings"}
+{"lemma": "errore", "pos": "noun", "level": "A1", "zipf": 5.13, "hint": "mistake, error", "rank": 702, "gender": "m", "theme": "school-work", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "aumentare", "pos": "verb", "level": "B1", "zipf": 5.13, "hint": "to increase", "rank": 703, "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "romano", "pos": "adjective", "level": "A2", "zipf": 5.13, "hint": "Roman", "rank": 704, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "romano", "pos": "noun", "level": "B1", "zipf": 5.13, "hint": "Roman (person)", "rank": 704, "gender": "m", "theme": "carried over from the first list", "level_evidence": "ratings B2 and A2: middle"}
+{"lemma": "settore", "pos": "noun", "level": "B1", "zipf": 5.13, "hint": "sector", "rank": 705, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "all", "drop": true, "reason": "English intrusion", "rank": 706}
-{"lemma": "calcio", "pos": "noun", "level": "A2", "zipf": 5.13, "hint": "football, soccer (kick)", "rank": 707}
-{"lemma": "web", "pos": "noun", "level": "B1", "zipf": 5.13, "hint": "web, internet", "rank": 708}
-{"lemma": "lontano", "pos": "adjective", "level": "A2", "zipf": 5.13, "hint": "far, distant", "rank": 709}
-{"lemma": "lontano", "pos": "adverb", "level": "A2", "zipf": 5.13, "hint": "far away", "rank": 709}
-{"lemma": "fuoco", "pos": "noun", "level": "A2", "zipf": 5.13, "hint": "fire", "rank": 710}
-{"lemma": "fermare", "pos": "verb", "level": "A2", "zipf": 5.13, "hint": "to stop", "rank": 711}
-{"lemma": "totale", "pos": "adjective", "level": "B1", "zipf": 5.13, "hint": "total", "rank": 712}
-{"lemma": "totale", "pos": "noun", "level": "B1", "zipf": 5.13, "hint": "total", "rank": 712}
-{"lemma": "mantenere", "pos": "verb", "level": "B1", "zipf": 5.13, "hint": "to keep, to maintain", "rank": 713}
-{"lemma": "eccetera", "pos": "adverb", "level": "B1", "zipf": 5.13, "hint": "etcetera, and so on", "rank": 714}
-{"lemma": "sesso", "pos": "noun", "level": "B1", "zipf": 5.12, "hint": "sex", "rank": 715}
-{"lemma": "campagna", "pos": "noun", "level": "A2", "zipf": 5.12, "hint": "countryside (campaign)", "rank": 716}
-{"lemma": "definire", "pos": "verb", "level": "B1", "zipf": 5.12, "hint": "to define", "rank": 717}
+{"lemma": "calcio", "pos": "noun", "level": "A1", "zipf": 5.13, "hint": "football, soccer (kick)", "rank": 707, "gender": "m", "theme": "leisure", "level_evidence": "both ratings"}
+{"lemma": "web", "pos": "noun", "level": "A2", "zipf": 5.13, "hint": "web, internet", "rank": 708, "gender": "m", "theme": "media-tech", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "lontano", "pos": "adjective", "level": "A1", "zipf": 5.13, "hint": "far, distant", "rank": 709, "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "lontano", "pos": "adverb", "level": "A1", "zipf": 5.13, "hint": "far away", "rank": 709, "theme": "grammar", "level_evidence": "both ratings"}
+{"lemma": "fuoco", "pos": "noun", "level": "A2", "zipf": 5.13, "hint": "fire", "rank": 710, "gender": "m", "theme": "nature-weather", "level_evidence": "both ratings"}
+{"lemma": "fermare", "pos": "verb", "level": "A2", "zipf": 5.13, "hint": "to stop", "rank": 711, "theme": "travel", "level_evidence": "both ratings"}
+{"lemma": "totale", "pos": "adjective", "level": "A2", "zipf": 5.13, "hint": "total", "rank": 712, "theme": "general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "totale", "pos": "noun", "level": "B1", "zipf": 5.13, "hint": "total", "rank": 712, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "mantenere", "pos": "verb", "level": "B1", "zipf": 5.13, "hint": "to keep, to maintain", "rank": 713, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "eccetera", "pos": "adverb", "level": "A2", "zipf": 5.13, "hint": "etcetera, and so on", "rank": 714, "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "sesso", "pos": "noun", "level": "B1", "zipf": 5.12, "hint": "sex", "rank": 715, "gender": "m", "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "campagna", "pos": "noun", "level": "A1", "zipf": 5.12, "hint": "countryside (campaign)", "rank": 716, "gender": "f", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "definire", "pos": "verb", "level": "B1", "zipf": 5.12, "hint": "to define", "rank": 717, "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "cosi", "drop": true, "reason": "unaccented variant of così, already kept", "rank": 718}
-{"lemma": "internet", "pos": "noun", "level": "A2", "zipf": 5.12, "hint": "internet", "rank": 719}
-{"lemma": "personaggio", "pos": "noun", "level": "B1", "zipf": 5.12, "hint": "character (in a story); personage", "rank": 720}
-{"lemma": "ridere", "pos": "verb", "level": "A2", "zipf": 5.12, "hint": "to laugh", "rank": 721}
-{"lemma": "spesa", "pos": "noun", "level": "A2", "zipf": 5.12, "hint": "shopping; expense", "rank": 722}
-{"lemma": "conseguenza", "pos": "noun", "level": "B1", "zipf": 5.12, "hint": "consequence", "rank": 723}
-{"lemma": "finale", "pos": "adjective", "level": "B1", "zipf": 5.11, "hint": "final", "rank": 724}
-{"lemma": "finale", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "final (match)", "rank": 724}
-{"lemma": "cane", "pos": "noun", "level": "A1", "zipf": 5.11, "hint": "dog", "rank": 725}
-{"lemma": "maniera", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "manner, way", "rank": 726}
-{"lemma": "obiettivo", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "goal, objective", "rank": 727}
-{"lemma": "obiettivo", "pos": "adjective", "level": "B2", "zipf": 5.11, "hint": "objective", "rank": 727}
-{"lemma": "costa", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "coast", "rank": 728}
-{"lemma": "lista", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "list", "rank": 729}
-{"lemma": "culturale", "pos": "adjective", "level": "B1", "zipf": 5.11, "hint": "cultural", "rank": 730}
-{"lemma": "età", "pos": "noun", "level": "A1", "zipf": 5.11, "hint": "age", "rank": 731}
-{"lemma": "qua", "pos": "adverb", "level": "A1", "zipf": 5.11, "hint": "here, over here", "rank": 732}
-{"lemma": "università", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "university", "rank": 733}
+{"lemma": "internet", "pos": "noun", "level": "A1", "zipf": 5.12, "hint": "internet", "rank": 719, "gender": "m", "theme": "school-work", "level_evidence": "both ratings"}
+{"lemma": "personaggio", "pos": "noun", "level": "A2", "zipf": 5.12, "hint": "character (in a story); personage", "rank": 720, "gender": "m", "theme": "leisure-culture", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "ridere", "pos": "verb", "level": "A1", "zipf": 5.12, "hint": "to laugh", "rank": 721, "theme": "relationships-people", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "spesa", "pos": "noun", "level": "A1", "zipf": 5.12, "hint": "shopping; expense", "rank": 722, "gender": "f", "theme": "shopping", "level_evidence": "both ratings"}
+{"lemma": "conseguenza", "pos": "noun", "level": "B1", "zipf": 5.12, "hint": "consequence", "rank": 723, "gender": "f", "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "finale", "pos": "adjective", "level": "B1", "zipf": 5.11, "hint": "final", "rank": 724, "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "finale", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "final (match)", "rank": 724, "gender": "m", "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "cane", "pos": "noun", "level": "A1", "zipf": 5.11, "hint": "dog", "rank": 725, "gender": "m", "theme": "family", "level_evidence": "both ratings"}
+{"lemma": "maniera", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "manner, way", "rank": 726, "gender": "f", "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "obiettivo", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "goal, objective", "rank": 727, "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "obiettivo", "pos": "adjective", "level": "B2", "zipf": 5.11, "hint": "objective", "rank": 727, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "costa", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "coast", "rank": 728, "gender": "f", "theme": "nature-weather", "level_evidence": "both ratings"}
+{"lemma": "lista", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "list", "rank": 729, "gender": "f", "theme": "general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "culturale", "pos": "adjective", "level": "B1", "zipf": 5.11, "hint": "cultural", "rank": 730, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "età", "pos": "noun", "level": "A1", "zipf": 5.11, "hint": "age", "rank": 731, "gender": "f", "theme": "identity", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "qua", "pos": "adverb", "level": "A1", "zipf": 5.11, "hint": "here, over here", "rank": 732, "theme": "grammar", "level_evidence": "both ratings"}
+{"lemma": "università", "pos": "noun", "level": "A1", "zipf": 5.11, "hint": "university", "rank": 733, "gender": "f", "theme": "town", "level_evidence": "both ratings"}
 {"lemma": "vaio", "drop": true, "reason": "fragment: vai, form of andare, already kept", "rank": 734}
-{"lemma": "famoso", "pos": "adjective", "level": "A2", "zipf": 5.11, "hint": "famous", "rank": 735}
-{"lemma": "capitare", "pos": "verb", "level": "B1", "zipf": 5.11, "hint": "to happen (to someone); to end up", "rank": 736}
-{"lemma": "studente", "pos": "noun", "level": "A1", "zipf": 5.11, "hint": "student", "rank": 737}
-{"lemma": "natura", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "nature", "rank": 738}
-{"lemma": "stampa", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "press; printing", "rank": 739}
-{"lemma": "tirare", "pos": "verb", "level": "A2", "zipf": 5.11, "hint": "to pull; to throw", "rank": 740}
-{"lemma": "dieci", "pos": "numeral", "level": "A1", "zipf": 5.11, "hint": "ten", "rank": 741}
-{"lemma": "mostra", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "exhibition", "rank": 742}
-{"lemma": "studiare", "pos": "verb", "level": "A1", "zipf": 5.11, "hint": "to study", "rank": 743}
-{"lemma": "destra", "pos": "noun", "level": "B1", "zipf": 5.1, "hint": "right-hand side; the political right", "rank": 744}
-{"lemma": "successivo", "pos": "adjective", "level": "B1", "zipf": 5.1, "hint": "next, following", "rank": 745}
-{"lemma": "guida", "pos": "noun", "level": "B1", "zipf": 5.1, "hint": "guide; driving", "rank": 746}
-{"lemma": "ricco", "pos": "adjective", "level": "A2", "zipf": 5.1, "hint": "rich", "rank": 747}
-{"lemma": "formare", "pos": "verb", "level": "B1", "zipf": 5.1, "hint": "to form", "rank": 748}
-{"lemma": "interessare", "pos": "verb", "level": "B1", "zipf": 5.1, "hint": "to interest; to matter", "rank": 749}
-{"lemma": "interessante", "pos": "adjective", "level": "A2", "zipf": 5.1, "hint": "interesting", "rank": 750}
-{"lemma": "presa", "pos": "noun", "level": "B1", "zipf": 5.1, "hint": "grip; socket, outlet", "rank": 751}
-{"lemma": "cibo", "pos": "noun", "level": "A1", "zipf": 5.1, "hint": "food", "rank": 752}
-{"lemma": "smettere", "pos": "verb", "level": "A2", "zipf": 5.1, "hint": "to stop (doing something)", "rank": 753}
+{"lemma": "famoso", "pos": "adjective", "level": "A1", "zipf": 5.11, "hint": "famous", "rank": 735, "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "capitare", "pos": "verb", "level": "B1", "zipf": 5.11, "hint": "to happen (to someone); to end up", "rank": 736, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "studente", "pos": "noun", "level": "A1", "zipf": 5.11, "hint": "student", "rank": 737, "gender": "m", "theme": "school-work", "level_evidence": "both ratings"}
+{"lemma": "natura", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "nature", "rank": 738, "gender": "f", "theme": "nature-weather", "level_evidence": "both ratings"}
+{"lemma": "stampa", "pos": "noun", "level": "B1", "zipf": 5.11, "hint": "press; printing", "rank": 739, "gender": "f", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "tirare", "pos": "verb", "level": "A2", "zipf": 5.11, "hint": "to pull; to throw", "rank": 740, "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "dieci", "pos": "numeral", "level": "A1", "zipf": 5.11, "hint": "ten", "rank": 741, "theme": "numbers", "level_evidence": "both ratings"}
+{"lemma": "mostra", "pos": "noun", "level": "A2", "zipf": 5.11, "hint": "exhibition", "rank": 742, "gender": "f", "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "studiare", "pos": "verb", "level": "A1", "zipf": 5.11, "hint": "to study", "rank": 743, "theme": "school-work", "level_evidence": "both ratings"}
+{"lemma": "destra", "pos": "noun", "level": "A1", "zipf": 5.1, "hint": "right-hand side; the political right", "rank": 744, "gender": "f", "theme": "grammar", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "successivo", "pos": "adjective", "level": "B1", "zipf": 5.1, "hint": "next, following", "rank": 745, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "guida", "pos": "noun", "level": "A2", "zipf": 5.1, "hint": "guide; driving", "rank": 746, "gender": "f", "theme": "city-services", "level_evidence": "both ratings"}
+{"lemma": "ricco", "pos": "adjective", "level": "A1", "zipf": 5.1, "hint": "rich", "rank": 747, "theme": "shopping-money", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "formare", "pos": "verb", "level": "B1", "zipf": 5.1, "hint": "to form", "rank": 748, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "interessare", "pos": "verb", "level": "A2", "zipf": 5.1, "hint": "to interest; to matter", "rank": 749, "theme": "verbs-general", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "interessante", "pos": "adjective", "level": "A1", "zipf": 5.1, "hint": "interesting", "rank": 750, "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "presa", "pos": "noun", "level": "B1", "zipf": 5.1, "hint": "grip; socket, outlet", "rank": 751, "gender": "f", "theme": "house-housing", "level_evidence": "both ratings"}
+{"lemma": "cibo", "pos": "noun", "level": "A1", "zipf": 5.1, "hint": "food", "rank": 752, "gender": "m", "theme": "food", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "smettere", "pos": "verb", "level": "A2", "zipf": 5.1, "hint": "to stop (doing something)", "rank": 753, "theme": "verbs-general", "level_evidence": "both ratings"}
 {"lemma": "and", "drop": true, "reason": "English intrusion", "rank": 754}
 {"lemma": "maria", "drop": true, "reason": "proper name", "rank": 755}
-{"lemma": "soltanto", "pos": "adverb", "level": "B1", "zipf": 5.1, "hint": "only", "rank": 756}
+{"lemma": "soltanto", "pos": "adverb", "level": "A2", "zipf": 5.1, "hint": "only", "rank": 756, "theme": "grammar-connectors", "level_evidence": "both ratings"}
 {"lemma": "twitter", "drop": true, "reason": "proper name (platform)", "rank": 757}
-{"lemma": "vendere", "pos": "verb", "level": "A2", "zipf": 5.1, "hint": "to sell", "rank": 758}
-{"lemma": "duro", "pos": "adjective", "level": "A2", "zipf": 5.1, "hint": "hard; tough", "rank": 759}
-{"lemma": "fornire", "pos": "verb", "level": "B1", "zipf": 5.1, "hint": "to provide, to supply", "rank": 760}
-{"lemma": "vittima", "pos": "noun", "level": "B1", "zipf": 5.1, "hint": "victim", "rank": 761}
-{"lemma": "direttore", "pos": "noun", "level": "B1", "zipf": 5.1, "hint": "director, manager", "rank": 762}
-{"lemma": "normale", "pos": "adjective", "level": "A2", "zipf": 5.09, "hint": "normal", "rank": 763}
-{"lemma": "grave", "pos": "adjective", "level": "B1", "zipf": 5.09, "hint": "serious, grave", "rank": 764}
-{"lemma": "togliere", "pos": "verb", "level": "B1", "zipf": 5.09, "hint": "to take off, to remove", "rank": 765}
-{"lemma": "diretta", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "live broadcast", "rank": 766}
-{"lemma": "premio", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "prize, award", "rank": 767}
-{"lemma": "danno", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "damage, harm", "rank": 768}
-{"lemma": "commissione", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "commission; committee", "rank": 769}
-{"lemma": "finalmente", "pos": "adverb", "level": "A2", "zipf": 5.09, "hint": "finally", "rank": 770}
-{"lemma": "ovviamente", "pos": "adverb", "level": "B1", "zipf": 5.09, "hint": "obviously", "rank": 771}
-{"lemma": "semplicemente", "pos": "adverb", "level": "B1", "zipf": 5.09, "hint": "simply", "rank": 772}
-{"lemma": "segno", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "sign", "rank": 773}
-{"lemma": "salvare", "pos": "verb", "level": "B1", "zipf": 5.09, "hint": "to save, to rescue", "rank": 774}
-{"lemma": "telefono", "pos": "noun", "level": "A1", "zipf": 5.09, "hint": "telephone, phone", "rank": 775}
-{"lemma": "origine", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "origin", "rank": 776}
-{"lemma": "contare", "pos": "verb", "level": "A2", "zipf": 5.09, "hint": "to count; to matter", "rank": 777}
-{"lemma": "compagnia", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "company; companionship", "rank": 778}
-{"lemma": "opinione", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "opinion", "rank": 779}
-{"lemma": "matrimonio", "pos": "noun", "level": "A2", "zipf": 5.09, "hint": "marriage; wedding", "rank": 780}
-{"lemma": "condividere", "pos": "verb", "level": "B1", "zipf": 5.09, "hint": "to share", "rank": 781}
-{"lemma": "bravo", "pos": "adjective", "level": "A1", "zipf": 5.08, "hint": "good, capable (bravo! = well done)", "rank": 782}
-{"lemma": "dichiarare", "pos": "verb", "level": "B1", "zipf": 5.08, "hint": "to declare, to state", "rank": 783}
-{"lemma": "elemento", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "element", "rank": 784}
-{"lemma": "attuale", "pos": "adjective", "level": "B1", "zipf": 5.08, "hint": "current, present", "rank": 785}
-{"lemma": "comunicazione", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "communication", "rank": 786}
-{"lemma": "operazione", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "operation", "rank": 787}
-{"lemma": "riferimento", "pos": "noun", "level": "B2", "zipf": 5.08, "hint": "reference", "rank": 788}
-{"lemma": "unire", "pos": "verb", "level": "B1", "zipf": 5.08, "hint": "to join, to unite", "rank": 789}
-{"lemma": "completamente", "pos": "adverb", "level": "B1", "zipf": 5.08, "hint": "completely", "rank": 790}
-{"lemma": "comunità", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "community", "rank": 791}
-{"lemma": "utile", "pos": "adjective", "level": "A2", "zipf": 5.08, "hint": "useful", "rank": 792}
-{"lemma": "colpire", "pos": "verb", "level": "B1", "zipf": 5.08, "hint": "to hit, to strike", "rank": 793}
-{"lemma": "salute", "pos": "noun", "level": "A2", "zipf": 5.08, "hint": "health", "rank": 794}
-{"lemma": "conoscenza", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "knowledge; acquaintance", "rank": 795}
-{"lemma": "merito", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "merit, credit", "rank": 796}
-{"lemma": "dimenticare", "pos": "verb", "level": "A2", "zipf": 5.07, "hint": "to forget", "rank": 797}
-{"lemma": "contrario", "pos": "adjective", "level": "B1", "zipf": 5.07, "hint": "opposite, contrary", "rank": 798}
-{"lemma": "contrario", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "opposite", "rank": 798}
-{"lemma": "figura", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "figure", "rank": 799}
-{"lemma": "produrre", "pos": "verb", "level": "B1", "zipf": 5.07, "hint": "to produce", "rank": 800}
-{"lemma": "capitale", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "capital city; capital (money)", "rank": 801}
-{"lemma": "capitale", "pos": "adjective", "level": "B2", "zipf": 5.07, "hint": "main, capital", "rank": 801}
+{"lemma": "vendere", "pos": "verb", "level": "A1", "zipf": 5.1, "hint": "to sell", "rank": 758, "theme": "shopping", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "duro", "pos": "adjective", "level": "A2", "zipf": 5.1, "hint": "hard; tough", "rank": 759, "theme": "describing-things", "level_evidence": "both ratings"}
+{"lemma": "fornire", "pos": "verb", "level": "B1", "zipf": 5.1, "hint": "to provide, to supply", "rank": 760, "theme": "work-economy", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "vittima", "pos": "noun", "level": "B1", "zipf": 5.1, "hint": "victim", "rank": 761, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "direttore", "pos": "noun", "level": "A2", "zipf": 5.1, "hint": "director, manager", "rank": 762, "gender": "m", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "normale", "pos": "adjective", "level": "A1", "zipf": 5.09, "hint": "normal", "rank": 763, "theme": "character-feelings", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "grave", "pos": "adjective", "level": "A2", "zipf": 5.09, "hint": "serious, grave", "rank": 764, "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "togliere", "pos": "verb", "level": "A2", "zipf": 5.09, "hint": "to take off, to remove", "rank": 765, "theme": "clothes-accessories", "level_evidence": "both ratings"}
+{"lemma": "diretta", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "live broadcast", "rank": 766, "gender": "f", "theme": "grammar-connectors", "level_evidence": "ratings A2 and B2: middle"}
+{"lemma": "premio", "pos": "noun", "level": "A2", "zipf": 5.09, "hint": "prize, award", "rank": 767, "gender": "m", "theme": "leisure-culture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "danno", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "damage, harm", "rank": 768, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "commissione", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "commission; committee", "rank": 769, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "finalmente", "pos": "adverb", "level": "A2", "zipf": 5.09, "hint": "finally", "rank": 770, "theme": "time-frequency", "level_evidence": "both ratings"}
+{"lemma": "ovviamente", "pos": "adverb", "level": "B1", "zipf": 5.09, "hint": "obviously", "rank": 771, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "semplicemente", "pos": "adverb", "level": "B1", "zipf": 5.09, "hint": "simply", "rank": 772, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "segno", "pos": "noun", "level": "B1", "zipf": 5.09, "hint": "sign", "rank": 773, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "salvare", "pos": "verb", "level": "A2", "zipf": 5.09, "hint": "to save, to rescue", "rank": 774, "theme": "media-tech", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "telefono", "pos": "noun", "level": "A1", "zipf": 5.09, "hint": "telephone, phone", "rank": 775, "gender": "m", "theme": "school-work", "level_evidence": "both ratings"}
+{"lemma": "origine", "pos": "noun", "level": "A2", "zipf": 5.09, "hint": "origin", "rank": 776, "gender": "f", "theme": "relationships-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "contare", "pos": "verb", "level": "A2", "zipf": 5.09, "hint": "to count; to matter", "rank": 777, "theme": "verbs-general", "level_evidence": "both ratings"}
+{"lemma": "compagnia", "pos": "noun", "level": "A2", "zipf": 5.09, "hint": "company; companionship", "rank": 778, "gender": "f", "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "opinione", "pos": "noun", "level": "A2", "zipf": 5.09, "hint": "opinion", "rank": 779, "gender": "f", "theme": "relationships-people", "level_evidence": "ratings A1 and B1: middle"}
+{"lemma": "matrimonio", "pos": "noun", "level": "A1", "zipf": 5.09, "hint": "marriage; wedding", "rank": 780, "gender": "m", "theme": "family", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "condividere", "pos": "verb", "level": "B1", "zipf": 5.09, "hint": "to share", "rank": 781, "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "bravo", "pos": "adjective", "level": "A1", "zipf": 5.08, "hint": "good, capable (bravo! = well done)", "rank": 782, "theme": "greetings", "level_evidence": "both ratings"}
+{"lemma": "dichiarare", "pos": "verb", "level": "B1", "zipf": 5.08, "hint": "to declare, to state", "rank": 783, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "elemento", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "element", "rank": 784, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "attuale", "pos": "adjective", "level": "B1", "zipf": 5.08, "hint": "current, present", "rank": 785, "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "comunicazione", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "communication", "rank": 786, "gender": "f", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "operazione", "pos": "noun", "level": "A2", "zipf": 5.08, "hint": "operation", "rank": 787, "gender": "f", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "riferimento", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "reference", "rank": 788, "gender": "m", "theme": "carried over from the first list", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "unire", "pos": "verb", "level": "A2", "zipf": 5.08, "hint": "to join, to unite", "rank": 789, "theme": "verbs-general", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "completamente", "pos": "adverb", "level": "A2", "zipf": 5.08, "hint": "completely", "rank": 790, "theme": "argument-discourse", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "comunità", "pos": "noun", "level": "B1", "zipf": 5.08, "hint": "community", "rank": 791, "gender": "f", "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "utile", "pos": "adjective", "level": "A1", "zipf": 5.08, "hint": "useful", "rank": 792, "theme": "describing-things", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "colpire", "pos": "verb", "level": "B1", "zipf": 5.08, "hint": "to hit, to strike", "rank": 793, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "salute", "pos": "noun", "level": "A1", "zipf": 5.08, "hint": "health", "rank": 794, "gender": "f", "theme": "body", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "conoscenza", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "knowledge; acquaintance", "rank": 795, "gender": "f", "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "merito", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "merit, credit", "rank": 796, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "dimenticare", "pos": "verb", "level": "A1", "zipf": 5.07, "hint": "to forget", "rank": 797, "theme": "verbs", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "contrario", "pos": "adjective", "level": "B1", "zipf": 5.07, "hint": "opposite, contrary", "rank": 798, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "contrario", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "opposite", "rank": 798, "gender": "m", "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "figura", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "figure", "rank": 799, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "produrre", "pos": "verb", "level": "B1", "zipf": 5.07, "hint": "to produce", "rank": 800, "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "capitale", "pos": "noun", "level": "A2", "zipf": 5.07, "hint": "capital city; capital (money)", "rank": 801, "gender": "m/f", "theme": "city-services", "level_evidence": "both ratings"}
+{"lemma": "capitale", "pos": "adjective", "level": "B2", "zipf": 5.07, "hint": "main, capital", "rank": 801, "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "francesco", "drop": true, "reason": "proper name", "rank": 802}
-{"lemma": "pregare", "pos": "verb", "level": "B1", "zipf": 5.07, "hint": "to pray; to beg (prego = please, you're welcome)", "rank": 803}
-{"lemma": "controllare", "pos": "verb", "level": "A2", "zipf": 5.07, "hint": "to check; to control", "rank": 804}
-{"lemma": "giornale", "pos": "noun", "level": "A2", "zipf": 5.07, "hint": "newspaper", "rank": 805}
-{"lemma": "attivo", "pos": "adjective", "level": "B1", "zipf": 5.07, "hint": "active", "rank": 806}
-{"lemma": "accettare", "pos": "verb", "level": "A2", "zipf": 5.07, "hint": "to accept", "rank": 807}
-{"lemma": "difesa", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "defence", "rank": 808}
-{"lemma": "banca", "pos": "noun", "level": "A2", "zipf": 5.07, "hint": "bank", "rank": 809}
-{"lemma": "brutto", "pos": "adjective", "level": "A1", "zipf": 5.07, "hint": "ugly; bad", "rank": 810}
-{"lemma": "accadere", "pos": "verb", "level": "B1", "zipf": 5.07, "hint": "to happen", "rank": 811}
-{"lemma": "costituire", "pos": "verb", "level": "B2", "zipf": 5.07, "hint": "to constitute, to form", "rank": 812}
-{"lemma": "guidare", "pos": "verb", "level": "A2", "zipf": 5.07, "hint": "to drive; to guide", "rank": 813}
-{"lemma": "canale", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "channel; canal", "rank": 814}
-{"lemma": "fortuna", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "luck, fortune", "rank": 815}
-{"lemma": "strano", "pos": "adjective", "level": "A2", "zipf": 5.06, "hint": "strange", "rank": 816}
-{"lemma": "grosso", "pos": "adjective", "level": "A2", "zipf": 5.06, "hint": "big, large; fat", "rank": 817}
-{"lemma": "contratto", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "contract", "rank": 818}
-{"lemma": "tecnica", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "technique", "rank": 819}
-{"lemma": "mostrare", "pos": "verb", "level": "A2", "zipf": 5.06, "hint": "to show", "rank": 820}
-{"lemma": "organizzare", "pos": "verb", "level": "B1", "zipf": 5.06, "hint": "to organise", "rank": 821}
-{"lemma": "tedesco", "pos": "adjective", "level": "A2", "zipf": 5.06, "hint": "German", "rank": 822}
-{"lemma": "tedesco", "pos": "noun", "level": "A2", "zipf": 5.06, "hint": "German (person or language)", "rank": 822}
-{"lemma": "beh", "pos": "interjection", "level": "B1", "zipf": 5.06, "hint": "well... (hesitation)", "rank": 823}
-{"lemma": "direttamente", "pos": "adverb", "level": "B1", "zipf": 5.06, "hint": "directly", "rank": 824}
-{"lemma": "sangue", "pos": "noun", "level": "A2", "zipf": 5.06, "hint": "blood", "rank": 825}
-{"lemma": "fase", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "phase", "rank": 826}
-{"lemma": "contatto", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "contact", "rank": 827}
-{"lemma": "edizione", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "edition", "rank": 828}
-{"lemma": "risultare", "pos": "verb", "level": "B1", "zipf": 5.06, "hint": "to turn out, to result", "rank": 829}
-{"lemma": "preparare", "pos": "verb", "level": "A2", "zipf": 5.06, "hint": "to prepare", "rank": 830}
-{"lemma": "metro", "pos": "noun", "level": "A2", "zipf": 5.06, "hint": "metre; metro, underground", "rank": 831}
-{"lemma": "positivo", "pos": "adjective", "level": "B1", "zipf": 5.06, "hint": "positive", "rank": 832}
-{"lemma": "argomento", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "topic, subject; argument", "rank": 833}
-{"lemma": "moderno", "pos": "adjective", "level": "A2", "zipf": 5.05, "hint": "modern", "rank": 834}
-{"lemma": "elezione", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "election", "rank": 835}
-{"lemma": "dormire", "pos": "verb", "level": "A1", "zipf": 5.05, "hint": "to sleep", "rank": 836}
-{"lemma": "decisione", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "decision", "rank": 837}
-{"lemma": "popolare", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "popular", "rank": 838}
-{"lemma": "anzi", "pos": "adverb", "level": "B1", "zipf": 5.05, "hint": "indeed, in fact; rather", "rank": 839}
-{"lemma": "crisi", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "crisis", "rank": 840}
-{"lemma": "intorno", "pos": "adverb", "level": "B1", "zipf": 5.05, "hint": "around (intorno a = around)", "rank": 841}
-{"lemma": "fermo", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "still; firm", "rank": 842}
-{"lemma": "segreto", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "secret", "rank": 843}
-{"lemma": "segreto", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "secret", "rank": 843}
-{"lemma": "attacco", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "attack", "rank": 844}
-{"lemma": "pari", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "equal, even", "rank": 845}
-{"lemma": "visita", "pos": "noun", "level": "A2", "zipf": 5.05, "hint": "visit", "rank": 846}
-{"lemma": "vittoria", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "victory", "rank": 847}
-{"lemma": "apparire", "pos": "verb", "level": "B1", "zipf": 5.05, "hint": "to appear", "rank": 848}
-{"lemma": "limite", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "limit", "rank": 849}
-{"lemma": "cielo", "pos": "noun", "level": "A2", "zipf": 5.05, "hint": "sky; heaven", "rank": 850}
-{"lemma": "impresa", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "company, enterprise; undertaking", "rank": 851}
-{"lemma": "russo", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "Russian", "rank": 852}
-{"lemma": "russo", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "Russian (person or language)", "rank": 852}
-{"lemma": "abbandonare", "pos": "verb", "level": "B1", "zipf": 5.04, "hint": "to abandon, to leave", "rank": 853}
-{"lemma": "minimo", "pos": "adjective", "level": "B1", "zipf": 5.04, "hint": "minimum, least", "rank": 854}
-{"lemma": "minimo", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "minimum", "rank": 854}
-{"lemma": "critica", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "criticism; review", "rank": 855}
-{"lemma": "sezione", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "section", "rank": 856}
-{"lemma": "colpo", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "blow, hit; shot", "rank": 857}
+{"lemma": "pregare", "pos": "verb", "level": "B1", "zipf": 5.07, "hint": "to pray; to beg (prego = please, you're welcome)", "rank": 803, "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "controllare", "pos": "verb", "level": "A2", "zipf": 5.07, "hint": "to check; to control", "rank": 804, "theme": "verbs-general", "level_evidence": "both ratings"}
+{"lemma": "giornale", "pos": "noun", "level": "A1", "zipf": 5.07, "hint": "newspaper", "rank": 805, "gender": "m", "theme": "school-work", "level_evidence": "both ratings"}
+{"lemma": "attivo", "pos": "adjective", "level": "A2", "zipf": 5.07, "hint": "active", "rank": 806, "theme": "character-feelings", "level_evidence": "both ratings"}
+{"lemma": "accettare", "pos": "verb", "level": "A2", "zipf": 5.07, "hint": "to accept", "rank": 807, "theme": "verbs-general", "level_evidence": "both ratings"}
+{"lemma": "difesa", "pos": "noun", "level": "B1", "zipf": 5.07, "hint": "defence", "rank": 808, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "banca", "pos": "noun", "level": "A1", "zipf": 5.07, "hint": "bank", "rank": 809, "gender": "f", "theme": "town", "level_evidence": "both ratings"}
+{"lemma": "brutto", "pos": "adjective", "level": "A1", "zipf": 5.07, "hint": "ugly; bad", "rank": 810, "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "accadere", "pos": "verb", "level": "B1", "zipf": 5.07, "hint": "to happen", "rank": 811, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "costituire", "pos": "verb", "level": "B2", "zipf": 5.07, "hint": "to constitute, to form", "rank": 812, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "guidare", "pos": "verb", "level": "A1", "zipf": 5.07, "hint": "to drive; to guide", "rank": 813, "theme": "travel", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "canale", "pos": "noun", "level": "A2", "zipf": 5.07, "hint": "channel; canal", "rank": 814, "gender": "m", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "fortuna", "pos": "noun", "level": "A1", "zipf": 5.07, "hint": "luck, fortune", "rank": 815, "gender": "f", "theme": "character-feelings", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "strano", "pos": "adjective", "level": "A1", "zipf": 5.06, "hint": "strange", "rank": 816, "theme": "character-feelings", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "grosso", "pos": "adjective", "level": "A2", "zipf": 5.06, "hint": "big, large; fat", "rank": 817, "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "contratto", "pos": "noun", "level": "A2", "zipf": 5.06, "hint": "contract", "rank": 818, "gender": "m", "theme": "work", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "tecnica", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "technique", "rank": 819, "gender": "f", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "mostrare", "pos": "verb", "level": "A1", "zipf": 5.06, "hint": "to show", "rank": 820, "theme": "verbs-general", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "organizzare", "pos": "verb", "level": "A2", "zipf": 5.06, "hint": "to organise", "rank": 821, "theme": "verbs-general", "level_evidence": "both ratings"}
+{"lemma": "tedesco", "pos": "adjective", "level": "A1", "zipf": 5.06, "hint": "German", "rank": 822, "theme": "identity", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "tedesco", "pos": "noun", "level": "A2", "zipf": 5.06, "hint": "German (person or language)", "rank": 822, "gender": "m", "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "beh", "pos": "interjection", "level": "A2", "zipf": 5.06, "hint": "well... (hesitation)", "rank": 823, "theme": "argument-discourse", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "direttamente", "pos": "adverb", "level": "A2", "zipf": 5.06, "hint": "directly", "rank": 824, "theme": "argument-discourse", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "sangue", "pos": "noun", "level": "A2", "zipf": 5.06, "hint": "blood", "rank": 825, "gender": "m", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "fase", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "phase", "rank": 826, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "contatto", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "contact", "rank": 827, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "edizione", "pos": "noun", "level": "B1", "zipf": 5.06, "hint": "edition", "rank": 828, "gender": "f", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "risultare", "pos": "verb", "level": "B1", "zipf": 5.06, "hint": "to turn out, to result", "rank": 829, "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "preparare", "pos": "verb", "level": "A1", "zipf": 5.06, "hint": "to prepare", "rank": 830, "theme": "daily-routine", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "metro", "pos": "noun", "level": "A1", "zipf": 5.06, "hint": "metre; metro, underground", "rank": 831, "gender": "m/f", "theme": "transport", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "positivo", "pos": "adjective", "level": "A2", "zipf": 5.06, "hint": "positive", "rank": 832, "theme": "general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "argomento", "pos": "noun", "level": "A2", "zipf": 5.06, "hint": "topic, subject; argument", "rank": 833, "gender": "m", "theme": "argument-discourse", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "moderno", "pos": "adjective", "level": "A2", "zipf": 5.05, "hint": "modern", "rank": 834, "theme": "describing-things", "level_evidence": "both ratings"}
+{"lemma": "elezione", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "election", "rank": 835, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "dormire", "pos": "verb", "level": "A1", "zipf": 5.05, "hint": "to sleep", "rank": 836, "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "decisione", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "decision", "rank": 837, "gender": "f", "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "popolare", "pos": "adjective", "level": "A2", "zipf": 5.05, "hint": "popular", "rank": 838, "theme": "describing-things", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "anzi", "pos": "adverb", "level": "A2", "zipf": 5.05, "hint": "indeed, in fact; rather", "rank": 839, "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "crisi", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "crisis", "rank": 840, "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "intorno", "pos": "adverb", "level": "A2", "zipf": 5.05, "hint": "around (intorno a = around)", "rank": 841, "theme": "city-services", "level_evidence": "both ratings"}
+{"lemma": "fermo", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "still; firm", "rank": 842, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "segreto", "pos": "noun", "level": "A2", "zipf": 5.05, "hint": "secret", "rank": 843, "gender": "m", "theme": "relationships-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "segreto", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "secret", "rank": 843, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "attacco", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "attack", "rank": 844, "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "pari", "pos": "adjective", "level": "B1", "zipf": 5.05, "hint": "equal, even", "rank": 845, "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "visita", "pos": "noun", "level": "A2", "zipf": 5.05, "hint": "visit", "rank": 846, "gender": "f", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "vittoria", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "victory", "rank": 847, "gender": "f", "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "apparire", "pos": "verb", "level": "B1", "zipf": 5.05, "hint": "to appear", "rank": 848, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "limite", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "limit", "rank": 849, "gender": "m", "theme": "city-travel", "level_evidence": "both ratings"}
+{"lemma": "cielo", "pos": "noun", "level": "A1", "zipf": 5.05, "hint": "sky; heaven", "rank": 850, "gender": "m", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "impresa", "pos": "noun", "level": "B1", "zipf": 5.05, "hint": "company, enterprise; undertaking", "rank": 851, "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "russo", "pos": "adjective", "level": "A1", "zipf": 5.05, "hint": "Russian", "rank": 852, "theme": "identity", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "russo", "pos": "noun", "level": "A2", "zipf": 5.05, "hint": "Russian (person or language)", "rank": 852, "gender": "m", "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "abbandonare", "pos": "verb", "level": "B1", "zipf": 5.04, "hint": "to abandon, to leave", "rank": 853, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "minimo", "pos": "adjective", "level": "B1", "zipf": 5.04, "hint": "minimum, least", "rank": 854, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "minimo", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "minimum", "rank": 854, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "critica", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "criticism; review", "rank": 855, "gender": "f", "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "sezione", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "section", "rank": 856, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "colpo", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "blow, hit; shot", "rank": 857, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "culo", "drop": true, "reason": "vulgar word (arse)", "rank": 858}
-{"lemma": "entro", "pos": "preposition", "level": "B1", "zipf": 5.04, "hint": "within, by (a deadline)", "rank": 859}
+{"lemma": "entro", "pos": "preposition", "level": "A2", "zipf": 5.04, "hint": "within, by (a deadline)", "rank": 859, "theme": "grammar-connectors", "level_evidence": "both ratings"}
 {"lemma": "fin", "drop": true, "reason": "truncated form of fino, already kept", "rank": 860}
-{"lemma": "proprietà", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "property; ownership", "rank": 861}
-{"lemma": "sicuramente", "pos": "adverb", "level": "B1", "zipf": 5.04, "hint": "surely, certainly", "rank": 862}
-{"lemma": "intervento", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "intervention; speech; operation", "rank": 863}
-{"lemma": "materia", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "subject (at school); matter", "rank": 864}
-{"lemma": "superare", "pos": "verb", "level": "B1", "zipf": 5.04, "hint": "to pass, to overcome; to exceed", "rank": 865}
-{"lemma": "offerta", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "offer", "rank": 866}
-{"lemma": "associazione", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "association", "rank": 867}
-{"lemma": "stella", "pos": "noun", "level": "A2", "zipf": 5.04, "hint": "star", "rank": 868}
-{"lemma": "malattia", "pos": "noun", "level": "A2", "zipf": 5.04, "hint": "illness, disease", "rank": 869}
-{"lemma": "coppia", "pos": "noun", "level": "A2", "zipf": 5.04, "hint": "couple, pair", "rank": 870}
-{"lemma": "scoperto", "pos": "adjective", "level": "B2", "zipf": 5.04, "hint": "uncovered, exposed", "rank": 871}
-{"lemma": "gestire", "pos": "verb", "level": "B1", "zipf": 5.04, "hint": "to manage, to run", "rank": 872}
-{"lemma": "artista", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "artist", "rank": 873}
-{"lemma": "complesso", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "complex", "rank": 874}
-{"lemma": "complesso", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "complex", "rank": 874}
-{"lemma": "riferire", "pos": "verb", "level": "B2", "zipf": 5.03, "hint": "to report (riferirsi a = to refer to)", "rank": 875}
-{"lemma": "religioso", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "religious", "rank": 876}
-{"lemma": "sposare", "pos": "verb", "level": "A2", "zipf": 5.03, "hint": "to marry", "rank": 877}
-{"lemma": "mattina", "pos": "noun", "level": "A1", "zipf": 5.03, "hint": "morning", "rank": 878}
-{"lemma": "nazione", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "nation", "rank": 879}
-{"lemma": "inviare", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to send", "rank": 880}
-{"lemma": "aria", "pos": "noun", "level": "A2", "zipf": 5.03, "hint": "air", "rank": 881}
-{"lemma": "soggetto", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "subject", "rank": 882}
-{"lemma": "soggetto", "pos": "adjective", "level": "B2", "zipf": 5.03, "hint": "subject to", "rank": 882}
+{"lemma": "proprietà", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "property; ownership", "rank": 861, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "sicuramente", "pos": "adverb", "level": "A2", "zipf": 5.04, "hint": "surely, certainly", "rank": 862, "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "intervento", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "intervention; speech; operation", "rank": 863, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "materia", "pos": "noun", "level": "A1", "zipf": 5.04, "hint": "subject (at school); matter", "rank": 864, "gender": "f", "theme": "school-study", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "superare", "pos": "verb", "level": "B1", "zipf": 5.04, "hint": "to pass, to overcome; to exceed", "rank": 865, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "offerta", "pos": "noun", "level": "A1", "zipf": 5.04, "hint": "offer", "rank": 866, "gender": "f", "theme": "shopping-money", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "associazione", "pos": "noun", "level": "B1", "zipf": 5.04, "hint": "association", "rank": 867, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "stella", "pos": "noun", "level": "A1", "zipf": 5.04, "hint": "star", "rank": 868, "gender": "f", "theme": "nature-weather", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "malattia", "pos": "noun", "level": "A2", "zipf": 5.04, "hint": "illness, disease", "rank": 869, "gender": "f", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "coppia", "pos": "noun", "level": "A1", "zipf": 5.04, "hint": "couple, pair", "rank": 870, "gender": "f", "theme": "relationships-people", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "scoperto", "pos": "adjective", "level": "B2", "zipf": 5.04, "hint": "uncovered, exposed", "rank": 871, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "gestire", "pos": "verb", "level": "B1", "zipf": 5.04, "hint": "to manage, to run", "rank": 872, "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "artista", "pos": "noun", "level": "A1", "zipf": 5.03, "hint": "artist", "rank": 873, "gender": "m/f", "theme": "work", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "complesso", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "complex", "rank": 874, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "complesso", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "complex", "rank": 874, "gender": "m", "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "riferire", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to report (riferirsi a = to refer to)", "rank": 875, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "religioso", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "religious", "rank": 876, "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "sposare", "pos": "verb", "level": "A2", "zipf": 5.03, "hint": "to marry", "rank": 877, "theme": "relationships-people", "level_evidence": "both ratings"}
+{"lemma": "mattina", "pos": "noun", "level": "A1", "zipf": 5.03, "hint": "morning", "rank": 878, "gender": "f", "theme": "time", "level_evidence": "both ratings"}
+{"lemma": "nazione", "pos": "noun", "level": "A2", "zipf": 5.03, "hint": "nation", "rank": 879, "gender": "f", "theme": "relationships-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "inviare", "pos": "verb", "level": "A2", "zipf": 5.03, "hint": "to send", "rank": 880, "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "aria", "pos": "noun", "level": "A2", "zipf": 5.03, "hint": "air", "rank": 881, "gender": "f", "theme": "nature-weather", "level_evidence": "both ratings"}
+{"lemma": "soggetto", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "subject", "rank": 882, "gender": "m", "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "soggetto", "pos": "adjective", "level": "B2", "zipf": 5.03, "hint": "subject to", "rank": 882, "theme": "carried over from the first list", "level_evidence": "both ratings"}
 {"lemma": "giovanni", "drop": true, "reason": "proper name", "rank": 883}
-{"lemma": "infine", "pos": "adverb", "level": "B1", "zipf": 5.03, "hint": "finally, in the end", "rank": 884}
-{"lemma": "là", "pos": "adverb", "level": "A1", "zipf": 5.03, "hint": "there, over there", "rank": 885}
+{"lemma": "infine", "pos": "adverb", "level": "A2", "zipf": 5.03, "hint": "finally, in the end", "rank": 884, "theme": "time-frequency", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "là", "pos": "adverb", "level": "A1", "zipf": 5.03, "hint": "there, over there", "rank": 885, "theme": "grammar", "level_evidence": "both ratings"}
 {"lemma": "morte", "drop": true, "reason": "morte noun already in lexicon", "rank": 886}
-{"lemma": "qualunque", "pos": "determiner", "level": "B1", "zipf": 5.03, "hint": "any, whatever", "rank": 887}
-{"lemma": "costringere", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to force, to compel", "rank": 888}
-{"lemma": "affrontare", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to face, to tackle", "rank": 889}
-{"lemma": "ammettere", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to admit", "rank": 890}
-{"lemma": "raccogliere", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to collect, to gather; to pick up", "rank": 891}
-{"lemma": "costruzione", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "construction, building", "rank": 892}
-{"lemma": "originale", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "original", "rank": 893}
-{"lemma": "legare", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to tie, to bind; to link", "rank": 894}
-{"lemma": "girare", "pos": "verb", "level": "A2", "zipf": 5.03, "hint": "to turn; to go around; to film", "rank": 895}
-{"lemma": "cliente", "pos": "noun", "level": "A2", "zipf": 5.03, "hint": "customer, client", "rank": 896}
-{"lemma": "doppio", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "double", "rank": 897}
-{"lemma": "doppio", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "double", "rank": 897}
-{"lemma": "disponibile", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "available", "rank": 898}
-{"lemma": "metodo", "pos": "noun", "level": "B1", "zipf": 5.02, "hint": "method", "rank": 899}
-{"lemma": "registrare", "pos": "verb", "level": "B1", "zipf": 5.02, "hint": "to record; to register", "rank": 900}
-{"lemma": "lavoratore", "pos": "noun", "level": "B1", "zipf": 5.02, "hint": "worker", "rank": 901}
-{"lemma": "episodio", "pos": "noun", "level": "B1", "zipf": 5.02, "hint": "episode", "rank": 902}
-{"lemma": "sognare", "pos": "verb", "level": "A2", "zipf": 5.02, "hint": "to dream", "rank": 903}
-{"lemma": "basare", "pos": "verb", "level": "B1", "zipf": 5.02, "hint": "to base (basarsi su = to be based on)", "rank": 904}
+{"lemma": "qualunque", "pos": "determiner", "level": "B1", "zipf": 5.03, "hint": "any, whatever", "rank": 887, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "costringere", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to force, to compel", "rank": 888, "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "affrontare", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to face, to tackle", "rank": 889, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "ammettere", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to admit", "rank": 890, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "raccogliere", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to collect, to gather; to pick up", "rank": 891, "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "costruzione", "pos": "noun", "level": "B1", "zipf": 5.03, "hint": "construction, building", "rank": 892, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "originale", "pos": "adjective", "level": "B1", "zipf": 5.03, "hint": "original", "rank": 893, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "legare", "pos": "verb", "level": "B1", "zipf": 5.03, "hint": "to tie, to bind; to link", "rank": 894, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "girare", "pos": "verb", "level": "A1", "zipf": 5.03, "hint": "to turn; to go around; to film", "rank": 895, "theme": "city-services", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "cliente", "pos": "noun", "level": "A2", "zipf": 5.03, "hint": "customer, client", "rank": 896, "gender": "m/f", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "doppio", "pos": "adjective", "level": "A2", "zipf": 5.03, "hint": "double", "rank": 897, "theme": "describing-things", "level_evidence": "both ratings"}
+{"lemma": "doppio", "pos": "noun", "level": "A2", "zipf": 5.03, "hint": "double", "rank": 897, "gender": "m", "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "disponibile", "pos": "adjective", "level": "A2", "zipf": 5.03, "hint": "available", "rank": 898, "theme": "feelings-character", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "metodo", "pos": "noun", "level": "B1", "zipf": 5.02, "hint": "method", "rank": 899, "gender": "m", "theme": "education-knowledge", "level_evidence": "both ratings"}
+{"lemma": "registrare", "pos": "verb", "level": "B1", "zipf": 5.02, "hint": "to record; to register", "rank": 900, "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "lavoratore", "pos": "noun", "level": "A2", "zipf": 5.02, "hint": "worker", "rank": 901, "gender": "m", "theme": "work", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "episodio", "pos": "noun", "level": "B1", "zipf": 5.02, "hint": "episode", "rank": 902, "gender": "m", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "sognare", "pos": "verb", "level": "A2", "zipf": 5.02, "hint": "to dream", "rank": 903, "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "basare", "pos": "verb", "level": "B1", "zipf": 5.02, "hint": "to base (basarsi su = to be based on)", "rank": 904, "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "alcun", "drop": true, "reason": "truncated form of alcuno, already kept", "rank": 905}
-{"lemma": "assolutamente", "pos": "adverb", "level": "B1", "zipf": 5.02, "hint": "absolutely", "rank": 906}
-{"lemma": "oh", "pos": "interjection", "level": "A2", "zipf": 5.02, "hint": "oh", "rank": 907}
+{"lemma": "assolutamente", "pos": "adverb", "level": "B1", "zipf": 5.02, "hint": "absolutely", "rank": 906, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "oh", "pos": "interjection", "level": "A1", "zipf": 5.02, "hint": "oh", "rank": 907, "theme": "greetings", "level_evidence": "both ratings"}
 {"lemma": "to", "drop": true, "reason": "English intrusion", "rank": 908}
-{"lemma": "speranza", "pos": "noun", "level": "B1", "zipf": 5.02, "hint": "hope", "rank": 909}
-{"lemma": "tradizione", "pos": "noun", "level": "B1", "zipf": 5.02, "hint": "tradition", "rank": 910}
-{"lemma": "memoria", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "memory", "rank": 911}
-{"lemma": "direzione", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "direction; management", "rank": 912}
-{"lemma": "anima", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "soul", "rank": 913}
-{"lemma": "recente", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "recent", "rank": 914}
-{"lemma": "toccare", "pos": "verb", "level": "A2", "zipf": 5.01, "hint": "to touch; to be one's turn", "rank": 915}
-{"lemma": "principe", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "prince", "rank": 916}
-{"lemma": "minore", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "smaller, lesser; minor", "rank": 917}
-{"lemma": "minore", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "minor (underage person)", "rank": 917}
-{"lemma": "cambio", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "change; exchange; gear", "rank": 918}
-{"lemma": "perfetto", "pos": "adjective", "level": "A2", "zipf": 5.01, "hint": "perfect", "rank": 919}
-{"lemma": "difficoltà", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "difficulty", "rank": 920}
+{"lemma": "speranza", "pos": "noun", "level": "A2", "zipf": 5.02, "hint": "hope", "rank": 909, "gender": "f", "theme": "character-feelings", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "tradizione", "pos": "noun", "level": "A2", "zipf": 5.02, "hint": "tradition", "rank": 910, "gender": "f", "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "memoria", "pos": "noun", "level": "A2", "zipf": 5.01, "hint": "memory", "rank": 911, "gender": "f", "theme": "school-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "direzione", "pos": "noun", "level": "A2", "zipf": 5.01, "hint": "direction; management", "rank": 912, "gender": "f", "theme": "city-travel", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "anima", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "soul", "rank": 913, "gender": "f", "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "recente", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "recent", "rank": 914, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "toccare", "pos": "verb", "level": "A2", "zipf": 5.01, "hint": "to touch; to be one's turn", "rank": 915, "theme": "verbs-general", "level_evidence": "both ratings"}
+{"lemma": "principe", "pos": "noun", "level": "A2", "zipf": 5.01, "hint": "prince", "rank": 916, "gender": "m", "theme": "society", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "minore", "pos": "adjective", "level": "A2", "zipf": 5.01, "hint": "smaller, lesser; minor", "rank": 917, "theme": "describing-things", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "minore", "pos": "noun", "level": "B2", "zipf": 5.01, "hint": "minor (underage person)", "rank": 917, "gender": "m/f", "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "cambio", "pos": "noun", "level": "A2", "zipf": 5.01, "hint": "change; exchange; gear", "rank": 918, "gender": "m", "theme": "shopping-money", "level_evidence": "both ratings"}
+{"lemma": "perfetto", "pos": "adjective", "level": "A1", "zipf": 5.01, "hint": "perfect", "rank": 919, "theme": "describing-things", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "difficoltà", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "difficulty", "rank": 920, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "firenze", "drop": true, "reason": "proper name (city)", "rank": 921}
-{"lemma": "scendere", "pos": "verb", "level": "A2", "zipf": 5.01, "hint": "to go down; to get off", "rank": 922}
-{"lemma": "privare", "pos": "verb", "level": "B2", "zipf": 5.01, "hint": "to deprive", "rank": 923}
-{"lemma": "categoria", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "category", "rank": 924}
-{"lemma": "responsabile", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "responsible", "rank": 925}
-{"lemma": "responsabile", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "person in charge, manager", "rank": 925}
-{"lemma": "completo", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "complete, full", "rank": 926}
-{"lemma": "distanza", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "distance", "rank": 927}
-{"lemma": "palazzo", "pos": "noun", "level": "A2", "zipf": 5.01, "hint": "building; palace", "rank": 928}
-{"lemma": "ministero", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "ministry", "rank": 929}
-{"lemma": "scientifico", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "scientific", "rank": 930}
-{"lemma": "descrivere", "pos": "verb", "level": "B1", "zipf": 5.01, "hint": "to describe", "rank": 931}
-{"lemma": "raccolto", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "harvest", "rank": 932}
-{"lemma": "raccolta", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "collection, gathering", "rank": 932}
-{"lemma": "cristiano", "pos": "adjective", "level": "B1", "zipf": 5.0, "hint": "Christian", "rank": 933}
-{"lemma": "cristiano", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "Christian", "rank": 933}
-{"lemma": "caldo", "pos": "adjective", "level": "A1", "zipf": 5.0, "hint": "hot, warm", "rank": 934}
-{"lemma": "caldo", "pos": "noun", "level": "A2", "zipf": 5.0, "hint": "heat", "rank": 934}
-{"lemma": "sacco", "pos": "noun", "level": "A2", "zipf": 5.0, "hint": "bag, sack (un sacco di = a lot of)", "rank": 935}
-{"lemma": "verde", "pos": "adjective", "level": "A1", "zipf": 5.0, "hint": "green", "rank": 936}
-{"lemma": "scienza", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "science", "rank": 937}
-{"lemma": "fondamentale", "pos": "adjective", "level": "B1", "zipf": 5.0, "hint": "fundamental, essential", "rank": 938}
-{"lemma": "monte", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "mountain, mount", "rank": 939}
-{"lemma": "norma", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "rule, norm", "rank": 940}
-{"lemma": "affermare", "pos": "verb", "level": "B1", "zipf": 5.0, "hint": "to state, to affirm", "rank": 941}
-{"lemma": "vento", "pos": "noun", "level": "A2", "zipf": 5.0, "hint": "wind", "rank": 942}
-{"lemma": "gara", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "race, competition", "rank": 943}
-{"lemma": "dunque", "pos": "conjunction", "level": "B1", "zipf": 5.0, "hint": "therefore, so; well then", "rank": 944}
-{"lemma": "esattamente", "pos": "adverb", "level": "B1", "zipf": 5.0, "hint": "exactly", "rank": 945}
+{"lemma": "scendere", "pos": "verb", "level": "A1", "zipf": 5.01, "hint": "to go down; to get off", "rank": 922, "theme": "travel", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "privare", "pos": "verb", "level": "B2", "zipf": 5.01, "hint": "to deprive", "rank": 923, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "categoria", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "category", "rank": 924, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "responsabile", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "responsible", "rank": 925, "theme": "feelings-character", "level_evidence": "both ratings"}
+{"lemma": "responsabile", "pos": "noun", "level": "A2", "zipf": 5.01, "hint": "person in charge, manager", "rank": 925, "gender": "m/f", "theme": "work", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "completo", "pos": "adjective", "level": "A2", "zipf": 5.01, "hint": "complete, full", "rank": 926, "theme": "general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "distanza", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "distance", "rank": 927, "gender": "f", "theme": "city-travel", "level_evidence": "both ratings"}
+{"lemma": "palazzo", "pos": "noun", "level": "A2", "zipf": 5.01, "hint": "building; palace", "rank": 928, "gender": "m", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "ministero", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "ministry", "rank": 929, "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "scientifico", "pos": "adjective", "level": "B1", "zipf": 5.01, "hint": "scientific", "rank": 930, "theme": "education-knowledge", "level_evidence": "both ratings"}
+{"lemma": "descrivere", "pos": "verb", "level": "A2", "zipf": 5.01, "hint": "to describe", "rank": 931, "theme": "education-knowledge", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "raccolto", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "harvest", "rank": 932, "gender": "m", "theme": "nature-environment", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "raccolta", "pos": "noun", "level": "B1", "zipf": 5.01, "hint": "collection, gathering", "rank": 932, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "cristiano", "pos": "adjective", "level": "A2", "zipf": 5.0, "hint": "Christian", "rank": 933, "theme": "society", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "cristiano", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "Christian", "rank": 933, "gender": "m", "theme": "carried over from the first list", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "caldo", "pos": "adjective", "level": "A1", "zipf": 5.0, "hint": "hot, warm", "rank": 934, "theme": "weather-nature", "level_evidence": "both ratings"}
+{"lemma": "caldo", "pos": "noun", "level": "A1", "zipf": 5.0, "hint": "heat", "rank": 934, "gender": "m", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "sacco", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "bag, sack (un sacco di = a lot of)", "rank": 935, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "verde", "pos": "adjective", "level": "A1", "zipf": 5.0, "hint": "green", "rank": 936, "theme": "clothes", "level_evidence": "both ratings"}
+{"lemma": "scienza", "pos": "noun", "level": "A1", "zipf": 5.0, "hint": "science", "rank": 937, "gender": "f", "theme": "school-study", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "fondamentale", "pos": "adjective", "level": "B1", "zipf": 5.0, "hint": "fundamental, essential", "rank": 938, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "monte", "pos": "noun", "level": "A2", "zipf": 5.0, "hint": "mountain, mount", "rank": 939, "gender": "m", "theme": "nature-environment", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "norma", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "rule, norm", "rank": 940, "gender": "f", "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "affermare", "pos": "verb", "level": "B1", "zipf": 5.0, "hint": "to state, to affirm", "rank": 941, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "vento", "pos": "noun", "level": "A1", "zipf": 5.0, "hint": "wind", "rank": 942, "gender": "m", "theme": "weather-nature", "level_evidence": "both ratings"}
+{"lemma": "gara", "pos": "noun", "level": "A2", "zipf": 5.0, "hint": "race, competition", "rank": 943, "gender": "f", "theme": "leisure-culture", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "dunque", "pos": "conjunction", "level": "B1", "zipf": 5.0, "hint": "therefore, so; well then", "rank": 944, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "esattamente", "pos": "adverb", "level": "A2", "zipf": 5.0, "hint": "exactly", "rank": 945, "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "germania", "drop": true, "reason": "proper name (country)", "rank": 946}
 {"lemma": "social", "drop": true, "reason": "English intrusion (social media fragment)", "rank": 947}
-{"lemma": "discussione", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "discussion; argument", "rank": 948}
-{"lemma": "disposizione", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "arrangement; disposal", "rank": 949}
-{"lemma": "commerciale", "pos": "adjective", "level": "B1", "zipf": 5.0, "hint": "commercial", "rank": 950}
-{"lemma": "risolvere", "pos": "verb", "level": "B1", "zipf": 5.0, "hint": "to solve, to resolve", "rank": 951}
-{"lemma": "invitare", "pos": "verb", "level": "A2", "zipf": 5.0, "hint": "to invite", "rank": 952}
-{"lemma": "giornalista", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "journalist", "rank": 953}
-{"lemma": "riforma", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "reform", "rank": 954}
-{"lemma": "battaglia", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "battle", "rank": 955}
-{"lemma": "stabilire", "pos": "verb", "level": "B1", "zipf": 4.99, "hint": "to establish; to decide", "rank": 956}
-{"lemma": "tecnologia", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "technology", "rank": 957}
-{"lemma": "includere", "pos": "verb", "level": "B1", "zipf": 4.99, "hint": "to include", "rank": 958}
-{"lemma": "regno", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "kingdom, reign", "rank": 959}
-{"lemma": "chiunque", "pos": "pronoun", "level": "B1", "zipf": 4.99, "hint": "anyone, whoever", "rank": 960}
-{"lemma": "giustizia", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "justice", "rank": 961}
-{"lemma": "mille", "pos": "numeral", "level": "A1", "zipf": 4.99, "hint": "thousand", "rank": 962}
-{"lemma": "ovvero", "pos": "conjunction", "level": "B2", "zipf": 4.99, "hint": "or rather, that is; or", "rank": 963}
-{"lemma": "radio", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "radio", "rank": 964}
-{"lemma": "isola", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "island", "rank": 965}
-{"lemma": "peso", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "weight", "rank": 966}
-{"lemma": "cinese", "pos": "adjective", "level": "B1", "zipf": 4.99, "hint": "Chinese", "rank": 967}
-{"lemma": "cinese", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "Chinese (person or language)", "rank": 967}
-{"lemma": "organizzazione", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "organisation", "rank": 968}
-{"lemma": "straniero", "pos": "adjective", "level": "B1", "zipf": 4.99, "hint": "foreign", "rank": 969}
-{"lemma": "straniero", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "foreigner, stranger", "rank": 969}
-{"lemma": "lezione", "pos": "noun", "level": "A1", "zipf": 4.99, "hint": "lesson", "rank": 970}
-{"lemma": "teatro", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "theatre", "rank": 971}
-{"lemma": "muro", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "wall", "rank": 972}
-{"lemma": "appunto", "pos": "adverb", "level": "B1", "zipf": 4.98, "hint": "exactly, precisely", "rank": 973}
-{"lemma": "appunto", "pos": "noun", "level": "B2", "zipf": 4.98, "hint": "note (appunti = notes)", "rank": 973}
-{"lemma": "caratteristica", "pos": "noun", "level": "B1", "zipf": 4.98, "hint": "characteristic, feature", "rank": 974}
-{"lemma": "citare", "pos": "verb", "level": "B1", "zipf": 4.98, "hint": "to quote, to cite; to mention", "rank": 975}
-{"lemma": "dolce", "pos": "adjective", "level": "A2", "zipf": 4.98, "hint": "sweet", "rank": 976}
-{"lemma": "dolce", "pos": "noun", "level": "A2", "zipf": 4.98, "hint": "dessert, sweet", "rank": 976}
-{"lemma": "fila", "pos": "noun", "level": "A2", "zipf": 4.98, "hint": "queue, line, row", "rank": 977}
+{"lemma": "discussione", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "discussion; argument", "rank": 948, "gender": "f", "theme": "education-knowledge", "level_evidence": "both ratings"}
+{"lemma": "disposizione", "pos": "noun", "level": "B1", "zipf": 5.0, "hint": "arrangement; disposal", "rank": 949, "gender": "f", "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "commerciale", "pos": "adjective", "level": "B1", "zipf": 5.0, "hint": "commercial", "rank": 950, "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "risolvere", "pos": "verb", "level": "A2", "zipf": 5.0, "hint": "to solve, to resolve", "rank": 951, "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "invitare", "pos": "verb", "level": "A1", "zipf": 5.0, "hint": "to invite", "rank": 952, "theme": "relationships-people", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "giornalista", "pos": "noun", "level": "A1", "zipf": 5.0, "hint": "journalist", "rank": 953, "gender": "m/f", "theme": "work", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "riforma", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "reform", "rank": 954, "gender": "f", "theme": "law-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "battaglia", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "battle", "rank": 955, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "stabilire", "pos": "verb", "level": "B1", "zipf": 4.99, "hint": "to establish; to decide", "rank": 956, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "tecnologia", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "technology", "rank": 957, "gender": "f", "theme": "media-tech", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "includere", "pos": "verb", "level": "B1", "zipf": 4.99, "hint": "to include", "rank": 958, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "regno", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "kingdom, reign", "rank": 959, "gender": "m", "theme": "law-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "chiunque", "pos": "pronoun", "level": "B1", "zipf": 4.99, "hint": "anyone, whoever", "rank": 960, "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "giustizia", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "justice", "rank": 961, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "mille", "pos": "numeral", "level": "A1", "zipf": 4.99, "hint": "thousand", "rank": 962, "theme": "numbers", "level_evidence": "both ratings"}
+{"lemma": "ovvero", "pos": "conjunction", "level": "B1", "zipf": 4.99, "hint": "or rather, that is; or", "rank": 963, "theme": "argument-discourse", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "radio", "pos": "noun", "level": "A1", "zipf": 4.99, "hint": "radio", "rank": 964, "gender": "f", "theme": "leisure", "level_evidence": "both ratings"}
+{"lemma": "isola", "pos": "noun", "level": "A1", "zipf": 4.99, "hint": "island", "rank": 965, "gender": "f", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "peso", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "weight", "rank": 966, "gender": "m", "theme": "appearance", "level_evidence": "both ratings"}
+{"lemma": "cinese", "pos": "adjective", "level": "A1", "zipf": 4.99, "hint": "Chinese", "rank": 967, "theme": "identity", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "cinese", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "Chinese (person or language)", "rank": 967, "gender": "m", "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "organizzazione", "pos": "noun", "level": "B1", "zipf": 4.99, "hint": "organisation", "rank": 968, "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "straniero", "pos": "adjective", "level": "A1", "zipf": 4.99, "hint": "foreign", "rank": 969, "theme": "identity", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "straniero", "pos": "noun", "level": "A2", "zipf": 4.99, "hint": "foreigner, stranger", "rank": 969, "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "lezione", "pos": "noun", "level": "A1", "zipf": 4.99, "hint": "lesson", "rank": 970, "gender": "f", "theme": "school-work", "level_evidence": "both ratings"}
+{"lemma": "teatro", "pos": "noun", "level": "A1", "zipf": 4.99, "hint": "theatre", "rank": 971, "gender": "m", "theme": "town", "level_evidence": "both ratings"}
+{"lemma": "muro", "pos": "noun", "level": "A1", "zipf": 4.99, "hint": "wall", "rank": 972, "gender": "m", "theme": "house-furniture", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "appunto", "pos": "adverb", "level": "B1", "zipf": 4.98, "hint": "exactly, precisely", "rank": 973, "theme": "argument-discourse", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "appunto", "pos": "noun", "level": "A2", "zipf": 4.98, "hint": "note (appunti = notes)", "rank": 973, "gender": "m", "theme": "school-study", "level_evidence": "both ratings"}
+{"lemma": "caratteristica", "pos": "noun", "level": "B1", "zipf": 4.98, "hint": "characteristic, feature", "rank": 974, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "citare", "pos": "verb", "level": "B1", "zipf": 4.98, "hint": "to quote, to cite; to mention", "rank": 975, "theme": "argument-discourse", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "dolce", "pos": "adjective", "level": "A1", "zipf": 4.98, "hint": "sweet", "rank": 976, "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "dolce", "pos": "noun", "level": "A1", "zipf": 4.98, "hint": "dessert, sweet", "rank": 976, "gender": "m", "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "fila", "pos": "noun", "level": "A2", "zipf": 4.98, "hint": "queue, line, row", "rank": 977, "gender": "f", "theme": "city-services", "level_evidence": "both ratings"}
 {"lemma": "andato", "drop": true, "reason": "participle of andare, already kept", "rank": 978}
 {"lemma": "bologna", "drop": true, "reason": "proper name (city)", "rank": 979}
-{"lemma": "capacità", "pos": "noun", "level": "B1", "zipf": 4.98, "hint": "ability, capacity", "rank": 980}
+{"lemma": "capacità", "pos": "noun", "level": "B1", "zipf": 4.98, "hint": "ability, capacity", "rank": 980, "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
 {"lemma": "on", "drop": true, "reason": "English intrusion", "rank": 981}
 {"lemma": "paolo", "drop": true, "reason": "proper name", "rank": 982}
-{"lemma": "sé", "pos": "pronoun", "level": "B1", "zipf": 4.98, "hint": "oneself, himself, herself", "rank": 983}
-{"lemma": "privato", "pos": "adjective", "level": "B1", "zipf": 4.98, "hint": "private", "rank": 984}
-{"lemma": "privato", "pos": "noun", "level": "B2", "zipf": 4.98, "hint": "private individual", "rank": 984}
-{"lemma": "profilo", "pos": "noun", "level": "B1", "zipf": 4.98, "hint": "profile", "rank": 985}
-{"lemma": "prevedere", "pos": "verb", "level": "B1", "zipf": 4.98, "hint": "to foresee, to expect; to provide for", "rank": 986}
-{"lemma": "esame", "pos": "noun", "level": "A2", "zipf": 4.98, "hint": "exam", "rank": 987}
-{"lemma": "bocca", "pos": "noun", "level": "A2", "zipf": 4.98, "hint": "mouth", "rank": 988}
-{"lemma": "affare", "pos": "noun", "level": "B1", "zipf": 4.98, "hint": "deal, business; affair", "rank": 989}
-{"lemma": "sedere", "pos": "verb", "level": "A2", "zipf": 4.97, "hint": "to sit (sedersi)", "rank": 990}
-{"lemma": "accesso", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "access, entry", "rank": 991}
-{"lemma": "concetto", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "concept", "rank": 992}
-{"lemma": "legale", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "legal", "rank": 993}
-{"lemma": "sorella", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "sister", "rank": 994}
-{"lemma": "aereo", "pos": "noun", "level": "A2", "zipf": 4.97, "hint": "aeroplane", "rank": 995}
-{"lemma": "energia", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "energy", "rank": 996}
-{"lemma": "massa", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "mass; crowd", "rank": 997}
-{"lemma": "gay", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "gay", "rank": 998}
-{"lemma": "gay", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "gay person", "rank": 998}
-{"lemma": "sette", "pos": "numeral", "level": "A1", "zipf": 4.97, "hint": "seven", "rank": 999}
-{"lemma": "tardi", "pos": "adverb", "level": "A1", "zipf": 4.97, "hint": "late", "rank": 1000}
+{"lemma": "sé", "pos": "pronoun", "level": "A2", "zipf": 4.98, "hint": "oneself, himself, herself", "rank": 983, "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "privato", "pos": "adjective", "level": "A2", "zipf": 4.98, "hint": "private", "rank": 984, "theme": "describing-things", "level_evidence": "both ratings"}
+{"lemma": "privato", "pos": "noun", "level": "B2", "zipf": 4.98, "hint": "private individual", "rank": 984, "gender": "m", "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "profilo", "pos": "noun", "level": "A2", "zipf": 4.98, "hint": "profile", "rank": 985, "gender": "m", "theme": "media-tech", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "prevedere", "pos": "verb", "level": "B1", "zipf": 4.98, "hint": "to foresee, to expect; to provide for", "rank": 986, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "esame", "pos": "noun", "level": "A1", "zipf": 4.98, "hint": "exam", "rank": 987, "gender": "m", "theme": "school-work", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "bocca", "pos": "noun", "level": "A1", "zipf": 4.98, "hint": "mouth", "rank": 988, "gender": "f", "theme": "body", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "affare", "pos": "noun", "level": "B1", "zipf": 4.98, "hint": "deal, business; affair", "rank": 989, "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "sedere", "pos": "verb", "level": "A2", "zipf": 4.97, "hint": "to sit (sedersi)", "rank": 990, "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "accesso", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "access, entry", "rank": 991, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "concetto", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "concept", "rank": 992, "gender": "m", "theme": "education-knowledge", "level_evidence": "both ratings"}
+{"lemma": "legale", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "legal", "rank": 993, "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "sorella", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "sister", "rank": 994, "gender": "f", "theme": "family", "level_evidence": "both ratings"}
+{"lemma": "aereo", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "aeroplane", "rank": 995, "gender": "m", "theme": "transport", "level_evidence": "both ratings"}
+{"lemma": "energia", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "energy", "rank": 996, "gender": "f", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "massa", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "mass; crowd", "rank": 997, "gender": "f", "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "gay", "pos": "adjective", "level": "A2", "zipf": 4.97, "hint": "gay", "rank": 998, "theme": "relationships-society", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "gay", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "gay person", "rank": 998, "gender": "m", "theme": "carried over from the first list", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "sette", "pos": "numeral", "level": "A1", "zipf": 4.97, "hint": "seven", "rank": 999, "theme": "numbers", "level_evidence": "both ratings"}
+{"lemma": "tardi", "pos": "adverb", "level": "A1", "zipf": 4.97, "hint": "late", "rank": 1000, "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "york", "drop": true, "reason": "proper name", "rank": 1001}
-{"lemma": "falso", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "false, fake", "rank": 1002}
-{"lemma": "ambiente", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "environment; setting", "rank": 1003}
-{"lemma": "marito", "pos": "noun", "level": "A2", "zipf": 4.97, "hint": "husband", "rank": 1004}
-{"lemma": "esterno", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "external, outside", "rank": 1005}
-{"lemma": "regionale", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "regional", "rank": 1006}
-{"lemma": "dolore", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "pain; grief", "rank": 1007}
-{"lemma": "stazione", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "station", "rank": 1008}
-{"lemma": "egli", "pos": "pronoun", "level": "B2", "zipf": 4.97, "hint": "he (formal, written)", "rank": 1009}
-{"lemma": "rompere", "pos": "verb", "level": "A2", "zipf": 4.97, "hint": "to break", "rank": 1010}
-{"lemma": "domenica", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "Sunday", "rank": 1011}
-{"lemma": "carattere", "pos": "noun", "level": "B1", "zipf": 4.97, "hint": "character, personality; character (letter)", "rank": 1012}
-{"lemma": "previsto", "pos": "adjective", "level": "B1", "zipf": 4.96, "hint": "planned, expected", "rank": 1013}
-{"lemma": "tecnico", "pos": "adjective", "level": "B1", "zipf": 4.96, "hint": "technical", "rank": 1014}
-{"lemma": "tecnico", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "technician", "rank": 1014}
-{"lemma": "economia", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "economy; economics; saving", "rank": 1015}
-{"lemma": "porre", "pos": "verb", "level": "B2", "zipf": 4.96, "hint": "to put, to place; to pose", "rank": 1016}
-{"lemma": "passaggio", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "passage; lift, ride", "rank": 1017}
-{"lemma": "dollaro", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "dollar", "rank": 1018}
-{"lemma": "teoria", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "theory", "rank": 1019}
+{"lemma": "falso", "pos": "adjective", "level": "A2", "zipf": 4.97, "hint": "false, fake", "rank": 1002, "theme": "argument-discourse", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "ambiente", "pos": "noun", "level": "A2", "zipf": 4.97, "hint": "environment; setting", "rank": 1003, "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "marito", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "husband", "rank": 1004, "gender": "m", "theme": "family", "level_evidence": "both ratings"}
+{"lemma": "esterno", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "external, outside", "rank": 1005, "theme": "house-housing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "regionale", "pos": "adjective", "level": "B1", "zipf": 4.97, "hint": "regional", "rank": 1006, "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "dolore", "pos": "noun", "level": "A2", "zipf": 4.97, "hint": "pain; grief", "rank": 1007, "gender": "m", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "stazione", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "station", "rank": 1008, "gender": "f", "theme": "town", "level_evidence": "both ratings"}
+{"lemma": "egli", "pos": "pronoun", "level": "B2", "zipf": 4.97, "hint": "he (formal, written)", "rank": 1009, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "rompere", "pos": "verb", "level": "A2", "zipf": 4.97, "hint": "to break", "rank": 1010, "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "domenica", "pos": "noun", "level": "A1", "zipf": 4.97, "hint": "Sunday", "rank": 1011, "gender": "f", "theme": "time", "level_evidence": "both ratings"}
+{"lemma": "carattere", "pos": "noun", "level": "A2", "zipf": 4.97, "hint": "character, personality; character (letter)", "rank": 1012, "gender": "m", "theme": "character-feelings", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "previsto", "pos": "adjective", "level": "B1", "zipf": 4.96, "hint": "planned, expected", "rank": 1013, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "tecnico", "pos": "adjective", "level": "B1", "zipf": 4.96, "hint": "technical", "rank": 1014, "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "tecnico", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "technician", "rank": 1014, "gender": "m", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "economia", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "economy; economics; saving", "rank": 1015, "gender": "f", "theme": "school-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "porre", "pos": "verb", "level": "B2", "zipf": 4.96, "hint": "to put, to place; to pose", "rank": 1016, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "passaggio", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "passage; lift, ride", "rank": 1017, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "dollaro", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "dollar", "rank": 1018, "gender": "m", "theme": "general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "teoria", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "theory", "rank": 1019, "gender": "f", "theme": "education-knowledge", "level_evidence": "both ratings"}
 {"lemma": "farsi", "drop": true, "reason": "reflexive form of fare, already kept", "rank": 1020}
-{"lemma": "paio", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "pair", "rank": 1021}
-{"lemma": "peggio", "pos": "adverb", "level": "B1", "zipf": 4.96, "hint": "worse", "rank": 1022}
-{"lemma": "purtroppo", "pos": "adverb", "level": "A2", "zipf": 4.96, "hint": "unfortunately", "rank": 1023}
-{"lemma": "voto", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "vote; mark, grade", "rank": 1024}
-{"lemma": "diretto", "pos": "adjective", "level": "B1", "zipf": 4.96, "hint": "direct", "rank": 1025}
-{"lemma": "diretto", "pos": "noun", "level": "B2", "zipf": 4.96, "hint": "direct train", "rank": 1025}
-{"lemma": "consentire", "pos": "verb", "level": "B1", "zipf": 4.96, "hint": "to allow, to permit", "rank": 1026}
+{"lemma": "paio", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "pair", "rank": 1021, "gender": "m", "theme": "clothes-accessories", "level_evidence": "both ratings"}
+{"lemma": "peggio", "pos": "adverb", "level": "A2", "zipf": 4.96, "hint": "worse", "rank": 1022, "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "purtroppo", "pos": "adverb", "level": "A2", "zipf": 4.96, "hint": "unfortunately", "rank": 1023, "theme": "character-feelings", "level_evidence": "both ratings"}
+{"lemma": "voto", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "vote; mark, grade", "rank": 1024, "gender": "m", "theme": "school-study", "level_evidence": "both ratings"}
+{"lemma": "diretto", "pos": "adjective", "level": "A2", "zipf": 4.96, "hint": "direct", "rank": 1025, "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "diretto", "pos": "noun", "level": "B2", "zipf": 4.96, "hint": "direct train", "rank": 1025, "gender": "m", "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "consentire", "pos": "verb", "level": "B1", "zipf": 4.96, "hint": "to allow, to permit", "rank": 1026, "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "contenuto", "drop": true, "reason": "contenuto noun already in lexicon", "rank": 1027}
-{"lemma": "permesso", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "permission; permit (permesso! = excuse me)", "rank": 1028}
-{"lemma": "lega", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "league; alloy", "rank": 1029}
-{"lemma": "spagnolo", "pos": "adjective", "level": "A2", "zipf": 4.96, "hint": "Spanish", "rank": 1030}
-{"lemma": "spagnolo", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "Spanish (person or language)", "rank": 1030}
-{"lemma": "nave", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "ship", "rank": 1031}
-{"lemma": "capello", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "hair", "rank": 1032}
-{"lemma": "combattere", "pos": "verb", "level": "B1", "zipf": 4.96, "hint": "to fight, to combat", "rank": 1033}
-{"lemma": "dettaglio", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "detail", "rank": 1034}
-{"lemma": "tentare", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to try, to attempt; to tempt", "rank": 1035}
-{"lemma": "bloccare", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to block; to freeze", "rank": 1036}
-{"lemma": "medio", "pos": "adjective", "level": "B1", "zipf": 4.95, "hint": "average, medium, middle", "rank": 1037}
-{"lemma": "ampio", "pos": "adjective", "level": "B1", "zipf": 4.95, "hint": "wide, spacious; extensive", "rank": 1038}
-{"lemma": "vendita", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "sale, selling", "rank": 1039}
-{"lemma": "scrittore", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "writer", "rank": 1040}
-{"lemma": "collega", "pos": "noun", "level": "A2", "zipf": 4.95, "hint": "colleague", "rank": 1041}
-{"lemma": "cattivo", "pos": "adjective", "level": "A2", "zipf": 4.95, "hint": "bad; naughty, nasty", "rank": 1042}
-{"lemma": "abitante", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "inhabitant, resident", "rank": 1043}
-{"lemma": "muovere", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to move", "rank": 1044}
+{"lemma": "permesso", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "permission; permit (permesso! = excuse me)", "rank": 1028, "gender": "m", "theme": "city-services", "level_evidence": "both ratings"}
+{"lemma": "lega", "pos": "noun", "level": "B2", "zipf": 4.96, "hint": "league; alloy", "rank": 1029, "gender": "f", "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "spagnolo", "pos": "adjective", "level": "A1", "zipf": 4.96, "hint": "Spanish", "rank": 1030, "theme": "identity", "level_evidence": "both ratings"}
+{"lemma": "spagnolo", "pos": "noun", "level": "A2", "zipf": 4.96, "hint": "Spanish (person or language)", "rank": 1030, "gender": "m", "theme": "grammar-connectors", "level_evidence": "both ratings"}
+{"lemma": "nave", "pos": "noun", "level": "A1", "zipf": 4.96, "hint": "ship", "rank": 1031, "gender": "f", "theme": "transport", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "capello", "pos": "noun", "level": "A1", "zipf": 4.96, "hint": "hair", "rank": 1032, "gender": "m", "theme": "body", "level_evidence": "both ratings"}
+{"lemma": "combattere", "pos": "verb", "level": "B1", "zipf": 4.96, "hint": "to fight, to combat", "rank": 1033, "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "dettaglio", "pos": "noun", "level": "B1", "zipf": 4.96, "hint": "detail", "rank": 1034, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "tentare", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to try, to attempt; to tempt", "rank": 1035, "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "bloccare", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to block; to freeze", "rank": 1036, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "medio", "pos": "adjective", "level": "B1", "zipf": 4.95, "hint": "average, medium, middle", "rank": 1037, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "ampio", "pos": "adjective", "level": "B1", "zipf": 4.95, "hint": "wide, spacious; extensive", "rank": 1038, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "vendita", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "sale, selling", "rank": 1039, "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "scrittore", "pos": "noun", "level": "A2", "zipf": 4.95, "hint": "writer", "rank": 1040, "gender": "m", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "collega", "pos": "noun", "level": "A1", "zipf": 4.95, "hint": "colleague", "rank": 1041, "gender": "m/f", "theme": "school-work", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "cattivo", "pos": "adjective", "level": "A1", "zipf": 4.95, "hint": "bad; naughty, nasty", "rank": 1042, "theme": "describing", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "abitante", "pos": "noun", "level": "A2", "zipf": 4.95, "hint": "inhabitant, resident", "rank": 1043, "gender": "m/f", "theme": "relationships-people", "level_evidence": "both ratings"}
+{"lemma": "muovere", "pos": "verb", "level": "A2", "zipf": 4.95, "hint": "to move", "rank": 1044, "theme": "verbs-general", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "america", "drop": true, "reason": "proper name (continent)", "rank": 1045}
-{"lemma": "analisi", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "analysis; medical test", "rank": 1046}
-{"lemma": "coloro", "pos": "pronoun", "level": "B2", "zipf": 4.95, "hint": "those (who)", "rank": 1047}
+{"lemma": "analisi", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "analysis; medical test", "rank": 1046, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "coloro", "pos": "pronoun", "level": "B2", "zipf": 4.95, "hint": "those (who)", "rank": 1047, "theme": "carried over from the first list", "level_evidence": "both ratings"}
 {"lemma": "pd", "drop": true, "reason": "abbreviation (political party)", "rank": 1048}
 {"lemma": "perche", "drop": true, "reason": "unaccented variant of perché, already kept", "rank": 1049}
-{"lemma": "poiché", "pos": "conjunction", "level": "B1", "zipf": 4.95, "hint": "since, as, because", "rank": 1050}
-{"lemma": "pro", "pos": "noun", "level": "B2", "zipf": 4.95, "hint": "advantage, pro", "rank": 1051}
-{"lemma": "responsabilità", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "responsibility, liability", "rank": 1052}
-{"lemma": "sport", "pos": "noun", "level": "A2", "zipf": 4.95, "hint": "sport", "rank": 1053}
-{"lemma": "aumento", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "increase, rise", "rank": 1054}
-{"lemma": "durare", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to last", "rank": 1055}
-{"lemma": "bere", "pos": "verb", "level": "A1", "zipf": 4.95, "hint": "to drink", "rank": 1056}
-{"lemma": "freddo", "pos": "adjective", "level": "A1", "zipf": 4.95, "hint": "cold", "rank": 1057}
-{"lemma": "freddo", "pos": "noun", "level": "A2", "zipf": 4.95, "hint": "cold", "rank": 1057}
-{"lemma": "migliorare", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to improve", "rank": 1058}
-{"lemma": "difendere", "pos": "verb", "level": "B1", "zipf": 4.94, "hint": "to defend", "rank": 1059}
-{"lemma": "proposito", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "purpose, intention (a proposito = by the way)", "rank": 1060}
-{"lemma": "compagno", "pos": "noun", "level": "A2", "zipf": 4.94, "hint": "companion; partner; classmate", "rank": 1061}
-{"lemma": "parco", "pos": "noun", "level": "A2", "zipf": 4.94, "hint": "park", "rank": 1062}
-{"lemma": "bagno", "pos": "noun", "level": "A1", "zipf": 4.94, "hint": "bathroom; bath, swim", "rank": 1063}
-{"lemma": "religione", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "religion", "rank": 1064}
-{"lemma": "impossibile", "pos": "adjective", "level": "B1", "zipf": 4.94, "hint": "impossible", "rank": 1065}
-{"lemma": "altrimenti", "pos": "adverb", "level": "B1", "zipf": 4.94, "hint": "otherwise", "rank": 1066}
+{"lemma": "poiché", "pos": "conjunction", "level": "B1", "zipf": 4.95, "hint": "since, as, because", "rank": 1050, "theme": "argument-discourse", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "pro", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "advantage, pro", "rank": 1051, "gender": "m", "theme": "carried over from the first list", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "responsabilità", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "responsibility, liability", "rank": 1052, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "sport", "pos": "noun", "level": "A1", "zipf": 4.95, "hint": "sport", "rank": 1053, "gender": "m", "theme": "leisure", "level_evidence": "both ratings"}
+{"lemma": "aumento", "pos": "noun", "level": "B1", "zipf": 4.95, "hint": "increase, rise", "rank": 1054, "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "durare", "pos": "verb", "level": "A2", "zipf": 4.95, "hint": "to last", "rank": 1055, "theme": "time-frequency", "level_evidence": "both ratings"}
+{"lemma": "bere", "pos": "verb", "level": "A1", "zipf": 4.95, "hint": "to drink", "rank": 1056, "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "freddo", "pos": "adjective", "level": "A1", "zipf": 4.95, "hint": "cold", "rank": 1057, "theme": "weather-nature", "level_evidence": "both ratings"}
+{"lemma": "freddo", "pos": "noun", "level": "A1", "zipf": 4.95, "hint": "cold", "rank": 1057, "gender": "m", "theme": "weather-nature", "level_evidence": "both ratings"}
+{"lemma": "migliorare", "pos": "verb", "level": "B1", "zipf": 4.95, "hint": "to improve", "rank": 1058, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "difendere", "pos": "verb", "level": "B1", "zipf": 4.94, "hint": "to defend", "rank": 1059, "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "proposito", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "purpose, intention (a proposito = by the way)", "rank": 1060, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "compagno", "pos": "noun", "level": "A2", "zipf": 4.94, "hint": "companion; partner; classmate", "rank": 1061, "gender": "m", "theme": "relationships-people", "level_evidence": "both ratings"}
+{"lemma": "parco", "pos": "noun", "level": "A1", "zipf": 4.94, "hint": "park", "rank": 1062, "gender": "m", "theme": "town", "level_evidence": "both ratings"}
+{"lemma": "bagno", "pos": "noun", "level": "A1", "zipf": 4.94, "hint": "bathroom; bath, swim", "rank": 1063, "gender": "m", "theme": "house", "level_evidence": "both ratings"}
+{"lemma": "religione", "pos": "noun", "level": "A2", "zipf": 4.94, "hint": "religion", "rank": 1064, "gender": "f", "theme": "society", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "impossibile", "pos": "adjective", "level": "A2", "zipf": 4.94, "hint": "impossible", "rank": 1065, "theme": "describing-things", "level_evidence": "both ratings"}
+{"lemma": "altrimenti", "pos": "adverb", "level": "B1", "zipf": 4.94, "hint": "otherwise", "rank": 1066, "theme": "argument-discourse", "level_evidence": "both ratings"}
 {"lemma": "km", "drop": true, "reason": "abbreviation (kilometres)", "rank": 1067}
 {"lemma": "miglior", "drop": true, "reason": "truncated form of migliore, already kept", "rank": 1068}
 {"lemma": "spagna", "drop": true, "reason": "proper name (country)", "rank": 1069}
-{"lemma": "giudice", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "judge", "rank": 1070}
-{"lemma": "fenomeno", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "phenomenon", "rank": 1071}
-{"lemma": "coinvolgere", "pos": "verb", "level": "B1", "zipf": 4.94, "hint": "to involve", "rank": 1072}
-{"lemma": "greco", "pos": "adjective", "level": "B1", "zipf": 4.94, "hint": "Greek", "rank": 1073}
-{"lemma": "greco", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "Greek (person or language)", "rank": 1073}
-{"lemma": "profondo", "pos": "adjective", "level": "B1", "zipf": 4.94, "hint": "deep; profound", "rank": 1074}
-{"lemma": "lotta", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "fight, struggle; wrestling", "rank": 1075}
-{"lemma": "sviluppare", "pos": "verb", "level": "B1", "zipf": 4.94, "hint": "to develop", "rank": 1076}
-{"lemma": "femminile", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "female, feminine", "rank": 1077}
-{"lemma": "nemico", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "enemy", "rank": 1078}
-{"lemma": "nemico", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "enemy, hostile", "rank": 1078}
-{"lemma": "spettacolo", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "show, performance; sight", "rank": 1079}
-{"lemma": "sino", "pos": "preposition", "level": "B2", "zipf": 4.93, "hint": "until, up to (formal, = fino)", "rank": 1080}
-{"lemma": "parlamento", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "parliament", "rank": 1081}
-{"lemma": "assoluto", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "absolute", "rank": 1082}
-{"lemma": "tranquillo", "pos": "adjective", "level": "A2", "zipf": 4.93, "hint": "calm, quiet, relaxed", "rank": 1083}
-{"lemma": "dichiarazione", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "statement, declaration", "rank": 1084}
-{"lemma": "frase", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "sentence, phrase", "rank": 1085}
-{"lemma": "negozio", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "shop, store", "rank": 1086}
+{"lemma": "giudice", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "judge", "rank": 1070, "gender": "m/f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "fenomeno", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "phenomenon", "rank": 1071, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "coinvolgere", "pos": "verb", "level": "B1", "zipf": 4.94, "hint": "to involve", "rank": 1072, "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "greco", "pos": "adjective", "level": "A2", "zipf": 4.94, "hint": "Greek", "rank": 1073, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "greco", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "Greek (person or language)", "rank": 1073, "gender": "m", "theme": "carried over from the first list", "level_evidence": "ratings B2 and A2: middle"}
+{"lemma": "profondo", "pos": "adjective", "level": "A2", "zipf": 4.94, "hint": "deep; profound", "rank": 1074, "theme": "describing-things", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "lotta", "pos": "noun", "level": "B1", "zipf": 4.94, "hint": "fight, struggle; wrestling", "rank": 1075, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "sviluppare", "pos": "verb", "level": "B1", "zipf": 4.94, "hint": "to develop", "rank": 1076, "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "femminile", "pos": "adjective", "level": "A2", "zipf": 4.93, "hint": "female, feminine", "rank": 1077, "theme": "relationships-society", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "nemico", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "enemy", "rank": 1078, "gender": "m", "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "nemico", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "enemy, hostile", "rank": 1078, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "spettacolo", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "show, performance; sight", "rank": 1079, "gender": "m", "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "sino", "pos": "preposition", "level": "B2", "zipf": 4.93, "hint": "until, up to (formal, = fino)", "rank": 1080, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "parlamento", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "parliament", "rank": 1081, "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "assoluto", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "absolute", "rank": 1082, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "tranquillo", "pos": "adjective", "level": "A1", "zipf": 4.93, "hint": "calm, quiet, relaxed", "rank": 1083, "theme": "describing", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "dichiarazione", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "statement, declaration", "rank": 1084, "gender": "f", "theme": "argument-discourse", "level_evidence": "both ratings"}
+{"lemma": "frase", "pos": "noun", "level": "A1", "zipf": 4.93, "hint": "sentence, phrase", "rank": 1085, "gender": "f", "theme": "school-work", "level_evidence": "both ratings"}
+{"lemma": "negozio", "pos": "noun", "level": "A1", "zipf": 4.93, "hint": "shop, store", "rank": 1086, "gender": "m", "theme": "town", "level_evidence": "both ratings"}
 {"lemma": "art", "drop": true, "reason": "abbreviation/fragment (art.)", "rank": 1087}
 {"lemma": "carlo", "drop": true, "reason": "proper name", "rank": 1088}
-{"lemma": "necessità", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "necessity, need", "rank": 1089}
+{"lemma": "necessità", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "necessity, need", "rank": 1089, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
 {"lemma": "venezia", "drop": true, "reason": "proper name (city)", "rank": 1090}
-{"lemma": "latino", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "Latin", "rank": 1091}
-{"lemma": "latino", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "Latin (language)", "rank": 1091}
-{"lemma": "dimensione", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "dimension, size", "rank": 1092}
-{"lemma": "roba", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "stuff, things", "rank": 1093}
-{"lemma": "sindaco", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "mayor", "rank": 1094}
-{"lemma": "museo", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "museum", "rank": 1095}
-{"lemma": "risorsa", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "resource", "rank": 1096}
-{"lemma": "percorrere", "pos": "verb", "level": "B1", "zipf": 4.93, "hint": "to travel along, to cover (a distance)", "rank": 1097}
-{"lemma": "correre", "pos": "verb", "level": "A2", "zipf": 4.93, "hint": "to run", "rank": 1098}
-{"lemma": "inutile", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "useless; unnecessary", "rank": 1099}
-{"lemma": "fiore", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "flower", "rank": 1100}
-{"lemma": "natale", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "Christmas", "rank": 1101}
-{"lemma": "tribunale", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "court (of law)", "rank": 1102}
-{"lemma": "contesto", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "context", "rank": 1103}
-{"lemma": "salire", "pos": "verb", "level": "A2", "zipf": 4.92, "hint": "to go up; to get on", "rank": 1104}
-{"lemma": "iniziativa", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "initiative", "rank": 1105}
-{"lemma": "condurre", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to lead, to conduct; to drive", "rank": 1106}
-{"lemma": "marcare", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to mark; to score (a goal)", "rank": 1107}
-{"lemma": "riprendere", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to take back, to resume; to film", "rank": 1108}
-{"lemma": "compito", "pos": "noun", "level": "A2", "zipf": 4.92, "hint": "homework; task, duty", "rank": 1109}
-{"lemma": "vino", "pos": "noun", "level": "A1", "zipf": 4.92, "hint": "wine", "rank": 1110}
-{"lemma": "agente", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "agent; police officer", "rank": 1111}
-{"lemma": "ulteriore", "pos": "adjective", "level": "B1", "zipf": 4.92, "hint": "further, additional", "rank": 1112}
-{"lemma": "giocatore", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "player", "rank": 1113}
-{"lemma": "peccato", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "sin; shame, pity (che peccato! = what a pity!)", "rank": 1114}
-{"lemma": "quotidiano", "pos": "adjective", "level": "B1", "zipf": 4.92, "hint": "daily, everyday", "rank": 1115}
-{"lemma": "quotidiano", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "daily newspaper", "rank": 1115}
-{"lemma": "nascondere", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to hide", "rank": 1116}
-{"lemma": "chiave", "pos": "noun", "level": "A2", "zipf": 4.92, "hint": "key", "rank": 1117}
-{"lemma": "autorità", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "authority", "rank": 1118}
-{"lemma": "est", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "east", "rank": 1119}
+{"lemma": "latino", "pos": "adjective", "level": "B1", "zipf": 4.93, "hint": "Latin", "rank": 1091, "theme": "education-knowledge", "level_evidence": "both ratings"}
+{"lemma": "latino", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "Latin (language)", "rank": 1091, "gender": "m", "theme": "education-knowledge", "level_evidence": "both ratings"}
+{"lemma": "dimensione", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "dimension, size", "rank": 1092, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "roba", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "stuff, things", "rank": 1093, "gender": "f", "theme": "grammar-connectors", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "sindaco", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "mayor", "rank": 1094, "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "museo", "pos": "noun", "level": "A1", "zipf": 4.93, "hint": "museum", "rank": 1095, "gender": "m", "theme": "town", "level_evidence": "both ratings"}
+{"lemma": "risorsa", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "resource", "rank": 1096, "gender": "f", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "percorrere", "pos": "verb", "level": "B1", "zipf": 4.93, "hint": "to travel along, to cover (a distance)", "rank": 1097, "theme": "city-travel", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "correre", "pos": "verb", "level": "A1", "zipf": 4.93, "hint": "to run", "rank": 1098, "theme": "leisure", "level_evidence": "both ratings"}
+{"lemma": "inutile", "pos": "adjective", "level": "A2", "zipf": 4.93, "hint": "useless; unnecessary", "rank": 1099, "theme": "describing-things", "level_evidence": "both ratings"}
+{"lemma": "fiore", "pos": "noun", "level": "A1", "zipf": 4.93, "hint": "flower", "rank": 1100, "gender": "m", "theme": "weather-nature", "level_evidence": "both ratings"}
+{"lemma": "natale", "pos": "noun", "level": "A2", "zipf": 4.93, "hint": "Christmas", "rank": 1101, "level_evidence": "kept from the first Italian list"}
+{"lemma": "tribunale", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "court (of law)", "rank": 1102, "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "contesto", "pos": "noun", "level": "B1", "zipf": 4.93, "hint": "context", "rank": 1103, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "salire", "pos": "verb", "level": "A1", "zipf": 4.92, "hint": "to go up; to get on", "rank": 1104, "theme": "travel", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "iniziativa", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "initiative", "rank": 1105, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "condurre", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to lead, to conduct; to drive", "rank": 1106, "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "marcare", "pos": "verb", "level": "B2", "zipf": 4.92, "hint": "to mark; to score (a goal)", "rank": 1107, "theme": "carried over from the first list", "level_evidence": "both ratings"}
+{"lemma": "riprendere", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to take back, to resume; to film", "rank": 1108, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "compito", "pos": "noun", "level": "A1", "zipf": 4.92, "hint": "homework; task, duty", "rank": 1109, "gender": "m", "theme": "school-work", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "vino", "pos": "noun", "level": "A1", "zipf": 4.92, "hint": "wine", "rank": 1110, "gender": "m", "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "agente", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "agent; police officer", "rank": 1111, "gender": "m/f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "ulteriore", "pos": "adjective", "level": "B1", "zipf": 4.92, "hint": "further, additional", "rank": 1112, "theme": "general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "giocatore", "pos": "noun", "level": "A1", "zipf": 4.92, "hint": "player", "rank": 1113, "gender": "m", "theme": "leisure-culture", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "peccato", "pos": "noun", "level": "A2", "zipf": 4.92, "hint": "sin; shame, pity (che peccato! = what a pity!)", "rank": 1114, "gender": "m", "theme": "relationships-society", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "quotidiano", "pos": "adjective", "level": "B1", "zipf": 4.92, "hint": "daily, everyday", "rank": 1115, "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "quotidiano", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "daily newspaper", "rank": 1115, "gender": "m", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "nascondere", "pos": "verb", "level": "A2", "zipf": 4.92, "hint": "to hide", "rank": 1116, "theme": "verbs-general", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "chiave", "pos": "noun", "level": "A1", "zipf": 4.92, "hint": "key", "rank": 1117, "gender": "f", "theme": "house", "level_evidence": "both ratings"}
+{"lemma": "autorità", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "authority", "rank": 1118, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "est", "pos": "noun", "level": "A1", "zipf": 4.92, "hint": "east", "rank": 1119, "gender": "m", "theme": "city-services", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "google", "drop": true, "reason": "proper name (company)", "rank": 1120}
-{"lemma": "importanza", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "importance", "rank": 1121}
-{"lemma": "insomma", "pos": "adverb", "level": "B1", "zipf": 4.92, "hint": "in short; so-so", "rank": 1122}
-{"lemma": "odio", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "hatred, hate", "rank": 1123}
-{"lemma": "scritta", "pos": "noun", "level": "B2", "zipf": 4.92, "hint": "writing, inscription, sign", "rank": 1124}
-{"lemma": "amministrazione", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "administration, management", "rank": 1125}
-{"lemma": "costituzione", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "constitution; physical build", "rank": 1126}
-{"lemma": "saltare", "pos": "verb", "level": "A2", "zipf": 4.92, "hint": "to jump; to skip", "rank": 1127}
-{"lemma": "trasporto", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "transport", "rank": 1128}
-{"lemma": "volo", "pos": "noun", "level": "A2", "zipf": 4.92, "hint": "flight", "rank": 1129}
-{"lemma": "confine", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "border, boundary", "rank": 1130}
-{"lemma": "confermare", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to confirm", "rank": 1131}
-{"lemma": "esprimere", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to express", "rank": 1132}
-{"lemma": "chiuso", "pos": "adjective", "level": "A2", "zipf": 4.91, "hint": "closed, shut", "rank": 1133}
-{"lemma": "violenza", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "violence", "rank": 1134}
-{"lemma": "valle", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "valley", "rank": 1135}
-{"lemma": "pubblicazione", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "publication", "rank": 1136}
-{"lemma": "passato", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "past", "rank": 1137}
-{"lemma": "passato", "pos": "adjective", "level": "B1", "zipf": 4.91, "hint": "past, last", "rank": 1137}
-{"lemma": "silenzio", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "silence", "rank": 1138}
-{"lemma": "fede", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "faith; wedding ring", "rank": 1139}
-{"lemma": "convincere", "pos": "verb", "level": "B1", "zipf": 4.91, "hint": "to convince, to persuade", "rank": 1140}
-{"lemma": "vacanza", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "holiday, vacation", "rank": 1141}
-{"lemma": "fiume", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "river", "rank": 1142}
-{"lemma": "aspetto", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "aspect; appearance", "rank": 1143}
+{"lemma": "importanza", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "importance", "rank": 1121, "gender": "f", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "insomma", "pos": "adverb", "level": "A2", "zipf": 4.92, "hint": "in short; so-so", "rank": 1122, "theme": "time-frequency", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "odio", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "hatred, hate", "rank": 1123, "gender": "m", "theme": "feelings-character", "level_evidence": "both ratings"}
+{"lemma": "scritta", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "writing, inscription, sign", "rank": 1124, "gender": "f", "theme": "carried over from the first list", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "amministrazione", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "administration, management", "rank": 1125, "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "costituzione", "pos": "noun", "level": "B1", "zipf": 4.92, "hint": "constitution; physical build", "rank": 1126, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "saltare", "pos": "verb", "level": "A2", "zipf": 4.92, "hint": "to jump; to skip", "rank": 1127, "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "trasporto", "pos": "noun", "level": "A2", "zipf": 4.92, "hint": "transport", "rank": 1128, "gender": "m", "theme": "city-travel", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "volo", "pos": "noun", "level": "A1", "zipf": 4.92, "hint": "flight", "rank": 1129, "gender": "m", "theme": "travel", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "confine", "pos": "noun", "level": "A2", "zipf": 4.92, "hint": "border, boundary", "rank": 1130, "gender": "m", "theme": "travel", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "confermare", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to confirm", "rank": 1131, "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "esprimere", "pos": "verb", "level": "B1", "zipf": 4.92, "hint": "to express", "rank": 1132, "theme": "education-knowledge", "level_evidence": "both ratings"}
+{"lemma": "chiuso", "pos": "adjective", "level": "A1", "zipf": 4.91, "hint": "closed, shut", "rank": 1133, "theme": "shopping", "level_evidence": "both ratings"}
+{"lemma": "violenza", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "violence", "rank": 1134, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "valle", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "valley", "rank": 1135, "gender": "f", "theme": "nature-weather", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "pubblicazione", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "publication", "rank": 1136, "gender": "f", "theme": "media-tech", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "passato", "pos": "noun", "level": "A1", "zipf": 4.91, "hint": "past", "rank": 1137, "gender": "m", "theme": "time-frequency", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "passato", "pos": "adjective", "level": "A2", "zipf": 4.91, "hint": "past, last", "rank": 1137, "theme": "general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "silenzio", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "silence", "rank": 1138, "gender": "m", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "fede", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "faith; wedding ring", "rank": 1139, "gender": "f", "theme": "relationships-society", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "convincere", "pos": "verb", "level": "B1", "zipf": 4.91, "hint": "to convince, to persuade", "rank": 1140, "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "vacanza", "pos": "noun", "level": "A1", "zipf": 4.91, "hint": "holiday, vacation", "rank": 1141, "gender": "f", "theme": "transport", "level_evidence": "both ratings"}
+{"lemma": "fiume", "pos": "noun", "level": "A1", "zipf": 4.91, "hint": "river", "rank": 1142, "gender": "m", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "aspetto", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "aspect; appearance", "rank": 1143, "gender": "m", "theme": "appearance", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "danno", "drop": true, "reason": "danno noun already kept at rank 768 (corrected lemma)", "rank": 1144}
-{"lemma": "festival", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "festival", "rank": 1145}
-{"lemma": "messa", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "Mass (church service)", "rank": 1146}
-{"lemma": "test", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "test", "rank": 1147}
-{"lemma": "tentativo", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "attempt", "rank": 1148}
-{"lemma": "braccio", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "arm", "rank": 1149}
-{"lemma": "pressione", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "pressure", "rank": 1150}
+{"lemma": "festival", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "festival", "rank": 1145, "gender": "m", "theme": "leisure-culture", "level_evidence": "both ratings"}
+{"lemma": "messa", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "Mass (church service)", "rank": 1146, "gender": "f", "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "test", "pos": "noun", "level": "A2", "zipf": 4.91, "hint": "test", "rank": 1147, "gender": "m", "theme": "education-knowledge", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "tentativo", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "attempt", "rank": 1148, "gender": "m", "theme": "general", "level_evidence": "both ratings"}
+{"lemma": "braccio", "pos": "noun", "level": "A1", "zipf": 4.91, "hint": "arm", "rank": 1149, "gender": "m", "theme": "body", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "pressione", "pos": "noun", "level": "B1", "zipf": 4.91, "hint": "pressure", "rank": 1150, "gender": "f", "theme": "general", "level_evidence": "both ratings"}

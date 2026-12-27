@@ -1,0 +1,143 @@
+{
+ "topic": "si-impersonal",
+ "summary": "Si plus the third person says what people do in general, like English you, people or a passive: qui si mangia bene, come si dice? With a plural thing the verb is plural: si vendono libri. Uno, la gente and the tu form are other ways to say the same.",
+ "subs": [
+  {
+   "key": "general",
+   "label": "si mangia, si parla",
+   "focus": "what people do; singular verb; typical errors: loro mangiano bene qui for anyone, si mangiano bene."
+  },
+  {
+   "key": "plural-thing",
+   "label": "si vendono case",
+   "focus": "verb agrees with the plural thing; typical errors: si vende case."
+  },
+  {
+   "key": "rules",
+   "label": "non si fuma, si paga alla cassa",
+   "focus": "rules and instructions; typical errors: non fuma, si non fuma."
+  },
+  {
+   "key": "questions",
+   "label": "come si dice, dove si compra, si può",
+   "focus": "typical errors: come dice, si può plus the wrong form."
+  },
+  {
+   "key": "other-ways",
+   "label": "uno, la gente, tu, loro",
+   "focus": "other ways to be general; typical errors: la gente dicono."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "general",
+   "rule": "Use si plus a third person singular verb for people in general.",
+   "examples": [
+    {
+     "tl": "In Italia si mangia bene.",
+     "en": "You eat well in Italy."
+    },
+    {
+     "tl": "Qui si parla inglese.",
+     "en": "English is spoken here."
+    }
+   ]
+  },
+  {
+   "sub": "plural-thing",
+   "rule": "If the thing that follows is plural, make the verb plural.",
+   "examples": [
+    {
+     "tl": "Si vendono biglietti alla cassa.",
+     "en": "Tickets are sold at the desk."
+    },
+    {
+     "tl": "In estate si mangiano molti gelati.",
+     "en": "In summer people eat a lot of ice cream."
+    }
+   ]
+  },
+  {
+   "sub": "rules",
+   "rule": "Rules and instructions often use si; non goes before it.",
+   "examples": [
+    {
+     "tl": "Qui non si fuma.",
+     "en": "No smoking here."
+    },
+    {
+     "tl": "Si paga alla cassa.",
+     "en": "You pay at the desk."
+    }
+   ]
+  },
+  {
+   "sub": "questions",
+   "rule": "Ask how things are done with come si, dove si or si può.",
+   "examples": [
+    {
+     "tl": "Come si dice in italiano?",
+     "en": "How do you say it in Italian?"
+    },
+    {
+     "tl": "Si può entrare?",
+     "en": "May I come in?"
+    }
+   ]
+  },
+  {
+   "sub": "other-ways",
+   "rule": "La gente takes a singular verb; uno and tu can also mean anyone.",
+   "examples": [
+    {
+     "tl": "La gente parla troppo.",
+     "en": "People talk too much."
+    },
+    {
+     "tl": "Uno non sa mai che cosa dire.",
+     "en": "One never knows what to say."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Qui si vende libri usati.",
+   "right": {
+    "tl": "Qui si vendono libri usati.",
+    "en": "Used books are sold here."
+   },
+   "why": "Libri is plural, so vendono."
+  },
+  {
+   "wrong": "Si non fuma in classe.",
+   "right": {
+    "tl": "Non si fuma in classe.",
+    "en": "No smoking in class."
+   },
+   "why": "Non goes before si."
+  },
+  {
+   "wrong": "La gente sono gentile.",
+   "right": {
+    "tl": "La gente è gentile.",
+    "en": "People are kind."
+   },
+   "why": "La gente is singular."
+  },
+  {
+   "wrong": "Come dice hello in italiano?",
+   "right": {
+    "tl": "Come si dice hello in italiano?",
+    "en": "How do you say hello in Italian?"
+   },
+   "why": "Anyone in general needs si."
+  }
+ ],
+ "cheat": [
+  "Anyone in general: si plus third person.",
+  "Plural thing: plural verb.",
+  "non si, never si non.",
+  "la gente: singular."
+ ]
+}

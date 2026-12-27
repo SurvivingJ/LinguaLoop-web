@@ -1,0 +1,167 @@
+{
+ "topic": "articles-use",
+ "summary": "Italian uses the definite article where English has none: with things in general (amo il caffè), countries (l'Italia), dates and habits (il lunedì), and parts of the body (ha gli occhi verdi). It drops the article in a few fixed places: sono medico, a casa, che bella giornata.",
+ "subs": [
+  {
+   "key": "general",
+   "label": "things in general",
+   "focus": "amo la musica, i gatti dormono molto; typical errors: amo caffè, vita è bella."
+  },
+  {
+   "key": "countries-languages",
+   "label": "countries, regions, languages",
+   "focus": "l'Italia è bella, studio l'italiano, but in Italia; typical errors: Italia è bella, nell'Italia."
+  },
+  {
+   "key": "titles",
+   "label": "il signor Rossi, buongiorno signor Rossi",
+   "focus": "article when talking about someone, none when talking to them; typical errors: signor Rossi è qui, buongiorno il signor Rossi."
+  },
+  {
+   "key": "time",
+   "label": "le tre, il due giugno, il lunedì",
+   "focus": "clock times, dates, habit against one day; typical errors: sono tre for the time, lunedì for every Monday, sul lunedì."
+  },
+  {
+   "key": "body-clothes",
+   "label": "body parts and clothes",
+   "focus": "mi lavo le mani, ha i capelli lunghi; typical errors: lavo le mie mani, ha occhi verdi in neutral description."
+  },
+  {
+   "key": "no-article",
+   "label": "professions, fixed places, exclamations",
+   "focus": "sono medico, a casa, in ufficio, che bella giornata; typical errors: sono un medico as the neutral answer, che una bella giornata."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "general",
+   "rule": "Use the definite article for a thing or an idea in general.",
+   "examples": [
+    {
+     "tl": "I bambini amano il gelato.",
+     "en": "Children love ice cream."
+    },
+    {
+     "tl": "La vita è bella.",
+     "en": "Life is beautiful."
+    }
+   ]
+  },
+  {
+   "sub": "countries-languages",
+   "rule": "Countries, regions and languages normally have the article; after in it usually drops with a feminine singular country, and after parlare with a language it often does.",
+   "examples": [
+    {
+     "tl": "La Francia è vicina.",
+     "en": "France is near."
+    },
+    {
+     "tl": "Vivo in Francia.",
+     "en": "I live in France."
+    }
+   ]
+  },
+  {
+   "sub": "titles",
+   "rule": "Signore, signora, dottore and other titles have the article when you talk about the person and none when you speak to the person.",
+   "examples": [
+    {
+     "tl": "Il signor Rossi è in ufficio.",
+     "en": "Mr Rossi is in the office."
+    },
+    {
+     "tl": "Buongiorno, signor Rossi.",
+     "en": "Good morning, Mr Rossi."
+    }
+   ]
+  },
+  {
+   "sub": "time",
+   "rule": "Clock times and dates have the article; a day with the article means every week, without it one particular day.",
+   "examples": [
+    {
+     "tl": "Sono le tre.",
+     "en": "It's three o'clock."
+    },
+    {
+     "tl": "Il lunedì vado in palestra.",
+     "en": "I go to the gym on Mondays."
+    },
+    {
+     "tl": "Lunedì vado dal medico.",
+     "en": "On Monday I'm going to the doctor's."
+    }
+   ]
+  },
+  {
+   "sub": "body-clothes",
+   "rule": "With parts of the body and clothes Italian uses the article where English uses my, your, his.",
+   "examples": [
+    {
+     "tl": "Mi lavo le mani.",
+     "en": "I wash my hands."
+    },
+    {
+     "tl": "Marta ha gli occhi verdi.",
+     "en": "Marta has green eyes."
+    }
+   ]
+  },
+  {
+   "sub": "no-article",
+   "rule": "No article after essere with a plain profession, in fixed phrases such as a casa, a scuola and in ufficio, and after che in exclamations.",
+   "examples": [
+    {
+     "tl": "Mia sorella è avvocato.",
+     "en": "My sister is a lawyer."
+    },
+    {
+     "tl": "Che bella giornata!",
+     "en": "What a beautiful day!"
+    }
+   ],
+   "note": "È un avvocato is possible, and needed when an adjective follows."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Amo caffè.",
+   "right": {
+    "tl": "Amo il caffè.",
+    "en": "I love coffee."
+   },
+   "why": "Coffee in general needs the article."
+  },
+  {
+   "wrong": "Italia è un bel paese.",
+   "right": {
+    "tl": "L'Italia è un bel paese.",
+    "en": "Italy is a beautiful country."
+   },
+   "why": "A country as subject has its article."
+  },
+  {
+   "wrong": "Lavo le mie mani.",
+   "right": {
+    "tl": "Mi lavo le mani.",
+    "en": "I wash my hands."
+   },
+   "why": "The pronoun mi says whose hands they are, so the article is enough."
+  },
+  {
+   "wrong": "Che una bella casa!",
+   "right": {
+    "tl": "Che bella casa!",
+    "en": "What a beautiful house!"
+   },
+   "why": "No article after che in an exclamation."
+  }
+ ],
+ "cheat": [
+  "In general: use the article.",
+  "Il lunedì is every Monday, lunedì is one particular Monday.",
+  "Talking about him: il signor Rossi. Talking to him: signor Rossi.",
+  "Che plus noun: no article."
+ ]
+}

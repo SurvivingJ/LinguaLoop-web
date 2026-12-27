@@ -1,0 +1,162 @@
+{
+ "topic": "contrast-and-concession",
+ "summary": "To set two ideas against each other, look at what follows. An adverb such as però, tuttavia or eppure starts a new clause. Nonostante and malgrado go before a noun. Anche se for a fact and mentre take the indicativo; benché, sebbene and nonostante plus a verb take the congiuntivo. Pur plus gerund means although, with the same subject.",
+ "subs": [
+  {
+   "key": "adverb",
+   "label": "però, tuttavia, invece, eppure, comunque",
+   "focus": "typical errors: nonostante for però, invece for but in the wrong place."
+  },
+  {
+   "key": "preposition",
+   "label": "nonostante la pioggia, malgrado, invece di",
+   "focus": "before a noun; typical errors: anche se la pioggia, nonostante di."
+  },
+  {
+   "key": "indicative",
+   "label": "anche se, mentre",
+   "focus": "typical errors: anche se sia, nonostante è."
+  },
+  {
+   "key": "subjunctive",
+   "label": "benché, sebbene, nonostante plus verb",
+   "focus": "typical errors: benché è."
+  },
+  {
+   "key": "pur",
+   "label": "pur essendo stanco",
+   "focus": "same subject; typical errors: pur di essere, pure è stanco."
+  },
+  {
+   "key": "per-quanto",
+   "label": "per quanto mi sforzi",
+   "focus": "however much, with the congiuntivo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "adverb",
+   "rule": "Però, tuttavia and eppure mean but or yet and usually open the second clause; invece means instead or on the other hand; comunque means anyway.",
+   "examples": [
+    {
+     "tl": "È caro, però mi piace.",
+     "en": "It's expensive, but I like it."
+    },
+    {
+     "tl": "Io lavoro, lui invece dorme.",
+     "en": "I'm working, whereas he's asleep."
+    }
+   ]
+  },
+  {
+   "sub": "preposition",
+   "rule": "Before a noun use nonostante or malgrado; before a noun or an infinitive use invece di.",
+   "examples": [
+    {
+     "tl": "Usciamo nonostante la pioggia.",
+     "en": "We're going out despite the rain."
+    },
+    {
+     "tl": "Invece di dormire, legge.",
+     "en": "Instead of sleeping, he reads."
+    }
+   ]
+  },
+  {
+   "sub": "indicative",
+   "rule": "Anche se for a fact, and mentre meaning whereas, take the indicativo.",
+   "examples": [
+    {
+     "tl": "Anche se piove, usciamo.",
+     "en": "Even though it's raining, we're going out."
+    },
+    {
+     "tl": "Lei è alta, mentre lui è basso.",
+     "en": "She's tall, whereas he's short."
+    }
+   ]
+  },
+  {
+   "sub": "subjunctive",
+   "rule": "Benché, sebbene and nonostante before a verb take the congiuntivo.",
+   "examples": [
+    {
+     "tl": "Benché sia ricco, vive da solo.",
+     "en": "Although he's rich, he lives alone."
+    },
+    {
+     "tl": "Nonostante piova, usciamo.",
+     "en": "Although it's raining, we're going out."
+    }
+   ]
+  },
+  {
+   "sub": "pur",
+   "rule": "Pur plus gerund means although, and both verbs have the same subject.",
+   "examples": [
+    {
+     "tl": "Pur essendo stanca, ha cucinato.",
+     "en": "Although she was tired, she cooked."
+    },
+    {
+     "tl": "Pur sapendo la verità, tace.",
+     "en": "Although he knows the truth, he says nothing."
+    }
+   ]
+  },
+  {
+   "sub": "per-quanto",
+   "rule": "Per quanto plus congiuntivo means however much or however.",
+   "examples": [
+    {
+     "tl": "Per quanto mi sforzi, non capisco.",
+     "en": "However hard I try, I don't understand."
+    },
+    {
+     "tl": "Per quanto sia difficile, ci provo.",
+     "en": "However difficult it is, I'm trying."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Usciamo anche se la pioggia.",
+   "right": {
+    "tl": "Usciamo nonostante la pioggia.",
+    "en": "We're going out despite the rain."
+   },
+   "why": "Before a noun: nonostante."
+  },
+  {
+   "wrong": "Nonostante è malato, lavora.",
+   "right": {
+    "tl": "Nonostante sia malato, lavora.",
+    "en": "Although he's ill, he's working."
+   },
+   "why": "Nonostante plus a verb takes the congiuntivo."
+  },
+  {
+   "wrong": "Mi piace, nonostante costa troppo.",
+   "right": {
+    "tl": "Mi piace, però costa troppo.",
+    "en": "I like it, but it costs too much."
+   },
+   "why": "Nonostante does not mean but: use però."
+  },
+  {
+   "wrong": "Pur è stanco, continua.",
+   "right": {
+    "tl": "Pur essendo stanco, continua.",
+    "en": "Although he's tired, he goes on."
+   },
+   "why": "Pur is followed by a gerund."
+  }
+ ],
+ "cheat": [
+  "Noun: nonostante, malgrado.",
+  "Indicativo: anche se. Congiuntivo: benché, sebbene.",
+  "Gerund: pur.",
+  "However much: per quanto plus congiuntivo."
+ ]
+}

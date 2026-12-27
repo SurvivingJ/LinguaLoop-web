@@ -1,0 +1,36 @@
+{
+ "flagged": 0,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "cause-purpose-result-01-006": {
+   "v": "fix",
+   "note": "wrong option was not a real Italian word group"
+  },
+  "cause-purpose-result-01-021": {
+   "v": "fix",
+   "note": "wrong option was not a real Italian word group"
+  },
+  "cause-purpose-result-01-023": {
+   "v": "fix",
+   "note": "wrong option was not a real Italian word group"
+  },
+  "cause-purpose-result-01-028": {
+   "v": "fix",
+   "note": "the listed alternative reverses cause and result"
+  },
+  "cause-purpose-result-01-029": {
+   "v": "fix",
+   "note": "missing natural order(s)"
+  },
+  "cause-purpose-result-01-030": {
+   "v": "fix",
+   "note": "vague why; missing natural order(s)"
+  }
+ },
+ "guide_notes": [
+  "perché at the start of the sentence for since, siccome after the main clause. -> perché at the start of the sentence for since, siccome che.",
+  "siccome and dato che give it before. -> siccome gives it before, and dato che can stand in either place."
+ ]
+}
