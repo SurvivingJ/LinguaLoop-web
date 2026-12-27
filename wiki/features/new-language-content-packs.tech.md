@@ -31,6 +31,8 @@ Agents are spawned by the Workflow tool on the session login. Authors run on Son
 
 Pack layout `data/language_packs/<lang>/`: `profile.json`, `reports/profile.md`, `lexicon/{candidates.tsv, lexicon_NN.jsonl}`, `senses/write_NNN.{in,out,reviewed,verdict}.json` + `final.json`, `dictionaries/<key>_NN.jsonl` + `dictionaries/reviewed/`, `grammar/{plan.json, guides/, batches/, blind/, reviewed/, verdicts/}`, `fat_seed/{worklist.json, words/, reviewed/}`, `wiring/{pending_language.sql, tasks.md, prompt_tasks.txt}`. Built output: `static/data/grammar/<lang>/` (`manifest.json` + one file per topic).
 
+**Italian plan files** (`data/language_packs/it/`, 2026-12-27): `wordlists/*.tsv` are reading copies of the lexicon; `topics/topics.json` lists the test topics; `conjugation/{verbs,sentences}.jsonl` + `plan.json` hold the verb table and its exercises. `python scripts/italian_conjugator.py --check` recomputes every stored form and checks the sentences' shape. Lexicon rows may carry `gender`, `plural_only`, `theme` and `level_evidence`; `validate-lexicon` ignores them. `build it --check` reports 48 unbuilt topics until the owner says to build.
+
 ## Database Impact
 None. No table is read or written by the tool. `wiring/pending_language.sql` (a `dim_languages` row and `dim_exercise_capabilities` rows) is written NOT APPLIED. See [[database/schema.tech]] for those tables.
 
@@ -55,8 +57,6 @@ No route or RPC. Command line, `python scripts/language_pack.py <command> <lang>
 | `status [--json]` | counts per content type against the profile's targets |
 
 Workflow arguments: `{lang, name, languageId, repo, glossLanguages, scale{lexiconRows, lexiconChunk, senseWords, senseBatch, dictRows, guideTopics, batchesPerTopic, batchItems, fatseedSenses, fatseedGroup}, models{lead, author, reviewer, clerk}, skip[], dictionaries[], topics[]}`.
-
-**Italian plan files** (`data/language_packs/it/`, 2026-12-27): `wordlists/*.tsv` are reading copies of the lexicon; `topics/topics.json` lists the test topics; `conjugation/{verbs,sentences}.jsonl` + `plan.json` hold the verb table and its exercises. `python scripts/italian_conjugator.py --check` recomputes every stored form and checks the sentences' shape. Lexicon rows may carry `gender`, `plural_only`, `theme` and `level_evidence`; `validate-lexicon` ignores them. `build it --check` reports 48 unbuilt topics until the owner says to build.
 
 ## Component Specification (if UI)
 None. The drill page is Chinese-only ([[features/grammar-drills.tech]]); reading `manifest.fields.sentence` and `token_joiner` is TASK-1273.

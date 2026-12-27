@@ -143,18 +143,6 @@ Writes and reviews idiom lists and cards.
 python scripts/idiom_trainer_swarm.py plan
 ```
 
-## `language_pack.py`
-
-The checking half of the new-language-swarm skill: start, check, merge and build a language's content pack. `lexicon-candidates` needs `wordfreq`, and uses `simplemma` if it is installed.
-
-- **Writes:** `data/language_packs/<lang>/`
-- **Cost:** None
-- **Options:** `{init,validate-profile,lexicon-candidates,validate-lexicon,validate-senses,merge-senses,sense-batches,fatseed-worklist,validate-dict,validate-plan,validate-guide,validate-batch,strip,compare,validate-fatseed,build,status} ...`
-
-```bash
-python scripts/language_pack.py status it
-```
-
 ## `italian_conjugator.py`
 
 Gives every simple form of an Italian verb by rule. The Italian pack's verb table comes from it. `--check` recomputes the stored table and checks the shape of the conjugation sentences; exits 1 on a difference.
@@ -165,6 +153,18 @@ Gives every simple form of an Italian verb by rule. The Italian pack's verb tabl
 
 ```bash
 python scripts/italian_conjugator.py --check
+```
+
+## `language_pack.py`
+
+The checking half of the new-language-swarm skill: start, check, merge and build a language's content pack. `lexicon-candidates` needs `wordfreq`, and uses `simplemma` if it is installed.
+
+- **Writes:** `data/language_packs/<lang>/`
+- **Cost:** None
+- **Options:** `{init,validate-profile,lexicon-candidates,validate-lexicon,validate-senses,merge-senses,sense-batches,fatseed-worklist,validate-dict,validate-plan,validate-guide,validate-batch,strip,compare,validate-fatseed,build,status} ...`
+
+```bash
+python scripts/language_pack.py status it
 ```
 
 ## `check_language.py`
