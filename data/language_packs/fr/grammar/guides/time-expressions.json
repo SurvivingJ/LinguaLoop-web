@@ -1,0 +1,165 @@
+{
+ "topic": "time-expressions",
+ "summary": "The preposition decides the tense, or the tense decides the preposition. Depuis starts in the past and is still true, so it takes the present. Pendant measures something finished. Il y a means ago, dans means from now, and en says how long something takes.",
+ "subs": [
+  {
+   "key": "depuis",
+   "label": "still going on: depuis",
+   "focus": "J'habite ici depuis cinq ans; typical errors: j'ai habité ici depuis cinq ans, pour cinq ans."
+  },
+  {
+   "key": "pendant",
+   "label": "finished length: pendant",
+   "focus": "J'ai vécu à Rome pendant deux ans; typical error: pour deux ans about the past."
+  },
+  {
+   "key": "il-y-a",
+   "label": "ago: il y a",
+   "focus": "Il est parti il y a dix minutes; typical errors: dix minutes il y a, depuis dix minutes for ago."
+  },
+  {
+   "key": "dans-en",
+   "label": "dans or en",
+   "focus": "dans une heure = an hour from now, en une heure = it takes an hour."
+  },
+  {
+   "key": "pour",
+   "label": "planned length: pour",
+   "focus": "Je pars pour trois semaines; about plans and stays."
+  },
+  {
+   "key": "moments",
+   "label": "à, en, le, jusqu'à, dès",
+   "focus": "à midi, en mai, en été, au printemps, le lundi, jusqu'à demain, dès lundi."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "depuis",
+   "rule": "For something that started in the past and is still going on, use the present with depuis.",
+   "examples": [
+    {
+     "tl": "Je travaille ici depuis mai.",
+     "en": "I have been working here since May."
+    },
+    {
+     "tl": "Il pleut depuis deux jours.",
+     "en": "It has been raining for two days."
+    }
+   ],
+   "note": "In the negative, the passé composé is possible: je ne l'ai pas vu depuis lundi."
+  },
+  {
+   "sub": "pendant",
+   "rule": "For the whole length of something finished, use pendant with the passé composé.",
+   "examples": [
+    {
+     "tl": "Il a dormi pendant dix heures.",
+     "en": "He slept for ten hours."
+    },
+    {
+     "tl": "Elle a travaillé à Oslo pendant un an.",
+     "en": "She worked in Oslo for a year."
+    }
+   ]
+  },
+  {
+   "sub": "il-y-a",
+   "rule": "Il y a plus a length of time means ago and goes before the time.",
+   "examples": [
+    {
+     "tl": "Je l'ai vue il y a une heure.",
+     "en": "I saw her an hour ago."
+    },
+    {
+     "tl": "Il est né il y a trente ans.",
+     "en": "He was born thirty years ago."
+    }
+   ]
+  },
+  {
+   "sub": "dans-en",
+   "rule": "Dans counts from now to a future moment; en measures how long an action takes.",
+   "examples": [
+    {
+     "tl": "Le train part dans cinq minutes.",
+     "en": "The train leaves in five minutes."
+    },
+    {
+     "tl": "J'ai lu ce livre en deux jours.",
+     "en": "I read this book in two days."
+    }
+   ]
+  },
+  {
+   "sub": "pour",
+   "rule": "Pour gives the planned length of a stay or an absence.",
+   "examples": [
+    {
+     "tl": "Nous partons pour une semaine.",
+     "en": "We are leaving for a week."
+    },
+    {
+     "tl": "Il est ici pour trois mois.",
+     "en": "He is here for three months."
+    }
+   ]
+  },
+  {
+   "sub": "moments",
+   "rule": "Use à for clock time, en for months, years and most seasons, and le with a day for every week.",
+   "examples": [
+    {
+     "tl": "Je me lève à sept heures.",
+     "en": "I get up at seven."
+    },
+    {
+     "tl": "Le lundi, je nage.",
+     "en": "On Mondays I swim."
+    }
+   ],
+   "note": "Lundi alone means this Monday; spring is au printemps."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "J'habite ici pour dix ans.",
+   "right": {
+    "tl": "J'habite ici depuis dix ans.",
+    "en": "I have lived here for ten years."
+   },
+   "why": "Still true now: depuis with the present."
+  },
+  {
+   "wrong": "Je suis arrivé deux jours il y a.",
+   "right": {
+    "tl": "Je suis arrivé il y a deux jours.",
+    "en": "I arrived two days ago."
+   },
+   "why": "Il y a goes before the time."
+  },
+  {
+   "wrong": "Le film commence en dix minutes.",
+   "right": {
+    "tl": "Le film commence dans dix minutes.",
+    "en": "The film starts in ten minutes."
+   },
+   "why": "Ten minutes from now is dans."
+  },
+  {
+   "wrong": "Sur lundi, je travaille.",
+   "right": {
+    "tl": "Le lundi, je travaille.",
+    "en": "On Mondays I work."
+   },
+   "why": "On plus a day is le, with no preposition."
+  }
+ ],
+ "cheat": [
+  "still going on: depuis + present.",
+  "over and measured: pendant.",
+  "ago: il y a, before the time.",
+  "from now: dans; it takes: en.",
+  "every Monday: le lundi."
+ ]
+}

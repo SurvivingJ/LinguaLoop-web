@@ -1,0 +1,163 @@
+{
+ "topic": "direct-object-pronouns",
+ "summary": "Le, la and les replace a person or thing that is the direct object, and they stand before the verb: je le vois. Me, te, nous and vous work the same way. Some verbs take a direct object in French but a preposition in English: chercher, attendre, écouter, regarder.",
+ "subs": [
+  {
+   "key": "choose",
+   "label": "le, la, l' or les",
+   "focus": "Match the noun replaced: la clé, je la cherche; typical errors: je le cherche for la clé, je cherche elle."
+  },
+  {
+   "key": "place",
+   "label": "before the verb",
+   "focus": "Je le vois, je ne le vois pas; typical error: je vois le."
+  },
+  {
+   "key": "infinitive",
+   "label": "before the infinitive",
+   "focus": "Je veux le voir; typical error: je le veux voir."
+  },
+  {
+   "key": "past",
+   "label": "in the passé composé",
+   "focus": "Je l'ai vu, je ne les ai pas vus; before avoir."
+  },
+  {
+   "key": "me-te",
+   "label": "me, te, nous, vous",
+   "focus": "Il m'écoute, je t'attends; typical error: il écoute moi."
+  },
+  {
+   "key": "no-preposition",
+   "label": "verbs with no preposition in French",
+   "focus": "Je l'attends, je les écoute, je le cherche, je la regarde."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "choose",
+   "rule": "Use le for a masculine noun, la for a feminine one, les for plurals and l' before a vowel.",
+   "examples": [
+    {
+     "tl": "Ce pull ? Je le prends.",
+     "en": "That jumper? I'll take it."
+    },
+    {
+     "tl": "Ta sœur ? Je l'aime bien.",
+     "en": "Your sister? I like her."
+    }
+   ]
+  },
+  {
+   "sub": "place",
+   "rule": "The pronoun stands just before the conjugated verb; ne comes before the pronoun.",
+   "examples": [
+    {
+     "tl": "Je la connais.",
+     "en": "I know her."
+    },
+    {
+     "tl": "Je ne la connais pas.",
+     "en": "I don't know her."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "With a verb plus an infinitive, the pronoun goes before the infinitive it belongs to.",
+   "examples": [
+    {
+     "tl": "Je vais les appeler.",
+     "en": "I am going to call them."
+    },
+    {
+     "tl": "Tu peux le faire ?",
+     "en": "Can you do it?"
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "In the passé composé, the pronoun goes before avoir.",
+   "examples": [
+    {
+     "tl": "Je l'ai trouvé.",
+     "en": "I found it."
+    },
+    {
+     "tl": "Nous ne les avons pas invités.",
+     "en": "We didn't invite them."
+    }
+   ],
+   "note": "The participle agrees with the pronoun: see participle-agreement."
+  },
+  {
+   "sub": "me-te",
+   "rule": "Me, te, nous and vous go in the same place; me and te become m' and t' before a vowel.",
+   "examples": [
+    {
+     "tl": "Il te cherche.",
+     "en": "He is looking for you."
+    },
+    {
+     "tl": "Elle nous attend.",
+     "en": "She is waiting for us."
+    }
+   ]
+  },
+  {
+   "sub": "no-preposition",
+   "rule": "Attendre, chercher, écouter, regarder, payer and demander take the thing directly, so le, la, les.",
+   "examples": [
+    {
+     "tl": "Le bus ? Je l'attends.",
+     "en": "The bus? I am waiting for it."
+    },
+    {
+     "tl": "La radio ? Je l'écoute.",
+     "en": "The radio? I am listening to it."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je vois le tous les jours.",
+   "right": {
+    "tl": "Je le vois tous les jours.",
+    "en": "I see him every day."
+   },
+   "why": "The pronoun goes before the verb."
+  },
+  {
+   "wrong": "Je le veux acheter.",
+   "right": {
+    "tl": "Je veux l'acheter.",
+    "en": "I want to buy it."
+   },
+   "why": "The pronoun belongs to the infinitive."
+  },
+  {
+   "wrong": "J'ai le vu hier.",
+   "right": {
+    "tl": "Je l'ai vu hier.",
+    "en": "I saw him yesterday."
+   },
+   "why": "In the passé composé it stands before avoir."
+  },
+  {
+   "wrong": "J'attends pour lui.",
+   "right": {
+    "tl": "Je l'attends.",
+    "en": "I am waiting for him."
+   },
+   "why": "Attendre has no preposition in French."
+  }
+ ],
+ "cheat": [
+  "le, la, les: right before the verb.",
+  "Vowel next: l', m', t'.",
+  "With an infinitive: before the infinitive.",
+  "wait for, look for, listen to, look at: no preposition."
+ ]
+}

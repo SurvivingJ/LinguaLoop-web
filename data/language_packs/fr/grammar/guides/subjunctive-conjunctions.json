@@ -1,0 +1,183 @@
+{
+ "topic": "subjunctive-conjunctions",
+ "summary": "Some conjunctions always take the subjunctive: those that look ahead to something not yet done, set a condition, give a purpose or concede a point. Those that state a fact take the indicative. Several pairs are near twins, such as avant que and après que, or bien que and même si.",
+ "subs": [
+  {
+   "key": "concession",
+   "label": "bien que, quoique against même si",
+   "focus": "Bien qu'il soit riche; même s'il est riche; typical error: bien qu'il est."
+  },
+  {
+   "key": "time-subj",
+   "label": "avant que, jusqu'à ce que, en attendant que",
+   "focus": "Avant qu'il parte; typical errors: avant qu'il part, jusqu'à qu'il vienne."
+  },
+  {
+   "key": "time-ind",
+   "label": "après que, dès que, pendant que, depuis que",
+   "focus": "Indicative: après qu'il est parti."
+  },
+  {
+   "key": "condition",
+   "label": "à condition que, pourvu que, à moins que",
+   "focus": "Subjunctive; typical error: à condition que tu viens."
+  },
+  {
+   "key": "purpose",
+   "label": "pour que, afin que, de peur que, sans que",
+   "focus": "Subjunctive; de sorte que in both moods."
+  },
+  {
+   "key": "contrast",
+   "label": "alors que, tandis que, parce que",
+   "focus": "Indicative: facts side by side."
+  },
+  {
+   "key": "infinitive",
+   "label": "infinitive with one subject",
+   "focus": "Avant de partir, sans parler, à condition de payer; typical error: avant que je parte with one subject."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "concession",
+   "rule": "Bien que and quoique take the subjunctive; même si takes the indicative.",
+   "examples": [
+    {
+     "tl": "Bien qu'il soit tard, il travaille.",
+     "en": "Although it is late, he is working."
+    },
+    {
+     "tl": "Même s'il est tard, il travaille.",
+     "en": "Even though it is late, he is working."
+    }
+   ]
+  },
+  {
+   "sub": "time-subj",
+   "rule": "Avant que, jusqu'à ce que and en attendant que look ahead and take the subjunctive.",
+   "examples": [
+    {
+     "tl": "Reste ici jusqu'à ce que je revienne.",
+     "en": "Stay here until I come back."
+    },
+    {
+     "tl": "Pars avant qu'il soit trop tard.",
+     "en": "Leave before it's too late."
+    }
+   ],
+   "note": "A ne with no negative meaning is often added after avant que in careful French."
+  },
+  {
+   "sub": "time-ind",
+   "rule": "Après que, dès que, pendant que, depuis que and tant que report facts and take the indicative.",
+   "examples": [
+    {
+     "tl": "Il a parlé après que tu es sorti.",
+     "en": "He spoke after you went out."
+    },
+    {
+     "tl": "Dès qu'il fait beau, on sort.",
+     "en": "As soon as the weather is nice, we go out."
+    }
+   ],
+   "note": "Many speakers put a subjunctive after après que; exams still expect the indicative."
+  },
+  {
+   "sub": "condition",
+   "rule": "À condition que, pourvu que and à moins que take the subjunctive.",
+   "examples": [
+    {
+     "tl": "Je viens à condition que tu conduises.",
+     "en": "I'll come provided you drive."
+    },
+    {
+     "tl": "On sort à moins qu'il pleuve.",
+     "en": "We're going out unless it rains."
+    }
+   ]
+  },
+  {
+   "sub": "purpose",
+   "rule": "Pour que, afin que, de peur que and sans que take the subjunctive.",
+   "examples": [
+    {
+     "tl": "Il est sorti sans que je le voie.",
+     "en": "He went out without my seeing him."
+    },
+    {
+     "tl": "Parle bas de peur qu'on t'entende.",
+     "en": "Speak low for fear that someone may hear you."
+    }
+   ]
+  },
+  {
+   "sub": "contrast",
+   "rule": "Alors que, tandis que and parce que set facts side by side and take the indicative.",
+   "examples": [
+    {
+     "tl": "Il dort alors que je travaille.",
+     "en": "He is asleep while I'm working."
+    },
+    {
+     "tl": "Elle rit tandis que lui pleure.",
+     "en": "She is laughing whereas he is crying."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "When both verbs have the same subject, use the preposition and an infinitive.",
+   "examples": [
+    {
+     "tl": "Mange avant de partir.",
+     "en": "Eat before you leave."
+    },
+    {
+     "tl": "Il est parti sans payer.",
+     "en": "He left without paying."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Bien qu'il est malade, il travaille.",
+   "right": {
+    "tl": "Bien qu'il soit malade, il travaille.",
+    "en": "Although he is ill, he is working."
+   },
+   "why": "Bien que takes the subjunctive."
+  },
+  {
+   "wrong": "Même s'il soit malade, il travaille.",
+   "right": {
+    "tl": "Même s'il est malade, il travaille.",
+    "en": "Even though he is ill, he is working."
+   },
+   "why": "Même si takes the indicative."
+  },
+  {
+   "wrong": "Attends jusqu'à que je revienne.",
+   "right": {
+    "tl": "Attends jusqu'à ce que je revienne.",
+    "en": "Wait until I come back."
+   },
+   "why": "The conjunction is jusqu'à ce que."
+  },
+  {
+   "wrong": "Je mange avant que je parte.",
+   "right": {
+    "tl": "Je mange avant de partir.",
+    "en": "I eat before I leave."
+   },
+   "why": "One subject: avant de plus infinitive."
+  }
+ ],
+ "cheat": [
+  "bien que, avant que, pour que, sans que: subjunctive.",
+  "même si, après que, alors que: indicative.",
+  "jusqu'à ce que, never jusqu'à que.",
+  "one subject: preposition + infinitive."
+ ]
+}

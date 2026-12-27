@@ -1,0 +1,164 @@
+{
+ "topic": "subjunctive-triggers",
+ "summary": "What comes before que decides the mood. If the main verb wants, fears, regrets, doubts or judges, the next verb is in the subjunctive. If it states, believes or knows, it is in the indicative. Espérer is on the indicative side, unlike what English speakers expect.",
+ "subs": [
+  {
+   "key": "will",
+   "label": "wanting and requiring",
+   "focus": "vouloir, préférer, demander, exiger, il faut que + subjunctive."
+  },
+  {
+   "key": "emotion",
+   "label": "feelings",
+   "focus": "être content, triste, surpris, avoir peur, regretter que + subjunctive."
+  },
+  {
+   "key": "judgement",
+   "label": "impersonal judgements",
+   "focus": "il est important, normal, dommage, possible que + subjunctive; il est certain, clair, probable que + indicative."
+  },
+  {
+   "key": "belief",
+   "label": "thinking, saying, knowing",
+   "focus": "penser, croire, dire, savoir, espérer que + indicative."
+  },
+  {
+   "key": "doubt",
+   "label": "doubt and negative belief",
+   "focus": "douter que; je ne pense pas que, je ne crois pas que + subjunctive in careful French."
+  },
+  {
+   "key": "same-subject",
+   "label": "infinitive with one subject",
+   "focus": "Je veux partir, not je veux que je parte; je suis content d'être ici."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "will",
+   "rule": "After a verb of wish, order or need, use the subjunctive.",
+   "examples": [
+    {
+     "tl": "Je veux que tu viennes.",
+     "en": "I want you to come."
+    },
+    {
+     "tl": "Il faut qu'on parte.",
+     "en": "We have to leave."
+    }
+   ]
+  },
+  {
+   "sub": "emotion",
+   "rule": "After a feeling plus que, use the subjunctive, even when the fact is real.",
+   "examples": [
+    {
+     "tl": "Je suis content que tu sois là.",
+     "en": "I'm glad you're here."
+    },
+    {
+     "tl": "Elle a peur qu'il se perde.",
+     "en": "She is afraid he will get lost."
+    }
+   ]
+  },
+  {
+   "sub": "judgement",
+   "rule": "After il est plus adjective, judgement and possibility take the subjunctive, but certainty takes the indicative.",
+   "examples": [
+    {
+     "tl": "Il est normal qu'elle soit fatiguée.",
+     "en": "It's normal that she is tired."
+    },
+    {
+     "tl": "Il est clair qu'il a raison.",
+     "en": "It's clear that he is right."
+    }
+   ],
+   "note": "Il est probable que takes the indicative, il est peu probable que the subjunctive."
+  },
+  {
+   "sub": "belief",
+   "rule": "After penser, croire, savoir, dire and espérer in a positive sentence, use the indicative.",
+   "examples": [
+    {
+     "tl": "Je pense qu'il est malade.",
+     "en": "I think he is ill."
+    },
+    {
+     "tl": "J'espère que tu vas bien.",
+     "en": "I hope you are well."
+    }
+   ]
+  },
+  {
+   "sub": "doubt",
+   "rule": "Douter que, and penser or croire in the negative, normally take the subjunctive.",
+   "examples": [
+    {
+     "tl": "Je doute qu'il vienne.",
+     "en": "I doubt he will come."
+    },
+    {
+     "tl": "Je ne crois pas que ce soit vrai.",
+     "en": "I don't think it's true."
+    }
+   ],
+   "note": "Se douter que means to suspect and takes the indicative."
+  },
+  {
+   "sub": "same-subject",
+   "rule": "If both verbs have the same subject, drop que and use an infinitive.",
+   "examples": [
+    {
+     "tl": "Je veux partir.",
+     "en": "I want to leave."
+    },
+    {
+     "tl": "Je suis triste de partir.",
+     "en": "I'm sad to leave."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "J'espère que tu sois content.",
+   "right": {
+    "tl": "J'espère que tu es content.",
+    "en": "I hope you are happy."
+   },
+   "why": "Espérer takes the indicative."
+  },
+  {
+   "wrong": "Je suis triste que tu pars.",
+   "right": {
+    "tl": "Je suis triste que tu partes.",
+    "en": "I'm sad that you are leaving."
+   },
+   "why": "A feeling plus que takes the subjunctive."
+  },
+  {
+   "wrong": "Je veux que je dorme.",
+   "right": {
+    "tl": "Je veux dormir.",
+    "en": "I want to sleep."
+   },
+   "why": "One subject: infinitive."
+  },
+  {
+   "wrong": "Je pense qu'il soit là.",
+   "right": {
+    "tl": "Je pense qu'il est là.",
+    "en": "I think he is here."
+   },
+   "why": "Positive penser que takes the indicative."
+  }
+ ],
+ "cheat": [
+  "want, need, feel, doubt, judge: subjunctive.",
+  "think, say, know, hope: indicative.",
+  "certain, clear, probable: indicative.",
+  "Same person twice: infinitive."
+ ]
+}

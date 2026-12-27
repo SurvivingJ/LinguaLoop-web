@@ -1,0 +1,163 @@
+{
+ "topic": "imparfait-forms",
+ "summary": "The imparfait has one rule and one exception. Take the nous form of the present, drop -ons, and add -ais, -ais, -ait, -ions, -iez, -aient. Only être starts from a different stem, ét-. Four of the six endings sound the same, so the subject decides the spelling.",
+ "subs": [
+  {
+   "key": "stem",
+   "label": "from the nous form",
+   "focus": "nous prenons, je prenais; nous finissons, je finissais; typical errors: je prendais, je finais."
+  },
+  {
+   "key": "endings",
+   "label": "-ais, -ait, -aient and the rest",
+   "focus": "Typical errors: il parlais, ils parlait, je parlait."
+  },
+  {
+   "key": "etre",
+   "label": "était, étions",
+   "focus": "j'étais, nous étions; typical errors: je suisais, il êtait."
+  },
+  {
+   "key": "spelling",
+   "label": "ge, ç and double i",
+   "focus": "je mangeais, nous mangions; je commençais, nous commencions; nous étudiions, vous oubliiez."
+  },
+  {
+   "key": "irregular",
+   "label": "faire, avoir, dire, boire, falloir, pleuvoir",
+   "focus": "faisais, avais, disais, buvais, il fallait, il pleuvait."
+  },
+  {
+   "key": "uses",
+   "label": "si on …, avant, used to",
+   "focus": "Si on allait au cinéma ? Avant, il fumait."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "stem",
+   "rule": "Drop -ons from the nous form of the present and add the endings.",
+   "examples": [
+    {
+     "tl": "Je prenais le bus.",
+     "en": "I used to take the bus."
+    },
+    {
+     "tl": "Elle finissait tard.",
+     "en": "She used to finish late."
+    }
+   ]
+  },
+  {
+   "sub": "endings",
+   "rule": "Je and tu end in -ais, il in -ait, ils in -aient; nous and vous add -ions and -iez.",
+   "examples": [
+    {
+     "tl": "Ils habitaient à Lyon.",
+     "en": "They lived in Lyon."
+    },
+    {
+     "tl": "Vous étiez jeunes.",
+     "en": "You were young."
+    }
+   ]
+  },
+  {
+   "sub": "etre",
+   "rule": "Être is the only verb with an irregular stem: ét-.",
+   "examples": [
+    {
+     "tl": "Il était tard.",
+     "en": "It was late."
+    },
+    {
+     "tl": "Nous étions contents.",
+     "en": "We were pleased."
+    }
+   ]
+  },
+  {
+   "sub": "spelling",
+   "rule": "Before a, keep the ge and ç of nous mangeons and nous commençons; before i, they are not needed.",
+   "examples": [
+    {
+     "tl": "Je mangeais seul.",
+     "en": "I used to eat alone."
+    },
+    {
+     "tl": "Nous mangions ensemble.",
+     "en": "We used to eat together."
+    }
+   ],
+   "note": "Verbs in -ier have two i's with nous and vous: nous étudiions."
+  },
+  {
+   "sub": "irregular",
+   "rule": "Irregular verbs still follow the nous form; il faut and il pleut give il fallait and il pleuvait.",
+   "examples": [
+    {
+     "tl": "Ils faisaient du bruit.",
+     "en": "They were making noise."
+    },
+    {
+     "tl": "Il pleuvait souvent.",
+     "en": "It often rained."
+    }
+   ]
+  },
+  {
+   "sub": "uses",
+   "rule": "Besides was doing and used to, si plus the imparfait makes a suggestion.",
+   "examples": [
+    {
+     "tl": "Si on partait demain ?",
+     "en": "How about leaving tomorrow?"
+    },
+    {
+     "tl": "Avant, je fumais.",
+     "en": "I used to smoke."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je prendais le train.",
+   "right": {
+    "tl": "Je prenais le train.",
+    "en": "I used to take the train."
+   },
+   "why": "The stem comes from nous prenons, not from the infinitive."
+  },
+  {
+   "wrong": "Ils était fatigués.",
+   "right": {
+    "tl": "Ils étaient fatigués.",
+    "en": "They were tired."
+   },
+   "why": "Ils needs -aient, even if it sounds like était."
+  },
+  {
+   "wrong": "Nous mangeions tard.",
+   "right": {
+    "tl": "Nous mangions tard.",
+    "en": "We used to eat late."
+   },
+   "why": "Before i the g is already soft, so no e."
+  },
+  {
+   "wrong": "Je faisait du sport.",
+   "right": {
+    "tl": "Je faisais du sport.",
+    "en": "I used to do sport."
+   },
+   "why": "Je ends in -ais."
+  }
+ ],
+ "cheat": [
+  "nous form, minus -ons, plus endings.",
+  "je, tu: -ais; il: -ait; ils: -aient.",
+  "Only être is irregular: ét-.",
+  "mangeais but mangions; commençais but commencions."
+ ]
+}

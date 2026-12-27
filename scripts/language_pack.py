@@ -238,6 +238,7 @@ class Text:
         self.unit = t.get('length_unit', 'words')
         self.lo, self.hi = t['sentence_min'], t['sentence_max']
         self.rom = t.get('romanisation')
+        self.spaced = t.get('spaced_punctuation') or ''  # marks that keep the space before them (French ? ! : ;)
 
     def check(self, s, label, errs, sentence=False):
         if not isinstance(s, str) or not s.strip():
@@ -279,9 +280,10 @@ def fill(q, opt):
     return out
 
 
-def tidy(s):
-    """Spacing left by an empty option: 'Vado  a casa' / 'Vado a casa .'"""
-    return re.sub(r'\s+([,.;:?!])', r'\1', ' '.join(s.split()))
+def tidy(s, spaced=''):
+    """Spacing left by an empty option: 'Vado  a casa' / 'Vado a casa .' `spaced` marks keep one space."""
+    marks = ''.join(c for c in ',.;:?!' if c not in spaced)
+    return re.sub(rf'\s+([{re.escape(marks)}])', r'\1', ' '.join(s.split()))
 
 
 # --------------------------------------------------------------------------
@@ -447,7 +449,7 @@ def item_problems(it, subs, slug, tx):
                 for part in o.split('|'):
                     if part != EMPTY:
                         tx.check(part, 'opts', errs)
-            if tidy(fill(q, opts[a])) != tl:
+            if tidy(fill(q, opts[a]), tx.spaced) != tl:
                 errs.append('tl: must equal q with the correct option filled in')
     elif t in ('order', 'rewrite'):
         allowed |= {'tokens', 'alts', 'extra'}

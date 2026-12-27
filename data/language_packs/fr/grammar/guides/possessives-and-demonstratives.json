@@ -1,0 +1,163 @@
+{
+ "topic": "possessives-and-demonstratives",
+ "summary": "A French possessive agrees with the thing owned, not with the owner: son frère can mean his brother or her brother. Ce, cet, cette and ces also follow the noun they point to. Before a feminine noun that starts with a vowel, use mon, ton, son.",
+ "subs": [
+  {
+   "key": "my-your",
+   "label": "mon, ma, mes; ton, ta, tes",
+   "focus": "Agreement with the thing owned: ma voiture, mon père, mes clés; typical error: mon voiture."
+  },
+  {
+   "key": "his-her",
+   "label": "son, sa, ses for his and her",
+   "focus": "sa mère = his or her mother; typical errors: choosing by the sex of the owner (son mère for a man)."
+  },
+  {
+   "key": "vowel",
+   "label": "mon amie, son école",
+   "focus": "mon, ton, son before a feminine noun starting with a vowel sound; typical error: ma amie."
+  },
+  {
+   "key": "our-their",
+   "label": "notre, votre, leur and plurals",
+   "focus": "notre / nos, votre / vos, leur / leurs; leur has no feminine: leur mère; typical errors: leurs maison, ses for leurs."
+  },
+  {
+   "key": "demonstratives",
+   "label": "ce, cet, cette, ces",
+   "focus": "cet before a masculine vowel sound; typical errors: ce homme, cettes."
+  },
+  {
+   "key": "ci-la",
+   "label": "ce livre-ci, ces jours-là",
+   "focus": "Adding -ci (here, near) and -là (there, that) to separate two things or refer to past time."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "my-your",
+   "rule": "Mon goes with masculine nouns, ma with feminine ones and mes with plurals.",
+   "examples": [
+    {
+     "tl": "Mon père est là.",
+     "en": "My father is here."
+    },
+    {
+     "tl": "Où sont mes clés ?",
+     "en": "Where are my keys?"
+    }
+   ]
+  },
+  {
+   "sub": "his-her",
+   "rule": "Son, sa and ses mean his, her or its; look at the noun that follows, never at the owner.",
+   "examples": [
+    {
+     "tl": "Paul aime sa mère.",
+     "en": "Paul loves his mother."
+    },
+    {
+     "tl": "Marie aime son père.",
+     "en": "Marie loves her father."
+    }
+   ]
+  },
+  {
+   "sub": "vowel",
+   "rule": "Before a feminine noun that starts with a vowel sound, use mon, ton, son.",
+   "examples": [
+    {
+     "tl": "C'est mon amie Léa.",
+     "en": "This is my friend Léa."
+    },
+    {
+     "tl": "Il change son habitude.",
+     "en": "He is changing his habit."
+    }
+   ]
+  },
+  {
+   "sub": "our-their",
+   "rule": "Notre, votre and leur are the same for masculine and feminine; the plurals are nos, vos and leurs.",
+   "examples": [
+    {
+     "tl": "Leur maison est grande.",
+     "en": "Their house is big."
+    },
+    {
+     "tl": "Leurs enfants sont petits.",
+     "en": "Their children are small."
+    }
+   ]
+  },
+  {
+   "sub": "demonstratives",
+   "rule": "Use ce, cette or ces to point; ce becomes cet before a masculine vowel sound.",
+   "examples": [
+    {
+     "tl": "Cet hôtel est cher.",
+     "en": "This hotel is expensive."
+    },
+    {
+     "tl": "Cette rue est calme.",
+     "en": "This street is quiet."
+    }
+   ],
+   "note": "There is one plural form, ces."
+  },
+  {
+   "sub": "ci-la",
+   "rule": "Add -ci or -là to the noun to separate this from that; -là also points to past time.",
+   "examples": [
+    {
+     "tl": "Ce jour-là, il pleuvait.",
+     "en": "That day it was raining."
+    },
+    {
+     "tl": "Je préfère cette robe-ci.",
+     "en": "I prefer this dress."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Paul et son mère arrivent.",
+   "right": {
+    "tl": "Paul et sa mère arrivent.",
+    "en": "Paul and his mother are arriving."
+   },
+   "why": "Mère is feminine, so sa, even though Paul is a man."
+  },
+  {
+   "wrong": "C'est ma amie.",
+   "right": {
+    "tl": "C'est mon amie.",
+    "en": "She is my friend."
+   },
+   "why": "Ma cannot stand before a vowel sound."
+  },
+  {
+   "wrong": "Ils vendent leurs maison.",
+   "right": {
+    "tl": "Ils vendent leur maison.",
+    "en": "They are selling their house."
+   },
+   "why": "One house: leur has no -s."
+  },
+  {
+   "wrong": "Ce hôtel est complet.",
+   "right": {
+    "tl": "Cet hôtel est complet.",
+    "en": "This hotel is full."
+   },
+   "why": "The h of hôtel is silent, so cet."
+  }
+ ],
+ "cheat": [
+  "Look at the thing, not at the owner.",
+  "Vowel after ma, ta, sa? Say mon, ton, son.",
+  "One thing: leur. Several things: leurs.",
+  "Masculine and vowel: cet."
+ ]
+}

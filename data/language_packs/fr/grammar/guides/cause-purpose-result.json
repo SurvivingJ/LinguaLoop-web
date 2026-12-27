@@ -1,0 +1,181 @@
+{
+ "topic": "cause-purpose-result",
+ "summary": "To say why, French separates words that take a clause (parce que, puisque, comme) from words that take a noun (à cause de, grâce à). Purpose takes an infinitive when the subject is the same (pour partir) and the subjunctive when it changes (pour que tu partes). Results take donc, alors or si … que.",
+ "subs": [
+  {
+   "key": "parce-que",
+   "label": "parce que, puisque, comme, car",
+   "focus": "Parce que gives a new reason, puisque a known one, comme opens the sentence; typical error: comme in second place for because."
+  },
+  {
+   "key": "a-cause",
+   "label": "à cause de, grâce à",
+   "focus": "Bad cause: à cause de; good cause: grâce à; with a noun or pronoun; typical error: à cause que."
+  },
+  {
+   "key": "formal",
+   "label": "en raison de, faute de, vu",
+   "focus": "Neutral or official causes; faute de = for lack of, with no article."
+  },
+  {
+   "key": "pour",
+   "label": "pour, afin de + infinitive",
+   "focus": "Same subject; typical error: pour que je parte with one subject."
+  },
+  {
+   "key": "pour-que",
+   "label": "pour que, afin que + subjunctive",
+   "focus": "Two subjects."
+  },
+  {
+   "key": "donc",
+   "label": "donc, alors, c'est pourquoi, du coup",
+   "focus": "Result in a new sentence."
+  },
+  {
+   "key": "si-que",
+   "label": "si … que, tellement … que, tant de … que",
+   "focus": "Si and tellement with adjectives; tellement and tant with verbs; tellement de, tant de with nouns."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "parce-que",
+   "rule": "Parce que gives the reason; puisque gives a reason that the listener already knows; comme comes first in the sentence.",
+   "examples": [
+    {
+     "tl": "Je pars parce que je suis fatigué.",
+     "en": "I'm leaving because I'm tired."
+    },
+    {
+     "tl": "Comme il pleut, on reste ici.",
+     "en": "As it's raining, we're staying here."
+    }
+   ]
+  },
+  {
+   "sub": "a-cause",
+   "rule": "Before a noun or pronoun, use à cause de for a bad or neutral cause and grâce à for a good one.",
+   "examples": [
+    {
+     "tl": "Le vol est en retard à cause du vent.",
+     "en": "The flight is late because of the wind."
+    },
+    {
+     "tl": "J'ai réussi grâce à toi.",
+     "en": "I succeeded thanks to you."
+    }
+   ]
+  },
+  {
+   "sub": "formal",
+   "rule": "En raison de is for notices and news. Faute de means for lack of and takes no article.",
+   "examples": [
+    {
+     "tl": "Fermé en raison de travaux.",
+     "en": "Closed because of building work."
+    },
+    {
+     "tl": "Faute de temps, il a renoncé.",
+     "en": "For lack of time, he gave up."
+    }
+   ]
+  },
+  {
+   "sub": "pour",
+   "rule": "If the same person does both actions, use pour or afin de plus an infinitive.",
+   "examples": [
+    {
+     "tl": "Je cours pour être en forme.",
+     "en": "I run to stay fit."
+    },
+    {
+     "tl": "Il note tout afin de ne rien oublier.",
+     "en": "He writes everything down so as not to forget anything."
+    }
+   ]
+  },
+  {
+   "sub": "pour-que",
+   "rule": "If the subjects are different, use pour que or afin que plus the subjunctive.",
+   "examples": [
+    {
+     "tl": "Parle fort pour qu'on t'entende.",
+     "en": "Speak loudly so that people can hear you."
+    },
+    {
+     "tl": "Je t'écris pour que tu saches la vérité.",
+     "en": "I'm writing so that you know the truth."
+    }
+   ]
+  },
+  {
+   "sub": "donc",
+   "rule": "Donc and alors introduce the result; c'est pourquoi is more formal, du coup very informal.",
+   "examples": [
+    {
+     "tl": "Je pense, donc je suis.",
+     "en": "I think, therefore I am."
+    },
+    {
+     "tl": "Il était tard, alors je suis rentré.",
+     "en": "It was late, so I went home."
+    }
+   ]
+  },
+  {
+   "sub": "si-que",
+   "rule": "For so … that, use si or tellement with an adjective or adverb, tellement or tant with a verb, tellement de or tant de with a noun.",
+   "examples": [
+    {
+     "tl": "Il est si fatigué qu'il dort debout.",
+     "en": "He is so tired that he is asleep on his feet."
+    },
+    {
+     "tl": "Il a tant mangé qu'il est malade.",
+     "en": "He ate so much that he is ill."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "À cause que il pleut, je reste.",
+   "right": {
+    "tl": "Comme il pleut, je reste.",
+    "en": "As it's raining, I'm staying."
+   },
+   "why": "À cause de takes a noun, never a clause."
+  },
+  {
+   "wrong": "Je suis venu pour que je t'aide.",
+   "right": {
+    "tl": "Je suis venu pour t'aider.",
+    "en": "I came to help you."
+   },
+   "why": "One subject: pour plus infinitive."
+  },
+  {
+   "wrong": "Je le dis pour que tu comprends.",
+   "right": {
+    "tl": "Je le dis pour que tu comprennes.",
+    "en": "I'm saying it so that you understand."
+   },
+   "why": "Pour que takes the subjunctive."
+  },
+  {
+   "wrong": "À cause de ton aide, j'ai réussi.",
+   "right": {
+    "tl": "Grâce à ton aide, j'ai réussi.",
+    "en": "Thanks to your help, I succeeded."
+   },
+   "why": "A good cause is grâce à."
+  }
+ ],
+ "cheat": [
+  "clause: parce que, puisque, comme.",
+  "noun: à cause de, grâce à.",
+  "same person: pour + infinitive.",
+  "two people: pour que + subjunctive."
+ ]
+}

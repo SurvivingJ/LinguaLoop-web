@@ -1,0 +1,163 @@
+{
+ "topic": "participle-agreement",
+ "summary": "The past participle sometimes takes an -e or an -s. After être it agrees with the subject. After avoir it stays the same, unless the direct object comes before the verb. With reflexive verbs, look for the direct object: elle s'est lavée, but elle s'est lavé les mains.",
+ "subs": [
+  {
+   "key": "etre",
+   "label": "after être",
+   "focus": "Elle est partie, ils sont venus; typical error: elles sont arrivé."
+  },
+  {
+   "key": "avoir-after",
+   "label": "avoir with the object after it",
+   "focus": "Elle a acheté des fleurs; typical error: elle a achetée des fleurs."
+  },
+  {
+   "key": "object-before",
+   "label": "avoir with the object before it",
+   "focus": "Les fleurs que j'ai achetées, je les ai vues; typical error: les fleurs que j'ai acheté."
+  },
+  {
+   "key": "none",
+   "label": "en, lui and leur never change it",
+   "focus": "J'en ai mangé, je leur ai parlé; typical error: je leur ai parlés."
+  },
+  {
+   "key": "reflexive",
+   "label": "reflexive verbs",
+   "focus": "Elle s'est levée, elles se sont vues, but elles se sont parlé."
+  },
+  {
+   "key": "body-part",
+   "label": "reflexive verb with an object after it",
+   "focus": "Elle s'est lavé les mains, elle s'est cassé la jambe."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "etre",
+   "rule": "After être, the participle agrees with the subject in gender and number.",
+   "examples": [
+    {
+     "tl": "Marie est née en mai.",
+     "en": "Marie was born in May."
+    },
+    {
+     "tl": "Ils sont partis hier.",
+     "en": "They left yesterday."
+    }
+   ],
+   "note": "With on meaning we, the plural is usual: on est partis."
+  },
+  {
+   "sub": "avoir-after",
+   "rule": "After avoir, nothing changes when the object comes later or when there is none.",
+   "examples": [
+    {
+     "tl": "Elle a mangé une pomme.",
+     "en": "She ate an apple."
+    },
+    {
+     "tl": "Elles ont dansé.",
+     "en": "They danced."
+    }
+   ]
+  },
+  {
+   "sub": "object-before",
+   "rule": "After avoir, it agrees with a direct object that comes before: que, le, la, les, me, te, nous, vous, quel.",
+   "examples": [
+    {
+     "tl": "La lettre que j'ai écrite est longue.",
+     "en": "The letter I wrote is long."
+    },
+    {
+     "tl": "Tes clés ? Je les ai prises.",
+     "en": "Your keys? I took them."
+    }
+   ]
+  },
+  {
+   "sub": "none",
+   "rule": "En, lui and leur are not direct objects, so the participle does not change.",
+   "examples": [
+    {
+     "tl": "Des pommes ? J'en ai acheté.",
+     "en": "Apples? I bought some."
+    },
+    {
+     "tl": "Je leur ai répondu.",
+     "en": "I answered them."
+    }
+   ]
+  },
+  {
+   "sub": "reflexive",
+   "rule": "A reflexive verb agrees when se is the direct object, and does not when se means to each other or to oneself.",
+   "examples": [
+    {
+     "tl": "Elles se sont rencontrées ici.",
+     "en": "They met here."
+    },
+    {
+     "tl": "Elles se sont téléphoné.",
+     "en": "They phoned each other."
+    }
+   ]
+  },
+  {
+   "sub": "body-part",
+   "rule": "If the direct object comes after the reflexive verb, there is no agreement.",
+   "examples": [
+    {
+     "tl": "Elle s'est coupé le doigt.",
+     "en": "She cut her finger."
+    },
+    {
+     "tl": "Elle s'est coupée.",
+     "en": "She cut herself."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Elles sont arrivé tard.",
+   "right": {
+    "tl": "Elles sont arrivées tard.",
+    "en": "They arrived late."
+   },
+   "why": "After être, agree with elles."
+  },
+  {
+   "wrong": "Elle a achetée une robe.",
+   "right": {
+    "tl": "Elle a acheté une robe.",
+    "en": "She bought a dress."
+   },
+   "why": "Avoir with the object after it: no change."
+  },
+  {
+   "wrong": "La robe que j'ai acheté est bleue.",
+   "right": {
+    "tl": "La robe que j'ai achetée est bleue.",
+    "en": "The dress I bought is blue."
+   },
+   "why": "Que stands for la robe and comes before."
+  },
+  {
+   "wrong": "Elle s'est lavée les mains.",
+   "right": {
+    "tl": "Elle s'est lavé les mains.",
+    "en": "She washed her hands."
+   },
+   "why": "The object les mains comes after."
+  }
+ ],
+ "cheat": [
+  "être: look at the subject.",
+  "avoir: look for a direct object before.",
+  "se + object after: no change.",
+  "en, lui, leur: never."
+ ]
+}

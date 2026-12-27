@@ -1,0 +1,164 @@
+{
+ "topic": "reported-speech",
+ "summary": "To report what somebody says, use que, which French never drops. A yes or no question becomes si; what becomes ce que or ce qui; an order becomes de plus an infinitive. If the reporting verb is in the past, the tenses move back and words like demain change too.",
+ "subs": [
+  {
+   "key": "que",
+   "label": "statements with que",
+   "focus": "Il dit qu'il est fatigué; typical errors: il dit il est fatigué, il dit de être fatigué."
+  },
+  {
+   "key": "si",
+   "label": "yes or no questions with si",
+   "focus": "Il demande si tu viens; typical error: il demande est-ce que tu viens."
+  },
+  {
+   "key": "wh",
+   "label": "other questions",
+   "focus": "Elle demande où il habite, ce que tu fais, ce qui se passe; typical errors: où est-ce qu'il habite, qu'est-ce que."
+  },
+  {
+   "key": "order",
+   "label": "orders with de + infinitive",
+   "focus": "Dis-lui de venir, il m'a dit de ne pas parler; typical error: il m'a dit que je viens."
+  },
+  {
+   "key": "tense",
+   "label": "tenses after a past verb",
+   "focus": "Il a dit qu'il était malade, qu'il avait fini, qu'il viendrait."
+  },
+  {
+   "key": "person-time",
+   "label": "pronouns and time words",
+   "focus": "Ce jour-là, le lendemain, la veille; je becomes il."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "que",
+   "rule": "Dire, répondre, expliquer and annoncer take que, which cannot be left out.",
+   "examples": [
+    {
+     "tl": "Elle dit qu'elle a froid.",
+     "en": "She says she is cold."
+    },
+    {
+     "tl": "Il répond que c'est trop tard.",
+     "en": "He answers that it's too late."
+    }
+   ]
+  },
+  {
+   "sub": "si",
+   "rule": "Report a yes or no question with si and normal word order.",
+   "examples": [
+    {
+     "tl": "Il demande si tu es prêt.",
+     "en": "He is asking if you are ready."
+    },
+    {
+     "tl": "Je me demande si elle viendra.",
+     "en": "I wonder if she will come."
+    }
+   ]
+  },
+  {
+   "sub": "wh",
+   "rule": "Keep où, quand, comment, pourquoi and qui, but turn qu'est-ce que into ce que and qu'est-ce qui into ce qui.",
+   "examples": [
+    {
+     "tl": "Dis-moi où tu vas.",
+     "en": "Tell me where you are going."
+    },
+    {
+     "tl": "Je ne sais pas ce qui se passe.",
+     "en": "I don't know what is happening."
+    }
+   ]
+  },
+  {
+   "sub": "order",
+   "rule": "Report an order with de plus an infinitive; for a negative order, ne pas stays together.",
+   "examples": [
+    {
+     "tl": "Il me dit de partir.",
+     "en": "He tells me to leave."
+    },
+    {
+     "tl": "Elle lui a demandé de ne pas crier.",
+     "en": "She asked him not to shout."
+    }
+   ]
+  },
+  {
+   "sub": "tense",
+   "rule": "After a past reporting verb: present becomes imparfait, passé composé becomes plus-que-parfait, future becomes conditional.",
+   "examples": [
+    {
+     "tl": "Il a dit qu'il avait faim.",
+     "en": "He said he was hungry."
+    },
+    {
+     "tl": "Elle a dit qu'elle viendrait.",
+     "en": "She said she would come."
+    }
+   ],
+   "note": "If the statement is still true now, the present can stay."
+  },
+  {
+   "sub": "person-time",
+   "rule": "Change the person, and with a past verb change demain to le lendemain and hier to la veille.",
+   "examples": [
+    {
+     "tl": "Il a promis de revenir le lendemain.",
+     "en": "He promised to come back the next day."
+    },
+    {
+     "tl": "Elle a dit qu'elle l'avait vu la veille.",
+     "en": "She said she had seen him the day before."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il dit il est malade.",
+   "right": {
+    "tl": "Il dit qu'il est malade.",
+    "en": "He says he is ill."
+   },
+   "why": "French keeps que."
+  },
+  {
+   "wrong": "Elle demande est-ce que tu viens.",
+   "right": {
+    "tl": "Elle demande si tu viens.",
+    "en": "She's asking if you're coming."
+   },
+   "why": "A reported yes or no question takes si."
+  },
+  {
+   "wrong": "Je ne sais pas qu'est-ce qu'il veut.",
+   "right": {
+    "tl": "Je ne sais pas ce qu'il veut.",
+    "en": "I don't know what he wants."
+   },
+   "why": "Inside a sentence, what is ce que."
+  },
+  {
+   "wrong": "Il m'a dit que je viens tout de suite.",
+   "right": {
+    "tl": "Il m'a dit de venir tout de suite.",
+    "en": "He told me to come right away."
+   },
+   "why": "An order takes de plus infinitive."
+  }
+ ],
+ "cheat": [
+  "statement: que.",
+  "yes or no: si.",
+  "what: ce que / ce qui.",
+  "order: de + infinitive.",
+  "after a past verb, -rai becomes -rais."
+ ]
+}

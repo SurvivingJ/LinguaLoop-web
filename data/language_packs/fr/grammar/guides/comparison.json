@@ -1,0 +1,163 @@
+{
+ "topic": "comparison",
+ "summary": "French compares with plus, moins and aussi before adjectives and adverbs, and always links with que. Bon and bien have their own forms: meilleur and mieux. For the most, add le, la or les, and use de where English says in.",
+ "subs": [
+  {
+   "key": "adjective",
+   "label": "plus … que, moins … que, aussi … que",
+   "focus": "Agreement of the adjective; typical errors: plus grand de, aussi grand comme."
+  },
+  {
+   "key": "meilleur",
+   "label": "meilleur or mieux",
+   "focus": "meilleur with nouns and être, mieux with verbs; typical errors: plus bon, plus bien."
+  },
+  {
+   "key": "noun",
+   "label": "plus de, moins de, autant de",
+   "focus": "plus de travail que; typical errors: plus travail, aussi de travail."
+  },
+  {
+   "key": "verb",
+   "label": "plus, moins, autant after a verb",
+   "focus": "Il travaille autant que moi; typical error: aussi que with a verb."
+  },
+  {
+   "key": "superlative",
+   "label": "le plus, la moins … de",
+   "focus": "La plus belle ville du pays; typical error: dans le pays."
+  },
+  {
+   "key": "pronoun",
+   "label": "stressed pronoun after que",
+   "focus": "plus grand que moi; typical error: que je."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "adjective",
+   "rule": "Put plus, moins or aussi before the adjective and que after it.",
+   "examples": [
+    {
+     "tl": "Il est plus âgé que Paul.",
+     "en": "He is older than Paul."
+    },
+    {
+     "tl": "Elle est aussi rapide que lui.",
+     "en": "She is as fast as him."
+    }
+   ]
+  },
+  {
+   "sub": "meilleur",
+   "rule": "Bon becomes meilleur, bien becomes mieux.",
+   "examples": [
+    {
+     "tl": "Ce vin est meilleur.",
+     "en": "This wine is better."
+    },
+    {
+     "tl": "Je dors mieux.",
+     "en": "I sleep better."
+    }
+   ],
+   "note": "Mauvais has pire, but plus mauvais is also common."
+  },
+  {
+   "sub": "noun",
+   "rule": "With a noun, use plus de, moins de or autant de.",
+   "examples": [
+    {
+     "tl": "J'ai moins de temps que toi.",
+     "en": "I have less time than you."
+    },
+    {
+     "tl": "Il y a autant de filles que de garçons.",
+     "en": "There are as many girls as boys."
+    }
+   ]
+  },
+  {
+   "sub": "verb",
+   "rule": "After a verb, use plus, moins or autant, then que.",
+   "examples": [
+    {
+     "tl": "Tu manges plus que moi.",
+     "en": "You eat more than I do."
+    },
+    {
+     "tl": "Elle gagne autant que lui.",
+     "en": "She earns as much as he does."
+    }
+   ]
+  },
+  {
+   "sub": "superlative",
+   "rule": "Add le, la or les before plus or moins, and use de for the group or place.",
+   "examples": [
+    {
+     "tl": "C'est la plus jeune de la classe.",
+     "en": "She is the youngest in the class."
+    },
+    {
+     "tl": "C'est le meilleur restaurant de la ville.",
+     "en": "It's the best restaurant in town."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "After que, use moi, toi, lui, elle, nous, vous, eux, elles.",
+   "examples": [
+    {
+     "tl": "Il est plus grand que moi.",
+     "en": "He is taller than me."
+    },
+    {
+     "tl": "Tu cours plus vite qu'eux.",
+     "en": "You run faster than they do."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il est aussi grand comme moi.",
+   "right": {
+    "tl": "Il est aussi grand que moi.",
+    "en": "He is as tall as me."
+   },
+   "why": "Comparisons link with que, never comme."
+  },
+  {
+   "wrong": "Ce gâteau est plus bon.",
+   "right": {
+    "tl": "Ce gâteau est meilleur.",
+    "en": "This cake is better."
+   },
+   "why": "Bon has the irregular comparative meilleur."
+  },
+  {
+   "wrong": "J'ai plus travail que toi.",
+   "right": {
+    "tl": "J'ai plus de travail que toi.",
+    "en": "I have more work than you."
+   },
+   "why": "Before a noun, plus needs de."
+  },
+  {
+   "wrong": "C'est la plus grande ville dans le pays.",
+   "right": {
+    "tl": "C'est la plus grande ville du pays.",
+    "en": "It's the biggest city in the country."
+   },
+   "why": "After a superlative, in is de."
+  }
+ ],
+ "cheat": [
+  "plus, moins, aussi + adjective + que.",
+  "noun: plus de, moins de, autant de.",
+  "good: meilleur; well: mieux.",
+  "the most … in: le plus … de."
+ ]
+}

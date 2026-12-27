@@ -1,0 +1,182 @@
+{
+ "topic": "participle-clauses-and-infinitives",
+ "summary": "French packs a second action into a short phrase when both actions have the same subject: après avoir mangé, avant de partir, ayant fini, une fois arrivé. The infinitive follows every preposition except en. If the subject changes, you need a full clause.",
+ "subs": [
+  {
+   "key": "apres",
+   "label": "après avoir / après être + participle",
+   "focus": "Après avoir mangé, après être sorti; typical errors: après manger as a general rule, après mangeant."
+  },
+  {
+   "key": "avant",
+   "label": "avant de + infinitive",
+   "focus": "Avant de partir; typical error: avant partir, avant de partant."
+  },
+  {
+   "key": "other-prep",
+   "label": "sans, pour, au lieu de, à force de + infinitive",
+   "focus": "Sans parler, à force de travailler; sans avoir dormi."
+  },
+  {
+   "key": "ayant",
+   "label": "ayant fini, étant parti",
+   "focus": "Written style: having done; étant donné que."
+  },
+  {
+   "key": "participle",
+   "label": "une fois + participle, participle alone",
+   "focus": "Une fois arrivé, sa valise faite; the participle agrees."
+  },
+  {
+   "key": "subject",
+   "label": "same subject or a clause",
+   "focus": "Après avoir mangé, je sors; après que Paul a mangé, je sors."
+  },
+  {
+   "key": "negative",
+   "label": "negative infinitives",
+   "focus": "Ne pas entrer, pour ne pas tomber, regretter de ne pas avoir écrit."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "apres",
+   "rule": "After après, use avoir or être plus the participle, because the action is finished.",
+   "examples": [
+    {
+     "tl": "Après avoir dîné, il lit.",
+     "en": "After having dinner, he reads."
+    },
+    {
+     "tl": "Après être rentrée, elle a dormi.",
+     "en": "After getting home, she slept."
+    }
+   ],
+   "note": "With être the participle agrees with the subject."
+  },
+  {
+   "sub": "avant",
+   "rule": "Avant takes de plus the simple infinitive.",
+   "examples": [
+    {
+     "tl": "Frappe avant d'entrer.",
+     "en": "Knock before you go in."
+    },
+    {
+     "tl": "Il réfléchit avant de parler.",
+     "en": "He thinks before he speaks."
+    }
+   ]
+  },
+  {
+   "sub": "other-prep",
+   "rule": "After sans, pour, au lieu de and à force de, use the infinitive; use avoir or être plus participle if the action came earlier.",
+   "examples": [
+    {
+     "tl": "Il est sorti sans parler.",
+     "en": "He went out without speaking."
+    },
+    {
+     "tl": "Il a été puni pour avoir menti.",
+     "en": "He was punished for lying."
+    }
+   ]
+  },
+  {
+   "sub": "ayant",
+   "rule": "In writing, ayant or étant plus the participle means having done and gives a reason or an earlier action.",
+   "examples": [
+    {
+     "tl": "Ayant perdu ses clés, il attend.",
+     "en": "Having lost his keys, he is waiting."
+    },
+    {
+     "tl": "Étant arrivés tôt, ils ont choisi.",
+     "en": "Having arrived early, they chose."
+    }
+   ]
+  },
+  {
+   "sub": "participle",
+   "rule": "Une fois plus a participle means once. The participle agrees with its noun or with the subject.",
+   "examples": [
+    {
+     "tl": "Une fois arrivée, elle a téléphoné.",
+     "en": "Once she had arrived, she phoned."
+    },
+    {
+     "tl": "Une fois la porte fermée, il a ri.",
+     "en": "Once the door was closed, he laughed."
+    }
+   ]
+  },
+  {
+   "sub": "subject",
+   "rule": "The short phrases need the same subject. Otherwise use après que, avant que or quand.",
+   "examples": [
+    {
+     "tl": "Quand Paul est parti, j'ai pleuré.",
+     "en": "After Paul left, I cried."
+    },
+    {
+     "tl": "Avant de partir, j'ai pleuré.",
+     "en": "Before I left, I cried."
+    }
+   ]
+  },
+  {
+   "sub": "negative",
+   "rule": "Put ne pas, ne plus or ne jamais in front of the infinitive, also before avoir or être.",
+   "examples": [
+    {
+     "tl": "Il fait semblant de ne pas entendre.",
+     "en": "He pretends not to hear."
+    },
+    {
+     "tl": "Je regrette de ne pas être venu.",
+     "en": "I'm sorry I didn't come."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Après mangeant, nous sommes sortis.",
+   "right": {
+    "tl": "Après avoir mangé, nous sommes sortis.",
+    "en": "After eating, we went out."
+   },
+   "why": "Après plus avoir plus participle."
+  },
+  {
+   "wrong": "Avant partir, ferme la porte.",
+   "right": {
+    "tl": "Avant de partir, ferme la porte.",
+    "en": "Before leaving, close the door."
+   },
+   "why": "Avant needs de before an infinitive."
+  },
+  {
+   "wrong": "Après avoir sorti, elle a couru.",
+   "right": {
+    "tl": "Après être sortie, elle a couru.",
+    "en": "After going out, she ran."
+   },
+   "why": "Sortir takes être, and the participle agrees."
+  },
+  {
+   "wrong": "Après avoir sonné la cloche, les élèves sortent.",
+   "right": {
+    "tl": "Quand la cloche a sonné, les élèves sortent.",
+    "en": "When the bell has rung, the pupils go out."
+   },
+   "why": "Two different subjects need a clause."
+  }
+ ],
+ "cheat": [
+  "après + avoir / être + participle.",
+  "avant de + infinitive.",
+  "sans, pour, au lieu de + infinitive.",
+  "two subjects: quand, après que, avant que."
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "topic": "tu-or-vous",
+ "summary": "Tu is for one person you know well: family, friends, children, and often colleagues of your age. Vous is for several people, or for one person you do not know or must show respect to. The hard part is keeping every word in line: verb, pronoun, possessive and set phrases.",
+ "subs": [
+  {
+   "key": "choose",
+   "label": "who gets which",
+   "focus": "Child or friend: tu; shop, doctor, older stranger: vous; several people: vous."
+  },
+  {
+   "key": "verb",
+   "label": "verb form",
+   "focus": "Tu viens / vous venez; typical errors: vous viens, tu avez."
+  },
+  {
+   "key": "possessive",
+   "label": "ton or votre",
+   "focus": "Ton, ta, tes against votre, vos; typical error: mixing vous avez ton sac."
+  },
+  {
+   "key": "object",
+   "label": "te, toi or vous",
+   "focus": "Je t'appelle / je vous appelle; avec toi / avec vous."
+  },
+  {
+   "key": "phrases",
+   "label": "set phrases",
+   "focus": "S'il te plaît / s'il vous plaît, excuse-moi / excusez-moi, tiens / tenez."
+  },
+  {
+   "key": "one-person",
+   "label": "vous for one person",
+   "focus": "Singular adjective: vous êtes prêt, madame est prête; typical error: vous êtes prêts to one man."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "choose",
+   "rule": "Use vous with adults you do not know, in shops, offices and formal letters, and tu with friends, family and children.",
+   "examples": [
+    {
+     "tl": "Bonjour monsieur, vous désirez ?",
+     "en": "Good morning sir, what would you like?"
+    },
+    {
+     "tl": "Salut Léa, tu vas bien ?",
+     "en": "Hi Léa, how are you?"
+    }
+   ],
+   "note": "Colleagues often say tu to each other; wait until someone suggests it: on se tutoie ?"
+  },
+  {
+   "sub": "verb",
+   "rule": "The verb must match: -es or -s with tu, usually -ez with vous.",
+   "examples": [
+    {
+     "tl": "Tu prends un café ?",
+     "en": "Are you having a coffee?"
+    },
+    {
+     "tl": "Vous prenez un café ?",
+     "en": "Are you having a coffee?"
+    }
+   ]
+  },
+  {
+   "sub": "possessive",
+   "rule": "Tu goes with ton, ta, tes; vous goes with votre, vos.",
+   "examples": [
+    {
+     "tl": "Tu as ton billet ?",
+     "en": "Do you have your ticket?"
+    },
+    {
+     "tl": "Vous avez votre billet ?",
+     "en": "Do you have your ticket?"
+    }
+   ]
+  },
+  {
+   "sub": "object",
+   "rule": "You as an object is te or toi for tu, and vous for vous.",
+   "examples": [
+    {
+     "tl": "Je te remercie.",
+     "en": "Thank you."
+    },
+    {
+     "tl": "Je vous remercie.",
+     "en": "Thank you."
+    }
+   ]
+  },
+  {
+   "sub": "phrases",
+   "rule": "Set phrases change too.",
+   "examples": [
+    {
+     "tl": "Excuse-moi, Paul.",
+     "en": "Excuse me, Paul."
+    },
+    {
+     "tl": "Excusez-moi, madame.",
+     "en": "Excuse me, madam."
+    }
+   ]
+  },
+  {
+   "sub": "one-person",
+   "rule": "Vous always has a plural verb, but an adjective for one person stays singular.",
+   "examples": [
+    {
+     "tl": "Vous êtes très gentille, madame.",
+     "en": "You are very kind, madam."
+    },
+    {
+     "tl": "Vous êtes seul, monsieur ?",
+     "en": "Are you alone, sir?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Bonjour madame, tu as une chambre ?",
+   "right": {
+    "tl": "Bonjour madame, vous avez une chambre ?",
+    "en": "Good morning madam, do you have a room?"
+   },
+   "why": "A stranger at a hotel desk is vous."
+  },
+  {
+   "wrong": "Vous avez oublié ton parapluie, monsieur.",
+   "right": {
+    "tl": "Vous avez oublié votre parapluie, monsieur.",
+    "en": "You've forgotten your umbrella, sir."
+   },
+   "why": "Vous goes with votre."
+  },
+  {
+   "wrong": "S'il vous plaît, Hugo, passe-moi le sel.",
+   "right": {
+    "tl": "S'il te plaît, Hugo, passe-moi le sel.",
+    "en": "Please pass me the salt, Hugo."
+   },
+   "why": "Passe is the tu form, so te."
+  },
+  {
+   "wrong": "Vous êtes contents, monsieur Martin ?",
+   "right": {
+    "tl": "Vous êtes content, monsieur Martin ?",
+    "en": "Are you pleased, Mr Martin?"
+   },
+   "why": "One man: the adjective is singular."
+  }
+ ],
+ "cheat": [
+  "Several people: always vous.",
+  "Stranger, shop, letter: vous.",
+  "Check every word: verb, votre, vous plaît.",
+  "One person: plural verb, singular adjective."
+ ]
+}

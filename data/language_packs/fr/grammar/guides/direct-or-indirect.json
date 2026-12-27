@@ -1,0 +1,162 @@
+{
+ "topic": "direct-or-indirect",
+ "summary": "Le, la, les answer who or what; lui and leur answer to whom. The verb decides: French says voir quelqu'un but téléphoner à quelqu'un. The trouble is with verbs where English has no to, such as phone, answer and ask someone, which take à in French.",
+ "subs": [
+  {
+   "key": "direct-verbs",
+   "label": "voir, aider, écouter, appeler",
+   "focus": "Direct in French: je l'aide, je les écoute; typical errors: je lui aide, je lui écoute."
+  },
+  {
+   "key": "indirect-verbs",
+   "label": "téléphoner à, répondre à, demander à",
+   "focus": "Lui and leur; typical errors: je le téléphone, je les réponds."
+  },
+  {
+   "key": "plaire",
+   "label": "plaire, manquer, ressembler, appartenir",
+   "focus": "The person is indirect: ça lui plaît, il leur ressemble."
+  },
+  {
+   "key": "two-objects",
+   "label": "something to someone",
+   "focus": "Donner, montrer, dire, écrire, offrir: je lui donne le livre."
+  },
+  {
+   "key": "leur",
+   "label": "leur or leurs, leur or lui",
+   "focus": "leur before a verb never takes -s; lui for one person, man or woman."
+  },
+  {
+   "key": "stressed",
+   "label": "penser à lui, avec eux",
+   "focus": "After most prepositions and after penser à, tenir à, s'intéresser à, use moi, toi, lui, elle, eux."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "direct-verbs",
+   "rule": "Verbs that take a person directly use le, la, les, even when English thinks of helping or listening to someone.",
+   "examples": [
+    {
+     "tl": "Je l'aide.",
+     "en": "I am helping him."
+    },
+    {
+     "tl": "Je les appelle.",
+     "en": "I am calling them."
+    }
+   ]
+  },
+  {
+   "sub": "indirect-verbs",
+   "rule": "Téléphoner, répondre, demander, parler and obéir take à, so the person is lui or leur.",
+   "examples": [
+    {
+     "tl": "Je lui réponds.",
+     "en": "I am answering her."
+    },
+    {
+     "tl": "On leur parle.",
+     "en": "We are talking to them."
+    }
+   ]
+  },
+  {
+   "sub": "plaire",
+   "rule": "With plaire, manquer, ressembler and appartenir, the person is indirect.",
+   "examples": [
+    {
+     "tl": "Ce film leur plaît.",
+     "en": "They like this film."
+    },
+    {
+     "tl": "Il lui ressemble.",
+     "en": "He looks like her."
+    }
+   ]
+  },
+  {
+   "sub": "two-objects",
+   "rule": "When something goes to someone, the thing is direct and the person indirect.",
+   "examples": [
+    {
+     "tl": "Je lui offre un livre.",
+     "en": "I am giving him a book."
+    },
+    {
+     "tl": "Elle leur a dit la vérité.",
+     "en": "She told them the truth."
+    }
+   ]
+  },
+  {
+   "sub": "leur",
+   "rule": "Lui is for one person, man or woman; leur is for several and never takes an -s before a verb.",
+   "examples": [
+    {
+     "tl": "Marie ? Je lui écris.",
+     "en": "Marie? I write to her."
+    },
+    {
+     "tl": "Mes parents ? Je leur écris.",
+     "en": "My parents? I write to them."
+    }
+   ]
+  },
+  {
+   "sub": "stressed",
+   "rule": "After a preposition, use the stressed pronouns; penser à and tenir à keep à plus lui, elle, eux.",
+   "examples": [
+    {
+     "tl": "Je pense à elle.",
+     "en": "I am thinking of her."
+    },
+    {
+     "tl": "Tu viens avec eux ?",
+     "en": "Are you coming with them?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je le téléphone ce soir.",
+   "right": {
+    "tl": "Je lui téléphone ce soir.",
+    "en": "I am phoning him this evening."
+   },
+   "why": "Téléphoner takes à."
+  },
+  {
+   "wrong": "Je lui aide souvent.",
+   "right": {
+    "tl": "Je l'aide souvent.",
+    "en": "I often help him."
+   },
+   "why": "Aider takes the person directly."
+  },
+  {
+   "wrong": "Je leurs parle.",
+   "right": {
+    "tl": "Je leur parle.",
+    "en": "I am talking to them."
+   },
+   "why": "Before a verb leur never has -s."
+  },
+  {
+   "wrong": "Je lui pense souvent.",
+   "right": {
+    "tl": "Je pense souvent à lui.",
+    "en": "I often think of him."
+   },
+   "why": "Penser à keeps à and a stressed pronoun."
+  }
+ ],
+ "cheat": [
+  "verb + quelqu'un: le, la, les.",
+  "verb + à quelqu'un: lui, leur.",
+  "téléphoner, répondre, demander, plaire: à.",
+  "aider, écouter, appeler, attendre: no à."
+ ]
+}

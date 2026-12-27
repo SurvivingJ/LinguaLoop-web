@@ -1,0 +1,182 @@
+{
+ "topic": "celui-and-le-mien",
+ "summary": "Celui, celle, ceux and celles stand in for a noun already mentioned: the one, the ones. They never stand alone; -ci, -là, de, qui or que must follow. Le mien, la mienne and their family mean mine, yours, his; they agree with the thing owned, as mon and ma do.",
+ "subs": [
+  {
+   "key": "celui-ci",
+   "label": "this one, that one",
+   "focus": "Celui-ci, celle-là; typical error: je prends celui alone."
+  },
+  {
+   "key": "celui-de",
+   "label": "celui de: somebody's",
+   "focus": "Celui de Paul; typical error: le de Paul, Paul's celui."
+  },
+  {
+   "key": "celui-qui",
+   "label": "the one who, the ones that",
+   "focus": "Celui qui parle, celle que j'aime, ceux dont je parle."
+  },
+  {
+   "key": "ca",
+   "label": "ça, cela, ceci, ce",
+   "focus": "Things with no noun: ça me plaît, ceci dit."
+  },
+  {
+   "key": "mien",
+   "label": "le mien, la tienne, les siens",
+   "focus": "Agreement with the thing; typical errors: le mienne, ma mienne, mien without article."
+  },
+  {
+   "key": "notre",
+   "label": "le nôtre, le vôtre, le leur",
+   "focus": "With an accent and an article; notre before a noun has none; les leurs."
+  },
+  {
+   "key": "etre-a",
+   "label": "être à moi",
+   "focus": "C'est à moi, ce livre est à Paul; typical error: c'est le mien livre."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "celui-ci",
+   "rule": "Celui, celle, ceux, celles agree with the noun they replace. Add -ci for the nearer one and -là for the other.",
+   "examples": [
+    {
+     "tl": "Je préfère celle-là.",
+     "en": "I prefer that one."
+    },
+    {
+     "tl": "Ces pulls ? Ceux-ci sont en laine.",
+     "en": "These jumpers? These ones are wool."
+    }
+   ]
+  },
+  {
+   "sub": "celui-de",
+   "rule": "For English 's with no noun, use celui de.",
+   "examples": [
+    {
+     "tl": "Ma voiture et celle de Luc.",
+     "en": "My car and Luc's."
+    },
+    {
+     "tl": "Ces clés sont celles du voisin.",
+     "en": "These keys are the neighbour's."
+    }
+   ]
+  },
+  {
+   "sub": "celui-qui",
+   "rule": "Before qui, que, où and dont, use celui and its forms for the one or those.",
+   "examples": [
+    {
+     "tl": "Celui qui dort est mon chien.",
+     "en": "The one that is sleeping is my dog."
+    },
+    {
+     "tl": "Ceux que tu vois sont verts.",
+     "en": "The ones you see are green."
+    }
+   ]
+  },
+  {
+   "sub": "ca",
+   "rule": "For an idea or an unnamed thing, use ça in speech and cela in writing.",
+   "examples": [
+    {
+     "tl": "Ça ne marche pas.",
+     "en": "It doesn't work."
+    },
+    {
+     "tl": "Cela me surprend.",
+     "en": "That surprises me."
+    }
+   ]
+  },
+  {
+   "sub": "mien",
+   "rule": "Le mien, la mienne, les miens, les miennes, and the same with tien and sien, always have an article.",
+   "examples": [
+    {
+     "tl": "Ton sac est ici, le mien est là.",
+     "en": "Your bag is here, mine is there."
+    },
+    {
+     "tl": "Sa mère connaît la mienne.",
+     "en": "His mother knows mine."
+    }
+   ],
+   "note": "À and de join the article: au mien, du mien."
+  },
+  {
+   "sub": "notre",
+   "rule": "Ours, yours and theirs are le nôtre, le vôtre, le leur, plural les nôtres, les vôtres, les leurs.",
+   "examples": [
+    {
+     "tl": "Voici notre table, la vôtre est là.",
+     "en": "Here is our table, yours is there."
+    },
+    {
+     "tl": "Mes enfants et les leurs.",
+     "en": "My children and theirs."
+    }
+   ]
+  },
+  {
+   "sub": "etre-a",
+   "rule": "To say who owns something, être à plus a name or a stressed pronoun is the simplest way.",
+   "examples": [
+    {
+     "tl": "Ce livre est à moi.",
+     "en": "This book is mine."
+    },
+    {
+     "tl": "À qui est ce manteau ?",
+     "en": "Whose coat is this?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je veux celui.",
+   "right": {
+    "tl": "Je veux celui-là.",
+    "en": "I want that one."
+   },
+   "why": "Celui needs -ci, -là, de, qui or que."
+  },
+  {
+   "wrong": "C'est la voiture de Paul, pas mienne.",
+   "right": {
+    "tl": "C'est la voiture de Paul, pas la mienne.",
+    "en": "It's Paul's car, not mine."
+   },
+   "why": "Mienne needs its article."
+  },
+  {
+   "wrong": "Mon vélo et le de Marie.",
+   "right": {
+    "tl": "Mon vélo et celui de Marie.",
+    "en": "My bike and Marie's."
+   },
+   "why": "The word that replaces vélo is celui."
+  },
+  {
+   "wrong": "Leur maison est plus grande que notre.",
+   "right": {
+    "tl": "Leur maison est plus grande que la nôtre.",
+    "en": "Their house is bigger than ours."
+   },
+   "why": "Without a noun: la nôtre."
+  }
+ ],
+ "cheat": [
+  "celui celle ceux celles + -ci, -là, de, qui, que.",
+  "le mien agrees with the thing.",
+  "notre maison, but la nôtre.",
+  "c'est à moi = it's mine."
+ ]
+}

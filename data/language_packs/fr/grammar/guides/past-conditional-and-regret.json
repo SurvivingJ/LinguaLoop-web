@@ -1,0 +1,162 @@
+{
+ "topic": "past-conditional-and-regret",
+ "summary": "The conditionnel passé is would have: aurais or serais plus a past participle. It speaks of what did not happen: regrets, reproaches, missed chances. With devoir, pouvoir and vouloir, the modal carries the past: j'aurais dû venir, I should have come. The news also uses it for facts not confirmed.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "forms",
+   "focus": "j'aurais fait, elle serait venue, ils se seraient perdus; typical errors: j'aurais venu, je serais fait."
+  },
+  {
+   "key": "modals",
+   "label": "aurais dû, pu, voulu, aimé",
+   "focus": "J'aurais dû partir; typical errors: je devrais avoir parti, j'aurais du."
+  },
+  {
+   "key": "si",
+   "label": "si + plus-que-parfait",
+   "focus": "Si j'avais su, je serais venu; typical error: si j'aurais su."
+  },
+  {
+   "key": "mixed",
+   "label": "past cause, present result",
+   "focus": "Si tu avais étudié, tu serais médecin aujourd'hui."
+  },
+  {
+   "key": "news",
+   "label": "unconfirmed news about the past",
+   "focus": "Deux personnes auraient été blessées."
+  },
+  {
+   "key": "au-cas-ou",
+   "label": "au cas où, sinon, sans, à ta place",
+   "focus": "Au cas où tu aurais oublié; sans toi, je serais tombé."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Put avoir or être in the conditional and add the past participle. The choice and the agreement are the same as in the passé composé.",
+   "examples": [
+    {
+     "tl": "J'aurais aimé te voir.",
+     "en": "I would have liked to see you."
+    },
+    {
+     "tl": "Elle serait restée.",
+     "en": "She would have stayed."
+    }
+   ]
+  },
+  {
+   "sub": "modals",
+   "rule": "For should have, could have and would have liked to, put the modal in the conditionnel passé and leave the next verb in the infinitive.",
+   "examples": [
+    {
+     "tl": "Tu aurais dû m'appeler.",
+     "en": "You should have called me."
+    },
+    {
+     "tl": "On aurait pu gagner.",
+     "en": "We could have won."
+    }
+   ]
+  },
+  {
+   "sub": "si",
+   "rule": "With si, the condition takes the plus-que-parfait and the result the conditionnel passé.",
+   "examples": [
+    {
+     "tl": "Si j'avais su, je n'aurais rien dit.",
+     "en": "If I had known, I would have said nothing."
+    },
+    {
+     "tl": "Il serait venu s'il avait pu.",
+     "en": "He would have come if he had been able to."
+    }
+   ]
+  },
+  {
+   "sub": "mixed",
+   "rule": "If the result is true now, use the present conditional for the result.",
+   "examples": [
+    {
+     "tl": "S'il avait bu moins, il irait mieux.",
+     "en": "If he had drunk less, he would be better."
+    },
+    {
+     "tl": "Si tu avais dormi, tu serais en forme.",
+     "en": "If you had slept, you would be in good shape."
+    }
+   ]
+  },
+  {
+   "sub": "news",
+   "rule": "In the news, the conditionnel passé means is said to have or reportedly did.",
+   "examples": [
+    {
+     "tl": "Le suspect aurait quitté le pays.",
+     "en": "The suspect is said to have left the country."
+    },
+    {
+     "tl": "L'incendie aurait fait deux morts.",
+     "en": "The fire reportedly killed two people."
+    }
+   ]
+  },
+  {
+   "sub": "au-cas-ou",
+   "rule": "Au cas où takes the conditional. Sans plus a noun, sinon and à ta place can stand for a si clause.",
+   "examples": [
+    {
+     "tl": "Je te laisse la clé au cas où tu sortirais.",
+     "en": "I'll leave you the key in case you go out."
+    },
+    {
+     "tl": "Sans toi, j'aurais perdu.",
+     "en": "Without you I would have lost."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je devrais avoir parti plus tôt.",
+   "right": {
+    "tl": "J'aurais dû partir plus tôt.",
+    "en": "I should have left earlier."
+   },
+   "why": "French puts the past on devoir, not on the second verb."
+  },
+  {
+   "wrong": "Si j'aurais su, je ne serais pas venu.",
+   "right": {
+    "tl": "Si j'avais su, je ne serais pas venu.",
+    "en": "If I had known, I wouldn't have come."
+   },
+   "why": "After si, the plus-que-parfait."
+  },
+  {
+   "wrong": "Elle aurait venue avec nous.",
+   "right": {
+    "tl": "Elle serait venue avec nous.",
+    "en": "She would have come with us."
+   },
+   "why": "Venir keeps être."
+  },
+  {
+   "wrong": "Prends un pull au cas où il fait froid.",
+   "right": {
+    "tl": "Prends un pull au cas où il ferait froid.",
+    "en": "Take a jumper in case it's cold."
+   },
+   "why": "Au cas où takes the conditional."
+  }
+ ],
+ "cheat": [
+  "would have: aurais / serais + participle.",
+  "should have: j'aurais dû + infinitive.",
+  "could have: j'aurais pu + infinitive.",
+  "si + avais, never si + aurais."
+ ]
+}

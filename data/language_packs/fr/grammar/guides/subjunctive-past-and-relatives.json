@@ -1,0 +1,163 @@
+{
+ "topic": "subjunctive-past-and-relatives",
+ "summary": "The subjonctif passé is the subjunctive of avoir or être plus a participle. Use it when the second action came before the first: je suis content que tu sois venu. The subjunctive also follows a superlative, le seul and le premier, and describes a person or thing you are looking for but do not know exists.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "forms of the past subjunctive",
+   "focus": "que j'aie fini, qu'elle soit partie; typical errors: que j'ai fini, qu'elle ait partie."
+  },
+  {
+   "key": "time",
+   "label": "past or present subjunctive",
+   "focus": "Je regrette qu'il parte / qu'il soit parti."
+  },
+  {
+   "key": "superlative",
+   "label": "after le plus, le seul, le premier",
+   "focus": "Le plus beau film que j'aie vu, le seul qui puisse."
+  },
+  {
+   "key": "unknown",
+   "label": "sought or doubtful things",
+   "focus": "Je cherche un hôtel qui ait une piscine / j'ai trouvé un hôtel qui a une piscine."
+  },
+  {
+   "key": "whoever",
+   "label": "qui que, quoi que, où que",
+   "focus": "Quoi que tu dises, où que tu ailles; quoi que against quoique."
+  },
+  {
+   "key": "quel-que",
+   "label": "quel que soit",
+   "focus": "Quelle que soit la raison; agrees; typical error: quelque soit la raison."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Aie, aies, ait or sois, sois, soit and so on, plus the participle, with the usual choice between avoir and être.",
+   "examples": [
+    {
+     "tl": "Il est possible qu'il ait oublié.",
+     "en": "He may have forgotten."
+    },
+    {
+     "tl": "Je suis triste qu'elle soit partie.",
+     "en": "I'm sad that she has left."
+    }
+   ]
+  },
+  {
+   "sub": "time",
+   "rule": "Use the past form if the second action was finished before the first, the present form if it is at the same time or later.",
+   "examples": [
+    {
+     "tl": "Je suis ravi que tu aies réussi.",
+     "en": "I'm delighted that you passed."
+    },
+    {
+     "tl": "Je suis ravi que tu viennes demain.",
+     "en": "I'm delighted that you're coming tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "superlative",
+   "rule": "After a superlative, le seul, l'unique, le premier or le dernier, the relative clause usually takes the subjunctive.",
+   "examples": [
+    {
+     "tl": "C'est le meilleur vin que je connaisse.",
+     "en": "It's the best wine I know."
+    },
+    {
+     "tl": "C'est le seul qui sache nager.",
+     "en": "He is the only one who can swim."
+    }
+   ],
+   "note": "The indicative is possible when you simply state a fact."
+  },
+  {
+   "sub": "unknown",
+   "rule": "If the thing may not exist, use the subjunctive after qui or que; if you know that it exists, the indicative.",
+   "examples": [
+    {
+     "tl": "Je cherche un guide qui parle russe et qui soit libre.",
+     "en": "I'm looking for a guide who speaks Russian and is free."
+    },
+    {
+     "tl": "J'ai un guide qui est libre.",
+     "en": "I have a guide who is free."
+    }
+   ]
+  },
+  {
+   "sub": "whoever",
+   "rule": "Whoever, whatever and wherever are qui que, quoi que and où que plus the subjunctive.",
+   "examples": [
+    {
+     "tl": "Quoi que tu fasses, il critique.",
+     "en": "Whatever you do, he criticises."
+    },
+    {
+     "tl": "Où que j'aille, je le vois.",
+     "en": "Wherever I go, I see him."
+    }
+   ]
+  },
+  {
+   "sub": "quel-que",
+   "rule": "Before être and a noun, use quel que in two words. Quel agrees with the noun.",
+   "examples": [
+    {
+     "tl": "Quel que soit le prix, je l'achète.",
+     "en": "Whatever the price, I'll buy it."
+    },
+    {
+     "tl": "Quelles que soient tes idées, parle.",
+     "en": "Whatever your ideas are, speak."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je suis content que tu as réussi.",
+   "right": {
+    "tl": "Je suis content que tu aies réussi.",
+    "en": "I'm glad you passed."
+   },
+   "why": "A feeling plus que takes the subjunctive."
+  },
+  {
+   "wrong": "J'ai peur qu'il ait parti.",
+   "right": {
+    "tl": "J'ai peur qu'il soit parti.",
+    "en": "I'm afraid he has left."
+   },
+   "why": "Partir keeps être."
+  },
+  {
+   "wrong": "Quoique tu fasses, c'est trop tard.",
+   "right": {
+    "tl": "Quoi que tu fasses, c'est trop tard.",
+    "en": "Whatever you do, it's too late."
+   },
+   "why": "Quoique in one word means although."
+  },
+  {
+   "wrong": "Quelque soit la raison, il a tort.",
+   "right": {
+    "tl": "Quelle que soit la raison, il a tort.",
+    "en": "Whatever the reason, he is wrong."
+   },
+   "why": "Two words, and quelle agrees with raison."
+  }
+ ],
+ "cheat": [
+  "aie / sois + participle = already done.",
+  "superlative, le seul: subjunctive.",
+  "seeking: subjunctive; found: indicative.",
+  "quoi que = whatever; quoique = although."
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "topic": "imperative",
+ "summary": "The imperative uses the tu, nous and vous forms of the present without the pronoun: écoute, écoutons, écoutez. Verbs in -er lose the -s of tu. Pronouns go after a positive command with a hyphen, but before the verb in a negative one.",
+ "subs": [
+  {
+   "key": "forms",
+   "label": "tu, nous, vous forms",
+   "focus": "Finis, prends, venez; typical errors: writing tu, using the infinitive."
+  },
+  {
+   "key": "no-s",
+   "label": "no -s with -er verbs",
+   "focus": "Parle, mange, va, ouvre; -s comes back before y and en (vas-y, manges-en)."
+  },
+  {
+   "key": "irregular",
+   "label": "sois, aie, sache, veuillez",
+   "focus": "Être, avoir, savoir and vouloir; typical errors: es calme, as patience."
+  },
+  {
+   "key": "negative",
+   "label": "negative commands",
+   "focus": "Ne parle pas, n'ouvrez pas; pronoun back before the verb: ne le prends pas."
+  },
+  {
+   "key": "pronoun",
+   "label": "one pronoun after the verb",
+   "focus": "Prends-le, téléphone-lui, écoute-moi; typical errors: le prends, écoute-me."
+  },
+  {
+   "key": "reflexive",
+   "label": "reflexive verbs",
+   "focus": "Lève-toi, dépêchons-nous, ne te lève pas; typical error: lève-te."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "forms",
+   "rule": "Take the present form for tu, nous or vous and leave out the pronoun.",
+   "examples": [
+    {
+     "tl": "Prenez à gauche.",
+     "en": "Turn left."
+    },
+    {
+     "tl": "Attendons un peu.",
+     "en": "Let's wait a little."
+    }
+   ]
+  },
+  {
+   "sub": "no-s",
+   "rule": "Verbs in -er, and aller, lose the -s in the tu form; so do ouvrir and offrir.",
+   "examples": [
+    {
+     "tl": "Ferme la porte.",
+     "en": "Close the door."
+    },
+    {
+     "tl": "Va chez le médecin.",
+     "en": "Go to the doctor's."
+    }
+   ],
+   "note": "The -s returns before y and en: vas-y."
+  },
+  {
+   "sub": "irregular",
+   "rule": "Être, avoir, savoir and vouloir have their own forms.",
+   "examples": [
+    {
+     "tl": "Sois prudent.",
+     "en": "Be careful."
+    },
+    {
+     "tl": "N'ayez pas peur.",
+     "en": "Don't be afraid."
+    }
+   ]
+  },
+  {
+   "sub": "negative",
+   "rule": "Ne and pas go round the verb, and any pronoun goes back in front of it.",
+   "examples": [
+    {
+     "tl": "Ne cours pas !",
+     "en": "Don't run!"
+    },
+    {
+     "tl": "Ne le touche pas.",
+     "en": "Don't touch it."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "In a positive command the pronoun follows with a hyphen, and me and te become moi and toi.",
+   "examples": [
+    {
+     "tl": "Appelle-moi demain.",
+     "en": "Call me tomorrow."
+    },
+    {
+     "tl": "Mangez-les vite.",
+     "en": "Eat them quickly."
+    }
+   ]
+  },
+  {
+   "sub": "reflexive",
+   "rule": "A reflexive verb keeps its pronoun: after the verb in a positive command, before it in a negative one.",
+   "examples": [
+    {
+     "tl": "Assieds-toi.",
+     "en": "Sit down."
+    },
+    {
+     "tl": "Ne vous inquiétez pas.",
+     "en": "Don't worry."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Parles plus fort !",
+   "right": {
+    "tl": "Parle plus fort !",
+    "en": "Speak louder!"
+   },
+   "why": "The tu command of an -er verb has no -s."
+  },
+  {
+   "wrong": "Es gentil avec elle.",
+   "right": {
+    "tl": "Sois gentil avec elle.",
+    "en": "Be kind to her."
+   },
+   "why": "The imperative of être is sois."
+  },
+  {
+   "wrong": "Le prends !",
+   "right": {
+    "tl": "Prends-le !",
+    "en": "Take it!"
+   },
+   "why": "In a positive command the pronoun follows the verb."
+  },
+  {
+   "wrong": "Lève-te !",
+   "right": {
+    "tl": "Lève-toi !",
+    "en": "Get up!"
+   },
+   "why": "After the verb, te becomes toi."
+  }
+ ],
+ "cheat": [
+  "-er verbs and va: no -s with tu.",
+  "sois, ayez, sachez, veuillez.",
+  "Yes: verb-pronoun. No: ne pronoun verb pas.",
+  "me and te after the verb: moi, toi."
+ ]
+}

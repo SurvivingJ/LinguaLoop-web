@@ -1,0 +1,183 @@
+{
+ "topic": "negation-advanced",
+ "summary": "Beyond ne … pas, French has only (ne … que), neither … nor (ne … ni … ni), none (aucun) and nowhere (nulle part). They all keep ne before the verb and never add pas. Several can stand together: plus jamais, plus rien.",
+ "subs": [
+  {
+   "key": "que",
+   "label": "ne … que: only",
+   "focus": "Je n'ai que dix euros; que stands before what is limited; typical error: je n'ai pas que for only."
+  },
+  {
+   "key": "ni",
+   "label": "ne … ni … ni",
+   "focus": "Je n'aime ni le thé ni le café; un, du, des disappear: ni frère ni sœur; typical errors: ou, pas ni."
+  },
+  {
+   "key": "aucun",
+   "label": "aucun, aucune",
+   "focus": "Aucun élève n'est venu; singular; with de."
+  },
+  {
+   "key": "subject",
+   "label": "personne and rien as subjects",
+   "focus": "Personne ne sait, rien n'a changé; typical errors: personne n'est pas, personne sait."
+  },
+  {
+   "key": "nulle-part",
+   "label": "nulle part, pas du tout, pas non plus",
+   "focus": "Je ne le vois nulle part; placed after the participle."
+  },
+  {
+   "key": "combine",
+   "label": "two negatives together",
+   "focus": "Plus jamais, plus rien, jamais personne; no pas."
+  },
+  {
+   "key": "infinitive",
+   "label": "before an infinitive",
+   "focus": "Ne pas fumer, pour ne rien oublier, sans rien dire."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "que",
+   "rule": "Ne … que means only. Put que just before the word it limits.",
+   "examples": [
+    {
+     "tl": "Il ne boit que de l'eau.",
+     "en": "He only drinks water."
+    },
+    {
+     "tl": "Je ne travaille que le matin.",
+     "en": "I only work in the morning."
+    }
+   ],
+   "note": "It is not a real negative, so du and des stay."
+  },
+  {
+   "sub": "ni",
+   "rule": "Use ni before each item and ne before the verb. Un, une, du, de la, des disappear, but le, la, les stay.",
+   "examples": [
+    {
+     "tl": "Elle n'a ni frère ni sœur.",
+     "en": "She has neither brother nor sister."
+    },
+    {
+     "tl": "Je n'aime ni la bière ni le vin.",
+     "en": "I like neither beer nor wine."
+    }
+   ]
+  },
+  {
+   "sub": "aucun",
+   "rule": "Aucun agrees in gender, stays singular and needs ne.",
+   "examples": [
+    {
+     "tl": "Aucune solution n'est parfaite.",
+     "en": "No solution is perfect."
+    },
+    {
+     "tl": "Je n'ai aucun regret.",
+     "en": "I have no regrets."
+    }
+   ]
+  },
+  {
+   "sub": "subject",
+   "rule": "Personne and rien can be the subject. They come first, then ne, with no pas.",
+   "examples": [
+    {
+     "tl": "Personne ne m'écoute.",
+     "en": "Nobody listens to me."
+    },
+    {
+     "tl": "Rien n'est simple.",
+     "en": "Nothing is simple."
+    }
+   ]
+  },
+  {
+   "sub": "nulle-part",
+   "rule": "Nulle part means nowhere and comes after the participle; so does personne as an object.",
+   "examples": [
+    {
+     "tl": "Je ne l'ai trouvé nulle part.",
+     "en": "I couldn't find it anywhere."
+    },
+    {
+     "tl": "Elle n'a vu personne.",
+     "en": "She didn't see anybody."
+    }
+   ]
+  },
+  {
+   "sub": "combine",
+   "rule": "Plus, jamais, rien, personne and aucun can follow each other; pas never joins them.",
+   "examples": [
+    {
+     "tl": "Il ne dit plus rien.",
+     "en": "He says nothing any more."
+    },
+    {
+     "tl": "Je n'irai plus jamais là-bas.",
+     "en": "I'll never go there again."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "With an infinitive, ne pas, ne rien, ne plus and ne jamais stay together in front. After sans, there is no ne.",
+   "examples": [
+    {
+     "tl": "Essaie de ne rien casser.",
+     "en": "Try not to break anything."
+    },
+    {
+     "tl": "Il est parti sans rien dire.",
+     "en": "He left without saying anything."
+    }
+   ],
+   "note": "Personne comes after the infinitive: ne voir personne."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je n'ai pas aucune idée.",
+   "right": {
+    "tl": "Je n'ai aucune idée.",
+    "en": "I have no idea."
+   },
+   "why": "Aucune is already the negative; no pas."
+  },
+  {
+   "wrong": "Personne n'est pas venu.",
+   "right": {
+    "tl": "Personne n'est venu.",
+    "en": "Nobody came."
+   },
+   "why": "Personne plus ne is enough."
+  },
+  {
+   "wrong": "Il n'a pas ni travail ni maison.",
+   "right": {
+    "tl": "Il n'a ni travail ni maison.",
+    "en": "He has neither a job nor a house."
+   },
+   "why": "Ni replaces pas."
+  },
+  {
+   "wrong": "Je travaille que le matin.",
+   "right": {
+    "tl": "Je ne travaille que le matin.",
+    "en": "I only work in the morning."
+   },
+   "why": "Only needs both ne and que in careful French."
+  }
+ ],
+ "cheat": [
+  "only: ne … que.",
+  "neither, nor: ne … ni … ni.",
+  "personne, rien, aucun, nulle part: never with pas.",
+  "ne pas together before an infinitive."
+ ]
+}

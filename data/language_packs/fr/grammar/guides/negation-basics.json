@@ -1,0 +1,163 @@
+{
+ "topic": "negation-basics",
+ "summary": "French negation has two parts that wrap the conjugated verb: ne before it and pas, plus, jamais, rien or personne after it. Speech often drops ne, but writing keeps it. In the passé composé the two parts go round avoir or être, and personne waits until after the participle.",
+ "subs": [
+  {
+   "key": "ne-pas",
+   "label": "ne … pas round the verb",
+   "focus": "Je ne sais pas, il n'aime pas; typical errors: je sais ne pas, je ne sais."
+  },
+  {
+   "key": "other-words",
+   "label": "jamais, plus, rien, personne, pas encore",
+   "focus": "One negative word is enough: je ne mange jamais; typical errors: je ne mange pas jamais, plus for more read as no longer."
+  },
+  {
+   "key": "compound",
+   "label": "in the passé composé",
+   "focus": "Je n'ai pas vu, je n'ai rien vu, but je n'ai vu personne."
+  },
+  {
+   "key": "infinitive",
+   "label": "ne pas before an infinitive",
+   "focus": "Ne pas fumer, il préfère ne pas venir; typical error: il préfère ne venir pas."
+  },
+  {
+   "key": "pronouns",
+   "label": "with y, en and object pronouns",
+   "focus": "Je ne le connais pas, il n'y en a plus; ne comes before the pronoun."
+  },
+  {
+   "key": "short-answers",
+   "label": "non plus, si, pas moi",
+   "focus": "Moi non plus for agreeing with a negative, si to contradict one; typical error: moi aussi after a negative."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ne-pas",
+   "rule": "Put ne before the conjugated verb and pas after it; ne becomes n' before a vowel.",
+   "examples": [
+    {
+     "tl": "Je ne comprends pas.",
+     "en": "I don't understand."
+    },
+    {
+     "tl": "Elle n'habite pas ici.",
+     "en": "She doesn't live here."
+    }
+   ]
+  },
+  {
+   "sub": "other-words",
+   "rule": "Jamais, plus, rien and personne replace pas; do not add pas to them.",
+   "examples": [
+    {
+     "tl": "Il ne pleut jamais ici.",
+     "en": "It never rains here."
+    },
+    {
+     "tl": "Je ne vois rien.",
+     "en": "I can't see anything."
+    }
+   ]
+  },
+  {
+   "sub": "compound",
+   "rule": "In the passé composé, ne and pas go round avoir or être; personne follows the participle.",
+   "examples": [
+    {
+     "tl": "Nous n'avons rien mangé.",
+     "en": "We ate nothing."
+    },
+    {
+     "tl": "Il n'a vu personne.",
+     "en": "He didn't see anyone."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "Before an infinitive, both parts stay together: ne pas, ne rien, ne jamais.",
+   "examples": [
+    {
+     "tl": "Il préfère ne pas venir.",
+     "en": "He prefers not to come."
+    },
+    {
+     "tl": "Merci de ne rien dire.",
+     "en": "Please say nothing."
+    }
+   ],
+   "note": "Personne follows the infinitive: ne voir personne."
+  },
+  {
+   "sub": "pronouns",
+   "rule": "Ne comes before object pronouns, y and en.",
+   "examples": [
+    {
+     "tl": "Je ne le sais pas.",
+     "en": "I don't know."
+    },
+    {
+     "tl": "Il n'y va jamais.",
+     "en": "He never goes there."
+    }
+   ]
+  },
+  {
+   "sub": "short-answers",
+   "rule": "Use non plus to agree with a negative and si to say yes to a negative question.",
+   "examples": [
+    {
+     "tl": "Moi non plus.",
+     "en": "Me neither."
+    },
+    {
+     "tl": "Si, je viens demain.",
+     "en": "Yes, I am coming tomorrow."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je ne mange pas jamais de viande.",
+   "right": {
+    "tl": "Je ne mange jamais de viande.",
+    "en": "I never eat meat."
+   },
+   "why": "Jamais replaces pas; the two do not go together."
+  },
+  {
+   "wrong": "Il n'a personne vu.",
+   "right": {
+    "tl": "Il n'a vu personne.",
+    "en": "He saw nobody."
+   },
+   "why": "Personne comes after the participle, unlike pas and rien."
+  },
+  {
+   "wrong": "Je préfère ne sortir pas.",
+   "right": {
+    "tl": "Je préfère ne pas sortir.",
+    "en": "I prefer not to go out."
+   },
+   "why": "Ne pas stays together before an infinitive."
+  },
+  {
+   "wrong": "Je n'aime pas ça, moi aussi.",
+   "right": {
+    "tl": "Je n'aime pas ça, moi non plus.",
+    "en": "I don't like that either."
+   },
+   "why": "After a negative, use non plus, not aussi."
+  }
+ ],
+ "cheat": [
+  "ne + verb + pas; with two verbs, round the first.",
+  "One negative word is enough.",
+  "pas, rien, jamais before the participle; personne after it.",
+  "Negative question, positive answer: si."
+ ]
+}

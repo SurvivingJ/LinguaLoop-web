@@ -1,0 +1,162 @@
+{
+ "topic": "cest-or-il-est",
+ "summary": "English says it is and he is for almost everything. French uses c'est to say who or what something is, il est or elle est to describe a person or thing already named, and il y a to say that something exists. Some states use avoir, and the weather uses faire.",
+ "subs": [
+  {
+   "key": "identify",
+   "label": "c'est + noun or name",
+   "focus": "C'est Paul, c'est un ami, c'est ma voiture; typical error: il est un ami."
+  },
+  {
+   "key": "describe",
+   "label": "il est + adjective or job",
+   "focus": "Il est gentil, elle est médecin; typical error: c'est médecin."
+  },
+  {
+   "key": "whole-situation",
+   "label": "c'est + adjective for a situation",
+   "focus": "C'est difficile, c'est beau la montagne; adjective stays masculine."
+  },
+  {
+   "key": "existence",
+   "label": "il y a",
+   "focus": "Il y a deux chaises; typical errors: c'est deux chaises, il a."
+  },
+  {
+   "key": "avoir-states",
+   "label": "avoir faim, avoir vingt ans",
+   "focus": "J'ai froid, j'ai raison, j'ai trente ans; typical errors: je suis faim, je suis trente ans."
+  },
+  {
+   "key": "time-weather",
+   "label": "il est + time, il fait + weather",
+   "focus": "Il est midi, il fait beau, il pleut; typical error: c'est trois heures used for telling the time, il est froid for the weather."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "identify",
+   "rule": "Use c'est before a name, a pronoun or a noun with an article or possessive; ce sont is the careful plural.",
+   "examples": [
+    {
+     "tl": "C'est mon professeur.",
+     "en": "This is my teacher."
+    },
+    {
+     "tl": "C'est une bonne idée.",
+     "en": "It's a good idea."
+    }
+   ]
+  },
+  {
+   "sub": "describe",
+   "rule": "Use il est or elle est before an adjective, or a job with no article, when you know who or what you mean.",
+   "examples": [
+    {
+     "tl": "Il est très sympa.",
+     "en": "He is very nice."
+    },
+    {
+     "tl": "Elle est journaliste.",
+     "en": "She is a journalist."
+    }
+   ]
+  },
+  {
+   "sub": "whole-situation",
+   "rule": "When it stands for a whole situation or a general idea, use c'est with a masculine adjective.",
+   "examples": [
+    {
+     "tl": "C'est facile.",
+     "en": "It's easy."
+    },
+    {
+     "tl": "Fumer, c'est dangereux.",
+     "en": "Smoking is dangerous."
+    }
+   ]
+  },
+  {
+   "sub": "existence",
+   "rule": "Il y a means there is and there are; it never changes in the plural.",
+   "examples": [
+    {
+     "tl": "Il y a un problème.",
+     "en": "There is a problem."
+    },
+    {
+     "tl": "Il y a des taxis devant la gare.",
+     "en": "There are taxis outside the station."
+    }
+   ]
+  },
+  {
+   "sub": "avoir-states",
+   "rule": "Hunger, thirst, cold, heat, fear, being right and age use avoir.",
+   "examples": [
+    {
+     "tl": "J'ai faim.",
+     "en": "I am hungry."
+    },
+    {
+     "tl": "Elle a dix ans.",
+     "en": "She is ten."
+    }
+   ]
+  },
+  {
+   "sub": "time-weather",
+   "rule": "Tell the time with il est and the weather with il fait; rain and snow have their own verbs.",
+   "examples": [
+    {
+     "tl": "Il est six heures.",
+     "en": "It is six o'clock."
+    },
+    {
+     "tl": "Il fait chaud aujourd'hui.",
+     "en": "It is hot today."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il est un bon acteur.",
+   "right": {
+    "tl": "C'est un bon acteur.",
+    "en": "He is a good actor."
+   },
+   "why": "A noun with an article follows c'est."
+  },
+  {
+   "wrong": "C'est très gentille, ta sœur.",
+   "right": {
+    "tl": "Elle est très gentille, ta sœur.",
+    "en": "Your sister is very kind."
+   },
+   "why": "Describing a particular person takes elle est."
+  },
+  {
+   "wrong": "Je suis vingt ans.",
+   "right": {
+    "tl": "J'ai vingt ans.",
+    "en": "I am twenty."
+   },
+   "why": "Age is something you have in French."
+  },
+  {
+   "wrong": "Il est froid dehors.",
+   "right": {
+    "tl": "Il fait froid dehors.",
+    "en": "It's cold outside."
+   },
+   "why": "The weather uses faire."
+  }
+ ],
+ "cheat": [
+  "Article, possessive or name next? c'est.",
+  "Adjective about a known person or thing? il est, elle est.",
+  "There is, there are: il y a.",
+  "Hungry, cold, thirty years old: avoir."
+ ]
+}

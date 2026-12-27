@@ -1,0 +1,162 @@
+{
+ "topic": "reflexive-verbs",
+ "summary": "A reflexive verb carries a pronoun that matches its subject: je me lave, tu te laves, il se lave. French uses it for daily routine, for doing something to each other, and for many verbs whose English meaning has no self at all, such as se souvenir and s'ennuyer.",
+ "subs": [
+  {
+   "key": "match",
+   "label": "pronoun and subject",
+   "focus": "me, te, se, nous, vous, se; on se; typical errors: je se lève, nous se levons."
+  },
+  {
+   "key": "infinitive",
+   "label": "before an infinitive",
+   "focus": "Je vais me coucher, nous voulons nous asseoir; the pronoun still matches the subject."
+  },
+  {
+   "key": "negation",
+   "label": "ne se … pas",
+   "focus": "Je ne me lève pas; typical error: je me ne lève pas."
+  },
+  {
+   "key": "past",
+   "label": "in the passé composé",
+   "focus": "Je me suis lavé, il ne s'est pas réveillé."
+  },
+  {
+   "key": "body",
+   "label": "parts of the body",
+   "focus": "Se laver les mains, se brosser les dents; article, not possessive."
+  },
+  {
+   "key": "meaning",
+   "label": "with or without the pronoun",
+   "focus": "appeler / s'appeler, lever / se lever, ennuyer / s'ennuyer, trouver / se trouver."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "match",
+   "rule": "The pronoun changes with the subject; me, te and se lose their vowel before another vowel.",
+   "examples": [
+    {
+     "tl": "Je m'habille.",
+     "en": "I am getting dressed."
+    },
+    {
+     "tl": "Nous nous levons tôt.",
+     "en": "We get up early."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "In front of an infinitive, choose the pronoun that matches the person who does it.",
+   "examples": [
+    {
+     "tl": "Je veux me reposer.",
+     "en": "I want to rest."
+    },
+    {
+     "tl": "Vous devez vous dépêcher.",
+     "en": "You must hurry."
+    }
+   ]
+  },
+  {
+   "sub": "negation",
+   "rule": "Ne comes before the pronoun and pas after the verb.",
+   "examples": [
+    {
+     "tl": "Il ne se rase pas.",
+     "en": "He doesn't shave."
+    },
+    {
+     "tl": "Je ne m'ennuie jamais.",
+     "en": "I never get bored."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "In the passé composé, the pronoun stands before être.",
+   "examples": [
+    {
+     "tl": "Elle s'est endormie.",
+     "en": "She fell asleep."
+    },
+    {
+     "tl": "Nous nous sommes perdus.",
+     "en": "We got lost."
+    }
+   ]
+  },
+  {
+   "sub": "body",
+   "rule": "With parts of the body, the reflexive pronoun says whose they are, so French uses le, la, les.",
+   "examples": [
+    {
+     "tl": "Lave-toi les mains.",
+     "en": "Wash your hands."
+    },
+    {
+     "tl": "Il se brosse les dents.",
+     "en": "He brushes his teeth."
+    }
+   ]
+  },
+  {
+   "sub": "meaning",
+   "rule": "Without the pronoun, the action goes to someone or something else.",
+   "examples": [
+    {
+     "tl": "Je lave la voiture.",
+     "en": "I am washing the car."
+    },
+    {
+     "tl": "Je me lave.",
+     "en": "I am having a wash."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je se lève à sept heures.",
+   "right": {
+    "tl": "Je me lève à sept heures.",
+    "en": "I get up at seven."
+   },
+   "why": "With je, the pronoun is me."
+  },
+  {
+   "wrong": "Je vais se coucher.",
+   "right": {
+    "tl": "Je vais me coucher.",
+    "en": "I am going to bed."
+   },
+   "why": "The pronoun before the infinitive matches je."
+  },
+  {
+   "wrong": "Il se lave ses mains.",
+   "right": {
+    "tl": "Il se lave les mains.",
+    "en": "He is washing his hands."
+   },
+   "why": "Se already says whose hands."
+  },
+  {
+   "wrong": "Je me ne souviens pas.",
+   "right": {
+    "tl": "Je ne me souviens pas.",
+    "en": "I don't remember."
+   },
+   "why": "Ne comes before the pronoun."
+  }
+ ],
+ "cheat": [
+  "je me, tu te, il se, nous nous, vous vous, ils se.",
+  "Infinitive: same person as the subject.",
+  "ne + me + verb + pas.",
+  "Body part: le, la, les."
+ ]
+}
