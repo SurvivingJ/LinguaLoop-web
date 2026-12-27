@@ -2407,9 +2407,6 @@
       } catch {
         /* storage blocked: the attempt counts at full weight */
       }
-      // the result screen offers Produce from this, without asking again
-      if (window.LinguaPrestudyLinks && window.LinguaPrestudyLinks.setProduceAvailable)
-        window.LinguaPrestudyLinks.setProduceAvailable(S.slug, S.canProduce);
     }
     await completeBlock();
     // from the daily session: go back and open this test there at once (the

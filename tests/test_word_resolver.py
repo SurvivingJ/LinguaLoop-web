@@ -441,3 +441,16 @@ def test_english_multi_token_input_still_space_joins_lemmas():
     item = wr._tokenize_single_word(
         'threw up', 'en', _MultiTokenPipeline(['throw', 'up']))
     assert item['lemma'] == 'throw up'
+
+
+# -- Japanese inflection (TASK-1348): the real tokenizer ------------------------
+
+@pytest.mark.requires('fugashi')
+@pytest.mark.parametrize('typed, lemma', [
+    ('食べた', '食べる'), ('走ります', '走る'), ('美しかった', '美しい'), ('学生だ', '学生'),
+    ('お茶', 'お茶'), ('日本語', '日本語'), ('食べている', '食べている'),
+])
+def test_japanese_inflected_input_resolves_to_the_dictionary_word(typed, lemma):
+    from services.vocabulary.pipeline import VocabularyExtractionPipeline
+    pipeline = VocabularyExtractionPipeline(openai_client=None, db_client=None)
+    assert wr._tokenize_single_word(typed, 'ja', pipeline)['lemma'] == lemma

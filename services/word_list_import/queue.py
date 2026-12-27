@@ -170,25 +170,11 @@ class _Tokenizer:
     def __init__(self):
         self._pipeline = None
 
-    #: Japanese inflection tails a learner types after a verb or adjective
-    #: (食べた, 走ります, 美しかった). UniDic splits them off as auxiliaries, and
-    #: the shared resolver would then store the compound lemma '食べる た'.
-    _JA_TAIL_POS = frozenset({'助動詞'})
-
     def lemma_item(self, word: str, language_code: str) -> dict:
         from services.vocabulary.pipeline import VocabularyExtractionPipeline
         from services.vocabulary.word_resolver import _tokenize_single_word
         if self._pipeline is None:
             self._pipeline = VocabularyExtractionPipeline(openai_client=None, db_client=None)
-        if language_code == 'ja':
-            tokens = self._pipeline.get_processor('ja').extract_lemma_tokens(word)
-            while len(tokens) > 1 and tokens[-1].pos in self._JA_TAIL_POS:
-                tokens = tokens[:-1]
-            if len(tokens) == 1:
-                t = tokens[0]
-                return {'lemma': t.lemma, 'pos': t.pos, 'is_phrase': False,
-                        'phrase_type': None, 'components': None,
-                        'reading': t.reading or ''}
         return _tokenize_single_word(word, language_code, self._pipeline)
 
 

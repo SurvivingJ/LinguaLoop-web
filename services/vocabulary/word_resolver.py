@@ -161,6 +161,11 @@ def get_or_create_vocab_id(
         return vocab_id
 
 
+#: Japanese inflection tails a learner types after a verb or adjective (食べた,
+#: 走ります, 美しかった). UniDic splits them off as auxiliaries.
+_JA_TAIL_POS = frozenset({'助動詞'})
+
+
 def _tokenize_single_word(
     word: str, language_code: str, pipeline: VocabularyExtractionPipeline,
 ) -> dict:
@@ -192,6 +197,16 @@ def _tokenize_single_word(
         raise ValueError(
             f"Could not tokenize {word!r} for language {language_code!r}"
         )
+
+    if language_code == 'ja':
+        # A verb or adjective typed inflected (食べた, 走ります) is the word
+        # before its auxiliaries (TASK-1348). Only when that leaves one token:
+        # anything longer keeps the typed text, below.
+        head = tokens
+        while len(head) > 1 and head[-1].pos in _JA_TAIL_POS:
+            head = head[:-1]
+        if len(head) == 1:
+            tokens = head
 
     if len(tokens) == 1:
         t = tokens[0]
