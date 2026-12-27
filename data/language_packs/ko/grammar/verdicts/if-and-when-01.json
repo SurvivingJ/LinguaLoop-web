@@ -1,0 +1,51 @@
+{
+ "flagged": 1,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "if-and-when-01-004": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "if-and-when-01-006": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "if-and-when-01-010": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "if-and-when-01-011": {
+   "v": "fix",
+   "note": "오후이면 is also accepted, so two options were right"
+  },
+  "if-and-when-01-012": {
+   "v": "fix",
+   "note": "why was too absolute"
+  },
+  "if-and-when-01-028": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "if-and-when-01-032": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "if-and-when-01-033": {
+   "v": "fix",
+   "note": "missing natural order; full stop gave the decoy away"
+  },
+  "if-and-when-01-035": {
+   "v": "fix",
+   "note": "two sentences with two unrelated mistakes; now tests one point"
+  }
+ },
+ "guide_notes": [
+  "추우면 for 춥면 -> 춥면 for 추우면",
+  "어릴 때 키가 작았을 때 별명이 있었어요. -> 저는 어린 때 별명이 있었어요.",
+  "어렸을 때 키가 작아서 별명이 있었어요. -> 저는 어렸을 때 별명이 있었어요.",
+  "When I was little I was short and had a nickname. -> I had a nickname when I was little.",
+  "A past state takes -았/었을 때; the reason is -아서. -> The form before 때 is -(으)ㄹ: 어렸을 때, or also 어릴 때."
+ ]
+}

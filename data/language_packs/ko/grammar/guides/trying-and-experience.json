@@ -1,0 +1,134 @@
+{
+ "topic": "trying-and-experience",
+ "summary": "-아/어 보다 means to try something out: 입어 보세요. In the past it tells experience: 먹어 봤어요. -(으)ㄴ 적이 있다 also tells experience, once or more in your life. When you do something for someone's good, use -아/어 주다, and -아/어 드리다 for someone you respect.",
+ "subs": [
+  {
+   "key": "try",
+   "label": "-아/어 보다",
+   "focus": "trying out, recommending; typical errors: 먹 보세요, 먹고 보세요."
+  },
+  {
+   "key": "tried",
+   "label": "-아/어 봤다",
+   "focus": "experience; typical errors: 먹어 봤은 적, 가 본 for a statement."
+  },
+  {
+   "key": "ever",
+   "label": "-(으)ㄴ 적이 있다 / 없다",
+   "focus": "experience; typical errors: 가는 적, 갔은 적, 적이 했다."
+  },
+  {
+   "key": "give",
+   "label": "-아/어 주다",
+   "focus": "a favour; typical errors: 만들 줬어요, no 주다 when it is for someone."
+  },
+  {
+   "key": "giveup",
+   "label": "-아/어 드리다",
+   "focus": "a favour for a respected person; typical errors: 할머니께 읽어 줬어요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "try",
+   "rule": "Take the -아/어 form and add 보다.",
+   "examples": [
+    {
+     "tl": "이 신발을 신어 보세요.",
+     "en": "Try these shoes on."
+    },
+    {
+     "tl": "한번 해 볼게요.",
+     "en": "I'll give it a try."
+    }
+   ]
+  },
+  {
+   "sub": "tried",
+   "rule": "-아/어 봤다 says you have done it before.",
+   "examples": [
+    {
+     "tl": "김치를 먹어 봤어요.",
+     "en": "I've tried kimchi."
+    },
+    {
+     "tl": "제주도에 안 가 봤어요.",
+     "en": "I haven't been to Jeju."
+    }
+   ]
+  },
+  {
+   "sub": "ever",
+   "rule": "-(으)ㄴ 적이 있다 says it has happened; 없다, that it never has.",
+   "examples": [
+    {
+     "tl": "한국에 간 적이 있어요.",
+     "en": "I've been to Korea."
+    },
+    {
+     "tl": "말을 타 본 적이 없어요.",
+     "en": "I've never ridden a horse."
+    }
+   ]
+  },
+  {
+   "sub": "give",
+   "rule": "-아/어 주다 shows that someone benefits.",
+   "examples": [
+    {
+     "tl": "친구가 사진을 찍어 줬어요.",
+     "en": "A friend took a photo for me."
+    },
+    {
+     "tl": "동생에게 책을 읽어 줬어요.",
+     "en": "I read a book to my brother."
+    }
+   ]
+  },
+  {
+   "sub": "giveup",
+   "rule": "For a respected person 주다 becomes 드리다.",
+   "examples": [
+    {
+     "tl": "할머니께 신문을 읽어 드렸어요.",
+     "en": "I read the newspaper to Grandma."
+    },
+    {
+     "tl": "제가 도와드릴까요?",
+     "en": "Shall I help you?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 비빔밥을 먹은 봤어요.",
+   "right": {
+    "tl": "저는 비빔밥을 먹어 봤어요.",
+    "en": "I've tried bibimbap."
+   },
+   "why": "보다 follows the -아/어 form."
+  },
+  {
+   "wrong": "저는 일본에 가는 적이 있어요.",
+   "right": {
+    "tl": "저는 일본에 간 적이 있어요.",
+    "en": "I've been to Japan."
+   },
+   "why": "적 follows the past form -(으)ㄴ."
+  },
+  {
+   "wrong": "제가 할아버지께 문을 열어 줬어요.",
+   "right": {
+    "tl": "제가 할아버지께 문을 열어 드렸어요.",
+    "en": "I opened the door for Grandpa."
+   },
+   "why": "A respected person takes 드리다."
+  }
+ ],
+ "cheat": [
+  "Try it: -아/어 보세요.",
+  "Have you ever? -아/어 봤어요? -(으)ㄴ 적이 있어요?",
+  "For someone: -아/어 주다, respectfully -아/어 드리다."
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "flagged": 0,
+ "fixed": 10,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "permission-and-duty-01-001": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-002": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced; 앉으면 돼요? is possible Korean"
+  },
+  "permission-and-duty-01-004": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-005": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-007": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-008": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-013": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-015": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-024": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "permission-and-duty-01-028": {
+   "v": "fix",
+   "note": "missing natural order"
+  }
+ },
+ "guide_notes": [
+  "여기 앉으면 돼요? (허락을 구할 때) -> 여기 앉도 돼요?",
+  "Asking permission is -아/어도 되다. -> 도 follows the -아/어 form: 앉아도. (앉으면 돼요? asks if that is the right thing to do.)"
+ ]
+}

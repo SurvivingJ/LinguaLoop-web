@@ -1,0 +1,135 @@
+{
+ "topic": "retrospective",
+ "summary": "-던 describes something from the past that was repeated or left unfinished: 자주 가던 식당, 마시던 커피. -았던 looks back on something that is over: 작년에 갔던 식당. -(으)ㄴ just says it happened. -더라고요 reports what you yourself saw or felt. -곤 하다 tells habits, mostly past ones.",
+ "subs": [
+  {
+   "key": "deon",
+   "label": "-던",
+   "focus": "repeated or unfinished; typical errors: 먹은 커피 for a coffee left half drunk, 가었던."
+  },
+  {
+   "key": "atdeon",
+   "label": "-았/었던",
+   "focus": "over and remembered; typical errors: 갔은, 가았던."
+  },
+  {
+   "key": "n",
+   "label": "-(으)ㄴ against -던",
+   "focus": "once and complete; typical errors: 어제 사던 책."
+  },
+  {
+   "key": "deora",
+   "label": "-더라고요",
+   "focus": "what I saw or felt; typical errors: 제가 가더라고요, 봤더라고요 for simply saw."
+  },
+  {
+   "key": "gon",
+   "label": "-곤 하다",
+   "focus": "past habits; typical errors: 가곤 했어요 for one time, 갔곤 해요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "deon",
+   "rule": "Plain stem + 던 + noun.",
+   "examples": [
+    {
+     "tl": "제가 자주 가던 식당이 없어졌어요.",
+     "en": "The restaurant I used to go to is gone."
+    },
+    {
+     "tl": "아까 마시던 커피 어디 있어요?",
+     "en": "Where's the coffee I was drinking?"
+    }
+   ]
+  },
+  {
+   "sub": "atdeon",
+   "rule": "-았/었던 + noun: it happened or was so, and that time is over.",
+   "examples": [
+    {
+     "tl": "작년에 갔던 바다가 생각나요.",
+     "en": "I think of the sea where we went last year."
+    },
+    {
+     "tl": "젊었을 때 예뻤던 배우예요.",
+     "en": "She's an actress who was pretty when she was young."
+    }
+   ]
+  },
+  {
+   "sub": "n",
+   "rule": "For one finished action use -(으)ㄴ.",
+   "examples": [
+    {
+     "tl": "어제 산 책이에요.",
+     "en": "It's the book I bought yesterday."
+    },
+    {
+     "tl": "내가 쓴 편지를 읽었어요?",
+     "en": "Did you read the letter I wrote?"
+    }
+   ]
+  },
+  {
+   "sub": "deora",
+   "rule": "Stem + 더라고요 for what others did or how things were, as you noticed it; about yourself only for feelings.",
+   "examples": [
+    {
+     "tl": "유나 씨가 노래를 잘하더라고요.",
+     "en": "Yuna sings well, I noticed."
+    },
+    {
+     "tl": "그 영화는 슬프더라고요.",
+     "en": "I found that film sad."
+    }
+   ]
+  },
+  {
+   "sub": "gon",
+   "rule": "Stem + 곤 했어요: used to, would often.",
+   "examples": [
+    {
+     "tl": "어렸을 때 바다에서 놀곤 했어요.",
+     "en": "I used to play by the sea as a child."
+    },
+    {
+     "tl": "주말마다 산에 가곤 했어요.",
+     "en": "I would go to the mountains every weekend."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "어제 사던 옷을 입었어요.",
+   "right": {
+    "tl": "어제 산 옷을 입었어요.",
+    "en": "I wore the clothes I bought yesterday."
+   },
+   "why": "One finished action takes -(으)ㄴ."
+  },
+  {
+   "wrong": "제가 어제 학교에 가더라고요.",
+   "right": {
+    "tl": "유나 씨가 어제 학교에 가더라고요.",
+    "en": "I saw Yuna going to school yesterday."
+   },
+   "why": "-더라고요 reports what you saw others do."
+  },
+  {
+   "wrong": "한 번 제주도에 가곤 했어요.",
+   "right": {
+    "tl": "한 번 제주도에 갔어요.",
+    "en": "I went to Jeju once."
+   },
+   "why": "-곤 하다 is for habits, not for one time."
+  }
+ ],
+ "cheat": [
+  "Used to, or not finished: -던.",
+  "Over and remembered: -았/었던.",
+  "Once and done: -(으)ㄴ.",
+  "I noticed: -더라고요. Would often: -곤 했어요."
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "topic": "polite-requests",
+ "summary": "-(으)세요 tells someone politely what to do, and as a question it asks politely about them. When the action is a favour for you, use -아/어 주세요. With a noun alone, 주세요 means please give me. -아/어 주시겠어요 is more careful still.",
+ "subs": [
+  {
+   "key": "seyo",
+   "label": "-(으)세요",
+   "focus": "polite instruction or question; typical errors: 앉세요, 읽으새요."
+  },
+  {
+   "key": "favour",
+   "label": "-아/어 주세요",
+   "focus": "a favour for the speaker; typical errors: 도우세요 for please help me, 기다리 주세요."
+  },
+  {
+   "key": "noun",
+   "label": "noun + 주세요",
+   "focus": "please give me; typical errors: 물 하세요 for water, please."
+  },
+  {
+   "key": "careful",
+   "label": "-아/어 주시겠어요",
+   "focus": "a more careful request; typical errors: 해 주겠어요 to a stranger."
+  },
+  {
+   "key": "special",
+   "label": "드세요, 주무세요, 계세요",
+   "focus": "special polite verbs; typical errors: 먹으세요, 자세요, 있으세요 for being there."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "seyo",
+   "rule": "Add 세요 after a vowel, 으세요 after a consonant; a stem in ㄹ drops it and takes 세요.",
+   "examples": [
+    {
+     "tl": "여기 앉으세요.",
+     "en": "Please sit here."
+    },
+    {
+     "tl": "어디 가세요?",
+     "en": "Where are you going?"
+    },
+    {
+     "tl": "문을 여세요.",
+     "en": "Open the door, please."
+    }
+   ]
+  },
+  {
+   "sub": "favour",
+   "rule": "Take the -아/어 form and add 주세요.",
+   "examples": [
+    {
+     "tl": "좀 도와주세요.",
+     "en": "Please help me."
+    },
+    {
+     "tl": "천천히 말해 주세요.",
+     "en": "Please speak slowly."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "Name the thing and add 주세요.",
+   "examples": [
+    {
+     "tl": "물 좀 주세요.",
+     "en": "Some water, please."
+    },
+    {
+     "tl": "영수증 주세요.",
+     "en": "The receipt, please."
+    }
+   ]
+  },
+  {
+   "sub": "careful",
+   "rule": "-아/어 주시겠어요 asks whether someone would be so kind.",
+   "examples": [
+    {
+     "tl": "사진 좀 찍어 주시겠어요?",
+     "en": "Could you take a photo for us?"
+    },
+    {
+     "tl": "잠깐 기다려 주시겠어요?",
+     "en": "Could you wait a moment?"
+    }
+   ]
+  },
+  {
+   "sub": "special",
+   "rule": "먹다 and 마시다 become 드시다, 자다 becomes 주무시다, 있다 (being there) becomes 계시다.",
+   "examples": [
+    {
+     "tl": "맛있게 드세요.",
+     "en": "Enjoy your meal."
+    },
+    {
+     "tl": "안녕히 주무세요.",
+     "en": "Good night."
+    },
+    {
+     "tl": "안녕히 계세요.",
+     "en": "Goodbye. (to someone staying)"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "여기에 이름을 쓰으세요.",
+   "right": {
+    "tl": "여기에 이름을 쓰세요.",
+    "en": "Please write your name here."
+   },
+   "why": "쓰 ends in a vowel, so 세요."
+  },
+  {
+   "wrong": "저를 도우세요.",
+   "right": {
+    "tl": "저를 도와주세요.",
+    "en": "Please help me."
+   },
+   "why": "A favour for you takes -아/어 주세요."
+  },
+  {
+   "wrong": "할머니, 저녁 먹으세요.",
+   "right": {
+    "tl": "할머니, 저녁 드세요.",
+    "en": "Grandma, please have dinner."
+   },
+   "why": "Eating politely is 드시다."
+  }
+ ],
+ "cheat": [
+  "Do this, please: -(으)세요.",
+  "Do this for me, please: -아/어 주세요.",
+  "Give me this, please: noun + 주세요.",
+  "드세요, 주무세요, 계세요."
+ ]
+}

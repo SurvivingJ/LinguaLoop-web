@@ -1,0 +1,47 @@
+{
+ "flagged": 0,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "adding-and-combining-01-001": {
+   "v": "fix",
+   "note": "two options were not real word groups"
+  },
+  "adding-and-combining-01-003": {
+   "v": "fix",
+   "note": "를만 is not a word group"
+  },
+  "adding-and-combining-01-007": {
+   "v": "fix",
+   "note": "자는은 is not a form"
+  },
+  "adding-and-combining-01-012": {
+   "v": "fix",
+   "note": "겸에 is not a form"
+  },
+  "adding-and-combining-01-017": {
+   "v": "fix",
+   "note": "깊은며 is not a plausible form"
+  },
+  "adding-and-combining-01-019": {
+   "v": "fix",
+   "note": "며이 and 하며는 are not word groups"
+  },
+  "adding-and-combining-01-020": {
+   "v": "fix",
+   "note": "과일하며 is a real spoken listing particle, so it could be accepted"
+  },
+  "adding-and-combining-01-030": {
+   "v": "fix",
+   "note": "object may come first"
+  },
+  "adding-and-combining-01-033": {
+   "v": "fix",
+   "note": "object place may come first; English tense"
+  }
+ },
+ "guide_notes": [
+  "The pattern is -(으)ㄴ 김에. -> The pattern is 김에, with no 서, and the coming is done, so 온 김에."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "flagged": 1,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "word-spacing-01-005": {
+   "v": "fix",
+   "note": "unnatural sentence"
+  },
+  "word-spacing-01-010": {
+   "v": "fix",
+   "note": "loose letter in a distractor"
+  },
+  "word-spacing-01-019": {
+   "v": "fix",
+   "note": "한국에 온 지는 벌써 삼 년이 됐어요 is also correct"
+  },
+  "word-spacing-01-038": {
+   "v": "fix",
+   "note": "저희 집은 ... 에서부터 걸려요 was awkward"
+  }
+ },
+ "guide_notes": [
+  "After a noun they are particles and are joined; after a verb form they stand apart. -> After a noun 만큼, 대로 and 뿐 are particles and are joined; after a verb form they stand apart. 데 (doing something, place) and 지 (time since) also stand apart, but the endings -는데 and -는지 are joined.",
+  "Leave a space after 안 and 못. -> Leave a space after 안 and 못, except in one-word verbs such as 못하다 (be bad at)."
+ ]
+}

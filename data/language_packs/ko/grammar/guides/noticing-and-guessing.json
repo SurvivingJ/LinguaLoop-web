@@ -1,0 +1,158 @@
+{
+ "topic": "noticing-and-guessing",
+ "summary": "-네요 says you have just noticed something: 비가 오네요. -지요 or 죠 checks what you both know: 덥죠? For a guess, use 것 같아요: 오는 것 같아요 now, 온 것 같아요 past, 올 것 같아요 still to come. -겠- guesses on the spot: 맛있겠어요.",
+ "subs": [
+  {
+   "key": "neyo",
+   "label": "-네요, -군요",
+   "focus": "just noticed; typical errors: 먹는네요, 살네요, 예쁜네요."
+  },
+  {
+   "key": "jiyo",
+   "label": "-지요, 죠",
+   "focus": "checking what both know; typical errors: 춥는지요, 누구죠 as an answer."
+  },
+  {
+   "key": "now",
+   "label": "-는 / -(으)ㄴ 것 같다",
+   "focus": "a guess about now; typical errors: 비싸는 것 같아요, 자고 것 같아요."
+  },
+  {
+   "key": "pastguess",
+   "label": "-(으)ㄴ 것 같다, -았던",
+   "focus": "a guess about the past; typical errors: 갔은 것 같아요."
+  },
+  {
+   "key": "future",
+   "label": "-(으)ㄹ 것 같다",
+   "focus": "a guess about what comes; typical errors: 오는 것 같아요 for it will rain."
+  },
+  {
+   "key": "get",
+   "label": "-겠-",
+   "focus": "a guess on the spot; typical errors: 맛있을겠어요, about yourself."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "neyo",
+   "rule": "Add 네요 to the stem; ㄹ drops. -군요 needs 는 after a verb in the present.",
+   "examples": [
+    {
+     "tl": "한국말을 잘하시네요.",
+     "en": "Your Korean is good."
+    },
+    {
+     "tl": "벌써 열 시네요.",
+     "en": "It's ten already."
+    },
+    {
+     "tl": "여기 사시는군요.",
+     "en": "So this is where you live."
+    }
+   ]
+  },
+  {
+   "sub": "jiyo",
+   "rule": "Add 지요 or 죠 to the stem to ask for agreement.",
+   "examples": [
+    {
+     "tl": "오늘 춥지요?",
+     "en": "It's cold today, isn't it?"
+    },
+    {
+     "tl": "한국 사람이죠?",
+     "en": "You're Korean, aren't you?"
+    }
+   ]
+  },
+  {
+   "sub": "now",
+   "rule": "Verbs take 는 것 같다, adjectives (으)ㄴ 것 같다, nouns 인 것 같다.",
+   "examples": [
+    {
+     "tl": "지금 자는 것 같아요.",
+     "en": "I think they're asleep now."
+    },
+    {
+     "tl": "좀 비싼 것 같아요.",
+     "en": "I think it's a bit expensive."
+    }
+   ]
+  },
+  {
+   "sub": "pastguess",
+   "rule": "For a past action use -(으)ㄴ 것 같다.",
+   "examples": [
+    {
+     "tl": "벌써 간 것 같아요.",
+     "en": "I think they've already gone."
+    },
+    {
+     "tl": "비가 온 것 같아요.",
+     "en": "It looks as if it has rained."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "For what is still to come use -(으)ㄹ 것 같다.",
+   "examples": [
+    {
+     "tl": "비가 올 것 같아요.",
+     "en": "It looks like rain."
+    },
+    {
+     "tl": "늦을 것 같아요.",
+     "en": "I think I'll be late."
+    }
+   ]
+  },
+  {
+   "sub": "get",
+   "rule": "Put 겠 after the stem for a guess from what you see or hear.",
+   "examples": [
+    {
+     "tl": "와, 맛있겠어요.",
+     "en": "That looks good."
+    },
+    {
+     "tl": "정말 힘들었겠어요.",
+     "en": "That must have been really hard."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "이 집은 아주 커네요.",
+   "right": {
+    "tl": "이 집은 아주 크네요.",
+    "en": "This house is really big."
+   },
+   "why": "네요 is added to the plain stem."
+  },
+  {
+   "wrong": "하늘이 어두워요. 비가 온 것 같아요. (아직 안 와요)",
+   "right": {
+    "tl": "하늘이 어두워요. 비가 올 것 같아요.",
+    "en": "The sky is dark. I think it's going to rain."
+   },
+   "why": "What is still to come takes -(으)ㄹ 것 같다."
+  },
+  {
+   "wrong": "이 옷은 비싸는 것 같아요.",
+   "right": {
+    "tl": "이 옷은 비싼 것 같아요.",
+    "en": "I think these clothes are expensive."
+   },
+   "why": "An adjective takes -(으)ㄴ 것 같다."
+  }
+ ],
+ "cheat": [
+  "Oh, I see: -네요.",
+  "Isn't it? -지요, 죠?",
+  "I think: -는, -(으)ㄴ, -(으)ㄹ 것 같아요.",
+  "That must be: -겠어요."
+ ]
+}

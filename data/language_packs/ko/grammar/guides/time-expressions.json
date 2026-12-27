@@ -1,0 +1,134 @@
+{
+ "topic": "time-expressions",
+ "summary": "Clock times, days and dates take 에; 오늘, 어제, 내일, 지금 and 매일 take nothing. 부터 and 까지 mark the start and the end of a time. For before and after, use 전에 and 후에 after a noun, -기 전에 and -(으)ㄴ 후에 after a verb.",
+ "subs": [
+  {
+   "key": "e",
+   "label": "에 with times, days and dates",
+   "focus": "typical errors: no 에 after 월요일, 어디에 for 언제."
+  },
+  {
+   "key": "none",
+   "label": "words that take no 에",
+   "focus": "오늘, 어제, 내일, 지금, 매일, 언제; typical errors: 오늘에, 내일에."
+  },
+  {
+   "key": "range",
+   "label": "부터, 까지, 동안",
+   "focus": "from, until, for; typical errors: 아홉 시에서까지, 두 시간부터 to say for two hours."
+  },
+  {
+   "key": "before",
+   "label": "전에, -기 전에",
+   "focus": "typical errors: 먹은 전에, 가 전에."
+  },
+  {
+   "key": "after",
+   "label": "후에, -(으)ㄴ 후에",
+   "focus": "typical errors: 먹기 후에, 끝나는 후에."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "e",
+   "rule": "Add 에 after a clock time, a day, a date, a month, a season or a part of the day.",
+   "examples": [
+    {
+     "tl": "세 시에 만나요.",
+     "en": "Let's meet at three."
+    },
+    {
+     "tl": "금요일에 시험이 있어요.",
+     "en": "There's an exam on Friday."
+    }
+   ]
+  },
+  {
+   "sub": "none",
+   "rule": "오늘, 어제, 내일, 지금, 매일 and 언제 take no 에.",
+   "examples": [
+    {
+     "tl": "내일 만나요.",
+     "en": "See you tomorrow."
+    },
+    {
+     "tl": "언제 왔어요?",
+     "en": "When did you come?"
+    }
+   ]
+  },
+  {
+   "sub": "range",
+   "rule": "부터 is the start, 까지 the end, 동안 the length.",
+   "examples": [
+    {
+     "tl": "아홉 시부터 여섯 시까지 일해요.",
+     "en": "I work from nine to six."
+    },
+    {
+     "tl": "이 년 동안 살았어요.",
+     "en": "I lived there for two years."
+    }
+   ]
+  },
+  {
+   "sub": "before",
+   "rule": "Noun + 전에, verb stem + 기 전에.",
+   "examples": [
+    {
+     "tl": "식사 전에 손을 씻어요.",
+     "en": "I wash my hands before meals."
+    },
+    {
+     "tl": "자기 전에 책을 읽어요.",
+     "en": "I read before going to bed."
+    }
+   ]
+  },
+  {
+   "sub": "after",
+   "rule": "Noun + 후에, verb + (으)ㄴ 후에.",
+   "examples": [
+    {
+     "tl": "수업 후에 만나요.",
+     "en": "Let's meet after class."
+    },
+    {
+     "tl": "밥을 먹은 후에 산책해요.",
+     "en": "I go for a walk after eating."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "내일에 전화할게요.",
+   "right": {
+    "tl": "내일 전화할게요.",
+    "en": "I'll call tomorrow."
+   },
+   "why": "내일 takes no 에."
+  },
+  {
+   "wrong": "자는 전에 이를 닦아요.",
+   "right": {
+    "tl": "자기 전에 이를 닦아요.",
+    "en": "I brush my teeth before bed."
+   },
+   "why": "Before 전에 the verb takes -기."
+  },
+  {
+   "wrong": "저녁을 먹기 후에 공부해요.",
+   "right": {
+    "tl": "저녁을 먹은 후에 공부해요.",
+    "en": "I study after dinner."
+   },
+   "why": "Before 후에 the verb takes -(으)ㄴ."
+  }
+ ],
+ "cheat": [
+  "세 시에, 월요일에, 겨울에; but 오늘, 어제, 내일.",
+  "From 부터, until 까지, for 동안.",
+  "Before: -기 전에. After: -(으)ㄴ 후에."
+ ]
+}

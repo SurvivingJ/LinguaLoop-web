@@ -1,0 +1,154 @@
+{
+ "topic": "formal-particles",
+ "summary": "Reports and essays tie nouns together with short fixed phrases: 에 대해 about, 을 통해 through, 에 의해 by, 에 따라 according to, 에 비해 compared with. Most have a second form that stands before a noun: 에 대한, 에 의한. (으)로서 names a role, (으)로써 a means.",
+ "subs": [
+  {
+   "key": "about",
+   "label": "에 대해(서), 에 관해(서); 에 대한, 에 관한",
+   "focus": "typical errors: 를 대해, 에 대해 책 for a book about."
+  },
+  {
+   "key": "through",
+   "label": "을/를 통해(서), 을/를 통한",
+   "focus": "typical errors: 에 통해, 통한 before a verb."
+  },
+  {
+   "key": "by",
+   "label": "에 의해(서), 에 의하면",
+   "focus": "by; according to; typical errors: 에게 의해, 에 의해 for according to the news."
+  },
+  {
+   "key": "accord",
+   "label": "에 따라(서), 에 따르면",
+   "focus": "depending on; according to; typical errors: 를 따라 for depending on, 에 따라 for according to a survey."
+  },
+  {
+   "key": "compare",
+   "label": "에 비해(서), 을/를 비롯한",
+   "focus": "typical errors: 를 비해, 에 비롯한."
+  },
+  {
+   "key": "role",
+   "label": "(으)로서, (으)로써",
+   "focus": "as; by means of; typical errors: 학생으로써 for as a student."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "about",
+   "rule": "Before a verb 에 대해(서) or 에 관해(서); before a noun 에 대한 or 에 관한.",
+   "examples": [
+    {
+     "tl": "환경 문제에 대해 토론했다.",
+     "en": "We debated environmental problems."
+    },
+    {
+     "tl": "한국 역사에 관한 책을 읽었다.",
+     "en": "I read a book about Korean history."
+    }
+   ]
+  },
+  {
+   "sub": "through",
+   "rule": "Noun + 을/를 통해(서); before a noun 을/를 통한.",
+   "examples": [
+    {
+     "tl": "인터넷을 통해 정보를 얻는다.",
+     "en": "We get information through the internet."
+    },
+    {
+     "tl": "친구를 통해서 알게 됐어요.",
+     "en": "I got to know them through a friend."
+    }
+   ]
+  },
+  {
+   "sub": "by",
+   "rule": "에 의해 names the doer or cause in a passive sentence; 에 의하면 names a source.",
+   "examples": [
+    {
+     "tl": "이 법은 국회에 의해 만들어졌다.",
+     "en": "This law was made by parliament."
+    },
+    {
+     "tl": "뉴스에 의하면 내일 비가 온다고 한다.",
+     "en": "According to the news it will rain tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "accord",
+   "rule": "에 따라 means it varies with or follows; 에 따르면 names a source.",
+   "examples": [
+    {
+     "tl": "나라에 따라 문화가 다르다.",
+     "en": "Culture differs from country to country."
+    },
+    {
+     "tl": "조사에 따르면 독서량이 줄고 있다.",
+     "en": "According to a survey, people are reading less."
+    }
+   ]
+  },
+  {
+   "sub": "compare",
+   "rule": "에 비해 compares; 을/를 비롯한 gives the first of many.",
+   "examples": [
+    {
+     "tl": "작년에 비해 값이 올랐다.",
+     "en": "Prices have gone up compared with last year."
+    },
+    {
+     "tl": "서울을 비롯한 큰 도시에서 열린다.",
+     "en": "It is held in Seoul and other large cities."
+    }
+   ]
+  },
+  {
+   "sub": "role",
+   "rule": "로서 for a role or position, 로써 for a tool, material or means.",
+   "examples": [
+    {
+     "tl": "학생으로서 할 일을 한다.",
+     "en": "I do what I should as a student."
+    },
+    {
+     "tl": "대화로써 문제를 해결한다.",
+     "en": "We solve problems by talking."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "한국 문화를 대해 발표했다.",
+   "right": {
+    "tl": "한국 문화에 대해 발표했다.",
+    "en": "I gave a presentation about Korean culture."
+   },
+   "why": "대해 takes 에."
+  },
+  {
+   "wrong": "교사로써 책임을 느낀다.",
+   "right": {
+    "tl": "교사로서 책임을 느낀다.",
+    "en": "As a teacher I feel responsible."
+   },
+   "why": "A role takes 로서."
+  },
+  {
+   "wrong": "조사에 따라 많은 사람이 이 제도를 모른다고 한다.",
+   "right": {
+    "tl": "조사에 따르면 많은 사람이 이 제도를 모른다고 한다.",
+    "en": "According to a survey many people don't know this system."
+   },
+   "why": "A source takes 에 따르면."
+  }
+ ],
+ "cheat": [
+  "About: 에 대해; before a noun 에 대한.",
+  "Through 을 통해, by 에 의해, compared with 에 비해.",
+  "Source: 에 따르면, 에 의하면. Depending on: 에 따라.",
+  "Role 로서, means 로써."
+ ]
+}

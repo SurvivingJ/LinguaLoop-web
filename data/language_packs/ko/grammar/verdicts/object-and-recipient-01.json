@@ -1,0 +1,32 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "object-and-recipient-01-027": {
+   "v": "fix",
+   "note": "more natural orders; why was too absolute"
+  },
+  "object-and-recipient-01-028": {
+   "v": "fix",
+   "note": "why contradicted the accepted orders"
+  },
+  "object-and-recipient-01-029": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "object-and-recipient-01-030": {
+   "v": "fix",
+   "note": "나무에 물을 제가 줬어요 is natural too"
+  },
+  "object-and-recipient-01-032": {
+   "v": "fix",
+   "note": "task said Add, but 샀어요 is replaced; more orders"
+  }
+ },
+ "guide_notes": [
+  "타다, 만나다, 좋아하다, 전화하다; typical errors -> 타다, 만나다, 좋아하다, 졸업하다; typical errors",
+  "A person you get something from takes 에게서 or 한테서. -> A person you get something from takes 에게서 or 한테서; 에게 and 한테 alone are also used with 받다 and 듣다."
+ ]
+}

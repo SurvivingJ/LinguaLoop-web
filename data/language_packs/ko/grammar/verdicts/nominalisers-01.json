@@ -1,0 +1,47 @@
+{
+ "flagged": 0,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "nominalisers-01-001": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "nominalisers-01-004": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "nominalisers-01-007": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "nominalisers-01-011": {
+   "v": "fix",
+   "note": "why was too absolute (cf. item 003, 것은 쉽지 않아요)"
+  },
+  "nominalisers-01-012": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "nominalisers-01-019": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "nominalisers-01-022": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "nominalisers-01-029": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "nominalisers-01-033": {
+   "v": "fix",
+   "note": "full stop gave the decoy away"
+  }
+ },
+ "guide_notes": [
+  "쉽다 takes -기. -> Easy to do is the stem + 기 쉽다: 찾기 쉬워요."
+ ]
+}

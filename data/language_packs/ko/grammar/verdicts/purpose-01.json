@@ -1,0 +1,49 @@
+{
+ "flagged": 1,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "purpose-01-001": {
+   "v": "fix",
+   "note": "만나려 is a real written form and could be accepted"
+  },
+  "purpose-01-003": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "purpose-01-007": {
+   "v": "fix",
+   "note": "awkward English"
+  },
+  "purpose-01-021": {
+   "v": "fix",
+   "note": "자식을 위한 모든 것을 is also possible, so two options were right"
+  },
+  "purpose-01-022": {
+   "v": "fix",
+   "note": "위해 and 위해서 were also right before 열립니다"
+  },
+  "purpose-01-025": {
+   "v": "fix",
+   "note": "option that is not a real Korean form replaced"
+  },
+  "purpose-01-027": {
+   "v": "fix",
+   "note": "missing natural order; why was too absolute"
+  },
+  "purpose-01-028": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "purpose-01-031": {
+   "v": "fix",
+   "note": "사려고 also made a correct sentence"
+  }
+ },
+ "guide_notes": [
+  "Add 려고 or 으려고 when the main verb is not about going; no order or suggestion follows. -> Add 려고 after a vowel or ㄹ and 으려고 after a consonant. Any main verb may follow, going included, but no order or suggestion.",
+  "가려고 해요 without 하다 -> 가려고 without 해요",
+  "건강하기 위해서 without a verb -> 합격하는 위해서"
+ ]
+}

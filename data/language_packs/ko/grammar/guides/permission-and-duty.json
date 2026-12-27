@@ -1,0 +1,135 @@
+{
+ "topic": "permission-and-duty",
+ "summary": "Three questions, three patterns. Is it all right? -아/어도 돼요. Is it forbidden? -(으)면 안 돼요. Is it necessary? -아/어야 해요. For don't have to, use -지 않아도 돼요 or 안 -아/어도 돼요, or say -(으)ㄹ 필요가 없어요.",
+ "subs": [
+  {
+   "key": "may",
+   "label": "-아/어도 되다",
+   "focus": "permission; typical errors: 가면 돼요 for may I go, 앉도 돼요."
+  },
+  {
+   "key": "mustnot",
+   "label": "-(으)면 안 되다",
+   "focus": "prohibition; typical errors: 안 가면 돼요, 피우도 안 돼요."
+  },
+  {
+   "key": "must",
+   "label": "-아/어야 하다, -아/어야 되다",
+   "focus": "duty; typical errors: 가야요, 먹야 해요."
+  },
+  {
+   "key": "neednot",
+   "label": "-지 않아도 되다",
+   "focus": "no need; typical errors: 안 하면 안 돼요 for no need."
+  },
+  {
+   "key": "need",
+   "label": "-(으)ㄹ 필요가 있다 / 없다",
+   "focus": "need; typical errors: 할 필요 안 있어요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "may",
+   "rule": "Take the -아/어 form and add 도 되다.",
+   "examples": [
+    {
+     "tl": "여기 앉아도 돼요?",
+     "en": "May I sit here?"
+    },
+    {
+     "tl": "사진을 찍어도 됩니다.",
+     "en": "You may take photos."
+    }
+   ]
+  },
+  {
+   "sub": "mustnot",
+   "rule": "-(으)면 안 되다 forbids.",
+   "examples": [
+    {
+     "tl": "여기에서 담배를 피우면 안 돼요.",
+     "en": "You mustn't smoke here."
+    },
+    {
+     "tl": "늦으면 안 됩니다.",
+     "en": "You mustn't be late."
+    }
+   ]
+  },
+  {
+   "sub": "must",
+   "rule": "Take the -아/어 form and add 야 하다 or 야 되다.",
+   "examples": [
+    {
+     "tl": "내일 일찍 일어나야 해요.",
+     "en": "I have to get up early tomorrow."
+    },
+    {
+     "tl": "약을 먹어야 돼요.",
+     "en": "You have to take the medicine."
+    }
+   ]
+  },
+  {
+   "sub": "neednot",
+   "rule": "No need is -지 않아도 되다 or 안 -아/어도 되다.",
+   "examples": [
+    {
+     "tl": "오늘은 오지 않아도 돼요.",
+     "en": "You don't have to come today."
+    },
+    {
+     "tl": "신발을 안 벗어도 돼요.",
+     "en": "You don't have to take off your shoes."
+    }
+   ]
+  },
+  {
+   "sub": "need",
+   "rule": "-(으)ㄹ 필요가 없다 says that something is not needed.",
+   "examples": [
+    {
+     "tl": "걱정할 필요가 없어요.",
+     "en": "There's no need to worry."
+    },
+    {
+     "tl": "쉴 필요가 있어요.",
+     "en": "You need to rest."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "여기 앉도 돼요?",
+   "right": {
+    "tl": "여기 앉아도 돼요?",
+    "en": "May I sit here?"
+   },
+   "why": "도 follows the -아/어 form: 앉아도. (앉으면 돼요? asks if that is the right thing to do.)"
+  },
+  {
+   "wrong": "저는 내일 출근해야요.",
+   "right": {
+    "tl": "저는 내일 출근해야 해요.",
+    "en": "I have to go to work tomorrow."
+   },
+   "why": "야 must be followed by 하다 or 되다."
+  },
+  {
+   "wrong": "수업 시간에 자도 안 돼요.",
+   "right": {
+    "tl": "수업 시간에 자면 안 돼요.",
+    "en": "You mustn't sleep in class."
+   },
+   "why": "Prohibition is -(으)면 안 되다."
+  }
+ ],
+ "cheat": [
+  "May I? -아/어도 돼요?",
+  "Must not: -(으)면 안 돼요.",
+  "Must: -아/어야 해요, -아/어야 돼요.",
+  "No need: -지 않아도 돼요."
+ ]
+}

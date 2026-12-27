@@ -1,0 +1,841 @@
+{
+ "language": "ko",
+ "exam": "TOPIK",
+ "batch_size": 100,
+ "categories": [
+  {
+   "key": "particles",
+   "title": "Particles"
+  },
+  {
+   "key": "forms",
+   "title": "Verb and adjective forms"
+  },
+  {
+   "key": "tense",
+   "title": "Tense, state and time"
+  },
+  {
+   "key": "politeness",
+   "title": "Politeness and speech levels"
+  },
+  {
+   "key": "numbers",
+   "title": "Numbers and counters"
+  },
+  {
+   "key": "connect",
+   "title": "Connecting clauses"
+  },
+  {
+   "key": "mood",
+   "title": "Wishes, guesses and obligation"
+  },
+  {
+   "key": "report",
+   "title": "Reported speech and questions"
+  },
+  {
+   "key": "voice",
+   "title": "Passive, causative and change"
+  },
+  {
+   "key": "written",
+   "title": "Written and formal Korean"
+  }
+ ],
+ "themes": [
+  "food and restaurants",
+  "travel and transport",
+  "school and study",
+  "office work",
+  "family and home",
+  "shopping and money",
+  "health and the body",
+  "weather and seasons",
+  "sports and hobbies",
+  "city life and directions",
+  "friends and social plans",
+  "phones, internet and technology",
+  "housing and neighbours",
+  "holidays and festivals",
+  "pets and nature",
+  "music, films and dramas",
+  "daily routine",
+  "clothes and appearance",
+  "feelings and opinions",
+  "news and society"
+ ],
+ "topics": [
+  {
+   "slug": "topic-and-subject",
+   "title": "은/는 and 이/가: topic and subject",
+   "cat": "particles",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "Choosing the written form after a consonant or a vowel (은 / 는, 이 / 가, and the special forms 제가, 내가, 누가), 이/가 for new information, for the answer to who or what, and before 있다, 없다, 아니다, 되다 and 좋다, 은/는 for the topic, for contrast and for what is already known. Honorific 께서 is in honorifics."
+  },
+  {
+   "slug": "object-and-recipient",
+   "title": "을/를, 에게, 한테, 께: object and recipient",
+   "cat": "particles",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "을 / 를 by the last sound, verbs that take an object in Korean but not in English (버스를 타다, 친구를 만나다, 전화를 하다), 에게 and 한테 for the person who receives, 에 for things and places that receive, 에게서 and 한테서 for the person something comes from, 께 only in fixed polite sentences. 은/는 and 이/가 are in topic-and-subject."
+  },
+  {
+   "slug": "place-particles",
+   "title": "에, 에서, (으)로: place and direction",
+   "cat": "particles",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "에 for where something is and where someone goes, 에서 for where an action happens and where someone comes from, (으)로 for direction, means and material with its three spellings (으로, 로, and 로 after ㄹ), against each other. Time words with 에 are in time-expressions."
+  },
+  {
+   "slug": "copula-and-existence",
+   "title": "이다, 아니다, 있다, 없다: to be and to have",
+   "cat": "forms",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "이에요 / 예요, 입니다, 이/가 아니에요, 있어요 / 없어요 for existing and having, 있다 against 이다, questions with 뭐, 누구, 어디, 언제. Past forms are in past-tense, 계시다 is in honorifics."
+  },
+  {
+   "slug": "polite-present",
+   "title": "-아요/-어요 and -ㅂ니다/-습니다: polite present",
+   "cat": "forms",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "Building the everyday polite present (-아요, -어요, 해요, with contractions 가요, 와요, 마셔요, 배워요, 써요) and the formal polite present (-ㅂ니다, -습니다, question -ㅂ니까), and keeping one of them through a conversation. ㅂ, ㄷ, ㅅ, 르 and ㅎ stems are in irregular-stems."
+  },
+  {
+   "slug": "past-tense",
+   "title": "-았어요/-었어요: past",
+   "cat": "tense",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "Past forms with -았-, -었-, 했-, their contractions (갔어요, 마셨어요, 배웠어요, 썼어요), 이었어요 / 였어요, past of 있다 and 없다, and time words that call for the past. Irregular stems are in irregular-stems, -던 in retrospective."
+  },
+  {
+   "slug": "future-and-offers",
+   "title": "-(으)ㄹ 거예요, -(으)ㄹ게요, -(으)ㄹ까요: plans, promises, offers",
+   "cat": "tense",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)ㄹ 거예요 for plans and predictions, -(으)ㄹ게요 for a promise or decision told to the listener (only with I or we), -(으)ㄹ까요 for shall we and offers, -(으)ㄹ래요 for do you want to, with the form after a vowel, a consonant and ㄹ. Guesses with 것 같다 are in noticing-and-guessing."
+  },
+  {
+   "slug": "negation",
+   "title": "안, 못, -지 않다, -지 마세요: negation",
+   "cat": "forms",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "안 against 못, their long forms -지 않다 and -지 못하다, the place of 안 in 하다 verbs (공부 안 해요), verbs with their own negative (있다 / 없다, 알다 / 모르다, 맛있다 / 맛없다), -지 마세요 for telling someone not to, 아니다 for nouns. 밖에 with a negative is in more-particles."
+  },
+  {
+   "slug": "numbers-and-counters",
+   "title": "하나, 일, 한 개, 세 명: two number systems and counters",
+   "cat": "numbers",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 75,
+    "order": 5,
+    "rewrite": 3,
+    "judge": 17
+   },
+   "scope": "Native Korean numbers (하나, 둘, 열, 스물) against Sino-Korean numbers (일, 이, 십, 백), the short forms before a counter (한, 두, 세, 네, 스무), common counters (개, 명, 분, 마리, 권, 잔, 병, 장, 대, 살, 번) and which system each takes, money, phone numbers, floors, months and minutes."
+  },
+  {
+   "slug": "time-expressions",
+   "title": "에, 부터, 까지, 전에, 후에: time",
+   "cat": "tense",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "에 with clock times, days and dates and the words that take no 에 (오늘, 어제, 내일, 지금, 매일), 부터 ... 까지 for time against 에서 ... 까지 for place, 동안, 전에 and 후에 after nouns, -기 전에 and -(으)ㄴ 후에 after verbs, 시 and 분. 때 is in if-and-when."
+  },
+  {
+   "slug": "polite-requests",
+   "title": "-(으)세요, -아/어 주세요: asking and telling politely",
+   "cat": "politeness",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)세요 for polite instructions, -아/어 주세요 for asking a favour, 주세요 after a noun, -아/어 주시겠어요 for a politer request, -(으)세요 as a polite question about the listener, and special verbs 드세요, 주무세요, 계세요. The honorific system as a whole is in honorifics."
+  },
+  {
+   "slug": "and-but-so",
+   "title": "-고, -지만, 그리고, 그래서: joining sentences",
+   "cat": "connect",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-고 for listing and for one thing after another, -지만 for contrast, sentence openers 그리고, 하지만, 그래서, 그런데, 그러면, 그러니까, and noun joiners 와/과, 하고, (이)랑. Reasons with -아서 and -(으)니까 are in cause-reasons."
+  },
+  {
+   "slug": "wanting-and-ability",
+   "title": "-고 싶다, -(으)ㄹ 수 있다: wanting and being able",
+   "cat": "mood",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-고 싶어요 for what I or you want and -고 싶어 하다 for what someone else wants, 을/를 before the verb, -(으)ㄹ 수 있다 / 없다 for ability and possibility, against 못 and 좋아하다. -(으)ㄹ 줄 알다 is in pretending-and-knowing-how."
+  },
+  {
+   "slug": "cause-reasons",
+   "title": "-아서/-어서, -(으)니까, 때문에: reasons",
+   "cat": "connect",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-아서/-어서 with no tense before it and no order or suggestion after it, -(으)니까 before orders, suggestions and with a past, noun + 때문에 and -기 때문에, -아서 for one action leading to the next (가서, 만나서, 만들어서), and 고맙다, 미안하다, 반갑다 with -아서. Results by accident are in causes-with-blame."
+  },
+  {
+   "slug": "describing-nouns",
+   "title": "-는, -(으)ㄴ, -(으)ㄹ: describing a noun",
+   "cat": "forms",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "Putting a clause before a noun: -는 for present actions and for 있다 / 없다, -(으)ㄴ for adjectives and for past actions, -(으)ㄹ for the future, with ㄹ stems (사는 곳, 긴 머리) and ㅂ stems (추운 날), and 이/가 for the subject inside the clause. -던 is in retrospective."
+  },
+  {
+   "slug": "purpose",
+   "title": "-(으)러, -(으)려고, 위해: purpose",
+   "cat": "connect",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)러 only with 가다, 오다, 다니다 and similar, -(으)려고 with any verb, -(으)려고 하다 for intending, -기 위해(서) and noun + 을/를 위해(서) in careful speech and writing. -(으)ㄹ까 하다 and -기로 하다 are in plans-and-decisions."
+  },
+  {
+   "slug": "if-and-when",
+   "title": "-(으)면, -(으)ㄹ 때: if and when",
+   "cat": "connect",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)면 for conditions and habits, -(으)ㄹ 때 and -았을 때 for the time when, noun + 때, -(으)면 좋겠다 for wishes, 면 after ㄹ stems, 이면 / 면 after nouns, against -아서 and -고. -다면 and -거든 are in formal-conditions."
+  },
+  {
+   "slug": "ongoing-and-state",
+   "title": "-고 있다, -아/어 있다: doing and being done",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-고 있다 for actions under way, -아/어 있다 for the state after an action (앉아 있다, 열려 있다), clothes with 입고 있다, 쓰고 있다, 살고 있다 and 다니고 있다 for current life, past -고 있었다. Passive verbs themselves are in passive-verbs."
+  },
+  {
+   "slug": "irregular-stems",
+   "title": "춥다, 듣다, 낫다, 모르다, 쓰다: stems that change",
+   "cat": "forms",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "The ㅂ, ㄷ, ㅅ, 르, 으, ㄹ and ㅎ patterns before vowels, before -(으) endings and before consonants, with the look-alikes that stay regular (입다, 닫다, 웃다, 좋다), in the present, past, -(으)면, -(으)니까 and -(으)ㄴ forms."
+  },
+  {
+   "slug": "honorifics",
+   "title": "-(으)시-, 께서, 드시다: honorifics",
+   "cat": "politeness",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 60,
+    "order": 5,
+    "rewrite": 18,
+    "judge": 17
+   },
+   "scope": "-(으)시- for the person you respect in the present, past and future (가세요, 가셨어요, 가실 거예요), special verbs (계시다, 드시다, 주무시다, 말씀하시다, 돌아가시다) and nouns (성함, 연세, 댁, 생신, 분), 께서 and 께, humble verbs (드리다, 여쭤보다, 뵙다), 저 / 저희, and never using -시- about yourself."
+  },
+  {
+   "slug": "casual-speech",
+   "title": "반말: casual speech",
+   "cat": "politeness",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 55,
+    "order": 5,
+    "rewrite": 20,
+    "judge": 20
+   },
+   "scope": "Casual statements and questions (-아/어, -(이)야), 너 / 네가, 나 / 내가, 응 / 아니, suggestions with -자, orders with -아/어, questions with -니 / -냐, calling names with 아 / 야, and switching a whole exchange between 반말 and 존댓말 to fit the person. Written plain style is in plain-style."
+  },
+  {
+   "slug": "permission-and-duty",
+   "title": "-아도 되다, -(으)면 안 되다, -아야 하다: may, must not, must",
+   "cat": "mood",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-아/어도 되다 for permission, -(으)면 안 되다 for prohibition, -아/어야 하다 and -아/어야 되다 for duty, -지 않아도 되다 / 안 -아도 되다 for not having to, in questions, answers and rules. -(으)ㄹ 필요가 없다 is included."
+  },
+  {
+   "slug": "trying-and-experience",
+   "title": "-아 보다, -(으)ㄴ 적이 있다: trying and experience",
+   "cat": "mood",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-아/어 보다 for trying something out, -아/어 봤다 and -(으)ㄴ 적이 있다 / 없다 for experience, -아/어 보세요 for recommending, -아/어 주다 and -아/어 드리다 for doing something for someone. Requests with -아/어 주세요 are in polite-requests."
+  },
+  {
+   "slug": "comparison",
+   "title": "보다, 제일, 처럼, 만큼: comparing",
+   "cat": "particles",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "보다 (더 / 덜), 제일 and 가장, 중에서 and 에서 for the group, 처럼 and 같이 for like, 만큼 for as much as, 비슷하다 and 같다 with 와/과 or 하고, 더 against 많이. -(으)ㄹ수록 is in degree-and-extent."
+  },
+  {
+   "slug": "background-neunde",
+   "title": "-는데, -(으)ㄴ데: background and soft contrast",
+   "cat": "connect",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-는데 after verbs and 있다 / 없다, -(으)ㄴ데 after adjectives, 인데 after nouns, -았는데 in the past, to set the scene before a question, request or suggestion, to contrast, and at the end of a sentence to soften it. -는데도 is in concession."
+  },
+  {
+   "slug": "noticing-and-guessing",
+   "title": "-네요, -지요, -(으)ㄹ 것 같다: noticing, checking, guessing",
+   "cat": "mood",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-네요 and -군요 for something just noticed, -지요 (죠) for checking what both know, -(으)ㄹ게요 excluded, -는 / -(으)ㄴ / -(으)ㄹ 것 같다 for guesses about now, the past and the future, -겠- for on-the-spot guesses (맛있겠어요). -나 보다 and -는 모양이다 are in guessing-from-evidence."
+  },
+  {
+   "slug": "nominalisers",
+   "title": "-기, -는 것, -음: turning verbs into nouns",
+   "cat": "forms",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-는 것 (게, 걸, 건) as subject and object, -기 with 시작하다, 좋아하다, 싫다, 쉽다, 어렵다, 전에 and 때문에, -(으)ㄴ 것 and -(으)ㄹ 것, and -(으)ㅁ in notes and signs at the easiest level. -기로 하다 is in plans-and-decisions."
+  },
+  {
+   "slug": "more-particles",
+   "title": "도, 만, 밖에, (이)나, 마다: also, only, as many as, every",
+   "cat": "particles",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "도 and 만 and how they replace 은/는, 이/가, 을/를 but follow 에, 에서, 에게, 밖에 with a negative, (이)나 for or and for a surprisingly large number, 마다 for every, 씩 for each. 조차, 마저, (이)라도 are in emphasis-particles."
+  },
+  {
+   "slug": "word-spacing",
+   "title": "띄어쓰기: where Korean leaves a space",
+   "cat": "written",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 0,
+    "rewrite": 0,
+    "judge": 40
+   },
+   "scope": "Particles and endings joined to the word before them, dependent nouns standing apart (할 수 있다, 먹은 적, 아는 것, 갈 때), counters apart from numbers, 안 and 못 apart from the verb, 때문에 and 전에 apart, look-alikes that go both ways (만큼, 대로, 뿐, 데 / -는데, 지 / -는지), and compounds written as one word (집안일, 물어보다)."
+  },
+  {
+   "slug": "reported-statements",
+   "title": "-다고 하다: reporting what someone says",
+   "cat": "report",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 55,
+    "order": 8,
+    "rewrite": 20,
+    "judge": 17
+   },
+   "scope": "-ㄴ다고 / -는다고 after verbs, -다고 after adjectives and in the past, -(이)라고 after nouns, -(으)ㄹ 거라고 for the future, direct quotes with 라고, 고 말했다 and 고 들었다, and the change from 저 to 자기. Reported questions, orders and suggestions are in reported-questions-orders."
+  },
+  {
+   "slug": "reported-questions-orders",
+   "title": "-냐고, -(으)라고, -자고, -대요: reporting questions, orders and suggestions",
+   "cat": "report",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 55,
+    "order": 8,
+    "rewrite": 20,
+    "judge": 17
+   },
+   "scope": "-냐고 묻다, -(으)라고 하다, -지 말라고 하다, -자고 하다, 달라고 against 주라고, and the short spoken forms -대요, -래요, -냬요, -재요. Reported statements in full are in reported-statements."
+  },
+  {
+   "slug": "passive-verbs",
+   "title": "보이다, 열리다, 잡히다: passive verbs",
+   "cat": "voice",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "Passive verbs with -이-, -히-, -리-, -기- (보이다, 닫히다, 들리다, 끊기다), 이/가 for what is affected, 에게 or 한테 for the person it is done by, 되다 as the passive of 하다 verbs (사용되다), against the active verb with 을/를. -아/어지다 is in change-and-becoming."
+  },
+  {
+   "slug": "causative-verbs",
+   "title": "먹이다, 입히다, -게 하다: making someone do something",
+   "cat": "voice",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "Causative verbs with -이-, -히-, -리-, -기-, -우-, -추- (먹이다, 입히다, 울리다, 웃기다, 깨우다, 늦추다), -게 하다 for making or letting, 에게 or 을/를 for the person, 시키다 with action nouns, against the plain and the passive verb."
+  },
+  {
+   "slug": "change-and-becoming",
+   "title": "-아지다, -게 되다: change and becoming",
+   "cat": "voice",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-아/어지다 with adjectives for gradual change and with verbs for things that get done (만들어지다, 켜지다), -게 되다 for an outcome one did not plan or a new situation, noun + 이/가 되다, -게 before a verb for how (크게 말하다)."
+  },
+  {
+   "slug": "finishing-and-leaving",
+   "title": "-아 버리다, -아 놓다, -아 두다, -고 말다: finishing and leaving ready",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-아/어 버리다 for finishing completely, with relief or regret, -아/어 놓다 and -아/어 두다 for doing in advance and leaving that way, -고 말다 for something that ended up happening, -고 나서 for after finishing."
+  },
+  {
+   "slug": "guessing-from-evidence",
+   "title": "-나 보다, -는 모양이다, -(으)ㄹ 텐데: guessing from evidence",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-나 보다 after verbs and -(으)ㄴ가 보다 after adjectives, 인가 보다 after nouns, -는 / -(으)ㄴ 모양이다, -(으)ㄹ 텐데 and -(으)ㄹ 테니까, -(으)ㄹ지도 모르다, and why these are not used for what the speaker did or feels."
+  },
+  {
+   "slug": "causes-with-blame",
+   "title": "-느라고, -는 바람에, 덕분에, 탓에, -거든요: what caused it",
+   "cat": "connect",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-느라고 for being busy with one thing and missing another (same subject, action verb, no past before it), -는 바람에 for an accident with a bad result, 덕분에 for thanks and 탓에 for blame, -거든요 for giving a reason after the fact, against -아서 and -(으)니까."
+  },
+  {
+   "slug": "concession",
+   "title": "-아도, -는데도, -(으)ㄴ 반면에: even though, even if",
+   "cat": "connect",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-아/어도 for even if and even though, 아무리 -아/어도, -는데도 / -(으)ㄴ데도 for a surprising fact, -(으)ㄴ / -는 반면에 for setting two sides against each other, 비록 -지만, noun + 이라도 excluded. Formal concession is in formal-concession."
+  },
+  {
+   "slug": "timing-actions",
+   "title": "-자마자, -(으)면서, -다가, -는 동안: timing two actions",
+   "cat": "connect",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)면서 for two actions by one person, -는 동안 for the time while, -자마자 for as soon as, -다가 for stopping one action for another and -았다가 for doing and undoing, -(으)ㄴ 지 for how long since."
+  },
+  {
+   "slug": "retrospective",
+   "title": "-던, -았던, -더라고요: looking back",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-던 for what used to happen or was left unfinished, -았던 / -었던 for a finished past that is over or remembered, -(으)ㄴ for a plain past, -더라고요 for reporting what the speaker saw or felt, -곤 하다 for past habits."
+  },
+  {
+   "slug": "degree-and-extent",
+   "title": "-(으)ㄹ 정도로, -(으)ㄹ수록, -기만 하다: how much",
+   "cat": "connect",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)ㄹ 정도로 and -(으)ㄹ 정도이다, -(으)면 -(으)ㄹ수록, -는 / -(으)ㄴ 만큼, -기만 하다 and -기만 하면, 얼마나 -는지 모르다, 너무 -아서 -(으)ㄹ 수 없다."
+  },
+  {
+   "slug": "plans-and-decisions",
+   "title": "-기로 하다, -(으)ㄹ까 하다, -(으)려던 참이다: plans and decisions",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-기로 하다 for a decision or agreement, -(으)ㄹ까 하다 for a loose idea, -(으)려던 참이다 for being just about to, -(으)려다가 for a plan dropped or changed, -(으)ㄹ 생각이다 and -(으)ㄹ 계획이다, against -(으)려고 하다."
+  },
+  {
+   "slug": "pretending-and-knowing-how",
+   "title": "-는 척하다, -(으)ㄹ 줄 알다, -(으)ㄴ 줄 알다: pretending, knowing how, thinking wrongly",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-는 / -(으)ㄴ 척하다 for pretending, -(으)ㄹ 줄 알다 / 모르다 for knowing how, -(으)ㄴ / -는 / -(으)ㄹ 줄 알았다 for having believed something wrong, -(으)ㄹ 줄 몰랐다 for not having expected, against -(으)ㄹ 수 있다."
+  },
+  {
+   "slug": "indirect-questions",
+   "title": "-는지, -(으)ㄹ지: whether, who, when",
+   "cat": "report",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-는지 after verbs, -(으)ㄴ지 after adjectives, 인지 after nouns, -았는지 in the past, -(으)ㄹ지 for what is still open, with 알다, 모르다, 궁금하다, 물어보다, 결정하다, with a question word or as whether (-는지 안 -는지, -는지 -는지). -냐고 is in reported-questions-orders."
+  },
+  {
+   "slug": "plain-style",
+   "title": "-다, -ㄴ다/-는다, -(으)ㄹ 것이다: the style of essays and news",
+   "cat": "written",
+   "level": "B2",
+   "batches": 3,
+   "mix": {
+    "cloze": 50,
+    "order": 5,
+    "rewrite": 25,
+    "judge": 20
+   },
+   "scope": "The written plain style for TOPIK writing: -ㄴ다 / -는다 after verbs, -다 after adjectives and in the past, 이다, -지 않는다 / -지 않다, -(으)ㄹ 것이다, -(으)ㄴ가 / -는가 questions, 나 and 우리 in place of 저 and 저희, written words for spoken ones (매우, 그러나, 것이다), and no mixing with -아요."
+  },
+  {
+   "slug": "formal-causes",
+   "title": "-(으)므로, -(으)로 인해, -기에: formal reasons",
+   "cat": "written",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)므로 and -기 때문에 in writing, noun + (으)로 인해(서) and (으)로 인한, -(으)ㄴ / -는 까닭에, -기에 for a reason that led to the speaker's action, -아/어서인지, 에 따라, and result phrases (그 결과, 따라서). Spoken causes are in cause-reasons and causes-with-blame."
+  },
+  {
+   "slug": "formal-concession",
+   "title": "-(으)나, -더라도, -에도 불구하고: formal concession",
+   "cat": "written",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)나 as written but, -더라도 for even if something should happen, -(으)ㄹ지라도, -(으)ㅁ에도 불구하고 and noun + 에도 불구하고, -기는 하지만, -(으)ㄴ들 only for reading. -아/어도 is in concession."
+  },
+  {
+   "slug": "formal-conditions",
+   "title": "-는 한, -다면, -거든, -아야만: conditions",
+   "cat": "connect",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-다면 / -ㄴ다면 / -(이)라면 for supposing, -았더라면 for an unreal past, -는 한 for as long as, -아/어야(만) for only if, -거든 before a request, -지 않으면 안 되다, 만약 and 만일. Plain -(으)면 is in if-and-when."
+  },
+  {
+   "slug": "inevitability",
+   "title": "-(으)ㄹ 수밖에 없다, -기 마련이다, -(으)ㄹ 뻔하다: no choice, bound to, nearly",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)ㄹ 수밖에 없다 for no choice, -기 마련이다 and -(으)ㄴ 법이다 for how things naturally go, -(으)ㄹ 리가 없다 for cannot be, -(으)ㄹ 뻔하다 for nearly, -(으)ㄹ 뿐이다 and -(으)ㄹ 따름이다 for nothing more than."
+  },
+  {
+   "slug": "adding-and-combining",
+   "title": "-(으)ㄹ 뿐만 아니라, -는 데다가, -는 김에, -(으)ㄹ 겸: adding on",
+   "cat": "connect",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-(으)ㄹ 뿐만 아니라 and noun + 뿐만 아니라 ... 도, -는 / -(으)ㄴ 데다가, -는 김에 for using the chance, -(으)ㄹ 겸 for two purposes at once, -(이)며, -기도 하고 -기도 하다, 는 물론(이고)."
+  },
+  {
+   "slug": "formal-particles",
+   "title": "에 대해, 에 따라, 을 통해, (으)로서: formal particle phrases",
+   "cat": "particles",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "에 대해(서) / 에 대한, 에 관해 / 에 관한, 을/를 통해(서), 에 의해(서) / 에 의하면, 에 따라(서) / 에 따르면, 에 비해(서), (으)로서 for a role and (으)로써 for a means, 을/를 비롯한, and which form goes before a noun."
+  },
+  {
+   "slug": "judging-and-evaluating",
+   "title": "-는 편이다, -는 셈이다, -(으)ㄹ 만하다: judging",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "-는 / -(으)ㄴ 편이다 for tending to, -는 / -(으)ㄴ 셈이다 for as good as, -(으)ㄹ 만하다 for worth doing, -기 쉽다 and -기 어렵다, -(으)ㄴ 감이 있다 excluded, -다고 볼 수 있다 and -다고 할 수 있다 for a careful claim, -는 것이 좋다."
+  },
+  {
+   "slug": "emphasis-particles",
+   "title": "조차, 마저, (이)라도, (이)야말로, 커녕: even, at least, far from",
+   "cat": "particles",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 8,
+    "judge": 17
+   },
+   "scope": "조차 for not even, with a negative or bad fact, 마저 for even the last one, (이)라도 for at least or any, (이)야말로 for this is the very one, 은/는커녕 and -기는커녕 for far from, 치고 for considering, against 도 and 까지."
+  },
+  {
+   "slug": "discourse-connectors",
+   "title": "따라서, 반면에, 오히려, 즉: linking an argument",
+   "cat": "written",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 82,
+    "order": 5,
+    "rewrite": 0,
+    "judge": 13
+   },
+   "scope": "Linking words for TOPIK reading and writing: result (따라서, 그러므로, 그 결과), contrast (반면에, 그러나, 오히려), addition (게다가, 또한, 뿐만 아니라), explanation (즉, 다시 말해, 예를 들어), condition (그렇지 않으면), topic change (한편), and the endings each fits. Spoken openers are in and-but-so."
+  },
+  {
+   "slug": "hanja-word-building",
+   "title": "학, -적, -성, -화, 불-, 재-: word parts from Chinese characters",
+   "cat": "written",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 80,
+    "order": 3,
+    "rewrite": 2,
+    "judge": 15
+   },
+   "scope": "Sino-Korean parts that build TOPIK vocabulary: -적 / -적인 / -적으로, -성, -화 / -화하다 / -화되다, -자 / -가 / -인 / -원 for people, -비 / -료 / -금 for money, -장 / -실 / -관 for places, and the prefixes 불-, 비-, 무-, 미-, 재-, 최-, choosing the word that fits by meaning and by grammar."
+  }
+ ]
+}

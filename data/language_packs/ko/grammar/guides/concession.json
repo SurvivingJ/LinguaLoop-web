@@ -1,0 +1,135 @@
+{
+ "topic": "concession",
+ "summary": "-아/어도 covers both even if and even though; 아무리 makes it stronger. -는데도 is for a fact that should have led to something else. -(으)ㄴ 반면에 puts two true sides next to each other. 비록 usually goes with -지만 (also -아/어도). Apart from 반면에, the result is against what you would expect.",
+ "subs": [
+  {
+   "key": "ado",
+   "label": "-아/어도",
+   "focus": "even if, even though; typical errors: 비싸도 불구하고, 먹도, 했도."
+  },
+  {
+   "key": "amuri",
+   "label": "아무리 -아/어도",
+   "focus": "no matter how; typical errors: 아무리 바빠서, 아무리 비싸면."
+  },
+  {
+   "key": "neundedo",
+   "label": "-는데도, -(으)ㄴ데도",
+   "focus": "although it is a fact; typical errors: 바쁘는데도, an order after it."
+  },
+  {
+   "key": "banmyeon",
+   "label": "-는 / -(으)ㄴ 반면에",
+   "focus": "on the other hand; typical errors: 비싸는 반면에, for a surprise."
+  },
+  {
+   "key": "birok",
+   "label": "비록 -지만",
+   "focus": "although; typical errors: 비록 with -아서 or -(으)면."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ado",
+   "rule": "The -아/어 form + 도; nouns take 이어도 or 이라도 after a consonant, 여도 or 라도 after a vowel.",
+   "examples": [
+    {
+     "tl": "비가 와도 갈 거예요.",
+     "en": "I'll go even if it rains."
+    },
+    {
+     "tl": "먹어도 배가 고파요.",
+     "en": "I'm hungry even though I've eaten."
+    }
+   ]
+  },
+  {
+   "sub": "amuri",
+   "rule": "아무리 stands before the verb or adjective with -아/어도.",
+   "examples": [
+    {
+     "tl": "아무리 바빠도 아침은 먹어요.",
+     "en": "However busy I am, I have breakfast."
+    },
+    {
+     "tl": "아무리 찾아도 없어요.",
+     "en": "However hard I look, it isn't there."
+    }
+   ]
+  },
+  {
+   "sub": "neundedo",
+   "rule": "Verbs, 있다, 없다 and every past take 는데도, adjectives (으)ㄴ데도.",
+   "examples": [
+    {
+     "tl": "약을 먹었는데도 아파요.",
+     "en": "It hurts although I took medicine."
+    },
+    {
+     "tl": "추운데도 창문을 열어 놨어요.",
+     "en": "They've left the window open although it's cold."
+    }
+   ]
+  },
+  {
+   "sub": "banmyeon",
+   "rule": "Verb + 는 반면에, adjective + (으)ㄴ 반면에.",
+   "examples": [
+    {
+     "tl": "월급이 많은 반면에 일이 힘들어요.",
+     "en": "The pay is good, but the work is hard."
+    },
+    {
+     "tl": "형은 운동을 잘하는 반면에 저는 못해요.",
+     "en": "My brother is good at sports, while I'm not."
+    }
+   ]
+  },
+  {
+   "sub": "birok",
+   "rule": "비록 at the start, -지만 in the middle.",
+   "examples": [
+    {
+     "tl": "비록 작지만 제 집이에요.",
+     "en": "It may be small, but it's my own home."
+    },
+    {
+     "tl": "비록 졌지만 잘했어요.",
+     "en": "We lost, but we did well."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "아무리 비싸서 살 거예요.",
+   "right": {
+    "tl": "아무리 비싸도 살 거예요.",
+    "en": "I'll buy it however expensive it is."
+   },
+   "why": "아무리 goes with -아/어도."
+  },
+  {
+   "wrong": "비가 왔도 축구를 했어요.",
+   "right": {
+    "tl": "비가 와도 축구를 했어요.",
+    "en": "We played football even though it was raining."
+   },
+   "why": "도 follows the -아/어 form: 와도, or 왔어도 for something finished."
+  },
+  {
+   "wrong": "이 집은 넓는 반면에 역에서 멀어요.",
+   "right": {
+    "tl": "이 집은 넓은 반면에 역에서 멀어요.",
+    "en": "This house is spacious, but far from the station."
+   },
+   "why": "An adjective takes -(으)ㄴ 반면에."
+  }
+ ],
+ "cheat": [
+  "Even if, even though: -아/어도.",
+  "However much: 아무리 -아/어도.",
+  "It is so, and yet: -는데도.",
+  "Two sides: -는 반면에. 비록: -지만."
+ ]
+}

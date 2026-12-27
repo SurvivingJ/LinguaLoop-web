@@ -1,0 +1,154 @@
+{
+ "topic": "discourse-connectors",
+ "summary": "TOPIK readings turn on small linking words. Result: 따라서, 그러므로, 그 결과. Contrast: 그러나, 반면에, 오히려. More: 게다가, 또한, 그뿐만 아니라. Same thing in other words: 즉, 다시 말해. Example: 예를 들어. Otherwise: 그렇지 않으면. New side of the topic: 한편.",
+ "subs": [
+  {
+   "key": "result",
+   "label": "따라서, 그러므로, 그 결과",
+   "focus": "typical errors: 따라서 before a cause, 왜냐하면 before a result."
+  },
+  {
+   "key": "contrast",
+   "label": "그러나, 반면에, 오히려",
+   "focus": "typical errors: 오히려 for a plain contrast."
+  },
+  {
+   "key": "add",
+   "label": "게다가, 또한, 뿐만 아니라",
+   "focus": "typical errors: 게다가 with an opposite point."
+  },
+  {
+   "key": "explain",
+   "label": "즉, 다시 말해, 예를 들어",
+   "focus": "typical errors: 예를 들어 for a definition, 즉 before an example."
+  },
+  {
+   "key": "cause",
+   "label": "왜냐하면 ... 때문이다",
+   "focus": "typical errors: 왜냐하면 with no 때문이다."
+  },
+  {
+   "key": "turn",
+   "label": "한편, 그렇지 않으면, 그럼에도 불구하고",
+   "focus": "typical errors: 한편 for a result."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "result",
+   "rule": "The first sentence is the cause, the second follows from it.",
+   "examples": [
+    {
+     "tl": "공장이 문을 닫았다. 그 결과 많은 사람이 일자리를 잃었다.",
+     "en": "The factory closed. As a result many people lost their jobs."
+    },
+    {
+     "tl": "증거가 없다. 따라서 그는 무죄이다.",
+     "en": "There is no evidence. Therefore he is innocent."
+    }
+   ]
+  },
+  {
+   "sub": "contrast",
+   "rule": "그러나 is any but; 반면에 sets two sides against each other; 오히려 is the opposite of what one expects.",
+   "examples": [
+    {
+     "tl": "형은 활발하다. 반면에 동생은 조용하다.",
+     "en": "The older one is lively. The younger one, by contrast, is quiet."
+    },
+    {
+     "tl": "약을 먹었는데 오히려 더 아프다.",
+     "en": "I took medicine, but if anything it hurts more."
+    }
+   ]
+  },
+  {
+   "sub": "add",
+   "rule": "A second point in the same direction.",
+   "examples": [
+    {
+     "tl": "값이 싸다. 게다가 맛도 좋다.",
+     "en": "It is cheap. What is more, it tastes good."
+    },
+    {
+     "tl": "그는 가수이다. 또한 배우로도 활동한다.",
+     "en": "He is a singer. He also works as an actor."
+    }
+   ]
+  },
+  {
+   "sub": "explain",
+   "rule": "즉 and 다시 말해 say the same again; 예를 들어 gives an example.",
+   "examples": [
+    {
+     "tl": "그는 채식주의자, 즉 고기를 먹지 않는 사람이다.",
+     "en": "He is a vegetarian, that is, someone who does not eat meat."
+    },
+    {
+     "tl": "한국에는 명절이 많다. 예를 들어 설날과 추석이 있다.",
+     "en": "Korea has many holidays, for example New Year and Chuseok."
+    }
+   ]
+  },
+  {
+   "sub": "cause",
+   "rule": "왜냐하면 opens the reason, and the sentence ends in 때문이다.",
+   "examples": [
+    {
+     "tl": "나는 그 계획에 반대한다. 왜냐하면 비용이 많이 들기 때문이다.",
+     "en": "I am against the plan, because it costs a lot."
+    },
+    {
+     "tl": "창문을 닫았다. 왜냐하면 추웠기 때문이다.",
+     "en": "I closed the window because it was cold."
+    }
+   ]
+  },
+  {
+   "sub": "turn",
+   "rule": "한편 turns to another side; 그렇지 않으면 means otherwise; 그럼에도 불구하고 means in spite of that.",
+   "examples": [
+    {
+     "tl": "지금 출발해야 한다. 그렇지 않으면 늦을 것이다.",
+     "en": "We must leave now. Otherwise we will be late."
+    },
+    {
+     "tl": "그는 많이 아팠다. 그럼에도 불구하고 끝까지 일했다.",
+     "en": "He was very ill. In spite of that he worked to the end."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "비가 많이 왔다. 왜냐하면 경기가 취소되었다.",
+   "right": {
+    "tl": "비가 많이 왔다. 따라서 경기가 취소되었다.",
+    "en": "It rained a lot. The match was therefore cancelled."
+   },
+   "why": "The second sentence is the result."
+  },
+  {
+   "wrong": "이 식당은 싸다. 게다가 맛이 없다.",
+   "right": {
+    "tl": "이 식당은 싸다. 그러나 맛이 없다.",
+    "en": "This restaurant is cheap. However, the food isn't good."
+   },
+   "why": "A point in the other direction takes 그러나."
+  },
+  {
+   "wrong": "한국에는 산이 많다. 즉 설악산과 한라산이 있다.",
+   "right": {
+    "tl": "한국에는 산이 많다. 예를 들어 설악산과 한라산이 있다.",
+    "en": "Korea has many mountains, for example Seoraksan and Hallasan."
+   },
+   "why": "Two of many are examples: 예를 들어."
+  }
+ ],
+ "cheat": [
+  "Result 따라서, reason 왜냐하면 ... 때문이다.",
+  "By contrast 반면에, on the contrary 오히려.",
+  "What is more 게다가, 또한.",
+  "That is 즉, for example 예를 들어, otherwise 그렇지 않으면."
+ ]
+}

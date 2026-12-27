@@ -1,0 +1,135 @@
+{
+ "topic": "indirect-questions",
+ "summary": "A question inside a sentence takes -는지. Verbs, 있다, 없다 and the past take 는지, adjectives (으)ㄴ지, nouns 인지: 어디 사는지, 얼마나 큰지, 누구인지. What is still open takes -(으)ㄹ지. Whether or not is -는지 안 -는지. 알다, 모르다, 궁금하다 and 물어보다 follow.",
+ "subs": [
+  {
+   "key": "verb",
+   "label": "-는지",
+   "focus": "verbs, 있다, 없다; typical errors: 어디 사는 지 with a space, 어디 산지, 가다는지."
+  },
+  {
+   "key": "adj",
+   "label": "-(으)ㄴ지, 인지",
+   "focus": "adjectives and nouns; typical errors: 비싸는지, 누구는지."
+  },
+  {
+   "key": "past",
+   "label": "-았/었는지",
+   "focus": "typical errors: 갔은지, 간는지."
+  },
+  {
+   "key": "future",
+   "label": "-(으)ㄹ지",
+   "focus": "still open; typical errors: 무엇을 먹는지 결정하다."
+  },
+  {
+   "key": "whether",
+   "label": "-는지 안 -는지, -는지 -는지",
+   "focus": "whether; typical errors: 만약 for whether, 오면 몰라요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "verb",
+   "rule": "Stem + 는지, written as one word; ㄹ drops.",
+   "examples": [
+    {
+     "tl": "어디 사는지 아세요?",
+     "en": "Do you know where they live?"
+    },
+    {
+     "tl": "뭐가 있는지 볼까요?",
+     "en": "Shall we see what there is?"
+    }
+   ]
+  },
+  {
+   "sub": "adj",
+   "rule": "Adjective + (으)ㄴ지, noun + 인지.",
+   "examples": [
+    {
+     "tl": "얼마나 비싼지 물어봤어요.",
+     "en": "I asked how expensive it was."
+    },
+    {
+     "tl": "저 사람이 누구인지 몰라요.",
+     "en": "I don't know who that person is."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "Every past takes 는지.",
+   "examples": [
+    {
+     "tl": "어제 왜 안 왔는지 궁금해요.",
+     "en": "I wonder why they didn't come yesterday."
+    },
+    {
+     "tl": "어디에 뒀는지 잊어버렸어요.",
+     "en": "I've forgotten where I put it."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "What has not been decided takes -(으)ㄹ지.",
+   "examples": [
+    {
+     "tl": "무엇을 살지 아직 결정 못 했어요.",
+     "en": "I haven't decided what to buy yet."
+    },
+    {
+     "tl": "비가 올지 모르겠어요.",
+     "en": "I don't know whether it will rain."
+    }
+   ]
+  },
+  {
+   "sub": "whether",
+   "rule": "Repeat the verb with 안, or give two choices.",
+   "examples": [
+    {
+     "tl": "오는지 안 오는지 물어보세요.",
+     "en": "Ask whether they're coming or not."
+    },
+    {
+     "tl": "맞는지 틀리는지 모르겠어요.",
+     "en": "I don't know whether it's right or wrong."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "그 사람이 어디 산지 알아요?",
+   "right": {
+    "tl": "그 사람이 어디 사는지 알아요?",
+    "en": "Do you know where that person lives?"
+   },
+   "why": "A verb takes 는지."
+  },
+  {
+   "wrong": "이 옷이 얼마나 비싸는지 물어보세요.",
+   "right": {
+    "tl": "이 옷이 얼마나 비싼지 물어보세요.",
+    "en": "Ask how expensive these clothes are."
+   },
+   "why": "An adjective takes -(으)ㄴ지."
+  },
+  {
+   "wrong": "점심에 뭘 먹는지 아직 못 정했어요.",
+   "right": {
+    "tl": "점심에 뭘 먹을지 아직 못 정했어요.",
+    "en": "I haven't decided yet what to have for lunch."
+   },
+   "why": "What is still open takes -(으)ㄹ지."
+  }
+ ],
+ "cheat": [
+  "Verb, 있다, 없다, any past: -는지.",
+  "Adjective -(으)ㄴ지, noun 인지.",
+  "Not decided yet: -(으)ㄹ지.",
+  "Whether: -는지 안 -는지."
+ ]
+}

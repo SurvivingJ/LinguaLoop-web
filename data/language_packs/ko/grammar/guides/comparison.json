@@ -1,0 +1,154 @@
+{
+ "topic": "comparison",
+ "summary": "보다 follows the thing you compare with: 버스보다 빨라요, faster than the bus. 더 and 덜 mean more and less, 제일 and 가장 the most. 처럼 and 같이 mean like, 만큼 means as much as. Being the same or similar takes 와/과 or 하고.",
+ "subs": [
+  {
+   "key": "than",
+   "label": "보다",
+   "focus": "after the thing compared with; typical errors: 보다 after the wrong noun, 더 버스."
+  },
+  {
+   "key": "more",
+   "label": "더, 덜, 훨씬",
+   "focus": "more, less, much; typical errors: 많이 비싸요 for more expensive, 더 많은 좋아요."
+  },
+  {
+   "key": "most",
+   "label": "제일, 가장, 중에서",
+   "focus": "the most, in a group; typical errors: 더 for the most, 한국에 제일."
+  },
+  {
+   "key": "like",
+   "label": "처럼, 같이",
+   "focus": "like; typical errors: 처럼 가수, 가수를 처럼."
+  },
+  {
+   "key": "asmuch",
+   "label": "만큼",
+   "focus": "as much as; typical errors: 만큼 형, 형을 만큼."
+  },
+  {
+   "key": "same",
+   "label": "와/과 같다, 비슷하다, 다르다",
+   "focus": "typical errors: 형을 비슷해요, 에 같아요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "than",
+   "rule": "Noun + 보다 names what you compare with; 더 may be left out.",
+   "examples": [
+    {
+     "tl": "지하철이 버스보다 빨라요.",
+     "en": "The underground is faster than the bus."
+    },
+    {
+     "tl": "저는 커피보다 차를 좋아해요.",
+     "en": "I like tea more than coffee."
+    }
+   ]
+  },
+  {
+   "sub": "more",
+   "rule": "더 is more, 덜 less, 훨씬 much.",
+   "examples": [
+    {
+     "tl": "오늘이 어제보다 더 추워요.",
+     "en": "Today is colder than yesterday."
+    },
+    {
+     "tl": "이게 훨씬 싸요.",
+     "en": "This is much cheaper."
+    }
+   ]
+  },
+  {
+   "sub": "most",
+   "rule": "제일 or 가장 before the word; the group takes 중에서, a place 에서.",
+   "examples": [
+    {
+     "tl": "과일 중에서 사과를 제일 좋아해요.",
+     "en": "Of all fruit I like apples best."
+    },
+    {
+     "tl": "한국에서 가장 높은 산이에요.",
+     "en": "It's the highest mountain in Korea."
+    }
+   ]
+  },
+  {
+   "sub": "like",
+   "rule": "Noun + 처럼 or 같이 means like.",
+   "examples": [
+    {
+     "tl": "가수처럼 노래를 잘해요.",
+     "en": "They sing as well as a singer."
+    },
+    {
+     "tl": "눈같이 하얘요.",
+     "en": "It's as white as snow."
+    }
+   ]
+  },
+  {
+   "sub": "asmuch",
+   "rule": "Noun + 만큼 means to the same degree.",
+   "examples": [
+    {
+     "tl": "저도 형만큼 커요.",
+     "en": "I'm as tall as my brother."
+    },
+    {
+     "tl": "집만큼 편한 곳은 없어요.",
+     "en": "There's no place as comfortable as home."
+    }
+   ]
+  },
+  {
+   "sub": "same",
+   "rule": "같다, 비슷하다 and 다르다 take 와/과 or 하고.",
+   "examples": [
+    {
+     "tl": "제 생각은 유나 씨와 같아요.",
+     "en": "I think the same as Yuna."
+    },
+    {
+     "tl": "서울은 부산하고 달라요.",
+     "en": "Seoul is different from Busan."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 보다 동생 키가 커요.",
+   "right": {
+    "tl": "저는 동생보다 키가 커요.",
+    "en": "I'm taller than my brother."
+   },
+   "why": "보다 follows the noun."
+  },
+  {
+   "wrong": "한국에서 더 높은 산은 한라산이에요.",
+   "right": {
+    "tl": "한국에서 제일 높은 산은 한라산이에요.",
+    "en": "The highest mountain in South Korea is Hallasan."
+   },
+   "why": "The most in a group is 제일 or 가장."
+  },
+  {
+   "wrong": "동생은 저를 비슷해요.",
+   "right": {
+    "tl": "동생은 저와 비슷해요.",
+    "en": "My brother is like me."
+   },
+   "why": "비슷하다 takes 와/과 or 하고."
+  }
+ ],
+ "cheat": [
+  "Than: noun + 보다.",
+  "More 더, less 덜, most 제일, 가장.",
+  "Like: noun + 처럼. As much as: noun + 만큼.",
+  "Same, similar, different: 와/과 or 하고."
+ ]
+}

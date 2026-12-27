@@ -1,0 +1,134 @@
+{
+ "topic": "past-tense",
+ "summary": "Put 았, 었 or 했 between the stem and the ending. The choice is the same as for 아요 and 어요, and the same vowels join: 갔어요, 마셨어요, 배웠어요. After a noun use 이었어요 after a consonant and 였어요 after a vowel.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "-았-, -었-",
+   "focus": "by the vowel of the stem; typical errors: 먹았어요, 앉었어요."
+  },
+  {
+   "key": "contract",
+   "label": "갔어요, 마셨어요, 배웠어요",
+   "focus": "typical errors: 가았어요, 마샀어요."
+  },
+  {
+   "key": "hada",
+   "label": "했어요",
+   "focus": "typical errors: 하았어요, 공부핬어요."
+  },
+  {
+   "key": "noun",
+   "label": "이었어요, 였어요",
+   "focus": "typical errors: 학생였어요, 의사었어요."
+  },
+  {
+   "key": "time",
+   "label": "time words and the past",
+   "focus": "어제, 지난주, 작년 with the past; typical errors: 어제 가요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Use 았 after ㅏ or ㅗ and 었 after other vowels.",
+   "examples": [
+    {
+     "tl": "문을 닫았어요.",
+     "en": "I closed the door."
+    },
+    {
+     "tl": "점심을 먹었어요.",
+     "en": "I had lunch."
+    }
+   ]
+  },
+  {
+   "sub": "contract",
+   "rule": "Where the present joins, the past joins: 가요 to 갔어요, 마셔요 to 마셨어요.",
+   "examples": [
+    {
+     "tl": "어제 학교에 갔어요.",
+     "en": "I went to school yesterday."
+    },
+    {
+     "tl": "커피를 마셨어요.",
+     "en": "I drank coffee."
+    }
+   ]
+  },
+  {
+   "sub": "hada",
+   "rule": "하다 becomes 했어요, formally 했습니다.",
+   "examples": [
+    {
+     "tl": "숙제를 했어요.",
+     "en": "I did my homework."
+    },
+    {
+     "tl": "어제 청소했습니다.",
+     "en": "I cleaned yesterday."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "After a noun use 이었어요 (consonant) or 였어요 (vowel). The full form 이었어요 after a vowel is allowed but rare.",
+   "examples": [
+    {
+     "tl": "저는 학생이었어요.",
+     "en": "I was a student."
+    },
+    {
+     "tl": "아버지는 의사였어요.",
+     "en": "My father was a doctor."
+    }
+   ]
+  },
+  {
+   "sub": "time",
+   "rule": "어제, 지난주 and 작년 go with the past.",
+   "examples": [
+    {
+     "tl": "지난주에 이사했어요.",
+     "en": "I moved house last week."
+    },
+    {
+     "tl": "작년에 한국에 왔어요.",
+     "en": "I came to Korea last year."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "어제 친구를 만나요.",
+   "right": {
+    "tl": "어제 친구를 만났어요.",
+    "en": "I met a friend yesterday."
+   },
+   "why": "어제 needs the past."
+  },
+  {
+   "wrong": "저는 물을 마샀어요.",
+   "right": {
+    "tl": "저는 물을 마셨어요.",
+    "en": "I drank water."
+   },
+   "why": "마시 takes 었, and 시 + 었 joins to 셨."
+  },
+  {
+   "wrong": "그때 저는 가수었어요.",
+   "right": {
+    "tl": "그때 저는 가수였어요.",
+    "en": "I was a singer then."
+   },
+   "why": "After a vowel the form is 였어요."
+  }
+ ],
+ "cheat": [
+  "Take the 아요 / 어요 form, drop 요, add ㅆ어요.",
+  "하다: 했어요.",
+  "Noun: consonant 이었어요, vowel 였어요."
+ ]
+}

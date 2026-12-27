@@ -1,0 +1,35 @@
+{
+ "flagged": 0,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "judging-and-evaluating-01-004": {
+   "v": "fix",
+   "note": "셈하다 and 뿐하다 are not the patterns"
+  },
+  "judging-and-evaluating-01-006": {
+   "v": "fix",
+   "note": "편이에요요 is a typo, not an option"
+  },
+  "judging-and-evaluating-01-009": {
+   "v": "fix",
+   "note": "일는 is not a form"
+  },
+  "judging-and-evaluating-01-021": {
+   "v": "fix",
+   "note": "만 must be written together with 없었다고; 도를 is not a particle group"
+  },
+  "judging-and-evaluating-01-027": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "judging-and-evaluating-01-029": {
+   "v": "fix",
+   "note": "missing order"
+  }
+ },
+ "guide_notes": [
+  "typical errors: 보는 만하다, 볼만하다 for size. -> typical errors: 보는 만하다, 보기 만하다."
+ ]
+}

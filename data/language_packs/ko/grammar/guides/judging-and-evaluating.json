@@ -1,0 +1,135 @@
+{
+ "topic": "judging-and-evaluating",
+ "summary": "Ways to judge without overstating. -는 편이다 says someone or something tends that way. -(으)ㄴ 셈이다 says it comes to the same as. -(으)ㄹ 만하다 says it is worth doing. -기 쉽다 and -기 어렵다 judge how easily it happens. -다고 볼 수 있다 makes a careful claim.",
+ "subs": [
+  {
+   "key": "pyeon",
+   "label": "-는 / -(으)ㄴ 편이다",
+   "focus": "tend to, rather; typical errors: 먹은 편이다 for a habit, 크는 편이다."
+  },
+  {
+   "key": "sem",
+   "label": "-는 / -(으)ㄴ 셈이다",
+   "focus": "as good as; typical errors: 끝날 셈이다 for nearly finished."
+  },
+  {
+   "key": "man",
+   "label": "-(으)ㄹ 만하다",
+   "focus": "worth; typical errors: 보는 만하다, 보기 만하다."
+  },
+  {
+   "key": "swipda",
+   "label": "-기 쉽다, -기 어렵다",
+   "focus": "likely, hard; typical errors: 감기에 걸리는 쉽다."
+  },
+  {
+   "key": "view",
+   "label": "-다고 볼 수 있다, -다고 할 수 있다",
+   "focus": "a careful claim; typical errors: 이다고 할 수 있다, 중요한다고 볼 수 있다."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "pyeon",
+   "rule": "Verb + 는 편이다, adjective + (으)ㄴ 편이다.",
+   "examples": [
+    {
+     "tl": "저는 일찍 자는 편이에요.",
+     "en": "I tend to go to bed early."
+    },
+    {
+     "tl": "이 동네는 조용한 편이다.",
+     "en": "This area is rather quiet."
+    }
+   ]
+  },
+  {
+   "sub": "sem",
+   "rule": "Verb now 는, verb past and adjective (으)ㄴ, then 셈이다.",
+   "examples": [
+    {
+     "tl": "열 명 중 아홉 명이 왔으니 다 온 셈이다.",
+     "en": "Nine out of ten came, so as good as everyone came."
+    },
+    {
+     "tl": "하나에 천 원이면 거의 공짜인 셈이다.",
+     "en": "At a thousand won each it's as good as free."
+    }
+   ]
+  },
+  {
+   "sub": "man",
+   "rule": "Stem + (으)ㄹ 만하다: worth doing, good enough to.",
+   "examples": [
+    {
+     "tl": "그 영화는 볼 만해요.",
+     "en": "That film is worth seeing."
+    },
+    {
+     "tl": "믿을 만한 사람이에요.",
+     "en": "They are someone you can trust."
+    }
+   ]
+  },
+  {
+   "sub": "swipda",
+   "rule": "Stem + 기 쉽다 or 기 어렵다.",
+   "examples": [
+    {
+     "tl": "겨울에는 감기에 걸리기 쉽다.",
+     "en": "It is easy to catch a cold in winter."
+    },
+    {
+     "tl": "그 말은 믿기 어렵다.",
+     "en": "That is hard to believe."
+    }
+   ]
+  },
+  {
+   "sub": "view",
+   "rule": "A statement in the plain style + 고 볼 수 있다 or 할 수 있다.",
+   "examples": [
+    {
+     "tl": "이 결과는 성공이라고 할 수 있다.",
+     "en": "This result can be called a success."
+    },
+    {
+     "tl": "가격이 싸다고 볼 수 있다.",
+     "en": "The price can be considered low."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 커피를 많이 마신 편이에요. (습관)",
+   "right": {
+    "tl": "저는 커피를 많이 마시는 편이에요.",
+    "en": "I tend to drink a lot of coffee."
+   },
+   "why": "A habit takes 는 편이다."
+  },
+  {
+   "wrong": "이 책은 한번 읽는 만해요.",
+   "right": {
+    "tl": "이 책은 한번 읽을 만해요.",
+    "en": "This book is worth reading once."
+   },
+   "why": "만하다 follows -(으)ㄹ."
+  },
+  {
+   "wrong": "김치는 한국을 대표하는 음식이다고 할 수 있다.",
+   "right": {
+    "tl": "김치는 한국을 대표하는 음식이라고 할 수 있다.",
+    "en": "Kimchi can be called the food that represents Korea."
+   },
+   "why": "A noun takes (이)라고."
+  }
+ ],
+ "cheat": [
+  "Tends to: -는 편이다.",
+  "As good as: -(으)ㄴ 셈이다.",
+  "Worth it: -(으)ㄹ 만하다.",
+  "Can be seen as: -다고 볼 수 있다."
+ ]
+}

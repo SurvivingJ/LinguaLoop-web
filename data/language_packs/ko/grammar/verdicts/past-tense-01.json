@@ -1,0 +1,44 @@
+{
+ "flagged": 2,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "past-tense-01-002": {
+   "v": "fix",
+   "note": "닫아요었어요 is no form"
+  },
+  "past-tense-01-005": {
+   "v": "fix",
+   "note": "two options were no real learner forms"
+  },
+  "past-tense-01-013": {
+   "v": "fix",
+   "note": "하다 takes 였, so 하 + 았 is not the source"
+  },
+  "past-tense-01-018": {
+   "v": "fix",
+   "note": "학교이었어요 is an allowed uncontracted form"
+  },
+  "past-tense-01-019": {
+   "v": "fix",
+   "note": "회사이었습니다 is an allowed uncontracted form"
+  },
+  "past-tense-01-032": {
+   "v": "fix",
+   "note": "fronted object also possible"
+  },
+  "past-tense-01-033": {
+   "v": "fix",
+   "note": "task did not mention 작년에"
+  }
+ },
+ "guide_notes": [
+  "typical errors: 가았어요, 마시었어요. -> typical errors: 가았어요, 마샀어요.",
+  "typical errors: 학생였어요, 의사이었어요. -> typical errors: 학생였어요, 의사었어요.",
+  "저는 물을 마시었어요. -> 저는 물을 마샀어요.",
+  "시 + 었 joins to 셨. -> 마시 takes 었, and 시 + 었 joins to 셨.",
+  "그때 저는 가수이었어요. -> 그때 저는 가수었어요.",
+  "After a noun use 이었어요 (consonant) or 였어요 (vowel). -> After a noun use 이었어요 (consonant) or 였어요 (vowel). The full form 이었어요 after a vowel is allowed but rare."
+ ]
+}

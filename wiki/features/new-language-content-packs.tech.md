@@ -31,6 +31,8 @@ Agents are spawned by the Workflow tool on the session login. Authors run on Son
 
 Pack layout `data/language_packs/<lang>/`: `profile.json`, `reports/profile.md`, `lexicon/{candidates.tsv, lexicon_NN.jsonl}`, `senses/write_NNN.{in,out,reviewed,verdict}.json` + `final.json`, `dictionaries/<key>_NN.jsonl` + `dictionaries/reviewed/`, `grammar/{plan.json, guides/, batches/, blind/, reviewed/, verdicts/}`, `fat_seed/{worklist.json, words/, reviewed/}`, `wiring/{pending_language.sql, tasks.md, prompt_tasks.txt}`. Built output: `static/data/grammar/<lang>/` (`manifest.json` + one file per topic).
 
+**Korean plan files** (`data/language_packs/ko/`, 2026-12-27): the Italian layout, plus `hangul/{lessons.json,items.jsonl}`. Lexicon rows may carry `hanja`, `nikl_2003` and `counter`. `python scripts/korean_conjugator.py --check` recomputes every stored form.
+
 **Italian plan files** (`data/language_packs/it/`, 2026-12-27): `wordlists/*.tsv` are reading copies of the lexicon; `topics/topics.json` lists the test topics; `conjugation/{verbs,sentences}.jsonl` + `plan.json` hold the verb table and its exercises. `python scripts/italian_conjugator.py --check` recomputes every stored form and checks the sentences' shape. Lexicon rows may carry `gender`, `plural_only`, `theme` and `level_evidence`; `validate-lexicon` ignores them. `build it --check` reports 48 unbuilt topics until the owner says to build.
 
 ## Database Impact

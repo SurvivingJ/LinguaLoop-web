@@ -1,0 +1,154 @@
+{
+ "topic": "plain-style",
+ "summary": "Essays, reports and news use the plain style. Verbs take -ㄴ다 or -는다: 간다, 먹는다. Adjectives and every past take -다: 크다, 갔다. Nouns take 이다 or 다. The future is -(으)ㄹ 것이다, questions end in -는가 or -(으)ㄴ가. Write 나, not 저, and never mix in -아요 or -습니다.",
+ "subs": [
+  {
+   "key": "verb",
+   "label": "-ㄴ다, -는다",
+   "focus": "typical errors: 가다 and 먹다 for the present, 만들는다."
+  },
+  {
+   "key": "adj",
+   "label": "-다 after adjectives, 있다, 없다",
+   "focus": "typical errors: 크는다, 좋는다, 있는다."
+  },
+  {
+   "key": "past",
+   "label": "-았/었다, 이다, 였다",
+   "focus": "typical errors: 갔는다, 학생다, 학생였다."
+  },
+  {
+   "key": "neg",
+   "label": "-지 않는다, -지 않다",
+   "focus": "typical errors: 가지 않다, 크지 않는다."
+  },
+  {
+   "key": "future",
+   "label": "-(으)ㄹ 것이다, -(으)ㄹ까, -는가",
+   "focus": "typical errors: 갈 거예요, 갈 것다."
+  },
+  {
+   "key": "words",
+   "label": "written words for spoken ones",
+   "focus": "나, 우리, 매우, 그러나, 에게; typical errors: 저는 with 한다, 되게, 근데."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "verb",
+   "rule": "After a vowel or ㄹ (which drops) ㄴ다, after a consonant 는다.",
+   "examples": [
+    {
+     "tl": "많은 사람이 지하철을 이용한다.",
+     "en": "Many people use the underground."
+    },
+    {
+     "tl": "아이들은 책을 읽는다.",
+     "en": "The children read books."
+    }
+   ]
+  },
+  {
+   "sub": "adj",
+   "rule": "Adjectives, 있다 and 없다 stay in the dictionary form.",
+   "examples": [
+    {
+     "tl": "이 문제는 매우 중요하다.",
+     "en": "This issue is very important."
+    },
+    {
+     "tl": "해결 방법이 있다.",
+     "en": "There is a solution."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "Every past takes -았다 or -었다; nouns take 이다, 였다 or 이었다.",
+   "examples": [
+    {
+     "tl": "작년에 물가가 크게 올랐다.",
+     "en": "Prices rose sharply last year."
+    },
+    {
+     "tl": "서울은 한국의 수도이다.",
+     "en": "Seoul is the capital of Korea."
+    }
+   ]
+  },
+  {
+   "sub": "neg",
+   "rule": "After a verb -지 않는다, after an adjective -지 않다.",
+   "examples": [
+    {
+     "tl": "그는 고기를 먹지 않는다.",
+     "en": "He does not eat meat."
+    },
+    {
+     "tl": "값이 비싸지 않다.",
+     "en": "The price is not high."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "거예요 becomes 것이다; questions end in -는가, -(으)ㄴ가 or -(으)ㄹ까.",
+   "examples": [
+    {
+     "tl": "인구가 줄어들 것이다.",
+     "en": "The population will shrink."
+    },
+    {
+     "tl": "왜 이런 일이 생기는가?",
+     "en": "Why does this happen?"
+    }
+   ]
+  },
+  {
+   "sub": "words",
+   "rule": "Write 나 and 우리, 매우, 그러나, 그런데, 에게, 것을.",
+   "examples": [
+    {
+     "tl": "나는 그 의견에 동의한다.",
+     "en": "I agree with that opinion."
+    },
+    {
+     "tl": "그러나 문제는 남아 있다.",
+     "en": "However, the problem remains."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "요즘 많은 사람들이 커피를 마시다.",
+   "right": {
+    "tl": "요즘 많은 사람들이 커피를 마신다.",
+    "en": "Many people drink coffee these days."
+   },
+   "why": "A verb in the present takes -ㄴ다."
+  },
+  {
+   "wrong": "건강이 가장 중요한다.",
+   "right": {
+    "tl": "건강이 가장 중요하다.",
+    "en": "Health is the most important thing."
+   },
+   "why": "중요하다 is an adjective, so -다."
+  },
+  {
+   "wrong": "저는 이 의견에 찬성한다.",
+   "right": {
+    "tl": "나는 이 의견에 찬성한다.",
+    "en": "I am in favour of this opinion."
+   },
+   "why": "The plain style takes 나."
+  }
+ ],
+ "cheat": [
+  "Verb: 간다, 먹는다. Adjective: 크다.",
+  "Past: 갔다, 컸다. Noun: 학생이다, 의사다.",
+  "Not: 가지 않는다, but 크지 않다.",
+  "Will: -(으)ㄹ 것이다. Write 나, 매우, 그러나."
+ ]
+}
