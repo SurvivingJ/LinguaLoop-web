@@ -1,0 +1,44 @@
+{
+ "flagged": 0,
+ "fixed": 8,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "articles-use-01-006": {
+   "v": "fix",
+   "note": "'in nella' is not a real word group"
+  },
+  "articles-use-01-012": {
+   "v": "fix",
+   "note": "l'una is singular, so the why was too absolute"
+  },
+  "articles-use-01-014": {
+   "v": "fix",
+   "note": "alla domenica is regional but in real use; replaced by a clear error"
+  },
+  "articles-use-01-017": {
+   "v": "fix",
+   "note": "ha capelli lunghi and ha dei capelli lunghi are both possible; options replaced"
+  },
+  "articles-use-01-026": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "articles-use-01-027": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  },
+  "articles-use-01-028": {
+   "v": "fix",
+   "note": "al venerdì is regional but in real use, so a bad decoy; orders added"
+  },
+  "articles-use-01-034": {
+   "v": "fix",
+   "note": "l'una takes l', so the why was too absolute"
+  }
+ },
+ "guide_notes": [
+  "a day with the article means every week, without it this week -> a day with the article means every week, without it one particular day",
+  "Il lunedì is every Monday, lunedì is this Monday. -> Il lunedì is every Monday, lunedì is one particular Monday."
+ ]
+}

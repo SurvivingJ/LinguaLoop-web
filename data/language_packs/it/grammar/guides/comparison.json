@@ -1,0 +1,181 @@
+{
+ "topic": "comparison",
+ "summary": "More than is più di before a noun, a pronoun or a number, and più che between two adjectives, two verbs, two quantities or two phrases with a preposition. As ... as is come or quanto. The most is the article plus più, followed by di: la città più bella del mondo. Good and well have their own forms: migliore, meglio.",
+ "subs": [
+  {
+   "key": "di",
+   "label": "più alto di me, più di dieci",
+   "focus": "before nouns, pronouns, numbers; typical errors: più alto che me, più che dieci."
+  },
+  {
+   "key": "che",
+   "label": "più simpatico che bello, meglio partire che restare",
+   "focus": "between two adjectives, verbs, adverbs or phrases; typical errors: più a Roma di Milano."
+  },
+  {
+   "key": "equal",
+   "label": "alto come te, tanto quanto",
+   "focus": "typical errors: così alto di te, come alto te."
+  },
+  {
+   "key": "superlative",
+   "label": "la città più bella del mondo",
+   "focus": "article once, di for in; typical errors: la città la più bella, nel mondo."
+  },
+  {
+   "key": "issimo",
+   "label": "bellissimo, ricchissima",
+   "focus": "absolute superlative; typical errors: molto bellissimo, richissimo."
+  },
+  {
+   "key": "good-well",
+   "label": "migliore, meglio, bene, buono",
+   "focus": "adjective against adverb; typical errors: più buono for better quality in a comparison of skill, parla buono."
+  },
+  {
+   "key": "than-clause",
+   "label": "più di quanto pensi",
+   "focus": "before a clause; typical errors: più che penso."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "di",
+   "rule": "Use di before a noun, a pronoun or a number, but che between two quantities: più libri che giornali.",
+   "examples": [
+    {
+     "tl": "Marco è più alto di Luca.",
+     "en": "Marco is taller than Luca."
+    },
+    {
+     "tl": "Costa più di cento euro.",
+     "en": "It costs more than a hundred euros."
+    }
+   ]
+  },
+  {
+   "sub": "che",
+   "rule": "Use che when you compare two adjectives, two verbs, two adverbs or two phrases with a preposition.",
+   "examples": [
+    {
+     "tl": "È più furbo che intelligente.",
+     "en": "He's more cunning than clever."
+    },
+    {
+     "tl": "Fa più caldo a Roma che a Milano.",
+     "en": "It's hotter in Rome than in Milan."
+    }
+   ]
+  },
+  {
+   "sub": "equal",
+   "rule": "Use come or quanto for as ... as.",
+   "examples": [
+    {
+     "tl": "Sono alta come mia madre.",
+     "en": "I'm as tall as my mother."
+    },
+    {
+     "tl": "Guadagno quanto te.",
+     "en": "I earn as much as you."
+    }
+   ]
+  },
+  {
+   "sub": "superlative",
+   "rule": "The most or the least is article plus più or meno, and in is di.",
+   "examples": [
+    {
+     "tl": "È il ristorante più caro della città.",
+     "en": "It's the most expensive restaurant in the city."
+    },
+    {
+     "tl": "Anna è la più giovane.",
+     "en": "Anna is the youngest."
+    }
+   ]
+  },
+  {
+   "sub": "issimo",
+   "rule": "The ending -issimo means very or extremely and agrees; adjectives with a hard plural add h: antichi, antichissimo; but simpatici, simpaticissimo.",
+   "examples": [
+    {
+     "tl": "Queste scarpe sono carissime.",
+     "en": "These shoes are extremely expensive."
+    },
+    {
+     "tl": "È un uomo ricchissimo.",
+     "en": "He's an extremely rich man."
+    }
+   ]
+  },
+  {
+   "sub": "good-well",
+   "rule": "Buono and migliore describe a noun; bene and meglio describe a verb.",
+   "examples": [
+    {
+     "tl": "Questo vino è migliore.",
+     "en": "This wine is better."
+    },
+    {
+     "tl": "Oggi sto meglio.",
+     "en": "I'm feeling better today."
+    }
+   ]
+  },
+  {
+   "sub": "than-clause",
+   "rule": "Before a clause use di quanto or di quello che.",
+   "examples": [
+    {
+     "tl": "È più facile di quanto pensi.",
+     "en": "It's easier than you think."
+    },
+    {
+     "tl": "Spende più di quello che guadagna.",
+     "en": "She spends more than she earns."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mia sorella è più alta che me.",
+   "right": {
+    "tl": "Mia sorella è più alta di me.",
+    "en": "My sister is taller than me."
+   },
+   "why": "Before a pronoun: di."
+  },
+  {
+   "wrong": "È la città più bella nel mondo.",
+   "right": {
+    "tl": "È la città più bella del mondo.",
+    "en": "It's the most beautiful city in the world."
+   },
+   "why": "After a superlative in is di."
+  },
+  {
+   "wrong": "Oggi mi sento migliore.",
+   "right": {
+    "tl": "Oggi mi sento meglio.",
+    "en": "I feel better today."
+   },
+   "why": "With a verb: meglio."
+  },
+  {
+   "wrong": "Mi piace più leggere di guardare la TV.",
+   "right": {
+    "tl": "Mi piace più leggere che guardare la TV.",
+    "en": "I like reading more than watching TV."
+   },
+   "why": "Between two verbs: che."
+  }
+ ],
+ "cheat": [
+  "Noun, pronoun, number: di.",
+  "Two adjectives, verbs, quantities or phrases with a preposition: che.",
+  "The most ... in: di.",
+  "bene, meglio with verbs; buono, migliore with nouns."
+ ]
+}

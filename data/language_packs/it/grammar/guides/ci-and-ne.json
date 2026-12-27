@@ -1,0 +1,162 @@
+{
+ "topic": "ci-and-ne",
+ "summary": "Ci stands for a place, or for a plus a thing: ci vado, ci penso. Ne stands for some of a thing, or for di plus a thing: ne ho due, ne parliamo. With a number or a quantity word you need ne: quanti ne vuoi? Many everyday phrases also need ci: ci vuole un'ora, ce l'ho.",
+ "subs": [
+  {
+   "key": "ne-quantity",
+   "label": "ne ho due, quanti ne vuoi",
+   "focus": "a quantity of something already named; typical errors: ho due, li ho due."
+  },
+  {
+   "key": "ne-topic",
+   "label": "ne parliamo, ne ho bisogno",
+   "focus": "di plus thing; typical errors: lo parliamo, ho bisogno di lo."
+  },
+  {
+   "key": "ci-place",
+   "label": "ci vado domani",
+   "focus": "a place already named; typical errors: vado domani with nothing, lo vado."
+  },
+  {
+   "key": "ci-thing",
+   "label": "ci penso, ci credo",
+   "focus": "a plus thing; typical errors: lo penso for I'm thinking about it, gli penso for a thing."
+  },
+  {
+   "key": "fixed",
+   "label": "ci vuole, ce l'ho, ci metto",
+   "focus": "fixed uses; typical errors: vuole un'ora, l'ho for I've got it."
+  },
+  {
+   "key": "whole-or-part",
+   "label": "li compro tutti, ne compro due",
+   "focus": "all of them takes li, some of them takes ne."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ne-quantity",
+   "rule": "Use ne when you say how many or how much of something already named.",
+   "examples": [
+    {
+     "tl": "Quante mele vuoi? Ne voglio tre.",
+     "en": "How many apples do you want? I want three."
+    },
+    {
+     "tl": "Hai del pane? Sì, ne ho un po'.",
+     "en": "Have you got any bread? Yes, I have a little."
+    }
+   ]
+  },
+  {
+   "sub": "ne-topic",
+   "rule": "Ne replaces di plus a thing, for example after parlare, avere bisogno, pensare for an opinion.",
+   "examples": [
+    {
+     "tl": "È un bel film, ne parlano tutti.",
+     "en": "It's a good film, everyone's talking about it."
+    },
+    {
+     "tl": "Che ne pensi?",
+     "en": "What do you think of it?"
+    }
+   ]
+  },
+  {
+   "sub": "ci-place",
+   "rule": "Ci replaces a place that is already known.",
+   "examples": [
+    {
+     "tl": "Conosci Siena? Ci vado spesso.",
+     "en": "Do you know Siena? I often go there."
+    },
+    {
+     "tl": "Sì, ci sono stato.",
+     "en": "Yes, I've been there."
+    }
+   ]
+  },
+  {
+   "sub": "ci-thing",
+   "rule": "Ci replaces a plus a thing after pensare, credere, riuscire, provare and tenere.",
+   "examples": [
+    {
+     "tl": "È difficile, ma ci provo.",
+     "en": "It's difficult, but I'll try."
+    },
+    {
+     "tl": "Non ci credo!",
+     "en": "I don't believe it!"
+    }
+   ]
+  },
+  {
+   "sub": "fixed",
+   "rule": "Learn ci vuole and ci vogliono for what is needed, ci metto for how long I take, and ce l'ho for I've got it.",
+   "examples": [
+    {
+     "tl": "Ci vogliono due ore.",
+     "en": "It takes two hours."
+    },
+    {
+     "tl": "Hai la chiave? Sì, ce l'ho.",
+     "en": "Have you got the key? Yes, I've got it."
+    }
+   ]
+  },
+  {
+   "sub": "whole-or-part",
+   "rule": "All of it takes lo, la, li or le; a part takes ne.",
+   "examples": [
+    {
+     "tl": "Queste pesche sono buone: le prendo tutte.",
+     "en": "These peaches are good: I'll take them all."
+    },
+    {
+     "tl": "Ne prendo quattro.",
+     "en": "I'll take four of them."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Quanti fratelli hai? Ho due.",
+   "right": {
+    "tl": "Quanti fratelli hai? Ne ho due.",
+    "en": "How many brothers do you have? I have two."
+   },
+   "why": "A number alone needs ne."
+  },
+  {
+   "wrong": "Il problema? Lo penso sempre.",
+   "right": {
+    "tl": "Il problema? Ci penso sempre.",
+    "en": "The problem? I think about it all the time."
+   },
+   "why": "Pensare a something: ci."
+  },
+  {
+   "wrong": "Conosci Bari? No, non sono mai stato.",
+   "right": {
+    "tl": "Conosci Bari? No, non ci sono mai stato.",
+    "en": "Do you know Bari? No, I've never been there."
+   },
+   "why": "The place needs ci."
+  },
+  {
+   "wrong": "Vuole un'ora per arrivare.",
+   "right": {
+    "tl": "Ci vuole un'ora per arrivare.",
+    "en": "It takes an hour to get there."
+   },
+   "why": "What is needed: ci vuole."
+  }
+ ],
+ "cheat": [
+  "Number or quantity: ne.",
+  "a plus thing, or a place: ci.",
+  "di plus thing: ne.",
+  "Time needed: ci vuole, ci vogliono."
+ ]
+}

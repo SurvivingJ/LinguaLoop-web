@@ -1,0 +1,28 @@
+{
+ "flagged": 1,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "time-expressions-01-003": {
+   "v": "fix",
+   "note": "unnatural English"
+  },
+  "time-expressions-01-025": {
+   "v": "fix",
+   "note": "in due anni finirò is also natural (time needed)"
+  },
+  "time-expressions-01-027": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "time-expressions-01-040": {
+   "v": "fix",
+   "note": "da lunedì a venerdì is correct Italian; one clear error is left"
+  }
+ },
+ "guide_notes": [
+  "typical errors: fa due anni ago order, prima di due anni. -> typical errors: fa due anni, prima di due anni.",
+  "Use a with clock times, in with seasons and years, di for parts of the day -> Use a with clock times, in with seasons, nel with years, di for parts of the day"
+ ]
+}

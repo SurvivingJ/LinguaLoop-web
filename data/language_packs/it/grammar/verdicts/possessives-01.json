@@ -1,0 +1,40 @@
+{
+ "flagged": 1,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "possessives-01-011": {
+   "v": "fix",
+   "note": "l'mio is not a real word group"
+  },
+  "possessives-01-014": {
+   "v": "fix",
+   "note": "la tua nonna is also accepted; changed to zia"
+  },
+  "possessives-01-016": {
+   "v": "fix",
+   "note": "mio fratello minore is normal Italian too; adjective changed so that only il mio works"
+  },
+  "possessives-01-022": {
+   "v": "fix",
+   "note": "'un di te' is not a real word group"
+  },
+  "possessives-01-023": {
+   "v": "fix",
+   "note": "'a mio' is not a plausible mistake"
+  },
+  "possessives-01-024": {
+   "v": "fix",
+   "note": "alt 'in garage è la nostra macchina' is not natural (needs c'è); natural variant added"
+  },
+  "possessives-01-027": {
+   "v": "fix",
+   "note": "other natural orders missing from alts"
+  }
+ },
+ "guide_notes": [
+  "With one family member and no other adjective, leave the article out; keep it in the plural and always with loro. -> With one family member and no other adjective, leave the article out; keep it in the plural and always with loro. Mio fratello maggiore and mio fratello minore are also common without it.",
+  "Mamma and papà often keep the article: la mia mamma. -> Mamma, papà, nonno and nonna often keep the article: la mia mamma, la mia nonna."
+ ]
+}

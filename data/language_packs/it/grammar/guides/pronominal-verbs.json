@@ -1,0 +1,162 @@
+{
+ "topic": "pronominal-verbs",
+ "summary": "Some everyday verbs always carry one or two small pronouns that change the meaning: andarsene, to leave; farcela, to manage; prendersela, to take offence; smetterla, to stop it. In andarsene, cavarsela and prendersela the first pronoun changes with the person: me ne vado, te ne vai. In farcela both stay the same: ce la faccio, ce la fai. With essere and avere in the past: me ne sono andato, ce l'ho fatta.",
+ "subs": [
+  {
+   "key": "andarsene",
+   "label": "me ne vado, se n'è andato, vattene",
+   "focus": "typical errors: mi ne vado, ho andato via."
+  },
+  {
+   "key": "farcela",
+   "label": "ce la faccio, ce l'ho fatta",
+   "focus": "ce la never changes; typical errors: me la faccio for I can manage, ci la faccio."
+  },
+  {
+   "key": "cavarsela-prendersela",
+   "label": "se la cava, te la prendi",
+   "focus": "get by, take offence; typical errors: si la cava."
+  },
+  {
+   "key": "volerci-metterci",
+   "label": "ci vogliono due ore, ci ho messo due ore",
+   "focus": "typical errors: ci sono messo, ho voluto due ore."
+  },
+  {
+   "key": "others",
+   "label": "avercela con, sentirsela, starci, smetterla, fregarsene",
+   "focus": "chosen by meaning."
+  },
+  {
+   "key": "past",
+   "label": "me ne sono andata, ce l'ho fatta, me la sono cavata",
+   "focus": "essere with a reflexive, avere with ce la; typical errors: me la ho cavata."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "andarsene",
+   "rule": "Andarsene means to leave for good or go away: me ne vado, te ne vai, se ne va.",
+   "examples": [
+    {
+     "tl": "È tardi, me ne vado.",
+     "en": "It's late, I'm leaving."
+    },
+    {
+     "tl": "Vattene!",
+     "en": "Go away!"
+    }
+   ]
+  },
+  {
+   "sub": "farcela",
+   "rule": "Farcela means to manage; ce la stays the same for every person.",
+   "examples": [
+    {
+     "tl": "Non ce la faccio più!",
+     "en": "I can't take any more!"
+    },
+    {
+     "tl": "Ce l'abbiamo fatta!",
+     "en": "We did it!"
+    }
+   ]
+  },
+  {
+   "sub": "cavarsela-prendersela",
+   "rule": "Cavarsela means to get by, prendersela to take offence; the first pronoun changes: me la, te la, se la.",
+   "examples": [
+    {
+     "tl": "In cucina me la cavo.",
+     "en": "I get by in the kitchen."
+    },
+    {
+     "tl": "Non te la prendere!",
+     "en": "Don't take it badly!"
+    }
+   ]
+  },
+  {
+   "sub": "volerci-metterci",
+   "rule": "Volerci has the thing needed as subject; metterci has the person.",
+   "examples": [
+    {
+     "tl": "Ci vogliono tre uova.",
+     "en": "You need three eggs."
+    },
+    {
+     "tl": "Ci metto un'ora.",
+     "en": "It takes me an hour."
+    }
+   ]
+  },
+  {
+   "sub": "others",
+   "rule": "Avercela con is to be angry with, sentirsela to feel up to, starci to agree or to fit, smetterla to stop it.",
+   "examples": [
+    {
+     "tl": "Ce l'hai con me?",
+     "en": "Are you angry with me?"
+    },
+    {
+     "tl": "Non me la sento.",
+     "en": "I don't feel up to it."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "Verbs with a reflexive pronoun take essere; farcela, avercela, metterci and smetterla take avere. With la the participle ends in -a.",
+   "examples": [
+    {
+     "tl": "Me ne sono andata.",
+     "en": "I left."
+    },
+    {
+     "tl": "Ce l'ho fatta.",
+     "en": "I managed it."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mi ne vado subito.",
+   "right": {
+    "tl": "Me ne vado subito.",
+    "en": "I'm leaving right now."
+   },
+   "why": "Mi becomes me before ne."
+  },
+  {
+   "wrong": "Non me la faccio a finire.",
+   "right": {
+    "tl": "Non ce la faccio a finire.",
+    "en": "I can't manage to finish."
+   },
+   "why": "Farcela always has ce la."
+  },
+  {
+   "wrong": "Ci sono messo due ore per arrivare qui.",
+   "right": {
+    "tl": "Ci ho messo due ore per arrivare qui.",
+    "en": "It took me two hours to get here."
+   },
+   "why": "Metterci takes avere: ci ho messo."
+  },
+  {
+   "wrong": "Me la ho cavata bene.",
+   "right": {
+    "tl": "Me la sono cavata bene.",
+    "en": "I did all right."
+   },
+   "why": "A reflexive pronoun takes essere."
+  }
+ ],
+ "cheat": [
+  "andarsene: me ne, te ne, se ne.",
+  "farcela: always ce la.",
+  "Thing needed: ci vuole. Person: ci metto.",
+  "With la: fatta, presa, cavata."
+ ]
+}

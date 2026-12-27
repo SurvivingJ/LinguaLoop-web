@@ -1,0 +1,37 @@
+{
+ "flagged": 0,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "tu-lei-01-015": {
+   "v": "fix",
+   "note": "too absolute"
+  },
+  "tu-lei-01-019": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "tu-lei-01-022": {
+   "v": "fix",
+   "note": "decoy had a capital, the other tiles do not"
+  },
+  "tu-lei-01-023": {
+   "v": "fix",
+   "note": "decoy did not match the tile il suo; missing order"
+  },
+  "tu-lei-01-024": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "tu-lei-01-025": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "tu-lei-01-030": {
+   "v": "fix",
+   "note": "missing orders"
+  }
+ },
+ "guide_notes": []
+}

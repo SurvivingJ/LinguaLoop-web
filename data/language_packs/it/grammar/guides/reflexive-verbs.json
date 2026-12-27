@@ -1,0 +1,163 @@
+{
+ "topic": "reflexive-verbs",
+ "summary": "With a reflexive verb the pronoun matches the subject: mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano. Many everyday verbs are reflexive in Italian and not in English: svegliarsi, sedersi, divertirsi, sentirsi. The past takes essere and the participle agrees.",
+ "subs": [
+  {
+   "key": "pronoun",
+   "label": "pronoun matched to the subject",
+   "focus": "mi, ti, si, ci, vi, si; typical errors: io si alzo, noi si vediamo."
+  },
+  {
+   "key": "daily",
+   "label": "verbs reflexive only in Italian",
+   "focus": "svegliarsi, sedersi, sentirsi, chiamarsi, arrabbiarsi; typical errors: io alzo alle sette, sento bene."
+  },
+  {
+   "key": "pairs",
+   "label": "svegliare or svegliarsi",
+   "focus": "transitive against reflexive; typical errors: mi sveglio i bambini."
+  },
+  {
+   "key": "each-other",
+   "label": "ci vediamo, si conoscono",
+   "focus": "each other; typical errors: vediamo uno altro."
+  },
+  {
+   "key": "body-clothes",
+   "label": "mi lavo le mani, si mette la giacca",
+   "focus": "reflexive plus article; typical errors: lavo le mie mani."
+  },
+  {
+   "key": "infinitive-past",
+   "label": "devo alzarmi, si è alzata",
+   "focus": "pronoun with the infinitive, essere and agreement; typical errors: devo alzarsi, mi ho alzato."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "pronoun",
+   "rule": "The reflexive pronoun changes with the subject: mi, ti, si, ci, vi, si.",
+   "examples": [
+    {
+     "tl": "Mi alzo alle sette.",
+     "en": "I get up at seven."
+    },
+    {
+     "tl": "Vi divertite?",
+     "en": "Are you having fun?"
+    }
+   ]
+  },
+  {
+   "sub": "daily",
+   "rule": "Many verbs of daily life and feeling are reflexive in Italian.",
+   "examples": [
+    {
+     "tl": "Come ti chiami?",
+     "en": "What's your name?"
+    },
+    {
+     "tl": "Oggi mi sento meglio.",
+     "en": "I feel better today."
+    }
+   ]
+  },
+  {
+   "sub": "pairs",
+   "rule": "Without the pronoun the verb acts on someone else.",
+   "examples": [
+    {
+     "tl": "Sveglio i bambini.",
+     "en": "I wake the children."
+    },
+    {
+     "tl": "Mi sveglio presto.",
+     "en": "I wake up early."
+    }
+   ]
+  },
+  {
+   "sub": "each-other",
+   "rule": "In the plural the pronoun can mean each other.",
+   "examples": [
+    {
+     "tl": "Ci vediamo domani.",
+     "en": "See you tomorrow."
+    },
+    {
+     "tl": "Si conoscono da anni.",
+     "en": "They have known each other for years."
+    }
+   ]
+  },
+  {
+   "sub": "body-clothes",
+   "rule": "For your own body and clothes use the reflexive verb plus the article.",
+   "examples": [
+    {
+     "tl": "Mi lavo i capelli.",
+     "en": "I wash my hair."
+    },
+    {
+     "tl": "Luca si mette le scarpe.",
+     "en": "Luca puts on his shoes."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive-past",
+   "rule": "The pronoun joins the infinitive and still matches the subject; in the past use essere with an agreeing participle.",
+   "examples": [
+    {
+     "tl": "Voglio riposarmi.",
+     "en": "I want to rest."
+    },
+    {
+     "tl": "Anna si è riposata.",
+     "en": "Anna has rested."
+    }
+   ],
+   "note": "Before a modal is also correct: mi voglio riposare."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Io alzo alle sette.",
+   "right": {
+    "tl": "Io mi alzo alle sette.",
+    "en": "I get up at seven."
+   },
+   "why": "Alzarsi needs its pronoun."
+  },
+  {
+   "wrong": "Dobbiamo svegliarsi presto.",
+   "right": {
+    "tl": "Dobbiamo svegliarci presto.",
+    "en": "We have to wake up early."
+   },
+   "why": "The pronoun follows the subject noi: ci."
+  },
+  {
+   "wrong": "Marta si ha vestita.",
+   "right": {
+    "tl": "Marta si è vestita.",
+    "en": "Marta got dressed."
+   },
+   "why": "Reflexives take essere."
+  },
+  {
+   "wrong": "Mi sento il telefono.",
+   "right": {
+    "tl": "Sento il telefono.",
+    "en": "I can hear the telephone."
+   },
+   "why": "Hearing something is sentire, not sentirsi."
+  }
+ ],
+ "cheat": [
+  "mi, ti, si, ci, vi, si.",
+  "On yourself: pronoun. On something else: no pronoun.",
+  "Infinitive: the pronoun still matches the subject.",
+  "Past: essere."
+ ]
+}

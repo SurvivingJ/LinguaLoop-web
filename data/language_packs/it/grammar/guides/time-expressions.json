@@ -1,0 +1,182 @@
+{
+ "topic": "time-expressions",
+ "summary": "English for, since and ago split differently in Italian. Da plus the present is for something still going on: vivo qui da tre anni. Per is for a finished stretch: ho vissuto lì per tre anni. Fa is ago and comes last; tra or fra points to the future; in tells how long something takes.",
+ "subs": [
+  {
+   "key": "da",
+   "label": "da plus present: still going on",
+   "focus": "studio da un anno; typical errors: ho studiato italiano per un anno for a state that continues, studio per un anno."
+  },
+  {
+   "key": "per",
+   "label": "per plus a finished period",
+   "focus": "ho lavorato per due ore; typical errors: da with a closed past."
+  },
+  {
+   "key": "fa",
+   "label": "ago comes after the time",
+   "focus": "due anni fa; typical errors: fa due anni, prima di due anni."
+  },
+  {
+   "key": "tra",
+   "label": "tra or fra for the future",
+   "focus": "parto tra una settimana; typical errors: in una settimana for a point in the future, dopo una settimana from now."
+  },
+  {
+   "key": "in",
+   "label": "time needed",
+   "focus": "l'ho finito in due giorni; typical errors: per due giorni for the time needed."
+  },
+  {
+   "key": "clock-calendar",
+   "label": "alle otto, a maggio, in estate, di mattina, dal lunedì al venerdì",
+   "focus": "typical errors: in maggio is possible, but at eight is never in otto; a estate, nella mattina for habit."
+  },
+  {
+   "key": "limits",
+   "label": "fino a, entro, da quando",
+   "focus": "typical errors: until with entro, by with fino a."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "da",
+   "rule": "For something that began in the past and is still true, use da with the present.",
+   "examples": [
+    {
+     "tl": "Abito qui da tre anni.",
+     "en": "I have lived here for three years."
+    },
+    {
+     "tl": "Studio italiano da gennaio.",
+     "en": "I've been studying Italian since January."
+    }
+   ]
+  },
+  {
+   "sub": "per",
+   "rule": "For a period that is over, use per with the passato prossimo; per can also be left out.",
+   "examples": [
+    {
+     "tl": "Ho abitato a Roma per due anni.",
+     "en": "I lived in Rome for two years."
+    },
+    {
+     "tl": "Abbiamo camminato per tre ore.",
+     "en": "We walked for three hours."
+    }
+   ]
+  },
+  {
+   "sub": "fa",
+   "rule": "Ago is fa, and it comes after the time.",
+   "examples": [
+    {
+     "tl": "Sono arrivato due giorni fa.",
+     "en": "I arrived two days ago."
+    },
+    {
+     "tl": "Un anno fa ero a Parigi.",
+     "en": "A year ago I was in Paris."
+    }
+   ]
+  },
+  {
+   "sub": "tra",
+   "rule": "For a point in the future counted from now, use tra or fra.",
+   "examples": [
+    {
+     "tl": "Il treno parte tra dieci minuti.",
+     "en": "The train leaves in ten minutes."
+    },
+    {
+     "tl": "Ci vediamo fra una settimana.",
+     "en": "See you in a week."
+    }
+   ]
+  },
+  {
+   "sub": "in",
+   "rule": "For the time it takes to do something, use in.",
+   "examples": [
+    {
+     "tl": "Ho letto il libro in un giorno.",
+     "en": "I read the book in a day."
+    },
+    {
+     "tl": "Si arriva in un'ora.",
+     "en": "You get there in an hour."
+    }
+   ]
+  },
+  {
+   "sub": "clock-calendar",
+   "rule": "Use a with clock times, in with seasons, nel with years, di for parts of the day, and da ... a for the two ends of a period.",
+   "examples": [
+    {
+     "tl": "Ceno alle otto.",
+     "en": "I have dinner at eight."
+    },
+    {
+     "tl": "In estate andiamo al mare.",
+     "en": "In summer we go to the seaside."
+    }
+   ],
+   "note": "Months take a or in."
+  },
+  {
+   "sub": "limits",
+   "rule": "Fino a says how long something continues; entro gives a deadline.",
+   "examples": [
+    {
+     "tl": "Lavoro fino alle sei.",
+     "en": "I work until six."
+    },
+    {
+     "tl": "Finisci entro venerdì.",
+     "en": "Finish by Friday."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ho vissuto qui per tre anni e sono ancora qui.",
+   "right": {
+    "tl": "Vivo qui da tre anni.",
+    "en": "I've lived here for three years."
+   },
+   "why": "Still true now: da plus present."
+  },
+  {
+   "wrong": "Sono arrivato fa due giorni.",
+   "right": {
+    "tl": "Sono arrivato due giorni fa.",
+    "en": "I arrived two days ago."
+   },
+   "why": "Fa comes after the time."
+  },
+  {
+   "wrong": "Parto in due settimane.",
+   "right": {
+    "tl": "Parto tra due settimane.",
+    "en": "I'm leaving in two weeks."
+   },
+   "why": "A future point is tra."
+  },
+  {
+   "wrong": "Studio italiano per sei mesi e mi piace ancora.",
+   "right": {
+    "tl": "Studio italiano da sei mesi e mi piace ancora.",
+    "en": "I've been studying Italian for six months and I still like it."
+   },
+   "why": "Up to now: da."
+  }
+ ],
+ "cheat": [
+  "Still going on: da plus present.",
+  "Finished: per plus passato prossimo.",
+  "Ago: time plus fa.",
+  "From now: tra. Time needed: in."
+ ]
+}

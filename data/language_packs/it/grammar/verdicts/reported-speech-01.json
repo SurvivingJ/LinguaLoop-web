@@ -1,0 +1,37 @@
+{
+ "flagged": 1,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "reported-speech-01-013": {
+   "v": "fix",
+   "note": "wrong option was not a real or clear learner mistake"
+  },
+  "reported-speech-01-014": {
+   "v": "fix",
+   "note": "circular why"
+  },
+  "reported-speech-01-015": {
+   "v": "fix",
+   "note": "\"che facevo\" is also possible; \"se cosa\" is not Italian"
+  },
+  "reported-speech-01-024": {
+   "v": "fix",
+   "note": "wrong option was not a real or clear learner mistake"
+  },
+  "reported-speech-01-032": {
+   "v": "fix",
+   "note": "name tile needs a capital; missing natural order"
+  },
+  "reported-speech-01-034": {
+   "v": "fix",
+   "note": "the sentence was grammatical as a statement (they are going to bed)"
+  }
+ },
+ "guide_notes": [
+  "After a past verb the tenses move back: -> After a past verb the tenses usually move back:",
+  "After a past verb, presente becomes imperfetto and passato prossimo becomes trapassato. -> After a past verb, presente usually becomes imperfetto and passato prossimo becomes trapassato; the presente can stay if the thing is still true now.",
+  "After a past verb, futuro becomes condizionale passato. -> After a past verb, futuro becomes condizionale passato; the futuro can stay only if the moment is still to come."
+ ]
+}

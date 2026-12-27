@@ -1,0 +1,46 @@
+{
+ "flagged": 1,
+ "fixed": 8,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "past-of-modals-and-states-01-004": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "past-of-modals-and-states-01-012": {
+   "v": "fix",
+   "note": "option was not a real Italian word group"
+  },
+  "past-of-modals-and-states-01-018": {
+   "v": "fix",
+   "note": "sono stato was arguable after ieri; a reason clause makes it clear"
+  },
+  "past-of-modals-and-states-01-020": {
+   "v": "fix",
+   "note": "erano male is no real tense contrast"
+  },
+  "past-of-modals-and-states-01-021": {
+   "v": "fix",
+   "note": "perché ho avuto paura is natural too"
+  },
+  "past-of-modals-and-states-01-025": {
+   "v": "fix",
+   "note": "tuo and glielo did not fit together, and a space stood before the colon"
+  },
+  "past-of-modals-and-states-01-026": {
+   "v": "fix",
+   "note": "Ho pensato di che is not a real word group"
+  },
+  "past-of-modals-and-states-01-036": {
+   "v": "fix",
+   "note": "dovevamo tornare oggi is correct as a plan; new clearly wrong sentence"
+  }
+ },
+ "guide_notes": [
+  "Dovevo says what was planned or expected; ho dovuto says I had to and did. -> Dovevo says what was planned or expected; ho dovuto says I had to and did. Before a verb that takes essere, the helper can also be essere: sono dovuto andare.",
+  "Il bus non passava e dovevo tornare a piedi, così sono arrivato tardi. -> Il bus non è passato e alla fine dovevo tornare a piedi: sono arrivato tardi.",
+  "Il bus non passava e ho dovuto tornare a piedi, così sono arrivato tardi. -> Il bus non è passato e alla fine ho dovuto tornare a piedi: sono arrivato tardi.",
+  "The bus didn't come and I had to walk back, so I got home late. -> The bus didn't come and in the end I had to walk back: I got home late."
+ ]
+}

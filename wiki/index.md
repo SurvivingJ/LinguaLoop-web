@@ -209,6 +209,7 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 
 Newest first. They record what was true on their date and are not updated.
 
+- [[evaluations/italian-pack-plan-2026-12-27]]: Italian content pack — word lists, topics and exercises up to B2
 - [[evaluations/latency-2026-12-26]]: Session load round trips, before and after (2026-12-26)
 - [[evaluations/load-test-2026-12-22]]: Realistic journeys at 200 to 1,000 learners against a staging copy
 - [[evaluations/database-audit-2026-12-22]]: Database audit — speed, data shared, storage size (2026-12-22)

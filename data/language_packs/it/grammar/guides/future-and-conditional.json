@@ -1,0 +1,181 @@
+{
+ "topic": "future-and-conditional",
+ "summary": "The futuro says what will happen, and also what is probably true now: sarà a casa. The condizionale is for wishes, polite requests and advice: vorrei, potresti, dovresti. They share one stem: parler-ò, parler-ei. Watch the double m: parleremo is we will speak, parleremmo is we would speak.",
+ "subs": [
+  {
+   "key": "future-form",
+   "label": "parlerò, andrò, verrò",
+   "focus": "typical errors: parlarò, venirò, saranno for sarà."
+  },
+  {
+   "key": "conditional-form",
+   "label": "parlerei, sarei, vorrebbe",
+   "focus": "typical errors: parlerebbi, volerei."
+  },
+  {
+   "key": "emo-emmo",
+   "label": "parleremo, parleremmo",
+   "focus": "will against would for noi; typical errors: one m in a wish."
+  },
+  {
+   "key": "when-future",
+   "label": "quando arriverò, ti chiamerò",
+   "focus": "future in both halves; typical errors: quando arriverei."
+  },
+  {
+   "key": "guess",
+   "label": "sarà a casa, avrà trent'anni",
+   "focus": "probability now; typical errors: sarebbe for a simple guess."
+  },
+  {
+   "key": "wish-advice",
+   "label": "vorrei, dovresti, al posto tuo",
+   "focus": "requests, wishes, advice; typical errors: vorrò for a polite request."
+  },
+  {
+   "key": "future-in-past",
+   "label": "ha detto che sarebbe venuto",
+   "focus": "future seen from the past; typical errors: ha detto che verrebbe."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "future-form",
+   "rule": "Verbs in -are change a to e: parlerò (but darò, farò, starò). Several common verbs have a short stem: andrò, avrò, potrò, dovrò, vedrò, verrò, vorrò, sarò.",
+   "examples": [
+    {
+     "tl": "Domani parlerò con lui.",
+     "en": "I'll talk to him tomorrow."
+    },
+    {
+     "tl": "Verranno anche loro.",
+     "en": "They'll come too."
+    }
+   ]
+  },
+  {
+   "sub": "conditional-form",
+   "rule": "The condizionale takes the same stem plus -ei, -esti, -ebbe, -emmo, -este, -ebbero.",
+   "examples": [
+    {
+     "tl": "Mangerei un gelato.",
+     "en": "I'd eat an ice cream."
+    },
+    {
+     "tl": "Andrebbero volentieri al mare.",
+     "en": "They'd gladly go to the seaside."
+    }
+   ]
+  },
+  {
+   "sub": "emo-emmo",
+   "rule": "For noi one m is the future and two are the conditional.",
+   "examples": [
+    {
+     "tl": "Domani andremo a Pisa.",
+     "en": "Tomorrow we'll go to Pisa."
+    },
+    {
+     "tl": "Andremmo a Pisa, ma piove.",
+     "en": "We'd go to Pisa, but it's raining."
+    }
+   ]
+  },
+  {
+   "sub": "when-future",
+   "rule": "After quando, appena and se about the future, Italian can use the future where English has the present; the presente is also common in speech.",
+   "examples": [
+    {
+     "tl": "Quando arriverò, ti chiamerò.",
+     "en": "When I arrive, I'll call you."
+    },
+    {
+     "tl": "Appena potrò, verrò.",
+     "en": "As soon as I can, I'll come."
+    }
+   ]
+  },
+  {
+   "sub": "guess",
+   "rule": "The future can express a guess about now.",
+   "examples": [
+    {
+     "tl": "Che ore saranno?",
+     "en": "What time can it be?"
+    },
+    {
+     "tl": "Avrà quarant'anni.",
+     "en": "He must be about forty."
+    }
+   ]
+  },
+  {
+   "sub": "wish-advice",
+   "rule": "Use the condizionale to ask politely, to say what you would like and to give advice.",
+   "examples": [
+    {
+     "tl": "Vorrei un tè.",
+     "en": "I'd like a tea."
+    },
+    {
+     "tl": "Dovresti dormire di più.",
+     "en": "You should sleep more."
+    }
+   ]
+  },
+  {
+   "sub": "future-in-past",
+   "rule": "For what was still going to happen at a past moment, use the condizionale passato.",
+   "examples": [
+    {
+     "tl": "Ha detto che sarebbe venuto.",
+     "en": "He said he would come."
+    },
+    {
+     "tl": "Sapevo che avresti vinto.",
+     "en": "I knew you would win."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Domani parlarò con il capo.",
+   "right": {
+    "tl": "Domani parlerò con il capo.",
+    "en": "Tomorrow I'll talk to the boss."
+   },
+   "why": "Verbs in -are change a to e."
+  },
+  {
+   "wrong": "Vorremo un tavolo per due, per favore.",
+   "right": {
+    "tl": "Vorremmo un tavolo per due, per favore.",
+    "en": "We'd like a table for two, please."
+   },
+   "why": "A wish needs two m's."
+  },
+  {
+   "wrong": "Quando arriverei a casa, ti chiamerò.",
+   "right": {
+    "tl": "Quando arriverò a casa, ti chiamerò.",
+    "en": "When I get home I'll call you."
+   },
+   "why": "After quando about the future: futuro, never the condizionale."
+  },
+  {
+   "wrong": "Ieri ha detto che verrebbe il giorno dopo.",
+   "right": {
+    "tl": "Ieri ha detto che sarebbe venuto il giorno dopo.",
+    "en": "Yesterday he said he would come the next day."
+   },
+   "why": "Future seen from the past: condizionale passato."
+  }
+ ],
+ "cheat": [
+  "Same stem: parler-ò, parler-ei.",
+  "One m will, two m would.",
+  "Guess about now: future.",
+  "He said he would: sarebbe, avrebbe plus participle."
+ ]
+}

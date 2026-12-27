@@ -5,7 +5,7 @@ prose_page: ../features/new-language-content-packs.md
 tech_page: ../features/new-language-content-packs.tech.md
 total_tasks: 7
 done: 2
-last_updated: 2026-11-28
+last_updated: 2026-12-27
 ---
 
 # New-Language Content Packs — Task Breakdown
@@ -116,6 +116,8 @@ Build the full pack: about 5,000 lemmas and senses, the five dictionaries at tar
 - [ ] `build it --check` reports the static files up to date
 
 **Technical Notes:**
+Planning round 2026-12-27 ([[evaluations/italian-pack-plan-2026-12-27]]): 7,179 words in four levels, 51 guides, 51 of 116 drill batches and 275 test topics are written, so what is left is 5,629 meanings, the exercises for each word, the tests and the other dictionaries. Suggested order: A1 and A2 first (996 meanings, 110 tests). The conjugation exercises need a page of their own after TASK-1273. In that round checkers changed 21% of the drill items, over the 15% line below which a stage may go on, so tighten the drill author's brief on wrong options and accepted word orders before the next batches.
+
 Budget on the session login from the pilot: about 110 K subagent tokens per agent; a drill batch of 100 is one author and one reviewer.
 
 **Files to Create / Modify:**

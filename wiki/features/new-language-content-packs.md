@@ -3,7 +3,7 @@ title: New-Language Content Packs
 type: feature
 status: in-progress
 tech_page: new-language-content-packs.tech.md
-last_updated: 2026-11-28
+last_updated: 2026-12-27
 open_questions: []
 ---
 
@@ -32,6 +32,7 @@ As the owner, I want to add a language without months of one-off pipelines: I na
 - No human native speaker checks the content. By the owner's decision the final language check is an Opus reviewer; that is a stronger reader than the authors, not a guarantee.
 - The exercise documents are checked for shape only: the real exercise pipeline cannot run for a language that has no prompt and capability rows yet.
 - The drill page reads Chinese field names today, so built Italian drills are not served.
+- Italian is planned out to B2 on the CILS exam: word lists, test topics, grammar and conjugation exercises are written ([[evaluations/italian-pack-plan-2026-12-27]]). Most meanings, the exercises for each word and the tests are not.
 - A pilot comes before any larger run; the pilot's reviewer fix rates decide whether the author instructions need changing first.
 
 ## Business Rules
@@ -51,6 +52,7 @@ As the owner, I want to add a language without months of one-off pipelines: I na
 - [[decisions/ADR-067-new-language-content-as-file-packs]]
 - [[evaluations/italian-pack-pilot-2026-11-28]]
 - [[tasklist/new-language-content-packs.tasks]]
+- [[evaluations/italian-pack-plan-2026-12-27]]
 - [[features/language-registry]] — where a language is declared and what it still needs
 - [[features/grammar-drills]] — the Chinese drills the grammar contract is taken from
 - [[features/exercise-generation-v2]] — the exercise ladder and capability matrix the profile maps onto
