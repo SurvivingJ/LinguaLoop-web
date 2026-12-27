@@ -4,7 +4,7 @@ feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
 total_tasks: 14
-done: 6
+done: 8
 ---
 
 # Welcome flow — Task Breakdown
@@ -332,7 +332,7 @@ Owner, 2026-12-27: "Count words for 12. Fix 17 slow submit. Fix the large practi
 
 ## TASK-1395: English meanings for nine Chinese flashcard words
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** vocabulary
 **Type:** bug
 **Complexity:** XS (<1h)
@@ -342,8 +342,8 @@ Owner, 2026-12-27: "Count words for 12. Fix 17 slow submit. Fix the large practi
 Nine Chinese words are on learners' flashcards but have no English meaning, so an English speaker sees the Chinese definition. 可以 and 抓住 had the same fault and were fixed in TASK-1393. Write a simple and a standard English gloss for each, the same way.
 
 **Acceptance Criteria:**
-- [ ] Sense rank 1 of each word has a `simple` and a `standard` row in English: 不是 (25146), 办公室 (25688), 原 (25426), 差评 (32282), 成立 (25306), 确实 (25491), 评 (28349), 镜子 (29883), 骑手 (32272). The numbers are `dim_vocabulary.id`.
-- [ ] No other row changes.
+- [x] Sense rank 1 of each word has a `simple` and a `standard` row in English: 不是 (25146), 办公室 (25688), 原 (25426), 差评 (32282), 成立 (25306), 确实 (25491), 评 (28349), 镜子 (29883), 骑手 (32272). The numbers are `dim_vocabulary.id`.
+- [x] No other row changes.
 
 **Technical Notes:**
 Follow the `cross-language-glosses` skill. Glosses are short equivalents ("office"), not sentences. No embedding is needed: a gloss row uses its native row's vector. On 2026-12-27, 10,282 of 15,571 Chinese words and 1,541 of 8,638 Japanese words had no English gloss; most are on nobody's cards and are not part of this task.
@@ -354,11 +354,13 @@ Follow the `cross-language-glosses` skill. Glosses are short equivalents ("offic
 **Verification:**
 `python scripts/export_gloss_worklist.py --source-language zh --target-languages en --vocab-ids 25146,25688,25426,32282,25306,25491,28349,29883,32272 --out-dir DIR`, then `scripts/upload_glosses.py --batch-file … --glosses-file … --dry-run`, then `--apply`. A second export finds nothing left to write.
 
+**Result (2026-12-27):** 18 rows written to the live database (a simple and a standard gloss for each of the nine words, written in the session). A second export found nothing left to write.
+
 ---
 
 ## TASK-1396: Rebuild the start-up gloss files
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** practice-engine
 **Type:** infra
 **Complexity:** XS (<1h)
@@ -368,8 +370,8 @@ Follow the `cross-language-glosses` skill. Glosses are short equivalents ("offic
 The server reads word meanings at start from `data/lexicon/gloss_pool_1_2.json.gz` and `gloss_pool_3_2.json.gz`, built 2026-12-22. By 2026-12-27 they lacked 2,752 Chinese and 740 Japanese meanings, which every restart fetches again. About 120 Japanese meanings were edited since; a restart shows their old text for up to six hours.
 
 **Acceptance Criteria:**
-- [ ] Both files are rebuilt and committed.
-- [ ] After a restart the loader fetches only meanings written after the new build.
+- [x] Both files are rebuilt and committed.
+- [x] After a restart the loader fetches only meanings written after the new build.
 
 **Technical Notes:**
 The script only reads the database. Rebuild again after any large gloss upload or edit; [[scripts/exercises]] describes the script.
@@ -379,6 +381,8 @@ The script only reads the database. Rebuild again after any large gloss upload o
 
 **Verification:**
 `PYTHONPATH=. python scripts/build_gloss_pool_files.py --check` for the counts, then without `--check`; `pytest tests -k gloss_pool`.
+
+**Result (2026-12-27):** Rebuilt with `--strict`: 10,602 rows (zh→en) and 14,410 rows (ja→en), both up to sense id 139548. The loader fetches only rows newer than that id (`definition_serving._newer_rows`); a live restart was not watched. Takes effect at the next deploy.
 
 ---
 

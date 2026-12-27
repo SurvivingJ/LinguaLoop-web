@@ -3,7 +3,7 @@ title: Database Schema — Technical Specification
 type: schema-tech
 status: complete
 prose_page: ../database/schema.md
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 dependencies:
   - "Supabase PostgreSQL"
   - "pgvector extension"
@@ -2032,7 +2032,7 @@ Columns: `id` bigint NN identity (ALWAYS), `user_id` uuid NN, `sense_id` integer
 One row holding the watermark of the nightly watchlist sweep. Columns: `id` smallint NN (PK), `last_swept_created_at` timestamptz NN, `updated_at` timestamptz NN. Read and written by `services/word_list_import/sweep_cron.py`. Service role only.
 
 #### `knowledge_frame_bands_cache`
-One-row cache of the word-frequency band sizes used by the Knowledge Report and the vocabulary placement. Columns: `id` boolean NN (PK, always true), `value` jsonb NN, `built_at` timestamptz NN. Emptied by the trigger function `knowledge_frame_bands_cache_clear()` when the source data changes (`migrations/db_review_frame_bands_cache.sql`). Service role only.
+One-row cache of the word-frequency band sizes used by the Knowledge Report and the vocabulary placement. Columns: `id` boolean NN (PK, always true), `value` jsonb NN, `built_at` timestamptz NN. Emptied by the trigger function `knowledge_frame_bands_cache_clear()` when the source data changes (`migrations/db_review_frame_bands_cache.sql`). The nightly snapshot job also sets `built_at` to 1970 so its call recounts (TASK-1398). Service role only.
 
 #### `user_knowledge_snapshots`
 Nightly per-learner, per-language snapshot of the inputs of the Knowledge Report estimate (calibration bands, tracked-word counts), kept 120 days. Written by `services/knowledge_snapshots.py` and read back by the same job; pruned by `knowledge_snapshots_prune`. Defined in `migrations/knowledge_report_foundation.sql`. Service-role only. Size on 2026-12-27: 80 kB, 137 rows.

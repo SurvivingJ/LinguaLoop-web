@@ -4,7 +4,7 @@ feature: mobile-redesign
 prose_page: ../pages/app-shell.md
 tech_page: ../pages/app-shell.tech.md
 total_tasks: 14
-done: 8
+done: 10
 ---
 
 # Mobile Redesign (App Shell and Design System) — Task Breakdown
@@ -101,7 +101,7 @@ truncation and CJK text against the mockup.
 
 ## TASK-977: Render the Forest, Inkstone and Still Water themes
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** mobile-redesign
 **Type:** test
 **Complexity:** S (1-3h)
@@ -112,9 +112,9 @@ Only the default (light and dark), Midnight and Sakura were rendered. Forest, In
 Vermilion and Still Water were checked by reading CSS, not by eye.
 
 **Acceptance Criteria:**
-- [ ] `walk.py` (or `preview.cjs --theme forest|inkstone|stillwater`) over every page and session player
-- [ ] Every `.ld-*` component on `/__preview/components` is legible in all three themes
-- [ ] Theme picker on `/profile` switches to each and back; reload keeps the choice; no flash on load
+- [x] `walk.py` (or `preview.cjs --theme forest|inkstone|stillwater`) over every page and session player
+- [x] Every `.ld-*` component on `/__preview/components` is legible in all three themes
+- [x] Theme picker on `/profile` switches to each and back; reload keeps the choice; no flash on load
 
 **Technical Notes:** themes are `:root[data-theme='…']` blocks in `styles.css`.
 
@@ -122,6 +122,8 @@ Vermilion and Still Water were checked by reading CSS, not by eye.
 - `static/css/styles.css` — only if a token is missing or wrong in a theme
 
 **Verification:** screenshots per theme; log entry.
+
+**Result (2026-12-27):** No colour changes needed. The default, Forest, Inkstone and Still Water themes were rendered over every page and session player (536 screens, light and dark, zh/ja/en interface): no overflow or off-screen dock, and each screen measured its own text contrast. The only item below the bar is the classifier drill's deliberately transparent blank. Hero cards (gradient, not covered by that measurement or `check_contrast.py`) are at least 4.9:1. The component page was reviewed by eye. On `/profile` the picker switches to each theme and back, a reload keeps it, and it is set before first paint.
 
 ---
 

@@ -638,3 +638,10 @@ three reporters), 1274, 980, 983, 981, 976, 978, 986; answer 1054, 878 and 1057.
   minutes fault was fixed by ADR-035. **1057:** remaining doc gaps filled.
 - **Seen on the way:** every live dual translation grading and recheck call from 2026-12-25 to 2026-12-27 failed.
 - [[tasklist/archive/word-upload-queue.tasks]] moved to the archive (finished).
+
+## [2026-12-27] fix | TASK-977 (themes), 1005, 1395, 1396, 1398
+- **Live database:** 18 English gloss rows for nine Chinese words (1395); `work_mem = 8MB` on the two
+  knowledge report functions (1398). Both approved by the owner.
+- **Repo, not deployed:** tone marks on the remaining practice readings (1005), rebuilt gloss files (1396),
+  the nightly job recounts the word bands (1398).
+- **977:** Forest, Inkstone and Still Water rendered on every screen; no change needed.

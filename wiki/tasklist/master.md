@@ -11,10 +11,10 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 87 |
+| `[ ]` To do | 82 |
 | `[~]` Started | 21 |
 | `[?]` Waiting for a decision, a device, data or money | 76 |
-| `[x]` Done, in files that still have open work | 335 |
+| `[x]` Done, in files that still have open work | 340 |
 | Won't do or replaced | 7 |
 
 ## Worth a decision first
@@ -32,7 +32,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 ## Open tasks
 
 ### Welcome flow for new learners
-[[tasklist/welcome-flow.tasks]] · 6 of 14 done
+[[tasklist/welcome-flow.tasks]] · 8 of 14 done
 
 | ID | Task | Status | Size | Note |
 |----|------|--------|------|------|
@@ -41,8 +41,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1365 | Welcome page: the guided steps | [?] Waiting | L | deploy (TASK-1367) |
 | TASK-1366 | Translate and review the welcome text | [~] Started | S | native speaker |
 | TASK-1367 | Launch and check the welcome flow | [ ] To do | S |  |
-| TASK-1395 | English meanings for nine Chinese flashcard words | [ ] To do | XS | owner's yes for the live write |
-| TASK-1396 | Rebuild the start-up gloss files | [ ] To do | XS | after TASK-1395 |
 | TASK-1397 | Warn before the learner types when grading is down | [?] Waiting | M | owner left it for now |
 
 ### Test answers that give themselves away by length
@@ -149,7 +147,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-860 | Coverage-metric variance study (control-vs-control rerun) | [ ] To do | M |  |
 
 ### Fixes, 16 November
-[[tasklist/fixes-2026-11-16.tasks]] · 12 of 18 done
+[[tasklist/fixes-2026-11-16.tasks]] · 13 of 18 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
@@ -158,7 +156,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1001 | Dual translation — owner decisions left by the 2026-11-17 work | [?] Waiting | S | owner decision on (2) and (3); (1) decided 2026-11-17 |
 | TASK-1002 | Measure-word drill — owner decisions and content gaps after TASK-998 | [ ] To do | M | (content gaps); promotion question decided 2026-11-17 |
 | TASK-1004 | Basic-word knowledge — the open proposals of ADR-047 | [ ] To do | L |  |
-| TASK-1005 | Tone marks on the last numbered-pinyin surfaces | [ ] To do | S |  |
 
 ### Fixes, 26 November
 [[tasklist/fixes-2026-11-26.tasks]] · 12 of 20 done
@@ -226,7 +223,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-834 | Human-adjudicated entailment gold sample | [~] Started | M | model-adjudicated part done 2026-09-27; human confirmation owed |
 
 ### My vocabulary
-[[tasklist/knowledge-report.tasks]] · 17 of 41 done
+[[tasklist/knowledge-report.tasks]] · 18 of 41 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
@@ -240,7 +237,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1052 | Word-list builder and upload script [?] | [~] Started | M | builder built and used for TASK-1053 on 2026-12-22; its tests are in tests/test_word_lists.py; HSK rates not reconciled with the research table… |
 | TASK-1055 | End-to-end smoke and visual fixtures | [ ] To do | S |  |
 | TASK-1056 | Validate the estimator and the ratings [?] | [?] Waiting | M | needs OQ6 (exclude 110fb390?), TASK-1061 (forced-choice items, OQ5) for part (a), and enough data (≥ 100 distinct senses for part (b); expect months) |
-| TASK-1398 | Knowledge report: no temp files at 26k rows, recount off the request (LIVE-DB) | [ ] To do | XS |  |
 | TASK-1059 | Pro launch gate [?] (owner) | [?] Waiting | XS | needs TASK-1053 (OQ2, OQ3; no longer the database size gate OQ13 — ADR-054, revised 2026-11-18) and the owner's acceptance of the gate (OQ28) |
 | TASK-1060 | Import not-in-dictionary words with credits [?] | [?] Waiting | L | billing's credit spend path (spend_credits(8, 'sense_import'), wiki/business/pricing-plan.tech.md:401) does not exist yet; OQ30 (database growth) and… |
 | TASK-1061 | Calibration forced-choice probe items [?] (LIVE-DB) | [?] Waiting | M | OQ5 (owner approval of a Calibration change) |
@@ -282,12 +278,11 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-794 | Measure the fat-prompt route against the 13-call chain | [ ] To do | M |  |
 
 ### Mobile shell checks
-[[tasklist/mobile-redesign.tasks]] · 9 of 14 done
+[[tasklist/mobile-redesign.tasks]] · 10 of 14 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1007 | Real-device check — iOS Safari and Android Chrome | [ ] To do | M |  |
-| TASK-977 | Render the Forest, Inkstone and Still Water themes | [ ] To do | S |  |
 | TASK-979 | Check pages with real data against the global restyle | [ ] To do | M |  |
 | TASK-982 | Run the Playwright E2E specs | [?] Waiting | S | needs test credentials |
 | TASK-984 | Make the preview harness reproducible | [ ] To do | S |  |

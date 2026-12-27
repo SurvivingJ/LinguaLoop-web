@@ -3,7 +3,7 @@ title: Knowledge Report ("My vocabulary") — Technical Specification
 type: feature-tech
 status: complete
 prose_page: ./knowledge-report.md
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 dependencies:
   - "user_vocabulary_knowledge, user_flashcards, user_word_ladder, user_word_watchlist (read)"
   - "dim_word_senses, dim_vocabulary, dim_exercise_types, exercises (exercise_type only, by PK) (read)"
@@ -103,6 +103,7 @@ Page actions that reuse existing endpoints (ADR-056):
   "Prepare for {test}" → /test/<slug>/prestudy (existing)
 
 APScheduler 04:25 UTC (web/scheduler.py) → services/knowledge_snapshots.run_nightly()
+  mark knowledge_frame_bands_cache old → knowledge_frame_bands (always recounts, TASK-1398)
   knowledge_active_pairs → per pair: knowledge_report_summary + knowledge_estimate → upsert
   user_knowledge_snapshots (idempotent on PK) → knowledge_snapshots_prune(120)
 

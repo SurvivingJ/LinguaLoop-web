@@ -4,7 +4,7 @@ feature: knowledge-report
 prose_page: ../features/knowledge-report.md
 tech_page: ../features/knowledge-report.tech.md
 total_tasks: 41
-done: 17
+done: 18
 ---
 
 # Knowledge Report — Task Breakdown
@@ -1272,7 +1272,7 @@ Deliverables:
 
 ## TASK-1398: Knowledge report — no temp files at 26k rows, recount off the learner's request
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** knowledge-report
 **Type:** infra
 **Complexity:** XS (<1h)
@@ -1285,10 +1285,12 @@ spill about 4 MB to temporary files (`work_mem` 2,184 kB), and that the daily re
 `knowledge_frame_bands` takes about 1.5 s when the data is not in memory.
 
 **Acceptance Criteria:**
-- [ ] A migration with a rollback file sets `work_mem = '8MB'` on `knowledge_report_summary` and `knowledge_report_words`.
-- [ ] The 26,000-row probe of the evaluation page writes no temp blocks.
-- [ ] The nightly snapshot job calls `knowledge_frame_bands`, so a learner does not pay for the recount.
+- [x] A migration with a rollback file sets `work_mem = '8MB'` on `knowledge_report_summary` and `knowledge_report_words`.
+- [x] The 26,000-row probe of the evaluation page writes no temp blocks.
+- [x] The nightly snapshot job calls `knowledge_frame_bands`, so a learner does not pay for the recount.
 
 **Files to Create / Modify:** `migrations/knowledge_report_work_mem.sql` and its rollback; `services/knowledge_snapshots.py`.
 
 **Verification:** re-run the probe after the owner applies the migration.
+
+**Result (2026-12-27):** `migrations/knowledge_report_work_mem.sql` applied live; the two CREATE files carry the same `SET`. The 26,000-row probe at 8 MB wrote no temp blocks (summary 478 ms, words 452 ms warm). The nightly job already called `knowledge_frame_bands`, but reused any answer under 24 hours old; it now marks the saved one old first, so it always recounts. That part needs a deploy.
