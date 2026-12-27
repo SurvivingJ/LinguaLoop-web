@@ -234,7 +234,8 @@ Enforcement stays off until the flag is set.
   - `invalidate()` is called after any spend or grant.
 - [ ] `Config.ENTITLEMENTS_ENFORCED` defaults to False, using the flag pattern at `config.py:136+`. When False, every check logs what it *would* have denied (`entitlement_shadow_deny`) and allows the action.
 - [ ] `GET /api/billing/entitlements` (`jwt_required`) is on a new blueprint `billing_bp` at `/api/billing`, registered in `app.py:_register_blueprints`.
-- [ ] One 402 helper, `payment_required(error, **extra)`, returns `{error, upgrade: true, ...}` for every gate.
+- [ ] One 402 helper for every gate: `payment_required(error_code, message, **extra)` in `utils/responses.py`
+  (built by TASK-1038), which returns `{status: 'error', error, error_code, upgrade: true, ...}`.
   *(2026-11-17: [[tasklist/knowledge-report.tasks]] TASK-1038 may build this helper first, in the app's
   error envelope; if so, reuse it rather than adding a second one. See
   [[decisions/ADR-055-knowledge-report-entitlement-seam-and-launch-gate]].)*
@@ -615,7 +616,7 @@ pages, not levelled trainers. The classifier and counter drills carry an item `l
 
 ## TASK-992: Fix DT cost logging (prerequisite for the D9 re-price data)
 
-**Status:** [ ] Not Started
+**Status:** [?] Awaiting owner decision
 **Feature:** billing
 **Type:** bug
 **Complexity:** S
@@ -637,6 +638,8 @@ these, the reconciliation report (TASK-986) cannot compare credits with cost.
 - `tests/test_llm_cost_logging.py` — new or extended
 
 **Verification:** after one DT grade on staging, `SELECT prompt_tokens, completion_tokens, cost_usd, cost_estimated_usd FROM llm_calls WHERE task='dt_single_call_grade' ORDER BY created_at DESC LIMIT 1` shows non-zero tokens and one of the costs.
+
+**Result (2026-12-27):** Checked 2026-12-27: not a logging fault. Every DT call since 2026-11-01 that returned tokens also stored its cost; the rows with 0 tokens are failed calls. The v1/v2 path no longer exists. Only `cost_estimated_usd` is unbuilt and has never been needed: drop it, or build it? Separately, every DT grading and recheck call seen from 2026-12-25 to 2026-12-27 failed.
 
 ---
 

@@ -52,6 +52,10 @@ Consumption:
   get_word_quiz_candidates()  → words in learning zone for quiz serving
 ```
 
+The Knowledge Report ([[features/knowledge-report.tech]]) reads the raw stored `p_known` only; it does not apply
+these decay functions. The 2-argument `bkt_effective_p_known` fails on every call (see
+[Live function overloads](#live-function-overloads-checked-2026-12-22)).
+
 ## Database Impact
 
 **Primary table:** `user_vocabulary_knowledge`

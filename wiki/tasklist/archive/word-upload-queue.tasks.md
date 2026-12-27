@@ -1,10 +1,10 @@
 ---
 title: "Word-Upload Queue — Task Breakdown"
 feature: word-upload-queue
-prose_page: ../features/word-upload-queue.md
-tech_page: ../features/word-upload-queue.tech.md
+prose_page: ../../features/word-upload-queue.md
+tech_page: ../../features/word-upload-queue.tech.md
 total_tasks: 2
-done: 0
+done: 2
 ---
 
 # Word-Upload Queue — Task Breakdown
@@ -43,7 +43,7 @@ seconds; `python scripts/word_upload_queue.py status` lists the second as buildi
 
 ## TASK-1348: Japanese inflection and CJK compounds in the shared word resolver
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** word-upload-queue
 **Type:** bug
 **Complexity:** S (1-3h)
@@ -57,9 +57,9 @@ junk `dim_vocabulary` rows for inflected Japanese input. The queue's resolver
 split CJK words; move that logic into the shared resolver so both paths agree.
 
 **Acceptance Criteria:**
-- [ ] `_tokenize_single_word('食べた', 'ja')['lemma'] == '食べる'`; `走ります` → `走る`.
-- [ ] A split CJK word without a single content token keeps the surface form as its lemma.
-- [ ] `queue._Tokenizer` calls the shared function (no second copy); existing resolver tests pass.
+- [x] `_tokenize_single_word('食べた', 'ja')['lemma'] == '食べる'`; `走ります` → `走る`.
+- [x] A split CJK word without a single content token keeps the surface form as its lemma.
+- [x] `queue._Tokenizer` calls the shared function (no second copy); existing resolver tests pass.
 
 **Files to Create / Modify:**
 - `services/vocabulary/word_resolver.py` — the two rules.
@@ -67,5 +67,7 @@ split CJK words; move that logic into the shared resolver so both paths agree.
 - `tests/test_word_resolver.py` — cases above.
 
 **Verification:** `pytest tests/test_word_resolver.py tests/test_word_upload_queue.py`.
+
+**Result (2026-12-27):** 食べた resolves to 食べる; the queue calls the shared function.
 
 ---
