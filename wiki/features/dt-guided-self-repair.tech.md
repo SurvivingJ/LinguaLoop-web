@@ -678,7 +678,7 @@ A slug missing from the file → `short` and a warning logged once.
 
 ```json
 {
-  "version": "repair-hints/2026-11-14.1",
+  "version": "repair-hints/2026-12-27.1",
   "source": "data/eval/dt_decision_2026-11-14/track_d/templates.json (G0, AI-drafted, not native-reviewed)",
   "limits": {"clue_max_latin": 120, "clue_max_cjk": 60, "label_max": 48},
   "type_neutral": {

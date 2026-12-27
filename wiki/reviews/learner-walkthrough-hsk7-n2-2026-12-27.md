@@ -113,6 +113,27 @@ it is then used.
 flashcards, and the startup gloss file is stale, so thousands of newer rows are
 fetched again.
 
+## Causes found afterwards (27 December)
+
+**The word counts.** Each number counts something different, and the first is mislabelled.
+
+| Shown | What it really counts |
+|---|---|
+| Today, "111 words" | Expected *exercises*: `review_governor_state.due_items` counts a drill word as 3 to 7. It was about 49 words. |
+| Practice, "49 words" | Words due: 22 in the new-word drill, 26 flashcards, 1 on the ladder. Correct. |
+| "20 words to review · 18 exercises" | The first round only. |
+| 13 minutes / 25 minutes | The plan's review blocks (10 + 3) / the estimate for the first round. Since ADR-093 a round must fit its minutes. |
+| "At least 82 exercises left" | The first round with each drill word counted as several exercises. |
+
+**The slow submit.** The slow path runs only when an answer pushes a word over the "known" line. `apply_side_effects` then does ten
+calls one after another (3 for flashcards, 5 for the ladder, 2 for frequency inference): 8.7 of 16 seconds. The server is a quarter
+of a second away here, so production is faster, but the order is the same.
+
+**The large practice reply.** 188 KB for 25 new-word drill words, 44 KB compressed. 36% is a Traditional Chinese copy sent to
+everyone; 20% is exercises for words whose session never uses them. Without both: 84 KB, 22 KB compressed. The start-up files
+(`data/lexicon/gloss_pool_*.json.gz`, built 22 December) miss 2,752 Chinese and 740 Japanese meanings, which each restart fetches,
+and hold about 120 Japanese meanings edited since, shown in their old form for up to six hours after a restart.
+
 ## What worked well
 
 Placement accuracy, no answer key sent to the browser, detailed spot-the-error

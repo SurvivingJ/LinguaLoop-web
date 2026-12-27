@@ -109,9 +109,31 @@ describe('Me: your level', () => {
   });
 });
 
+describe('Me: names of the skills', () => {
+  it.each(['en', 'es', 'ja', 'zh'])('%s has a name for every rated skill', (code) => {
+    const words = JSON.parse(readFileSync(join(root, `static/i18n/${code}.json`), 'utf8'));
+    for (const skill of [
+      'reading',
+      'listening',
+      'dictation',
+      'pinyin',
+      'pitch_accent',
+      'classifier_drill',
+      'counter_drill',
+    ])
+      expect(words[`test_list.${skill}`], skill).toBeTruthy();
+  });
+});
+
 describe('Me: your ratings', () => {
-  const skill = { reading: { skill_name: 'Reading', elo_rating: 1300, tests_taken: 2, test_type_id: 1 } };
-  const lang = (language_name) => ({ language_name, native_name: language_name, skills: { ...skill } });
+  const skill = {
+    reading: { skill_name: 'Reading', elo_rating: 1300, tests_taken: 2, test_type_id: 1 },
+  };
+  const lang = (language_name) => ({
+    language_name,
+    native_name: language_name,
+    skills: { ...skill },
+  });
   const chosen = () => document.querySelector('#languageList [aria-pressed="true"]')?.dataset.lang;
 
   beforeEach(() => {

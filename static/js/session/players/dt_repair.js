@@ -15,12 +15,12 @@ export function mount(container, ctx) {
 
   // Redesign 2026-11 (session-frame.md): stage + dock. The work itself happens
   // in the full-screen repair sheet; this screen only shows while it loads, or
-  // the "could not load" state with Skip pinned in the dock.
+  // the "could not load" state with Skip pinned in the dock. No heading here:
+  // the session header and the sheet both carry the title.
   container.innerHTML = `
     <div class="ld-screen dtr-block">
       <div class="ld-stage dtr-block__stage">
         <div class="dtr-block__center">
-          <h2 class="ld-h2">${esc(T('session.dt_repair_heading', null, 'Fix your sentences'))}</h2>
           <div data-dtr-body><div class="spinner-border" role="status" aria-hidden="true"></div></div>
         </div>
       </div>

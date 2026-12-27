@@ -157,6 +157,9 @@ incomplete item (`_next_incomplete_index`).
 ## Component Specification
 
 ### `runsheet.js` (ES module, `static/js/session/runsheet.js`) — Today-card run-sheet
+The card's title above it is `summaryLine(queue)` in `controller.js`: "1 test · 1 pre-study · 5 practice · 7 left today". It counts the
+same items as the sheet (no `is_bonus` tests, unless only those are left); a kind with none is left out.
+
 - **`buildRunSheet({ queue, newWordItems, wordStats, governor, practiceOnly })`** → `{ sections, rows, done, total, minutesLeft }`. Rows: `review`, `learn` (words section), `flashcards`, `prestudy`, `tests`, `dt`, `dt_repair`. Tail, extra and deferred (`is_bonus`) items are never counted. A review/learn row with no planned practice chunk is `optional` and excluded from `done`/`total`/`minutesLeft`; `minutesLeft` is null unless every unfinished planned row has an estimate (`minutes_est` on every item, practice also chunk `minutes`). `learn.held = {quota, target, reviews}` when the review governor gives fewer words than the plan's quota; its sub-line is then `session.sheet.learn_reduced` or `learn_paused`, and a paused day keeps its row.
 - **`renderRunSheet(sheet, { t, esc })`** → HTML string for `#sessionRunSheet` (classes `.session-sheet*` in `static/css/redesign/session.css`). i18n keys `session.sheet.*` in all four locales.
 - **Controller wiring:** `loadSession` stores `word_stats` / `governor`; `renderStart` calls `paintRunSheet()`, and when items are already done also `refreshWordStats()` (re-GET, repaint only; skipped when the page has no `#sessionRunSheet`). The old per-item seal strip (`#sessionStartItems`) was removed. Tests: `tests/unit/session-runsheet.test.js`, `tests/test_study_session_tail.py` (word_stats cases).

@@ -48,6 +48,12 @@ describe('dt_repair player', () => {
     );
   });
 
+  it('leaves the title to the session header and the sheet', () => {
+    due(ITEMS);
+    mount(container, ctx);
+    expect(container.textContent).not.toContain('Fix your sentences');
+  });
+
   it('nothing due completes the block without opening the sheet', async () => {
     due([]);
     mount(container, ctx);

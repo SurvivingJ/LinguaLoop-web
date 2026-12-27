@@ -12,9 +12,9 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 105 |
-| `[~]` Started | 22 |
+| `[~]` Started | 21 |
 | `[?]` Waiting for a decision, a device, data or money | 74 |
-| `[x]` Done, in files that still have open work | 315 |
+| `[x]` Done, in files that still have open work | 317 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -27,12 +27,12 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1393** (1388 to 1390 are used on other branches; 1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1394** (1388 to 1390 are used on other branches; 1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
 ### Welcome flow for new learners
-[[tasklist/welcome-flow.tasks]] · 3 of 9 done
+[[tasklist/welcome-flow.tasks]] · 5 of 10 done
 
 | ID | Task | Status | Size | Note |
 |----|------|--------|------|------|
@@ -41,7 +41,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1365 | Welcome page: the guided steps | [?] Waiting | L | deploy (TASK-1367) |
 | TASK-1366 | Translate and review the welcome text | [~] Started | S | native speaker |
 | TASK-1367 | Launch and check the welcome flow | [ ] To do | S |  |
-| TASK-1392 | Owner's picks from the HSK 7 / N2 walkthrough | [~] Started | M | six questions with a doubtful answer wait for a person |
 
 ### Test answers that give themselves away by length
 [[tasklist/answer-length-distractors.tasks]] · 0 of 4 done

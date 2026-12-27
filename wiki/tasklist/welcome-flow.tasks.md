@@ -3,8 +3,8 @@ title: "Welcome flow — Task Breakdown"
 feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
-total_tasks: 9
-done: 3
+total_tasks: 10
+done: 5
 ---
 
 # Welcome flow — Task Breakdown
@@ -257,7 +257,7 @@ and see the flashcard count on the session page follow it.
 
 ## TASK-1392: Owner's picks from the HSK 7 / N2 walkthrough
 
-**Status:** [~] In Progress: code, migration and explanations live or pushed 2026-12-27; six doubtful questions wait for a person
+**Status:** [x] Done 2026-12-27
 **Feature:** test-prestudy, knowledge-report, seal-calendar, tests
 **Type:** bug
 **Complexity:** M (3-8h)
@@ -276,4 +276,28 @@ after a test stays: no change for either.
 - [x] The month-end scroll opens by itself once per learner and month, in the first week only.
 - [x] Every question of an active test has a checked explanation, in the database or in `data/test_explanations/2026-12-27.json`, except the six below.
 - [x] That file is uploaded (3,087 written, 2026-12-27): `python scripts/write_test_explanations.py upload --file data/test_explanations/2026-12-27.json --apply`.
-- [ ] The six questions whose answer the passage does not clearly support are judged by a person: `7bb7573f-3a2c-48a7-ae62-bf362871da3f`, `5e95a60e-4030-4c0e-8ad1-999814026950`, `0043b7ed-feca-4112-b411-06c35cd270bc`, `8bd0236a-00e4-460f-a7d8-5aefb774e428`, `0fdcdcfa-8090-4e81-96ed-3878400c738c`, `703507d6-fb24-47cb-af3b-616a8f12da23`.
+- [x] The six questions whose answer the passage did not clearly support are rewritten live with an explanation (five got a new option or answer, `0043b7ed` a new question); two blind readers each picked the answer and could defend no other option. Before and after: `data/test_explanations/2026-12-27-question-fixes.json`. Questions: `7bb7573f-3a2c-48a7-ae62-bf362871da3f`, `5e95a60e-4030-4c0e-8ad1-999814026950`, `0043b7ed-feca-4112-b411-06c35cd270bc`, `8bd0236a-00e4-460f-a7d8-5aefb774e428`, `0fdcdcfa-8090-4e81-96ed-3878400c738c`, `703507d6-fb24-47cb-af3b-616a8f12da23`.
+
+---
+
+## TASK-1393: Small fixes from the HSK 7 / N2 walkthrough
+
+**Status:** [x] Done 2026-12-27 (code on the branch, needs a deploy; the two meanings are live)
+**Feature:** study-session, dual-translation, dt-guided-self-repair, profile
+**Type:** bug
+**Complexity:** S (1-3h)
+**Depends On:** none
+
+**Description:**
+Owner, 2026-12-27: fix items 5, 6, 8, 9 and 10 of the remaining list from [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
+
+**Acceptance Criteria:**
+- [x] Today's title counts pre-study by its own name and leaves optional tests out, so it agrees with the plan under it (`summaryLine` in `controller.js`).
+- [x] Me names the Counters skill in all four interface languages (`test_list.counter_drill`).
+- [x] "What you'll be graded on" is in the learner's own language, English when the rubric lacks it (`_rubric_descriptors_for`). The grader's prompt is unchanged.
+- [x] "Fix your sentences" shows once: the loading screen no longer repeats it.
+- [x] The hints for a missing or an extra word say so plainly in English, Chinese and Japanese (`repair-hints/2026-12-27.1`).
+- [x] 可以 and 抓住 have English meanings (four `llm_gloss` rows).
+
+**Verification:**
+`npx vitest run tests/unit/session-controller-resume.test.js tests/unit/session-dt-repair-player.test.js tests/unit/profile-level.test.js`; `pytest tests/test_dt_repair_hints.py tests/test_dual_translation_routes.py`.

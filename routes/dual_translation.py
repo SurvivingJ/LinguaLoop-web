@@ -839,7 +839,7 @@ def open_range_passage(db, user_id: str, test_id: str, start: int, end: int, l1_
         'n_sentences': n_sentences,
         'submission_id': submission_resp.data[0]['id'],
         'age_tier': passage['age_tier'],
-        'rubric_descriptors': _rubric_descriptors_for(db, passage['age_tier'], l2_code),
+        'rubric_descriptors': _rubric_descriptors_for(db, passage['age_tier'], l1_code),
         'correction_style': correction_style,
         'primed_token': primed_token.issue(user_id, passage['id'], primed_ids),
     })
@@ -1565,7 +1565,7 @@ def _serve_choice(db, user_id: str, inputs: _NextInputs, choice: dict) -> ApiRes
         'n_sentences': end - start + 1,
         'submission_id': submission_id,
         'age_tier': age_tier,
-        'rubric_descriptors': _rubric_descriptors_for(db, age_tier, l2_code),
+        'rubric_descriptors': _rubric_descriptors_for(db, age_tier, l1_code),
         'correction_style': Config.resolve_correction_style(user_id),
         'primed_token': primed_token.issue(user_id, passage['id'], []),
     })
@@ -1658,9 +1658,11 @@ def _range_still_servable(passage: dict, materials: dict) -> bool:
     return want <= have and want <= refs_ok
 
 
-def _rubric_descriptors_for(db, age_tier: int, l2_code: Optional[str]) -> dict:
-    """Band descriptors for the active rubric at this age tier, in this L2 —
-    the "feed-up" shown before reveal. Never blocks /next: a missing active
+def _rubric_descriptors_for(db, age_tier: int, l1_code: Optional[str]) -> dict:
+    """Band descriptors for the active rubric at this age tier, in the learner's
+    own language (English when the rubric has no text in it) — the "feed-up"
+    shown before reveal. The grader's prompt keeps its own L2 text
+    (``prompts._band_descriptors_text``). Never blocks /next: a missing active
     rubric (TASK-604 not seeded) degrades to an empty dict, not an error."""
     try:
         rubric_cfg = get_active_rubric(db)
@@ -1669,9 +1671,9 @@ def _rubric_descriptors_for(db, age_tier: int, l2_code: Optional[str]) -> dict:
 
     tier_cfg = (rubric_cfg.get('band_descriptors') or {}).get(str(age_tier), {})
     descriptors = {
-        dim: bands[l2_code]
+        dim: bands.get(l1_code) or bands['en']
         for dim, bands in tier_cfg.items()
-        if l2_code and l2_code in bands
+        if bands.get(l1_code) or bands.get('en')
     }
     if age_tier in _NATURALNESS_HIDDEN_AGE_TIERS:
         descriptors.pop('naturalness', None)

@@ -604,3 +604,6 @@ Prestudied retries count half (`migrations/prestudied_retry_half_weight.sql`, NO
 
 ## [2026-12-27] apply | Retry weight and test explanations live (TASK-1392)
 Owner: "Yes". `migrations/prestudied_retry_half_weight.sql` applied: the live body hashes equal to the file, access unchanged. 3,087 explanations written to empty `questions.answer_explanation` fields; of 5,708 questions in active tests only the six doubtful ones have none.
+
+## [2026-12-27] fix | Six test questions, five small walkthrough fixes (TASK-1392 done, TASK-1393)
+Owner: "Fix task 1392 … Fix 5,6,8,9,10". **Live:** six questions rewritten with explanations (record: `data/test_explanations/2026-12-27-question-fixes.json`), so every question of an active test has one; English meanings for 可以 and 抓住. **Code, needs a deploy:** Today's title, the Counters name on Me, the translation guide in the learner's language, one "Fix your sentences" heading, plainer missing/extra-word hints. The causes of the word counts, the slow submit and the large practice reply are in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]]; nothing changed for them yet.
