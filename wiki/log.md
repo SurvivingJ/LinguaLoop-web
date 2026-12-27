@@ -545,3 +545,9 @@ Owner reported grading not working. All re-checks since 2026-12-25 00:31 UTC had
 Owner: "Apply".
 - **Database (live):** `migrations/dt_grading_claim.sql` applied: `dt_submission.grading_claimed_at`, `grading_claim_token`.
 - **Code:** removed the `DT_GRADING_CLAIM` setting and the missing-columns fallback. A failed claim statement still lets the submit grade.
+
+## [2026-12-27] update | French pack planned to B2: word lists, topics, grammar and conjugation exercises
+Owner: "Now plan out a complete French pack … up to a B2 level. Don't build it yet, just get word lists and write the topic list and grammar and conjugation exercises". Files only, no database write, no paid API. DELF chosen. 6,525 words in four levels (the first 1,617 kept, 711 re-levelled), 275 test topics, 46 grammar topics with 1,863 exercises, 414 conjugation sentences and a table of 1,197 verbs. Levels rated twice; every exercise solved blind by another agent. No native speaker has read it.
+- **Code:** `spaced_punctuation` in the pack profile (French keeps a space before ? ! : ;); `scripts/french_conjugator.py` with tests.
+- **Not done:** 5,025 meanings, exercises for each word, the tests, audio, wiring (TASK-1386, TASK-1387).
+- Pages created: 1 ([[evaluations/french-pack-plan-2026-12-27]]). Pages updated: 5.

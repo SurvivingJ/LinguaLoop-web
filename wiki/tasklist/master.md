@@ -305,7 +305,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-986 | Regression tests for the small behaviour changes | [ ] To do | S |  |
 
 ### New languages
-[[tasklist/new-language-content-packs.tasks]] · 2 of 7 done
+[[tasklist/new-language-content-packs.tasks]] · 2 of 9 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
@@ -314,6 +314,8 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1273 | Drill page reads a pack's built files | [ ] To do | M |  |
 | TASK-1274 | Cross-field checks for pack dictionaries | [ ] To do | S |  |
 | TASK-1275 | Language registry follow-ups | [ ] To do | M |  |
+| TASK-1386 | French A1 and A2 content | [?] Waiting | XL | owner decision |
+| TASK-1387 | A page for the conjugation exercises | [ ] To do | M | after TASK-1273 |
 
 ### Japanese drills
 [[tasklist/particle-drill.tasks]] · 6 of 13 done

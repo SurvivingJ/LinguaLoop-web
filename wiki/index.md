@@ -208,6 +208,7 @@ Newest first. They record what was true on their date and are not updated.
 - [[evaluations/database-audit-2026-12-22]]: Database audit — speed, data shared, storage size (2026-12-22)
 - [[evaluations/answer-length-distractors-2026-12-13]]: Questions whose right answer is clearly the longest choice: live count and rewrite trial
 - [[evaluations/italian-pack-pilot-2026-11-28]]: Italian content pack — pilot run of the new-language swarm
+- [[evaluations/french-pack-plan-2026-12-27]]: French content pack — word lists, topics and exercises up to B2
 - [[evaluations/exercise-explanation-coverage-2026-11-27]]: Which exercise types need explanations — survey and word-option pilot, 2026-11-27
 - [[evaluations/explanation-storage-2026-11-27]]: Storage cost of pre-writing exercise explanations — 2026-11-27
 - [[evaluations/latency-2026-11-26]]: Session load latency — 2026-11-26

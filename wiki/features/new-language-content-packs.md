@@ -3,14 +3,14 @@ title: New-Language Content Packs
 type: feature
 status: in-progress
 tech_page: new-language-content-packs.tech.md
-last_updated: 2026-11-28
+last_updated: 2026-12-27
 open_questions: []
 ---
 
 # New-Language Content Packs
 
 ## Purpose
-A repeatable way to prepare everything a new study language needs — its word list, definitions, exercises, grammar drills and the exercises only that language has — before any of it touches the live app. Italian is the first language prepared this way, at pilot size.
+A repeatable way to prepare everything a new study language needs — its word list, definitions, exercises, grammar drills and the exercises only that language has — before any of it touches the live app. Italian is the first language prepared this way, at pilot size. French is the second: word lists, test topics, grammar and conjugation exercises are written for A1 to B2 ([[evaluations/french-pack-plan-2026-12-27]]); most meanings, the exercises for each word and the tests are not.
 
 ## User Story
 As the owner, I want to add a language without months of one-off pipelines: I name the language, a team of AI agents builds and cross-checks the content, and I get files I can inspect, a list of what is still unverified, and a plan of the engineering work needed to switch the language on.
@@ -50,6 +50,7 @@ As the owner, I want to add a language without months of one-off pipelines: I na
 - [[features/new-language-content-packs.tech]]
 - [[decisions/ADR-067-new-language-content-as-file-packs]]
 - [[evaluations/italian-pack-pilot-2026-11-28]]
+- [[evaluations/french-pack-plan-2026-12-27]]
 - [[tasklist/new-language-content-packs.tasks]]
 - [[features/language-registry]] — where a language is declared and what it still needs
 - [[features/grammar-drills]] — the Chinese drills the grammar contract is taken from

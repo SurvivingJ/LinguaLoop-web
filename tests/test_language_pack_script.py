@@ -388,3 +388,9 @@ def test_status_counts(pack):
     assert st['profile_problems'] == 0
     assert st['grammar']['batches_written'] == 1 and st['grammar']['items_reviewed_valid'] == 10
     assert st['dictionaries']['noun_gender'] == {'rows': 0, 'reviewed_rows': 0, 'target': 100}
+
+
+def test_spaced_punctuation_keeps_the_french_space():
+    assert lp.tidy('Tu viens  ?', ';:?!') == 'Tu viens ?'
+    assert lp.tidy('Il est là , enfin .', ';:?!') == 'Il est là, enfin.'
+    assert lp.tidy('Tu viens ?') == 'Tu viens?'
