@@ -44,6 +44,7 @@
     });
     syncThemeRows();
     syncLanguageRow();
+    renderLevel();
   }
 
   // Language row (Settings card): the study language, e.g. "中文 · Chinese".
@@ -53,6 +54,100 @@
     const lang = id && window.LinguaLanguages ? window.LinguaLanguages.find(id) : null;
     if (!el || !lang) return;
     el.textContent = (lang.flag ? lang.flag + ' ' : '') + lang.nativeName + ' · ' + lang.name;
+  }
+
+  // Level row (Settings card): the exam level the learner stated, and its pop-up. The level only counts
+  // until a word check has measured their vocabulary; the hint says which one the app uses.
+  let level = null;
+
+  function levelLabel(code) {
+    if (code === 'new') return tf('welcome.new', 'I am new to it');
+    if (code === 'unsure') return tf('welcome.unsure', "I'm not sure");
+    const found = level.levels.find(function (l) {
+      return l.code === code;
+    });
+    return found ? found.label : tf('me.level_none', 'Not set');
+  }
+
+  function renderLevel() {
+    if (!level) return;
+    document.getElementById('meLevelRow').hidden = false;
+    document.getElementById('meLevelCurrent').textContent = levelLabel(level.stated_level);
+    document.getElementById('meLevelHint').textContent = level.measured
+      ? tf(
+          'me.level_hint_measured',
+          'Your word check has measured your vocabulary, so the app goes by that. The level sets where the next check starts.'
+        )
+      : tf(
+          'me.level_hint',
+          'The app picks tests and new words from this level until a word check has measured your vocabulary.'
+        );
+    const codes = ['new'].concat(
+      level.levels.map(function (l) {
+        return l.code;
+      })
+    );
+    document.getElementById('meLevelChoices').replaceChildren(
+      ...codes.map(function (code) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ld-chip';
+        b.dataset.level = code;
+        b.textContent = levelLabel(code);
+        b.setAttribute('aria-pressed', String(code === level.stated_level));
+        b.addEventListener('click', function () {
+          saveLevel(code);
+        });
+        return b;
+      })
+    );
+  }
+
+  async function loadLevel() {
+    const id = localStorage.getItem('selectedLanguageId');
+    if (!id) return;
+    try {
+      const res = await window.authFetch('/api/study-plan/level?language_id=' + id);
+      if (!res.ok) return; // no study plan for this language: nothing to show
+      level = await res.json();
+      renderLevel();
+    } catch (error) {
+      console.error('Failed to load the level:', error);
+    }
+  }
+
+  async function saveLevel(code) {
+    const status = document.getElementById('meLevelStatus');
+    const buttons = document.querySelectorAll('#meLevelChoices button');
+    const enable = function (on) {
+      buttons.forEach(function (b) {
+        b.disabled = !on;
+      });
+    };
+    enable(false);
+    status.textContent = tf('me.level_saving', 'Saving…');
+    let ok = false;
+    try {
+      const res = await window.authFetch('/api/study-plan', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          language_id: parseInt(localStorage.getItem('selectedLanguageId'), 10),
+          stated_level: code,
+        }),
+      });
+      ok = res.ok;
+    } catch (error) {
+      console.error('Failed to save the level:', error);
+    }
+    enable(true);
+    if (ok) {
+      level.stated_level = code;
+      renderLevel();
+    }
+    status.textContent = ok
+      ? tf('me.level_saved', 'Saved.')
+      : tf('me.level_error', 'Could not save your level. Please try again.');
   }
 
   // Colour theme row: name of the current theme. Every theme has light and
@@ -119,6 +214,7 @@
     loadProfile();
     loadNativeLanguage();
     loadScriptVariant();
+    loadLevel();
 
     localizeNewStrings();
     if (window.LinguaI18n && typeof window.LinguaI18n.init === 'function') {

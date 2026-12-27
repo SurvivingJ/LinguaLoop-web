@@ -7,11 +7,11 @@ import logging
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from models.welcome import WelcomeSave
-from services import calibration_placement, placement_design, study_plan_settings
+from services import calibration_placement, placement_design, stated_level, study_plan_settings
 
 logger = logging.getLogger(__name__)
 
-NEW, UNSURE = 'new', placement_design.UNSURE
+NEW = stated_level.NEW
 
 # (code, label, words) per level, easiest first. ``words`` = about how many words the level covers in
 # all: HSK (2025) as published, JLPT from the open lists the app uses (scripts/measure_level_bands.py);
@@ -78,7 +78,7 @@ def save(db, user_id: str, body: WelcomeSave, local_today: Callable) -> Dict[str
     """Store every answer; ``has_seen_welcome`` goes last, so a failure part-way leaves the learner in the
     welcome steps and a retry writes the same values."""
     language_id = body.language_id
-    if body.stated_level not in {NEW, UNSURE, *(c for c, _, _ in LEVELS[language_id])}:
+    if not stated_level.is_level(language_id, body.stated_level):
         raise WelcomeRejected(f'unknown level for this language: {body.stated_level}')
     templates = _templates(db, language_id)
     modules = study_plan_settings.available_modules(db, language_id)
@@ -102,7 +102,7 @@ def save(db, user_id: str, body: WelcomeSave, local_today: Callable) -> Dict[str
     }, local_today)
     # The template step computed this week from the template's minutes; update_plan only computes it again
     # when the modules or new words changed.
-    if not saved['session_rebuilt'] and body.daily_minutes != int(template['daily_minutes']):
+    if not saved['week_recomputed'] and body.daily_minutes != int(template['daily_minutes']):
         study_plan_settings.recompute_and_rebuild(db, user_id, language_id, local_today)
 
     db.table('users').update({

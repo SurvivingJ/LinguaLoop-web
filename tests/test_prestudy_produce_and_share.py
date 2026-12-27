@@ -52,8 +52,10 @@ class TestSharePlan:
             'tests': [{'id': T1, 'vocab_sense_ids': [1, 2, 3, 4, 5, 6]}],
             'questions': [],
             'user_vocabulary_knowledge': [
-                {'user_id': 'u', 'sense_id': 1, 'p_known': 0.9, 'status': 'known', 'evidence_count': 3},
-                {'user_id': 'u', 'sense_id': 2, 'p_known': 0.1, 'status': 'unknown', 'evidence_count': 3}],
+                {'user_id': 'u', 'sense_id': 1, 'p_known': 0.9, 'status': 'known', 'evidence_count': 3,
+                 'word_test_correct': 3},
+                {'user_id': 'u', 'sense_id': 2, 'p_known': 0.1, 'status': 'unknown', 'evidence_count': 3,
+                 'word_test_wrong': 3}],
             'dim_word_senses': [
                 {'id': s, 'vocab_id': 100 + s, 'sense_rank': 1, 'definition': f'd{s}', 'definition_language_id': 3,
                  'example_sentence': None, 'pronunciation': None,

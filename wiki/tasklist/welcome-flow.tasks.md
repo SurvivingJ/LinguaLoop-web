@@ -3,7 +3,7 @@ title: "Welcome flow — Task Breakdown"
 feature: welcome-flow
 prose_page: ../features/welcome-flow.md
 tech_page: ../features/welcome-flow.tech.md
-total_tasks: 7
+total_tasks: 8
 done: 2
 ---
 
@@ -220,3 +220,35 @@ Order: migration, then deploy. The code reads the new columns and has no fallbac
 
 **Verification:**
 The acceptance criteria are the check.
+
+---
+
+## TASK-1391: The stated level reaches the lessons
+
+**Status:** [~] In Progress: code done 2026-12-27; `migrations/stated_level_ability.sql` waits for the owner
+**Feature:** welcome-flow
+**Type:** feature
+**Complexity:** L (1-2d)
+**Depends On:** none
+
+**Description:**
+Items 3 to 8 and 10 of [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]], decided in
+[[decisions/ADR-094-stated-level-stands-in-for-ability]]. Pre-study, new words, flashcards, test selection and starting ratings use the
+stated level until a placement measures the vocabulary. The level is shown and changed on Me. A stalled placement answer or
+recommendation read is tried a second time.
+
+**Acceptance Criteria:**
+- [x] Coming from the welcome starts a new check; an open one at another level is replaced.
+- [x] A stalled answer is given up after 4 s and tried once more; the page says it is still saving.
+- [x] New flashcards of known words are neither shown nor counted; untested common words are not "new" in pre-study.
+- [x] Me shows the level; a change is saved and rebuilds today's session.
+- [ ] The migration is applied; `tests/sql/check_function_acls.sql` is clean; test selection reports source `stated_level`.
+- [ ] After applying: archive the migration files it fully supersedes (`migrations/CLAUDE.md`).
+
+**Files to Create / Modify:**
+- `services/stated_level.py`, `services/vocabulary/known_cards.py`, `services/optional_rpc.py` (`call_twice`)
+- `migrations/stated_level_ability.sql` and its rollback
+
+**Verification:**
+`python -m pytest tests/test_stated_level.py tests/test_known_cards.py tests/test_optional_rpc_call_twice.py -q`. On Me, change "Your level"
+and see the flashcard count on the session page follow it.

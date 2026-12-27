@@ -11,6 +11,10 @@ The app was used on a phone-sized screen as a learner who says they are HSK 7–
 in Chinese and N2 in Japanese, with English as their native language. Nothing in
 the code was changed.
 
+> **Update 2026-12-27:** items 3 to 8 and 10 are fixed in the code ([[decisions/ADR-094-stated-level-stands-in-for-ability]], TASK-1391).
+> For the test account, due Chinese cards went from 193 to 52, and the same passage's pre-study from 52% to 22% new. The rating and
+> test-selection half of item 6 needs `migrations/stated_level_ability.sql`, which is not applied yet.
+
 ## How it was tested
 
 - The branch was run locally against the live database, signed in as test account
@@ -30,7 +34,7 @@ the code was changed.
 | 1 | The OpenRouter key in this environment has **expired** (401). Translation grading returns 503 and the repair re-check says it could not check. The last successful grading recorded is 2026-12-03; the log reports live re-checks failing since 2026-12-25. | Owner: check production's key. Until it works, say so before the learner types a translation, not after. Related: TASK-1245, TASK-1375. |
 | 2 | The translation repair **answer is cut off**: "…规定都不一" for "…都不一样。". The stored positions (0–19) are applied to a passage that has since been rewritten. The drill then asks the learner to copy the broken sentence five times. 5 of 13 comparable items were misaligned (all on the test account, both languages). | Store the reference sentence with the repair item, or drop items whose passage has changed. |
 | 3 | Welcome promises a word check "starting around HSK 7–9", then shows **yesterday's unseen result** from a lower starting level. | Coming from welcome with a new stated level, start a new check. |
-| 4 | Two placement answers returned 500 after the 10 s database timeout. Buttons stayed disabled for about 22 s with no spinner; the third try worked. | Show progress; make the answer call faster or safe to retry at once. Latency here makes this more likely. |
+| 4 | Two placement answers returned 500 after the 10 s database timeout. Buttons stayed disabled for about 22 s with only a small spinner on the chosen answer; the third try worked. | Show progress; make the answer call faster or safe to retry at once. Latency here makes this more likely. |
 | 5 | `/api/tests/recommended` hit a statement timeout on first load ("Could not load recommendations"). On reload it offered the same story three times (listening, pinyin, dictation). | Fix the query; offer three different stories. |
 
 ## The level does not reach the lessons

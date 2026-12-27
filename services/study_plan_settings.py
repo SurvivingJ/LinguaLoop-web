@@ -20,6 +20,7 @@ from datetime import date, timedelta
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from config import Config
+from services import stated_level as stated_level_rules
 from services.concurrency import run_parallel
 from services.day_boundary import plan_row
 from services.study_time import weekly_study_summary
@@ -38,7 +39,7 @@ _PLAN_FIELDS = (
     'user_id', 'language_id', 'template_id', 'daily_minutes',
     'weekday_shape', 'skill_weight_overrides', 'goal_id', 'timezone',
     'excluded_modules', 'budget_scope', 'new_words_per_day',
-    'created_at', 'updated_at',
+    'stated_level', 'created_at', 'updated_at',
 )
 
 _WEEK_FIELDS = (
@@ -527,16 +528,20 @@ def update_plan(
 
     A change to excluded_modules / budget_scope / new_words_per_day recomputes
     the learner-local current week and rebuilds today's session (best-effort).
+    A new stated level starts the untested ratings at it and rebuilds today's session.
     Raises PlanUpdateRejected when a rule that needs the database fails.
     """
     if not provided:
         raise PlanUpdateRejected("no editable fields in request body")
+    level = provided.get('stated_level')
+    if level is not None and not stated_level_rules.is_level(language_id, level):
+        raise PlanUpdateRejected(f"unknown level for this language: {level}")
     update = _column_updates(db, language_id, provided)
 
     # Confirm a row exists; if not, instruct caller to apply a template first.
     existing = (
         db.table('user_study_plans')
-        .select('user_id, excluded_modules, budget_scope, new_words_per_day')
+        .select('user_id, excluded_modules, budget_scope, new_words_per_day, stated_level')
         .eq('user_id', user_id)
         .eq('language_id', language_id)
         .limit(1)
@@ -550,13 +555,21 @@ def update_plan(
 
     session_changed = _apply_session_settings(db, language_id, provided, existing.data[0], update)
     resp = _save_plan(db, user_id, language_id, update)
-    session_rebuilt = (
-        recompute_and_rebuild(db, user_id, language_id, local_today) if session_changed else False
-    )
+    new_level = level is not None and level != existing.data[0].get('stated_level')
+    if new_level:
+        stated_level_rules.seed_ratings(db, user_id, language_id)
+    if session_changed:
+        session_rebuilt = recompute_and_rebuild(db, user_id, language_id, local_today)
+    elif new_level:                                  # the minutes are the same, today's tests are not
+        from services.study_plan_service import StudyPlanService
+        session_rebuilt = bool(StudyPlanService(db=db).rebuild_today(user_id, language_id))
+    else:
+        session_rebuilt = False
     return {
         'plan': (resp.data or [{}])[0],
         'updated_fields': list(update.keys()),
         'session_rebuilt': session_rebuilt,
+        'week_recomputed': session_changed,
     }
 
 

@@ -698,7 +698,11 @@ class VocabularyKnowledgeService:
         try:
             # A sense on the quarantine list (a wrong entry, or not a word) is
             # not taught. The words' recordings are copied from their exercises.
-            blocked = quarantined_sense_ids(self.db, [c['sense_id'] for c in new_cards])
+            # Nor is a word the learner's level says they know, until they miss it (ADR-094).
+            from services.prestudy import rated_known
+            new_ids = [c['sense_id'] for c in new_cards]
+            blocked = (set(quarantined_sense_ids(self.db, new_ids))
+                       | rated_known(self.db, user_id, language_id, new_ids))
             new_cards = [c for c in new_cards if c['sense_id'] not in blocked]
             if not new_cards:
                 return

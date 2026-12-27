@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-27 · Pages: 405
+Last updated: 2026-12-27 · Pages: 406
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -203,6 +203,7 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 - [[decisions/ADR-091-grader-sees-the-prompt|ADR-091]]: Translation repair marks only what is wrong, and says why
 - [[decisions/ADR-092-japanese-usual-spelling-on-screen|ADR-092]]: Japanese words are shown in their everyday spelling
 - [[decisions/ADR-093-day-fits-its-minutes|ADR-093]]: A day fits its minutes, rotates its skills, and teaches only unknown words
+- [[decisions/ADR-094-stated-level-stands-in-for-ability|ADR-094]]: The stated level stands in for a measured ability, and a placement measures it
 
 ## Measurements
 

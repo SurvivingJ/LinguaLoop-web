@@ -36,6 +36,7 @@ class FakePlacementSQL:
         self.responses: list[dict] = []
         self.ids = itertools.count(1)
         self.evidence_calls = []
+        self.ability_calls = []
         self.stated_levels = {}                  # {(user_id, language_id): stated level}
         self.rpc_calls = []
         self.pool = {}
@@ -70,6 +71,7 @@ class FakePlacementSQL:
         monkeypatch.setattr(cp, '_latest_result_row', self.latest_result_row)
         monkeypatch.setattr(cp, '_response_rows', self.response_rows)
         monkeypatch.setattr(cp, '_lemmas', lambda ids: {i: self.lemmas.get(i) for i in ids})
+        monkeypatch.setattr(cp, 'ability_writer', lambda u, lang: self.ability_calls.append((u, lang)))
         monkeypatch.setattr(cp, 'evidence_writer', lambda u, s, w: self.evidence_calls.append((u, s['id'], w)))
         return self
 
@@ -255,7 +257,7 @@ class FakePlacementSQL:
         return out
 
     # ---------------------------------------------------------------- RPCs
-    def rpc(self, name, p):
+    def rpc(self, name, p, second_params=None):
         self.rpc_calls.append(name)
         if name == 'knowledge_frame_bands':
             return dict(FRAMES)

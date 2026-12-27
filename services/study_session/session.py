@@ -132,6 +132,13 @@ def due_followup_count(db, user_id: str, language_id: int, today: str) -> int:
 
 def due_card_count(db, user_id: str, language_id: int) -> int:
     """Flashcards due now: the same filter as GET /api/flashcards/due."""
+    from services.vocabulary.known_cards import known_new_cards
+    due, known = run_parallel(lambda: _due_rows(db, user_id, language_id),
+                              lambda: known_new_cards(db, user_id, language_id))
+    return max(0, due - len(known))
+
+
+def _due_rows(db, user_id: str, language_id: int) -> int:
     res = (
         db.table('user_flashcards')
         .select('id, dim_word_senses!inner(calibration_anchor_blocklist())', count='exact')

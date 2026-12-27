@@ -24,6 +24,8 @@ from typing import Callable, Optional
 
 from services import language_registry
 from services import placement_design as pd
+from services import stated_level as stated_level_rules
+from services.optional_rpc import call_twice
 from services.supabase_factory import get_supabase_admin
 from services.vocabulary import knowledge_estimate as ke
 from services.vocabulary.usual_spelling import shown
@@ -117,9 +119,12 @@ def _draws(session_id: str, response_id: int) -> dict:
 
 # ---------------------------------------------------------------- database access (thin; faked in tests)
 
-def _rpc(name: str, params: dict):
+def _rpc(name: str, params: dict, second_params: Optional[dict] = None):
+    """``second_params``: the call may be tried twice when it stalls, the second time with these."""
     db = get_supabase_admin()
     try:
+        if second_params is not None:
+            return call_twice(db, name, params, second_params=second_params)
         resp = db.rpc(name, params).execute()
     except Exception as exc:                                    # PostgREST raises on SQL errors
         msg = f"{getattr(exc, 'code', '')} {exc}"
@@ -223,9 +228,11 @@ def _stated_level(user_id: str, language_id: int) -> Optional[str]:
     return rows[0].get('stated_level') if rows else None
 
 
-def _save_stated_level(user_id: str, language_id: int, stated_level: str) -> None:
-    get_supabase_admin().table('user_study_plans').update({'stated_level': stated_level}) \
+def _save_stated_level(user_id: str, language_id: int, level: str) -> None:
+    db = get_supabase_admin()
+    db.table('user_study_plans').update({'stated_level': level}) \
         .eq('user_id', user_id).eq('language_id', int(language_id)).execute()
+    stated_level_rules.seed_ratings(db, user_id, language_id)
 
 
 def _insert_session(user_id: str, language_id: int, definition_language_id: int,
@@ -358,6 +365,17 @@ def _default_evidence_writer(user_id: str, session: dict, words: list[dict]) -> 
 evidence_writer: Callable[[str, dict, list[dict]], Optional[dict]] = _default_evidence_writer
 
 
+def _default_ability_writer(user_id: str, language_id: int) -> None:
+    """The placement joins the measured ability, and the guarded rating writer acts on it (ADR-094). Every
+    decision of that writer is kept in ``user_skill_rating_adjustments``."""
+    from services import calibration_service
+    if calibration_service.write_calibration_state(user_id, language_id):
+        calibration_service.apply_calibration_to_ratings(user_id, language_id)
+
+
+ability_writer: Callable[[str, int], None] = _default_ability_writer
+
+
 # ---------------------------------------------------------------- tallies helpers
 
 def _tallies_from_inputs(inputs: dict, language_id: int) -> dict:
@@ -416,16 +434,21 @@ def start(user_id: str, language_id: int, definition_language_id: int, *, stated
     now = now or datetime.now(timezone.utc)
     close_stale_for(user_id)
     hours = pd.CONFIG['resume_hours']
+    start_band = pd.start_band_for(language_id, stated_level or _stated_level(user_id, language_id))
     open_s = _open_session(user_id, language_id, definition_language_id, now - timedelta(hours=hours))
+    may_start = _starts_today(user_id, language_id, now) < DAILY_STARTS_PER_LANGUAGE
+    if open_s and open_s.get('start_band') != start_band and may_start:
+        # Opened for another stated level: its first words are at the wrong level, so it is closed as it is.
+        finish(user_id, open_s, 'abandoned')
+        open_s = None
     if open_s:
         item = _resume_item(user_id, open_s)
         tallies = _cache_get(open_s['id']) or _tallies_from_inputs(_session_inputs(user_id, open_s), language_id)
         return {'session_id': str(open_s['id']), 'item': _in_usual_spelling(item, language_id), 'resumed': True,
                 'progress': _progress(tallies, language_id), 'can_stop': pd.can_end_now(tallies)}
-    if _starts_today(user_id, language_id, now) >= DAILY_STARTS_PER_LANGUAGE:
+    if not may_start:
         raise PlacementError('You can start at most 3 placements per language per day', 429, 'RATE_LIMITED')
     frame_for(language_id, definition_language_id)               # 404 early for a pair with no pool
-    start_band = pd.start_band_for(language_id, stated_level or _stated_level(user_id, language_id))
     session = _insert_session(user_id, language_id, definition_language_id, start_band)
     item = _rpc('calibration_placement_next_item', {
         'p_user_id': user_id, 'p_session_id': session['id'], 'p_band': pd.warmup_order(start_band)[0],
@@ -466,10 +489,13 @@ def answer(user_id: str, session_id: str, response_id: int, position: Optional[i
     if prev is not None and pd.may_start_new_word(prev, lang):
         next_band = pd.next_band(_asked(prev), frame, lang, _session_rng(session_id, f'band:{response_id}'),
                                  order=pd.warmup_order(session.get('start_band')))
-    out = _rpc('calibration_placement_answer', {
+    params = {
         'p_user_id': user_id, 'p_session_id': session_id, 'p_response_id': int(response_id),
         'p_position': position, 'p_latency_ms': latency_ms, 'p_next_band': next_band,
-        'p_draws': _draws(session_id, int(response_id))}) or {}
+        'p_draws': _draws(session_id, int(response_id))}
+    # After a stall the second try only grades; the next word is then built on its own. If the first try did
+    # go through, the second is refused ("already answered") and the page resumes the session.
+    out = _rpc('calibration_placement_answer', params, {**params, 'p_next_band': None}) or {}
     tallies = out.get('tallies') or {}
     reveal = out.get('reveal')
     next_item = out.get('next_item')
@@ -608,6 +634,11 @@ def finish(user_id: str, session: dict, reason: str, *, tallies: Optional[dict] 
         evidence_writer(user_id, session, words)
     except Exception:
         logger.exception('placement evidence write failed for session %s', str(sid)[:8])
+    if res and not res['fast']:
+        try:
+            ability_writer(user_id, lang)
+        except Exception:
+            logger.exception('placement ability write failed for session %s', str(sid)[:8])
     return res
 
 

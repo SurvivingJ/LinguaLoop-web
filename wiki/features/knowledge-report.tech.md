@@ -1642,7 +1642,7 @@ Each row gives the default this spec uses, so nothing is blocked except tasks ma
 | OQ30 | May "Add these words" grow the database (exercise generation for senses without exercises; new senses at 8 credits each for `not_in_dictionary`)? | Size cap and credit pricing. | v1: in-dictionary buckets only; credits path deferred. | TASK-1051, 1060 [?] |
 | OQ31 | Seed the ~722 missing JLPT N5–N4 lemmas (≈ 3.4 MB senses) after the size gate? | Half of N5 is not in LinguaDojo. | Not in this feature; a content task later. | (content) |
 | OQ32 | An "Upcoming tests" Pro card (known share of each recommended test's key words)? | LinguaDojo's unique angle (UX research #2). | Deferred. | TASK-1070 [?] |
-| OQ33 | Align Calibration's own ability fit (skip scored as a wrong answer) with the report's skip rule, or label each output? | Two results for one concept on the result screen (P16). | Label the frequency-level figure; show the report's range beside it; fit unchanged. | TASK-1042 |
+| OQ33 | Align Calibration's own ability fit (skip scored as a wrong answer) with the report's skip rule, or label each output? | Two results for one concept on the result screen (P16). | Label the frequency-level figure; show the report's range beside it; fit unchanged. | TASK-1042 **Answered 2026-12-27:** a pool that holds a placement is fitted with the skip rule ([[decisions/ADR-094-stated-level-stands-in-for-ability]]). |
 | OQ34 | Show a list-level estimated percentage (§2.8a) after validation? | List words are not exchangeable with frame words (S8). | No. | TASK-1071 [?] |
 
 ## 16. Related Pages

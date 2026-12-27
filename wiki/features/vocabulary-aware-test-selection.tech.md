@@ -386,6 +386,10 @@ fills in.
 fallback is also unavailable, **skip the vocabulary term entirely** (§3.4
 neutral).
 
+> **2026-12-27, `migrations/stated_level_ability.sql` (NOT APPLIED yet), [[decisions/ADR-094-stated-level-stands-in-for-ability]]:**
+> the stated level's figure comes between the calibration value and this fallback (`source = 'stated_level'`, not in replays), the
+> tier ceiling holds for it too, and a row with no answer about the word itself may only raise the prior.
+
 > **CORRECTION (b), 2026-09-10 — the fallback is an 85% crossing, not a median.**
 > The original fallback, "the learner's own median `zipf` over senses with
 > `p_known >= 0.6`", is a location of *known* words — the "mean of known senses"

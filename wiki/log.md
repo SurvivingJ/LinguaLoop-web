@@ -587,3 +587,11 @@ Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all
 ## [2026-12-27] query | App walkthrough as an HSK 7 / JLPT N2 learner
 Owner asked for the app to be run on the test account (110fb390) as an advanced learner, noting what should change. No code changed; test-account rows written through normal app use. Most serious: the OpenRouter key here has expired, translation repair shows truncated reference sentences, and placement results do not reach test or word selection.
 Output filed as: [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
+
+## [2026-12-27] feature | The stated level reaches the lessons (walkthrough items 3 to 8 and 10)
+Owner: "Fix 3-8 and 10". Decision: [[decisions/ADR-094-stated-level-stands-in-for-ability]]; task TASK-1391; TASK-1083 done, which answers OQ33 and PQ19.
+- **Code:** `services/stated_level.py`, `services/vocabulary/known_cards.py`, `optional_rpc.call_twice` (new); pre-study, flashcards, placement scoring and start, recommendations, welcome, `GET /api/study-plan/level`, `PUT stated_level`, "Your level" on Me, slow-save note in the placement.
+- **Bug fixed on the way:** a word missed only in a placement could still be rated known, because placement misses were not counted as answers about the word.
+- **Migration written, NOT applied:** `migrations/stated_level_ability.sql` (rollback beside it). Applied, rolled back and re-applied on a local Postgres 16. Until then ratings are not seeded and test selection ignores the stated level.
+- **Checked:** pytest 8,210 passed, vitest 1,976 passed. In the real app with the test account: due Chinese cards 193 → 52, pre-study 52% → 22% new; the level was changed to HSK 6 and back on Me.
+- **Pages created:** 1 (ADR-094). **Updated:** 14.

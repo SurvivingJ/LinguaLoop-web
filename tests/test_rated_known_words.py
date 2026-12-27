@@ -43,7 +43,9 @@ WORDS = {1: 6.5, 2: 5.0, 3: 4.0, 4: None}
 
 
 def test_the_prior_decides_for_a_word_without_a_row():
-    assert prestudy.rated_known(_db(WORDS, level='hsk4'), 'u', 1, WORDS) == {1, 2}
+    assert prestudy.rated_known(_db(WORDS, level='hsk4'), 'u', 1, WORDS) == {1}
+    assert prestudy.rated_known(_db(WORDS, level='hsk7'), 'u', 1, WORDS) == {1, 2, 3}   # the level sets the bar
+    assert prestudy.rated_known(_db(WORDS, level='unsure'), 'u', 1, WORDS) == {1, 2}  # default ability 5.0
     assert prestudy.rated_known(_db(WORDS, ability=6.4), 'u', 1, WORDS) == {1}
 
 

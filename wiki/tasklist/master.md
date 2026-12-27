@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 ---
 
 # Master Task List
@@ -12,9 +12,9 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 105 |
-| `[~]` Started | 21 |
-| `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 313 |
+| `[~]` Started | 22 |
+| `[?]` Waiting for a decision, a device, data or money | 74 |
+| `[x]` Done, in files that still have open work | 314 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -27,17 +27,18 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1388** (1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1392** (1388 to 1390 are used on other branches; 1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
 ### Welcome flow for new learners
-[[tasklist/welcome-flow.tasks]] · 2 of 7 done
+[[tasklist/welcome-flow.tasks]] · 2 of 8 done
 
 | ID | Task | Status | Size | Note |
 |----|------|--------|------|------|
 | TASK-1363 | Open the placement at the stated level | [?] Waiting | M | deploy (TASK-1367) |
 | TASK-1364 | Welcome API: options and save | [?] Waiting | M | deploy (TASK-1367) |
+| TASK-1391 | The stated level reaches the lessons | [~] Started | L | code done; `stated_level_ability.sql` waits for the owner |
 | TASK-1365 | Welcome page: the guided steps | [?] Waiting | L | deploy (TASK-1367) |
 | TASK-1366 | Translate and review the welcome text | [~] Started | S | native speaker |
 | TASK-1367 | Launch and check the welcome flow | [ ] To do | S |  |
@@ -407,13 +408,12 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-908 | Full run — all active tests, winning arm | [~] Started | L | English references for every Japanese and Chinese test done live 2026-11-17; Chinese references for English tests deferred (developer, 2026-11-17: no… |
 
 ### Placement
-[[tasklist/vocab-placement.tasks]] · 12 of 23 done
+[[tasklist/vocab-placement.tasks]] · 13 of 23 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1075 | Japanese reading readiness — katakana exclusion, kana-consistent foils, ja-only pool refresh and cache refill… | [~] Started | M | Code done (2026-11-19); both migrations applied live 2026-11-22; ja pool refreshed, 277 inconsistent cache anchors deleted and all ja pairs refilled… |
 | TASK-1081 | Placement evidence — UVK counters, pair-based BKT batch, A2 and A2r admission on the native sense (LIVE-DB… | [~] Started | L | Applied live 2026-11-22 (columns present; function service role only); end-to-end intro-drill check after deploy … |
-| TASK-1083 | Placement feeds test selection and the guarded rating writer [?] | [?] Waiting | M | OQ33 of the Knowledge Report (how a skip is scored in the ability fit) and PQ19 |
 | TASK-1086 | Report integration — inputs, instrument and D rule, second range, gap, guard, eligibility, placement evidence… | [ ] To do | L |  |
 | TASK-1089 | Validation study V1–V10 [?] | [?] Waiting | M | needs learners (V2 needs 10–30 retest pairs per language) and PQ16 (exclusions) |
 | TASK-1090 | Exam-level output — redesign and gate [?] | [?] Waiting | L | parked: the owner answered PQ2 "No, not at the moment" (2026-11-18). Reopen only if the owner asks for a level output; it also needs V5 data (≥ 30… |

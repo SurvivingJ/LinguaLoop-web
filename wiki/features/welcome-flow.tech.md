@@ -52,8 +52,8 @@ No new tables. See [[database/schema.tech]].
   `excluded_modules`; optional `definition_language_id`. `native_language_id` is required (null = Other) and must differ
   from `language_id`.
 - **Behaviour, in order:** validate everything; `apply_template` with the largest template whose `daily_minutes` is not
-  above the chosen value (the smallest if none); `update_plan` with `daily_minutes` and `excluded_modules`; store `stated_level`
-  and the native language; set `has_seen_welcome` last.
+  above the chosen value (the smallest if none); `update_plan` with `daily_minutes`, `excluded_modules` and `stated_level` (a new
+  level seeds the untested ratings, [[decisions/ADR-094-stated-level-stands-in-for-ability]]); store the native language; set `has_seen_welcome` last.
 - **New words:** left to the existing default, `max(10, minutes // 6)`. `_apply_new_words_default` runs on the template's
   minutes, so this call recomputes it from the chosen minutes, and rebuilds the week when they differ from the template's
   (`study_plan_settings.recompute_and_rebuild`).
@@ -63,7 +63,9 @@ No new tables. See [[database/schema.tech]].
 
 ### `POST /api/calibration/placement/start` (changed)
 Reads `stated_level` from the learner's plan, maps it to a band and stores `start_band`. The welcome asks for one language
-only, so the placement page asks when the plan has none and sends it as `stated_level` (saved on that plan). A resumed session keeps its stored band.
+only, so the placement page asks when the plan has none and sends it as `stated_level` (saved on that plan). An open session
+started at another band is closed and a new one starts, if a start is left today (2026-12-27). Coming from the welcome, the page does not
+show an older unseen result first.
 
 ## Placement start
 `warmup_order(start_band)` asks two words from each of seven frequency bands, without a stated level from band 7 (commonest) down to 1.

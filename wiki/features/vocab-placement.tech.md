@@ -122,7 +122,7 @@ finish(reason):
   ├─ previous placement for (L, D) → ADR-053 comparison
   ├─ UPDATE calibration_sessions SET result = {...} (frozen, ≤ 2 KB)
   ├─ evidence write (ADR-059): update_vocabulary_from_placement_batch(pair outcomes)        [SQL]
-  └─ (no pooled-ability or rating write until OQ33 — §11)
+  └─ ability_writer: pooled ability and guarded rating write (§11)
 Knowledge Report: knowledge_report_summary embeds knowledge_calibration_inputs (report rule, §9).
 ```
 
@@ -674,16 +674,14 @@ Written once per session at `finish()`, including sessions closed as `abandoned`
 
 ## 11. Test selection and ELO
 
-- **v1: placements do not feed `pooled_ability` and do not call the guarded rating writer** (PSY M16,
-  PQ19). `_fit_points` scores a skip as a wrong 1-in-4 guess (`services/calibration_service.py:439-448`,
-  floor `:41-43`). For a heavy skipper that moves the curve 0.4–0.8 Zipf (MEASURED on one learner
-  [AUD §1.7]). The placement encourages IDK and adds about 39–46 meaning items per session at cap 60.
-- After the report's OQ33 is answered (TASK-1083):
-  - either placement meaning items enter the fit through a **skip-aware likelihood**
-    (`P(right) = K + (1 − K)·(1 − ŝ)/4`, with IDK and wrong both ∝ 1 − K), and `write_calibration_state`
-    and `apply_calibration_to_ratings` (G1–G6, `:612-639`) run at `finish()` for sessions that are not
-    flagged fast;
-  - or placements stay out of the fit.
+- **Since 2026-12-27 a placement measures the ability** (TASK-1083, [[decisions/ADR-094-stated-level-stands-in-for-ability]]).
+  `finish()` calls the hook `ability_writer(user_id, language_id)` when the session has a result and is not flagged fast. By default that
+  runs `write_calibration_state`, then `apply_calibration_to_ratings` (G1 to G6). The writer's decisions are in
+  `user_skill_rating_adjustments`, not in `result` (2 KB limit). A failure is logged and never fails the placement.
+- `pooled_ability('definition')` pools the meaning answers of such placements, without readings and probes, with the
+  check's answers. A pool that holds a placement is fitted by `_fit_ability_with_skips`: one parameter, the prior's own curve
+  (slope 1.5), `P(right) = K + (1 − K)·(1 − s)/4` with `s = skips / (skips + wrong picks · 4/3)`. It gives None for under
+  `MIN_RESPONSES_FOR_FIT` answers, a crossing outside the words asked, or a fit no better than one constant accuracy.
 - INFERENCE: response-adaptive selection does not bias a likelihood fit, because selection depends only
   on observed answers. The `expected_sd` lookup (`:79-99`) assumes non-adaptive sampling; TASK-1087
   measures its error on placement-shaped samples.
@@ -1146,7 +1144,7 @@ and results are filed under `wiki/evaluations/`.
 | PQ16 | Exclude 110fb390 from all validation (report OQ6)? | It looks automated. | **Yes.** |
 | PQ17 | Use the learner's stated exam level as a prior? | A wrong self-report biases a model; v1 needs no prior. | **Not in v1**; v2 only, shown in "How this works". |
 | PQ18 | Does the placement replace the open-ended check in navigation? | The check narrows the range and keeps Readings mode. | **No**; linked as "Narrow your range". |
-| PQ19 | May a placement move the learner's test level (ELO)? | The ability fit scores IDK as a wrong guess (PSY M16). | **Not until OQ33**; then via a skip-aware likelihood (TASK-1083). |
+| PQ19 | May a placement move the learner's test level (ELO)? | The ability fit scores IDK as a wrong guess (PSY M16). | **Answered 2026-12-27: yes**, via a skip-aware likelihood (TASK-1083, ADR-094). |
 | PQ20 | "Practise these readings" for every tier? | It is the owner's target case. | **Yes**, all tiers, in v1. |
 | PQ21 | Which sense row placement BKT writes, and which row admission uses | ADR-047 problem 3: one meaning has several rows; exercises live on the native row (E16). | **BKT on the anchor row (as the check); admission on the native rank-1 row.** |
 | PQ22 | Seed a reviewed heteronym list for single-character zh lemmas? | 14 real readings (强 qiǎng, 数 shǔ, 可 kè, …) are not attested by any dictionary word, so they can appear as wrong tone options (§23). | **Yes, before the zh launch** (TASK-1096). |
@@ -1245,7 +1243,7 @@ learner-side review (L1–L13). Full findings, evidence and dispositions are in
 | M10, M11, M12 | accepted | V4, V5, V2 rewritten |
 | M13 | accepted | ja figures flagged (E29); V0 fixtures from launch readiness |
 | M14 | accepted | Representativeness added to the launch gate |
-| M16 | accepted | No pooled-ability or rating write until OQ33 (TASK-1083) |
+| M16 | accepted | No pooled-ability or rating write until OQ33; answered 2026-12-27 (TASK-1083, ADR-094) |
 | L2 | accepted | Result leads with this test's word groups; range second; "Fewer than" phrased for beginners; gap shown only when clear |
 | L3 | accepted | Result after End now (warm-up + 20 items) and for abandoned sessions; resume 24 h |
 | L4 | partly accepted; length superseded by the owner's PQ10 answer | Cap 60 + 9-minute time cap, "about 7 minutes"; minutes-left progress; one round trip per answer; pre-sending both branches rejected (it leaks the key) |
