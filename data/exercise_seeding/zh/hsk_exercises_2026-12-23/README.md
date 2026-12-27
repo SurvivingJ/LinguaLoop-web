@@ -51,6 +51,10 @@ The owner's stop line is **480 MB** (the database was at 359 MB on 2026-12-23, b
 to the database (seven small rows; the content itself, about 7 KB, goes to Storage). The rendered questions are the large part: about 25 rows per
 meaning. Check `select pg_size_pretty(pg_database_size(current_database()))` after every few hundred renders, and stop at the line.
 
+Measured on 26 December with the news pack: a stored set added about 13 KB, not 4, about half of it old content files that nothing points at (see
+`../news_words_2026-12-25/README.md`). At that rate this whole pack would add about 80 MB from 400 MB, past the stop line. Write it in parts and
+watch the size.
+
 ## Undo
 
 `undo.sql` removes everything the script wrote, and stops if questions have already been rendered from it. Class, IPA and word forms that the script

@@ -12,6 +12,10 @@ is run.
     PYTHONPATH=. python scripts/backfill_word_asset_content.py --restore [--apply]   # undo
     PYTHONPATH=. python scripts/backfill_word_asset_content.py --orphans [--apply]   # unreferenced files
 
+--orphans leaves files younger than an hour: one written while the rows are being read looks
+unreferenced, and so does one uploaded ahead of its SQL (scratch_offline/upload_asset_files.py).
+Run it when no upload is under way or waiting for its SQL.
+
 Per sense (--apply): read the inline rows, write {asset_type: content} to
 {lang}/{sense_id}.{sha256[:16]}.json, read the file back and compare, then call
 word_assets_move_content, which sets content_path and clears content in ONE update per
@@ -37,15 +41,18 @@ import logging
 import os
 import sys
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from services import language_registry  # noqa: E402
 from services import word_asset_content as wac  # noqa: E402
 
 logger = logging.getLogger('backfill_word_asset_content')
 
 PAGE = 1000
 COLUMNS = 'id, sense_id, language_id, asset_type, content, content_path'
+ORPHAN_MIN_AGE = timedelta(hours=1)
 
 
 _has_path_column: bool | None = None
@@ -203,13 +210,21 @@ def run_restore(db, args) -> int:
 
 
 def run_orphans(db, args) -> int:
+    cutoff = datetime.now(timezone.utc) - ORPHAN_MIN_AGE  # fixed before the rows are read
     referenced = set()
     for _, rows in iter_senses(db):
         referenced |= {r['content_path'] for r in rows if r.get('content_path')}
-    orphans = []
-    for lang in sorted(set(wac.LANG_CODES.values())):
-        orphans += [o.path for o in wac.backend().list(f'{lang}/') if o.path not in referenced]
-    print(f'{len(referenced)} referenced files; {len(orphans)} unreferenced')
+    orphans, recent = [], 0
+    for lang in sorted(language_registry.codes(include_planned=True)):
+        for o in wac.backend().list(f'{lang}/'):
+            if o.path in referenced:
+                continue
+            if o.created_at is None or o.created_at >= cutoff:
+                recent += 1
+            else:
+                orphans.append(o.path)
+    print(f'{len(referenced)} referenced files; {len(orphans)} unreferenced; '
+          f'{recent} more left because they are new')
     for p in orphans[:10]:
         print('  ', p)
     if args.apply and orphans:
