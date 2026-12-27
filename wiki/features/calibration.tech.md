@@ -111,8 +111,8 @@ provenance of `cos_min` (`unrelated_median`, `unrelated_p95`, `pct_above_0_35`, 
 `notes`). RLS on, `SELECT` to `authenticated` and `service_role`.
 
 The band is 0.30 to 0.50 for Chinese and Japanese words and 0.25 to 0.45 for English ones, read from samples
-([[decisions/ADR-090-distractors-never-also-correct]]; `migrations/calibration_distractors_not_also_correct.sql`, not applied yet:
-until then the live ceiling is 0.77 and the older rules hold). The provenance columns describe the earlier floors.
+([[decisions/ADR-090-distractors-never-also-correct]]; `migrations/calibration_distractors_not_also_correct.sql`, applied 2026-12-27:
+before that the ceiling was 0.77). The provenance columns describe the earlier floors.
 
 ## API / RPC Surface
 

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- Word check: a wrong option can no longer be a meaning of the word shown
--- Status: NOT APPLIED. ADR-090.
+-- Status: applied live 2026-12-27 01:06 UTC. ADR-090.
 -- ============================================================================
 --
 -- WHY
