@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-26 · Pages: 399
+Last updated: 2026-12-27 · Pages: 400
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -274,6 +274,7 @@ Newest first. They record what was true on their date and are not updated.
 - [[reviews/ME-11-iso-migration-remaining]]: ME-11: ISO language codes, remaining patch
 - [[reviews/code-review-2026-05-24]]: Code Review — 2026-05-24
 - [[reviews/exercise-generation-audit-2026-06-07]]: Exercise Generation Pipeline Audit (2026-06-07)
+- [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]]: The app used as an HSK 7 / JLPT N2 learner: bugs, level and algorithm gaps, confusing screens
 - [[design/dt-feedback/option-1-focused-correction/SPEC]]: DT Feedback — Option 1: Focused Correction
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]]: DT Feedback — Option 2: Guided Self-Repair (hint ladder, retry before reveal)
 - [[design/dt-feedback/option-3-pattern-coach/SPEC]]: DT Feedback — Option 3: Pattern Coach

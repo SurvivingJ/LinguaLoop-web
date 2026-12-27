@@ -554,3 +554,7 @@ Owner: "Apply".
 
 ## [2026-12-27] maintenance | Unused word-asset content files deleted
 Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.
+
+## [2026-12-27] query | App walkthrough as an HSK 7 / JLPT N2 learner
+Owner asked for the app to be run on the test account (110fb390) as an advanced learner, noting what should change. No code changed; test-account rows written through normal app use. Most serious: the OpenRouter key here has expired, translation repair shows truncated reference sentences, and placement results do not reach test or word selection.
+Output filed as: [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
