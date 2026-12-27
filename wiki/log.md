@@ -583,3 +583,11 @@ Owner: "Do A,C,D,E,F" and "Add the katakana words" (TASK-1386). Applied live and
 
 ## [2026-12-27] maintenance | Unused word-asset content files deleted
 Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.
+
+## [2026-12-27] apply | Word-check options rebuilt; rest of the HSK4 / N3 review steps done
+Owner: "Yes, do all three" (TASK-1386, ADR-090).
+- `calibration_distractors_not_also_correct.sql` applied, then every definition option set rebuilt in about an hour. All Chinese and English words are filled; 51 to 53 Japanese words per pair have none and leave the word check.
+- **Read by hand:** 50 random words (25 ja/en, 25 zh/en). One has an arguable second answer (读: "to learn; to study"). In 3 of the Chinese ones two wrong options say nearly the same.
+- **Undo:** `data/exercise_repairs/word_check_options_backup_2026-12-27.json.gz` holds the old sets.
+- 16 tone tests regrouped (`data/zh_segmentation/2026-12-27_pinyin_regroup_backup.json.gz`). After the deploy of PR 147 the word clean-up found nothing left.
+- **Open:** the gold-set check of grader prompt v3, through Claude headless.
