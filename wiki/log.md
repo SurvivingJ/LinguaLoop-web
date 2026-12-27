@@ -594,3 +594,6 @@ Owner: "Yes, do all three" (TASK-1386, ADR-090).
 
 ## [2026-12-27] evaluation | Translation grader prompt v3 against v2, with Claude headless
 Owner: "Run the grader check with Claude headless". Page: [[evaluations/dt-prompt-v3-claude-2026-12-27]]. v3 no longer marks what the learner's prompt never said (0 of 25, before 25 of 25). Two weak points: the source check drops 12 of 24 real additions, and correct rewordings are flagged twice as often (12 against 6 of 152). The grader was not changed.
+
+## [2026-12-27] update | Translation grader prompt v4; TASK-1386 done
+Owner agreed to both fixes from the check. The source check covers omissions only, and prompt v4 says not to match the learner's text word by word. With Claude: 22 of 24 real additions found (12 before), correct rewordings flagged 6 of 152 (12 before), the gold set no worse. See [[evaluations/dt-prompt-v3-claude-2026-12-27]], [[decisions/ADR-091-grader-sees-the-prompt]]. Goes live with the next deploy.

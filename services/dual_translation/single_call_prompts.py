@@ -1,4 +1,4 @@
-"""Prompt + structured-output schema for the DT single-call grader (ADR-044), v3.
+"""Prompt + structured-output schema for the DT single-call grader (ADR-044), v4.
 
 History
 -------
@@ -24,7 +24,12 @@ v3 (2026-12-26, ADR-091) shows the grader the text the learner translated from (
 Before, it saw only the reference, so whatever the reference says beyond the prompt
 ("牙医叔叔" for "the dentist") was marked as left out. Every error also names the SRC
 words it rests on (``source_quote``), which ``single_call_grader._outside_source``
-checks for omissions and additions. NOT YET re-measured on the gold set.
+checks for omissions.
+
+v4 (2026-12-27, ADR-091) tells the model to use SRC for the meaning and not to match it
+word by word: v3 flagged two to three times as many correct rewordings as v2. For something
+extra ``source_quote`` is now always "". Measured with Claude, not with the live model:
+wiki/evaluations/dt-prompt-v3-claude-2026-12-27.md.
 
 The output order is deliberate: ``errors`` first, the two judgments last, so the
 added judgments cannot change what the model has already written for detection.
@@ -59,11 +64,11 @@ from __future__ import annotations
 from typing import Optional
 
 # Bump on ANY change to the strings, type lists, schema or request parameters below.
-PROMPT_VERSION = "dt-single-call/v3-source/2026-12-26"
+PROMPT_VERSION = "dt-single-call/v4-rewording/2026-12-27"
 
-PROMPT_VARIANT_BASE = "v3"
+PROMPT_VARIANT_BASE = "v4"
 # 2026-11-17: the data-boundary guard, sent ONLY to models outside the validated
-# pair (single_call_grader.VALIDATED_MODELS). Recorded as its own variant ("v3_guard").
+# pair (single_call_grader.VALIDATED_MODELS). Recorded as its own variant ("v4_guard").
 PROMPT_VARIANT_GUARD_SUFFIX = "_guard"
 
 # Temperature 0; strict json_schema response format. v1 used 600 tokens; v2 returns
@@ -100,13 +105,14 @@ NOT_ERRORS = """NOT errors (never report): true synonyms and equally good reword
 SOURCE_RULES = """The learner never saw REF. They translated SRC, the passage in their own language given in the user message. SRC decides what the translation has to say; REF is one good translation of it and may say more, or less, than SRC does.
 - Something only REF says (a title or form of address, a name, a detail, a time, an emphasis, a tone) is NOT missing from LRN: never report it, under any type.
 - Something LRN says because SRC says it (a subject, a pronoun, a detail) is NOT extra, even when REF leaves it out.
-- Do not lower naturalness or range for either."""
+- Do not lower naturalness or range for either.
+- Use SRC to check what LRN says, not how it says it. Do not match LRN to SRC word by word. A freer wording, another sentence structure, a neighbouring word of slightly different strength or shade, or a word that only spells out what the passage already makes clear is correct when a reader of LRN learns the same thing as a reader of SRC. Information that is wrong, missing or invented is still an error."""
 
 ERROR_FIELDS = """For each error give:
 - sentence: the sentence number.
 - learner_quote: the exact offending learner text, copied verbatim from that LRN sentence, as short as possible.
 - reference_quote: the exact REF text that learner_quote should have been, copied verbatim from that REF sentence, as short as possible - only the matching words, never the whole sentence. Replacing learner_quote with reference_quote must fix the error, so when a word is missing or extra, include the same neighbouring word in both quotes.
-- source_quote: the exact SRC words the error is about, copied verbatim from SRC, as short as possible. For something missing: the SRC words that say it (when the missing word is only needed for grammar, the SRC words of that phrase). For something extra: the SRC words that do say it. Use "" when SRC has no such words.
+- source_quote: the exact SRC words the error is about, copied verbatim from SRC, as short as possible. For something missing: the SRC words that say it (when the missing word is only needed for grammar, the SRC words of that phrase). For something extra: "", never the SRC words next to it. Use "" whenever SRC has no such words.
 - type: the error type id.
 - severity: minor, major or critical.
 - confidence: how sure you are that a careful native teacher would mark this as an error rather than accept it as a variant: high (certain), medium (probably), low (it could well be acceptable - such entries are not shown to the learner).

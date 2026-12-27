@@ -19,18 +19,20 @@ prompt says "The dentist said …", the reference 牙医叔叔说, and 牙医说
    there is no sentence prompt).
 2. The system prompt says that the learner never saw REF: REF is one good translation of SRC, and what only REF
    contains is not an error (prompt `dt-single-call/v3-source/2026-12-26`).
-3. The model names its evidence, and code checks it. Each error has a `source_quote`: the words of SRC it concerns. An
-   **omission** whose quote is empty or not in SRC is dropped; an **addition** whose quote is in SRC is dropped. The number
-   is stored in `grader_trace.single_call.dropped.outside_source`. No other error type is checked this way.
+3. The model names its evidence, and code checks it for omissions. Each error has a `source_quote`: the words of SRC it
+   concerns. An **omission** whose quote is empty or not in SRC is dropped, and the number is stored in
+   `grader_trace.single_call.dropped.outside_source`. No other error type is checked this way. (Until 2026-12-27 an **addition**
+   whose quote is in SRC was dropped too. That lost 12 of 24 real additions, because the model quotes neighbouring words.)
 4. When the prompt text cannot be read, the line says it is not available, the model judges against REF and nothing is
    dropped by rule 3.
 
 ## Consequences
 - Still reference-first ([[decisions/ADR-088-reference-first-grading]]): Tier 0, the alignment and the corrections use
   REF as before. The prompt text only decides what counts as missing or extra.
-- **Measured 2026-12-27 with Claude, not with the live model** ([[evaluations/dt-prompt-v3-claude-2026-12-27]]): the four kinds of
-  case behave as meant except one. Rule 3 also drops about half of the real additions, because the model quotes neighbouring
-  prompt words. Correct rewordings are flagged somewhat more often than with v2. Changing either waits for the owner.
+- Prompt v4 (`dt-single-call/v4-rewording/2026-12-27`, 2026-12-27) adds that SRC is for the meaning and must not be matched word by word:
+  v3 flagged about twice as many correct rewordings as v2.
+- **Measured 2026-12-27 with Claude, not with the live model** ([[evaluations/dt-prompt-v3-claude-2026-12-27]]): v4 marks nothing
+  that the prompt explains, keeps the real omissions and additions, and flags correct rewordings about as often as v2.
 - A model that gives a wrong quote for a real omission loses that error. This is the side we prefer: a missed error
   costs less than a penalty for words the learner was never shown.
 - Stored errors are not re-graded. Whether an old error is of this kind needs the meaning compared, which code cannot do;

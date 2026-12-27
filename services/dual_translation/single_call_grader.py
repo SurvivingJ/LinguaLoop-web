@@ -835,8 +835,8 @@ def _decode(
     correction, explanation_rejections}. An entry is dropped - always counted and
     logged, never silently - when it is not an object or its severity is not in
     the enum (``invalid_entry``), when its type is neither in the hardcoded list
-    nor a legacy alias of one (``unknown_type``), when it blames the learner for what
-    the text they translated from does or does not say (``outside_source``), when its learner quote cannot be
+    nor a legacy alias of one (``unknown_type``), when it blames the learner for
+    leaving out what the text they translated from does not say (``outside_source``), when its learner quote cannot be
     located AND it names no usable sentence (``span_unlocatable``), or when the
     shared ``_decode_error`` validation rejects it (``decode_rejected``). An entry
     the model itself marked confidence = low is withheld (``low_confidence``)."""
@@ -997,15 +997,15 @@ def _decode(
 
 
 def _outside_source(entry: dict, subtype: str, source_text: Optional[str]) -> bool:
-    """True for an omission of something the learner's prompt does not say, and for an
-    addition of something it does say. The model names the prompt words an error rests on
-    (``source_quote``); only words that are really in the prompt count. Without a prompt
-    text, or from an answer without that field, nothing can be checked."""
+    """True for an omission of something the learner's prompt does not say. The model names
+    the prompt words an error rests on (``source_quote``); only words that are really in the
+    prompt count. Without a prompt text, or from an answer without that field, nothing can be
+    checked. Additions are left to the model: it quotes the words next to the added ones, so
+    this check threw away half of the real ones (ADR-091, measured 2026-12-27)."""
     quote = entry.get("source_quote")
-    if not source_text or not isinstance(quote, str) or subtype not in ("omission", "addition"):
+    if not source_text or not isinstance(quote, str) or subtype != "omission":
         return False
-    said = _bare(quote) != "" and _bare(quote) in _bare(source_text)
-    return said if subtype == "addition" else not said
+    return _bare(quote) == "" or _bare(quote) not in _bare(source_text)
 
 
 def _bare(text: str) -> str:

@@ -1077,7 +1077,7 @@ class TestTraceAndAssets:
         assert sc['used'] is True and sc['path'] == 'primary'
         assert sc['model'] == PRIMARY and sc['provider'] == 'TestProvider'
         assert sc['prompt_version'] == sc_prompts.PROMPT_VERSION
-        assert sc['prompt_variant'] == 'v3'
+        assert sc['prompt_variant'] == 'v4'
         assert sc['parse_status'] == 'ok'
         assert sc['usage'] == {'in': 1700, 'out': 60, 'cached': 1024, 'reasoning': 0}
         assert sc['cost_usd'] == pytest.approx(0.00006)
@@ -1226,7 +1226,7 @@ class TestPrompt:
 
     def test_prompt_version_was_bumped_from_the_track_b_port(self):
         assert sc_prompts.PROMPT_VERSION != 'dt-single-call/p1_expl/2026-11-14'
-        assert sc_prompts.PROMPT_VERSION.startswith('dt-single-call/v3')
+        assert sc_prompts.PROMPT_VERSION.startswith('dt-single-call/v4')
 
     def test_error_instructions_come_before_the_judgment_instructions(self):
         for l2 in ('en', 'zh', 'ja'):
@@ -1270,13 +1270,13 @@ class TestSource:
         contract, _ = self._errors(monkeypatch, self._omission('the Dentist said'))
         assert [e['subtype'] for e in contract['errors']] == ['omission']
 
-    @pytest.mark.parametrize('quote,kept', [('They', []), ('', ['addition'])])
-    def test_an_addition_is_an_error_only_when_the_prompt_does_not_say_it(self, monkeypatch, logged, quote, kept):
+    @pytest.mark.parametrize('quote', ['', 'bag'])
+    def test_an_addition_is_kept_even_when_the_model_quotes_the_words_next_to_it(self, monkeypatch, logged, quote):
         _use_model(monkeypatch, {PRIMARY: {'errors': [
-            {**_entry(1, '彼らは', 'addition', 'minor', ref=''), 'source_quote': quote}]}})
-        contract = _grade('カバンに入れます。', '彼らはカバンに入れます。', 'ja',
+            {**_entry(1, '赤い', 'addition', 'minor', ref=''), 'source_quote': quote}]}})
+        contract = _grade('カバンに入れます。', '赤いカバンに入れます。', 'ja',
                           source_text='They put it in their bag.')
-        assert [e['subtype'] for e in contract['errors']] == kept
+        assert [e['subtype'] for e in contract['errors']] == ['addition']
 
     def test_without_a_prompt_text_nothing_is_dropped(self, monkeypatch, logged):
         contract, _ = self._errors(monkeypatch, self._omission(''), src=None)

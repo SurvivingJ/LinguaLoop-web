@@ -468,7 +468,7 @@ configured flow ──> its contract + grader_trace.single_call{used:false, path
 
 - Modules: `services/dual_translation/single_call_grader.py` (flow, decode, span location, trace,
   asset records), `single_call_prompts.py` (prompt + schema + hardcoded type list,
-  `PROMPT_VERSION = "dt-single-call/v3-source/2026-12-26"`), `sentence_pairs.py` (sentence
+  `PROMPT_VERSION = "dt-single-call/v4-rewording/2026-12-27"`), `sentence_pairs.py` (sentence
   split + alignment).
 - Request: system prompt = task, "not errors" paragraph, error fields, per-L2 type list, severity
   rubric, then the judgment instructions and the rubric's naturalness/range band descriptors for
@@ -488,8 +488,8 @@ configured flow ──> its contract + grader_trace.single_call{used:false, path
 2. **Type.** In the hardcoded list for the L2 → kept. A v5 slug that the taxonomy's
    `legacy_aliases` maps onto a listed type → mapped, counted (`type_aliased`) and logged. Anything
    else → dropped (`unknown_type`) and logged.
-   Then an omission whose `source_quote` is empty or not in SRC, and an addition whose `source_quote` is in
-   SRC, is dropped (`outside_source`, ADR-091): the reference says more, or less, than the learner was shown.
+   Then an omission whose `source_quote` is empty or not in SRC is dropped (`outside_source`, ADR-091): the
+   reference says more than the learner was shown. Additions are left to the model.
 3. **Confidence** high / medium / low → 0.9 / 0.6 / 0.3 (`confidence`, `confidence_label`). A bare
    number in [0, 1] is accepted and bucketed. Unusable → 0.5, label null, counted
    (`defaulted.confidence`). An entry marked `low` is withheld: not in `errors`, not scored, counted

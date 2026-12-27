@@ -4,9 +4,7 @@ type: evaluation
 status: complete
 last_updated: 2026-12-27
 open_questions:
-  - "OPEN: Drop the source check for additions (recommended below)? Owner decision."
-  - "OPEN: Reword the prompt so that a free rewording is flagged less often? Owner decision."
-  - "OPEN: openai/gpt-6-luna, the live model, has not been measured on v3."
+  - "OPEN: openai/gpt-6-luna, the live model, has not been measured on v3 or v4."
 ---
 
 # Translation grader, prompt v3: does showing the learner's prompt help?
@@ -55,18 +53,33 @@ v2, and does it do harm elsewhere?
 3. **Free rewording is flagged more often**, 12 against 6 of 152 sentences in both runs, nearly all `minor` ("相当 is
    weaker than very"). The numbers are small, but it repeated. The likely cause is that the model now compares each word with the prompt.
 
-## Recommendation
-- Keep v3.
-- Limit `_outside_source` to omissions.
-- Then try one more sentence in the prompt for rewordings, and measure it on the reworded set before it goes live.
+## Follow-up the same day: prompt v4
+The owner agreed to both fixes. The code now checks omissions only. The prompt says to use the learner's text for the meaning
+and not to match it word by word, and asks for an empty `source_quote` for additions. The wording was written after reading the false flags
+in the heavily reworded set, so the 60 **moderately** reworded items (93 correct reworded sentences), not looked at before,
+are the fairer test. It was the first wording tried.
+
+| Haiku | v2 | v3 | v4 |
+|---|---|---|---|
+| Left out what the prompt never said, marked wrong | 25/25 | 0/25 | **0/25** |
+| Left out what the prompt says, found | 25/25 | 25/25 | **25/25** |
+| Added what the prompt does say, marked wrong | 19/24 | 0/24 | **0/24** |
+| Added what nobody said, found | 20/24 | 12/24 | **22/24** (2 withheld as low confidence) |
+| Gold: precision / recall; correct items flagged | .99 / .82; 0/30 | .99 / .84; 0/30 | **.99 / .85; 0/30** |
+| Heavily reworded, correct sentences flagged of 152, two runs | 6, 6 | 12, 12 | **6, 6** |
+| Moderately reworded, the same of 93, two runs | 4, 6 | 13, 12 | **8, 7** |
+| Moderately reworded: recall, two runs | .84, .88 | .86, .88 | **.86, .86** |
+
+v4 is better than v3 everywhere and loses no recall. On the moderately reworded items it may still flag one or two sentences more than v2;
+that is within what two runs of the same prompt differ by.
 
 ## Limitations
-Seeded errors and synthetic texts, no real submissions. One run on gold and on the pairs. Results for the live model may differ,
+Seeded errors and synthetic texts, no real submissions. One run on gold and on the pairs; v4 on the pairs with Haiku only. Results for the live model may differ,
 above all how it fills `source_quote`.
 
 ## Raw data
 `data/eval/dt_prompt_v3_2026-12-27/`: `build_items.py`, `run.py`, `analyse.py`, `pairs.json`, `built.json` and one JSON line per graded
-item. Reproduce v2 with a checkout of `4654ec3f~1`.
+item. Reproduce v2 with a checkout of `4654ec3f~1`, v3 with `4654ec3f`.
 
 ## Related Pages
 - [[decisions/ADR-091-grader-sees-the-prompt]] · [[decisions/ADR-044-dt-single-call-generative-grader]]

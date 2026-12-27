@@ -1,6 +1,6 @@
 """Grade the sets through a tree's own production code, with `claude -p` as the model.
 
-    python run.py TREE LABEL MODEL SET SHARD/N      # SET: gold | heavy | pairs
+    python run.py TREE LABEL MODEL SET SHARD/N      # SET: gold | heavy | moderate | pairs
 TREE is a checkout: the current one (v3) or one from before ADR-091 (v2). The production prompt, schema,
 severity rule and decoding of openai/gpt-6-luna are used; only the call itself is replaced. Reads the live rubric,
 writes nothing to the database.
@@ -44,10 +44,10 @@ def items():
             for it in json.load(open(f'{REPO}/tests/fixtures/dt_gold_v6/{l2}.json')):
                 if '_v6_' not in it['id']:
                     yield l2, it, src[l2, it['reference']]
-    elif SET == 'heavy':
+    elif SET in ('heavy', 'moderate'):
         for line in open(f'{REPO}/data/eval/dt_decision_2026-11-14/track_e/stress_set.jsonl'):
             it = json.loads(line)
-            if it['level'] == 'heavy':
+            if it['level'] == SET:
                 yield it['lang'], it, src[it['lang'], it['reference']]
     else:
         for it in json.load(open(f'{HERE}/pairs.json')):

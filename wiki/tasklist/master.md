@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 ---
 
 # Master Task List
@@ -12,9 +12,9 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 105 |
-| `[~]` Started | 21 |
+| `[~]` Started | 20 |
 | `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 313 |
+| `[x]` Done, in files that still have open work | 314 |
 | Won't do or replaced | 6 |
 
 ## Worth a decision first
@@ -184,7 +184,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1375 | New exercises have not been written on the live server since November | [?] Waiting | S | owner: OpenRouter key and credit |
-| TASK-1386 | Thirteen further findings of the HSK4 / N3 review | [~] Started | XL | owner: approve the data steps |
 
 ### Chinese grammar drills
 [[tasklist/grammar-drills.tasks]] · 7 of 16 done
