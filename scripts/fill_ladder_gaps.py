@@ -176,8 +176,9 @@ def fill(db, gap, attempts: int, apply: bool) -> str:
     if apply and rows:
         store.write_sense(db, sid, lang, insert_rows=rows)
         pipeline = VocabAssetPipeline(db)
-        for asset_type, content in changed.items():
-            pipeline._store_asset(sid, lang, asset_type, content, 'fill_ladder_gaps', str(uuid4()))
+        pipeline._store_assets(sid, lang, str(uuid4()), [
+            {'asset_type': asset_type, 'content': content, 'model_used': 'fill_ladder_gaps'}
+            for asset_type, content in changed.items()])
     kinds = ', '.join(f'L{r["ladder_level"]} {r["exercise_type"]}' for r in rows)
     return (f'{"wrote" if apply else "would write"} {len(rows)}: {kinds or "none"}'
             + (f'; STILL MISSING {sorted(left)}' if left else ''))

@@ -583,3 +583,6 @@ Owner: "Do A,C,D,E,F" and "Add the katakana words" (TASK-1386). Applied live and
 
 ## [2026-12-27] maintenance | Unused word-asset content files deleted
 Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.
+
+## [2026-12-27] fix | A sense's word assets are written with one content file
+`word_asset_content.row_fields` (one file per row) became `fields_for_rows`; `VocabAssetPipeline._store_assets` writes a batch. The generator, `upload_exercises.py`, `fill_ladder_gaps.py` and `apply_zh_hsk_exercises.py` pass a sense's assets together. Generation still writes the core first, so it leaves one unused file per word instead of six.
