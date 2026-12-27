@@ -73,7 +73,7 @@ User K=32, Test K=16. Tests move at half the rate of users because each test is 
 
 ### Retry-Slot Reduced-Volatility Factor (2026-05-15)
 
-Implemented in [migrations/archive/process_test_submission_reduced_repeats.sql](../../migrations/archive/process_test_submission_reduced_repeats.sql) (archived; the live function body is now in [migrations/process_test_submission_set_based_grading.sql](../../migrations/process_test_submission_set_based_grading.sql)). A repeat attempt earns reduced ELO iff all of:
+Implemented in [migrations/archive/process_test_submission_reduced_repeats.sql](../../migrations/archive/process_test_submission_reduced_repeats.sql) (archived; the live function body is now in [migrations/archive/process_test_submission_set_based_grading.sql](../../migrations/archive/process_test_submission_set_based_grading.sql)). A repeat attempt earns reduced ELO iff all of:
 
 1. `is_first_attempt = false` (counted from `test_attempts`).
 2. The test currently appears in today's `daily_test_loads.test_ids` for this user and language with `slot_type = 'retry'` (JSONB element scan via `jsonb_array_elements`).

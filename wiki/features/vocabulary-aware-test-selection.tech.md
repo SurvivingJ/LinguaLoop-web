@@ -335,7 +335,7 @@ the before/after check in §5.
 not to change K, not to add a guard. Live has drifted from repo
 (the CR-04 drift); the canonical body was the partG
 migration and the live definition must be re-read via `pg_get_functiondef`
-before anyone touches it. This feature does not need to. Update 2026-11-23: the repo and live bodies now agree; the canonical file is `migrations/process_test_submission_set_based_grading.sql` (live; set-based grading, rating rows read `FOR UPDATE`).
+before anyone touches it. This feature does not need to. Update 2026-11-23: the repo and live bodies now agree; the canonical file is `migrations/archive/process_test_submission_set_based_grading.sql` (live; set-based grading, rating rows read `FOR UPDATE`).
 
 ---
 

@@ -341,3 +341,9 @@ outside this change).
 | `prestudy_plan_inputs_definition_mode.sql` (+`_rollback`) | `prestudy_plan_inputs(uuid,smallint,uuid[])` | `stated_level_ability.sql` | live body hash equals the new file's (`'stated_level'` key present) |
 | `task747_apply_calibration_to_skill_ratings.sql` | `apply_calibration_to_skill_ratings(uuid,smallint)` | `stated_level_ability.sql` | live body hash equals the new file's (`'stated_level_seed'` in G6) |
 | `task748_get_recommended_tests_vocab_aware.sql` | `selection_vocab_ability(uuid,smallint,timestamptz)`, `recommended_tests_ranked(uuid,smallint,smallint,numeric,timestamptz)`; `get_recommended_tests(uuid,smallint,smallint)` | `stated_level_ability.sql`; `dictation_cap_cjk_word_count.sql` | live body hashes equal the canonical files' |
+
+## 2026-12-27 — prestudied retry at half weight (TASK-1392)
+
+| Archived file | Defined object | Now lives in (canonical) | Live marker checked |
+|---|---|---|---|
+| `process_test_submission_set_based_grading.sql` | `process_test_submission(uuid,uuid,smallint,smallint,jsonb,boolean,uuid,boolean,boolean)` | `prestudied_retry_half_weight.sql` | live body hash equals the new file's (`Prestudied retry (TASK-1392)` in the retry branch) |
