@@ -2,6 +2,7 @@
 questions read per submit, distractor fetching, explicit columns, the content
 cache, server-side withholding and self-scored count validation."""
 
+import threading
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -74,7 +75,6 @@ def reads(db, table):
 class TestInitLadders:
     def _db(self, **extra):
         rows = {
-            'user_vocabulary_knowledge': [{'sense_id': 1, 'p_known': 0.8}],
             'dim_word_senses': [
                 {'id': 1, 'dim_vocabulary': {'semantic_class': 'concrete_noun'}},
                 {'id': 2, 'dim_vocabulary': {'semantic_class': ''}},
@@ -106,18 +106,18 @@ class TestInitLadders:
 
     def test_same_rows_as_one_call_per_sense(self):
         db = self._db()
-        rows = LadderService(db).init_ladders('u', [1, 2, 3], 1)
+        rows = LadderService(db).init_ladders('u', [1, 2, 3], 1, {1: 0.8})
         assert self._strip(rows) == self._strip(self._single_rows([1, 2, 3]))
 
-    def test_three_reads_and_one_upsert(self):
+    def test_reads_side_by_side_and_one_upsert(self):
         db = self._db()
-        LadderService(db).init_ladders('u', [1, 2, 3], 1)
-        # knowledge, senses and exercise-level reads, the plan-timezone read
-        # for the intro fields, and one upsert.
+        LadderService(db).init_ladders('u', [1, 2, 3], 1, {1: 0.8})
+        # senses and exercise-level reads, the plan-timezone read for the intro
+        # fields, and one upsert. The ratings come from the caller.
         # The reads run side by side, so only their set and the closing write are fixed.
         tables = [q.table for q in db.queries]
         assert sorted(tables[:-1]) == [
-            'dim_word_senses', 'exercises', 'user_study_plans', 'user_vocabulary_knowledge']
+            'dim_word_senses', 'exercises', 'user_study_plans']
         assert tables[-1] == 'user_word_ladder'
         writes = [q.write for q in db.queries if q.write]
         assert len(writes) == 1 and writes[0][0] == 'upsert'
@@ -129,7 +129,7 @@ class TestInitLadders:
                 raise RuntimeError('boom')
             return []
         db = self._db(user_word_ladder=ladder)
-        rows = LadderService(db).init_ladders('u', [1, 2, 3], 1)
+        rows = LadderService(db).init_ladders('u', [1, 2, 3], 1, {1: 0.8})
         assert [r['sense_id'] for r in rows] == [1, 3]
 
     def test_seed_ladder_skips_existing_and_batches(self):
@@ -138,10 +138,10 @@ class TestInitLadders:
         with patch.object(LadderService, 'init_ladders', return_value=[{}]) as init:
             svc.seed_ladder('u', 1, [
                 {'out_sense_id': 1, 'out_status': 'learning'},
-                {'out_sense_id': 2, 'out_status': 'encountered'},
+                {'out_sense_id': 2, 'out_status': 'encountered', 'out_p_known_after': 0.4},
                 {'out_sense_id': 3, 'out_status': 'known'},
             ])
-        init.assert_called_once_with('u', [2], 1)
+        init.assert_called_once_with('u', [2], 1, {2: 0.4})
 
 
 # ---------------------------------------------------------- distractors
@@ -187,9 +187,11 @@ class TestTrackVocabulary:
         )
         svc = VocabularyKnowledgeService(db)
         order = []
-        svc._auto_create_flashcards = lambda *a: order.append('flashcards')
-        svc._seed_ladder_for_new_words = lambda *a: order.append('ladder')
-        svc._trigger_frequency_inference = lambda *a: order.append('frequency')
+        here = threading.current_thread()
+        where = lambda step: step if threading.current_thread() is here else f'{step} beside'
+        svc._auto_create_flashcards = lambda *a: order.append(where('flashcards'))
+        svc._seed_ladder_for_new_words = lambda *a: order.append(where('ladder'))
+        svc._trigger_frequency_inference = lambda *a: order.append(where('frequency'))
         svc.apply_contextual_inference = lambda **k: order.append(('contextual', k['question_rows'])) or 0
         rpc_result = {'question_results': [{'question_id': 'q1', 'is_correct': True}],
                       'score': 1, 'total_questions': 1, 'attempt_id': 'a'}
@@ -206,16 +208,49 @@ class TestTrackVocabulary:
         assert reads(db, 'questions') == []
         assert ('contextual', rows) in order
 
-    def test_side_effects_run_when_deferred(self):
-        _, order, _, _ = self._run([{'out_sense_id': 5, 'out_status': 'learning'}], [])
-        assert 'flashcards' in order and 'ladder' in order and 'frequency' not in order
+    KNOWN = [{'out_sense_id': 5, 'out_status': 'known',
+              'out_p_known_before': 0.5, 'out_p_known_after': 0.95}]
 
-    def test_original_order_when_a_word_becomes_known(self):
-        updates = [{'out_sense_id': 5, 'out_status': 'known',
-                    'out_p_known_before': 0.5, 'out_p_known_after': 0.95}]
-        _, order, _, _ = self._run(updates, [])
+    def test_cards_and_ladder_never_hold_up_the_answer(self):
+        """Also when a word becomes known, which used to run every step in a row."""
+        _, order, _, _ = self._run(self.KNOWN, [])
+        assert all(step in order for step in ('flashcards beside', 'ladder beside', 'frequency'))
+
+    def test_contextual_inference_follows_frequency_inference(self):
+        """They write the same rows."""
+        _, order, _, _ = self._run(self.KNOWN, [])
+        assert order.index('frequency') < order.index(next(o for o in order if o[0] == 'contextual'))
+
+    def test_every_step_runs_here_without_a_pending_list(self):
+        _, order, _, _ = self._run(self.KNOWN, None)
         assert order[:3] == ['flashcards', 'ladder', 'frequency']
-        assert order[3][0] == 'contextual'
+
+    @staticmethod
+    def _became_known(*sense_ids):
+        return [{'out_sense_id': s, 'out_p_known_before': 0.5, 'out_p_known_after': 0.9 + s / 1000}
+                for s in sense_ids]
+
+    @pytest.mark.parametrize('frequencies, asked', [
+        ({5: 4.1, 6: 2.5, 7: None}, 6),         # the rarest word reaches what the others would
+        ({5: None, 6: None, 7: None}, None),
+    ])
+    def test_several_known_words_need_one_inference(self, frequencies, asked):
+        db = FakeDB({'dim_word_senses': [
+            {'id': s, 'dim_vocabulary': {'frequency_rank': f}} for s, f in frequencies.items()]})
+        VocabularyKnowledgeService(db).infer_from_frequency('u', 1, self._became_known(5, 6, 7))
+        assert [(p['p_known_sense_id'], p['p_new_p_known']) for _, p in db.rpc_calls] == (
+            [(asked, 0.9 + asked / 1000)] if asked else [])
+
+    def test_one_known_word_needs_no_frequency_read(self):
+        db = FakeDB()
+        VocabularyKnowledgeService(db).infer_from_frequency('u', 1, self._became_known(5))
+        assert db.queries == [] and len(db.rpc_calls) == 1
+
+    def test_no_word_became_known(self):
+        db = FakeDB()
+        VocabularyKnowledgeService(db).infer_from_frequency(
+            'u', 1, [{'out_sense_id': 5, 'out_p_known_before': 0.95, 'out_p_known_after': 0.97}])
+        assert db.queries == [] and db.rpc_calls == []
 
     def test_explanations_come_from_the_same_rows(self):
         result = {'question_results': [{'question_id': 'q1'}, {'question_id': 'q2'}]}

@@ -95,11 +95,12 @@ class TestGetDueCards:
             },
         }
 
-    def _get_due(self, client, auth_headers, rows, query=''):
+    def _get_due(self, client, auth_headers, rows, query='', known=()):
         db_mock = MagicMock()
         chain = _make_chain(rows)
         db_mock.table.return_value = chain
-        with patch('routes.flashcards.get_db', return_value=db_mock):
+        with patch('routes.flashcards.get_db', return_value=db_mock), \
+                patch('routes.flashcards.known_new_cards', return_value=set(known)):
             resp = client.get(
                 f'/api/flashcards/due?language_id=1{query}',
                 headers=auth_headers,
@@ -120,6 +121,15 @@ class TestGetDueCards:
         # call: the shared mock chain also serves the gloss lookup's
         # users read, which limits to 1.)
         assert chain.limit.call_args_list[0] == call(3)
+
+    def test_new_cards_of_known_words_are_left_out_and_do_not_use_up_the_cap(
+            self, client, auth_headers):
+        resp, _db, chain = self._get_due(
+            client, auth_headers, [self._card(i) for i in range(4)], '&limit=2', known=[0, 2])
+        data = resp_json(resp)
+        assert [c['card_id'] for c in data['cards']] == [1, 3]
+        assert data['truncated'] is False
+        assert chain.limit.call_args_list[0] == call(5)
 
     def test_exactly_at_limit_is_not_truncated(self, client, auth_headers):
         rows = [self._card(i) for i in range(2)]
@@ -149,6 +159,7 @@ class TestGetDueCards:
         db_mock.table.return_value = _make_chain([])
         gloss = 'services.vocabulary.gloss_lookup'
         with patch('routes.flashcards.get_db', return_value=db_mock), \
+                patch('routes.flashcards.known_new_cards', return_value=set()), \
                 patch(f'{gloss}.get_user_definition_language_id',
                       side_effect=AssertionError('gloss lookup ran')), \
                 patch(f'{gloss}.apply_definition_language_preference',
@@ -200,7 +211,8 @@ class TestGetDueCards:
             db_mock = MagicMock()
             chain = _make_chain([card])
             db_mock.table.return_value = chain
-            with patch('routes.flashcards.get_db', return_value=db_mock):
+            with patch('routes.flashcards.get_db', return_value=db_mock), \
+                    patch('routes.flashcards.known_new_cards', return_value=set()):
                 resp = client.get('/api/flashcards/due?language_id=3', headers=auth_headers)
         return resp_json(resp)['cards'][0], db_mock, chain
 

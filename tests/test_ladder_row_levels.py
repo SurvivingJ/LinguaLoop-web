@@ -59,7 +59,7 @@ def test_a_proper_noun_does_not_stop_the_other_words_being_seeded(monkeypatch):
     db, written = _db()
     monkeypatch.setattr(LadderService, '_intro_fields', lambda self, u, lang: {})
 
-    rows = LadderService(db).init_ladders('u1', [1, 3], 3)
+    rows = LadderService(db).init_ladders('u1', [1, 3], 3, {})
 
     assert [r['sense_id'] for r in rows] == [1]
     assert written[0]['active_levels'] == SEVEN

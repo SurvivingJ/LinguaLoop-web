@@ -27,7 +27,7 @@ from services.day_boundary import is_valid_timezone
 # sent with only a template_id it has always been ignored.)
 _UPDATE_ONLY_FIELDS = (
     'daily_minutes', 'weekday_shape', 'skill_weight_overrides', 'timezone',
-    'excluded_modules', 'budget_scope', 'new_words_per_day',
+    'excluded_modules', 'budget_scope', 'new_words_per_day', 'stated_level',
 )
 
 
@@ -97,6 +97,8 @@ class StudyPlanUpdate(BaseModel):
     #: Vocabulary review off is allowed: all new words then go to the tail.
     new_words_per_day: Annotated[StrictInt, Field(ge=0, le=50)] = None
     excluded_modules: List[StrictStr] = None
+    #: The exam level the learner says they are at (services.stated_level).
+    stated_level: StrictStr = None
 
     @field_validator('weekday_shape', mode='plain')
     @classmethod
@@ -138,6 +140,7 @@ _MESSAGES = {
     'weekday_shape': "weekday_shape must be 7 non-negative floats summing > 0",
     'skill_weight_overrides': "skill_weight_overrides must be {skill: float in [0.5, 2.0]}",
     'template_id': "template_id must be int",
+    'stated_level': "stated_level must be a string",
     'prestudy_mode': "prestudy_mode must be 'auto', 'ask' or 'off'",
     'budget_scope': "budget_scope must be 'tests_and_review' or 'tests_only'",
     'new_words_per_day': "new_words_per_day must be int in [0, 50]",

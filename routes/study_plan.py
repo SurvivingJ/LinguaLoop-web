@@ -7,17 +7,21 @@ Endpoints (all require auth):
          plus the Daily-session card inputs: available_modules,
          minutes_per_new_word, typical_day, governor, forecast,
          today_new_words_shortfall.
+  GET  /api/study-plan/level?language_id=L
+       → { stated_level, levels, measured }: the stated level, the choices, and
+         whether a word check has measured the learner's vocabulary.
   PUT  /api/study-plan
        Body: { language_id, daily_minutes?, weekday_shape?,
                skill_weight_overrides?, template_id?, timezone?,
                excluded_modules?, budget_scope?, new_words_per_day?,
-               prestudy_mode? }
+               prestudy_mode?, stated_level? }
        → updates whichever fields are present; updated_at touched via trigger.
        If only template_id is given, also resets daily_minutes from the
        template (delegates to apply_study_plan_template).
        A change to excluded_modules / budget_scope / new_words_per_day
        recomputes the learner-local current week and rebuilds today's
-       session (best-effort); the response carries session_rebuilt.
+       session (best-effort); a new stated_level rebuilds today's session.
+       The response carries session_rebuilt.
   POST /api/study-plan/recompute
        Body: { language_id }
        → manual Tier B recompute for the current week. Returns the persisted
@@ -45,8 +49,9 @@ from routes.common import get_db
 from models.study_plan import (
     InvalidStudyPlanRequest, StudyPlanTemplateApply, parse_study_plan_request,
 )
+from services import prestudy, welcome
 from services import study_plan_settings as _settings
-from services.day_boundary import plan_today
+from services.day_boundary import plan_row, plan_today
 from services.study_plan_settings import monday_of as _monday_of  # noqa: F401  (earlier import path)
 from utils.responses import (
     api_errors, ApiResponse, api_error, api_success, bad_request, not_found, server_error,
@@ -75,6 +80,29 @@ def get_study_plan(language_id: int) -> ApiResponse:
     if overview is None:
         return not_found("No study plan for this language")
     return api_success(overview)
+
+
+# ---------------------------------------------------------------------------
+# GET /api/study-plan/level?language_id=L
+# ---------------------------------------------------------------------------
+
+@study_plan_bp.route('/level', methods=['GET'])
+@supabase_jwt_required
+@api_errors("Failed to fetch your level")
+@require_language_id
+def get_level(language_id: int) -> ApiResponse:
+    """The level the learner stated for one language and the levels to choose from. ``measured``: a word
+    check has measured their vocabulary, which then decides instead. Changed with PUT ``stated_level``."""
+    db = get_db()
+    user_id = g.current_user_id
+    plan = plan_row(db, user_id, language_id)
+    if plan is None:
+        return not_found("No study plan for this language")
+    return api_success({
+        'stated_level': plan.get('stated_level'),
+        'levels': welcome.level_choices(language_id),
+        'measured': prestudy.measured_ability(db, user_id, language_id) is not None,
+    })
 
 
 # ---------------------------------------------------------------------------

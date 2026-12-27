@@ -22,6 +22,8 @@
   const CODE_TO_ID = LANGS.codeToId();
   //: A fully right word stays on screen this long, then moves on (as the check).
   const CORRECT_PAUSE_MS = 450;
+  //: An answer still unsaved after this long gets a line saying so.
+  const SLOW_SAVE_MS = 2000;
   //: The band strip draws one dot per 5% of the check's word pool.
   const BAND_DOTS = 20;
   // The exam scale each language's levels belong to.
@@ -119,6 +121,7 @@
     prompt: $('plcPrompt'),
     instruction: $('plcInstruction'),
     options: $('plcOptions'),
+    saving: $('plcSaving'),
     reveal: $('plcReveal'),
     result: $('plcResult'),
     message: $('plcMessage'),
@@ -621,10 +624,15 @@
       position: position,
       latency_ms: latency,
     };
+    const slow = setTimeout(function () {
+      el.saving.hidden = false;
+    }, SLOW_SAVE_MS);
     let r = await call('POST', '/answer', body);
     // A network (or server) error is retried once with the same answer: the
     // RPC rejects a second grading of one item, so this is safe.
     if (!r.ok && (r.network || r.status >= 500)) r = await call('POST', '/answer', body);
+    clearTimeout(slow);
+    el.saving.hidden = true;
     if (state.item !== item || state.view !== 'item') return; // ended meanwhile
     if (!r.ok || !r.data) return answerFailed(r);
     handleAnswer(r.data, item, position);
@@ -1229,14 +1237,15 @@
     }
 
     // An abandoned placement that had enough answers has a result the learner
-    // has not seen: show it first, once (/latest marks it seen).
+    // has not seen: show it first, once (/latest marks it seen). Not after the
+    // welcome: the learner has just stated a level and was promised a check.
     const latest = (
       await Promise.all([call('GET', '/latest?word_language_id=' + state.lang), ready])
     )[0];
     setHeader();
     if (latest.status === 404) return showUnavailable();
     if (latest.ok && latest.data && latest.data.levels) state.levels = latest.data.levels;
-    if (latest.ok && latest.data && latest.data.result && latest.data.unseen) {
+    if (!FROM_WELCOME && latest.ok && latest.data && latest.data.result && latest.data.unseen) {
       return showResult(
         latest.data.result,
         resultOpts(latest.data, { sessionId: latest.data.session_id || null, unseen: true })

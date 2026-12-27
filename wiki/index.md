@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-26 · Pages: 404
+Last updated: 2026-12-27 · Pages: 406
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -203,6 +203,7 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 - [[decisions/ADR-091-grader-sees-the-prompt|ADR-091]]: Translation repair marks only what is wrong, and says why
 - [[decisions/ADR-092-japanese-usual-spelling-on-screen|ADR-092]]: Japanese words are shown in their everyday spelling
 - [[decisions/ADR-093-day-fits-its-minutes|ADR-093]]: A day fits its minutes, rotates its skills, and teaches only unknown words
+- [[decisions/ADR-094-stated-level-stands-in-for-ability|ADR-094]]: The stated level stands in for a measured ability, and a placement measures it
 
 ## Measurements
 
@@ -279,6 +280,7 @@ Newest first. They record what was true on their date and are not updated.
 - [[reviews/ME-11-iso-migration-remaining]]: ME-11: ISO language codes, remaining patch
 - [[reviews/code-review-2026-05-24]]: Code Review — 2026-05-24
 - [[reviews/exercise-generation-audit-2026-06-07]]: Exercise Generation Pipeline Audit (2026-06-07)
+- [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]]: The app used as an HSK 7 / JLPT N2 learner: bugs, level and algorithm gaps, confusing screens
 - [[design/dt-feedback/option-1-focused-correction/SPEC]]: DT Feedback — Option 1: Focused Correction
 - [[design/dt-feedback/option-2-guided-self-repair/SPEC]]: DT Feedback — Option 2: Guided Self-Repair (hint ladder, retry before reveal)
 - [[design/dt-feedback/option-3-pattern-coach/SPEC]]: DT Feedback — Option 3: Pattern Coach

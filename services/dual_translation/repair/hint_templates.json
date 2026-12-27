@@ -1,5 +1,5 @@
 {
-  "version": "repair-hints/2026-11-14.1",
+  "version": "repair-hints/2026-12-27.1",
   "source": "data/eval/dt_decision_2026-11-14/track_d/templates.json (G0, AI-drafted, not native-reviewed); clue = Track D `hint` style; 7 clues shortened by hand to the limits (see shortened)",
   "limits": {
     "clue_max_latin": 120,
@@ -25,16 +25,16 @@
       "ladder": "full",
       "l1": {
         "en": {
-          "label": "Missing element",
-          "clue": "Compare “{l}” with the meaning you were asked to express: which idea has gone missing?"
+          "label": "Something is missing",
+          "clue": "Your sentence leaves something out near “{l}”. Read the original again: which word or idea did you not write?"
         },
         "zh": {
-          "label": "成分缺失",
-          "clue": "把“{l}”和要表达的意思对照一下：少了哪一层意思？"
+          "label": "漏了内容",
+          "clue": "“{l}”附近漏了内容。再读一遍原文：哪个词或哪层意思没写出来？"
         },
         "ja": {
-          "label": "要素の欠落",
-          "clue": "「{l}」を、表したい意味と比べてみましょう。どの内容が抜けていますか。"
+          "label": "抜けている部分",
+          "clue": "「{l}」のあたりで何かが抜けています。原文をもう一度読んで、書いていない語や内容を探しましょう。"
         }
       }
     },
@@ -42,15 +42,15 @@
       "ladder": "full",
       "l1": {
         "en": {
-          "label": "Added element",
-          "clue": "Which word(s) in “{l}” have no counterpart in the meaning you were given?"
+          "label": "Something extra",
+          "clue": "“{l}” says more than the original does. Which word is not in the original?"
         },
         "zh": {
-          "label": "多余成分",
+          "label": "多写了内容",
           "clue": "“{l}”里哪个词在原文的意思中找不到对应？"
         },
         "ja": {
-          "label": "余分な要素",
+          "label": "余分な部分",
           "clue": "「{l}」の中で、原文の意味に対応しない語はどれですか。"
         }
       }

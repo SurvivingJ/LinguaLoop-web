@@ -47,6 +47,18 @@ Shows which word-frequency band each HSK and JLPT level sits in, and compares it
 python -m scripts.measure_level_bands
 ```
 
+## `measure_level_ability.py`
+
+Works out which vocabulary ability each HSK and JLPT level stands for, and compares it with `ABILITY_ZIPF` in `services/stated_level.py` (ADR-094). Run after the exam word lists or the placement pool change; a changed figure must also go into `stated_level_zipf` in the database. Takes about 20 seconds. Exits with code 1 when they differ.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** None
+
+```bash
+python -m scripts.measure_level_ability
+```
+
 ## `dump_calibration_distractors.py`
 
 Prints real items for a person to read, and counts mechanical faults.

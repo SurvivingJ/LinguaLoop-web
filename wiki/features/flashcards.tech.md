@@ -38,6 +38,7 @@ Routes are in `routes/flashcards.py` (blueprint `/api/flashcards`). The learner-
   - `example_sentence` — the card's own, else the sense's, else empty: only one for which `services/vocabulary/example_sentences.py` `contains_word` is true
   - `audio_url` — stored on the card. `_auto_create_flashcards` copies it from the word's `phonetic_recognition` exercise (`services/vocabulary/word_audio.py`); `scripts/fill_flashcard_audio.py` fills older cards
 - **Not returned:** cards whose sense is in `calibration_anchor_blocklist` (an anti-join in the same read). `due_card_count` in `services/study_session/session.py` uses the same filter, and no new card is made for such a sense
+- **Not returned either (2026-12-27):** never-reviewed cards of a word rated known (`services/vocabulary/known_cards.py`, [[decisions/ADR-094-stated-level-stands-in-for-ability]]). `due_card_count` subtracts them and `_auto_create_flashcards` skips such words. If the rating cannot be read, every card is shown
 
 ### `POST /api/flashcards/review`
 - **Purpose:** Submit review result and reschedule card

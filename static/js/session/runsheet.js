@@ -8,7 +8,7 @@
 //   queue        the required, ordered items (is_completed and minutes_est on each)
 //   word_stats   { reviews_due, review_minutes, new_words_target,
 //                  new_words_started, new_words_left, new_words_minutes } | null
-//   governor     { level, overdue_items, new_words_quota, new_words_effective } | null
+//   governor     { level, overdue_words, new_words_quota, new_words_effective } | null
 
 const SECTION_ORDER = ['words', 'tests', 'writing'];
 
@@ -98,7 +98,7 @@ export function buildRunSheet({
   // day still shows its row: without it the new words would just be missing.
   const quota = governor ? num(governor.new_words_quota) : 0;
   const held =
-    wordStats && quota > target ? { quota, target, reviews: num(governor.overdue_items) } : null;
+    wordStats && quota > target ? { quota, target, reviews: num(governor.overdue_words) } : null;
   if (wordStats ? target > 0 || held || wordStats.new_words_left > 0 || acq.length : acq.length) {
     const started = wordStats ? num(wordStats.new_words_started) : 0;
     const left = wordStats ? num(wordStats.new_words_left) : null;

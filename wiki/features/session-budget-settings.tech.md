@@ -520,7 +520,7 @@ CREATE OR REPLACE FUNCTION public.review_item_seconds(p_user_id uuid, p_language
 RETURNS numeric ...;   -- SECURITY DEFINER; exercise_attempts ea JOIN dim_word_senses dws ON dws.id = ea.sense_id
                        --   JOIN dim_vocabulary dv ON dv.id = dws.vocab_id AND dv.language_id = p_language_id
 
--- {overdue_items, overdue_minutes, due_items, due_minutes, threshold_minutes, item_seconds, level}
+-- {overdue_items, overdue_minutes, overdue_words, due_items, due_minutes, due_words, threshold_minutes, item_seconds, level}
 CREATE OR REPLACE FUNCTION public.review_governor_state(
     p_user_id uuid, p_language_id smallint, p_date date) RETURNS jsonb ...;
 
@@ -566,6 +566,8 @@ $$;
 - **Changed 2026-12-23 (TASK-1380):** `item_seconds` is the learner's average seconds per practice exercise, last 90 days, without the new-word drill (`learner_exercise_speed.sql`). Not live yet: `build_daily_session` keeps `new_word_minutes` for one new word before reviews (`daily_new_word_reserve.sql`).
 - `item_seconds = review_item_seconds(...)`; `overdue_minutes = overdue_items * item_seconds / 60`;
   `due_minutes = due_items * item_seconds / 60`.
+- **Words and items (TASK-1394, `migrations/review_due_words.sql`):** items are expected exercises (a new-word drill word is 3 to 7),
+  used for minutes and the level only. `due_words` / `overdue_words` count each word once; every count a learner sees uses them.
 - **Threshold T** (minutes) = `REVIEW_BACKLOG_THRESHOLD_DAYS * GREATEST(REVIEW_ALLOWANCE_FLOOR_MIN, review_target_minutes / 7.0)`,
   where `review_target_minutes` is read from `weekly_plan_states` for the Monday-start week of `p_date`
   (`p_date - (EXTRACT(ISODOW FROM p_date)::int - 1)`). "One day's review allowance" is therefore the
@@ -969,16 +971,16 @@ always served first.
 `GET /api/study-session` response adds:
 
 ```
-governor: {level, overdue_items, overdue_minutes, threshold_minutes, new_words_quota, new_words_effective}
-tail:     null | {reviews_left_items, reviews_left_minutes, new_words_left, new_words_left_minutes}
+governor: {level, overdue_words, overdue_minutes, threshold_minutes, new_words_quota, new_words_effective}
+tail:     null | {reviews_left_words, reviews_left_minutes, new_words_left, new_words_left_minutes}
 tail_queue: [ ... ]   # [] unless tail is not null
 ```
 
 - `main_complete` = every item of `queue` with `is_bonus` falsy is completed. `progress.total` and
   `progress.completed` keep counting only `queue`; **tail items are never in `queue`**, so session
   completion is unchanged ("optional tail = not required for session completion").
-- `tail` is computed live, only when `main_complete`: `reviews_left_items = gov.due_items` (0 if `practice` is
-  excluded), `reviews_left_minutes = reviews_left_items * gov.item_seconds / 60`;
+- `tail` is computed live, only when `main_complete`: `reviews_left_words = gov.due_words` (0 if `practice` is
+  excluded), `reviews_left_minutes = gov.due_items * gov.item_seconds / 60`;
   `new_words_left = max(0, min(E - ST, U))` with `E = effective_new_words(quota_today, gov.level)` and `U`, `ST` from
   `ladder_new_word_state` (see 'Quota semantics'; `ST` includes carried-over words started today);
   `new_words_left_minutes = round(new_words_left * mpnw)`. If both
@@ -1004,7 +1006,7 @@ completes and `tail` is not null, the summary panel (`#sessionSummary`, `session
 `session.tail.prompt_reviews_only`, `session.tail.prompt_words_only`. The governor banner (also on the plan page):
 `session.governor.paused` — **"New words paused — catching up on {n} reviews"** (`level = 'paused'`) or
 `session.governor.reduced` — **"New words reduced — catching up on {n} reviews"** (`level = 'reduced'`), with
-`n = governor.overdue_items`.
+`n = governor.overdue_words`.
 
 ## API / RPC Surface
 
@@ -1016,7 +1018,7 @@ completes and `tail` is not null, the summary panel (`#sessionSummary`, `session
 - Response adds `available_modules: string[]` (as in session-modules; `practice` is labelled
   "Vocabulary review" in the UI), `minutes_per_new_word: float` (`get_minutes_per_new_word`),
   `typical_day: {practice_room_min_per_day, review_min_per_day}` (`typical_day_inputs`),
-  `governor: {level, overdue_items, overdue_minutes, threshold_minutes}` (`get_review_governor`, level `normal`
+  `governor: {level, overdue_words, overdue_minutes, threshold_minutes}` (`get_review_governor`, level `normal`
   when it fails), `forecast: {reviews_per_new_word_30d, item_seconds, min_per_day}` (`min_per_day` for the saved
   `new_words_per_day`), and `today_new_words_shortfall: int | null`
   (`daily_test_loads.daily_session_targets.new_words_shortfall` for `plan_today`, null if no row).

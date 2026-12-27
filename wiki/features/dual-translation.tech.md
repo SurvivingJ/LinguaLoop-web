@@ -320,7 +320,7 @@ tiers and **hidden at the lowest age tiers** (1–2) to avoid demotivation.
 
   Within a group the order is a stable hash of (user, item, number of passages served so far).
 - **Returns:** `{type:'passage', source:'sentence_refs', passage_id, submission_id, l1_text,
-  n_sentences, age_tier, rubric_descriptors, correction_style, primed_token, from_untaken_test,
+  n_sentences, age_tier, rubric_descriptors (in the learner's L1, else English), correction_style, primed_token, from_untaken_test,
   resumed, repeat_of:{graded_at, band}|null}` (`source:'passage'`, the retired whole-passage pool,
   is no longer produced; the session player shows "Skip this passage" only when `source` is set). `/next` always serves a passage: the `{type:'error_card'}` branch was retired 2026-12-18 (below).
 - **404 codes:** `ALL_DONE` — nothing new left and the learner has had a passage graded in this

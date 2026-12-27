@@ -61,6 +61,7 @@ answers.
    shows the evidence state "Placement answer only".
 6. **No pooled ability or rating write from placements** until the report's OQ33 (skip scoring) is
    answered. Then the placement uses a skip-aware likelihood, or stays out of the fit.
+   **Revised 2026-12-27:** it uses the skip-aware likelihood ([[decisions/ADR-094-stated-level-stands-in-for-ability]]).
 7. **Launch dependency.** No placement launches without this evidence path, because the result screen
    says practice uses the answers. Whether the open-ended check moves to the same kind is decided in
    TASK-1065's ADR.

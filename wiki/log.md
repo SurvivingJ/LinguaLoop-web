@@ -589,3 +589,33 @@ Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all
 
 ## [2026-12-27] maintenance | Old exercise content files deleted; two tables compacted
 Owner approved. 11,013 superseded files removed from `exercise-content` after checking that all 14,144 files in use exist and that none of the removed ones was newer. A zipped copy is in `data/exercise_content_archive/`. `VACUUM FULL` on `public.exercises` (77 to 64 MB) and `public.dim_word_senses` (74 to 65 MB); rows and checksums unchanged. Database 404 to 382 MB. The first delete request timed out on the 2 s default for that bucket; `scripts/sweep_exercise_content.py --apply` uses the same default, so a large sweep may report failed batches and need a second run.
+
+## [2026-12-27] query | App walkthrough as an HSK 7 / JLPT N2 learner
+Owner asked for the app to be run on the test account (110fb390) as an advanced learner, noting what should change. No code changed; test-account rows written through normal app use. Most serious: the OpenRouter key here has expired, translation repair shows truncated reference sentences, and placement results do not reach test or word selection.
+Output filed as: [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
+
+## [2026-12-27] feature | The stated level reaches the lessons (walkthrough items 3 to 8 and 10)
+Owner: "Fix 3-8 and 10". Decision: [[decisions/ADR-094-stated-level-stands-in-for-ability]]; task TASK-1391; TASK-1083 done, which answers OQ33 and PQ19.
+- **Code:** `services/stated_level.py`, `services/vocabulary/known_cards.py`, `optional_rpc.call_twice` (new); pre-study, flashcards, placement scoring and start, recommendations, welcome, `GET /api/study-plan/level`, `PUT stated_level`, "Your level" on Me, slow-save note in the placement.
+- **Bug fixed on the way:** a word missed only in a placement could still be rated known, because placement misses were not counted as answers about the word.
+- **Migration written, NOT applied:** `migrations/stated_level_ability.sql` (rollback beside it). Applied, rolled back and re-applied on a local Postgres 16. Until then ratings are not seeded and test selection ignores the stated level.
+- **Checked:** pytest 8,210 passed, vitest 1,976 passed. In the real app with the test account: due Chinese cards 193 → 52, pre-study 52% → 22% new; the level was changed to HSK 6 and back on Me.
+- **Pages created:** 1 (ADR-094). **Updated:** 14.
+
+## [2026-12-27] apply | Stated-level migration live
+Owner: "Yes" to applying `migrations/stated_level_ability.sql`. The four live bodies matched the rollback file before; all six match the migration after. Access check empty. For the test account the source is now `stated_level` (zh 4.0, ja 3.4). Its ratings did not move, because each has a test behind it; a placement moves them. No other learner has a stated level. Four replaced migration files moved to `migrations/archive/`. The code is on the branch and needs a deploy. TASK-1391 done. Open items of the walkthrough marked in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]].
+
+## [2026-12-27] fix | Owner's picks from the HSK 7 / N2 walkthrough (TASK-1392)
+Prestudied retries count half (`migrations/prestudied_retry_half_weight.sql`, NOT applied; tested on a scratch Postgres). "My vocabulary" starts its goal at the stated level and stops asking for a placement after one. Me opens on the studied language. The month-end scroll opens once per learner, in the first week. `scripts/write_test_explanations.py` wrote 3,087 of the 3,093 missing test explanations (headless Claude, reviewed); they wait in `data/test_explanations/2026-12-27.json`, NOT uploaded. Six questions have an answer the passage does not clearly support.
+
+## [2026-12-27] apply | Retry weight and test explanations live (TASK-1392)
+Owner: "Yes". `migrations/prestudied_retry_half_weight.sql` applied: the live body hashes equal to the file, access unchanged. 3,087 explanations written to empty `questions.answer_explanation` fields; of 5,708 questions in active tests only the six doubtful ones have none.
+
+## [2026-12-27] fix | Six test questions, five small walkthrough fixes (TASK-1392 done, TASK-1393)
+Owner: "Fix task 1392 … Fix 5,6,8,9,10". **Live:** six questions rewritten with explanations (record: `data/test_explanations/2026-12-27-question-fixes.json`), so every question of an active test has one; English meanings for 可以 and 抓住. **Code, needs a deploy:** Today's title, the Counters name on Me, the translation guide in the learner's language, one "Fix your sentences" heading, plainer missing/extra-word hints. The causes of the word counts, the slow submit and the large practice reply are in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]]; nothing changed for them yet.
+
+## [2026-12-27] fix | Word counts, slow submit, large practice reply (TASK-1394)
+Owner: "Count words for 12. Fix 17 slow submit. Fix the large practice download"; the grading warning is left for now and the age tiers stay. **Live:** `migrations/review_due_words.sql` (adds `due_words` / `overdue_words`; a drill word with a due card counts once on Practice). Both pages show the same number for every learner with reviews due. **Code, needs a deploy:** counts show words; flashcards and ladder rows no longer hold up a submit; one frequency inference per submit; the drill sends only exercises it can show, without the Traditional copy. `new_word_drill_governor.sql` archived.
+
+## [2026-12-27] tasklist | Open items of the HSK 7 / N2 walkthrough
+Added TASK-1395 (nine missing English meanings), TASK-1396 (rebuild the start-up gloss files) and TASK-1397 (grading-down warning, waiting) to [[tasklist/welcome-flow.tasks]].

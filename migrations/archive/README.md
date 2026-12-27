@@ -331,3 +331,27 @@ outside this change).
 ## 2026-12-23 — apply sheets (TASK-1370)
 
 `PENDING-2026-11-23.md`, `PENDING-2026-11-27.md` and `PENDING-2026-11-28.md` are the runbooks of three migration packages. Every migration they list is live. The `.sql` files they name are still in `migrations/` unless a row above says otherwise.
+
+## 2026-12-27 — stated level (ADR-094)
+
+`stated_level_ability.sql` applied live; the live bodies of its six functions hash equal to the file's.
+
+| Archived file | Defined object | Now lives in (canonical) | Live marker checked |
+|---|---|---|---|
+| `prestudy_plan_inputs_definition_mode.sql` (+`_rollback`) | `prestudy_plan_inputs(uuid,smallint,uuid[])` | `stated_level_ability.sql` | live body hash equals the new file's (`'stated_level'` key present) |
+| `task747_apply_calibration_to_skill_ratings.sql` | `apply_calibration_to_skill_ratings(uuid,smallint)` | `stated_level_ability.sql` | live body hash equals the new file's (`'stated_level_seed'` in G6) |
+| `task748_get_recommended_tests_vocab_aware.sql` | `selection_vocab_ability(uuid,smallint,timestamptz)`, `recommended_tests_ranked(uuid,smallint,smallint,numeric,timestamptz)`; `get_recommended_tests(uuid,smallint,smallint)` | `stated_level_ability.sql`; `dictation_cap_cjk_word_count.sql` | live body hashes equal the canonical files' |
+
+## 2026-12-27 — prestudied retry at half weight (TASK-1392)
+
+| Archived file | Defined object | Now lives in (canonical) | Live marker checked |
+|---|---|---|---|
+| `process_test_submission_set_based_grading.sql` | `process_test_submission(uuid,uuid,smallint,smallint,jsonb,boolean,uuid,boolean,boolean)` | `prestudied_retry_half_weight.sql` | live body hash equals the new file's (`Prestudied retry (TASK-1392)` in the retry branch) |
+
+## 2026-12-27 — due words counted as words (TASK-1394)
+
+| Archived file | Defined object | Now lives in (canonical) | Live marker checked |
+|---|---|---|---|
+| `new_word_drill_governor.sql` | `review_governor_state(uuid,smallint,date)` | `review_due_words.sql` | live body hash equals the new file's (`due_words` in the result) |
+
+`fsrs_review_day_aest.sql` and `practice_review_overdue_ladder.sql` also hold an older body of `review_governor_state` / `practice_due_breakdown`; they stay because they define other live objects.

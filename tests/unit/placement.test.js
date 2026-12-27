@@ -509,6 +509,14 @@ describe('opened from the welcome steps', () => {
     expect(window.LinguaShell.setTaskHeader).toHaveBeenCalledWith({ backHref: '/session' });
   });
 
+  it('starts the promised check instead of showing an older result', async () => {
+    routes['GET /latest'] = ok({ result: ZH_RESULT, unseen: true });
+    routes['POST /start'] = started(ZH_M1);
+    await boot({ search: FROM });
+    expect(visible('plcItem')).toBe(true);
+    expect(visible('plcResult')).toBe(false);
+  });
+
   it('is never a dead end when no placement can start', async () => {
     routes['POST /start'] = { ok: false, status: 404, body: { status: 'error' } };
     await boot({ search: FROM });
@@ -831,6 +839,26 @@ describe('reveal state machine', () => {
     expect(answerCalls()).toHaveLength(2);
     expect(answerCalls()[1].body).toEqual(answerCalls()[0].body);
     expect($('plcInstruction').textContent).toBe('Choose the pinyin');
+  });
+
+  it('says so while a slow answer is still being saved', async () => {
+    let finish;
+    await startTest();
+    const authFetch = window.authFetch;
+    window.authFetch = vi.fn((url, opts) =>
+      url.endsWith('/answer') ? new Promise((r) => (finish = () => r(authFetch(url, opts)))) : authFetch(url, opts)
+    );
+    routes['POST /answer'] = answered({ next_item: ZH_R1 });
+    vi.useFakeTimers();
+    options()[0].click();
+    vi.advanceTimersByTime(1900);
+    expect(visible('plcSaving')).toBe(false);
+    vi.advanceTimersByTime(200);
+    expect(visible('plcSaving')).toBe(true);
+    vi.useRealTimers();
+    finish();
+    await vi.waitFor(() => expect($('plcInstruction').textContent).toBe('Choose the pinyin'));
+    expect(visible('plcSaving')).toBe(false);
   });
 
   it('after a second failure the item is unlocked again with an error toast', async () => {

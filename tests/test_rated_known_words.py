@@ -43,7 +43,9 @@ WORDS = {1: 6.5, 2: 5.0, 3: 4.0, 4: None}
 
 
 def test_the_prior_decides_for_a_word_without_a_row():
-    assert prestudy.rated_known(_db(WORDS, level='hsk4'), 'u', 1, WORDS) == {1, 2}
+    assert prestudy.rated_known(_db(WORDS, level='hsk4'), 'u', 1, WORDS) == {1}
+    assert prestudy.rated_known(_db(WORDS, level='hsk7'), 'u', 1, WORDS) == {1, 2, 3}   # the level sets the bar
+    assert prestudy.rated_known(_db(WORDS, level='unsure'), 'u', 1, WORDS) == {1, 2}  # default ability 5.0
     assert prestudy.rated_known(_db(WORDS, ability=6.4), 'u', 1, WORDS) == {1}
 
 
@@ -110,3 +112,10 @@ def test_known_words_are_neither_drilled_nor_routed_into_the_drill(monkeypatch):
     payload = {'items': [{'sense_id': 1}]}
     assert intro_drill.route_untaught(service, 'u', 1, payload) == {'admitted': [], 'deferred': []}
     assert payload['items'] == [{'sense_id': 1}]           # still practised as an ordinary exercise
+
+
+def test_a_rating_the_caller_just_wrote_stands_in_for_the_stored_one():
+    """Frequency inference may be raising the stored rating while the cards are made."""
+    db = _db(WORDS, [{'sense_id': 3, 'p_known': 0.85, 'comprehension_wrong': 1, 'word_test_correct': 1}])
+    assert prestudy.rated_known(db, 'u', 1, [3]) == {3}
+    assert prestudy.rated_known(db, 'u', 1, [3], p_known={3: 0.4}) == set()

@@ -407,10 +407,12 @@ class TestGovernor:
     def test_get_review_governor_happy_path(self):
         state = {'level': 'reduced', 'overdue_items': 18, 'overdue_minutes': 6.0,
                  'due_items': 20, 'due_minutes': 6.7, 'threshold_minutes': 3.86,
+                 'overdue_words': 7, 'due_words': 8,
                  'item_seconds': 20.0}
         db = FakeDb(rpcs={'review_governor_state': state})
         out = get_review_governor(db, 'u1', 1, date(2026, 10, 13))
         assert out['level'] == 'reduced' and out['overdue_items'] == 18
+        assert (out['overdue_words'], out['due_words']) == (7, 8)
         name, params = db.rpc_calls[0]
         assert name == 'review_governor_state'
         assert params == {'p_user_id': 'u1', 'p_language_id': 1, 'p_date': '2026-10-13'}

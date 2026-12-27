@@ -196,7 +196,7 @@ describe('renderRunSheet', () => {
     buildRunSheet({
       queue: queue().filter((q) => effective || q.mode !== 'acquisition'),
       wordStats: stats({ new_words_target: effective, new_words_left: effective, ...over }),
-      governor: { new_words_quota: 10, new_words_effective: effective, overdue_items: 34 },
+      governor: { new_words_quota: 10, new_words_effective: effective, overdue_words: 34 },
     });
 
   it('says why there are fewer new words than the learner asked for', () => {

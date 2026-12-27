@@ -196,7 +196,7 @@ class TestGetShape:
         assert body['minutes_per_new_word'] == 3.0
         assert body['typical_day'] == {'practice_room_min_per_day': 9.0, 'review_min_per_day': 4.0}
         assert body['governor'] == {
-            'level': 'normal', 'overdue_items': 0, 'overdue_minutes': 0.0, 'threshold_minutes': 3.0,
+            'level': 'normal', 'overdue_words': 0, 'overdue_minutes': 0.0, 'threshold_minutes': 3.0,
         }
         f = body['forecast']
         assert f['reviews_per_new_word_30d'] == 7 and f['item_seconds'] == 20.0
@@ -217,12 +217,12 @@ class TestGetShape:
     def test_governor_reduced_is_passed_through(self, setup):
         svc = make_fake_service_module()
         svc.get_review_governor = lambda *a: {
-            'level': 'reduced', 'overdue_items': 24, 'overdue_minutes': 8.0,
+            'level': 'reduced', 'overdue_words': 24, 'overdue_minutes': 8.0,
             'threshold_minutes': 4.0, 'item_seconds': 30.0,
         }
         client, _, _ = setup(service=svc)
         body = client.get('/api/study-plan?language_id=1').get_json()
-        assert body['governor']['level'] == 'reduced' and body['governor']['overdue_items'] == 24
+        assert body['governor']['level'] == 'reduced' and body['governor']['overdue_words'] == 24
         assert body['forecast']['item_seconds'] == 30.0
 
     def test_enrichment_failures_degrade_to_normal(self, setup):

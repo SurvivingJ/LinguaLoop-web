@@ -143,7 +143,6 @@ def test_stated_level_orders_the_opening_and_survives_resume(fake):
     assert fake.sessions[sid]['start_band'] == 5
     for n in range(4):
         item = cp.answer(USER, sid, item['response_id'], None, 1000)['next_item']
-    fake.stated_levels[(USER, 2)] = 'c2'                       # changed meanwhile: the session keeps its own
     cp._cache.clear()
     item = cp.start(USER, 2, 2)['item']
     for n in range(13):
@@ -151,6 +150,41 @@ def test_stated_level_orders_the_opening_and_survives_resume(fake):
     opening = _bands(fake)
     assert list(dict.fromkeys(opening)) == [5, 6, 4, 7, 3, 2, 1]      # outwards from the stored band
     assert all(opening[:18].count(b) >= 2 for b in range(1, 8))
+
+
+def test_a_level_changed_meanwhile_starts_a_new_check(fake):
+    fake.stated_levels[(USER, 2)] = 'b1'
+    first = cp.start(USER, 2, 2)['session_id']
+    fake.stated_levels[(USER, 2)] = 'c2'
+    out = cp.start(USER, 2, 2)
+    assert not out['resumed'] and out['session_id'] != first
+    assert fake.sessions[first]['stop_reason'] == 'abandoned'
+    assert fake.sessions[out['session_id']]['start_band'] == pd.start_band_for(2, 'c2')
+    # With no start left today the open check is kept, not closed for nothing.
+    fake.stated_levels[(USER, 2)] = 'b1'
+    third = cp.start(USER, 2, 2)['session_id']
+    fake.stated_levels[(USER, 2)] = 'c2'
+    assert cp.start(USER, 2, 2)['session_id'] == third
+
+
+def test_a_stalled_answer_is_tried_once_more_and_only_grades(monkeypatch):
+    tries = []
+    monkeypatch.setattr(cp, 'get_supabase_admin', lambda: None)
+    monkeypatch.setattr(cp, 'call_twice', lambda _db, name, p, second_params: tries.append((name, p, second_params)))
+    cp._rpc('calibration_placement_answer', {'p_next_band': 4}, {'p_next_band': None})
+    assert tries == [('calibration_placement_answer', {'p_next_band': 4}, {'p_next_band': None})]
+
+
+def test_a_finished_check_sets_the_ability_unless_it_was_too_fast(fake):
+    def run(latency_ms):
+        out = cp.start(USER, 3, 2)
+        item, n = out['item'], 0
+        while item and n < 100:
+            r = cp.answer(USER, out['session_id'], item['response_id'], None, latency_ms)
+            item, n = r.get('next_item'), n + 1
+        return cp.latest(USER, 3)['result']
+    assert run(4000)['fast'] is False and fake.ability_calls == [(USER, 3)]
+    assert run(100)['fast'] is True and fake.ability_calls == [(USER, 3)]
 
 
 def test_the_next_band_counts_the_word_on_screen(fake):

@@ -311,6 +311,7 @@ class SessionAssemblyMixin:
                 'script-variant selection failed (non-fatal) for user=%s lang=%s: %s',
                 user_id, language_id, e,
             )
+        script_serving.drop_mirror(payload.get('items'))
 
         # Most stored jumbled_sentence rows hold only `original_sentence`; the
         # renderer needs `chunks` + `correct_ordering`. Runs after the script
@@ -521,12 +522,14 @@ class SessionAssemblyMixin:
         # ADR-049: fill item content (see get_session), before the steps that
         # rewrite it in place.
         from services.vocabulary.gloss_lookup import get_user_definition_language_id
+        from services.vocabulary_ladder import script_serving
         self._hydrate_items(payload, language_id,
                             nl_language_id=get_user_definition_language_id(self.db, user_id))
         try:
             self._apply_script_variant(payload, user_id, language_id)
         except Exception as e:
             logger.warning('extra round: script variant failed (non-fatal): %s', e)
+        script_serving.drop_mirror(payload['items'])
         self._prepare_jumbled_items(payload['items'], language_id)
         for item in payload['items']:
             item.pop('score_breakdown', None)

@@ -18,7 +18,7 @@ def _file():
 class TestTemplateFile:
     def test_loads_and_validates(self):
         assert hints.available()
-        assert hints.version() == "repair-hints/2026-11-14.1"
+        assert hints.version() == "repair-hints/2026-12-27.1"
 
     def test_every_v6_slug_has_a_ladder(self):
         data = _file()

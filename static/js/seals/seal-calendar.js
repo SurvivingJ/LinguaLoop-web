@@ -21,6 +21,8 @@
 import { SEAL_INFO, SEAL_DEFS, ensureDefs, sealBody, sealStyle, sealSvg } from './seal-art.js';
 
 const SOUND_KEY = 'ld-seal-sound';
+const SCROLL_KEY = 'ld-seal-scroll'; // the last month whose scroll was asked for on this device
+const MONTH_END_DAYS = 7; // services/seals.py MONTH_END_DAYS
 const MOTION_KEY = 'ld-seal-motion';
 
 function t(key, fallback, params) {
@@ -404,6 +406,22 @@ function openScroll(data, ctx) {
   window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
 }
 
+// The scroll of last month opens by itself once per learner, in the first week of the new month. The
+// server remembers it, so another device or study language does not open it again.
+async function openMonthEnd(id, data, ctx) {
+  const prev = monthBefore(data.month);
+  if (Number(data.today.slice(8, 10)) > MONTH_END_DAYS || store(SCROLL_KEY) === prev) return;
+  const past = await fetchMonth(id, prev);
+  if (!past.days || !past.days.length) return;
+  const res = await window.authFetch('/api/study-session/month-end', {
+    method: 'POST',
+    body: JSON.stringify({ language_id: id }),
+  });
+  if (!res || !res.ok) return;
+  store(SCROLL_KEY, prev);
+  if ((await res.json()).month === prev) openScroll(past, ctx);
+}
+
 // ---- Today -------------------------------------------------------------------
 
 export async function renderCalendar(root, { open = true } = {}) {
@@ -431,19 +449,7 @@ export async function renderCalendar(root, { open = true } = {}) {
   const todaySeal = byDate[data.today];
   if (takeNewPress(code, todaySeal)) press(root.querySelector('.is-today'));
 
-  // The month-end scroll opens by itself once, the first time Today is seen in a new month.
-  if (open) {
-    const prev = monthBefore(data.month);
-    const key = 'ld-seal-scroll-' + code;
-    if (store(key) !== prev) {
-      store(key, prev);
-      fetchMonth(id, prev)
-        .then((past) => {
-          if (past.days && past.days.length) openScroll(past, ctx);
-        })
-        .catch(() => {});
-    }
-  }
+  if (open) openMonthEnd(id, data, ctx).catch(() => {});
   return data;
 }
 
