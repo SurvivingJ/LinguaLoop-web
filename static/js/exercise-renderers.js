@@ -1412,9 +1412,16 @@ const ExRenderers = (function () {
    */
   function renderMeasureWord(ex, c, w) {
     const type = ex.exercise_type;
+    // Chinese readings are stored numbered too ("di1"); show tone marks
+    // (static/js/session/pinyin-format.js). Kana passes through as stored.
+    const P = type === 'classifier_match' ? window.LinguaPinyin : null;
+    const shown = (text) => (P ? P.formatPinyin(text) : text);
+    const readings = c.option_readings
+      ? Object.fromEntries(Object.entries(c.option_readings).map(([k, v]) => [k, shown(v)]))
+      : null;
     const prompt =
       `<div class="ex-word ex-word--md">${withBlank(c.stem)}</div>` +
-      (c.pronunciation ? `<div class="ex-sub">${escHtml(c.pronunciation)}</div>` : '');
+      (c.pronunciation ? `<div class="ex-sub">${escHtml(shown(c.pronunciation))}</div>` : '');
     mcq(
       fmtType(type),
       ex.cefr_level,
@@ -1427,7 +1434,7 @@ const ExRenderers = (function () {
         : '',
       w,
       {
-        sublabels: c.option_readings || null,
+        sublabels: readings,
         accepted: c.accepted_answers || null,
       }
     );

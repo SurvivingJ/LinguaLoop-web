@@ -11,6 +11,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
+import '../../static/js/session/pinyin-format.js';
 
 const R = () => window.ExRenderers;
 
@@ -345,6 +346,18 @@ describe('ladder script/sound, measure-word and relation renderers', () => {
     R().dispatch('classifier_match', { exercise_type: 'classifier_match' }, c, '');
     click('册'); // the secondary answer, not correct_answer
     expect(submitted[0].ok).toBe(true);
+  });
+
+  it('shows numbered Chinese readings with tone marks', () => {
+    const c = {
+      ...FIXTURES.classifier_match,
+      pronunciation: 'gong1 si1',
+      option_readings: { 家: 'jia1', 座: 'zuo4', 间: 'jian1', 处: 'chu4' },
+    };
+    R().dispatch('classifier_match', { exercise_type: 'classifier_match' }, c, '');
+    const text = card.textContent;
+    ['gōng sī', 'jiā', 'zuò', 'jiān', 'chù'].forEach((s) => expect(text).toContain(s));
+    expect(text).not.toMatch(/[a-z][1-5]/);
   });
 
   it('renders option readings under measure-word options', () => {

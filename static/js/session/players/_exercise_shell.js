@@ -4,6 +4,8 @@
 // progress row, answer feedback and the "Next" button that hands control back
 // to the session. Styles live in static/css/redesign/session.css (.ex-screen).
 
+// ExRenderers is a classic script and reads window.LinguaPinyin from this.
+import '../pinyin-format.js';
 import { T } from '../dom.js';
 import { shortLeftText } from '../progress.js';
 
