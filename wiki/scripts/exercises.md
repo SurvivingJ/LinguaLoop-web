@@ -206,7 +206,7 @@ python scripts/sweep_exercise_content.py --language all
 
 ## `backfill_word_asset_content.py`
 
-Word-asset files in Storage. The move is finished (no inline content left), so today's uses are `--verify` and `--orphans` (files no row points at); `--restore` undoes the move.
+Word-asset files in Storage. The move is finished (no inline content left), so today's uses are `--verify` and `--orphans` (files no row points at); `--restore` undoes the move. `--orphans` leaves files younger than an hour; run it when no upload is under way or waiting for its SQL.
 
 - **Writes:** Storage; `word_assets`
 - **Cost:** None

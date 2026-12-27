@@ -43,7 +43,8 @@ Learners see nothing new after this. Embeddings, judging (`judging --pack news -
 
 **Database size.** Stop line 480 MB. The stored sets took the database from 377 to 400 MB, about 13 KB a set and three times the estimate. About
 half of that is content files that nothing points at: the app's writer uploads a new file for each row it adds to a meaning, and
-`scripts/backfill_word_asset_content.py --orphans` (dry run; `--apply` deletes) clears the old ones. 10,620 of them are from this upload.
+`scripts/backfill_word_asset_content.py --orphans` (dry run; `--apply` deletes) clears the old ones. 10,620 of them were from this upload,
+and all unused files (11,971) were deleted on 27 December. A later upload leaves new ones.
 Rendering is still to come; the estimate for it is 12 to 19 MB. The HSK and work packs use the same room.
 
 The upload is slow, about 13 seconds a set. It was run as five copies of the script's write function over separate sets.

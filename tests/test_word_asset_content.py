@@ -321,3 +321,21 @@ def test_bundle_json_round_trips_cjk():
     data = wac.encode({'prompt1_core': {'s': '汉字かな'}})
     assert '汉字かな' in data.decode('utf-8')
     assert json.loads(data) == {'prompt1_core': {'s': '汉字かな'}}
+
+
+def test_orphans_deletes_only_old_unreferenced_files(monkeypatch, store, capsys):
+    from datetime import datetime, timedelta, timezone
+    from scripts import backfill_word_asset_content as bf
+    monkeypatch.setattr(bf, '_has_path_column', True)
+    used, old, new = 'ja/5.aaaa.json', 'ja/5.bbbb.json', 'zh/6.cccc.json'
+    long_ago = datetime.now(timezone.utc) - timedelta(days=1)
+    store.seed(used, b'{}', created_at=long_ago)
+    store.seed(old, b'{}', created_at=long_ago)
+    store.seed(new, b'{}')
+    db = FakeDB([_row(1, 5, 'prompt1_core', None, lang=3, path=used)])
+
+    assert bf.run_orphans(db, type('A', (), {'apply': False})()) == 0
+    assert sorted(store.paths()) == [used, old, new]
+    assert bf.run_orphans(db, type('A', (), {'apply': True})()) == 0
+    assert sorted(store.paths()) == [used, new]
+    assert '1 unreferenced; 1 more left because they are new' in capsys.readouterr().out

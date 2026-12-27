@@ -537,3 +537,6 @@ Five wiki pages clashed: kept the reorganised pages, added main's new entries (t
 
 ## [2026-12-26] content | News-test Chinese pack uploaded to the live database
 1,200 meanings (4,800 rows, readings set) and 1,770 exercise sets (12,390 rows) from `data/sense_seeding/zh_news/` and `data/exercise_seeding/zh/news_words_2026-12-25/`; 函 waits for the HSK meanings. Not done: embeddings (no key), traditional forms, judging, render, audio. Database 376 to 400 MB. Stored sets cost about 13 KB each, about half of it superseded content files that `scripts/backfill_word_asset_content.py --orphans` clears; at that rate the HSK exercise pack would pass the 480 MB line.
+
+## [2026-12-27] maintenance | Unused word-asset content files deleted
+Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.
