@@ -1,0 +1,162 @@
+{
+ "topic": "partitive-and-quantity",
+ "summary": "For some, Italian has several tools: del, dei, delle before the noun, qualche plus a singular noun, alcuni or alcune plus a plural, un po' di for things you cannot count. In negatives you usually say nothing at all: non ho amici. After a quantity word use plain di: un chilo di mele.",
+ "subs": [
+  {
+   "key": "partitive",
+   "label": "del pane, dei libri, delle idee",
+   "focus": "di plus article for some; typical errors: di pane, i libri for some books."
+  },
+  {
+   "key": "negative",
+   "label": "non ho amici, non c'è latte",
+   "focus": "no partitive in plain negatives; typical errors: non ho degli amici, non c'è del latte."
+  },
+  {
+   "key": "qualche-alcuni",
+   "label": "qualche amico, alcuni amici",
+   "focus": "qualche plus singular, alcuni plus plural; typical errors: qualche amici, alcuni volta."
+  },
+  {
+   "key": "un-po-di",
+   "label": "un po' di",
+   "focus": "with uncountable things and plurals; typical errors: un po' pane, qualche pane."
+  },
+  {
+   "key": "nessun",
+   "label": "nessun problema, nessuna idea",
+   "focus": "nessuno follows un / uno / una; typical errors: nessuno problema, nessun problemi."
+  },
+  {
+   "key": "quantity-di",
+   "label": "un chilo di mele, una bottiglia d'acqua",
+   "focus": "plain di after a quantity; typical errors: un chilo delle mele, una tazza tè."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "partitive",
+   "rule": "Del, dello, della, dell', dei, degli and delle before a noun mean some.",
+   "examples": [
+    {
+     "tl": "Compro del pane.",
+     "en": "I'm buying some bread."
+    },
+    {
+     "tl": "Ho dei libri per te.",
+     "en": "I have some books for you."
+    }
+   ]
+  },
+  {
+   "sub": "negative",
+   "rule": "In a negative sentence leave the partitive out.",
+   "examples": [
+    {
+     "tl": "Non ho amici qui.",
+     "en": "I don't have any friends here."
+    },
+    {
+     "tl": "Non c'è latte.",
+     "en": "There isn't any milk."
+    }
+   ]
+  },
+  {
+   "sub": "qualche-alcuni",
+   "rule": "Qualche means a few but is always followed by a singular noun and verb; alcuni and alcune take the plural.",
+   "examples": [
+    {
+     "tl": "Qualche studente è in ritardo.",
+     "en": "A few students are late."
+    },
+    {
+     "tl": "Alcuni studenti sono in ritardo.",
+     "en": "A few students are late."
+    }
+   ]
+  },
+  {
+   "sub": "un-po-di",
+   "rule": "Un po' di means a little or some and suits things you do not count.",
+   "examples": [
+    {
+     "tl": "Vorrei un po' di zucchero.",
+     "en": "I'd like a little sugar."
+    },
+    {
+     "tl": "Ho bisogno di un po' di tempo.",
+     "en": "I need some time."
+    }
+   ]
+  },
+  {
+   "sub": "nessun",
+   "rule": "Nessuno before a noun changes like un, uno, una and takes a singular noun.",
+   "examples": [
+    {
+     "tl": "Non c'è nessun problema.",
+     "en": "There's no problem."
+    },
+    {
+     "tl": "Non ho nessuna idea.",
+     "en": "I have no idea."
+    }
+   ]
+  },
+  {
+   "sub": "quantity-di",
+   "rule": "After a weight, a container or another quantity word use di without article.",
+   "examples": [
+    {
+     "tl": "Un chilo di pomodori, per favore.",
+     "en": "A kilo of tomatoes, please."
+    },
+    {
+     "tl": "Bevo un bicchiere d'acqua.",
+     "en": "I'm drinking a glass of water."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ho qualche amici a Roma.",
+   "right": {
+    "tl": "Ho qualche amico a Roma.",
+    "en": "I have a few friends in Rome."
+   },
+   "why": "Qualche takes a singular noun."
+  },
+  {
+   "wrong": "Non ho dei soldi.",
+   "right": {
+    "tl": "Non ho soldi.",
+    "en": "I don't have any money."
+   },
+   "why": "A plain negative has no partitive."
+  },
+  {
+   "wrong": "Vorrei un chilo delle mele.",
+   "right": {
+    "tl": "Vorrei un chilo di mele.",
+    "en": "I'd like a kilo of apples."
+   },
+   "why": "After a quantity use di alone."
+  },
+  {
+   "wrong": "Compro un po' pane.",
+   "right": {
+    "tl": "Compro un po' di pane.",
+    "en": "I'm buying a little bread."
+   },
+   "why": "Un po' needs di before a noun."
+  }
+ ],
+ "cheat": [
+  "qualche: singular. alcuni, alcune: plural.",
+  "Negative: no del, no dei.",
+  "Quantity word plus di, no article.",
+  "nessun like un, nessuno like uno."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "auxiliary-choice",
+ "summary": "Most Italian verbs build the past with avere. Verbs of going, staying, becoming and all reflexive verbs use essere. A quick test: if the verb can have a direct object (mangiare qualcosa), use avere; if it says where someone goes or what state they end up in, try essere.",
+ "subs": [
+  {
+   "key": "avere-basic",
+   "label": "avere with a direct object and with most activities",
+   "focus": "ho mangiato, ho dormito, ho camminato, ho viaggiato; typical errors: sono camminato, sono viaggiato."
+  },
+  {
+   "key": "essere-movement",
+   "label": "essere with movement and change of state",
+   "focus": "sono andato, è nata, è morto, sono rimasta, è diventato; typical errors: ho andato, ho restato."
+  },
+  {
+   "key": "reflexive",
+   "label": "essere with reflexives",
+   "focus": "mi sono alzato, ci siamo divertiti; typical errors: mi ho alzato."
+  },
+  {
+   "key": "impersonal-like",
+   "label": "piacere, costare, succedere, bastare",
+   "focus": "mi è piaciuto, è costato, è successo; typical errors: ho piaciuto, ha costato."
+  },
+  {
+   "key": "both",
+   "label": "verbs that take both",
+   "focus": "ho finito il libro, il film è finito; ho cambiato casa, è cambiato; typical errors: il film ha finito."
+  },
+  {
+   "key": "modals",
+   "label": "dovere, potere, volere",
+   "focus": "ho dovuto lavorare; sono dovuto andare or ho dovuto andare; typical errors: sono dovuto lavorare."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "avere-basic",
+   "rule": "Use avere when the verb has a direct object, and also with many activities without one, such as dormire, camminare, viaggiare, ballare, nuotare.",
+   "examples": [
+    {
+     "tl": "Ho comprato il pane.",
+     "en": "I bought the bread."
+    },
+    {
+     "tl": "Abbiamo camminato molto.",
+     "en": "We walked a lot."
+    }
+   ]
+  },
+  {
+   "sub": "essere-movement",
+   "rule": "Use essere with verbs that say where someone goes, stays or what they become; the participle then agrees with the subject.",
+   "examples": [
+    {
+     "tl": "Anna è partita.",
+     "en": "Anna has left."
+    },
+    {
+     "tl": "Siamo rimasti a casa.",
+     "en": "We stayed at home."
+    }
+   ]
+  },
+  {
+   "sub": "reflexive",
+   "rule": "Reflexive verbs take essere.",
+   "examples": [
+    {
+     "tl": "Mi sono svegliato tardi.",
+     "en": "I woke up late."
+    },
+    {
+     "tl": "Si sono sposati in maggio.",
+     "en": "They got married in May."
+    }
+   ]
+  },
+  {
+   "sub": "impersonal-like",
+   "rule": "Piacere, costare, succedere, bastare, sembrare and mancare take essere.",
+   "examples": [
+    {
+     "tl": "Il film mi è piaciuto.",
+     "en": "I liked the film."
+    },
+    {
+     "tl": "Che cosa è successo?",
+     "en": "What happened?"
+    }
+   ]
+  },
+  {
+   "sub": "both",
+   "rule": "Some verbs take avere with an object and essere without one: finire, cominciare, cambiare, passare, salire, scendere, aumentare.",
+   "examples": [
+    {
+     "tl": "Ho finito i compiti.",
+     "en": "I've finished my homework."
+    },
+    {
+     "tl": "La lezione è finita.",
+     "en": "The lesson is over."
+    }
+   ]
+  },
+  {
+   "sub": "modals",
+   "rule": "Dovere, potere and volere can always take avere; before a verb that takes essere they often take essere too.",
+   "examples": [
+    {
+     "tl": "Ho dovuto aspettare.",
+     "en": "I had to wait."
+    },
+    {
+     "tl": "Sono dovuta uscire.",
+     "en": "I had to go out."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ho andato al cinema.",
+   "right": {
+    "tl": "Sono andato al cinema.",
+    "en": "I went to the cinema."
+   },
+   "why": "Andare takes essere."
+  },
+  {
+   "wrong": "Mi ho lavato le mani.",
+   "right": {
+    "tl": "Mi sono lavato le mani.",
+    "en": "I washed my hands."
+   },
+   "why": "Reflexive verbs take essere, even with an object."
+  },
+  {
+   "wrong": "Siamo viaggiati in treno.",
+   "right": {
+    "tl": "Abbiamo viaggiato in treno.",
+    "en": "We travelled by train."
+   },
+   "why": "Viaggiare takes avere, although it is about moving."
+  },
+  {
+   "wrong": "Il film ha finito tardi.",
+   "right": {
+    "tl": "Il film è finito tardi.",
+    "en": "The film ended late."
+   },
+   "why": "Without an object finire takes essere."
+  }
+ ],
+ "cheat": [
+  "Direct object: avere.",
+  "Going, staying, becoming: essere.",
+  "Reflexive pronoun: essere.",
+  "camminare, viaggiare, nuotare, ballare: avere."
+ ]
+}

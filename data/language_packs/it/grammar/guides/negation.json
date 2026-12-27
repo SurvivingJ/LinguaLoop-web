@@ -1,0 +1,162 @@
+{
+ "topic": "negation",
+ "summary": "Non goes in front of the verb and is all you need for a plain negative. Italian happily uses two negative words: non vedo nessuno, non mangio mai carne. Only when nessuno, niente or neanche stands before the verb does non disappear: nessuno lo sa.",
+ "subs": [
+  {
+   "key": "plain-non",
+   "label": "non before the verb",
+   "focus": "non before the verb and before a pronoun: non lo so; typical errors: no parlo, lo non so."
+  },
+  {
+   "key": "double",
+   "label": "non ... niente, nessuno, mai",
+   "focus": "two negatives together; typical errors: vedo nessuno, non vedo qualcuno."
+  },
+  {
+   "key": "no-non",
+   "label": "nessuno, niente, neanche before the verb",
+   "focus": "no non when the negative word comes first; typical errors: nessuno non è venuto."
+  },
+  {
+   "key": "position",
+   "label": "where mai, più, ancora go with two verbs",
+   "focus": "non ho mai visto, but non ho visto nessuno; typical errors: non ho visto mai as the neutral order, non ho niente mangiato."
+  },
+  {
+   "key": "more-yet",
+   "label": "non ... più, non ancora",
+   "focus": "no longer against not yet; typical errors: non ancora for no longer."
+  },
+  {
+   "key": "neither",
+   "label": "neanche, né ... né, anch'io or neanch'io",
+   "focus": "agreeing with a negative; typical errors: anch'io non, anche no."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "plain-non",
+   "rule": "Put non directly before the verb, or before the pronoun that comes before the verb.",
+   "examples": [
+    {
+     "tl": "Non parlo russo.",
+     "en": "I don't speak Russian."
+    },
+    {
+     "tl": "Non lo so.",
+     "en": "I don't know."
+    }
+   ]
+  },
+  {
+   "sub": "double",
+   "rule": "After the verb use a negative word together with non: niente, nessuno, mai, più.",
+   "examples": [
+    {
+     "tl": "Non vedo nessuno.",
+     "en": "I don't see anybody."
+    },
+    {
+     "tl": "Non mangio mai carne.",
+     "en": "I never eat meat."
+    }
+   ]
+  },
+  {
+   "sub": "no-non",
+   "rule": "When nessuno, niente or neanche comes before the verb, leave non out.",
+   "examples": [
+    {
+     "tl": "Nessuno risponde.",
+     "en": "Nobody is answering."
+    },
+    {
+     "tl": "Niente è facile.",
+     "en": "Nothing is easy."
+    }
+   ]
+  },
+  {
+   "sub": "position",
+   "rule": "In the passato prossimo mai, più and ancora usually go between the two verbs; nessuno and niente go after the participle.",
+   "examples": [
+    {
+     "tl": "Non ho mai visto Roma.",
+     "en": "I've never seen Rome."
+    },
+    {
+     "tl": "Non ho visto nessuno.",
+     "en": "I didn't see anybody."
+    }
+   ]
+  },
+  {
+   "sub": "more-yet",
+   "rule": "Non ... più means no longer; non ... ancora or non ancora means not yet.",
+   "examples": [
+    {
+     "tl": "Non lavora più qui.",
+     "en": "He doesn't work here any more."
+    },
+    {
+     "tl": "Non è ancora pronto.",
+     "en": "It isn't ready yet."
+    }
+   ]
+  },
+  {
+   "sub": "neither",
+   "rule": "Agree with a negative sentence with neanche or nemmeno; join two negatives with né ... né.",
+   "examples": [
+    {
+     "tl": "Neanch'io ho fame.",
+     "en": "I'm not hungry either."
+    },
+    {
+     "tl": "Non bevo né tè né caffè.",
+     "en": "I drink neither tea nor coffee."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Vedo nessuno.",
+   "right": {
+    "tl": "Non vedo nessuno.",
+    "en": "I don't see anybody."
+   },
+   "why": "After the verb nessuno needs non."
+  },
+  {
+   "wrong": "Nessuno non lo sa.",
+   "right": {
+    "tl": "Nessuno lo sa.",
+    "en": "Nobody knows."
+   },
+   "why": "Before the verb nessuno is enough."
+  },
+  {
+   "wrong": "Lo non capisco.",
+   "right": {
+    "tl": "Non lo capisco.",
+    "en": "I don't understand it."
+   },
+   "why": "Non comes before the pronoun."
+  },
+  {
+   "wrong": "Anch'io non ho fame.",
+   "right": {
+    "tl": "Neanch'io ho fame.",
+    "en": "I'm not hungry either."
+   },
+   "why": "After a negative use neanche."
+  }
+ ],
+ "cheat": [
+  "non, pronoun, verb.",
+  "Negative word after the verb: keep non.",
+  "Negative word before the verb: no non.",
+  "più: no longer; ancora: not yet."
+ ]
+}

@@ -55,9 +55,38 @@
  ],
  "topics": [
   {
+   "slug": "articles-and-plurals",
+   "title": "il, lo, la, i, gli, le: articles and plurals",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The definite and indefinite article by gender and first sound (il / lo / l' / la, i / gli / le, un / uno / una / un'), the plural of nouns in -o, -a and -e, nouns whose gender the ending hides (il problema, la mano, la foto, la notte), nouns that do not change (città, bar, film, bici), spelling plurals (amici, amiche, laghi, arance) and body-part plurals (le dita, le braccia, le uova), always inside a short sentence. When to use an article at all is in articles-use; single article cells belong to the article_match dictionary exercise; adjective endings are in adjective-agreement."
+  },
+  {
+   "slug": "fused-prepositions",
+   "title": "del, al, dal, nel, sul: preposition plus article",
+   "cat": "preps",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 70,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 15
+   },
+   "scope": "Writing and choosing the fused forms of di, a, da, in and su with each article (del, dello, dell', della, dei, degli, delle and so on), con and per left separate, tra and fra never fused, and when the noun has no article and the preposition stays bare (di Marco, a casa, in ufficio). The right preposition is given or forced by the English; choosing the preposition for a place is in places-in-a-da, del as some in partitive-and-quantity."
+  },
+  {
    "slug": "present-tense-forms",
    "title": "Present tense: person endings and the irregular verbs",
    "cat": "verbs",
+   "level": "A1",
    "batches": 3,
    "mix": {
     "cloze": 65,
@@ -71,6 +100,7 @@
    "slug": "ce-or-e",
    "title": "c'è and ci sono against è and sono; avere and fare where English has to be",
    "cat": "syntax",
+   "level": "A1",
    "batches": 1,
    "mix": {
     "cloze": 70,
@@ -84,6 +114,7 @@
    "slug": "adjective-agreement",
    "title": "Adjective agreement: gender and number endings",
    "cat": "noun",
+   "level": "A1",
    "batches": 3,
    "mix": {
     "cloze": 60,
@@ -94,48 +125,10 @@
    "scope": "Copying gender and number onto adjectives after the noun and in the predicate (le case sono nuove): four-form adjectives in -o, two-form adjectives in -e, mixed-gender plurals (masculine), agreement with opaque nouns (il problema è serio, la mano destra, le uova fresche), spelling plurals (-co / -chi / -ci, -ga / -ghe, -io / -i), invariable adjectives (blu, rosa, viola), adjectives agreeing with a dropped or pronoun subject (sei stanca, siamo pronti). Left out: the special prenominal shapes of bello / quello / buono (bello-quello-buono), possessives (possessives), molto / tanto / tutto (quantifiers), participles (participle-agreement). Choosing the article itself is the article_match dictionary exercise."
   },
   {
-   "slug": "auxiliary-choice",
-   "title": "essere or avere in compound tenses",
-   "cat": "verbs",
-   "batches": 4,
-   "mix": {
-    "cloze": 65,
-    "order": 5,
-    "rewrite": 5,
-    "judge": 25
-   },
-   "scope": "Which auxiliary the passato prossimo (and, at level three, trapassato and futuro anteriore) takes in a full sentence: avere with transitive verbs and with camminare, viaggiare, dormire, ballare, nuotare; essere with movement and change-of-state verbs (andare, venire, arrivare, partire, uscire, tornare, nascere, morire, diventare, rimanere, restare, stare, essere), with all reflexives, with piacere, succedere, costare, bastare, sembrare; verbs that take both with a change of use (ho finito il libro / il film è finito, ho cominciato / è cominciato, ho cambiato / è cambiato, ho passato / è passato, ho sceso le scale / sono sceso); modals following the infinitive (sono dovuto andare / ho dovuto lavorare; with a reflexive mi sono dovuto alzare / ho dovuto alzarmi). The participle is always given in the correct form when the blank is the auxiliary; the ending of the participle is participle-agreement. Tense choice is passato-prossimo-imperfetto."
-  },
-  {
-   "slug": "passato-prossimo-imperfetto",
-   "title": "Passato prossimo or imperfetto",
-   "cat": "tense",
-   "batches": 6,
-   "mix": {
-    "cloze": 60,
-    "order": 0,
-    "rewrite": 15,
-    "judge": 25
-   },
-   "scope": "Choosing between the two pasts for action verbs: completed, counted or bounded event (ieri ho mangiato, ho vissuto a Roma per due anni, tre volte) against habit (da bambino andavo), ongoing background (mentre cucinavo, è arrivato), description of scene, weather, age, time and feelings (era tardi, pioveva, avevo dieci anni), two parallel ongoing actions (mentre io leggevo, lui dormiva), a series of completed events, the cue words (sempre, di solito, ogni estate, mentre against ieri, all'improvviso, una volta, per + duration). Both forms are given correctly conjugated as options; the item tests the choice, not the form. Left out: the meaning shifts of sapere, conoscere, volere, potere, dovere and essere / avere states (past-of-modals-and-states), da / per / fa (time-expressions), the auxiliary (auxiliary-choice), trapassato."
-  },
-  {
-   "slug": "articles-use",
-   "title": "Using or dropping the definite article",
-   "cat": "noun",
-   "batches": 2,
-   "mix": {
-    "cloze": 60,
-    "order": 5,
-    "rewrite": 5,
-    "judge": 30
-   },
-   "scope": "When Italian needs the definite article and English has none, and the reverse: generic and abstract nouns (amo il caffè, la vita è bella, i gatti dormono molto), countries and regions (l'Italia, la Toscana, but in Italia), languages, titles when talking about someone (il signor Rossi, la dottoressa Bianchi, but Buongiorno, signor Rossi), clock time and dates (sono le tre, il due giugno), days for habit (il lunedì against lunedì), body parts and clothes in place of the possessive (mi lavo le mani, ha gli occhi verdi), no article after essere + profession (sono medico), in fixed place phrases (a casa, a scuola, in ufficio, a letto) and after che in exclamations (che bella giornata). Left out: the shape of the article (il / lo / l', un / uno: article_match dictionary exercise), article with possessives (possessives), del / dei as some (partitive-and-quantity), preposition + article fused forms as forms."
-  },
-  {
    "slug": "possessives",
    "title": "Possessives: article, family nouns and agreement with the thing owned",
    "cat": "noun",
+   "level": "A1",
    "batches": 3,
    "mix": {
     "cloze": 55,
@@ -146,9 +139,24 @@
    "scope": "The possessive agrees with the thing owned, not the owner (suo fratello = his or her brother, la sua macchina); article + possessive (il mio libro, le nostre amiche); no article with unmodified singular family nouns (mia madre, tuo fratello) but article with plurals, with loro, with modified or affectionate nouns (i miei fratelli, la loro madre, il mio fratello maggiore, la mia mamma); irregular plurals miei, tuoi, suoi; possessive after essere (è mio / è il mio), un mio amico, a casa mia, proprio, omission where the owner is obvious (ho perso le chiavi). Left out: the Lei possessive Suo (tu-lei), body parts with reflexives (articles-use, reflexive-verbs), di chi questions and cui (relative-pronouns)."
   },
   {
+   "slug": "articles-use",
+   "title": "Using or dropping the definite article",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 30
+   },
+   "scope": "When Italian needs the definite article and English has none, and the reverse: generic and abstract nouns (amo il caffè, la vita è bella, i gatti dormono molto), countries and regions (l'Italia, la Toscana, but in Italia), languages, titles when talking about someone (il signor Rossi, la dottoressa Bianchi, but Buongiorno, signor Rossi), clock time and dates (sono le tre, il due giugno), days for habit (il lunedì against lunedì), body parts and clothes in place of the possessive (mi lavo le mani, ha gli occhi verdi), no article after essere + profession (sono medico), in fixed place phrases (a casa, a scuola, in ufficio, a letto) and after che in exclamations (che bella giornata). Left out: the shape of the article (il / lo / l', un / uno: article_match dictionary exercise), article with possessives (possessives), del / dei as some (partitive-and-quantity), preposition + article fused forms as forms."
+  },
+  {
    "slug": "places-in-a-da",
    "title": "in, a, da with places, people and transport",
    "cat": "preps",
+   "level": "A1",
    "batches": 3,
    "mix": {
     "cloze": 70,
@@ -162,6 +170,7 @@
    "slug": "questions",
    "title": "Question words and their prepositions",
    "cat": "syntax",
+   "level": "A1",
    "batches": 1,
    "mix": {
     "cloze": 50,
@@ -172,9 +181,38 @@
    "scope": "Choosing and placing the question word: che cosa / cosa / che, chi, quale / quali and qual è without apostrophe, quanto / quanta / quanti / quante agreeing with the noun, come, dove and dov'è, quando, perché, come mai; the preposition always in front of the question word, never stranded (di dove sei, con chi esci, a che ora, da quanto tempo, per chi è, di chi è questa borsa, a cosa pensi, in quale città); quale against che cosa for English what and which (qual è il tuo numero, che lavoro fai); subject after the verb in questions with a question word (dove abita Maria, quanto costa questo); yes or no questions by intonation with no do and no inversion needed; perché for both why and because; indirect questions with the same word order and se (non so dove abita, mi chiedo se viene); vero and no as tags. Left out: relative che / cui / chi (relative-pronouns), da / per quanto tempo and the tense (time-expressions), subjunctive in indirect questions."
   },
   {
+   "slug": "negation",
+   "title": "Negation: non with mai, niente, nessuno, più, ancora, neanche",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 1,
+   "mix": {
+    "cloze": 45,
+    "order": 25,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "Double negation and its word order: non + verb + mai / niente / nulla / nessuno / più / ancora / neanche / mica / né … né (non ho mai visto, non c'è nessuno, non voglio niente, non lavora più, non è ancora arrivato), the negative word between auxiliary and participle for mai, più, ancora, mica but after the participle for niente and nessuno (non ho visto nessuno), no non when the negative word comes before the verb (nessuno è venuto, niente è cambiato, neanche io lo so), non before clitic pronouns (non lo so), non … che for only, short answers (per niente, mai più, neanch'io / anch'io after a negative or a positive statement), ancora against già and più (non ancora / non più). Left out: nessun + noun as a quantity word and missing partitive in negatives (partitive-and-quantity), negative imperative (imperative), non after a meno che and finché, subjunctive after non penso che (subjunctive-triggers)."
+  },
+  {
+   "slug": "auxiliary-choice",
+   "title": "essere or avere in compound tenses",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 25
+   },
+   "scope": "Which auxiliary the passato prossimo (and, at level three, trapassato and futuro anteriore) takes in a full sentence: avere with transitive verbs and with camminare, viaggiare, dormire, ballare, nuotare; essere with movement and change-of-state verbs (andare, venire, arrivare, partire, uscire, tornare, nascere, morire, diventare, rimanere, restare, stare, essere), with all reflexives, with piacere, succedere, costare, bastare, sembrare; verbs that take both with a change of use (ho finito il libro / il film è finito, ho cominciato / è cominciato, ho cambiato / è cambiato, ho passato / è passato, ho sceso le scale / sono sceso); modals following the infinitive (sono dovuto andare / ho dovuto lavorare; with a reflexive mi sono dovuto alzare / ho dovuto alzarmi). The participle is always given in the correct form when the blank is the auxiliary; the ending of the participle is participle-agreement. Tense choice is passato-prossimo-imperfetto."
+  },
+  {
    "slug": "piacere-type-verbs",
    "title": "piacere and the verbs built like it",
    "cat": "pronouns",
+   "level": "A2",
    "batches": 3,
    "mix": {
     "cloze": 45,
@@ -188,6 +226,7 @@
    "slug": "direct-object-pronouns",
    "title": "Direct object pronouns: lo, la, li, le and mi, ti, ci, vi",
    "cat": "pronouns",
+   "level": "A2",
    "batches": 3,
    "mix": {
     "cloze": 60,
@@ -201,6 +240,7 @@
    "slug": "tu-lei",
    "title": "tu or Lei: keeping one register through the sentence",
    "cat": "pronouns",
+   "level": "A2",
    "batches": 3,
    "mix": {
     "cloze": 45,
@@ -214,6 +254,7 @@
    "slug": "direct-or-indirect",
    "title": "lo / la or gli / le: direct or indirect object",
    "cat": "pronouns",
+   "level": "A2",
    "batches": 2,
    "mix": {
     "cloze": 70,
@@ -227,6 +268,7 @@
    "slug": "reflexive-verbs",
    "title": "Reflexive and reciprocal verbs",
    "cat": "verbs",
+   "level": "A2",
    "batches": 2,
    "mix": {
     "cloze": 55,
@@ -237,22 +279,10 @@
    "scope": "Reflexive pronoun matched to the subject (mi alzo, ti svegli, si chiama, ci vediamo, vi divertite, si lavano), verbs that are reflexive in Italian and not in English (alzarsi, svegliarsi, sedersi, sentirsi, divertirsi, arrabbiarsi, ricordarsi, dimenticarsi, sposarsi, laurearsi, accorgersi, trovarsi, fermarsi, addormentarsi, vergognarsi, lamentarsi), reciprocal use (ci sentiamo domani, si conoscono da anni), reflexive with body parts and clothes (mi lavo le mani, si mette la giacca), transitive against reflexive pairs (sveglio i bambini / mi sveglio, chiamo / mi chiamo), the infinitive with the pronoun matched to the subject (devo alzarmi, vogliamo riposarci), and essere in the passato prossimo with agreement (si è alzata, ci siamo divertiti). Left out: the modal auxiliary variants (auxiliary-choice), reflexive imperative (imperative), impersonal and passive si (passive-and-si), free position rules for other clitics (pronoun-position)."
   },
   {
-   "slug": "negation",
-   "title": "Negation: non with mai, niente, nessuno, più, ancora, neanche",
-   "cat": "syntax",
-   "batches": 1,
-   "mix": {
-    "cloze": 45,
-    "order": 25,
-    "rewrite": 10,
-    "judge": 20
-   },
-   "scope": "Double negation and its word order: non + verb + mai / niente / nulla / nessuno / più / ancora / neanche / mica / né … né (non ho mai visto, non c'è nessuno, non voglio niente, non lavora più, non è ancora arrivato), the negative word between auxiliary and participle for mai, più, ancora, mica but after the participle for niente and nessuno (non ho visto nessuno), no non when the negative word comes before the verb (nessuno è venuto, niente è cambiato, neanche io lo so), non before clitic pronouns (non lo so), non … che for only, short answers (per niente, mai più, neanch'io / anch'io after a negative or a positive statement), ancora against già and più (non ancora / non più). Left out: nessun + noun as a quantity word and missing partitive in negatives (partitive-and-quantity), negative imperative (imperative), non after a meno che and finché, subjunctive after non penso che (subjunctive-triggers)."
-  },
-  {
    "slug": "partitive-and-quantity",
    "title": "del, dei, qualche, alcuni, un po' di, and no article",
    "cat": "noun",
+   "level": "A2",
    "batches": 2,
    "mix": {
     "cloze": 65,
@@ -263,22 +293,10 @@
    "scope": "Saying some and any: di + article as partitive (del pane, dell'acqua, dei libri, degli amici, delle idee), no partitive in negatives and usually in questions about existence (non ho amici, non c'è latte, hai fratelli), qualche + singular with plural meaning and singular verb (qualche volta, qualche amico viene), alcuni / alcune + plural, un po' di + mass or plural, nessun / nessuno / nessuna + singular (nessun problema, nessuno studente), quantity nouns with di (un chilo di mele, una bottiglia d'acqua, un sacco di gente), counting plural after un paio di, and the singular verb with la gente. Left out: ne replacing the partitive (ci-and-ne), molto / tanto / troppo / poco / tutto / ogni (quantifiers), double negation (negation), the fused forms of di + article as forms (article_match dictionary exercise)."
   },
   {
-   "slug": "pronoun-position",
-   "title": "Where the clitic goes: before the verb or attached",
-   "cat": "pronouns",
-   "batches": 2,
-   "mix": {
-    "cloze": 15,
-    "order": 50,
-    "rewrite": 15,
-    "judge": 20
-   },
-   "scope": "Position of one unstressed pronoun (direct, indirect, reflexive, ci, ne): before the finite verb and after non (non lo so, non mi ha visto), before the auxiliary in compound tenses (l'ho comprato), attached to the infinitive with the final e dropped (per vederlo, prima di alzarmi), either position with potere / volere / dovere / sapere and with cominciare a, andare a, stare per, stare + gerundio (lo voglio vedere / voglio vederlo, la sto leggendo / sto leggendola), never between the modal and the infinitive, attached to ecco and to the gerund, loro after the verb. Order items accept both positions where both are standard. Left out: which pronoun to choose (direct-object-pronouns, direct-or-indirect, ci-and-ne), imperative attachment and doubling (dammi, non farlo: imperative), pairs of pronouns (combined-pronouns)."
-  },
-  {
    "slug": "time-expressions",
    "title": "da, per, fa, tra, in and the tense that goes with each",
    "cat": "tense",
+   "level": "A2",
    "batches": 2,
    "mix": {
     "cloze": 65,
@@ -292,6 +310,7 @@
    "slug": "participle-agreement",
    "title": "Past participle: irregular forms and agreement",
    "cat": "verbs",
+   "level": "A2",
    "batches": 3,
    "mix": {
     "cloze": 60,
@@ -305,6 +324,7 @@
    "slug": "imperative",
    "title": "Imperative: tu, noi, voi, the negative and attached pronouns",
    "cat": "verbs",
+   "level": "A2",
    "batches": 3,
    "mix": {
     "cloze": 50,
@@ -318,6 +338,7 @@
    "slug": "quantifiers",
    "title": "molto, tanto, poco, troppo, tutto, ogni: agreeing or not",
    "cat": "noun",
+   "level": "A2",
    "batches": 2,
    "mix": {
     "cloze": 65,
@@ -331,6 +352,7 @@
    "slug": "bello-quello-buono",
    "title": "bel, bello, bei, begli; quel, quello, quegli; buon, buono",
    "cat": "noun",
+   "level": "A2",
    "batches": 2,
    "mix": {
     "cloze": 70,
@@ -341,9 +363,66 @@
    "scope": "The special shapes these words take before a noun, which follow the definite or indefinite article of the next word: bel / bello / bell' / bella / bei / begli / belle (un bel libro, un bello spettacolo, un bell'albero, dei bei ricordi, dei begli occhi), quel / quello / quell' / quella / quei / quegli / quelle (quel ragazzo, quello zaino, quell'amico, quei libri, quegli studenti), buon / buono / buona / buon' (un buon caffè, un buono stipendio, buon appetito, buona fortuna), the full regular forms after the noun or after essere (il libro è bello, i ricordi sono belli), questo / quest' and questo against quello for near and far, quello / quelli as pronouns (quello rosso, quelli che), grande / gran, santo / san, nessun / nessuno and alcun following un / uno. Left out: ordinary adjective endings (adjective-agreement), the article itself (article_match dictionary exercise), quello che as a relative (relative-pronouns)."
   },
   {
+   "slug": "passato-prossimo-imperfetto",
+   "title": "Passato prossimo or imperfetto",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 6,
+   "mix": {
+    "cloze": 60,
+    "order": 0,
+    "rewrite": 15,
+    "judge": 25
+   },
+   "scope": "Choosing between the two pasts for action verbs: completed, counted or bounded event (ieri ho mangiato, ho vissuto a Roma per due anni, tre volte) against habit (da bambino andavo), ongoing background (mentre cucinavo, è arrivato), description of scene, weather, age, time and feelings (era tardi, pioveva, avevo dieci anni), two parallel ongoing actions (mentre io leggevo, lui dormiva), a series of completed events, the cue words (sempre, di solito, ogni estate, mentre against ieri, all'improvviso, una volta, per + duration). Both forms are given correctly conjugated as options; the item tests the choice, not the form. Left out: the meaning shifts of sapere, conoscere, volere, potere, dovere and essere / avere states (past-of-modals-and-states), da / per / fa (time-expressions), the auxiliary (auxiliary-choice), trapassato."
+  },
+  {
+   "slug": "di-da-per",
+   "title": "di, da, per, con, su, tra outside place and time",
+   "cat": "preps",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 0,
+    "judge": 25
+   },
+   "scope": "The preposition chosen by the relation between two nouns or by a fixed frame: di for possession, content, material, topic, author and origin with essere (la macchina di Paolo, un bicchiere di vino, una maglia di lana, un libro di storia, sono di Napoli), da for purpose, value, agent, cause and description (occhiali da sole, una camera da letto, un biglietto da dieci euro, scritto da, morire dalla fame, la ragazza dai capelli rossi), da + infinitive for something to be done (qualcosa da mangiare, molto da fare, niente da dire), per for purpose, recipient, cause and destination (per te, per lavoro, il treno per Roma, per + infinitive in order to), con, su for topic and position, tra / fra for between and among, di after qualcosa / niente + adjective (qualcosa di bello), di after comparatives is in comparison, a for manner (a mano, alla griglia, a righe). Left out: place and transport (places-in-a-da), time (time-expressions), prepositions governed by a particular verb or adjective (government_match dictionary exercise, preposition-before-infinitive)."
+  },
+  {
+   "slug": "si-impersonal",
+   "title": "si parla, si mangia: saying what people do",
+   "cat": "syntax",
+   "level": "A2",
+   "batches": 1,
+   "mix": {
+    "cloze": 55,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "The impersonal si for people in general, rules, habits and instructions (come si dice, qui non si fuma, in Italia si cena tardi), singular verb with no object or a singular one, plural verb with a plural thing (si vendono libri), against uno, la gente and tu generic. Compound tenses, ci si, adjectives after si and the passive are in passive-and-si; reflexive si is in reflexive-verbs."
+  },
+  {
+   "slug": "pronoun-position",
+   "title": "Where the clitic goes: before the verb or attached",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 15,
+    "order": 50,
+    "rewrite": 15,
+    "judge": 20
+   },
+   "scope": "Position of one unstressed pronoun (direct, indirect, reflexive, ci, ne): before the finite verb and after non (non lo so, non mi ha visto), before the auxiliary in compound tenses (l'ho comprato), attached to the infinitive with the final e dropped (per vederlo, prima di alzarmi), either position with potere / volere / dovere / sapere and with cominciare a, andare a, stare per, stare + gerundio (lo voglio vedere / voglio vederlo, la sto leggendo / sto leggendola), never between the modal and the infinitive, attached to ecco and to the gerund, loro after the verb. Order items accept both positions where both are standard. Left out: which pronoun to choose (direct-object-pronouns, direct-or-indirect, ci-and-ne), imperative attachment and doubling (dammi, non farlo: imperative), pairs of pronouns (combined-pronouns)."
+  },
+  {
    "slug": "ci-and-ne",
    "title": "ci and ne",
    "cat": "pronouns",
+   "level": "B1",
    "batches": 3,
    "mix": {
     "cloze": 60,
@@ -357,6 +436,7 @@
    "slug": "comparison",
    "title": "Comparatives and superlatives: più … di or che, migliore or meglio",
    "cat": "noun",
+   "level": "B1",
    "batches": 2,
    "mix": {
     "cloze": 55,
@@ -370,6 +450,7 @@
    "slug": "future-and-conditional",
    "title": "Futuro and condizionale: forms and when Italian uses them",
    "cat": "verbs",
+   "level": "B1",
    "batches": 2,
    "mix": {
     "cloze": 60,
@@ -377,12 +458,13 @@
     "rewrite": 10,
     "judge": 25
    },
-   "scope": "Forms: the shared stem of futuro and condizionale presente (parlerò / parlerei, not parlarò), contracted and irregular stems (andrò, avrò, sarò, farò, potrò, dovrò, saprò, vedrò, vivrò, verrò, vorrò, rimarrò, berrò, terrò, darò, starò), spelling (pagherò, comincerò, mangerei), -emmo against -emo (parleremmo / parleremo). Use: presente or futuro for plans, futuro in both clauses after quando, appena, se for the future (quando arriverò, ti chiamerò; no present as in English when I arrive), futuro of conjecture (sarà a casa, avrà trent'anni), futuro anteriore after dopo che / appena at level three, conditional for requests, wishes and advice (vorrei, potresti, mi piacerebbe, dovresti, al posto tuo andrei), for reported, unconfirmed news, and condizionale passato for the future seen from the past (ha detto che sarebbe venuto) and for an unrealised wish (sarei venuto, ma). Left out: conditional in se sentences (periodo-ipotetico), subjunctive after vorrei che (subjunctive-tenses), Lei requests as register (tu-lei)."
+   "scope": "Forms: the shared stem of futuro and condizionale presente (parlerò / parlerei, not parlarò), contracted and irregular stems (andrò, avrò, sarò, farò, potrò, dovrò, saprò, vedrò, vivrò, verrò, vorrò, rimarrò, berrò, terrò, darò, starò), spelling (pagherò, comincerò, mangerei), -emmo against -emo (parleremmo / parleremo). Use: presente or futuro for plans, futuro in both clauses after quando, appena, se for the future (quando arriverò, ti chiamerò; no present as in English when I arrive), futuro of conjecture (sarà a casa, avrà trent'anni), conditional for requests, wishes and advice (vorrei, potresti, mi piacerebbe, dovresti, al posto tuo andrei), for reported, unconfirmed news, and condizionale passato for the future seen from the past (ha detto che sarebbe venuto) and for an unrealised wish (sarei venuto, ma). Left out: futuro anteriore (earlier-past-and-future), more on the condizionale passato (past-conditional-and-regret), conditional in se sentences (periodo-ipotetico), subjunctive after vorrei che (subjunctive-tenses), Lei requests as register (tu-lei)."
   },
   {
    "slug": "past-of-modals-and-states",
    "title": "sapevo or ho saputo: verbs that change meaning between the two pasts",
    "cat": "tense",
+   "level": "B1",
    "batches": 2,
    "mix": {
     "cloze": 65,
@@ -393,22 +475,10 @@
    "scope": "The verbs where passato prossimo and imperfetto translate with different English verbs or imply different outcomes: sapere (sapevo: I knew; ho saputo: I found out), conoscere (conoscevo: I knew; ho conosciuto: I met), volere (volevo: wanted, outcome open; ho voluto: insisted and did; non ho voluto: refused), potere (potevo: was allowed or able in general; ho potuto / non ho potuto: managed or failed), dovere (dovevo: was supposed to; ho dovuto: had to and did), essere and avere for states against events (ero stanco / sono stato male tutta la notte, avevo paura / ho avuto paura, c'era / c'è stato un incidente), pensare, credere, sembrare, piacere (mi piaceva / mi è piaciuto), avere + age, stare per in the imperfetto, polite volevo for a request. Left out: the general event against background choice with action verbs (passato-prossimo-imperfetto), the auxiliary with modals (auxiliary-choice), sapere against conoscere against potere as vocabulary (confused-verbs)."
   },
   {
-   "slug": "combined-pronouns",
-   "title": "Two pronouns together: me lo, te la, glielo, ce ne, se lo",
-   "cat": "pronouns",
-   "batches": 3,
-   "mix": {
-    "cloze": 45,
-    "order": 25,
-    "rewrite": 20,
-    "judge": 10
-   },
-   "scope": "Pairs of clitics: indirect before direct with the vowel change mi / ti / ci / vi / si to me / te / ce / ve / se before lo, la, li, le, ne (me lo dai, te la porto, ce li manda, ve ne parlo, se lo ricorda), gli and le both becoming glie- written as one word (glielo, gliela, glieli, gliele, gliene) for to him, to her, to them and formal Lei, the pair before a finite verb, attached as one word to the infinitive and gerund (portarglielo, dandomelo) and either side of a modal (te lo voglio dire / voglio dirtelo), participle agreement with the direct member (gliel'ho data, me li ha portati), reflexive + direct (me lo metto, se le lava), ci + direct and ce n'è / ce ne sono, mi ci and ci si only at level three. Rewrite items replace two nouns by a pair. Left out: single pronouns (direct-object-pronouns, direct-or-indirect, ci-and-ne), imperative with pairs (imperative), which side of the verb one clitic goes (pronoun-position)."
-  },
-  {
    "slug": "relative-pronouns",
    "title": "Relative pronouns: che, cui, il quale, chi, quello che",
    "cat": "pronouns",
+   "level": "B1",
    "batches": 2,
    "mix": {
     "cloze": 55,
@@ -419,22 +489,10 @@
    "scope": "che for subject and direct object, never omitted and never after a preposition (il libro che leggo, la ragazza che lavora qui), preposition + cui where English strands the preposition (la persona con cui parlo, la città in cui vivo, il motivo per cui, l'amico a cui scrivo, il film di cui parli), dove for place, il / la / i / le + cui for whose with agreement with the thing owned (la donna il cui marito), il quale / la quale / i quali / le quali with fused prepositions (al quale, della quale, nei quali) at level three, chi for whoever with a singular verb (chi dorme non piglia pesci, non so chi sia is left out), quello che / ciò che / tutto quello che for what, il che for a whole clause, il giorno in cui / la volta che. Rewrite items join two sentences. Left out: interrogative chi, che cosa, quale (questions), subjunctive in relative clauses (subjunctive-triggers), quello as a demonstrative (bello-quello-buono)."
   },
   {
-   "slug": "di-da-per",
-   "title": "di, da, per, con, su, tra outside place and time",
-   "cat": "preps",
-   "batches": 2,
-   "mix": {
-    "cloze": 70,
-    "order": 5,
-    "rewrite": 0,
-    "judge": 25
-   },
-   "scope": "The preposition chosen by the relation between two nouns or by a fixed frame: di for possession, content, material, topic, author and origin with essere (la macchina di Paolo, un bicchiere di vino, una maglia di lana, un libro di storia, sono di Napoli), da for purpose, value, agent, cause and description (occhiali da sole, una camera da letto, un biglietto da dieci euro, scritto da, morire dalla fame, la ragazza dai capelli rossi), da + infinitive for something to be done (qualcosa da mangiare, molto da fare, niente da dire), per for purpose, recipient, cause and destination (per te, per lavoro, il treno per Roma, per + infinitive in order to), con, su for topic and position, tra / fra for between and among, di after qualcosa / niente + adjective (qualcosa di bello), di after comparatives is in comparison, a for manner (a mano, alla griglia, a righe). Left out: place and transport (places-in-a-da), time (time-expressions), prepositions governed by a particular verb or adjective (government_match dictionary exercise, preposition-before-infinitive)."
-  },
-  {
    "slug": "preposition-before-infinitive",
    "title": "a, di or nothing before an infinitive",
    "cat": "preps",
+   "level": "B1",
    "batches": 2,
    "mix": {
     "cloze": 70,
@@ -448,6 +506,7 @@
    "slug": "gerund-and-infinitive",
    "title": "stare + gerundio, stare per, and Italian for English -ing",
    "cat": "verbs",
+   "level": "B1",
    "batches": 2,
    "mix": {
     "cloze": 55,
@@ -461,6 +520,7 @@
    "slug": "subjunctive-triggers",
    "title": "Congiuntivo or indicativo after a main verb",
    "cat": "mood",
+   "level": "B1",
    "batches": 4,
    "mix": {
     "cloze": 60,
@@ -474,6 +534,7 @@
    "slug": "periodo-ipotetico",
    "title": "If sentences: se with indicativo, congiuntivo imperfetto and trapassato",
    "cat": "mood",
+   "level": "B1",
    "batches": 3,
    "mix": {
     "cloze": 55,
@@ -484,9 +545,80 @@
    "scope": "The three patterns and which form goes in which half: real condition with se + presente or futuro in both halves (se piove, resto a casa; se verrai, ti divertirai) or with the imperative, possible or unreal present with se + congiuntivo imperfetto and condizionale presente (se avessi tempo, verrei; se fossi in te, non lo farei), unreal past with se + congiuntivo trapassato and condizionale passato (se avessi studiato, avrei superato l'esame; se fossi partita prima, saresti arrivata in tempo), the mixed type (se avessi dormito, ora non sarei stanco), never the condizionale after se (se avrei is the target error), never the congiuntivo presente after se, forms of the congiuntivo imperfetto (fossi, avessi, andassi, facessi, dicessi, dessi, stessi, potessi, volessi), the spoken double imperfetto (se lo sapevo, venivo) recognised as colloquial and never used as the right or the wrong answer, magari + congiuntivo imperfetto, come se + congiuntivo imperfetto, se meaning whether with the indicativo or condizionale (non so se verrebbe). Left out: the forms and other uses of the condizionale (future-and-conditional), congiuntivo imperfetto after past main verbs (subjunctive-tenses), a meno che, purché, nel caso (subjunctive-conjunctions)."
   },
   {
+   "slug": "confused-verbs",
+   "title": "sapere or conoscere, andare or venire: verb pairs English merges",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 1,
+   "mix": {
+    "cloze": 75,
+    "order": 0,
+    "rewrite": 0,
+    "judge": 25
+   },
+   "scope": "Pairs and triples that share one English verb, chosen by what follows or by the point of view: sapere (a fact, a clause, how to do something: so nuotare) against conoscere (a person, a place, a work) against potere (possibility, permission) against riuscire a (manage); andare against venire by the listener's place (vengo da te, vieni con noi) and portare against prendere; dire (+ che, + words) against parlare (di, con, a language) against raccontare (a story); sentire against ascoltare and vedere against guardare; chiedere (ask for, ask someone) against domandare against fare una domanda; giocare a against suonare against recitare for play; tornare against restituire against riportare; trovare against incontrare against conoscere for meet; passare, spendere and trascorrere for spend; perdere against mancare for miss (ho perso il treno, mi manchi); prestare against prendere in prestito; volerci against metterci for take time (ci vuole un'ora, ci metto un'ora). All options are correctly conjugated; only the lexical choice is tested. Left out: meaning shift of sapere and conoscere between the two pasts (past-of-modals-and-states), mancare and servire syntax (piacere-type-verbs), false friends (dictionary exercises), fare / prendere / dare + noun pairs (collocations dictionary exercises)."
+  },
+  {
+   "slug": "combined-pronouns",
+   "title": "Two pronouns together: me lo, te la, glielo, ce ne, se lo",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 45,
+    "order": 25,
+    "rewrite": 20,
+    "judge": 10
+   },
+   "scope": "Pairs of clitics: indirect before direct with the vowel change mi / ti / ci / vi / si to me / te / ce / ve / se before lo, la, li, le, ne (me lo dai, te la porto, ce li manda, ve ne parlo, se lo ricorda), gli and le both becoming glie- written as one word (glielo, gliela, glieli, gliele, gliene) for to him, to her, to them and formal Lei, the pair before a finite verb, attached as one word to the infinitive and gerund (portarglielo, dandomelo) and either side of a modal (te lo voglio dire / voglio dirtelo), participle agreement with the direct member (gliel'ho data, me li ha portati), reflexive + direct (me lo metto, se le lava), ci + direct and ce n'è / ce ne sono, mi ci and ci si only at level three. Rewrite items replace two nouns by a pair. Left out: single pronouns (direct-object-pronouns, direct-or-indirect, ci-and-ne), imperative with pairs (imperative), which side of the verb one clitic goes (pronoun-position)."
+  },
+  {
+   "slug": "adverbs",
+   "title": "bene or buono, -mente and where the adverb goes",
+   "cat": "noun",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Adverb against adjective (bene / buono, male / cattivo, veloce / velocemente), forming adverbs in -mente (facilmente, lentamente, regolarmente), adjectives used as adverbs (parlare forte, andare piano, lavorare sodo), position with simple and compound tenses (ho sempre pensato, non è ancora arrivato, ha mangiato bene), solo, anche and proprio before the word they mark. Meglio and migliore are in comparison, molto in quantifiers, negative words in negation."
+  },
+  {
+   "slug": "earlier-past-and-future",
+   "title": "avevo già fatto, avrò finito: one time before another",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 5,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "Forms and use of the trapassato prossimo for what was already done when something else happened, and of the futuro anteriore for what will be done first (quando avrò finito) and for guesses about the past (sarà già partito), against passato prossimo, imperfetto and futuro semplice, with già, appena, ancora, prima, dopo che, quando. Trapassato in the congiuntivo is in subjunctive-tenses; se sentences in periodo-ipotetico."
+  },
+  {
+   "slug": "cause-purpose-result",
+   "title": "perché, siccome, per, quindi: cause, purpose and result",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 15,
+    "rewrite": 5,
+    "judge": 15
+   },
+   "scope": "Linking cause (perché after the main clause, siccome and dato che before it, a causa di, grazie a, per plus noun), purpose (per plus infinitive, per plus noun) and result (quindi, perciò, così, così ... che, tanto ... che, tanto che), clause against noun. Perché and affinché with the congiuntivo are in subjunctive-conjunctions, contrast in contrast-and-concession."
+  },
+  {
    "slug": "subjunctive-conjunctions",
    "title": "Conjunctions that take the congiuntivo, and their indicative twins",
    "cat": "mood",
+   "level": "B2",
    "batches": 2,
    "mix": {
     "cloze": 65,
@@ -500,6 +632,7 @@
    "slug": "subjunctive-tenses",
    "title": "Which congiuntivo: presente, passato, imperfetto or trapassato",
    "cat": "mood",
+   "level": "B2",
    "batches": 2,
    "mix": {
     "cloze": 60,
@@ -513,6 +646,7 @@
    "slug": "passive-and-si",
    "title": "Passive, impersonal si and si passivante",
    "cat": "syntax",
+   "level": "B2",
    "batches": 2,
    "mix": {
     "cloze": 40,
@@ -520,20 +654,119 @@
     "rewrite": 30,
     "judge": 20
    },
-   "scope": "essere + participle with agreement and da + agent (la lettera è stata scritta da Maria), venire for an action in simple tenses only (viene chiuso alle otto, never è venuto chiuso), andare + participle for obligation (va fatto subito) at level three, only direct objects can become passive subjects (mi hanno dato un libro, not sono stato dato un libro); si + third person with the verb agreeing with the noun (si mangia la pasta, si mangiano gli spaghetti, si vendono case, qui si parla italiano), impersonal si with intransitive verbs and plural adjectives (si va, si parte, quando si è giovani, si è contenti), ci si with reflexive verbs (ci si alza presto), essere and agreement in compound tenses (si è mangiato bene, si sono viste molte cose), pronoun before si (lo si vede, se ne parla) at level three, the alternatives uno, la gente, loro and tu generic. Rewrite items turn active into passive or si and back. Left out: reflexive si (reflexive-verbs), participle agreement in active compound tenses (participle-agreement), auxiliary of active verbs (auxiliary-choice)."
+   "scope": "essere + participle with agreement and da + agent (la lettera è stata scritta da Maria), venire for an action in simple tenses only (viene chiuso alle otto, never è venuto chiuso), andare + participle for obligation (va fatto subito) at level three, only direct objects can become passive subjects (mi hanno dato un libro, not sono stato dato un libro); si + third person with the verb agreeing with the noun (si mangia la pasta, si mangiano gli spaghetti, si vendono case, qui si parla italiano), impersonal si with intransitive verbs and plural adjectives (si va, si parte, quando si è giovani, si è contenti), ci si with reflexive verbs (ci si alza presto), essere and agreement in compound tenses (si è mangiato bene, si sono viste molte cose), pronoun before si (lo si vede, se ne parla) at level three, the alternatives uno, la gente, loro and tu generic. Rewrite items turn active into passive or si and back. Left out: the simple impersonal si (si-impersonal), reflexive si (reflexive-verbs), participle agreement in active compound tenses (participle-agreement), auxiliary of active verbs (auxiliary-choice)."
   },
   {
-   "slug": "confused-verbs",
-   "title": "sapere or conoscere, andare or venire: verb pairs English merges",
+   "slug": "pronominal-verbs",
+   "title": "andarsene, farcela, metterci, volerci",
+   "cat": "verbs",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Everyday verbs with a fixed pronoun: andarsene, farcela, cavarsela, prendersela, fregarsene, volerci against metterci, avercela con, sentirsela, starci, smetterla, their person and tense forms, essere or avere in compound tenses (me ne sono andato, ce l'ho fatta, ci sono volute due ore), position with modals and the imperative (vattene, smettila), and choosing the verb by meaning. Free uses of ci and ne are in ci-and-ne."
+  },
+  {
+   "slug": "past-conditional-and-regret",
+   "title": "sarei venuto, avrei dovuto: what might have been",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 5,
+    "rewrite": 10,
+    "judge": 25
+   },
+   "scope": "Forms and use of the condizionale passato: regrets and reproaches (avrei dovuto, avresti potuto, mi sarebbe piaciuto), the future seen from the past (ha detto che sarebbe arrivato), unconfirmed news (il ministro si sarebbe dimesso), refused or missed chances, essere or avere, against the condizionale presente and avevo dovuto / dovevo. Sentences with se are in periodo-ipotetico."
+  },
+  {
+   "slug": "reported-speech",
+   "title": "ha detto che: reporting what people say and ask",
    "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 5,
+    "rewrite": 15,
+    "judge": 20
+   },
+   "scope": "Reporting statements, questions and orders: che, se, di plus infinitive, question words; no change after a present main verb; after a past main verb presente to imperfetto, passato prossimo to trapassato, futuro to condizionale passato; imperative to di plus infinitive or che plus congiuntivo imperfetto; person, possessive, place and time words (il giorno dopo, il giorno prima, lì, quel). Rewrite items report a quoted sentence."
+  },
+  {
+   "slug": "contrast-and-concession",
+   "title": "però, anche se, nonostante, benché: contrast and concession",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Contrast and concession with an adverb (però, tuttavia, invece, comunque, eppure), a preposition (nonostante, malgrado, invece di, al contrario di), a conjunction with the indicativo (anche se, mentre) or with the congiuntivo (benché, sebbene, nonostante), pur plus gerundio, per quanto; clause against noun and mood as the deciding clue. Other conjunctions with the congiuntivo are in subjunctive-conjunctions."
+  },
+  {
+   "slug": "fare-and-lasciare",
+   "title": "far fare, lasciar fare, farsi fare",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Fare plus infinitive for making or having something done (faccio riparare la macchina, fammi vedere), a or da for the person who does it, farsi plus infinitive (mi faccio tagliare i capelli), lasciare plus infinitive or che, sentire and vedere plus infinitive, pronouns before fare and not on the infinitive (lo faccio riparare, gliel'ho fatto leggere), compound tenses. The passive is in passive-and-si."
+  },
+  {
+   "slug": "participle-clauses-and-infinitives",
+   "title": "dopo aver mangiato, finito il lavoro, pur sapendo",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Shorter ways to link clauses with the same subject: dopo plus past infinitive (dopo aver finito, dopo essere uscita), past infinitive after per, senza, di (grazie per avermi aiutato, ricordo di averlo visto), participle clauses (finita la cena, appena arrivati), past gerund (avendo perso il treno), una volta plus participle, agreement of the participle and place of the pronoun (dopo averla vista, vistala). Simple gerund and prima di are in gerund-and-infinitive and preposition-before-infinitive."
+  },
+  {
+   "slug": "passato-remoto-reading",
+   "title": "Reading the passato remoto",
+   "cat": "tense",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 70,
+    "order": 0,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "Recognising the passato remoto in stories, history and biographies: regular endings (parlò, credette, partì, parlarono), the irregular first and third persons (fu, ebbe, fece, disse, venne, vide, nacque, prese, scrisse, mise, volle, seppe, visse, morì), telling the verb from its form, imperfetto against passato remoto in a story, and its everyday equivalent in the passato prossimo. The learner is not asked to produce it in speech."
+  },
+  {
+   "slug": "altered-nouns",
+   "title": "gattino, librone, tempaccio: endings that change the tone",
+   "cat": "noun",
+   "level": "B2",
    "batches": 1,
    "mix": {
     "cloze": 75,
-    "order": 0,
+    "order": 5,
     "rewrite": 0,
-    "judge": 25
+    "judge": 20
    },
-   "scope": "Pairs and triples that share one English verb, chosen by what follows or by the point of view: sapere (a fact, a clause, how to do something: so nuotare) against conoscere (a person, a place, a work) against potere (possibility, permission) against riuscire a (manage); andare against venire by the listener's place (vengo da te, vieni con noi) and portare against prendere; dire (+ che, + words) against parlare (di, con, a language) against raccontare (a story); sentire against ascoltare and vedere against guardare; chiedere (ask for, ask someone) against domandare against fare una domanda; giocare a against suonare against recitare for play; tornare against restituire against riportare; trovare against incontrare against conoscere for meet; passare, spendere and trascorrere for spend; perdere against mancare for miss (ho perso il treno, mi manchi); prestare against prendere in prestito; volerci against metterci for take time (ci vuole un'ora, ci metto un'ora). All options are correctly conjugated; only the lexical choice is tested. Left out: meaning shift of sapere and conoscere between the two pasts (past-of-modals-and-states), mancare and servire syntax (piacere-type-verbs), false friends (dictionary exercises), fare / prendere / dare + noun pairs (collocations dictionary exercises)."
+   "scope": "Understanding and choosing endings that add size, affection or dislike: -ino, -etto, -ello, -uccio, -one, -accio, -astro, gender changes (la porta, il portone), words that only look altered (mattino, bottone, tacchino, cartone), adjectives and adverbs (piccolino, benino, pigrone), and the meaning in context. Producing new forms freely is not asked, because not every noun takes every ending."
   }
  ]
 }

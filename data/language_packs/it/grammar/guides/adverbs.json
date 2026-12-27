@@ -1,0 +1,162 @@
+{
+ "topic": "adverbs",
+ "summary": "An adjective describes a noun and agrees with it: un buon caffè. An adverb describes a verb, an adjective or a whole sentence and never changes: cucina bene. Many adverbs add -mente to the feminine: lenta, lentamente. Sempre, già, ancora, mai and più usually stand between the auxiliary and the participle.",
+ "subs": [
+  {
+   "key": "good-bad",
+   "label": "bene, buono, male, cattivo",
+   "focus": "typical errors: parla buono, sto buono."
+  },
+  {
+   "key": "form",
+   "label": "lentamente, facilmente, regolarmente",
+   "focus": "-mente; typical errors: lentomente, facilemente."
+  },
+  {
+   "key": "adjective-or-adverb",
+   "label": "un treno veloce, corre velocemente",
+   "focus": "noun against verb; typical errors: parla lenta mente, una risposta velocemente."
+  },
+  {
+   "key": "short",
+   "label": "parlare forte, andare piano",
+   "focus": "adjective form used as adverb; typical errors: parlare fortemente."
+  },
+  {
+   "key": "position",
+   "label": "ho sempre pensato, non è ancora arrivato",
+   "focus": "typical errors: sempre ho pensato, non ancora è arrivato."
+  },
+  {
+   "key": "focus",
+   "label": "solo, anche, proprio",
+   "focus": "before the word they mark; typical errors: io anche, voglio un caffè solo for only a coffee."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "good-bad",
+   "rule": "Buono and cattivo go with a noun, bene and male with a verb.",
+   "examples": [
+    {
+     "tl": "Questo caffè è buono.",
+     "en": "This coffee is good."
+    },
+    {
+     "tl": "Hai dormito bene?",
+     "en": "Did you sleep well?"
+    }
+   ]
+  },
+  {
+   "sub": "form",
+   "rule": "Add -mente to the feminine; adjectives in -le and -re drop the final e.",
+   "examples": [
+    {
+     "tl": "Parla lentamente.",
+     "en": "She speaks slowly."
+    },
+    {
+     "tl": "L'ho trovato facilmente.",
+     "en": "I found it easily."
+    }
+   ]
+  },
+  {
+   "sub": "adjective-or-adverb",
+   "rule": "Ask what is described: a noun takes an adjective that agrees, a verb takes an adverb that never changes.",
+   "examples": [
+    {
+     "tl": "È una persona tranquilla.",
+     "en": "She's a calm person."
+    },
+    {
+     "tl": "Dorme tranquillamente.",
+     "en": "She's sleeping peacefully."
+    }
+   ]
+  },
+  {
+   "sub": "short",
+   "rule": "Forte, piano, chiaro and vicino work as adverbs with some verbs and do not change.",
+   "examples": [
+    {
+     "tl": "Parlate più piano.",
+     "en": "Speak more quietly."
+    },
+    {
+     "tl": "Abitiamo vicino.",
+     "en": "We live nearby."
+    }
+   ]
+  },
+  {
+   "sub": "position",
+   "rule": "Frequency and time adverbs follow a simple verb; in compound tenses sempre, mai, già, ancora and più go before the participle.",
+   "examples": [
+    {
+     "tl": "Esco spesso.",
+     "en": "I often go out."
+    },
+    {
+     "tl": "Non sono mai stato a Pisa.",
+     "en": "I've never been to Pisa."
+    }
+   ]
+  },
+  {
+   "sub": "focus",
+   "rule": "Anche, solo and proprio go right before the word they mark.",
+   "examples": [
+    {
+     "tl": "Vengo anch'io.",
+     "en": "I'm coming too."
+    },
+    {
+     "tl": "Ho solo dieci euro.",
+     "en": "I only have ten euros."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mia nonna cucina molto buono.",
+   "right": {
+    "tl": "Mia nonna cucina molto bene.",
+    "en": "My grandmother cooks very well."
+   },
+   "why": "The verb cucina needs bene."
+  },
+  {
+   "wrong": "Parla lentomente, per favore.",
+   "right": {
+    "tl": "Parla lentamente, per favore.",
+    "en": "Speak slowly, please."
+   },
+   "why": "Lenta plus -mente."
+  },
+  {
+   "wrong": "Io anche ho fame.",
+   "right": {
+    "tl": "Anch'io ho fame.",
+    "en": "I'm hungry too."
+   },
+   "why": "Anche goes before io."
+  },
+  {
+   "wrong": "Ho mangiato già.",
+   "right": {
+    "tl": "Ho già mangiato.",
+    "en": "I've already eaten."
+   },
+   "why": "Già normally goes before the participle."
+  }
+ ],
+ "cheat": [
+  "Noun: buono. Verb: bene.",
+  "Feminine plus -mente; -le and -re drop the e.",
+  "ho sempre, ho già, non ho mai.",
+  "anche before the word: anch'io."
+ ]
+}

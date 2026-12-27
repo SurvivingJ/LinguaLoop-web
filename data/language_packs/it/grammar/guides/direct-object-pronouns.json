@@ -1,0 +1,162 @@
+{
+ "topic": "direct-object-pronouns",
+ "summary": "Lo, la, li, le stand for a person or thing you have already named and go before the verb: Vedi Marco? Sì, lo vedo. Choose by the gender and number of the noun. Lo and la become l' before a vowel or a form of avere. Lo can also stand for a whole idea: lo so.",
+ "subs": [
+  {
+   "key": "gender-number",
+   "label": "lo, la, li, le",
+   "focus": "match the noun replaced; typical errors: lo for a feminine noun, li for feminine plurals."
+  },
+  {
+   "key": "elision",
+   "label": "l'ho, l'aspetto, but li ho",
+   "focus": "l' only in the singular; typical errors: l'ho for plurals, la ho."
+  },
+  {
+   "key": "people",
+   "label": "mi, ti, ci, vi",
+   "focus": "me, you, us as direct objects; typical errors: vedo ti, conosce noi with no contrast."
+  },
+  {
+   "key": "idea",
+   "label": "lo for a whole idea",
+   "focus": "lo so, non lo credo; typical errors: so it left out."
+  },
+  {
+   "key": "no-preposition",
+   "label": "aspettare, ascoltare, cercare, guardare, pagare",
+   "focus": "direct in Italian; typical errors: gli aspetto, ascolto a lei."
+  },
+  {
+   "key": "ecco-fronted",
+   "label": "eccolo; il pane lo compro io",
+   "focus": "pronoun after ecco, repeated object; typical errors: ecco lo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "gender-number",
+   "rule": "Use lo for a masculine singular, la for a feminine singular, li for a masculine plural and le for a feminine plural.",
+   "examples": [
+    {
+     "tl": "Il giornale? Lo leggo dopo.",
+     "en": "The newspaper? I'll read it later."
+    },
+    {
+     "tl": "Le chiavi? Le ho io.",
+     "en": "The keys? I have them."
+    }
+   ]
+  },
+  {
+   "sub": "elision",
+   "rule": "Lo and la usually become l' before a vowel and before ho, hai, ha; li and le never do.",
+   "examples": [
+    {
+     "tl": "Anna? L'ho vista ieri.",
+     "en": "Anna? I saw her yesterday."
+    },
+    {
+     "tl": "I libri? Li ho letti.",
+     "en": "The books? I've read them."
+    }
+   ]
+  },
+  {
+   "sub": "people",
+   "rule": "Mi, ti, ci and vi go before the verb like lo.",
+   "examples": [
+    {
+     "tl": "Mi senti?",
+     "en": "Can you hear me?"
+    },
+    {
+     "tl": "Vi aspettiamo.",
+     "en": "We're waiting for you."
+    }
+   ]
+  },
+  {
+   "sub": "idea",
+   "rule": "Lo can stand for a whole sentence or idea.",
+   "examples": [
+    {
+     "tl": "Lo so.",
+     "en": "I know."
+    },
+    {
+     "tl": "Non lo capisco.",
+     "en": "I don't understand it."
+    }
+   ]
+  },
+  {
+   "sub": "no-preposition",
+   "rule": "Some verbs take a direct object where English uses a preposition: aspettare, ascoltare, cercare, guardare, pagare.",
+   "examples": [
+    {
+     "tl": "Lo aspetto da un'ora.",
+     "en": "I've been waiting for him for an hour."
+    },
+    {
+     "tl": "La ascolto ogni sera.",
+     "en": "I listen to it every evening."
+    }
+   ]
+  },
+  {
+   "sub": "ecco-fronted",
+   "rule": "Ecco takes the pronoun at the end; when the object comes first for emphasis, a pronoun repeats it.",
+   "examples": [
+    {
+     "tl": "Eccoli!",
+     "en": "Here they are!"
+    },
+    {
+     "tl": "Il pane lo compro io.",
+     "en": "I'll buy the bread."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Vedo lo ogni giorno.",
+   "right": {
+    "tl": "Lo vedo ogni giorno.",
+    "en": "I see him every day."
+   },
+   "why": "The pronoun goes before the verb."
+  },
+  {
+   "wrong": "La pasta? Lo mangio domani.",
+   "right": {
+    "tl": "La pasta? La mangio domani.",
+    "en": "The pasta? I'll eat it tomorrow."
+   },
+   "why": "Pasta is feminine: la."
+  },
+  {
+   "wrong": "I libri? L'ho letti.",
+   "right": {
+    "tl": "I libri? Li ho letti.",
+    "en": "The books? I've read them."
+   },
+   "why": "Only the singular loses its vowel."
+  },
+  {
+   "wrong": "Gli aspetto da un'ora, Marco è sempre in ritardo.",
+   "right": {
+    "tl": "Lo aspetto da un'ora, Marco è sempre in ritardo.",
+    "en": "I've been waiting for him for an hour, Marco is always late."
+   },
+   "why": "Aspettare takes a direct object."
+  }
+ ],
+ "cheat": [
+  "Find the noun, take its gender and number.",
+  "Pronoun before the verb.",
+  "l' only for one.",
+  "I know: lo so."
+ ]
+}

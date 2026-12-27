@@ -1,0 +1,181 @@
+{
+ "topic": "subjunctive-triggers",
+ "summary": "After che, facts take the indicativo: so che è qui. Opinions, wishes, feelings, doubts and è plus an opinion take the congiuntivo: penso che sia qui, voglio che venga. If both verbs have the same subject, use di plus infinitive: penso di venire. Secondo me, forse and anche se take the indicativo.",
+ "subs": [
+  {
+   "key": "opinion",
+   "label": "penso, credo, mi sembra che sia",
+   "focus": "typical errors: penso che è in careful Italian."
+  },
+  {
+   "key": "wish",
+   "label": "voglio, spero, preferisco che venga",
+   "focus": "typical errors: voglio che viene, voglio Marco venire."
+  },
+  {
+   "key": "emotion-doubt",
+   "label": "sono contento, ho paura, dubito che",
+   "focus": "typical errors: sono contento che stai bene."
+  },
+  {
+   "key": "impersonal",
+   "label": "è importante, bisogna, è meglio che",
+   "focus": "typical errors: bisogna che vai."
+  },
+  {
+   "key": "indicative",
+   "label": "so, sono sicuro, dico, è vero che; secondo me, forse",
+   "focus": "typical errors: so che sia, secondo me sia."
+  },
+  {
+   "key": "same-subject",
+   "label": "penso di venire, voglio venire",
+   "focus": "typical errors: penso che io venga, voglio che io venga."
+  },
+  {
+   "key": "forms",
+   "label": "sia, abbia, vada, faccia, possa",
+   "focus": "typical errors: vadi, facci, dii."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "opinion",
+   "rule": "After penso, credo, mi sembra, immagino and suppongo use the congiuntivo.",
+   "examples": [
+    {
+     "tl": "Penso che sia tardi.",
+     "en": "I think it's late."
+    },
+    {
+     "tl": "Credo che abbiano ragione.",
+     "en": "I think they're right."
+    }
+   ]
+  },
+  {
+   "sub": "wish",
+   "rule": "After voglio, spero, preferisco and desidero, with a different subject, use che plus congiuntivo.",
+   "examples": [
+    {
+     "tl": "Voglio che tu venga.",
+     "en": "I want you to come."
+    },
+    {
+     "tl": "Spero che faccia bello.",
+     "en": "I hope the weather is nice."
+    }
+   ]
+  },
+  {
+   "sub": "emotion-doubt",
+   "rule": "Feelings and doubts take the congiuntivo.",
+   "examples": [
+    {
+     "tl": "Sono contento che tu sia qui.",
+     "en": "I'm glad you're here."
+    },
+    {
+     "tl": "Dubito che funzioni.",
+     "en": "I doubt it works."
+    }
+   ]
+  },
+  {
+   "sub": "impersonal",
+   "rule": "After bisogna che, è importante che, è possibile che, è meglio che and può darsi che use the congiuntivo.",
+   "examples": [
+    {
+     "tl": "Bisogna che tu dorma.",
+     "en": "You need to sleep."
+    },
+    {
+     "tl": "Può darsi che piova.",
+     "en": "It may rain."
+    }
+   ]
+  },
+  {
+   "sub": "indicative",
+   "rule": "Knowing, saying, seeing and being sure take the indicativo, and so do secondo me, forse and anche se.",
+   "examples": [
+    {
+     "tl": "So che Anna è a casa.",
+     "en": "I know Anna is at home."
+    },
+    {
+     "tl": "Secondo me hai torto.",
+     "en": "In my opinion you're wrong."
+    }
+   ]
+  },
+  {
+   "sub": "same-subject",
+   "rule": "If the subject is the same, use di plus infinitive, or the plain infinitive after volere and preferire.",
+   "examples": [
+    {
+     "tl": "Penso di restare.",
+     "en": "I think I'll stay."
+    },
+    {
+     "tl": "Spero di vederti.",
+     "en": "I hope to see you."
+    }
+   ]
+  },
+  {
+   "sub": "forms",
+   "rule": "The singular has one form for io, tu and lui, so the pronoun is often added; for a finished action use abbia or sia plus participle.",
+   "examples": [
+    {
+     "tl": "Penso che lui abbia capito.",
+     "en": "I think he understood."
+    },
+    {
+     "tl": "Vuole che io vada via.",
+     "en": "She wants me to go away."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Penso che Marco è malato.",
+   "right": {
+    "tl": "Penso che Marco sia malato.",
+    "en": "I think Marco is ill."
+   },
+   "why": "An opinion takes the congiuntivo in careful Italian."
+  },
+  {
+   "wrong": "Voglio che tu vieni con me.",
+   "right": {
+    "tl": "Voglio che tu venga con me.",
+    "en": "I want you to come with me."
+   },
+   "why": "A wish for someone else: congiuntivo."
+  },
+  {
+   "wrong": "So che lui sia onesto.",
+   "right": {
+    "tl": "So che lui è onesto.",
+    "en": "I know he's honest."
+   },
+   "why": "Knowing takes the indicativo."
+  },
+  {
+   "wrong": "Spero che io arrivi in tempo.",
+   "right": {
+    "tl": "Spero di arrivare in tempo.",
+    "en": "I hope I arrive in time."
+   },
+   "why": "Same subject: di plus infinitive."
+  }
+ ],
+ "cheat": [
+  "Think, want, feel, doubt: congiuntivo.",
+  "Know, say, sure: indicativo.",
+  "Same subject: di plus infinitive.",
+  "secondo me, forse, anche se: indicativo."
+ ]
+}

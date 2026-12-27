@@ -1,0 +1,162 @@
+{
+ "topic": "subjunctive-tenses",
+ "summary": "The main verb decides the tense of the congiuntivo. After a present: penso che sia malato for now, penso che sia partito for before. After a past: pensavo che fosse malato for then, pensavo che fosse partito for before. After a conditional of wish: vorrei che tu venissi, never che tu venga.",
+ "subs": [
+  {
+   "key": "present-same",
+   "label": "penso che arrivi",
+   "focus": "presente for the same time or later; typical errors: penso che arrivasse domani."
+  },
+  {
+   "key": "present-before",
+   "label": "penso che sia già arrivato",
+   "focus": "passato for earlier; typical errors: penso che arrivi ieri."
+  },
+  {
+   "key": "past-same",
+   "label": "pensavo che fosse malato",
+   "focus": "imperfetto; typical errors: pensavo che sia."
+  },
+  {
+   "key": "past-before",
+   "label": "credevo che fossero già partiti",
+   "focus": "trapassato; typical errors: credevo che siano partiti."
+  },
+  {
+   "key": "conditional",
+   "label": "vorrei che tu venissi",
+   "focus": "imperfetto after a conditional of wish; typical errors: vorrei che tu venga."
+  },
+  {
+   "key": "form",
+   "label": "facessi, dicesse, dessero, bevesse",
+   "focus": "typical errors: dasse, stasse, fasse."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "present-same",
+   "rule": "Main verb in the present or future: congiuntivo presente for something at the same time or later.",
+   "examples": [
+    {
+     "tl": "Spero che stia bene.",
+     "en": "I hope she's well."
+    },
+    {
+     "tl": "Penso che arrivi domani.",
+     "en": "I think he's arriving tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "present-before",
+   "rule": "Main verb in the present: congiuntivo passato for something already done.",
+   "examples": [
+    {
+     "tl": "Penso che sia già partito.",
+     "en": "I think he has already left."
+    },
+    {
+     "tl": "Mi dispiace che tu abbia perso.",
+     "en": "I'm sorry you lost."
+    }
+   ]
+  },
+  {
+   "sub": "past-same",
+   "rule": "Main verb in any past tense: congiuntivo imperfetto for something at that time or later.",
+   "examples": [
+    {
+     "tl": "Pensavo che fosse malato.",
+     "en": "I thought he was ill."
+    },
+    {
+     "tl": "Volevo che tu lo sapessi.",
+     "en": "I wanted you to know."
+    }
+   ]
+  },
+  {
+   "sub": "past-before",
+   "rule": "Main verb in the past: trapassato for something even earlier.",
+   "examples": [
+    {
+     "tl": "Credevo che fossero già partiti.",
+     "en": "I thought they had already left."
+    },
+    {
+     "tl": "Non sapevo che avesse cambiato casa.",
+     "en": "I didn't know she had moved."
+    }
+   ]
+  },
+  {
+   "sub": "conditional",
+   "rule": "After vorrei, mi piacerebbe, preferirei and sarebbe meglio use the congiuntivo imperfetto.",
+   "examples": [
+    {
+     "tl": "Vorrei che tu venissi.",
+     "en": "I'd like you to come."
+    },
+    {
+     "tl": "Sarebbe meglio che restasse qui.",
+     "en": "It would be better if she stayed here."
+    }
+   ]
+  },
+  {
+   "sub": "form",
+   "rule": "Most verbs build the imperfetto from the stem of the imperfetto indicativo: facevo, facessi; dicevo, dicessi; bevevo, bevessi. Dare and stare have dessi and stessi.",
+   "examples": [
+    {
+     "tl": "Volevo che mi desse una mano.",
+     "en": "I wanted her to give me a hand."
+    },
+    {
+     "tl": "Credevo che dicesse la verità.",
+     "en": "I thought he was telling the truth."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Vorrei che tu venga alla festa.",
+   "right": {
+    "tl": "Vorrei che tu venissi alla festa.",
+    "en": "I'd like you to come to the party."
+   },
+   "why": "A wish in the condizionale takes the imperfetto."
+  },
+  {
+   "wrong": "Pensavo che Luca sia in ufficio.",
+   "right": {
+    "tl": "Pensavo che Luca fosse in ufficio.",
+    "en": "I thought Luca was at the office."
+   },
+   "why": "A past main verb takes the imperfetto."
+  },
+  {
+   "wrong": "Credo che ieri arrivi tardi.",
+   "right": {
+    "tl": "Credo che ieri sia arrivato tardi.",
+    "en": "I think he arrived late yesterday."
+   },
+   "why": "Something already done: congiuntivo passato."
+  },
+  {
+   "wrong": "Volevo che mi dasse un consiglio.",
+   "right": {
+    "tl": "Volevo che mi desse un consiglio.",
+    "en": "I wanted her to give me some advice."
+   },
+   "why": "Dare has desse."
+  }
+ ],
+ "cheat": [
+  "penso che: sia now, sia stato before.",
+  "pensavo che: fosse then, fosse stato before.",
+  "vorrei che: fosse, venisse.",
+  "dare and stare: dessi, stessi."
+ ]
+}

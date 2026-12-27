@@ -1,0 +1,162 @@
+{
+ "topic": "earlier-past-and-future",
+ "summary": "To show that one thing was already finished before another in the past, use avevo or ero plus participle: quando sono arrivato, il treno era partito. To show that something will be finished before a later moment, use avrò or sarò plus participle: quando avrò finito, uscirò. The same form guesses about the past: sarà già partito.",
+ "subs": [
+  {
+   "key": "past-form",
+   "label": "avevo mangiato, ero uscita",
+   "focus": "imperfetto of the auxiliary plus participle; typical errors: ho avuto mangiato, avevo uscito."
+  },
+  {
+   "key": "past-use",
+   "label": "quando sono arrivato, era già partito",
+   "focus": "earlier than another past event; typical errors: quando sono arrivato, è già partito."
+  },
+  {
+   "key": "past-or-simple",
+   "label": "passato prossimo, imperfetto or trapassato",
+   "focus": "when nothing earlier is meant, no trapassato."
+  },
+  {
+   "key": "future-form",
+   "label": "avrò finito, sarò tornata",
+   "focus": "typical errors: sarò finito, avrò tornato."
+  },
+  {
+   "key": "future-use",
+   "label": "quando avrò finito, ti chiamerò",
+   "focus": "done before a future event; typical errors: quando finirei."
+  },
+  {
+   "key": "guess",
+   "label": "sarà già partito, avrà perso il treno",
+   "focus": "a guess about the past; typical errors: sarebbe for a simple guess."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "past-form",
+   "rule": "Trapassato prossimo is avevo or ero plus participle, with the same auxiliary as the passato prossimo.",
+   "examples": [
+    {
+     "tl": "Avevo dimenticato le chiavi.",
+     "en": "I had forgotten my keys."
+    },
+    {
+     "tl": "Anna era già uscita.",
+     "en": "Anna had already gone out."
+    }
+   ]
+  },
+  {
+   "sub": "past-use",
+   "rule": "Use it for what was already finished when something else happened.",
+   "examples": [
+    {
+     "tl": "Quando sono arrivato, il film era cominciato.",
+     "en": "When I arrived, the film had started."
+    },
+    {
+     "tl": "Non avevo mai visto la neve.",
+     "en": "I had never seen snow."
+    }
+   ]
+  },
+  {
+   "sub": "past-or-simple",
+   "rule": "For events told in order you do not need it; use it only to look back.",
+   "examples": [
+    {
+     "tl": "Ha mangiato e poi è uscita.",
+     "en": "She ate and then went out."
+    },
+    {
+     "tl": "Era stanca perché aveva lavorato molto.",
+     "en": "She was tired because she had worked a lot."
+    }
+   ]
+  },
+  {
+   "sub": "future-form",
+   "rule": "Futuro anteriore is avrò or sarò plus participle.",
+   "examples": [
+    {
+     "tl": "Domani a quest'ora avrò finito.",
+     "en": "By this time tomorrow I'll have finished."
+    },
+    {
+     "tl": "Saremo già arrivati.",
+     "en": "We'll already have arrived."
+    }
+   ]
+  },
+  {
+   "sub": "future-use",
+   "rule": "After quando, appena and dopo che it shows what will be finished first.",
+   "examples": [
+    {
+     "tl": "Quando avrò mangiato, uscirò.",
+     "en": "When I've eaten, I'll go out."
+    },
+    {
+     "tl": "Appena sarò arrivato, ti scriverò.",
+     "en": "As soon as I've arrived, I'll write to you."
+    }
+   ]
+  },
+  {
+   "sub": "guess",
+   "rule": "It also makes a guess about something that has already happened.",
+   "examples": [
+    {
+     "tl": "Non c'è: sarà andato a casa.",
+     "en": "He's not here: he must have gone home."
+    },
+    {
+     "tl": "Avranno perso il treno.",
+     "en": "They must have missed the train."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Quando siamo arrivati, la lezione è già cominciata.",
+   "right": {
+    "tl": "Quando siamo arrivati, la lezione era già cominciata.",
+    "en": "When we arrived, the lesson had already started."
+   },
+   "why": "Earlier than another past event: trapassato."
+  },
+  {
+   "wrong": "Avevo andato a letto presto.",
+   "right": {
+    "tl": "Ero andato a letto presto.",
+    "en": "I had gone to bed early."
+   },
+   "why": "Andare keeps essere."
+  },
+  {
+   "wrong": "Appena avrei finito, ti chiamerò.",
+   "right": {
+    "tl": "Appena avrò finito, ti chiamerò.",
+    "en": "As soon as I've finished, I'll call you."
+   },
+   "why": "Finished before a future event: futuro anteriore."
+  },
+  {
+   "wrong": "Quando avrò tornato, mangeremo.",
+   "right": {
+    "tl": "Quando sarò tornato, mangeremo.",
+    "en": "When I'm back, we'll eat."
+   },
+   "why": "Tornare keeps essere."
+  }
+ ],
+ "cheat": [
+  "Before another past event: avevo, ero plus participle.",
+  "Before a future event: avrò, sarò plus participle.",
+  "Same auxiliary as the passato prossimo.",
+  "Must have done: sarà andato."
+ ]
+}

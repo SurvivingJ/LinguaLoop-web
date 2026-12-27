@@ -1,0 +1,162 @@
+{
+ "topic": "questions",
+ "summary": "Italian questions need no extra verb like do: Parli inglese? is enough. A question word goes first, usually with the verb straight after it: Dove abita Maria? A preposition stands in front of the question word and never at the end: Con chi esci? Quanto agrees with the noun, and qual è has no apostrophe.",
+ "subs": [
+  {
+   "key": "what-who",
+   "label": "che cosa, che, chi",
+   "focus": "what, who; che plus noun; typical errors: quale for a plain what, chi for things."
+  },
+  {
+   "key": "which",
+   "label": "quale, quali, qual è",
+   "focus": "choice from a set, qual è without apostrophe; typical errors: qual'è, che è il tuo numero."
+  },
+  {
+   "key": "how-many",
+   "label": "quanto, quanta, quanti, quante",
+   "focus": "agreement with the noun; typical errors: quanto persone."
+  },
+  {
+   "key": "where-when-why",
+   "label": "dove, quando, come, perché",
+   "focus": "dov'è, com'è, perché for why and because; typical errors: dove è Maria abita."
+  },
+  {
+   "key": "preposition-first",
+   "label": "di dove, con chi, a che ora",
+   "focus": "preposition before the question word; typical errors: chi esci con?, dove sei di?"
+  },
+  {
+   "key": "word-order",
+   "label": "yes or no questions, subject after the verb, indirect questions",
+   "focus": "typical errors: dove Maria abita?, a word for do."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "what-who",
+   "rule": "Che cosa, cosa and che all mean what; chi is only for people; before a noun use che or quale.",
+   "examples": [
+    {
+     "tl": "Che cosa mangi?",
+     "en": "What are you eating?"
+    },
+    {
+     "tl": "Chi viene stasera?",
+     "en": "Who is coming tonight?"
+    }
+   ]
+  },
+  {
+   "sub": "which",
+   "rule": "Quale asks for a choice; before è it is qual, with no apostrophe.",
+   "examples": [
+    {
+     "tl": "Quale maglia preferisci?",
+     "en": "Which sweater do you prefer?"
+    },
+    {
+     "tl": "Qual è il tuo indirizzo?",
+     "en": "What is your address?"
+    }
+   ]
+  },
+  {
+   "sub": "how-many",
+   "rule": "Quanto agrees with the noun it goes with.",
+   "examples": [
+    {
+     "tl": "Quanti anni hai?",
+     "en": "How old are you?"
+    },
+    {
+     "tl": "Quante sorelle hai?",
+     "en": "How many sisters do you have?"
+    }
+   ]
+  },
+  {
+   "sub": "where-when-why",
+   "rule": "Dove and come lose their -e before è; perché means both why and because.",
+   "examples": [
+    {
+     "tl": "Dov'è il bagno?",
+     "en": "Where is the bathroom?"
+    },
+    {
+     "tl": "Perché ridi?",
+     "en": "Why are you laughing?"
+    }
+   ]
+  },
+  {
+   "sub": "preposition-first",
+   "rule": "Put the preposition in front of the question word.",
+   "examples": [
+    {
+     "tl": "Con chi esci?",
+     "en": "Who are you going out with?"
+    },
+    {
+     "tl": "Di dove sei?",
+     "en": "Where are you from?"
+    }
+   ]
+  },
+  {
+   "sub": "word-order",
+   "rule": "Ask a yes or no question with your voice alone; after a question word the subject usually follows the verb.",
+   "examples": [
+    {
+     "tl": "Parli inglese?",
+     "en": "Do you speak English?"
+    },
+    {
+     "tl": "Dove abita Maria?",
+     "en": "Where does Maria live?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Qual'è il tuo numero?",
+   "right": {
+    "tl": "Qual è il tuo numero?",
+    "en": "What is your number?"
+   },
+   "why": "Qual is a full short form, so no apostrophe."
+  },
+  {
+   "wrong": "Chi esci con?",
+   "right": {
+    "tl": "Con chi esci?",
+    "en": "Who are you going out with?"
+   },
+   "why": "The preposition goes first."
+  },
+  {
+   "wrong": "Quanto persone ci sono?",
+   "right": {
+    "tl": "Quante persone ci sono?",
+    "en": "How many people are there?"
+   },
+   "why": "Quanto agrees with persone, feminine plural."
+  },
+  {
+   "wrong": "Dove Maria abita?",
+   "right": {
+    "tl": "Dove abita Maria?",
+    "en": "Where does Maria live?"
+   },
+   "why": "After a question word the verb comes before the subject."
+  }
+ ],
+ "cheat": [
+  "Preposition first, then the question word.",
+  "qual è: no apostrophe.",
+  "quanto changes like an adjective.",
+  "No word for do."
+ ]
+}

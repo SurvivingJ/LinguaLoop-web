@@ -1,0 +1,162 @@
+{
+ "topic": "past-conditional-and-regret",
+ "summary": "The condizionale passato is avrei or sarei plus participle. It says what somebody would have done but did not: sarei venuto, ma ero malato. With dovere and potere it gives regret and reproach: avrei dovuto studiare. It also shows the future seen from the past: ha detto che sarebbe arrivato, and news that is not confirmed.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "avrei fatto, sarei venuto",
+   "focus": "typical errors: avrei venuto, avessi fatto."
+  },
+  {
+   "key": "missed",
+   "label": "sarei venuto, ma",
+   "focus": "a chance not taken; typical errors: verrei ieri."
+  },
+  {
+   "key": "regret",
+   "label": "avrei dovuto, avresti potuto",
+   "focus": "should have, could have; typical errors: dovrei avere fatto, dovevo stato."
+  },
+  {
+   "key": "future-in-past",
+   "label": "ha detto che sarebbe venuto",
+   "focus": "typical errors: ha detto che verrebbe."
+  },
+  {
+   "key": "news",
+   "label": "il ministro si sarebbe dimesso",
+   "focus": "unconfirmed news."
+  },
+  {
+   "key": "or-present",
+   "label": "vorrei now, avrei voluto then",
+   "focus": "present against past conditional."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Use avrei, avresti, avrebbe or sarei, saresti, sarebbe plus participle, with the verb's normal auxiliary.",
+   "examples": [
+    {
+     "tl": "Avrei preso un taxi.",
+     "en": "I would have taken a taxi."
+    },
+    {
+     "tl": "Sarebbe rimasta volentieri.",
+     "en": "She would gladly have stayed."
+    }
+   ]
+  },
+  {
+   "sub": "missed",
+   "rule": "It says what would have happened but did not.",
+   "examples": [
+    {
+     "tl": "Sarei venuto, ma ero malato.",
+     "en": "I would have come, but I was ill."
+    },
+    {
+     "tl": "Mi sarebbe piaciuto vederti.",
+     "en": "I would have liked to see you."
+    }
+   ]
+  },
+  {
+   "sub": "regret",
+   "rule": "Avrei dovuto is I should have, avrei potuto I could have; the infinitive follows.",
+   "examples": [
+    {
+     "tl": "Avrei dovuto telefonare.",
+     "en": "I should have phoned."
+    },
+    {
+     "tl": "Avresti potuto dirmelo!",
+     "en": "You could have told me!"
+    }
+   ]
+  },
+  {
+   "sub": "future-in-past",
+   "rule": "For what was still to come at a past moment use the condizionale passato, not the presente.",
+   "examples": [
+    {
+     "tl": "Ha detto che sarebbe arrivato tardi.",
+     "en": "He said he would arrive late."
+    },
+    {
+     "tl": "Sapevo che avrebbero vinto.",
+     "en": "I knew they would win."
+    }
+   ]
+  },
+  {
+   "sub": "news",
+   "rule": "Newspapers use it for things that are reported but not confirmed.",
+   "examples": [
+    {
+     "tl": "Il ladro sarebbe scappato in moto.",
+     "en": "The thief reportedly escaped on a motorbike."
+    },
+    {
+     "tl": "Due persone sarebbero ferite.",
+     "en": "Two people are reported injured."
+    }
+   ]
+  },
+  {
+   "sub": "or-present",
+   "rule": "Use the condizionale presente for a wish or advice now, the passato when it is too late.",
+   "examples": [
+    {
+     "tl": "Dovresti riposare.",
+     "en": "You should rest."
+    },
+    {
+     "tl": "Avresti dovuto riposare.",
+     "en": "You should have rested."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ieri verrei, ma avevo la febbre.",
+   "right": {
+    "tl": "Ieri sarei venuto, ma avevo la febbre.",
+    "en": "I would have come yesterday, but I had a temperature."
+   },
+   "why": "Too late: condizionale passato."
+  },
+  {
+   "wrong": "Avrei andato in taxi.",
+   "right": {
+    "tl": "Sarei andato in taxi.",
+    "en": "I would have gone by taxi."
+   },
+   "why": "Andare takes essere."
+  },
+  {
+   "wrong": "Dovresti dirmelo ieri!",
+   "right": {
+    "tl": "Avresti dovuto dirmelo ieri!",
+    "en": "You should have told me yesterday!"
+   },
+   "why": "Should have: avresti dovuto plus infinitive."
+  },
+  {
+   "wrong": "Ha detto che arriverebbe alle nove, ma non è venuto.",
+   "right": {
+    "tl": "Ha detto che sarebbe arrivato alle nove, ma non è venuto.",
+    "en": "He said he would arrive at nine, but he didn't come."
+   },
+   "why": "Future seen from the past: condizionale passato."
+  }
+ ],
+ "cheat": [
+  "would have: avrei, sarei plus participle.",
+  "should have: avrei dovuto plus infinitive.",
+  "He said he would: sarebbe, avrebbe plus participle.",
+  "Now: vorrei, dovresti. Too late: avrei voluto, avresti dovuto."
+ ]
+}

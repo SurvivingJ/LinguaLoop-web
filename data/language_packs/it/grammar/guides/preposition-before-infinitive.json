@@ -1,0 +1,162 @@
+{
+ "topic": "preposition-before-infinitive",
+ "summary": "Before an infinitive some verbs take a, some take di and some take nothing. Starting, going, learning and managing take a: comincio a capire. Finishing, trying, deciding and hoping take di: cerco di capire. Modal verbs, piacere and è facile take nothing. English -ing after a preposition is an infinitive: prima di uscire.",
+ "subs": [
+  {
+   "key": "a",
+   "label": "cominciare a, imparare a, riuscire a, andare a",
+   "focus": "typical errors: comincio di, imparo di, riesco di."
+  },
+  {
+   "key": "di",
+   "label": "finire di, cercare di, decidere di, sperare di",
+   "focus": "typical errors: cerco a, decido a, spero a."
+  },
+  {
+   "key": "nothing",
+   "label": "voglio andare, mi piace cucinare, è facile capire",
+   "focus": "typical errors: voglio di, mi piace a, è facile di."
+  },
+  {
+   "key": "noun-adjective",
+   "label": "ho voglia di, sono contento di, sono pronto a",
+   "focus": "typical errors: ho voglia a, sono pronto di."
+  },
+  {
+   "key": "preposition",
+   "label": "prima di uscire, senza parlare, invece di",
+   "focus": "infinitive for English -ing; typical errors: prima uscendo, senza parlando."
+  },
+  {
+   "key": "person",
+   "label": "aiutare qualcuno a, chiedere a qualcuno di",
+   "focus": "person plus infinitive; typical errors: chiedo a Marco a venire."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "a",
+   "rule": "Use a after verbs of beginning, continuing, moving, learning and succeeding.",
+   "examples": [
+    {
+     "tl": "Comincio a capire.",
+     "en": "I'm starting to understand."
+    },
+    {
+     "tl": "Vado a comprare il pane.",
+     "en": "I'm going to buy bread."
+    }
+   ]
+  },
+  {
+   "sub": "di",
+   "rule": "Use di after finire, smettere, cercare, decidere, sperare, pensare, credere, dimenticare and promettere.",
+   "examples": [
+    {
+     "tl": "Cerco di dormire.",
+     "en": "I'm trying to sleep."
+    },
+    {
+     "tl": "Ho deciso di partire.",
+     "en": "I've decided to leave."
+    }
+   ]
+  },
+  {
+   "sub": "nothing",
+   "rule": "After potere, volere, dovere, sapere, preferire, piacere, bisogna and è plus adjective, the infinitive follows directly.",
+   "examples": [
+    {
+     "tl": "Mi piace cucinare.",
+     "en": "I like cooking."
+    },
+    {
+     "tl": "È difficile scegliere.",
+     "en": "It's hard to choose."
+    }
+   ]
+  },
+  {
+   "sub": "noun-adjective",
+   "rule": "After avere voglia, bisogno, paura, tempo and after contento, stanco, sicuro use di; after pronto and abituato use a.",
+   "examples": [
+    {
+     "tl": "Ho voglia di uscire.",
+     "en": "I feel like going out."
+    },
+    {
+     "tl": "Sono pronto a partire.",
+     "en": "I'm ready to leave."
+    }
+   ]
+  },
+  {
+   "sub": "preposition",
+   "rule": "After prima di, senza, invece di, oltre a and per use the infinitive, never the gerund.",
+   "examples": [
+    {
+     "tl": "Mangia senza parlare.",
+     "en": "Eat without talking."
+    },
+    {
+     "tl": "Prima di uscire chiudo il gas.",
+     "en": "Before going out I turn off the gas."
+    }
+   ]
+  },
+  {
+   "sub": "person",
+   "rule": "Helping, inviting and teaching take a before the infinitive; asking, telling and allowing take di.",
+   "examples": [
+    {
+     "tl": "Mi aiuti a cucinare?",
+     "en": "Will you help me cook?"
+    },
+    {
+     "tl": "Ho chiesto a Luca di aspettare.",
+     "en": "I asked Luca to wait."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Cerco a trovare lavoro.",
+   "right": {
+    "tl": "Cerco di trovare lavoro.",
+    "en": "I'm trying to find work."
+   },
+   "why": "Cercare di plus infinitive."
+  },
+  {
+   "wrong": "Ho imparato di guidare.",
+   "right": {
+    "tl": "Ho imparato a guidare.",
+    "en": "I've learned to drive."
+   },
+   "why": "Imparare a plus infinitive."
+  },
+  {
+   "wrong": "È importante di dormire bene.",
+   "right": {
+    "tl": "È importante dormire bene.",
+    "en": "It's important to sleep well."
+   },
+   "why": "After è plus adjective nothing is needed."
+  },
+  {
+   "wrong": "È partita senza salutando.",
+   "right": {
+    "tl": "È partita senza salutare.",
+    "en": "She left without saying goodbye."
+   },
+   "why": "After a preposition: infinitive."
+  }
+ ],
+ "cheat": [
+  "Start, go, learn, manage: a.",
+  "Finish, try, decide, hope: di.",
+  "Modals, piacere, è facile: nothing.",
+  "prima di, senza, invece di: infinitive."
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "topic": "tu-lei",
+ "summary": "Tu is for friends, family, children and usually colleagues of your age; Lei is for strangers, clients, doctors and older people. Lei takes the same verb form as she, even for a man. The skill is keeping the whole sentence in one register: verb, pronoun, possessive and greeting.",
+ "subs": [
+  {
+   "key": "verb",
+   "label": "puoi or può, hai or ha",
+   "focus": "second or third person singular; typical errors: Signora, puoi; Lei hai."
+  },
+  {
+   "key": "pronouns",
+   "label": "ti, La, Le",
+   "focus": "La ringrazio, Le telefono, ti ringrazio; typical errors: ti ringrazio, dottore."
+  },
+  {
+   "key": "possessive",
+   "label": "tuo or Suo",
+   "focus": "typical errors: Signora, il tuo nome."
+  },
+  {
+   "key": "commands",
+   "label": "scusa or scusi, dimmi or mi dica",
+   "focus": "typical errors: Scusa, signore; senti, dottoressa."
+  },
+  {
+   "key": "greetings",
+   "label": "ciao, buongiorno, arrivederLa",
+   "focus": "greeting and title in line with the verb; typical errors: Ciao, professore, come sta."
+  },
+  {
+   "key": "choice",
+   "label": "which register the situation needs",
+   "focus": "friend or child against stranger or client; voi for more than one person."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "verb",
+   "rule": "With tu use the second person, with Lei the third person singular.",
+   "examples": [
+    {
+     "tl": "Marco, puoi aiutarmi?",
+     "en": "Marco, can you help me?"
+    },
+    {
+     "tl": "Signora, può aiutarmi?",
+     "en": "Madam, can you help me?"
+    }
+   ]
+  },
+  {
+   "sub": "pronouns",
+   "rule": "Tu goes with ti; Lei goes with La as a direct object and Le as an indirect one, for men too.",
+   "examples": [
+    {
+     "tl": "La ringrazio, dottore.",
+     "en": "Thank you, doctor."
+    },
+    {
+     "tl": "Le telefono domani, signor Conti.",
+     "en": "I'll phone you tomorrow, Mr Conti."
+    }
+   ]
+  },
+  {
+   "sub": "possessive",
+   "rule": "Tu goes with tuo, Lei with Suo.",
+   "examples": [
+    {
+     "tl": "Qual è il Suo cognome, signora?",
+     "en": "What is your surname, madam?"
+    },
+    {
+     "tl": "Qual è il tuo cognome, Luca?",
+     "en": "What is your surname, Luca?"
+    }
+   ],
+   "note": "The capital in Lei, La and Suo is polite but not required."
+  },
+  {
+   "sub": "commands",
+   "rule": "With tu say scusa, senti, dimmi, siediti; with Lei say scusi, senta, mi dica, si accomodi.",
+   "examples": [
+    {
+     "tl": "Scusi, signore, è libero questo posto?",
+     "en": "Excuse me, sir, is this seat free?"
+    },
+    {
+     "tl": "Scusa, Anna, sono in ritardo.",
+     "en": "Sorry, Anna, I'm late."
+    }
+   ]
+  },
+  {
+   "sub": "greetings",
+   "rule": "Ciao goes with tu; with Lei use buongiorno, buonasera and arrivederci or arrivederLa.",
+   "examples": [
+    {
+     "tl": "Buongiorno, professore, come sta?",
+     "en": "Good morning, professor, how are you?"
+    },
+    {
+     "tl": "Ciao, Sara, come stai?",
+     "en": "Hi, Sara, how are you?"
+    }
+   ]
+  },
+  {
+   "sub": "choice",
+   "rule": "Speak to several people with voi, whether you are close to them or not.",
+   "examples": [
+    {
+     "tl": "Signori, avete una prenotazione?",
+     "en": "Ladies and gentlemen, do you have a booking?"
+    },
+    {
+     "tl": "Ragazzi, avete fame?",
+     "en": "Are you hungry, guys?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Scusi, puoi ripetere?",
+   "right": {
+    "tl": "Scusi, può ripetere?",
+    "en": "Excuse me, can you repeat?"
+   },
+   "why": "Scusi is Lei, so the verb is può."
+  },
+  {
+   "wrong": "Buongiorno, signora, come stai?",
+   "right": {
+    "tl": "Buongiorno, signora, come sta?",
+    "en": "Good morning, madam, how are you?"
+   },
+   "why": "Signora goes with Lei."
+  },
+  {
+   "wrong": "Signor Rossi, ti telefono domani.",
+   "right": {
+    "tl": "Signor Rossi, Le telefono domani.",
+    "en": "Mr Rossi, I'll phone you tomorrow."
+   },
+   "why": "With Lei the indirect pronoun is Le."
+  },
+  {
+   "wrong": "Marco, qual è il Suo numero?",
+   "right": {
+    "tl": "Marco, qual è il tuo numero?",
+    "en": "Marco, what's your number?"
+   },
+   "why": "A first name and a friendly tone go with tu."
+  }
+ ],
+ "cheat": [
+  "Lei: verb like he or she.",
+  "scusa, senti, dimmi: tu. scusi, senta, mi dica: Lei.",
+  "La ringrazio, Le telefono.",
+  "One register from start to finish."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "subjunctive-conjunctions",
+ "summary": "Some conjunctions always take the congiuntivo: benché, sebbene, prima che, senza che, affinché, purché, a meno che, nel caso che. Others with a similar meaning take the indicativo: anche se, dopo che, dato che, mentre, quando. If both verbs have the same subject, prima di, senza and per take the infinitive instead.",
+ "subs": [
+  {
+   "key": "concession",
+   "label": "benché, sebbene, nonostante against anche se",
+   "focus": "typical errors: benché è, anche se sia."
+  },
+  {
+   "key": "time",
+   "label": "prima che against dopo che, quando, appena",
+   "focus": "typical errors: prima che parti, dopo che sia."
+  },
+  {
+   "key": "purpose",
+   "label": "affinché, perché meaning so that, in modo che",
+   "focus": "against perché meaning because; typical errors: affinché puoi."
+  },
+  {
+   "key": "condition",
+   "label": "purché, a patto che, a meno che, nel caso che",
+   "focus": "typical errors: purché torni as an infinitive, a meno che piove."
+  },
+  {
+   "key": "same-subject",
+   "label": "prima di partire, senza salutare, per capire",
+   "focus": "same subject takes the infinitive; typical errors: prima che io parta when the main subject is io."
+  },
+  {
+   "key": "whoever",
+   "label": "chiunque, qualunque cosa, dovunque",
+   "focus": "typical errors: chiunque è, qualunque cosa dici."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "concession",
+   "rule": "Benché, sebbene and nonostante take the congiuntivo; anche se for a fact takes the indicativo.",
+   "examples": [
+    {
+     "tl": "Benché sia tardi, resto.",
+     "en": "Although it's late, I'm staying."
+    },
+    {
+     "tl": "Anche se è tardi, resto.",
+     "en": "Even though it's late, I'm staying."
+    }
+   ]
+  },
+  {
+   "sub": "time",
+   "rule": "Prima che takes the congiuntivo; dopo che, quando, appena and mentre take the indicativo.",
+   "examples": [
+    {
+     "tl": "Esci prima che piova.",
+     "en": "Go out before it rains."
+    },
+    {
+     "tl": "Esco dopo che hanno mangiato.",
+     "en": "I go out after they've eaten."
+    }
+   ]
+  },
+  {
+   "sub": "purpose",
+   "rule": "Affinché and in modo che for an aim take the congiuntivo; perché takes it only when it means so that.",
+   "examples": [
+    {
+     "tl": "Parlo piano perché tu capisca.",
+     "en": "I'm speaking slowly so that you understand."
+    },
+    {
+     "tl": "Parlo piano perché sono stanco.",
+     "en": "I'm speaking quietly because I'm tired."
+    }
+   ]
+  },
+  {
+   "sub": "condition",
+   "rule": "Purché, a patto che, a meno che and nel caso che take the congiuntivo; a meno che often has an extra non.",
+   "examples": [
+    {
+     "tl": "Vieni pure, purché tu sia puntuale.",
+     "en": "Do come, as long as you're on time."
+    },
+    {
+     "tl": "Usciamo, a meno che non piova.",
+     "en": "We're going out unless it rains."
+    }
+   ]
+  },
+  {
+   "sub": "same-subject",
+   "rule": "With one subject for both verbs use prima di, senza or per plus infinitive.",
+   "examples": [
+    {
+     "tl": "Chiudi la porta prima di uscire.",
+     "en": "Close the door before going out."
+    },
+    {
+     "tl": "È uscito senza salutare.",
+     "en": "He left without saying goodbye."
+    }
+   ]
+  },
+  {
+   "sub": "whoever",
+   "rule": "Chiunque, qualunque cosa, dovunque and comunque take the congiuntivo.",
+   "examples": [
+    {
+     "tl": "Chiunque sia, non aprire.",
+     "en": "Whoever it is, don't open."
+    },
+    {
+     "tl": "Dovunque tu vada, scrivimi.",
+     "en": "Wherever you go, write to me."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Benché è malato, va al lavoro.",
+   "right": {
+    "tl": "Benché sia malato, va al lavoro.",
+    "en": "Although he's ill, he goes to work."
+   },
+   "why": "Benché always takes the congiuntivo."
+  },
+  {
+   "wrong": "Anche se sia vecchia, la macchina va bene.",
+   "right": {
+    "tl": "Anche se è vecchia, la macchina va bene.",
+    "en": "Even though it's old, the car runs well."
+   },
+   "why": "Anche se for a fact takes the indicativo."
+  },
+  {
+   "wrong": "Telefonami prima che esci.",
+   "right": {
+    "tl": "Telefonami prima di uscire.",
+    "en": "Phone me before you go out."
+   },
+   "why": "Same subject: prima di plus infinitive."
+  },
+  {
+   "wrong": "Verrò purché mi inviti Anna e viene anche Ugo.",
+   "right": {
+    "tl": "Verrò purché venga anche Ugo.",
+    "en": "I'll come as long as Ugo comes too."
+   },
+   "why": "Purché takes the congiuntivo."
+  }
+ ],
+ "cheat": [
+  "Congiuntivo: benché, prima che, senza che, affinché, purché, a meno che.",
+  "Indicativo: anche se, dopo che, dato che, mentre.",
+  "One subject: prima di, senza, per plus infinitive.",
+  "Whoever, whatever, wherever: congiuntivo."
+ ]
+}

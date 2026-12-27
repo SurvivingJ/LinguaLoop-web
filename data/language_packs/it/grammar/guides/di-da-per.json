@@ -1,0 +1,181 @@
+{
+ "topic": "di-da-per",
+ "summary": "Outside place and time, each preposition has a core idea. Di links two nouns: owner, material, topic (la macchina di Paolo, un libro di storia). Da gives purpose or a duty (occhiali da sole, qualcosa da fare). Per gives the aim, the receiver or the cause. Su is about, con is with, a often says how.",
+ "subs": [
+  {
+   "key": "di",
+   "label": "owner, material, topic, content",
+   "focus": "una maglia di lana, un bicchiere di vino; typical errors: una maglia in the wrong order, la Paolo macchina."
+  },
+  {
+   "key": "da-purpose",
+   "label": "occhiali da sole, camera da letto",
+   "focus": "what a thing is for, or its value; typical errors: occhiali di sole, camera di letto."
+  },
+  {
+   "key": "da-infinitive",
+   "label": "qualcosa da mangiare, molto da fare",
+   "focus": "something to do; typical errors: qualcosa a mangiare, niente di fare."
+  },
+  {
+   "key": "per",
+   "label": "per te, per lavoro, il treno per Roma",
+   "focus": "receiver, reason, destination, aim; typical errors: a te for the receiver of something bought, da lavoro."
+  },
+  {
+   "key": "su-con-tra",
+   "label": "un libro su Roma, con gli amici, tra due amici",
+   "focus": "topic, company, between; typical errors: un film di about, in between."
+  },
+  {
+   "key": "a-manner",
+   "label": "a mano, alla griglia, a righe",
+   "focus": "how something is done or looks; typical errors: con mano, di righe."
+  },
+  {
+   "key": "di-adjective",
+   "label": "qualcosa di bello, niente di nuovo",
+   "focus": "di between qualcosa and an adjective; typical errors: qualcosa bello."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "di",
+   "rule": "Use di for the owner, the material, the topic and the content.",
+   "examples": [
+    {
+     "tl": "È la bici di Anna.",
+     "en": "It's Anna's bike."
+    },
+    {
+     "tl": "Vorrei un bicchiere di latte.",
+     "en": "I'd like a glass of milk."
+    }
+   ]
+  },
+  {
+   "sub": "da-purpose",
+   "rule": "Use da for what something is used for and for a price or value.",
+   "examples": [
+    {
+     "tl": "Porto gli occhiali da sole.",
+     "en": "I'm wearing sunglasses."
+    },
+    {
+     "tl": "È un francobollo da due euro.",
+     "en": "It's a two-euro stamp."
+    }
+   ]
+  },
+  {
+   "sub": "da-infinitive",
+   "rule": "Use da plus infinitive for something to be done.",
+   "examples": [
+    {
+     "tl": "Ho molto da fare.",
+     "en": "I have a lot to do."
+    },
+    {
+     "tl": "Vuoi qualcosa da bere?",
+     "en": "Would you like something to drink?"
+    }
+   ]
+  },
+  {
+   "sub": "per",
+   "rule": "Use per for the person who receives something, the reason, the aim and the destination.",
+   "examples": [
+    {
+     "tl": "Questo è per te.",
+     "en": "This is for you."
+    },
+    {
+     "tl": "Il treno per Milano è in ritardo.",
+     "en": "The Milan train is late."
+    }
+   ]
+  },
+  {
+   "sub": "su-con-tra",
+   "rule": "Use su for the topic of a book or a talk, con for company and tools, tra for between.",
+   "examples": [
+    {
+     "tl": "Leggo un libro sulla musica.",
+     "en": "I'm reading a book about music."
+    },
+    {
+     "tl": "Esco con gli amici.",
+     "en": "I'm going out with my friends."
+    }
+   ]
+  },
+  {
+   "sub": "a-manner",
+   "rule": "A often tells how something is made, cooked or patterned.",
+   "examples": [
+    {
+     "tl": "Questa pasta è fatta a mano.",
+     "en": "This pasta is handmade."
+    },
+    {
+     "tl": "Prendo il pesce alla griglia.",
+     "en": "I'll have the grilled fish."
+    }
+   ]
+  },
+  {
+   "sub": "di-adjective",
+   "rule": "After qualcosa, niente and che cosa, put di before an adjective.",
+   "examples": [
+    {
+     "tl": "Ho visto qualcosa di strano.",
+     "en": "I saw something strange."
+    },
+    {
+     "tl": "Non c'è niente di nuovo.",
+     "en": "There's nothing new."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ho comprato una maglia da lana.",
+   "right": {
+    "tl": "Ho comprato una maglia di lana.",
+    "en": "I bought a woollen sweater."
+   },
+   "why": "Material takes di."
+  },
+  {
+   "wrong": "Dove sono gli occhiali di sole?",
+   "right": {
+    "tl": "Dove sono gli occhiali da sole?",
+    "en": "Where are the sunglasses?"
+   },
+   "why": "Purpose takes da."
+  },
+  {
+   "wrong": "Vuoi qualcosa mangiare?",
+   "right": {
+    "tl": "Vuoi qualcosa da mangiare?",
+    "en": "Do you want something to eat?"
+   },
+   "why": "Something to do needs da plus infinitive."
+  },
+  {
+   "wrong": "Ho fatto qualcosa buono.",
+   "right": {
+    "tl": "Ho fatto qualcosa di buono.",
+    "en": "I've made something good."
+   },
+   "why": "Before an adjective: di."
+  }
+ ],
+ "cheat": [
+  "Owner, material, content: di.",
+  "Used for, to be done: da.",
+  "For you, for work, to Rome: per.",
+  "qualcosa di bello, qualcosa da fare."
+ ]
+}

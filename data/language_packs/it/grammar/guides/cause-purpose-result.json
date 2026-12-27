@@ -1,0 +1,162 @@
+{
+ "topic": "cause-purpose-result",
+ "summary": "Perché gives a reason after the main clause; siccome and dato che give it before. Before a noun use a causa di for bad causes, grazie a for good ones, or per. Purpose with the same subject is per plus infinitive. A result starts with quindi, perciò or così; so ... that is così ... che or tanto ... che.",
+ "subs": [
+  {
+   "key": "because",
+   "label": "perché, siccome, dato che",
+   "focus": "clauses; typical errors: perché at the start of the sentence for since, siccome after the main clause."
+  },
+  {
+   "key": "noun-cause",
+   "label": "a causa di, grazie a, per",
+   "focus": "before a noun; typical errors: a causa di plus a clause, grazie di for a cause."
+  },
+  {
+   "key": "purpose",
+   "label": "per plus infinitive",
+   "focus": "same subject; typical errors: per studiando, a studiare for a general aim."
+  },
+  {
+   "key": "result",
+   "label": "quindi, perciò, così",
+   "focus": "typical errors: perché for so."
+  },
+  {
+   "key": "so-that",
+   "label": "così stanco che, tanto che",
+   "focus": "typical errors: così stanco di, molto stanco che."
+  },
+  {
+   "key": "why",
+   "label": "perché as why, il motivo per cui, ecco perché",
+   "focus": "typical errors: per che cosa motivo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "because",
+   "rule": "Put perché after the main clause; to start with the reason use siccome or dato che.",
+   "examples": [
+    {
+     "tl": "Resto a casa perché piove.",
+     "en": "I'm staying at home because it's raining."
+    },
+    {
+     "tl": "Siccome piove, resto a casa.",
+     "en": "Since it's raining, I'm staying at home."
+    }
+   ]
+  },
+  {
+   "sub": "noun-cause",
+   "rule": "Before a noun use a causa di, per, or grazie a when the cause is good.",
+   "examples": [
+    {
+     "tl": "Il volo è in ritardo a causa della nebbia.",
+     "en": "The flight is late because of the fog."
+    },
+    {
+     "tl": "Ce l'ho fatta grazie a te.",
+     "en": "I made it thanks to you."
+    }
+   ]
+  },
+  {
+   "sub": "purpose",
+   "rule": "For an aim with the same subject use per plus infinitive.",
+   "examples": [
+    {
+     "tl": "Studio per superare l'esame.",
+     "en": "I'm studying to pass the exam."
+    },
+    {
+     "tl": "Sono qui per lavorare.",
+     "en": "I'm here to work."
+    }
+   ]
+  },
+  {
+   "sub": "result",
+   "rule": "Quindi, perciò, così and dunque introduce the result.",
+   "examples": [
+    {
+     "tl": "È tardi, quindi vado a letto.",
+     "en": "It's late, so I'm going to bed."
+    },
+    {
+     "tl": "Pioveva, così siamo rimasti a casa.",
+     "en": "It was raining, so we stayed at home."
+    }
+   ]
+  },
+  {
+   "sub": "so-that",
+   "rule": "So ... that is così plus adjective plus che, or tanto ... che.",
+   "examples": [
+    {
+     "tl": "Ero così stanco che mi sono addormentato.",
+     "en": "I was so tired that I fell asleep."
+    },
+    {
+     "tl": "Ha mangiato tanto che sta male.",
+     "en": "He ate so much that he feels ill."
+    }
+   ]
+  },
+  {
+   "sub": "why",
+   "rule": "Perché also asks why; il motivo per cui and ecco perché explain.",
+   "examples": [
+    {
+     "tl": "Perché ridi?",
+     "en": "Why are you laughing?"
+    },
+    {
+     "tl": "Ecco perché non risponde.",
+     "en": "That's why they're not answering."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Perché ero stanco, sono andato a letto.",
+   "right": {
+    "tl": "Siccome ero stanco, sono andato a letto.",
+    "en": "Since I was tired, I went to bed."
+   },
+   "why": "A reason that comes first takes siccome."
+  },
+  {
+   "wrong": "Siamo in ritardo a causa di c'era traffico.",
+   "right": {
+    "tl": "Siamo in ritardo perché c'era traffico.",
+    "en": "We're late because there was traffic."
+   },
+   "why": "Before a clause: perché."
+  },
+  {
+   "wrong": "Studio per trovando lavoro.",
+   "right": {
+    "tl": "Studio per trovare lavoro.",
+    "en": "I'm studying to find a job."
+   },
+   "why": "Per plus infinitive."
+  },
+  {
+   "wrong": "Il caffè era molto caldo che non l'ho bevuto.",
+   "right": {
+    "tl": "Il caffè era così caldo che non l'ho bevuto.",
+    "en": "The coffee was so hot that I didn't drink it."
+   },
+   "why": "So ... that: così ... che."
+  }
+ ],
+ "cheat": [
+  "Reason second: perché. Reason first: siccome.",
+  "Noun: a causa di, grazie a.",
+  "Aim: per plus infinitive.",
+  "Result: quindi, così."
+ ]
+}

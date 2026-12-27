@@ -1,0 +1,181 @@
+{
+ "topic": "fare-and-lasciare",
+ "summary": "Fare plus an infinitive means to make somebody do something or to have something done: faccio ridere tutti, faccio riparare la macchina. Farsi plus infinitive is for yourself: mi faccio tagliare i capelli. Lasciare plus infinitive means to let. Pronouns go with fare or lasciare, not with the infinitive: lo faccio entrare.",
+ "subs": [
+  {
+   "key": "make",
+   "label": "mi fa ridere, faccio aspettare Ugo",
+   "focus": "typical errors: faccio Ugo aspettare, mi fa a ridere."
+  },
+  {
+   "key": "have-done",
+   "label": "faccio riparare la macchina",
+   "focus": "typical errors: ho la macchina riparata, faccio la macchina riparare."
+  },
+  {
+   "key": "farsi",
+   "label": "mi faccio tagliare i capelli",
+   "focus": "for oneself; typical errors: taglio i miei capelli when a hairdresser does it."
+  },
+  {
+   "key": "lasciare",
+   "label": "lasciami dormire, lascia che dica",
+   "focus": "typical errors: lasciami di dormire, lascia a me dormire."
+  },
+  {
+   "key": "pronoun",
+   "label": "lo faccio entrare, gliel'ho fatto leggere",
+   "focus": "typical errors: faccio lo entrare, faccio entrarlo."
+  },
+  {
+   "key": "who",
+   "label": "faccio leggere il libro a Marco, da un esperto",
+   "focus": "a or da for the doer when there is another object; typical errors: faccio Marco leggere il libro."
+  },
+  {
+   "key": "perception",
+   "label": "sento cantare i bambini, l'ho visto uscire",
+   "focus": "typical errors: ho visto lui a uscire."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "make",
+   "rule": "Fare plus infinitive is to make somebody do something; nothing stands between the two verbs except short words like sempre.",
+   "examples": [
+    {
+     "tl": "Questo film fa ridere.",
+     "en": "This film makes you laugh."
+    },
+    {
+     "tl": "Hai fatto piangere Lia.",
+     "en": "You made Lia cry."
+    }
+   ]
+  },
+  {
+   "sub": "have-done",
+   "rule": "The same structure means that somebody else does the job for you.",
+   "examples": [
+    {
+     "tl": "Faccio riparare la bici.",
+     "en": "I'm having my bike repaired."
+    },
+    {
+     "tl": "Abbiamo fatto pitturare la casa.",
+     "en": "We had the house painted."
+    }
+   ]
+  },
+  {
+   "sub": "farsi",
+   "rule": "When the action is for or on yourself, use farsi; in the past it takes essere.",
+   "examples": [
+    {
+     "tl": "Mi faccio tagliare i capelli.",
+     "en": "I have my hair cut."
+    },
+    {
+     "tl": "Si è fatta accompagnare.",
+     "en": "She got someone to take her."
+    }
+   ]
+  },
+  {
+   "sub": "lasciare",
+   "rule": "Lasciare plus infinitive is to let; lasciare che takes the congiuntivo.",
+   "examples": [
+    {
+     "tl": "Lasciami parlare!",
+     "en": "Let me speak!"
+    },
+    {
+     "tl": "Lascia che ti spieghi.",
+     "en": "Let me explain to you."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "The pronoun goes before fare or lasciare, or at the end of their infinitive, gerund or imperative.",
+   "examples": [
+    {
+     "tl": "Lo faccio entrare.",
+     "en": "I'll let him in."
+    },
+    {
+     "tl": "Fallo entrare!",
+     "en": "Let him in!"
+    }
+   ]
+  },
+  {
+   "sub": "who",
+   "rule": "If there is already an object, the person who does the action takes a, or da for a job done for you.",
+   "examples": [
+    {
+     "tl": "Faccio leggere il testo a Ugo.",
+     "en": "I have Ugo read the text."
+    },
+    {
+     "tl": "Lo faccio tradurre da un esperto.",
+     "en": "I'm having it translated by an expert."
+    }
+   ]
+  },
+  {
+   "sub": "perception",
+   "rule": "Sentire and vedere take the infinitive in the same way.",
+   "examples": [
+    {
+     "tl": "L'ho visto uscire.",
+     "en": "I saw him go out."
+    },
+    {
+     "tl": "Sento piangere un bambino.",
+     "en": "I can hear a child crying."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Questa canzone fa me piangere.",
+   "right": {
+    "tl": "Questa canzone mi fa piangere.",
+    "en": "This song makes me cry."
+   },
+   "why": "The pronoun goes before fare."
+  },
+  {
+   "wrong": "Ho la macchina riparata dal meccanico ogni anno.",
+   "right": {
+    "tl": "Faccio riparare la macchina dal meccanico ogni anno.",
+    "en": "I have the car repaired by the mechanic every year."
+   },
+   "why": "Having something done: fare plus infinitive."
+  },
+  {
+   "wrong": "Faccio Marco lavare i piatti.",
+   "right": {
+    "tl": "Faccio lavare i piatti a Marco.",
+    "en": "I make Marco wash the dishes."
+   },
+   "why": "Fare and the infinitive stay together, and the person takes a."
+  },
+  {
+   "wrong": "Lasciami di dormire!",
+   "right": {
+    "tl": "Lasciami dormire!",
+    "en": "Let me sleep!"
+   },
+   "why": "No preposition after lasciare."
+  }
+ ],
+ "cheat": [
+  "fare plus infinitive: together.",
+  "For yourself: farsi, past with essere.",
+  "Let: lasciare plus infinitive.",
+  "Pronoun before fare: lo faccio entrare."
+ ]
+}

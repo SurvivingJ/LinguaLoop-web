@@ -1,0 +1,162 @@
+{
+ "topic": "passato-prossimo-imperfetto",
+ "summary": "Both are past tenses; they show the action differently. The passato prossimo tells an event that is complete: ieri ho mangiato una pizza. The imperfetto sets the scene, describes, or tells a habit: mangiavo spesso la pizza. In a story the imperfetto is the background and the passato prossimo moves the story on.",
+ "subs": [
+  {
+   "key": "event",
+   "label": "a complete event",
+   "focus": "ieri ho comprato, sono uscito alle otto; typical errors: ieri compravo un libro for a single event."
+  },
+  {
+   "key": "habit",
+   "label": "a habit in the past",
+   "focus": "da bambino andavo sempre; typical errors: da bambino sono andato ogni estate as the neutral habit."
+  },
+  {
+   "key": "background",
+   "label": "ongoing action interrupted",
+   "focus": "mentre cucinavo, è arrivato; typical errors: mentre ho cucinato, arrivava."
+  },
+  {
+   "key": "description",
+   "label": "weather, age, time, how things were",
+   "focus": "pioveva, avevo dieci anni, erano le tre; typical errors: ho avuto dieci anni, è stato le tre."
+  },
+  {
+   "key": "limited",
+   "label": "a closed period or a number of times",
+   "focus": "ho vissuto lì per due anni, tre volte; typical errors: vivevo lì per due anni."
+  },
+  {
+   "key": "parallel",
+   "label": "two ongoing actions, or a chain of events",
+   "focus": "mentre leggevo, lui dormiva; prima ... poi ...."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "event",
+   "rule": "Use the passato prossimo for something that happened and is complete, often with ieri, una volta or all'improvviso.",
+   "examples": [
+    {
+     "tl": "Ieri ho visto Marco.",
+     "en": "I saw Marco yesterday."
+    },
+    {
+     "tl": "All'improvviso è suonato il telefono.",
+     "en": "Suddenly the phone rang."
+    }
+   ]
+  },
+  {
+   "sub": "habit",
+   "rule": "Use the imperfetto for what used to happen regularly.",
+   "examples": [
+    {
+     "tl": "Da bambina andavo al mare ogni estate.",
+     "en": "As a child I went to the seaside every summer."
+    },
+    {
+     "tl": "Mio nonno fumava molto.",
+     "en": "My grandfather used to smoke a lot."
+    }
+   ]
+  },
+  {
+   "sub": "background",
+   "rule": "The action already going on is in the imperfetto; the one that cuts in is in the passato prossimo.",
+   "examples": [
+    {
+     "tl": "Dormivo quando sei arrivato.",
+     "en": "I was sleeping when you arrived."
+    },
+    {
+     "tl": "Mentre cenavamo, è andata via la luce.",
+     "en": "While we were having dinner, the lights went out."
+    }
+   ]
+  },
+  {
+   "sub": "description",
+   "rule": "Descriptions, weather, age, clock time and feelings in the past are normally in the imperfetto.",
+   "examples": [
+    {
+     "tl": "Faceva freddo.",
+     "en": "It was cold."
+    },
+    {
+     "tl": "Avevo sei anni.",
+     "en": "I was six."
+    }
+   ]
+  },
+  {
+   "sub": "limited",
+   "rule": "When the sentence says how long it lasted in total or how many times it happened, use the passato prossimo.",
+   "examples": [
+    {
+     "tl": "Ho lavorato lì per tre anni.",
+     "en": "I worked there for three years."
+    },
+    {
+     "tl": "Ho letto quel libro due volte.",
+     "en": "I've read that book twice."
+    }
+   ]
+  },
+  {
+   "sub": "parallel",
+   "rule": "Two actions going on side by side are both in the imperfetto; events in a row are all in the passato prossimo.",
+   "examples": [
+    {
+     "tl": "Io cucinavo e lui lavava i piatti.",
+     "en": "I was cooking and he was washing the dishes."
+    },
+    {
+     "tl": "Sono entrata, ho acceso la luce e ho visto il gatto.",
+     "en": "I came in, turned on the light and saw the cat."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ieri compravo un libro.",
+   "right": {
+    "tl": "Ieri ho comprato un libro.",
+    "en": "Yesterday I bought a book."
+   },
+   "why": "One complete event."
+  },
+  {
+   "wrong": "Da piccolo ho avuto un cane e ho giocato sempre con lui.",
+   "right": {
+    "tl": "Da piccolo avevo un cane e giocavo sempre con lui.",
+    "en": "When I was little I had a dog and always played with him."
+   },
+   "why": "A situation and a habit: imperfetto."
+  },
+  {
+   "wrong": "Mentre ho studiato, è arrivata Anna.",
+   "right": {
+    "tl": "Mentre studiavo, è arrivata Anna.",
+    "en": "While I was studying, Anna arrived."
+   },
+   "why": "The background action is in the imperfetto."
+  },
+  {
+   "wrong": "Vivevo a Roma per due anni.",
+   "right": {
+    "tl": "Ho vissuto a Roma per due anni.",
+    "en": "I lived in Rome for two years."
+   },
+   "why": "A closed period: passato prossimo."
+  }
+ ],
+ "cheat": [
+  "Used to, was doing, was like: imperfetto.",
+  "Happened, finished, counted: passato prossimo.",
+  "mentre plus imperfetto.",
+  "Per due anni, tre volte: passato prossimo."
+ ]
+}

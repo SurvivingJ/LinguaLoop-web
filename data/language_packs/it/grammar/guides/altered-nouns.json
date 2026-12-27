@@ -1,0 +1,162 @@
+{
+ "topic": "altered-nouns",
+ "summary": "Italian changes the tone of a word with an ending. The endings -ino, -etto and -ello make it small or dear: gattino, casetta. The ending -one makes it big: librone. The ending -accio makes it bad: tempaccio. Not every word takes every ending, and some words only look altered: mattone is a brick, not a big anything.",
+ "subs": [
+  {
+   "key": "small",
+   "label": "gattino, casetta, paesello",
+   "focus": "small or dear."
+  },
+  {
+   "key": "big",
+   "label": "librone, ragazzone; il portone from la porta",
+   "focus": "big, often masculine."
+  },
+  {
+   "key": "bad",
+   "label": "tempaccio, parolaccia, giornataccia",
+   "focus": "bad or unpleasant."
+  },
+  {
+   "key": "false",
+   "label": "mattino, bottone, cartone, tacchino, burrone",
+   "focus": "only look altered."
+  },
+  {
+   "key": "adjective",
+   "label": "piccolino, benino, pigrone, bruttino",
+   "focus": "adjectives and adverbs."
+  },
+  {
+   "key": "tone",
+   "label": "un attimino, un cafferino, un lavoretto",
+   "focus": "softer or kinder in context."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "small",
+   "rule": "The endings -ino, -etto and -ello say that something is small, and often that you like it.",
+   "examples": [
+    {
+     "tl": "Che bel gattino!",
+     "en": "What a lovely little cat!"
+    },
+    {
+     "tl": "Hanno una casetta al mare.",
+     "en": "They have a little house by the sea."
+    }
+   ]
+  },
+  {
+   "sub": "big",
+   "rule": "The ending -one says that something is big; a feminine word often becomes masculine.",
+   "examples": [
+    {
+     "tl": "Ha letto un librone.",
+     "en": "He read a huge book."
+    },
+    {
+     "tl": "Il portone del palazzo è chiuso.",
+     "en": "The main door of the building is shut."
+    }
+   ]
+  },
+  {
+   "sub": "bad",
+   "rule": "The ending -accio says that something is bad or ugly.",
+   "examples": [
+    {
+     "tl": "Che tempaccio!",
+     "en": "What awful weather!"
+    },
+    {
+     "tl": "Non dire parolacce!",
+     "en": "Don't use bad language!"
+    }
+   ]
+  },
+  {
+   "sub": "false",
+   "rule": "Some words only look altered; learn them as words of their own.",
+   "examples": [
+    {
+     "tl": "Mi manca un bottone.",
+     "en": "I'm missing a button."
+    },
+    {
+     "tl": "Il burrone è profondo.",
+     "en": "The ravine is deep."
+    }
+   ]
+  },
+  {
+   "sub": "adjective",
+   "rule": "Adjectives and adverbs can change too.",
+   "examples": [
+    {
+     "tl": "Il film è bruttino.",
+     "en": "The film is rather poor."
+    },
+    {
+     "tl": "Sei proprio un pigrone!",
+     "en": "You really are lazy!"
+    }
+   ]
+  },
+  {
+   "sub": "tone",
+   "rule": "Often the ending only makes a request or a remark softer.",
+   "examples": [
+    {
+     "tl": "Aspetti un momentino?",
+     "en": "Could you wait just a moment?"
+    },
+    {
+     "tl": "Ho fatto un lavoretto in giardino.",
+     "en": "I did a little job in the garden."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Oggi c'è un tempone: piove e fa freddo.",
+   "right": {
+    "tl": "Oggi c'è un tempaccio: piove e fa freddo.",
+    "en": "The weather is awful today: it's raining and cold."
+   },
+   "why": "Bad is -accio, not -one."
+  },
+  {
+   "wrong": "Ho comprato un gattone di due settimane.",
+   "right": {
+    "tl": "Ho comprato un gattino di due settimane.",
+    "en": "I bought a two-week-old kitten."
+   },
+   "why": "Small and young: -ino."
+  },
+  {
+   "wrong": "Il mattone presto bevo un caffè.",
+   "right": {
+    "tl": "Al mattino presto bevo un caffè.",
+    "en": "Early in the morning I have a coffee."
+   },
+   "why": "Mattone is a brick."
+  },
+  {
+   "wrong": "La portona del palazzo è aperta.",
+   "right": {
+    "tl": "Il portone del palazzo è aperto.",
+    "en": "The main door of the building is open."
+   },
+   "why": "With -one la porta becomes il portone."
+  }
+ ],
+ "cheat": [
+  "small or dear: -ino, -etto, -ello.",
+  "big: -one, often masculine.",
+  "bad: -accio.",
+  "Beware: bottone, mattone, burrone, tacchino."
+ ]
+}

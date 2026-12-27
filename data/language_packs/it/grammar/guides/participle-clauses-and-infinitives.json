@@ -1,0 +1,162 @@
+{
+ "topic": "participle-clauses-and-infinitives",
+ "summary": "Written Italian joins two actions by the same person without che or quando. Dopo takes a past infinitive: dopo aver mangiato, dopo essere uscita. A participle alone can do the same: finita la cena, siamo usciti. The past gerund gives the reason: avendo perso il treno, ho preso un taxi. Watch the agreement.",
+ "subs": [
+  {
+   "key": "dopo",
+   "label": "dopo aver finito, dopo essere uscita",
+   "focus": "typical errors: dopo mangiare, dopo mangiando, dopo aver uscito."
+  },
+  {
+   "key": "past-infinitive",
+   "label": "grazie per avermi aiutato, senza aver capito",
+   "focus": "typical errors: grazie per aiutarmi for something done, per avendo."
+  },
+  {
+   "key": "participle",
+   "label": "finita la cena, appena arrivati",
+   "focus": "agrees with the object or subject; typical errors: finito la cena."
+  },
+  {
+   "key": "gerund",
+   "label": "avendo perso il treno, essendo malata",
+   "focus": "cause; typical errors: essendo perso, avere perso."
+  },
+  {
+   "key": "una-volta",
+   "label": "una volta arrivati, una volta letto il libro",
+   "focus": "once done; agreement."
+  },
+  {
+   "key": "pronoun",
+   "label": "dopo averla vista, vistala, avendolo saputo",
+   "focus": "joined at the end; typical errors: dopo la aver vista."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "dopo",
+   "rule": "After dopo use aver or essere plus participle; with essere it agrees with the subject.",
+   "examples": [
+    {
+     "tl": "Dopo aver cenato, ho letto.",
+     "en": "After having dinner, I read."
+    },
+    {
+     "tl": "Dopo essere uscita, ha telefonato.",
+     "en": "After going out, she phoned."
+    }
+   ]
+  },
+  {
+   "sub": "past-infinitive",
+   "rule": "Use the past infinitive after per, senza, di and other prepositions for something already done.",
+   "examples": [
+    {
+     "tl": "Grazie per avermi aiutato.",
+     "en": "Thank you for helping me."
+    },
+    {
+     "tl": "Ricordo di averlo visto.",
+     "en": "I remember seeing him."
+    }
+   ]
+  },
+  {
+   "sub": "participle",
+   "rule": "A participle can open the sentence; it agrees with its object, or with the subject if the verb takes essere.",
+   "examples": [
+    {
+     "tl": "Finita la cena, siamo usciti.",
+     "en": "Once dinner was over, we went out."
+    },
+    {
+     "tl": "Appena arrivati, hanno mangiato.",
+     "en": "As soon as they arrived, they ate."
+    }
+   ]
+  },
+  {
+   "sub": "gerund",
+   "rule": "Avendo or essendo plus participle gives a reason or something earlier.",
+   "examples": [
+    {
+     "tl": "Avendo perso il treno, ho preso un taxi.",
+     "en": "Having missed the train, I took a taxi."
+    },
+    {
+     "tl": "Essendo partita presto, è già qui.",
+     "en": "As she left early, she's already here."
+    }
+   ]
+  },
+  {
+   "sub": "una-volta",
+   "rule": "Una volta plus participle means once something is done.",
+   "examples": [
+    {
+     "tl": "Una volta letto il libro, restituiscilo.",
+     "en": "Once you've read the book, give it back."
+    },
+    {
+     "tl": "Una volta arrivati, vi chiamiamo.",
+     "en": "Once we've arrived, we'll call you."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "A pronoun joins the end of avere, essere, the gerund or the participle, and lo, la, li and le bring agreement.",
+   "examples": [
+    {
+     "tl": "Dopo averla letta, ho capito.",
+     "en": "After reading it, I understood."
+    },
+    {
+     "tl": "Avendolo saputo, sono venuto.",
+     "en": "Having found out, I came."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Dopo mangiando, andiamo a letto.",
+   "right": {
+    "tl": "Dopo aver mangiato, andiamo a letto.",
+    "en": "After eating, we go to bed."
+   },
+   "why": "Dopo takes a past infinitive."
+  },
+  {
+   "wrong": "Finito la lezione, gli studenti escono.",
+   "right": {
+    "tl": "Finita la lezione, gli studenti escono.",
+    "en": "When the lesson is over, the students go out."
+   },
+   "why": "The participle agrees with la lezione."
+  },
+  {
+   "wrong": "Dopo aver uscito di casa, ho preso il bus.",
+   "right": {
+    "tl": "Dopo essere uscito di casa, ho preso il bus.",
+    "en": "After leaving the house, I took the bus."
+   },
+   "why": "Uscire takes essere."
+  },
+  {
+   "wrong": "Grazie per aver mi aiutato.",
+   "right": {
+    "tl": "Grazie per avermi aiutato.",
+    "en": "Thank you for helping me."
+   },
+   "why": "The pronoun joins aver."
+  }
+ ],
+ "cheat": [
+  "dopo plus aver fatto, essere andato.",
+  "Participle first: agree with the object.",
+  "Reason: avendo, essendo plus participle.",
+  "Pronoun at the end of aver, essere, avendo."
+ ]
+}
