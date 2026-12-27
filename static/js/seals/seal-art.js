@@ -32,7 +32,10 @@ export const SEAL_INFO = {
     full: ['seals.zh.full', 'Gold leaf'],
     part: ['seals.zh.part', 'Cinnabar'],
     fullWhy: ['seals.zh.full_why', 'Gold leaf, the colour of imperial seals'],
-    partWhy: ['seals.zh.part_why', 'Cinnabar seal paste (朱砂), used on Chinese seals for 2,000 years'],
+    partWhy: [
+      'seals.zh.part_why',
+      'Cinnabar seal paste (朱砂), used on Chinese seals for 2,000 years',
+    ],
   },
   ja: {
     full: ['seals.ja.full', 'Murasaki'],
@@ -64,7 +67,10 @@ export function sealStyle(code) {
 }
 
 function esc(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  return String(s).replace(
+    /[&<>"]/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
+  );
 }
 
 function text(style, t, col, extra) {
@@ -109,7 +115,10 @@ export function sealBody(style, kind, t) {
       [15, 85],
       [85, 85],
     ]
-      .map(([x, y]) => `<path d="M${x} ${y - 5} L${x + 5} ${y} L${x} ${y + 5} L${x - 5} ${y}Z" fill="#1E4C9A"/>`)
+      .map(
+        ([x, y]) =>
+          `<path d="M${x} ${y - 5} L${x + 5} ${y} L${x} ${y + 5} L${x - 5} ${y}Z" fill="#1E4C9A"/>`
+      )
       .join('');
     return full
       ? `<g filter="url(#ldsEdge)"><rect x="8" y="8" width="84" height="84" rx="7" fill="url(#ldsGlaze)" stroke="#1E4C9A" stroke-width="4"/><rect x="15" y="15" width="70" height="70" rx="4" fill="none" stroke="#1E4C9A" stroke-width="1.2"/>${corners}${text(style, t, '#1E4C9A')}<path d="M18 22 Q40 14 70 18" stroke="#fff" stroke-width="3" opacity=".7" fill="none"/></g>`

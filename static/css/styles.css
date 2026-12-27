@@ -189,6 +189,7 @@
    --card-shadow). The blocks between the GENERATED-TOKENS markers are written
    by scripts/build_theme_tokens.py: edit the table there, not the blocks.
    Every text pair in them reaches 4.5:1. ----- */
+/* stylelint-disable no-duplicate-selectors, color-hex-length -- written by build_theme_tokens.py */
 /* GENERATED-TOKENS:START (Ink and Lacquer, ADR-081) */
 :root {
   --bg: #f5eee2;
@@ -1225,6 +1226,7 @@
 }
 
 /* GENERATED-TOKENS:END */
+/* stylelint-enable no-duplicate-selectors, color-hex-length */
 
 /* ----- Highlight text in Dojo and Inkstone & Vermilion: the study
    language's own red (html[data-study-lang], set by base-head.js).
@@ -1232,24 +1234,31 @@
 :root:is(:not([data-theme]), [data-theme='inkstone']) {
   --accent-text: #b0281a;
 }
+
 :root:is(:not([data-theme]), [data-theme='inkstone'])[data-study-lang='ja'] {
   --accent-text: #a6321a;
 }
+
 :root:is(:not([data-theme]), [data-theme='inkstone'])[data-study-lang='es'] {
   --accent-text: #a6441f;
 }
+
 :root:is(:not([data-theme]), [data-theme='inkstone'])[data-study-lang='de'] {
   --accent-text: #9e1f2a;
 }
+
 :root:is(:not([data-theme]), [data-theme='inkstone'])[data-scheme='dark'] {
   --accent-text: #e8634a;
 }
+
 :root:is(:not([data-theme]), [data-theme='inkstone'])[data-scheme='dark'][data-study-lang='ja'] {
   --accent-text: #ec6a45;
 }
+
 :root:is(:not([data-theme]), [data-theme='inkstone'])[data-scheme='dark'][data-study-lang='es'] {
   --accent-text: #e2774a;
 }
+
 :root:is(:not([data-theme]), [data-theme='inkstone'])[data-scheme='dark'][data-study-lang='de'] {
   --accent-text: #e8636a;
 }
@@ -1272,15 +1281,13 @@
    language of the item being studied — see runCurrent().
    ============================================ */
 :lang(zh) {
-  --font-sans:
-    'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Manrope', system-ui, sans-serif;
+  --font-sans: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Manrope', system-ui, sans-serif;
   --f-cjk: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
 }
 
 :lang(ja) {
   --font-sans:
-    'Hiragino Sans', 'Yu Gothic UI', meiryo, 'Noto Sans JP', 'Manrope', system-ui,
-    sans-serif;
+    'Hiragino Sans', 'Yu Gothic UI', meiryo, 'Noto Sans JP', 'Manrope', system-ui, sans-serif;
   --f-cjk: 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
 }
 
@@ -4891,7 +4898,11 @@ h2,
 /* ----- Tab glyphs (ADR-081): 今 練 試 我; Chinese learners see 练 试. ----- */
 .ld-tab__g {
   display: block;
-  font: 500 1.3125rem/1.1 'Shippori Mincho', 'Noto Serif SC', 'Noto Serif JP', serif;
+  font:
+    500 1.3125rem/1.1 'Shippori Mincho',
+    'Noto Serif SC',
+    'Noto Serif JP',
+    serif;
 }
 
 .ld-tab__g .ld-g-simp,
@@ -4907,16 +4918,19 @@ h2,
   display: inline;
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors -- later layer overrides the base rule on purpose */
 .ld-tabbar {
   background: var(--nav-bg);
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors -- later layer overrides the base rule on purpose */
 .ld-tab.is-active {
   color: var(--glow-text);
   background: var(--surface-2);
 }
 
 /* ----- Language pop-up (#ldLangSheet) ----- */
+/* stylelint-disable-next-line no-duplicate-selectors -- later layer overrides the base rule on purpose */
 .ld-langchip__caret {
   display: inline-block;
   width: 7px;
@@ -4977,6 +4991,7 @@ h2,
    light mode, brushed lacquer in dark. It sits behind the content, on the
    page ground and on paper cards only. Me > Settings turns it off
    (localStorage 'ld-grain', applied by base-head.js as html[data-grain]). */
+/* stylelint-disable-next-line no-duplicate-selectors -- later layer overrides the base rule on purpose */
 :root {
   --ld-grain-washi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   --ld-grain-lacquer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23f)'/%3E%3C/svg%3E");
@@ -4990,7 +5005,9 @@ html[data-grain='on'] body::before {
   pointer-events: none;
   background-image: var(--ld-grain-washi), var(--ld-grain-washi);
   background-size: 220px, 330px;
-  background-position: 0 0, 70px 40px;
+  background-position:
+    0 0,
+    70px 40px;
   opacity: 0.16;
   mix-blend-mode: multiply;
 }

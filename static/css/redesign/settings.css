@@ -465,6 +465,7 @@
   color: var(--ink-2);
 }
 
+/* stylelint-disable-next-line selector-id-pattern -- id is read by install-sheet.js */
 .me-page .ld-install #ldInstallNow {
   margin-top: 4px;
 }

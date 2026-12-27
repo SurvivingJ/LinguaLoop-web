@@ -191,7 +191,10 @@
     ).size;
     const cj = ctx.cj;
     let s = `<svg viewBox="0 0 360 ${H.toFixed(0)}" role="group" aria-label="${esc(
-      t('garden.tree_label', 'Your tree: {roots} root branches, {words} words', { roots: fams.length, words: nWords })
+      t('garden.tree_label', 'Your tree: {roots} root branches, {words} words', {
+        roots: fams.length,
+        words: nWords,
+      })
     )}">`;
     s +=
       '<defs><radialGradient id="gtglow"><stop offset="0" stop-color="var(--tr-moon)" stop-opacity=".5"/>' +
@@ -228,7 +231,8 @@
       let twigs = '';
       let leaves = '';
       pos.forEach(function (p, k) {
-        if (k % 2 === 0) twigs += `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`;
+        if (k % 2 === 0)
+          twigs += `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`;
         const a = k * 2.39996 + i + 1.2;
         const rad = c * Math.sqrt(k + 1) * 1.02;
         const lx = cx + rad * Math.cos(a);
@@ -246,7 +250,11 @@
       const px = X0 + side * 38;
       const py = ay + 21;
       const wd = 48;
-      const plqLabel = t('garden.root_label', 'Root {root}, {gloss}, {n} words', { root: f.main, gloss: f.g, n: n });
+      const plqLabel = t('garden.root_label', 'Root {root}, {gloss}, {n} words', {
+        root: f.main,
+        gloss: f.g,
+        n: n,
+      });
       s += `<g class="plq" role="button" tabindex="0" data-f="${i}" aria-label="${esc(plqLabel)}" style="--d:${(base + 0.35).toFixed(2)}s"><rect x="${(px - wd / 2).toFixed(1)}" y="${(py - 15).toFixed(1)}" width="${wd}" height="30" rx="9" fill="var(--surface)" stroke="var(--card-line)" stroke-width="1.2"/><text x="${(px - wd / 2 + 8).toFixed(1)}" y="${(py + 1).toFixed(1)}" dominant-baseline="central" class="${cj}" font-size="19" fill="var(--accent-text, var(--brand))">${esc(f.main)}</text><text x="${(px + wd / 2 - 7).toFixed(1)}" y="${(py + 1).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="11" font-weight="700" fill="var(--ink-2)" font-family="var(--f-body)">${n}</text></g></g>`;
     });
     return s + '</svg>';
@@ -291,18 +299,26 @@
       '<div class="gt-more"><p>' +
       esc(
         more
-          ? t('garden.showing', 'Showing the {shown} biggest roots of {total}. The rest are still underground, below.', {
-              shown: shown,
-              total: D.fams.length,
-            })
+          ? t(
+              'garden.showing',
+              'Showing the {shown} biggest roots of {total}. The rest are still underground, below.',
+              {
+                shown: shown,
+                total: D.fams.length,
+              }
+            )
           : t('garden.all_shown', 'All {total} roots are on the tree.', { total: D.fams.length })
       ) +
       ' ' +
-      esc(t('garden.tap_hint', 'Tap a blossom for its word, or a root sign for the whole branch.')) +
+      esc(
+        t('garden.tap_hint', 'Tap a blossom for its word, or a root sign for the whole branch.')
+      ) +
       '</p>' +
       (more
         ? `<button type="button" class="ld-btn" data-gt="more">${esc(
-            t('garden.grow_more', 'Grow {n} more branches', { n: Math.min(STEP, D.fams.length - shown) })
+            t('garden.grow_more', 'Grow {n} more branches', {
+              n: Math.min(STEP, D.fams.length - shown),
+            })
           )}</button>`
         : '') +
       `<button type="button" class="ld-btn ld-btn--ghost" data-gt="replay">${esc(t('garden.replay', 'Watch it grow again'))}</button></div>`;
@@ -316,8 +332,14 @@
         .join('');
       m += '</div>';
     }
-    let foot = t('garden.foot', 'A word with two characters sits on both of their roots, so it can grow on two branches.');
-    if (ctx.code === 'ja') foot += ' ' + t('garden.foot_kana', 'Words written only in kana have no root and stay off the tree.');
+    let foot = t(
+      'garden.foot',
+      'A word with two characters sits on both of their roots, so it can grow on two branches.'
+    );
+    if (ctx.code === 'ja')
+      foot +=
+        ' ' +
+        t('garden.foot_kana', 'Words written only in kana have no root and stay off the tree.');
     m += `<p class="gt-foot">${esc(foot)}</p>`;
     state.grown = shown;
     return m;
@@ -364,7 +386,9 @@
         const n = f.words.filter(function (w) {
           return w.st === k;
         }).length;
-        return n ? `<i style="width:${((n / total) * 100).toFixed(1)}%;background:${col[k]}"></i>` : '';
+        return n
+          ? `<i style="width:${((n / total) * 100).toFixed(1)}%;background:${col[k]}"></i>`
+          : '';
       })
       .join('');
     const sub =
@@ -461,16 +485,30 @@
       const oy = y - r.top;
       if (reducedMotion()) pop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
       else if (was)
-        pop.animate([{ opacity: 0.3, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], {
-          duration: 260,
-          easing: 'ease-out',
-        });
+        pop.animate(
+          [
+            { opacity: 0.3, transform: 'translateY(8px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          {
+            duration: 260,
+            easing: 'ease-out',
+          }
+        );
       else {
         pop.style.transformOrigin = `${ox}px ${oy}px`;
         pop.animate(
           [
-            { clipPath: `circle(0px at ${ox}px ${oy}px)`, transform: 'scale(.55) rotate(-6deg)', opacity: 0.3 },
-            { clipPath: `circle(140% at ${ox}px ${oy}px)`, transform: 'scale(1) rotate(0)', opacity: 1 },
+            {
+              clipPath: `circle(0px at ${ox}px ${oy}px)`,
+              transform: 'scale(.55) rotate(-6deg)',
+              opacity: 0.3,
+            },
+            {
+              clipPath: `circle(140% at ${ox}px ${oy}px)`,
+              transform: 'scale(1) rotate(0)',
+              opacity: 1,
+            },
           ],
           { duration: 560, easing: 'cubic-bezier(.2,.85,.25,1)' }
         );
@@ -615,7 +653,10 @@
       return;
     }
     if (!payload.supported) {
-      document.getElementById('gtEmptyTitle').textContent = t('garden.stems_title', 'Stems are coming');
+      document.getElementById('gtEmptyTitle').textContent = t(
+        'garden.stems_title',
+        'Stems are coming'
+      );
       document.getElementById('gtEmptyBody').textContent = t(
         'garden.stems_body',
         'The tree grows from characters for now. For {lang} it will group words that share a stem.',
@@ -630,7 +671,11 @@
       return;
     }
     const flowerName = FLOWER[code] || FLOWER.zh;
-    state.ctx = { code: code, cj: code === 'ja' ? 'gt-ja' : 'gt-zh', flower: t(flowerName[0], flowerName[1]) };
+    state.ctx = {
+      code: code,
+      cj: code === 'ja' ? 'gt-ja' : 'gt-zh',
+      flower: t(flowerName[0], flowerName[1]),
+    };
     state.shown = STEP;
     const tree = document.getElementById('gtree');
     tree.innerHTML = bodyHTML(true);

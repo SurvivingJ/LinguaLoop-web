@@ -562,7 +562,8 @@ const LinguaLangSheet = (function () {
   function render(list) {
     if (!list) return;
     const cur = currentId();
-    const t = window.LinguaI18n && window.LinguaI18n.t ? window.LinguaI18n.t.bind(window.LinguaI18n) : null;
+    const t =
+      window.LinguaI18n && window.LinguaI18n.t ? window.LinguaI18n.t.bind(window.LinguaI18n) : null;
     const nowText = (t && t('lang_sheet.current')) || 'Studying now';
     list.textContent = '';
     studied().forEach(function (id) {
