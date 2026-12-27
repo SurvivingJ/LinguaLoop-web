@@ -1,12 +1,14 @@
 -- ============================================================================
--- dim_vocabulary.usually_kana: a Japanese word people write in kana although its headword has kanji
--- Date: 2026-12-26. NOT APPLIED. ADR-092. Apply BEFORE the deploy: the app sets the field on new words.
+-- dim_vocabulary.usually_kana: a Japanese word written in kana, so the word check asks no reading
+-- Date: 2026-12-26. Applied live 2026-12-27. ADR-092.
 -- ============================================================================
 -- The headword of する, ある or とても is 為る, 有る, 迚も. The page shows the usual spelling, so after a
 -- right meaning the word check asked for the reading of a kanji form nobody writes. Such a word
--- now needs its meaning only, like every word whose headword is kana.
+-- now needs its meaning only, like every word whose headword is kana (テレビ, とても); those get the
+-- field too, so it says for every word whether the reading question is skipped. The function still
+-- recognises a kana headword by itself, for rows added by code from before the field.
 --
--- Rows: 232 dim_vocabulary rows set to true. The list is every headword we have whose usual spelling is
+-- Rows: every kana-only Japanese headword, and 232 with kanji. That list is every headword we have whose usual spelling is
 -- kana only (data/lexicon/ja_usual_spelling.tsv). New words get the field when they are created
 -- (services/vocabulary/usual_spelling.vocab_fields). Answers already stored keep their own reading_exempt flag.
 -- Undo: vocab_usually_kana_rollback.sql
@@ -15,10 +17,10 @@ BEGIN;
 
 ALTER TABLE public.dim_vocabulary ADD COLUMN usually_kana boolean NOT NULL DEFAULT false;
 COMMENT ON COLUMN public.dim_vocabulary.usually_kana IS
-  'Japanese: the headword has kanji but the word is normally written in kana (為る = する), so its reading is not asked.';
+  'Japanese: the word is written in kana (テレビ) or normally is although its headword has kanji (為る = する), so its reading is not asked.';
 
 UPDATE public.dim_vocabulary SET usually_kana = true
- WHERE language_id = 3 AND lemma = ANY (ARRAY[
+ WHERE language_id = 3 AND (lemma ~ '^[ぁ-ゟァ-ヿー・]+$' OR lemma = ANY (ARRAY[
     'お喋り', 'お洒落', 'ジャガ芋', '一寸', '丁度', '下さい', '下さる', '与る', '中々',
     '丸で', '予め', '事', '仕舞う', '付ける', '伯母さん', '伸し掛かる', '但し', '何で',
     '何とか', '何れ', '何故', '余り', '余所', '侭', '俄', '偶', '偶々', '傾らか',
@@ -44,7 +46,7 @@ UPDATE public.dim_vocabulary SET usually_kana = true
     '辿る', '迚も', '退く', '逞しい', '逸れる', '遂に', '遣り取り', '遣り甲斐', '遣る',
     '遥か', '酷い', '銘々', '間も無く', '雛', '頂く', '飛び切り', '飽くまで', '餅',
     '餡', '餡こ', '鬱', '鼠', '齎す'
- ]);
+ ]));
 
 CREATE OR REPLACE FUNCTION public.calibration_placement_reading_exempt(
     p_lemma text, p_word_language_id smallint)

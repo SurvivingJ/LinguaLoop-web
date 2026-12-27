@@ -129,7 +129,7 @@ def test_the_reading_exempt_migration_lists_our_usually_kana_words():
 
 
 @pytest.mark.parametrize('lemma, lang, flag', [
-    ('迚も', JA, True), ('学校', JA, False), ('とても', JA, False), ('迚も', ZH, False)])
+    ('迚も', JA, True), ('学校', JA, False), ('とても', JA, True), ('テレビ', JA, True), ('迚も', ZH, False)])
 def test_new_words_are_marked_as_usually_kana(lemma, lang, flag):
     assert usual_spelling.vocab_fields(lemma, lang) == ({'usually_kana': True} if flag else {})
 

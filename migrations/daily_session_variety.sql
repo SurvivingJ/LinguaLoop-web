@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- daily_session_variety.sql - the day stays inside its minutes and rotates through every kind (ADR-093)
--- Date: 2026-12-26. NOT APPLIED. The app works with either body, so it can be applied before or
+-- Date: 2026-12-26. Applied live 2026-12-27. The app works with either body, so it can be applied before or
 -- after the deploy.
 --
 -- build_daily_session (body with daily_new_word_reserve.sql, which is live):

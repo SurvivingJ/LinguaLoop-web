@@ -210,7 +210,7 @@ def compute_weekly_plan(user_id, language_id, week_start):
 
 ## Tier C — Daily Resolver
 
-> **2026-12-26 ([[decisions/ADR-093-day-fits-its-minutes]]), not applied yet:** `migrations/daily_session_variety.sql`
+> **2026-12-26 ([[decisions/ADR-093-day-fits-its-minutes]]), applied 2026-12-27:** `migrations/daily_session_variety.sql`
 > replaces the ranking, the spacing penalty and the 1.5x cap. Finished tests, one retry and one uploaded-word test are placed
 > first and use the test minutes. Then candidates go in this order: flashcards; round (`nth` slot of the kind, placed tests
 > included); last attempt before today, oldest or never first; slots left this week. A candidate is skipped when it does not fit

@@ -15,13 +15,13 @@ def test_the_flag_decides_and_the_rollback_restores():
             DO $$ BEGIN CREATE ROLE authenticated; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
             DO $$ BEGIN CREATE ROLE service_role; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
             CREATE TABLE dim_vocabulary (id serial, lemma text, language_id smallint, UNIQUE (language_id, lemma));
-            INSERT INTO dim_vocabulary (lemma, language_id) VALUES ('迚も', 3), ('学校', 3), ('する', 3), ('学校', 1);""")
+            INSERT INTO dim_vocabulary (lemma, language_id) VALUES ('迚も', 3), ('学校', 3), ('する', 3), ('テレビ', 3), ('学校', 1);""")
 
         def exempt(lemma, lang=3):
             return p.query(EXEMPT.format(lemma, lang)).strip()
 
         p.query(sql[''])
-        assert p.query('SELECT lemma FROM dim_vocabulary WHERE usually_kana;').strip() == '迚も'
+        assert p.query('SELECT lemma FROM dim_vocabulary WHERE usually_kana ORDER BY id;').split() == ['迚も', 'する', 'テレビ']
         assert [exempt(w) for w in ('迚も', '学校', 'する')] == ['t', 'f', 't']
         assert (exempt('学校', 1), exempt('school', 2)) == ('f', 't')
         p.query("UPDATE dim_vocabulary SET usually_kana = true WHERE lemma = '学校' AND language_id = 3;")

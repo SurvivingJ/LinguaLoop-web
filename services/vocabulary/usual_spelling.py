@@ -43,9 +43,9 @@ def shown(lemma: Optional[str], language_id) -> Optional[str]:
 
 def vocab_fields(lemma: str, language_id) -> dict:
     """What a new ``dim_vocabulary`` row says about the spelling: ``usually_kana`` for a
-    headword with kanji that people write in kana, so its reading is not asked."""
-    usual = shown(lemma, language_id)
-    return {'usually_kana': True} if usual != lemma and _KANA_ONLY.match(usual) else {}
+    Japanese word people write in kana (テレビ, or 迚も = とても), so its reading is not asked."""
+    kana = language_id == JA and _KANA_ONLY.match(shown(lemma, language_id))
+    return {'usually_kana': True} if kana else {}
 
 
 def show_in_exercises(items: list[dict], language_id, *, keep_all: bool = False) -> None:

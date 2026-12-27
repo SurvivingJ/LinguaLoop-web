@@ -634,7 +634,7 @@ per-minute values:
   maint chunk 0.0088/min, acq chunk 0.0112/min
 
 Greedy fill (high → low) within upper_cap with spacing penalty for last-3-day repeats (replaced by rounds, the kind done
-longest ago first, in `migrations/daily_session_variety.sql`, not applied yet; [[decisions/ADR-093-day-fits-its-minutes]]):
+longest ago first, in `migrations/daily_session_variety.sql`, applied 2026-12-27; [[decisions/ADR-093-day-fits-its-minutes]]):
   listening (5 min) × 3 = 15 min   (spacing already paid for first; no per-slot penalty)
   dictation (6 min) × 1 = 6 min    (spacing 0.05)
   measure_word (4 min) × 1 = 4 min

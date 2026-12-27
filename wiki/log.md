@@ -565,3 +565,12 @@ Owner: "Fix 1-13". Six agents worked side by side; merged and checked together (
 - **Phrases stay words:** the rule that split 不是, 很慢 or 每一件 is gone. Five pieces of two words (时会, 是从, 就让, 就越, 应向) are on the split list instead.
 - **Usually written in kana** is now a field, `dim_vocabulary.usually_kana`, in place of a list inside a function. `migrations/vocab_usually_kana.sql` must be applied before the deploy.
 - **Trusted device:** restoring works after a sign-in (TASK-1387).
+
+## [2026-12-27] apply | Five live changes of the HSK4 / N3 review
+Owner: "Do A,C,D,E,F" and "Add the katakana words" (TASK-1386). Applied live and checked:
+- `vocab_usually_kana.sql`: 1,662 Japanese words have the field (1,430 with a kana headword, 947 of them katakana; 232 with kanji). New words get it when created.
+- `dt_repair_prompt_blind_items.sql`: item 10 now practises error 28, items 44 and 46 retired, error 27 deleted.
+- `daily_session_variety.sql`: new planner body `05c8aa82…`. Days already built are unchanged.
+- 57 Japanese flashcards have their word's recording. Undo list: `data/exercise_repairs/flashcard_audio_filled_2026-12-27.json`.
+- 时会, 是从, 就让, 就越, 应向 are out of 14 tests and 10 questions. Undo: `data/zh_segmentation/2026-12-27_retirement_backup.json.gz`.
+- **Open:** the word-option rebuild, the tone-test grouping of 16 tests, a repeat of the word clean-up after the deploy.

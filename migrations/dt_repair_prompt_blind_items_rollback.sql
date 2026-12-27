@@ -1,4 +1,4 @@
--- Rollback for migrations/dt_repair_prompt_blind_items.sql. Not applied; kept for an operator.
+-- Rollback for migrations/dt_repair_prompt_blind_items.sql. The forward file was applied 2026-12-27; this one was not run.
 -- Puts error 27 back as it was stored on 2026-12-26, points item 10 at it again and makes
 -- items 44 and 46 due (they are dropped again by their own expires_at).
 
