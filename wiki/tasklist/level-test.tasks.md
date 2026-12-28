@@ -13,7 +13,7 @@ done: 0
 
 ## TASK-1399: Level test — every meaning and reading of an exam level
 
-**Status:** [?] Waiting (code written and tested; needs the migration applied and a deploy)
+**Status:** [~] Started (merged and migration applied; the live page is not checked yet)
 **Feature:** level-test
 **Type:** feature
 **Complexity:** L (1-2d)
@@ -25,7 +25,7 @@ known of the level ([[decisions/ADR-095-level-test-asks-every-word]]).
 
 **Acceptance Criteria:**
 - [x] SQL, service, routes, page, links and practice admission, with tests.
-- [ ] `migrations/calibration_level_test.sql` applied to the live database (owner approval).
+- [x] `migrations/calibration_level_test.sql` applied to the live database (2026-12-28, owner approved).
 - [ ] Deployed; one Chinese and one Japanese word of each question kind answered on the live page.
 
 **Technical Notes:**

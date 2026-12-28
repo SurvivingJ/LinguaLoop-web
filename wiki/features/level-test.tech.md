@@ -20,9 +20,9 @@ breaking_change_risk: low
 grades and counts. Items are built by the placement's builders (ADR-057, ADR-060), so a question looks and is
 graded like a placement question.
 
-**Not applied or deployed (2026-12-28).** `migrations/calibration_level_test.sql` must be applied before the
-code is deployed: the page and the routes need its functions, and admission to practice calls
-`calibration_level_ledger` (it logs a warning and carries on without it).
+**Live state (2026-12-28).** The code is merged (PR #157). `migrations/calibration_level_test.sql` is applied:
+function body hashes equal the file's, service role only, constraint validated. A rolled-back trial on live data
+asked and graded 10 questions. The deployed page has not been checked.
 
 ## Database Impact
 - `calibration_sessions.mode` gains `'level'`: one row per `(user, word language, definition language)`
@@ -59,8 +59,8 @@ the level has no reading question). Rate limits: next and answer 120/min; overvi
 | `calibration_level_missed(user, L, D, vocab_ids, limit, offset)` | words whose latest answer was wrong, commonest first |
 | `calibration_level_ledger(user, L, since)` | latest outcome per word for practice admission: `{a2, a2r, ok}` |
 
-Local timings on a synthetic 5,562-word level: a question 0.11 s, a second-round question 0.2 s, the counts of
-11,000 words 0.2 s. PostgREST's statement timeout is 8 s.
+Live timings on 5,562 words with no answers yet (2026-12-28): a question 0.42 s warm (2.9 s on a cold first call),
+an answer under 0.8 s, the counts 0.4 s. PostgREST's statement timeout is 8 s.
 
 ## Estimate
 Per question kind, with `n` asked of `N` askable, `r` right, `w` wrong picks: score per word 1, 0 (don't know)

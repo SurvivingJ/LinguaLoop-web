@@ -67,7 +67,7 @@ All public pages are registered from the `PAGES` table in `web/pages.py` (`regis
 | `/test/<slug>/prestudy` | `test_prestudy.html` | Test prestudy (word prime before a test) | *task*. See [[features/test-prestudy]] |
 | `/word-list` | `word_list.html` | Learner's word list | *task* (from Me / desktop user menu). |
 | `/calibration` | `calibration.html` | Vocabulary calibration | *task* (from Me / desktop bar). See [[features/calibration]] |
-| `/level-test` | `level_test.html` | Every word of one exam level ([[features/level-test]]; not deployed) | *task* (from the check and My vocabulary). Calls `/api/calibration/level/*` |
+| `/level-test` | `level_test.html` | Every word of one exam level ([[features/level-test]]) | *task* (from the check and My vocabulary). Calls `/api/calibration/level/*` |
 | `/counter-drill` | `counter_drill.html` | Japanese counter drill | *task* (from Me / desktop bar, ja only). |
 | `/admin/vocab-preview` | `admin_vocab_preview.html` | Per-word exercise spot-check UI | *tab* (base shell; admin). Calls `/api/admin/vocab/word/<sense_id>/preview` |
 | `/logout` | (302 → `/login`) | Frontend clears tokens; server-side just redirects | |

@@ -655,3 +655,8 @@ can get direct estimates of knowledge".
   must be applied before the deploy.
 - **Coverage:** many listed Chinese words have no English definition (TASK-1400).
 - Pages created: 4. Pages updated: 2.
+
+## [2026-12-28] deploy | TASK-1399: level test migration applied
+`migrations/calibration_level_test.sql` applied to the live database (owner approved; code merged as PR #157).
+Function body hashes equal the file's; service role only; the ACL check is empty for functions, RLS and client
+table access. A trial run of 10 questions on live data was rolled back. Open: check the deployed page.
