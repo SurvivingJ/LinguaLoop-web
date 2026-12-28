@@ -9,7 +9,14 @@
      .pd-conj     conjugation gym setup */
 
 .pd-host {
-  --pd-jp: var(--f-cjk-ja, 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif);
+  --pd-jp: var(
+    --f-cjk-ja,
+    'Shippori Mincho',
+    'Noto Serif JP',
+    'Hiragino Mincho ProN',
+    'Yu Mincho',
+    serif
+  );
 }
 
 .pd-host .pd-stage {

@@ -398,7 +398,8 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
     if not rows:
         return None
     from services import exercise_explanations, prestudy
-    from services.vocabulary_ladder import definition_serving, form_names, script_serving
+    from services.vocabulary_ladder import (definition_serving, form_names, script_serving,
+                                            typed_definition)
     from services.vocabulary.gloss_lookup import get_user_definition_language_id
     lang = LANG_CODE.get(int(language_id), 'en')
     if gloss_lang is None:
@@ -421,6 +422,7 @@ def build_block(db, user_id: str, language_id: int, rows: List[dict],
     # definition_match options in the learner's language (2026-11-26); an
     # item that cannot be shown in it is dropped like a missing one.
     definition_serving.apply(plan, ex_rows, sense_key='word_sense_id')
+    typed_definition.attach(db, ex_rows, nl_language_id=gloss_lang, sense_key='word_sense_id')
     form_names.attach(ex_rows, nl_language_id=gloss_lang)
     show_in_exercises(ex_rows, language_id)
     # Spot-the-error feedback in the learner's language (ADR-064).

@@ -81,6 +81,7 @@ class _Query:
         self.db, self.name = db, name
         self.filters, self.order_by, self.limit_n = [], None, None
         self.upsert_row = None
+        self.update_values = None
         self.on_conflict = None
 
     def select(self, *_a, **_kw):
@@ -114,6 +115,10 @@ class _Query:
         self.limit_n = n
         return self
 
+    def update(self, values):
+        self.update_values = values
+        return self
+
     def upsert(self, row, on_conflict=None):
         self.upsert_row, self.on_conflict = row, on_conflict
         return self
@@ -135,6 +140,11 @@ class _Query:
         self.db.queries.append((self.name, list(self.filters), self.limit_n))
         if self.name in self.db.table_errors:
             raise self.db.table_errors[self.name]
+        if self.update_values is not None:
+            hit = [r for r in self.db.tables.get(self.name, []) if self._match(r)]
+            for r in hit:
+                r.update(self.update_values)
+            return SimpleNamespace(data=[dict(r) for r in hit])
         if self.upsert_row is not None:
             self.db.upserts.append((self.name, dict(self.upsert_row), self.on_conflict))
             keys = [k.strip() for k in (self.on_conflict or '').split(',') if k.strip()]

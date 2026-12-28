@@ -46,7 +46,12 @@
   const NAMED_THEMES = Object.keys(LEGACY_SCHEME);
   const theme = stored('linguadojo-theme');
   let mode = stored('linguadojo-theme-mode');
-  if (stored('linguadojo-theme-v') !== '2' && LEGACY_SCHEME[theme] && mode !== 'light' && mode !== 'dark') {
+  if (
+    stored('linguadojo-theme-v') !== '2' &&
+    LEGACY_SCHEME[theme] &&
+    mode !== 'light' &&
+    mode !== 'dark'
+  ) {
     mode = LEGACY_SCHEME[theme];
   }
   const html = document.documentElement;
@@ -114,7 +119,9 @@
   // data-async-css>): switch them to all media once loaded. This replaces an
   // inline onload="" handler, which the Content-Security-Policy forbids.
   document.querySelectorAll('link[data-async-css]').forEach(function (link) {
-    const apply = function () { link.media = 'all'; };
+    const apply = function () {
+      link.media = 'all';
+    };
     if (link.sheet) apply();
     else link.addEventListener('load', apply, { once: true });
   });

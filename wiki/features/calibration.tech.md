@@ -570,6 +570,7 @@ a screening one.
 - [[decisions/ADR-025-semantic-distractor-selection]]
 - [[tasklist/calibration.tasks]]
 - [[database/schema.tech]], [[api/rpcs.tech]]
+- [[features/knowledge-report]] — the report that shows what these checks measured
 
 ---
 
@@ -679,6 +680,9 @@ that writes senses, embeddings, pronunciations or frequency ranks:
 PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --refresh-pool --apply
 PYTHONPATH=. python scripts/build_calibration_distractor_cache.py --coverage
 ```
+
+The pool is also the Knowledge Report's denominator (`knowledge_frame_bands` counts words per frequency band
+from it, see [[features/knowledge-report.tech]]), so refreshing it changes the totals a learner's report shows.
 
 A stale pool cannot corrupt a measurement — it can only fail to offer a
 newly-eligible word — but a stale distractor cache will keep serving a definition

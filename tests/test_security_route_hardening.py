@@ -129,7 +129,7 @@ def test_test_service_slug_payload_has_no_answer():
 def test_submit_returns_explanations(app, client, monkeypatch):
     import routes.tests.submit as rt
     svc = app.supabase_service
-    svc.table.side_effect = lambda n: _chain({'id': 't1', 'language_id': 1} if n == 'tests'
+    svc.table.side_effect = lambda n: _chain([{'id': 't1', 'language_id': 1}] if n == 'tests'
                                               else [{'id': 'q1', 'answer_explanation': 'because'}])
     monkeypatch.setattr(rt.DimensionService, 'get_test_type_id', staticmethod(lambda m: 1))
     monkeypatch.setattr(rt, '_call_submission_rpc', lambda *a, **k: {

@@ -625,3 +625,23 @@ Owner: "Count words for 12. Fix 17 slow submit. Fix the large practice download"
 
 ## [2026-12-27] tasklist | Open items of the HSK 7 / N2 walkthrough
 Added TASK-1395 (nine missing English meanings), TASK-1396 (rebuild the start-up gloss files) and TASK-1397 (grading-down warning, waiting) to [[tasklist/welcome-flow.tasks]].
+
+## [2026-12-27] fix | Nineteen small open tasks, three questions answered
+Owner: investigate and fix 992, 995, 1006, 1220, 1348, 941, 1241, 1243, 1250, 1283 (checked only after
+three reporters), 1274, 980, 983, 981, 976, 978, 986; answer 1054, 878 and 1057.
+- **Fixed (repo, not deployed):** produce-available flag (992, 995), dual translation all-done (1006), unknown
+  test slug (1220), Japanese inflected uploads (1348), option notes in prestudy (1241), definition options and
+  word definitions in the learner's language (1243, 1250), report a drill sentence (1283), cross-field pack
+  rules (1274), lint (983), theme contrast (981), fonts (976), sheets and toast (978), shell tests (986).
+- **941:** not done, overtaken. **Billing 992:** no logging fault; waits on the owner. **980:** already green.
+- **1054:** [[evaluations/knowledge-report-perf-2026-12-27]]; follow-up TASK-1398. **878:** no tampering; the
+  minutes fault was fixed by ADR-035. **1057:** remaining doc gaps filled.
+- **Seen on the way:** every live dual translation grading and recheck call from 2026-12-25 to 2026-12-27 failed.
+- [[tasklist/archive/word-upload-queue.tasks]] moved to the archive (finished).
+
+## [2026-12-27] fix | TASK-977 (themes), 1005, 1395, 1396, 1398
+- **Live database:** 18 English gloss rows for nine Chinese words (1395); `work_mem = 8MB` on the two
+  knowledge report functions (1398). Both approved by the owner.
+- **Repo, not deployed:** tone marks on the remaining practice readings (1005), rebuilt gloss files (1396),
+  the nightly job recounts the word bands (1398).
+- **977:** Forest, Inkstone and Still Water rendered on every screen; no change needed.

@@ -33,7 +33,8 @@ class LedgerDB:
                 return lambda *a, **k: s
 
             def execute(s):
-                return SimpleNamespace(data=chain.test_row)
+                rows = [chain.test_row] if name == 'tests' else chain.test_row
+                return SimpleNamespace(data=rows)
         return _Q()
 
     def credits(self):

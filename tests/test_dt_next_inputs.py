@@ -247,6 +247,13 @@ class TestTestAvailable:
         assert resp.status_code == 200
         assert json.loads(resp.data)['available'] is True
 
+    def test_not_available_once_the_test_is_translated_in_full(self, client, auth_headers,
+                                                               rpc_app, monkeypatch):
+        monkeypatch.setattr(dt_routes, '_choose_next',
+                            lambda *a, **k: {'kind': 'none', 'all_done': True})
+        resp = client.get(f'/api/dual-translation/test-available?test_id={JA_TEST}', headers=auth_headers)
+        assert json.loads(resp.data)['available'] is False
+
     def test_not_available_without_references(self, client, auth_headers, rpc_app):
         rpc_app.tables['test_sentence_references'] = []
         resp = client.get(f'/api/dual-translation/test-available?test_id={JA_TEST}', headers=auth_headers)

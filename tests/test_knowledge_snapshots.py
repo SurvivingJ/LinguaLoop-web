@@ -166,3 +166,20 @@ def test_scheduler_registers_the_job_after_the_sweep():
         'services.knowledge_snapshots:run_nightly', {'hour': 4, 'minute': 25}, 'Knowledge snapshots')
     assert job.report is sched._log_skippable and job.args is sched._admin_client
     assert job.when == '04:25 UTC'
+
+
+def test_the_saved_band_count_is_expired_before_it_is_asked_for():
+    """TASK-1398: the nightly call must recount, not reuse a count built during the day."""
+    db = _db()
+    db.tables[ks.BANDS_CACHE_TABLE] = [{'id': 'true', 'built_at': NOW.isoformat()}]
+    seen = []
+    db.rpc_results['knowledge_frame_bands'] = lambda _: (
+        seen.append(db.tables[ks.BANDS_CACHE_TABLE][0]['built_at']) or FRAMES)
+    ks.run_nightly(db, now=NOW)
+    assert seen == ['1970-01-01T00:00:00+00:00']
+
+
+def test_a_failed_expiry_does_not_stop_the_snapshots():
+    db = _db()
+    db.table_errors[ks.BANDS_CACHE_TABLE] = RuntimeError('permission denied')
+    assert ks.run_nightly(db, now=NOW)['written'] == 2

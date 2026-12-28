@@ -443,11 +443,9 @@ Built and live (the ELO migration is applied: `test_attempts.prestudied` exists 
     `produce_l1_language_id`; it also returns `plan` (below).
   - New `GET /api/tests/<slug>/prestudy/produce-available` (login required, test-level read only)
     → `{produce_available, produce_l1_language_id}`; 404 for an unknown test.
-  - On "Take the test" the page stores `{ok, at}` in sessionStorage under
-    `prestudy_produce_ok:<slug>` (kept 6 h, separate from the "prestudied" marker that submit
-    clears). `renderResultActions` uses `o.produceAvailable` if passed, else that stored flag, else
-    one call to the route above — so the normal flow (prestudy then test in the same tab) makes no
-    extra request.
+  - `renderResultActions` uses `produceAvailable` from the submit answer (TASK-992, 2026-12-27) and
+    otherwise calls the route above once. The stored `prestudy_produce_ok:<slug>` flag was removed
+    (TASK-995).
   - Results screen: wrong answers → "Review the words you missed"; no wrong answers on a
     prestudied attempt → "Translate a passage from this test" **only when Produce is available**,
     otherwise just the half-weight note.

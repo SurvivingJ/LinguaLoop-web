@@ -783,6 +783,7 @@ function askFill(q) {
         : `<span class="pd-blank is-filled is-wrong">${rb(q.ex, answers[i])}</span><span class="pd-blank is-filled is-reveal">${rubyHtml(slot.raw[0])}</span>`
     );
     $$('.pd-chip').forEach((b) => (b.disabled = true));
+    q.given = answers.join(' ');
     settle(q, result.correct, null);
   };
   ses.onKey = (e) => {
@@ -812,7 +813,10 @@ function askFix(q) {
       if (k === q.ex.focus) btn.classList.add(found ? 'is-picked' : 'is-wrong');
       else if (k === i) btn.classList.add('is-miss');
     });
-    if (!found) return settle(q, false, q.ex.wrong);
+    if (!found) {
+      q.given = `tapped ${q.ex.shown[i]}`;
+      return settle(q, false, q.ex.wrong);
+    }
     $('#pdAsk').textContent = t('ask_fix2', 'Right. What should it be?');
     $('#pdAnswer').innerHTML = optionsHtml(q.ex.options, (o) => rb(q.ex, o));
     const choose = (k) => {
@@ -824,6 +828,7 @@ function askFix(q) {
         if (q.ex.accepted.includes(q.ex.options[j])) btn.classList.add('is-correct');
         else if (j === k) btn.classList.add('is-wrong');
       });
+      q.given = picked;
       settle(q, ok, ok ? picked : q.ex.wrong);
     };
     $$('.pd-opt').forEach((btn) =>
@@ -901,12 +906,16 @@ function settle(q, correct, given, timedOut = false) {
     : `<b>${esc(timedOut ? t('fb_time', 'Too slow') : t('fb_wrong', 'Not quite'))}</b> ${move}
        <span class="pd-feedback__ans" lang="ja">${esc(given && !timedOut ? `${given} → ` : '')}<b>${rb(q.ex, q.ex.answer)}</b>${alts.length ? ` <small>(${esc(t('fb_also', 'also'))} ${esc(alts.join('、'))})</small>` : ''}</span>
        <span class="pd-feedback__why">${esc(q.item.why || '')}</span>
-       <button type="button" class="ld-link pd-feedback__guide" id="pdGuideLink">${esc(t('fb_guide', 'Open the guide for {p}', { p: skill.p }))}</button>`;
+       <button type="button" class="ld-link pd-feedback__guide" id="pdGuideLink">${esc(t('fb_guide', 'Open the guide for {p}', { p: skill.p }))}</button>
+       <button type="button" class="ld-link pd-feedback__guide" id="pdReportLink">${esc(t('report', 'Report this sentence'))}</button>`;
   const link = $('#pdGuideLink');
   if (link)
     link.addEventListener('click', () =>
       openGuideSheet(guideHtml(ses.bundles.get(q.skillId).guide))
     );
+  const report = $('#pdReportLink');
+  if (report)
+    report.addEventListener('click', () => reportSentence(report, q, q.given ?? given ?? ''));
 
   if (correct) {
     // Keep the pace: a right answer moves on by itself. Level 1 lingers so the
@@ -917,6 +926,33 @@ function settle(q, correct, given, timedOut = false) {
     next.hidden = false;
     next.focus();
   }
+}
+
+/** One tap: tell the content owner this sentence or its key looks wrong. */
+async function reportSentence(button, q, given) {
+  button.disabled = true;
+  let ok = false;
+  try {
+    const resp = await window.authFetch('/api/reports/drill-sentence', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        item_id: q.item.id,
+        skill_id: q.skillId,
+        language_id: LANGUAGE_ID,
+        mode: q.mode,
+        given,
+        sentence: q.item.jp,
+      }),
+    });
+    ok = resp.ok;
+  } catch {
+    ok = false;
+  }
+  button.textContent = ok
+    ? t('report_sent', 'Reported. Thank you.')
+    : t('report_failed', 'Not sent. Tap to try again.');
+  button.disabled = ok;
 }
 
 function advance() {
@@ -1454,6 +1490,8 @@ function onKeydown(e) {
     return;
   }
   if (ses.q && ses.q.answered) {
+    // Enter or space on the report button presses it rather than moving on.
+    if (e.target && e.target.id === 'pdReportLink') return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       advance();

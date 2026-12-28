@@ -26,6 +26,9 @@ ALL_FILES = (FOUNDATION, FOUNDATION_ROLLBACK, BUCKET, BUCKET_ROLLBACK, SUMMARY, 
              WORDS_ROLLBACK)
 
 INVOKER_HEADER = 'SECURITY INVOKER SET search_path = public, pg_temp'
+#: The two functions that sort enough to spill carry more sort memory (TASK-1398).
+EXTRA_SET = {'knowledge_report_summary': " SET work_mem = '8MB'",
+             'knowledge_report_words': " SET work_mem = '8MB'"}
 READ_RPCS = {
     FOUNDATION: ('knowledge_frame_bands', 'knowledge_active_pairs'),
     SUMMARY: ('knowledge_report_summary',),
@@ -168,7 +171,7 @@ def test_signature_and_defaults(fn):
 def test_read_rpcs_are_sql_stable_invoker(name, fn):
     f = function_def(read(name), fn)
     assert f.or_replace
-    assert f.header == f'RETURNS jsonb LANGUAGE sql STABLE {INVOKER_HEADER}', f.header
+    assert f.header == f'RETURNS jsonb LANGUAGE sql STABLE {INVOKER_HEADER}{EXTRA_SET.get(fn, "")}', f.header
     body = code_without_strings(f.body).upper()
     for word in ('INSERT ', 'UPDATE ', 'DELETE ', 'TRUNCATE', 'MATERIALIZED', 'NOW()'):
         assert word not in body, (fn, word)

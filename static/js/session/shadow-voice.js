@@ -14,7 +14,10 @@ const TTS_LANG = { zh: 'zh-CN', ja: 'ja-JP', en: 'en-US', es: 'es-ES', de: 'de-D
 export const SLOW_RATE = 0.8;
 
 export function ttsSupported() {
-  return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function';
+  return (
+    typeof window.speechSynthesis !== 'undefined' &&
+    typeof window.SpeechSynthesisUtterance === 'function'
+  );
 }
 
 /** The device voice for `lang`, waiting briefly for the list to load. */
@@ -24,7 +27,10 @@ export function findTtsVoice(lang, waitMs) {
   const prefix = want.split('-')[0];
   const pick = () => {
     const voices = window.speechSynthesis.getVoices() || [];
-    const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
+    const norm = (v) =>
+      String(v.lang || '')
+        .replace('_', '-')
+        .toLowerCase();
     return (
       voices.find((v) => norm(v) === want) ||
       voices.find((v) => norm(v).split('-')[0] === prefix) ||
@@ -84,7 +90,10 @@ export function createVoice(lang, ttsVoice) {
       };
       audio.onended = () => {
         cleanup();
-        settle({ mode: 'clip', durationMs: clip.durationMs || Math.round(performance.now() - started) });
+        settle({
+          mode: 'clip',
+          durationMs: clip.durationMs || Math.round(performance.now() - started),
+        });
       };
       audio.onerror = () => {
         cleanup();

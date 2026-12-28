@@ -380,6 +380,7 @@ Every RPC name that Python (outside `scripts/`, `tests/` and archives) calls, wi
 | `calibration_placement_next_item`, `calibration_placement_answer`, `calibration_placement_close`, `calibration_placement_close_stale`, `knowledge_calibration_inputs`, `knowledge_frame_bands` | `services/calibration_placement.py` |
 | `knowledge_report_summary`, `knowledge_frame_bands` | `services/vocabulary/knowledge_report.py` (through `call_bundle`); `knowledge_active_pairs`, `knowledge_snapshots_prune`, `knowledge_report_summary` also in `services/knowledge_snapshots.py` |
 | `prestudy_plan_inputs` | `services/prestudy.py` (through `call_bundle`) |
+| `knowledge_report_words`, `knowledge_report_activity`, `knowledge_list_buckets` | the knowledge report: see [Knowledge Report functions](#knowledge-report-functions) |
 | `exercise_content_begin`, `exercise_content_commit` | `services/exercise_content/writer.py` (ADR-049); `exercise_content_live_versions` from `scripts/sweep_exercise_content.py` |
 | `irt_try_lock`, `irt_release_lock`, `irt_apply_calibration` | `services/irt/calibrator.py` |
 | `match_topics`, `match_topics_global`, `get_next_category`, `get_active_languages` | `services/topic_generation/database_client.py` |
@@ -427,3 +428,22 @@ For readers of older pages: the exercises route module (`/api/exercises/*`) and 
 - [[features/comprehension-tests.tech]] — `/api/tests` deep dive
 - [[features/dual-translation.tech]] — `/api/dual-translation/*` deep dive
 - [[archive/features/vocab-dojo.tech]] — gates and stress test
+
+## Knowledge Report functions
+
+Live on 2026-12-27. None can be run by `anon` or `authenticated`; only the backend's service key calls them.
+Specified in [[features/knowledge-report.tech]]; files `migrations/knowledge_report_*.sql`.
+
+| Function | Returns | What it does |
+|---|---|---|
+| `knowledge_report_summary(p_user_id, p_language_id, p_as_of, p_window_days, p_cal_since[])` | `jsonb` | Everything on the report's first screen |
+| `knowledge_report_words(p_user_id, p_language_id, p_definition_language_id, p_filters, p_sort, p_cursor, p_limit, p_as_of)` | `jsonb` | One page of the word list |
+| `knowledge_report_activity(p_user_id, p_language_id, p_days, p_as_of)` | `jsonb` | Recent activity |
+| `knowledge_list_buckets(p_user_id, p_language_id, p_vocab_ids[], p_level_idx[])` | `jsonb` | Counts per exam-list level, from arrays Python builds out of the list files |
+| `knowledge_frame_bands()` | `jsonb` | Words per frequency band; saved for 24 hours in `knowledge_frame_bands_cache`, so it can write |
+| `knowledge_calibration_inputs(p_user_id, p_language_id, p_as_of, p_window_days, p_definition_language_id, p_session_id)` | `jsonb` | Vocabulary-check answers per band (shared with the placement result) |
+| `knowledge_active_pairs(p_since)` | `jsonb` | Learner and language pairs the nightly snapshot job covers |
+| `knowledge_snapshots_prune(p_keep_daily_days)` | `integer` | Deletes old snapshots |
+| `knowledge_frame_bands_cache_clear()` | trigger | Empties the band cache when its source data changes |
+
+`knowledge_report_word_detail` and `knowledge_report_list_words`, named in the spec, are not built.

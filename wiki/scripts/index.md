@@ -138,6 +138,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `calibrate_tier_jev.py` | [[scripts/evaluation]] |
 | `calibration_also_correct_report.py` | [[scripts/calibration-and-placement]] |
 | `calibration_estimator_bias.py` | [[scripts/calibration-and-placement]] |
+| `check_contrast.py` | [[scripts/operations]] |
 | `check_language.py` | [[scripts/drills-and-languages]] |
 | `check_translation_questions.py` | [[scripts/exercises]] |
 | `cleanup_classifier_data.py` | [[scripts/exercises]] |

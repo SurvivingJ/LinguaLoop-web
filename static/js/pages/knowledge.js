@@ -588,9 +588,7 @@
         add(
           node('div', 'kn-actions'),
           // One placement is enough: after it only the check adds to this estimate.
-          s.placement_done
-            ? null
-            : linkButton('/placement', tr('knowledge.state.empty_placement')),
+          s.placement_done ? null : linkButton('/placement', tr('knowledge.state.empty_placement')),
           linkButton('/calibration', tr('knowledge.state.empty_check'), !s.placement_done)
         )
       );

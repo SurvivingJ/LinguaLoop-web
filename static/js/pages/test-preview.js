@@ -12,8 +12,22 @@
   // Type tiles carry the study language's seal (as the session runner's
   // GLYPHS); other languages keep the icon.
   const SEALS = {
-    zh: { listening: '听', reading: '读', dictation: '写', shadowing: '跟', pinyin: '调', pitch_accent: '调' },
-    ja: { listening: '聴', reading: '読', dictation: '書', shadowing: '影', pinyin: '音', pitch_accent: '音' },
+    zh: {
+      listening: '听',
+      reading: '读',
+      dictation: '写',
+      shadowing: '跟',
+      pinyin: '调',
+      pitch_accent: '调',
+    },
+    ja: {
+      listening: '聴',
+      reading: '読',
+      dictation: '書',
+      shadowing: '影',
+      pinyin: '音',
+      pitch_accent: '音',
+    },
   };
 
   // A registry feature of the test's language, named by its code or its id.

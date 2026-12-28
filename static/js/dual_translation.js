@@ -653,10 +653,16 @@
                 'dual_translation.test_all_done',
                 "You've translated every passage from this test."
               )
-            : label(
-                'dual_translation.all_done_any',
-                "You've translated every passage that has a reviewed translation in this language. You can translate an earlier one again, or come back when new passages are added."
-              ),
+            : state.reserve
+              ? // nothing could be re-served either: do not offer it
+                label(
+                  'dual_translation.all_done_none_left',
+                  "You've translated every passage that has a reviewed translation in this language. Come back when new passages are added."
+                )
+              : label(
+                  'dual_translation.all_done_any',
+                  "You've translated every passage that has a reviewed translation in this language. You can translate an earlier one again, or come back when new passages are added."
+                ),
           !state.reserve
         );
       }

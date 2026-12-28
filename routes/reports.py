@@ -1,5 +1,5 @@
 """User report submission routes."""
-from flask import Blueprint, g
+from flask import Blueprint, g, request
 import logging
 
 from middleware.auth import jwt_required as supabase_jwt_required
@@ -60,3 +60,58 @@ def submit_report() -> ApiResponse:
 
     logger.info(f"Report submitted: user={user_id}, category={category}")
     return api_success({"report_id": result.data[0]['id']}, status_code=201)
+
+
+# A drill sentence goes on the to-check list once this many different learners
+# have reported it (TASK-1283). Until then its reports stay 'pending'.
+DRILL_REPORTERS_TO_CHECK = 3
+_DRILL_CATEGORY = 'test_answer_incorrect'    # the table's CHECK allows no new one
+_DRILL_LIMITS = {'item_id': 120, 'skill_id': 80, 'mode': 20, 'given': 200, 'sentence': 500}
+
+
+@reports_bp.route('/drill-sentence', methods=['POST'])
+@supabase_jwt_required
+@api_errors("Failed to submit report")
+def report_drill_sentence() -> ApiResponse:
+    """Report one grammar/particle drill sentence.
+
+    Body: ``item_id``, ``skill_id``, ``language_id``, ``mode``, ``given``,
+    ``sentence``. One row per learner and sentence; when
+    ``DRILL_REPORTERS_TO_CHECK`` learners have reported the same sentence, its
+    pending rows become ``reviewing``.
+    """
+    user_id = g.current_user_id
+    data = json_body()
+    f = {k: str(data.get(k) or '').strip()[:n] for k, n in _DRILL_LIMITS.items()}
+    language_id = data.get('language_id')
+    if not f['item_id'] or not f['skill_id'] or not isinstance(language_id, int):
+        return bad_request("item_id, skill_id and language_id are required")
+
+    page = f"/particle-drill#sentence/{language_id}:{f['skill_id']}:{f['item_id']}"
+    db = get_db()
+    rows = (db.table('user_reports').select('user_id, status')
+            .eq('report_category', _DRILL_CATEGORY).eq('current_page', page)
+            .execute()).data or []
+
+    if not any(str(r['user_id']) == str(user_id) for r in rows):
+        db.table('user_reports').insert({
+            'user_id': user_id,
+            'report_category': _DRILL_CATEGORY,
+            'description': (
+                f"Drill sentence report\nitem: {f['item_id']}\nskill: {f['skill_id']}\n"
+                f"mode: {f['mode']}\nanswer given: {f['given']}\nsentence: {f['sentence']}"),
+            'current_page': page,
+            'user_agent': str(request.user_agent)[:500],
+            'screen_resolution': '',
+            'status': 'pending',
+        }).execute()
+        rows.append({'user_id': user_id, 'status': 'pending'})
+
+    # Dismissed and resolved reports do not count towards a new check.
+    reporters = {str(r['user_id']) for r in rows if r.get('status') in ('pending', 'reviewing')}
+    if len(reporters) >= DRILL_REPORTERS_TO_CHECK:
+        (db.table('user_reports').update({'status': 'reviewing'})
+         .eq('report_category', _DRILL_CATEGORY).eq('current_page', page)
+         .eq('status', 'pending').execute())
+        logger.warning('Drill sentence to check (%d reporters): %s', len(reporters), page)
+    return api_success({'reported': True}, status_code=201)

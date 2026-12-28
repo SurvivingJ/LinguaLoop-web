@@ -4,7 +4,7 @@ feature: particle-drill
 prose_page: ../features/particle-drill.md
 tech_page: ../features/particle-drill.tech.md
 total_tasks: 13
-done: 6
+done: 7
 ---
 
 # Particle Drill (Japanese) — Task Breakdown
@@ -336,7 +336,7 @@ With the interface in Chinese, a guide and a feedback line show in Chinese.
 
 ## TASK-1283: "Report this sentence" from the drill
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** particle-drill
 **Type:** feature
 **Complexity:** S (1-3h)
@@ -348,8 +348,8 @@ one-tap report on the feedback card that sends the item id, the skill and the le
 through the existing reports route, so content errors surface with the sentence attached.
 
 **Acceptance Criteria:**
-- [ ] feedback card has a Report control; the report row carries item id, skill id, mode and the given answer
-- [ ] no new table
+- [x] feedback card has a Report control; the report row carries item id, skill id, mode and the given answer
+- [x] no new table
 
 **Technical Notes:**
 `routes/reports.py` and the Report modal in `templates/base.html`; pick or add a category.
@@ -360,6 +360,8 @@ through the existing reports route, so content errors surface with the sentence 
 
 **Verification:**
 Report a sentence; the row appears with the item id.
+
+**Result (2026-12-27):** Owner decision 2026-12-27: a sentence is only checked after three different learners report it. Its rows then change from `pending` to `reviewing`; no AI call runs. The button is on the wrong-answer card (a right answer moves on by itself).
 
 ---
 

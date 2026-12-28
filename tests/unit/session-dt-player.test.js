@@ -373,6 +373,8 @@ describe('session DT player: study language, all done, grading unavailable', () 
     await flush();
     expect(container.querySelector('[data-dt-reserve]')).toBeNull();
     expect(container.querySelector('[data-dt-skip]')).not.toBeNull();
+    // and the message does not mention the button that is gone (TASK-1006)
+    expect(container.textContent).not.toContain('earlier one again');
   });
 
   it('NO_PASSAGES says why there is nothing, with a skip and no reserve', async () => {
