@@ -73,6 +73,7 @@ EXPECTED_PAGE_URLS = {
     'word_list_page': '/word-list',
     'calibration_page': '/calibration',
     'placement_page': '/placement',
+    'level_test_page': '/level-test',
     'classifier_drill_page': '/classifier-drill',
     'counter_drill_page': '/counter-drill',
     'particle_drill_page': '/particle-drill',

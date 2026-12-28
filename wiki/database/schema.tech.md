@@ -1774,6 +1774,7 @@ Introduced by `migrations/calibration_sessions_and_ability.sql` and successors (
 #### `calibration_sessions`
 
 - **Live 2026-12-22:** `start_band smallint NULL CHECK (start_band BETWEEN 1 AND 7)`, the opening band from the stated level (`welcome_flow.sql`, ADR-087).
+- **Not applied yet:** `mode` also allows `level` (one never-ended row per user and language pair; `migrations/calibration_level_test.sql`, [[features/level-test.tech]]).
 One row per placement run. Written by `calibration_build_items`, `calibration_record_answer`, `calibration_placement_*` RPCs (see [[database/rpcs.tech]]); read by `services/calibration_service.py` and `knowledge_*` functions.
 
 | Column | Type | Null | Default |

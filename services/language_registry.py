@@ -42,6 +42,7 @@ FEATURES = frozenset({
     'counter_drill',              # counter trainer
     'grammar_drills',             # /grammar-drill content and tracking
     'pronunciation_calibration',  # the reading / pronunciation mode of calibration and placement
+    'exam_word_list',             # an HSK / JLPT list in services/vocabulary/word_lists.py (level test)
     'translation_exercises',      # tl_nl_translation / nl_tl_translation
 })
 
@@ -109,7 +110,7 @@ _REGISTRY: tuple = (
         wordfreq='zh', langdetect=('zh-cn', 'zh-tw', 'zh'),
         web_font_sans='Noto+Sans+SC:wght@400;500;700', web_font_serif='Noto+Serif+SC:wght@500;700',
         features=frozenset({'pinyin', 'tones', 'traditional_variants', 'classifier_drill', 'grammar_drills',
-                            'pronunciation_calibration', 'translation_exercises'}),
+                            'pronunciation_calibration', 'translation_exercises', 'exam_word_list'}),
     ),
     Language(
         id=2, code='en', name='english', display='English', native_name='English',
@@ -122,7 +123,7 @@ _REGISTRY: tuple = (
         wordfreq='ja', langdetect=('ja',),
         web_font_sans='Noto+Sans+JP:wght@400;500;700', web_font_serif='Shippori+Mincho:wght@500;700',
         features=frozenset({'furigana', 'pitch_accent', 'particles', 'counter_drill',
-                            'pronunciation_calibration', 'translation_exercises'}),
+                            'pronunciation_calibration', 'translation_exercises', 'exam_word_list'}),
     ),
     # Content pack in data/language_packs/it/; not selectable until its wiring tasks are done.
     Language(

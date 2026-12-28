@@ -274,7 +274,7 @@ def reading_exempt(language_id: int, lemma: Optional[str]) -> bool:
     return False
 
 
-def _in_usual_spelling(part: Optional[dict], language_id: int) -> Optional[dict]:
+def in_usual_spelling(part: Optional[dict], language_id: int) -> Optional[dict]:
     """An item or a reveal with its word as learners meet it (とても, not 迚も). A
     reading item keeps the kanji: the kana would be its answer."""
     if part and part.get('lemma') and part.get('kind') != 'reading':
@@ -444,7 +444,7 @@ def start(user_id: str, language_id: int, definition_language_id: int, *, stated
     if open_s:
         item = _resume_item(user_id, open_s)
         tallies = _cache_get(open_s['id']) or _tallies_from_inputs(_session_inputs(user_id, open_s), language_id)
-        return {'session_id': str(open_s['id']), 'item': _in_usual_spelling(item, language_id), 'resumed': True,
+        return {'session_id': str(open_s['id']), 'item': in_usual_spelling(item, language_id), 'resumed': True,
                 'progress': _progress(tallies, language_id), 'can_stop': pd.can_end_now(tallies)}
     if not may_start:
         raise PlacementError('You can start at most 3 placements per language per day', 429, 'RATE_LIMITED')
@@ -457,7 +457,7 @@ def start(user_id: str, language_id: int, definition_language_id: int, *, stated
         raise PlacementError('No words are ready for a placement in this language yet', 404, 'NOT_FOUND')
     tallies = _empty_tallies(language_id)
     _cache_put(session['id'], tallies, item)
-    return {'session_id': str(session['id']), 'item': _in_usual_spelling(item, language_id), 'resumed': False,
+    return {'session_id': str(session['id']), 'item': in_usual_spelling(item, language_id), 'resumed': False,
             'progress': _progress(tallies, language_id), 'can_stop': False}
 
 
@@ -522,8 +522,8 @@ def answer(user_id: str, session_id: str, response_id: int, position: Optional[i
         if reason is not None:
             result = finish(user_id, session, reason, tallies=tallies)
             next_item, done = None, True
-    body = {'answer': out.get('answer'), 'reveal': _in_usual_spelling(reveal, lang),
-            'next_item': _in_usual_spelling(next_item, lang), 'done': done,
+    body = {'answer': out.get('answer'), 'reveal': in_usual_spelling(reveal, lang),
+            'next_item': in_usual_spelling(next_item, lang), 'done': done,
             'result': result, 'can_stop': (not done) and pd.can_end_now(tallies),
             'needed': pd.needed_for_result(tallies), 'progress': _progress(tallies, lang)}
     if result:

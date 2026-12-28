@@ -645,3 +645,13 @@ three reporters), 1274, 980, 983, 981, 976, 978, 986; answer 1054, 878 and 1057.
 - **Repo, not deployed:** tone marks on the remaining practice readings (1005), rebuilt gloss files (1396),
   the nightly job recounts the word bands (1398).
 - **977:** Forest, Inkstone and Still Water rendered on every screen; no change needed.
+
+## [2026-12-28] feature | TASK-1399: level test, every meaning and reading of an exam level
+Owner: "we should be able to pick a level and get tested on all the meanings and readings for that list so we
+can get direct estimates of knowledge".
+- **Code:** [[decisions/ADR-095-level-test-asks-every-word]], [[features/level-test.tech]]. `/level-test`,
+  four routes under `/api/calibration/level/`, `services/calibration_level.py`, misses into the practice queue.
+- **Not applied, not deployed:** `migrations/calibration_level_test.sql` waits for the owner's approval and
+  must be applied before the deploy.
+- **Coverage:** many listed Chinese words have no English definition (TASK-1400).
+- Pages created: 4. Pages updated: 2.

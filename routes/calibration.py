@@ -21,9 +21,11 @@ import logging
 from flask import Blueprint, request, g
 
 from middleware.auth import jwt_required as supabase_jwt_required
-from services import calibration_service, language_registry
+from services import calibration_level, calibration_service, language_registry
+from services.calibration_level import LevelError
 from services.calibration_service import CalibrationError
-from utils.responses import (api_errors, ApiResponse, api_success, bad_request, not_found)
+from utils.responses import (api_errors, ApiResponse, api_success, bad_request, not_found,
+                             service_unavailable)
 from utils.validation import json_body
 
 logger = logging.getLogger(__name__)
@@ -39,7 +41,8 @@ def _load_session(session_id: str):
     if not session_id:
         return None, bad_request("session_id required")
     session = calibration_service.get_session(g.current_user_id, session_id)
-    if not session:
+    # A level test is graded and counted by its own routes (below).
+    if not session or session.get('mode') == calibration_level.MODE:
         # Deliberately 404 rather than 403: a session belonging to someone else
         # should be indistinguishable from one that does not exist.
         return None, not_found("Calibration session not found")
@@ -302,3 +305,109 @@ def placement_latest() -> ApiResponse:
         return api_success(out)
     except PlacementError as e:
         return _placement_error(e)
+
+
+# =============================================================================
+# Level test (ADR-095): every word of one exam level, meaning then reading.
+# A calibration session with mode 'level'; keys never leave the server.
+# =============================================================================
+
+
+def _level_error(e: LevelError) -> ApiResponse:
+    if e.status == 404:
+        return not_found(str(e))
+    if e.status == 503:
+        return service_unavailable(str(e))
+    return bad_request(str(e))
+
+
+def _int_arg(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+@calibration_bp.route('/level/overview', methods=['GET'])
+@supabase_jwt_required
+@api_errors("Failed to load the level test")
+def level_overview() -> ApiResponse:
+    """Query: word_language_id, definition_language_id? (preferred)."""
+    lang = _int_arg(request.args.get('word_language_id'))
+    if lang not in _SUPPORTED_LANGUAGE_IDS:
+        return bad_request("word_language_id must be 1 (zh), 2 (en) or 3 (ja)")
+    try:
+        return api_success(calibration_level.overview(
+            g.current_user_id, lang, _int_arg(request.args.get('definition_language_id'))))
+    except LevelError as e:
+        return _level_error(e)
+
+
+@calibration_bp.route('/level/next', methods=['POST'])
+@supabase_jwt_required
+@api_errors("Failed to load the next word")
+def level_next() -> ApiResponse:
+    """Body: word_language_id, definition_language_id?, level, scope? ('new'|'missed'), since?."""
+    data = json_body()
+    lang, dlang = data.get('word_language_id'), data.get('definition_language_id')
+    if lang not in _SUPPORTED_LANGUAGE_IDS:
+        return bad_request("word_language_id must be 1 (zh), 2 (en) or 3 (ja)")
+    level = data.get('level')
+    if not level or not isinstance(level, str):
+        return bad_request("level required")
+    since = data.get('since')
+    if since is not None and not isinstance(since, str):
+        return bad_request("since must be a string when provided")
+    try:
+        return api_success(calibration_level.next_item(
+            g.current_user_id, lang, dlang if dlang in _SUPPORTED_LANGUAGE_IDS else None, level,
+            scope=data.get('scope') or 'new', since=since))
+    except LevelError as e:
+        return _level_error(e)
+
+
+@calibration_bp.route('/level/answer', methods=['POST'])
+@supabase_jwt_required
+@api_errors("Failed to record the answer")
+def level_answer() -> ApiResponse:
+    """Body: session_id, response_id, position (0-3, or null for "I don't know"), latency_ms?."""
+    data = json_body()
+    session_id = data.get('session_id')
+    if not session_id or not isinstance(session_id, str):
+        return bad_request("session_id required")
+    response_id = data.get('response_id')
+    if not isinstance(response_id, int) or isinstance(response_id, bool):
+        return bad_request("response_id required")
+    position, err = _opt_int(data.get('position'), 'position', 0, 3)
+    if err:
+        return err
+    latency_ms = data.get('latency_ms')
+    if latency_ms is not None:
+        if not isinstance(latency_ms, int) or isinstance(latency_ms, bool):
+            return bad_request("latency_ms must be an integer when provided")
+        latency_ms = max(0, min(latency_ms, 600_000))
+    try:
+        return api_success(calibration_level.answer(
+            g.current_user_id, session_id, response_id, position, latency_ms))
+    except LevelError as e:
+        return _level_error(e)
+
+
+@calibration_bp.route('/level/missed', methods=['GET'])
+@supabase_jwt_required
+@api_errors("Failed to load the words you missed")
+def level_missed() -> ApiResponse:
+    """Query: word_language_id, definition_language_id?, level, offset?, limit? (1-50)."""
+    lang = _int_arg(request.args.get('word_language_id'))
+    if lang not in _SUPPORTED_LANGUAGE_IDS:
+        return bad_request("word_language_id must be 1 (zh), 2 (en) or 3 (ja)")
+    offset = _int_arg(request.args.get('offset', 0))
+    limit = _int_arg(request.args.get('limit', calibration_level.MISSED_PAGE_MAX))
+    if offset is None or limit is None or offset < 0 or not 1 <= limit <= calibration_level.MISSED_PAGE_MAX:
+        return bad_request("offset or limit out of range")
+    try:
+        return api_success(calibration_level.missed_words(
+            g.current_user_id, lang, _int_arg(request.args.get('definition_language_id')),
+            request.args.get('level') or '', offset=offset, limit=limit))
+    except LevelError as e:
+        return _level_error(e)
