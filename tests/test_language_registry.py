@@ -7,6 +7,7 @@ import re
 import pytest
 
 from services import language_registry as lr
+from services.vocabulary import word_lists
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -54,6 +55,7 @@ def test_script_family_helpers():
 def test_features():
     assert lr.ids_with('pinyin') == [1] and lr.ids_with('furigana') == [3]
     assert lr.ids_with('pronunciation_calibration') == [1, 3]
+    assert lr.ids_with('exam_word_list') == sorted(word_lists.LIST_CODES_BY_LANGUAGE)
     assert lr.codes_with('classifier_drill') == ['zh'] and lr.codes_with('counter_drill') == ['ja']
     assert lr.has_feature('zh', 'tones') and not lr.has_feature('en', 'tones') and not lr.has_feature(99, 'tones')
     with pytest.raises(KeyError):

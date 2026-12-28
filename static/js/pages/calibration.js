@@ -694,6 +694,8 @@
 
   function boot() {
     syncModeToggle();
+    const levelTest = document.getElementById('calLevelTestLink');
+    if (levelTest) levelTest.hidden = !LANGS.hasFeature(wordLanguageId(), 'exam_word_list');
     // The header seal in the study language's script (測 for Japanese).
     if (window.LinguaShell && window.LinguaShell.setTaskHeader) {
       window.LinguaShell.setTaskHeader({ glyph: wordLanguageId() === 3 ? '測' : '测' });

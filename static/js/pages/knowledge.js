@@ -923,6 +923,10 @@
 
   function levelDetail(s, list, l) {
     const box = node('div', 'kn-exp');
+    // Direct counts for the whole level (/level-test), free for everyone.
+    const test = node('a', 'ld-link kn-level-test', tr('knowledge.level.test_all'));
+    test.href = '/level-test?level=' + encodeURIComponent(l.level);
+    box.appendChild(test);
     if (locked(s)) {
       const counts = node('div', 'kn-kv');
       [

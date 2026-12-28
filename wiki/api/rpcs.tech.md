@@ -82,6 +82,7 @@ Pages are client-side rendered: each route only renders its template (no data, n
 | `/word-list` | `word_list_page` | `templates/word_list.html` |
 | `/calibration` | `calibration_page` | `templates/calibration.html` |
 | `/placement` | `placement_page` | `templates/placement.html` (the page says "not available" while its API answers 404) |
+| `/level-test` | `level_test_page` | `templates/level_test.html` ([[features/level-test.tech]]; not deployed yet) |
 | `/classifier-drill` | `classifier_drill_page` | `templates/classifier_drill.html` |
 | `/counter-drill` | `counter_drill_page` | `templates/counter_drill.html` |
 | `/grammar-drill/ja` | `grammar_drill_ja_page` | `templates/grammar_drill_ja.html` (the Japanese grammar course; the particle page script with `data-course="grammar"`; [[features/japanese-grammar-drill.tech]]) |
@@ -329,6 +330,10 @@ Body `{reproduction, idempotency_key?, primed_token?, active_ms?}`. Order of eve
 | POST | `/api/calibration/placement/end` | `calibration.placement_end` | JWT | RPC `calibration_placement_close`, evidence write (`update_vocabulary_from_placement_batch`) | yes |
 | GET | `/api/calibration/placement/result` | `calibration.placement_result` | JWT | stored result of a session | `placement.js` (`call('GET', '/result?session_id=')` on the `/api/calibration/placement` base) |
 | GET | `/api/calibration/placement/latest` | `calibration.placement_latest` | JWT | latest result for `word_language_id` | `placement.js` (`call('GET', '/latest?word_language_id=')`) |
+| GET | `/api/calibration/level/overview` | `calibration.level_overview` | JWT; 30/min, 600/h | counts per level of the language's list (RPC `calibration_level_summary`); [[features/level-test.tech]]. The four level routes are not deployed yet | `level-test.js` |
+| POST | `/api/calibration/level/next` | `calibration.level_next` | JWT; 120/min | RPC `calibration_level_next` | `level-test.js` |
+| POST | `/api/calibration/level/answer` | `calibration.level_answer` | JWT; 120/min | RPC `calibration_level_answer` | `level-test.js` |
+| GET | `/api/calibration/level/missed` | `calibration.level_missed` | JWT; 30/min, 600/h | RPC `calibration_level_missed` | `level-test.js` |
 | GET | `/api/knowledge/summary?language_id=` | `knowledge.summary` | JWT; 30/min, 600/h | `knowledge_report.summary` (RPC `knowledge_report_summary`, `knowledge_frame_bands`, `user_knowledge_snapshots`); `403` for a non-UUID identity; `503` when the RPC is unavailable; always `Cache-Control: private, no-store` | `knowledge.js` |
 | GET | `/api/knowledge/activity?language_id=` | `knowledge.activity` | JWT | `services/vocabulary/knowledge_path.activity` | `knowledge.js` |
 | GET | `/api/knowledge/read-next?language_id=` | `knowledge.read_next` | JWT | tests to read next, `{tests}` | `knowledge.js` |

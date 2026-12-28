@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 ---
 
 # Master Task List
@@ -13,7 +13,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 |--------|-------|
 | `[ ]` To do | 82 |
 | `[~]` Started | 21 |
-| `[?]` Waiting for a decision, a device, data or money | 76 |
+| `[?]` Waiting for a decision, a device, data or money | 78 |
 | `[x]` Done, in files that still have open work | 340 |
 | Won't do or replaced | 7 |
 
@@ -27,7 +27,7 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1399** (1388 to 1390 are used on other branches; 1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1401** (1388 to 1390 are used on other branches; 1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
@@ -80,6 +80,14 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |---|---|---|---|---|
 | TASK-763 | Re-tune the cosine ceiling from response data | [?] Waiting | S | needs real learner traffic (harness ready) |
 | TASK-777 | Offline LLM synonym judge over the distractor cache | [?] Waiting | M | Open question — paused 2026-09-14 by decision; do not start |
+
+### Level test
+[[tasklist/level-test.tasks]] · 0 of 2 done
+
+| ID | Task | Status | Size | Note |
+|----|------|--------|------|------|
+| TASK-1399 | Every meaning and reading of an exam level | [?] Waiting | L | apply migration, deploy |
+| TASK-1400 | More of each level can be asked (English definitions, pool refresh) | [?] Waiting | L | approval: live data |
 
 ### Judges for wrong options
 [[tasklist/distractor-judge-calibration.tasks]] · 7 of 10 done

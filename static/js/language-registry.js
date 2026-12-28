@@ -23,6 +23,7 @@
         "fontSerif": "Noto+Serif+SC:wght@500;700",
         "features": [
           "classifier_drill",
+          "exam_word_list",
           "grammar_drills",
           "pinyin",
           "pronunciation_calibration",
@@ -65,6 +66,7 @@
         "fontSerif": "Shippori+Mincho:wght@500;700",
         "features": [
           "counter_drill",
+          "exam_word_list",
           "furigana",
           "particles",
           "pitch_accent",
