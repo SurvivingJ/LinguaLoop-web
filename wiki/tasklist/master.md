@@ -12,8 +12,8 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 | Status | Count |
 |--------|-------|
 | `[ ]` To do | 82 |
-| `[~]` Started | 22 |
-| `[?]` Waiting for a decision, a device, data or money | 78 |
+| `[~]` Started | 23 |
+| `[?]` Waiting for a decision, a device, data or money | 77 |
 | `[x]` Done, in files that still have open work | 340 |
 | Won't do or replaced | 7 |
 
@@ -88,7 +88,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |----|------|--------|------|------|
 | TASK-1399 | Every meaning and reading of an exam level | [~] Started | L | check the live page |
 | TASK-1400 | More of each level can be asked (English definitions, pool refresh) | [?] Waiting | L | approval: live data |
-| TASK-1401 | Level-tested words in the vocabulary estimate | [?] Waiting | M | apply migration, merge |
+| TASK-1401 | Level-tested words in the vocabulary estimate | [~] Started | M | merge, then check the page |
 
 ### Judges for wrong options
 [[tasklist/distractor-judge-calibration.tasks]] · 7 of 10 done

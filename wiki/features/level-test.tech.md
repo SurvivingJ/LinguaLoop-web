@@ -69,11 +69,10 @@ or −1/3 (wrong pick); `p` = mean score clamped to [0, 1]. `known = p·N`; `mar
 answered part a sample of the level.
 
 ## Vocabulary estimate (ADR-096, TASK-1401)
-`knowledge_level_census(user, L, D, instrument)` (`migrations/knowledge_level_census.sql`; **not applied yet**)
+`knowledge_level_census(user, L, D, instrument)` (`migrations/knowledge_level_census.sql`; applied live 2026-12-28)
 returns, per frequency band, the level-tested words of the pool and the estimate's sample answers on those same
 words. `knowledge_report.summary` and the nightly snapshot pass it to `ke.estimate_range(measured=...)`. A
-failed call makes the summary unavailable (503) rather than showing a different number, so the migration must be
-applied before the code is deployed.
+failed call makes the summary unavailable (503) rather than showing a different number.
 
 ## Practice admission
 `new_word_admission._level_ledger` reads `calibration_level_ledger` beside the other queue reads;

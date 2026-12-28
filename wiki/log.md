@@ -669,3 +669,7 @@ Owner: ~90 N5 level-test answers did not move the estimate; approved counting th
 - **Not applied:** `migrations/knowledge_level_census.sql`; it must be applied before the code is deployed.
 - **Effect on the owner's Japanese data (read-only run of the function body):** 1,700–4,000 with 87 level words,
   as before them; the pool is 6,517 words.
+
+## [2026-12-28] deploy | TASK-1401: level census function applied
+`migrations/knowledge_level_census.sql` applied to the live database (owner approved). Function body hash equals the
+file's; service role only; run once for the owner's Japanese data, 87 level words as previewed. Open: merge.

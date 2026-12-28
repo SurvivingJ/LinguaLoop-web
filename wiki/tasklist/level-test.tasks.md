@@ -75,7 +75,7 @@ Open `/level-test` for Chinese and compare the counts before and after.
 
 ## TASK-1401: Level-tested words in the vocabulary estimate
 
-**Status:** [?] Waiting (code written and tested; needs the migration applied and a merge)
+**Status:** [~] Started (migration applied; the code waits for a merge)
 **Feature:** level-test
 **Type:** feature
 **Complexity:** M (3-8h)
@@ -87,7 +87,7 @@ show a range after a completed placement ([[decisions/ADR-096-level-answers-coun
 
 **Acceptance Criteria:**
 - [x] Estimator, SQL function, report, snapshot and page line, with tests.
-- [ ] `migrations/knowledge_level_census.sql` applied to the live database (owner approval).
+- [x] `migrations/knowledge_level_census.sql` applied to the live database (2026-12-28, owner approved).
 - [ ] Merged; My vocabulary shows a range and the line about level-tested words.
 
 **Technical Notes:**
