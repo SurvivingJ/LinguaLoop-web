@@ -4,6 +4,7 @@ Pure, deterministic arithmetic with no I/O. It is the single home of the vocabul
 (ADR-051) and of every rule built on it:
 
 * the headline range and its eligibility, label and display (knowledge-report tech §2.6);
+* level-tested words, counted as measured rather than sampled (ADR-096);
 * frequency groups (§2.7), skills by exercise family (§2.11), growth and anchors (§2.10),
   the next exam level (§2.8) and the "what to do next" rules (§2.13);
 * the placement extensions (vocab-placement tech §5.1; ADR-058, ADR-060): the ja pair estimator,
@@ -23,6 +24,7 @@ METHOD_VERSION = 1
 
 G = 0.25                 # guessing floor for four options
 R = G / (1.0 - G)        # = 1/3: right-to-wrong ratio of a blind guess
+LUCK_VAR = G / (1.0 - G) ** 2   # variance of the lucky guesses behind each wrong pick
 Z = 1.96
 
 MIN_PER_BAND = 10
@@ -108,10 +110,43 @@ def _check_shape(rows: Sequence, frame: Sequence[int]) -> None:
         raise ValueError(f'expected {N_BANDS} bands, got {len(rows)} rows and {len(frame)} frame sizes')
 
 
+def _band_estimates(bands: Sequence[Sequence[int]], frame: Sequence[int],
+                    measured: Optional[dict]) -> tuple[list, float, int]:
+    """``[(K_b, V_b) × 7]``, the words known for certain, and the number of measured words.
+
+    ``measured`` (level tests, ADR-096) is ``{'census': [[t, s, c] × 7], 'overlap': [[n, s, c] × 7]}``.
+    Its census words are counted (right − wrong/3); the sample's answers on other words estimate
+    the rest of the band. A band with fewer than ``PLACEMENT_MIN_PER_BAND`` such answers keeps its
+    whole sample, so testing more words never takes an estimate away."""
+    stats, floor, counted = [], 0.0, 0
+    for i, ((n, s, c), Nb) in enumerate(zip(bands, frame)):
+        n, s, c, Nb = int(n), int(s), int(c), int(Nb)
+        t, ts, tc = (int(x) for x in measured['census'][i]) if measured else (0, 0, 0)
+        if t <= 0 or Nb <= 0:
+            stats.append(band_stats(n, s, c, Nb))
+            continue
+        rest = [x - int(y) for x, y in zip((n, s, c), measured['overlap'][i])]
+        if rest[0] < PLACEMENT_MIN_PER_BAND:
+            rest = [n, s, c]
+        left = max(0, Nb - t)
+        K, V = band_stats(*rest, left) if left else (0.0, 0.0)
+        wrong = max(0, t - ts - tc)
+        known = min(float(Nb), max(0.0, tc - R * wrong))
+        stats.append(((known + left * K) / Nb, (left * left * V + LUCK_VAR * wrong) / (Nb * Nb)))
+        floor += known
+        counted += min(t, Nb)
+    return stats, floor, counted
+
+
 # ---------------------------------------------------------------- headline estimate (§2.6)
 
+def min_per_band(placement_eligible: object) -> int:
+    """Answers every band needs before a range is shown: 10 (ADR-051), or 2 when the sample holds a
+    placement that ran to its end (eligibility rule (b), ADR-058)."""
+    return PLACEMENT_MIN_PER_BAND if placement_eligible else MIN_PER_BAND
+
 def _estimate(Ks: Sequence[float], Vs: Sequence[float], ns: Sequence[int], frame: Sequence[int],
-              alltime_n: Optional[Sequence[int]], min_per_band: int) -> dict:
+              alltime_n: Optional[Sequence[int]], min_per_band: int, floor: float = 0.0) -> dict:
     N = int(sum(frame))
     out = dict(shown=False, kind='none', lo=None, hi=None, lo_disp=None, hi_disp=None, tick=None,
                label=None, rel=None, reason=None, have=None, answers_needed=None,
@@ -125,8 +160,8 @@ def _estimate(Ks: Sequence[float], Vs: Sequence[float], ns: Sequence[int], frame
         return out
     T = sum(Nb * K for Nb, K in zip(frame, Ks))
     SD = math.sqrt(sum(Nb * Nb * V for Nb, V in zip(frame, Vs)))
-    lo = max(0.0, T - Z * SD)
-    hi = min(float(N), max(T, 0.0) + Z * SD)
+    lo = max(floor, T - Z * SD)                  # floor: words measured as known
+    hi = max(lo, min(float(N), max(T, 0.0) + Z * SD))
     rel = Z * SD / max(T, 0.10 * N)
     out.update(T=T, SD=SD, rel=rel, tick=int(round(min(N, max(0.0, T)))))
     minn = min(ns)
@@ -151,15 +186,20 @@ def _estimate(Ks: Sequence[float], Vs: Sequence[float], ns: Sequence[int], frame
 
 
 def estimate_range(bands: Sequence[Sequence[int]], frame: Sequence[int],
-                   alltime_n: Optional[Sequence[int]] = None, *, min_per_band: int = MIN_PER_BAND) -> dict:
+                   alltime_n: Optional[Sequence[int]] = None, *, min_per_band: int = MIN_PER_BAND,
+                   measured: Optional[dict] = None) -> dict:
     """Headline estimate from meaning answers ``bands = [[n, s, c] × 7]`` (tech §2.6 rows 1–8).
 
     ``alltime_n`` (per-band counts without the 180-day window) separates E1 from E1c.
-    ``min_per_band`` is 10 (ADR-051) unless a placement amendment applies (vocab-placement §5.1)."""
+    ``min_per_band`` is 10 (ADR-051) unless a placement amendment applies (vocab-placement §5.1).
+    ``measured`` counts level-tested words (``_band_estimates``); whether a range is shown, and
+    its label, still follow the sample's ``n`` per band. The result's ``measured`` is their number."""
     _check_shape(bands, frame)
-    stats = [band_stats(int(n), int(s), int(c), int(Nb)) for (n, s, c), Nb in zip(bands, frame)]
-    return _estimate([k for k, _ in stats], [v for _, v in stats], [int(r[0]) for r in bands], frame,
-                     alltime_n, min_per_band)
+    stats, floor, counted = _band_estimates(bands, frame, measured)
+    out = _estimate([k for k, _ in stats], [v for _, v in stats], [int(r[0]) for r in bands], frame,
+                    alltime_n, min_per_band, floor)
+    out['measured'] = counted
+    return out
 
 
 def pairs_to_bands(pairs: Sequence[Sequence[int]]) -> list[list[int]]:
@@ -275,10 +315,12 @@ def compare(prev: dict, now: dict) -> Optional[str]:
 
 # ---------------------------------------------------------------- frequency groups (§2.7)
 
-def group_shares(bands: Sequence[Sequence[int]], frame: Sequence[int], *, headline_eligible: bool) -> list[dict]:
+def group_shares(bands: Sequence[Sequence[int]], frame: Sequence[int], *, headline_eligible: bool,
+                 measured: Optional[dict] = None) -> list[dict]:
     """The four merged groups. A share is shown only when the headline is eligible (rows 3–7) and the
     group's 95% half-width is ≤ 0.15."""
     _check_shape(bands, frame)
+    stats, _, _ = _band_estimates(bands, frame, measured)
     out = []
     for name, members in GROUPS:
         idx = [b - 1 for b in members]
@@ -287,8 +329,8 @@ def group_shares(bands: Sequence[Sequence[int]], frame: Sequence[int], *, headli
         var = 0.0
         answers = 0
         for i in idx:
-            n, s, c = (int(x) for x in bands[i])
-            K, V = band_stats(n, s, c, int(frame[i]))
+            n = int(bands[i][0])
+            K, V = stats[i]
             num += frame[i] * K
             var += frame[i] ** 2 * V
             answers += n

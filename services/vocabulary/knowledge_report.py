@@ -33,6 +33,7 @@ logger = logging.getLogger(__name__)
 ENTITLEMENT_KEY = 'bkt_report_detail'
 PRO_MESSAGE = 'The word-by-word view is part of Pro.'
 SUMMARY_RPC = 'knowledge_report_summary'
+CENSUS_RPC = 'knowledge_level_census'
 BUCKETS_RPC = 'knowledge_list_buckets'
 NEXT_LEVEL_SHARE = 0.80              # §2.8: a level under this share rated known is the next one
 FRAME_RPC = 'knowledge_frame_bands'
@@ -426,6 +427,7 @@ def _estimate_block(est: dict, *, d_star: Optional[int], cal: Mapping, universe:
         'universe_words': universe,
         'definition_language_id': d_star,
         'answers': _num(cal.get('answers')),
+        'level_words': _num(est.get('measured')),
         'first_answer_at': _iso_date(_first(cal, 'first_answer_at', 'first_at')),
         'last_answer_at': _iso_date(_first(cal, 'last_answer_at', 'last_at')),
         'reason': est.get('reason'),
@@ -438,9 +440,9 @@ def _estimate_block(est: dict, *, d_star: Optional[int], cal: Mapping, universe:
 
 
 def _groups_block(bands: list, frame: Optional[list], headline_eligible: bool,
-                  measured: Sequence[Mapping]) -> list[dict]:
+                  tracked_rows: Sequence[Mapping], census: Optional[dict] = None) -> list[dict]:
     by_band: dict[int, Mapping] = {}
-    for row in measured or []:
+    for row in tracked_rows or []:
         by_band[_num(row.get('band'), -1)] = row
 
     def counts(members: Sequence[int]) -> tuple[int, int]:
@@ -449,7 +451,7 @@ def _groups_block(bands: list, frame: Optional[list], headline_eligible: bool,
 
     out = []
     if frame:
-        for g in ke.group_shares(bands, frame, headline_eligible=headline_eligible):
+        for g in ke.group_shares(bands, frame, headline_eligible=headline_eligible, measured=census):
             tracked, rated = counts(g['bands'])
             out.append({'group': g['group'], 'bands': g['bands'], 'universe': g['universe'],
                         'answers': g['answers'], 'shown': g['shown'], 'share_lo': g['share_lo'],
@@ -568,10 +570,30 @@ def reset_summary_cache() -> None:
         _summary_cache = None
 
 
+def level_census(db, user_id: str, language_id: int, cal: Mapping) -> Optional[dict]:
+    """The level-tested words of the estimate's definition language (ADR-096), for
+    ``ke.estimate_range(measured=...)``; None when nothing was tested. A failed call raises:
+    an estimate without them would be a different number."""
+    d = cal.get('definition_language_id')
+    if d is None:
+        return None
+    data = db.rpc(CENSUS_RPC, {'p_user_id': user_id, 'p_language_id': int(language_id),
+                               'p_definition_language_id': _num(d),
+                               'p_instrument': cal.get('instrument')}).execute().data
+    if isinstance(data, list):
+        data = data[0] if data else None
+    if not isinstance(data, Mapping):
+        return None
+    census, overlap = data.get('census'), data.get('overlap')
+    if census is None or overlap is None:
+        return None
+    return {'census': _bands(census), 'overlap': _bands(overlap)}
+
+
 def _cached_summary_rpc(db, user_id: str, language_id: int, today: date,
                         since_list: list) -> Optional[dict]:
-    """``knowledge_report_summary`` for these arguments, from the per-user cache when fresh.
-    A failed call (None) is not cached."""
+    """``knowledge_report_summary`` for these arguments, with ``level_census`` added, from the
+    per-user cache when fresh. A failed call (None) is not cached."""
     cache = _summary_rpc_cache()
     key = (str(user_id), language_id, today.isoformat(), tuple(since_list))
     if cache is not None:
@@ -580,7 +602,16 @@ def _cached_summary_rpc(db, user_id: str, language_id: int, today: date,
             return hit
     rpc = call_bundle(db, SUMMARY_RPC, {'p_user_id': user_id, 'p_language_id': language_id,
                                         'p_cal_since': since_list})
-    if rpc is not None and cache is not None:
+    if rpc is None:
+        return None
+    try:
+        census = level_census(db, user_id, language_id, rpc.get('calibration') or {})
+    except Exception as exc:
+        logger.warning('%s failed user=%s (%s)', CENSUS_RPC, short_id(user_id), exc)
+        return None
+    if census:
+        rpc = dict(rpc, level_census=census)
+    if cache is not None:
         cache.put(key, rpc)
     return rpc
 
@@ -618,7 +649,9 @@ def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = Non
                        language_id, d_star)
     est_bands = bands if usable else [[0, 0, 0] for _ in range(ke.N_BANDS)]
     est_frame = frame if usable else [1] * ke.N_BANDS
-    est = ke.estimate_range(est_bands, est_frame, alltime_n if usable else None)
+    measured = rpc.get('level_census') if usable else None
+    est = ke.estimate_range(est_bands, est_frame, alltime_n if usable else None, measured=measured,
+                            min_per_band=ke.min_per_band(cal.get('placement_eligible')))
 
     tracked = rpc.get('tracked') or {}
     tracked_rows = _num(tracked.get('rows', tracked.get('meanings')))
@@ -672,7 +705,7 @@ def summary(db, user_id: str, language_id: int, *, now: Optional[datetime] = Non
         'estimate': estimate,
         'rated_known_words': _num(rpc.get('rated_known_words')),
         'tracked_words': tracked_words,
-        'groups': _groups_block(est_bands, frame, bool(est.get('shown')), rpc.get('groups') or []),
+        'groups': _groups_block(est_bands, frame, bool(est.get('shown')), rpc.get('groups') or [], measured),
         'lists': lists,
         'goal_level': goal_level(db, user_id, language_id, lists),
         'placement_done': placed,

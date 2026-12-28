@@ -660,3 +660,12 @@ can get direct estimates of knowledge".
 `migrations/calibration_level_test.sql` applied to the live database (owner approved; code merged as PR #157).
 Function body hashes equal the file's; service role only; the ACL check is empty for functions, RLS and client
 table access. A trial run of 10 questions on live data was rolled back. Open: check the deployed page.
+
+## [2026-12-28] feature | TASK-1401: level-tested words in the vocabulary estimate
+Owner: ~90 N5 level-test answers did not move the estimate; approved counting them
+([[decisions/ADR-096-level-answers-counted-in-estimate]]).
+- **Found:** the report never applied ADR-058's eligibility rule (b), so a placement alone showed no range on
+  My vocabulary. Fixed in the same change.
+- **Not applied:** `migrations/knowledge_level_census.sql`; it must be applied before the code is deployed.
+- **Effect on the owner's Japanese data (read-only run of the function body):** 1,700–4,000 with 87 level words,
+  as before them; the pool is 6,517 words.

@@ -68,6 +68,13 @@ or −1/3 (wrong pick); `p` = mean score clamped to [0, 1]. `known = p·N`; `mar
 0 when `n = N`, no figure when `n < min(20, N)`. Words are drawn in random order, which is what makes the
 answered part a sample of the level.
 
+## Vocabulary estimate (ADR-096, TASK-1401)
+`knowledge_level_census(user, L, D, instrument)` (`migrations/knowledge_level_census.sql`; **not applied yet**)
+returns, per frequency band, the level-tested words of the pool and the estimate's sample answers on those same
+words. `knowledge_report.summary` and the nightly snapshot pass it to `ke.estimate_range(measured=...)`. A
+failed call makes the summary unavailable (503) rather than showing a different number, so the migration must be
+applied before the code is deployed.
+
 ## Practice admission
 `new_word_admission._level_ledger` reads `calibration_level_ledger` beside the other queue reads;
 `_with_level_test` merges it into the placement ledger (the later answer decides a word): meaning missed → A2,

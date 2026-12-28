@@ -1,6 +1,6 @@
 # LinguaDojo Wiki
 
-Last updated: 2026-12-28 · Pages: 412
+Last updated: 2026-12-28 · Pages: 413
 
 **New here?** Read [[overview/project]], then open the articles in [[blog/README]]. **Looking for work to do?** [[tasklist/master]]. **What changed lately?** [[log]].
 
@@ -206,6 +206,7 @@ Each says what was decided, why, and what was turned down. Two shared numbers we
 - [[decisions/ADR-093-day-fits-its-minutes|ADR-093]]: A day fits its minutes, rotates its skills, and teaches only unknown words
 - [[decisions/ADR-094-stated-level-stands-in-for-ability|ADR-094]]: The stated level stands in for a measured ability, and a placement measures it
 - [[decisions/ADR-095-level-test-asks-every-word|ADR-095]]: A level test asks every word of the level
+- [[decisions/ADR-096-level-answers-counted-in-estimate|ADR-096]]: Level-test answers are counted in the vocabulary estimate
 
 ## Measurements
 

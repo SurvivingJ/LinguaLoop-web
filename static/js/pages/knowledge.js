@@ -557,6 +557,10 @@
       });
       if (old) basis += ' · ' + tr('knowledge.hero.old_answers');
       add(body, node('p', 'kn-hero__small', basis));
+      if (est.level_words > 0) {
+        const counted = trCount('knowledge.estimate.level_words', est.level_words);
+        add(body, node('p', 'kn-hero__small', counted));
+      }
       add(
         body,
         add(

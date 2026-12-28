@@ -3,7 +3,7 @@ title: "Level Test — Task Breakdown"
 feature: level-test
 prose_page: ../features/level-test.md
 tech_page: ../features/level-test.tech.md
-total_tasks: 2
+total_tasks: 3
 done: 0
 ---
 
@@ -72,3 +72,32 @@ The level page reports the exact counts per level once TASK-1399 is live; use th
 Open `/level-test` for Chinese and compare the counts before and after.
 
 ---
+
+## TASK-1401: Level-tested words in the vocabulary estimate
+
+**Status:** [?] Waiting (code written and tested; needs the migration applied and a merge)
+**Feature:** level-test
+**Type:** feature
+**Complexity:** M (3-8h)
+**Depends On:** TASK-1399
+
+**Description:**
+Count level-tested words directly in the vocabulary range and let the check's sample estimate the rest, and
+show a range after a completed placement ([[decisions/ADR-096-level-answers-counted-in-estimate]]).
+
+**Acceptance Criteria:**
+- [x] Estimator, SQL function, report, snapshot and page line, with tests.
+- [ ] `migrations/knowledge_level_census.sql` applied to the live database (owner approval).
+- [ ] Merged; My vocabulary shows a range and the line about level-tested words.
+
+**Technical Notes:**
+Apply the migration first: the report answers 503 without the function. It only adds a function.
+
+**Files to Create / Modify:**
+See [[features/level-test.tech]].
+
+**Verification:**
+`python -m pytest tests/test_knowledge_level_census.py`; then open `/knowledge` as a learner with level answers.
+
+---
+

@@ -48,8 +48,9 @@ My vocabulary. It is free.
   check, as a word quiz does. A wrong meaning counts against it. A right meaning with a wrong reading writes
   nothing.
 - Missed words join the queue of new words for practice.
-- Level answers do not feed the vocabulary range on My vocabulary (a level is not a random sample), and do not
-  stop the placement from asking the same word.
+- Words answered in a level test are counted directly in the vocabulary range on My vocabulary; the check's
+  answers estimate only the other words ([[decisions/ADR-096-level-answers-counted-in-estimate]]). Level answers
+  do not stop the placement from asking the same word.
 
 ## Open Questions
 - OPEN: write the missing English definitions (TASK-1400).

@@ -19,7 +19,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any, Mapping, Optional
 
-from services.vocabulary import knowledge_estimate as ke
+from services.vocabulary import knowledge_estimate as ke, knowledge_report
 
 logger = logging.getLogger(__name__)
 
@@ -94,7 +94,8 @@ def snapshot_row(user_id: str, language_id: int, summary: Mapping, frames: Mappi
     if bands is not None and frame is not None and all(N > 0 or row[0] == 0 for N, row in zip(frame, bands)):
         alltime = cal.get('alltime_n')
         alltime = [_num(x) for x in alltime] if isinstance(alltime, (list, tuple)) and len(alltime) == ke.N_BANDS else None
-        est = ke.estimate_range(bands, frame, alltime)
+        est = ke.estimate_range(bands, frame, alltime, measured=summary.get('level_census'),
+                                min_per_band=ke.min_per_band(cal.get('placement_eligible')))
     shown = bool(est and est.get('shown'))
 
     checked = summary.get('checked_meanings')
@@ -160,6 +161,9 @@ def run_nightly(db=None, *, source: str = 'nightly', now: Optional[datetime] = N
                 'p_user_id': user_id, 'p_language_id': int(language_id),
                 'p_as_of': as_of.isoformat(), 'p_cal_since': [],
             }))
+            # The stored range is the one the learner sees, level-tested words included (ADR-096).
+            summary = dict(summary, level_census=knowledge_report.level_census(
+                db, user_id, int(language_id), summary.get('calibration') or {}))
             row = snapshot_row(user_id, int(language_id), summary, frames, as_of=as_of, source=source)
             db.table(TABLE).upsert(row, on_conflict=CONFLICT_COLUMNS).execute()
             written += 1

@@ -1851,3 +1851,11 @@ Scripts (ESTIMATE work): `kr/synth_scripts/final_estimator_v2.py` (session scrat
 clustered intervals, coverage grid). Research and review files referenced by name (data-audit,
 level-lists, performance, UX, code-map, statistician review, product review) are in the same session
 scratchpad and are summarised here; they are not durable.
+
+## Level-tested words and placement eligibility (2026-12-28, TASK-1401)
+[[decisions/ADR-096-level-answers-counted-in-estimate]] amends §2.6: words answered in a level test are counted,
+and the sample estimates the rest of each band. The payload's `estimate.level_words` is their number; the page
+shows it under the answer dates. §2.6 also now applies eligibility rule (b) of [[features/vocab-placement.tech]]
+§5.1: with a placement that ran to its end in the sample, 2 answers per band are enough. Before, the report
+required 10 and showed no range after a placement alone.
+
