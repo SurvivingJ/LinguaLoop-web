@@ -131,6 +131,24 @@ _REGISTRY: tuple = (
         locale='it-IT', flag='🇮🇹', glyph='I', script=LATIN, status=PLANNED,
         wordfreq='it', langdetect=('it',),
     ),
+    # Content pack in data/language_packs/es/; not selectable until its wiring tasks are done.
+    Language(
+        id=5, code='es', name='spanish', display='Spanish', native_name='Español',
+        locale='es-ES', flag='🇪🇸', glyph='Ñ', script=LATIN, status=PLANNED,
+        wordfreq='es', langdetect=('es',),
+    ),
+    # Content pack in data/language_packs/fr/; not selectable until its wiring tasks are done.
+    Language(
+        id=6, code='fr', name='french', display='French', native_name='Français',
+        locale='fr-FR', flag='🇫🇷', glyph='F', script=LATIN, status=PLANNED,
+        wordfreq='fr', langdetect=('fr',),
+    ),
+    # Content pack in data/language_packs/de/; not selectable until its wiring tasks are done.
+    Language(
+        id=7, code='de', name='german', display='German', native_name='Deutsch',
+        locale='de-DE', flag='🇩🇪', glyph='D', script=LATIN, status=PLANNED,
+        wordfreq='de', langdetect=('de',),
+    ),
 )
 
 
