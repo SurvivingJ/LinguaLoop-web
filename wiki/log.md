@@ -629,6 +629,12 @@ Owner: "Then build plans for German, Spanish, Korean", same scope as French (pla
 - **Not done:** 6,270 meanings, exercises for each word, the tests, audio, wiring.
 - Pages created: 1 ([[evaluations/spanish-pack-plan-2026-12-27]]). Pages updated: 6.
 
+## [2026-12-30] update | Spanish A1 and A2 written: meanings, word exercises, tests
+Owner, 28 Dec: "Build Spanish A1-A2". Files only, no database write, no paid API, nothing published. 2,071 meanings (1,116 new or rewritten), 1,965 exercise sets, 110 tests with 550 questions. Another agent answered all questions without the key and corrected 924 sets; the 1,131 changed questions were solved again. No native speaker has read it.
+- **Code:** `scripts/apply_es_pack.py` with tests. Order and limits: `data/language_packs/es/README.md`; what the app still needs: `data/language_packs/es/wiring/tasks.md`.
+- **Waits for the owner:** the language row, the upload (about 25 to 40 MB) and the audio.
+- Pages created: 1 ([[evaluations/spanish-a1-a2-content-2026-12-30]]). Pages updated: 4.
+
 ## [2026-12-27] fix | Six test questions, five small walkthrough fixes (TASK-1392 done, TASK-1393)
 Owner: "Fix task 1392 … Fix 5,6,8,9,10". **Live:** six questions rewritten with explanations (record: `data/test_explanations/2026-12-27-question-fixes.json`), so every question of an active test has one; English meanings for 可以 and 抓住. **Code, needs a deploy:** Today's title, the Counters name on Me, the translation guide in the learner's language, one "Fix your sentences" heading, plainer missing/extra-word hints. The causes of the word counts, the slow submit and the large practice reply are in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]]; nothing changed for them yet.
 

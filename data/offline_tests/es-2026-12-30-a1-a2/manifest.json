@@ -1,0 +1,35 @@
+{
+  "format": "lingualoop-offline-tests",
+  "record_version": 1,
+  "language": "es",
+  "base_language": "en",
+  "built_at": "2026-12-30T10:00:00+00:00",
+  "tests": 110,
+  "questions": 550,
+  "topics": 110,
+  "assigned_tiers": {
+    "1": 50,
+    "2": 60
+  },
+  "seeded_elo": {
+    "min": null,
+    "median": null,
+    "max": null
+  },
+  "generation_models": {
+    "claude-authored-2026-12-30-es": 110
+  },
+  "failed_slots": 0,
+  "file": "tests.jsonl.xz",
+  "sha256": "9fd8df60327f4d8acb973dbee69709d5a7e85695fb4cf9f94c7e450361de61b6",
+  "uncompressed_bytes": 399702,
+  "compressed_bytes": 80776,
+  "needs_first": "topics.sql",
+  "not_included": [
+    "audio (made at upload)",
+    "vocabulary linking (made at upload)",
+    "passage_embedding",
+    "test_sentences (build_test_sentences.py after upload)",
+    "tier assessment and seeded ELO (retier_tests_with_jev.py after upload)"
+  ]
+}
