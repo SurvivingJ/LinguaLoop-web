@@ -9,6 +9,7 @@
   "allowed_regex": "^[A-Za-zÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆàâäçéèêëîïôöùûüÿœæ' ,.;:?!()\"«»–-]+$",
   "forbidden_regex": "[0-9]",
   "punctuation": " ,.;:?!()\"«»–",
+  "spaced_punctuation": ";:?!",
   "token_joiner": " ",
   "casefold_tokens": true,
   "length_unit": "words",

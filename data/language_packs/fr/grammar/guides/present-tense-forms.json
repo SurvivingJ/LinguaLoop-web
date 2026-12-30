@@ -1,0 +1,168 @@
+{
+ "topic": "present-tense-forms",
+ "summary": "The French present covers both I work and I am working. Regular verbs follow three patterns, but the verbs you use most (être, avoir, aller, faire, pouvoir, vouloir) must be known by heart. Many endings are silent, so the written form is chosen by the subject, not by ear.",
+ "subs": [
+  {
+   "key": "er-verbs",
+   "label": "regular -er verbs",
+   "focus": "Endings -e, -es, -e, -ons, -ez, -ent; typical errors: tu parle, ils parle, writing the infinitive (il manger)."
+  },
+  {
+   "key": "ir-re-verbs",
+   "label": "finir and vendre types",
+   "focus": "finis / finissons, vends / vend / vendons; typical errors: il finisse, nous finons, il vendt."
+  },
+  {
+   "key": "spelling",
+   "label": "spelling changes",
+   "focus": "mangeons, commençons, achète, appelle, préfère, essaie, envoie; the change depends on the ending that follows."
+  },
+  {
+   "key": "etre-avoir",
+   "label": "être, avoir, aller, faire",
+   "focus": "suis, es, est, sommes, êtes, sont; ai, as, a, avons, avez, ont; vais, vas, va, allons, allez, vont; faites, font."
+  },
+  {
+   "key": "irregular",
+   "label": "other irregular verbs",
+   "focus": "pouvoir, vouloir, devoir, savoir, venir, prendre, dire, voir, partir, boire, mettre; typical errors: ils prendent, vous disez, il peux."
+  },
+  {
+   "key": "subject",
+   "label": "reading the subject",
+   "focus": "on, tout le monde, la famille take il / elle forms; toi et moi takes nous; Paul et toi takes vous; qui agrees with the word it stands for."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "er-verbs",
+   "rule": "Drop -er and add -e, -es, -e, -ons, -ez, -ent.",
+   "examples": [
+    {
+     "tl": "Je travaille à Lyon.",
+     "en": "I work in Lyon."
+    },
+    {
+     "tl": "Ils habitent ici.",
+     "en": "They live here."
+    }
+   ]
+  },
+  {
+   "sub": "ir-re-verbs",
+   "rule": "Finir verbs add -iss- in the plural; vendre verbs add -s, -s, nothing in the singular.",
+   "examples": [
+    {
+     "tl": "Nous finissons à midi.",
+     "en": "We finish at noon."
+    },
+    {
+     "tl": "Elle vend sa voiture.",
+     "en": "She is selling her car."
+    }
+   ],
+   "note": "Partir, sortir, dormir and servir do not take -iss-: nous partons."
+  },
+  {
+   "sub": "spelling",
+   "rule": "Before -ons, write -ge- and -ç- to keep the soft sound; before a silent ending, many verbs change their stem vowel or double the consonant.",
+   "examples": [
+    {
+     "tl": "Nous mangeons tôt.",
+     "en": "We eat early."
+    },
+    {
+     "tl": "Elle achète du pain.",
+     "en": "She is buying bread."
+    }
+   ]
+  },
+  {
+   "sub": "etre-avoir",
+   "rule": "These four verbs are irregular in most persons; learn each table as a block.",
+   "examples": [
+    {
+     "tl": "Vous êtes prêts ?",
+     "en": "Are you ready?"
+    },
+    {
+     "tl": "Ils ont deux enfants.",
+     "en": "They have two children."
+    },
+    {
+     "tl": "Vous faites du sport ?",
+     "en": "Do you do any sport?"
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Many irregular verbs have one stem for je, tu, il, ils and another for nous, vous.",
+   "examples": [
+    {
+     "tl": "Je veux partir.",
+     "en": "I want to leave."
+    },
+    {
+     "tl": "Nous voulons partir.",
+     "en": "We want to leave."
+    }
+   ]
+  },
+  {
+   "sub": "subject",
+   "rule": "On and tout le monde always take the il / elle form, even when they mean we or everybody.",
+   "examples": [
+    {
+     "tl": "On va au cinéma.",
+     "en": "We are going to the cinema."
+    },
+    {
+     "tl": "Tout le monde est là.",
+     "en": "Everybody is here."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Nous mangons ensemble.",
+   "right": {
+    "tl": "Nous mangeons ensemble.",
+    "en": "We eat together."
+   },
+   "why": "The e keeps the soft g sound before o."
+  },
+  {
+   "wrong": "Vous faisez quoi ?",
+   "right": {
+    "tl": "Vous faites quoi ?",
+    "en": "What are you doing?"
+   },
+   "why": "Vous faites, vous dites and vous êtes do not end in -ez."
+  },
+  {
+   "wrong": "Ils prendent le bus.",
+   "right": {
+    "tl": "Ils prennent le bus.",
+    "en": "They take the bus."
+   },
+   "why": "Prendre loses its d in the plural and doubles the n for ils."
+  },
+  {
+   "wrong": "On sommes prêts.",
+   "right": {
+    "tl": "On est prêts.",
+    "en": "We are ready."
+   },
+   "why": "On takes the il form of the verb even when it means we."
+  }
+ ],
+ "cheat": [
+  "je and il forms often sound the same but je never ends in -t.",
+  "tu nearly always ends in -s (tu veux and tu peux end in -x).",
+  "ils and elles end in -nt.",
+  "vous êtes, vous faites, vous dites: the common verbs with no -ez.",
+  "on = il form."
+ ]
+}

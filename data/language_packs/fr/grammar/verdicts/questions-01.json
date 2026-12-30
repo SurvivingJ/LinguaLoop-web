@@ -1,0 +1,17 @@
+{
+ "flagged": 1,
+ "fixed": 2,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "questions-01-024": {
+   "v": "fix",
+   "note": "Depuis combien de temps vous apprenez le français ? is also correct French, so the decoy gave a second answer"
+  },
+  "questions-01-027": {
+   "v": "fix",
+   "note": "the everyday orders with the subject before the verb are natural too"
+  }
+ },
+ "guide_notes": []
+}

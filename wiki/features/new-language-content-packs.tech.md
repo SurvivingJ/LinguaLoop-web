@@ -62,6 +62,10 @@ No route or RPC. Command line, `python scripts/language_pack.py <command> <lang>
 
 Workflow arguments: `{lang, name, languageId, repo, glossLanguages, scale{lexiconRows, lexiconChunk, senseWords, senseBatch, dictRows, guideTopics, batchesPerTopic, batchItems, fatseedSenses, fatseedGroup}, models{lead, author, reviewer, clerk}, skip[], dictionaries[], topics[]}`.
 
+**Profile text setting `spaced_punctuation`** (optional string): marks that keep one space before them, so French `Tu viens ?` is not reported as a stray space. Default empty.
+
+**French plan files** (`data/language_packs/fr/`, 2026-12-27): `wordlists/*.tsv` (reading copies of the lexicon), `topics/topics.json` (test topics), `conjugation/{verbs,sentences}.jsonl` + `plan.json`. `python scripts/french_conjugator.py --check` recomputes every stored verb form and checks the sentences' shape. Lexicon rows may carry `gender`, `plural_only`, `theme` and `level_evidence`; `validate-lexicon` ignores them.
+
 ## Component Specification (if UI)
 None. The drill page is Chinese-only ([[features/grammar-drills.tech]]); reading `manifest.fields.sentence` and `token_joiner` is TASK-1273.
 

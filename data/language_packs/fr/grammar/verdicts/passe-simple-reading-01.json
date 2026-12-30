@@ -1,0 +1,33 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "passe-simple-reading-01-004": {
+   "v": "fix",
+   "note": "reconnut belongs to the -ut family"
+  },
+  "passe-simple-reading-01-005": {
+   "v": "fix",
+   "note": "not all -re verbs (ils burent, ils lurent)"
+  },
+  "passe-simple-reading-01-025": {
+   "v": "fix",
+   "note": "un jour can follow the subject"
+  },
+  "passe-simple-reading-01-027": {
+   "v": "fix",
+   "note": "aussitôt can open the sentence"
+  },
+  "passe-simple-reading-01-030": {
+   "v": "fix",
+   "note": "place can open the sentence"
+  }
+ },
+ "guide_notes": [
+  "Il partit, donc il est parti. -> Il est parti.",
+  "Elle eut peur, donc elle a eu peur. -> Elle a eu peur.",
+  "It means the same as the passé composé, but nobody uses it in conversation. -> It tells finished past events, as the passé composé does, but it is hardly ever used in conversation."
+ ]
+}

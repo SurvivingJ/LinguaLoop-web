@@ -1,0 +1,162 @@
+{
+ "topic": "pronoun-order",
+ "summary": "When two object pronouns stand before the verb, their order is fixed. Me, te, se, nous, vous come first, then le, la, les, then lui, leur, then y, then en. After a positive command the order changes: the thing comes first and me becomes moi, donne-le-moi.",
+ "subs": [
+  {
+   "key": "me-le",
+   "label": "me, te, nous, vous before le, la, les",
+   "focus": "Il me le donne; typical error: il le me donne."
+  },
+  {
+   "key": "le-lui",
+   "label": "le, la, les before lui, leur",
+   "focus": "Je le lui dis, je les leur envoie; typical error: je lui le dis."
+  },
+  {
+   "key": "with-en",
+   "label": "en always comes last",
+   "focus": "Il m'en parle, je lui en donne; typical errors: il en me parle, je en lui donne."
+  },
+  {
+   "key": "with-y",
+   "label": "y after the person",
+   "focus": "Je t'y emmène, on s'y habitue; typical error: j'y t'emmène."
+  },
+  {
+   "key": "command",
+   "label": "after a positive command",
+   "focus": "Donne-le-moi, dis-le-lui, donnez-m'en; typical errors: donne-moi-le, donne-le-me."
+  },
+  {
+   "key": "position",
+   "label": "infinitive, negation, passé composé",
+   "focus": "Je vais te le dire, je ne te l'ai pas dit; typical error: je te l'ai pas dit written without ne, je te le vais dire."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "me-le",
+   "rule": "Before the verb, me, te, se, nous, vous stand first and le, la, les second.",
+   "examples": [
+    {
+     "tl": "Elle me le prête.",
+     "en": "She lends it to me."
+    },
+    {
+     "tl": "Je vous les montre.",
+     "en": "I'll show them to you."
+    }
+   ]
+  },
+  {
+   "sub": "le-lui",
+   "rule": "With lui and leur the order turns round: the thing first, then the person.",
+   "examples": [
+    {
+     "tl": "Je le lui explique.",
+     "en": "I explain it to him."
+    },
+    {
+     "tl": "Nous la leur vendons.",
+     "en": "We are selling it to them."
+    }
+   ]
+  },
+  {
+   "sub": "with-en",
+   "rule": "En comes last of all.",
+   "examples": [
+    {
+     "tl": "Il m'en offre un.",
+     "en": "He is giving me one."
+    },
+    {
+     "tl": "Je leur en parle souvent.",
+     "en": "I often talk to them about it."
+    }
+   ]
+  },
+  {
+   "sub": "with-y",
+   "rule": "Y follows me, te, se, nous, vous, le, la, les.",
+   "examples": [
+    {
+     "tl": "Je vous y attends.",
+     "en": "I'll wait for you there."
+    },
+    {
+     "tl": "Il l'y a vue.",
+     "en": "He saw her there."
+    }
+   ]
+  },
+  {
+   "sub": "command",
+   "rule": "After a positive command: verb, thing, person, with hyphens; me and te become moi and toi, but m' before en.",
+   "examples": [
+    {
+     "tl": "Donne-le-moi !",
+     "en": "Give it to me!"
+    },
+    {
+     "tl": "Donnez-m'en deux.",
+     "en": "Give me two of them."
+    }
+   ],
+   "note": "A negative command goes back to the normal order: ne me le donne pas."
+  },
+  {
+   "sub": "position",
+   "rule": "The pair stays together: before the infinitive it belongs to, or before avoir or être in the passé composé.",
+   "examples": [
+    {
+     "tl": "Je vais te le dire.",
+     "en": "I'm going to tell you."
+    },
+    {
+     "tl": "Il ne me l'a pas dit.",
+     "en": "He didn't tell me."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il le me donne.",
+   "right": {
+    "tl": "Il me le donne.",
+    "en": "He gives it to me."
+   },
+   "why": "Me comes before le."
+  },
+  {
+   "wrong": "Je lui le dis.",
+   "right": {
+    "tl": "Je le lui dis.",
+    "en": "I tell him so."
+   },
+   "why": "Lui comes after le."
+  },
+  {
+   "wrong": "Donne-moi-le !",
+   "right": {
+    "tl": "Donne-le-moi !",
+    "en": "Give it to me!"
+   },
+   "why": "In a command the thing comes first."
+  },
+  {
+   "wrong": "Je te le vais expliquer.",
+   "right": {
+    "tl": "Je vais te l'expliquer.",
+    "en": "I'm going to explain it to you."
+   },
+   "why": "The pair goes before the infinitive."
+  }
+ ],
+ "cheat": [
+  "me te se nous vous + le la les + lui leur + y + en.",
+  "Command: donne-le-moi, donne-m'en.",
+  "Not a command? ne me le donne pas."
+ ]
+}

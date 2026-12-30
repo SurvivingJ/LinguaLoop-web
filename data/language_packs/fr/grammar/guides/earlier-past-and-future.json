@@ -1,0 +1,153 @@
+{
+ "topic": "earlier-past-and-future",
+ "summary": "The plus-que-parfait tells what had already happened before another moment in the past: avais or étais plus a participle. The futur antérieur tells what will already be done before another moment in the future: aurai or serai plus a participle, often after quand and dès que.",
+ "subs": [
+  {
+   "key": "pqp-form",
+   "label": "forms of the plus-que-parfait",
+   "focus": "J'avais mangé, elle était partie, ils s'étaient levés; typical errors: j'avais parti, j'ai eu mangé."
+  },
+  {
+   "key": "pqp-use",
+   "label": "what came earlier in the past",
+   "focus": "Il a perdu la clé que je lui avais donnée; typical error: passé composé for had done."
+  },
+  {
+   "key": "pqp-or-imparfait",
+   "label": "had done or was doing",
+   "focus": "Quand je suis arrivé, il mangeait / il avait mangé."
+  },
+  {
+   "key": "fa-form",
+   "label": "forms of the futur antérieur",
+   "focus": "J'aurai fini, elle sera partie; typical errors: je serai fini, j'aurai parti."
+  },
+  {
+   "key": "fa-use",
+   "label": "done before a future moment",
+   "focus": "Quand tu auras fini, appelle-moi; d'ici lundi, j'aurai lu ce livre."
+  },
+  {
+   "key": "fa-guess",
+   "label": "a guess about the past",
+   "focus": "Il aura oublié = he must have forgotten."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "pqp-form",
+   "rule": "Put avoir or être in the imparfait and add the past participle.",
+   "examples": [
+    {
+     "tl": "J'avais oublié.",
+     "en": "I had forgotten."
+    },
+    {
+     "tl": "Elle était déjà sortie.",
+     "en": "She had already gone out."
+    }
+   ]
+  },
+  {
+   "sub": "pqp-use",
+   "rule": "Use it for a past event that was already over when another one happened, often with déjà or ne … pas encore.",
+   "examples": [
+    {
+     "tl": "Le film avait commencé quand on est entrés.",
+     "en": "The film had started when we went in."
+    },
+    {
+     "tl": "Il n'avait pas encore mangé.",
+     "en": "He hadn't eaten yet."
+    }
+   ]
+  },
+  {
+   "sub": "pqp-or-imparfait",
+   "rule": "Imparfait: going on at that moment. Plus-que-parfait: over before that moment.",
+   "examples": [
+    {
+     "tl": "Quand je suis entré, elle dormait.",
+     "en": "When I went in, she was asleep."
+    },
+    {
+     "tl": "Quand je suis entré, elle était partie.",
+     "en": "When I went in, she had left."
+    }
+   ]
+  },
+  {
+   "sub": "fa-form",
+   "rule": "Put avoir or être in the futur simple and add the past participle.",
+   "examples": [
+    {
+     "tl": "J'aurai fini à midi.",
+     "en": "I'll have finished by twelve."
+    },
+    {
+     "tl": "Ils seront partis.",
+     "en": "They will have left."
+    }
+   ]
+  },
+  {
+   "sub": "fa-use",
+   "rule": "After quand, dès que and une fois que, use it for the future action that must be finished first; also with d'ici, for something finished by a future limit.",
+   "examples": [
+    {
+     "tl": "Quand tu auras mangé, on sortira.",
+     "en": "When you've eaten, we'll go out."
+    },
+    {
+     "tl": "D'ici demain, il aura compris.",
+     "en": "By tomorrow he will have understood."
+    }
+   ]
+  },
+  {
+   "sub": "fa-guess",
+   "rule": "The futur antérieur can also be a guess about something that has happened.",
+   "examples": [
+    {
+     "tl": "Elle aura raté son bus.",
+     "en": "She must have missed her bus."
+    },
+    {
+     "tl": "Tu auras mal compris.",
+     "en": "You must have misunderstood."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Quand je suis arrivé, le train est déjà parti.",
+   "right": {
+    "tl": "Quand je suis arrivé, le train était déjà parti.",
+    "en": "When I arrived, the train had already left."
+   },
+   "why": "The train left earlier: plus-que-parfait."
+  },
+  {
+   "wrong": "Quand tu as fini, tu m'appelleras.",
+   "right": {
+    "tl": "Quand tu auras fini, tu m'appelleras.",
+    "en": "When you've finished, you'll call me."
+   },
+   "why": "A future action finished first: futur antérieur."
+  },
+  {
+   "wrong": "J'avais allé au marché.",
+   "right": {
+    "tl": "J'étais allé au marché.",
+    "en": "I had gone to the market."
+   },
+   "why": "Aller keeps être in every compound tense."
+  }
+ ],
+ "cheat": [
+  "had done: avais / étais + participle.",
+  "will have done: aurai / serai + participle.",
+  "for the future: quand tu auras fini, not quand tu as fini."
+ ]
+}

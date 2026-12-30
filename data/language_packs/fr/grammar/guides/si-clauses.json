@@ -1,0 +1,162 @@
+{
+ "topic": "si-clauses",
+ "summary": "A sentence with if has two halves, and the tense after si decides the other one. Real condition: si plus present, then present, future or command. Imagined condition: si plus imparfait, then conditional. Missed chance: si plus plus-que-parfait, then usually past conditional (present conditional for a result now: si j'avais étudié, je serais médecin). The future and the conditional never follow si meaning if.",
+ "subs": [
+  {
+   "key": "real",
+   "label": "si + present",
+   "focus": "Si tu veux, on part; si tu viens, on mangera; si tu as faim, mange."
+  },
+  {
+   "key": "imagined",
+   "label": "si + imparfait + conditional",
+   "focus": "Si j'avais le temps, je viendrais."
+  },
+  {
+   "key": "missed",
+   "label": "si + plus-que-parfait + past conditional",
+   "focus": "Si j'avais su, je serais venu."
+  },
+  {
+   "key": "no-rais",
+   "label": "never future or conditional after si",
+   "focus": "Typical errors: si j'aurais, si tu seras."
+  },
+  {
+   "key": "elision",
+   "label": "s'il but si elle",
+   "focus": "S'il, s'ils; si elle, si on."
+  },
+  {
+   "key": "whether",
+   "label": "si meaning whether",
+   "focus": "Je ne sais pas s'il viendra: the future is right here."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "real",
+   "rule": "For a real possibility, use the present after si and the present, future or imperative in the other half.",
+   "examples": [
+    {
+     "tl": "Si tu veux, on y va.",
+     "en": "If you like, we can go."
+    },
+    {
+     "tl": "S'il pleut, je resterai ici.",
+     "en": "If it rains, I'll stay here."
+    }
+   ]
+  },
+  {
+   "sub": "imagined",
+   "rule": "For something imagined now, use the imparfait after si and the conditional in the other half.",
+   "examples": [
+    {
+     "tl": "Si j'étais riche, je voyagerais.",
+     "en": "If I were rich, I would travel."
+    },
+    {
+     "tl": "Si on avait le temps, on viendrait.",
+     "en": "If we had time, we would come."
+    }
+   ]
+  },
+  {
+   "sub": "missed",
+   "rule": "For something that did not happen, use the plus-que-parfait after si and the past conditional in the other half.",
+   "examples": [
+    {
+     "tl": "Si tu avais appelé, je serais venu.",
+     "en": "If you had called, I would have come."
+    },
+    {
+     "tl": "S'il avait plu, on aurait annulé.",
+     "en": "If it had rained, we would have cancelled."
+    }
+   ]
+  },
+  {
+   "sub": "no-rais",
+   "rule": "Keep -rais and -rai out of the half that starts with si when si means if.",
+   "examples": [
+    {
+     "tl": "Si j'avais su !",
+     "en": "If only I had known!"
+    },
+    {
+     "tl": "Si elle peut, elle viendra.",
+     "en": "If she can, she will come."
+    }
+   ]
+  },
+  {
+   "sub": "elision",
+   "rule": "Si shortens to s' only before il and ils.",
+   "examples": [
+    {
+     "tl": "S'ils arrivent tôt, on mange.",
+     "en": "If they arrive early, we'll eat."
+    },
+    {
+     "tl": "Si elle appelle, réponds.",
+     "en": "If she calls, answer."
+    }
+   ]
+  },
+  {
+   "sub": "whether",
+   "rule": "When si means whether, after savoir or demander, use the tense the meaning needs, including the future and the conditional.",
+   "examples": [
+    {
+     "tl": "Je ne sais pas s'il viendra.",
+     "en": "I don't know whether he will come."
+    },
+    {
+     "tl": "Elle demande si tu es prêt.",
+     "en": "She is asking whether you are ready."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Si j'aurais le temps, je viendrais.",
+   "right": {
+    "tl": "Si j'avais le temps, je viendrais.",
+    "en": "If I had time, I would come."
+   },
+   "why": "After si, the imparfait, never the conditional."
+  },
+  {
+   "wrong": "Si tu viendras, je serai content.",
+   "right": {
+    "tl": "Si tu viens, je serai content.",
+    "en": "If you come, I'll be pleased."
+   },
+   "why": "After si, the present, never the future."
+  },
+  {
+   "wrong": "Si il fait beau, on sort.",
+   "right": {
+    "tl": "S'il fait beau, on sort.",
+    "en": "If the weather is nice, we go out."
+   },
+   "why": "Si and il join as s'il."
+  },
+  {
+   "wrong": "Si j'ai su, je serais venu.",
+   "right": {
+    "tl": "Si j'avais su, je serais venu.",
+    "en": "If I had known, I would have come."
+   },
+   "why": "A missed chance needs the plus-que-parfait."
+  }
+ ],
+ "cheat": [
+  "si + present, future.",
+  "si + imparfait, conditional.",
+  "si + plus-que-parfait, past conditional.",
+  "si meaning if hates -rais."
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "topic": "adverbs",
+ "summary": "To say how something is done, French usually adds -ment to the feminine adjective: lent, lente, lentement. Bon and mauvais describe nouns, bien and mal describe verbs. Short adverbs go right after the verb, or between avoir and the participle.",
+ "subs": [
+  {
+   "key": "ment",
+   "label": "building -ment",
+   "focus": "heureusement, doucement, complètement; typical error: heureuxment."
+  },
+  {
+   "key": "vowel",
+   "label": "after a vowel, and gentiment",
+   "focus": "vraiment, poliment, absolument; no extra -e; typical error: vraiement."
+  },
+  {
+   "key": "ant-ent",
+   "label": "-ant and -ent adjectives",
+   "focus": "constamment, évidemment, récemment; typical errors: évidentement, constantment."
+  },
+  {
+   "key": "bon-bien",
+   "label": "bon or bien, mauvais or mal",
+   "focus": "C'est un bon joueur, il joue bien; typical error: il joue bon."
+  },
+  {
+   "key": "mieux",
+   "label": "mieux, pire, moins bien",
+   "focus": "Il va mieux, elle chante mieux; meilleur goes with nouns."
+  },
+  {
+   "key": "rapid",
+   "label": "adjective or adverb: vite, rapide, fort",
+   "focus": "Il court vite, un coureur rapide; parler fort, travailler dur, sentir bon."
+  },
+  {
+   "key": "position",
+   "label": "place in the sentence",
+   "focus": "Il parle souvent, il a bien dormi, je l'ai rencontré hier; typical error: il souvent parle."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ment",
+   "rule": "Take the feminine adjective and add -ment.",
+   "examples": [
+    {
+     "tl": "Elle parle doucement.",
+     "en": "She speaks softly."
+    },
+    {
+     "tl": "Heureusement, il est venu.",
+     "en": "Fortunately, he came."
+    }
+   ]
+  },
+  {
+   "sub": "vowel",
+   "rule": "If the masculine ends in a vowel, usually add -ment to it. Gentil gives gentiment, bref gives brièvement.",
+   "examples": [
+    {
+     "tl": "C'est vraiment beau.",
+     "en": "It's really beautiful."
+    },
+    {
+     "tl": "Il a répondu poliment.",
+     "en": "He answered politely."
+    }
+   ]
+  },
+  {
+   "sub": "ant-ent",
+   "rule": "Adjectives in -ant give -amment and in -ent -emment; both sound the same. Lent is an exception: lentement.",
+   "examples": [
+    {
+     "tl": "Il parle couramment russe.",
+     "en": "He speaks fluent Russian."
+    },
+    {
+     "tl": "Je l'ai vu récemment.",
+     "en": "I saw him recently."
+    }
+   ]
+  },
+  {
+   "sub": "bon-bien",
+   "rule": "Bon and mauvais go with a noun or être; bien and mal go with a verb.",
+   "examples": [
+    {
+     "tl": "Ce gâteau est bon.",
+     "en": "This cake is good."
+    },
+    {
+     "tl": "Elle danse bien.",
+     "en": "She dances well."
+    }
+   ],
+   "note": "C'est bien is approval; c'est bon is about taste or that something is fine."
+  },
+  {
+   "sub": "mieux",
+   "rule": "Better with a verb is mieux; worse is moins bien or plus mal.",
+   "examples": [
+    {
+     "tl": "Tu cuisines mieux que moi.",
+     "en": "You cook better than I do."
+    },
+    {
+     "tl": "Je vois mieux d'ici.",
+     "en": "I can see better from here."
+    }
+   ]
+  },
+  {
+   "sub": "rapid",
+   "rule": "Rapide describes a noun, vite a verb. A few adjectives act as adverbs in set phrases and do not change.",
+   "examples": [
+    {
+     "tl": "Tu marches trop vite.",
+     "en": "You walk too fast."
+    },
+    {
+     "tl": "Elles parlent fort.",
+     "en": "They speak loudly."
+    }
+   ]
+  },
+  {
+   "sub": "position",
+   "rule": "An adverb that describes the verb follows it. With avoir or être, short ones go before the participle; words for a day or place go after it.",
+   "examples": [
+    {
+     "tl": "Je mange souvent ici.",
+     "en": "I often eat here."
+    },
+    {
+     "tl": "Il a beaucoup travaillé.",
+     "en": "He has worked a lot."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il parle bon français et il chante bon.",
+   "right": {
+    "tl": "Il parle bien français et il chante bien.",
+    "en": "He speaks French well and he sings well."
+   },
+   "why": "With a verb, bien."
+  },
+  {
+   "wrong": "Je souvent vais au cinéma.",
+   "right": {
+    "tl": "Je vais souvent au cinéma.",
+    "en": "I often go to the cinema."
+   },
+   "why": "The adverb follows the verb in French."
+  },
+  {
+   "wrong": "C'est vraiement beau.",
+   "right": {
+    "tl": "C'est vraiment beau.",
+    "en": "It's really beautiful."
+   },
+   "why": "After a vowel, no extra -e."
+  },
+  {
+   "wrong": "Elle court rapide.",
+   "right": {
+    "tl": "Elle court vite.",
+    "en": "She runs fast."
+   },
+   "why": "Rapide is an adjective; with a verb, vite."
+  }
+ ],
+ "cheat": [
+  "feminine + -ment: lentement.",
+  "vowel + -ment: vraiment, poliment.",
+  "-ant: -amment; -ent: -emment.",
+  "noun: bon, meilleur; verb: bien, mieux.",
+  "verb, then adverb."
+ ]
+}

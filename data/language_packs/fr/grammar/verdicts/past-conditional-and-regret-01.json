@@ -1,0 +1,28 @@
+{
+ "flagged": 0,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "past-conditional-and-regret-01-020": {
+   "v": "fix",
+   "note": "hier can open the sentence"
+  },
+  "past-conditional-and-regret-01-024": {
+   "v": "fix",
+   "note": "clause-first order is also natural"
+  },
+  "past-conditional-and-regret-01-027": {
+   "v": "fix",
+   "note": "alt contradicts the task (start with si)"
+  },
+  "past-conditional-and-regret-01-029": {
+   "v": "fix",
+   "note": "old sentence is grammatical in another sense (I should have phoned by then); new one is clearly wrong"
+  }
+ },
+ "guide_notes": [
+  "If the result is true now, use the present conditional for the result. -> If the result would be true now, use the present conditional for the result.",
+  "S'il avait bu moins, il irait mieux. -> S'il avait moins bu, il irait mieux."
+ ]
+}

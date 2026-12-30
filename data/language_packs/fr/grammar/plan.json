@@ -1,0 +1,702 @@
+{
+ "language": "fr",
+ "batch_size": 40,
+ "categories": [
+  {
+   "key": "verbs",
+   "title": "Verb forms"
+  },
+  {
+   "key": "tenses",
+   "title": "Choosing the tense"
+  },
+  {
+   "key": "noun",
+   "title": "Nouns, articles and adjectives"
+  },
+  {
+   "key": "pronouns",
+   "title": "Pronouns and address"
+  },
+  {
+   "key": "mood",
+   "title": "Subjunctive and hypotheses"
+  },
+  {
+   "key": "preps",
+   "title": "Prepositions"
+  },
+  {
+   "key": "syntax",
+   "title": "Sentence patterns and linking"
+  }
+ ],
+ "themes": [
+  "food and restaurants",
+  "travel and transport",
+  "school and study",
+  "office work",
+  "family and home",
+  "shopping and money",
+  "health and the body",
+  "weather and seasons",
+  "sports and hobbies",
+  "city life and directions",
+  "friends and social plans",
+  "phones, internet and technology",
+  "housing and neighbours",
+  "holidays and festivals",
+  "pets and nature",
+  "music, films and books",
+  "daily routine",
+  "clothes and appearance",
+  "feelings and opinions",
+  "errands, post and administration"
+ ],
+ "topics": [
+  {
+   "slug": "present-tense-forms",
+   "title": "Present tense: endings and the irregular verbs",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 4,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "Choosing and spelling the right person form of the present indicative: regular -er, -ir (finir) and -re verbs, spelling changes (mangeons, commençons, achète, appelle, préfère), the high-frequency irregular verbs, and agreement with on, tout le monde, toi et moi and qui. Isolated paradigm cells belong to the conjugation exercises; reflexives to reflexive-verbs."
+  },
+  {
+   "slug": "articles-and-partitive",
+   "title": "le, un or du: choosing the article",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 4,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Definite, indefinite and partitive articles by meaning, de after a negative and after quantities, contraction with à and de, no article after être plus a profession. Gender itself is the article_match dictionary exercise; places are in places-and-directions."
+  },
+  {
+   "slug": "adjective-agreement",
+   "title": "Adjectives: agreement and position",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Feminine and plural of adjectives, agreement after être and with mixed groups, bel / nouvel / vieil, position before or after the noun, invariable colours. Participles are in participle-agreement, comparison in comparison."
+  },
+  {
+   "slug": "possessives-and-demonstratives",
+   "title": "mon, ma, mes; son or leur; ce, cet, cette",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Possessive and demonstrative determiners: agreement with the thing owned, mon before a feminine vowel, leur / leurs, cet, -ci and -là. The pronouns celui and le mien are in celui-and-le-mien."
+  },
+  {
+   "slug": "negation-basics",
+   "title": "Negation: ne with pas, plus, jamais, rien, personne",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Placement of two-part negation with simple and compound tenses, infinitives and pronouns; moi non plus and si. Article change after pas is in articles-and-partitive; ne ... que, ni ... ni and aucun in negation-advanced."
+  },
+  {
+   "slug": "questions",
+   "title": "Asking questions",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Yes / no questions (intonation, est-ce que, inversion), qui, que, quoi, qu'est-ce qui, quel, où, quand, comment, combien, pourquoi, and prepositions in front of the question word. Indirect questions are in reported-speech."
+  },
+  {
+   "slug": "cest-or-il-est",
+   "title": "c'est, il est or il y a",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Identifying (c'est un ami), describing (il est grand), existing (il y a), jobs, time and weather, avoir states (j'ai froid, j'ai vingt ans) and faire for weather, c'est plus adjective for a whole situation against il est for a noun. Article after c'est only as far as it decides the choice."
+  },
+  {
+   "slug": "places-and-directions",
+   "title": "à, en, au, chez, dans: places and transport",
+   "cat": "preps",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "The preposition for being in, going to and coming from cities, countries, shops, people and rooms, means of transport, and basic position words. Time prepositions are in time-expressions."
+  },
+  {
+   "slug": "near-future-and-recent-past",
+   "title": "aller faire, venir de faire, être en train de",
+   "cat": "tenses",
+   "level": "A1",
+   "batches": 1,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "The three everyday verb phrases for the near future, the recent past and an action in progress, with negation and pronouns, against the plain present. The futur simple is in future-simple."
+  },
+  {
+   "slug": "imperative",
+   "title": "The imperative: tu, nous, vous",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "Forms of the imperative (no -s on parle, va; sois, aie, sache, veuillez), negative commands, reflexives (lève-toi, ne te lève pas) and one pronoun (prends-le, vas-y, donne-moi). Two pronouns together are in pronoun-order."
+  },
+  {
+   "slug": "past-participles",
+   "title": "Past participles: forms",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "The participle of regular and irregular verbs inside the passé composé with avoir: parlé, fini, vendu, pris, mis, fait, dit, écrit, ouvert, eu, été, vu, lu, bu, su, pu, dû, voulu, reçu, venu. Auxiliary choice and agreement are separate topics."
+  },
+  {
+   "slug": "auxiliary-choice",
+   "title": "avoir or être in the passé composé",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "The verbs that take être (movement and change of state, all reflexives), those that take avoir, and the ones that take both with a change of use (monter, descendre, sortir, rentrer, passer, retourner). The participle ending is not what is tested."
+  },
+  {
+   "slug": "reflexive-verbs",
+   "title": "Reflexive verbs",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "Matching the pronoun to the subject, position in simple and compound tenses, negation, infinitives (je vais me coucher), reciprocal meaning, body parts (se laver les mains), and verbs that change meaning (appeler / s'appeler)."
+  },
+  {
+   "slug": "imparfait-forms",
+   "title": "The imparfait: forms",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "Building the imparfait from the nous form, être as the exception, spelling (mangeais, commençais, étudiions), all persons, and fixed uses: si on allait, avant, used to. Choosing between imparfait and passé composé is in passe-compose-or-imparfait."
+  },
+  {
+   "slug": "passe-compose-or-imparfait",
+   "title": "Passé composé or imparfait",
+   "cat": "tenses",
+   "level": "A2",
+   "batches": 5,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Choosing between the two pasts: completed or counted events against background, habit, description and states; an interrupted action; cue words; verbs whose English meaning shifts (savoir, connaître, vouloir, pouvoir, devoir). Forms are always correct in the options."
+  },
+  {
+   "slug": "direct-object-pronouns",
+   "title": "le, la, les, me, te, nous, vous",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Replacing a direct object, position before the verb and before the infinitive, elision, negation, le for a whole idea, verbs that take a direct object in French only (attendre, chercher, écouter, regarder). Lui and leur are in direct-or-indirect; en in y-and-en."
+  },
+  {
+   "slug": "direct-or-indirect",
+   "title": "le or lui, les or leur",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Direct against indirect object pronouns by verb: téléphoner à, répondre à, demander à, plaire à, ressembler à against voir, aider, écouter, appeler; me / te / nous / vous for both; stressed pronouns after penser à and prepositions."
+  },
+  {
+   "slug": "y-and-en",
+   "title": "The pronouns y and en",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Y for a place or à plus a thing, en for de plus a thing, some, and quantities (j'en ai deux), people with de and à, position and negation, il y en a, fixed uses (j'en ai marre, ça y est)."
+  },
+  {
+   "slug": "comparison",
+   "title": "Comparing: plus, moins, aussi, meilleur, mieux",
+   "cat": "noun",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Comparatives and superlatives of adjectives, adverbs, nouns and verbs; que; meilleur against mieux; pire; aussi against autant; le plus ... de; de plus en plus."
+  },
+  {
+   "slug": "time-expressions",
+   "title": "depuis, pendant, il y a, dans, en",
+   "cat": "tenses",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Time prepositions and the tense that goes with each: depuis and ça fait ... que with the present, pendant, il y a, dans, en, pour, à, jusqu'à, dès, avant and après, days and parts of the day (le lundi against lundi)."
+  },
+  {
+   "slug": "future-simple",
+   "title": "The futur simple",
+   "cat": "tenses",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Regular and irregular stems, endings, use for predictions, plans and promises, the future after quand, dès que and tant que where English uses the present, against aller plus infinitive."
+  },
+  {
+   "slug": "relative-qui-que-ou",
+   "title": "qui, que, où",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Relative clauses with qui (subject), que (object) and où (place and time), elision of que only, verb agreement after qui, ce qui and ce que. Dont and lequel are in relative-dont-lequel."
+  },
+  {
+   "slug": "tu-or-vous",
+   "title": "tu or vous: keeping one form of address",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Choosing the register from the situation and keeping every form in line: verb, pronoun, possessive, imperative, stressed pronoun, set phrases (s'il te plaît / s'il vous plaît), vous for one person with a singular adjective."
+  },
+  {
+   "slug": "quantifiers",
+   "title": "tout, chaque, quelques, plusieurs, aucun",
+   "cat": "noun",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Tout, toute, tous, toutes; chaque against tous les; quelque(s), quelques-uns, plusieurs, certains, aucun, la plupart, un peu against peu; chacun; verb agreement."
+  },
+  {
+   "slug": "conditional",
+   "title": "The conditionnel présent",
+   "cat": "verbs",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "Forms (future stem plus imparfait endings), politeness, advice (devrais), wishes, unconfirmed news, future in the past. Sentences with si are in si-clauses."
+  },
+  {
+   "slug": "si-clauses",
+   "title": "Sentences with si",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 4,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Si plus present with present, future or imperative; si plus imparfait with the conditionnel; si plus plus-que-parfait with the conditionnel passé; no future or conditional after si; s'il but si elle; si meaning whether as a contrast."
+  },
+  {
+   "slug": "subjunctive-forms",
+   "title": "The subjunctive present: forms",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Regular formation from the ils form, nous and vous like the imparfait, the irregulars être, avoir, aller, faire, pouvoir, savoir, vouloir, falloir, inside sentences with il faut que and je veux que. Trigger choice is in subjunctive-triggers."
+  },
+  {
+   "slug": "subjunctive-triggers",
+   "title": "Subjunctive or indicative after a main verb",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 5,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Will, necessity, emotion, doubt and judgement take the subjunctive; statement, belief and certainty take the indicative; espérer; negative and question forms of penser and croire; infinitive when the subject is the same."
+  },
+  {
+   "slug": "pronoun-order",
+   "title": "Two pronouns together and their order",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Me le, te la, le lui, les leur, lui en, m'y before the verb; order after a positive imperative (donne-le-moi, donnez-m'en); position with infinitives, negation and the passé composé."
+  },
+  {
+   "slug": "relative-dont-lequel",
+   "title": "dont, lequel, auquel, ce dont",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Dont for de (possession, verb and adjective with de, quantity), preposition plus qui or lequel, auquel, duquel, ce qui, ce que, ce dont, où against dans lequel."
+  },
+  {
+   "slug": "participle-agreement",
+   "title": "Agreement of the past participle",
+   "cat": "verbs",
+   "level": "B1",
+   "batches": 4,
+   "mix": {
+    "cloze": 28,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 5
+   },
+   "scope": "Agreement with the subject after être, none after avoir with a following object, agreement with a preceding direct object, none with en and lui, reflexive verbs with a direct object after them (elle s'est lavé les mains)."
+  },
+  {
+   "slug": "earlier-past-and-future",
+   "title": "Plus-que-parfait and futur antérieur",
+   "cat": "tenses",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Forms and use of the plus-que-parfait for what came earlier in the past and of the futur antérieur for what will be finished first (quand j'aurai fini), against passé composé, imparfait and futur simple."
+  },
+  {
+   "slug": "reported-speech",
+   "title": "Reporting what people say and ask",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Que, si, ce que, ce qui and de plus infinitive after dire and demander; changes of pronoun and possessive; tense changes after a past main verb; time words (le lendemain, la veille)."
+  },
+  {
+   "slug": "verbs-with-a-and-de",
+   "title": "à, de or nothing after a verb",
+   "cat": "preps",
+   "level": "B1",
+   "batches": 4,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "The preposition a verb takes before an infinitive (commencer à, essayer de, vouloir) and before a noun or person (jouer à / de, s'intéresser à, se souvenir de, attendre, demander quelque chose à quelqu'un), and adjectives (content de, prêt à)."
+  },
+  {
+   "slug": "gerund",
+   "title": "en faisant: the gérondif and the present participle",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Forms, the gérondif for time, manner and means with the same subject, tout en, the participle in -ant as an adjective or in place of qui, and French ways to say English -ing."
+  },
+  {
+   "slug": "adverbs",
+   "title": "Adverbs: forms, position, bien or bon",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Forming -ment adverbs (vraiment, évidemment, constamment, gentiment), bon / bien / meilleur / mieux, mauvais / mal, vite / rapide, position with simple and compound tenses."
+  },
+  {
+   "slug": "celui-and-le-mien",
+   "title": "celui, celle, ceux; le mien, le leur",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Demonstrative pronouns with -ci / -là, de, qui, que; ça and ceci; possessive pronouns and agreement; à moi for belonging."
+  },
+  {
+   "slug": "negation-advanced",
+   "title": "ne ... que, ni ... ni, aucun, nulle part",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Restriction with ne ... que, ni ... ni with articles, aucun and personne as subjects, nulle part, combined negatives (plus jamais, plus rien), ne pas before infinitives with pronouns, sans plus a negative word, ne without pas after pouvoir and in set phrases."
+  },
+  {
+   "slug": "cause-purpose-result",
+   "title": "parce que, grâce à, pour que, donc",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Linking cause (parce que, puisque, comme, car, à cause de, grâce à, en raison de, faute de), purpose (pour, pour que, afin de) and result (donc, alors, c'est pourquoi, si ... que, tellement ... que), clause against noun."
+  },
+  {
+   "slug": "subjunctive-conjunctions",
+   "title": "bien que, avant que, pour que and their indicative twins",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Conjunctions that take the subjunctive (bien que, avant que, pour que, à condition que, sans que, jusqu'à ce que, à moins que) against those that take the indicative (après que, pendant que, parce que, alors que, dès que, même si), and infinitive alternatives."
+  },
+  {
+   "slug": "past-conditional-and-regret",
+   "title": "Conditionnel passé: regrets, reproaches, what might have been",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 3,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Forms and use of the conditionnel passé, aurais dû / pu / voulu, si with the plus-que-parfait, mixed conditions, unconfirmed news, au cas où."
+  },
+  {
+   "slug": "subjunctive-past-and-relatives",
+   "title": "Past subjunctive, superlatives and unknown persons",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Subjonctif passé against présent by time relation; subjunctive after superlatives, le seul, a person or thing sought but not known, qui que, quoi que, où que, quel que soit; indicative when the thing is real."
+  },
+  {
+   "slug": "contrast-and-concession",
+   "title": "pourtant, malgré, bien que, alors que",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Concession and contrast with an adverb, a preposition or a conjunction: pourtant, cependant, quand même, malgré, en dépit de, bien que, même si, alors que, tandis que, avoir beau, au lieu de, en revanche, certes ... mais."
+  },
+  {
+   "slug": "passive-on-and-causative",
+   "title": "Passive, on, se passive and faire faire",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 3,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "The passive in all tenses with par or de, on and the se passive as everyday alternatives, verbs with no passive, faire plus infinitive, se faire plus infinitive, laisser plus infinitive, pronouns with faire."
+  },
+  {
+   "slug": "participle-clauses-and-infinitives",
+   "title": "après avoir fait, ayant fini, avant de",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 18,
+    "order": 9,
+    "rewrite": 6,
+    "judge": 7
+   },
+   "scope": "Infinitive past after après, avant de, sans, pour plus infinitive, participle clauses (ayant fini, une fois terminé, étant donné), same-subject rule, negative infinitives."
+  },
+  {
+   "slug": "passe-simple-reading",
+   "title": "Reading the passé simple",
+   "cat": "tenses",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 26,
+    "order": 4,
+    "rewrite": 3,
+    "judge": 7
+   },
+   "scope": "Recognising the passé simple in stories and history: endings in -a, -it, -ut, -int, the irregular fut, eut, fit, vit, vint, naquit, mourut, telling the verb from its form, and its everyday equivalent. The learner is not asked to produce it in speech."
+  }
+ ]
+}

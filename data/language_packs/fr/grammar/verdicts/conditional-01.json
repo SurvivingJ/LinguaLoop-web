@@ -1,0 +1,33 @@
+{
+ "flagged": 4,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "conditional-01-003": {
+   "v": "fix",
+   "note": "finiront and finissaient were also possible after 'a assuré'; context and options now rule them out"
+  },
+  "conditional-01-021": {
+   "v": "fix",
+   "note": "sera was also possible if the meeting is still to come; context now puts it in the past"
+  },
+  "conditional-01-027": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "conditional-01-030": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "conditional-01-037": {
+   "v": "fix",
+   "note": "tu devras is grammatical, so the sentence was not wrong; replaced by a real form error"
+  }
+ },
+ "guide_notes": [
+  "Tu dois te reposer un peu, à mon avis. (given as wrong, but it is correct French) -> Tu devrait te reposer un peu, à mon avis.",
+  "Friendly advice is devrais; dois is an order. -> Tu takes -ais; devrais (should) is softer than dois (must).",
+  "Il a dit qu'il viendra hier. / Il a dit qu'il viendrait hier. / He said he would come yesterday. -> Il avait dit qu'il viendra hier. / Il avait dit qu'il viendrait hier. / He had said he would come yesterday."
+ ]
+}

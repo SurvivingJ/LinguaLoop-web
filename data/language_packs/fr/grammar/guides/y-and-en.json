@@ -1,0 +1,163 @@
+{
+ "topic": "y-and-en",
+ "summary": "Y replaces a place, or à plus a thing. En replaces de plus a thing, or something you count or measure. English often leaves these words out, but French needs them: I'm going is j'y vais, and I have two is j'en ai deux.",
+ "subs": [
+  {
+   "key": "y-place",
+   "label": "y for a place",
+   "focus": "J'y vais, il y habite, je n'y suis jamais allé."
+  },
+  {
+   "key": "y-thing",
+   "label": "y for à + thing",
+   "focus": "J'y pense, tu y crois ?; people keep à lui."
+  },
+  {
+   "key": "en-some",
+   "label": "en for some",
+   "focus": "Du café ? J'en veux; typical errors: je le veux for some, je veux with nothing."
+  },
+  {
+   "key": "en-quantity",
+   "label": "en with a number or quantity",
+   "focus": "J'en ai trois, il y en a beaucoup; typical error: j'ai trois."
+  },
+  {
+   "key": "en-de",
+   "label": "en for de + thing",
+   "focus": "J'en parle, j'en ai besoin, je m'en souviens."
+  },
+  {
+   "key": "position",
+   "label": "place and set phrases",
+   "focus": "Before the verb, vas-y, prends-en, je m'en vais, il y en a, j'en ai marre."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "y-place",
+   "rule": "Y replaces a place already mentioned, with à, en, dans, chez or sur.",
+   "examples": [
+    {
+     "tl": "Tu vas à Lyon ? Oui, j'y vais.",
+     "en": "Are you going to Lyon? Yes, I am."
+    },
+    {
+     "tl": "Il y travaille.",
+     "en": "He works there."
+    }
+   ],
+   "note": "Coming from a place is en: j'en viens."
+  },
+  {
+   "sub": "y-thing",
+   "rule": "Y replaces à plus a thing or an idea, after verbs such as penser à and répondre à.",
+   "examples": [
+    {
+     "tl": "J'y pense.",
+     "en": "I am thinking about it."
+    },
+    {
+     "tl": "Elle y répond.",
+     "en": "She is answering it."
+    }
+   ]
+  },
+  {
+   "sub": "en-some",
+   "rule": "En replaces du, de la, de l' or des plus a noun.",
+   "examples": [
+    {
+     "tl": "Du thé ? J'en bois peu.",
+     "en": "Tea? I don't drink much of it."
+    },
+    {
+     "tl": "Des pommes ? J'en achète.",
+     "en": "Apples? I'll buy some."
+    }
+   ]
+  },
+  {
+   "sub": "en-quantity",
+   "rule": "When a number or a quantity word stands alone, add en before the verb.",
+   "examples": [
+    {
+     "tl": "J'en ai deux.",
+     "en": "I have two."
+    },
+    {
+     "tl": "Il en reste un peu.",
+     "en": "There is a little left."
+    }
+   ]
+  },
+  {
+   "sub": "en-de",
+   "rule": "En replaces de plus a thing after avoir besoin de, parler de, se souvenir de and similar.",
+   "examples": [
+    {
+     "tl": "J'en ai besoin.",
+     "en": "I need it."
+    },
+    {
+     "tl": "On en parle beaucoup.",
+     "en": "People talk about it a lot."
+    }
+   ]
+  },
+  {
+   "sub": "position",
+   "rule": "Both stand before the verb, or after it in a positive command; tu commands of -er verbs then get their -s back (vas-y, manges-en).",
+   "examples": [
+    {
+     "tl": "Vas-y !",
+     "en": "Go ahead!"
+    },
+    {
+     "tl": "Prends-en encore.",
+     "en": "Have some more."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Tu as des frères ? Oui, j'ai deux.",
+   "right": {
+    "tl": "Tu as des frères ? Oui, j'en ai deux.",
+    "en": "Do you have any brothers? Yes, I have two."
+   },
+   "why": "A number on its own needs en."
+  },
+  {
+   "wrong": "Je vais y à pied.",
+   "right": {
+    "tl": "J'y vais à pied.",
+    "en": "I walk there."
+   },
+   "why": "Y stands before the verb."
+  },
+  {
+   "wrong": "J'ai besoin de ça, je le besoin.",
+   "right": {
+    "tl": "J'ai besoin de ça, j'en ai besoin.",
+    "en": "I need that, I need it."
+   },
+   "why": "Avoir besoin de takes en."
+  },
+  {
+   "wrong": "Je pense à ma mère, j'y pense.",
+   "right": {
+    "tl": "Je pense à ma mère, je pense à elle.",
+    "en": "I am thinking of my mother, I am thinking of her."
+   },
+   "why": "Y is for places and things; people keep à elle."
+  }
+ ],
+ "cheat": [
+  "Place, or à + thing: y.",
+  "de + thing, or a quantity: en.",
+  "Number alone? Add en.",
+  "il y en a, vas-y, je m'en vais: learn whole."
+ ]
+}

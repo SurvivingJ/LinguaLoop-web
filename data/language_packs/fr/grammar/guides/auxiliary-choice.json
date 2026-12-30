@@ -1,0 +1,143 @@
+{
+ "topic": "auxiliary-choice",
+ "summary": "Most verbs build the passé composé with avoir. Two groups take être: all reflexive verbs, and a short list of verbs of movement or change of state such as aller, venir, naître and rester. A few verbs, such as monter and sortir, switch to avoir when they have a direct object.",
+ "subs": [
+  {
+   "key": "movement",
+   "label": "aller, venir, partir, arriver, entrer, tomber",
+   "focus": "Typical errors: j'ai allé, il a parti."
+  },
+  {
+   "key": "state",
+   "label": "naître, mourir, devenir, rester",
+   "focus": "Rester means to stay and still takes être; typical errors: j'ai resté, il a né."
+  },
+  {
+   "key": "reflexive",
+   "label": "all reflexive verbs",
+   "focus": "Je me suis levé, elle s'est trompée; typical errors: je m'ai levé, il s'a lavé."
+  },
+  {
+   "key": "avoir-verbs",
+   "label": "movement verbs that take avoir",
+   "focus": "marcher, courir, voyager, nager, quitter, traverser, visiter; typical errors: je suis marché, il est quitté la salle."
+  },
+  {
+   "key": "switch",
+   "label": "sortir, monter, descendre, rentrer, passer, retourner",
+   "focus": "être without an object, avoir with one: elle est montée, elle a monté les valises."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "movement",
+   "rule": "Verbs that say where you come from or go to, such as aller, venir, partir and arriver, take être.",
+   "examples": [
+    {
+     "tl": "Il est allé au marché.",
+     "en": "He went to the market."
+    },
+    {
+     "tl": "Nous sommes partis tôt.",
+     "en": "We left early."
+    }
+   ]
+  },
+  {
+   "sub": "state",
+   "rule": "Naître, mourir, devenir and rester take être.",
+   "examples": [
+    {
+     "tl": "Elle est née à Nice.",
+     "en": "She was born in Nice."
+    },
+    {
+     "tl": "Je suis resté chez moi.",
+     "en": "I stayed at home."
+    }
+   ]
+  },
+  {
+   "sub": "reflexive",
+   "rule": "A verb with se takes être, always.",
+   "examples": [
+    {
+     "tl": "Tu t'es trompé.",
+     "en": "You made a mistake."
+    },
+    {
+     "tl": "Ils se sont disputés.",
+     "en": "They argued."
+    }
+   ]
+  },
+  {
+   "sub": "avoir-verbs",
+   "rule": "Verbs that describe a way of moving, or that take a direct object, use avoir.",
+   "examples": [
+    {
+     "tl": "Nous avons marché deux heures.",
+     "en": "We walked for two hours."
+    },
+    {
+     "tl": "Il a quitté le bureau.",
+     "en": "He left the office."
+    }
+   ]
+  },
+  {
+   "sub": "switch",
+   "rule": "Sortir, monter, descendre, rentrer, passer and retourner take avoir when a direct object follows.",
+   "examples": [
+    {
+     "tl": "Elle est sortie à midi.",
+     "en": "She went out at noon."
+    },
+    {
+     "tl": "Elle a sorti le chien.",
+     "en": "She took the dog out."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "J'ai allé au cinéma.",
+   "right": {
+    "tl": "Je suis allé au cinéma.",
+    "en": "I went to the cinema."
+   },
+   "why": "Aller takes être."
+  },
+  {
+   "wrong": "Il s'a réveillé tard.",
+   "right": {
+    "tl": "Il s'est réveillé tard.",
+    "en": "He woke up late."
+   },
+   "why": "A reflexive verb takes être."
+  },
+  {
+   "wrong": "Je suis marché longtemps.",
+   "right": {
+    "tl": "J'ai marché longtemps.",
+    "en": "I walked for a long time."
+   },
+   "why": "Marcher says how you move, so avoir."
+  },
+  {
+   "wrong": "Il est monté les valises.",
+   "right": {
+    "tl": "Il a monté les valises.",
+    "en": "He took the suitcases up."
+   },
+   "why": "With a direct object, monter takes avoir."
+  }
+ ],
+ "cheat": [
+  "se: être.",
+  "aller, venir, naître, mourir, rester, devenir: être.",
+  "how you move (marcher, courir, nager): avoir.",
+  "A direct object (sortir le chien): avoir."
+ ]
+}

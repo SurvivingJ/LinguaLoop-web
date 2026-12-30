@@ -1,0 +1,173 @@
+{
+ "topic": "passe-simple-reading",
+ "summary": "The passé simple is the past tense of novels, tales and history books. It tells finished past events, as the passé composé does, but it is hardly ever used in conversation. You need to recognise it, above all the il and ils forms: il parla, ils parlèrent, il finit, il voulut, il vint.",
+ "subs": [
+  {
+   "key": "a-family",
+   "label": "-er verbs: -a, -èrent",
+   "focus": "Il parla, ils parlèrent, je parlai; look-alikes: il parlera, il parlait."
+  },
+  {
+   "key": "i-family",
+   "label": "-it, -irent",
+   "focus": "Il finit, il attendit, il prit, il vit, il fit, il dit; vit from voir, not vivre."
+  },
+  {
+   "key": "u-family",
+   "label": "-ut, -urent",
+   "focus": "Il fut, il eut, il put, il voulut, il but, il lut, il vécut, il mourut."
+  },
+  {
+   "key": "int-family",
+   "label": "-int, -inrent",
+   "focus": "Il vint, il tint, il devint, ils revinrent."
+  },
+  {
+   "key": "which-verb",
+   "label": "which verb is it?",
+   "focus": "Fut = être, eut = avoir, fit = faire, vit = voir, naquit = naître, sut = savoir."
+  },
+  {
+   "key": "with-imparfait",
+   "label": "event against background",
+   "focus": "The passé simple tells the events, the imparfait the setting."
+  },
+  {
+   "key": "everyday",
+   "label": "the everyday equivalent",
+   "focus": "Il partit = il est parti; choose avoir or être."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "a-family",
+   "rule": "All -er verbs, aller included, have il -a and ils -èrent.",
+   "examples": [
+    {
+     "tl": "Il ferma la porte.",
+     "en": "He closed the door."
+    },
+    {
+     "tl": "Les enfants chantèrent.",
+     "en": "The children sang."
+    }
+   ]
+  },
+  {
+   "sub": "i-family",
+   "rule": "Most -ir and -re verbs have -it and -irent. So do prendre (prit), mettre (mit), dire (dit), faire (fit) and voir (vit).",
+   "examples": [
+    {
+     "tl": "Elle prit son manteau.",
+     "en": "She took her coat."
+    },
+    {
+     "tl": "Ils entendirent un bruit.",
+     "en": "They heard a noise."
+    }
+   ]
+  },
+  {
+   "sub": "u-family",
+   "rule": "A group of common verbs has -ut and -urent: être (fut), avoir (eut), pouvoir (put), vouloir (voulut), savoir (sut), vivre (vécut), mourir (mourut).",
+   "examples": [
+    {
+     "tl": "Il fut surpris.",
+     "en": "He was surprised."
+    },
+    {
+     "tl": "Elle vécut longtemps.",
+     "en": "She lived a long time."
+    }
+   ]
+  },
+  {
+   "sub": "int-family",
+   "rule": "Venir, tenir and their families have -int and -inrent.",
+   "examples": [
+    {
+     "tl": "Le roi vint seul.",
+     "en": "The king came alone."
+    },
+    {
+     "tl": "Il devint médecin.",
+     "en": "He became a doctor."
+    }
+   ]
+  },
+  {
+   "sub": "which-verb",
+   "rule": "The shortest forms are the easiest to mix up: fut is être, fit is faire, vit is voir, eut is avoir, naquit is naître.",
+   "examples": [
+    {
+     "tl": "Elle fit un signe.",
+     "en": "She made a sign."
+    },
+    {
+     "tl": "Il vit la mer.",
+     "en": "He saw the sea."
+    }
+   ]
+  },
+  {
+   "sub": "with-imparfait",
+   "rule": "The passé simple moves the story on, one event after another. The imparfait still paints the scene.",
+   "examples": [
+    {
+     "tl": "Il pleuvait quand il sortit.",
+     "en": "It was raining when he went out."
+    },
+    {
+     "tl": "Elle dormait ; un cri la réveilla.",
+     "en": "She was asleep; a cry woke her."
+    }
+   ]
+  },
+  {
+   "sub": "everyday",
+   "rule": "In speech and letters, use the passé composé instead, with the usual avoir or être.",
+   "examples": [
+    {
+     "tl": "Il est parti.",
+     "en": "He left."
+    },
+    {
+     "tl": "Elle a eu peur.",
+     "en": "She was afraid."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Hier, je parlai à mon voisin au téléphone.",
+   "right": {
+    "tl": "Hier, j'ai parlé à mon voisin au téléphone.",
+    "en": "Yesterday I spoke to my neighbour on the phone."
+   },
+   "why": "In conversation, the passé composé."
+  },
+  {
+   "wrong": "Il fut un gâteau pour elle.",
+   "right": {
+    "tl": "Il fit un gâteau pour elle.",
+    "en": "He made a cake for her."
+   },
+   "why": "Fut is être, fit is faire."
+  },
+  {
+   "wrong": "Ils parlaient, puis ils partaient enfin à minuit.",
+   "right": {
+    "tl": "Ils parlaient, puis ils partirent enfin à minuit.",
+    "en": "They were talking, then they finally left at midnight."
+   },
+   "why": "The event that moves the story on takes the passé simple in a tale."
+  }
+ ],
+ "cheat": [
+  "-a, -èrent: -er verbs.",
+  "-it, -ut, -int: the others.",
+  "fut = être, fit = faire, vit = voir, eut = avoir.",
+  "Read it; say the passé composé."
+ ]
+}

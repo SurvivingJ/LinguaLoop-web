@@ -297,7 +297,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-984 | Make the preview harness reproducible | [ ] To do | S |  |
 
 ### New languages
-[[tasklist/new-language-content-packs.tasks]] · 3 of 7 done
+[[tasklist/new-language-content-packs.tasks]] · 3 of 9 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
@@ -305,6 +305,8 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1272 | Scale the Italian pack to the profile's targets | [ ] To do | XL | (NQ3 answered: the pack stays in the repository) |
 | TASK-1273 | Drill page reads a pack's built files | [ ] To do | M |  |
 | TASK-1275 | Language registry follow-ups | [ ] To do | M |  |
+| TASK-1389 | French A1 and A2 content | [?] Waiting | XL | owner decision |
+| TASK-1390 | A page for the conjugation exercises | [ ] To do | M | after TASK-1273 |
 
 ### Japanese drills
 [[tasklist/particle-drill.tasks]] · 7 of 13 done

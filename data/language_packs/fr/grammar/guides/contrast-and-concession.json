@@ -1,0 +1,181 @@
+{
+ "topic": "contrast-and-concession",
+ "summary": "To admit one fact and set another against it, French offers adverbs (pourtant, cependant, quand même), prepositions before a noun (malgré, en dépit de) and conjunctions before a clause (bien que, même si, alors que). The meaning is close; what follows decides the choice.",
+ "subs": [
+  {
+   "key": "adverb",
+   "label": "pourtant, cependant, toutefois, quand même",
+   "focus": "Il pleut, pourtant il sort; quand même after the verb."
+  },
+  {
+   "key": "preposition",
+   "label": "malgré, en dépit de",
+   "focus": "Malgré la pluie; typical errors: malgré qu'il pleut, malgré de."
+  },
+  {
+   "key": "conjunction",
+   "label": "bien que, même si, quoique",
+   "focus": "Bien que + subjunctive, même si + indicative."
+  },
+  {
+   "key": "contrast",
+   "label": "alors que, tandis que, en revanche, par contre",
+   "focus": "Two facts side by side; par contre is less formal."
+  },
+  {
+   "key": "avoir-beau",
+   "label": "avoir beau + infinitive",
+   "focus": "Il a beau crier = however much he shouts; no linking word in the second half."
+  },
+  {
+   "key": "instead",
+   "label": "au lieu de, plutôt que de",
+   "focus": "Au lieu de travailler, il dort."
+  },
+  {
+   "key": "certes",
+   "label": "certes … mais, il est vrai que … mais",
+   "focus": "Concede first, then argue; useful in the B2 essay."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "adverb",
+   "rule": "Pourtant, cependant and toutefois link two sentences. Quand même often follows the verb and means all the same.",
+   "examples": [
+    {
+     "tl": "Il est riche, pourtant il se plaint.",
+     "en": "He is rich, and yet he complains."
+    },
+    {
+     "tl": "Il pleut, mais je sors quand même.",
+     "en": "It's raining, but I'm going out all the same."
+    }
+   ]
+  },
+  {
+   "sub": "preposition",
+   "rule": "Before a noun or pronoun, use malgré, with no de, or en dépit de.",
+   "examples": [
+    {
+     "tl": "Malgré le froid, il nage.",
+     "en": "Despite the cold, he swims."
+    },
+    {
+     "tl": "Ils sont restés amis malgré tout.",
+     "en": "They stayed friends in spite of everything."
+    }
+   ]
+  },
+  {
+   "sub": "conjunction",
+   "rule": "Before a clause, use bien que plus the subjunctive or même si plus the indicative.",
+   "examples": [
+    {
+     "tl": "Bien qu'il pleuve, elle court.",
+     "en": "Although it is raining, she runs."
+    },
+    {
+     "tl": "Même s'il pleut, elle court.",
+     "en": "Even though it is raining, she runs."
+    }
+   ]
+  },
+  {
+   "sub": "contrast",
+   "rule": "To compare two facts, use alors que or tandis que plus the indicative, or en revanche and par contre between sentences.",
+   "examples": [
+    {
+     "tl": "Paul est calme alors que Luc est nerveux.",
+     "en": "Paul is calm whereas Luc is nervous."
+    },
+    {
+     "tl": "L'été est sec ; en revanche, l'hiver est humide.",
+     "en": "The summer is dry; the winter, on the other hand, is wet."
+    }
+   ]
+  },
+  {
+   "sub": "avoir-beau",
+   "rule": "Avoir beau plus an infinitive means however much, with no mais or pourtant after it.",
+   "examples": [
+    {
+     "tl": "J'ai beau chercher, je ne trouve rien.",
+     "en": "However hard I look, I find nothing."
+    },
+    {
+     "tl": "Il a beau être tard, elle travaille.",
+     "en": "Late as it is, she is working."
+    }
+   ]
+  },
+  {
+   "sub": "instead",
+   "rule": "Au lieu de and plutôt que de take an infinitive with the same subject.",
+   "examples": [
+    {
+     "tl": "Aide-moi au lieu de rire !",
+     "en": "Help me instead of laughing!"
+    },
+    {
+     "tl": "Il marche plutôt que de prendre le bus.",
+     "en": "He walks rather than taking the bus."
+    }
+   ]
+  },
+  {
+   "sub": "certes",
+   "rule": "In an essay, grant the other side a point with certes or il est vrai que, then answer with mais or cependant.",
+   "examples": [
+    {
+     "tl": "C'est cher, certes, mais c'est utile.",
+     "en": "It's expensive, admittedly, but it's useful."
+    },
+    {
+     "tl": "Il est vrai qu'il est lent, mais il est sûr.",
+     "en": "It's true that it's slow, but it's safe."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Malgré il pleut, nous sortons.",
+   "right": {
+    "tl": "Malgré la pluie, nous sortons.",
+    "en": "Despite the rain, we're going out."
+   },
+   "why": "Malgré takes a noun."
+  },
+  {
+   "wrong": "Malgré de la fatigue, elle continue.",
+   "right": {
+    "tl": "Malgré la fatigue, elle continue.",
+    "en": "Despite her tiredness, she carries on."
+   },
+   "why": "There is no de after malgré."
+  },
+  {
+   "wrong": "J'ai beau travailler, mais je ne réussis pas.",
+   "right": {
+    "tl": "J'ai beau travailler, je ne réussis pas.",
+    "en": "However much I work, I don't succeed."
+   },
+   "why": "Avoir beau already links the two halves."
+  },
+  {
+   "wrong": "Au lieu de je travaille, je rêve.",
+   "right": {
+    "tl": "Au lieu de travailler, je rêve.",
+    "en": "Instead of working, I daydream."
+   },
+   "why": "Au lieu de takes an infinitive."
+  }
+ ],
+ "cheat": [
+  "noun: malgré, en dépit de.",
+  "clause: bien que + subjunctive, même si + indicative.",
+  "two sentences: pourtant, cependant, en revanche.",
+  "avoir beau: no mais after it."
+ ]
+}

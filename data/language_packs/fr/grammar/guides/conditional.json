@@ -1,0 +1,154 @@
+{
+ "topic": "conditional",
+ "summary": "The conditionnel présent is would. It takes the stem of the futur simple and the endings of the imparfait: je voudr- plus -ais. French uses it for polite requests, advice, wishes, news that is not confirmed, and for a future seen from the past.",
+ "subs": [
+  {
+   "key": "forms",
+   "label": "future stem + imparfait endings",
+   "focus": "je parlerais, il irait, nous serions; typical errors: je parlerai for would, il allerait."
+  },
+  {
+   "key": "polite",
+   "label": "polite requests",
+   "focus": "Je voudrais, pourriez-vous, auriez-vous."
+  },
+  {
+   "key": "advice",
+   "label": "devoir and pouvoir for advice",
+   "focus": "Tu devrais dormir = should; tu pourrais essayer = could; typical error: tu dois for should."
+  },
+  {
+   "key": "wish",
+   "label": "wishes and imagined situations",
+   "focus": "J'aimerais, ça me plairait, à ta place, je partirais."
+  },
+  {
+   "key": "unconfirmed",
+   "label": "news not confirmed",
+   "focus": "Le ministre serait malade = is reported to be ill."
+  },
+  {
+   "key": "future-past",
+   "label": "the future seen from the past",
+   "focus": "Il a dit qu'il viendrait."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "forms",
+   "rule": "Take the futur simple stem and add -ais, -ais, -ait, -ions, -iez, -aient.",
+   "examples": [
+    {
+     "tl": "Je serais content.",
+     "en": "I would be pleased."
+    },
+    {
+     "tl": "Ils viendraient à pied.",
+     "en": "They would come on foot."
+    }
+   ]
+  },
+  {
+   "sub": "polite",
+   "rule": "Vouloir, pouvoir and avoir in the conditional make a request softer.",
+   "examples": [
+    {
+     "tl": "Pourriez-vous m'aider ?",
+     "en": "Could you help me?"
+    },
+    {
+     "tl": "Je voudrais un café.",
+     "en": "I would like a coffee."
+    }
+   ]
+  },
+  {
+   "sub": "advice",
+   "rule": "Devoir in the conditional means should; the present means must.",
+   "examples": [
+    {
+     "tl": "Tu devrais te reposer.",
+     "en": "You should rest."
+    },
+    {
+     "tl": "On pourrait partir plus tôt.",
+     "en": "We could leave earlier."
+    }
+   ]
+  },
+  {
+   "sub": "wish",
+   "rule": "Aimer, vouloir and à ta place introduce what you would like or would do.",
+   "examples": [
+    {
+     "tl": "J'aimerais vivre ici.",
+     "en": "I would like to live here."
+    },
+    {
+     "tl": "À ta place, je refuserais.",
+     "en": "If I were you, I would refuse."
+    }
+   ]
+  },
+  {
+   "sub": "unconfirmed",
+   "rule": "Journalists use the conditional for news they have not been able to confirm.",
+   "examples": [
+    {
+     "tl": "Il y aurait deux blessés.",
+     "en": "Two people are reported injured."
+    },
+    {
+     "tl": "Le président serait en voyage.",
+     "en": "The president is said to be travelling."
+    }
+   ]
+  },
+  {
+   "sub": "future-past",
+   "rule": "After a verb in the past, would for a later action is the conditional.",
+   "examples": [
+    {
+     "tl": "Elle a dit qu'elle appellerait.",
+     "en": "She said she would call."
+    },
+    {
+     "tl": "Je savais qu'il viendrait.",
+     "en": "I knew he would come."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je voudrai un thé, s'il vous plaît.",
+   "right": {
+    "tl": "Je voudrais un thé, s'il vous plaît.",
+    "en": "I would like a tea, please."
+   },
+   "why": "The -s makes it the polite conditional; voudrai is the future."
+  },
+  {
+   "wrong": "Tu devrait te reposer un peu, à mon avis.",
+   "right": {
+    "tl": "Tu devrais te reposer un peu, à mon avis.",
+    "en": "You should rest a bit, in my opinion."
+   },
+   "why": "Tu takes -ais; devrais (should) is softer than dois (must)."
+  },
+  {
+   "wrong": "Il avait dit qu'il viendra hier.",
+   "right": {
+    "tl": "Il avait dit qu'il viendrait hier.",
+    "en": "He had said he would come yesterday."
+   },
+   "why": "After a past verb, would is the conditional."
+  }
+ ],
+ "cheat": [
+  "future stem + imparfait ending.",
+  "je: -rai will, -rais would.",
+  "should: devrais; could: pourrais.",
+  "On the news: serait, aurait = reportedly."
+ ]
+}

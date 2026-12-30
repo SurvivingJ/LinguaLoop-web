@@ -160,6 +160,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `find_faulty_exercises.py` | [[scripts/exercises]] |
 | `fit_tier_thresholds.py` | [[scripts/evaluation]] |
 | `fix_cjk_transcript_spaces.py` | [[scripts/reading-aids-and-zh-text]] |
+| `french_conjugator.py` | [[scripts/drills-and-languages]] |
 | `generate_classifier_curation.py` | [[scripts/exercises]] |
 | `generate_counter_curation.py` | [[scripts/exercises]] |
 | `generate_question_sample.py` | [[scripts/evaluation]] |

@@ -1,0 +1,162 @@
+{
+ "topic": "subjunctive-forms",
+ "summary": "Most verbs build the subjunctive from the ils form of the present: ils prennent gives que je prenne. The endings are -e, -es, -e, -ions, -iez, -ent. Nous and vous look like the imparfait. A small group is irregular, and it contains the verbs you need most: être, avoir, aller, faire, pouvoir, savoir, vouloir.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "from the ils form",
+   "focus": "que je finisse, qu'il attende, que tu dormes; typical error: qu'il finit."
+  },
+  {
+   "key": "er-verbs",
+   "label": "-er verbs look like the present",
+   "focus": "qu'il parle, but que nous parlions, que vous parliez."
+  },
+  {
+   "key": "two-stems",
+   "label": "venir, prendre, boire, devoir",
+   "focus": "que je vienne, que nous venions; typical error: que nous viennions."
+  },
+  {
+   "key": "etre-avoir",
+   "label": "soit, ait and their forms",
+   "focus": "que je sois, qu'il soit, que tu aies, qu'il ait; typical errors: qu'il aie, que tu sois written soit."
+  },
+  {
+   "key": "irregular",
+   "label": "aller, faire, pouvoir, savoir, vouloir",
+   "focus": "aille, fasse, puisse, sache, veuille."
+  },
+  {
+   "key": "impersonal",
+   "label": "il faille, il pleuve",
+   "focus": "Bien qu'il faille, il se peut qu'il pleuve."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Take the ils form of the present, drop -ent and add -e, -es, -e, -ent.",
+   "examples": [
+    {
+     "tl": "Il faut que tu finisses.",
+     "en": "You must finish."
+    },
+    {
+     "tl": "Je veux qu'il réponde.",
+     "en": "I want him to answer."
+    }
+   ]
+  },
+  {
+   "sub": "er-verbs",
+   "rule": "With regular -er verbs only nous and vous sound different from the present (aller is irregular).",
+   "examples": [
+    {
+     "tl": "Il faut que je travaille.",
+     "en": "I must work."
+    },
+    {
+     "tl": "Il faut que nous travaillions.",
+     "en": "We must work."
+    }
+   ]
+  },
+  {
+   "sub": "two-stems",
+   "rule": "Verbs with two stems in the present keep them: nous and vous look like the imparfait.",
+   "examples": [
+    {
+     "tl": "Il faut que tu viennes.",
+     "en": "You must come."
+    },
+    {
+     "tl": "Il faut que vous veniez.",
+     "en": "You must come."
+    }
+   ]
+  },
+  {
+   "sub": "etre-avoir",
+   "rule": "Être and avoir are irregular in every person; soyons, soyez, ayons, ayez have no i after the y.",
+   "examples": [
+    {
+     "tl": "Je veux que tu sois là.",
+     "en": "I want you to be there."
+    },
+    {
+     "tl": "Il faut qu'elle ait son billet.",
+     "en": "She must have her ticket."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Learn the stems fass-, puiss- and sach-, which never change, and aill- / all-, veuill- / voul-.",
+   "examples": [
+    {
+     "tl": "Il faut que j'aille à la banque.",
+     "en": "I have to go to the bank."
+    },
+    {
+     "tl": "Je veux que tu fasses attention.",
+     "en": "I want you to be careful."
+    }
+   ]
+  },
+  {
+   "sub": "impersonal",
+   "rule": "Falloir gives il faille and pleuvoir il pleuve.",
+   "examples": [
+    {
+     "tl": "J'ai peur qu'il pleuve.",
+     "en": "I'm afraid it will rain."
+    },
+    {
+     "tl": "Je doute qu'il faille attendre.",
+     "en": "I doubt we need to wait."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Il faut que tu finis.",
+   "right": {
+    "tl": "Il faut que tu finisses.",
+    "en": "You must finish."
+   },
+   "why": "Finir takes finiss- from ils finissent."
+  },
+  {
+   "wrong": "Je veux que tu es là.",
+   "right": {
+    "tl": "Je veux que tu sois là.",
+    "en": "I want you to be there."
+   },
+   "why": "Être has the subjunctive sois."
+  },
+  {
+   "wrong": "Il faut que nous prennions le train.",
+   "right": {
+    "tl": "Il faut que nous prenions le train.",
+    "en": "We must take the train."
+   },
+   "why": "Nous looks like the imparfait: prenions."
+  },
+  {
+   "wrong": "Il faut qu'il aie du courage.",
+   "right": {
+    "tl": "Il faut qu'il ait du courage.",
+    "en": "He must have courage."
+   },
+   "why": "Avoir has il ait, with -t."
+  }
+ ],
+ "cheat": [
+  "ils form, minus -ent, plus e, es, e, ent.",
+  "nous and vous = imparfait, except être, avoir, faire, pouvoir and savoir.",
+  "sois, sois, soit; aie, aies, ait.",
+  "fasse, puisse, sache, aille, veuille."
+ ]
+}

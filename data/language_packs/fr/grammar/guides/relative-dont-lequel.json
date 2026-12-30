@@ -1,0 +1,163 @@
+{
+ "topic": "relative-dont-lequel",
+ "summary": "When the verb or adjective in the relative clause needs a preposition, the pronoun carries it. For de, use dont. For other prepositions, use the preposition plus qui for people, or lequel, laquelle, lesquels, lesquelles for things. À plus lequel becomes auquel, de plus lequel becomes duquel.",
+ "subs": [
+  {
+   "key": "dont-verb",
+   "label": "dont after a verb or adjective with de",
+   "focus": "La personne dont je parle, le livre dont j'ai besoin; typical error: que je parle."
+  },
+  {
+   "key": "dont-whose",
+   "label": "dont for whose",
+   "focus": "Un ami dont le père est médecin; the article stays; typical error: dont son père."
+  },
+  {
+   "key": "prep-qui",
+   "label": "preposition + qui for people",
+   "focus": "La femme avec qui il travaille; typical error: la femme qu'il travaille avec."
+  },
+  {
+   "key": "lequel",
+   "label": "preposition + lequel for things",
+   "focus": "La raison pour laquelle; lequel agrees with the noun."
+  },
+  {
+   "key": "auquel",
+   "label": "auquel, à laquelle, duquel",
+   "focus": "Le projet auquel je pense; près duquel, à côté de laquelle."
+  },
+  {
+   "key": "ce-dont",
+   "label": "ce dont, ce à quoi",
+   "focus": "Ce dont j'ai besoin; typical error: ce que j'ai besoin."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "dont-verb",
+   "rule": "If the verb or adjective takes de, the relative pronoun is dont.",
+   "examples": [
+    {
+     "tl": "C'est un film dont on parle beaucoup.",
+     "en": "It's a film people talk about a lot."
+    },
+    {
+     "tl": "Voici l'outil dont j'ai besoin.",
+     "en": "Here is the tool I need."
+    }
+   ]
+  },
+  {
+   "sub": "dont-whose",
+   "rule": "Dont also means whose. Keep the article after it, and use normal word order.",
+   "examples": [
+    {
+     "tl": "C'est une fille dont je connais la mère.",
+     "en": "She's a girl whose mother I know."
+    },
+    {
+     "tl": "Un pays dont la capitale est petite.",
+     "en": "A country whose capital is small."
+    }
+   ]
+  },
+  {
+   "sub": "prep-qui",
+   "rule": "For a person after another preposition, use the preposition plus qui.",
+   "examples": [
+    {
+     "tl": "L'ami chez qui je dors est absent.",
+     "en": "The friend whose place I'm sleeping at is away."
+    },
+    {
+     "tl": "La femme à qui tu parles est ma tante.",
+     "en": "The woman you are talking to is my aunt."
+    }
+   ],
+   "note": "Lequel is also possible for people in careful French."
+  },
+  {
+   "sub": "lequel",
+   "rule": "For a thing, use the preposition plus lequel, which agrees with the thing.",
+   "examples": [
+    {
+     "tl": "C'est la raison pour laquelle je pars.",
+     "en": "That's the reason why I'm leaving."
+    },
+    {
+     "tl": "Les outils avec lesquels il travaille.",
+     "en": "The tools he works with."
+    }
+   ]
+  },
+  {
+   "sub": "auquel",
+   "rule": "À joins lequel, lesquels and lesquelles, but not laquelle. After phrases such as près de, use duquel, de laquelle, desquels or desquelles, not dont.",
+   "examples": [
+    {
+     "tl": "Le jeu auquel nous jouons est vieux.",
+     "en": "The game we are playing is old."
+    },
+    {
+     "tl": "Le lac près duquel il vit.",
+     "en": "The lake he lives near."
+    }
+   ]
+  },
+  {
+   "sub": "ce-dont",
+   "rule": "When no noun comes before, use ce dont for de and ce à quoi for à.",
+   "examples": [
+    {
+     "tl": "Ce dont je rêve, c'est de dormir.",
+     "en": "What I dream of is sleeping."
+    },
+    {
+     "tl": "Ce à quoi je pense est simple.",
+     "en": "What I'm thinking of is simple."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Le livre que j'ai besoin est cher.",
+   "right": {
+    "tl": "Le livre dont j'ai besoin est cher.",
+    "en": "The book I need is expensive."
+   },
+   "why": "Avoir besoin takes de, so dont."
+  },
+  {
+   "wrong": "Un homme dont son fils est acteur.",
+   "right": {
+    "tl": "Un homme dont le fils est acteur.",
+    "en": "A man whose son is an actor."
+   },
+   "why": "Dont already says whose; keep the article."
+  },
+  {
+   "wrong": "La fille que je sors avec est ici.",
+   "right": {
+    "tl": "La fille avec qui je sors est ici.",
+    "en": "The girl I'm going out with is here."
+   },
+   "why": "The preposition goes before the pronoun."
+  },
+  {
+   "wrong": "La raison pour que je pars est simple.",
+   "right": {
+    "tl": "La raison pour laquelle je pars est simple.",
+    "en": "The reason I'm leaving is simple."
+   },
+   "why": "Preposition plus lequel for a thing."
+  }
+ ],
+ "cheat": [
+  "de + thing or person: dont.",
+  "other preposition + person: qui.",
+  "other preposition + thing: lequel, laquelle.",
+  "à + lequel = auquel."
+ ]
+}

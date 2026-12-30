@@ -1,0 +1,154 @@
+{
+ "topic": "near-future-and-recent-past",
+ "summary": "Three small verbs do a lot of work in everyday French. Aller plus an infinitive says what is going to happen, venir de plus an infinitive says what has just happened, and être en train de says what is happening right now. Only the first verb is conjugated.",
+ "subs": [
+  {
+   "key": "going-to",
+   "label": "aller + infinitive",
+   "focus": "Je vais partir; typical errors: je vais à partir, je vais pars."
+  },
+  {
+   "key": "just-done",
+   "label": "venir de + infinitive",
+   "focus": "Il vient de sortir; typical errors: il vient sortir, il a juste sorti."
+  },
+  {
+   "key": "in-progress",
+   "label": "être en train de",
+   "focus": "Je suis en train de lire; typical errors: je suis lire, je suis lisant."
+  },
+  {
+   "key": "negation",
+   "label": "where ne … pas goes",
+   "focus": "Je ne vais pas venir; round the first verb."
+  },
+  {
+   "key": "pronouns",
+   "label": "pronouns before the infinitive",
+   "focus": "Je vais le faire, il vient de me téléphoner, on va se lever; typical error: je le vais faire."
+  },
+  {
+   "key": "past-frame",
+   "label": "in the past",
+   "focus": "J'allais sortir, il venait d'arriver, elle était en train de dormir: imparfait only."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "going-to",
+   "rule": "Use the present of aller and an infinitive, with no preposition in between.",
+   "examples": [
+    {
+     "tl": "Je vais dormir.",
+     "en": "I am going to sleep."
+    },
+    {
+     "tl": "Il va pleuvoir.",
+     "en": "It is going to rain."
+    }
+   ]
+  },
+  {
+   "sub": "just-done",
+   "rule": "Use the present of venir, then de and an infinitive.",
+   "examples": [
+    {
+     "tl": "Elle vient de partir.",
+     "en": "She has just left."
+    },
+    {
+     "tl": "Ils viennent d'arriver.",
+     "en": "They have just arrived."
+    }
+   ]
+  },
+  {
+   "sub": "in-progress",
+   "rule": "The simple present already means I am reading; use être en train de to insist that it is happening right now.",
+   "examples": [
+    {
+     "tl": "Je suis en train de cuisiner.",
+     "en": "I am in the middle of cooking."
+    },
+    {
+     "tl": "Elle est en train de travailler.",
+     "en": "She is busy working."
+    }
+   ]
+  },
+  {
+   "sub": "negation",
+   "rule": "Ne and pas go round the conjugated verb.",
+   "examples": [
+    {
+     "tl": "Je ne vais pas sortir.",
+     "en": "I am not going to go out."
+    },
+    {
+     "tl": "On ne va pas attendre.",
+     "en": "We are not going to wait."
+    }
+   ]
+  },
+  {
+   "sub": "pronouns",
+   "rule": "Object and reflexive pronouns go just before the infinitive.",
+   "examples": [
+    {
+     "tl": "Je vais l'acheter.",
+     "en": "I am going to buy it."
+    },
+    {
+     "tl": "Tu vas te laver ?",
+     "en": "Are you going to have a wash?"
+    }
+   ]
+  },
+  {
+   "sub": "past-frame",
+   "rule": "Tell the same thing in the past with the imparfait of aller, venir or être.",
+   "examples": [
+    {
+     "tl": "J'allais t'appeler.",
+     "en": "I was going to call you."
+    },
+    {
+     "tl": "Il venait de sortir.",
+     "en": "He had just gone out."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je vais à acheter du pain.",
+   "right": {
+    "tl": "Je vais acheter du pain.",
+    "en": "I am going to buy bread."
+   },
+   "why": "No preposition stands between aller and the infinitive."
+  },
+  {
+   "wrong": "Il vient manger.",
+   "right": {
+    "tl": "Il vient de manger.",
+    "en": "He has just eaten."
+   },
+   "why": "Without de, venir means to come: he is coming to eat."
+  },
+  {
+   "wrong": "Je le vais faire.",
+   "right": {
+    "tl": "Je vais le faire.",
+    "en": "I am going to do it."
+   },
+   "why": "The pronoun belongs to the infinitive."
+  }
+ ],
+ "cheat": [
+  "going to: vais + infinitive, no à or de in between.",
+  "just: viens de + infinitive.",
+  "Pronoun: right before the infinitive.",
+  "In the past: allais, venais de, imparfait only."
+ ]
+}

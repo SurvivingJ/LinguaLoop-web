@@ -3,7 +3,7 @@ title: "New-Language Content Packs — Task Breakdown"
 feature: new-language-content-packs
 prose_page: ../features/new-language-content-packs.md
 tech_page: ../features/new-language-content-packs.tech.md
-total_tasks: 7
+total_tasks: 9
 done: 3
 last_updated: 2026-12-27
 ---
@@ -214,3 +214,40 @@ See "Not migrated" in [[features/language-registry.tech]]. Do not change behavio
 
 **Verification:**
 `python -m pytest tests -q`, `npx vitest run`, `npm run check`; `python scripts/check_language.py` unchanged.
+
+---
+
+## TASK-1389: French A1 and A2 content
+
+**Status:** [?] Waiting (owner: when to build)
+**Feature:** new-language-content-packs
+**Type:** content
+**Complexity:** XL
+**Depends On:** none
+
+**Description:**
+Write what the planning round left out for the first two levels: 981 meanings, the exercises for 1,998 words, 110 tests from `topics/topics.json` with audio, and the noun-gender table. Same method as before: author and checker are different agents, and a script decides whether a file passes.
+
+**Acceptance Criteria:**
+- [ ] Every A1 and A2 word in `wordlists/` has a reviewed meaning in `senses/final.json`
+- [ ] 110 tests in the offline test format, each checked by a blind reader
+- [ ] `status fr` reports no invalid file
+- [ ] The database size after upload is estimated first; the free plan's quota is 500 MB
+
+---
+
+## TASK-1390: A page for the conjugation exercises
+
+**Status:** [ ] Not Started
+**Feature:** new-language-content-packs
+**Type:** feature
+**Complexity:** M (3-8h)
+**Depends On:** TASK-1273
+
+**Description:**
+Serve `conjugation/sentences.jsonl` (type the form, or choose from the options) and the `form_drills` in `conjugation/plan.json`, whose answers come from `verbs.jsonl`.
+
+**Acceptance Criteria:**
+- [ ] A typed answer is right when it equals `answer` or one of `accept`; missing accents are pointed out, not failed silently
+- [ ] The tense is shown unless `tense_shown` is false
+- [ ] `why` is shown after the answer

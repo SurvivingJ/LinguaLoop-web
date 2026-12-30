@@ -1,0 +1,165 @@
+{
+ "topic": "places-and-directions",
+ "summary": "French chooses the preposition from the kind of place, not from the English word. To and in are the same: à Paris means both in Paris and to Paris. Cities take à, feminine countries en, masculine ones au, people chez, and coming from uses de, du or des.",
+ "subs": [
+  {
+   "key": "cities",
+   "label": "à + city",
+   "focus": "à Lyon, de Lyon; typical errors: en Paris, au Lyon."
+  },
+  {
+   "key": "countries",
+   "label": "en, au, aux",
+   "focus": "en France, au Japon, aux États-Unis; en before a masculine country starting with a vowel (en Iran); typical errors: à France, dans l'Italie."
+  },
+  {
+   "key": "from",
+   "label": "de, d', du, des",
+   "focus": "Je viens de France, du Canada, des États-Unis; no article after de for feminine countries."
+  },
+  {
+   "key": "people-shops",
+   "label": "chez, à la, au",
+   "focus": "chez le médecin, à la pharmacie, chez moi; typical error: au médecin, à Paul."
+  },
+  {
+   "key": "transport",
+   "label": "en, à, par",
+   "focus": "en voiture, à pied, à vélo; dans le bus for being inside it."
+  },
+  {
+   "key": "position",
+   "label": "dans, sur, sous, devant, entre",
+   "focus": "dans la rue, sur la table, à côté de, en face de; typical errors: en la boîte, sur la rue for in the street."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "cities",
+   "rule": "Use à for being in and going to a city, and de for coming from it.",
+   "examples": [
+    {
+     "tl": "J'habite à Nantes.",
+     "en": "I live in Nantes."
+    },
+    {
+     "tl": "Elle arrive de Lille.",
+     "en": "She is arriving from Lille."
+    }
+   ],
+   "note": "Cities with an article keep it: au Havre."
+  },
+  {
+   "sub": "countries",
+   "rule": "Use en for feminine countries and continents, au for masculine countries and aux for plural ones.",
+   "examples": [
+    {
+     "tl": "Ils vivent en Italie.",
+     "en": "They live in Italy."
+    },
+    {
+     "tl": "Il travaille au Portugal.",
+     "en": "He works in Portugal."
+    }
+   ],
+   "note": "Most countries that end in -e are feminine; le Mexique and le Cambodge are among the exceptions. A masculine country that starts with a vowel takes en: en Iran."
+  },
+  {
+   "sub": "from",
+   "rule": "Coming from a feminine country is de with no article; a masculine country takes du, or d' before a vowel (d'Iran); a plural one takes des.",
+   "examples": [
+    {
+     "tl": "Elle vient d'Espagne.",
+     "en": "She comes from Spain."
+    },
+    {
+     "tl": "Ce café vient du Brésil.",
+     "en": "This coffee comes from Brazil."
+    }
+   ]
+  },
+  {
+   "sub": "people-shops",
+   "rule": "Use chez before a person, a name or a job, and à before the place.",
+   "examples": [
+    {
+     "tl": "Je vais chez le dentiste.",
+     "en": "I am going to the dentist's."
+    },
+    {
+     "tl": "Je vais à la boulangerie.",
+     "en": "I am going to the bakery."
+    }
+   ]
+  },
+  {
+   "sub": "transport",
+   "rule": "Use en for a vehicle you sit inside and à for walking and for things you ride.",
+   "examples": [
+    {
+     "tl": "On y va en voiture.",
+     "en": "We are going by car."
+    },
+    {
+     "tl": "Il vient à pied.",
+     "en": "He is coming on foot."
+    }
+   ],
+   "note": "En vélo is heard, but à vélo is the careful form."
+  },
+  {
+   "sub": "position",
+   "rule": "Dans is inside something with limits, sur is on a surface; longer phrases end in de.",
+   "examples": [
+    {
+     "tl": "Tes clés sont dans le tiroir.",
+     "en": "Your keys are in the drawer."
+    },
+    {
+     "tl": "La banque est en face de la gare.",
+     "en": "The bank is opposite the station."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "J'habite en Paris.",
+   "right": {
+    "tl": "J'habite à Paris.",
+    "en": "I live in Paris."
+   },
+   "why": "Cities take à."
+  },
+  {
+   "wrong": "Je vais au docteur.",
+   "right": {
+    "tl": "Je vais chez le docteur.",
+    "en": "I am going to the doctor's."
+   },
+   "why": "Before a person, use chez."
+  },
+  {
+   "wrong": "Il vient de la France.",
+   "right": {
+    "tl": "Il vient de France.",
+    "en": "He comes from France."
+   },
+   "why": "No article after de before a feminine country, for origin."
+  },
+  {
+   "wrong": "Les enfants jouent sur la rue.",
+   "right": {
+    "tl": "Les enfants jouent dans la rue.",
+    "en": "The children are playing in the street."
+   },
+   "why": "A street is a space you are in: dans la rue."
+  }
+ ],
+ "cheat": [
+  "City: à.",
+  "Country in -e: en; masculine: au; plural: aux.",
+  "Person: chez; place: à.",
+  "From: de France, du Canada, des États-Unis."
+ ]
+}

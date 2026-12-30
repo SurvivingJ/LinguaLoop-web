@@ -590,6 +590,12 @@ Owner: "Do A,C,D,E,F" and "Add the katakana words" (TASK-1386). Applied live and
 ## [2026-12-27] maintenance | Unused word-asset content files deleted
 Owner approved. 11,971 files in `word-asset-content` that no row pointed at; all 110,852 rows still have their file. `scripts/backfill_word_asset_content.py --orphans` had crashed on a missing `LANG_CODES`; fixed, and it now leaves files younger than an hour. The database did not shrink (401 MB): the freed space in `storage.objects` is reused by new files.
 
+## [2026-12-27] update | French pack planned to B2: word lists, topics, grammar and conjugation exercises
+Owner: "Now plan out a complete French pack … up to a B2 level. Don't build it yet, just get word lists and write the topic list and grammar and conjugation exercises". Files only, no database write, no paid API. DELF chosen. 6,525 words in four levels (the first 1,617 kept, 711 re-levelled), 275 test topics, 46 grammar topics with 1,863 exercises, 414 conjugation sentences and a table of 1,197 verbs. Levels rated twice; every exercise solved blind by another agent. No native speaker has read it.
+- **Code:** `spaced_punctuation` in the pack profile (French keeps a space before ? ! : ;); `scripts/french_conjugator.py` with tests.
+- **Not done:** 5,025 meanings, exercises for each word, the tests, audio, wiring (TASK-1389, TASK-1390).
+- Pages created: 1 ([[evaluations/french-pack-plan-2026-12-27]]). Pages updated: 5.
+
 ## [2026-12-27] fix | A sense's word assets are written with one content file
 `word_asset_content.row_fields` (one file per row) became `fields_for_rows`; `VocabAssetPipeline._store_assets` writes a batch. The generator, `upload_exercises.py`, `fill_ladder_gaps.py` and `apply_zh_hsk_exercises.py` pass a sense's assets together. Generation still writes the core first, so it leaves one unused file per word instead of six.
 

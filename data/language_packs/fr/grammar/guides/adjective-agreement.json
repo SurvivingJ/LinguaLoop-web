@@ -1,0 +1,165 @@
+{
+ "topic": "adjective-agreement",
+ "summary": "A French adjective copies the gender and number of its noun, wherever it stands in the sentence. Most add -e for the feminine and -s for the plural, but common ones change more (beau / belle, blanc / blanche). Most adjectives follow the noun; a small group of short common ones comes before it.",
+ "subs": [
+  {
+   "key": "feminine",
+   "label": "making the feminine",
+   "focus": "petit / petite, heureux / heureuse, sportif / sportive, bon / bonne, blanc / blanche, vieux / vieille; typical error: une fille heureux."
+  },
+  {
+   "key": "plural",
+   "label": "making the plural",
+   "focus": "-s, -x stays (heureux), -al to -aux (national / nationaux); typical error: des prix normals."
+  },
+  {
+   "key": "predicate",
+   "label": "after être and with mixed groups",
+   "focus": "La maison est petite, Paul et Marie sont contents; masculine plural for mixed groups."
+  },
+  {
+   "key": "before-noun",
+   "label": "adjectives before the noun",
+   "focus": "beau, joli, jeune, vieux, bon, mauvais, grand, petit, nouveau, gros; un bel homme, un nouvel ami, un vieil arbre."
+  },
+  {
+   "key": "after-noun",
+   "label": "adjectives after the noun",
+   "focus": "colours, nationalities, shapes, long adjectives: une voiture rouge, un film italien."
+  },
+  {
+   "key": "invariable",
+   "label": "colours and nouns that do not change",
+   "focus": "orange, marron, bleu clair; typical error: des chaussures marrons."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "feminine",
+   "rule": "Add -e for the feminine; if the adjective already ends in -e, nothing changes.",
+   "examples": [
+    {
+     "tl": "Une petite ville.",
+     "en": "A small town."
+    },
+    {
+     "tl": "Une rue calme.",
+     "en": "A quiet street."
+    }
+   ],
+   "note": "Endings change in groups: -eux / -euse, -if / -ive, -on / -onne, -er / -ère."
+  },
+  {
+   "sub": "plural",
+   "rule": "Add -s for the plural; adjectives in -s or -x do not change, and most in -al become -aux.",
+   "examples": [
+    {
+     "tl": "Des gens heureux.",
+     "en": "Happy people."
+    },
+    {
+     "tl": "Des problèmes locaux.",
+     "en": "Local problems."
+    }
+   ],
+   "note": "Finals, banals and a few others keep -als."
+  },
+  {
+   "sub": "predicate",
+   "rule": "After être and similar verbs, the adjective agrees with the subject; a mixed group is masculine plural.",
+   "examples": [
+    {
+     "tl": "Ma sœur est fatiguée.",
+     "en": "My sister is tired."
+    },
+    {
+     "tl": "Luc et Anne sont absents.",
+     "en": "Luc and Anne are absent."
+    }
+   ]
+  },
+  {
+   "sub": "before-noun",
+   "rule": "Short common adjectives of age, size, beauty and quality come before the noun; beau, nouveau and vieux become bel, nouvel, vieil before a masculine vowel sound.",
+   "examples": [
+    {
+     "tl": "Un vieil ami arrive.",
+     "en": "An old friend is coming."
+    },
+    {
+     "tl": "C'est une belle maison.",
+     "en": "It's a beautiful house."
+    }
+   ]
+  },
+  {
+   "sub": "after-noun",
+   "rule": "Colours, nationalities and most other adjectives follow the noun.",
+   "examples": [
+    {
+     "tl": "J'achète une veste noire.",
+     "en": "I'm buying a black jacket."
+    },
+    {
+     "tl": "Elle lit un roman anglais.",
+     "en": "She is reading an English novel."
+    }
+   ]
+  },
+  {
+   "sub": "invariable",
+   "rule": "Colours that come from a noun, such as orange and marron, and colours in two words do not change.",
+   "examples": [
+    {
+     "tl": "Des gants marron.",
+     "en": "Brown gloves."
+    },
+    {
+     "tl": "Des yeux bleu clair.",
+     "en": "Light blue eyes."
+    }
+   ],
+   "note": "Rose, mauve and violet do agree."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "une ville grande et beau",
+   "right": {
+    "tl": "une grande et belle ville",
+    "en": "a big and beautiful city"
+   },
+   "why": "The feminine of beau is belle, and grand and beau usually go before the noun."
+  },
+  {
+   "wrong": "un nouveau appartement",
+   "right": {
+    "tl": "un nouvel appartement",
+    "en": "a new flat"
+   },
+   "why": "Nouveau becomes nouvel before a masculine noun that starts with a vowel."
+  },
+  {
+   "wrong": "des chaussures marrons",
+   "right": {
+    "tl": "des chaussures marron",
+    "en": "brown shoes"
+   },
+   "why": "Marron comes from the name of a nut and does not change."
+  },
+  {
+   "wrong": "Ma mère est très gentil.",
+   "right": {
+    "tl": "Ma mère est très gentille.",
+    "en": "My mother is very kind."
+   },
+   "why": "Gentil doubles the l and adds e in the feminine."
+  }
+ ],
+ "cheat": [
+  "Find the noun first, then its gender and number.",
+  "Feminine: -eux becomes -euse, -if becomes -ive. Masculine plural: -al becomes -aux.",
+  "Colour and nationality: after the noun.",
+  "bel, nouvel, vieil before a masculine vowel."
+ ]
+}

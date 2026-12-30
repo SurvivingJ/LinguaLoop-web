@@ -1,0 +1,162 @@
+{
+ "topic": "questions",
+ "summary": "French has three ways to ask the same yes or no question: raise your voice, add est-ce que, or turn the verb and subject round. Question words fit into all three. The real choices are which question word you need and what may stand next to it: qui, que and quoi are not interchangeable.",
+ "subs": [
+  {
+   "key": "yes-no",
+   "label": "yes or no questions",
+   "focus": "Tu viens ? / Est-ce que tu viens ? / Viens-tu ?; typical errors: est-ce que viens-tu, faire for do (fais-tu aimer)."
+  },
+  {
+   "key": "inversion",
+   "label": "turning the verb round",
+   "focus": "Avez-vous, parle-t-il, a-t-elle; the added t between vowels; typical errors: parle-il, Marie vient-elle built as vient Marie-elle."
+  },
+  {
+   "key": "qui-que-quoi",
+   "label": "who and what",
+   "focus": "qui for people, que / qu'est-ce que for a thing as object, quoi alone or after a preposition, qu'est-ce qui for a thing as subject."
+  },
+  {
+   "key": "quel",
+   "label": "quel, quelle, quels, quelles",
+   "focus": "Agreement with the noun: quelle heure, quels livres; quel est against qu'est-ce que."
+  },
+  {
+   "key": "where-when-how",
+   "label": "où, quand, comment, combien, pourquoi",
+   "focus": "Choice by meaning; combien de before a noun; pourquoi against parce que."
+  },
+  {
+   "key": "preposition",
+   "label": "preposition first",
+   "focus": "À qui, avec qui, de quoi, d'où; typical error: qui parles-tu à."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "yes-no",
+   "rule": "Est-ce que goes in front of a normal sentence and nothing else moves.",
+   "examples": [
+    {
+     "tl": "Est-ce que tu viens ?",
+     "en": "Are you coming?"
+    },
+    {
+     "tl": "Est-ce qu'il pleut ?",
+     "en": "Is it raining?"
+    }
+   ]
+  },
+  {
+   "sub": "inversion",
+   "rule": "In formal questions the pronoun follows the verb with a hyphen; add -t- between two vowels.",
+   "examples": [
+    {
+     "tl": "Parlez-vous anglais ?",
+     "en": "Do you speak English?"
+    },
+    {
+     "tl": "Habite-t-elle ici ?",
+     "en": "Does she live here?"
+    }
+   ]
+  },
+  {
+   "sub": "qui-que-quoi",
+   "rule": "Qui is for people. For a thing, use qu'est-ce que as the object, qu'est-ce qui as the subject, and quoi after a preposition.",
+   "examples": [
+    {
+     "tl": "Qu'est-ce que tu fais ?",
+     "en": "What are you doing?"
+    },
+    {
+     "tl": "Tu penses à quoi ?",
+     "en": "What are you thinking about?"
+    }
+   ]
+  },
+  {
+   "sub": "quel",
+   "rule": "Quel agrees with its noun, also when être stands between them.",
+   "examples": [
+    {
+     "tl": "Quelle heure est-il ?",
+     "en": "What time is it?"
+    },
+    {
+     "tl": "Quels sont vos horaires ?",
+     "en": "What are your opening hours?"
+    }
+   ]
+  },
+  {
+   "sub": "where-when-how",
+   "rule": "Combien takes de before a noun; pourquoi asks and parce que answers.",
+   "examples": [
+    {
+     "tl": "Combien de frères as-tu ?",
+     "en": "How many brothers do you have?"
+    },
+    {
+     "tl": "Pourquoi est-ce qu'il part ?",
+     "en": "Why is he leaving?"
+    }
+   ]
+  },
+  {
+   "sub": "preposition",
+   "rule": "A preposition comes in front of the question word, never at the end of the question as in English.",
+   "examples": [
+    {
+     "tl": "À qui est ce sac ?",
+     "en": "Whose bag is this?"
+    },
+    {
+     "tl": "D'où venez-vous ?",
+     "en": "Where do you come from?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Est-ce que vas-tu bien ?",
+   "right": {
+    "tl": "Est-ce que tu vas bien ?",
+    "en": "Are you well?"
+   },
+   "why": "After est-ce que the order is the normal one."
+  },
+  {
+   "wrong": "Parle-il français ?",
+   "right": {
+    "tl": "Parle-t-il français ?",
+    "en": "Does he speak French?"
+   },
+   "why": "Add -t- between the vowel of the verb and il, elle or on."
+  },
+  {
+   "wrong": "Qui tu parles avec ?",
+   "right": {
+    "tl": "Avec qui tu parles ?",
+    "en": "Who are you talking to?"
+   },
+   "why": "The preposition comes before the question word."
+  },
+  {
+   "wrong": "Qu'est-ce que est ton nom ?",
+   "right": {
+    "tl": "Quel est ton nom ?",
+    "en": "What is your name?"
+   },
+   "why": "Before être plus a noun, what is quel."
+  }
+ ],
+ "cheat": [
+  "est-ce que + normal sentence.",
+  "people: qui; things: que, quoi.",
+  "what before a noun: quel, quelle.",
+  "Preposition first: avec qui, à quoi, d'où."
+ ]
+}

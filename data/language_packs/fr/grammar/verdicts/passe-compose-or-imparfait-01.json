@@ -1,0 +1,39 @@
+{
+ "flagged": 1,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "passe-compose-or-imparfait-01-009": {
+   "v": "fix",
+   "note": "'parce que j'ai eu mal à la tête' is also acceptable; 'encore/still' forces the ongoing state"
+  },
+  "passe-compose-or-imparfait-01-020": {
+   "v": "fix",
+   "note": "pendant used twice in one sentence"
+  },
+  "passe-compose-or-imparfait-01-030": {
+   "v": "fix",
+   "note": "'a fait déjà' was also a word-order error; keep only the tense error"
+  },
+  "passe-compose-or-imparfait-01-034": {
+   "v": "fix",
+   "note": "why too absolute"
+  },
+  "passe-compose-or-imparfait-01-035": {
+   "v": "fix",
+   "note": "'déjeuner' is lunch in France; English says breakfast"
+  },
+  "passe-compose-or-imparfait-01-039": {
+   "v": "fix",
+   "note": "why too absolute"
+  }
+ },
+ "guide_notes": [
+  "Hier, je mangeais au restaurant avec Paul. -> L'an dernier, je mangeais trois fois dans ce restaurant.",
+  "Hier, j'ai mangé au restaurant avec Paul. -> L'an dernier, j'ai mangé trois fois dans ce restaurant.",
+  "Yesterday I ate at a restaurant with Paul. -> Last year I ate at that restaurant three times.",
+  "One finished event on a dated day. -> A counted number of times takes the passé composé.",
+  "If the sentence gives the whole length of a finished period, use the passé composé, however long it was. -> If the sentence gives the whole length of one finished period, use the passé composé, however long it was."
+ ]
+}

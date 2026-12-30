@@ -1,0 +1,163 @@
+{
+ "topic": "quantifiers",
+ "summary": "Words like all, every, some, several and none behave differently in French. Tout changes for gender and number, chaque is always singular, plusieurs never changes, and aucun goes with ne and stays singular. Un peu de is positive, peu de is negative.",
+ "subs": [
+  {
+   "key": "tout",
+   "label": "tout, toute, tous, toutes",
+   "focus": "Toute la journée, tous les jours, toutes les semaines; typical error: tout les jours."
+  },
+  {
+   "key": "chaque",
+   "label": "chaque or tous les",
+   "focus": "Chaque + singular, no article; typical errors: chaque jours, chaque les."
+  },
+  {
+   "key": "some",
+   "label": "quelques, plusieurs, certains, des",
+   "focus": "Quelques amis, plusieurs fois; typical errors: plusieurs de fois, quelque amis."
+  },
+  {
+   "key": "aucun",
+   "label": "aucun, aucune with ne",
+   "focus": "Je n'ai aucune idée; typical errors: aucunes idées, missing ne."
+  },
+  {
+   "key": "peu",
+   "label": "peu de or un peu de",
+   "focus": "J'ai peu d'amis = few; j'ai un peu d'argent = a little."
+  },
+  {
+   "key": "pronouns",
+   "label": "chacun, quelques-uns, tout, tous",
+   "focus": "Chacun son tour, tous sont venus, tout va bien."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "tout",
+   "rule": "Tout agrees with the noun and is usually followed by an article or a word like mon or ce: tout le, toute la, tous les, toutes mes.",
+   "examples": [
+    {
+     "tl": "Il a mangé tout le gâteau.",
+     "en": "He ate the whole cake."
+    },
+    {
+     "tl": "Je cours tous les matins.",
+     "en": "I run every morning."
+    }
+   ]
+  },
+  {
+   "sub": "chaque",
+   "rule": "Chaque means each or every; it takes a singular noun and no article.",
+   "examples": [
+    {
+     "tl": "Chaque enfant a un livre.",
+     "en": "Each child has a book."
+    },
+    {
+     "tl": "Chaque semaine, je l'appelle.",
+     "en": "I call her every week."
+    }
+   ]
+  },
+  {
+   "sub": "some",
+   "rule": "Quelques means a few, plusieurs several; both go straight before a plural noun.",
+   "examples": [
+    {
+     "tl": "J'ai quelques questions.",
+     "en": "I have a few questions."
+    },
+    {
+     "tl": "Il est venu plusieurs fois.",
+     "en": "He came several times."
+    }
+   ]
+  },
+  {
+   "sub": "aucun",
+   "rule": "Aucun, aucune means no or not any; it is almost always singular and goes with ne before the verb.",
+   "examples": [
+    {
+     "tl": "Il n'a aucun ami ici.",
+     "en": "He has no friends here."
+    },
+    {
+     "tl": "Aucune place n'est libre.",
+     "en": "No seat is free."
+    }
+   ]
+  },
+  {
+   "sub": "peu",
+   "rule": "Un peu de is a little, seen positively; peu de is not much or not many.",
+   "examples": [
+    {
+     "tl": "J'ai un peu de temps.",
+     "en": "I have a little time."
+    },
+    {
+     "tl": "Il a peu de temps.",
+     "en": "He doesn't have much time."
+    }
+   ],
+   "note": "For things you count, a few is quelques, not un peu de."
+  },
+  {
+   "sub": "pronouns",
+   "rule": "Without a noun, use chacun, quelques-uns, tous or toutes; tout alone means everything.",
+   "examples": [
+    {
+     "tl": "Chacun paie sa part.",
+     "en": "Everyone pays their share."
+    },
+    {
+     "tl": "Tout est prêt.",
+     "en": "Everything is ready."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je nage tout les jours.",
+   "right": {
+    "tl": "Je nage tous les jours.",
+    "en": "I swim every day."
+   },
+   "why": "Jours is masculine plural, so tous."
+  },
+  {
+   "wrong": "Chaque élèves ont un livre.",
+   "right": {
+    "tl": "Chaque élève a un livre.",
+    "en": "Each pupil has a book."
+   },
+   "why": "Chaque is singular, noun and verb."
+  },
+  {
+   "wrong": "J'ai plusieurs des amis ici.",
+   "right": {
+    "tl": "J'ai plusieurs amis ici.",
+    "en": "I have several friends here."
+   },
+   "why": "Plusieurs stands directly before the noun."
+  },
+  {
+   "wrong": "J'ai aucun idée.",
+   "right": {
+    "tl": "Je n'ai aucune idée.",
+    "en": "I have no idea."
+   },
+   "why": "Aucun needs ne and agrees with idée."
+  }
+ ],
+ "cheat": [
+  "tout le, toute la, tous les, toutes les.",
+  "chaque + singular, no article.",
+  "aucun(e) + singular + ne.",
+  "a little: un peu de; a few: quelques."
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "topic": "future-simple",
+ "summary": "The futur simple is one word: the infinitive plus -ai, -as, -a, -ons, -ez, -ont. Endings never change, but some very common verbs have a short stem: ser-, aur-, ir-, fer-, pourr-. After quand and dès que, French uses the future where English uses the present.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "infinitive + endings",
+   "focus": "je parlerai, tu finiras, il attendra; typical errors: je parlera, j'attendrerai."
+  },
+  {
+   "key": "irregular",
+   "label": "short stems",
+   "focus": "serai, aurai, irai, ferai, verrai, viendrai, pourrai, voudrai, devrai, saurai, faudra, enverrai."
+  },
+  {
+   "key": "spelling",
+   "label": "stem changes",
+   "focus": "j'achèterai, j'appellerai, j'essaierai, je jetterai."
+  },
+  {
+   "key": "after-quand",
+   "label": "future after quand, dès que, tant que",
+   "focus": "Quand tu arriveras, on mangera; typical error: quand tu arrives, on mangera."
+  },
+  {
+   "key": "future-or-present",
+   "label": "after si, only the present",
+   "focus": "Si tu viens, on mangera; never si tu viendras."
+  },
+  {
+   "key": "simple-or-aller",
+   "label": "futur simple or aller + infinitive",
+   "focus": "Forecasts, promises and distant plans against what is about to happen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Add -ai, -as, -a, -ons, -ez, -ont to the infinitive; -re verbs drop their e.",
+   "examples": [
+    {
+     "tl": "Nous partirons demain.",
+     "en": "We will leave tomorrow."
+    },
+    {
+     "tl": "Il vendra sa moto.",
+     "en": "He will sell his motorbike."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Common irregular verbs change the stem but never the endings.",
+   "examples": [
+    {
+     "tl": "Tu seras là ?",
+     "en": "Will you be there?"
+    },
+    {
+     "tl": "Ils viendront à pied.",
+     "en": "They will come on foot."
+    }
+   ]
+  },
+  {
+   "sub": "spelling",
+   "rule": "Verbs like acheter and appeler keep their present-tense change in every person.",
+   "examples": [
+    {
+     "tl": "J'achèterai du pain.",
+     "en": "I will buy bread."
+    },
+    {
+     "tl": "Nous appellerons ce soir.",
+     "en": "We will call this evening."
+    }
+   ],
+   "note": "Préférer is je préférerai in traditional spelling and je préfèrerai in the reformed spelling."
+  },
+  {
+   "sub": "after-quand",
+   "rule": "When both actions are in the future, quand, dès que and tant que also take the future.",
+   "examples": [
+    {
+     "tl": "Appelle-moi quand tu arriveras.",
+     "en": "Call me when you arrive."
+    },
+    {
+     "tl": "Dès qu'il fera beau, on sortira.",
+     "en": "As soon as the weather is nice, we'll go out."
+    }
+   ]
+  },
+  {
+   "sub": "future-or-present",
+   "rule": "After si meaning if, never use the future: put the present there and keep the future for the other half.",
+   "examples": [
+    {
+     "tl": "S'il pleut, nous resterons ici.",
+     "en": "If it rains, we will stay here."
+    },
+    {
+     "tl": "Je viendrai si je peux.",
+     "en": "I will come if I can."
+    }
+   ]
+  },
+  {
+   "sub": "simple-or-aller",
+   "rule": "Use the futur simple for forecasts, promises and distant plans; aller plus infinitive for what is about to happen and, in everyday speech, for many plans.",
+   "examples": [
+    {
+     "tl": "Un jour, je parlerai chinois.",
+     "en": "One day I will speak Chinese."
+    },
+    {
+     "tl": "Attention, tu vas tomber !",
+     "en": "Careful, you're going to fall!"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Quand je suis grand, je serai médecin.",
+   "right": {
+    "tl": "Quand je serai grand, je serai médecin.",
+    "en": "When I grow up, I'll be a doctor."
+   },
+   "why": "After quand, the future is needed for a future event."
+  },
+  {
+   "wrong": "S'il fera beau, on ira à la plage.",
+   "right": {
+    "tl": "S'il fait beau, on ira à la plage.",
+    "en": "If the weather is nice, we'll go to the beach."
+   },
+   "why": "After si, no future."
+  },
+  {
+   "wrong": "J'allerai à Paris.",
+   "right": {
+    "tl": "J'irai à Paris.",
+    "en": "I will go to Paris."
+   },
+   "why": "Aller has the stem ir-."
+  },
+  {
+   "wrong": "Il attendrera encore.",
+   "right": {
+    "tl": "Il attendra encore.",
+    "en": "He will wait longer."
+   },
+   "why": "An -re verb drops its e before the endings."
+  }
+ ],
+ "cheat": [
+  "Infinitive + ai, as, a, ons, ez, ont.",
+  "ser-, aur-, ir-, fer-, verr-, viendr-, pourr-.",
+  "quand + future + future.",
+  "si + present, then future."
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "topic": "passive-on-and-causative",
+ "summary": "The passive is être plus a past participle that agrees: la porte est ouverte par Paul. Everyday French often prefers on or a reflexive verb: on parle français, ça se mange froid. To say that you have something done by somebody else, use faire plus an infinitive: je fais réparer ma voiture.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "the passive in every tense",
+   "focus": "Est, a été, sera, serait + agreed participle; typical errors: a étée, no agreement."
+  },
+  {
+   "key": "agent",
+   "label": "par or de",
+   "focus": "Par for the one who acts; de after aimé, connu, entouré, suivi, couvert."
+  },
+  {
+   "key": "on",
+   "label": "on instead of the passive",
+   "focus": "On m'a volé mon vélo; typical error: je suis volé mon vélo; no passive with an indirect object."
+  },
+  {
+   "key": "se-passive",
+   "label": "ça se dit, ça se mange",
+   "focus": "Le vin blanc se boit frais; things that are normally done."
+  },
+  {
+   "key": "faire",
+   "label": "faire + infinitive",
+   "focus": "Je fais laver la voiture; the two verbs stay together; pronouns before faire; typical error: j'ai ma voiture réparée."
+  },
+  {
+   "key": "se-faire",
+   "label": "se faire + infinitive",
+   "focus": "Se faire couper les cheveux, se faire voler; fait never changes."
+  },
+  {
+   "key": "laisser",
+   "label": "laisser, rendre",
+   "focus": "Laisser faire = let; rendre + adjective, not faire: ça me rend triste."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Être carries the tense, and the participle agrees with the subject.",
+   "examples": [
+    {
+     "tl": "La lettre a été envoyée.",
+     "en": "The letter was sent."
+    },
+    {
+     "tl": "Les routes seront fermées.",
+     "en": "The roads will be closed."
+    }
+   ]
+  },
+  {
+   "sub": "agent",
+   "rule": "By is par. After verbs of feeling or state, it is often de.",
+   "examples": [
+    {
+     "tl": "Il a été mordu par un chien.",
+     "en": "He was bitten by a dog."
+    },
+    {
+     "tl": "Elle est aimée de tous.",
+     "en": "She is loved by everybody."
+    }
+   ]
+  },
+  {
+   "sub": "on",
+   "rule": "If nobody is named, on is the natural choice. A person who is an indirect object can't become a passive subject.",
+   "examples": [
+    {
+     "tl": "On a construit un pont.",
+     "en": "A bridge has been built."
+    },
+    {
+     "tl": "On m'a offert un livre.",
+     "en": "I was given a book."
+    }
+   ]
+  },
+  {
+   "sub": "se-passive",
+   "rule": "For what is usually done, use se plus the verb, with a thing as subject.",
+   "examples": [
+    {
+     "tl": "Ce mot ne se dit plus.",
+     "en": "That word is no longer used."
+    },
+    {
+     "tl": "Ces livres se vendent bien.",
+     "en": "These books sell well."
+    }
+   ]
+  },
+  {
+   "sub": "faire",
+   "rule": "Faire plus infinitive means to have something done or make someone do it. The noun comes after both verbs; a pronoun comes before faire.",
+   "examples": [
+    {
+     "tl": "Je fais réparer mon vélo.",
+     "en": "I'm having my bike repaired."
+    },
+    {
+     "tl": "Il nous fait rire.",
+     "en": "He makes us laugh."
+    }
+   ]
+  },
+  {
+   "sub": "se-faire",
+   "rule": "Se faire plus infinitive is for what is done to you, wanted or not. Fait does not agree.",
+   "examples": [
+    {
+     "tl": "Elle s'est fait couper les cheveux.",
+     "en": "She has had her hair cut."
+    },
+    {
+     "tl": "Je me suis fait voler mon sac.",
+     "en": "I had my bag stolen."
+    }
+   ]
+  },
+  {
+   "sub": "laisser",
+   "rule": "Laisser means let. To make somebody feel something, use rendre plus an adjective.",
+   "examples": [
+    {
+     "tl": "Laisse-moi parler.",
+     "en": "Let me speak."
+    },
+    {
+     "tl": "Cette musique me rend triste.",
+     "en": "This music makes me sad."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je suis demandé de payer.",
+   "right": {
+    "tl": "On me demande de payer.",
+    "en": "I'm being asked to pay."
+   },
+   "why": "Demander à: use on, not the passive."
+  },
+  {
+   "wrong": "J'ai ma voiture réparée.",
+   "right": {
+    "tl": "Je fais réparer ma voiture.",
+    "en": "I'm having my car repaired."
+   },
+   "why": "To have something done is faire plus infinitive."
+  },
+  {
+   "wrong": "Ça me fait triste.",
+   "right": {
+    "tl": "Ça me rend triste.",
+    "en": "It makes me sad."
+   },
+   "why": "Before an adjective, rendre."
+  },
+  {
+   "wrong": "La maison a été construit ici.",
+   "right": {
+    "tl": "La maison a été construite ici.",
+    "en": "The house was built here."
+   },
+   "why": "The participle agrees with maison."
+  }
+ ],
+ "cheat": [
+  "être + participle that agrees.",
+  "nobody named: on.",
+  "have it done: faire + infinitive.",
+  "make + adjective: rendre."
+ ]
+}

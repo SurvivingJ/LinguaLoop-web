@@ -1,0 +1,181 @@
+{
+ "topic": "gerund",
+ "summary": "En plus the -ant form, the gérondif, says that the same person does two things at once, or how something is done: il mange en lisant. Without en, the -ant form can replace qui plus a verb. English -ing covers far more: after a preposition, or as a noun, French uses the infinitive.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "forms",
+   "focus": "nous form minus -ons plus -ant; étant, ayant, sachant; typical errors: en prendant, en êtant."
+  },
+  {
+   "key": "time",
+   "label": "two things at once",
+   "focus": "Il chante en travaillant; tout en for emphasis or contrast."
+  },
+  {
+   "key": "means",
+   "label": "by doing",
+   "focus": "On apprend en pratiquant; en cliquant ici."
+  },
+  {
+   "key": "same-subject",
+   "label": "one subject only",
+   "focus": "J'ai vu Paul en sortant = I was going out; Paul qui sortait = he was."
+  },
+  {
+   "key": "participle",
+   "label": "-ant in place of qui",
+   "focus": "Un train venant de Lyon; no en; no agreement."
+  },
+  {
+   "key": "adjective",
+   "label": "-ant as an adjective",
+   "focus": "Une histoire amusante; agrees."
+  },
+  {
+   "key": "not-gerund",
+   "label": "English -ing that is not -ant",
+   "focus": "Avant de partir, sans parler, j'aime lire, il est en train de manger; typical errors: avant partant, je suis mangeant."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Take the nous form of the present, drop -ons, add -ant. Three are irregular: étant, ayant, sachant.",
+   "examples": [
+    {
+     "tl": "En faisant du sport, on dort mieux.",
+     "en": "By doing sport you sleep better."
+    },
+    {
+     "tl": "En prenant le bus, tu seras à l'heure.",
+     "en": "If you take the bus, you'll be on time."
+    }
+   ]
+  },
+  {
+   "sub": "time",
+   "rule": "En plus -ant means while doing; tout en stresses that both go on at once or do not fit together.",
+   "examples": [
+    {
+     "tl": "Il téléphone en conduisant.",
+     "en": "He phones while driving."
+    },
+    {
+     "tl": "Elle travaille tout en élevant ses enfants.",
+     "en": "She works while bringing up her children."
+    }
+   ]
+  },
+  {
+   "sub": "means",
+   "rule": "It also answers the question how.",
+   "examples": [
+    {
+     "tl": "Il a maigri en marchant.",
+     "en": "He lost weight by walking."
+    },
+    {
+     "tl": "Entrez en poussant la porte.",
+     "en": "Come in by pushing the door."
+    }
+   ]
+  },
+  {
+   "sub": "same-subject",
+   "rule": "The person who does the en plus -ant action is the subject of the main verb.",
+   "examples": [
+    {
+     "tl": "J'ai croisé Léa en rentrant.",
+     "en": "I met Léa on my way home."
+    },
+    {
+     "tl": "J'ai vu Léa qui rentrait.",
+     "en": "I saw Léa on her way home."
+    }
+   ]
+  },
+  {
+   "sub": "participle",
+   "rule": "Without en, the -ant form can replace qui plus verb, mostly in writing. It never changes.",
+   "examples": [
+    {
+     "tl": "Les passagers ayant un billet peuvent monter.",
+     "en": "Passengers with a ticket may board."
+    },
+    {
+     "tl": "On cherche une personne parlant russe.",
+     "en": "We are looking for a person who speaks Russian."
+    }
+   ]
+  },
+  {
+   "sub": "adjective",
+   "rule": "Some -ant words are adjectives and agree with the noun.",
+   "examples": [
+    {
+     "tl": "Ces films sont amusants.",
+     "en": "These films are funny."
+    },
+    {
+     "tl": "C'est une idée intéressante.",
+     "en": "It's an interesting idea."
+    }
+   ]
+  },
+  {
+   "sub": "not-gerund",
+   "rule": "After a preposition other than en, and as a noun, use the infinitive. For an action going on now, use the present or être en train de.",
+   "examples": [
+    {
+     "tl": "Avant de sortir, éteins la lumière.",
+     "en": "Before going out, turn off the light."
+    },
+    {
+     "tl": "Fumer est interdit.",
+     "en": "Smoking is forbidden."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je suis mangeant.",
+   "right": {
+    "tl": "Je suis en train de manger.",
+    "en": "I am eating."
+   },
+   "why": "French has no être plus -ant for an action going on."
+  },
+  {
+   "wrong": "Il est parti sans disant au revoir.",
+   "right": {
+    "tl": "Il est parti sans dire au revoir.",
+    "en": "He left without saying goodbye."
+   },
+   "why": "After sans, the infinitive."
+  },
+  {
+   "wrong": "On apprend par pratiquant.",
+   "right": {
+    "tl": "On apprend en pratiquant.",
+    "en": "You learn by practising."
+   },
+   "why": "By doing is en plus -ant."
+  },
+  {
+   "wrong": "Ces histoires sont amusant.",
+   "right": {
+    "tl": "Ces histoires sont amusantes.",
+    "en": "These stories are funny."
+   },
+   "why": "As an adjective, the -ant word agrees."
+  }
+ ],
+ "cheat": [
+  "while or by doing: en + -ant.",
+  "nous form minus -ons + -ant; étant, ayant, sachant.",
+  "avant de, sans, pour: infinitive.",
+  "am doing: present or en train de."
+ ]
+}

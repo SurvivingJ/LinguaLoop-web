@@ -1,0 +1,202 @@
+{
+ "topic": "verbs-with-a-and-de",
+ "summary": "French verbs decide for themselves whether à, de or nothing comes next, and English is no guide. Learn the verb with its small word: commencer à, essayer de, vouloir plus nothing. Before a noun it is the same story: jouer à un jeu, jouer d'un instrument, attendre le bus.",
+ "subs": [
+  {
+   "key": "inf-a",
+   "label": "à + infinitive",
+   "focus": "commencer, apprendre, réussir, aider, continuer, hésiter, chercher, arriver, s'habituer à."
+  },
+  {
+   "key": "inf-de",
+   "label": "de + infinitive",
+   "focus": "essayer, oublier, décider, finir, arrêter, refuser, accepter, éviter, risquer, promettre de."
+  },
+  {
+   "key": "inf-none",
+   "label": "nothing + infinitive",
+   "focus": "vouloir, pouvoir, devoir, savoir, aimer, préférer, espérer, compter, oser, laisser; typical error: j'espère de venir."
+  },
+  {
+   "key": "noun-a",
+   "label": "à + noun",
+   "focus": "penser, participer, s'intéresser, assister, renoncer, tenir, répondre à; jouer à for games."
+  },
+  {
+   "key": "noun-de",
+   "label": "de + noun",
+   "focus": "parler, se souvenir, avoir besoin, dépendre, profiter, se servir, manquer de; jouer de for instruments."
+  },
+  {
+   "key": "noun-none",
+   "label": "nothing before the noun",
+   "focus": "attendre, chercher, écouter, regarder, demander, payer; typical errors: attendre pour, chercher pour."
+  },
+  {
+   "key": "people",
+   "label": "to somebody, to do something",
+   "focus": "demander à quelqu'un de, permettre à, dire à; aider quelqu'un à; typical error: demander quelqu'un de."
+  },
+  {
+   "key": "adjectives",
+   "label": "after an adjective or noun",
+   "focus": "content de, prêt à, facile à, capable de, besoin de, il est facile de."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "inf-a",
+   "rule": "Verbs about starting, learning, managing and helping often take à before an infinitive.",
+   "examples": [
+    {
+     "tl": "Il apprend à conduire.",
+     "en": "He is learning to drive."
+    },
+    {
+     "tl": "J'ai réussi à dormir.",
+     "en": "I managed to sleep."
+    }
+   ]
+  },
+  {
+   "sub": "inf-de",
+   "rule": "Verbs about trying, deciding, forgetting, stopping and refusing often take de.",
+   "examples": [
+    {
+     "tl": "Essaie de dormir.",
+     "en": "Try to sleep."
+    },
+    {
+     "tl": "J'ai oublié de fermer la porte.",
+     "en": "I forgot to close the door."
+    }
+   ]
+  },
+  {
+   "sub": "inf-none",
+   "rule": "Most verbs of wish, ability and liking take the infinitive with nothing between.",
+   "examples": [
+    {
+     "tl": "J'espère venir.",
+     "en": "I hope to come."
+    },
+    {
+     "tl": "Elle préfère marcher.",
+     "en": "She prefers to walk."
+    }
+   ]
+  },
+  {
+   "sub": "noun-a",
+   "rule": "Some verbs need à before the thing. For games and sports, jouer takes à.",
+   "examples": [
+    {
+     "tl": "Je pense à demain.",
+     "en": "I'm thinking about tomorrow."
+    },
+    {
+     "tl": "Ils jouent au tennis.",
+     "en": "They are playing tennis."
+    }
+   ]
+  },
+  {
+   "sub": "noun-de",
+   "rule": "Others need de. For an instrument, jouer takes de.",
+   "examples": [
+    {
+     "tl": "Ça dépend du prix.",
+     "en": "It depends on the price."
+    },
+    {
+     "tl": "Elle joue de la guitare.",
+     "en": "She plays the guitar."
+    }
+   ]
+  },
+  {
+   "sub": "noun-none",
+   "rule": "Attendre, chercher, écouter, regarder, demander and payer take the thing directly.",
+   "examples": [
+    {
+     "tl": "J'attends le bus.",
+     "en": "I'm waiting for the bus."
+    },
+    {
+     "tl": "Il cherche ses clés.",
+     "en": "He is looking for his keys."
+    }
+   ]
+  },
+  {
+   "sub": "people",
+   "rule": "With demander, dire, permettre, interdire and conseiller, the person takes à and the action takes de.",
+   "examples": [
+    {
+     "tl": "Il permet à sa fille de sortir.",
+     "en": "He lets his daughter go out."
+    },
+    {
+     "tl": "J'ai demandé à Paul de m'aider.",
+     "en": "I asked Paul to help me."
+    }
+   ],
+   "note": "Aider and inviter are different: aider quelqu'un à faire."
+  },
+  {
+   "sub": "adjectives",
+   "rule": "Most adjectives take de; prêt, habitué and seul take à. Il est facile de faire ça, but c'est facile à faire.",
+   "examples": [
+    {
+     "tl": "Je suis prêt à partir.",
+     "en": "I'm ready to leave."
+    },
+    {
+     "tl": "C'est facile à dire.",
+     "en": "That's easy to say."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "J'attends pour le train.",
+   "right": {
+    "tl": "J'attends le train.",
+    "en": "I'm waiting for the train."
+   },
+   "why": "Attendre already means to wait for."
+  },
+  {
+   "wrong": "J'ai demandé Paul de venir.",
+   "right": {
+    "tl": "J'ai demandé à Paul de venir.",
+    "en": "I asked Paul to come."
+   },
+   "why": "The person takes à after demander."
+  },
+  {
+   "wrong": "Il joue le piano.",
+   "right": {
+    "tl": "Il joue du piano.",
+    "en": "He plays the piano."
+   },
+   "why": "An instrument takes de after jouer."
+  },
+  {
+   "wrong": "J'espère de te voir bientôt.",
+   "right": {
+    "tl": "J'espère te voir bientôt.",
+    "en": "I hope to see you soon."
+   },
+   "why": "Espérer takes a bare infinitive."
+  }
+ ],
+ "cheat": [
+  "à: commencer, apprendre, réussir, aider.",
+  "de: essayer, oublier, décider, arrêter.",
+  "nothing: vouloir, espérer, préférer, oser.",
+  "demander à quelqu'un de faire.",
+  "jouer à a game, jouer de an instrument."
+ ]
+}

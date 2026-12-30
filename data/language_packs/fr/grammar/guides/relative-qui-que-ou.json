@@ -1,0 +1,163 @@
+{
+ "topic": "relative-qui-que-ou",
+ "summary": "Qui, que and où join two sentences about the same person, thing, place or time. The choice depends on the job of the word in the second part: qui is its subject, que its object, où a place or a moment. It does not matter whether you mean a person or a thing.",
+ "subs": [
+  {
+   "key": "qui",
+   "label": "qui as subject",
+   "focus": "L'homme qui parle; qui is followed by a verb; typical errors: l'homme que parle, dropping qui."
+  },
+  {
+   "key": "que",
+   "label": "que as object",
+   "focus": "Le livre que je lis; que is followed by a subject; typical errors: le livre qui je lis, le livre je lis."
+  },
+  {
+   "key": "elision",
+   "label": "qu' but never qu' for qui",
+   "focus": "Le film qu'elle aime, l'ami qui arrive."
+  },
+  {
+   "key": "ou-place",
+   "label": "où for a place",
+   "focus": "La ville où je suis né; typical error: la ville que je suis né."
+  },
+  {
+   "key": "ou-time",
+   "label": "où for a moment",
+   "focus": "Le jour où, au moment où; typical error: le jour quand."
+  },
+  {
+   "key": "ce-qui",
+   "label": "ce qui, ce que",
+   "focus": "What as a thing: ce qui m'intéresse, ce que tu dis."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "qui",
+   "rule": "Qui is the subject of the verb that follows it, for people and things.",
+   "examples": [
+    {
+     "tl": "C'est un ami qui vit à Oslo.",
+     "en": "He is a friend who lives in Oslo."
+    },
+    {
+     "tl": "Le train qui arrive est vide.",
+     "en": "The train that is arriving is empty."
+    }
+   ],
+   "note": "The verb agrees with the word before qui: c'est moi qui suis."
+  },
+  {
+   "sub": "que",
+   "rule": "Que is the object; the verb has another subject, such as je or mon père, usually right after que. English can drop that, French cannot.",
+   "examples": [
+    {
+     "tl": "Le film que j'ai vu est long.",
+     "en": "The film I saw is long."
+    },
+    {
+     "tl": "C'est la fille que Paul aime.",
+     "en": "That's the girl Paul loves."
+    }
+   ]
+  },
+  {
+   "sub": "elision",
+   "rule": "Que becomes qu' before a vowel; qui never changes.",
+   "examples": [
+    {
+     "tl": "Le sac qu'il porte est lourd.",
+     "en": "The bag he is carrying is heavy."
+    },
+    {
+     "tl": "La femme qui habite ici est gentille.",
+     "en": "The woman who lives here is kind."
+    }
+   ]
+  },
+  {
+   "sub": "ou-place",
+   "rule": "Où links to a place: where or in which.",
+   "examples": [
+    {
+     "tl": "C'est la maison où elle est née.",
+     "en": "It's the house where she was born."
+    },
+    {
+     "tl": "Je cherche un café où travailler.",
+     "en": "I'm looking for a café to work in."
+    }
+   ]
+  },
+  {
+   "sub": "ou-time",
+   "rule": "After a word of time such as jour, année or moment, when is où.",
+   "examples": [
+    {
+     "tl": "Le jour où je t'ai vu.",
+     "en": "The day when I saw you."
+    },
+    {
+     "tl": "L'année où il est parti.",
+     "en": "The year he left."
+    }
+   ]
+  },
+  {
+   "sub": "ce-qui",
+   "rule": "When no noun comes before, what is ce qui as a subject and ce que as an object.",
+   "examples": [
+    {
+     "tl": "Ce qui compte, c'est l'effort.",
+     "en": "What counts is the effort."
+    },
+    {
+     "tl": "Je comprends ce que tu dis.",
+     "en": "I understand what you are saying."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Le livre qui je lis est bon.",
+   "right": {
+    "tl": "Le livre que je lis est bon.",
+    "en": "The book I am reading is good."
+   },
+   "why": "Je is already the subject, so que."
+  },
+  {
+   "wrong": "C'est le jour quand il est arrivé.",
+   "right": {
+    "tl": "C'est le jour où il est arrivé.",
+    "en": "It's the day he arrived."
+   },
+   "why": "After jour, when is où."
+  },
+  {
+   "wrong": "Le film j'ai vu était drôle.",
+   "right": {
+    "tl": "Le film que j'ai vu était drôle.",
+    "en": "The film I saw was funny."
+   },
+   "why": "French never drops que."
+  },
+  {
+   "wrong": "L'homme que parle est mon oncle.",
+   "right": {
+    "tl": "L'homme qui parle est mon oncle.",
+    "en": "The man who is speaking is my uncle."
+   },
+   "why": "No subject before parle, so qui."
+  }
+ ],
+ "cheat": [
+  "Verb next? Usually qui. Subject next? que.",
+  "qu' is always que.",
+  "Place or time: où.",
+  "No noun before: ce qui, ce que."
+ ]
+}

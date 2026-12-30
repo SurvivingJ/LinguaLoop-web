@@ -1,0 +1,40 @@
+{"id": "negation-advanced-01-001", "type": "cloze", "q": "Je n'ai ___ cinq minutes, dépêche-toi !", "opts": ["pas", "plus", "seulement", "que"], "en": "I only have five minutes, hurry up!"}
+{"id": "negation-advanced-01-002", "type": "cloze", "q": "Elle ne mange ___ des légumes de son jardin.", "opts": ["pas", "rien", "que", "plus"], "en": "She only eats vegetables from her garden."}
+{"id": "negation-advanced-01-003", "type": "cloze", "q": "Le musée ___ ouvre que sur rendez-vous.", "opts": ["ne", "∅", "n'", "en"], "en": "The museum only opens by appointment."}
+{"id": "negation-advanced-01-004", "type": "cloze", "q": "Il ne boit ___ thé ni café.", "opts": ["ni", "pas", "ou", "aucun"], "en": "He drinks neither tea nor coffee."}
+{"id": "negation-advanced-01-005", "type": "cloze", "q": "Nous n'avons ni ___ ni jardin.", "opts": ["un garage", "du garage", "garage", "de garage"], "en": "We have neither a garage nor a garden."}
+{"id": "negation-advanced-01-006", "type": "cloze", "q": "Ni le gouvernement ni l'opposition ___ fait de proposition sérieuse.", "opts": ["n'ont", "ont", "n'ont pas", "ne sont"], "en": "Neither the government nor the opposition has made a serious proposal."}
+{"id": "negation-advanced-01-007", "type": "cloze", "q": "Je n'ai ___ envie de sortir ce soir.", "opts": ["aucun", "pas aucune", "rien", "aucune"], "en": "I have no wish to go out tonight."}
+{"id": "negation-advanced-01-008", "type": "cloze", "q": "Aucun de mes amis ___ parle russe.", "opts": ["∅", "n'est", "ne", "pas"], "en": "None of my friends speaks Russian."}
+{"id": "negation-advanced-01-009", "type": "cloze", "q": "Malgré les recherches, ___ trace des disparus n'a été retrouvée.", "opts": ["aucun", "aucunes", "aucune", "nul"], "en": "Despite the search, no trace of the missing people was found."}
+{"id": "negation-advanced-01-010", "type": "cloze", "q": "___ ne veut m'aider.", "opts": ["Quelqu'un", "Nulle part", "Personne", "Jamais"], "en": "Nobody wants to help me."}
+{"id": "negation-advanced-01-011", "type": "cloze", "q": "Rien ___ changé dans cette maison.", "opts": ["a", "n'a pas", "n'a", "ne"], "en": "Nothing has changed in this house."}
+{"id": "negation-advanced-01-012", "type": "cloze", "q": "J'ai cherché partout, mais je ne trouve mes lunettes ___.", "opts": ["quelque part", "partout", "aucune part", "nulle part"], "en": "I've looked everywhere, but I can't find my glasses anywhere."}
+{"id": "negation-advanced-01-013", "type": "cloze", "q": "Tu n'aimes pas ce film ? Moi ___.", "opts": ["aussi", "non plus", "pas", "ni"], "en": "You don't like this film? Neither do I."}
+{"id": "negation-advanced-01-014", "type": "cloze", "q": "Je n'ai rencontré ___ en chemin.", "opts": ["quelqu'un", "pas personne", "personne", "rien personne"], "en": "I didn't meet anybody on the way."}
+{"id": "negation-advanced-01-015", "type": "cloze", "q": "Il est fâché : il ne nous parle ___.", "opts": ["pas jamais", "plus jamais", "plus pas", "jamais pas"], "en": "He's angry: he never speaks to us any more."}
+{"id": "negation-advanced-01-016", "type": "cloze", "q": "Le frigo est vide, il n'y a plus ___ à manger.", "opts": ["pas", "quelque chose", "aucun", "rien"], "en": "The fridge is empty, there's nothing left to eat."}
+{"id": "negation-advanced-01-017", "type": "cloze", "q": "Depuis sa retraite, elle ne voit presque plus ___.", "opts": ["personne", "quelqu'un", "pas personne", "nul part"], "en": "Since she retired she hardly sees anyone any more."}
+{"id": "negation-advanced-01-018", "type": "cloze", "q": "Je te demande de ___ crier.", "opts": ["ne", "pas", "non", "ne pas"], "en": "I'm asking you not to shout."}
+{"id": "negation-advanced-01-019", "type": "cloze", "q": "Il est sorti sans ___ dire.", "opts": ["ne rien", "pas rien", "rien", "quelque"], "en": "He went out without saying anything."}
+{"id": "negation-advanced-01-020", "type": "cloze", "q": "Pour ne ___ oublier, elle note tout.", "opts": ["pas rien", "aucun", "quelque chose", "rien"], "en": "So as not to forget anything, she writes everything down."}
+{"id": "negation-advanced-01-021", "type": "order", "tiles": ["des produits locaux", "ce magasin", "que", "pas", "ne vend"], "en": "This shop sells only local products."}
+{"id": "negation-advanced-01-022", "type": "order", "tiles": ["ne nous", "par an", "nous", "voyons", "qu'une fois", "pas une fois"], "en": "We only see each other once a year."}
+{"id": "negation-advanced-01-023", "type": "order", "tiles": ["pas", "je", "ni le bruit", "n'aime", "ni la foule"], "en": "I like neither noise nor crowds."}
+{"id": "negation-advanced-01-024", "type": "order", "tiles": ["connaît", "personne", "ne", "pas", "son adresse"], "en": "Nobody knows his address."}
+{"id": "negation-advanced-01-025", "type": "order", "tiles": ["on", "pas", "nulle part", "vu", "depuis hier", "ne l'a"], "en": "He hasn't been seen anywhere since yesterday."}
+{"id": "negation-advanced-01-026", "type": "order", "tiles": ["de ne plus", "ne de", "m'a dit", "fumer", "le médecin"], "en": "The doctor told me to stop smoking."}
+{"id": "negation-advanced-01-027", "type": "order", "tiles": ["pas", "plus jamais", "à personne", "ne ferai", "confiance", "je"], "en": "I'll never trust anybody again."}
+{"id": "negation-advanced-01-028", "type": "rewrite", "tiles": ["il", "ne lit", "des bandes dessinées", "pas", "que"], "en": "He only reads comic books.", "src": "Il lit seulement des bandes dessinées.", "task": "Say only with ne and que."}
+{"id": "negation-advanced-01-029", "type": "rewrite", "tiles": ["ni chien", "ni chat", "n'a", "elle", "un chien"], "en": "She has neither a cat nor a dog.", "src": "Elle a un chat et un chien.", "task": "Make it negative with ni."}
+{"id": "negation-advanced-01-030", "type": "rewrite", "tiles": ["téléphoné", "pas", "n'a", "ce matin", "personne"], "en": "Nobody phoned this morning.", "src": "Quelqu'un a téléphoné.", "task": "Make it negative."}
+{"id": "negation-advanced-01-031", "type": "rewrite", "tiles": ["de ne pas", "a décidé", "il", "répondre", "ne de pas"], "en": "He decided not to answer.", "src": "Il a décidé de répondre.", "task": "Make the last part negative."}
+{"id": "negation-advanced-01-032", "type": "rewrite", "tiles": ["n'y a", "il", "pas", "de s'inquiéter", "aucune raison"], "en": "There's no reason to worry.", "src": "Il y a une raison de s'inquiéter.", "task": "Make it negative with aucune."}
+{"id": "negation-advanced-01-033", "type": "judge", "s": "Rien n'est pas prêt."}
+{"id": "negation-advanced-01-034", "type": "judge", "s": "Il n'y a pas aucun bus après minuit."}
+{"id": "negation-advanced-01-035", "type": "judge", "s": "Je n'ai ni du temps ni de l'argent."}
+{"id": "negation-advanced-01-036", "type": "judge", "s": "Je préfère n'attendre pas."}
+{"id": "negation-advanced-01-037", "type": "judge", "s": "Plus personne n'habite dans ce village."}
+{"id": "negation-advanced-01-038", "type": "judge", "s": "Il n'y a que toi qui me comprennes."}
+{"id": "negation-advanced-01-039", "type": "judge", "s": "Je n'ai nulle part trouvé pas de place."}
+{"id": "negation-advanced-01-040", "type": "judge", "s": "Je n'ai aucun problème avec ça."}

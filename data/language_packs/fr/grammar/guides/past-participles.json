@@ -1,0 +1,163 @@
+{
+ "topic": "past-participles",
+ "summary": "The passé composé needs a past participle after avoir or être. Regular verbs are easy: -er gives -é, -ir gives -i, -re gives -u. Most common irregular verbs fall into families, such as -is (pris, mis), -it (dit, écrit), -u (vu, lu, pu) and -ert (ouvert).",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "-é, -i, -u",
+   "focus": "parlé, fini, vendu; typical errors: j'ai parler, j'ai fini written finis, j'ai répondé."
+  },
+  {
+   "key": "u-family",
+   "label": "irregulars in -u",
+   "focus": "vu, lu, bu, su, pu, dû, voulu, reçu, venu, tenu, connu, cru, vécu, plu; typical errors: j'ai boi, j'ai voulé."
+  },
+  {
+   "key": "s-t-family",
+   "label": "irregulars in -s and -t",
+   "focus": "pris, mis, appris, dit, écrit, fait, conduit, assis; typical errors: j'ai prendu, j'ai dis."
+  },
+  {
+   "key": "ert-family",
+   "label": "ouvert, offert, couvert, découvert, souffert",
+   "focus": "Typical errors: j'ai ouvri, j'ai offri."
+  },
+  {
+   "key": "etre-avoir",
+   "label": "eu, été and other short ones",
+   "focus": "j'ai eu, j'ai été, né, mort, ri, suivi."
+  },
+  {
+   "key": "e-or-er",
+   "label": "é or er",
+   "focus": "After avoir: -é; after another verb or a preposition: -er; typical errors: j'ai manger, je vais mangé."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Change -er to -é, -ir to -i and -re to -u.",
+   "examples": [
+    {
+     "tl": "J'ai fermé la porte.",
+     "en": "I closed the door."
+    },
+    {
+     "tl": "Elle a rendu le livre.",
+     "en": "She gave the book back."
+    }
+   ]
+  },
+  {
+   "sub": "u-family",
+   "rule": "Many common irregular verbs have a participle in -u, often with a shorter stem.",
+   "examples": [
+    {
+     "tl": "Nous avons vu la mer.",
+     "en": "We saw the sea."
+    },
+    {
+     "tl": "Il a reçu ta lettre.",
+     "en": "He received your letter."
+    }
+   ]
+  },
+  {
+   "sub": "s-t-family",
+   "rule": "Prendre, mettre and their families end in -s; dire, écrire, faire and conduire end in -t. The last letter is silent.",
+   "examples": [
+    {
+     "tl": "J'ai mis la table.",
+     "en": "I laid the table."
+    },
+    {
+     "tl": "Tu as écrit à Paul ?",
+     "en": "Did you write to Paul?"
+    }
+   ]
+  },
+  {
+   "sub": "ert-family",
+   "rule": "Ouvrir, couvrir, offrir and souffrir make -ert.",
+   "examples": [
+    {
+     "tl": "Il a ouvert le cadeau.",
+     "en": "He opened the present."
+    },
+    {
+     "tl": "On m'a offert des fleurs.",
+     "en": "I was given flowers."
+    }
+   ]
+  },
+  {
+   "sub": "etre-avoir",
+   "rule": "Avoir has eu and être has été; both are used with avoir.",
+   "examples": [
+    {
+     "tl": "J'ai eu froid.",
+     "en": "I was cold."
+    },
+    {
+     "tl": "Nous avons été malades.",
+     "en": "We were ill."
+    }
+   ]
+  },
+  {
+   "sub": "e-or-er",
+   "rule": "After avoir or être write -é; after another verb or a preposition write -er. The sound is the same.",
+   "examples": [
+    {
+     "tl": "J'ai oublié de fermer.",
+     "en": "I forgot to close up."
+    },
+    {
+     "tl": "Je vais travailler.",
+     "en": "I am going to work."
+    }
+   ],
+   "note": "Test it with vendre: if vendu fits, write -é."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "J'ai prendu le bus.",
+   "right": {
+    "tl": "J'ai pris le bus.",
+    "en": "I took the bus."
+   },
+   "why": "Prendre has the irregular participle pris."
+  },
+  {
+   "wrong": "Elle a manger.",
+   "right": {
+    "tl": "Elle a mangé.",
+    "en": "She has eaten."
+   },
+   "why": "After avoir, the participle in -é."
+  },
+  {
+   "wrong": "Il a ouvri la fenêtre.",
+   "right": {
+    "tl": "Il a ouvert la fenêtre.",
+    "en": "He opened the window."
+   },
+   "why": "Ouvrir gives ouvert."
+  },
+  {
+   "wrong": "J'ai voulé partir.",
+   "right": {
+    "tl": "J'ai voulu partir.",
+    "en": "I wanted to leave."
+   },
+   "why": "Vouloir gives voulu."
+  }
+ ],
+ "cheat": [
+  "-er: é; -ir: i; -re: u.",
+  "pris, mis, dit, écrit, fait: silent last letter.",
+  "vu, lu, bu, su, pu, eu: one short -u.",
+  "If vendu fits, write -é; if vendre fits, write -er."
+ ]
+}

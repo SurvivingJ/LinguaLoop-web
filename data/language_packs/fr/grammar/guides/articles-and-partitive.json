@@ -1,0 +1,164 @@
+{
+ "topic": "articles-and-partitive",
+ "summary": "French nouns almost always need an article where English often has none. The choice has three parts: the thing in general or already known (le, la, les), one countable thing (un, une), or some of it (du, de la, des). After pas and after words of quantity, the article shrinks to de.",
+ "subs": [
+  {
+   "key": "general-or-some",
+   "label": "le in general, du for some",
+   "focus": "J'aime le café against je bois du café; typical errors: j'aime du café, je mange le pain ce matin for some bread."
+  },
+  {
+   "key": "partitive-form",
+   "label": "du, de la, de l'",
+   "focus": "du pain, de la viande, de l'eau; typical errors: de le pain, du eau, de la argent."
+  },
+  {
+   "key": "after-negation",
+   "label": "pas de",
+   "focus": "pas de pain, plus d'argent; the article stays after être (ce n'est pas du sucre) and after aimer (je n'aime pas le lait)."
+  },
+  {
+   "key": "after-quantity",
+   "label": "beaucoup de, un kilo de",
+   "focus": "beaucoup de gens, un verre d'eau, assez de temps; typical error: beaucoup des gens."
+  },
+  {
+   "key": "contraction",
+   "label": "au, aux, du, des",
+   "focus": "à + le = au, de + le = du; à la, à l', de la, de l' do not contract."
+  },
+  {
+   "key": "no-article",
+   "label": "professions and avoir phrases",
+   "focus": "Il est médecin, j'ai faim; article back with an adjective: c'est un bon médecin."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "general-or-some",
+   "rule": "After aimer, adorer, détester and préférer, use le, la, les when you mean the thing in general.",
+   "examples": [
+    {
+     "tl": "J'adore le chocolat.",
+     "en": "I love chocolate."
+    },
+    {
+     "tl": "Elle déteste les araignées.",
+     "en": "She hates spiders."
+    }
+   ]
+  },
+  {
+   "sub": "partitive-form",
+   "rule": "For an amount you do not count, use du, de la or de l'; for several things, des.",
+   "examples": [
+    {
+     "tl": "Je voudrais de l'eau.",
+     "en": "I would like some water."
+    },
+    {
+     "tl": "Il y a de la neige.",
+     "en": "There is snow."
+    }
+   ]
+  },
+  {
+   "sub": "after-negation",
+   "rule": "After a negative such as pas, plus or jamais, un, une, du, de la and des become de.",
+   "examples": [
+    {
+     "tl": "Je n'ai pas de voiture.",
+     "en": "I don't have a car."
+    },
+    {
+     "tl": "Il ne boit plus d'alcool.",
+     "en": "He no longer drinks alcohol."
+    }
+   ],
+   "note": "With être the article stays: ce n'est pas du vin."
+  },
+  {
+   "sub": "after-quantity",
+   "rule": "After a quantity word or a container, use de with no article.",
+   "examples": [
+    {
+     "tl": "Il y a beaucoup de bruit.",
+     "en": "There is a lot of noise."
+    },
+    {
+     "tl": "Achète un kilo de pommes.",
+     "en": "Buy a kilo of apples."
+    }
+   ],
+   "note": "La plupart des and bien des keep the article."
+  },
+  {
+   "sub": "contraction",
+   "rule": "À and de join with le and les.",
+   "examples": [
+    {
+     "tl": "Je vais au marché.",
+     "en": "I am going to the market."
+    },
+    {
+     "tl": "Elle parle aux enfants.",
+     "en": "She is talking to the children."
+    }
+   ]
+  },
+  {
+   "sub": "no-article",
+   "rule": "After être, a profession normally has no article, unless you describe it.",
+   "examples": [
+    {
+     "tl": "Elle est avocate.",
+     "en": "She is a lawyer."
+    },
+    {
+     "tl": "C'est une bonne avocate.",
+     "en": "She is a good lawyer."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "J'aime du thé.",
+   "right": {
+    "tl": "J'aime le thé.",
+    "en": "I like tea."
+   },
+   "why": "Liking something means the thing in general, so le."
+  },
+  {
+   "wrong": "Je n'ai pas un vélo.",
+   "right": {
+    "tl": "Je n'ai pas de vélo.",
+    "en": "I don't have a bike."
+   },
+   "why": "After pas, un becomes de."
+  },
+  {
+   "wrong": "Il y a beaucoup des touristes.",
+   "right": {
+    "tl": "Il y a beaucoup de touristes.",
+    "en": "There are a lot of tourists."
+   },
+   "why": "After beaucoup, only de."
+  },
+  {
+   "wrong": "Je vais à le bureau.",
+   "right": {
+    "tl": "Je vais au bureau.",
+    "en": "I am going to the office."
+   },
+   "why": "À and le always join as au."
+  }
+ ],
+ "cheat": [
+  "aimer, adorer, détester: le, la, les.",
+  "some of it: du, de la, de l', des.",
+  "pas, plus, jamais, beaucoup, un kilo: de.",
+  "à + le = au; de + le = du."
+ ]
+}

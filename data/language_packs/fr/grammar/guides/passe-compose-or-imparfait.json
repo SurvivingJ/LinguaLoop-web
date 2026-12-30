@@ -1,0 +1,164 @@
+{
+ "topic": "passe-compose-or-imparfait",
+ "summary": "English I ate and I was eating do not match French one to one. The passé composé says what happened, as a finished event or a counted one. The imparfait paints what was going on, what things were like and what used to happen. Ask whether the sentence moves the story on or sets the scene.",
+ "subs": [
+  {
+   "key": "event",
+   "label": "finished events",
+   "focus": "Hier, j'ai acheté, il est parti à midi, trois fois, pendant deux ans; passé composé."
+  },
+  {
+   "key": "scene",
+   "label": "background and description",
+   "focus": "Il faisait froid, elle portait une robe, j'avais dix ans; imparfait."
+  },
+  {
+   "key": "habit",
+   "label": "repeated in the past",
+   "focus": "Tous les étés, d'habitude, le dimanche; imparfait unless counted."
+  },
+  {
+   "key": "interrupt",
+   "label": "one action cuts into another",
+   "focus": "Je dormais quand le téléphone a sonné."
+  },
+  {
+   "key": "limits",
+   "label": "for a stated time",
+   "focus": "Pendant, de … à, jusqu'à with a finished period: passé composé even for a long time."
+  },
+  {
+   "key": "shift",
+   "label": "savoir, connaître, vouloir, pouvoir, devoir",
+   "focus": "Je savais = I knew, j'ai su = I found out; j'ai pu = I managed to."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "event",
+   "rule": "Use the passé composé for something that happened and was finished, or a series of such things.",
+   "examples": [
+    {
+     "tl": "Il a ouvert la porte et il est entré.",
+     "en": "He opened the door and came in."
+    },
+    {
+     "tl": "J'ai vu ce film deux fois.",
+     "en": "I have seen that film twice."
+    }
+   ]
+  },
+  {
+   "sub": "scene",
+   "rule": "Use the imparfait for the weather, the time, age, feelings and what people or places were like.",
+   "examples": [
+    {
+     "tl": "Il était tard et il pleuvait.",
+     "en": "It was late and it was raining."
+    },
+    {
+     "tl": "La maison était vide.",
+     "en": "The house was empty."
+    }
+   ]
+  },
+  {
+   "sub": "habit",
+   "rule": "Use the imparfait for what used to happen, with no fixed number of times.",
+   "examples": [
+    {
+     "tl": "Le dimanche, nous mangions chez ma tante.",
+     "en": "On Sundays we used to eat at my aunt's."
+    },
+    {
+     "tl": "Il fumait beaucoup.",
+     "en": "He used to smoke a lot."
+    }
+   ]
+  },
+  {
+   "sub": "interrupt",
+   "rule": "The longer action in progress takes the imparfait; the one that cuts into it takes the passé composé.",
+   "examples": [
+    {
+     "tl": "Je lisais quand tu as appelé.",
+     "en": "I was reading when you called."
+    },
+    {
+     "tl": "Pendant qu'il dormait, on a sonné.",
+     "en": "While he was asleep, someone rang the bell."
+    }
+   ]
+  },
+  {
+   "sub": "limits",
+   "rule": "If the sentence gives the whole length of one finished period, use the passé composé, however long it was.",
+   "examples": [
+    {
+     "tl": "J'ai habité dix ans à Lille.",
+     "en": "I lived in Lille for ten years."
+    },
+    {
+     "tl": "Il a plu toute la journée.",
+     "en": "It rained all day."
+    }
+   ]
+  },
+  {
+   "sub": "shift",
+   "rule": "Some state verbs change meaning in the passé composé because it marks the moment something began or worked.",
+   "examples": [
+    {
+     "tl": "J'ai connu Marc à Paris.",
+     "en": "I met Marc in Paris."
+    },
+    {
+     "tl": "Il a pu entrer.",
+     "en": "He managed to get in."
+    }
+   ],
+   "note": "With the imparfait: je connaissais Marc, I knew Marc."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "L'an dernier, je mangeais trois fois dans ce restaurant.",
+   "right": {
+    "tl": "L'an dernier, j'ai mangé trois fois dans ce restaurant.",
+    "en": "Last year I ate at that restaurant three times."
+   },
+   "why": "A counted number of times takes the passé composé."
+  },
+  {
+   "wrong": "Quand j'ai été petit, j'ai eu un chien.",
+   "right": {
+    "tl": "Quand j'étais petit, j'avais un chien.",
+    "en": "When I was little I had a dog."
+   },
+   "why": "Age and what life was like take the imparfait."
+  },
+  {
+   "wrong": "J'habitais cinq ans à Rome.",
+   "right": {
+    "tl": "J'ai habité cinq ans à Rome.",
+    "en": "I lived in Rome for five years."
+   },
+   "why": "A complete, measured period takes the passé composé."
+  },
+  {
+   "wrong": "Je dormais quand le téléphone sonnait.",
+   "right": {
+    "tl": "Je dormais quand le téléphone a sonné.",
+    "en": "I was asleep when the telephone rang."
+   },
+   "why": "The ring is the event that cuts in."
+  }
+ ],
+ "cheat": [
+  "What happened next? passé composé.",
+  "What was it like? imparfait.",
+  "Used to, every Sunday: imparfait.",
+  "For ten years, all day, twice: passé composé.",
+  "was doing when something happened: imparfait, then passé composé."
+ ]
+}

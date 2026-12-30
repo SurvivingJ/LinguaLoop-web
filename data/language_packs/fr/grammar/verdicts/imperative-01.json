@@ -1,0 +1,25 @@
+{
+ "flagged": 1,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "imperative-01-024": {
+   "v": "fix",
+   "note": "second natural order missing"
+  },
+  "imperative-01-026": {
+   "v": "fix",
+   "note": "comma before s'il te plaît"
+  },
+  "imperative-01-029": {
+   "v": "fix",
+   "note": "source 'Levez-vous si tôt.' is not a natural command"
+  },
+  "imperative-01-030": {
+   "v": "fix",
+   "note": "'tout de suite maintenant' is redundant and tout de suite was not in the source, so it looked like a decoy"
+  }
+ },
+ "guide_notes": []
+}
