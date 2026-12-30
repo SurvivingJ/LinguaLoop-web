@@ -1,0 +1,107 @@
+{
+ "ok": 18,
+ "fixed": 7,
+ "skipped": 0,
+ "items": {
+  "Pflege": {
+   "v": "fix",
+   "note": "care recipients narrowed to sick/old/weak list"
+  },
+  "Profil": {
+   "v": "fix",
+   "note": "tl_simple narrowed to abilities/offers"
+  },
+  "Rückkehr": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Sender": {
+   "v": "fix",
+   "note": "Sender is broadcaster/station, not a programme"
+  },
+  "Sieger": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "sinnvoll": {
+   "v": "fix",
+   "note": "sensible is wrong gloss"
+  },
+  "sofern": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Statistik": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Stress": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "tausend": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Umfeld": {
+   "v": "fix",
+   "note": "required influencing her life"
+  },
+  "vergeben": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Verstand": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Weltkrieg": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "anhand": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Arbeiter": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "beschließen": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Botschaft": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Bundeswehr": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "einerseits": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "eventuell": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Fahrrad": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Festival": {
+   "v": "fix",
+   "note": "required music/film/art"
+  },
+  "Gelände": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "generell": {
+   "v": "fix",
+   "note": "removed adverb generally from adjective gloss"
+  }
+ }
+}

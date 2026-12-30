@@ -1,0 +1,501 @@
+[
+  {
+    "lemma": "Türke",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈtʏʁ.kə/",
+    "tl_simple": "Ein Mann aus einem Land zwischen Europa und Asien, dessen Hauptstadt Ankara ist.",
+    "tl_standard": "Mann aus der Türkei oder mit türkischer Staatsangehörigkeit.",
+    "example": "Der Türke lebt seit zehn Jahren in Köln.",
+    "glosses": {
+      "en": {
+        "simple": "Turk",
+        "standard": "Turk — man from Turkey"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Türken",
+      "feminine": "Türkin"
+    }
+  },
+  {
+    "lemma": "verraten",
+    "pos": "verb",
+    "confidence": 0.9,
+    "pronunciation": "/fɛɐ.ˈʁaː.tən/",
+    "tl_simple": "Man bricht das Vertrauen eines Menschen und schadet ihm dadurch.",
+    "tl_standard": "Das Vertrauen einer Person brechen und ihr dadurch schaden.",
+    "example": "Er verriet seinen Freund an die Polizei.",
+    "glosses": {
+      "en": {
+        "simple": "betray",
+        "standard": "betray — break someone's trust and harm them"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "verriet",
+      "partizip2": "verraten",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false,
+      "present_er": "verrät"
+    }
+  },
+  {
+    "lemma": "verständlich",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/fɛɐ.ˈʃtɛnt.lɪç/",
+    "tl_simple": "Man kann es gut verstehen oder den Grund dafür gut sehen.",
+    "tl_standard": "So beschaffen oder ausgedrückt, dass man es leicht verstehen kann.",
+    "example": "Seine Erklärung war klar und verständlich.",
+    "glosses": {
+      "en": {
+        "simple": "understandable; comprehensible",
+        "standard": "understandable; comprehensible — easy to understand"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "Vordergrund",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈfɔʁ.dɐ.ɡʁʊnt/",
+    "tl_simple": "Teil eines Bildes, der ganz vorn und am nächsten ist.",
+    "tl_standard": "Vorderer Teil eines Bildes oder einer Szene, der dem Betrachter am nächsten liegt.",
+    "example": "Im Vordergrund des Fotos steht ein Kind.",
+    "glosses": {
+      "en": {
+        "simple": "foreground",
+        "standard": "foreground — front part of a picture or scene"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Vordergründe"
+    }
+  },
+  {
+    "lemma": "Wahrscheinlichkeit",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈvaːɐ.ʃaɪn.lɪç.kaɪt/",
+    "tl_simple": "So groß ist die Chance, dass etwas geschieht.",
+    "tl_standard": "Maß dafür, wie sehr mit dem Eintreten eines Ereignisses zu rechnen ist.",
+    "example": "Die Wahrscheinlichkeit für Regen ist hoch.",
+    "glosses": {
+      "en": {
+        "simple": "probability; likelihood",
+        "standard": "probability; likelihood — chance that something will happen"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Wahrscheinlichkeiten"
+    }
+  },
+  {
+    "lemma": "Weltmeister",
+    "pos": "noun",
+    "confidence": 0.93,
+    "pronunciation": "/ˈvɛlt.maɪs.tɐ/",
+    "tl_simple": "Bester Spieler, Sportler oder beste Mannschaft der Welt in einem Wettbewerb.",
+    "tl_standard": "Sieger einer Weltmeisterschaft.",
+    "example": "Er wurde Weltmeister im Schach.",
+    "glosses": {
+      "en": {
+        "simple": "world champion",
+        "standard": "world champion — winner of a world championship"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Weltmeister",
+      "feminine": "Weltmeisterin"
+    }
+  },
+  {
+    "lemma": "Zone",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈtsoː.nə/",
+    "tl_simple": "Gebiet mit besonderen Regeln oder Eigenschaften.",
+    "tl_standard": "Abgegrenztes Gebiet mit bestimmten Eigenschaften oder Vorschriften.",
+    "example": "Autos dürfen in dieser Zone nicht parken.",
+    "glosses": {
+      "en": {
+        "simple": "zone; area",
+        "standard": "zone; area — region with particular rules or features"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Zonen"
+    }
+  },
+  {
+    "lemma": "ankündigen",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈan.kʏn.dɪ.ɡən/",
+    "tl_simple": "Man sagt vorher, dass etwas kommen oder geschehen wird.",
+    "tl_standard": "Etwas Zukünftiges vorher bekannt geben.",
+    "example": "Die Firma kündigt neue Preise an.",
+    "glosses": {
+      "en": {
+        "simple": "announce",
+        "standard": "announce — tell people beforehand that something will happen"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "kündigte an",
+      "partizip2": "angekündigt",
+      "auxiliary": "haben",
+      "separable": true,
+      "reflexive": false,
+      "prefix": "an"
+    }
+  },
+  {
+    "lemma": "anweisen",
+    "pos": "verb",
+    "confidence": 0.92,
+    "pronunciation": "/ˈan.vaɪ.zən/",
+    "tl_simple": "Man sagt jemandem genau, was er tun soll.",
+    "tl_standard": "Jemandem eine Anweisung geben oder ihn zu einer Tätigkeit beauftragen.",
+    "example": "Der Lehrer weist die Schüler an, leise zu sein.",
+    "glosses": {
+      "en": {
+        "simple": "instruct; direct",
+        "standard": "instruct; direct — tell someone what to do"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "wies an",
+      "partizip2": "angewiesen",
+      "auxiliary": "haben",
+      "separable": true,
+      "reflexive": false,
+      "prefix": "an"
+    }
+  },
+  {
+    "lemma": "Austausch",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈaʊs.taʊʃ/",
+    "tl_simple": "Menschen geben einander Sachen, Ideen oder Informationen und bekommen etwas zurück.",
+    "tl_standard": "Gegenseitiges Geben und Nehmen von Dingen oder Informationen.",
+    "example": "Der Austausch von Ideen hilft allen.",
+    "glosses": {
+      "en": {
+        "simple": "exchange",
+        "standard": "exchange — giving and receiving things or information"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der"
+    }
+  },
+  {
+    "lemma": "bedingt",
+    "pos": "adjective",
+    "confidence": 0.88,
+    "pronunciation": "/bə.ˈdɪŋt/",
+    "tl_simple": "Es gilt oder stimmt nur zum Teil.",
+    "tl_standard": "Nur eingeschränkt gültig oder zutreffend.",
+    "example": "Seine Zustimmung war nur bedingt.",
+    "glosses": {
+      "en": {
+        "simple": "limited; partial",
+        "standard": "limited; partial — true or valid only to a limited extent"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "bergen",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈbɛʁ.ɡən/",
+    "tl_simple": "Man bringt Menschen oder Sachen aus Gefahr in Sicherheit.",
+    "tl_standard": "Menschen oder Güter aus einer gefährlichen Lage retten und in Sicherheit bringen.",
+    "example": "Helfer bargen die Verletzten aus dem Auto.",
+    "glosses": {
+      "en": {
+        "simple": "rescue; salvage; recover",
+        "standard": "rescue; salvage; recover — bring people or goods to safety"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "barg",
+      "partizip2": "geborgen",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false,
+      "present_er": "birgt",
+      "imperative_du": "birg"
+    }
+  },
+  {
+    "lemma": "beschränkt",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/bə.ˈʃʁɛŋkt/",
+    "tl_simple": "Es gibt nur wenig davon oder man darf nur wenig tun.",
+    "tl_standard": "In Menge, Umfang oder Möglichkeiten begrenzt.",
+    "example": "Die Zahl der Tickets ist beschränkt.",
+    "glosses": {
+      "en": {
+        "simple": "limited; restricted",
+        "standard": "limited; restricted — limited in amount or possibilities"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "Block",
+    "pos": "noun",
+    "confidence": 0.9,
+    "pronunciation": "/blɔk/",
+    "tl_simple": "Großes, festes Stück, zum Beispiel aus Stein oder Holz.",
+    "tl_standard": "Großes, massives Stück eines Materials.",
+    "example": "Ein schwerer Block aus Stein liegt im Weg.",
+    "glosses": {
+      "en": {
+        "simple": "block",
+        "standard": "block — large solid piece of material"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Blöcke"
+    }
+  },
+  {
+    "lemma": "Dialog",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/di.a.ˈloːk/",
+    "tl_simple": "Gespräch zwischen zwei oder mehr Menschen.",
+    "tl_standard": "Gespräch zwischen zwei oder mehreren Personen.",
+    "example": "Der Dialog zwischen den beiden war freundlich.",
+    "glosses": {
+      "en": {
+        "simple": "dialogue; dialog",
+        "standard": "dialogue; dialog — conversation between people"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Dialoge"
+    }
+  },
+  {
+    "lemma": "Einnahme",
+    "pos": "noun",
+    "confidence": 0.92,
+    "pronunciation": "/ˈaɪn.naː.mə/",
+    "tl_simple": "Geld, das eine Person oder Firma bekommt.",
+    "tl_standard": "Geld, das eine Person, Firma oder der Staat erhält.",
+    "example": "Die Einnahmen der Firma steigen jedes Jahr.",
+    "glosses": {
+      "en": {
+        "simple": "income; revenue",
+        "standard": "income; revenue — money received by a person or organisation"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Einnahmen"
+    }
+  },
+  {
+    "lemma": "erhältlich",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/ɛɐ.ˈhɛlt.lɪç/",
+    "tl_simple": "Man kann es kaufen oder bekommen.",
+    "tl_standard": "Im Handel angeboten und zu bekommen.",
+    "example": "Das Buch ist in jeder Buchhandlung erhältlich.",
+    "glosses": {
+      "en": {
+        "simple": "available",
+        "standard": "available — able to be bought or obtained"
+      }
+    },
+    "lexical": {
+      "note": "mostly predicative"
+    }
+  },
+  {
+    "lemma": "errichten",
+    "pos": "verb",
+    "confidence": 0.92,
+    "pronunciation": "/ɛɐ.ˈʁɪç.tən/",
+    "tl_simple": "Man baut ein Gebäude, Bauwerk oder Denkmal.",
+    "tl_standard": "Ein Gebäude, Bauwerk oder Denkmal aufbauen und fertigstellen.",
+    "example": "Die Stadt errichtet eine neue Schule.",
+    "glosses": {
+      "en": {
+        "simple": "erect; build",
+        "standard": "erect; build — construct a building or monument"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "errichtete",
+      "partizip2": "errichtet",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false
+    }
+  },
+  {
+    "lemma": "Fassung",
+    "pos": "noun",
+    "confidence": 0.9,
+    "pronunciation": "/ˈfa.sʊŋ/",
+    "tl_simple": "Eine bestimmte Form eines Textes oder Films, die es neben anderen gibt.",
+    "tl_standard": "Bestimmte Version eines Textes, Films oder Werkes.",
+    "example": "Ich lese die neue Fassung des Romans.",
+    "glosses": {
+      "en": {
+        "simple": "version",
+        "standard": "version — particular form of a text or film"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Fassungen"
+    }
+  },
+  {
+    "lemma": "schenken",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈʃɛŋ.kən/",
+    "tl_simple": "Man gibt jemandem etwas und bekommt kein Geld dafür.",
+    "tl_standard": "Jemandem etwas unentgeltlich als Geschenk geben.",
+    "example": "Sie schenkt ihrem Bruder ein Buch.",
+    "glosses": {
+      "en": {
+        "simple": "give as a gift",
+        "standard": "give as a gift — give something without payment"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "schenkte",
+      "partizip2": "geschenkt",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false,
+      "government": "dative (person) + accusative (thing)"
+    }
+  },
+  {
+    "lemma": "geschützt",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/gə.ˈʃʏtst/",
+    "tl_simple": "Jemand oder etwas ist sicher vor Gefahr.",
+    "tl_standard": "Vor Gefahr, Schaden oder Angriff bewahrt.",
+    "example": "Die Kinder sind hier gut geschützt.",
+    "glosses": {
+      "en": {
+        "simple": "protected; sheltered",
+        "standard": "protected; sheltered — kept safe from danger"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "Grab",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ɡʁaːp/",
+    "tl_simple": "Ort, an dem ein toter Mensch begraben liegt.",
+    "tl_standard": "Stelle, an der ein Verstorbener begraben ist.",
+    "example": "Blumen liegen auf dem Grab.",
+    "glosses": {
+      "en": {
+        "simple": "grave",
+        "standard": "grave — place where someone is buried"
+      }
+    },
+    "lexical": {
+      "gender": "n",
+      "article": "das",
+      "plural": "Gräber"
+    }
+  },
+  {
+    "lemma": "hell",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/hɛl/",
+    "tl_simple": "Viel Licht ist da, man kann alles gut sehen.",
+    "tl_standard": "Mit viel Licht erfüllt oder stark leuchtend.",
+    "example": "Das Zimmer ist groß und hell.",
+    "glosses": {
+      "en": {
+        "simple": "bright; light",
+        "standard": "bright; light — filled with a lot of light"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "hübsch",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/ˈhʏpʃ/",
+    "tl_simple": "Es sieht schön und angenehm aus.",
+    "tl_standard": "Von ansprechendem, gefälligem Aussehen.",
+    "example": "Sie trägt ein hübsches Kleid.",
+    "glosses": {
+      "en": {
+        "simple": "pretty",
+        "standard": "pretty — attractive and pleasant to look at"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "Institution",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ɪn.sti.tu.ˈtsjoːn/",
+    "tl_simple": "Einrichtung mit einer bestimmten Aufgabe, zum Beispiel eine Universität oder ein Amt.",
+    "tl_standard": "Dauerhafte Einrichtung mit einer bestimmten Aufgabe.",
+    "example": "Die Universität ist eine wichtige Institution.",
+    "glosses": {
+      "en": {
+        "simple": "institution",
+        "standard": "institution — established organisation with a set role"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Institutionen"
+    }
+  }
+]

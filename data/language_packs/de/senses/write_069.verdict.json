@@ -1,0 +1,107 @@
+{
+ "ok": 11,
+ "fixed": 14,
+ "skipped": 0,
+ "items": {
+  "Landwirtschaft": {
+   "v": "fix",
+   "note": "broadened beyond food"
+  },
+  "Last": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "leise": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "locker": {
+   "v": "fix",
+   "note": "dropped movement requirement"
+  },
+  "lügen": {
+   "v": "fix",
+   "note": "dropped deceive-others purpose"
+  },
+  "merken": {
+   "v": "fix",
+   "note": "dropped typical unstated circumstance"
+  },
+  "Schnee": {
+   "v": "fix",
+   "note": "dropped winter/falling-only narrowing"
+  },
+  "sichtbar": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Stoff": {
+   "v": "fix",
+   "note": "removed substance sense smuggled into gloss"
+  },
+  "Studio": {
+   "v": "fix",
+   "note": "list now examples"
+  },
+  "Summe": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Tee": {
+   "v": "fix",
+   "note": "tea need not be hot"
+  },
+  "Therapie": {
+   "v": "fix",
+   "note": "dropped cure/duration requirements"
+  },
+  "Truppe": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Umsetzung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "umso": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Umstand": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Verband": {
+   "v": "fix",
+   "note": "broadened beyond clubs/companies"
+  },
+  "Vogel": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "weitgehend": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "wissenschaftlich": {
+   "v": "fix",
+   "note": "dropped measuring requirement (humanities)"
+  },
+  "zunehmend": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Öl": {
+   "v": "fix",
+   "note": "fixed reflexive grammar"
+  },
+  "anbieten": {
+   "v": "fix",
+   "note": "broadened to offering help"
+  },
+  "anschauen": {
+   "v": "fix",
+   "note": "dropped closely/for-a-while requirement"
+  }
+ }
+}

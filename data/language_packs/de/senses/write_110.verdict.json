@@ -1,0 +1,107 @@
+{
+ "ok": 17,
+ "fixed": 8,
+ "skipped": 0,
+ "items": {
+  "Schlafzimmer": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "spanisch": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Stadtteil": {
+   "v": "fix",
+   "note": "own name/residents not required"
+  },
+  "Treppe": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Turm": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Verbraucher": {
+   "v": "fix",
+   "note": "consumer uses, need not buy"
+  },
+  "Verfolgung": {
+   "v": "fix",
+   "note": "removed smuggled pursuit sense (gejagt)"
+  },
+  "woanders": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Zugriff": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "zweitens": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Aspekt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Außenminister": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bande": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bearbeitung": {
+   "v": "fix",
+   "note": "machining/adaptation/editing too, not only text/application"
+  },
+  "Beschäftigung": {
+   "v": "fix",
+   "note": "employment/post, earning not definitional"
+  },
+  "bewerben": {
+   "v": "fix",
+   "note": "apply for a university place/grant too, not only write to a firm"
+  },
+  "Butter": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bündnis": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Dom": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Eintracht": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "engagiert": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Fabrik": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Ferien": {
+   "v": "fix",
+   "note": "Ferien is school holidays, not work leave (Urlaub)"
+  },
+  "Fresse": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "gebrauchen": {
+   "v": "fix",
+   "note": "use a word/help too, not only take a physical thing"
+  }
+ }
+}

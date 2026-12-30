@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "sauber": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "sichern": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Trend": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Verfassung": {
+   "v": "fix",
+   "note": "constitution is not necessarily called Grundgesetz"
+  },
+  "verschwinden": {
+   "v": "fix",
+   "note": "dropped suddenness and leave sense"
+  },
+  "Viertel": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Vorbereitung": {
+   "v": "fix",
+   "note": "dropped success outcome; fixed eingestellt wording"
+  },
+  "wach": {
+   "v": "fix",
+   "note": "dropped eyes-open/attentive requirements"
+  },
+  "wunderbar": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Zufall": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bedenken": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bescheid": {
+   "v": "fix",
+   "note": "need not be paper"
+  },
+  "besetzen": {
+   "v": "fix",
+   "note": "dropped fill-with-people/soldiers narrowing"
+  },
+  "bestätigen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bezirk": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Brand": {
+   "v": "fix",
+   "note": "need not be large or destroy buildings"
+  },
+  "dahinter": {
+   "v": "fix",
+   "note": "natural example"
+  },
+  "dauern": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "drücken": {
+   "v": "fix",
+   "note": "broadened beyond hand/finger/button"
+  },
+  "Engagement": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "enttäuscht": {
+   "v": "fix",
+   "note": "added dissatisfied, matching standard"
+  },
+  "greifen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Hölle": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "interessieren": {
+   "v": "fix",
+   "note": "dropped active-engagement requirement; Anteilnahme was wrong word"
+  },
+  "Koch": {
+   "v": "fix",
+   "note": "dropped job/kitchen requirements"
+  }
+ }
+}

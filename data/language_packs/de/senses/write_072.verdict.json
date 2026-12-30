@@ -1,0 +1,107 @@
+{
+ "ok": 17,
+ "fixed": 8,
+ "skipped": 0,
+ "items": {
+  "Anbieter": {
+   "v": "ok",
+   "note": ""
+  },
+  "Anforderung": {
+   "v": "ok",
+   "note": ""
+  },
+  "Anfrage": {
+   "v": "ok",
+   "note": ""
+  },
+  "angeben": {
+   "v": "ok",
+   "note": ""
+  },
+  "ausdrücklich": {
+   "v": "fix",
+   "note": "breadth: explicit need not be spoken; written instructions count too"
+  },
+  "Autobahn": {
+   "v": "ok",
+   "note": ""
+  },
+  "Bauer": {
+   "v": "ok",
+   "note": ""
+  },
+  "behandeln": {
+   "v": "fix",
+   "note": "breadth: not only a doctor, not only a sick person, aim is not always full cure"
+  },
+  "bemerken": {
+   "v": "fix",
+   "note": "breadth: noticing is not only seeing/hearing"
+  },
+  "Dicke": {
+   "v": "fix",
+   "note": "added plural Dicken, used in the thickness sense"
+  },
+  "dunkel": {
+   "v": "fix",
+   "note": "breadth: dark colour (dunkles Blau) as well as low light"
+  },
+  "einrichten": {
+   "v": "ok",
+   "note": ""
+  },
+  "fett": {
+   "v": "fix",
+   "note": "breadth: greasy hair/skin, not only food"
+  },
+  "Forderung": {
+   "v": "ok",
+   "note": ""
+  },
+  "Gegenwart": {
+   "v": "ok",
+   "note": ""
+  },
+  "Gehirn": {
+   "v": "ok",
+   "note": ""
+  },
+  "löschen": {
+   "v": "ok",
+   "note": ""
+  },
+  "sperren": {
+   "v": "fix",
+   "note": "dropped 'vorübergehend': a block need not be temporary"
+  },
+  "Großteil": {
+   "v": "ok",
+   "note": ""
+  },
+  "Gründung": {
+   "v": "ok",
+   "note": ""
+  },
+  "Gymnasium": {
+   "v": "ok",
+   "note": ""
+  },
+  "Handlung": {
+   "v": "ok",
+   "note": ""
+  },
+  "herzlich": {
+   "v": "fix",
+   "note": "breadth: heartfelt greeting/thanks, not only a friendly person"
+  },
+  "Konkurrenz": {
+   "v": "ok",
+   "note": ""
+  },
+  "Loch": {
+   "v": "ok",
+   "note": ""
+  }
+ }
+}

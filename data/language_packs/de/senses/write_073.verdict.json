@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "Mauer": {
+   "v": "fix",
+   "note": "breadth: a Mauer need not stand outdoors"
+  },
+  "nachdenken": {
+   "v": "fix",
+   "note": "breadth: reflection is not only before speaking/acting or about a problem; class is mixed (dachte/nachgedacht), not strong"
+  },
+  "nieder": {
+   "v": "ok",
+   "note": ""
+  },
+  "nochmals": {
+   "v": "ok",
+   "note": ""
+  },
+  "parallel": {
+   "v": "ok",
+   "note": ""
+  },
+  "Pferd": {
+   "v": "fix",
+   "note": "standard required being kept for riding/pulling; wild horses count too"
+  },
+  "reagieren": {
+   "v": "fix",
+   "note": "breadth: bodies, machines and substances react, not only people answering"
+  },
+  "rein": {
+   "v": "ok",
+   "note": ""
+  },
+  "scharf": {
+   "v": "fix",
+   "note": "breadth: a sharp edge need not be a pointed blade"
+  },
+  "Schlag": {
+   "v": "ok",
+   "note": ""
+  },
+  "schwach": {
+   "v": "fix",
+   "note": "breadth: weak light/tea/argument, not only little physical strength"
+  },
+  "schweigen": {
+   "v": "fix",
+   "note": "dropped requirement that one could speak / does so deliberately"
+  },
+  "spannend": {
+   "v": "ok",
+   "note": ""
+  },
+  "treiben": {
+   "v": "fix",
+   "note": "breadth: wind drives clouds, a motor drives a machine; not only repeated pushing"
+  },
+  "Turnier": {
+   "v": "fix",
+   "note": "a tournament need not have many players"
+  },
+  "Vorbild": {
+   "v": "ok",
+   "note": ""
+  },
+  "wahren": {
+   "v": "ok",
+   "note": ""
+  },
+  "Weile": {
+   "v": "ok",
+   "note": ""
+  },
+  "Wissenschaftler": {
+   "v": "ok",
+   "note": ""
+  },
+  "wozu": {
+   "v": "ok",
+   "note": ""
+  },
+  "Zucker": {
+   "v": "ok",
+   "note": ""
+  },
+  "Abenteuer": {
+   "v": "ok",
+   "note": ""
+  },
+  "Archiv": {
+   "v": "fix",
+   "note": "breadth: archives hold current and digital records too, and can be the collection itself"
+  },
+  "beinahe": {
+   "v": "fix",
+   "note": "breadth: beinahe fertig/alle/so groß, not only an event that nearly happened"
+  },
+  "Effekt": {
+   "v": "ok",
+   "note": ""
+  }
+ }
+}

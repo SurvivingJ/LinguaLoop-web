@@ -1,0 +1,107 @@
+{
+ "ok": 18,
+ "fixed": 7,
+ "skipped": 0,
+ "items": {
+  "Bestimmung": {
+   "v": "fix",
+   "note": "tl_simple narrowed to permission/obligation; broadened to any binding provision"
+  },
+  "Betroffene": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "beurteilen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Diagnose": {
+   "v": "fix",
+   "note": "broadened beyond medical-only diagnosis"
+  },
+  "entschuldigen": {
+   "v": "fix",
+   "note": "tl_standard was ungrammatical (sich … um Verzeihung bitten)"
+  },
+  "gemein": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "genial": {
+   "v": "fix",
+   "note": "removed merely-typical amazement of others"
+  },
+  "hierher": {
+   "v": "fix",
+   "note": "IPA: hier has long /iː/, not /ɪ/"
+  },
+  "Höhle": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Image": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Kanzler": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "konzentriert": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Konzern": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Leiche": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "matt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Medium": {
+   "v": "fix",
+   "note": "vague Netz replaced with Internet"
+  },
+  "Mitgliedschaft": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "monatlich": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "neugierig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "niedrig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "orange": {
+   "v": "fix",
+   "note": "attributive ein orange Kleid is non-standard; predicative example for indeclinable colour adjective"
+  },
+  "Orchester": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Performance": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Rechtsanwalt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Route": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}

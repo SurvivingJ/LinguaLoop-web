@@ -1,0 +1,107 @@
+{
+ "ok": 12,
+ "fixed": 13,
+ "skipped": 0,
+ "items": {
+  "Kriterium": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Laune": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "leiten": {
+   "v": "fix",
+   "note": "leader need not decide everything"
+  },
+  "Logik": {
+   "v": "fix",
+   "note": "removed discipline/ability joining"
+  },
+  "medizinisch": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Mittelalter": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Onkel": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Pokal": {
+   "v": "fix",
+   "note": "removed sports-only narrowing"
+  },
+  "Propaganda": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Qualifikation": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "quer": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "rechtlich": {
+   "v": "fix",
+   "note": "removed lawful second sense"
+  },
+  "Regisseur": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "samt": {
+   "v": "fix",
+   "note": "removed grammar term from standard"
+  },
+  "Schulter": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "senden": {
+   "v": "fix",
+   "note": "broadened send beyond letter/parcel/message to a person"
+  },
+  "Streifen": {
+   "v": "fix",
+   "note": "stripe need not differ in colour"
+  },
+  "Stuhl": {
+   "v": "fix",
+   "note": "back/legs not required"
+  },
+  "Talent": {
+   "v": "fix",
+   "note": "fixed simple wording"
+  },
+  "vertraut": {
+   "v": "fix",
+   "note": "removed safety/closeness requirement"
+  },
+  "Vorwurf": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Ware": {
+   "v": "fix",
+   "note": "goods need not be in a shop"
+  },
+  "weiblich": {
+   "v": "fix",
+   "note": "female sense only; removed feminine-quality example/gloss"
+  },
+  "wetten": {
+   "v": "fix",
+   "note": "bet need not be for money"
+  },
+  "wonach": {
+   "v": "ok",
+   "note": "checked; no change"
+  }
+ }
+}
