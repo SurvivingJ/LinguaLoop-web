@@ -283,6 +283,7 @@ const ROUTES = [
   ['/api/knowledge/missed', 'missed'],
   ['/api/knowledge/lists/', 'words'],
   ['/api/word-list/submit', 'submit'],
+  ['/api/calibration/level/overview', 'levelTest'],
 ];
 
 async function boot(overrides = {}) {
@@ -294,6 +295,7 @@ async function boot(overrides = {}) {
     missed: respond(200, { status: 'success', total: 0, rows: [] }),
     words: respond(200, levelBody()),
     submit: respond(202, { status: 'success', mode: 'queue', queued: 2, already_queued: 0 }),
+    levelTest: respond(200, { status: 'success', levels: [] }),
     ...overrides,
   };
   window.eval(SCRIPT);
@@ -502,6 +504,45 @@ describe('knowledge page: your path', () => {
       goal: 'N5',
       exam: '2027-07-04',
     });
+  });
+
+  it('shows what a level test says of a level, as a range until every word was asked', async () => {
+    const meaning = (known, margin) => ({
+      can: 631,
+      asked: 213,
+      right: 184,
+      idk: 20,
+      known,
+      margin,
+    });
+    await boot({
+      summary: respond(200, withList()),
+      levelTest: respond(200, {
+        status: 'success',
+        levels: [
+          { code: 'N5', meaning: meaning(536, 27) },
+          { code: 'N4', meaning: { ...meaning(1595, 0), can: 1700 } },
+          { code: 'N3', meaning: meaning(null, null) }, // too few answers yet
+          { code: 'N2', meaning: null },
+        ],
+      }),
+    });
+    expect(calls).toContain(
+      '/api/calibration/level/overview?word_language_id=3&definition_language_id=2'
+    );
+    const lines = [...$('knPath').querySelectorAll('.kn-leveltest .kn-line')];
+    expect(lines.map((n) => n.textContent)).toEqual([
+      'EstimatedN5 level test: about 509–563 of 631 meanings known',
+      'From your answersN4 level test: 1,595 of 1,700 meanings known',
+    ]);
+  });
+
+  it('says nothing of level tests when none was taken or the request fails', async () => {
+    await boot({ summary: respond(200, withList()) });
+    expect($('knPath').querySelector('.kn-leveltest')).toBeNull();
+    await boot({ summary: respond(200, withList()), levelTest: respond(503, { status: 'error' }) });
+    expect($('knPath').querySelector('.kn-leveltest')).toBeNull();
+    expect(visible('knPath')).toBe(true);
   });
 
   it('names HSK levels and starts at HSK 4', async () => {

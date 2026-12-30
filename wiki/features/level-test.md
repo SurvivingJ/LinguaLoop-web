@@ -3,7 +3,7 @@ title: Level Test
 type: feature
 status: in-progress
 tech_page: ./level-test.tech.md
-last_updated: 2026-12-28
+last_updated: 2026-12-30
 open_questions:
   - "Should missing English definitions for listed words be written, so more of each level can be asked? (TASK-1400)"
 ---
@@ -44,10 +44,15 @@ My vocabulary. It is free.
   wrong ones was lucky. "I don't know" costs nothing beyond not being right.
 - Until a level is finished, **known** is projected from the words asked so far and shown as a range. It needs
   20 answers. It covers only the words that can be asked.
-- A word with its meaning and reading right (or its meaning right and no reading to ask) counts as a direct
-  check, as a word quiz does. A wrong meaning counts against it. A right meaning with a wrong reading writes
-  nothing.
+- A word with its meaning and reading right (or its meaning right and no reading to ask) is **rated known**,
+  however rare it is. Misses the level test itself recorded for the word are taken back, because the latest
+  answer is the one counted. Misses from practice stay, so a word missed more often than answered right in
+  practice is still "seen".
+- A wrong meaning counts against the word and never raises it. Any later wrong answer can take the rating away.
+- A half-right word (meaning right and reading wrong, or only a reading to ask and it was right) shows as
+  **seen**, not known and not "not yet seen".
 - Missed words join the queue of new words for practice.
+- My vocabulary shows each tested level's own range on the "Your path" card.
 - Level answers do not feed the vocabulary range on My vocabulary (a level is not a random sample), and do not
   stop the placement from asking the same word.
 

@@ -330,7 +330,7 @@ Body `{reproduction, idempotency_key?, primed_token?, active_ms?}`. Order of eve
 | POST | `/api/calibration/placement/end` | `calibration.placement_end` | JWT | RPC `calibration_placement_close`, evidence write (`update_vocabulary_from_placement_batch`) | yes |
 | GET | `/api/calibration/placement/result` | `calibration.placement_result` | JWT | stored result of a session | `placement.js` (`call('GET', '/result?session_id=')` on the `/api/calibration/placement` base) |
 | GET | `/api/calibration/placement/latest` | `calibration.placement_latest` | JWT | latest result for `word_language_id` | `placement.js` (`call('GET', '/latest?word_language_id=')`) |
-| GET | `/api/calibration/level/overview` | `calibration.level_overview` | JWT; 30/min, 600/h | counts per level of the language's list (RPC `calibration_level_summary`); [[features/level-test.tech]]. The four level routes are not deployed yet | `level-test.js` |
+| GET | `/api/calibration/level/overview` | `calibration.level_overview` | JWT; 30/min, 600/h | counts per level of the language's list (RPC `calibration_level_summary`); [[features/level-test.tech]] | `level-test.js`, `knowledge.js` (range on the path card) |
 | POST | `/api/calibration/level/next` | `calibration.level_next` | JWT; 120/min | RPC `calibration_level_next` | `level-test.js` |
 | POST | `/api/calibration/level/answer` | `calibration.level_answer` | JWT; 120/min | RPC `calibration_level_answer` | `level-test.js` |
 | GET | `/api/calibration/level/missed` | `calibration.level_missed` | JWT; 30/min, 600/h | RPC `calibration_level_missed` | `level-test.js` |

@@ -3,9 +3,10 @@ title: Level Test — Technical Specification
 type: feature-tech
 status: in-progress
 prose_page: ./level-test.md
-last_updated: 2026-12-28
+last_updated: 2026-12-30
 dependencies:
   - "migrations/calibration_level_test.sql"
+  - "migrations/calibration_level_evidence.sql"
   - "migrations/calibration_placement_rpcs.sql (item builders)"
   - "Storage word lists (services/vocabulary/word_lists.py)"
 breaking_change_risk: low
@@ -20,9 +21,9 @@ breaking_change_risk: low
 grades and counts. Items are built by the placement's builders (ADR-057, ADR-060), so a question looks and is
 graded like a placement question.
 
-**Not applied or deployed (2026-12-28).** `migrations/calibration_level_test.sql` must be applied before the
-code is deployed: the page and the routes need its functions, and admission to practice calls
-`calibration_level_ledger` (it logs a warning and carries on without it).
+`migrations/calibration_level_test.sql` is live (checked 2026-12-30). **Not applied (2026-12-30):**
+`migrations/calibration_level_evidence.sql` and its backfill (TASK-1401). No app code depends on them, so
+they can go in before or after the deploy.
 
 ## Database Impact
 - `calibration_sessions.mode` gains `'level'`: one row per `(user, word language, definition language)`
@@ -32,7 +33,20 @@ code is deployed: the page and the routes need its functions, and admission to p
   out of `knowledge_calibration_inputs`.
 - `calibration_placement_candidates` is redefined so that level answers do not count towards the placement's
   180-day exclusion.
-- Evidence: `update_vocabulary_from_word_tests_batch`, per completed word (see the feature page).
+- Evidence, per completed word: `calibration_level_write_evidence` on `user_vocabulary_knowledge`, below. Before
+  it is applied: `update_vocabulary_from_word_tests_batch` for right and wrong words, nothing for half-right ones.
+
+| Outcome of the word | `p_known` | Counters |
+|---|---|---|
+| right: meaning right, reading right or not asked | the word-test update, at least 0.75 | `word_test_correct` + 1; `word_test_wrong` less the level misses written since the word was last right |
+| wrong: meaning wrong or "I don't know" | the word-test update, never higher than before | `word_test_wrong` + 1 |
+| half right: meaning right and reading wrong, or a reading only, right | new row only: the frequency prior held to 0.20-0.45 (`encountered`) | none (`evidence_count` 0) |
+| a reading only, wrong | no write | none |
+
+  A half-right word that has a row on any definition of its first meaning is left alone, because the report
+  rates a word by its newest row. `encountered` rows with no evidence are not nominated by queue A1, and a
+  `p_known` under 0.5 leaves the word open to the new-word drill. 0.75 is the line in `knowledge_list_buckets`,
+  `knowledge_report_words`, `knowledge_report_summary` and `services/prestudy.py`; one wrong word test takes it to 0.21.
 
 ## API / RPC Surface
 All routes need a JWT. Errors: 400 bad request or a question no longer open, 404 no list / unknown session /
@@ -55,6 +69,7 @@ the level has no reading question). Rate limits: next and answer 120/min; overvi
 | `calibration_level_words(user, L, D, vocab_ids, before)` | per word: askable, latest answers. One `UNION ALL` + `GROUP BY`; joins on these CTEs took 3.8 s on a 5,562-word level |
 | `calibration_level_next(user, session, vocab_ids, since)` | resends a pending item of the level, else draws one (half-answered first, then random). `since` = second round |
 | `calibration_level_answer(user, session, response, position, latency)` | grades; after a meaning serves the reading; on completion returns the reveal and writes evidence |
+| `calibration_level_write_evidence(root response)` | what a finished word writes (table above); returns `right`, `wrong`, `partial` or `none` |
 | `calibration_level_summary(user, L, D, vocab_ids, level_idx)` | counts per level; a word in two levels counts in the lower |
 | `calibration_level_missed(user, L, D, vocab_ids, limit, offset)` | words whose latest answer was wrong, commonest first |
 | `calibration_level_ledger(user, L, since)` | latest outcome per word for practice admission: `{a2, a2r, ok}` |
@@ -67,6 +82,14 @@ Per question kind, with `n` asked of `N` askable, `r` right, `w` wrong picks: sc
 or −1/3 (wrong pick); `p` = mean score clamped to [0, 1]. `known = p·N`; `margin = 1.96·N·sqrt(var/(n−1)·(1−n/N))`,
 0 when `n = N`, no figure when `n < min(20, N)`. Words are drawn in random order, which is what makes the
 answered part a sample of the level.
+
+My vocabulary's "Your path" card shows the meanings' range of each level that has one (`level-test` overview route,
+requested once by `static/js/pages/knowledge.js` when the language has an exam list).
+
+## Words tested before the change
+`migrations/calibration_level_evidence_backfill.sql` gives them the new rating from their latest finished
+answer; `..._backfill_dry_run.sql` counts them (read only), `..._backfill_rollback.sql` undoes it from
+`backup.level_evidence_20261230`, keeping words answered again since.
 
 ## Practice admission
 `new_word_admission._level_ledger` reads `calibration_level_ledger` beside the other queue reads;

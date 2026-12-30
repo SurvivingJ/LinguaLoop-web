@@ -23,6 +23,20 @@ frequency; neither says which words of an exam level a learner knows.
 - A second round asks only the missed words again.
 - The test is free. The level and missed word lists on My vocabulary stay Pro.
 
+
+## Revised 2026-12-30: one right answer is enough, half right is "seen"
+Owner, 2026-12-29: "The app seems to not be including my directly tested vocab in the estimate". The word went
+through the word quiz's update, whose frequency prior and one right answer stop at p 0.69 under Zipf 5; "rated
+known" needs 0.75. On 2026-12-30 291 of 440 fully right words were short of it, and 44 half-right words had no
+row. Approved the same day ("Build the fix"):
+- a fully right word is set to at least 0.75, and the misses the level test itself wrote for it are taken back;
+- a half-right word gets a "seen" row that counts as no evidence;
+- a wrong word never goes up;
+- My vocabulary shows the level's own range. The vocabulary range still leaves level answers out.
+
+Rejected: lowering the 0.75 line (it is shared by the drill, the report and the recommendations), and counting
+a level answer as several right ones (it would misstate the counters).
+
 ## Consequences
 - A large level is long: HSK 7-9 has 5,562 words. Progress is kept and a part-done level already gives a range.
 - A four-choice hit can still be a lucky guess, and that word is then recorded as checked. The correction to
