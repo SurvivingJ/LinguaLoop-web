@@ -1705,7 +1705,7 @@ the file's; service role only). `word-lists/hsk30_2025/v1.json` (290,450 B) and
 `knowledge_report_summary` 220 ms in the database (was 5.6 s), 1.55 s on a first PostgREST call; cold list read
 about 2.2 s per list (each Storage request 0.06–0.7 s, against the 2 s cap). **Remaining:** merge and deploy.
 
-**Page order:** vocabulary range (hero, four frequency groups) → Your path (goal, exam date, ring, focus level) →
+**Page order:** vocabulary range (hero, four frequency groups) → Your path (goal, exam date, ring, level tests' own ranges, focus level) →
 exam levels, each opening in place (New / Seen / Known / Missed, 9 words, all, "Add N to practice") → legend and
 list note → next steps → this week → keep missing → read next → how you answer → last 13 weeks → my word list →
 Pro card. Sheets: "Your goal" and "How these numbers work".

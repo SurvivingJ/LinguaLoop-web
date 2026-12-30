@@ -667,3 +667,13 @@ can get direct estimates of knowledge".
   must be applied before the deploy.
 - **Coverage:** many listed Chinese words have no English definition (TASK-1400).
 - Pages created: 4. Pages updated: 2.
+
+## [2026-12-30] fix | TASK-1401: level test answers count in My vocabulary
+Owner: "The app seems to not be including my directly tested vocab in the estimate" and "Build the fix".
+- **Cause:** one right answer reached at most p 0.69 for a word under Zipf 5; "rated known" needs 0.75. 291 of
+  440 fully right words were short of it. Half-right words wrote no row (44).
+- **Code:** `migrations/calibration_level_evidence.sql` and rollback, a backfill with dry run and undo, the
+  level's range on the "Your path" card. [[decisions/ADR-095-level-test-asks-every-word]] revised.
+- **Not applied:** both database files wait for the owner's approval. The page change needs a deploy.
+- **On the way:** removed the unused `import uuid` that stopped CI at ruff.
+- Pages updated: 9.

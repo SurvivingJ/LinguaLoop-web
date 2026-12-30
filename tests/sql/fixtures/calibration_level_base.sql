@@ -2,9 +2,9 @@
 -- calibration_level_base.sql — TEST-ONLY base schema for tests/test_calibration_level_sql.py.
 -- NEVER apply to the live database. Not a migration.
 -- =============================================================================
--- The tables the level-test functions read, cut down to the columns they use, plus a
--- recorder in place of the knowledge-model batch function: the tests check what is
--- sent to it, not the BKT arithmetic (tests of bkt_word_test_batch own that).
+-- The tables the level-test functions read and write, cut down to the columns they use.
+-- The test loads the real BKT functions and update_vocabulary_from_word_tests_batch (which
+-- the level test wrote through before calibration_level_evidence.sql) from migrations/.
 -- =============================================================================
 DO $$
 DECLARE r text;
@@ -45,12 +45,10 @@ CREATE TABLE public.calibration_distractor_cache (
     similarities real[], freq_tiers smallint[] NOT NULL, built_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (anchor_sense_id, mode));
 
-CREATE TABLE public.test_evidence (n bigserial, user_id uuid, sense_id integer, is_correct boolean);
-CREATE FUNCTION public.update_vocabulary_from_word_tests_batch(
-    p_user_id uuid, p_language_id smallint, p_results jsonb)
-RETURNS TABLE (out_sense_id integer) LANGUAGE sql AS $$
-    INSERT INTO public.test_evidence (user_id, sense_id, is_correct)
-    SELECT p_user_id, (r ->> 'sense_id')::integer, (r ->> 'is_correct')::boolean
-      FROM jsonb_array_elements(p_results) r
-    RETURNING sense_id;
-$$;
+CREATE TABLE public.user_vocabulary_knowledge (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, user_id uuid NOT NULL, sense_id integer NOT NULL,
+    language_id smallint NOT NULL, p_known numeric(5,4) NOT NULL DEFAULT 0.10,
+    status text NOT NULL DEFAULT 'unknown', evidence_count integer DEFAULT 0,
+    word_test_correct integer DEFAULT 0, word_test_wrong integer DEFAULT 0,
+    last_evidence_at timestamptz, created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now(),
+    UNIQUE (user_id, sense_id));
